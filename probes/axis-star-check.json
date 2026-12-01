@@ -1,0 +1,28 @@
+{
+  "schema": "popit.axis-star-check/1",
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\axis-star-verdicts.json",
+  "checked": 2,
+  "rows": [
+    {
+      "candidate": "neural-test.wav",
+      "score": 0.8102,
+      "state": "human-like",
+      "digest_recomputes": true,
+      "signatures": 2,
+      "signatures_verified": 2,
+      "keys_distinct": true,
+      "dual_signed_verified": true
+    },
+    {
+      "candidate": "lattice-demo.wav",
+      "score": 0.4668,
+      "state": "not-human-like",
+      "digest_recomputes": true,
+      "signatures": 2,
+      "signatures_verified": 2,
+      "keys_distinct": true,
+      "dual_signed_verified": true
+    }
+  ],
+  "all_hold": true
+}

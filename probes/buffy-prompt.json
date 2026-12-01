@@ -1,15 +1,15 @@
 {
   "schema": "popit.buffy-prompt/1",
   "window": "Freebuff: The free coding agent",
-  "chars": 1222,
+  "chars": 2277,
   "before": {
     "chars": 8,
     "text": "/mission  ",
     "digest": "c8b80bd576d39e501175901b"
   },
   "dry_run": false,
-  "actions": 3,
-  "task": "task-7f69ce00",
+  "actions": 6,
+  "task": "task-32260fb5",
   "receipt": {
     "status": "done",
     "refusal": null,
@@ -22,19 +22,37 @@
         "waited": 300
       },
       {
-        "typed": 431
+        "typed": 444
       },
       {
         "waited": 250
       },
       {
-        "typed": 323
+        "typed": 368
       },
       {
         "waited": 250
       },
       {
-        "typed": 468
+        "typed": 421
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 326
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 461
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 257
       },
       {
         "waited": 250
@@ -51,9 +69,9 @@
     ]
   },
   "after": {
-    "chars": 45,
-    "text": "Ask Freebuff\u2026 Use / for commands, @ for files",
-    "digest": "f0c727b8ac713748550b03b7"
+    "chars": 27,
+    "text": "/mission  Mission: join the ",
+    "digest": "084138261e6f42bc775dabb5"
   },
   "submitted": false
 }

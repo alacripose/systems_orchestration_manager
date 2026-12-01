@@ -1,0 +1,54 @@
+{
+  "schema": "popit.star-stability/1",
+  "text": "The family speaks on the commons and the desk is listening.",
+  "model": "lessac",
+  "renders": [
+    {
+      "take": 0,
+      "digest": 118828,
+      "score": 0.8078,
+      "features": {
+        "dyn_range": 18.18,
+        "hf_ratio": 0.1967,
+        "pause_rate": 2.23,
+        "segment_entropy": 2.372,
+        "pitch_flatness": 0.12,
+        "vowel_formants": 3.0
+      }
+    },
+    {
+      "take": 1,
+      "digest": 118828,
+      "score": 0.8078,
+      "features": {
+        "dyn_range": 18.18,
+        "hf_ratio": 0.1967,
+        "pause_rate": 2.23,
+        "segment_entropy": 2.372,
+        "pitch_flatness": 0.12,
+        "vowel_formants": 3.0
+      }
+    },
+    {
+      "take": 2,
+      "digest": 118828,
+      "score": 0.8078,
+      "features": {
+        "dyn_range": 18.18,
+        "hf_ratio": 0.1967,
+        "pause_rate": 2.23,
+        "segment_entropy": 2.372,
+        "pitch_flatness": 0.12,
+        "vowel_formants": 3.0
+      }
+    }
+  ],
+  "scores": [
+    0.8078,
+    0.8078,
+    0.8078
+  ],
+  "score_spread": 0.0,
+  "measurement_deterministic": true,
+  "verdict": "measurement stable, synthesis varies"
+}

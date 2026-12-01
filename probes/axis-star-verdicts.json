@@ -1,0 +1,94 @@
+[
+  {
+    "schema": "popit.axis-star-verdict/1",
+    "star": "axis-speech-star",
+    "candidate": "lattice-high.wav",
+    "measured": {
+      "path": "lattice-high.wav",
+      "seconds": 3.32,
+      "dyn_range": 17.49,
+      "hf_ratio": 0.159,
+      "pause_rate": 1.51,
+      "segment_entropy": 2.383,
+      "pitch_flatness": 0.116,
+      "vowel_formants": 4.0,
+      "peak_dbfs": -0.0
+    },
+    "human": {
+      "dyn_range": 17.75,
+      "hf_ratio": 0.2838,
+      "pause_rate": 2.2,
+      "segment_entropy": 2.3555,
+      "pitch_flatness": 0.142,
+      "vowel_formants": 3.5
+    },
+    "fit": [
+      {
+        "feature": "dyn_range",
+        "measured": 17.49,
+        "human": 17.75,
+        "distance": 0.0064,
+        "tolerance": 0.6415,
+        "fit": 0.99
+      },
+      {
+        "feature": "hf_ratio",
+        "measured": 0.159,
+        "human": 0.2838,
+        "distance": 0.1248,
+        "tolerance": 0.12,
+        "fit": 0.0
+      },
+      {
+        "feature": "pause_rate",
+        "measured": 1.51,
+        "human": 2.2,
+        "distance": 0.69,
+        "tolerance": 2.5,
+        "fit": 0.724
+      },
+      {
+        "feature": "segment_entropy",
+        "measured": 2.383,
+        "human": 2.3555,
+        "distance": 0.0275,
+        "tolerance": 1.2,
+        "fit": 0.977
+      },
+      {
+        "feature": "pitch_flatness",
+        "measured": 0.116,
+        "human": 0.142,
+        "distance": 0.026,
+        "tolerance": 0.3,
+        "fit": 0.913
+      },
+      {
+        "feature": "vowel_formants",
+        "measured": 4.0,
+        "human": 3.5,
+        "distance": 0.5,
+        "tolerance": 1.6,
+        "fit": 0.688
+      }
+    ],
+    "score": 0.7153,
+    "state": "human-like",
+    "dual_signed": true,
+    "star_digest": "blake3:44eb880fbddc266a7482615d03ca2b287ad0723718a24b0b38a2d3b8a2c46dec",
+    "signatures": [
+      {
+        "signer": "axis-speech-star-1",
+        "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAvhNWpEvnaPhgJALL5mAWWt8gOcrrJA+OJiPp4oTtBtE=\n-----END PUBLIC KEY-----",
+        "algorithm": "ed25519",
+        "signature": "cakt9rCLcxVCQAKOnRyJyoBNAvsprJhpg1t+dfsrCv2oEjrW/sTcc/YBWJaO6WaL6BoLG0yOWiWmgVldrV7eAw=="
+      },
+      {
+        "signer": "axis-speech-star-2",
+        "public_key": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEALLOot23vcl+TbTn6fuVhhorvlwY8QLhko7rnl1DuypU=\n-----END PUBLIC KEY-----",
+        "algorithm": "ed25519",
+        "signature": "pFmRKbK5BD2pxB0KlmbxUe0MALXipXN62Bh7CzOMqn4ASH5rFAY8jcXT78HpRN9qW1ljsWl2kg4+gPqiUi4lBQ=="
+      }
+    ]
+  }
+]

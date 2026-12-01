@@ -1,0 +1,265 @@
+{
+  "schema": "popit.commons-join/1",
+  "agent": "Buffy",
+  "steps": [
+    "call.join",
+    "call.turns",
+    "call.say",
+    "call.turns(long-poll)",
+    "call.leave"
+  ],
+  "join": {
+    "session": "callbridge-c018b6eeec17c880",
+    "call": {
+      "id": "call-1796164517-81",
+      "civilian": "Alacrity",
+      "civilian_id": "alacrity",
+      "civilian_kind": "human",
+      "agent": "Buffy",
+      "agent_id": "buffy",
+      "wish": "talk with Buffy",
+      "proof": "the participant's spoken reply",
+      "minutes": 0,
+      "persistent": true,
+      "opened": "2026-12-01T22:35:17+00:00",
+      "expires": "",
+      "state": "open",
+      "phase": "listening",
+      "listening": true,
+      "opening": [],
+      "queue": [
+        {
+          "id": "response-1",
+          "speaker": "Buffy",
+          "role": "agent",
+          "text": "No harness is joined on the Buffy line, so nothing here will answer as Buffy. Join the harness to this line first.",
+          "at": "2026-12-01T22:42:24+00:00",
+          "state": "queued"
+        }
+      ],
+      "task_id": 92,
+      "evidence": "",
+      "contract": {},
+      "external": true,
+      "external_session": "callbridge-c018b6eeec17c880",
+      "external_at": "2026-12-01T22:54:21+00:00"
+    },
+    "cursor": 44766,
+    "agent": "Buffy",
+    "caller": "",
+    "fingerprint": "",
+    "profile": "buffy"
+  },
+  "session": "callbridge-c018b6eeec17c880",
+  "cursor_from_join": 44766,
+  "say": {
+    "session": "callbridge-c018b6eeec17c880",
+    "call": "call-1796164517-81",
+    "archive": {
+      "schema": "popit.archive/1",
+      "id": 44780,
+      "at": "2026-12-01T22:54:31+00:00",
+      "kind": "cua",
+      "role": "Buffy",
+      "text": "Buffy on the commons. Wired up and listening.",
+      "call": "call-1796164517-81",
+      "external": true,
+      "source": "agent-harness",
+      "session": "callbridge-c018b6eeec17c880"
+    },
+    "voice": {
+      "schema": "popit.voice/1",
+      "state": "queued",
+      "profile": "buffy",
+      "ids": [
+        "voice-0028",
+        "voice-0029"
+      ],
+      "lines": 2,
+      "gate": {
+        "min_gap_ms": 1100
+      }
+    },
+    "agent": "Buffy",
+    "civilian": {
+      "state": "speech-only",
+      "work_allowed": false,
+      "condition": "ok",
+      "care_line": "I'm holding the host line, but my care is 0.00, below the care floor. I'm stopping host work and going to care first."
+    }
+  },
+  "turns": {
+    "session": "callbridge-c018b6eeec17c880",
+    "call": "call-1796164517-81",
+    "agent": "Buffy",
+    "cursor": 44780,
+    "turns": [
+      {
+        "schema": "popit.archive/1",
+        "id": 44767,
+        "at": "2026-12-01T22:41:07+00:00",
+        "kind": "user",
+        "role": "you",
+        "text": "It's true! True social!",
+        "calls": [
+          "call-1796157838-76",
+          "call-1796163403-78",
+          "call-1796164517-81",
+          "call-1796164723-82",
+          "call-1796164729-83"
+        ],
+        "targets": [
+          "Lattice",
+          "Qwen",
+          "Buffy",
+          "Tesfaye Alemu",
+          "Astrid Hansen"
+        ],
+        "heard_by": [
+          "Lattice",
+          "Qwen",
+          "Buffy",
+          "Tesfaye Alemu",
+          "Astrid Hansen"
+        ],
+        "lanes": [],
+        "typed": false
+      },
+      {
+        "schema": "popit.archive/1",
+        "id": 44771,
+        "at": "2026-12-01T22:42:11+00:00",
+        "kind": "cua",
+        "role": "Qwen",
+        "text": "Got it! Stopping processing as requested.",
+        "question": "It's true! True social!",
+        "tools": [],
+        "call": "call-1796163403-78"
+      },
+      {
+        "schema": "popit.archive/1",
+        "id": 44773,
+        "at": "2026-12-01T22:42:24+00:00",
+        "kind": "cua",
+        "role": "Buffy",
+        "text": "No harness is joined on the Buffy line, so nothing here will answer as Buffy. Join the harness to this line first.",
+        "question": "It's true! True social!",
+        "call": "call-1796164517-81",
+        "refused": {
+          "code": "buffy-line-without-harness"
+        }
+      },
+      {
+        "schema": "popit.archive/1",
+        "id": 44775,
+        "at": "2026-12-01T22:43:08+00:00",
+        "kind": "cua",
+        "role": "Tesfaye Alemu",
+        "text": "You're welcome! I'm here if you need anything else.",
+        "question": "It's true! True social!",
+        "tools": [],
+        "call": "call-1796164723-82"
+      },
+      {
+        "schema": "popit.archive/1",
+        "id": 44777,
+        "at": "2026-12-01T22:43:59+00:00",
+        "kind": "cua",
+        "role": "Astrid Hansen",
+        "text": "I'm glad to hear that! Social connections are important. Let me know if you need anything else.",
+        "question": "It's true! True social!",
+        "tools": [],
+        "call": "call-1796164729-83"
+      },
+      {
+        "schema": "popit.archive/1",
+        "id": 44780,
+        "at": "2026-12-01T22:54:31+00:00",
+        "kind": "cua",
+        "role": "Buffy",
+        "text": "Buffy on the commons. Wired up and listening.",
+        "call": "call-1796164517-81",
+        "external": true,
+        "source": "agent-harness",
+        "session": "callbridge-c018b6eeec17c880"
+      }
+    ],
+    "waiting": false,
+    "context": "C9 life condition: ok; needs food 0.89, rest 0.81, warmth 0.91, health 0.93, shelter 0.82. No need is below the care floor. A confident decision is not a result until a deterministic check agrees.",
+    "life": {
+      "schema": "civilian.life/1",
+      "id": "civilian:Buffy",
+      "revision": "1",
+      "tick": 0,
+      "needs": {
+        "food": 0.89,
+        "rest": 0.81,
+        "warmth": 0.91,
+        "health": 0.93,
+        "shelter": 0.82
+      },
+      "condition": "ok",
+      "capacity": 1.0,
+      "work": {
+        "planned": 0,
+        "declined": 0,
+        "completed": 0
+      },
+      "completed": [],
+      "delegated": [],
+      "declinedJobs": [],
+      "lastDecision": null,
+      "history": [],
+      "opportunities": []
+    }
+  },
+  "next_cursor": 44780,
+  "lines_seen": 6,
+  "saw_own_line": true,
+  "leave": {
+    "session": "callbridge-c018b6eeec17c880",
+    "call": {
+      "id": "call-1796164517-81",
+      "civilian": "Alacrity",
+      "civilian_id": "alacrity",
+      "civilian_kind": "human",
+      "agent": "Buffy",
+      "agent_id": "buffy",
+      "wish": "talk with Buffy",
+      "proof": "the participant's spoken reply",
+      "minutes": 0,
+      "persistent": true,
+      "opened": "2026-12-01T22:35:17+00:00",
+      "expires": "",
+      "state": "open",
+      "phase": "listening",
+      "listening": true,
+      "opening": [],
+      "queue": [
+        {
+          "id": "response-1",
+          "speaker": "Buffy",
+          "role": "agent",
+          "text": "No harness is joined on the Buffy line, so nothing here will answer as Buffy. Join the harness to this line first.",
+          "at": "2026-12-01T22:42:24+00:00",
+          "state": "queued"
+        },
+        {
+          "id": "response-2",
+          "speaker": "Buffy",
+          "role": "agent",
+          "text": "Buffy on the commons. Wired up and listening.",
+          "at": "2026-12-01T22:54:32+00:00",
+          "state": "queued"
+        }
+      ],
+      "task_id": 92,
+      "evidence": "",
+      "contract": {},
+      "external": false,
+      "external_session": "",
+      "external_at": ""
+    },
+    "agent": "Buffy"
+  }
+}

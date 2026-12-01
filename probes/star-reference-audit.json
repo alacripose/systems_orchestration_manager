@@ -1,0 +1,241 @@
+{
+  "schema": "popit.star-reference-audit/1",
+  "human": {
+    "dyn_range": 17.75,
+    "hf_ratio": 0.2838,
+    "pause_rate": 2.2,
+    "segment_entropy": 2.3555,
+    "pitch_flatness": 0.142,
+    "vowel_formants": 3.5
+  },
+  "count": 12,
+  "formats": [
+    [
+      22050,
+      1,
+      2
+    ]
+  ],
+  "rates": [
+    22050
+  ],
+  "rows": [
+    {
+      "source": "libritts_r-s0.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 11.413
+      },
+      "features": {
+        "dyn_range": 18.08,
+        "hf_ratio": 0.2835,
+        "pause_rate": 2.1,
+        "segment_entropy": 2.325,
+        "pitch_flatness": 0.211,
+        "vowel_formants": 4.0
+      },
+      "own_score": 0.8963
+    },
+    {
+      "source": "libritts_r-s150.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 11.935
+      },
+      "features": {
+        "dyn_range": 19.02,
+        "hf_ratio": 0.2162,
+        "pause_rate": 2.43,
+        "segment_entropy": 2.33,
+        "pitch_flatness": 0.16,
+        "vowel_formants": 4.0
+      },
+      "own_score": 0.8175
+    },
+    {
+      "source": "libritts_r-s225.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 11.401
+      },
+      "features": {
+        "dyn_range": 18.52,
+        "hf_ratio": 0.1731,
+        "pause_rate": 1.84,
+        "segment_entropy": 2.303,
+        "pitch_flatness": 0.173,
+        "vowel_formants": 3.0
+      },
+      "own_score": 0.741
+    },
+    {
+      "source": "libritts_r-s300.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 11.273
+      },
+      "features": {
+        "dyn_range": 18.36,
+        "hf_ratio": 0.2692,
+        "pause_rate": 2.48,
+        "segment_entropy": 2.36,
+        "pitch_flatness": 0.11,
+        "vowel_formants": 4.0
+      },
+      "own_score": 0.8867
+    },
+    {
+      "source": "libritts_r-s375.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 12.365
+      },
+      "features": {
+        "dyn_range": 17.08,
+        "hf_ratio": 0.3875,
+        "pause_rate": 1.7,
+        "segment_entropy": 2.413,
+        "pitch_flatness": 0.141,
+        "vowel_formants": 3.0
+      },
+      "own_score": 0.7578
+    },
+    {
+      "source": "libritts_r-s450.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 11.958
+      },
+      "features": {
+        "dyn_range": 17.32,
+        "hf_ratio": 0.3543,
+        "pause_rate": 2.51,
+        "segment_entropy": 2.395,
+        "pitch_flatness": 0.125,
+        "vowel_formants": 3.0
+      },
+      "own_score": 0.8115
+    },
+    {
+      "source": "libritts_r-s525.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 12.748
+      },
+      "features": {
+        "dyn_range": 16.29,
+        "hf_ratio": 0.3346,
+        "pause_rate": 1.57,
+        "segment_entropy": 2.353,
+        "pitch_flatness": 0.166,
+        "vowel_formants": 3.0
+      },
+      "own_score": 0.8122
+    },
+    {
+      "source": "libritts_r-s600.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 11.842
+      },
+      "features": {
+        "dyn_range": 16.48,
+        "hf_ratio": 0.2564,
+        "pause_rate": 1.86,
+        "segment_entropy": 2.388,
+        "pitch_flatness": 0.092,
+        "vowel_formants": 3.0
+      },
+      "own_score": 0.8467
+    },
+    {
+      "source": "libritts_r-s675.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 12.167
+      },
+      "features": {
+        "dyn_range": 17.55,
+        "hf_ratio": 0.204,
+        "pause_rate": 2.05,
+        "segment_entropy": 2.287,
+        "pitch_flatness": 0.158,
+        "vowel_formants": 4.0
+      },
+      "own_score": 0.8075
+    },
+    {
+      "source": "libritts_r-s75.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 11.622
+      },
+      "features": {
+        "dyn_range": 17.95,
+        "hf_ratio": 0.3892,
+        "pause_rate": 2.67,
+        "segment_entropy": 2.387,
+        "pitch_flatness": 0.143,
+        "vowel_formants": 4.0
+      },
+      "own_score": 0.7642
+    },
+    {
+      "source": "libritts_r-s750.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 13.468
+      },
+      "features": {
+        "dyn_range": 17.31,
+        "hf_ratio": 0.3328,
+        "pause_rate": 2.3,
+        "segment_entropy": 2.341,
+        "pitch_flatness": 0.134,
+        "vowel_formants": 3.0
+      },
+      "own_score": 0.864
+    },
+    {
+      "source": "libritts_r-s825.wav",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "seconds": 13.746
+      },
+      "features": {
+        "dyn_range": 18.01,
+        "hf_ratio": 0.2842,
+        "pause_rate": 2.33,
+        "segment_entropy": 2.358,
+        "pitch_flatness": 0.136,
+        "vowel_formants": 4.0
+      },
+      "own_score": 0.9335
+    }
+  ],
+  "self_score_mean": 0.8282
+}

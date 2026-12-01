@@ -1,0 +1,63 @@
+{
+  "schema": "popit.voice-desk-vs-direct/1",
+  "text": "The worker speaks through the neural model now.",
+  "human": {
+    "dyn_range": 17.75,
+    "hf_ratio": 0.2838,
+    "pause_rate": 2.2,
+    "segment_entropy": 2.3555,
+    "pitch_flatness": 0.142,
+    "vowel_formants": 3.5
+  },
+  "default_engine": "piper",
+  "piper_model": "lessac",
+  "rows": [
+    {
+      "route": "direct-piper",
+      "model": "lessac",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "frames": 47872,
+        "seconds": 2.171
+      },
+      "features": {
+        "path": "direct.wav",
+        "seconds": 2.171,
+        "dyn_range": 17.39,
+        "hf_ratio": 0.1259,
+        "pause_rate": 1.84,
+        "segment_entropy": 2.309,
+        "pitch_flatness": 0.188,
+        "vowel_formants": 4.0,
+        "peak_dbfs": -0.0
+      },
+      "score": 0.723
+    },
+    {
+      "route": "desk-service",
+      "engine": "piper",
+      "model": "",
+      "header": {
+        "rate": 22050,
+        "channels": 1,
+        "width": 2,
+        "frames": 47872,
+        "seconds": 2.171
+      },
+      "features": {
+        "path": "phone-0bdcd4f33f350cf8.wav",
+        "seconds": 2.171,
+        "dyn_range": 17.39,
+        "hf_ratio": 0.1259,
+        "pause_rate": 1.84,
+        "segment_entropy": 2.309,
+        "pitch_flatness": 0.188,
+        "vowel_formants": 4.0,
+        "peak_dbfs": -0.0
+      },
+      "score": 0.723
+    }
+  ]
+}

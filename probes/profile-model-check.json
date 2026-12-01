@@ -1,0 +1,128 @@
+{
+  "schema": "popit.profile-model-check/1",
+  "profiles": 12,
+  "resolved": 12,
+  "failed": 0,
+  "models_on_disk": [
+    "alba",
+    "hfc_female",
+    "hfc_male",
+    "jenny",
+    "jenny_dioco",
+    "joe",
+    "lessac",
+    "libritts",
+    "libritts_r",
+    "ryan"
+  ],
+  "rows": [
+    {
+      "profile": "alacrity",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s750",
+      "piper_model": "libritts",
+      "model": "en_US-libritts_r-medium.onnx",
+      "key": "libritts",
+      "state": "resolved"
+    },
+    {
+      "profile": "ash",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s825",
+      "piper_model": "libritts",
+      "model": "en_US-libritts_r-medium.onnx",
+      "key": "libritts",
+      "state": "resolved"
+    },
+    {
+      "profile": "assistant",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s150",
+      "piper_model": "jenny",
+      "model": "en_GB-jenny_dioco-medium.onnx",
+      "key": "jenny",
+      "state": "resolved"
+    },
+    {
+      "profile": "bram",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s600",
+      "piper_model": "ryan",
+      "model": "en_US-ryan-medium.onnx",
+      "key": "ryan",
+      "state": "resolved"
+    },
+    {
+      "profile": "buffy",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s450",
+      "piper_model": "jenny",
+      "model": "en_GB-jenny_dioco-medium.onnx",
+      "key": "jenny",
+      "state": "resolved"
+    },
+    {
+      "profile": "civilian",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s375",
+      "piper_model": "ryan",
+      "model": "en_US-ryan-medium.onnx",
+      "key": "ryan",
+      "state": "resolved"
+    },
+    {
+      "profile": "cua-2",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s225",
+      "piper_model": "ryan",
+      "model": "en_US-ryan-medium.onnx",
+      "key": "ryan",
+      "state": "resolved"
+    },
+    {
+      "profile": "cua-3",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s75",
+      "piper_model": "jenny",
+      "model": "en_GB-jenny_dioco-medium.onnx",
+      "key": "jenny",
+      "state": "resolved"
+    },
+    {
+      "profile": "cua-4",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s300",
+      "piper_model": "ryan",
+      "model": "en_US-ryan-medium.onnx",
+      "key": "ryan",
+      "state": "resolved"
+    },
+    {
+      "profile": "cua-chat",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s675",
+      "piper_model": "libritts",
+      "model": "en_US-libritts_r-medium.onnx",
+      "key": "libritts",
+      "state": "resolved"
+    },
+    {
+      "profile": "qwen",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s0",
+      "piper_model": "jenny",
+      "model": "en_GB-jenny_dioco-medium.onnx",
+      "key": "jenny",
+      "state": "resolved"
+    },
+    {
+      "profile": "whisper",
+      "engine": "piper",
+      "corpus_voice": "libritts_r-s525",
+      "piper_model": "jenny",
+      "model": "en_GB-jenny_dioco-medium.onnx",
+      "key": "jenny",
+      "state": "resolved"
+    }
+  ]
+}

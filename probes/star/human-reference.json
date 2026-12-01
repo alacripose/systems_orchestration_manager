@@ -1,0 +1,25 @@
+{
+  "schema": "popit.axis-civilian-star/1",
+  "human": {
+    "dyn_range": 17.75,
+    "hf_ratio": 0.2838,
+    "pause_rate": 2.2,
+    "segment_entropy": 2.3555,
+    "pitch_flatness": 0.142,
+    "vowel_formants": 3.5
+  },
+  "sources": [
+    "libritts_r-s0.wav",
+    "libritts_r-s150.wav",
+    "libritts_r-s225.wav",
+    "libritts_r-s300.wav",
+    "libritts_r-s375.wav",
+    "libritts_r-s450.wav",
+    "libritts_r-s525.wav",
+    "libritts_r-s600.wav",
+    "libritts_r-s675.wav",
+    "libritts_r-s75.wav",
+    "libritts_r-s750.wav",
+    "libritts_r-s825.wav"
+  ]
+}

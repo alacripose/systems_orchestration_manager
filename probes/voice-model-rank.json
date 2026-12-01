@@ -1,0 +1,135 @@
+{
+  "schema": "popit.voice-model-rank/1",
+  "human": {
+    "dyn_range": 17.75,
+    "hf_ratio": 0.2838,
+    "pause_rate": 2.2,
+    "segment_entropy": 2.3555,
+    "pitch_flatness": 0.142,
+    "vowel_formants": 3.5
+  },
+  "text": "The family speaks on the commons. The desk is listening and the devkit is holding.",
+  "ranked": [
+    {
+      "model": "lessac",
+      "score": 0.9235,
+      "state": "human-like",
+      "hf_ratio": 0.2828,
+      "dyn_range": 18.55,
+      "pause_rate": 2.32,
+      "segment_entropy": 2.377,
+      "pitch_flatness": 0.129,
+      "vowel_formants": 3.0,
+      "seconds": 3.878
+    },
+    {
+      "model": "hfc_male",
+      "score": 0.839,
+      "state": "human-like",
+      "hf_ratio": 0.3307,
+      "dyn_range": 18.25,
+      "pause_rate": 2.41,
+      "segment_entropy": 2.223,
+      "pitch_flatness": 0.127,
+      "vowel_formants": 4.0,
+      "seconds": 4.563
+    },
+    {
+      "model": "alba",
+      "score": 0.7878,
+      "state": "human-like",
+      "hf_ratio": 0.2859,
+      "dyn_range": 19.34,
+      "pause_rate": 3.4,
+      "segment_entropy": 2.016,
+      "pitch_flatness": 0.179,
+      "vowel_formants": 3.0,
+      "seconds": 5.294
+    },
+    {
+      "model": "hfc_female",
+      "score": 0.7863,
+      "state": "human-like",
+      "hf_ratio": 0.3276,
+      "dyn_range": 16.83,
+      "pause_rate": 1.35,
+      "segment_entropy": 2.213,
+      "pitch_flatness": 0.109,
+      "vowel_formants": 3.0,
+      "seconds": 5.201
+    },
+    {
+      "model": "ryan",
+      "score": 0.7597,
+      "state": "human-like",
+      "hf_ratio": 0.2479,
+      "dyn_range": 18.5,
+      "pause_rate": 2.43,
+      "segment_entropy": 2.334,
+      "pitch_flatness": 0.122,
+      "vowel_formants": 5.0,
+      "seconds": 4.122
+    },
+    {
+      "model": "libritts",
+      "score": 0.7425,
+      "state": "human-like",
+      "hf_ratio": 0.3178,
+      "dyn_range": 18.9,
+      "pause_rate": 2.12,
+      "segment_entropy": 2.227,
+      "pitch_flatness": 0.185,
+      "vowel_formants": 2.0,
+      "seconds": 3.297
+    },
+    {
+      "model": "libritts_r",
+      "score": 0.7425,
+      "state": "human-like",
+      "hf_ratio": 0.3178,
+      "dyn_range": 18.9,
+      "pause_rate": 2.12,
+      "segment_entropy": 2.227,
+      "pitch_flatness": 0.185,
+      "vowel_formants": 2.0,
+      "seconds": 3.297
+    },
+    {
+      "model": "joe",
+      "score": 0.7167,
+      "state": "human-like",
+      "hf_ratio": 0.1905,
+      "dyn_range": 20.89,
+      "pause_rate": 2.67,
+      "segment_entropy": 1.996,
+      "pitch_flatness": 0.138,
+      "vowel_formants": 3.0,
+      "seconds": 5.236
+    },
+    {
+      "model": "jenny",
+      "score": 0.6425,
+      "state": "not-human-like",
+      "hf_ratio": 0.4335,
+      "dyn_range": 16.83,
+      "pause_rate": 2.23,
+      "segment_entropy": 2.43,
+      "pitch_flatness": 0.171,
+      "vowel_formants": 2.0,
+      "seconds": 4.481
+    },
+    {
+      "model": "jenny_dioco",
+      "score": 0.6425,
+      "state": "not-human-like",
+      "hf_ratio": 0.4335,
+      "dyn_range": 16.83,
+      "pause_rate": 2.23,
+      "segment_entropy": 2.43,
+      "pitch_flatness": 0.171,
+      "vowel_formants": 2.0,
+      "seconds": 4.481
+    }
+  ],
+  "refused": []
+}
