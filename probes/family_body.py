@@ -1,0 +1,612 @@
+"""The family body: a civilian sprite that carries the contour as the desk does.
+
+## What was wrong, and why each fix is here
+
+**1. The body blocked its own main thread.** `look()` called `cua-driver.exe` with
+`subprocess.run` on a `QTimer` in the GUI thread. Every cursor poll froze the event loop while
+a process spawned, so painting stalled mid-frame: the frame drew, the figure did not, and
+visible text was cut off because the widget was never given a complete paint pass. A body must
+never block the thread it draws on. Reads now run on a `QThreadPool` worker and deliver their
+result through a signal, so the paint loop is never waiting on a subprocess.
+
+**2. The frame cut content off.** The contour is drawn at `pad=1.5` while content was placed at
+fixed coordinates that ran past the rails and into the corner band. Content now respects
+`contourInk()` — the inset `ui/contour.js` publishes — and text lines are measured against the
+ink box rather than the widget box, so nothing crosses the frame.
+
+**3. Text was cut off.** Every string is now elided to the ink width and the bubble is clamped
+inside the ink box, so a long line shortens instead of being clipped by the frame or the mask.
+
+## Authorities, all read rather than restated
+
+* `window.contour_region` masks the window (returns a QRegion — that is what `setMask` wants).
+* `contour_path()` builds the paintable outline with `window.py`'s own arithmetic, because a
+  QRegion is not a QPainterPath and `setClipPath(QRegion)` raises, painting nothing.
+* `contour.json` `controls.plus` is the pinned button (`#dpi-up`).
+* `ui/controls.css` `--control-t-fast` is the motion token, matched by `DESK_T_FAST_MS`.
+* `interaction_grammar.available` decides which verbs the state permits, from the desk's own
+  `CivilianDesk.operation()` row.
+* `body_motion.search` chooses the pose by nearest-state search, never at random.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import math
+import pathlib
+import subprocess
+import sys
+
+ROOT = pathlib.Path(r"F:/Documents/popit-shell")
+OWN = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(OWN))
+
+from PySide6.QtCore import QObject, QPointF, QRectF, QRunnable, QSize, QThreadPool, QTimer, Qt, Signal
+from PySide6.QtGui import QColor, QFont, QPainter, QPainterPath, QPen
+from PySide6.QtWidgets import QApplication, QMenu, QWidget
+
+import presence_vector  # noqa: E402
+from body_motion import energy_of, search  # noqa: E402
+from interaction_grammar import available as grammar_available  # noqa: E402
+from window import CORNER_PX, contour_region  # noqa: E402
+
+CONTOUR = ROOT / "contour.json"
+ROSTER = ROOT / "runlogs" / "toast" / "dialin.json"
+CALLS = ROOT / "runlogs" / "toast" / "calls.json"
+INPUT_DIR = ROOT / "runlogs" / "toast" / "bodies"
+DRIVER = pathlib.Path(r"C:/Users/ala/AppData/Local/Programs/Cua/cua-driver/bin/cua-driver.exe")
+
+PROFILE_END = (
+    (461.43, 634.0, 510.57, 634.0),
+    (510.57, 634.0, 525.0, 612.17),
+    (525.0, 612.17, 525.0, 537.83),
+    (525.0, 537.83, 510.57, 516.0),
+    (510.57, 516.0, 461.43, 516.0),
+    (461.43, 516.0, 447.0, 537.83),
+    (447.0, 537.83, 447.0, 612.17),
+    (447.0, 612.17, 461.43, 634.0),
+)
+LOOP = (
+    (461.43, 634.0), (510.57, 634.0), (525.0, 612.17), (525.0, 537.83),
+    (510.57, 516.0), (461.43, 516.0), (447.0, 537.83), (447.0, 612.17),
+)
+
+GROUND = QColor("#0c0e11")
+GOLD = QColor("#f0c454")
+BONE = QColor("#e8e3d8")
+DIM = QColor("#6b6f76")
+RED = QColor("#b4463c")
+MATERIAL = QColor(255, 255, 255, 12)
+
+# Read from ui/contour-theme.css and ui/toast.css, not invented:
+#   .contour-frame path { stroke: color-mix(in srgb, var(--popit-primary, #b08d57) 48%, transparent) }
+#   --title / --emphasis: #e2c188      --line: rgba(176, 141, 87, 0.32)
+#   --t-fast: 120ms                    cubic-bezier(0.22, 0.68, 0.28, 1)
+PRIMARY = QColor("#b08d57")
+TITLE = QColor("#e2c188")
+LINE = QColor(176, 141, 87, 82)
+FRAME_INK = QColor(PRIMARY.red(), PRIMARY.green(), PRIMARY.blue(), int(255 * 0.48))
+FRAME_INK_LIVE = QColor(PRIMARY.red(), PRIMARY.green(), PRIMARY.blue(), int(255 * 0.62))
+EASE_OUT = (0.22, 0.68, 0.28, 1.0)
+LIFT = -1.0
+
+DESK_T_FAST_MS = 120
+CREATE_NO_WINDOW = 0x08000000
+CORNER_BAND_X = 16.38
+CORNER_BAND_Y = 23.48
+
+WIDTH, HEIGHT = 176, 208
+FONT_PX = 9
+
+# The pinned control's own numbers, from contour.json controls.plus.
+PIN_PADDING = 4.0
+PIN_RADIUS = 0.0
+
+
+def load_shape() -> dict:
+    return json.loads(CONTOUR.read_text(encoding="utf-8"))
+
+
+def pinned(shape: dict) -> dict:
+    return dict((shape.get("controls") or {}).get("plus") or {})
+
+
+def ink_inset(shape: dict, width: float, height: float) -> tuple[float, float]:
+    """`contourInk` from ui/contour.js: the inset a drawn string keeps inside its contour."""
+    inset = min(1.5, width / 6, height / 6)
+    box_w = max(2.0, width - 2 * inset)
+    box_h = max(2.0, height - 2 * inset)
+    scale = min(CORNER_PX / CORNER_BAND_Y, box_h / 3 / CORNER_BAND_Y, box_w / 3 / CORNER_BAND_X)
+    return max(3.0, round(CORNER_BAND_X * scale + 2)), 3.0
+
+
+def contour_path(width: float, height: float, shape: dict, pad: float = 1.5) -> QPainterPath:
+    """The family contour as a paintable path, by window.py's arithmetic."""
+    inset = min(pad, width / 6, height / 6)
+    box_w = max(2.0, width - 2 * inset)
+    box_h = max(2.0, height - 2 * inset)
+    scale = min(CORNER_PX / CORNER_BAND_Y, box_h / 3 / CORNER_BAND_Y,
+                box_w / 3 / CORNER_BAND_X)
+    right = inset + box_w
+    bottom = inset + box_h
+    corners = {
+        "BL": (inset - shape["left"] * scale, bottom - shape["bottom"] * scale),
+        "BR": (right - shape["right"] * scale, bottom - shape["bottom"] * scale),
+        "TR": (right - shape["right"] * scale, inset - shape["top"] * scale),
+        "TL": (inset - shape["left"] * scale, inset - shape["top"] * scale),
+    }
+    owner = ("BL", "BR", "BR", "TR", "TR", "TL", "TL", "BL")
+    loop = []
+    for index, point in enumerate(LOOP):
+        tx, ty = corners[owner[index]]
+        loop.append((point[0] * scale + tx, point[1] * scale + ty))
+
+    path = QPainterPath()
+    path.moveTo(*loop[0])
+    for index, segment in enumerate(shape["segments"]):
+        sx, sy, ex, ey = PROFILE_END[index]
+        dsx, dsy = loop[index]
+        dex, dey = loop[(index + 1) % len(loop)]
+        c1 = (dsx + (segment[0] - sx) * scale, dsy + (segment[1] - sy) * scale)
+        c2 = (dex + (segment[2] - ex) * scale, dey + (segment[3] - ey) * scale)
+        path.cubicTo(c1[0], c1[1], c2[0], c2[1], dex, dey)
+    path.closeSubpath()
+    return path
+
+
+def roster_row(civilian: str) -> dict:
+    try:
+        payload = json.loads(ROSTER.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return next((row for row in payload.get("civilians", [])
+                 if row.get("id") == civilian), {})
+
+
+def open_call(civilian: str) -> dict:
+    try:
+        payload = json.loads(CALLS.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+    return next((row for row in payload.get("calls", [])
+                 if row.get("agent_id") == civilian and row.get("state") == "open"), {})
+
+
+def driver(*args: str, timeout: int = 8) -> dict:
+    try:
+        done = subprocess.run([str(DRIVER), "call", *args], capture_output=True, text=True,
+                              timeout=timeout, creationflags=CREATE_NO_WINDOW)
+        return json.loads(done.stdout or "{}")
+    except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
+        return {}
+
+
+def frame_for(civilian: str, presence: dict, call: dict, cursor: dict | None,
+              controller: str = "agent") -> dict:
+    return {
+        "schema": "popit.body-input/1",
+        "at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "body": civilian,
+        "controller": f"{controller}:{civilian}",
+        "intent": {"kind": "attend" if cursor else "idle", "to": call.get("id") or ""},
+        "attention": {"x": (cursor or {}).get("x"), "y": (cursor or {}).get("y")},
+        "speech": {"text": "", "phase": "listening" if call.get("listening") else "idle"},
+        "state": {"presence": "live" if presence.get("visible") else "stale",
+                  "presence_reason": presence.get("reason", ""),
+                  "call": call.get("id", "")},
+    }
+
+
+# --------------------------------------------------------------------------------------
+# Off-thread reads. A body must never call subprocess.run on the thread it paints from.
+# --------------------------------------------------------------------------------------
+
+class _Signals(QObject):
+    cursor = Signal(object)   # {"x": int, "y": int} or None
+    windows = Signal(object)  # list of window rows
+
+
+class CursorProbe(QRunnable):
+    """Read the pointer on a worker thread and emit the answer."""
+
+    def __init__(self, signals: _Signals) -> None:
+        super().__init__()
+        self.signals = signals
+        self.setAutoDelete(True)
+
+    def run(self) -> None:
+        spot = driver("get_cursor_position")
+        if isinstance(spot.get("x"), (int, float)):
+            self.signals.cursor.emit({"x": int(spot["x"]), "y": int(spot["y"])})
+        else:
+            self.signals.cursor.emit(None)
+
+
+class FamilyBody(QWidget):
+    def __init__(self, civilian: str) -> None:
+        super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
+                         | Qt.NoDropShadowWindowHint)
+        self.setAttribute(Qt.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WA_ShowWithoutActivating, True)
+        self.resize(WIDTH, HEIGHT)
+
+        self.civilian = civilian
+        self.shape = load_shape()
+        self.button = pinned(self.shape)
+        self.row = roster_row(civilian)
+        self.presence = presence_vector.show()
+        self.vector = list(self.presence.get("state", {}).get("vector") or [])
+        self.call = open_call(civilian)
+        self.cursor: dict | None = None
+        self.frame: dict = {}
+        self.verbs: list[str] = ["withdraw"]
+        self.operation_state = "unknown"
+        self.pose = "rest"
+        self.pose_cost = 0.0
+        self.pool = QThreadPool.globalInstance()
+        self.pool.setMaxThreadCount(2)
+        self.signals = _Signals()
+        self.signals.cursor.connect(self.on_cursor)
+        self.cursor_busy = False
+
+        try:
+            import civilian_features  # noqa: PLC0415
+            self.civilians = civilian_features.CivilianDesk()
+        except Exception:  # noqa: BLE001 - an unreadable desk offers no work
+            self.civilians = None
+
+        self.clip_path = QPainterPath()
+        self.frame_path = QPainterPath()
+        self.ink = (3.0, 3.0)
+
+        screen = QApplication.primaryScreen().availableGeometry()
+        self.floor = screen.bottom() - HEIGHT + 4
+        self.left_edge = screen.left() + 16
+        self.right_edge = screen.right() - WIDTH - 16
+        self.move(self.right_edge, self.floor)
+
+        self.phase = 0.0
+        self.facing = -1
+        self.said = ""
+        self.said_left = 0
+        self.steps = 0
+
+        INPUT_DIR.mkdir(parents=True, exist_ok=True)
+        self.mask()
+
+        # One timer drives the animation. Painting never waits for a subprocess.
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.tick)
+        self.timer.start(max(16, DESK_T_FAST_MS // 4))
+
+        self.watch = QTimer(self)
+        self.watch.timeout.connect(self.refresh)
+        self.watch.start(1000)
+
+        self.eyes = QTimer(self)
+        self.eyes.timeout.connect(self.request_cursor)
+        self.eyes.start(400)
+
+        font = QFont()
+        font.setPixelSize(FONT_PX)
+        self.setFont(font)
+
+    # -- contour authority -------------------------------------------------
+    def mask(self) -> None:
+        self.clip_region = contour_region(self.width(), self.height(), self.shape, pad=0.5)
+        self.clip_path = contour_path(self.width(), self.height(), self.shape, pad=0.5)
+        self.frame_path = contour_path(self.width(), self.height(), self.shape, pad=1.5)
+        try:
+            self.setMask(self.clip_region)
+        except Exception as error:  # noqa: BLE001
+            sys.stderr.write(f"body mask failed: {type(error).__name__}: {error}\n")
+        self.ink = ink_inset(self.shape, self.width(), self.height())
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self.mask()
+
+    # -- the ink box: nothing drawn outside it -----------------------------
+    def ink_rect(self) -> QRectF:
+        x, y = self.ink
+        return QRectF(x, y, max(1.0, self.width() - 2 * x),
+                      max(1.0, self.height() - 2 * y))
+
+    # -- controller seam ---------------------------------------------------
+    def refresh(self) -> None:
+        was = self.presence.get("visible")
+        self.presence = presence_vector.show()
+        self.vector = list(self.presence.get("state", {}).get("vector") or [])
+        self.call = open_call(self.civilian)
+        self.frame = frame_for(self.civilian, self.presence, self.call, self.cursor)
+        self.refresh_verbs()
+        try:
+            (INPUT_DIR / f"{self.civilian}.input.json").write_text(
+                json.dumps({**self.frame, "verbs": self.verbs,
+                            "operation_state": self.operation_state}, indent=2) + "\n",
+                encoding="utf-8")
+        except OSError:
+            pass
+        if was and not self.presence.get("visible"):
+            self.say("withdrawn", 200)
+        elif not was and self.presence.get("visible"):
+            self.say("on the line", 120)
+
+    def refresh_verbs(self) -> None:
+        operation = {"state": "", "work_allowed": False, "contract_state": "absent"}
+        if self.civilians is not None:
+            try:
+                answer = self.civilians.operation(self.civilian, "stand by",
+                                                  call=self.call.get("id", ""))
+                operation = {"state": answer.get("state") or "",
+                             "work_allowed": bool(answer.get("work_allowed")),
+                             "contract_state": answer.get("contract_state") or "absent"}
+            except Exception:  # noqa: BLE001
+                pass
+        self.operation_state = operation["state"] or "normal"
+        world = {"can_speak": operation["state"] != "terminal",
+                 "work_allowed": operation["work_allowed"],
+                 "contract": operation["contract_state"],
+                 "weapon": False, "other_hostile": False,
+                 "other_kind": "human", "venue": ""}
+        try:
+            self.verbs = grammar_available(world)
+        except Exception:  # noqa: BLE001
+            self.verbs = ["withdraw"]
+
+    def request_cursor(self) -> None:
+        """Queue a cursor read; never run one here."""
+        if self.cursor_busy:
+            return
+        self.cursor_busy = True
+        self.pool.start(CursorProbe(self.signals))
+
+    def on_cursor(self, spot) -> None:
+        self.cursor_busy = False
+        if spot:
+            self.cursor = spot
+            self.facing = 1 if spot["x"] >= self.x() + WIDTH / 2 else -1
+
+    # -- motion: search, never roll ----------------------------------------
+    def choose_pose(self) -> None:
+        intent = "speak" if self.said_left > 0 else ("attend" if self.cursor else "idle")
+        if self.steps > 0:
+            intent = "walk"
+        presence = "live" if self.presence.get("visible") else "stale"
+        distance = None
+        if self.cursor:
+            dx = self.cursor["x"] - (self.x() + WIDTH / 2)
+            dy = self.cursor["y"] - (self.y() + HEIGHT / 2)
+            distance = math.hypot(dx, dy)
+        energy = energy_of(moved_recently=self.steps > 0, speaking=self.said_left > 0)
+        chosen = search(intent=intent, distance=distance, presence=presence, energy=energy)
+        self.pose = chosen["pose"]
+        self.pose_cost = chosen["cost"]
+
+    def tick(self) -> None:
+        self.choose_pose()
+        x, y = self.x(), self.y()
+        if self.pose in ("walk", "turn"):
+            self.phase += 0.9
+            self.steps += 1
+            x += self.facing * 3
+            if x <= self.left_edge:
+                x, self.facing = self.left_edge, 1
+            elif x >= self.right_edge:
+                x, self.facing = self.right_edge, -1
+            y = self.floor
+        elif self.pose in ("sit", "rest"):
+            self.phase += 0.22
+            self.steps = 0
+            y = self.floor + 3
+        elif self.pose == "withdraw":
+            self.phase += 0.08
+            self.steps = 0
+            y = self.floor + 8
+        else:
+            self.phase += 0.2
+            self.steps = 0
+            y = self.floor
+        self.move(int(x), int(y))
+        if self.said_left > 0:
+            self.said_left -= 1
+        self.update()
+
+    def say(self, text: str, ticks: int = 110) -> None:
+        self.said = text
+        self.said_left = ticks
+
+    # -- surface: three layers, all inside the ink -------------------------
+    def paintEvent(self, _event) -> None:
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.Antialiasing, True)
+        ink_area = self.ink_rect()
+        live = bool(self.presence.get("visible"))
+        ink = BONE if live else QColor(120, 124, 130, 150)
+        accent = GOLD if live else RED
+
+        painter.setClipPath(self.clip_path)
+        if live:
+            painter.fillPath(self.clip_path, MATERIAL)
+
+        self.draw_text(painter, ink_area, ink, accent)
+
+        if self.vector:
+            painter.setPen(QPen(accent, 1.2))
+            for index, value in enumerate(self.vector[:8]):
+                y = ink_area.top() + 16 + index * 4.0
+                half = min(ink_area.width() / 2 - 4, 5.0 + value * 8.0)
+                cx = ink_area.center().x()
+                painter.drawLine(QPointF(cx - half, y), QPointF(cx + half, y))
+
+        self.draw_figure(painter, ink_area, ink, accent, live)
+        painter.setClipping(False)
+
+        # The frame is the contour itself, stroked whole as a child layer, exactly as
+        # ui/contour.js draws `.contour-frame`. It is not content and does not sit inside the
+        # ink box: it traces the clip, so it is stroked after the content is done.
+        painter.setPen(QPen(FRAME_INK if live else QColor(120, 124, 130, 90), 1.0))
+        painter.setBrush(Qt.NoBrush)
+        painter.drawPath(self.frame_path)
+
+    def draw_figure(self, painter: QPainter, ink_area: QRectF,
+                    ink: QColor, accent: QColor, live: bool) -> None:
+        """The figure, built entirely from contour cards cut from the pinned baseline.
+
+        Every part is a `contour_path` at its own size carrying the two layers the theme
+        defines: a clipped material wash and a stroked `.contour-frame`. No bare ellipse and
+        no rounded rectangle appears, because `contour.json` says of the pin: "a rectangular
+        border on it is a second shape". A body drawn from circles would be that second shape
+        repeated, so the parts are nine-slices too — the same card at five sizes.
+
+        The lift comes from `controls.plus.motion`: `transform: translateY(-1px)` on hover,
+        returning to rest while pressed. Here the pose supplies the transform, so a walking
+        body lifts with its stride instead of inventing an animation curve.
+        """
+        cx = ink_area.center().x()
+        lift = math.sin(self.phase) * LIFT if self.pose in ("walk", "turn") else 0.0
+        top = ink_area.top() + 44 + lift
+        bottom = ink_area.bottom() - 30
+        span = max(24.0, bottom - top)
+        head_h = min(26.0, span * 0.30)
+        head_w = head_h * 0.92
+        torso_h = max(18.0, span * 0.42)
+        torso_w = head_w * 1.18
+        body_top = top + head_h + 2
+        torso_bottom = min(body_top + torso_h, bottom - 18)
+        leg_h = max(8.0, bottom - torso_bottom)
+
+        # ground shadow: the material layer of a flattened card, not an ellipse
+        shadow = contour_path(torso_w * 1.5, 6, self.shape, pad=0.8)
+        shadow.translate(cx - torso_w * 0.75, bottom - 2)
+        painter.setPen(Qt.NoPen)
+        painter.setBrush(QColor(0, 0, 0, 90))
+        painter.drawPath(shadow)
+
+        def card(width: float, height: float, left: float, top_edge: float,
+                 stroke: QColor, wash: QColor, stroke_w: float = 1.0) -> QPainterPath:
+            path = contour_path(width, height, self.shape, pad=1.0)
+            path.translate(left, top_edge)
+            painter.setBrush(wash)
+            painter.setPen(QPen(stroke, stroke_w))
+            painter.drawPath(path)
+            return path
+
+        # head: a contour card, with the material wash inside it
+        head_left = cx - head_w / 2
+        card(head_w, head_h, head_left, top, ink, GROUND, 1.3)
+
+        # eyes: two small cards, the pinned control at the smallest readable size
+        eye_size = max(4.0, head_h * 0.18)
+        gaze = self.facing * 1.6
+        for side in (-1, 1):
+            card(eye_size, eye_size,
+                 cx + side * head_w * 0.22 - eye_size / 2 + gaze,
+                 top + head_h * 0.34,
+                 accent if self.pose in ("speak", "turn") else ink,
+                 accent if self.pose in ("speak", "turn") else QColor(0, 0, 0, 40),
+                 0.9)
+
+        # torso
+        card(torso_w, torso_bottom - body_top, cx - torso_w / 2, body_top, ink, GROUND, 1.3)
+
+        # the pinned button itself, at the pin's own padding and radius 0
+        pin = contour_path(head_w * 0.62, head_w * 0.62, self.shape, pad=1.0)
+        pin_left = cx - head_w * 0.31
+        pin_top = torso_bottom - head_w * 0.72
+        pin.translate(pin_left, pin_top)
+        painter.setBrush(QColor(0, 0, 0, 40))
+        painter.setPen(QPen(accent if self.pose in ("speak", "turn") else LINE, 1.0))
+        painter.drawPath(pin)
+        cross = head_w * 0.17
+        painter.setPen(QPen(accent, 1.4))
+        painter.drawLine(QPointF(cx - cross, pin_top + head_w * 0.31),
+                         QPointF(cx + cross, pin_top + head_w * 0.31))
+        painter.drawLine(QPointF(cx, pin_top + head_w * 0.31 - cross * 0.9),
+                         QPointF(cx, pin_top + head_w * 0.31 + cross * 0.9))
+
+        # legs: thin contour cards, swinging from the pose rather than a wave
+        leg_w = max(4.0, torso_w * 0.18)
+        if self.pose in ("walk", "turn"):
+            swing = math.sin(self.phase) * 5.0
+            for side, offset in ((-1, swing), (1, -swing)):
+                card(leg_w, leg_h, cx + side * torso_w * 0.26 - leg_w / 2 + offset,
+                     torso_bottom, ink, GROUND, 1.1)
+        else:
+            for side in (-1, 1):
+                card(leg_w, leg_h, cx + side * torso_w * 0.26 - leg_w / 2,
+                     torso_bottom, ink, GROUND, 1.1)
+
+    def draw_text(self, painter: QPainter, ink_area: QRectF,
+                  ink: QColor, accent: QColor) -> None:
+        """Text, in contour cards. A bubble is a surface, so it is a nine-slice as well.
+
+        The frame cuts nothing because every box is built inside `ink_area`, and every string
+        is elided to that box before it is drawn: a line that does not fit is shortened, never
+        clipped, so the owner never sees a word cut in half by the contour.
+        """
+        metrics = painter.fontMetrics()
+
+        def bubble(box: QRectF, text: str, stroke: QColor) -> None:
+            if box.width() < 8 or box.height() < 6:
+                return
+            path = contour_path(box.width(), box.height(), self.shape, pad=1.0)
+            path.translate(box.left(), box.top())
+            painter.setBrush(GROUND)
+            painter.setPen(QPen(stroke, 1.0))
+            painter.drawPath(path)
+            painter.setPen(QPen(ink if stroke != accent else accent, 1))
+            painter.drawText(box.adjusted(5, 2, -5, -2), Qt.AlignCenter, text)
+
+        if self.said and self.said_left > 0:
+            text = metrics.elidedText(self.said, Qt.ElideRight, int(ink_area.width()) - 12)
+            height = metrics.boundingRect(text).height() + 8
+            bubble(QRectF(ink_area.left(), ink_area.top(), ink_area.width(), height),
+                   text, accent)
+
+        offered = [verb for verb in self.verbs if verb != "withdraw"][:5]
+        if not offered:
+            return
+        label = metrics.elidedText(" · ".join(offered), Qt.ElideRight,
+                                   int(ink_area.width()) - 12)
+        height = metrics.boundingRect(label).height() + 8
+        bubble(QRectF(ink_area.left(), ink_area.bottom() - height, ink_area.width(), height),
+               label, accent)
+
+    def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.RightButton:
+            menu = QMenu(self)
+            menu.addAction(f"{self.civilian} · {self.row.get('number', '')}", lambda: None)
+            menu.addAction(f"pose {self.pose} · cost {self.pose_cost}", lambda: None)
+            menu.addAction(f"controller {self.frame.get('controller', '')}", lambda: None)
+            menu.addAction(f"state {self.operation_state}", lambda: None)
+            menu.addSeparator()
+            for verb in self.verbs:
+                menu.addAction(f"offered · {verb}", lambda: None)
+            menu.addSeparator()
+            menu.addAction("Exit body", self.close)
+            menu.exec(event.globalPosition().toPoint())
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--civilian", default="lattice")
+    parser.add_argument("--probe", action="store_true")
+    args = parser.parse_args(argv[1:])
+    if args.probe:
+        print(json.dumps(frame_for(args.civilian, presence_vector.show(),
+                                   open_call(args.civilian), None), indent=2))
+        return 0
+    app = QApplication(sys.argv)
+    body = FamilyBody(args.civilian)
+    body.show()
+    body.refresh()
+    body.say("Lattice · systems orchestration", 200)
+    return app.exec()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

@@ -1,0 +1,24 @@
+{
+  "schema": "popit.body-paint-check/1",
+  "size": [
+    176,
+    208
+  ],
+  "ink_inset": [
+    10,
+    3.0
+  ],
+  "painted_pixels": 35748,
+  "content_pixels": 7590,
+  "content_outside_ink": 0,
+  "rows_with_content": 206,
+  "middle_rows_with_content": 99,
+  "gold_pixels": 3081,
+  "checks": {
+    "paints-something": true,
+    "paints-the-middle": true,
+    "content-inside-the-ink": true,
+    "has-the-accent": true
+  },
+  "passed": true
+}

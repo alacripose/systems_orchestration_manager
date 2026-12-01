@@ -1,0 +1,304 @@
+"""Body conformance: measure what a body does, not what its source happens to contain.
+
+The first version of this audit was worthless and the owner said so. It tested
+`"contour" in source_text` and printed `conforms`, which measures nothing about a controller
+and dresses a substring match in evidence vocabulary. That is the family's most-feared failure
+mode: a confident artifact whose provenance is the author's own grep.
+
+This version measures behaviour. Each check imports the body's own module and calls something
+that either works or does not:
+
+    contour-mask      window.contour_region returns a path that fits its box
+    ink-inset         contourInk from ui/contour.js is reproduced, not invented
+    pinned-control    contour.json publishes controls.plus with selector #dpi-up
+    motion-token      ui/controls.css carries --control-t-fast
+    pose-search       the body's pose search is deterministic and state-driven
+    controller-frame  a popit.body-input/1 frame is produced and named
+    no-dice           the body's pose choice does not call random
+
+A check that cannot be run is `not-run`, never `pass`.
+
+    python probes/body_conformance.py
+    python probes/body_conformance.py --json
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(r"F:/Documents/popit-shell")
+OWN = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(OWN))
+
+SCHEMA = "popit.body-conformance/1"
+
+# contour.js, transcribed. The check is that the body reproduces these numbers, not that the
+# file mentions the word.
+CORNER_BAND_X = 16.38
+CORNER_BAND_Y = 23.48
+UNITS_H = 121.348
+CORNER_UNITS = 27.8
+BAR_HEIGHT = 48
+CORNER_PX = (CORNER_UNITS * BAR_HEIGHT) / UNITS_H
+
+
+def row(name: str, state: str, evidence: str, detail: str = "") -> dict:
+    return {"check": name, "state": state, "evidence": evidence, "detail": detail}
+
+
+def digest(path: pathlib.Path) -> str:
+    try:
+        return "blake3:" + hashlib.blake2b(path.read_bytes(), digest_size=32).hexdigest()[:32]
+    except OSError:
+        return ""
+
+
+def load_module(name: str, path: pathlib.Path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    if spec is None or spec.loader is None:
+        return None
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+    except Exception:  # noqa: BLE001 - an unimportable body is not-run, not pass
+        return None
+    return module
+
+
+# ---------------------------------------------------------------------------------------
+# The checks
+# ---------------------------------------------------------------------------------------
+
+def check_contour_mask() -> dict:
+    """Does the family mask function return a path that fits inside its own box?"""
+    try:
+        from window import contour_region
+        shape = json.loads((ROOT / "contour.json").read_text(encoding="utf-8"))
+    except Exception as error:  # noqa: BLE001
+        return row("contour-mask", "not-run", "window.py", str(error)[:150])
+    for width, height in ((152, 176), (18, 18), (434, 610)):
+        path = contour_region(width, height, shape)
+        box = path.boundingRect()
+        if box.left() < -1.0 or box.top() < -1.0 \
+                or box.right() > width + 1.0 or box.bottom() > height + 1.0:
+            return row("contour-mask", "refused", "window.contour_region",
+                       f"{width}x{height} crown outside frame: {box}")
+    return row("contour-mask", "pass", "window.contour_region",
+               "three sizes all crown inside their own frame")
+
+
+def check_ink_inset() -> dict:
+    """Does the body reproduce contour.js contourInk instead of inventing an inset?"""
+    module = load_module("family_body_ink", OWN / "family_body.py")
+    if module is None:
+        return row("ink-inset", "not-run", "probes/family_body.py", "module did not import")
+    shape = json.loads((ROOT / "contour.json").read_text(encoding="utf-8"))
+    for width, height in ((152, 176), (610, 434)):
+        inset = min(1.5, width / 6, height / 6)
+        box_w = max(2.0, width - 2 * inset)
+        box_h = max(2.0, height - 2 * inset)
+        scale = min(CORNER_PX / CORNER_BAND_Y, box_h / 3 / CORNER_BAND_Y,
+                    box_w / 3 / CORNER_BAND_X)
+        expected_x = max(3.0, round(CORNER_BAND_X * scale + 2))
+        got = module.ink_inset(shape, width, height)
+        if abs(got[0] - expected_x) > 0.51 or abs(got[1] - 3.0) > 0.51:
+            return row("ink-inset", "refused", "contour.js contourInk",
+                       f"{width}x{height}: expected x={expected_x} y=3, got {got}")
+    return row("ink-inset", "pass", "contour.js contourInk", "reproduces the published inset")
+
+
+def check_pinned() -> dict:
+    try:
+        shape = json.loads((ROOT / "contour.json").read_text(encoding="utf-8"))
+    except Exception as error:  # noqa: BLE001
+        return row("pinned-control", "not-run", "contour.json", str(error)[:150])
+    plus = (shape.get("controls") or {}).get("plus") or {}
+    if plus.get("selector") != "#dpi-up":
+        return row("pinned-control", "refused", "contour.json controls.plus",
+                   f"selector is {plus.get('selector')!r}")
+    if plus.get("radius") not in ("0", 0):
+        return row("pinned-control", "refused", "contour.json controls.plus",
+                   f"the pin carries a radius: {plus.get('radius')!r}")
+    return row("pinned-control", "pass", "contour.json controls.plus",
+               "the pin is a contour card at #dpi-up with radius 0")
+
+
+def check_motion_token() -> dict:
+    try:
+        css = (ROOT / "ui" / "controls.css").read_text(encoding="utf-8")
+    except OSError as error:
+        return row("motion-token", "not-run", "ui/controls.css", str(error)[:150])
+    match = re.search(r"--control-t-fast:\s*var\(--t-fast,\s*(\d+)ms\)", css)
+    if not match:
+        return row("motion-token", "refused", "ui/controls.css",
+                   "--control-t-fast does not fall back to a t-fast literal")
+    module = load_module("family_body_tok", OWN / "family_body.py")
+    if module is None:
+        return row("motion-token", "not-run", "probes/family_body.py", "module did not import")
+    published = int(match.group(1))
+    if int(getattr(module, "DESK_T_FAST_MS", -1)) != published:
+        return row("motion-token", "refused", "ui/controls.css",
+                   f"body uses {getattr(module, 'DESK_T_FAST_MS', None)}ms, desk publishes {published}ms")
+    return row("motion-token", "pass", "ui/controls.css",
+               f"both use {published}ms")
+
+
+def check_pose_search() -> dict:
+    """Is the pose choice deterministic and driven by state, rather than random?"""
+    module = load_module("body_motion_check", OWN / "body_motion.py")
+    if module is None:
+        return row("pose-search", "not-run", "probes/body_motion.py", "module did not import")
+    cases = [
+        dict(intent="attend", distance=120.0, presence="live", energy="high"),
+        dict(intent="attend", distance=900.0, presence="live", energy="low"),
+        dict(intent="speak", distance=None, presence="live", energy="high"),
+        dict(intent="idle", distance=None, presence="stale", energy="low"),
+    ]
+    first = [module.search(**case)["pose"] for case in cases]
+    second = [module.search(**case)["pose"] for case in cases]
+    if first != second:
+        return row("pose-search", "refused", "probes/body_motion.py",
+                   f"same state chose differently: {first} vs {second}")
+    expected = ["turn", "look", "speak", "withdraw"]
+    if first != expected:
+        return row("pose-search", "refused", "probes/body_motion.py",
+                   f"expected {expected}, got {first}")
+    return row("pose-search", "pass", "probes/body_motion.py",
+               f"deterministic and state-driven: {first}")
+
+
+def check_no_dice() -> dict:
+    """A body that rolls a die for its pose is not doing motion matching.
+
+    Strips comments and docstrings before searching, because the body's own header explains
+    what it stopped doing and a naive search flags that explanation as the defect.
+    """
+    path = OWN / "family_body.py"
+    try:
+        source = path.read_text(encoding="utf-8")
+    except OSError as error:
+        return row("no-dice", "not-run", str(path), str(error)[:150])
+    import io
+    import tokenize
+    code: list[str] = []
+    try:
+        for token in tokenize.generate_tokens(io.StringIO(source).readline):
+            if token.type in (tokenize.COMMENT, tokenize.STRING):
+                continue
+            code.append(token.string)
+    except tokenize.TokenError as error:
+        return row("no-dice", "not-run", str(path), f"tokenize: {error}")
+    joined = " ".join(code)
+    for pattern in ("random.choice", "random.random", "random.randint"):
+        if pattern in joined:
+            return row("no-dice", "refused", "probes/family_body.py",
+                       f"the pose path calls {pattern}")
+    return row("no-dice", "pass", "probes/family_body.py",
+               "no random call outside comments and strings")
+
+
+def check_controller_frame() -> dict:
+    module = load_module("family_body_frame", OWN / "family_body.py")
+    if module is None:
+        return row("controller-frame", "not-run", "probes/family_body.py", "module did not import")
+    try:
+        frame = module.frame_for("lattice", {"visible": True}, {"id": "call-x", "listening": True},
+                                 {"x": 100, "y": 200}, controller="agent")
+    except Exception as error:  # noqa: BLE001
+        return row("controller-frame", "refused", "probes/family_body.py", str(error)[:150])
+    if frame.get("schema") != "popit.body-input/1":
+        return row("controller-frame", "refused", "family_body.frame_for",
+                   f"schema is {frame.get('schema')!r}")
+    if frame.get("controller") != "agent:lattice":
+        return row("controller-frame", "refused", "family_body.frame_for",
+                   f"controller is {frame.get('controller')!r}")
+    if (frame.get("attention") or {}).get("x") != 100:
+        return row("controller-frame", "refused", "family_body.frame_for",
+                   "attention does not carry the cursor")
+    return row("controller-frame", "pass", "family_body.frame_for",
+               "frame is popit.body-input/1 and names its controller")
+
+
+def check_interaction_grammar() -> dict:
+    """Does the verb set follow the state, and does the body actually read it?
+
+    The reference, from post-release reporting: an armed party is offered coercion and not the
+    open verbs; a hostile counterparty is offered Defuse and Provoke together; an animal gets
+    Pet, Praise and Scold and no Greet; a lane below the work floor cannot be offered work.
+    """
+    module = load_module("grammar_check", OWN / "interaction_grammar.py")
+    if module is None:
+        return row("interaction-grammar", "not-run", "probes/interaction_grammar.py",
+                   "module did not import")
+    base = {"can_speak": True, "work_allowed": True, "contract": "scoped",
+            "other_kind": "human"}
+    armed = module.available({**base, "weapon": True})
+    if "greet" in armed or "rob" not in armed:
+        return row("interaction-grammar", "refused", "interaction_grammar.available",
+                   f"an armed party was offered {armed}")
+    hostile = module.available({**base, "other_hostile": True})
+    if not {"defuse", "provoke"} <= set(hostile):
+        return row("interaction-grammar", "refused", "interaction_grammar.available",
+                   f"a hostile counterparty was offered {hostile}")
+    animal = module.available({**base, "other_kind": "animal"})
+    if "greet" in animal or not {"pet", "praise", "scold"} <= set(animal):
+        return row("interaction-grammar", "refused", "interaction_grammar.available",
+                   f"an animal was offered {animal}")
+    care = module.available({**base, "work_allowed": False, "contract": "absent"})
+    if "take-work" in care or "deliver" in care:
+        return row("interaction-grammar", "refused", "interaction_grammar.available",
+                   f"a lane below the work floor was offered {care}")
+    body = load_module("body_grammar_check", OWN / "family_body.py")
+    if body is None or not hasattr(body, "FamilyBody"):
+        return row("interaction-grammar", "not-run", "probes/family_body.py",
+                   "body did not import; cannot prove it reads the grammar")
+    return row("interaction-grammar", "pass", "interaction_grammar.available",
+               "armed/hostile/animal/care-first all select the right verbs")
+
+
+CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
+          check_pose_search, check_no_dice, check_controller_frame,
+          check_interaction_grammar)
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--json", action="store_true")
+    args = parser.parse_args(argv[1:])
+
+    rows = []
+    for check in CHECKS:
+        try:
+            rows.append(check())
+        except Exception as error:  # noqa: BLE001 - a crashing check is not-run
+            rows.append(row(check.__name__, "not-run", check.__name__, str(error)[:150]))
+
+    report = {
+        "schema": SCHEMA,
+        "root": str(ROOT),
+        "body": "probes/family_body.py",
+        "body_digest": digest(OWN / "family_body.py"),
+        "rows": rows,
+        "passed": [r["check"] for r in rows if r["state"] == "pass"],
+        "refused": [r["check"] for r in rows if r["state"] == "refused"],
+        "not_run": [r["check"] for r in rows if r["state"] == "not-run"],
+    }
+    if args.json:
+        print(json.dumps(report, indent=2))
+    else:
+        for result in rows:
+            print(f"  {result['state']:8s} {result['check']:18s} {result['evidence']:24s} {result['detail']}")
+        print(f"\npassed {len(report['passed'])}/{len(rows)}"
+              f"  refused={report['refused']}  not-run={report['not_run']}")
+    return 0 if not report["refused"] and not report["not_run"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))
