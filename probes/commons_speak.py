@@ -81,16 +81,28 @@ def main(argv: list[str]) -> int:
     # line that reaches the room under a voice that is not its speaker's.
     profile = args.agent.lower()
     voiced = rpc("voice.speak", {"text": args.text, "profile": profile})
-    report["voice_queued"] = {"state": voiced.get("state"), "ids": voiced.get("ids"),
+    ids = voiced.get("ids") or []
+    report["voice_queued"] = {"state": voiced.get("state"), "ids": ids,
                               "profile": voiced.get("profile"),
                               "requested_profile": profile}
-    time.sleep(min(20, max(6, len(args.text) // 8)))
-    status = (rpc("voice.status", {}).get("voice") or {})
-    last = status.get("last") or {}
-    report["voice_rendered"] = {"state": last.get("state"), "engine": last.get("engine"),
-                                "model": last.get("model"), "digest": last.get("digest"),
-                                "refusal": last.get("refusal"), "reason": last.get("reason"),
-                                "profile": last.get("profile")}
+    # `voice.speak` only queues, and `voice.status.last` is whichever line finished most recently
+    # across the whole desk. With Buffy speaking at the same time, reading `last` reported her
+    # render as mine. Poll until `last` names one of the ids this call was given.
+    mine: dict = {}
+    deadline = time.time() + 60
+    while time.time() < deadline:
+        status = (rpc("voice.status", {}).get("voice") or {})
+        last = status.get("last") or {}
+        if not ids or str(last.get("id")) in ids:
+            mine = last
+            if last.get("state") in ("played", "produced", "refused"):
+                break
+        time.sleep(1.5)
+    report["voice_rendered"] = {"state": mine.get("state"), "engine": mine.get("engine"),
+                                "model": mine.get("model"), "digest": mine.get("digest"),
+                                "refusal": mine.get("refusal"), "reason": mine.get("reason"),
+                                "profile": mine.get("profile"),
+                                "own_line": str(mine.get("id")) in ids if ids else None}
 
     turns = rpc("call.turns", {"session": session,
                                "since": cursor if cursor is not None else 0,

@@ -23,40 +23,6 @@
       },
       "score": 0.842,
       "state": "human-like"
-    },
-    {
-      "civilian": "buffy",
-      "engine": "piper",
-      "seconds": 5.329,
-      "digest": "blake3:18089fa4ff527d28edf0aaa156e5bb58ecb555c1c1d04a2ce1ec0309fc3f9eaa",
-      "path": "F:\\Documents\\popit-shell\\runlogs\\voice\\phone-744389afd120c17f.wav",
-      "measured": {
-        "dyn_range": 18.44,
-        "hf_ratio": 0.472,
-        "pause_rate": 2.25,
-        "segment_entropy": 2.295,
-        "pitch_flatness": 0.123,
-        "vowel_formants": 4.0
-      },
-      "score": 0.7548,
-      "state": "human-like"
-    },
-    {
-      "civilian": "qwen",
-      "engine": "piper",
-      "seconds": 4.458,
-      "digest": "blake3:0b2f9e6c07b63e3ed72c8775bc0b9b712b8b936fcb861b67e991456df9953acd",
-      "path": "F:\\Documents\\popit-shell\\runlogs\\voice\\phone-51305d00dd19e8a7.wav",
-      "measured": {
-        "dyn_range": 17.66,
-        "hf_ratio": 0.3179,
-        "pause_rate": 3.36,
-        "segment_entropy": 2.285,
-        "pitch_flatness": 0.173,
-        "vowel_formants": 3.0
-      },
-      "score": 0.7958,
-      "state": "human-like"
     }
   ]
 }

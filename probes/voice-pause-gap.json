@@ -1,0 +1,15 @@
+{
+  "schema": "popit.voice-pause-gap/1",
+  "sentences": 1,
+  "gate_ms": 180,
+  "human_pause_ms_median": 59.9,
+  "single_render_pause_ms_median": 149.7,
+  "single_render_seconds": 7.825,
+  "per_sentence_seconds": [
+    7.825
+  ],
+  "desk_total_seconds": 7.825,
+  "ratio_gate_to_human": 3.01,
+  "gate_applied": 0,
+  "verdict": "no gate is applied, the utterance is one continuous render"
+}

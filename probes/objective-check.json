@@ -1,0 +1,135 @@
+{
+  "schema": "popit.objective-check/1",
+  "state": "held",
+  "clauses": [
+    {
+      "clause": "the voice is neural, not the synthesizer",
+      "pass": true,
+      "evidence": {
+        "engine": "piper",
+        "profiles_on_piper": "13/13",
+        "last_state": "played",
+        "last_model": "en_US-ljspeech-high.onnx"
+      }
+    },
+    {
+      "clause": "the voice is high quality, measured against human speech",
+      "pass": true,
+      "evidence": {
+        "best_model": "lessac",
+        "score": 0.9235,
+        "hf_ratio": 0.2828,
+        "human_hf_ratio": 0.2838
+      }
+    },
+    {
+      "clause": "renders are deterministic, so a verdict is not noise",
+      "pass": true,
+      "evidence": {
+        "score_spread": 0.0,
+        "measurement_deterministic": true
+      }
+    },
+    {
+      "clause": "the owner, Buffy and Qwen can all speak together",
+      "pass": true,
+      "evidence": {
+        "all_spoken": true,
+        "wrong_voice": [],
+        "rows": [
+          {
+            "agent": "Lattice",
+            "state": "spoken",
+            "rendered_profile": "lattice",
+            "rendered_model": "en_US-lessac-high.onnx"
+          },
+          {
+            "agent": "Buffy",
+            "state": "spoken",
+            "rendered_profile": "buffy",
+            "rendered_model": "en_US-ljspeech-high.onnx"
+          },
+          {
+            "agent": "Qwen",
+            "state": "spoken",
+            "rendered_profile": "qwen",
+            "rendered_model": "en_GB-cori-high.onnx"
+          }
+        ]
+      }
+    },
+    {
+      "clause": "the body probes the Windows machine through a civilian driver",
+      "pass": true,
+      "evidence": {
+        "ok": true,
+        "count": 360,
+        "windows": 8,
+        "cursor": [
+          1166,
+          387
+        ],
+        "processes": 352,
+        "digest": "blake3:b2c56b06b4f238b08f39d9005eb8de1d6a5db36b701fbdf5751895400930e25e"
+      }
+    },
+    {
+      "clause": "the body sees the desktop and carries the pinned authorities",
+      "pass": true,
+      "evidence": {
+        "sight_count": 9,
+        "front_app": "pythonw3.13.exe",
+        "controller": "agent:lattice",
+        "verbs": [
+          "greet",
+          "taunt",
+          "answer",
+          "name-care",
+          "withdraw"
+        ]
+      }
+    },
+    {
+      "clause": "there are body types per civilian, and each is a contour card",
+      "pass": true,
+      "evidence": {
+        "types": [
+          [
+            "sprite",
+            6902
+          ],
+          [
+            "drone",
+            16970
+          ],
+          [
+            "courier",
+            5141
+          ],
+          [
+            "ear",
+            15875
+          ]
+        ],
+        "distinct": true,
+        "authorities": [
+          "contour.json",
+          "#dpi-up",
+          "ui/controls.css"
+        ]
+      }
+    },
+    {
+      "clause": "a prompt reached the Freebuff window and was consumed",
+      "pass": true,
+      "evidence": {
+        "task": "task-32260fb5",
+        "status": "done",
+        "composer_chars_now": 0,
+        "composer_placeholder": "Type a message \u2014 added to the queue",
+        "chars_typed": 2277
+      }
+    }
+  ],
+  "failed": []
+}

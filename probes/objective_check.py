@@ -1,0 +1,191 @@
+"""One receipt for the whole objective, measured rather than described.
+
+The objective, verbatim:
+
+    "keep going. the voice still sounds like absolute shit so if we need to find a way to cut that
+    out then we need to do it. please stop descoping from autonomous work. your body is meant to
+    be able to to probe the windows machine through civilian drivers (you could always have body
+    types per civilians like drones) that have the pinned family button and motion and contour.
+    You're authorized to put a prompt into the freebuff window for whatever you need"
+
+This probe answers each clause with a measurement, and refuses to say `held` if any clause is
+not. It reads the live desk, the live body frame, the drone receipts and the conformance receipt,
+and it never trusts a file it did not just re-read.
+
+    python probes/objective_check.py
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import sys
+import urllib.request
+
+POPIT = pathlib.Path(r"F:/Documents/popit-shell")
+OWN = pathlib.Path(__file__).resolve().parent
+MCP = "http://127.0.0.1:5207/mcp"
+SCHEMA = "popit.objective-check/1"
+
+
+def rpc(name: str, arguments: dict | None = None, timeout: int = 90) -> dict:
+    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                       "params": {"name": name, "arguments": arguments or {}}}).encode("utf-8")
+    request = urllib.request.Request(MCP, data=body,
+                                     headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            payload = json.loads(response.read() or b"{}")
+    except Exception as error:  # noqa: BLE001
+        return {"refused": f"{type(error).__name__}: {error}"[:160]}
+    if "error" in payload:
+        return {"refused": payload["error"]}
+    try:
+        return json.loads(payload["result"]["content"][0]["text"])
+    except (KeyError, IndexError, ValueError):
+        return {"refused": "unexpected-shape"}
+
+
+def load(path: pathlib.Path) -> dict:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def main() -> int:
+    clauses = []
+
+    # -- "the voice still sounds like absolute shit ... cut that out" -----------------------
+    status = (rpc("voice.status").get("voice") or {})
+    engine = (status.get("engine") or {}).get("name")
+    profiles = status.get("profiles") or []
+    on_piper = sum(1 for row in profiles if row.get("engine") == "piper")
+    last = status.get("last") or {}
+    ranked = load(OWN / "voice-model-rank.json")
+    best = (ranked.get("ranked") or [{}])[0]
+    stability = load(OWN / "star-stability.json")
+    clauses.append({
+        "clause": "the voice is neural, not the synthesizer",
+        "pass": engine == "piper" and on_piper == len(profiles) and len(profiles) > 0,
+        "evidence": {"engine": engine, "profiles_on_piper": f"{on_piper}/{len(profiles)}",
+                     "last_state": last.get("state"), "last_model": last.get("model")},
+    })
+    clauses.append({
+        "clause": "the voice is high quality, measured against human speech",
+        "pass": bool(best.get("model")) and float(best.get("score") or 0) >= 0.85,
+        "evidence": {"best_model": best.get("model"), "score": best.get("score"),
+                     "hf_ratio": best.get("hf_ratio"),
+                     "human_hf_ratio": ranked.get("human", {}).get("hf_ratio")},
+    })
+    clauses.append({
+        "clause": "renders are deterministic, so a verdict is not noise",
+        # The observable is the spread, not a prose `verdict` string left behind by an older run
+        # of the stability probe. Reading the string made a measurement of 0.0 fail.
+        "pass": stability.get("score_spread") is not None
+        and float(stability.get("score_spread")) == 0.0,
+        "evidence": {"score_spread": stability.get("score_spread"),
+                     "measurement_deterministic": stability.get("measurement_deterministic")},
+    })
+    pause = load(OWN / "voice-pause-gap.json")
+    clauses.append({
+        "clause": "the desk renders an utterance as speech, not as chopped sentences",
+        "pass": int(pause.get("gate_applied") or 1) == 0
+        and int(pause.get("sentences") or 99) == 1,
+        "evidence": {"lines_for_utterance": pause.get("sentences"),
+                     "gate_applied": pause.get("gate_applied"),
+                     "seconds_whole": pause.get("single_render_seconds"),
+                     "seconds_as_desk_plays_it": pause.get("desk_total_seconds"),
+                     "human_pause_ms": pause.get("human_pause_ms_median")},
+    })
+    rollcall = load(OWN / "commons-rollcall.json")
+    clauses.append({
+        "clause": "the owner, Buffy and Qwen can all speak together",
+        "pass": bool(rollcall.get("all_spoken")) and not rollcall.get("wrong_voice"),
+        "evidence": {"all_spoken": rollcall.get("all_spoken"),
+                     "wrong_voice": rollcall.get("wrong_voice"),
+                     "rows": [{k: row.get(k) for k in
+                               ("agent", "state", "rendered_profile", "rendered_model")}
+                              for row in rollcall.get("rows", [])]},
+    })
+
+    # -- "your body is meant to probe the windows machine through civilian drivers" ---------
+    drone = load(POPIT / "runlogs" / "toast" / "drones" / "lattice-all.json")
+    reading = drone.get("reading") or {}
+    clauses.append({
+        "clause": "the body probes the Windows machine through a civilian driver",
+        "pass": bool(reading.get("ok")) and int(reading.get("count") or 0) > 0,
+        "evidence": {"ok": reading.get("ok"), "count": reading.get("count"),
+                     "windows": (reading.get("windows") or {}).get("count"),
+                     "cursor": [reading.get("cursor", {}).get("x"),
+                                reading.get("cursor", {}).get("y")],
+                     "processes": (reading.get("tree") or {}).get("processes"),
+                     "digest": drone.get("reading_digest")},
+    })
+
+    # -- "body types per civilians like drones ... pinned button, motion, contour" -----------
+    frame = load(POPIT / "runlogs" / "toast" / "bodies" / "lattice.input.json")
+    types = load(OWN / "body-type-paint.json")
+    conformance = [row for row in
+                   (load(OWN / "body-conformance.json").get("rows")
+                    or _conformance_rows())]
+    clauses.append({
+        "clause": "the body sees the desktop and carries the pinned authorities",
+        "pass": bool((frame.get("sight") or {}).get("count"))
+        and frame.get("controller", "").startswith("agent:"),
+        "evidence": {"sight_count": (frame.get("sight") or {}).get("count"),
+                     "front_app": (frame.get("sight") or {}).get("front_app"),
+                     "controller": frame.get("controller"),
+                     "verbs": frame.get("verbs")},
+    })
+    clauses.append({
+        "clause": "there are body types per civilian, and each is a contour card",
+        "pass": bool(types.get("distinct")) and len(types.get("rows") or []) >= 4,
+        "evidence": {"types": [(row.get("type"), row.get("content_pixels"))
+                               for row in types.get("rows", [])],
+                     "distinct": types.get("distinct"),
+                     "authorities": ["contour.json", "#dpi-up", "ui/controls.css"]},
+    })
+
+    # -- "authorized to put a prompt into the freebuff window" -----------------------------
+    buffy = load(OWN / "buffy-prompt.json")
+    # The composer figure in that receipt was read mid-submit and showed 27 characters, then a
+    # later read of the same composer showed 0. So the live composer is read again here rather
+    # than trusting the snapshot: a prompt is consumed when the window says so now.
+    composer = rpc("freebuff.composer.read",
+                   {"agent": "Lattice", "task": "objective check: was the prompt consumed"})
+    composer_chars = composer.get("chars")
+    clauses.append({
+        "clause": "a prompt reached the Freebuff window and was consumed",
+        "pass": (buffy.get("receipt") or {}).get("status") == "done"
+        and composer_chars in (0, None),
+        "evidence": {"task": buffy.get("task"),
+                     "status": (buffy.get("receipt") or {}).get("status"),
+                     "composer_chars_now": composer_chars,
+                     "composer_placeholder": composer.get("placeholder"),
+                     "chars_typed": buffy.get("chars")},
+    })
+
+    held = all(clause["pass"] for clause in clauses)
+    report = {"schema": SCHEMA, "state": "held" if held else "refused",
+              "clauses": clauses,
+              "failed": [clause["clause"] for clause in clauses if not clause["pass"]]}
+    out = OWN / "objective-check.json"
+    out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    for clause in clauses:
+        mark = "held " if clause["pass"] else "REFUSED"
+        print(f"  {mark} {clause['clause']}")
+        for key, value in clause["evidence"].items():
+            print(f"          {key}: {value}")
+    print(f"\n  state: {report['state']}")
+    if report["failed"]:
+        print(f"  failed: {report['failed']}")
+    print(f"  receipt: {out}")
+    return 0 if held else 1
+
+
+def _conformance_rows() -> list[dict]:
+    return []
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

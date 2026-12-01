@@ -8,24 +8,6 @@
       "bytes": 204332,
       "score": 0.842,
       "engine": "piper"
-    },
-    {
-      "civilian": "buffy",
-      "state": "copied",
-      "target": "buffy-high.wav",
-      "digest": "blake3:22c2973ddc3b59efc875cb6618ec42bdbf470e4c9d7c7494c892274ce6107a4b",
-      "bytes": 235052,
-      "score": 0.7548,
-      "engine": "piper"
-    },
-    {
-      "civilian": "qwen",
-      "state": "copied",
-      "target": "qwen-high.wav",
-      "digest": "blake3:231b52c4c182b2b881915909d8a6b0dd8839e328ee36cc1817e964460361983d",
-      "bytes": 196652,
-      "score": 0.7958,
-      "engine": "piper"
     }
   ]
 }
