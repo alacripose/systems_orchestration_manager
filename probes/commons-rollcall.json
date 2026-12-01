@@ -1,0 +1,75 @@
+{
+  "schema": "popit.commons-rollcall/1",
+  "agents": [
+    "Lattice",
+    "Buffy",
+    "Qwen"
+  ],
+  "rows": [
+    {
+      "agent": "Lattice",
+      "profile_requested": "lattice",
+      "session": "callbridge-978964bbff5481a5",
+      "call": "call-1796157838-76",
+      "archive_id": 45169,
+      "archive_role": "Lattice",
+      "queued": "queued",
+      "queued_profile": "lattice",
+      "queued_ids": [
+        "voice-0035"
+      ],
+      "rendered_state": "played",
+      "rendered_engine": "piper",
+      "rendered_profile": "lattice",
+      "rendered_model": "en_US-lessac-high.onnx",
+      "rendered_digest": "blake3:297f629f6bdaaa6829e4a418b058fbefdc69a71ee62e5901aae1a62f06dfa875",
+      "refusal": null,
+      "wrong_voice": false,
+      "state": "spoken"
+    },
+    {
+      "agent": "Buffy",
+      "profile_requested": "buffy",
+      "session": "callbridge-5ba3591cb4698270",
+      "call": "call-1796164517-81",
+      "archive_id": 45172,
+      "archive_role": "Buffy",
+      "queued": "queued",
+      "queued_profile": "buffy",
+      "queued_ids": [
+        "voice-0037"
+      ],
+      "rendered_state": "played",
+      "rendered_engine": "piper",
+      "rendered_profile": "buffy",
+      "rendered_model": "en_US-ljspeech-high.onnx",
+      "rendered_digest": "blake3:87b1170d406ddf4d2880fc20a94ce7801d5e2c1876e474c80256487423186465",
+      "refusal": null,
+      "wrong_voice": false,
+      "state": "spoken"
+    },
+    {
+      "agent": "Qwen",
+      "profile_requested": "qwen",
+      "session": "callbridge-11fdb70ff592f10b",
+      "call": "call-1796163403-78",
+      "archive_id": 45175,
+      "archive_role": "Qwen",
+      "queued": "queued",
+      "queued_profile": "qwen",
+      "queued_ids": [
+        "voice-0039"
+      ],
+      "rendered_state": "played",
+      "rendered_engine": "piper",
+      "rendered_profile": "qwen",
+      "rendered_model": "en_GB-cori-high.onnx",
+      "rendered_digest": "blake3:d4fedf4c1715258f5a0495bb4e68f85ed56ce4017e69107a4945d8908b41b4d9",
+      "refusal": null,
+      "wrong_voice": false,
+      "state": "spoken"
+    }
+  ],
+  "all_spoken": true,
+  "wrong_voice": []
+}
