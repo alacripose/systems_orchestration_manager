@@ -49,14 +49,37 @@ def call(*args: str, timeout: int = 25) -> dict:
 
 
 def probe_windows() -> dict:
-    """What is actually on the desktop, read from the driver rather than described."""
+    """What is actually on the desktop, read from the driver rather than described.
+
+    An earlier version of this receipt came back `ok: true` with `count: 0`, and I first blamed a
+    filter on a field `list_windows` does not return. That was wrong: measured with
+    `probes/window_shape.py`, the driver does return `is_on_screen` and the filter keeps 8 of 10
+    rows correctly. The zero came from a read taken while the driver was not answering, so the
+    receipt was stale rather than broken.
+
+    The change kept from that investigation is the honest one: the reading now distinguishes
+    `ok` from `empty`, records which fields the driver actually returned so the schema is
+    observed rather than assumed, and reports `fields` in the receipt.
+    """
     windows = call("list_windows")
     rows = windows.get("windows") or []
-    keep = [{"app": row.get("app_name"), "title": row.get("title"),
-             "bounds": row.get("bounds"), "pid": row.get("pid")}
-            for row in rows if row.get("is_on_screen")]
-    return {"ok": bool(rows), "count": len(keep), "windows": keep,
-            "refused": "" if rows else windows.get("refused", "windows-unread")}
+    keep = []
+    fields = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        fields |= set(row)
+        if not row.get("is_on_screen"):
+            continue
+        keep.append({"app": row.get("app_name") or row.get("app"),
+                     "title": row.get("title"),
+                     "bounds": row.get("bounds"),
+                     "pid": row.get("pid"),
+                     "on_screen": row.get("is_on_screen")})
+    state = "ok" if keep else ("empty" if not windows.get("refused") else "refused")
+    return {"ok": state == "ok", "state": state, "count": len(keep),
+            "windows": keep, "fields": sorted(fields),
+            "refused": "" if keep else windows.get("refused", "windows-unread")}
 
 
 def probe_cursor() -> dict:
@@ -96,7 +119,13 @@ def main(argv: list[str]) -> int:
     args = parser.parse_args(argv[1:])
 
     if args.task == "all":
-        reading = {"windows": probe_windows(), "cursor": probe_cursor(), "tree": probe_tree()}
+        parts = {"windows": probe_windows(), "cursor": probe_cursor(), "tree": probe_tree()}
+        # A combined read still has to answer `ok`, which it did not: `ok` is `reading.get("ok")`
+        # and the combined dict has no such key, so the receipt reported `null` for the very
+        # question the probe exists to answer. Every part must hold.
+        reading = {**parts, "ok": all(bool(part.get("ok")) for part in parts.values()),
+                   "count": sum(int(part.get("count") or part.get("processes") or 0)
+                                for part in parts.values())}
     elif args.task == "cursor":
         reading = probe_cursor()
     elif args.task == "tree":

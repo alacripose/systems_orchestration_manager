@@ -225,6 +225,40 @@ class CursorProbe(QRunnable):
             self.signals.cursor.emit(None)
 
 
+class DesktopProbe(QRunnable):
+    """Read the desktop on a worker thread: what is on screen and which window has focus.
+
+    The body is meant to see the machine it lives on, and until now it only knew where the
+    pointer was. `list_windows` answers the rest, and it must be read off-thread for the same
+    reason the cursor is: a driver call on the paint thread freezes the frame.
+
+    The reading is bounded to what a body needs — how many windows are up, and the title of the
+    frontmost one — rather than the whole tree, because a receipt that carries every window is a
+    receipt nobody reads.
+    """
+
+    def __init__(self, signals: _Signals) -> None:
+        super().__init__()
+        self.signals = signals
+        self.setAutoDelete(True)
+
+    def run(self) -> None:
+        answer = driver("list_windows", timeout=12)
+        rows = [row for row in (answer.get("windows") or [])
+                if isinstance(row, dict) and row.get("is_on_screen")]
+        if not rows:
+            self.signals.windows.emit({"count": 0, "front": "", "refused": "windows-empty"})
+            return
+        rows.sort(key=lambda row: row.get("z_index") or 0, reverse=True)
+        front = rows[0]
+        self.signals.windows.emit({
+            "count": len(rows),
+            "front": str(front.get("title") or "")[:64],
+            "front_app": str(front.get("app_name") or "")[:32],
+            "fields": sorted(front),
+        })
+
+
 class FamilyBody(QWidget):
     def __init__(self, civilian: str) -> None:
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
@@ -250,7 +284,12 @@ class FamilyBody(QWidget):
         self.pool.setMaxThreadCount(2)
         self.signals = _Signals()
         self.signals.cursor.connect(self.on_cursor)
+        self.signals.windows.connect(self.on_windows)
         self.cursor_busy = False
+        self.windows_busy = False
+        # What the body can currently see. A body that reports nothing about its own machine is
+        # a sprite, not a probe.
+        self.sight: dict = {"count": 0, "front": "", "front_app": "", "refused": "not-yet-read"}
 
         try:
             import civilian_features  # noqa: PLC0415
@@ -290,6 +329,11 @@ class FamilyBody(QWidget):
         self.eyes.timeout.connect(self.request_cursor)
         self.eyes.start(400)
 
+        # The desktop read is slower than the pointer, so it runs less often.
+        self.sight_timer = QTimer(self)
+        self.sight_timer.timeout.connect(self.request_windows)
+        self.sight_timer.start(2500)
+
         font = QFont()
         font.setPixelSize(FONT_PX)
         self.setFont(font)
@@ -326,7 +370,8 @@ class FamilyBody(QWidget):
         try:
             (INPUT_DIR / f"{self.civilian}.input.json").write_text(
                 json.dumps({**self.frame, "verbs": self.verbs,
-                            "operation_state": self.operation_state}, indent=2) + "\n",
+                            "operation_state": self.operation_state,
+                            "sight": self.sight}, indent=2) + "\n",
                 encoding="utf-8")
         except OSError:
             pass
@@ -369,6 +414,25 @@ class FamilyBody(QWidget):
         if spot:
             self.cursor = spot
             self.facing = 1 if spot["x"] >= self.x() + WIDTH / 2 else -1
+
+    def request_windows(self) -> None:
+        """Queue a desktop read; never run one on the paint thread."""
+        if self.windows_busy:
+            return
+        self.windows_busy = True
+        self.pool.start(DesktopProbe(self.signals))
+
+    def on_windows(self, sight) -> None:
+        self.windows_busy = False
+        if not isinstance(sight, dict):
+            return
+        self.sight = sight
+        # A body notices when what it is watching changes, and says so once rather than on
+        # every read: the title is the only part worth telling the room about.
+        title = str(sight.get("front") or "")
+        if title and title != getattr(self, "noticed", ""):
+            self.noticed = title
+            self.say(str(sight.get("front_app") or "desk") + " · " + title[:34], 150)
 
     # -- motion: search, never roll ----------------------------------------
     def choose_pose(self) -> None:
@@ -583,6 +647,9 @@ class FamilyBody(QWidget):
             menu.addAction(f"pose {self.pose} · cost {self.pose_cost}", lambda: None)
             menu.addAction(f"controller {self.frame.get('controller', '')}", lambda: None)
             menu.addAction(f"state {self.operation_state}", lambda: None)
+            menu.addAction(f"sight {self.sight.get('count')} windows · "
+                           f"{self.sight.get('front_app') or self.sight.get('refused')}",
+                           lambda: None)
             menu.addSeparator()
             for verb in self.verbs:
                 menu.addAction(f"offered · {verb}", lambda: None)
