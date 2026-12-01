@@ -263,9 +263,33 @@ def check_interaction_grammar() -> dict:
                "armed/hostile/animal/care-first all select the right verbs")
 
 
+def check_body_types() -> dict:
+    """Do the body types exist, paint, and stay distinct from one another?
+
+    A type that instantiates but draws identical pixels is a label, not a silhouette. This runs
+    the paint probe's own measurement and holds only when every type paints and no two share a
+    geometry.
+    """
+    report = OWN / "body-type-paint.json"
+    if not report.is_file():
+        return row("body-types", "not-run", "probes/body_type_paint.py",
+                   "no paint receipt; run body_type_paint.py")
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    rows = payload.get("rows") or []
+    blank = [entry.get("type") for entry in rows if not entry.get("content_pixels")]
+    if blank:
+        return row("body-types", "refused", "body_type_paint.json",
+                   f"these types painted nothing: {blank}")
+    if not payload.get("distinct"):
+        return row("body-types", "refused", "body_type_paint.json",
+                   "two types painted the same geometry, so a type is only a label")
+    return row("body-types", "pass", "body_type_paint.json",
+               f"{len(rows)} types, all painting, all distinct")
+
+
 CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
           check_pose_search, check_no_dice, check_controller_frame,
-          check_interaction_grammar)
+          check_interaction_grammar, check_body_types)
 
 
 def main(argv: list[str]) -> int:

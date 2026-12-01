@@ -101,6 +101,24 @@ CORNER_BAND_Y = 23.48
 WIDTH, HEIGHT = 176, 208
 FONT_PX = 9
 
+# Body types. A type is proportions of the ink box, never pixels, because the ink box is what the
+# contour publishes: a fixed pixel would cross the frame at another size. `body_types.py` holds
+# the same table with the receipts; this is the copy the body draws from so a body has no import
+# cycle with its own probe.
+BODY_TYPES = {
+    "sprite": {"head": 0.30, "torso": 0.42, "width": 0.55, "legs": 0.22,
+               "pin_size": 0.62, "eyes": True, "label": "civilian sprite"},
+    "drone": {"head": 0.0, "torso": 0.30, "width": 0.86, "legs": 0.16,
+              "pin_size": 0.42, "eyes": False, "label": "probe drone",
+              "hull": 0.34, "struts": 4},
+    "courier": {"head": 0.22, "torso": 0.50, "width": 0.42, "legs": 0.26,
+                "pin_size": 0.50, "eyes": True, "label": "courier", "packet": True},
+    "ear": {"head": 0.0, "torso": 0.26, "width": 0.78, "legs": 0.10,
+            "pin_size": 0.36, "eyes": False, "label": "ear", "dish": True},
+}
+
+LANE_FOR = {"lattice": "sprite", "buffy": "courier", "qwen": "ear", "alacrity": "drone"}
+
 # The pinned control's own numbers, from contour.json controls.plus.
 PIN_PADDING = 4.0
 PIN_RADIUS = 0.0
@@ -260,7 +278,7 @@ class DesktopProbe(QRunnable):
 
 
 class FamilyBody(QWidget):
-    def __init__(self, civilian: str) -> None:
+    def __init__(self, civilian: str, body_type: str = "") -> None:
         super().__init__(None, Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
                          | Qt.NoDropShadowWindowHint)
         self.setAttribute(Qt.WA_TranslucentBackground, True)
@@ -268,6 +286,11 @@ class FamilyBody(QWidget):
         self.resize(WIDTH, HEIGHT)
 
         self.civilian = civilian
+        # A body type changes the silhouette and nothing else: the contour, the pinned button and
+        # the motion token stay the authorities, so a drone still reads as a family surface. An
+        # unknown type falls back to the sprite rather than leaving the civilian bodiless.
+        self.body_type = body_type or LANE_FOR.get(civilian, "sprite")
+        self.type_spec = BODY_TYPES.get(self.body_type) or BODY_TYPES["sprite"]
         self.shape = load_shape()
         self.button = pinned(self.shape)
         self.row = roster_row(civilian)
@@ -532,16 +555,21 @@ class FamilyBody(QWidget):
         """
         cx = ink_area.center().x()
         lift = math.sin(self.phase) * LIFT if self.pose in ("walk", "turn") else 0.0
+        spec = self.type_spec
         top = ink_area.top() + 44 + lift
         bottom = ink_area.bottom() - 30
         span = max(24.0, bottom - top)
-        head_h = min(26.0, span * 0.30)
+        # Proportions come from the body type, so a drone is wide and headless and a courier is
+        # tall and narrow while both are the same contour card at different sizes.
+        head_frac = float(spec.get("head", 0.30))
+        head_h = min(26.0, span * head_frac) if head_frac > 0 else 0.0
         head_w = head_h * 0.92
-        torso_h = max(18.0, span * 0.42)
-        torso_w = head_w * 1.18
-        body_top = top + head_h + 2
-        torso_bottom = min(body_top + torso_h, bottom - 18)
-        leg_h = max(8.0, bottom - torso_bottom)
+        torso_h = max(18.0, span * float(spec.get("torso", 0.42)))
+        torso_w = max(head_w * 1.18, ink_area.width() * float(spec.get("width", 0.55)))
+        torso_w = min(torso_w, ink_area.width() - 4)
+        body_top = top + head_h + (2 if head_h else 0)
+        leg_h = max(8.0, span * float(spec.get("legs", 0.22)))
+        torso_bottom = max(body_top + torso_h, bottom - leg_h)
 
         # ground shadow: the material layer of a flattened card, not an ellipse
         shadow = contour_path(torso_w * 1.5, 6, self.shape, pad=0.8)
@@ -559,20 +587,23 @@ class FamilyBody(QWidget):
             painter.drawPath(path)
             return path
 
-        # head: a contour card, with the material wash inside it
-        head_left = cx - head_w / 2
-        card(head_w, head_h, head_left, top, ink, GROUND, 1.3)
+        # head: a contour card, with the material wash inside it. A drone and an ear are headless,
+        # so the card is skipped rather than drawn at zero height.
+        if head_h > 0:
+            head_left = cx - head_w / 2
+            card(head_w, head_h, head_left, top, ink, GROUND, 1.3)
 
         # eyes: two small cards, the pinned control at the smallest readable size
-        eye_size = max(4.0, head_h * 0.18)
-        gaze = self.facing * 1.6
-        for side in (-1, 1):
-            card(eye_size, eye_size,
-                 cx + side * head_w * 0.22 - eye_size / 2 + gaze,
-                 top + head_h * 0.34,
-                 accent if self.pose in ("speak", "turn") else ink,
-                 accent if self.pose in ("speak", "turn") else QColor(0, 0, 0, 40),
-                 0.9)
+        if spec.get("eyes", True) and head_h > 0:
+            eye_size = max(4.0, head_h * 0.18)
+            gaze = self.facing * 1.6
+            for side in (-1, 1):
+                card(eye_size, eye_size,
+                     cx + side * head_w * 0.22 - eye_size / 2 + gaze,
+                     top + head_h * 0.34,
+                     accent if self.pose in ("speak", "turn") else ink,
+                     accent if self.pose in ("speak", "turn") else QColor(0, 0, 0, 40),
+                     0.9)
 
         # torso
         card(torso_w, torso_bottom - body_top, cx - torso_w / 2, body_top, ink, GROUND, 1.3)
@@ -594,7 +625,14 @@ class FamilyBody(QWidget):
 
         # legs: thin contour cards, swinging from the pose rather than a wave
         leg_w = max(4.0, torso_w * 0.18)
-        if self.pose in ("walk", "turn"):
+        struts = int(spec.get("struts") or 2)
+        if struts >= 4:
+            # A drone stands on four short struts rather than two legs, which is the whole
+            # visual difference between a machine and a person at this size.
+            for offset in (-0.34, -0.16, 0.16, 0.34):
+                card(leg_w * 0.8, leg_h, cx + torso_w * offset - leg_w * 0.4,
+                     torso_bottom, ink, GROUND, 1.0)
+        elif self.pose in ("walk", "turn"):
             swing = math.sin(self.phase) * 5.0
             for side, offset in ((-1, swing), (1, -swing)):
                 card(leg_w, leg_h, cx + side * torso_w * 0.26 - leg_w / 2 + offset,
@@ -603,6 +641,24 @@ class FamilyBody(QWidget):
             for side in (-1, 1):
                 card(leg_w, leg_h, cx + side * torso_w * 0.26 - leg_w / 2,
                      torso_bottom, ink, GROUND, 1.1)
+
+        # A drone carries a hull plate above the torso: the wide flattened card that reads as a
+        # chassis. An ear carries a dish instead, so a listening lane is not mistaken for a walker.
+        if spec.get("hull"):
+            hull_w = min(ink_area.width() - 4, torso_w * 1.12)
+            hull_h = max(5.0, span * float(spec["hull"]) * 0.34)
+            card(hull_w, hull_h, cx - hull_w / 2,
+                 body_top - hull_h - 1, accent if self.pose == "speak" else ink, GROUND, 1.2)
+        if spec.get("dish"):
+            dish_w = min(ink_area.width() - 4, torso_w * 1.2)
+            dish_h = max(6.0, span * 0.12)
+            card(dish_w, dish_h, cx - dish_w / 2,
+                 body_top - dish_h - 1, accent if self.pose == "speak" else ink, GROUND, 1.2)
+        if spec.get("packet"):
+            packet_w = max(10.0, torso_w * 0.5)
+            packet_h = max(8.0, span * 0.14)
+            card(packet_w, packet_h, cx + torso_w * 0.34,
+                 body_top + 3, accent, QColor(0, 0, 0, 40), 1.0)
 
     def draw_text(self, painter: QPainter, ink_area: QRectF,
                   ink: QColor, accent: QColor) -> None:
@@ -661,17 +717,21 @@ class FamilyBody(QWidget):
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--civilian", default="lattice")
+    parser.add_argument("--body-type", default="", choices=("", *BODY_TYPES),
+                        help="the silhouette; empty means the lane's own type")
     parser.add_argument("--probe", action="store_true")
     args = parser.parse_args(argv[1:])
     if args.probe:
-        print(json.dumps(frame_for(args.civilian, presence_vector.show(),
-                                   open_call(args.civilian), None), indent=2))
+        print(json.dumps({**frame_for(args.civilian, presence_vector.show(),
+                                      open_call(args.civilian), None),
+                          "body_type": args.body_type or LANE_FOR.get(args.civilian, "sprite")},
+                         indent=2))
         return 0
     app = QApplication(sys.argv)
-    body = FamilyBody(args.civilian)
+    body = FamilyBody(args.civilian, body_type=args.body_type)
     body.show()
     body.refresh()
-    body.say("Lattice · systems orchestration", 200)
+    body.say(f"{args.civilian.title()} · {body.type_spec['label']}", 200)
     return app.exec()
 
 

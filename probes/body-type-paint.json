@@ -1,0 +1,39 @@
+{
+  "schema": "popit.body-type-paint/1",
+  "rows": [
+    {
+      "type": "sprite",
+      "content_pixels": 6902,
+      "height": 127,
+      "width": 84,
+      "top": 46,
+      "bottom": 172
+    },
+    {
+      "type": "drone",
+      "content_pixels": 16970,
+      "height": 142,
+      "width": 148,
+      "top": 31,
+      "bottom": 172
+    },
+    {
+      "type": "courier",
+      "content_pixels": 5141,
+      "height": 127,
+      "width": 86,
+      "top": 46,
+      "bottom": 172
+    },
+    {
+      "type": "ear",
+      "content_pixels": 15875,
+      "height": 143,
+      "width": 144,
+      "top": 30,
+      "bottom": 172
+    }
+  ],
+  "distinct": true,
+  "duplicates": []
+}

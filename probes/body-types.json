@@ -1,0 +1,127 @@
+{
+  "schema": "popit.body-types/1",
+  "types": {
+    "sprite": {
+      "head": 0.3,
+      "torso": 0.42,
+      "width": 0.55,
+      "legs": 0.22,
+      "pin_size": 0.62,
+      "eyes": true,
+      "label": "civilian sprite"
+    },
+    "drone": {
+      "head": 0.0,
+      "torso": 0.3,
+      "width": 0.86,
+      "legs": 0.16,
+      "pin_size": 0.42,
+      "eyes": false,
+      "label": "probe drone",
+      "hull": 0.34,
+      "struts": 4
+    },
+    "courier": {
+      "head": 0.22,
+      "torso": 0.5,
+      "width": 0.42,
+      "legs": 0.26,
+      "pin_size": 0.5,
+      "eyes": true,
+      "label": "courier",
+      "packet": true
+    },
+    "ear": {
+      "head": 0.0,
+      "torso": 0.26,
+      "width": 0.78,
+      "legs": 0.1,
+      "pin_size": 0.36,
+      "eyes": false,
+      "label": "ear",
+      "dish": true
+    }
+  },
+  "lane": {
+    "lattice": "sprite",
+    "buffy": "courier",
+    "qwen": "ear",
+    "alacrity": "drone"
+  },
+  "default": "sprite",
+  "authorities": {
+    "contour": "contour.json",
+    "button": "#dpi-up",
+    "motion": "ui/controls.css"
+  },
+  "rendered": [
+    {
+      "type": "sprite",
+      "ink": [
+        10,
+        3.0
+      ],
+      "spec": {
+        "head": 0.3,
+        "torso": 0.42,
+        "width": 0.55,
+        "legs": 0.22,
+        "pin_size": 0.62,
+        "eyes": true,
+        "label": "civilian sprite"
+      }
+    },
+    {
+      "type": "drone",
+      "ink": [
+        10,
+        3.0
+      ],
+      "spec": {
+        "head": 0.0,
+        "torso": 0.3,
+        "width": 0.86,
+        "legs": 0.16,
+        "pin_size": 0.42,
+        "eyes": false,
+        "label": "probe drone",
+        "hull": 0.34,
+        "struts": 4
+      }
+    },
+    {
+      "type": "courier",
+      "ink": [
+        10,
+        3.0
+      ],
+      "spec": {
+        "head": 0.22,
+        "torso": 0.5,
+        "width": 0.42,
+        "legs": 0.26,
+        "pin_size": 0.5,
+        "eyes": true,
+        "label": "courier",
+        "packet": true
+      }
+    },
+    {
+      "type": "ear",
+      "ink": [
+        10,
+        3.0
+      ],
+      "spec": {
+        "head": 0.0,
+        "torso": 0.26,
+        "width": 0.78,
+        "legs": 0.1,
+        "pin_size": 0.36,
+        "eyes": false,
+        "label": "ear",
+        "dish": true
+      }
+    }
+  ]
+}
