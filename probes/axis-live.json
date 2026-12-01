@@ -1,0 +1,33 @@
+{
+  "schema": "popit.axis-live/1",
+  "from": {
+    "axis_bridge.HOST": "192.168.0.15",
+    "axis_bridge.DISTRO": "Debian",
+    "axis_bridge.LOOP_URL": "http://127.0.0.1:8766",
+    "axis_bridge.DRIVER_URL": "http://127.0.0.1:8765",
+    "axis_bridge.REMOTE_PORT": 8766,
+    "axis_bridge.LOCAL_PORT": 18777,
+    "hosts.debian_host()": "192.168.0.15",
+    "hosts.debian_user()": "alacrity"
+  },
+  "checks": [
+    {
+      "check": "host-configured",
+      "value": "192.168.0.15",
+      "ok": true,
+      "note": "127.0.0.1 means no host was configured and nothing was reached"
+    },
+    {
+      "check": "host-ssh",
+      "value": "192.168.0.15:22 open",
+      "ok": true
+    },
+    {
+      "check": "client-tunnel",
+      "value": "127.0.0.1:18777 timeout",
+      "ok": false
+    }
+  ],
+  "answer": null,
+  "verdict": "host-reached-loop-down"
+}
