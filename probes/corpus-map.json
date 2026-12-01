@@ -1,0 +1,423 @@
+{
+  "schema": "popit.corpus-map/1",
+  "roots_read": [
+    "popit-shell",
+    "prose-fundamentals",
+    "portal-shell",
+    "civilian-restore",
+    "deadlock-classic"
+  ],
+  "roots_absent": [
+    "openlock_modern",
+    "secure_shell_v2"
+  ],
+  "corpora": [
+    {
+      "project": "popit-shell",
+      "path": "prose-baseline.json",
+      "bytes": 464,
+      "digest": "blake3:b59d7fd17e569a1d1b035f8a43b9a78e5d5c36a55c70ee75a6a6cf022d8f8169",
+      "schema": "popit.prose-baseline/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "prose-requests.json",
+      "bytes": 6087,
+      "digest": "blake3:988b318c6a83d9f43bd6860e83678ceeff87488b93d7eaaca22b695653a083f5",
+      "schema": "popit.prose-requests/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "voice_baseline.json",
+      "bytes": 161473,
+      "digest": "blake3:a6d43391b705c0f8e7dd36ec800373bec1efc78dbfd9b3ba0dc90592e0ac1ccf",
+      "schema": "popit.voice-baseline/3",
+      "records": 13,
+      "generated_at": "2026-12-01T11:09:21+00:00",
+      "ability": "voice",
+      "purpose": "Piper corpus envelopes per voice"
+    },
+    {
+      "project": "popit-shell",
+      "path": "voice_profiles.json",
+      "bytes": 5028,
+      "digest": "blake3:6e714b52e8745961c69442f4c918653f8cba93612549c6b13dafed9612e64069",
+      "schema": "popit.voice/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "docs\\prose-parked-sweep.json",
+      "bytes": 3706,
+      "digest": "blake3:08f73be49ae247c288c3abb61d868b01917136b1bf8188e3a8cd1629d8548033",
+      "schema": "popit.prose-parked-sweep/1",
+      "records": null,
+      "generated_at": "2026-11-30T02:14:00Z",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "docs\\prose-planner-items.json",
+      "bytes": 67506,
+      "digest": "blake3:9227229e3102784129f9ef6135d60e070ba8a3a09a8623e0d3262d492a40dd43",
+      "schema": "popit.prose-planner-items/1",
+      "records": 179,
+      "generated_at": "2026-11-30T02:12:00Z",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "docs\\prose-ratchet-status.json",
+      "bytes": 2607,
+      "digest": "blake3:f127610f542aa7a947f3b269070a3bb0862da9bc7c7a209c4150b0d606b8ff6c",
+      "schema": "popit.prose-ratchet-status/1",
+      "records": null,
+      "generated_at": "2026-11-30T02:04:37Z",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\piper-voices.json",
+      "bytes": 263243,
+      "digest": "blake3:2172615bc00b630bdf8ab7af41fc6bad72620ca0fb60cafe49aeba5fdf06f105",
+      "schema": "",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\popit-prose-detail.json",
+      "bytes": 84926,
+      "digest": "blake3:6d3a864a667cfdb8c584fd3382f2206aad54d1140ea84ea98586edbab72e6460",
+      "schema": "",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose-family-after-repair.json",
+      "bytes": 19893947,
+      "digest": "blake3:c8738142c89093dc3452be5a4394dc1c1462751ec06cb7a4bdb67eeac540b35f",
+      "schema": "popit.prose-family/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose-family-after-sweep.json",
+      "bytes": 19852510,
+      "digest": "blake3:a800196d762f2ebffb9c212dd1d1266c52eb5faab13383e94922446ff2ab1dc6",
+      "schema": "popit.prose-family/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose-family-final.json",
+      "bytes": 19894648,
+      "digest": "blake3:6c8213f0d21e0da57dfc02d6d3d4450628db36c3bfddec13a12e707b2c64743d",
+      "schema": "popit.prose-family/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose-family-green-2.json",
+      "bytes": 19850281,
+      "digest": "blake3:79f65b89ce3bd866a0325c7288f8634790f8768138f980c01452e933a819497c",
+      "schema": "popit.prose-family/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose-family-green-attempt.json",
+      "bytes": 19848309,
+      "digest": "blake3:67ebcfa583942c43c11317d65e03523b91e5f181e49413a03a122c74b33a7797",
+      "schema": "popit.prose-family/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose-family-now.json",
+      "bytes": 19895824,
+      "digest": "blake3:1aab24340efedc02caac25e5bf5fc92cab444619b486bcc6e648edfbf8d3734c",
+      "schema": "popit.prose-family/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose-popit.json",
+      "bytes": 216557,
+      "digest": "blake3:e20775fc79b7f5c35dd660be97a0b8f1ba062c6dbd9bca45109ad5401821bae5",
+      "schema": "",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose-popit2.json",
+      "bytes": 215552,
+      "digest": "blake3:74f0caee24a845b9828dfebbb1bde90dfaad1c29e63cda1adac05482b1cbbb65",
+      "schema": "",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "ui\\family-roster.json",
+      "bytes": 6673,
+      "digest": "blake3:f333846327c15769406332baca3d36379e78f80a023d8e555aaf272bf1066918",
+      "schema": "popit-shell.family-roster/1",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose\\corpus.json",
+      "bytes": 747,
+      "digest": "blake3:d73dbe1c04f67634d99ff1390b25f2923daca5c77297dd8fbcea9e6daeac4929",
+      "schema": "popit.prose-corpus/1",
+      "records": null,
+      "generated_at": "2026-12-01T07:21:37Z",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "runlogs\\prose\\stage\\prose-profile.json",
+      "bytes": 845,
+      "digest": "blake3:4ed521add28c2dd1b0771ddbbc0283c98e52cf6a10c7243022d20a54bc63c90d",
+      "schema": "cua.corpus.ingest-profile/2",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "logs\\authority\\2026-11-25-family-prose-program.jsonl",
+      "bytes": 9121,
+      "digest": "blake3:48b9d34598fb8de6b75c2cabd20ce6abc6712f7de38bc222ea511b4470c75746",
+      "schema": null,
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "popit-shell",
+      "path": "logs\\authority\\2026-11-26-control-baseline.jsonl",
+      "bytes": 3884,
+      "digest": "blake3:e89f6ca651e9ebb0df63fac620e5033a1cdbed1c302b80b795f9b76b1aadb295",
+      "schema": null,
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "portal-shell",
+      "path": "tools\\prose-tells.json",
+      "bytes": 60237,
+      "digest": "blake3:f65739f2d998ac5bc2e6eb7ea23d8ac2538a2e36083941cfd8aac1ab372cbb0f",
+      "schema": "popit.prose-tells/1",
+      "records": 298,
+      "generated_at": "2026-11-25T23:50:08+00:00",
+      "ability": "prose",
+      "purpose": "Phrases refused as AI-writing tells"
+    },
+    {
+      "project": "portal-shell",
+      "path": "tools\\prose-vocabulary.json",
+      "bytes": 1696,
+      "digest": "blake3:aa9a3438b908fea72e34acbbab71bb2718a55bb73ed27ebc5f124911d42613f3",
+      "schema": "popit.prose-vocabulary/1",
+      "records": 116,
+      "generated_at": "",
+      "ability": "prose",
+      "purpose": "Words the family owns, kept across a prose pass"
+    },
+    {
+      "project": "portal-shell",
+      "path": "tools\\skills-baseline.json",
+      "bytes": 4591,
+      "digest": "blake3:a5cd3a4209343a9a32d33c07f55cd814773c2a02e8c5ba1debfcf8fc18dfc761",
+      "schema": "popit.skills-baseline/1",
+      "records": 2,
+      "generated_at": "2026-11-25T23:40:44+00:00",
+      "ability": "skills",
+      "purpose": "The installed skills and their digests"
+    },
+    {
+      "project": "portal-shell",
+      "path": "logs\\authority\\2026-11-25-skills-audit-and-prose-rules.jsonl",
+      "bytes": 4415,
+      "digest": "blake3:2254789ef9aebec6021f7c6740065264477643ac6687d9ae331e9a5ca1cc3101",
+      "schema": null,
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "civilian-restore",
+      "path": "logs\\authority\\2026-11-30-debian-projects-in-the-roster.jsonl",
+      "bytes": 1236,
+      "digest": "blake3:b5a1af9a5195e5c06a770c1485415c2b651c2002e0561ba7ae0957674d74a46d",
+      "schema": null,
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "civilian-restore",
+      "path": "logs\\authority\\2026-12-01-family-prose-gate-merge-settled.jsonl",
+      "bytes": 9616,
+      "digest": "blake3:3e33054a613adebedfe19edf0164637646ecaa0bb6eac42bbe74a3678f4e2470",
+      "schema": null,
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "civilian-restore",
+      "path": "logs\\authority\\2026-12-01-prose-gate-merge-and-bare-http-collision.jsonl",
+      "bytes": 3249,
+      "digest": "blake3:1c1566260232062a0bdb093ec3bb00531adfbe9143818f9233245d2802294edc",
+      "schema": null,
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "deadlock-classic",
+      "path": "schemas\\catalog.schema.json",
+      "bytes": 2660,
+      "digest": "blake3:bb03cc8c2aeb3d8cfe3f8e2c54f0b53bbe7e73e4be425d11e30707bd4c92759a",
+      "schema": "",
+      "records": null,
+      "generated_at": "",
+      "ability": "unclassified",
+      "purpose": ""
+    },
+    {
+      "project": "openlock_modern",
+      "state": "absent",
+      "root": "F:\\Documents\\openlock_modern"
+    },
+    {
+      "project": "secure_shell_v2",
+      "state": "absent",
+      "root": "F:\\Documents\\secure_shell_v2"
+    }
+  ],
+  "count": 32,
+  "schemas": [
+    "cua.corpus.ingest-profile/2",
+    "popit-shell.family-roster/1",
+    "popit.prose-baseline/1",
+    "popit.prose-corpus/1",
+    "popit.prose-family/1",
+    "popit.prose-parked-sweep/1",
+    "popit.prose-planner-items/1",
+    "popit.prose-ratchet-status/1",
+    "popit.prose-requests/1",
+    "popit.prose-tells/1",
+    "popit.prose-vocabulary/1",
+    "popit.skills-baseline/1",
+    "popit.voice-baseline/3",
+    "popit.voice/1"
+  ],
+  "forks": {
+    "popit.prose-family/1": [
+      "popit-shell/runlogs\\prose-family-after-repair.json",
+      "popit-shell/runlogs\\prose-family-after-sweep.json",
+      "popit-shell/runlogs\\prose-family-final.json",
+      "popit-shell/runlogs\\prose-family-green-2.json",
+      "popit-shell/runlogs\\prose-family-green-attempt.json",
+      "popit-shell/runlogs\\prose-family-now.json"
+    ]
+  },
+  "abilities": {
+    "voice": [
+      "popit-shell/voice_baseline.json"
+    ],
+    "prose": [
+      "portal-shell/tools\\prose-tells.json",
+      "portal-shell/tools\\prose-vocabulary.json"
+    ],
+    "skills": [
+      "portal-shell/tools\\skills-baseline.json"
+    ]
+  },
+  "unclassified": [
+    "popit-shell/prose-baseline.json",
+    "popit-shell/prose-requests.json",
+    "popit-shell/voice_profiles.json",
+    "popit-shell/docs\\prose-parked-sweep.json",
+    "popit-shell/docs\\prose-planner-items.json",
+    "popit-shell/docs\\prose-ratchet-status.json",
+    "popit-shell/runlogs\\piper-voices.json",
+    "popit-shell/runlogs\\popit-prose-detail.json",
+    "popit-shell/runlogs\\prose-family-after-repair.json",
+    "popit-shell/runlogs\\prose-family-after-sweep.json",
+    "popit-shell/runlogs\\prose-family-final.json",
+    "popit-shell/runlogs\\prose-family-green-2.json",
+    "popit-shell/runlogs\\prose-family-green-attempt.json",
+    "popit-shell/runlogs\\prose-family-now.json",
+    "popit-shell/runlogs\\prose-popit.json",
+    "popit-shell/runlogs\\prose-popit2.json",
+    "popit-shell/ui\\family-roster.json",
+    "popit-shell/runlogs\\prose\\corpus.json",
+    "popit-shell/runlogs\\prose\\stage\\prose-profile.json",
+    "popit-shell/logs\\authority\\2026-11-25-family-prose-program.jsonl",
+    "popit-shell/logs\\authority\\2026-11-26-control-baseline.jsonl",
+    "portal-shell/logs\\authority\\2026-11-25-skills-audit-and-prose-rules.jsonl",
+    "civilian-restore/logs\\authority\\2026-11-30-debian-projects-in-the-roster.jsonl",
+    "civilian-restore/logs\\authority\\2026-12-01-family-prose-gate-merge-settled.jsonl",
+    "civilian-restore/logs\\authority\\2026-12-01-prose-gate-merge-and-bare-http-collision.jsonl",
+    "deadlock-classic/schemas\\catalog.schema.json"
+  ]
+}

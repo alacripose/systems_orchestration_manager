@@ -1,0 +1,59 @@
+{
+  "schema": "popit.buffy-prompt/1",
+  "window": "Freebuff: The free coding agent",
+  "chars": 1222,
+  "before": {
+    "chars": 8,
+    "text": "/mission  ",
+    "digest": "c8b80bd576d39e501175901b"
+  },
+  "dry_run": false,
+  "actions": 3,
+  "task": "task-7f69ce00",
+  "receipt": {
+    "status": "done",
+    "refusal": null,
+    "results": [
+      {
+        "focused": "Freebuff: The free coding agent",
+        "hwnd": 66730
+      },
+      {
+        "waited": 300
+      },
+      {
+        "typed": 431
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 323
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 468
+      },
+      {
+        "waited": 250
+      },
+      {
+        "waited": 400
+      },
+      {
+        "key": "ENTER"
+      },
+      {
+        "waited": 900
+      }
+    ]
+  },
+  "after": {
+    "chars": 45,
+    "text": "Ask Freebuff\u2026 Use / for commands, @ for files",
+    "digest": "f0c727b8ac713748550b03b7"
+  },
+  "submitted": false
+}

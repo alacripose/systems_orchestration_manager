@@ -147,8 +147,8 @@ def main(argv: list[str]) -> int:
         "schemas": sorted(by_schema),
         "forks": forks,
         "abilities": {name: sorted(paths) for name, paths in abilities.items()},
-        "unclassified": [r["project"] + "/" + r["path"] for r in found
-                         if r["ability"] == "unclassified"],
+        "unclassified": [row.get("project", "") + "/" + row.get("path", "") for row in found
+                         if row.get("ability") == "unclassified"],
     }
     out = pathlib.Path(__file__).resolve().parent / "corpus-map.json"
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
@@ -158,8 +158,9 @@ def main(argv: list[str]) -> int:
         return 0
     print(f"{SCHEMA} — {len(found)} corpora across {len(report['roots_read'])} projects\n")
     for row in found:
-        print(f"  {row['project']:20s} {row['path'][:44]:44s} {row.get('records') or '-':>5} "
-              f"{row.get('ability', ''):12s} {row.get('schema', '')[:34]}")
+        print(f"  {row['project']:20s} {row.get('path', '')[:44]:44s} "
+              f"{row.get('records') or '-':>5} {row.get('ability') or '':12s} "
+              f"{(row.get('schema') or '')[:34]}")
     print(f"\n  schemas: {len(report['schemas'])}")
     for schema in report["schemas"]:
         print(f"    {schema}")
