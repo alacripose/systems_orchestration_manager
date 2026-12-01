@@ -9,19 +9,54 @@
   "rows": [
     {
       "civilian": "lattice",
-      "engine": "spectrogram",
-      "seconds": 7.472,
-      "digest": "blake3:083489012f46d4e141841fd75b5ee8826ef8d7b8b3af7801e7707468c89d10ad",
-      "path": ".",
-      "refused": "no-audio-artifact"
+      "engine": "piper",
+      "seconds": 4.632,
+      "digest": "blake3:bc276cfc2ff3c4402abb462ecea64df0cb2b885b027bce4a25518702bb2dde36",
+      "path": "F:\\Documents\\popit-shell\\runlogs\\voice\\phone-ab0ef1b80a6485f6.wav",
+      "measured": {
+        "dyn_range": 18.11,
+        "hf_ratio": 0.2775,
+        "pause_rate": 3.24,
+        "segment_entropy": 2.251,
+        "pitch_flatness": 0.122,
+        "vowel_formants": 3.0
+      },
+      "score": 0.842,
+      "state": "human-like"
     },
     {
       "civilian": "buffy",
       "engine": "piper",
-      "seconds": 5.213,
-      "digest": "blake3:e1e048bc32a2e023ad342ba303356765366478673d99430f059337bee370148e",
-      "path": ".",
-      "refused": "no-audio-artifact"
+      "seconds": 5.329,
+      "digest": "blake3:18089fa4ff527d28edf0aaa156e5bb58ecb555c1c1d04a2ce1ec0309fc3f9eaa",
+      "path": "F:\\Documents\\popit-shell\\runlogs\\voice\\phone-744389afd120c17f.wav",
+      "measured": {
+        "dyn_range": 18.44,
+        "hf_ratio": 0.472,
+        "pause_rate": 2.25,
+        "segment_entropy": 2.295,
+        "pitch_flatness": 0.123,
+        "vowel_formants": 4.0
+      },
+      "score": 0.7548,
+      "state": "human-like"
+    },
+    {
+      "civilian": "qwen",
+      "engine": "piper",
+      "seconds": 4.458,
+      "digest": "blake3:0b2f9e6c07b63e3ed72c8775bc0b9b712b8b936fcb861b67e991456df9953acd",
+      "path": "F:\\Documents\\popit-shell\\runlogs\\voice\\phone-51305d00dd19e8a7.wav",
+      "measured": {
+        "dyn_range": 17.66,
+        "hf_ratio": 0.3179,
+        "pause_rate": 3.36,
+        "segment_entropy": 2.285,
+        "pitch_flatness": 0.173,
+        "vowel_formants": 3.0
+      },
+      "score": 0.7958,
+      "state": "human-like"
     }
   ]
 }
