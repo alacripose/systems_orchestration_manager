@@ -1,0 +1,36 @@
+{
+  "schema": "popit.open-pr/1",
+  "title": "devkit: serialise the ledger and refuse unattested mutating acts",
+  "repo": "alacripose/popit-shell",
+  "branch": "fix/ledger-record-lock",
+  "base": "main",
+  "head": "185cc69604f39c3f70c70c090d2753727f7db33f",
+  "remote_head": "185cc69604f39c3f70c70c090d2753727f7db33f",
+  "synced": true,
+  "gh_authenticated": true,
+  "body_path": "F:/Documents/systems_orchestration_manager/projects/family_radio/tickets/PR-BODY.md",
+  "create": {
+    "args": [
+      "gh",
+      "pr",
+      "create",
+      "--repo",
+      "alacripose/popit-shell",
+      "--base",
+      "main",
+      "--head",
+      "fix/ledger-record-lock",
+      "--title",
+      "devkit: serialise the ledger and refuse unattested mutating acts",
+      "--body-file",
+      "F:\\Documents\\systems_orchestration_manager\\projects\\family_radio\\tickets\\PR-BODY.md"
+    ],
+    "exit": 0,
+    "out": "https://github.com/alacripose/popit-shell/pull/202",
+    "err": ""
+  },
+  "opened": true,
+  "url": "https://github.com/alacripose/popit-shell/pull/202",
+  "state": "opened",
+  "digest": "blake3:254b57b9e9e7d90d8f4ae3ab31e79d872dde6f50092fe04a90bf2fb6523ef611"
+}

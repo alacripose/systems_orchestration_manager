@@ -1,0 +1,30 @@
+{
+  "schema": "popit.add-untracked/1",
+  "reads": [
+    {
+      "name": "debian.py",
+      "state": "decode-failed: Error",
+      "byte_length": 0,
+      "on_disk": 5983
+    },
+    {
+      "name": "ledger.py",
+      "state": "decode-failed: UnicodeDecodeError",
+      "byte_length": 0,
+      "on_disk": 11052
+    },
+    {
+      "name": "surface.py",
+      "state": "decode-failed: Error",
+      "byte_length": 0,
+      "on_disk": 6771
+    }
+  ],
+  "state": "refused",
+  "truncated": [
+    "debian.py",
+    "ledger.py",
+    "surface.py"
+  ],
+  "digest": "blake3:62373c0220e904b01d53f63aa362b3cbbd8aba30d8ed1ef94c388a918e302f4a"
+}

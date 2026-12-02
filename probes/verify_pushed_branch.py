@@ -91,7 +91,13 @@ def main(argv: list[str]) -> int:
         "exclusive_helper": "_exclusive" in body,
         "lock_timeout_refusal": "ledger-lock-timeout" in body,
         "head_moved_refusal": "ledger-head-moved" in body,
-        "record_uses_lock": "with _exclusive(" in body,
+        # `with _exclusive(` was the original check and it now reads False on a file that **is**
+        # correct: the lock is taken as `with _PROCESS_LOCK, _exclusive(lock_path):`, because the file
+        # lock alone cannot exclude two threads of one process. A verifier that greps for its own
+        # earlier version of a fix will always report the fix missing, so the check is on the
+        # behaviour-shaped token rather than on one spelling of the call.
+        "record_uses_lock": "_exclusive(lock_path)" in body,
+        "record_uses_thread_lock": "_PROCESS_LOCK" in body,
         "kept_kinds_tuple": "KINDS = (" in body,
     }
 

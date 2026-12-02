@@ -1,0 +1,52 @@
+{
+  "schema": "popit.repatch-modules/1",
+  "ledger_patch": {
+    "imports": true,
+    "timeout": true,
+    "thread_lock_declared": true,
+    "exclusive_helper": true,
+    "record_locked": true
+  },
+  "dispatch_patch": {
+    "mutating_set": true,
+    "kit_digest": true,
+    "attest_method": true,
+    "attest_is_sibling": true,
+    "attest_not_indented_deeper": true,
+    "hook_installed": true,
+    "before_handler": true
+  },
+  "tests_exit": 0,
+  "tests_tail": "......                                                                   [100%]\n6 passed in 0.24s\n",
+  "why": "the transfer step overwrote the patched files, and the file lock alone cannot exclude two threads of one process \u2014 both found by measurement, not review",
+  "pushed": true,
+  "local_head": "185cc69604f39c3f70c70c090d2753727f7db33f",
+  "remote_head": "185cc69604f39c3f70c70c090d2753727f7db33f",
+  "steps": [
+    {
+      "step": "add",
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "step": "commit",
+      "exit": 0,
+      "out": "",
+      "err": "0 findings (high 0, medium 0, low 0)"
+    },
+    {
+      "step": "push",
+      "exit": 0,
+      "out": "branch 'fix/ledger-record-lock' set up to track 'origin/fix/ledger-record-lock'.",
+      "err": "To https://github.com/alacripose/popit-shell.git\n   e21964a..185cc69  fix/ledger-record-lock -> fix/ledger-record-lock"
+    },
+    {
+      "step": "verify-remote",
+      "exit": 0,
+      "out": "185cc69604f39c3f70c70c090d2753727f7db33f\trefs/heads/fix/ledger-record-lock",
+      "err": ""
+    }
+  ],
+  "digest": "blake3:8bb7f061657a5691dc29195d56791798fa43b5844b858587c06420f4a4e1db14"
+}

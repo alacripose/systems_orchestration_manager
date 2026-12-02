@@ -1,0 +1,186 @@
+{
+  "schema": "popit.transfer-modules/1",
+  "modules": [
+    {
+      "name": "debian.py",
+      "state": "held",
+      "whole_digest": "6381464e74245531c71def199d54a5b1c51407af7c5e7129f620330ed024d561",
+      "joined_digest": "6381464e74245531c71def199d54a5b1c51407af7c5e7129f620330ed024d561",
+      "pieces": [
+        {
+          "piece": "debian.py.aa",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "debian.py.ab",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "debian.py.ac",
+          "state": "held",
+          "expected_bytes": 1983,
+          "got_bytes": 1983,
+          "length_ok": true,
+          "digest_ok": true
+        }
+      ],
+      "bytes": 5983
+    },
+    {
+      "name": "ledger.py",
+      "state": "held",
+      "whole_digest": "b03fd197c12a36e80e920e8c9e33f33fa42edbd09cfb0c05dad9fb85d05d3e69",
+      "joined_digest": "b03fd197c12a36e80e920e8c9e33f33fa42edbd09cfb0c05dad9fb85d05d3e69",
+      "pieces": [
+        {
+          "piece": "ledger.py.aa",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "ledger.py.ab",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "ledger.py.ac",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "ledger.py.ad",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "ledger.py.ae",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "ledger.py.af",
+          "state": "held",
+          "expected_bytes": 1052,
+          "got_bytes": 1052,
+          "length_ok": true,
+          "digest_ok": true
+        }
+      ],
+      "bytes": 11052
+    },
+    {
+      "name": "surface.py",
+      "state": "held",
+      "whole_digest": "4ffa51df91d8e9c1f7a7ce6c8337165da86688a2a0bce360c310d9957fb21716",
+      "joined_digest": "4ffa51df91d8e9c1f7a7ce6c8337165da86688a2a0bce360c310d9957fb21716",
+      "pieces": [
+        {
+          "piece": "surface.py.aa",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "surface.py.ab",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "surface.py.ac",
+          "state": "held",
+          "expected_bytes": 2000,
+          "got_bytes": 2000,
+          "length_ok": true,
+          "digest_ok": true
+        },
+        {
+          "piece": "surface.py.ad",
+          "state": "held",
+          "expected_bytes": 771,
+          "got_bytes": 771,
+          "length_ok": true,
+          "digest_ok": true
+        }
+      ],
+      "bytes": 6771
+    }
+  ],
+  "failed": [],
+  "method": "split on the machine, sha256 per piece, base64 wire, whole-file sha256 recomputed locally and compared to the machine's",
+  "state": "held",
+  "copied": [
+    {
+      "name": "debian.py",
+      "bytes": 5983,
+      "digest_matches_machine": true
+    },
+    {
+      "name": "ledger.py",
+      "bytes": 11052,
+      "digest_matches_machine": true
+    },
+    {
+      "name": "surface.py",
+      "bytes": 6771,
+      "digest_matches_machine": true
+    }
+  ],
+  "steps": [
+    {
+      "step": "add",
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "step": "commit",
+      "exit": 0,
+      "out": "",
+      "err": "0 findings (high 0, medium 0, low 0)"
+    },
+    {
+      "step": "push",
+      "exit": 0,
+      "out": "branch 'fix/ledger-record-lock' set up to track 'origin/fix/ledger-record-lock'.",
+      "err": "To https://github.com/alacripose/popit-shell.git\n   8c2862e..e21964a  fix/ledger-record-lock -> fix/ledger-record-lock"
+    },
+    {
+      "step": "verify-remote",
+      "exit": 0,
+      "out": "e21964a9350ea22646c34911b176ac6c3b80c775\trefs/heads/fix/ledger-record-lock",
+      "err": ""
+    }
+  ],
+  "local_head": "e21964a9350ea22646c34911b176ac6c3b80c775",
+  "remote_head": "e21964a9350ea22646c34911b176ac6c3b80c775",
+  "pushed": true,
+  "digest": "blake3:58111b82f30d50929085b9bbaa3fbb5aa578e17f0b56d23ae67c5e01dec6115a"
+}
