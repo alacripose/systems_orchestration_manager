@@ -1,0 +1,106 @@
+{
+  "schema": "popit.driver-devkit-trace/1",
+  "queries": {
+    "driver_grep_devkit": {
+      "state": "executed",
+      "grep_exit": "0",
+      "lines": []
+    },
+    "driver_grep_gate": {
+      "state": "failed",
+      "grep_exit": "",
+      "lines": []
+    },
+    "driver_todos": {
+      "state": "executed",
+      "grep_exit": "0",
+      "lines": [
+        "# TODOS \u2014 the working ledger for openlock_modern",
+        "Written 2026-11-06. This is the *plan*, not the record: `ledger/ledger.jsonl` records what ran, and a",
+        "row still has to name every unit it claims (AGENTS.md \u00a76, \u00a718). A to-do here is a unit that has not",
+        "landed yet; when one lands it gets a row, and the row is the evidence, not this file.",
+        "Modes the work is chosen from (the owner's framing):",
+        "- **Mode A \u2014 quality:** bring a sliced-in feature up to a standard.",
+        "- **Mode B \u2014 new features:** extend the space.",
+        "## Done (pointer only)",
+        "- Conflict loop in the core, drawn by the compiled hud, harness-proved, ledgered (LEDGER-0141).",
+        "- The periodic snapshot path landed as code + harness checks (unit three of LEDGER-0143); its",
+        "  capability half is still open below.",
+        "- Rules-as-checkers: AGENTS.md \u00a722, agent witnesses accepted, launch recorded as a launch.",
+        "- Launch in the mode the reduced client survives: `-tools -noassert -DANGER_MODE_ignore_schema_mismatches`,",
+        "  reached `game : success` with the addon mounted (LEDGER-0158).",
+        "## P0 \u2014 the game must survive its own boot",
+        "- [ ] **The hideout-lobby segfault.** Reached with and without the addon, so it is the client's own",
+        "      path: `Hideout Lobby Connection State: Invalid (-1)` \u2192 access violation one frame after",
+        "      `game : success`. Until this is understood, nothing draws in a running match.",
+        "- [ ] Keep the emitted evidence on every attempt: mode, `reached_game`, console line count, and the",
+        "      last 40 console lines, in a launch row (already mechanised).",
+        "## P1 \u2014 the render, honestly",
+        "- [ ] Get one launch that lives past the loop switch, then record `witness --source agent` with what",
+        "      was actually observed (console + frame), never a claim of pixels nobody saw.",
+        "- [ ] The owner's own look stays the stronger record: `witness --source user` when they run it.",
+        "### The HUD mount: declared, compiled, and moved to the one path this client allows (2026-11-06)",
+        "Done, with the evidence named:",
+        "- **Declared.** `proto/addon.json` names `proto_mount` (`framework: override`, layout",
+        "  `panorama/layout/custom_game/base_hud.xml`) and the `proto_boot` script",
+        "  (`panorama/scripts/proto_boot.js`). Build `LEDGER-0177` reports `parity - 4 window(s), 3 script(s)`.",
+        "- **The layout is the stock shape.** One top-level `Panel` with no `id` on the root, the stock",
+        "  `<CitadelHud id=\"Hud\" hittest=\"false\">` child intact, the stock `base.vcss_c` (present in",
+        "  CSDK 13) and the shim included. It carries one thing: the mount point.",
+        "- **The shim.** Walks from its context panel to the layout root (bounded depth 32), claims one mount",
+        "  per root id via `globalThis.__protoMounted`, creates `ProtoMountHost` at 100% x 100% with",
+        "  `hittest=false, hittestchildren=true`, loads `file://{resources}/layout/proto_hud.xml`, and on a",
+        "  false return removes the children and logs a REFUSED line. It never throws into the layout, and",
+        "  it starts the core only if the frame's own entry did not. Measured"
+      ]
+    },
+    "driver_decisions": {
+      "state": "failed",
+      "grep_exit": "",
+      "lines": []
+    },
+    "civilian_probes_devkit": {
+      "state": "executed",
+      "grep_exit": "0",
+      "lines": [
+        "/home/alacrity/civilian-restore/probes/freebuff_debian_surface.py:11:`popit-shell/tools/cua_devkit/surface.py` (https plus the family dual signature: two distinct trusted",
+        "/home/alacrity/civilian-restore/probes/freebuff_debian_surface.py:209:        \"surfaces in `popit-shell/tools/cua_devkit/surface.py`; this probe mirrors the refusal code.\",",
+        "/home/alacrity/civilian-restore/probes/family_pull.py:36:KIT = os.environ.get(\"CUA_DEVKIT_ROOT\") or str(pathlib.Path.home() / \"cua-devkit\")",
+        "/home/alacrity/civilian-restore/probes/family_pull.py:39:from tools.cua_devkit.projects import Projects  # noqa: E402",
+        "/home/alacrity/civilian-restore/probes/kit_family_pull.py:23:KIT = os.environ.get(\"CUA_DEVKIT_ROOT\") or str(pathlib.Path.home() / \"cua-devkit\")",
+        "/home/alacrity/civilian-restore/probes/kit_family_pull.py:25:    pathlib.Path.home() / \"cua-devkit\" / \".venv\" / \"bin\" / \"python\")",
+        "/home/alacrity/civilian-restore/probes/kit_family_pull.py:31:from tools.cua_devkit.debian import Debian  # noqa: E402",
+        "/home/alacrity/civilian-restore/probes/popit_issue_codemode.py:78:    path = POPIT / \"runlogs\" / \"cua-devkit\" / \"ledger.jsonl\"",
+        "/home/alacrity/civilian-restore/probes/kit_family_pass.py:27:    str(pathlib.Path.home() / \"cua-devkit\") if os.name != \"nt\" else \"F:/Documents/popit-shell\")",
+        "/home/alacrity/civilian-restore/probes/kit_family_pass.py:29:    str(pathlib.Path.home() / \"cua-devkit\" / \".venv\" / \"bin\" / \"python\")",
+        "/home/alacrity/civilian-restore/probes/kit_family_pass.py:36:from tools.cua_devkit.debian import Debian  # noqa: E402",
+        "/home/alacrity/civilian-restore/probes/session_account.py:36:LEDGER = POPIT / \"runlogs\" / \"cua-devkit\" / \"ledger.jsonl\"",
+        "/home/alacrity/civilian-restore/probes/session_account.py:56:    if \"/cua_devkit/\" in \"/\" + rel:",
+        "/home/alacrity/civilian-restore/probes/kit_audit_check.py:21:KIT = os.environ.get(\"CUA_DEVKIT_ROOT\") or str(pathlib.Path.home() / \"cua-devkit\")",
+        "/home/alacrity/civilian-restore/probes/kit_audit_check.py:23:    pathlib.Path.home() / \"cua-devkit\" / \".venv\" / \"bin\" / \"python\")",
+        "/home/alacrity/civilian-restore/probes/kit_audit_check.py:29:from tools.cua_devkit.debian import Debian  # noqa: E402",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:54:    \"devkit\": r\"DevKit|devkit\",",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:103:# The rows are the family's own contract, not a local wish list: the `devkit.*` verbs are",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:104:# `docs/family-mcp-devkit.md` section 6.2 verbatim, the `axis.*` verbs are the Debian",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:107:DEVKIT_SOURCE = \"popit-shell docs/family-mcp-devkit.md section 6.2\"",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:110:    {\"id\": \"devkit.project.describe\", \"class\": \"devkit-read\", \"tools\": (\"project.describe\",),",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:114:    {\"id\": \"devkit.ticket.read\", \"class\": \"devkit-read\", \"tools\": (\"axis.ticket\",),",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:118:    {\"id\": \"devkit.driver.list\", \"class\": \"devkit-read\", \"tools\": (\"driver.list\",),",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:122:    {\"id\": \"devkit.work.request\", \"class\": \"devkit-write-request\", \"tools\": (\"work.request\",),",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:126:    {\"id\": \"devkit.work.status\", \"class\": \"devkit-read\", \"tools\": (\"work.status\",),",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:130:    {\"id\": \"devkit.evidence.read\", \"class\": \"devkit-read\", \"tools\": (\"evidence.read\",),",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:134:    {\"id\": \"devkit.package.inspect\", \"class\": \"devkit-read\", \"tools\": (\"package.inspect\",),",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:138:    {\"id\": \"devkit.template.request\", \"class\": \"devkit-write-request\", \"tools\": (\"template.request\",),",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:142:    {\"id\": \"devkit.freebuff.composer.read\", \"class\": \"devkit-read\", \"tools\": (\"composer.read\",),",
+        "/home/alacrity/civilian-restore/probes/cua_integration_sweep.py:163:     \"source\": \"civilian-restore AGENTS.md section 3 + family-mcp-devkit.md section 6.5\","
+      ]
+    }
+  },
+  "verdict": {
+    "driver_mentions_devkit": 0,
+    "driver_mentions_gate": 0,
+    "civilian_probes_mention_devkit": 30,
+    "measured": false
+  },
+  "digest": "blake3:630078d42241dbb6e6fb06aca0f6cacf5889bd93fbfd5d0889d55d96d30bb57e"
+}

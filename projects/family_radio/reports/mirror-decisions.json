@@ -1,0 +1,16 @@
+{
+  "schema": "popit.mirror-decisions/1",
+  "target": "/home/alacrity/civilian-restore/logs/authority/2026-12-02-family-radio-renderer-design.jsonl",
+  "existing": false,
+  "row_digest": "blake3:011435357639ae2ab459180b76ee63ce8360489741af2a031f78e0128a63a0af",
+  "decision_digest": "blake3:2653d55e8d1efbf4a1d5f2a2b38340dd35601ec825b8bffd916aea45934809b1",
+  "append": {
+    "state": "executed",
+    "exit": 0,
+    "check": "{\"answers\": {\"ceiling\": {\"scope\": \"global\", \"source\": \"owner, 2026-12-02\", \"value\": 0.85}, \"non_english\": {\"mechanism\": \"descriptor.mode = instrument-melody\", \"refusals\": [\"transcription-not-supported\n1\n",
+    "refusal": "",
+    "driver_task": "task-0948"
+  },
+  "state": "held",
+  "digest": "blake3:3f1811dc272d806fcae800c7b5b585ddbb3030e9f2348e2cab941c0a29818886"
+}

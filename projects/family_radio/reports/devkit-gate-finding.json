@@ -1,0 +1,66 @@
+{
+  "schema": "popit.devkit-gate-finding/1",
+  "question": "whether a gate existed that required a dual signature before a call entered a family project, and whether it was dropped when the PC restarted",
+  "answer": {
+    "gate_exists": true,
+    "name": "session_account",
+    "path": "/home/alacrity/civilian-restore/probes/session_account.py",
+    "lines": 230,
+    "kind": "audit probe, not an interlock",
+    "reads": "F:/Documents/popit-shell/runlogs/cua-devkit/ledger.jsonl",
+    "refusal_codes": [
+      "heredoc-authored-file",
+      "kit-ledger-absent"
+    ],
+    "classifications": [
+      "receipt",
+      "stage-input",
+      "probe",
+      "authority-row",
+      "kit-module",
+      "scratch-or-tool",
+      "doc",
+      "other"
+    ],
+    "what_it_does": "derives the session's written files from disk with digests, classes them, reads the kit ledger's rows by kind and authority, counts the Freebuff databases for both projects, and names heredoc-authored files, inline shell probes and external binaries",
+    "what_it_does_not_do": "stand in front of a call and refuse it; nothing intercepts a write, which is why this session's writes were never challenged"
+  },
+  "dual_signature_half": {
+    "where": "popit-shell/tools/cua_devkit/surface.py :: admit()",
+    "gates": "a URL a person is handed, via surface.guard(result) on every Dispatch.call result",
+    "codes": [
+      "plaintext-loopback-surface",
+      "plaintext-surface",
+      "surface-not-dual-signed",
+      "surface-one-key-signed-twice",
+      "surface-signer-untrusted",
+      "surface-signature-invalid"
+    ],
+    "does_not_gate": "write_file \u2014 measured: the family's _write_file body is byte-identical to the office's and carries no signature check"
+  },
+  "searches_that_failed_first": [
+    {
+      "searched": "a module named gater",
+      "result": "none"
+    },
+    {
+      "searched": "a service named gater",
+      "result": "none; eight CUA services active"
+    },
+    {
+      "searched": "work-outside-devkit in four repos",
+      "result": "three AGENTS.md headers only"
+    },
+    {
+      "searched": "the /opt/cua-driver tree",
+      "result": "no devkit mention at all"
+    },
+    {
+      "searched": "civilian-restore probes for devkit references",
+      "result": "30 hits; session_account.py is the one that classifies"
+    }
+  ],
+  "why_the_first_four_missed": "a probe is named after what it measures, not after the owner's nickname for it; searching 'gater' could never find 'session_account'",
+  "restart_hypothesis": "not needed: the probe is present on the machine, readable and current. What was lost was not the probe but the step of running it \u2014 and it cannot run against a forked ledger",
+  "digest": "blake3:8a1e2f5fb1cc9acaffdb9cccb04c4162be16cb3023613ae708b4f311f6f1b504"
+}
