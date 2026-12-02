@@ -1,0 +1,193 @@
+{
+  "schema": "popit.family-radio.pattern/2",
+  "station": "dust-and-static",
+  "bpm": 96,
+  "rows_per_beat": 4,
+  "order": [
+    0
+  ],
+  "patterns": [
+    {
+      "id": 0,
+      "rows": [
+        {
+          "row": 0,
+          "instrument": 0,
+          "voice": null,
+          "note_midi": 57,
+          "effect": {
+            "command": "volume",
+            "value": 0.6
+          },
+          "source_onset_s": 0.0
+        },
+        {
+          "row": 0,
+          "instrument": 1,
+          "voice": null,
+          "note_midi": 60,
+          "effect": {
+            "command": "volume",
+            "value": 0.4
+          },
+          "source_onset_s": 0.0
+        },
+        {
+          "row": 3,
+          "instrument": 0,
+          "voice": null,
+          "note_midi": 60,
+          "effect": {
+            "command": "volume",
+            "value": 0.6
+          },
+          "source_onset_s": 0.52
+        },
+        {
+          "row": 3,
+          "instrument": 1,
+          "voice": null,
+          "note_midi": 62,
+          "effect": {
+            "command": "volume",
+            "value": 0.4
+          },
+          "source_onset_s": 0.54
+        },
+        {
+          "row": 6,
+          "instrument": 1,
+          "voice": null,
+          "note_midi": 65,
+          "effect": {
+            "command": "volume",
+            "value": 0.4
+          },
+          "source_onset_s": 1.0
+        },
+        {
+          "row": 7,
+          "instrument": 0,
+          "voice": null,
+          "note_midi": 64,
+          "effect": {
+            "command": "volume",
+            "value": 0.6
+          },
+          "source_onset_s": 1.02
+        },
+        {
+          "row": 10,
+          "instrument": 0,
+          "voice": null,
+          "note_midi": 62,
+          "effect": {
+            "command": "volume",
+            "value": 0.6
+          },
+          "source_onset_s": 1.56
+        },
+        {
+          "row": 10,
+          "instrument": 1,
+          "voice": null,
+          "note_midi": 64,
+          "effect": {
+            "command": "volume",
+            "value": 0.4
+          },
+          "source_onset_s": 1.58
+        },
+        {
+          "row": 13,
+          "instrument": 1,
+          "voice": null,
+          "note_midi": 62,
+          "effect": {
+            "command": "volume",
+            "value": 0.4
+          },
+          "source_onset_s": 2.02
+        },
+        {
+          "row": 13,
+          "instrument": 0,
+          "voice": null,
+          "note_midi": 59,
+          "effect": {
+            "command": "volume",
+            "value": 0.6
+          },
+          "source_onset_s": 2.04
+        },
+        {
+          "row": 17,
+          "instrument": 1,
+          "voice": null,
+          "note_midi": 59,
+          "effect": {
+            "command": "volume",
+            "value": 0.4
+          },
+          "source_onset_s": 2.58
+        },
+        {
+          "row": 17,
+          "instrument": 0,
+          "voice": null,
+          "note_midi": 57,
+          "effect": {
+            "command": "volume",
+            "value": 0.6
+          },
+          "source_onset_s": 2.6
+        },
+        {
+          "row": 19,
+          "instrument": 1,
+          "voice": null,
+          "note_midi": 57,
+          "effect": {
+            "command": "volume",
+            "value": 0.4
+          },
+          "source_onset_s": 3.04
+        },
+        {
+          "row": 20,
+          "instrument": 0,
+          "voice": null,
+          "note_midi": 55,
+          "effect": {
+            "command": "volume",
+            "value": 0.6
+          },
+          "source_onset_s": 3.08
+        },
+        {
+          "row": 23,
+          "instrument": 1,
+          "voice": null,
+          "note_midi": 55,
+          "effect": {
+            "command": "volume",
+            "value": 0.4
+          },
+          "source_onset_s": 3.6
+        },
+        {
+          "row": 23,
+          "instrument": 0,
+          "voice": null,
+          "note_midi": 57,
+          "effect": {
+            "command": "volume",
+            "value": 0.6
+          },
+          "source_onset_s": 3.62
+        }
+      ]
+    }
+  ],
+  "digest": "blake3:181a814d17f9fc04c9bc109df9e3290ed7a613dd6010978ee028c316522dd970"
+}

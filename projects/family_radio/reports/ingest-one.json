@@ -1,0 +1,80 @@
+{
+  "schema": "popit.family-radio.ingest-one/1",
+  "descriptor_mode": "synthetic, from a declared source specification",
+  "station": "dust-and-static",
+  "bpm": 96,
+  "rows_per_beat": 4,
+  "descriptors": [
+    "blake3:3093ebf761f8fa5dc51f4658362505ec5d3089b667be470c3d30e1e03565bbc9",
+    "blake3:c8d7045c55d0c6ecb6c172b3856ad72fd65c244b52673a5716542b7593f6bfe7"
+  ],
+  "mix": {
+    "digest": "blake3:0358247b1af122c293bdb49dfb22252fed03b1bfe89f4c9d3953be834be7b51f",
+    "weights": [
+      0.6,
+      0.4
+    ],
+    "f0_hz": 141.2,
+    "formants_hz": [
+      544.0,
+      1204.0,
+      2528.0
+    ],
+    "brightness": 0.388,
+    "mode": "instrument-melody"
+  },
+  "pattern": {
+    "digest": "blake3:181a814d17f9fc04c9bc109df9e3290ed7a613dd6010978ee028c316522dd970",
+    "rows": 16,
+    "seconds_per_row": 0.15625,
+    "max_quantisation_error_s": 0.07625,
+    "mean_quantisation_error_s": 0.03625
+  },
+  "stars": [
+    {
+      "layer": "instrument",
+      "value": 0.9733,
+      "ceiling": 0.85,
+      "refusal": "copy-not-version",
+      "state": "refused",
+      "digest": "blake3:27c471ac9f4f20be359026d12a22cce3bee3cc3381825123c825067bedf15e79"
+    },
+    {
+      "layer": "melody",
+      "value": 0.275,
+      "ceiling": 0.85,
+      "refusal": null,
+      "state": "held",
+      "digest": "blake3:b3ac67ac3895ba9884125ae45b4cdc53222a78e9e6f5a39c4c9aa729f4ac10e9"
+    },
+    {
+      "layer": "voice",
+      "value": 0.0,
+      "ceiling": 0.85,
+      "refusal": "layer-needs-full-transcription",
+      "state": "refused",
+      "digest": "blake3:bfbfea776097fd9053d3e80a3b61ef41143cc925d3f33648ffbe633d55959d93"
+    }
+  ],
+  "checks": {
+    "mixed_f0_matches_hand_computation": true,
+    "mixed_f1_matches_hand_computation": true,
+    "mixed_brightness_matches": true,
+    "mix_is_instrument_melody_because_b_is": true,
+    "pattern_bpm_is_the_chosen_one": true,
+    "rows_per_beat_is_four": true,
+    "note_count_preserved": true,
+    "every_row_keeps_source_onset": true,
+    "quantisation_error_is_measured": true,
+    "voice_star_is_refused_by_name": true,
+    "all_three_layers_present": true,
+    "every_star_dual_signed": true,
+    "no_held_star_exceeds_the_ceiling": true,
+    "above_ceiling_stars_are_refused_by_name": true,
+    "instrument_star_was_caught_by_its_own_ceiling": true
+  },
+  "refused_checks": [],
+  "state": "held",
+  "not_built": "no audio rendered: spectrogram_voice.synthesize runs on the Debian machine and is a separate ticketed act; this proves the pattern is ready to drive it",
+  "digest": "blake3:1fc94360d99369acacdecb25d825b25ece305dc57ec7ba7c6948cf4ce4f856fd"
+}
