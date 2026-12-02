@@ -1,0 +1,58 @@
+{
+  "schema": "popit.gta6-radio-facts/1",
+  "source": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI?action=raw",
+  "fetch": {
+    "state": "executed",
+    "size": "381853 /tmp/gta6.wiki",
+    "stats": "http:200 bytes:381853",
+    "driver_task": "task-0736",
+    "tls": true
+  },
+  "sections_read": [
+    {
+      "heading": "Music",
+      "chars": 6000
+    },
+    {
+      "heading": "Setting",
+      "chars": 5991
+    },
+    {
+      "heading": "Gameplay",
+      "chars": 5996
+    },
+    {
+      "heading": "Technology",
+      "chars": 6000
+    }
+  ],
+  "facts": [
+    {
+      "heading": "Music",
+      "text": "=== Music ===\n{{See also|Grand Theft Auto VI: The Album{{!}}''Grand Theft Auto VI: The Album''|Grand Theft Auto VI: Original Score{{!}}''Grand Theft Auto VI: Original Score''}}\n''Grand Theft Auto VI'' features various radio stations covering genres such as pop, country, hip-hop, African, Latin, classic rock, and metal."
+    },
+    {
+      "heading": "Music",
+      "text": "Radio stations like V-Rock, Flash FM, and Emotion 98.3 return from ''Vice City'' and 2006's ''Grand Theft Auto: Vice City Stories'', along with 1980s throwback station Vice City FM from 2009's ''Grand Theft Auto: Episodes from Liberty City''. The game includes \"Kamikazi\", a previously unreleased song by the American singer-songwriter D'Angelo, who died in 2025. According to ''Khaosod'', the inclusion of \"Si Phan Don Lovers Rock\", a Lao-Thai reggae-molam song by Srirajah Sound System, in the game was well received by fans of Lao and Thai music.\n\nLike previous entries in the series, Rockstar hir"
+    },
+    {
+      "heading": "Music",
+      "text": "Miami-Dade County natives and rappers Trina and Trick Daddy host hip hop radio station Dirty South Classics. \"Weird Al\" Yankovic voices the DJ for Vice City FM. Comedian Stavros Halkias portrays a host of the fictional right-wing talk radio station WKTT, which previously appeared in ''Grand Theft Auto IV''. Brazilian singer Anitta hosts ''Ask Dr."
+    },
+    {
+      "heading": "Music",
+      "text": "Nita'', a show on the talk station The Wipe in which she plays a doctor who answers questions about sex and relationships, with actress Barbie Ferreira voicing a character named Bobby who appears on the show. In a first for the series, players can listen to on-demand podcasts outside of a vehicle through their in-game smartphone.<ref>{{cite web |last=Bonthuys |first=Darryn |date=8 October 2026 |title=GTA 6 Reveals 6 Radio Stations, Plus Podcasts You Can Listen To On Foot |url=https://www.gamespot.com/articles/gta-6-reveals-6-radi"
+    },
+    {
+      "heading": "Technology",
+      "text": "=== Technology ===\n''Grand Theft Auto VI'' was built in the Rockstar Advanced Game Engine (RAGE), Rockstar's proprietary engine. It is Rockstar's first game specifically built for ninth-generation consoles, although ''Grand Theft Auto V'' was ported to the PlayStation 5 and Xbox Series X/S in 2022."
+    },
+    {
+      "heading": "Technology",
+      "text": "Rockstar similarly used the 2014 ports of ''Grand Theft Auto V'' to the PlayStation 4 and Xbox One as a way to become familiar with the console hardware before entering full production on ''Red Dead Redemption 2''. ''Grand Theft Auto VI'' is also playable on Xbox One via Xbox Cloud Gaming. Development heads Phil Hooker and Aaron Garbut said the technology developed for ''Grand Theft Auto VI'' would lay the groundwork for future game development, reducing the time between future Rockstar titles.\n\nNelson said the planned size and detail of the game's world meant a \"horrifying\" amount of work wou"
+    }
+  ],
+  "fact_count": 6,
+  "how_read": "kit carrier: ticketed Debian.run -> curl -> the machine's /tmp, then awk section extraction and sentence filter; not the harness's web_fetch",
+  "digest": "blake3:04e62648ac847599a58e4d64d5b8cd60b015ab964f878e8f48fd2e5a6777ee16"
+}

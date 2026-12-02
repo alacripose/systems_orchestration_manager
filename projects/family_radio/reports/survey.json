@@ -1,0 +1,866 @@
+{
+  "schema": "popit.family-radio-survey/1",
+  "corpus": {
+    "root": "F:/Documents/family_sound_registers/audio_ref",
+    "files": 32,
+    "bytes": 339952809,
+    "mib": 324.2,
+    "by_suffix": {
+      ".mp3": 32
+    },
+    "readability": {
+      ".mp3": {
+        "magic": "49443304",
+        "looks_like_mp3": true
+      }
+    },
+    "subdirectories": []
+  },
+  "search": {
+    "hits": {
+      "dialin": [
+        {
+          "path": "F:/Documents/popit-shell/apps.json",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "\"dialin\": {"
+        },
+        {
+          "path": "F:/Documents/popit-shell/app_base.py",
+          "relative_to": "popit-shell",
+          "line": 5,
+          "text": "able to use simple derivations cannot be allowed otheriwse things like the dialin app still"
+        },
+        {
+          "path": "F:/Documents/popit-shell/app_package.py",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "import dialin"
+        },
+        {
+          "path": "F:/Documents/popit-shell/calls.py",
+          "relative_to": "popit-shell",
+          "line": 94,
+          "text": "# ASCII. Match the display row first, then the same folded slug the dial-in uses."
+        },
+        {
+          "path": "F:/Documents/popit-shell/dialin.py",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "\"\"\"Civilian dial-in as a modern Secure Shell package."
+        },
+        {
+          "path": "F:/Documents/popit-shell/dialin_witness.py",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "# Owner witness for dial-in civilians."
+        },
+        {
+          "path": "F:/Documents/popit-shell/prose-requests.json",
+          "relative_to": "popit-shell",
+          "line": 11,
+          "text": "\"string\": \"DialIn\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/settings_package.py",
+          "relative_to": "popit-shell",
+          "line": 40,
+          "text": "import dialin"
+        },
+        {
+          "path": "F:/Documents/popit-shell/st.json",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "{\"schema\": \"popit.toast/1\", \"revision\": 1196, \"at\": \"2026-11-26T00:58:05+00:00\", \"probe\": {\"state\": \"live\", \"code\": \"\", \"detail\": \"\", \"window\": \"Freeb"
+        },
+        {
+          "path": "F:/Documents/popit-shell/state.json",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "{\"schema\": \"popit.toast/1\", \"revision\": 59, \"at\": \"2026-11-26T04:57:52+00:00\", \"probe\": {\"state\": \"live\", \"code\": \"\", \"detail\": \"\", \"window\": \"Freebuf"
+        },
+        {
+          "path": "F:/Documents/popit-shell/toast-state.json",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "{\"schema\": \"popit.toast/1\", \"revision\": 994, \"at\": \"2026-11-26T00:39:00+00:00\", \"probe\": {\"state\": \"live\", \"code\": \"\", \"detail\": \"\", \"window\": \"Freebu"
+        },
+        {
+          "path": "F:/Documents/popit-shell/toast.py",
+          "relative_to": "popit-shell",
+          "line": 161,
+          "text": "import dialin  # noqa: E402"
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_model.py",
+          "relative_to": "popit-shell",
+          "line": 13,
+          "text": "# A wide dial-in roster is authored by name, not by hand for every row."
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/app-packages.md",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "Every surface the shell serves is an app package: `dialin`, `settings`, `prose`, `archive`,"
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/app-store.json",
+          "relative_to": "popit-shell",
+          "line": 16,
+          "text": "\"name\": \"dialin\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/external-agents.md",
+          "relative_to": "popit-shell",
+          "line": 166,
+          "text": "a signed webhook/callback. None is present. The current `+1 (555)` dial-in values"
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/family-development-policy.md",
+          "relative_to": "popit-shell",
+          "line": 4,
+          "text": "honestly using the bridge with the debian machine over dialin with their local model, managing the cua"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/apps.json",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "{\"schema\": \"popit.app-packages/2\", \"publisher\": \"popit-publisher\", \"kinds\": [\"window\", \"phone\"], \"foreign\": {\"bridge\": {\"kind\": \"window page\", \"refuse"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/audit-table.json",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "{\"dialin\": {\"revision\": 182, \"ui_audit\": \"passed\", \"payload_digest\": \"blake3:65ac45bb5e4e61c19951f6303c47f812ac85c5d918bd4989e72ed95692a85c9e\", \"obser"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/check_witness_runtime.py",
+          "relative_to": "popit-shell",
+          "line": 14,
+          "text": "rows = app.dialin.bootstrap()"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/facts-run.json",
+          "relative_to": "popit-shell",
+          "line": 5,
+          "text": "\"package_digest\": \"app-dialin@196+blake3:c9a06e097a8ec1826591f5cc8525919eda09c3ef2585dbff4b6333b7927005d1\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/family-failures.json",
+          "relative_to": "popit-shell",
+          "line": 1860,
+          "text": "\"observed\": \"The Popit IDE was given its own window process (ide_window.py) that copied the shell's frameless mask, drag, resize and placement; the ow"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/find_dialin_hooks.py",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "for name in (\"dialin.py\", \"toast.py\", \"ui/phone.js\", \"calls.py\"):"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/inspect_dialin.py",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "paths = [root / name for name in (\"dialin.py\", \"ui/phone.js\", \"ui/toast.js\", \"calls.py\", \"toast.py\")]"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/inspect_dialin2.py",
+          "relative_to": "popit-shell",
+          "line": 14,
+          "text": "show(\"dialin.py\", r\"bootstrap|status|witness|verified|number|tone|civilian|roster|package\")"
+        }
+      ],
+      "spectrogram": [
+        {
+          "path": "F:/Documents/popit-shell/dialin_witness.py",
+          "relative_to": "popit-shell",
+          "line": 36,
+          "text": "\"spectrogram_voice.py\", \"voice_config.py\"):"
+        },
+        {
+          "path": "F:/Documents/popit-shell/spectrogram_voice.py",
+          "relative_to": "popit-shell",
+          "line": 11,
+          "text": "\"engine\": \"spectrogram\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice.py",
+          "relative_to": "popit-shell",
+          "line": 87,
+          "text": "class SpectrogramEngine:"
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_baseline.json",
+          "relative_to": "popit-shell",
+          "line": 126,
+          "text": "\"spectrogram\": {"
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_config.py",
+          "relative_to": "popit-shell",
+          "line": 20,
+          "text": "N_FFT = int(BASELINE[\"spectrogram\"][\"n_fft\"])"
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_frames.py",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "\"\"\"Phoneme-time frame synthesis for the family spectrogram voice."
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_piper.py",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "\"\"\"A Piper engine for the family voice, behind the same interface as the spectrogram one."
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_profiles.json",
+          "relative_to": "popit-shell",
+          "line": 7,
+          "text": "\"fallback\": \"spectrogram\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_roster.py",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "if engine != \"spectrogram\": raise RosterError(f\"{voice_type}: roster engine is {engine!r}, not spectrogram\")"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/auditor_block_b1.py",
+          "relative_to": "popit-shell",
+          "line": 51,
+          "text": "if str(row.get(\"engine\") or \"\") != \"spectrogram\":"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/check_voice_runtime.py",
+          "relative_to": "popit-shell",
+          "line": 4,
+          "text": "from spectrogram_voice import VoiceRefusal, synthesize"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/runtime_voice_check.py",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "from voice import VoiceService, Refused, SpectrogramEngine"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/spectrogram_part1.py",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "\"\"\"Deterministic spectrogram synthesis for every civilian voice type."
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/spectrogram_part2.py",
+          "relative_to": "popit-shell",
+          "line": 35,
+          "text": "if engine != \"spectrogram\" or engine in LEGACY_ENGINES:"
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/build_voice_baseline.py",
+          "relative_to": "popit-shell",
+          "line": 56,
+          "text": "old[\"spectrogram\"][\"derivation\"] = \"512/256 gives 32/16 ms frames at 16 kHz; each civilian profile uses a Piper corpus reference envelope extracted fr"
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/run_checks_hermetic.py",
+          "relative_to": "popit-shell",
+          "line": 27,
+          "text": "(\"12 distinct voices\", \"tools/test_spectrogram_voice.py\", 300),"
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/test_dialin_voice_engine.py",
+          "relative_to": "popit-shell",
+          "line": 23,
+          "text": "return {\"engine\": \"spectrogram\", \"digest\": \"blake3:direct\"}"
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/test_dialin_witness.py",
+          "relative_to": "popit-shell",
+          "line": 114,
+          "text": "assert heard[\"engine\"] == \"spectrogram\" and heard[\"corpus_voice\"], row[\"id\"]"
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/test_spectrogram_voice.py",
+          "relative_to": "popit-shell",
+          "line": 9,
+          "text": "import spectrogram_voice"
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/voice_replacement_selftest.py",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "\"\"\"Prove the civilian spectrogram replacement over the real roster.\"\"\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-1283ac86284757be.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "\"engine\": \"spectrogram\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-33519a059e7266da.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "\"engine\": \"spectrogram\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-354a61076578fa5b.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "\"engine\": \"spectrogram\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-437da5aa8f16faeb.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "\"engine\": \"spectrogram\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-55176d48de873a77.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 3,
+          "text": "\"engine\": \"spectrogram\","
+        }
+      ],
+      "axis_star": [
+        {
+          "path": "F:/Documents/brass-meridian/docs/FORKS-6.0.md",
+          "relative_to": "brass-meridian",
+          "line": 5,
+          "text": "## Loadout axis stars"
+        },
+        {
+          "path": "F:/Documents/brass-meridian/docs/MISSION.md",
+          "relative_to": "brass-meridian",
+          "line": 31,
+          "text": "2. Build the 34 point loadout with the six Axis star tags."
+        },
+        {
+          "path": "F:/Documents/brass-meridian/docs/QUESTIONS-6.0.md",
+          "relative_to": "brass-meridian",
+          "line": 105,
+          "text": "| Q-079 | What is the loadout budget? | 34 points, with axis stars for costly items. | owner answer, batch 4 | Evidence applied: the six named Axis st"
+        },
+        {
+          "path": "F:/Documents/brass-meridian/docs/RECONCILIATION.md",
+          "relative_to": "brass-meridian",
+          "line": 88,
+          "text": "| Q-079 | consistent | secure-shell server/stars.mjs | The six top-level Axis stars are presence, craft, evidence, standing, conduct and continuity. |"
+        },
+        {
+          "path": "F:/Documents/brass-meridian/docs/ROADMAP.md",
+          "relative_to": "brass-meridian",
+          "line": 79,
+          "text": "- 34-point loadouts with family axis stars."
+        },
+        {
+          "path": "F:/Documents/brass-meridian/docs/SCOPE.md",
+          "relative_to": "brass-meridian",
+          "line": 212,
+          "text": "Missing: 34-point item costs, six Axis star tags."
+        },
+        {
+          "path": "F:/Documents/brass-meridian/state/progress.json",
+          "relative_to": "brass-meridian",
+          "line": 574,
+          "text": "\"six Axis star tags\""
+        },
+        {
+          "path": "F:/Documents/brass-meridian/state/scope.json",
+          "relative_to": "brass-meridian",
+          "line": 541,
+          "text": "\"six Axis star tags\""
+        },
+        {
+          "path": "F:/Documents/brass-meridian/tools/questions-6.mjs",
+          "relative_to": "brass-meridian",
+          "line": 100,
+          "text": "row(4, \"Expedition\", \"What is the loadout budget?\", \"34 points, with axis stars for costly items.\", \"owner answer, batch 4\", \"Evidence applied: the si"
+        },
+        {
+          "path": "F:/Documents/brass-meridian/tools/reconcile-6.mjs",
+          "relative_to": "brass-meridian",
+          "line": 94,
+          "text": "\"Q-079\": [\"consistent\", \"secure-shell server/stars.mjs\", \"The six top-level Axis stars are presence, craft, evidence, standing, conduct and continuity"
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_profiles.json",
+          "relative_to": "popit-shell",
+          "line": 43,
+          "text": "\"why\": \"Their own LibriTTS speaker on the high-quality multi-speaker model: the right person at the better quality, scored by the Axis star.\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/civilians-from-openlock-brief.md",
+          "relative_to": "popit-shell",
+          "line": 17,
+          "text": "| \u00a713.4 | Civilian life is an Axis star: agents live through **cadence ticks, jobs, work, courts and learning trees**; institutions arise through part"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/popit-prose-detail.json",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "{\"hits\": [{\"file\": \"AGENTS.md\", \"line\": 2, \"rule\": \"em-dash\", \"text\": \"Permanent fixture, self-governance and current step \u2014 top of every family AGENT"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/prose-popit.json",
+          "relative_to": "popit-shell",
+          "line": 6979,
+          "text": "\"text\": \"| \\u00a713.4 | Civilian life is an Axis star: agents live through cadence ticks, jobs, work, courts and learning trees; insti\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/prose-popit2.json",
+          "relative_to": "popit-shell",
+          "line": 6944,
+          "text": "\"text\": \"| \\u00a713.4 | Civilian life is an Axis star: agents live through cadence ticks, jobs, work, courts and learning trees; insti\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/apply_kit_edits_6.py",
+          "relative_to": "popit-shell",
+          "line": 23,
+          "text": "patch(HERE / \"axis_star_presentation.py\", ["
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/axis_star_presentation.py",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "\"\"\"Present the six Axis stars for civ01 with the evidence behind each reading."
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/civilian-audit/report.json",
+          "relative_to": "popit-shell",
+          "line": 611,
+          "text": "\"text\": \"that a refusal can be a valid system outcome rather than a failure to be hidden. ## 13.4 Civilian life as a verification dimension One of the"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/prose/ui-check.json",
+          "relative_to": "popit-shell",
+          "line": 7777,
+          "text": "\"text\": \"| \\u00a713.4 | Civilian life is an Axis star: agents live through cadence ticks, jobs, work, courts and learning trees; insti\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/prose/ui-final.json",
+          "relative_to": "popit-shell",
+          "line": 6979,
+          "text": "\"text\": \"| \\u00a713.4 | Civilian life is an Axis star: agents live through cadence ticks, jobs, work, courts and learning trees; insti\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/brass-meridian/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 2553,
+          "text": "\"text\": \"34 points, with axis stars for costly items.\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/openlock_modern/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 8354,
+          "text": "\"text\": \"One of the six Axis stars is the civilian lived-verification star: persistent civilians live through an authoritative ca\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/popit-shell/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 6094,
+          "text": "\"text\": \"| \u00a713.4 | Civilian life is an Axis star: agents live through cadence ticks, jobs, work, courts and learning trees; insti\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/secure_shell_v2/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 10165,
+          "text": "\"text\": \"The civilian lived-verification star is one of the six Axis stars. It validates a population that experiences an authori\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/testport1/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 5300,
+          "text": "\"text\": \"One of the six Axis stars is the civilian lived-verification star: persistent civilians live through an authoritative ca\""
+        }
+      ],
+      "libritts": [
+        {
+          "path": "F:/Documents/popit-shell/voice_baseline.json",
+          "relative_to": "popit-shell",
+          "line": 215,
+          "text": "\"id\": \"en_US-libritts_r-medium\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_piper.py",
+          "relative_to": "popit-shell",
+          "line": 60,
+          "text": "\"libritts\": CORPUS / \"en_US-libritts_r-medium.onnx\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/voice_profiles.json",
+          "relative_to": "popit-shell",
+          "line": 39,
+          "text": "\"corpus_voice\": \"libritts_r-s675\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/piper-voices.json",
+          "relative_to": "popit-shell",
+          "line": 2225,
+          "text": "\"en_US-libritts-high\": {"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/piper_corpus_download.sh",
+          "relative_to": "popit-shell",
+          "line": 5,
+          "text": "for voice in en_US-libritts_r-medium en_US-lessac-medium en_US-ryan-medium en_US-hfc_female-medium en_US-hfc_male-medium en_US-joe-medium en_GB-alba-m"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/piper_corpus_generate.sh",
+          "relative_to": "popit-shell",
+          "line": 7,
+          "text": "printf \"=== libritts_r speaker %s"
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/build_voice_baseline.py",
+          "relative_to": "popit-shell",
+          "line": 19,
+          "text": "cast_refs = [row for row in refs if row[\"model\"] == \"en_US-libritts_r-medium\"]"
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/piper_corpus.py",
+          "relative_to": "popit-shell",
+          "line": 10,
+          "text": "\"en_US-libritts_r-medium\": \"models/piper-corpus\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-1283ac86284757be.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s225\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-33519a059e7266da.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s675\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-354a61076578fa5b.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s450\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-437da5aa8f16faeb.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 23,
+          "text": "\"source_reference\": \"libritts_r-s375\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-55176d48de873a77.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s375\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-57dc95447c85da43.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s150\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-5fa66814694101cb.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s300\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-68e20de5ec90f091.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s825\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-6afb9fa327fb8515.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s750\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-757c113cec5bdeac.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s600\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-7de1da1170d0ae5d.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s525\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-82643478a70df556.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s375\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-a1c96064e6713acd.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s75\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-a2768833d4678ebe.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s150\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-ab0ef1b80a6485f6.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s525\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-c6bae8080e10fa67.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s525\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/voice/phone-e6135ca3d3699f23.receipt.json",
+          "relative_to": "popit-shell",
+          "line": 28,
+          "text": "\"source_reference\": \"libritts_r-s375\","
+        }
+      ],
+      "tracker": [
+        {
+          "path": "F:/Documents/brass-meridian/docs/ARCHITECTURE.md",
+          "relative_to": "brass-meridian",
+          "line": 9,
+          "text": "The core has no dependencies and no browser access. It compiles to a wasm module of about 65 KB with `wasm32-unknown-unknown`."
+        },
+        {
+          "path": "F:/Documents/popit-blender/tickets/T-0006-landing.md",
+          "relative_to": "popit-blender",
+          "line": 18,
+          "text": "Plex Mono captions, no framework, no tracker."
+        },
+        {
+          "path": "F:/Documents/popit-blender/artifacts/tmp/patch7-post6/scripts/startup/bl_ui/space_userpref.py",
+          "relative_to": "popit-blender",
+          "line": 2721,
+          "text": "# None of the core add-ons are expected to have tracker info (glTF is the exception)."
+        },
+        {
+          "path": "F:/Documents/popit-shell/driver/driver_turn.py",
+          "relative_to": "popit-shell",
+          "line": 4,
+          "text": "arrives as model output plus the runlogs it should see; this module"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/family-failures.json",
+          "relative_to": "popit-shell",
+          "line": 1168,
+          "text": "\"artifact\": \"['artifacts/vpk-tracker/logs/manifest-1422456-322100466064667547-20261118T222648Z.log']\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/landing.py",
+          "relative_to": "popit-shell",
+          "line": 508,
+          "text": "// it already had. The worker takes over the document and the module and always asks the server"
+        },
+        {
+          "path": "F:/Documents/popit-shell/tools/record_surface_incident.py",
+          "relative_to": "popit-shell",
+          "line": 5,
+          "text": "written next to it, and the gate that now refuses it is named with the digest of its module."
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/civilian-audit/report.json",
+          "relative_to": "popit-shell",
+          "line": 1155,
+          "text": "\"text\": \"Blender Forge theming: what is confirmed, what is not Scope discipline: the previous agent inspected a different project. This report does no"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/driver/driver_turn.py",
+          "relative_to": "popit-shell",
+          "line": 4,
+          "text": "arrives as model output plus the runlogs it should see; this module"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/driver/freebuff-day.json",
+          "relative_to": "popit-shell",
+          "line": 4323,
+          "text": "\"parts_json\": \"[{\\\"kind\\\":\\\"reasoning\\\",\\\"id\\\":\\\"p1-34a9f4a0\\\",\\\"text\\\":\\\"The user is not asking me to implement yet \u2014 this is their assessment and pr"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/mission/app-store-read.json",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "{\"tools/app_store.py\": {\"path\": \"F:\\\\Documents\\\\popit-shell\\\\tools\\\\app_store.py\", \"content\": \"\\\"\\\"\\\"Build the landing pages' app package store from t"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/toast/edge-audit/Default/Extensions/ghbmnnjooekpmoecnnnilnnbdlolhkhi/1.112.1_0/offscreendocument_main.js",
+          "relative_to": "popit-shell",
+          "line": 243,
+          "text": "function sm(a,b){return Promise.resolve(a.A.promise).then(function(c){var d=new MessageChannel;return(new Promise(function(e){d.port1.onmessage=functi"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/toast/edge-audit/Default/Extensions/ghbmnnjooekpmoecnnnilnnbdlolhkhi/1.112.1_0/service_worker_bin_prod.js",
+          "relative_to": "popit-shell",
+          "line": 241,
+          "text": "function pm(){return new X(function(a,b){chrome.storage.local.remove(\"optedInUserOuid\",function(){chrome.runtime.lastError?b(Error(chrome.runtime.last"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/toast/edge-audit/Default/Extensions/dpadflhmiohjfhhaehelneimpllfbpcg/0.0.5_0/contents.4683de87.js",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "(()=>{function e(e,t,n,o){Object.defineProperty(e,t,{get:n,set:o,enumerable:!0,configurable:!0})}var t=\"undefined\"!=typeof globalThis?globalThis:\"unde"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/toast/edge-audit/Default/Extensions/dpadflhmiohjfhhaehelneimpllfbpcg/0.0.5_0/contents.c10c11b1.js",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "(()=>{function e(e,t,n,o){Object.defineProperty(e,t,{get:n,set:o,enumerable:!0,configurable:!0})}var t=\"undefined\"!=typeof globalThis?globalThis:\"unde"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/toast/edge-audit/Default/Extensions/dpadflhmiohjfhhaehelneimpllfbpcg/0.0.5_0/manifest.json",
+          "relative_to": "popit-shell",
+          "line": 34,
+          "text": "\"key\": \"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEApV7EhyKG3Xsh0TngxDFgLG/l+3fbOoPmyMA1efRl6MdTGeBY98rShAD9oChH2lfWm5lDT+0uOOypOL1/pzy9ucFs3MCSocrlLF"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/toast/edge-audit/Default/Extensions/dpadflhmiohjfhhaehelneimpllfbpcg/0.0.5_0/popup.49fbeb31.js",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "function e(e,t,n,o){Object.defineProperty(e,t,{get:n,set:o,enumerable:!0,configurable:!0})}function t(e){return e&&e.__esModule?e.default:e}var n=\"und"
+        },
+        {
+          "path": "F:/Documents/popit-shell/runlogs/toast/edge-audit/Default/Extensions/dpadflhmiohjfhhaehelneimpllfbpcg/0.0.5_0/tabs/upload.fff2005f.js",
+          "relative_to": "popit-shell",
+          "line": 1,
+          "text": "function e(e,t,n,o){Object.defineProperty(e,t,{get:n,set:o,enumerable:!0,configurable:!0})}var t=\"undefined\"!=typeof globalThis?globalThis:\"undefined\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/ala-system/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 64,
+          "text": "\"text\": \"pointed at it. Nothing in this module opens, lists, or hashes anything inside a\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/ala_civ_bots_prototype/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 7340,
+          "text": "\"text\": \"A mod may provide structured sensor records where these are analogous to normal player senses, but the sensor interface \""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/civilian-restore/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 2548,
+          "text": "\"text\": \"The SWF ownership audit explicitly identifies it as the ingest module, not the runtime owner; Secure Shell v2 owns the f\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/db-mc-indev/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 2817,
+          "text": "\"text\": \"float cover = 0.0; if (ray.y > 0.005 && cloud.w > 1.0 && cloud2.w > 1.0) { // The family's ladder (`cloud_cubes::rung_for`): a rung is drawn "
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/deadlock-model-forge/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 57,
+          "text": "\"C:\\\\Users\\\\ala\\\\Documents\\\\deadlock-model-forge\\\\tickets\\\\TICKET-0034-vpk-tracker.md\","
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/dl-enclave/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 8887,
+          "text": "\"text\": \"What this document is not. It is not a design for new modules. Anything not found in the survey is\""
+        },
+        {
+          "path": "F:/Documents/popit-shell/docs/prose/planet-shploingus/inventory.json",
+          "relative_to": "popit-shell",
+          "line": 13486,
+          "text": "\"text\": \"L9 [D4] \u2014 where it lives. X gains a X module (integer, no floats, no\""
+        }
+      ]
+    },
+    "scanned": [
+      {
+        "root": "F:\\Documents\\brass-meridian",
+        "state": "searched",
+        "text_files": 88
+      },
+      {
+        "root": "F:\\Documents\\deadlock-classic",
+        "state": "searched",
+        "text_files": 238
+      },
+      {
+        "root": "F:\\Documents\\popit-blender",
+        "state": "searched",
+        "text_files": 131
+      },
+      {
+        "root": "F:\\Documents\\popit-shell",
+        "state": "searched",
+        "text_files": 3736
+      },
+      {
+        "root": "F:\\Documents\\civilian-restore",
+        "state": "searched",
+        "text_files": 377
+      },
+      {
+        "root": "F:\\Documents\\laya-cua-agent",
+        "state": "searched",
+        "text_files": 52
+      },
+      {
+        "root": "F:\\Documents\\AWA3D",
+        "state": "searched",
+        "text_files": 828
+      },
+      {
+        "root": "C:\\Users\\ala\\Documents\\deadlock-model-forge",
+        "state": "searched",
+        "text_files": 1496
+      },
+      {
+        "root": "C:\\Users\\ala\\Documents\\soul-lens",
+        "state": "searched",
+        "text_files": 1092
+      },
+      {
+        "root": "C:\\Users\\ala\\Documents\\openlock_modern",
+        "state": "searched",
+        "text_files": 272
+      },
+      {
+        "root": "C:\\Users\\ala\\Documents\\secure_shell_v2",
+        "state": "searched",
+        "text_files": 181
+      },
+      {
+        "root": "C:\\Users\\ala\\Documents\\db-mc-indev",
+        "state": "searched",
+        "text_files": 31046
+      }
+    ],
+    "searched_roots": [
+      "F:\\Documents\\brass-meridian",
+      "F:\\Documents\\deadlock-classic",
+      "F:\\Documents\\popit-blender",
+      "F:\\Documents\\popit-shell",
+      "F:\\Documents\\civilian-restore",
+      "F:\\Documents\\laya-cua-agent",
+      "F:\\Documents\\AWA3D",
+      "C:\\Users\\ala\\Documents\\deadlock-model-forge",
+      "C:\\Users\\ala\\Documents\\soul-lens",
+      "C:\\Users\\ala\\Documents\\openlock_modern",
+      "C:\\Users\\ala\\Documents\\secure_shell_v2",
+      "C:\\Users\\ala\\Documents\\db-mc-indev"
+    ]
+  },
+  "design_prerequisites": {
+    "dialin_renderer_located": true,
+    "spectrogram_renderer_located": true,
+    "axis_star_machinery_located": true
+  },
+  "blocked_on": [],
+  "digest": "blake3:c9de7615b214d4b1aa38e63765c126ffb39ada71d4f9ccda654ae2f328a4c2bc"
+}

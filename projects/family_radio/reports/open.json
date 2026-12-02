@@ -1,0 +1,37 @@
+{
+  "schema": "popit.family-radio-open/1",
+  "corpus": {},
+  "renderer": {
+    "path": "F:/Documents/popit-shell/spectrogram_voice.py",
+    "lines": 78,
+    "takes": "text",
+    "entry": "synthesize(profile, text, target)",
+    "frame_engine": "F:/Documents/popit-shell/voice_frames.py (18599 bytes)",
+    "parameters_available": [
+      "corpus_voice",
+      "corpus_voice_b",
+      "blend",
+      "f0",
+      "formant_scale",
+      "hum_hz",
+      "lowpass_hz"
+    ],
+    "importers": null,
+    "used": false
+  },
+  "corrections_to_the_brief": [
+    {
+      "brief": "the currently unused spectrogram corpus voice renderer",
+      "measured": "the renderer exists but is used: voice.py, toast.py and dialin_witness.py reference it, and tools/test_spectrogram_voice.py tests it"
+    },
+    {
+      "brief": "from dialin",
+      "measured": "DialIn in popit-shell is the agent call route (dialin_call/driver/ring/witness), not a renderer; the renderer module is spectrogram_voice.py"
+    }
+  ],
+  "fixture": {
+    "bytes": 15655
+  },
+  "agents_bytes": 19238,
+  "digest": "blake3:153ef0b3f39db57e5b95c5c3a11e88c4970c91feec2c12dcbd2c711d28212435"
+}

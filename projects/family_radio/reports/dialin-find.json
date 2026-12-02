@@ -1,0 +1,655 @@
+{
+  "schema": "popit.dialin-find/1",
+  "shell": "F:/Documents",
+  "how_the_shell_was_resolved": "devkit.pin.SOURCE -> parents[2]",
+  "walk": {
+    "visited": 14153,
+    "skipped_dirs": 160,
+    "timed_out": false,
+    "files_seen": 156736,
+    "seconds": 134.3
+  },
+  "skipped_directories": [
+    ".git",
+    ".mypy_cache",
+    ".pytest_cache",
+    ".ruff_cache",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "target"
+  ],
+  "named_files": [
+    {
+      "path": "_skills-audit/claude-skills/plugins/media-processing/skills/listening-to-music/scripts/spectrogram.py",
+      "suffix": ".py",
+      "bytes": 3545,
+      "lines": 122,
+      "head": [
+        "#!/usr/bin/env python3",
+        "\"\"\"Look at a recording: CQT spectrogram (note axis) + pYIN lead line + chroma, and save the features.",
+        "",
+        "  python3 spectrogram.py take.wav --out take.png [--start 0 --dur 25] [--from-onset]",
+        "          [--pyin-floor G3 --pyin-ceiling C6] [--label \"v3\"] [--t0 57]",
+        ""
+      ],
+      "defines": []
+    },
+    {
+      "path": "_skills-audit/claude-skills/listening-to-music/scripts/spectrogram.py",
+      "suffix": ".py",
+      "bytes": 3545,
+      "lines": 122,
+      "head": [
+        "#!/usr/bin/env python3",
+        "\"\"\"Look at a recording: CQT spectrogram (note axis) + pYIN lead line + chroma, and save the features.",
+        "",
+        "  python3 spectrogram.py take.wav --out take.png [--start 0 --dur 25] [--from-onset]",
+        "          [--pyin-floor G3 --pyin-ceiling C6] [--label \"v3\"] [--t0 57]",
+        ""
+      ],
+      "defines": []
+    },
+    {
+      "path": "systems_orchestration_manager/probes/dialin_find.py",
+      "suffix": ".py",
+      "bytes": 7548,
+      "lines": 178,
+      "head": [
+        "\"\"\"Find the named renderer by filename first, then read only the files that could be it.",
+        "",
+        "The first version of this probe read the contents of every text file under popit-shell and had to be",
+        "killed twice for running past ten minutes. That was the wrong order: a renderer called \"dialin\" or a",
+        "\"spectrogram\" module is named in its own filename, so the cheap pass answers the question and the",
+        "expensive pass only runs on candidates."
+      ],
+      "defines": [
+        "main",
+        "walk"
+      ]
+    },
+    {
+      "path": "systems_orchestration_manager/probes/dialin_locate.py",
+      "suffix": ".py",
+      "bytes": 7519,
+      "lines": 169,
+      "head": [
+        "\"\"\"Locate the dialin / spectrogram voice renderer the owner named, now that the target is known.",
+        "",
+        "The owner answered that it is in **popit-shell**, and that the dev kit would have answered the question.",
+        "The kit's own constants say why: `devkit.pin.SOURCE` is",
+        "`F:/Documents/popit-shell/tools/cua_devkit` and `devkit.prose.SHELL` is `F:/Documents`, so popit-shell",
+        "is the family shell this kit is taken from, not a sibling of equal distance."
+      ],
+      "defines": [
+        "main",
+        "module_readers",
+        "scan"
+      ]
+    },
+    {
+      "path": "popit-shell/dialin.py",
+      "suffix": ".py",
+      "bytes": 24889,
+      "lines": 530,
+      "head": [
+        "\"\"\"Civilian dial-in as a modern Secure Shell package.",
+        "",
+        "Every agent is a civilian with a number allocated under the local private key. The dial-in is",
+        "one modern package directory: canonical `manifest.json`, a separate `payload.bin`, and the",
+        "identity `name@revision+blake3:<hex>`. The payload is the current hash-pinned surface document",
+        "(`secure-shell.surface/<32 hex>`), so the reader verifies the package before it reads any row."
+      ],
+      "defines": [
+        "CivilianDialin",
+        "Refused",
+        "_canonical",
+        "_kept",
+        "_slug",
+        "canonical_json",
+        "format_id",
+        "package_digest",
+        "witness_line"
+      ]
+    },
+    {
+      "path": "popit-shell/dialin_witness.py",
+      "suffix": ".py",
+      "bytes": 20748,
+      "lines": 376,
+      "head": [
+        "# Owner witness for dial-in civilians.",
+        "#",
+        "# A witness is not a list row and not a DTMF tone. The owner hears the exact",
+        "# civilian voice line, then confirms the audition receipt. The ledger binds the",
+        "# civilian, package identity, voice profile, line and audio/receipt digests and",
+        "# carries two distinct Ed25519 signatures over the same record."
+      ],
+      "defines": [
+        "Refused",
+        "WitnessLedger",
+        "_b3",
+        "_canon",
+        "_voice_code_digest"
+      ]
+    },
+    {
+      "path": "popit-shell/spectrogram_voice.py",
+      "suffix": ".py",
+      "bytes": 4337,
+      "lines": 79,
+      "head": [
+        "from __future__ import annotations",
+        "import io, json, pathlib, wave",
+        "import numpy as np",
+        "from voice_config import BASELINE, BASELINE_PATH, HUM, LOWPASS, RATE, VoiceRefusal, _b3, _refuse",
+        "from voice_model import _voice",
+        "from voice_frames import _frames_for, _normalize, _resynthesize"
+      ],
+      "defines": [
+        "_receipt",
+        "synthesize",
+        "verify_receipt"
+      ]
+    },
+    {
+      "path": "popit-shell/tools/dialin_call.py",
+      "suffix": ".py",
+      "bytes": 6351,
+      "lines": 148,
+      "head": [
+        "\"\"\"Talk to a family agent over DialIn, with the signed envelope the join route requires.",
+        "",
+        "`/api/toast/call/join` admits a signed package, `/api/toast/call/say` carries a turn onto the",
+        "call, `/api/toast/call/turns` reads what came back and `/api/toast/call/leave` drops the",
+        "harness. A driver reached by a bare command is not on a call, so its reply is not on the",
+        "record; this is the channel that puts both sides on one."
+      ],
+      "defines": [
+        "join",
+        "keygen",
+        "main",
+        "post"
+      ]
+    },
+    {
+      "path": "popit-shell/tools/dialin_driver.py",
+      "suffix": ".py",
+      "bytes": 15321,
+      "lines": 327,
+      "head": [
+        "\"\"\"The Debian driver's end of a DialIn call.",
+        "",
+        "This is the source of truth for `~/.dialin/driver.py` on the Debian box. It is deliberately",
+        "self-contained: the standard library, the box's own `openssl` for the Ed25519 signature, and",
+        "the box's own `ollama` for the words. Nothing here imports the Windows checkout, because the",
+        "point of the channel is that the driver answers from where it is."
+      ],
+      "defines": [
+        "answer",
+        "ask",
+        "canonical",
+        "clean",
+        "envelope",
+        "facts",
+        "hits",
+        "main",
+        "openssl",
+        "post",
+        "public_from",
+        "sign_bytes"
+      ]
+    },
+    {
+      "path": "popit-shell/tools/dialin_push.py",
+      "suffix": ".py",
+      "bytes": 3463,
+      "lines": 90,
+      "head": [
+        "\"\"\"Put the driver's DialIn client and the tell lexicon on the Debian box.",
+        "",
+        "The bridge carries one command per run, and a 60 KiB lexicon does not fit in one command line,",
+        "so the files travel as base64 in bounded chunks. Both ends are measured: the SHA-256 of what the",
+        "box now holds is printed next to the local digest, and a mismatch is a refusal rather than a",
+        "silent half-write."
+      ],
+      "defines": [
+        "bridge",
+        "digest",
+        "main",
+        "push",
+        "remote_digest"
+      ]
+    },
+    {
+      "path": "popit-shell/tools/dialin_ring.py",
+      "suffix": ".py",
+      "bytes": 9446,
+      "lines": 222,
+      "head": [
+        "\"\"\"Ring the owner's phone from the Debian box, over the shell's external-agent line.",
+        "",
+        "This is the source of truth for `~/.dialin/ringer.py` on the box. Two acts, both signed with",
+        "the box's own Ed25519 key:",
+        "",
+        "    enroll  one one-time code, a signed `popit.agent-registration/1`, and the box becomes a"
+      ],
+      "defines": [
+        "canonical",
+        "enroll",
+        "main",
+        "openssl",
+        "post",
+        "public_from",
+        "remember",
+        "sign",
+        "tone",
+        "utc"
+      ]
+    },
+    {
+      "path": "popit-shell/tools/test_dialin_voice_engine.py",
+      "suffix": ".py",
+      "bytes": 4285,
+      "lines": 125,
+      "head": [
+        "from __future__ import annotations",
+        "",
+        "import pathlib",
+        "import sys",
+        "import threading",
+        ""
+      ],
+      "defines": [
+        "FakeArchive",
+        "FakeCalls",
+        "FakeDialin",
+        "FakeMic",
+        "FakeVoice",
+        "main"
+      ]
+    },
+    {
+      "path": "popit-shell/tools/test_dialin_witness.py",
+      "suffix": ".py",
+      "bytes": 10693,
+      "lines": 227,
+      "head": [
+        "\"\"\"Witness every dial-in civilian through the real route and verify the ledger.\"\"\"",
+        "from __future__ import annotations",
+        "import base64",
+        "import copy",
+        "import json",
+        "import pathlib"
+      ],
+      "defines": [
+        "Archive",
+        "Fake",
+        "Fixture",
+        "post"
+      ]
+    },
+    {
+      "path": "popit-shell/tools/test_spectrogram_voice.py",
+      "suffix": ".py",
+      "bytes": 3745,
+      "lines": 77,
+      "head": [
+        "import base64",
+        "import json",
+        "import pathlib",
+        "import sys",
+        "",
+        "ROOT = pathlib.Path(__file__).resolve().parents[1]"
+      ],
+      "defines": []
+    },
+    {
+      "path": "popit-shell/runlogs/find_dialin_hooks.py",
+      "suffix": ".py",
+      "bytes": 572,
+      "lines": 10,
+      "head": [
+        "import pathlib, re",
+        "root = pathlib.Path(\"F:/Documents/popit-shell\")",
+        "for name in (\"dialin.py\", \"toast.py\", \"ui/phone.js\", \"calls.py\"):",
+        "    path = root / name",
+        "    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")",
+        "    print(\"\\n====\", name, \"====\")"
+      ],
+      "defines": []
+    },
+    {
+      "path": "popit-shell/runlogs/inspect_dialin.py",
+      "suffix": ".py",
+      "bytes": 693,
+      "lines": 14,
+      "head": [
+        "import json, pathlib, re",
+        "root = pathlib.Path(\"F:/Documents/popit-shell\")",
+        "paths = [root / name for name in (\"dialin.py\", \"ui/phone.js\", \"ui/toast.js\", \"calls.py\", \"toast.py\")]",
+        "for path in paths:",
+        "    print(json.dumps({\"path\": str(path), \"exists\": path.exists(), \"bytes\": path.stat().st_size if path.exists(",
+        "for path in paths:"
+      ],
+      "defines": []
+    },
+    {
+      "path": "popit-shell/runlogs/inspect_dialin2.py",
+      "suffix": ".py",
+      "bytes": 840,
+      "lines": 18,
+      "head": [
+        "import json, pathlib, re",
+        "root = pathlib.Path(\"F:/Documents/popit-shell\")",
+        "def show(name, pattern, limit=250):",
+        "    path = root / name",
+        "    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")",
+        "    print(\"\\n\" + \"=\"*24, name, \"=\"*24)"
+      ],
+      "defines": [
+        "show"
+      ]
+    },
+    {
+      "path": "popit-shell/runlogs/spectrogram_part1.py",
+      "suffix": ".py",
+      "bytes": 5463,
+      "lines": 119,
+      "head": [
+        "\"\"\"Deterministic spectrogram synthesis for every civilian voice type.",
+        "",
+        "The baseline and parameters come from voice_baseline.json, which is built from",
+        "the retained Angel/Imani captures and brass-meridian/src/audio.ts. Legacy TTS",
+        "engines and legacy voice-model files are refused before any audio is written.",
+        "\"\"\""
+      ],
+      "defines": [
+        "VoiceRefusal",
+        "_b3",
+        "_formant_gain",
+        "_frames_for",
+        "_magnitude",
+        "_seed",
+        "_voice"
+      ]
+    },
+    {
+      "path": "popit-shell/runlogs/spectrogram_part2.py",
+      "suffix": ".py",
+      "bytes": 5456,
+      "lines": 108,
+      "head": [
+        "def _resynthesize(frames: list[np.ndarray], seed: int) -> np.ndarray:",
+        "    if not frames:",
+        "        frames = [np.zeros_like(FREQS)]",
+        "    out = np.zeros((len(frames) - 1) * HOP + N_FFT, dtype=np.float64)",
+        "    state = seed & 0x7FFFFFFF",
+        "    phase = np.zeros_like(FREQS)"
+      ],
+      "defines": [
+        "_normalize",
+        "_receipt",
+        "_refuse",
+        "_resynthesize",
+        "synthesize",
+        "verify_receipt"
+      ]
+    },
+    {
+      "path": "popit-shell/runlogs/witness/selftest-fixture/dialin.json",
+      "suffix": ".json",
+      "bytes": 66148,
+      "lines": 1302,
+      "head": [
+        "{",
+        "  \"schema\": \"popit.civilian-roster/1\",",
+        "  \"civilians\": [",
+        "    {",
+        "      \"id\": \"alacrity\",",
+        "      \"name\": \"Alacrity\","
+      ],
+      "defines": []
+    },
+    {
+      "path": "popit-shell/runlogs/toast/dialin.json",
+      "suffix": ".json",
+      "bytes": 64033,
+      "lines": 1326,
+      "head": [
+        "{",
+        "  \"schema\": \"popit.civilian-roster/1\",",
+        "  \"civilians\": [",
+        "    {",
+        "      \"id\": \"alacrity\",",
+        "      \"name\": \"Alacrity\","
+      ],
+      "defines": []
+    },
+    {
+      "path": "popit-shell/runlogs/toast/launch-dialin.log",
+      "suffix": ".log",
+      "bytes": 364174
+    },
+    {
+      "path": "popit-shell/runlogs/toast/reauth-dialin.log",
+      "suffix": ".log",
+      "bytes": 8002
+    },
+    {
+      "path": "popit-shell/logs/authority/2026-11-25-dialin-rebuild-ownership.jsonl",
+      "suffix": ".jsonl",
+      "bytes": 2487
+    },
+    {
+      "path": "popit-shell/logs/authority/2026-11-26-dialin-call-and-phone-line.jsonl",
+      "suffix": ".jsonl",
+      "bytes": 6869
+    },
+    {
+      "path": "popit-shell/data/probes/2026-11-25-dialin-rebuild-handover.md",
+      "suffix": ".md",
+      "bytes": 4009,
+      "lines": 72,
+      "head": [
+        "# Dialin stops being hand-rolled: the rebuild is the CUA driver's work",
+        "",
+        "Date: 2026-11-25. Project: `F:\\Documents\\popit-shell`. Shell: `python toast.py` (PID 23388),",
+        "desk origin `https://<host>:5210`, loopback view `http://127.0.0.1:5207`.",
+        "",
+        "## What the owner retired"
+      ],
+      "defines": []
+    },
+    {
+      "path": "popit-shell/data/probes/2026-11-25-dialin-rebuild-handover.py",
+      "suffix": ".py",
+      "bytes": 5954,
+      "lines": 127,
+      "head": [
+        "#!/usr/bin/env python3",
+        "\"\"\"Hand the dialin rebuild to the CUA driver: dialin is not to be hand-rolled any more.",
+        "",
+        "The owner, verbatim: *\"the expectation was that the dialin would stop being handrolled in it's",
+        "entirety and the cua drivers would take ver the work to rebuild the application from the",
+        "settings app package\"*."
+      ],
+      "defines": [
+        "main",
+        "origin",
+        "token"
+      ]
+    },
+    {
+      "path": "popit-shell/artifacts/receipts/dialin-window.png",
+      "suffix": ".png",
+      "bytes": 3067
+    },
+    {
+      "path": "civilian-restore/tickets/RESTORE-0004-dialin-live-communication-and-interjection.md",
+      "suffix": ".md",
+      "bytes": 1618,
+      "lines": 27,
+      "head": [
+        "# RESTORE-0004 \u2014 Dialin live communication and owner interjection",
+        "",
+        "**State:** dependent campaign workstream",
+        "",
+        "## Objective",
+        ""
+      ],
+      "defines": []
+    },
+    {
+      "path": "civilian-restore/runlogs/driver/dialin_open.py",
+      "suffix": ".py",
+      "bytes": 2616,
+      "lines": 61,
+      "head": [
+        "\"\"\"Dial both parties in on the Debian desk and open the line that carries the round trip.",
+        "",
+        "Runs on the machine, through the desk's own routes. A stale line for the same agent is retired by",
+        "hangup first, because the desk allows one open line per agent and a refusal names the line holding it.",
+        "\"\"\"",
+        "import json"
+      ],
+      "defines": [
+        "main",
+        "open_line",
+        "post"
+      ]
+    },
+    {
+      "path": "civilian-restore/runlogs/driver/dialin_probe.py",
+      "suffix": ".py",
+      "bytes": 1493,
+      "lines": 41,
+      "head": [
+        "\"\"\"Read the dial-in desk's own state on the machine: what it trusts, what line is open, what it needs.",
+        "",
+        "Run on the Debian machine only. It reads the desk's loopback listener and its own register files;",
+        "it performs no act.",
+        "",
+        "    python3 dialin_probe.py"
+      ],
+      "defines": [
+        "main"
+      ]
+    },
+    {
+      "path": "civilian-restore/logs/records/2026-11-30-dialin-roundtrip.jsonl",
+      "suffix": ".jsonl",
+      "bytes": 2788
+    },
+    {
+      "path": "civilian-restore/logs/authority/2026-11-30-dialin-obstacles.jsonl",
+      "suffix": ".jsonl",
+      "bytes": 2744
+    },
+    {
+      "path": "civilian-restore/artifacts/session/box-dialin-state.sh",
+      "suffix": ".sh",
+      "bytes": 205,
+      "lines": 3,
+      "head": [
+        "ls -l ~/.dialin 2>/dev/null | head -10 || echo \"no ~/.dialin\"",
+        "python3 -c \"import json,pathlib; p=pathlib.Path.home()/'.dialin'/'rings.json'; print(p.read_text()[:600] if p."
+      ],
+      "defines": []
+    },
+    {
+      "path": "blender-src/lib/windows_x64/llvm/include/llvm/DebugInfo/PDB/DIA/DIALineNumber.h",
+      "suffix": ".h",
+      "bytes": 1333
+    },
+    {
+      "path": "blender-src/lib/windows_x64/llvm/debug/include/llvm/DebugInfo/PDB/DIA/DIALineNumber.h",
+      "suffix": ".h",
+      "bytes": 1333
+    }
+  ],
+  "named_directories": [],
+  "importers": {
+    "2026-11-25-dialin-rebuild-handover": [],
+    "dialin": [
+      "systems_orchestration_manager/probes/dialin_find.py",
+      "systems_orchestration_manager/probes/dialin_locate.py",
+      "systems_orchestration_manager/probes/enroll_lattice.py",
+      "systems_orchestration_manager/probes/family_body.py",
+      "systems_orchestration_manager/probes/family_radio_open.py",
+      "systems_orchestration_manager/probes/family_radio_survey.py",
+      "systems_orchestration_manager/probes/lattice_body.py",
+      "systems_orchestration_manager/probes/lattice_call_body.py",
+      "systems_orchestration_manager/probes/one_answer_check.py",
+      "systems_orchestration_manager/probes/voice_derive.py",
+      "popit-shell/app_base.py",
+      "popit-shell/app_package.py"
+    ],
+    "dialin_call": [
+      "systems_orchestration_manager/probes/family_radio_open.py",
+      "civilian-restore/probes/questions/build_round.py"
+    ],
+    "dialin_driver": [
+      "systems_orchestration_manager/probes/family_radio_open.py",
+      "popit-shell/tools/dialin_push.py"
+    ],
+    "dialin_find": [],
+    "dialin_locate": [],
+    "dialin_open": [],
+    "dialin_probe": [],
+    "dialin_push": [],
+    "dialin_ring": [
+      "systems_orchestration_manager/probes/family_radio_open.py",
+      "popit-shell/tools/dialin_push.py"
+    ],
+    "dialin_witness": [
+      "systems_orchestration_manager/probes/family_radio_open.py",
+      "popit-shell/toast.py",
+      "popit-shell/tools/test_dialin_witness.py",
+      "popit-shell/runlogs/witness/build_work_record.py",
+      "popit-shell/runlogs/witness/verify_work_record.py"
+    ],
+    "find_dialin_hooks": [],
+    "inspect_dialin": [],
+    "inspect_dialin2": [],
+    "spectrogram": [
+      "_skills-audit/claude-skills/plugins/media-processing/skills/listening-to-music/scripts/reference.py",
+      "_skills-audit/claude-skills/plugins/media-processing/skills/listening-to-music/scripts/transcribe.py",
+      "_skills-audit/claude-skills/listening-to-music/scripts/reference.py",
+      "_skills-audit/claude-skills/listening-to-music/scripts/transcribe.py",
+      "systems_orchestration_manager/probes/dialin_find.py",
+      "systems_orchestration_manager/probes/dialin_locate.py",
+      "systems_orchestration_manager/probes/family_radio_open.py",
+      "systems_orchestration_manager/probes/family_radio_survey.py",
+      "systems_orchestration_manager/probes/lattice_answer.py",
+      "systems_orchestration_manager/probes/lattice_call_body.py",
+      "systems_orchestration_manager/probes/voice_lattice_profile.py",
+      "systems_orchestration_manager/probes/voice_measure.py"
+    ],
+    "spectrogram_part1": [],
+    "spectrogram_part2": [],
+    "spectrogram_voice": [
+      "systems_orchestration_manager/probes/family_radio_open.py",
+      "popit-shell/dialin_witness.py",
+      "popit-shell/voice.py",
+      "popit-shell/tools/test_spectrogram_voice.py",
+      "popit-shell/tools/voice_replacement_selftest.py",
+      "popit-shell/runlogs/check_voice_runtime.py",
+      "popit-shell/runlogs/witness/build_work_record.py"
+    ],
+    "test_dialin_voice_engine": [
+      "popit-shell/runlogs/witness/build_work_record.py"
+    ],
+    "test_dialin_witness": [
+      "popit-shell/runlogs/witness/build_work_record.py"
+    ]
+  },
+  "summary": {
+    "named_files": 36,
+    "renderer_unused": false
+  },
+  "digest": "blake3:eb66f16d7d2e2c40449d6d7a420541cbff984d70dd0d53c2f85bb7c72c8a3afc"
+}

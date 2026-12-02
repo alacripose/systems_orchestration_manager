@@ -1,0 +1,49 @@
+{
+  "schema": "popit.axis-ticket/1",
+  "axis": "http://127.0.0.1:8787",
+  "driver": "desktop-cua-node",
+  "capabilities": [
+    "tools.list",
+    "test.run",
+    "command.run",
+    "file.read",
+    "fs.read",
+    "suite.run"
+  ],
+  "steps": {
+    "register": {
+      "refused": "driver-duplicate",
+      "subject": "desktop-cua-node",
+      "why": "already registered"
+    },
+    "attest": {
+      "attestation": {
+        "driver": "desktop-cua-node",
+        "verifier": "office blake3:6a248347c48e21127f28a7b86",
+        "attestedUntil": 1796204206064
+      }
+    },
+    "ticket": {
+      "ticket": {
+        "id": "desktop-cua-node:ticket:6797",
+        "driver": "desktop-cua-node",
+        "action": "command.run",
+        "scope": "device",
+        "issuedAt": 1796200610359,
+        "expiresAt": 1796200910359
+      }
+    }
+  },
+  "ticket_id": "desktop-cua-node:ticket:6797",
+  "fetch": {
+    "command_state": "executed",
+    "refusal": null,
+    "stdout": "http:200 bytes:381853",
+    "driver_task": "task-0729",
+    "tls": true,
+    "call_digest": "blake3:309c8b739407e5b105e01b078324d2f1a557af74acffc2094071c7d573c5bebd",
+    "excerpt": "{{short description|2026 video game}}\n{{very long|date=November 2026}}\n{{pp-move-indef}}\n\n{{pp-vandalism|small=yes}}\n{{use list-defined references|date=November 2024}}\n{{use British English|date=December 2026}}\n{{Use dmy dates|date=December 2026}}\n{{Infobox video game\n| title      = Grand Theft Auto VI\n| image      = Grand Theft Auto VI.png\n| alt        = Video game cover art featuring a collage of various characters and scenarios\n| developer  = [[Rockstar Games]]\n| publisher  = Rockstar Games\n| producer   = Rob Nelson\n| designer   = Stephen Donkin\n| programmer = Jonathon Ashcroft\n| artist     = Aaron Garbut\n| writer     = {{ubl|Rupert Humphries|Alexa D'Agostino|Elizabeth Gauvey-Kern|Michael Wiafe}}\n| composer   = [[Justice (band)|Justice]]\n| series     = ''[[Grand Theft Auto]]''\n| engine     = [[Rockstar Advanced Game Engine|RAGE]]\n| platforms  = {{ubl|[[PlayStation 5]]|[[Xbox Series X/S]]}}\n| released   = 19 November 2026\n| genre      = [[Action-adventure]]\n| modes      = [[Single-player]]\n}}\n\n'''''Grand Theft Auto VI'''''<!-- Please don't add the abbreviation \"GTA VI\" here as it is not needed --> is a 2026 [[action-adventure game]] developed and published by [[Rockstar Games]]. It is the eighth main entry in the ''[[Grand Theft Auto]]'' series, following 2013's ''[[Grand Theft Auto V]]'', and the sixteenth entry overall. Set in the fictional [[US state]] of Leonida, based on [[Florida]], the story follows [[Jason Duval]] ([[Dylan Rourke]]) and [[Lucia Caminos]] ([[Manni L. Perez]]) as they lead a life of crime to secure a better future for themselves and their son. After a botched score, they uncover a state-wide [[criminal conspiracy]] and are forced to flee police persecution as fugitives. The game's [[open world]] allows players to [[Nonlinear gameplay|freely roam]] Leonida and its [[Miami]]-inspired [[Vice City (Grand Theft Auto fictional city)|Vice City]] and engage in various side activities.\n\nPreliminary work on the game began in 2014 after the release of ''Grand Theft Auto V''; principal production began after the 2018 launch of ''[[Red Dead Redemption 2]]''. Rockstar's global development teams had more than doubled since ''Red Dead Redemption 2''. Miami and its surrounding areas were extensively researched for the game's world, which parodies [[Culture of Florida|Floridian]] and 2020s [[American culture]]. The protagonists' dynamic is inspired by [[Bonnie and Clyde]], and the story was written to ensure players experience different areas of Leonida.\n\nAfter years of speculation and anticipation, Rockstar confirmed in February 2022 that the game was in development. That September, footage from unfinished versions was [[data breach|leaked]] in what journalists described as one of the biggest leaks in the history of the [[video game industry]]. ''Grand Theft Auto VI'' was formally revealed on 5 December 2023. After two delays, further leaks, and an extensive [[Marketing of Grand Theft Auto VI|marketing campaign]], it was released on 19&nbsp;November 2026 for the [[PlayStation 5]] and [[Xbox Series X/S]].\n\nUpon release, ''Grand Theft Auto VI'' was met with universal critical acclaim and achieved multiple records. It sold 32.5&nbsp;million copies before release, becoming the most pre-ordered video game of all time and one of the [[best-selling video games]]. Day-one retail sales reached {{US$|3.79 billion}}, making it the biggest entertainment launch in history. It is the only game from the 21st century to achieve an overall score",
+    "head_state": "executed"
+  },
+  "digest": "blake3:64f67343ee4135d67ce78051d70fed90223f2e07ae82ea4a6de84d43728dace3"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "popit.kit-reach/1",
+  "carrier": {
+    "shell": "F:/Documents/popit-shell",
+    "debian_view_present": true,
+    "debian_view_importable": true,
+    "debian_view_path": "F:\\Documents\\popit-shell\\debian_view.py",
+    "transport": {
+      "schema": "popit.cua-devkit-debian/1",
+      "transport": "signed TLS driver over Debian via debian_view._ssh",
+      "mode": "carried",
+      "reachable": true,
+      "hostname": "cua-driver",
+      "virt": "none",
+      "driver_task": "task-0717",
+      "tls": true,
+      "restore_target": "the physical Debian machine",
+      "rule": "WSL is the transport to the physical Debian machine, never a workspace; WSL was never the restore target and never stands in for a working Debian machine"
+    }
+  },
+  "fetch": {
+    "url": "https://en.wikipedia.org/wiki/Grand_Theft_Auto_VI?action=raw",
+    "state": "empty",
+    "bytes": 0,
+    "excerpt": "",
+    "transport": {
+      "task_id": null,
+      "status": null,
+      "tls": null,
+      "call_digest": null,
+      "code": null
+    }
+  },
+  "digest": "blake3:54389e161b5b3db02a8816904372b04ab8891241a324cdf3d8f3b16bbbcdd73f"
+}
