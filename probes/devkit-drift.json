@@ -1,0 +1,125 @@
+{
+  "schema": "popit.devkit-drift/1",
+  "pin": {
+    "path": "F:/Documents/systems_orchestration_manager/devkit/PINNED.json",
+    "schema": "popit.devkit-pin/1",
+    "pinned_at": "2026-12-01T22:09:35+00:00",
+    "source": "F:\\Documents\\popit-shell\\tools\\cua_devkit",
+    "kit_digest": "blake3:6a248347c48e21127f28a7b863e6fe97c034a8664befc605990a3c19b0b802b8"
+  },
+  "modules": {
+    "__init__.py": {
+      "pinned": "blake3:71024ea760dcd1dc20db8656aa2ce88487362e8bfecf139f7f3e67d0cb5735f9",
+      "present": true,
+      "matches": true
+    },
+    "context.py": {
+      "pinned": "blake3:578d208a875f9fd4805583a635d9971c7b57ec77171a43cba96ac6bbde194690",
+      "present": true,
+      "matches": true
+    },
+    "debian.py": {
+      "pinned": "blake3:ecdf4925560244a9b7e31b7704554f3efcd9ec13b4bc226662c26652ac97cf37",
+      "present": true,
+      "matches": true
+    },
+    "dispatch.py": {
+      "pinned": "blake3:aebd8ced0a375202e8deb12f2c6c6f4d5e07a5d75593e4b93cf4d586d654ba17",
+      "present": true,
+      "matches": true
+    },
+    "harness.py": {
+      "pinned": "blake3:cc951842023851954749b62d69c66cb311b84ea8f16ea669f69b207d10281ed3",
+      "present": true,
+      "matches": true
+    },
+    "ledger.py": {
+      "pinned": "blake3:687a69a488ed7b15f3a184efa809b2764f9e74387d195c5329be299c60131a89",
+      "present": true,
+      "matches": true
+    },
+    "pin.py": {
+      "pinned": "blake3:6c7b2dceb5e6196dd0209a36fce294b1e290e78aa7d26e2d96c9028ea2754fde",
+      "present": true,
+      "matches": true
+    },
+    "prose.py": {
+      "pinned": "blake3:c4221f359581a8573d0e7d5734b07bc75a0be076d872b9c1b4e2fdf8c2a48b6d",
+      "present": true,
+      "matches": true
+    },
+    "reproduce.py": {
+      "pinned": "blake3:91ae4102b8f1e750ee454224a9bbaf250cf7716b41ccbffbc9d54bca2db68267",
+      "present": true,
+      "matches": true
+    },
+    "setup_baseline.py": {
+      "pinned": "blake3:ca45c9eec490d8f1970bf7875a934718eb3b62c252da2f48d251b32007bba776",
+      "present": true,
+      "matches": true
+    },
+    "surface.py": {
+      "pinned": "blake3:35cbbdec542b99f775bdc4b40f03fcef00b62ed639795cdf8a999c99d7ee3bcc",
+      "present": true,
+      "matches": true
+    },
+    "toolcalls.py": {
+      "pinned": "blake3:34f9f9d9246ed6e3a76fcfe6d5ce47a4a092bd284572ec79ea2fbea156111cf3",
+      "present": true,
+      "matches": true
+    }
+  },
+  "drifted": [],
+  "absent": [],
+  "unpinned": [],
+  "source_drift": [],
+  "checks": [
+    {
+      "check": "the pin carries a kit digest",
+      "ok": true,
+      "detail": "blake3:6a248347c48e21127f28a7b863e6fe97c034a8664befc605990a3c19b0b802b8",
+      "code": "devkit-pin-unreadable"
+    },
+    {
+      "check": "the pin names modules",
+      "ok": true,
+      "detail": "12 module(s)",
+      "code": "devkit-pin-unreadable"
+    },
+    {
+      "check": "no module drifted from its pin",
+      "ok": true,
+      "detail": "all match",
+      "code": "devkit-drift"
+    },
+    {
+      "check": "no pinned module is absent",
+      "ok": true,
+      "detail": "all present",
+      "code": "devkit-module-absent"
+    },
+    {
+      "check": "no module is unpinned",
+      "ok": true,
+      "detail": "all pinned",
+      "code": "devkit-module-unpinned"
+    },
+    {
+      "check": "the pin's source is reachable",
+      "ok": true,
+      "detail": "F:\\Documents\\popit-shell\\tools\\cua_devkit",
+      "code": "devkit-source-unreachable"
+    },
+    {
+      "check": "the pin's source still matches the pin",
+      "ok": true,
+      "detail": "matches",
+      "code": "devkit-source-drift"
+    }
+  ],
+  "passed": 7,
+  "total": 7,
+  "refused": [],
+  "state": "held",
+  "digest": "blake3:366f65439fee7448a4db0a5d38749aab7ebd593f7adbf4dcaab3c37b2c54c328"
+}

@@ -287,8 +287,25 @@ devkit checkout on your side and that you cannot descope from it"*.
   carried, because `run_script` writes it through the script rather than through `write_file`. The
   attribution was wrong (it looked for the script's own parent, not its project root), not the act.
   Fixed, then **5/5 held**, digest `blake3:6c8ae02ec3824c01b200cfe449a890fd4dee89315b8c1b09caedfd428ca15ed4`.
+- **The pin is checked, not just recorded.** `docs/devkit-scope.md` promised a digest check and
+  named `devkit-drift`, but no instrument compared `devkit/PINNED.json` to the files on disk — a pin
+  nobody checks is a comment. `probes/devkit_drift.py` now does: `devkit-drift` (bytes differ),
+  `devkit-module-absent`, `devkit-module-unpinned` (a hand-added file quietly joining an authority),
+  `devkit-pin-unreadable`, `devkit-source-unreachable` and `devkit-source-drift`. It checks the pin's
+  **source** as well as this office's copy, because this copy matching its own pin says nothing about
+  the family's superset. Measured **7/7 held**, kit digest
+  `blake3:6a248347c48e21127f28a7b863e6fe97c034a8664befc605990a3c19b0b802b8`, source
+  `F:/Documents/popit-shell/tools/cua_devkit` still matching.
+- **The development-kit scope is `docs/devkit-scope.md`**, which is the earlier record of this same
+  owner instruction — *"you need your own checkout of it so you don't accidentally descope from it"* —
+  and names the reason concretely: `civilian-restore/tools/cua_devkit` and
+  `popit-shell/tools/cua_devkit` disagree on all six shared files, and the popit-shell copy is the
+  superset carrying `ledger`, `prose`, `surface`, `debian` and `setup_baseline`. That is
+  `family-devkits-do-not-drift` measured rather than asserted, and it is why this office pins the
+  superset instead of importing whichever copy is nearest.
 - **Probe:** `probes/nvbridge_closeout.py` (19/19 held); `probes/office_kit_audit.py` (5/5 held);
-  receipts `projects/nvbridge/reports/closeout.json` and `probes/office-kit-audit.json`.
+  `probes/devkit_drift.py` (7/7 held); receipts `projects/nvbridge/reports/closeout.json`,
+  `probes/office-kit-audit.json`, `probes/devkit-drift.json`.
 
 ## Family project audit
 
