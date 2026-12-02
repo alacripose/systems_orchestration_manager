@@ -76,6 +76,47 @@ using the same instrument that produced `dispatched-no-state-change` here. Until
 the body's act path is proven only as far as "the driver took the act", which is not the same as
 "the machine responded".
 
+## Update: the body's target selection, and a false positive that had to be retracted
+
+The first version of this document left the body aiming at the desk — the one surface where a press
+provably cannot work. That has been changed, and the change needed four attempts because each
+selection rule failed in a different way:
+
+| rule | what it picked | why wrong |
+|---|---|---|
+| rank the desk first | `Popit toast` | HTML in a `QWebEngineView`; presses are discarded |
+| rank any non-python app first | `TextInputHost.exe` | a native host with **zero** elements |
+| exclude sibling PIDs | `python3.13.exe` (a body window) | the PID set was never populated, so nothing was excluded |
+| exclude by geometry, prefer windows with known controls | `nvcplui.exe`, 58 elements, 38 invokable | native, control-rich — the first rule that finds something pressable |
+
+Every body window is exactly `WIDTH` by `HEIGHT`, so geometry identifies them with no
+cross-process bookkeeping. Control counts are remembered from the previous walk, and a cold start
+walks the first few candidates rather than trusting an app name.
+
+**A false positive was found and retracted.** `body_target_press.py` first reported
+`effect_observed=True` for a press on `Popit agent toast · Debian LXDE`, with the reason
+`state ['Clock 7:19 PM 12/1/2026']`. It had compared **every** control on the window before and
+after, so a taskbar clock ticking over registered as the press's effect. Comparing only the pressed
+control gives `effect_observed=False`. The clock is not evidence about a button.
+
+**And a fourth instrument failed for the same class of reason.** Reading a taskbar button's z-order
+change requires `z_index`; the probe looked for a key named `z`, which the driver does not emit, so
+every comparison read `None -> None` and the probe reported "no window rose" for a measurement it
+never made. Corrected, pressing explorer's taskbar controls through the lane returns
+`route: accessibility`, `pressed: true`, and still no window rises or un-minimizes.
+
+## What stands, after all of that
+
+- **Proven:** a press through the civilian driver lane changes the machine on a native window
+  control. `Minimize` on Edge went `minimized false -> true`, bounds `1180x1032 -> 56x21`. The act
+  route is real.
+- **Proven:** every control on the desk surface is inert to injected events, for the stated reason.
+- **Proven:** the body now targets a native, control-rich window instead of the desk.
+- **Not proven:** that a press inside the body's current target changes the machine. `nvplui.exe`
+  is 58 elements and 38 invokable, but most modern application surfaces are web or Qt hybrids with
+  the same untrusted-event limitation, so finding a control census is not the same as finding a
+  control that responds.
+
 ## Evidence paths
 
 - `probes/body_effect_check.py` → `body-effect-check.json`
@@ -83,3 +124,8 @@ the body's act path is proven only as far as "the driver took the act", which is
 - `probes/body_route_check.py` → `body-route-check.json`
 - `probes/desk_state_probe.py` → `desk-state-probe.json`
 - `probes/desk_controls_live.py` → `desk-controls-live.json`
+- `probes/body_targets_report.py` → `body-targets-report.json`
+- `probes/body_target_press.py` → `body-target-press.json`
+- `probes/taskbar_press.py` → `taskbar-press.json`
+- `probes/native_window_press.py` → `native-window-press.json`
+

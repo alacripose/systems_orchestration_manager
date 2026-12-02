@@ -193,6 +193,22 @@ def main() -> int:
                      "recovered_without_restart": blind.get("recovered_without_restart")},
     })
 
+    # -- the body must aim at a window where a press could work --------------------------
+    aimed = load(OWN / "body-targets-report.json")
+    aimed_rows = aimed.get("rows") or []
+    clauses.append({
+        "clause": "the body aims at a native, control-rich window rather than a web view",
+        "pass": bool(aimed_rows) and not (aimed.get("aimed_at_web_host") or [])
+        and all(int(entry.get("invokable") or 0) > 0 for entry in aimed_rows),
+        "evidence": {"targets": {entry.get("civilian"): entry.get("app")
+                                 for entry in aimed_rows},
+                     "invokable_per_lane": {entry.get("civilian"): entry.get("invokable")
+                                            for entry in aimed_rows},
+                     "aimed_at_web_host": aimed.get("aimed_at_web_host"),
+                     "note": ("body windows are excluded by their exact 176x208 geometry; the "
+                              "desk is excluded because its HTML controls discard injected events")},
+    })
+
     # -- does a press ever change the machine, and where does it not ----------------------
     native = load(OWN / "native-window-press.json")
     desk = load(OWN / "desk-state-probe.json")

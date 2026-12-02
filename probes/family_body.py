@@ -34,6 +34,7 @@ import argparse
 import datetime
 import json
 import math
+import os
 import pathlib
 import subprocess
 import sys
@@ -110,6 +111,11 @@ CONTROL_ROLES = {"button", "pushbutton", "link", "hyperlink", "menuitem", "tabit
                  "radiobutton", "combobox", "edit", "listitem", "slider", "spinner"}
 # The pinned family button's accessible name on the desk surface.
 PINNED_NAME = "Pin"
+# Applications whose window contents are a web view. Injected events are discarded by Chromium as
+# untrusted there, so a press aimed at one is delivered and does nothing — measured in
+# `probes/body_control_state.py` and `probes/body_route_check.py`.
+WEB_HOSTS = ("msedge", "chrome", "chromium", "firefox", "brave", "opera", "vivaldi",
+             "electron", "freebuff", "discord", "slack", "code")
 FONT_PX = 9
 
 # Body types. A type is proportions of the ink box, never pixels, because the ink box is what the
@@ -407,15 +413,55 @@ class DesktopProbe(QRunnable):
             title = str(row.get("title") or "")
             # The lane emits `app`; the raw driver emits `app_name`. Reading only the raw name
             # meant every row ranked as "other" whenever the body went through the lane.
-            app = str(row.get("app") or row.get("app_name") or "")
-            if title == "Popit toast" or "popit" in title.lower():
+            app = str(row.get("app") or row.get("app_name") or "").lower()
+            if any(web in app for web in WEB_HOSTS):
+                return 3
+            if "popit toast" in title.lower():
+                return 3
+            # Prefer a window this body has already found controls in. Ranking by app name alone
+            # picked `TextInputHost.exe` — a native host with zero elements — the first run after
+            # the web-host rule went in. What matters is whether a window has controls, and that is
+            # only knowable by walking it, so the previous read's count decides.
+            known = getattr(self, "controls_seen", {}) or {}
+            if int(known.get(str(row.get("pid")), 0)) > 0:
                 return 0
             if "pythonw" in app:
                 return 1
             return 2
 
         rows.sort(key=lambda row: (rank(row), -(row.get("z_index") or 0)))
+        # Never aim at a body window — not this one and not a sibling's. A body window is a small
+        # Qt surface with one element, and picking it means the family's bodies press each other
+        # instead of the machine: measured as every lane targeting `python3.13.exe` with 1 element.
+        # Never aim at a body window — not this one and not a sibling's. A body window is a small
+        # Qt surface with one element, and picking it means the family's bodies press each other
+        # instead of the machine: measured as every lane targeting `python3.13.exe` 176x208 with
+        # one element. Geometry identifies them without any cross-process bookkeeping, because
+        # every body is exactly WIDTH by HEIGHT by construction.
+        def is_body_window(row):
+            bounds = row.get("bounds") or {}
+            return (int(bounds.get("width") or 0) == WIDTH
+                    and int(bounds.get("height") or 0) == HEIGHT)
+
+        usable = [row for row in rows if not is_body_window(row)]
+        if usable:
+            rows = usable
         front = rows[0]
+        if not (getattr(self, "controls_seen", {}) or {}).get(str(front.get("pid"))):
+            for candidate in rows[:3]:
+                if any(web in str(candidate.get("app") or candidate.get("app_name")
+                                  or "").lower() for web in WEB_HOSTS):
+                    continue
+                probe = lane("--civilian", self.civilian, "--task", "state",
+                             "--pid", str(candidate.get("pid")),
+                             "--window-id", str(candidate.get("window_id")), timeout=60)
+                found = int(probe.get("invokable_count") or len(probe.get("invokable") or []))
+                if not hasattr(self, "controls_seen") or self.controls_seen is None:
+                    self.controls_seen = {}
+                self.controls_seen[str(candidate.get("pid"))] = found
+                if found:
+                    front = candidate
+                    break
         reading = {"count": len(rows),
                    "front": str(front.get("title") or "")[:64],
                    "front_app": str(front.get("app") or front.get("app_name") or "")[:32],
@@ -438,6 +484,12 @@ class DesktopProbe(QRunnable):
             reading["snapshot_id"] = state.get("snapshot_id") or ""
             reading["elements"] = state.get("elements") or 0
             reading["tree_receipt"] = state.get("receipt") or ""
+            # Remember how many controls this window had, so the next read prefers a window that is
+            # known to hold controls over one that merely has a native app name.
+            if not hasattr(self, "controls_seen") or self.controls_seen is None:
+                self.controls_seen = {}
+            self.controls_seen[str(front.get("pid"))] = int(state.get("invokable_count")
+                                                             or len(reading["invokable"]))
         except Exception:  # noqa: BLE001 - sight is worth having even when the tree is unreadable
             reading["invokable"] = []
         emit(self.signals.windows, reading)

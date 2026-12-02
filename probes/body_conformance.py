@@ -491,11 +491,43 @@ def check_act_changes_something() -> dict:
     return row("act-effect", "pass", "native-window-press.json", detail)
 
 
+def check_target_is_native() -> dict:
+    """Does the body aim at a window whose controls could plausibly respond?
+
+    A body that presses into a web view is acting into a void, and one that presses a sibling body
+    is pressing itself. Both were measured: every lane aimed at the desk first, then at
+    `TextInputHost.exe` (zero elements), then at a sibling body window (one element). The rule that
+    works excludes body windows by their exact WIDTH x HEIGHT geometry and prefers a window the
+    previous walk found controls in.
+    """
+    report = OWN / "body-targets-report.json"
+    if not report.is_file():
+        return row("target-is-native", "not-run", "probes/body_targets_report.py",
+                   "no target receipt; run body_targets_report.py")
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    rows = payload.get("rows") or []
+    if not rows:
+        return row("target-is-native", "refused", "body-targets-report.json", "no lanes reported")
+    web = payload.get("aimed_at_web_host") or []
+    if web:
+        return row("target-is-native", "refused", "body-targets-report.json",
+                   f"{web} aimed at a web host, where injected events are discarded")
+    empty = [entry["civilian"] for entry in rows if not entry.get("invokable")]
+    if empty:
+        return row("target-is-native", "refused", "body-targets-report.json",
+                   f"{empty} aimed at a window with no invokable controls")
+    apps = sorted({str(entry.get("app")) for entry in rows})
+    controls = min(int(entry.get("invokable") or 0) for entry in rows)
+    return row("target-is-native", "pass", "body-targets-report.json",
+               f"every lane targets {', '.join(apps)} ({controls}+ invokable controls, "
+               f"no web host, no sibling body)")
+
+
 CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
           check_pose_search, check_no_dice, check_controller_frame,
           check_interaction_grammar, check_body_types, check_body_act,
           check_bodies_deployed, check_body_through_lane, check_every_body_presses,
-          check_body_motion, check_act_changes_something)
+          check_body_motion, check_act_changes_something, check_target_is_native)
 
 
 def main(argv: list[str]) -> int:

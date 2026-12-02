@@ -1,0 +1,92 @@
+{
+  "schema": "popit.body-target-press/1",
+  "target_app": "nvcplui.exe",
+  "target_title": "NVIDIA Control Panel",
+  "window": {
+    "pid": 25052,
+    "window_id": 203819730,
+    "title": "NVIDIA Control Panel"
+  },
+  "controls_available": 69,
+  "rows": [
+    {
+      "control": "System Information",
+      "role": "Button",
+      "pressed": true,
+      "route": "accessibility",
+      "state_changed": false,
+      "window_changed": [],
+      "changed": false,
+      "before_state": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after_state": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      }
+    },
+    {
+      "control": "System Information",
+      "role": "Hyperlink",
+      "pressed": true,
+      "route": "accessibility",
+      "state_changed": false,
+      "window_changed": [],
+      "changed": false,
+      "before_state": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after_state": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      }
+    },
+    {
+      "control": "Sceptre K25",
+      "role": "ListItem",
+      "pressed": false,
+      "route": null,
+      "state_changed": false,
+      "window_changed": [],
+      "changed": false,
+      "before_state": {
+        "enabled": true,
+        "selected": true,
+        "value": null
+      },
+      "after_state": {
+        "enabled": true,
+        "selected": true,
+        "value": null
+      }
+    },
+    {
+      "control": "Line up",
+      "role": "Button",
+      "pressed": true,
+      "route": "accessibility",
+      "state_changed": false,
+      "window_changed": [],
+      "changed": false,
+      "before_state": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after_state": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      }
+    }
+  ],
+  "effect_observed": false,
+  "working_control": "",
+  "conclusion": "no control in the body's chosen target changed when pressed"
+}

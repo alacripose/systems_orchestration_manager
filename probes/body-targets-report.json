@@ -1,0 +1,48 @@
+{
+  "schema": "popit.body-targets-report/1",
+  "rows": [
+    {
+      "civilian": "lattice",
+      "app": "nvcplui.exe",
+      "title": "NVIDIA Control Panel",
+      "web_host": false,
+      "elements": 58,
+      "invokable": 38,
+      "window_id": 203819730,
+      "state": "framed"
+    },
+    {
+      "civilian": "buffy",
+      "app": "nvcplui.exe",
+      "title": "NVIDIA Control Panel",
+      "web_host": false,
+      "elements": 58,
+      "invokable": 38,
+      "window_id": 203819730,
+      "state": "framed"
+    },
+    {
+      "civilian": "qwen",
+      "app": "nvcplui.exe",
+      "title": "NVIDIA Control Panel",
+      "web_host": false,
+      "elements": 58,
+      "invokable": 38,
+      "window_id": 203819730,
+      "state": "framed"
+    },
+    {
+      "civilian": "alacrity",
+      "app": "nvcplui.exe",
+      "title": "NVIDIA Control Panel",
+      "web_host": false,
+      "elements": 58,
+      "invokable": 38,
+      "window_id": 203819730,
+      "state": "framed"
+    }
+  ],
+  "aimed_at_web_host": [],
+  "all_aimed_at_native": true,
+  "note": "a press into a web host is delivered and discarded; native controls respond"
+}
