@@ -1,0 +1,199 @@
+{
+  "schema": "popit.voice-own-speaker-high/1",
+  "model": "en_US-libritts-high.onnx",
+  "rows": [
+    {
+      "profile": "alacrity",
+      "corpus_voice": "libritts_r-s750",
+      "speaker_id": 750,
+      "previous_model": "libritts",
+      "previous_score": null,
+      "score": 0.8775,
+      "state_name": "human-like",
+      "hf_ratio": 0.2762,
+      "state": "own-speaker-kept"
+    },
+    {
+      "profile": "ash",
+      "corpus_voice": "libritts_r-s825",
+      "speaker_id": 825,
+      "previous_model": "ryan",
+      "previous_score": 0.814,
+      "score": 0.7685,
+      "state_name": "human-like",
+      "hf_ratio": 0.2411,
+      "state": "substitute-kept"
+    },
+    {
+      "profile": "assistant",
+      "corpus_voice": "libritts_r-s150",
+      "speaker_id": 150,
+      "previous_model": "cori",
+      "previous_score": 0.7353,
+      "score": 0.5453,
+      "state_name": "not-human-like",
+      "hf_ratio": 0.5563,
+      "state": "substitute-kept"
+    },
+    {
+      "profile": "bram",
+      "corpus_voice": "libritts_r-s600",
+      "speaker_id": 600,
+      "previous_model": "ryan",
+      "previous_score": null,
+      "score": 0.7482,
+      "state_name": "human-like",
+      "hf_ratio": 0.2056,
+      "state": "own-speaker-kept"
+    },
+    {
+      "profile": "buffy",
+      "corpus_voice": "libritts_r-s450",
+      "speaker_id": 450,
+      "previous_model": "ljspeech",
+      "previous_score": 0.7328,
+      "score": 0.754,
+      "state_name": "human-like",
+      "hf_ratio": 0.3413,
+      "state": "own-speaker-kept"
+    },
+    {
+      "profile": "civilian",
+      "corpus_voice": "libritts_r-s375",
+      "speaker_id": 375,
+      "previous_model": "ryan",
+      "previous_score": null,
+      "score": 0.684,
+      "state_name": "not-human-like",
+      "hf_ratio": 0.3256,
+      "state": "own-speaker-kept"
+    },
+    {
+      "profile": "cua-2",
+      "corpus_voice": "libritts_r-s225",
+      "speaker_id": 225,
+      "previous_model": "ryan",
+      "previous_score": null,
+      "score": 0.7047,
+      "state_name": "human-like",
+      "hf_ratio": 0.1692,
+      "state": "own-speaker-kept"
+    },
+    {
+      "profile": "cua-3",
+      "corpus_voice": "libritts_r-s75",
+      "speaker_id": 75,
+      "previous_model": "cori",
+      "previous_score": 0.7353,
+      "score": 0.8472,
+      "state_name": "human-like",
+      "hf_ratio": 0.3119,
+      "state": "own-speaker-kept"
+    },
+    {
+      "profile": "cua-4",
+      "corpus_voice": "libritts_r-s300",
+      "speaker_id": 300,
+      "previous_model": "ryan",
+      "previous_score": null,
+      "score": 0.7507,
+      "state_name": "human-like",
+      "hf_ratio": 0.1738,
+      "state": "own-speaker-kept"
+    },
+    {
+      "profile": "cua-chat",
+      "corpus_voice": "libritts_r-s675",
+      "speaker_id": 675,
+      "previous_model": "libritts",
+      "previous_score": null,
+      "score": 0.652,
+      "state_name": "not-human-like",
+      "hf_ratio": 0.2573,
+      "state": "own-speaker-kept"
+    },
+    {
+      "profile": "lattice",
+      "corpus_voice": "libritts_r-s525",
+      "speaker_id": 525,
+      "previous_model": "lessac",
+      "previous_score": 0.8878,
+      "score": 0.7143,
+      "state_name": "human-like",
+      "hf_ratio": 0.3375,
+      "state": "substitute-kept"
+    },
+    {
+      "profile": "qwen",
+      "corpus_voice": "libritts_r-s0",
+      "speaker_id": 0,
+      "previous_model": "cori",
+      "previous_score": 0.7353,
+      "score": 0.68,
+      "state_name": "not-human-like",
+      "hf_ratio": 0.1906,
+      "state": "substitute-kept"
+    },
+    {
+      "profile": "whisper",
+      "corpus_voice": "libritts_r-s525",
+      "speaker_id": 525,
+      "previous_model": "cori",
+      "previous_score": 0.7353,
+      "score": 0.7143,
+      "state_name": "human-like",
+      "hf_ratio": 0.3375,
+      "state": "substitute-kept"
+    }
+  ],
+  "applied": [
+    {
+      "profile": "alacrity",
+      "speaker_id": 750,
+      "score": 0.8775,
+      "was": 0.0
+    },
+    {
+      "profile": "bram",
+      "speaker_id": 600,
+      "score": 0.7482,
+      "was": 0.0
+    },
+    {
+      "profile": "buffy",
+      "speaker_id": 450,
+      "score": 0.754,
+      "was": 0.7328
+    },
+    {
+      "profile": "civilian",
+      "speaker_id": 375,
+      "score": 0.684,
+      "was": 0.0
+    },
+    {
+      "profile": "cua-2",
+      "speaker_id": 225,
+      "score": 0.7047,
+      "was": 0.0
+    },
+    {
+      "profile": "cua-3",
+      "speaker_id": 75,
+      "score": 0.8472,
+      "was": 0.7353
+    },
+    {
+      "profile": "cua-4",
+      "speaker_id": 300,
+      "score": 0.7507,
+      "was": 0.0
+    },
+    {
+      "profile": "cua-chat",
+      "speaker_id": 675,
+      "score": 0.652,
+      "was": 0.0
+    }
+  ]
+}

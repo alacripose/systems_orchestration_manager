@@ -1,0 +1,437 @@
+{
+  "schema": "popit.voice-choose/1",
+  "decisions": [
+    {
+      "profile": "alacrity",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 750,
+        "score": 0.7717,
+        "hf_ratio": 0.2901
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 750,
+          "score": 0.7717,
+          "hf_ratio": 0.2901
+        },
+        {
+          "path": "high-substitute",
+          "model": "libritts",
+          "speaker_id": null,
+          "score": 0.68,
+          "hf_ratio": 0.1906
+        }
+      ]
+    },
+    {
+      "profile": "ash",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 825,
+        "score": 0.8722,
+        "hf_ratio": 0.2571
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 825,
+          "score": 0.8722,
+          "hf_ratio": 0.2571
+        },
+        {
+          "path": "high-substitute",
+          "model": "ryan",
+          "speaker_id": null,
+          "score": 0.8228,
+          "hf_ratio": 0.235
+        }
+      ]
+    },
+    {
+      "profile": "assistant",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 150,
+        "score": 0.786,
+        "hf_ratio": 0.2064
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 150,
+          "score": 0.786,
+          "hf_ratio": 0.2064
+        },
+        {
+          "path": "high-substitute",
+          "model": "cori",
+          "speaker_id": null,
+          "score": 0.7157,
+          "hf_ratio": 0.2547
+        }
+      ]
+    },
+    {
+      "profile": "bram",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 600,
+        "score": 0.7488,
+        "hf_ratio": 0.2372
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 600,
+          "score": 0.7488,
+          "hf_ratio": 0.2372
+        },
+        {
+          "path": "high-substitute",
+          "model": "libritts",
+          "speaker_id": null,
+          "score": 0.68,
+          "hf_ratio": 0.1906
+        }
+      ]
+    },
+    {
+      "profile": "buffy",
+      "state": "chosen",
+      "best": {
+        "path": "high-substitute",
+        "model": "libritts",
+        "speaker_id": null,
+        "score": 0.68,
+        "hf_ratio": 0.1906
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 450,
+          "score": 0.6473,
+          "hf_ratio": 0.3517
+        },
+        {
+          "path": "high-substitute",
+          "model": "libritts",
+          "speaker_id": null,
+          "score": 0.68,
+          "hf_ratio": 0.1906
+        }
+      ]
+    },
+    {
+      "profile": "civilian",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 375,
+        "score": 0.7343,
+        "hf_ratio": 0.3038
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 375,
+          "score": 0.7343,
+          "hf_ratio": 0.3038
+        },
+        {
+          "path": "high-substitute",
+          "model": "libritts",
+          "speaker_id": null,
+          "score": 0.68,
+          "hf_ratio": 0.1906
+        }
+      ]
+    },
+    {
+      "profile": "cua-2",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 225,
+        "score": 0.7275,
+        "hf_ratio": 0.1685
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 225,
+          "score": 0.7275,
+          "hf_ratio": 0.1685
+        },
+        {
+          "path": "high-substitute",
+          "model": "libritts",
+          "speaker_id": null,
+          "score": 0.68,
+          "hf_ratio": 0.1906
+        }
+      ]
+    },
+    {
+      "profile": "cua-3",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 75,
+        "score": 0.7003,
+        "hf_ratio": 0.4097
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 75,
+          "score": 0.7003,
+          "hf_ratio": 0.4097
+        },
+        {
+          "path": "high-substitute",
+          "model": "libritts",
+          "speaker_id": null,
+          "score": 0.68,
+          "hf_ratio": 0.1906
+        }
+      ]
+    },
+    {
+      "profile": "cua-4",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 300,
+        "score": 0.7373,
+        "hf_ratio": 0.1822
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 300,
+          "score": 0.7373,
+          "hf_ratio": 0.1822
+        },
+        {
+          "path": "high-substitute",
+          "model": "libritts",
+          "speaker_id": null,
+          "score": 0.68,
+          "hf_ratio": 0.1906
+        }
+      ]
+    },
+    {
+      "profile": "cua-chat",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 675,
+        "score": 0.7288,
+        "hf_ratio": 0.152
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 675,
+          "score": 0.7288,
+          "hf_ratio": 0.152
+        },
+        {
+          "path": "high-substitute",
+          "model": "libritts",
+          "speaker_id": null,
+          "score": 0.68,
+          "hf_ratio": 0.1906
+        }
+      ]
+    },
+    {
+      "profile": "lattice",
+      "state": "chosen",
+      "best": {
+        "path": "high-substitute",
+        "model": "lessac",
+        "speaker_id": null,
+        "score": 0.7988,
+        "hf_ratio": 0.1967
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 525,
+          "score": 0.7292,
+          "hf_ratio": 0.3265
+        },
+        {
+          "path": "high-substitute",
+          "model": "lessac",
+          "speaker_id": null,
+          "score": 0.7988,
+          "hf_ratio": 0.1967
+        }
+      ]
+    },
+    {
+      "profile": "qwen",
+      "state": "chosen",
+      "best": {
+        "path": "high-substitute",
+        "model": "cori",
+        "speaker_id": null,
+        "score": 0.7157,
+        "hf_ratio": 0.2547
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 0,
+          "score": 0.6247,
+          "hf_ratio": 0.2407
+        },
+        {
+          "path": "high-substitute",
+          "model": "cori",
+          "speaker_id": null,
+          "score": 0.7157,
+          "hf_ratio": 0.2547
+        }
+      ]
+    },
+    {
+      "profile": "whisper",
+      "state": "chosen",
+      "best": {
+        "path": "own-speaker-medium",
+        "model": "libritts_r",
+        "speaker_id": 525,
+        "score": 0.7292,
+        "hf_ratio": 0.3265
+      },
+      "options": [
+        {
+          "path": "own-speaker-medium",
+          "model": "libritts_r",
+          "speaker_id": 525,
+          "score": 0.7292,
+          "hf_ratio": 0.3265
+        },
+        {
+          "path": "high-substitute",
+          "model": "cori",
+          "speaker_id": null,
+          "score": 0.7157,
+          "hf_ratio": 0.2547
+        }
+      ]
+    }
+  ],
+  "changed": [
+    {
+      "profile": "alacrity",
+      "to": "libritts_r",
+      "speaker_id": 750,
+      "score": 0.7717,
+      "from": "libritts"
+    },
+    {
+      "profile": "ash",
+      "to": "libritts_r",
+      "speaker_id": 825,
+      "score": 0.8722,
+      "from": "ryan"
+    },
+    {
+      "profile": "assistant",
+      "to": "libritts_r",
+      "speaker_id": 150,
+      "score": 0.786,
+      "from": "cori"
+    },
+    {
+      "profile": "bram",
+      "to": "libritts_r",
+      "speaker_id": 600,
+      "score": 0.7488,
+      "from": "libritts"
+    },
+    {
+      "profile": "buffy",
+      "to": "libritts",
+      "speaker_id": null,
+      "score": 0.68,
+      "from": "libritts"
+    },
+    {
+      "profile": "civilian",
+      "to": "libritts_r",
+      "speaker_id": 375,
+      "score": 0.7343,
+      "from": "libritts"
+    },
+    {
+      "profile": "cua-2",
+      "to": "libritts_r",
+      "speaker_id": 225,
+      "score": 0.7275,
+      "from": "libritts"
+    },
+    {
+      "profile": "cua-3",
+      "to": "libritts_r",
+      "speaker_id": 75,
+      "score": 0.7003,
+      "from": "libritts"
+    },
+    {
+      "profile": "cua-4",
+      "to": "libritts_r",
+      "speaker_id": 300,
+      "score": 0.7373,
+      "from": "libritts"
+    },
+    {
+      "profile": "cua-chat",
+      "to": "libritts_r",
+      "speaker_id": 675,
+      "score": 0.7288,
+      "from": "libritts"
+    },
+    {
+      "profile": "whisper",
+      "to": "libritts_r",
+      "speaker_id": 525,
+      "score": 0.7292,
+      "from": "cori"
+    }
+  ],
+  "text": "The family speaks on the commons and the desk is listening.",
+  "trade": "own speaker on a medium model, or a high-quality model of a different person"
+}
