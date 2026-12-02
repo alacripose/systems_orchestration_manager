@@ -13,7 +13,7 @@
   "content_outside_ink": 0,
   "rows_with_content": 206,
   "middle_rows_with_content": 99,
-  "gold_pixels": 3145,
+  "gold_pixels": 3071,
   "checks": {
     "paints-something": true,
     "paints-the-middle": true,

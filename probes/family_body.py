@@ -612,6 +612,17 @@ class FamilyBody(QWidget):
         if not isinstance(sight, dict):
             return
         self.sight = sight
+        # A blind body is a fault, and it must be visible as one. The driver daemon died during
+        # this session and every body reported `windows-empty` while its process stayed healthy —
+        # four bodies appearing fine and seeing nothing. So going blind says so out loud, once per
+        # transition, instead of only writing a zero into a frame nobody reads.
+        blind = not int(sight.get("count") or 0)
+        if blind and not getattr(self, "was_blind", False):
+            self.was_blind = True
+            self.say(f"blind · {str(sight.get('refused'))[:28]}", 200)
+        elif not blind and getattr(self, "was_blind", False):
+            self.was_blind = False
+            self.say(f"sighted · {sight.get('count')} windows", 140)
         # A body notices when what it is watching changes, and says so once rather than on
         # every read: the title is the only part worth telling the room about.
         title = str(sight.get("front") or "")

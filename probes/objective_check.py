@@ -150,6 +150,29 @@ def main() -> int:
                      "authorities": ["contour.json", "#dpi-up", "ui/controls.css"]},
     })
 
+    # -- "body types per civilians like drones": bodies, plural, actually on the desktop -----
+    deployed = load(OWN / "bodies-deploy.json")
+    placed = load(OWN / "bodies-windows.json")
+    clauses.append({
+        "clause": "a body runs per civilian lane, each visible in its own place",
+        "pass": bool(deployed.get("all_running")) and bool(deployed.get("all_framed"))
+        and int(placed.get("count") or 0) >= int(deployed.get("lanes") or 99)
+        and not placed.get("overlapping"),
+        "evidence": {"lanes": deployed.get("lanes"),
+                     "all_framed": deployed.get("all_framed"),
+                     "windows_on_desktop": placed.get("count"),
+                     "overlapping": placed.get("overlapping"),
+                     "types": deployed.get("types"),
+                     "positions": placed.get("positions")},
+    })
+    blind = load(OWN / "body-blind-check.json")
+    clauses.append({
+        "clause": "a body says when it goes blind and recovers without a restart",
+        "pass": bool(blind.get("holds")),
+        "evidence": {"went_blind": blind.get("went_blind"),
+                     "recovered_without_restart": blind.get("recovered_without_restart")},
+    })
+
     # -- "authorized to put a prompt into the freebuff window" -----------------------------
     buffy = load(OWN / "buffy-prompt.json")
     composer = rpc("freebuff.composer.read",

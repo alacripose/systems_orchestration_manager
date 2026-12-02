@@ -1,0 +1,35 @@
+{
+  "schema": "popit.body-blind-check/1",
+  "steps": [
+    {
+      "step": "sighted-before",
+      "readable": true,
+      "count": 11,
+      "refused": null,
+      "front": "pythonw3.13.exe",
+      "invokable": 12,
+      "at": "2026-12-02T01:07:15+00:00"
+    },
+    {
+      "step": "driver-stopped",
+      "readable": true,
+      "count": 0,
+      "refused": "windows-empty",
+      "front": null,
+      "invokable": 0,
+      "at": "2026-12-02T01:07:28+00:00"
+    },
+    {
+      "step": "driver-restarted",
+      "readable": true,
+      "count": 11,
+      "refused": null,
+      "front": "pythonw3.13.exe",
+      "invokable": 12,
+      "at": "2026-12-02T01:07:44+00:00"
+    }
+  ],
+  "went_blind": true,
+  "recovered_without_restart": true,
+  "holds": true
+}

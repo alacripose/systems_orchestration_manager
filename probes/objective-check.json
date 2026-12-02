@@ -88,7 +88,7 @@
       "clause": "the body sees the desktop and carries the pinned authorities",
       "pass": true,
       "evidence": {
-        "sight_count": 8,
+        "sight_count": 11,
         "front_app": "pythonw3.13.exe",
         "controller": "agent:lattice",
         "verbs": [
@@ -128,6 +128,48 @@
           "#dpi-up",
           "ui/controls.css"
         ]
+      }
+    },
+    {
+      "clause": "a body runs per civilian lane, each visible in its own place",
+      "pass": true,
+      "evidence": {
+        "lanes": 4,
+        "all_framed": true,
+        "windows_on_desktop": 4,
+        "overlapping": false,
+        "types": [
+          "courier",
+          "drone",
+          "ear",
+          "sprite"
+        ],
+        "positions": [
+          [
+            1109,
+            827
+          ],
+          [
+            1315,
+            827
+          ],
+          [
+            1521,
+            827
+          ],
+          [
+            1727,
+            827
+          ]
+        ]
+      }
+    },
+    {
+      "clause": "a body says when it goes blind and recovers without a restart",
+      "pass": true,
+      "evidence": {
+        "went_blind": true,
+        "recovered_without_restart": true
       }
     },
     {
