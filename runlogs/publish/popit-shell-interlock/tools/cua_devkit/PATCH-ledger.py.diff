@@ -1,0 +1,77 @@
+@contextlib.contextmanager
+def _exclusive(lock: pathlib.Path):
+    """One writer at a time, on both platforms the family runs.
+
+    `msvcrt.locking` on Windows, `fcntl.flock` elsewhere, both over a sibling `.lock` file. A bounded
+    wait is deliberate: an unbounded one turns a stuck writer into a hung session, and a refusal is a
+    better record than a hang.
+    """
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    handle = lock.open("a+")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            deadline = time.monotonic() + LOCK_TIMEOUT
+            while True:
+                try:
+                    msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+                    break
+                except OSError:
+                    if time.monotonic() > deadline:
+                        raise ValueError("ledger-lock-timeout: another writer holds the ledger")
+                    time.sleep(0.05)
+        else:
+            import fcntl
+            deadline = time.monotonic() + LOCK_TIMEOUT
+            while True:
+                try:
+                    fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    break
+                except OSError:
+                    if time.monotonic() > deadline:
+                        raise ValueError("ledger-lock-timeout: another writer holds the ledger")
+                    time.sleep(0.05)
+        yield
+    finally:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                handle.seek(0)
+                msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+        except OSError:
+            pass
+        handle.close()
+
+
+    def record(self, kind: str, authority: str = "non-authoritative", **row) -> dict:
+        if kind not in KINDS:
+            raise ValueError(f"ledger-kind-unknown: {kind}")
+        if authority not in AUTHORITY:
+            raise ValueError(f"ledger-authority-unknown: {authority}")
+        # A ledger is an append-only chain, so the read of the tail and the append of the new row have
+        # to be one critical section. Without this, two concurrent writers both read the same head and
+        # both write a row claiming it, and `chain()["broken_links"]` is non-empty forever: the
+        # artifact that records the failure becomes the broken artifact.
+        lock = self.path.with_suffix(self.path.suffix + ".lock")
+        lock.parent.mkdir(parents=True, exist_ok=True)
+        with _exclusive(lock):
+            prior = self.rows()
+            head = prior[-1].get("digest") if prior else ""
+            expected = row.pop("expected_head", head)
+            if expected != head:
+                raise ValueError(f"ledger-head-moved: expected {expected[:40] or 'empty'}, "
+                                 f"head is {head[:40] or 'empty'}")
+            entry = {"schema": SCHEMA, "kind": kind, "authority": authority, "at": iso(), **row}
+            entry["prev_digest"] = head
+            entry["digest"] = digest({key: value for key, value in entry.items()
+                                      if key != "digest"})
+            if authority == "non-authoritative":
+                print(f"NON-AUTHORITATIVE ACT RECORDED: {kind} "
+                      f"{entry.get('code') or entry.get('tool') or ''} "
+                      f"-> {self.path.as_posix()}", flush=True)
+            with self.path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(entry, sort_keys=True, ensure_ascii=False) + "\n")
+        return entry

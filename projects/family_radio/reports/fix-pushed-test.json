@@ -1,0 +1,8 @@
+{
+  "schema": "popit.fix-pushed-test/1",
+  "bytes": 3322,
+  "cause": "the test imported `dispatch` top-level, but dispatch.py does `from . import surface`; the kit is a package",
+  "fix": "import tools.cua_devkit.ledger / .dispatch as package members, and run pytest from the repository root",
+  "staged_copy_updated": true,
+  "digest": "blake3:c8ed269345860134b1a3124985c83d9ad0cdf9f76464bccbe32da55dadc538c8"
+}

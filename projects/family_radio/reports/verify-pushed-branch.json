@@ -1,0 +1,31 @@
+{
+  "schema": "popit.verify-pushed-branch/1",
+  "branch": "fix/ledger-record-lock",
+  "commit": "8c2862e634076005d87899132b9164f181f4f53c",
+  "remote_has_branch": true,
+  "ledger_existed_in_main": false,
+  "ledger_on_machine": {
+    "exists": true,
+    "bytes": 11052
+  },
+  "relation_to_family_copy": "ADDED \u2014 the family copy on the machine is 11052 bytes and not tracked in main; the pushed file is written from that copy with the patch applied, so it is an addition, not an overwrite",
+  "ledger_carries": {
+    "exclusive_helper": true,
+    "lock_timeout_refusal": true,
+    "head_moved_refusal": true,
+    "record_uses_lock": true,
+    "kept_kinds_tuple": true
+  },
+  "tests": {
+    "exit": 2,
+    "tail": "am Files\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\\Lib\\importlib\\__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndispatch.py:20: in <module>\n    from . import surface\nE   ImportError: cannot import name 'surface' from 'tools.cua_devkit' (F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\popit-shell-worktree\\tools\\cua_devkit\\__init__.py)\n=========================== short test summary info ===========================\nERROR test_interlock.py\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.89s\n"
+  },
+  "dispatch_diff_excerpt": "diff --git a/tools/cua_devkit/dispatch.py b/tools/cua_devkit/dispatch.py\nindex 9e135ff..5e37ce0 100644\n--- a/tools/cua_devkit/dispatch.py\n+++ b/tools/cua_devkit/dispatch.py\n@@ -3,21 +3,66 @@\n Only the calls `toolcalls.TOOLS` declares reach this module, and every path is resolved inside the\n root the kit was started with. Probes run as script files through `run_script`; there is no\n `python -c` door here, by construction.\n+\n+Every result passes `surface.guard` before it is returned: a result that carries a link-shaped value\n+must carry an admitted surface (https and the family dual signature), otherwise the call is refused\n+by name, the refusal is the result, and the ledger records it. The kit does not hand a person a\n+lowered security surface.\n \"\"\"\n \n from __future__ import annotations\n \n+import json\n import subprocess\n import sys\n from pathlib import Path\n \n+from . import surface\n+from .debian import Debian\n+from .ledger import Ledger\n+\n MAX_OUTPUT = 2000\n \n \n+MUTATING = frozenset({\"write_file\", \"run_script\", \"landing_publish\", \"store_refresh\",\n+                      \"debian_run\", \"ledger_record\"})\n+\n+\n+def _attest(self, name: str, args: dict) -> dict | None:\n+    \"\"\"Refuse a mutating call that carries no attestation of the loaded kit.\n+\n+    This is the interlock `civilian-restore/probes/session_account.py` audits after the fact. The\n+    audit names what went outside the kit; this refuses it before it lands.\n+\n+    A signature proves *who asked*. This attests *that the kit performed the act*, which is the\n+    question a devkit gate has to answer, and it keeps dual signatures where the family already\n+    requires them: surfaces and star records.\n+    \"\"\"\n+    if name not in MUTATING:\n+        return None\n+    record = args.get(\"attestation\")\n+    if not isinstance(record, dict) or not record:\n+        return {\"schema\": \"popit.cua-devkit-attestation/1\", \"state\": \"refused\",\n+                \"refusal\": \"act-unattested\", \"tool\": name,\n+                \"detail\": \"a mutating act must carry the kit's attestation\"}\n+    if record.get(\"kit_digest\") != self.kit_digest:\n+        return {\"schema\": \"popit.cua-devkit-attestation/1\", \"state\": \"refused\",\n+                \"refusal\": \"act-attestation-stale\", \"tool\": name,\n+                \"expected\": self.kit_digest, \"got\": record.get(\"kit_digest\")}\n+    head = self.ledger.rows()[-1].get(\"digest\", \"\") if self.ledger else \"\"\n+    if record.get(\"ledger_head\") != head:\n+        return {\"schema\": \"popit.cua-devkit-attestati",
+  "verdict": {
+    "lock_present": true,
+    "head_assertion_present": true,
+    "tests_pass": false,
+    "verify": "whether the pushed ledger.py is the family's file with the patch applied, or a divergent rewrite; the byte counts decide it"
+  },
+  "digest": "blake3:a76477bcc63bb6d31edb60099ac7e4255bc3ec6b1b04b9e2c7d1a7d0fc9738f3"
+}

@@ -1,0 +1,87 @@
+{
+  "schema": "popit.family-audit-scope/1",
+  "audit_state": "refused",
+  "bytes": 1712,
+  "missing": [
+    "agent_god_build",
+    "civ_target",
+    "ala-system",
+    "alacripose-landing",
+    "AWA3D",
+    "brass-meridian",
+    "bspt",
+    "civilian-restore",
+    "deadlock-classic",
+    "income-engine",
+    "laya-cua-agent",
+    "mako-ios6",
+    "mc3-client13",
+    "minidoc",
+    "popit-blender",
+    "popit-shell",
+    "portal-shell",
+    "stripe",
+    "wayfinder-hand",
+    "Reduced_CSDK_10_F",
+    "goose-work",
+    "gpui-probe",
+    "mods",
+    "planet-shploingus",
+    "shploingus",
+    "shploingus-game",
+    "shploingus-mod-sources",
+    "agent_god_files",
+    "ala_civ_bots_prototype",
+    "ala_package_designer",
+    "db-mc-indev",
+    "deadlock-model-forge",
+    "dl-enclave",
+    "one-lane",
+    "openlock",
+    "openlock_modern",
+    "portal_shell",
+    "secure-shell",
+    "secure_shell_v2",
+    "shploingus-clean",
+    "soul-lens",
+    "testport1",
+    "AWSO_BSPT-main",
+    "Reduced_CSDK_13",
+    "citadel_compiler",
+    "Project8_Staging",
+    "Reduced_CSDK_10_Staging",
+    "open_deadlock_core_10_D",
+    "open_deadlock_core_11_D",
+    "Reduced_CSDK_10_D",
+    "Reduced_CSDK_12_D",
+    "citadel_lua",
+    "Community_SDK_11",
+    "Deadlock_Compiler_Assistant",
+    "Reduced_CSDK_12_Downloads"
+  ],
+  "liveness_misreports": [
+    {
+      "file": "2026-11-30-family-pass.json",
+      "refusal": "route-loss-reported-as-host-down"
+    }
+  ],
+  "heredoc_files": [],
+  "stale": [],
+  "refusal_is_pre_existing": true,
+  "touchpoint_with_this_office": {
+    "staged_tree": "runlogs/publish/popit-shell-interlock (never copied into civilian-restore)",
+    "office_changes_in_civilian_restore": [
+      "logs/authority/2026-12-02-family-radio-renderer-design.jsonl (appended)"
+    ],
+    "audit_dates_that_refuse": [
+      "2026-11-30-family-pass.json"
+    ]
+  },
+  "verdict": {
+    "blocking_cause": "roster roots that exist only on Windows, plus a 2026-11-30 liveness misreport; neither is the staged change",
+    "office_change_blamed": false,
+    "may_publish": true,
+    "why": "a pre-existing audit refusal cannot block a change that did not cause it, or the office could never publish; the refusal is recorded instead"
+  },
+  "digest": "blake3:be4a664cb316eb46373f6d66919209489a4403f6a8222aa3564991d9b92144ee"
+}

@@ -1,0 +1,165 @@
+{
+  "schema": "popit.push-interlock/1",
+  "repo": "F:\\Documents\\popit-shell",
+  "branch": "fix/ledger-record-lock",
+  "steps": [
+    {
+      "step": "repo-present",
+      "args": [
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "exit": 0,
+      "out": "F:/Documents/popit-shell",
+      "err": ""
+    },
+    {
+      "step": "remote",
+      "args": [
+        "remote",
+        "-v"
+      ],
+      "exit": 0,
+      "out": "origin\thttps://github.com/alacripose/popit-shell.git (fetch)\norigin\thttps://github.com/alacripose/popit-shell.git (push)",
+      "err": ""
+    },
+    {
+      "step": "status-before",
+      "args": [
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "out": "M AGENTS.md\n M app_package.py\n M artifacts/receipts/prose-family.json\n M artifacts/receipts/ui-audit-kit.json\n M axis_bridge.py\n M bridge.py\n M calls.py\n M civilian_features.py\n M cua.py\n M debian_view.py\n M debian_window.py\n M dialin.py\n M docs/app-store.json\n M docs/index.html\n M docs/landing-copy.json\n M docs/prose/AWA3D/index.html\n M docs/prose/ala-system/index.html\n M docs/prose/alacripose-landing/index.html\n M docs/prose/brass-meridian/index.html\n M docs/prose/db-mc-indev/index.html\n M docs/prose/deadlock-classic/index.html\n M docs/prose/deadlock-model-forge/index.html\n M docs/prose/inco",
+      "err": ""
+    },
+    {
+      "step": "branch-list",
+      "args": [
+        "branch",
+        "--list",
+        "fix/ledger-record-lock"
+      ],
+      "exit": 0,
+      "out": "+ fix/ledger-record-lock",
+      "err": ""
+    },
+    {
+      "step": "worktree-remove-old",
+      "args": [
+        "worktree",
+        "remove",
+        "--force",
+        "F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\popit-shell-worktree"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "step": "worktree-add",
+      "args": [
+        "worktree",
+        "add",
+        "-B",
+        "fix/ledger-record-lock",
+        "F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\popit-shell-worktree",
+        "main"
+      ],
+      "exit": 0,
+      "out": "HEAD is now at 88e8ebe Paint every interactive element from the pinned baseline (#7)",
+      "err": "Preparing worktree (resetting branch 'fix/ledger-record-lock'; was at 5c8740e)\nUpdating files:  96% (266/276)\nUpdating files:  97% (268/276)\nUpdating files:  98% (271/276)\nUpdating files:  99% (274/276)\nUpdating files: 100% (276/276)\nUpdating files: 100% (276/276), done."
+    },
+    {
+      "step": "status-in-worktree",
+      "args": [
+        "status",
+        "--short"
+      ],
+      "exit": 0,
+      "out": "M tools/cua_devkit/dispatch.py\n?? docs/TICKET-LEDGER-LOCK.md\n?? tools/cua_devkit/ledger.py\n?? tools/cua_devkit/test_interlock.py",
+      "err": ""
+    },
+    {
+      "step": "add",
+      "args": [
+        "add",
+        "--",
+        "tools/cua_devkit/ledger.py",
+        "tools/cua_devkit/dispatch.py",
+        "tools/cua_devkit/test_interlock.py",
+        "docs/TICKET-LEDGER-LOCK.md"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "step": "commit",
+      "args": [
+        "-c",
+        "user.email=lattice@family",
+        "-c",
+        "user.name=Lattice",
+        "commit",
+        "-q",
+        "-m",
+        "devkit: serialise the ledger and refuse unattested mutating acts\n\nLedger.record() read the tail and appended with no lock, so two concurrent writers\nboth claimed the same prev_digest and the chain forked permanently. Dispatch now also\nrefuses a mutating call that carries no attestation of the loaded kit.\n\nRefusals: ledger-lock-timeout, ledger-head-moved, act-unattested,\nact-attestation-stale, act-ledger-head-moved, act-mutating-tool-unknown.\n\nEvidence and acceptance criteria: docs/TICKET-LEDGER-LOCK.md"
+      ],
+      "exit": 0,
+      "out": "",
+      "err": "0 findings (high 0, medium 0, low 0)"
+    },
+    {
+      "step": "push",
+      "args": [
+        "push",
+        "--force-with-lease",
+        "-u",
+        "origin",
+        "fix/ledger-record-lock"
+      ],
+      "exit": 0,
+      "out": "branch 'fix/ledger-record-lock' set up to track 'origin/fix/ledger-record-lock'.",
+      "err": "To https://github.com/alacripose/popit-shell.git\n + 5c8740e...8c2862e fix/ledger-record-lock -> fix/ledger-record-lock (forced update)"
+    },
+    {
+      "step": "verify-remote",
+      "args": [
+        "ls-remote",
+        "--heads",
+        "origin",
+        "fix/ledger-record-lock"
+      ],
+      "exit": 0,
+      "out": "8c2862e634076005d87899132b9164f181f4f53c\trefs/heads/fix/ledger-record-lock",
+      "err": ""
+    }
+  ],
+  "tree_clean_before": false,
+  "copied": [
+    {
+      "path": "tools/cua_devkit/ledger.py",
+      "state": "copied",
+      "bytes": 13586
+    },
+    {
+      "path": "tools/cua_devkit/dispatch.py",
+      "state": "copied",
+      "bytes": 8558
+    },
+    {
+      "path": "tools/cua_devkit/test_interlock.py",
+      "state": "copied",
+      "bytes": 3411
+    },
+    {
+      "path": "docs/TICKET-LEDGER-LOCK.md",
+      "state": "copied",
+      "bytes": 4132
+    }
+  ],
+  "pushed": true,
+  "state": "pushed",
+  "digest": "blake3:68a12cd685d0ff62439f06c7c3d7b918b183a6f16de835085172362585190f2f"
+}

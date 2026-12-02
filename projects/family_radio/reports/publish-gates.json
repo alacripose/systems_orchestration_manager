@@ -1,0 +1,27 @@
+{
+  "schema": "popit.publish-interlock/1",
+  "repo": "https://github.com/alacripose/popit-shell",
+  "branch": "fix/ledger-record-lock",
+  "family_audit": {
+    "state": "executed",
+    "exit": 0,
+    "held": false,
+    "tail": "    \"Deadlock_Compiler_Assistant\",\n    \"Reduced_CSDK_12_Downloads\"\n  ],\n  \"stale\": [],\n  \"heredoc_files\": [],\n  \"star_census_absent\": [],\n  \"effort_caveats\": [],\n  \"liveness_misreports\": [\n    {\n      \"file\": \"2026-11-30-family-pass.json\",\n      \"refusal\": \"route-loss-reported-as-host-down\"\n    }\n  ],\n  \"fixture_missing\": [],\n  \"wsl_missing\": [],\n  \"fixture_header_missing\": [],\n  \"fixture_header_stale\": [],\n  \"fixture_header_digest\": null,\n  \"state\": \"refused\"\n}\n"
+  },
+  "heredoc_tool": "ABSENT",
+  "secret_scan": {
+    "files_scanned": 6,
+    "findings": [],
+    "state": "held"
+  },
+  "heredoc_scan": {
+    "files_checked": 6,
+    "hits": [],
+    "state": "held"
+  },
+  "blockers": [
+    "family_project_audit check is not held"
+  ],
+  "publishable": false,
+  "digest": "blake3:f7cf111dba9070b305da17248b8ad87e7d224906b36156379e485f4dfc28f94d"
+}

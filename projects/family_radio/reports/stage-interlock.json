@@ -1,0 +1,49 @@
+{
+  "schema": "popit.stage-interlock/1",
+  "stage": "F:/Documents/systems_orchestration_manager/runlogs/publish/popit-shell-interlock",
+  "files": [
+    {
+      "path": "tools/cua_devkit/ledger.py",
+      "bytes": 13306
+    },
+    {
+      "path": "tools/cua_devkit/dispatch.py",
+      "bytes": 8370
+    },
+    {
+      "path": "tools/cua_devkit/test_interlock.py",
+      "bytes": 2506
+    },
+    {
+      "path": "TICKET-LEDGER-LOCK.md",
+      "bytes": 4051
+    },
+    {
+      "path": "tools/cua_devkit/PATCH-ledger.py.diff",
+      "bytes": 3626
+    },
+    {
+      "path": "tools/cua_devkit/PATCH-dispatch.py.diff",
+      "bytes": 1842
+    },
+    {
+      "path": "tools/cua_devkit/APPLIED.md",
+      "bytes": 652
+    }
+  ],
+  "anchors": {
+    "ledger_record": true,
+    "ledger_kinds": true,
+    "dispatch_call": true,
+    "dispatch_guard": true
+  },
+  "source_bytes": {
+    "ledger.py": 10833,
+    "dispatch.py": 6321
+  },
+  "patch_notes": {
+    "applied_as": "surgery on anchors, with the diff kept beside it",
+    "not_applied_automatically": "this stage is a reviewable tree, not a build: the patches are anchored so a human or a later probe can apply them, and the anchors above prove the target still has the shape they expect"
+  },
+  "digest": "blake3:8d8baba2253031f413fe623fb66503fa647dec119c5e03b0d7a5d03a833f5bcd"
+}

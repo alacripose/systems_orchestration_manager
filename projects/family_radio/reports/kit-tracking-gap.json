@@ -1,0 +1,76 @@
+{
+  "schema": "popit.kit-tracking-gap/1",
+  "tracked_in_main": [
+    "README.md",
+    "__init__.py",
+    "context.py",
+    "dispatch.py",
+    "fixtures",
+    "harness.py",
+    "reproduce.py",
+    "setup_baseline.py",
+    "toolcalls.py"
+  ],
+  "on_machine": {
+    "__init__.py": {
+      "bytes": 107
+    },
+    "context.py": {
+      "bytes": 2740
+    },
+    "debian.py": {
+      "bytes": 5983
+    },
+    "dispatch.py": {
+      "bytes": 6468
+    },
+    "harness.py": {
+      "bytes": 3355
+    },
+    "ledger.py": {
+      "bytes": 11052
+    },
+    "reproduce.py": {
+      "bytes": 16286
+    },
+    "setup_baseline.py": {
+      "bytes": 1979
+    },
+    "surface.py": {
+      "bytes": 6771
+    },
+    "toolcalls.py": {
+      "bytes": 8520
+    }
+  },
+  "in_office_pin": {
+    "context.py": 2740,
+    "debian.py": 15446,
+    "dispatch.py": 7567,
+    "harness.py": 3355,
+    "ledger.py": 11052,
+    "pin.py": 3822,
+    "prose.py": 2427,
+    "reproduce.py": 16286,
+    "setup_baseline.py": 1979,
+    "surface.py": 6771,
+    "toolcalls.py": 8456,
+    "__init__.py": 107
+  },
+  "untracked_but_running": [
+    "debian.py",
+    "ledger.py",
+    "surface.py"
+  ],
+  "tracked_but_absent_on_machine": [
+    "README.md",
+    "fixtures"
+  ],
+  "why_this_matters": {
+    "drift_cannot_be_reviewed": "a kit module that is not in the project's history cannot be diffed, reviewed or reverted through git",
+    "fresh_clone_cannot_import": "main's dispatch.py does `from . import surface`, and surface.py is untracked, so a clone of popit-shell cannot import its own devkit",
+    "explains_the_218_insertions": "the branch showed ledger.py as an addition because it is genuinely absent from main"
+  },
+  "fixture_relevance": "family-devkits-do-not-drift forbids a kit file differing between the desktop and the Debian machine; an untracked file is the worse case, because there is no record to compare",
+  "digest": "blake3:7b2684c259cec19c2b0c16e42d356143a196b1df0875b6c43b0f614892195e62"
+}
