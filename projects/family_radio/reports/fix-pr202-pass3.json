@@ -1,0 +1,44 @@
+{
+  "schema": "popit.fix-pr202-pass3/1",
+  "notes": [
+    "collapsed the duplicate unknown-tool guard to one"
+  ],
+  "reproduce": {
+    "changed": false,
+    "still_unguarded": false
+  },
+  "driver": {
+    "present": true,
+    "constructs": [
+      "dispatcher = Dispatch(root)"
+    ],
+    "needs_no_change": true
+  },
+  "reproduce_run": {
+    "exit": 0,
+    "held": true,
+    "tail": "RITATIVE ACT RECORDED: call read_file -> F:/Documents/systems_orchestration_manager/runlogs/publish/popit-shell-worktree/runlogs/cua-devkit/ledger.jsonl\n{\n \"reproduced\": {\n  \"leaked-json\": true,\n  \"reasoning-bleed\": true,\n  \"inline-probe\": true,\n  \"envelope-log\": true,\n  \"malformed-json\": true\n },\n \"fixed\": {\n  \"leaked-json\": true,\n  \"reasoning-bleed\": true,\n  \"inline-probe\": true,\n  \"malformed-json\": true,\n  \"envelope-log\": true,\n  \"guarded-command\": true,\n  \"real-runlog\": true,\n  \"driver-turn\": true,\n  \"no-scraping\": true,\n  \"project-setup\": true,\n  \"end-to-end\": true\n },\n \"state\": \"held\"\n}\n"
+  },
+  "tests": {
+    "exit": 0,
+    "tail": ".......                                                                  [100%]\n============================== warnings summary ===============================\ntools\\cua_devkit\\test_interlock.py:91\n  F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\popit-shell-worktree\\tools\\cua_devkit\\test_interlock.py:91: SyntaxWarning: invalid escape sequence '\\('\n    by the regex `def _([a-z_]+)\\\\\\(`, so every lookup returned `\"\"` and the assertion could never\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n7 passed, 1 warning in 0.79s\n"
+  },
+  "mutation": {
+    "has_kit_attestation": false,
+    "has_attest_method": false,
+    "duplicate_guard_count": 1,
+    "test_fails_on_empty_mutating": true,
+    "mutation_tail": "ration_manager\\runlogs\\publish\\popit-shell-worktree\\tools\\cua_devkit\\test_interlock.py:112: AssertionError\n=========================== short test summary info ===========================\nFAILED tools/cua_devkit/test_interlock.py::test_the_write_inventory_covers_every_ledger_writer\n1 failed in 0.36s\n"
+  },
+  "verdict": {
+    "reproduce_exits_zero": true,
+    "tests_pass": true,
+    "no_attestation_apparatus": true,
+    "driver_needs_no_attestation": true,
+    "reproduce_result_guarded": true,
+    "single_unknown_guard": true,
+    "ratchet_test_can_fail": true
+  },
+  "all_held": true,
+  "digest": "blake3:a60cac0c1c0fc71d212dfd31444f60f70ef86a3be6db854c1a142d75fc3cb003"
+}

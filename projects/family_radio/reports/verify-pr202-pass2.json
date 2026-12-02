@@ -1,0 +1,62 @@
+{
+  "schema": "popit.verify-pr202-pass2/1",
+  "readable": true,
+  "measured": {
+    "bypass1_factory": {
+      "wrote": true,
+      "refusal": null
+    },
+    "bypass2_forge": {
+      "forged_equals_kit": true,
+      "kit_digest": "blake3:f6cd3bd0489e7d28c",
+      "forged": "blake3:f6cd3bd0489e7d28c",
+      "wrote": true
+    },
+    "bypass3_env": {
+      "kit_digest_now": "blake3:anything-i-like",
+      "wrote": true
+    },
+    "driver": {
+      "constructs_without_attestation": true,
+      "lines": [
+        "dispatcher = Dispatch(root)"
+      ],
+      "labels_executed": true
+    },
+    "reproduce": {
+      "line_268": [
+        "run = turn[\"calls\"][1][\"result\"] if len(turn[\"calls\"]) > 1 else {}",
+        "content = turn[\"calls\"][2][\"result\"].get(\"content\", \"\") if len(turn[\"calls\"]) > 2 else \"\""
+      ],
+      "unguarded": true
+    },
+    "test_body_of": {
+      "looks_for": null,
+      "uses_underscore_prefix": false,
+      "regex_consumes_underscore": true,
+      "find_with_leading_underscore": -1,
+      "find_without": -1,
+      "can_find_handler": false
+    },
+    "duplicate_guard": 5,
+    "writers_found_with_correct_scan": [
+      "ledger_record"
+    ]
+  },
+  "stderr": "",
+  "verdict": {
+    "N_bypass1_factory_writes": true,
+    "N_bypass2_forge_matches": true,
+    "N_bypass2_writes": true,
+    "N_bypass3_env_writes": true,
+    "N_driver_has_no_attestation": true,
+    "N_reproduce_still_unguarded": true,
+    "N_test_cannot_find_handler": true,
+    "N_duplicate_guard_blocks": 5,
+    "writers_found": [
+      "ledger_record"
+    ]
+  },
+  "interlock_is_decorative": true,
+  "digest": "blake3:7798d21b93d951e6970518e31b1daf6f26e8cb9bb51fc78143c72764dbc4b851"
+}

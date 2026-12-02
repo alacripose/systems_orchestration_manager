@@ -1,0 +1,22 @@
+{
+  "schema": "popit.reconcile-dispatch-digest/1",
+  "relative": "tools/cua_devkit/dispatch.py",
+  "machine": {
+    "path": "/srv/popit-shell/tools/cua_devkit/dispatch.py",
+    "sha256": "bb950399cb59498ba20fe84069b0f1dc2d2b62475e447fcb08f9137c4a4a0758",
+    "bytes": "6468"
+  },
+  "versions": {
+    "main": "583a63abb4c7bfd38714459bfa5f56a001dd8330f0f81f42514840a90ee6cf0e",
+    "branch": "326c79b8aabfcd71b325832a7ac838678ad722048d29dc2e2cc36a52df2231cc",
+    "base_0e12f79": "583a63abb4c7bfd38714459bfa5f56a001dd8330f0f81f42514840a90ee6cf0e"
+  },
+  "matches": [],
+  "why_digest_not_text": "the text diff reassembled 6321 of 6468 bytes because the driver trims trailing whitespace per response, so a diff of it is a truncated diff; a sha256 taken on the machine needs no transfer and cannot be trimmed",
+  "verdict": {
+    "relationship": "exists only on the machine \u2014 maximally unpushed",
+    "matches": [],
+    "recommendation": "the machine's dispatch.py is not any committed version, so main cannot be 'behind' it: the file's content was never in the repository. The branch's commit is therefore the addition, and keeping it unmodified was right \u2014 there is no older version to merge against."
+  },
+  "digest": "blake3:e3a7aa3c78a0eb74cabaded7ca883b59ef55209d3f76026f03a358c861a80de1"
+}
