@@ -2,11 +2,11 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 634,
-    "head": "blake3:40f79f0192fc2ad4659230c3b9d7c0eebab4e958e64acacdaca0a1496803a0af",
+    "rows": 637,
+    "head": "blake3:bf7a71f33953e59a03005ca30eaaf6749501648517ec4ad9c82f97bb46222f5d",
     "by_kind": {
-      "act": 366,
-      "call": 262,
+      "act": 367,
+      "call": 264,
       "collision": 4,
       "retraction": 1,
       "turn": 1
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "634 rows, head blake3:40f79f0192fc2ad4659",
+      "detail": "637 rows, head blake3:bf7a71f33953e59a030",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=366 call=262",
+      "detail": "act=367 call=264",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
-      "ok": false,
-      "detail": "147 accounted, 2 unaccounted: ['projects/family_radio/tickets/DEVELOPER-FOLLOWUP-COMMIT.md', 'projects/family_radio/tickets/FOLLOWUP-PR-BODY.md']",
+      "ok": true,
+      "detail": "149 accounted",
       "code": "act-outside-kit"
     },
     {
@@ -44,16 +44,14 @@
       "code": "collision-record-lost"
     }
   ],
-  "passed": 4,
+  "passed": 5,
   "total": 5,
-  "refused": [
-    "act-outside-kit"
-  ],
-  "state": "refused",
+  "refused": [],
+  "state": "held",
   "probe_dir_exemption": {
     "dir": "probes/",
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:cb4d9f4728742b79680b5979a878ad670ee5016df24c0fbad7930ae03960d2be"
+  "digest": "blake3:e3fbb4d263fa6257709a386e9eae5cf1ac22d0ba5e766f3c2335dfb92af36e17"
 }
