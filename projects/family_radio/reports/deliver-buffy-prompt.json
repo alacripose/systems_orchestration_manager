@@ -1,0 +1,52 @@
+{
+  "schema": "popit.deliver-buffy-prompt/1",
+  "prompt": {
+    "path": "F:/Documents/systems_orchestration_manager/projects/family_radio/tickets/BUFFY-MISSION-PROMPT.md",
+    "bytes": 4155,
+    "digest": "blake3:e7466e4ca1c1e6fe0098f59943d86863b91d0e4d0e76d806a09d6a96165247c5"
+  },
+  "database": "C:/Users/ala/.config/freebuff-desktop/projects/family_sound_registers-1ef433df-e49f-471b-ac9d-9a9b29fe5837/desktop-v2.db",
+  "before": {
+    "found": true,
+    "thread_id": "fe261f97-0a19-47a7-876c-c347baa326c1",
+    "bytes": 153,
+    "digest": "blake3:11ab826af7fe07c36b1e80ec52636248fa6b255b51ef33369612069856713cdd",
+    "prefix": "Complete the user's request fully. When the work is correct, lean, and verified, commit it, open a pull request, drive i",
+    "updated_at": 1796248640508
+  },
+  "backup": {
+    "path": "C:/Users/ala/.config/freebuff-desktop/projects/family_sound_registers-1ef433df-e49f-471b-ac9d-9a9b29fe5837/desktop-v2.backup-20261202T145752.db",
+    "bytes": 4096,
+    "matches": true
+  },
+  "write": {
+    "state": "executed"
+  },
+  "reads": [
+    {
+      "after_s": 0.0,
+      "bytes": 4155,
+      "digest": "blake3:e7466e4ca1c1e6fe0098f59943d86863b91d0e4d0e76d806a09d6a96165247c5",
+      "updated_at": 1796248640508
+    },
+    {
+      "after_s": 1.5,
+      "bytes": 4155,
+      "digest": "blake3:e7466e4ca1c1e6fe0098f59943d86863b91d0e4d0e76d806a09d6a96165247c5",
+      "updated_at": 1796248640508
+    },
+    {
+      "after_s": 4.0,
+      "bytes": 4155,
+      "digest": "blake3:e7466e4ca1c1e6fe0098f59943d86863b91d0e4d0e76d806a09d6a96165247c5",
+      "updated_at": 1796248640508
+    }
+  ],
+  "delivered": true,
+  "verdict": {
+    "delivered": true,
+    "survived_the_app": true,
+    "why": "the stored prompt's digest matches the prompt written, on the final read after the app had time to autosave"
+  },
+  "digest": "blake3:01ee108a058665ef52fbef27fafd531f14788f425449ffcc6120c7eeda74d195"
+}

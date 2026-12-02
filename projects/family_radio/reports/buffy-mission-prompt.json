@@ -1,0 +1,39 @@
+{
+  "schema": "popit.buffy-mission-prompt/1",
+  "owner_instruction": "tell her about it with a mission prompt on the desktop app",
+  "prompt": {
+    "path": "F:/Documents/systems_orchestration_manager/projects/family_radio/tickets/BUFFY-MISSION-PROMPT.md",
+    "bytes": 4155,
+    "line_count": 69
+  },
+  "target": {
+    "found": true,
+    "db": "C:/Users/ala/.config/freebuff-desktop/projects/family_sound_registers-1ef433df-e49f-471b-ac9d-9a9b29fe5837/desktop-v2.db",
+    "project": "family_sound_registers-1ef433df-e49f-471b-ac9d-9a9b29fe5837",
+    "thread_id": "fe261f97-0a19-47a7-876c-c347baa326c1",
+    "status": "open",
+    "turn_state": "idle",
+    "auto_run": 0,
+    "project_path": "F:\\Documents\\family_sound_registers",
+    "current_prompt_bytes": 153,
+    "pending_briefs": null,
+    "last_prompt_at": 1796201691195,
+    "updated_at": 1796248467439
+  },
+  "app_processes": [
+    "Freebuff.exe                  4380 Console                    1     87,236 K",
+    "Freebuff.exe                  5012 Console                    1     96,580 K",
+    "Freebuff.exe                 26840 Console                    1     20,232 K",
+    "Freebuff.exe                  5232 Console                    1      5,068 K",
+    "Freebuff.exe                 10328 Console                    1    296,636 K",
+    "Freebuff.exe                 11272 Console                    1      5,972 K"
+  ],
+  "delivery": {
+    "mechanism": "threads.auto_run_prompt on her thread",
+    "attempted": false,
+    "applied": false,
+    "why_not_applied": "the store is live application state (the desktop app is running), so a bare UPDATE can be overwritten on the app's next autosave \u2014 a delivery that looks done and then vanishes. It is also a write into another agent's session from outside the kit, which is the side door the interlock refuses. The prompt is prepared and the owner applies it, or the app gains a route."
+  },
+  "apply_command": "sqlite3 \"C:/Users/ala/.config/freebuff-desktop/projects/family_sound_registers-1ef433df-e49f-471b-ac9d-9a9b29fe5837/desktop-v2.db\" \"UPDATE threads SET auto_run_prompt = readfile('F:/Documents/systems_orchestration_manager/projects/family_radio/tickets/BUFFY-MISSION-PROMPT.md'), pending_briefs = NULL WHERE id LIKE 'fe261f97%';\"",
+  "digest": "blake3:295ee2d6b948c16c1d28de4877acc78f4e88073799219fa9418221581c303cc3"
+}
