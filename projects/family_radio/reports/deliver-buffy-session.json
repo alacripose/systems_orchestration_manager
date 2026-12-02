@@ -1,0 +1,70 @@
+{
+  "schema": "popit.deliver-buffy-session/1",
+  "before": {
+    "found": true,
+    "thread_id": "fe261f97-0a19-47a7-876c-c347baa326c1",
+    "status": "open",
+    "turn_state": "idle",
+    "auto_run": 0,
+    "prompt_chars": 4123,
+    "pending_briefs": null,
+    "last_prompt_at": 1796201691195,
+    "updated_at": 1796249789099,
+    "messages": 0
+  },
+  "prompt_chars": 4123,
+  "backup": "desktop-v2.backup-session-20261202T152817.db",
+  "steps": {
+    "auto_run_set": 1,
+    "pending_briefs_set": 1,
+    "message_inserted": 1
+  },
+  "message_columns": [
+    "seq",
+    "thread_id",
+    "request_id",
+    "input_id",
+    "origin",
+    "steering",
+    "role",
+    "parts_json",
+    "attachments_json",
+    "metrics_json",
+    "ts"
+  ],
+  "reads": [
+    {
+      "after_s": 0.0,
+      "messages": 1,
+      "turn_state": "idle",
+      "auto_run": 1,
+      "prompt_chars": 4123
+    },
+    {
+      "after_s": 2.0,
+      "messages": 1,
+      "turn_state": "idle",
+      "auto_run": 1,
+      "prompt_chars": 4123
+    },
+    {
+      "after_s": 5.0,
+      "messages": 1,
+      "turn_state": "idle",
+      "auto_run": 1,
+      "prompt_chars": 4123
+    }
+  ],
+  "in_session": true,
+  "verdict": {
+    "message_row_created": true,
+    "messages_before": 0,
+    "messages_after": 1,
+    "turn_state": "idle",
+    "auto_run": 1,
+    "prompt_in_thread": 4123,
+    "session_awake": false,
+    "why": "a message row now exists in her thread, so the prompt is in the session that thread renders"
+  },
+  "digest": "blake3:d532b8997cf06ba90bf99df95b1591f194336b1ad1ffd9a620d1e0a412f6ff50"
+}
