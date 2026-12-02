@@ -1,0 +1,46 @@
+Traceback (most recent call last):
+  File "F:\Documents\popit-shell\envelope.py", line 152, in _openssl
+    return subprocess.run(
+           ~~~~~~~~~~~~~~^
+        [_OPENSSL, *args], capture_output=True, text=True, encoding="utf-8",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        errors="replace", timeout=timeout, creationflags=CREATE_NO_WINDOW,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\subprocess.py", line 1665, in _communicate
+    raise TimeoutExpired(self.args, orig_timeout)
+subprocess.TimeoutExpired: Command '['C:\\Program Files\\Git\\usr\\bin\\openssl.exe', 'pkeyutl', '-sign', '-inkey', 'F:\\Documents\\popit-shell\\runlogs\\presence\\keys\\lattice-1.pem', '-rawin', '-in', 'C:\\Users\\ala\\AppData\\Local\\Temp\\popit-envelope-40o6zlx7\\message.bin', '-out', 'C:\\Users\\ala\\AppData\\Local\\Temp\\popit-envelope-40o6zlx7\\signature.bin']' timed out after 20 seconds
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "F:\Documents\systems_orchestration_manager\probes\lattice_presence_loop.py", line 48, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "F:\Documents\systems_orchestration_manager\probes\lattice_presence_loop.py", line 35, in main
+    result = cua_gateway.probe(PORT, [(str(private), str(public))
+                                      for private, public in lattice_presence.pairs()])
+  File "F:\Documents\popit-shell\tools\cua_gateway.py", line 410, in probe
+    return send(port, act_body("presence.probe"), keys, cert=cert)
+  File "F:\Documents\popit-shell\tools\cua_gateway.py", line 379, in send
+    payload = json.dumps(packet(body, keys), ensure_ascii=False).encode("utf-8")
+                         ~~~~~~^^^^^^^^^^^^
+  File "F:\Documents\popit-shell\tools\cua_gateway.py", line 369, in packet
+    "signature": envelope.sign_payload(body, pathlib.Path(private))})
+                 ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Documents\popit-shell\envelope.py", line 216, in sign_payload
+    return base64.b64encode(_sign_bytes(_canonical(payload), private_path)).decode("ascii")
+                            ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\Documents\popit-shell\envelope.py", line 207, in _sign_bytes
+    result = _openssl(["pkeyutl", "-sign", "-inkey", str(private_path),
+                       "-rawin", "-in", str(source), "-out", str(signature)])
+  File "F:\Documents\popit-shell\envelope.py", line 158, in _openssl
+    raise Refused("envelope-openssl", f"{str(error)[:180]} · looked in {looked}") from error
+envelope.Refused: envelope-openssl: Command '['C:\\Program Files\\Git\\usr\\bin\\openssl.exe', 'pkeyutl', '-sign', '-inkey', 'F:\\Documents\\popit-shell\\runlogs\\presence\\keys\\lattice-1.pem', '-rawin', '-in', 'C:\ · looked in path:openssl, C:\Program Files\Git\usr\bin\openssl.exe

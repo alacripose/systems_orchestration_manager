@@ -1,0 +1,64 @@
+{
+  "schema": "popit.project-gater/1",
+  "search": {
+    "find": "failed",
+    "gate_named_files": [],
+    "dual_sign_callers": []
+  },
+  "running": {
+    "units": [
+      "agent-first-boot.service                                                                                                             loaded    inactive dead      CUA host first boot: stores, token and conformance",
+      "  cua-display.service                                                                                                                  loaded    active   running   CUA headless Xvfb display and LXQt desktop",
+      "  cua-driver.service                                                                                                                   loaded    active   running   CUA System-1 driver wire surface",
+      "  cua-loop.service                                                                                                                     loaded    active   running   CUA driver loop (M6: ingest, speech, body acts, chat and tool surface)",
+      "  cua-observer.service                                                                                                                 loaded    active   running   Read-only web observer for the visible console and the resident agent",
+      "  cua-peer.service                                                                                                                     loaded    active   running   The second CUA driver (cua-peer-0002), answering wishes by its own bounds",
+      "  popit-driver.service                                                                                                                 loaded    active   running   Popit CUA driver on the family's secure TLS surface (ed25519 + blake3)",
+      "  secure-shell-axis.service                                                                                                            loaded    active   running   Secure Shell axis shell (CUA node driver authority)"
+    ],
+    "user_units": [],
+    "processes": [],
+    "listeners": [
+      "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                         ",
+      "LISTEN 0      128        127.0.0.1:43211      0.0.0.0:*                                   ",
+      "LISTEN 0      4096       127.0.0.1:27017      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:43581      0.0.0.0:*                                   ",
+      "LISTEN 0      128          0.0.0.0:22         0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:43995      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:44105      0.0.0.0:*                                   ",
+      "LISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:40067      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:36141      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:40387      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:40647      0.0.0.0:*                                   ",
+      "LISTEN 0      5          127.0.0.1:8099       0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:44959      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:40837      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:33101      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:45325      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:37497      0.0.0.0:*                                   ",
+      "LISTEN 0      128        127.0.0.1:45693      0.0.0.0:*                                   ",
+      "LISTEN 0      511        127.0.0.1:8787       0.0.0.0:*                                   ",
+      "LISTEN 0      5          127.0.0.1:8790       0.0.0.0:*    users:((\"python\",pid=801,fd=3))",
+      "LISTEN 0      128        127.0.0.1:41561      0.0.0.0:*                                   ",
+      "LISTEN 0      5          127.0.0.1:8767       0.0.0.0:*                                   ",
+      "LISTEN 0      5          127.0.0.1:8766       0.0.0.0:*                                   ",
+      "LISTEN 0      5          127.0.0.1:8765       0.0.0.0:*"
+    ]
+  },
+  "kit_side": {
+    "surface_admit_defined": true,
+    "surface_called_in_dispatch": true,
+    "write_file_gated_on_signature": false,
+    "guard_applies_to": "every call result via surface.guard",
+    "does_guard_cover_write_file": true,
+    "note": "surface.guard runs on every call's RESULT and only inspects link-shaped keys, so a write_file of a document is never asked for a signature. That is why this session's writes met no dual-signature gate."
+  },
+  "verdict": {
+    "gate_named_files": 0,
+    "dual_sign_callers": 0,
+    "service_units": 8,
+    "processes": 0
+  },
+  "digest": "blake3:9995f170619b1250ba23be32009c18a047224646de2f371244cafb84d5719ad2"
+}

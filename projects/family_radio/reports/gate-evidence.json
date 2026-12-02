@@ -1,0 +1,58 @@
+{
+  "schema": "popit.gate-evidence/1",
+  "queries": {
+    "civilian_restore_gater": {
+      "state": "executed",
+      "exit": 0,
+      "out": "/home/alacrity/civilian-restore/probes/__pycache__/family_pass.cpython-313.pyc\n/home/alacrity/civilian-restore/probes/__pycache__/family_project_audit.cpython-313.pyc\n",
+      "err": ""
+    },
+    "civilian_restore_dual_sign": {
+      "state": "failed",
+      "exit": 1,
+      "out": "",
+      "err": ""
+    },
+    "popit_shell_gater": {
+      "state": "executed",
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    "authority_signing_rulings": {
+      "state": "executed",
+      "exit": 0,
+      "out": "/home/alacrity/civilian-restore/logs/authority/2026-11-30-desk-measured-through-signed-driver.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-29-desk-control-surface.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-29-wsl-workspace-substitution.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-29-desk-ledger-audit.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-30-family-pass-on-the-machine.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-29-act-run-receipts.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-30-viewer-is-not-a-driver.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-30-lowered-surface-refused.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-30-witness-and-evidence-rulings.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-30-debian-screen-probed.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-30-code-mode-not-entered.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-30-axis-endpoint-corrected.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-30-session-work-account.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-29-self-audit-collisions.jsonl\n/home/alacrity/civilian-restore/logs/authority/2026-11-29-deferred-handoff-plan.jsonl\n",
+      "err": ""
+    },
+    "kit_surface_in_family": {
+      "state": "executed",
+      "exit": 0,
+      "out": "1\n",
+      "err": ""
+    },
+    "kit_write_file_in_family": {
+      "state": "executed",
+      "exit": 0,
+      "out": "    def _write_file(self, args: dict) -> dict:\n        path = self._inside(args[\"path\"])\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_text(args[\"content\"], encoding=\"utf-8\")\n        return {\"path\": str(path), \"bytes\": len(args[\"content\"].encode(\"utf-8\"))}\n\n    def _list_dir(self, args: dict) -> dict:\n",
+      "err": ""
+    },
+    "kit_pinned_matches_family": {
+      "state": "executed",
+      "exit": 0,
+      "out": "4ffa51df91d8e9c1f7a7ce6c8337165da86688a2a0bce360c310d9957fb21716  /srv/popit-shell/tools/cua_devkit/surface.py\nbb950399cb59498ba20fe84069b0f1dc2d2b62475e447fcb08f9137c4a4a0758  /srv/popit-shell/tools/cua_devkit/dispatch.py\n",
+      "err": ""
+    }
+  },
+  "verdicts": {
+    "civilian_restore_gater": "2 hit(s)",
+    "civilian_restore_dual_sign": "UNMEASURED (failed exit=1)",
+    "popit_shell_gater": "ABSENT (searched, no match)",
+    "authority_signing_rulings": "15 hit(s)",
+    "kit_surface_in_family": "1 hit(s)",
+    "kit_write_file_in_family": "7 hit(s)",
+    "kit_pinned_matches_family": "2 hit(s)"
+  },
+  "office_pin": "F:\\Documents\\popit-shell\\tools\\cua_devkit",
+  "digest": "blake3:bd8281dfa73d31434621279e1fd7bf123716a9fc65a4c682e539f2bec8223909"
+}

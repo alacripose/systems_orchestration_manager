@@ -1,0 +1,125 @@
+{
+  "schema": "popit.kit-three-way/1",
+  "office_kit": "F:/Documents/systems_orchestration_manager/devkit",
+  "windows_kit": "F:/Documents/popit-shell/tools/cua_devkit",
+  "debian_kit": "/srv/popit-shell/tools/cua_devkit",
+  "modules": {
+    "__init__.py": {
+      "office": "75b6dab51e615368fc5eb02f660b0809ceb7b983293453775cb5dee2681bd20b",
+      "debian": "75b6dab51e615368fc5eb02f660b0809ceb7b983293453775cb5dee2681bd20b",
+      "windows": "75b6dab51e615368fc5eb02f660b0809ceb7b983293453775cb5dee2681bd20b",
+      "office_matches_debian": true,
+      "office_matches_windows": true
+    },
+    "context.py": {
+      "office": "3622a29c5ec0b976fc48254fffbb8749333877de3a25adbe0021b6a7166ac3fa",
+      "debian": "3622a29c5ec0b976fc48254fffbb8749333877de3a25adbe0021b6a7166ac3fa",
+      "windows": "3622a29c5ec0b976fc48254fffbb8749333877de3a25adbe0021b6a7166ac3fa",
+      "office_matches_debian": true,
+      "office_matches_windows": true
+    },
+    "debian.py": {
+      "office": "2f69fafa7443af6814aea6487556f64ab0629ac2317c625dfc2616a309e55fae",
+      "debian": "6381464e74245531c71def199d54a5b1c51407af7c5e7129f620330ed024d561",
+      "windows": "2f69fafa7443af6814aea6487556f64ab0629ac2317c625dfc2616a309e55fae",
+      "office_matches_debian": false,
+      "office_matches_windows": true
+    },
+    "dispatch.py": {
+      "office": "7dcdf8779f368c88cd5cc7aad97adebacacab042d3d8dbb47a09bc26515ffc07",
+      "debian": "bb950399cb59498ba20fe84069b0f1dc2d2b62475e447fcb08f9137c4a4a0758",
+      "windows": "7dcdf8779f368c88cd5cc7aad97adebacacab042d3d8dbb47a09bc26515ffc07",
+      "office_matches_debian": false,
+      "office_matches_windows": true
+    },
+    "harness.py": {
+      "office": "e062978e41085c541ff66dd359758f6161b395f981c5aff43290b563e7c7d19e",
+      "debian": "e062978e41085c541ff66dd359758f6161b395f981c5aff43290b563e7c7d19e",
+      "windows": "e062978e41085c541ff66dd359758f6161b395f981c5aff43290b563e7c7d19e",
+      "office_matches_debian": true,
+      "office_matches_windows": true
+    },
+    "ledger.py": {
+      "office": "b03fd197c12a36e80e920e8c9e33f33fa42edbd09cfb0c05dad9fb85d05d3e69",
+      "debian": "b03fd197c12a36e80e920e8c9e33f33fa42edbd09cfb0c05dad9fb85d05d3e69",
+      "windows": "b03fd197c12a36e80e920e8c9e33f33fa42edbd09cfb0c05dad9fb85d05d3e69",
+      "office_matches_debian": true,
+      "office_matches_windows": true
+    },
+    "pin.py": {
+      "office": "64055f9783247a9a30b7a98bbe08bbd9c6a4303cba605fc83daea71f427d34d9",
+      "debian": "unread",
+      "windows": "ABSENT",
+      "office_matches_debian": false,
+      "office_matches_windows": false
+    },
+    "prose.py": {
+      "office": "03ba4491202b523d87d3a748f266a9c7e1cb123582a73830811becef589bea9d",
+      "debian": "unread",
+      "windows": "03ba4491202b523d87d3a748f266a9c7e1cb123582a73830811becef589bea9d",
+      "office_matches_debian": false,
+      "office_matches_windows": true
+    },
+    "reproduce.py": {
+      "office": "6e322246f40e02df798d2594da7c162a56fa9b792ccf40c952cead32e48754fe",
+      "debian": "6e322246f40e02df798d2594da7c162a56fa9b792ccf40c952cead32e48754fe",
+      "windows": "6e322246f40e02df798d2594da7c162a56fa9b792ccf40c952cead32e48754fe",
+      "office_matches_debian": true,
+      "office_matches_windows": true
+    },
+    "setup_baseline.py": {
+      "office": "9fbb4246347f8fc36bdb9d4c344e8f97d99637a8904a373bdc53a53040914b9d",
+      "debian": "9fbb4246347f8fc36bdb9d4c344e8f97d99637a8904a373bdc53a53040914b9d",
+      "windows": "9fbb4246347f8fc36bdb9d4c344e8f97d99637a8904a373bdc53a53040914b9d",
+      "office_matches_debian": true,
+      "office_matches_windows": true
+    },
+    "surface.py": {
+      "office": "4ffa51df91d8e9c1f7a7ce6c8337165da86688a2a0bce360c310d9957fb21716",
+      "debian": "4ffa51df91d8e9c1f7a7ce6c8337165da86688a2a0bce360c310d9957fb21716",
+      "windows": "4ffa51df91d8e9c1f7a7ce6c8337165da86688a2a0bce360c310d9957fb21716",
+      "office_matches_debian": true,
+      "office_matches_windows": true
+    },
+    "toolcalls.py": {
+      "office": "f847f70c1661a8f5b5edca5085f9fa9cd0529d06ac29610308f0bdef6e037ebd",
+      "debian": "64389f09000008a3e5f5511dad59b33a795490886d25982f6b570b4c7d106766",
+      "windows": "f847f70c1661a8f5b5edca5085f9fa9cd0529d06ac29610308f0bdef6e037ebd",
+      "office_matches_debian": false,
+      "office_matches_windows": true
+    }
+  },
+  "drift_debian": [
+    "debian.py",
+    "dispatch.py",
+    "pin.py",
+    "prose.py",
+    "toolcalls.py"
+  ],
+  "drift_windows": [
+    "pin.py"
+  ],
+  "absent": [],
+  "read_state": "executed",
+  "driver_task": "task-0843",
+  "refusals": [
+    {
+      "code": "office-vs-debian-drift",
+      "modules": [
+        "debian.py",
+        "dispatch.py",
+        "pin.py",
+        "prose.py",
+        "toolcalls.py"
+      ]
+    },
+    {
+      "code": "office-vs-windows-drift",
+      "modules": [
+        "pin.py"
+      ]
+    }
+  ],
+  "state": "refused",
+  "digest": "blake3:76e150324ca660a512cb582486da89c3573dc84a8e50ebb3cbde87eff5815593"
+}

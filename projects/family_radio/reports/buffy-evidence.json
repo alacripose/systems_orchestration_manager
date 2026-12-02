@@ -1,0 +1,322 @@
+{
+  "schema": "popit.buffy-evidence/1",
+  "keywords": [
+    "gater",
+    "geyter",
+    "dual sign",
+    "dual-sign",
+    "dual signature",
+    "sign your call",
+    "signing into family",
+    "project gate",
+    "cua project"
+  ],
+  "databases": [
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\family_sound_registers-1ef433df-e49f-471b-ac9d-9a9b29fe5837\\desktop-v2.db",
+      "mtime": 1796201675.8681335,
+      "project_path": "F:\\Documents\\family_sound_registers",
+      "messages": 0,
+      "last_ts": null
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\civilian-restore-b95c19d1-6a40-4a58-aa97-b13aa0a5486d\\desktop-v2.db",
+      "mtime": 1796192907.4422534,
+      "project_path": "F:\\Documents\\civilian-restore",
+      "messages": 0,
+      "last_ts": null
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\db-mc-indev-79d1ce9e-05f4-48aa-851b-6a115b83f75e\\desktop-v2.db",
+      "mtime": 1796192907.4402497,
+      "project_path": "C:\\Users\\ala\\Documents\\db-mc-indev",
+      "messages": 0,
+      "last_ts": null
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\ala_package_designer-597c3dae-5de7-4789-9d33-9e95a09686fb\\desktop-v2.db",
+      "mtime": 1796192907.431715,
+      "project_path": "C:\\Users\\ala\\Documents\\ala_package_designer",
+      "messages": 150,
+      "last_ts": 1792452550071
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\planet-shploingus-9bfed8d5-6625-46fa-a174-65a4bc5de18c\\desktop-v2.db",
+      "mtime": 1796192907.41213,
+      "project_path": "F:\\planet-shploingus",
+      "messages": 112,
+      "last_ts": 1791368280738
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\deadlock-classic-6018bce9-b7f6-4a9c-81b6-955baa7fb0a1\\desktop-v2.db",
+      "mtime": 1796192907.3955636,
+      "project_path": "F:\\Documents\\deadlock-classic",
+      "messages": 0,
+      "last_ts": null
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\popit-shell-b201e662-7aff-4993-b8f2-f15f9c2b7927\\desktop-v2.db",
+      "mtime": 1796192907.3920443,
+      "project_path": "F:\\Documents\\popit-shell",
+      "messages": 0,
+      "last_ts": null
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\ala_civ_bots_prototype-c05b5a56-36bb-4cd9-a2a3-8c253d5dc94a\\desktop-v2.db",
+      "mtime": 1796192907.3890429,
+      "project_path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype",
+      "messages": 297,
+      "last_ts": 1793579585108
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\testport1-f2073936-3baf-4b72-b6e4-0c7f1e15a924\\desktop-v2.db",
+      "mtime": 1796192907.3870292,
+      "project_path": "C:\\Users\\ala\\Documents\\testport1",
+      "messages": 1,
+      "last_ts": 1793616374952
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\deadlock-model-forge-eb5bddfa-51dc-4cf5-9703-8d325fb911c7\\desktop-v2.db",
+      "mtime": 1796192907.3845212,
+      "project_path": "C:\\Users\\ala\\Documents\\deadlock-model-forge",
+      "messages": 0,
+      "last_ts": null
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\secure_shell_v2-71c3d935-09a8-491b-b61c-30130df2061c\\desktop-v2.db",
+      "mtime": 1796192907.3820078,
+      "project_path": "C:\\Users\\ala\\Documents\\secure_shell_v2",
+      "messages": 0,
+      "last_ts": null
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\shploingus-clean-470ce661-1784-4373-a46f-366cfd85546b\\desktop-v2.db",
+      "mtime": 1796192907.368477,
+      "project_path": "C:\\Users\\ala\\Documents\\shploingus-clean",
+      "messages": 1813,
+      "last_ts": 1793175330653
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\openlock-498018e2-5cb9-4a2f-bf0b-dd9fad67b4d5\\desktop-v2.db",
+      "mtime": 1796192907.354919,
+      "project_path": "C:\\Users\\ala\\Documents\\openlock",
+      "messages": 1158,
+      "last_ts": 1793456461598
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\openlock_modern-61cafa39-616a-4a95-bd29-4d32eee21d14\\desktop-v2.db",
+      "mtime": 1796192907.3503952,
+      "project_path": "C:\\Users\\ala\\Documents\\openlock_modern",
+      "messages": 0,
+      "last_ts": null
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\35302103-3725-4452-9219-42699e3da511-c117c253-5316-4b2f-9e2f-00cd359cbdcb\\desktop-v2.db",
+      "mtime": 1796192907.342366,
+      "project_path": "C:\\Users\\ala\\.config\\freebuff-desktop\\local-projects\\35302103-3725-4452-9219-42699e3da511",
+      "messages": 116,
+      "last_ts": 1793429288205
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\portal_shell-e1679f8f-45b9-4a02-ad95-348069fa7b4e\\desktop-v2.db",
+      "mtime": 1796192907.333832,
+      "project_path": "C:\\Users\\ala\\Documents\\portal_shell",
+      "messages": 36,
+      "last_ts": 1792058324078
+    },
+    {
+      "path": "C:\\Users\\ala/.config/freebuff-desktop/projects\\agent_god_files-6ed44a09-2d32-4d0e-a2ae-b7e6a21d3dcb\\desktop-v2.db",
+      "mtime": 1796192372.874409,
+      "project_path": "C:\\Users\\ala\\Documents\\agent_god_files",
+      "messages": 98,
+      "last_ts": 1792223645459
+    }
+  ],
+  "search": {
+    "searched": 17,
+    "results": [
+      {
+        "db": "C:\\Users\\ala/.config/freebuff-desktop/projects\\ala_package_designer-597c3dae-5de7-4789-9d33-9e95a09686fb\\desktop-v2.db",
+        "project_path": "C:\\Users\\ala\\Documents\\ala_package_designer",
+        "threads": [
+          {
+            "thread_id": "542b9415-997c-4309-96b9-17729ebd14b5",
+            "title": "Modern Shploingus Package Designer",
+            "hits": 1,
+            "last_ts": 1792367042455,
+            "keywords": [
+              "project gate"
+            ]
+          }
+        ]
+      },
+      {
+        "db": "C:\\Users\\ala/.config/freebuff-desktop/projects\\ala_civ_bots_prototype-c05b5a56-36bb-4cd9-a2a3-8c253d5dc94a\\desktop-v2.db",
+        "project_path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype",
+        "threads": [
+          {
+            "thread_id": "46be5101-cc60-4196-ae9e-fb934b6295e2",
+            "title": "Minecraft 1.20.1 Game Project Plan",
+            "hits": 3,
+            "last_ts": 1793516089717,
+            "keywords": [
+              "gater"
+            ]
+          }
+        ]
+      },
+      {
+        "db": "C:\\Users\\ala/.config/freebuff-desktop/projects\\shploingus-clean-470ce661-1784-4373-a46f-366cfd85546b\\desktop-v2.db",
+        "project_path": "C:\\Users\\ala\\Documents\\shploingus-clean",
+        "threads": [
+          {
+            "thread_id": "ffb992c0-d218-4bc7-a2b9-2445175921f1",
+            "title": "@[Shapers Running On Cadence Tick \u00b7 0ca4a89d] continue pleas",
+            "hits": 2,
+            "last_ts": 1791602278224,
+            "keywords": [
+              "gater",
+              "project gate"
+            ]
+          },
+          {
+            "thread_id": "0b1de3f9-709e-49c6-b0dd-b501005224b2",
+            "title": "Patch Baselines With Axis Crate",
+            "hits": 1,
+            "last_ts": 1792938164658,
+            "keywords": [
+              "project gate"
+            ]
+          },
+          {
+            "thread_id": "0f6938b4-7289-4822-8371-e0a2a56628a0",
+            "title": "Profile32 Voxel Axis Shaping Patch",
+            "hits": 1,
+            "last_ts": 1793093475974,
+            "keywords": [
+              "project gate"
+            ]
+          },
+          {
+            "thread_id": "6a16cfd2-3f53-476d-b260-48a8d8f8129f",
+            "title": "Subvoxel Octree Light Sampling Fix",
+            "hits": 1,
+            "last_ts": 1792957331617,
+            "keywords": [
+              "project gate"
+            ]
+          },
+          {
+            "thread_id": "cd83eb35-d0dc-4318-9e5c-b2f28383d34d",
+            "title": "Shploingus Renderer Build And Merge Fixes",
+            "hits": 1,
+            "last_ts": 1791444274822,
+            "keywords": [
+              "project gate"
+            ]
+          }
+        ]
+      },
+      {
+        "db": "C:\\Users\\ala/.config/freebuff-desktop/projects\\openlock-498018e2-5cb9-4a2f-bf0b-dd9fad67b4d5\\desktop-v2.db",
+        "project_path": "C:\\Users\\ala\\Documents\\openlock",
+        "threads": [
+          {
+            "thread_id": "111fa590-6774-434e-9216-86eb2594d4b7",
+            "title": "UI Shell Harness and VPK Progress",
+            "hits": 1,
+            "last_ts": 1793239425784,
+            "keywords": [
+              "project gate"
+            ]
+          }
+        ]
+      },
+      {
+        "db": "C:\\Users\\ala/.config/freebuff-desktop/projects\\35302103-3725-4452-9219-42699e3da511-c117c253-5316-4b2f-9e2f-00cd359cbdcb\\desktop-v2.db",
+        "project_path": "C:\\Users\\ala\\.config\\freebuff-desktop\\local-projects\\35302103-3725-4452-9219-42699e3da511",
+        "threads": [
+          {
+            "thread_id": "467c1960-2723-4b2e-811c-f85f7957593e",
+            "title": "Secure Enclave Shell Project Planning",
+            "hits": 1,
+            "last_ts": 1793410462124,
+            "keywords": [
+              "project gate"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "answers": [
+    {
+      "thread": "cd83eb35-d0dc-4318-9e5c-b2f28383d34d",
+      "seq": 36,
+      "title": "Shploingus Renderer Build And Merge Fixes",
+      "db": "C:\\Users\\ala/.config/freebuff-desktop/projects\\shploingus-clean-470ce661-1784-4373-a46f-366cfd85546b\\desktop-v2.db",
+      "answers": "Which piece should I build first? (The swapchain stays 8-bit sRGB in all of these; that part is fixed by Windows.)\n\u2192 A+C"
+    }
+  ],
+  "family_evidence": {
+    "paths": [
+      "/srv/popit-shell/.freebuff",
+      "/srv/popit-shell/Documents/popit-shell/.freebuff",
+      "/srv/ingest/family-prose/agent_god_files/.freebuff",
+      "/home/alacrity/popit-driver/.freebuff",
+      "/home/alacrity/cua-devkit/.freebuff",
+      "/home/alacrity/civilian-restore/runlogs/driver/freebuff_surface_remote.sh",
+      "/home/alacrity/civilian-restore/runlogs/driver/debian_freebuff_launch.sh",
+      "/home/alacrity/civilian-restore/runlogs/driver/debian_freebuff_probe.sh",
+      "/home/alacrity/civilian-restore/runlogs/driver/physical_debian_freebuff_launch.sh",
+      "/home/alacrity/civilian-restore/runlogs/driver/physical_debian_freebuff_launch2.sh",
+      "/home/alacrity/civilian-restore/.freebuff",
+      "/home/alacrity/civilian-restore/probes/freebuff-project-inventory.json",
+      "/home/alacrity/civilian-restore/probes/freebuff_debian_surface.py",
+      "/home/alacrity/civilian-restore/probes/freebuff_driver_acts.py",
+      "/home/alacrity/civilian-restore/probes/2026-11-30-freebuff-driver-acts.md",
+      "/home/alacrity/civilian-restore/probes/freebuff_project_inventory.py",
+      "/home/alacrity/civilian-restore/probes/2026-11-30-freebuff-debian-surface.md",
+      "/home/alacrity/civilian-restore/probes/freebuff-debian-surface.json",
+      "/home/alacrity/civilian-restore/probes/freebuff-driver-acts.json",
+      "/home/alacrity/civilian-restore/docs/HANDOFF-2026-11-30-debian-freebuff.md",
+      "/home/alacrity/civilian-restore/docs/FREEBUFF-PROJECT-INVENTORY.md",
+      "/home/alacrity/civilian-restore/artifacts/renders/physical-debian-freebuff.png",
+      "/home/alacrity/.config/Freebuff",
+      "/home/alacrity/.config/Freebuff/Partitions/freebuff-hosted-v1-c03cf3946803da80ca87fcb34265506c5f796e2c2aec665f357778d64d49709e",
+      "/home/alacrity/.config/freebuff-desktop",
+      "/home/alacrity/shots/freebuff2.log",
+      "/home/alacrity/shots/freebuff.log",
+      "/home/alacrity/apps/Freebuff.AppImage"
+    ],
+    "mentions": [
+      "/srv/popit-shell/server.py",
+      "/srv/popit-shell/tools/handoff_to_debian.py",
+      "/srv/popit-shell/tools/record_surface_incident.py",
+      "/srv/popit-shell/tools/record_debian_drive.py",
+      "/srv/popit-shell/tools/record_driver_display_adapter.py",
+      "/srv/popit-shell/tools/popit_bridge.py",
+      "/srv/popit-shell/tools/toast_probe.py",
+      "/srv/popit-shell/tools/cua_devkit/surface.py",
+      "/srv/popit-shell/tools/cua_devkit/context.py",
+      "/srv/popit-shell/tools/cua_devkit/README.md",
+      "/srv/popit-shell/tools/record_inventory_pass.py",
+      "/srv/popit-shell/tools/record_handoff.py",
+      "/srv/popit-shell/tools/record_handoff_message.py",
+      "/srv/popit-shell/tools/gate.py",
+      "/srv/popit-shell/tools/handoff_brief.py",
+      "/srv/popit-shell/tickets/TICKET-0009-composer-read-is-agent-initiated.md",
+      "/srv/popit-shell/state.json",
+      "/srv/popit-shell/envelope.py",
+      "/srv/popit-shell/Documents/popit-shell/server.py",
+      "/srv/popit-shell/Documents/popit-shell/tools/handoff_to_debian.py",
+      "/srv/popit-shell/Documents/popit-shell/tools/record_surface_incident.py",
+      "/srv/popit-shell/Documents/popit-shell/tools/record_debian_drive.py",
+      "/srv/popit-shell/Documents/popit-shell/tools/record_driver_display_adapter.py",
+      "/srv/popit-shell/Documents/popit-shell/tools/popit_bridge.py",
+      "/srv/popit-shell/Documents/popit-shell/tools/toast_probe.py"
+    ],
+    "state": "executed"
+  },
+  "digest": "blake3:263ec34a4f3bbdc36f77267889717c4978fc942cca839e4fd074b2c04dfd8f4f"
+}
