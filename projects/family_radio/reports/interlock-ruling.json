@@ -1,0 +1,82 @@
+{
+  "schema": "popit.record-interlock-ruling/1",
+  "ruling": {
+    "schema": "popit.family-ruling.interlock/1",
+    "title": "An in-process gate cannot gate; the record is the detector",
+    "date": "2026-12-02",
+    "owner_context": "learned while fixing the ledger lock and the dispatch interlock in popit-shell PR #202; the owner asked for adversarial reviews and acted on every finding",
+    "ruling": "A gate that lives inside the process it guards is decorative. Enforcement is the record: a carried act leaves a row and a bare act leaves none, and an audit that runs afterwards is stronger than an interlock that runs inside.",
+    "measured": [
+      {
+        "design": "attestation carried in `args`",
+        "bypass": "`TOOLS` rejects any extra key, so `parse()` returned `calls: 0` and nothing ran; omitting the key gave `act-unattested`, which only the production driver did",
+        "outcome": "tautology"
+      },
+      {
+        "design": "attestation on the envelope",
+        "bypass": "the envelope is built by the same code that checks it",
+        "outcome": "tautology"
+      },
+      {
+        "design": "attestation pinned on the instance",
+        "bypass": "the instance refuses itself after its first write, because writing moves the ledger head",
+        "outcome": "unusable"
+      },
+      {
+        "design": "the `kit_attestation()` factory",
+        "bypass": "callable from outside the kit; the digest is computable by hand from readable files; `CUA_DEVKIT_DIGEST` overrode it",
+        "outcome": "three bypasses measured"
+      }
+    ],
+    "replacement": {
+      "instrument": "the ledger",
+      "why_it_holds": "a carried act leaves a row and a bare write leaves none, which is a property of the record rather than a check the caller can satisfy",
+      "existing_implementations": [
+        "civilian-restore/probes/session_account.py",
+        "systems_orchestration_manager/probes/office_kit_audit.py"
+      ]
+    },
+    "does_not_say": "prevention is unnecessary. A write outside a tree is still prevented by the filesystem and by the kit's `_inside`. The ruling is about the class where prevention was attempted inside the guarded process and was measured bypassable.",
+    "applies_to": "every family project that answers 'how do you prevent this?' with a check that runs in the same process it guards",
+    "evidence": {
+      "pr": "alacripose/popit-shell#202, merged as 313a105",
+      "followup_pr": "alacripose/popit-shell#203, merged as 29448f5",
+      "receipts": [
+        "projects/family_radio/reports/pr202-findings-verified.json",
+        "projects/family_radio/reports/verify-followup-mutations.json",
+        "projects/family_radio/reports/measure-thread-lock.json"
+      ]
+    }
+  },
+  "authority": {
+    "row": {
+      "schema": "family-authority-row",
+      "code": "in-process-gate-cannot-gate",
+      "at": "2026-12-02T00:00:00+00:00",
+      "project": "popit-shell",
+      "summary": "A gate that lives inside the process it guards is decorative. Enforcement is the record: a carried act leaves a row and a bare act leaves none, and an audit that runs afterwards is stronger than an interlock that runs inside.",
+      "evidence": {
+        "pr": "alacripose/popit-shell#202, merged as 313a105",
+        "followup_pr": "alacripose/popit-shell#203, merged as 29448f5",
+        "receipts": [
+          "projects/family_radio/reports/pr202-findings-verified.json",
+          "projects/family_radio/reports/verify-followup-mutations.json",
+          "projects/family_radio/reports/measure-thread-lock.json"
+        ]
+      },
+      "owner": "owner asked for adversarial reviews of PR #202 and acted on every finding"
+    },
+    "intended_path": "F:/Documents/civilian-restore/logs/authority/2026-12-02-in-process-gate-cannot-gate.jsonl",
+    "written": false,
+    "why_not_written": "civilian-restore owns `logs/authority/`; writing there from this office would be a write into a project this office does not own, in a session that already recorded a collision for working outside the kit. The row is carried in this report and in the office ledger, and it is civilian-restore's act to land it."
+  },
+  "verdict": {
+    "office_doc_written": true,
+    "doc_bytes": 1698,
+    "carries_the_measured_table": true,
+    "carries_the_ruling": true,
+    "authority_row_recorded_in_office_ledger": true,
+    "authority_row_landed_in_civilian_restore": false
+  },
+  "digest": "blake3:207f50dd800952f0adeef621c39e61db8f45cc1bb97f9a5d74eae3ab87b42a1f"
+}

@@ -1,0 +1,174 @@
+{
+  "schema": "popit.reconcile-devkits/1",
+  "checkouts": {
+    "civilian_restore": "F:/Documents/civilian-restore/tools/cua_devkit",
+    "popit_shell": "F:/Documents/popit-shell/tools/cua_devkit"
+  },
+  "inventory": {
+    "civilian_restore": {
+      "__init__.py": 106,
+      "context.py": 2683,
+      "dispatch.py": 3370,
+      "harness.py": 3278,
+      "reproduce.py": 13511,
+      "toolcalls.py": 7864
+    },
+    "popit_shell": {
+      "__init__.py": 107,
+      "context.py": 2740,
+      "debian.py": 15446,
+      "dispatch.py": 7567,
+      "harness.py": 3355,
+      "ledger.py": 11052,
+      "prose.py": 2427,
+      "reproduce.py": 16286,
+      "setup_baseline.py": 1979,
+      "surface.py": 6771,
+      "toolcalls.py": 8456
+    },
+    "only_in_civilian_restore": [],
+    "only_in_popit_shell": [
+      "debian.py",
+      "ledger.py",
+      "prose.py",
+      "setup_baseline.py",
+      "surface.py"
+    ],
+    "shared": [
+      "__init__.py",
+      "context.py",
+      "dispatch.py",
+      "harness.py",
+      "reproduce.py",
+      "toolcalls.py"
+    ]
+  },
+  "shared_files": [
+    {
+      "module": "__init__.py",
+      "civilian_restore": "sha256:126e2d440241509",
+      "popit_shell": "sha256:75b6dab51e61536",
+      "identical": false,
+      "bytes": {
+        "civilian_restore": 106,
+        "popit_shell": 107
+      },
+      "direction": {
+        "civilian_only_lines": 0,
+        "popit_only_lines": 0,
+        "civilian_has_lines_popit_lacks": false
+      },
+      "relationship": "popit-shell is a strict superset"
+    },
+    {
+      "module": "context.py",
+      "civilian_restore": "sha256:7fad9544f80617f",
+      "popit_shell": "sha256:3622a29c5ec0b97",
+      "identical": false,
+      "bytes": {
+        "civilian_restore": 2683,
+        "popit_shell": 2740
+      },
+      "direction": {
+        "civilian_only_lines": 0,
+        "popit_only_lines": 0,
+        "civilian_has_lines_popit_lacks": false
+      },
+      "relationship": "popit-shell is a strict superset"
+    },
+    {
+      "module": "dispatch.py",
+      "civilian_restore": "sha256:15db389529eed25",
+      "popit_shell": "sha256:7dcdf8779f368c8",
+      "identical": false,
+      "bytes": {
+        "civilian_restore": 3370,
+        "popit_shell": 7567
+      },
+      "direction": {
+        "civilian_only_lines": 2,
+        "popit_only_lines": 67,
+        "civilian_has_lines_popit_lacks": true
+      },
+      "relationship": "divergent: each side has lines the other lacks"
+    },
+    {
+      "module": "harness.py",
+      "civilian_restore": "sha256:6ff372198dbad38",
+      "popit_shell": "sha256:e062978e41085c5",
+      "identical": false,
+      "bytes": {
+        "civilian_restore": 3278,
+        "popit_shell": 3355
+      },
+      "direction": {
+        "civilian_only_lines": 0,
+        "popit_only_lines": 0,
+        "civilian_has_lines_popit_lacks": false
+      },
+      "relationship": "popit-shell is a strict superset"
+    },
+    {
+      "module": "reproduce.py",
+      "civilian_restore": "sha256:0bc8fbdcc56297f",
+      "popit_shell": "sha256:6e322246f40e02d",
+      "identical": false,
+      "bytes": {
+        "civilian_restore": 13511,
+        "popit_shell": 16286
+      },
+      "direction": {
+        "civilian_only_lines": 2,
+        "popit_only_lines": 38,
+        "civilian_has_lines_popit_lacks": true
+      },
+      "relationship": "divergent: each side has lines the other lacks"
+    },
+    {
+      "module": "toolcalls.py",
+      "civilian_restore": "sha256:4a5b1232fdb5635",
+      "popit_shell": "sha256:f847f70c1661a8f",
+      "identical": false,
+      "bytes": {
+        "civilian_restore": 7864,
+        "popit_shell": 8456
+      },
+      "direction": {
+        "civilian_only_lines": 0,
+        "popit_only_lines": 12,
+        "civilian_has_lines_popit_lacks": false
+      },
+      "relationship": "popit-shell is a strict superset"
+    }
+  ],
+  "office": {
+    "modules": 12,
+    "matches_popit_shell": {
+      "__init__.py": true,
+      "context.py": true,
+      "debian.py": true,
+      "dispatch.py": true,
+      "harness.py": true,
+      "ledger.py": true,
+      "pin.py": false,
+      "prose.py": true,
+      "reproduce.py": true,
+      "setup_baseline.py": true,
+      "surface.py": true,
+      "toolcalls.py": true
+    }
+  },
+  "verdict": {
+    "checkouts_present": true,
+    "shared_files": 6,
+    "divergent_files": 6,
+    "popit_shell_is_the_superset": false,
+    "civilian_restore_holds_unique_lines": true,
+    "civilian_restore_only_modules": [],
+    "safe_to_copy_popit_over_civilian": false,
+    "office_matches_its_pin_source": false,
+    "unexpected_direction": []
+  },
+  "why_measurement_first": "if civilian-restore carries lines the popit-shell copy lacks, copying would LOSE work. The rule says the checkouts must not drift; it does not say which side wins, and the direction is the thing to measure before touching either.",
+  "digest": "blake3:1419e46d872aaa7760f92737d1441a7a15e08ee114c60a77cc1f6e281b6a65d0"
+}

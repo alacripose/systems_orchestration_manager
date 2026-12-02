@@ -1,0 +1,118 @@
+{
+  "schema": "popit.record-devkit-direction/1",
+  "line_set_findings_resolved": {
+    "dispatch.py": {
+      "civilian_lines": 84,
+      "popit_lines": 166,
+      "civilian_mentions_ledger": 0,
+      "popit_mentions_ledger": 19,
+      "lines_unique_to_civilian": [
+        "def __init__(self, root: str | Path):",
+        "result = handler(args)"
+      ],
+      "reading": "the unique lines are the OLD signature the superset replaced, not work the superset lacks"
+    },
+    "reproduce.py": {
+      "civilian_lines": 296,
+      "popit_lines": 338,
+      "civilian_mentions_ledger": 0,
+      "popit_mentions_ledger": 0,
+      "lines_unique_to_civilian": [
+        "journal = Path(tempfile.mkdtemp()) / \"journal.jsonl\"",
+        "from . import context, harness"
+      ],
+      "reading": "the unique lines are the OLD signature the superset replaced, not work the superset lacks"
+    }
+  },
+  "office_vs_pin_source": {
+    "pin_source": "F:\\Documents\\popit-shell\\tools\\cua_devkit",
+    "pin_digest": null,
+    "modules": {
+      "__init__.py": {
+        "office": "sha256:75b6dab51e61536",
+        "source": "sha256:75b6dab51e61536",
+        "matches": true,
+        "office_only": false
+      },
+      "context.py": {
+        "office": "sha256:3622a29c5ec0b97",
+        "source": "sha256:3622a29c5ec0b97",
+        "matches": true,
+        "office_only": false
+      },
+      "debian.py": {
+        "office": "sha256:2f69fafa7443af6",
+        "source": "sha256:2f69fafa7443af6",
+        "matches": true,
+        "office_only": false
+      },
+      "dispatch.py": {
+        "office": "sha256:7dcdf8779f368c8",
+        "source": "sha256:7dcdf8779f368c8",
+        "matches": true,
+        "office_only": false
+      },
+      "harness.py": {
+        "office": "sha256:e062978e41085c5",
+        "source": "sha256:e062978e41085c5",
+        "matches": true,
+        "office_only": false
+      },
+      "ledger.py": {
+        "office": "sha256:b03fd197c12a36e",
+        "source": "sha256:b03fd197c12a36e",
+        "matches": true,
+        "office_only": false
+      },
+      "pin.py": {
+        "office": "sha256:64055f9783247a9",
+        "source": null,
+        "matches": false,
+        "office_only": true
+      },
+      "prose.py": {
+        "office": "sha256:03ba4491202b523",
+        "source": "sha256:03ba4491202b523",
+        "matches": true,
+        "office_only": false
+      },
+      "reproduce.py": {
+        "office": "sha256:6e322246f40e02d",
+        "source": "sha256:6e322246f40e02d",
+        "matches": true,
+        "office_only": false
+      },
+      "setup_baseline.py": {
+        "office": "sha256:9fbb4246347f8fc",
+        "source": "sha256:9fbb4246347f8fc",
+        "matches": true,
+        "office_only": false
+      },
+      "surface.py": {
+        "office": "sha256:4ffa51df91d8e9c",
+        "source": "sha256:4ffa51df91d8e9c",
+        "matches": true,
+        "office_only": false
+      },
+      "toolcalls.py": {
+        "office": "sha256:f847f70c1661a8f",
+        "source": "sha256:f847f70c1661a8f",
+        "matches": true,
+        "office_only": false
+      }
+    },
+    "office_only_modules": [
+      "pin.py"
+    ],
+    "drifting_from_source": [],
+    "why_both_checks_can_pass": "11 shared module(s) match the pin's source and 1 office-only module(s) (pin.py) are the office's own instruments, which the kit it pins does not contain. So `devkit_drift.py` passing 7/7 and this comparison agreeing are the same fact, not two."
+  },
+  "verdict": {
+    "civilian_restore_is_the_older_kit": true,
+    "copying_popit_shell_forward_is_safe": true,
+    "who_should_copy": "civilian-restore owns its checkout; this office records the measurement and does not write into a project it does not own",
+    "office_drifting_from_pin_source": [],
+    "office_drift_is_this_office_to_fix": false
+  },
+  "digest": "blake3:698a18608e026d231ecc16e6b0b76958fe21152fed6c892720730d2d63978180"
+}
