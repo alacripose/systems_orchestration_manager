@@ -1,0 +1,127 @@
+{
+  "schema": "popit.debian-dispatch-diff/1",
+  "modules": {
+    "dispatch.py": {
+      "state": "executed",
+      "family_lines": 148,
+      "office_lines": 166,
+      "identical": false,
+      "family_handlers": [
+        "__init__",
+        "_civilian_learn",
+        "_debian_probe",
+        "_debian_run",
+        "_debian_transport",
+        "_done",
+        "_family_bring_forward",
+        "_inside",
+        "_kit_autology",
+        "_ledger_chain",
+        "_ledger_record",
+        "_list_dir",
+        "_read_file",
+        "_run_script",
+        "_search",
+        "_surface_admit",
+        "_surface_admit_dual",
+        "_write_file"
+      ],
+      "office_handlers": [
+        "__init__",
+        "_civilian_learn",
+        "_debian_probe",
+        "_debian_run",
+        "_debian_transport",
+        "_done",
+        "_family_bring_forward",
+        "_inside",
+        "_kit_autology",
+        "_landing_publish",
+        "_ledger_chain",
+        "_ledger_record",
+        "_list_dir",
+        "_read_file",
+        "_run_script",
+        "_search",
+        "_store_refresh",
+        "_surface_admit",
+        "_surface_admit_dual",
+        "_write_file"
+      ],
+      "gate_word_counts_family": {
+        "signer": 4,
+        "dual": 2,
+        "signature": 1,
+        "gater": 0,
+        "gate(": 0,
+        "require_sign": 0,
+        "admit(": 3
+      },
+      "family_write_file": "def _write_file(self, args: dict) -> dict:\n        path = self._inside(args[\"path\"])\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_text(args[\"content\"], encoding=\"utf-8\")\n        return {\"path\": str(path), \"bytes\": len(args[\"content\"].encode(\"utf-8\"))}\n\n    ",
+      "office_write_file": "def _write_file(self, args: dict) -> dict:\n        path = self._inside(args[\"path\"])\n        path.parent.mkdir(parents=True, exist_ok=True)\n        path.write_text(args[\"content\"], encoding=\"utf-8\")\n        return {\"path\": str(path), \"bytes\": len(args[\"content\"].encode(\"utf-8\"))}\n\n    "
+    },
+    "debian.py": {
+      "state": "executed",
+      "family_lines": 111,
+      "office_lines": 282,
+      "identical": false,
+      "family_handlers": [
+        "__init__",
+        "_exec"
+      ],
+      "office_handlers": [
+        "__init__",
+        "_as_user",
+        "_bytes",
+        "_driver",
+        "_exec",
+        "_name",
+        "_shell",
+        "_transport"
+      ],
+      "gate_word_counts_family": {
+        "signer": 0,
+        "dual": 0,
+        "signature": 0,
+        "gater": 0,
+        "gate(": 0,
+        "require_sign": 0,
+        "admit(": 0
+      },
+      "family_write_file": "",
+      "office_write_file": ""
+    },
+    "toolcalls.py": {
+      "state": "executed",
+      "family_lines": 179,
+      "office_lines": 186,
+      "identical": false,
+      "family_handlers": [
+        "__init__",
+        "_check_args"
+      ],
+      "office_handlers": [
+        "__init__",
+        "_check_args"
+      ],
+      "gate_word_counts_family": {
+        "signer": 1,
+        "dual": 1,
+        "signature": 0,
+        "gater": 0,
+        "gate(": 0,
+        "require_sign": 0,
+        "admit(": 0
+      },
+      "family_write_file": "",
+      "office_write_file": ""
+    }
+  },
+  "verdict": {
+    "family_dispatch_gates_a_signature": false,
+    "write_file_body_identical": true,
+    "gate_words_in_family_write_file": [],
+    "meaning": "if the family's _write_file body is identical to the office's and carries no signature check, then the devkit's write path never asked for a dual signature, and the gate the owner remembers is either in the driver or was never built"
+  },
+  "digest": "blake3:ed10534660a01bc32c63dc9bb020568da31aac628b9d6368e619beed0a34e9fd"
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "popit.family-radio.station-audit/1",
+  "title": "Station audit \u2014 behavioural, against post-launch GTA 6 radio and civilian channels",
+  "type": "object",
+  "required": [
+    "schema",
+    "station",
+    "checks",
+    "state",
+    "digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "popit.family-radio.station-audit/1"
+    },
+    "station": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "check",
+          "result",
+          "evidence"
+        ],
+        "properties": {
+          "check": {
+            "type": "string",
+            "enum": [
+              "station_has_named_identity",
+              "station_has_genre_and_era",
+              "host_persona_is_named",
+              "host_persona_stays_in_character",
+              "civilian_answers_inside_a_running_bit",
+              "segments_sit_between_tracks_not_over_them",
+              "station_reacts_to_context",
+              "no_layer_silently_dropped",
+              "stars_are_dual_signed",
+              "no_star_exceeds_its_ceiling"
+            ]
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "held",
+              "refused",
+              "unknown"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "held",
+        "refused"
+      ]
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^blake3:"
+    }
+  }
+}

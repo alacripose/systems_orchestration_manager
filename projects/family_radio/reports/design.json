@@ -1,0 +1,47 @@
+{
+  "schema": "popit.family-radio.design-pass/1",
+  "written": [
+    {
+      "path": "docs/DESIGN.md",
+      "bytes": 6268
+    },
+    {
+      "path": "docs/OPEN-QUESTIONS.md",
+      "bytes": 1505
+    },
+    {
+      "path": "schemas/descriptor.schema.json",
+      "bytes": 2518
+    },
+    {
+      "path": "schemas/pattern.schema.json",
+      "bytes": 3141
+    },
+    {
+      "path": "schemas/star.schema.json",
+      "bytes": 2260
+    },
+    {
+      "path": "schemas/audit.schema.json",
+      "bytes": 1608
+    }
+  ],
+  "owner_answers_applied": {
+    "renderer": "popit-shell/spectrogram_voice.py (used, corrected from the brief)",
+    "direction": "imitative versions, not 1:1 imitation",
+    "tempo": "fixed grid, BPM per station",
+    "ingestion": "deep note transcription with per-note confidence",
+    "first_slice": "docs and schemas first"
+  },
+  "measurements_used": [
+    "reports/survey.json",
+    "reports/dialin-find.json",
+    "reports/gta6-radio-facts.json",
+    "reports/debian-dispatch-diff.json"
+  ],
+  "audited_against": [
+    "post-launch GTA 6 radio behaviour",
+    "civilians behaving on a radio channel"
+  ],
+  "digest": "blake3:f30b59b9aa301eb38622572b32423a8cbdf4406308d3816ed87bced95ca6507b"
+}

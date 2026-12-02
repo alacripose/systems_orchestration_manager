@@ -1,0 +1,112 @@
+{
+  "$schema": "popit.family-radio.star/1",
+  "title": "Signed axis star \u2014 one per instrument, melody and voice layer",
+  "type": "object",
+  "required": [
+    "schema",
+    "station",
+    "layer",
+    "value",
+    "evidence",
+    "signers",
+    "state",
+    "digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "popit.family-radio.star/1"
+    },
+    "station": {
+      "type": "string"
+    },
+    "layer": {
+      "type": "string",
+      "enum": [
+        "instrument",
+        "melody",
+        "voice"
+      ]
+    },
+    "value": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "description": "signed: 0 is neither imitative nor foreign, positive leans to the reference, negative leans away"
+    },
+    "ceiling": {
+      "type": "number",
+      "description": "declared similarity ceiling; a value above it is copy-not-version"
+    },
+    "refusal": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        null,
+        "copy-not-version",
+        "signature-absent",
+        "signature-not-dual",
+        "layer-unrendered"
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "required": [
+        "reference_digest",
+        "render_digest"
+      ],
+      "properties": {
+        "reference_digest": {
+          "type": "string"
+        },
+        "render_digest": {
+          "type": "string"
+        },
+        "quantisation_error_s": {
+          "type": "number"
+        },
+        "transcription_confidence": {
+          "type": "number"
+        }
+      }
+    },
+    "signers": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "key",
+          "signature"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string",
+            "pattern": "^blake3:"
+          },
+          "signature": {
+            "type": "string",
+            "pattern": "^ed25519:"
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "held",
+        "refused"
+      ]
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^blake3:"
+    }
+  }
+}

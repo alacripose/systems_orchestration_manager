@@ -1,0 +1,131 @@
+{
+  "$schema": "popit.family-radio.pattern/1",
+  "title": "Station pattern \u2014 the tracker grid a station plays",
+  "type": "object",
+  "required": [
+    "schema",
+    "station",
+    "bpm",
+    "rows_per_beat",
+    "order",
+    "patterns",
+    "digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "popit.family-radio.pattern/1"
+    },
+    "station": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 300,
+      "description": "chosen by the owner per station; the grid leads, the corpus is fitted"
+    },
+    "rows_per_beat": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "description": "tracker resolution; 4 is the classic 16th-note row"
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      },
+      "minItems": 1,
+      "description": "the order list: which pattern plays when"
+    },
+    "patterns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rows"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "row"
+              ],
+              "properties": {
+                "row": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "instrument": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "voice": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "note_midi": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "effect": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "command": {
+                      "type": "string",
+                      "enum": [
+                        "volume",
+                        "pan",
+                        "blend",
+                        "formant",
+                        "lowpass",
+                        "hum",
+                        "retrig",
+                        "cut"
+                      ]
+                    },
+                    "value": {
+                      "type": "number"
+                    }
+                  }
+                },
+                "source_onset_s": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "the pre-quantisation onset, kept so fitting error is measurable"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^blake3:"
+    }
+  }
+}
