@@ -3,7 +3,9 @@
     "reports/dzn-prereqs.json",
     "reports/dzn-build.json",
     "reports/wsl-probe.json",
-    "reports/gate3-present.json"
+    "reports/gate3-present.json",
+    "reports/gate4-requirements.json",
+    "reports/gate4-blocked.json"
   ],
   "why": "written by probes/dzn_prereqs.py, probes/dzn_build.py and probes/wsl_probe.py, which run inside the Debian distro; a script's output cannot be a write_file call, so it is declared here and an undeclared one is still act-outside-kit",
   "schema": "popit.kit-artifacts/1",
