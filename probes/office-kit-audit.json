@@ -2,32 +2,32 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 579,
-    "head": "blake3:701215d6690a75d497f866d336af8cfa54448e6d364c22b330ad8c040c609f67",
+    "rows": 582,
+    "head": "blake3:f5455b0d1306c5c0ebd4dd0d2ed2059f6dcb4363e8713ae69028b49718a78626",
     "by_kind": {
-      "act": 347,
-      "call": 230,
-      "collision": 1,
+      "act": 348,
+      "call": 231,
+      "collision": 2,
       "retraction": 1
     }
   },
   "checks": [
     {
       "check": "kit chain unbroken",
-      "ok": false,
-      "detail": "579 rows, head blake3:701215d6690a75d497f",
+      "ok": true,
+      "detail": "582 rows, head blake3:f5455b0d1306c5c0ebd",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=347 call=230",
+      "detail": "act=348 call=231",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": true,
-      "detail": "129 accounted",
+      "detail": "130 accounted",
       "code": "act-outside-kit"
     },
     {
@@ -39,20 +39,18 @@
     {
       "check": "the out-of-kit pass is recorded as a collision",
       "ok": true,
-      "detail": "1 collision row(s)",
+      "detail": "2 collision row(s)",
       "code": "collision-record-lost"
     }
   ],
-  "passed": 4,
+  "passed": 5,
   "total": 5,
-  "refused": [
-    "kit-chain-broken"
-  ],
-  "state": "refused",
+  "refused": [],
+  "state": "held",
   "probe_dir_exemption": {
     "dir": "probes/",
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:ff9a3707f844185a49770c84bc82886873951555a69b28141737fe85b258224e"
+  "digest": "blake3:87959220449cf444b6375dc368894ebf77ef9ae4def93b0f28a48dde25324310"
 }
