@@ -1,0 +1,59 @@
+{
+  "schema": "popit.measure-thread-lock/1",
+  "contention": [
+    {
+      "exit": 0,
+      "line": "ROWS=40 BROKEN=0 STATE=held ERRORS=[]",
+      "rows": 40,
+      "broken": 0,
+      "state": "held",
+      "expected": 40,
+      "config": "8x5"
+    },
+    {
+      "exit": 0,
+      "line": "ROWS=160 BROKEN=0 STATE=held ERRORS=[]",
+      "rows": 160,
+      "broken": 0,
+      "state": "held",
+      "expected": 160,
+      "config": "16x10"
+    },
+    {
+      "exit": 0,
+      "line": "ROWS=640 BROKEN=0 STATE=held ERRORS=[]",
+      "rows": 640,
+      "broken": 0,
+      "state": "held",
+      "expected": 640,
+      "config": "32x20"
+    }
+  ],
+  "without_thread_lock": [
+    {
+      "exit": 0,
+      "line": "ROWS=40 BROKEN=0 STATE=held ERRORS=[]",
+      "rows": 40,
+      "broken": 0,
+      "state": "held",
+      "expected": 40,
+      "config": "8x5"
+    },
+    {
+      "exit": 0,
+      "line": "ROWS=640 BROKEN=0 STATE=held ERRORS=[]",
+      "rows": 640,
+      "broken": 0,
+      "state": "held",
+      "expected": 640,
+      "config": "32x20"
+    }
+  ],
+  "verdict": {
+    "both_locks_hold_at_every_contention": true,
+    "removing_thread_lock_forks_or_loses_rows": false,
+    "thread_lock_is_load_bearing": false,
+    "why": "removing `_PROCESS_LOCK` leaves the chain intact at 32 threads x 20 rows, so within a single process the file lock already serialises the writers. The thread lock protects nothing measurable; it is not that no test covers it, it is that there is nothing to cover. Writing a test for it would assert nothing, which is the defect D5 named."
+  },
+  "digest": "blake3:9a1fc2782969d2d3433c65dde58df9d7407c1d1e9c62571542d2d4f11813ee4e"
+}

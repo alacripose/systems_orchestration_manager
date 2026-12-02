@@ -1,0 +1,33 @@
+{
+  "schema": "popit.record-thread-lock-redundant/1",
+  "measured": {
+    "both_locks_32x20": {
+      "rows": 640,
+      "expected": 640,
+      "broken": 0
+    },
+    "without_thread_lock_32x20": {
+      "rows": 640,
+      "expected": 640,
+      "broken": 0
+    },
+    "without_file_lock": {
+      "state": "forks",
+      "test": "test_process_writers_do_not_fork"
+    }
+  },
+  "decision": {
+    "add_a_test_for_the_thread_lock": false,
+    "why_not": "the kit also runs where fcntl is the implementation; one machine's msvcrt behaviour does not prove another's, and deleting a lock on that basis is right until it is catastrophic",
+    "delete_the_thread_lock": false,
+    "what_was_done": "documented as an optimisation, with the measurement in the comment"
+  },
+  "verification": {
+    "tests_exit": 0,
+    "reproduce_exit": 0,
+    "reproduce_held": true,
+    "comment_present": true
+  },
+  "all_held": true,
+  "digest": "blake3:07592eedad9def7c93101f7520bf485c7411ec6382dca7a78ed77b8cf01a2732"
+}

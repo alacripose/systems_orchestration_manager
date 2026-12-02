@@ -1,0 +1,28 @@
+{
+  "schema": "popit.fix-driver-turn-order/1",
+  "notes": [
+    "clear placed before the turn",
+    "artifact read placed after the turn, before the return"
+  ],
+  "clean": {
+    "exit": 0,
+    "held": true,
+    "driver_turn": "\"driver-turn\": true,"
+  },
+  "mutation": {
+    "exit": 1,
+    "driver_turn": "\"driver-turn\": false,",
+    "refused": true
+  },
+  "tests": {
+    "exit": 0,
+    "tail": "...........                                                              [100%]\n11 passed in 1.48s\n"
+  },
+  "verdict": {
+    "clean_run_held": true,
+    "noop_write_now_refused": true,
+    "tests_pass": true
+  },
+  "all_held": true,
+  "digest": "blake3:7d8e3cad84ee22acc8e64d69ed8ed1b2df72e03ff8fc20f4cbf29967a133f379"
+}

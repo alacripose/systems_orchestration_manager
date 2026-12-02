@@ -1,0 +1,25 @@
+{
+  "schema": "popit.open-followup-pr/1",
+  "branch": "fix/devkit-review-followup",
+  "head": "f2115d3",
+  "body": {
+    "path": "F:/Documents/systems_orchestration_manager/projects/family_radio/tickets/FOLLOWUP-PR-BODY.md",
+    "bytes": 3342
+  },
+  "pr": {
+    "exit": 0,
+    "url": "https://github.com/alacripose/popit-shell/pull/203",
+    "err": "",
+    "number": "203"
+  },
+  "ci": {
+    "exit": 0,
+    "text": "devkit\tpass\t35s\thttps://github.com/alacripose/popit-shell/actions/runs/46994007582/job/143868352511\t\nenvelope-tls\tpass\t59s\thttps://github.com/alacripose/popit-shell/actions/runs/46994007582/job/143868352802\t\ngate\tpass\t54s\thttps://github.com/alacripose/popit-shell/actions/runs/46994007582/job/143868352699\t\n"
+  },
+  "verdict": {
+    "pr_opened": true,
+    "ci_read": true,
+    "all_checks_pass": true
+  },
+  "digest": "blake3:d5c76ab76bbbc76f20f7a3016b73c2e1596d3153c2ded496febaf2c357b19a48"
+}

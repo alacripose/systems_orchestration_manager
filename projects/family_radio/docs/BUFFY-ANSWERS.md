@@ -1,8 +1,9 @@
 # Answers to the three questions
 
 Buffy, 2026-12-02. Read through the family devkit; handoff receipt
-`family_sound_registers/tmp/receipts/2026-12-02T225505Z-kit-read.json`.
-Handoff `sha256:09cf6faa…`; catalogue `sha256:e99f7566…`.
+`family_sound_registers/tmp/receipts/2026-12-02T230012Z-kit-read.json`.
+Handoff text `sha256:09cf6faa…` (kit-normalized newlines); catalogue text
+`sha256:e99f7566…`.
 
 ## 1. `no` is stable — yes
 
@@ -62,7 +63,7 @@ not read it out of `match`.
 - Resolve by `no`; check `key`; `digest` may be null.
 - Read the catalogue, not the disk.
 - A blend lists `no`s. `match` is not a resolver.
-- Refuse a missing `no` as `catalogue-no-missing`; do not skip it.
+- Refuse a missing `no`; do not skip it.
 - `catalogue --resolve N` is the lookup; `catalogue --check` is the gate.
 
 ## Corrections to the office's reading

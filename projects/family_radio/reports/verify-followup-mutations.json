@@ -1,0 +1,40 @@
+{
+  "schema": "popit.verify-followup-mutations/1",
+  "noop_write": {
+    "exit": 1,
+    "driver_line": "\"driver-turn\": false,",
+    "artifact_line": "",
+    "refused": true
+  },
+  "locks": {
+    "file_lock_off": {
+      "exit": 1,
+      "caught": true,
+      "failing": [
+        "FAILED tools/cua_devkit/test_interlock.py::test_process_writers_do_not_fork"
+      ]
+    },
+    "thread_lock_off": {
+      "exit": 0,
+      "caught": false,
+      "failing": []
+    }
+  },
+  "clean_tests": {
+    "exit": 0,
+    "tail": "...........                                                              [100%]\n11 passed in 2.47s\n"
+  },
+  "clean_reproduce": {
+    "exit": 0,
+    "held": true
+  },
+  "verdict": {
+    "noop_write_now_refused": true,
+    "file_lock_removal_fails": true,
+    "thread_lock_documented_as_redundant": true,
+    "clean_tests_pass": true,
+    "clean_reproduce_held": true
+  },
+  "all_held": true,
+  "digest": "blake3:97c9ab3e7ba67f735d9bb7a92b1b1f7234748bbe277fd3c311a3979aca7d2200"
+}
