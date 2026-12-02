@@ -1,0 +1,62 @@
+{
+  "schema": "popit.finish-interlock/1",
+  "notes": [
+    "kit_digest()/_effective_digest()/kit_attestation() written whole",
+    "_attest written whole: instance identity only"
+  ],
+  "reproduce": {
+    "exit": 0,
+    "held": true,
+    "tail": "orchestration_manager/runlogs/publish/popit-shell-worktree/runlogs/cua-devkit/ledger.jsonl\nNON-AUTHORITATIVE ACT RECORDED: call read_file -> F:/Documents/systems_orchestration_manager/runlogs/publish/popit-shell-worktree/runlogs/cua-devkit/ledger.jsonl\n{\n \"reproduced\": {\n  \"leaked-json\": true,\n  \"reasoning-bleed\": true,\n  \"inline-probe\": true,\n  \"envelope-log\": true,\n  \"malformed-json\": true\n },\n \"fixed\": {\n  \"leaked-json\": true,\n  \"reasoning-bleed\": true,\n  \"inline-probe\": true,\n  \"malformed-json\": true,\n  \"envelope-log\": true,\n  \"guarded-command\": true,\n  \"real-runlog\": true,\n  \"driver-turn\": true,\n  \"no-scraping\": true,\n  \"project-setup\": true,\n  \"end-to-end\": true\n },\n \"state\": \"held\"\n}\n"
+  },
+  "measured": {
+    "attested_writes": true,
+    "unattested_refused": true,
+    "stale_refused": true,
+    "digest_stable": true,
+    "digest_has_prefix": true,
+    "survives_its_own_writes": true,
+    "reads_open": true,
+    "writers_who_write": [],
+    "writers_outside": [],
+    "unknown_implemented": true,
+    "no_module_level_attest": true,
+    "single_attest_definition": true,
+    "MUTATING": [
+      "civilian_learn",
+      "debian_probe",
+      "debian_run",
+      "debian_transport",
+      "family_bring_forward",
+      "kit_autology",
+      "landing_publish",
+      "ledger_record",
+      "run_script",
+      "store_refresh",
+      "surface_admit",
+      "surface_admit_dual",
+      "write_file"
+    ]
+  },
+  "readable": true,
+  "tests": {
+    "exit": 0,
+    "tail": "...........                                                              [100%]\n11 passed in 0.78s\n"
+  },
+  "verdict": {
+    "reproduce_exits_zero": true,
+    "attested_instance_writes": true,
+    "unattested_instance_refused": true,
+    "stale_digest_refused": true,
+    "digest_computed_and_stable": true,
+    "instance_survives_its_own_writes": true,
+    "reads_stay_open": true,
+    "no_writers_outside_MUTATING": true,
+    "unknown_refusal_implemented": true,
+    "one_attest_definition": true,
+    "no_module_level_attest": true,
+    "tests_pass": true
+  },
+  "all_held": true,
+  "digest": "blake3:b299feb927c10ed31c91027cb356d6a11182ebf3d068969a21a71693c12731c6"
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "popit.fix-pr202-instance/1",
+  "notes": [
+    "_attest replaced: instance-scoped",
+    "hook rewritten for instance attestation"
+  ],
+  "reproduce": {
+    "exit": 1,
+    "held": false,
+    "tail": "nlogs\\publish\\popit-shell-worktree\\tools\\cua_devkit\\reproduce.py\", line 281, in main\n    after_result = after()\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\popit-shell-worktree\\tools\\cua_devkit\\reproduce.py\", line 86, in after\n    turn = harness.kit_turn(fixture, ROOT)\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\popit-shell-worktree\\tools\\cua_devkit\\harness.py\", line 17, in kit_turn\n    dispatch = Dispatch(root, attestation=kit_attestation())\n                                          ^^^^^^^^^^^^^^^\nNameError: name 'kit_attestation' is not defined\n"
+  },
+  "measured": {
+    "attested_writes": true,
+    "unattested_refused": true,
+    "stale_refused": true,
+    "unconfigured_refused": true,
+    "reads_open": true,
+    "writers_who_write": [],
+    "writers_outside": [],
+    "unknown_implemented": true,
+    "MUTATING": [
+      "civilian_learn",
+      "debian_probe",
+      "debian_run",
+      "debian_transport",
+      "family_bring_forward",
+      "kit_autology",
+      "landing_publish",
+      "ledger_record",
+      "run_script",
+      "store_refresh",
+      "surface_admit",
+      "surface_admit_dual",
+      "write_file"
+    ]
+  },
+  "readable": true,
+  "tests_rewritten": true,
+  "tests": {
+    "exit": 1,
+    "tail": "ools\\cua_devkit\\harness.py\", line 17, in kit_turn\nE             dispatch = Dispatch(root, attestation=kit_attestation())\nE                                                   ^^^^^^^^^^^^^^^\nE         NameError: name 'kit_attestation' is not defined\nE         \nE       assert 1 == 0\nE        +  where 1 = CompletedProcess(args=['C:\\\\Users\\\\ala\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.13_q...n())\\n                                          ^^^^^^^^^^^^^^^\\nNameError: name \\'kit_attestation\\' is not defined\\n').returncode\n\ntools\\cua_devkit\\test_interlock.py:150: AssertionError\n=========================== short test summary info ===========================\nFAILED tools/cua_devkit/test_interlock.py::test_reproduce_still_exits_zero - ...\n1 failed, 9 passed in 0.82s\n"
+  },
+  "verdict": {
+    "reproduce_exits_zero": false,
+    "attested_instance_writes": true,
+    "unattested_instance_refused": true,
+    "stale_digest_refused": true,
+    "unconfigured_digest_refused": true,
+    "reads_stay_open": true,
+    "no_writers_outside_MUTATING": true,
+    "unknown_refusal_implemented": true,
+    "tests_pass": false
+  },
+  "all_fixed": false,
+  "digest": "blake3:45a9bc1c747bace6a4477861ef8b19f371490b3ef53e3d41156222c1a300871e"
+}

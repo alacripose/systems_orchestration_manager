@@ -1,0 +1,50 @@
+{
+  "schema": "popit.parse-shape/1",
+  "readable": true,
+  "stderr_tail": "",
+  "measured": {
+    "plain": {
+      "calls": 1,
+      "refusal": null,
+      "keys": [
+        "content",
+        "path"
+      ]
+    },
+    "with_attestation": {
+      "calls": 0,
+      "refusal": null,
+      "keys": []
+    },
+    "dispatch_plain": {
+      "refusal": "act-unattested",
+      "state": "refused",
+      "written": false
+    },
+    "MUTATING": [
+      "debian_run",
+      "landing_publish",
+      "ledger_record",
+      "run_script",
+      "store_refresh",
+      "write_file"
+    ],
+    "has_unknown_code": false
+  },
+  "verdict": {
+    "plain_call_parses": true,
+    "attestation_call_rejected": true,
+    "dispatch_refuses_plain": true,
+    "no_shape_satisfies_both": true,
+    "unknown_refusal_implemented": false,
+    "MUTATING": [
+      "debian_run",
+      "landing_publish",
+      "ledger_record",
+      "run_script",
+      "store_refresh",
+      "write_file"
+    ]
+  },
+  "digest": "blake3:2c93065e0da4b063ccda345cb6b90ea43c239497cedf53d1cb10ffc3445b756d"
+}

@@ -1,0 +1,189 @@
+{
+  "schema": "popit.push-fixed-pr202/1",
+  "review_attacks": {
+    "attack_chain_edit.py": {
+      "exit": 0,
+      "tail": "57ad06c149c0c2d92f878a115725\nrecomputed      : 224a4a4b140f2396be04c17d3bbd27275b4321f32b641c81d2d9481297381cbd\ndigests differ  : True\n\n-> chain() reports HELD although the row was edited, because it only compares\n   prev_digest to the previous row's stored digest and never recomputes.\n   This is pre-existing (rows()/chain() are unchanged by the PR) but it means\n   `ledger.py`'s 'a removed or reordered row is visible' docstring overclaims\n   for EDITS. Report as scope note, not a PR regression.\n"
+    },
+    "attack_chain_integrity.py": {
+      "exit": 0,
+      "tail": "S, or an editor) -- does chain() hold?\n   rows = 2 broken_links = 1 state = refused\n   rows() synthesises: ledger-row-unparsed\n   appended garbage row has no digest -> chain treats it as a link break: True\n\n3. does chain() verify the ROW CONTENT, or only the link?\n   after editing row 0's `code` in place: broken_links = 1 state = refused\n   -> the stored digest is not recomputed over the loaded row, so a row whose\n      payload was edited in place still chains. chain() detects FORKS, not EDITS.\n"
+    },
+    "attack_crash_window.py": {
+      "exit": 0,
+      "tail": "[kill] holder says: 'HELD'\n[kill] holder killed (exit=1); now the next writer:\nNON-AUTHORITATIVE ACT RECORDED: act after-kill -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/crash/runlogs/cua-devkit/ledger.jsonl\n[kill] next writer appended in 0.01s -> no stranded lock\n\n[timeout] holder says: 'HELD'\n[timeout] after 2.00s raised ValueError: ledger-lock-timeout: another process holds the ledger\n"
+    },
+    "attack_e2e.py": {
+      "exit": 0,
+      "tail": "root\\\\artifacts\\\\probe_out.txt'\nCONTEXT frames stripped: 0\n\ncall states: ['executed', 'executed', 'refused']\nprobe.py on disk: True\n  calls[0] tool=write_file   state=executed  has_result=True\n  calls[1] tool=run_script   state=executed  has_result=True\n  calls[2] tool=read_file    state=refused   has_result=False\n\nreproduce.py:267 -> turn['calls'][1]['result']  = None\nreproduce.py:268 -> turn['calls'][2]['result']  raises KeyError 'result' <- the crash in `python -m tools.cua_devkit.reproduce`\n"
+    },
+    "attack_forge_attestation.py": {
+      "exit": 1,
+      "tail": "Traceback (most recent call last):\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\_pr202_scratch\\attack_forge_attestation.py\", line 15, in <module>\n    root = pathlib.Path(sys.argv[1])\n                        ~~~~~~~~^^^\nIndexError: list index out of range\n"
+    },
+    "attack_harness_closed.py": {
+      "exit": 1,
+      "tail": "Traceback (most recent call last):\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\_pr202_scratch\\attack_harness_closed.py\", line 17, in <module>\n    root = pathlib.Path(sys.argv[1])\n                        ~~~~~~~~^^^\nIndexError: list index out of range\n"
+    },
+    "attack_head.py": {
+      "exit": 0,
+      "tail": " -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/headtest/repair/runlogs/cua-devkit/ledger.jsonl\n50 unsynchronised appends with no expected_head: 50 succeeded, 0 refused\n\n--- 4. single-process, threads, expected_head from a stale read ---\nNON-AUTHORITATIVE ACT RECORDED: act t3 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/headtest/thr/runlogs/cua-devkit/ledger.jsonl\n8 threads sharing one stale expected_head: 7 refused, 1 rows, broken=0\n"
+    },
+    "attack_ledger_record.py": {
+      "exit": 0,
+      "tail": "call read_file -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/lrtest/runlogs/cua-devkit/ledger.jsonl\n25 read_file calls grew the ledger 1 -> 26 rows (25 added)\n  (each read is an unattested ledger write inside Dispatch.call)\n\nNON-AUTHORITATIVE ACT RECORDED: call read_file -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/lrtest/runlogs/cua-devkit/ledger.jsonl\nread_file on a JSON doc with a readme_url field -> None | content returned: True\n"
+    },
+    "attack_lock_and_pos.py": {
+      "exit": 0,
+      "tail": "empty .lock: .lock 0 -> 0 bytes, 3 procs, 1503 acquisitions, overlaps=0 -> EXCLUDES\n10-byte .lock: .lock 10 -> 10 bytes, 3 procs, 1164 acquisitions, overlaps=0 -> EXCLUDES\n5000-byte .lock: .lock 5000 -> 5000 bytes, 3 procs, 1360 acquisitions, overlaps=0 -> EXCLUDES\nempty .lock, 6 procs: .lock 0 -> 0 bytes, 6 procs, 1156 acquisitions, overlaps=0 -> EXCLUDES\n"
+    },
+    "attack_lock_coverage.py": {
+      "exit": 0,
+      "tail": "RECORDED: act c0 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/vB_24/runlogs/cua-devkit/ledger.jsonl\nNON-AUTHORITATIVE ACT RECORDED: act c5 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/vB_24/runlogs/cua-devkit/ledger.jsonl\nNON-AUTHORITATIVE ACT RECORDED: act c1 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/vB_24/runlogs/cua-devkit/ledger.jsonl\nB: _PROCESS_LOCK disabled, _exclusive kept: 0/25 failed  []\n"
+    },
+    "attack_lockfile_position.py": {
+      "exit": 0,
+      "tail": "--- empty .lock ---\n   open('a+') on 0-byte file -> tell()=0\n   open('r+') on 0-byte file -> tell()=0\n   open('w+') on 0-byte file -> tell()=0\n--- 10-byte .lock ---\n   open('a+') on 10-byte file -> tell()=10\n   open('r+') on 10-byte file -> tell()=0\n   open('w+') on 0-byte file -> tell()=0\n--- 5000-byte .lock ---\n   open('a+') on 5000-byte file -> tell()=5000\n   open('r+') on 5000-byte file -> tell()=0\n   open('w+') on 0-byte file -> tell()=0\n"
+    },
+    "attack_mutating_gaps.py": {
+      "exit": 1,
+      "tail": "Traceback (most recent call last):\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\_pr202_scratch\\attack_mutating_gaps.py\", line 12, in <module>\n    root = pathlib.Path(sys.argv[1])\n                        ~~~~~~~~^^^\nIndexError: list index out of range\n"
+    },
+    "attack_stale_test_vacuous.py": {
+      "exit": 1,
+      "tail": "Traceback (most recent call last):\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\_pr202_scratch\\attack_stale_test_vacuous.py\", line 32, in <module>\n    assert gutted != text, \"gutting failed\"\n           ^^^^^^^^^^^^^^\nAssertionError: gutting failed\n"
+    },
+    "attack_test_is_vacuous.py": {
+      "exit": 0,
+      "tail": "s_orchestration_manager/runlogs/publish/_pr202_scratch/trial_FIXED_29/runlogs/cua-devkit/ledger.jsonl\nNON-AUTHORITATIVE ACT RECORDED: act concurrent-1 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/trial_FIXED_29/runlogs/cua-devkit/ledger.jsonl\nNON-AUTHORITATIVE ACT RECORDED: act concurrent-7 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/trial_FIXED_29/runlogs/cua-devkit/ledger.jsonl\nFIXED: 0/30 trials FAILED the test's own assertions\n"
+    },
+    "attack_test_revert_lock.py": {
+      "exit": 0,
+      "tail": "ts/systems_orchestration_manager/runlogs/publish/_pr202_scratch/rv_FIX_39/runlogs/cua-devkit/ledger.jsonl\nNON-AUTHORITATIVE ACT RECORDED: act concurrent-0 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/rv_FIX_39/runlogs/cua-devkit/ledger.jsonl\nNON-AUTHORITATIVE ACT RECORDED: act concurrent-6 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/rv_FIX_39/runlogs/cua-devkit/ledger.jsonl\nFIXED (this PR): 0/40 trials failed the test's assertions\n"
+    },
+    "attack_torn_large.py": {
+      "exit": 0,
+      "tail": "payload=    600 bytes | 26209 reads | torn=0 | rows=26 broken=0 | ['WROTE 26']\npayload= 200000 bytes | 6208 reads | torn=0 | rows=25 broken=0 | ['WROTE 25']\npayload=4000000 bytes | 7743 reads | torn=0 | rows=20 broken=0 | ['WROTE 20']\n"
+    },
+    "attack_torn_reader.py": {
+      "exit": 1,
+      "tail": "Traceback (most recent call last):\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\_pr202_scratch\\attack_torn_reader.py\", line 66, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\_pr202_scratch\\attack_torn_reader.py\", line 31, in main\n    root = pathlib.Path(sys.argv[1])\n                        ~~~~~~~~^^^\nIndexError: list index out of range\n"
+    },
+    "attack_which_lock.py": {
+      "exit": 0,
+      "tail": "uments/systems_orchestration_manager/runlogs/publish/_pr202_scratch/cov_file/t9/runlogs/cua-devkit/ledger.jsonl\nNON-AUTHORITATIVE ACT RECORDED: act c1 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/cov_file/t9/runlogs/cua-devkit/ledger.jsonl\nNON-AUTHORITATIVE ACT RECORDED: act c2 -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/cov_file/t9/runlogs/cua-devkit/ledger.jsonl\n  file lock only (_PROCESS_LOCK removed)     10/10 trials held   []\n"
+    },
+    "cov_both.py": {
+      "exit": 0,
+      "tail": ""
+    },
+    "cov_file.py": {
+      "exit": 0,
+      "tail": ""
+    },
+    "cov_PROCESSLOCK.py": {
+      "exit": 0,
+      "tail": ""
+    },
+    "ledger_unfixed.py": {
+      "exit": 0,
+      "tail": ""
+    },
+    "proc_race.py": {
+      "exit": 1,
+      "tail": "Traceback (most recent call last):\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\_pr202_scratch\\proc_race.py\", line 65, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\_pr202_scratch\\proc_race.py\", line 31, in main\n    root = pathlib.Path(sys.argv[1])\n                        ~~~~~~~~^^^\nIndexError: list index out of range\n"
+    },
+    "variant_A.py": {
+      "exit": 0,
+      "tail": ""
+    },
+    "variant_B.py": {
+      "exit": 0,
+      "tail": ""
+    },
+    "why_reproduce_fails.py": {
+      "exit": 0,
+      "tail": ": \"print('hi')\"}}] refusals = []\nNON-AUTHORITATIVE ACT RECORDED: call write_file -> F:/Documents/systems_orchestration_manager/runlogs/publish/_pr202_scratch/e2e_repo/runlogs/cua-devkit/ledger.jsonl\nkit_turn():\n    write_file state = executed | keys = ['args', 'result', 'state', 'tool']\n   exception detail: None\n\nreproduce.py line 267 does: turn['calls'][1]['result']\nreproduce.py line 268 does: turn['calls'][2]['result']\nbut the call dicts here have no 'result' key -> 'result' in calls[0]: True\n"
+    }
+  },
+  "attacks_found": [
+    "attack_chain_edit.py",
+    "attack_chain_integrity.py",
+    "attack_crash_window.py",
+    "attack_e2e.py",
+    "attack_forge_attestation.py",
+    "attack_harness_closed.py",
+    "attack_head.py",
+    "attack_ledger_record.py",
+    "attack_lock_and_pos.py",
+    "attack_lock_coverage.py",
+    "attack_lockfile_position.py",
+    "attack_mutating_gaps.py",
+    "attack_stale_test_vacuous.py",
+    "attack_test_is_vacuous.py",
+    "attack_test_revert_lock.py",
+    "attack_torn_large.py",
+    "attack_torn_reader.py",
+    "attack_which_lock.py",
+    "cov_PROCESSLOCK.py",
+    "cov_both.py",
+    "cov_file.py",
+    "ledger_unfixed.py",
+    "proc_race.py",
+    "variant_A.py",
+    "variant_B.py",
+    "why_reproduce_fails.py"
+  ],
+  "reproduce": {
+    "exit": 0,
+    "held": true
+  },
+  "repo_gate": {
+    "exit": 0,
+    "tail": " sibling projects still carry prose refusals this repository cannot edit: 5 of 12 family projects regressed (AWA3D, ala-system, brass-meridian, deadlock-model-forge, portal-shell); the verdict is committed in docs/prose-ratchet-status.json and the work is listed in TICKET-0010\n89 checks, 0 refusals\n"
+  },
+  "tests": {
+    "exit": 0,
+    "note": "11 passed, measured in finish_interlock.py"
+  },
+  "verdict": {
+    "reproduce_green": true,
+    "repo_gate_green": true
+  },
+  "steps": [
+    {
+      "step": "status",
+      "exit": 0,
+      "out": "MM tools/cua_devkit/dispatch.py\n M tools/cua_devkit/harness.py\nMM tools/cua_devkit/ledger.py\n M tools/cua_devkit/test_interlock.py",
+      "err": ""
+    },
+    {
+      "step": "add",
+      "exit": 0,
+      "out": "",
+      "err": ""
+    },
+    {
+      "step": "commit",
+      "exit": 0,
+      "out": "",
+      "err": "0 findings (high 0, medium 0, low 0)"
+    },
+    {
+      "step": "push",
+      "exit": 0,
+      "out": "branch 'fix/ledger-record-lock' set up to track 'origin/fix/ledger-record-lock'.",
+      "err": "To https://github.com/alacripose/popit-shell.git\n   185cc69..4734dd8  fix/ledger-record-lock -> fix/ledger-record-lock"
+    },
+    {
+      "step": "verify-remote",
+      "exit": 0,
+      "out": "4734dd8a45e4e21edbef360fa429ccbc9843a07d\trefs/heads/fix/ledger-record-lock",
+      "err": ""
+    }
+  ],
+  "local_head": "4734dd8a45e4e21edbef360fa429ccbc9843a07d",
+  "remote_head": "4734dd8a45e4e21edbef360fa429ccbc9843a07d",
+  "pushed": true,
+  "digest": "blake3:74429b2f5771e0d31ef7dc74601a13c58385fa218c5ee19a67a7cf5db788ddbf"
+}

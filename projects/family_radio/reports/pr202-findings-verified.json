@@ -1,0 +1,31 @@
+{
+  "schema": "popit.pr202-findings-verified/1",
+  "branch_head": "185cc69",
+  "d1": {
+    "on_main": {
+      "ref": "main",
+      "exit": 0,
+      "held": true,
+      "tail": "{\n \"reproduced\": {\n  \"leaked-json\": true,\n  \"reasoning-bleed\": true,\n  \"inline-probe\": true,\n  \"envelope-log\": true,\n  \"malformed-json\": true\n },\n \"fixed\": {\n  \"leaked-json\": true,\n  \"reasoning-bleed\": true,\n  \"inline-probe\": true,\n  \"malformed-json\": true,\n  \"envelope-log\": true,\n  \"guarded-command\": true,\n  \"real-runlog\": true,\n  \"driver-turn\": true,\n  \"no-scraping\": true,\n  \"project-setup\": true,\n  \"end-to-end\": true\n },\n \"state\": \"held\"\n}\n"
+    },
+    "on_branch": {
+      "ref": "fix/ledger-record-lock",
+      "exit": 1,
+      "held": false,
+      "tail": "t-shell-worktree/runlogs/cua-devkit/ledger.jsonl\n{\n \"reproduced\": {\n  \"leaked-json\": true,\n  \"reasoning-bleed\": true,\n  \"inline-probe\": true,\n  \"envelope-log\": true,\n  \"malformed-json\": true\n },\n \"fixed\": {\n  \"leaked-json\": true,\n  \"reasoning-bleed\": true,\n  \"inline-probe\": true,\n  \"malformed-json\": true,\n  \"envelope-log\": true,\n  \"guarded-command\": true,\n  \"real-runlog\": true,\n  \"driver-turn\": true,\n  \"no-scraping\": true,\n  \"project-setup\": true,\n  \"end-to-end\": false\n },\n \"state\": \"refused\"\n}\n"
+    },
+    "is_regression": true
+  },
+  "measured": {
+    "error": "\n    \"done\",\n    \"family_bring_forward\",\n    \"inside\",\n    \"ledger_record\",\n    \"run_script\",\n    \"surface_admit\",\n    \"surface_admit_dual\"\n  ],\n  \"writers_not_in_MUTATING\": [\n    \"_init__\",\n    \"attest\",\n    \"debian_probe\",\n    \"debian_transport\",\n    \"done\",\n    \"family_bring_forward\",\n    \"inside\",\n    \"surface_admit\",\n    \"surface_admit_dual\"\n  ],\n  \"mutating_unknown_refusal_present\": false\n}\n"
+  },
+  "verdict": {
+    "D1_ci_regression": true,
+    "D2_no_call_shape_works": false,
+    "D3_junk_dict_writes": false,
+    "D3_empty_kit_digest_writes": false,
+    "D4_writers_outside_MUTATING": 0,
+    "D4_unknown_refusal_missing": false
+  },
+  "digest": "blake3:185f0b5dd39ad89f11e533dfa0a0b34c6cde12ccb0728c5b375820f0e7eca363"
+}

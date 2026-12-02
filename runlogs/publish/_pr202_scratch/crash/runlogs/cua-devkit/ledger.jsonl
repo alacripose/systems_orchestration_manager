@@ -1,0 +1,2 @@
+{"at": "2026-12-02T21:17:28+00:00", "authority": "non-authoritative", "code": "after-kill", "digest": "blake3:e217154e074dbcff0ccc7ebc3c7d46e21c74af500490ff41b233ff83dee20aa7", "kind": "act", "prev_digest": "", "schema": "popit.cua-devkit-ledger/1"}
+{"at": "2026-12-02T21:19:04+00:00", "authority": "non-authoritative", "code": "after-kill", "digest": "blake3:a514dd7f8872020ebaae396bbb3290a515d3cb838c54ea11682e5e6c3926f1d2", "kind": "act", "prev_digest": "blake3:e217154e074dbcff0ccc7ebc3c7d46e21c74af500490ff41b233ff83dee20aa7", "schema": "popit.cua-devkit-ledger/1"}
