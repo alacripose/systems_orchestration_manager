@@ -1,0 +1,203 @@
+{
+  "schema": "popit.desktop-census/1",
+  "windows": 13,
+  "rows": [
+    {
+      "app": "python3.13.exe",
+      "title": "python3",
+      "pid": 21512,
+      "on_screen": true,
+      "width": 176,
+      "height": 208,
+      "elements": 1,
+      "invokable": 1,
+      "web_host": false,
+      "trusted": true,
+      "verify_reasons": [],
+      "can_act": true
+    },
+    {
+      "app": "python3.13.exe",
+      "title": "python3",
+      "pid": 26012,
+      "on_screen": true,
+      "width": 176,
+      "height": 208,
+      "elements": 1,
+      "invokable": 1,
+      "web_host": false,
+      "trusted": true,
+      "verify_reasons": [],
+      "can_act": true
+    },
+    {
+      "app": "python3.13.exe",
+      "title": "python3",
+      "pid": 22144,
+      "on_screen": true,
+      "width": 176,
+      "height": 208,
+      "elements": 1,
+      "invokable": 1,
+      "web_host": false,
+      "trusted": true,
+      "verify_reasons": [],
+      "can_act": true
+    },
+    {
+      "app": "python3.13.exe",
+      "title": "python3",
+      "pid": 19844,
+      "on_screen": true,
+      "width": 176,
+      "height": 208,
+      "elements": 1,
+      "invokable": 1,
+      "web_host": false,
+      "trusted": true,
+      "verify_reasons": [],
+      "can_act": true
+    },
+    {
+      "app": "cua-driver.exe",
+      "title": "Cua.AgentCursorOverlay.default",
+      "pid": 12980,
+      "on_screen": true,
+      "width": 1920,
+      "height": 1080,
+      "elements": 0,
+      "invokable": 0,
+      "web_host": false,
+      "trusted": false,
+      "verify_reasons": [],
+      "can_act": false
+    },
+    {
+      "app": "DeepSeek Harness.exe",
+      "title": "Systems orchestration manager introd",
+      "pid": 8656,
+      "on_screen": true,
+      "width": 739,
+      "height": 601,
+      "elements": 163,
+      "invokable": 46,
+      "web_host": false,
+      "trusted": false,
+      "verify_reasons": [
+        "observation_unavailable"
+      ],
+      "can_act": false
+    },
+    {
+      "app": "Discord.exe",
+      "title": "@Jackie~! - Discord",
+      "pid": 23796,
+      "on_screen": true,
+      "width": 1073,
+      "height": 1025,
+      "elements": 140,
+      "invokable": 98,
+      "web_host": true,
+      "trusted": false,
+      "verify_reasons": [
+        "untrusted_source"
+      ],
+      "can_act": false
+    },
+    {
+      "app": "pythonw3.13.exe",
+      "title": "Popit toast",
+      "pid": 22364,
+      "on_screen": true,
+      "width": 497,
+      "height": 837,
+      "elements": 74,
+      "invokable": 26,
+      "web_host": false,
+      "trusted": true,
+      "verify_reasons": [],
+      "can_act": true
+    },
+    {
+      "app": "msedge.exe",
+      "title": "YouTube - Personal - Microsoft\u200b Edge",
+      "pid": 15356,
+      "on_screen": true,
+      "width": 1180,
+      "height": 1032,
+      "elements": 137,
+      "invokable": 99,
+      "web_host": true,
+      "trusted": true,
+      "verify_reasons": [],
+      "can_act": false
+    },
+    {
+      "app": "TextInputHost.exe",
+      "title": "Windows Input Experience",
+      "pid": 15920,
+      "on_screen": true,
+      "width": 1920,
+      "height": 1080,
+      "elements": 0,
+      "invokable": 0,
+      "web_host": false,
+      "trusted": false,
+      "verify_reasons": [],
+      "can_act": false
+    },
+    {
+      "app": "FPilot.exe",
+      "title": "This PC - File Pilot v0.8.5",
+      "pid": 12152,
+      "on_screen": false,
+      "width": 56,
+      "height": 21,
+      "elements": 5,
+      "invokable": 3,
+      "web_host": false,
+      "trusted": true,
+      "verify_reasons": [],
+      "can_act": true
+    },
+    {
+      "app": "Freebuff.exe",
+      "title": "Freebuff: The free coding agent",
+      "pid": 14952,
+      "on_screen": false,
+      "width": 70,
+      "height": 28,
+      "elements": 3,
+      "invokable": 3,
+      "web_host": true,
+      "trusted": true,
+      "verify_reasons": [],
+      "can_act": false
+    },
+    {
+      "app": "explorer.exe",
+      "title": "Program Manager",
+      "pid": 11724,
+      "on_screen": true,
+      "width": 1920,
+      "height": 1080,
+      "elements": 22,
+      "invokable": 18,
+      "web_host": false,
+      "trusted": false,
+      "verify_reasons": [
+        "observation_unavailable"
+      ],
+      "can_act": false
+    }
+  ],
+  "with_invokable": 11,
+  "trusted": 8,
+  "can_act": 6,
+  "actable_hosts": [
+    "FPilot.exe",
+    "python3.13.exe",
+    "pythonw3.13.exe"
+  ],
+  "conclusion": "6 window(s) on this desktop hold a control an accessibility invoke can drive: FPilot.exe, python3.13.exe, pythonw3.13.exe"
+}

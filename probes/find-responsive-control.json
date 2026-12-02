@@ -1,0 +1,16 @@
+{
+  "schema": "popit.find-responsive-control/1",
+  "windows_scanned": 1,
+  "attempts": [
+    {
+      "app": "explorer.exe",
+      "pid": 11724,
+      "controls": 0,
+      "state": "no-pressable-controls"
+    }
+  ],
+  "attempted": 0,
+  "found": false,
+  "winner": {},
+  "conclusion": "no control on any native window changed when invoked through the lane"
+}

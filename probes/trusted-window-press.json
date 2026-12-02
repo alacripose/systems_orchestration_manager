@@ -1,0 +1,35 @@
+{
+  "schema": "popit.trusted-window-press/1",
+  "window": {
+    "pid": 11724,
+    "window_id": 65882,
+    "app": "explorer.exe",
+    "title": "Program Manager"
+  },
+  "trust": {
+    "status": "satisfied",
+    "stable": true,
+    "reasons": []
+  },
+  "target": "DeepSeek Harness",
+  "controls_available": 18,
+  "press": {
+    "ok": false,
+    "route": null,
+    "effect": "unverified",
+    "receipt": null
+  },
+  "own_state_changed": false,
+  "controls_appeared": [],
+  "controls_vanished": [],
+  "post_press": {
+    "status": "unknown",
+    "stable": false,
+    "reasons": [
+      "stability_unproven"
+    ]
+  },
+  "changed": false,
+  "verdict": "dispatched-no-visible-change",
+  "note": "a trusted window is the opposite of the desk on the property that decides whether an act can land"
+}

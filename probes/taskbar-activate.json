@@ -1,0 +1,37 @@
+{
+  "schema": "popit.taskbar-activate/1",
+  "label": "DeepSeek Harness",
+  "taskbar": {
+    "pid": 11724,
+    "window_id": 65882,
+    "app": "explorer.exe",
+    "title": "Program Manager",
+    "z": 0,
+    "minimized": false,
+    "width": 1920,
+    "height": 1080
+  },
+  "press": {
+    "ok": true,
+    "route": "accessibility"
+  },
+  "top_before": {
+    "title": "python3",
+    "z": 12
+  },
+  "top_after": {
+    "title": "python3",
+    "z": 12
+  },
+  "named": {
+    "before_z": 8,
+    "after_z": 8,
+    "before_title": "Systems orchestration manager introduction \u00e2\u20ac\u201d DeepSeek Harness",
+    "after_title": "Systems orchestration manager introduction \u00e2\u20ac\u201d DeepSeek Harness"
+  },
+  "rose": false,
+  "became_top": false,
+  "unminimized": false,
+  "changed": false,
+  "verdict": "no-activation"
+}

@@ -188,6 +188,77 @@ result, so a reader can distinguish "the act was dispatched" from "the target is
 can land". The latest act is `verified=unknown (stability_unproven)` — the driver declining to
 confirm a taskbar press, which is the honest answer and is recorded as such.
 
+## Sixth: a fifth false positive, caught before it was reported
+
+`trusted_window_press.py` pressed the taskbar's `DeepSeek Harness` button and reported
+`effect-observed`, on the evidence that six controls had vanished from the taskbar tree afterwards.
+That is the same mistake as the clock, in a new costume: the shell repaints whenever anything on the
+desktop changes, and this session changes things constantly. A count of vanished controls is not an
+attribution.
+
+The checkable claim is narrower — pressing the taskbar button labelled X raises the window whose
+title contains X — so `taskbar_activate.py` reads the z-order around the press:
+
+```
+pressing taskbar 'DeepSeek Harness' (pid 11724)
+press ok=True route=accessibility
+top before: 'python3' z=12
+top after : 'python3' z=12
+'DeepSeek Harness': z 8 -> 8
+verdict: no-activation
+```
+
+Nothing rose, nothing became top, nothing un-minimized. The press was delivered and the taskbar did
+not act on it. Five instruments have now produced a false positive or a false negative on this one
+question, and every one of them was mine:
+
+| instrument | said | truth |
+|---|---|---|
+| control-tree digest | no change | blind to pressed-state |
+| whole-window pixels | no change | swamped by the surface's own animation |
+| every-control comparison | **effect observed** | a clock ticked |
+| vanished-control count | **effect observed** | the taskbar repainted |
+| z-order around the press | no activation | correct |
+
+## Seventh: the desktop census, and two more instruments that had to be thrown away
+
+`desktop_census.py` asks the whole question once instead of one window at a time: for every on-screen
+window, how many elements, how many invokable, is the host a web view, and does the driver's verifier
+trust its element tree.
+
+```
+app                         elem  invok   web  trusted can_act
+python3.13.exe                 1      1 False     True True    (the body windows)
+DeepSeek Harness.exe         163     46 False     True True
+Discord.exe                  140     98  True    False False
+pythonw3.13.exe               74     26 False     True True    (the desk)
+msedge.exe                   137     99  True     True False
+FPilot.exe                     5      3 False     True True
+explorer.exe                  22     18 False    False False
+```
+
+Three caveats, each measured rather than assumed:
+
+- **The census is not stable run to run.** `DeepSeek Harness.exe` came back `trusted: True` on one run
+  and `False` on the next with the same 163 elements. The driver's verifier is not deterministic here,
+  so a single `satisfied` is a sample, not a verdict.
+- **Window-level trust means nothing.** `{"window": {"exists": true}}` is satisfied for every window on
+  this desktop, including the desk the driver calls `untrusted_source` by element. Trust has to be
+  asked of an element.
+- **`can_act` is therefore an upper bound**, not a promise: it says a window plausibly holds controls
+  an invoke could drive, not that any of them respond.
+
+Pressing in the window that survived all of that produced two more false positives:
+
+| press | reported | why it was wrong |
+|---|---|---|
+| `Minimize` | `changed: True` | the window disappeared — that says nothing about the control's own effect, and it destroyed the surface being measured |
+| `Open sidebar` | `changed: True` | the pressed control's `after` state was `null` because it left the tree, which is a failed walk, not an effect |
+
+Both are the same error in different clothes: treating "something about the window changed" as "this
+press did something". The only instrument that has not lied in this session is the pressed control's
+own state staying present and changing, and that has not been observed once.
+
 ## What stands, after all of that
 
 - **Proven:** a press through the civilian driver lane changes the machine on a native window

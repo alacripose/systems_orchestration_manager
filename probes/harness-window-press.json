@@ -1,0 +1,81 @@
+{
+  "schema": "popit.harness-window-press/1",
+  "window": {
+    "pid": 8656,
+    "window_id": 132138,
+    "app": "DeepSeek Harness.exe",
+    "title": "Systems orchestration manager introduction \u2014"
+  },
+  "controls_available": 46,
+  "rows": [
+    {
+      "control": "root",
+      "role": "Group",
+      "pressed": false,
+      "route": null,
+      "before": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "own_changed": false,
+      "appeared": [],
+      "vanished": [],
+      "changed": false
+    },
+    {
+      "control": "Open sidebar",
+      "role": "Button",
+      "pressed": false,
+      "route": null,
+      "before": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after": null,
+      "own_changed": false,
+      "appeared": [],
+      "vanished": [
+        "#127",
+        "#183",
+        "#187",
+        "#189",
+        "#2",
+        "#4"
+      ],
+      "changed": true
+    }
+  ],
+  "controls_tried": 2,
+  "responsive": 1,
+  "winner": {
+    "control": "Open sidebar",
+    "role": "Button",
+    "pressed": false,
+    "route": null,
+    "before": {
+      "enabled": true,
+      "selected": null,
+      "value": null
+    },
+    "after": null,
+    "own_changed": false,
+    "appeared": [],
+    "vanished": [
+      "#127",
+      "#183",
+      "#187",
+      "#189",
+      "#2",
+      "#4"
+    ],
+    "changed": true
+  },
+  "conclusion": "pressing Open sidebar on DeepSeek Harness.exe changed the window"
+}
