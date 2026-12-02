@@ -1,0 +1,29 @@
+{
+  "schema": {
+    "validated": true,
+    "refuses_the_bad_pairing": true,
+    "detail": "validated; `no` 3 accepted with its real key. The handoff's `no 17` + Benny Goodman pairing is a catalogue-content error a shape check cannot catch, which is why `key` is required and must be cross-checked at resolve time."
+  },
+  "owner_instruction": "read her answers and correct the design against them",
+  "answers": {
+    "no_is_stable": true,
+    "digest_required": false,
+    "acoustic_fields_in_library": false,
+    "match_resolves_a_blend": false,
+    "relink_fixed_stale_paths": 32,
+    "entries": 64,
+    "next": 65
+  },
+  "defect_she_found_in_my_handoff": {
+    "what": "the sample catalogue-ref paired `no: 17` with a Benny Goodman key; 17 is `17 - Tim Haywood - Monkey Hermanos` and Benny Goodman is 3",
+    "why_it_matters": "the example is what a station author copies, so the wrong example is a wrong station. The `key` cross-check turns it from a wrong track into a refusal.",
+    "her_words": "A station that resolves by `no` and checks `key` would have refused the sample instead of playing entry 17.",
+    "fixed": "the schema description now states the rule and the incident"
+  },
+  "schema_changes": {
+    "variant_of_added": "answer 3: `match` is always null in published candidates and holds a basename, so a blend grouping cannot use it",
+    "digest_stays_optional": "answer 1: `no` is append-only, so identity needs no digest",
+    "key_is_full_path": "answer 1: the key is the full lower-cased path, not a basename"
+  },
+  "digest": "blake3:bae5d928f773d2bea5f2704c461add6c22a0a2e8c58cd23da54436e42a6aa7e5"
+}

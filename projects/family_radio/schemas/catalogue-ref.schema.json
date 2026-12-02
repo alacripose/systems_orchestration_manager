@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://family.local/schemas/catalogue-ref.schema.json",
   "title": "Catalogue reference \u2014 a track named by Buffy's library, not by a path",
-  "description": "A station refers to a track through the family sound catalogue rather than by file path. The catalogue is authoritative for which tracks exist and in what order; a path stored by a station would be a second copy of it and the two would drift. `no` and `key` come from library.json entries; `path` is deliberately not carried.",
+  "description": "A station refers to a track through the family sound catalogue rather than by file path. The catalogue is authoritative for which tracks exist and in what order. `no` is append-only (Buffy, 2026-12-02): a removed number is never reused, a re-added path gets a new number, and a rename plus relink keeps the number, so a station's `no` resolves to the same track or to nothing \u2014 never to a later one. `key` is the full lower-cased path from library.json and MUST be cross-checked against `no`: an earlier sample in this project paired no 17 with a Benny Goodman key, and 17 is actually a Tim Haywood entry, so the cross-check is what turns a wrong number from a wrong track into a refusal.",
   "type": "object",
   "required": [
     "catalogue",
@@ -22,12 +22,20 @@
     "no": {
       "type": "integer",
       "minimum": 1,
-      "description": "the entry's sequence number, as library.json records it"
+      "description": "the entry's append-only sequence number, as library.json records it"
     },
     "key": {
       "type": "string",
       "minLength": 1,
-      "description": "the entry's map key \u2014 the lower-cased path in library.json"
+      "description": "the entry's map key \u2014 the FULL lower-cased path, not a basename. Must be checked against `no` before the ref is used."
+    },
+    "variant_of": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "the `no` of the track this is another version of, for a blend that groups versions. Buffy's answer: `match` cannot serve this \u2014 it is a scan-time duplicate detector that is always null in published candidates and holds a basename, not a `no`. Ask for `variant_of` instead."
     },
     "digest": {
       "type": [
@@ -35,7 +43,7 @@
         "null"
       ],
       "pattern": "^blake3:",
-      "description": "the entry's content digest, when the catalogue can supply one. Required if `no` is not stable across catalogue edits; nullable until that is answered."
+      "description": "optional, and unnecessary for identity now that `no` is append-only. Reserved for an acoustic sidecar: Buffy's answer is that acoustic data never becomes an entry field, and if it is ever produced it is a sidecar keyed by `no` plus a content digest with its own version."
     }
   }
 }

@@ -2,11 +2,11 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 614,
-    "head": "blake3:507d39ed100a139ece9007ef899519ae1658481337afefbf24dcffaa7918352c",
+    "rows": 620,
+    "head": "blake3:82c86c549ae9a406463b74e63695da4bdff87e3d74e0c2b08a084d602022113c",
     "by_kind": {
-      "act": 357,
-      "call": 251,
+      "act": 359,
+      "call": 255,
       "collision": 4,
       "retraction": 1,
       "turn": 1
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "614 rows, head blake3:507d39ed100a139ece9",
+      "detail": "620 rows, head blake3:82c86c549ae9a406463",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=357 call=251",
+      "detail": "act=359 call=255",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
-      "ok": false,
-      "detail": "140 accounted, 1 unaccounted: ['projects/family_radio/docs/BUFFY-ANSWERS.md']",
+      "ok": true,
+      "detail": "142 accounted",
       "code": "act-outside-kit"
     },
     {
@@ -44,16 +44,14 @@
       "code": "collision-record-lost"
     }
   ],
-  "passed": 4,
+  "passed": 5,
   "total": 5,
-  "refused": [
-    "act-outside-kit"
-  ],
-  "state": "refused",
+  "refused": [],
+  "state": "held",
   "probe_dir_exemption": {
     "dir": "probes/",
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:98dc5e40a48ff1c3a593110bddee2806fa1770b431fec8b0748c5c5fc3531b46"
+  "digest": "blake3:93eacdf28e82d86d4ee9f42181fbc3497c1f2dfb06dfb451e783986eb60cd82b"
 }
