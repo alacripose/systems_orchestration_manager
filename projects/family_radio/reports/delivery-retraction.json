@@ -1,0 +1,46 @@
+{
+  "schema": "popit.retraction/1",
+  "about": "the claim that Buffy's mission prompt was delivered",
+  "claims_withdrawn": [
+    {
+      "claim": "delivered and it survived \u2014 4155 B, digest matches on all three reads",
+      "what_was_true": "the text is in threads.auto_run_prompt for her thread and persists across reads",
+      "what_was_false": "calling that 'delivered'. auto_run_prompt is the text a thread runs when auto-run starts, and auto_run is 0, so nothing started. The row is prepared, not delivered.",
+      "evidence": "reports/verify-buffy-delivery.json / reports/deliver-buffy-prompt.json"
+    },
+    {
+      "claim": "sent through cua.Fleet to the Freebuff window; submitted: True",
+      "what_was_true": "the driver carried 10 WM_CHAR chunks and returned task-941003d5 with status: done",
+      "what_was_false": "that the window accepted them. Her thread has 0 messages and no project database gained a message in the last hour, so the keystrokes landed in whichever window held focus.",
+      "evidence": "reports/verify-buffy-delivery.json"
+    },
+    {
+      "claim": "composer_cleared: True",
+      "what_was_true": "the composer read raised URLError because the desk surface on 127.0.0.1:5207 is down",
+      "what_was_false": "the read treated `chars: None` as a cleared composer. A failed read is the absence of a measurement, not a measurement of zero.",
+      "evidence": "probes/send_buffy_prompt.py, fix in the same commit"
+    }
+  ],
+  "the_rule": "a fleet receipt reports carriage, not acceptance. `Fleet.wait` returning done means the action sequence executed; a message row is the only evidence that a window took it",
+  "current_state": {
+    "prompt_in_database_row": true,
+    "prompt_persists": true,
+    "message_created_in_her_session": false,
+    "auto_run": 0,
+    "turn_state": "idle",
+    "desk_surface_5207": "down \u2014 connection refused, so no composer can be read back",
+    "freebuff_processes": 6
+  },
+  "what_would_verify_a_real_delivery": [
+    "her thread's messages count goes above zero",
+    "or threads.last_prompt_at moves to now (it reads 2026-12-02T01:54:51, before this work)",
+    "or turn_state leaves idle"
+  ],
+  "what_is_needed_before_trying_again": [
+    "name which of the six Freebuff windows shows family_sound_registers (probes/desktop_census.py)",
+    "bring that window up with the driver's focus action and confirm the title it focused",
+    "restore the desk surface on 5207 so the composer can be read back, or accept an unreadable composer and say so"
+  ],
+  "reported_to_owner_before_this_retraction": true,
+  "digest": "blake3:05bce814f0d60cddbef2e3ae625e53f2def04c5bc81ca0a5e48f1ff308a30121"
+}
