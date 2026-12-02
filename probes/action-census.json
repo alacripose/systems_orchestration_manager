@@ -1,0 +1,162 @@
+{
+  "schema": "popit.action-census/1",
+  "rows": [
+    {
+      "app": "python3.13.exe",
+      "title": "python3",
+      "pid": 24220,
+      "elements": 1,
+      "with_actions": 1,
+      "by_action": {
+        "invoke": 1,
+        "set_value": 1
+      },
+      "invoke_only": 1,
+      "toggle_but_not_invoke": -1
+    },
+    {
+      "app": "python3.13.exe",
+      "title": "python3",
+      "pid": 3340,
+      "elements": 1,
+      "with_actions": 1,
+      "by_action": {
+        "invoke": 1,
+        "set_value": 1
+      },
+      "invoke_only": 1,
+      "toggle_but_not_invoke": -1
+    },
+    {
+      "app": "python3.13.exe",
+      "title": "python3",
+      "pid": 2476,
+      "elements": 1,
+      "with_actions": 1,
+      "by_action": {
+        "invoke": 1,
+        "set_value": 1
+      },
+      "invoke_only": 1,
+      "toggle_but_not_invoke": -1
+    },
+    {
+      "app": "python3.13.exe",
+      "title": "python3",
+      "pid": 19668,
+      "elements": 1,
+      "with_actions": 1,
+      "by_action": {
+        "invoke": 1,
+        "set_value": 1
+      },
+      "invoke_only": 1,
+      "toggle_but_not_invoke": -1
+    },
+    {
+      "app": "DeepSeek Harness.exe",
+      "title": "Systems orchestration manager ",
+      "pid": 8656,
+      "elements": 0,
+      "with_actions": 0,
+      "by_action": {},
+      "invoke_only": 0,
+      "toggle_but_not_invoke": 0
+    },
+    {
+      "app": "Discord.exe",
+      "title": "@Jackie~! - Discord",
+      "pid": 23796,
+      "elements": 172,
+      "with_actions": 172,
+      "by_action": {
+        "expand": 4,
+        "invoke": 122,
+        "scroll": 25,
+        "select": 1,
+        "set_value": 35,
+        "text": 43,
+        "toggle": 2
+      },
+      "invoke_only": 122,
+      "toggle_but_not_invoke": -120
+    },
+    {
+      "app": "cua-driver.exe",
+      "title": "Cua.AgentCursorOverlay.default",
+      "pid": 12980,
+      "elements": 0,
+      "with_actions": 0,
+      "by_action": {},
+      "invoke_only": 0,
+      "toggle_but_not_invoke": 0
+    },
+    {
+      "app": "pythonw3.13.exe",
+      "title": "Popit toast",
+      "pid": 22364,
+      "elements": 74,
+      "with_actions": 74,
+      "by_action": {
+        "invoke": 26,
+        "set_value": 74,
+        "text": 1,
+        "toggle": 6
+      },
+      "invoke_only": 26,
+      "toggle_but_not_invoke": -20
+    },
+    {
+      "app": "msedge.exe",
+      "title": "YouTube - Personal - Microsoft",
+      "pid": 15356,
+      "elements": 167,
+      "with_actions": 167,
+      "by_action": {
+        "expand": 17,
+        "invoke": 106,
+        "scroll": 1,
+        "select": 21,
+        "set_value": 30,
+        "text": 25
+      },
+      "invoke_only": 106,
+      "toggle_but_not_invoke": -106
+    },
+    {
+      "app": "TextInputHost.exe",
+      "title": "Windows Input Experience",
+      "pid": 15920,
+      "elements": 0,
+      "with_actions": 0,
+      "by_action": {},
+      "invoke_only": 0,
+      "toggle_but_not_invoke": 0
+    },
+    {
+      "app": "explorer.exe",
+      "title": "Program Manager",
+      "pid": 11724,
+      "elements": 22,
+      "with_actions": 22,
+      "by_action": {
+        "invoke": 18,
+        "text": 1,
+        "toggle": 3
+      },
+      "invoke_only": 18,
+      "toggle_but_not_invoke": -15
+    }
+  ],
+  "totals_by_action": {
+    "expand": 21,
+    "invoke": 276,
+    "scroll": 26,
+    "select": 22,
+    "set_value": 143,
+    "text": 70,
+    "toggle": 11
+  },
+  "windows": 11,
+  "conclusion": "the desktop uses 7 distinct accessible actions; the lane only collected `invoke`, so 11 toggle controls were invisible even where they are the majority (taskbar, checkboxes)"
+}

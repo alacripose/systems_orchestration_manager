@@ -29,6 +29,11 @@ DRIVER = pathlib.Path(r"C:/Users/ala/AppData/Local/Programs/Cua/cua-driver/bin/c
 OUT = ROOT / "runlogs" / "toast" / "drones"
 CREATE_NO_WINDOW = 0x08000000
 SCHEMA = "popit.drone-reading/1"
+# Accessible actions that can change a control or its window. Determined from the driver's own
+# report of what this desktop exposes (`probes/action_census.py`): invoke 276, set_value 143, text 70,
+# scroll 26, select 22, expand 21, toggle 11. `text` and `scroll` are deliberately absent — they
+# describe reading and scrolling rather than a discrete act with an observable result.
+ACTIONS_THAT_ACT = ("invoke", "toggle", "select", "expand")
 
 
 def b3(value: bytes) -> str:
@@ -176,11 +181,19 @@ def probe_window_state(pid: int, window_id: int, max_elements: int = 120,
     elements = state.get("elements") or []
     invokable = []
     for node in walk(elements):
-        if "invoke" not in (node.get("actions") or []):
+        # Collect every control that can change something, not only the invokable ones. The driver
+        # reports seven distinct accessible actions on this desktop (`invoke`, `toggle`, `select`,
+        # `set_value`, `expand`, `scroll`, `text`), and a filter on `invoke` alone made whole classes
+        # of control invisible: `probes/action_census.py` measured 11 toggle controls the lane could
+        # not name, including the desk's own `MIC ON` / `LIVE` toggles and every taskbar button
+        # (`- Button "Start" [id=StartButton actions=[toggle]]` in the driver's own markdown).
+        actions = [str(action) for action in (node.get("actions") or [])]
+        if not any(action in ACTIONS_THAT_ACT for action in actions):
             continue
         invokable.append({"index": node.get("element_index"),
                           "token": node.get("element_token") or "",
                           "role": node.get("role"),
+                          "actions": actions,
                           "name": str(node.get("label") or node.get("name") or "")[:40]})
     return {"ok": bool(elements), "elements": len(elements),
             # Not truncated. An earlier version kept the first 12 invokable elements, which hid

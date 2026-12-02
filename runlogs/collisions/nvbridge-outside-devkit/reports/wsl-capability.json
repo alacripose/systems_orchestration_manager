@@ -1,0 +1,243 @@
+{
+  "schema": "nvbridge.wsl-capability/1",
+  "generated_on": {
+    "host": "DESKTOP-1PSLSA3",
+    "python": "3.13.5",
+    "cwd": "/mnt/f/Documents/nvbridge"
+  },
+  "rows": [
+    {
+      "name": "os",
+      "command": "cat /etc/os-release",
+      "note": "which distro this is",
+      "ok": true,
+      "code": 0,
+      "out": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.5\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\""
+    },
+    {
+      "name": "kernel",
+      "command": "uname -r",
+      "note": "WSL2 kernel, not a real Linux kernel",
+      "ok": true,
+      "code": 0,
+      "out": "6.18.33.2-microsoft-standard-WSL2"
+    },
+    {
+      "name": "arch",
+      "command": "uname -m",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "x86_64"
+    },
+    {
+      "name": "exists:/dev/dxg",
+      "command": "stat /dev/dxg",
+      "exists": true,
+      "ok": true,
+      "out": "present"
+    },
+    {
+      "name": "exists:/usr/lib/wsl/lib/libd3d12.so",
+      "command": "stat /usr/lib/wsl/lib/libd3d12.so",
+      "exists": true,
+      "ok": true,
+      "out": "present"
+    },
+    {
+      "name": "exists:/usr/lib/wsl/lib/libdxcore.so",
+      "command": "stat /usr/lib/wsl/lib/libdxcore.so",
+      "exists": true,
+      "ok": true,
+      "out": "present"
+    },
+    {
+      "name": "exists:/usr/lib/wsl/lib/libcuda.so.1",
+      "command": "stat /usr/lib/wsl/lib/libcuda.so.1",
+      "exists": true,
+      "ok": true,
+      "out": "present"
+    },
+    {
+      "name": "gpu",
+      "command": "/usr/lib/wsl/lib/nvidia-smi --query-gpu=name,driver_version,compute_cap,memory.total --format=csv,noheader",
+      "note": "the physical device behind /dev/dxg",
+      "ok": true,
+      "code": 0,
+      "out": "NVIDIA GeForce RTX 2070 SUPER, 617.42, 7.5, 8192 MiB"
+    },
+    {
+      "name": "icds",
+      "command": "ls /usr/share/vulkan/icd.d/",
+      "note": "the loadable Vulkan drivers; note what is absent",
+      "ok": true,
+      "code": 0,
+      "out": "gfxstream_vk_icd.json\nintel_hasvk_icd.json\nintel_icd.json\nlvp_icd.json\nnouveau_icd.json\nradeon_icd.json\nvirtio_icd.json"
+    },
+    {
+      "name": "nvidia_icd",
+      "command": "ls /usr/share/vulkan/icd.d/nvidia_icd.json",
+      "note": "NVIDIA ships no Vulkan ICD for WSL, so this is expected to fail",
+      "ok": false,
+      "code": 2,
+      "out": "ls: cannot access '/usr/share/vulkan/icd.d/nvidia_icd.json': No such file or directory"
+    },
+    {
+      "name": "exists:/usr/lib/x86_64-linux-gnu/libvulkan_dzn.so",
+      "command": "stat /usr/lib/x86_64-linux-gnu/libvulkan_dzn.so",
+      "exists": false,
+      "ok": false,
+      "out": "absent"
+    },
+    {
+      "name": "mesa_version",
+      "command": "dpkg-query -W -f='${Version}' mesa-vulkan-drivers:amd64",
+      "note": "Mesa build present",
+      "ok": true,
+      "code": 0,
+      "out": "25.0.7-2+deb13u1"
+    },
+    {
+      "name": "lavapipe",
+      "command": "ls /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so",
+      "note": "software Vulkan: proves the loader works, not the GPU",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/lib/x86_64-linux-gnu/libvulkan_lvp.so"
+    },
+    {
+      "name": "directx_headers",
+      "command": "apt-cache policy directx-headers-dev",
+      "note": "what a Dzn build needs",
+      "ok": true,
+      "code": 0,
+      "out": "directx-headers-dev:\n  Installed: (none)\n  Candidate: 1.614.1-1\n  Version table:\n     1.619.1-1~bpo13+1 100\n        100 https://deb.debian.org/debian trixie-backports/main amd64 Packages\n     1.614.1-1 500\n        500 https://deb.debian.org/debian trixie/main amd64 Packages"
+    },
+    {
+      "name": "wslg_x11",
+      "command": "ls /mnt/wslg/.X11-unix/",
+      "note": "the only X display available",
+      "ok": true,
+      "code": 0,
+      "out": "X0"
+    },
+    {
+      "name": "display",
+      "command": "printenv DISPLAY",
+      "note": "unset in a bare shell",
+      "ok": true,
+      "code": 0,
+      "out": ":0"
+    },
+    {
+      "name": "vk_tools",
+      "command": "command -v vulkaninfo vkcube",
+      "note": "absent, so no Vulkan probe tool installed",
+      "ok": false,
+      "code": 127,
+      "out": ""
+    },
+    {
+      "name": "build_tools",
+      "command": "command -v gcc meson ninja pkg-config",
+      "note": "what is available to build a driver",
+      "ok": true,
+      "code": 0,
+      "out": "/usr/bin/gcc"
+    },
+    {
+      "name": "cpus",
+      "command": "nproc",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "16"
+    },
+    {
+      "name": "ram",
+      "command": "free -g",
+      "note": "",
+      "ok": true,
+      "code": 0,
+      "out": "total        used        free      shared  buff/cache   available\nMem:               7           0           6           0           0           6\nSwap:              2           0           2"
+    },
+    {
+      "name": "deadlock_drive",
+      "command": "ls -d /mnt/d/SteamLibrary/steamapps/common/Deadlock",
+      "exists": true,
+      "ok": true,
+      "out": "/mnt/d/SteamLibrary/steamapps/common/Deadlock"
+    },
+    {
+      "name": "deadlock:game/bin/win64/rendersystemvulkan.dll",
+      "command": "stat /mnt/d/SteamLibrary/steamapps/common/Deadlock/game/bin/win64/rendersystemvulkan.dll",
+      "exists": true,
+      "ok": true,
+      "out": "present"
+    },
+    {
+      "name": "deadlock:game/bin/win64/deadlock.exe",
+      "command": "stat /mnt/d/SteamLibrary/steamapps/common/Deadlock/game/bin/win64/deadlock.exe",
+      "exists": true,
+      "ok": true,
+      "out": "present"
+    },
+    {
+      "name": "deadlock:game/citadel/shaders_vulkan_dir.vpk",
+      "command": "stat /mnt/d/SteamLibrary/steamapps/common/Deadlock/game/citadel/shaders_vulkan_dir.vpk",
+      "exists": true,
+      "ok": true,
+      "out": "present"
+    },
+    {
+      "name": "vulkan_loader",
+      "command": "ldconfig -p | grep -m3 libvulkan",
+      "note": "which libvulkan resolves",
+      "ok": true,
+      "code": 0,
+      "out": "libvulkan_virtio.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libvulkan_virtio.so\n\tlibvulkan_virtio.so (libc6) => /lib/i386-linux-gnu/libvulkan_virtio.so\n\tlibvulkan_radeon.so (libc6,x86-64) => /lib/x86_64-linux-gnu/libvulkan_radeon.so"
+    }
+  ],
+  "findings": [
+    {
+      "finding": "the physical GPU is reachable for CUDA and D3D12, not for Vulkan",
+      "supported": true,
+      "rests_on": [
+        "exists:/dev/dxg",
+        "exists:/usr/lib/wsl/lib/libd3d12.so",
+        "exists:/usr/lib/wsl/lib/libcuda.so.1",
+        "nvidia_icd"
+      ],
+      "plain": "WSL2 exposes the GPU only as a paravirtual D3D12/DXCore device plus CUDA. It does not expose an NVIDIA Vulkan ICD, and NVIDIA does not publish one, so no amount of configuration produces Vulkan on the NVIDIA driver inside WSL."
+    },
+    {
+      "finding": "Vulkan reaches the GPU only through Mesa Dzn (Vulkan-on-D3D12)",
+      "supported": true,
+      "rests_on": [
+        "exists:/usr/lib/wsl/lib/libd3d12.so",
+        "exists:/usr/lib/x86_64-linux-gnu/libvulkan_dzn.so"
+      ],
+      "plain": "Dzn translates Vulkan to D3D12 and D3D12 is what this WSL actually has. Debian 13's Mesa does not ship the Dzn driver, so it has to be built. That build is the only route from a Linux Vulkan renderer to this GPU."
+    },
+    {
+      "finding": "Deadlock already contains a native Vulkan renderer and its shaders",
+      "supported": true,
+      "rests_on": [
+        "deadlock:game/bin/win64/rendersystemvulkan.dll",
+        "deadlock:game/citadel/shaders_vulkan_dir.vpk"
+      ],
+      "plain": "game/bin/win64/rendersystemvulkan.dll and game/citadel/shaders_vulkan*.vpk are shipped. The Windows Vulkan path exists, so a renderer written here has a real consumer to target rather than an imagined one."
+    },
+    {
+      "finding": "nvdriver is a Linux kernel driver and does not bind inside WSL2",
+      "supported": true,
+      "rests_on": [
+        "kernel"
+      ],
+      "plain": "nvdriver builds nvidia_rs.ko against Linux kernel headers and binds the GPU on a PCI bus. WSL2 runs a Microsoft kernel with no PCI access to the host GPU and no loadable NVIDIA kernel module, so the driver cannot bind here. Its value to this project is the reverse-engineered hardware knowledge, not a loadable kernel module."
+    }
+  ],
+  "supported_findings": 4,
+  "findings_total": 4,
+  "digest": "blake3:80b0f418cb33559819f0be080c49f92ce73e0d191cd410a97da67b880b4ad401"
+}

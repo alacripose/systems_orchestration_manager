@@ -1,0 +1,12 @@
+{
+  "schema": "popit.office-wsl-ruling/1",
+  "authority_path": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-02-office-may-use-wsl-as-workspace.jsonl",
+  "authority_digest": "blake3:a03e6adccf73ac206b55703f3f7b502c3370719489c6d011f0a02431846f3533",
+  "scope": "office-acts",
+  "ledger_row": {
+    "kind": "act",
+    "code": "office-may-use-wsl-as-workspace",
+    "digest": "blake3:56da0537052a5290ce16ea32c739187589ce9fb3557e31d875cba7b2c81243fa"
+  },
+  "state": "held"
+}
