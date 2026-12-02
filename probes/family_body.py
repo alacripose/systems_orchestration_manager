@@ -100,6 +100,9 @@ CORNER_BAND_X = 16.38
 CORNER_BAND_Y = 23.48
 
 WIDTH, HEIGHT = 176, 208
+# How many body-widths of screen a lane may be offset from the right edge. Bounded so a long
+# roster still lands on the screen; four lanes need three gaps.
+LANE_SLOTS = 6
 FONT_PX = 9
 
 # Body types. A type is proportions of the ink box, never pixels, because the ink box is what the
@@ -471,7 +474,23 @@ class FamilyBody(QWidget):
         self.floor = screen.bottom() - HEIGHT + 4
         self.left_edge = screen.left() + 16
         self.right_edge = screen.right() - WIDTH - 16
-        self.move(self.right_edge, self.floor)
+        # Each lane stands in its own spot. Every body used `self.right_edge`, so four bodies that
+        # were genuinely running all sat at the same pixel and looked like one: measured by
+        # `probes/bodies_windows.py` as four windows at (1727,827) with only z-order between them.
+        #
+        # The slot is the lane's index in a fixed order rather than a hash of its name, because a
+        # hash can collide and then two lanes share a pixel again — the exact fault being fixed.
+        # An unknown lane takes the slot its name maps to, which is stable across restarts.
+        known = list(LANE_FOR)
+        slot = known.index(civilian) if civilian in known else len(known) + (
+            sum(ord(character) for character in civilian) % max(1, LANE_SLOTS - len(known)))
+        slot = slot % LANE_SLOTS
+        self.home = max(screen.left() + 8,
+                        self.right_edge - slot * (WIDTH + 30))
+        # How far a body may wander from its own spot. Half a body-width keeps two lanes from
+        # overlapping even when both walk toward each other.
+        self.roam = WIDTH // 2
+        self.move(self.home, self.floor)
 
         self.phase = 0.0
         self.facing = -1
@@ -623,10 +642,17 @@ class FamilyBody(QWidget):
             self.phase += 0.9
             self.steps += 1
             x += self.facing * 3
-            if x <= self.left_edge:
-                x, self.facing = self.left_edge, 1
-            elif x >= self.right_edge:
-                x, self.facing = self.right_edge, -1
+            # Walk within this lane's own stretch of the screen, not the whole screen. The bounds
+            # used to be `left_edge` and `right_edge` for every body, so a walking body was
+            # dragged back to the shared edge every tick and four running bodies collapsed onto
+            # one pixel: `bodies_windows.py` measured (1334,827), (1326,827), (1342,827) — three
+            # lanes eight pixels apart because each was clamped to the same edge.
+            low = max(self.left_edge, self.home - self.roam)
+            high = min(self.right_edge, self.home + self.roam)
+            if x <= low:
+                x, self.facing = low, 1
+            elif x >= high:
+                x, self.facing = high, -1
             y = self.floor
         elif self.pose in ("sit", "rest"):
             self.phase += 0.22

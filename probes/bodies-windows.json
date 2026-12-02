@@ -1,0 +1,67 @@
+{
+  "schema": "popit.bodies-windows/1",
+  "bodies": [
+    {
+      "pid": 22764,
+      "title": "python3",
+      "x": 1109,
+      "y": 827,
+      "w": 176,
+      "h": 208,
+      "z": 12,
+      "on_screen": true
+    },
+    {
+      "pid": 3068,
+      "title": "python3",
+      "x": 1315,
+      "y": 827,
+      "w": 176,
+      "h": 208,
+      "z": 11,
+      "on_screen": true
+    },
+    {
+      "pid": 25408,
+      "title": "python3",
+      "x": 1521,
+      "y": 827,
+      "w": 176,
+      "h": 208,
+      "z": 10,
+      "on_screen": true
+    },
+    {
+      "pid": 20336,
+      "title": "python3",
+      "x": 1727,
+      "y": 827,
+      "w": 176,
+      "h": 208,
+      "z": 9,
+      "on_screen": true
+    }
+  ],
+  "count": 4,
+  "positions": [
+    [
+      1109,
+      827
+    ],
+    [
+      1315,
+      827
+    ],
+    [
+      1521,
+      827
+    ],
+    [
+      1727,
+      827
+    ]
+  ],
+  "overlapping": false,
+  "all_on_screen": true,
+  "expected": 4
+}

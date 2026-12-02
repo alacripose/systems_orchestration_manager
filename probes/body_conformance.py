@@ -311,9 +311,40 @@ def check_body_act() -> dict:
                f"through {route} ({receipt.get('effect')})")
 
 
+def check_bodies_deployed() -> dict:
+    """Are there bodies per civilian lane, each visible in its own place?
+
+    The objective asks for "body types per civilians like drones". One body running proves a type
+    exists; it does not prove the family has bodies. Four bodies all parked on the same pixel
+    would satisfy a process count and look like one body, which is why the window geometry is
+    part of this check and not just the process list.
+    """
+    deploy = OWN / "bodies-deploy.json"
+    windows = OWN / "bodies-windows.json"
+    if not deploy.is_file() or not windows.is_file():
+        return row("bodies-deployed", "not-run", "probes/bodies_deploy.py",
+                   "no deployment or window receipt")
+    deployed = json.loads(deploy.read_text(encoding="utf-8"))
+    placed = json.loads(windows.read_text(encoding="utf-8"))
+    if not deployed.get("all_running") or not deployed.get("all_framed"):
+        return row("bodies-deployed", "refused", "bodies-deploy.json",
+                   f"running={deployed.get('all_running')} framed={deployed.get('all_framed')}")
+    if int(placed.get("count") or 0) < int(deployed.get("lanes") or 0):
+        return row("bodies-deployed", "refused", "bodies-windows.json",
+                   f"{placed.get('count')} windows for {deployed.get('lanes')} lanes")
+    if placed.get("overlapping"):
+        return row("bodies-deployed", "refused", "bodies-windows.json",
+                   "bodies share a position, so the family looks like one body")
+    types = deployed.get("types") or []
+    return row("bodies-deployed", "pass", "bodies-windows.json",
+               f"{deployed.get('lanes')} lanes, {len(types)} types "
+               f"({', '.join(types)}), all placed apart")
+
+
 CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
           check_pose_search, check_no_dice, check_controller_frame,
-          check_interaction_grammar, check_body_types, check_body_act)
+          check_interaction_grammar, check_body_types, check_body_act,
+          check_bodies_deployed)
 
 
 def main(argv: list[str]) -> int:

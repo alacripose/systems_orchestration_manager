@@ -1,0 +1,60 @@
+{
+  "rows": [
+    {
+      "civilian": "lattice",
+      "state": "framed",
+      "at": "2026-12-02T01:00:53+00:00",
+      "controller": "agent:lattice",
+      "verbs": 5,
+      "sight": 11,
+      "refused": null,
+      "front": "Popit toast",
+      "front_app": "pythonw3.13.exe",
+      "elements": 57,
+      "invokable": 12,
+      "body_type": null
+    },
+    {
+      "civilian": "buffy",
+      "state": "framed",
+      "at": "2026-12-02T01:00:53+00:00",
+      "controller": "agent:buffy",
+      "verbs": 5,
+      "sight": 11,
+      "refused": null,
+      "front": "Popit toast",
+      "front_app": "pythonw3.13.exe",
+      "elements": 57,
+      "invokable": 12,
+      "body_type": null
+    },
+    {
+      "civilian": "qwen",
+      "state": "framed",
+      "at": "2026-12-02T01:00:53+00:00",
+      "controller": "agent:qwen",
+      "verbs": 5,
+      "sight": 11,
+      "refused": null,
+      "front": "Popit toast",
+      "front_app": "pythonw3.13.exe",
+      "elements": 57,
+      "invokable": 12,
+      "body_type": null
+    },
+    {
+      "civilian": "alacrity",
+      "state": "framed",
+      "at": "2026-12-02T01:00:53+00:00",
+      "controller": "agent:alacrity",
+      "verbs": 5,
+      "sight": 11,
+      "refused": null,
+      "front": "Popit toast",
+      "front_app": "pythonw3.13.exe",
+      "elements": 57,
+      "invokable": 12,
+      "body_type": null
+    }
+  ]
+}

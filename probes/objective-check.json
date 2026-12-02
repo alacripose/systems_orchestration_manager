@@ -8,8 +8,8 @@
       "evidence": {
         "engine": "piper",
         "profiles_on_piper": "13/13",
-        "last_state": null,
-        "last_model": null
+        "last_state": "played",
+        "last_model": "en_GB-cori-high.onnx"
       }
     },
     {
@@ -88,7 +88,7 @@
       "clause": "the body sees the desktop and carries the pinned authorities",
       "pass": true,
       "evidence": {
-        "sight_count": 9,
+        "sight_count": 8,
         "front_app": "pythonw3.13.exe",
         "controller": "agent:lattice",
         "verbs": [
