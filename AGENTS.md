@@ -76,7 +76,7 @@ don’t prematurely abstract. don’t write code if someone else already did it 
 **Security check:** `python probes/family_project_audit.py check` must be `held`; the heredoc audit and the full-history secret scan run before any publication.
 **Exhaustive sweep:** `probes/sweep.json` digest `blake3:f7d9536b42c4`, 55 projects, security checks 9/55; stage states: a-engine-tunnel-session=held, b-civ01-store=held, c-popit-package-and-desk=held.
 **Current work, current step:** a-engine-tunnel-session=held, b-civ01-store=held, c-popit-package-and-desk=held.
-**Header digest:** `blake3:cdd54cd066c8c7a66e61998528070518884b6d06c501d09d293586bfcd410092`
+**Header digest:** `blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4`
 **family-permanent-fixture:end**
 
 ## Current state

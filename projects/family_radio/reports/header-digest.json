@@ -1,0 +1,28 @@
+{
+  "schema": "popit.fix-office-header-digest/1",
+  "block": {
+    "begin_offset": 0,
+    "end_offset": 15625,
+    "bytes": 15655
+  },
+  "stated_digest": "cdd54cd066c8c7a66e61998528070518884b6d06c501d09d293586bfcd410092",
+  "readings": {
+    "whole_block": "blake3:210a85c60f84775cbb483b6d2e9968d6740869050dd2a6c53fe2cf3d858f599b",
+    "without_digest_line": "blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4"
+  },
+  "sweep": {
+    "quoted": "f7d9536b42c4",
+    "actual": "f7d9536b42c4",
+    "at": "2026-12-01T07:47:25+00:00",
+    "rows": 55,
+    "current": true
+  },
+  "stated_digest_reproducible_by": [],
+  "new_digest": "blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4",
+  "why_stale": "the block's stated digest no longer matches its contents, and the block was edited since the digest was written \u2014 the office added dated sections under the same fixture. A self-check whose stated value is wrong is worse than none: every later audit compares against the wrong number.",
+  "verification": {
+    "recomputed_matches": true
+  },
+  "state": "fixed",
+  "digest": "blake3:d3c238db97783522b95c123dfa2b3c49656652594b60d64b158fd58d0ab57a6d"
+}
