@@ -170,7 +170,7 @@ def probe_window_state(pid: int, window_id: int, max_elements: int = 120,
 
 def probe_press(pid: int, window_id: int, element_index: int, snapshot_id: str = "",
                 element_token: str = "", role_wanted: str = "", name_wanted: str = "",
-                fresh: bool = True) -> dict:
+                fresh: bool = True, attempts: int = 4) -> dict:
     """Press one element in background mode, and report what the driver says happened.
 
     Background delivery uses the UIA Invoke pattern, so it needs no cursor move and takes no focus;
@@ -178,13 +178,33 @@ def probe_press(pid: int, window_id: int, element_index: int, snapshot_id: str =
     took and whether the effect could be confirmed, and this passes both through unchanged rather
     than upgrading `unverifiable` to a success claim.
 
-    **The tree is re-walked at press time.** An element token is only valid for the snapshot it
-    came from, and the driver enforces it: a press carrying a token from an earlier read is refused
-    with `stale_element_token`. A body reads its view once and may press much later, so passing the
-    old token through would make every press fail while the body reported it had tried. When
-    `fresh` is set the current tree is walked and the element is found again by role and name,
-    falling back to the caller's index only if the walk cannot identify it.
+    **The tree is re-walked at press time, and the press is retried.** An element token is only
+    valid for the snapshot it came from and the driver enforces it: `stale_element_token`. Two
+    things invalidate it here. A body reads its view every couple of seconds, so its own next poll
+    can replace the snapshot between the walk and the click. And the element cache is scoped per
+    (pid, window_id), so a second body pressing the same window invalidates the first one's token.
+    Measured with `probes/bodies_press_all.py`: 2 of 4 lanes pressed and 2 were refused this way.
+
+    Retrying is correct rather than papering over it, because the refusal names the remedy — walk
+    the tree again. Each attempt re-walks, so a retry presses the element that is current now. The
+    loop is bounded, and the final refusal is returned with its code rather than smoothed away.
     """
+    last: dict = {}
+    for _ in range(max(1, attempts)):
+        last = _press_once(pid, window_id, element_index, snapshot_id, element_token,
+                           role_wanted, name_wanted, fresh)
+        if last.get("ok"):
+            return last
+        code = str(((last.get("result") or {}).get("refusal") or {}).get("code") or "")
+        if code not in ("stale_element_token", "snapshot_id_required"):
+            return last
+    last["attempts"] = max(1, attempts)
+    return last
+
+
+def _press_once(pid: int, window_id: int, element_index: int, snapshot_id: str,
+                element_token: str, role_wanted: str, name_wanted: str,
+                fresh: bool) -> dict:
     if fresh:
         state = probe_window_state(pid, window_id)
         if state.get("refused"):

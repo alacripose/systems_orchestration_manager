@@ -1,0 +1,60 @@
+{
+  "schema": "popit.bodies-press-all/1",
+  "rows": [
+    {
+      "civilian": "lattice",
+      "state": "pressed",
+      "role": "Button",
+      "name": "Pin",
+      "index": 10,
+      "route": "accessibility",
+      "delivery": "background",
+      "effect": "unverifiable",
+      "digest": "blake3:14bdb14ce35268531",
+      "receipt": "lattice-press.json",
+      "named_the_body": true
+    },
+    {
+      "civilian": "buffy",
+      "state": "pressed",
+      "role": "Button",
+      "name": "Pin",
+      "index": 10,
+      "route": "accessibility",
+      "delivery": "background",
+      "effect": "unverifiable",
+      "digest": "blake3:14bdb14ce35268531",
+      "receipt": "buffy-press.json",
+      "named_the_body": true
+    },
+    {
+      "civilian": "qwen",
+      "state": "pressed",
+      "role": "Button",
+      "name": "Pin",
+      "index": 10,
+      "route": "accessibility",
+      "delivery": "background",
+      "effect": "unverifiable",
+      "digest": "blake3:14bdb14ce35268531",
+      "receipt": "qwen-press.json",
+      "named_the_body": true
+    },
+    {
+      "civilian": "alacrity",
+      "state": "pressed",
+      "role": "Button",
+      "name": "Pin",
+      "index": 10,
+      "route": "accessibility",
+      "delivery": "background",
+      "effect": "unverifiable",
+      "digest": "blake3:14bdb14ce35268531",
+      "receipt": "alacrity-press.json",
+      "named_the_body": true
+    }
+  ],
+  "lanes": 4,
+  "pressed": 4,
+  "all_pressed": true
+}

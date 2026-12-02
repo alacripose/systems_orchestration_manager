@@ -385,10 +385,33 @@ def check_body_through_lane() -> dict:
                f"drone-reading receipt whose digest recomputes")
 
 
+def check_every_body_presses() -> dict:
+    """Can every civilian's body press the pinned button, not just the first lane?
+
+    A press that only works for one lane is a body type that cannot act for the others, which
+    makes "body types per civilian" decorative. The concurrent case is the one that matters: the
+    element cache is scoped per window, so one body's read invalidates another's token. Measured
+    before the retry: 2 of 4 lanes pressed, 2 refused `stale_element_token`.
+    """
+    report = OWN / "bodies-press-all.json"
+    if not report.is_file():
+        return row("every-body-presses", "not-run", "probes/bodies_press_all.py",
+                   "no all-lane press receipt; run bodies_press_all.py")
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    if not payload.get("all_pressed"):
+        missing = [entry["civilian"] for entry in payload.get("rows", [])
+                   if entry.get("state") != "pressed"]
+        return row("every-body-presses", "refused", "bodies-press-all.json",
+                   f"{payload.get('pressed')}/{payload.get('lanes')} pressed · not: {missing}")
+    return row("every-body-presses", "pass", "bodies-press-all.json",
+               f"{payload.get('pressed')}/{payload.get('lanes')} lanes pressed the pinned button "
+               f"through accessibility")
+
+
 CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
           check_pose_search, check_no_dice, check_controller_frame,
           check_interaction_grammar, check_body_types, check_body_act,
-          check_bodies_deployed, check_body_through_lane)
+          check_bodies_deployed, check_body_through_lane, check_every_body_presses)
 
 
 def main(argv: list[str]) -> int:

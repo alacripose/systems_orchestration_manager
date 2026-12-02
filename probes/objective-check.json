@@ -88,7 +88,7 @@
       "clause": "the body sees the desktop and carries the pinned authorities",
       "pass": true,
       "evidence": {
-        "sight_count": 8,
+        "sight_count": 12,
         "front_app": "pythonw3.13.exe",
         "controller": "agent:lattice",
         "verbs": [
@@ -212,6 +212,41 @@
         "delivery": "background",
         "effect": "unverifiable",
         "note": "a Window or Group exposes Invoke and does nothing, so the role is part of the clause"
+      }
+    },
+    {
+      "clause": "every civilian's body presses the pinned button, not only one lane",
+      "pass": true,
+      "evidence": {
+        "pressed": 4,
+        "lanes": 4,
+        "rows": [
+          {
+            "civilian": "lattice",
+            "state": "pressed",
+            "pressed": "Button \u00b7 Pin",
+            "route": "accessibility"
+          },
+          {
+            "civilian": "buffy",
+            "state": "pressed",
+            "pressed": "Button \u00b7 Pin",
+            "route": "accessibility"
+          },
+          {
+            "civilian": "qwen",
+            "state": "pressed",
+            "pressed": "Button \u00b7 Pin",
+            "route": "accessibility"
+          },
+          {
+            "civilian": "alacrity",
+            "state": "pressed",
+            "pressed": "Button \u00b7 Pin",
+            "route": "accessibility"
+          }
+        ],
+        "note": "the element cache is per window, so concurrent bodies invalidate each other's token; the press re-walks and retries"
       }
     },
     {

@@ -223,6 +223,19 @@ def main() -> int:
                      "note": ("a Window or Group exposes Invoke and does nothing, so the role is "
                               "part of the clause")},
     })
+    unpressed = load(OWN / "bodies-press-all.json")
+    clauses.append({
+        "clause": "every civilian's body presses the pinned button, not only one lane",
+        "pass": bool(unpressed.get("all_pressed")),
+        "evidence": {"pressed": unpressed.get("pressed"), "lanes": unpressed.get("lanes"),
+                     "rows": [{"civilian": entry.get("civilian"),
+                               "state": entry.get("state"),
+                               "pressed": f"{entry.get('role')} · {entry.get('name')}",
+                               "route": entry.get("route")}
+                              for entry in unpressed.get("rows", [])],
+                     "note": ("the element cache is per window, so concurrent bodies invalidate "
+                              "each other's token; the press re-walks and retries")},
+    })
 
     # -- "authorized to put a prompt into the freebuff window" -----------------------------
     buffy = load(OWN / "buffy-prompt.json")
