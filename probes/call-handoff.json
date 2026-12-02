@@ -1,0 +1,39 @@
+{
+  "schema": "popit.call-handoff/1",
+  "agent": "Buffy",
+  "call": "call-1796164517-81",
+  "steps": [
+    {
+      "step": "before",
+      "external": false,
+      "agent": "Buffy",
+      "state": "open",
+      "listening": true
+    },
+    {
+      "step": "join",
+      "session": "callbridge-872ec8c558d828dc",
+      "call": "call-1796164517-81"
+    },
+    {
+      "step": "during",
+      "external": true,
+      "external_session": "callbridge-872ec8c558d828dc",
+      "listening": true
+    },
+    {
+      "step": "local-mind-challenged",
+      "answered": false,
+      "bridge": null,
+      "chars": 0,
+      "note": "an empty answer means the desk stood down as it should"
+    },
+    {
+      "step": "after-leave",
+      "external": false,
+      "listening": true,
+      "leave_state": null
+    }
+  ],
+  "handoff_holds": true
+}

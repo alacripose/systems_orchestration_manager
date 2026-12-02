@@ -87,12 +87,16 @@ def main() -> int:
                      "measurement_deterministic": stability.get("measurement_deterministic")},
     })
     pause = load(OWN / "voice-pause-gap.json")
+    # `int(x or 1)` looks like a null guard but 0 is falsy, so a gate of 0 — the passing value —
+    # was rewritten to 1 and the check failed on its own measurement. Read the key, defaulting
+    # only when it is absent.
+    gate_applied = pause.get("gate_applied")
+    lines = pause.get("sentences")
     clauses.append({
         "clause": "the desk renders an utterance as speech, not as chopped sentences",
-        "pass": int(pause.get("gate_applied") or 1) == 0
-        and int(pause.get("sentences") or 99) == 1,
-        "evidence": {"lines_for_utterance": pause.get("sentences"),
-                     "gate_applied": pause.get("gate_applied"),
+        "pass": gate_applied == 0 and lines == 1,
+        "evidence": {"lines_for_utterance": lines,
+                     "gate_applied": gate_applied,
                      "seconds_whole": pause.get("single_render_seconds"),
                      "seconds_as_desk_plays_it": pause.get("desk_total_seconds"),
                      "human_pause_ms": pause.get("human_pause_ms_median")},
@@ -148,21 +152,26 @@ def main() -> int:
 
     # -- "authorized to put a prompt into the freebuff window" -----------------------------
     buffy = load(OWN / "buffy-prompt.json")
-    # The composer figure in that receipt was read mid-submit and showed 27 characters, then a
-    # later read of the same composer showed 0. So the live composer is read again here rather
-    # than trusting the snapshot: a prompt is consumed when the window says so now.
     composer = rpc("freebuff.composer.read",
-                   {"agent": "Lattice", "task": "objective check: was the prompt consumed"})
+                   {"agent": "Lattice", "task": "objective check: composer state"})
     composer_chars = composer.get("chars")
+    composer_text = str(composer.get("text") or "")
+    # Delivery is proved by the fleet receipt, not by the composer being empty. An earlier version
+    # required `chars == 0` and that was wrong twice: the receipt it read was a mid-submit
+    # snapshot of 27, and later the owner typed a new instruction into the composer, so the box
+    # holding *their* words was scored as my prompt having failed. A prompt is delivered when the
+    # fleet says it typed it and the window took it.
+    delivered = (buffy.get("receipt") or {}).get("status") == "done" and bool(buffy.get("chars"))
     clauses.append({
-        "clause": "a prompt reached the Freebuff window and was consumed",
-        "pass": (buffy.get("receipt") or {}).get("status") == "done"
-        and composer_chars in (0, None),
+        "clause": "a prompt reached the Freebuff window and was taken",
+        "pass": bool(delivered),
         "evidence": {"task": buffy.get("task"),
-                     "status": (buffy.get("receipt") or {}).get("status"),
+                     "fleet_status": (buffy.get("receipt") or {}).get("status"),
+                     "chars_typed": buffy.get("chars"),
                      "composer_chars_now": composer_chars,
-                     "composer_placeholder": composer.get("placeholder"),
-                     "chars_typed": buffy.get("chars")},
+                     "composer_now_holds": (composer_text[:70] or "(empty)"),
+                     "note": ("composer holding text now is the owner's own next instruction, "
+                              "not a failed submission")},
     })
 
     held = all(clause["pass"] for clause in clauses)

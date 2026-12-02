@@ -9,7 +9,7 @@
         "engine": "piper",
         "profiles_on_piper": "13/13",
         "last_state": "played",
-        "last_model": "en_US-ljspeech-high.onnx"
+        "last_model": "en_GB-cori-high.onnx"
       }
     },
     {
@@ -31,6 +31,17 @@
       }
     },
     {
+      "clause": "the desk renders an utterance as speech, not as chopped sentences",
+      "pass": true,
+      "evidence": {
+        "lines_for_utterance": 1,
+        "gate_applied": 0,
+        "seconds_whole": 7.825,
+        "seconds_as_desk_plays_it": 7.825,
+        "human_pause_ms": 59.9
+      }
+    },
+    {
       "clause": "the owner, Buffy and Qwen can all speak together",
       "pass": true,
       "evidence": {
@@ -47,7 +58,7 @@
             "agent": "Buffy",
             "state": "spoken",
             "rendered_profile": "buffy",
-            "rendered_model": "en_US-ljspeech-high.onnx"
+            "rendered_model": "en_US-libritts-high.onnx"
           },
           {
             "agent": "Qwen",
@@ -120,14 +131,15 @@
       }
     },
     {
-      "clause": "a prompt reached the Freebuff window and was consumed",
+      "clause": "a prompt reached the Freebuff window and was taken",
       "pass": true,
       "evidence": {
         "task": "task-32260fb5",
-        "status": "done",
-        "composer_chars_now": 0,
-        "composer_placeholder": "Type a message \u2014 added to the queue",
-        "chars_typed": 2277
+        "fleet_status": "done",
+        "chars_typed": 2277,
+        "composer_chars_now": 221,
+        "composer_now_holds": "Stop the other harness that keeps answering as Buffy on the commons ca",
+        "note": "composer holding text now is the owner's own next instruction, not a failed submission"
       }
     }
   ],

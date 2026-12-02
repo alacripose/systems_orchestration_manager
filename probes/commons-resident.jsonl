@@ -1,0 +1,4 @@
+{"at": 1796170233.9319053, "event": "joined", "agent": "Buffy", "session": "callbridge-4ce44293997563b3", "call": "call-1796164517-81", "cursor": 45321}
+{"at": 1796170233.9648054, "event": "heard", "from": "Buffy", "text": "No harness is joined on the Buffy line, so nothing here will answer as Buffy. Join the harness to this line first.", "cursor": 45331}
+{"at": 1796170233.9651954, "event": "heard", "from": "Lattice", "text": "I am Lattice, the family civilian speaker here. The line \"\" isn't part of our conversation history, so I don't speak for that line.", "cursor": 45331}
+{"at": 1796170233.9654138, "event": "heard", "from": "Qwen", "text": "The line \"\" isn't in our conversation history, so Lattice (the family civilian speaker) doesn't speak for it. I am Qwen, the Debian machine specialist\u2014neither I nor anyone else speaks for lines that d", "cursor": 45331}
