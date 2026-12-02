@@ -105,17 +105,67 @@ every comparison read `None -> None` and the probe reported "no window rose" for
 never made. Corrected, pressing explorer's taskbar controls through the lane returns
 `route: accessibility`, `pressed: true`, and still no window rises or un-minimizes.
 
+## Third finding: foreground delivery is not available in this driver build
+
+`body_route_check.py` pressed a control and got `route: synthetic_events`; a later run of the same
+probe through the lane's `--delivery foreground` returned `route: global_input`. Both readings said a
+route had delivered input. Neither could be true, because the pointer never moved:
+
+```
+get_cursor_position before move_cursor: {x: 1583, y: 353}
+move_cursor to (1700, 400)              -> {}
+get_cursor_position after:              {x: 1583, y: 353}
+```
+
+`move_cursor` returns an empty object and the cursor stays exactly where it was. So a `route:
+global_input` result is a label the driver emits, not a measurement that trusted input reached the
+window. A press whose route names foreground delivery in this driver build has not necessarily sent
+any.
+
+This matters because it removes the last explanation that would have excused the desk: if foreground
+input had been delivered and the page still ignored it, the untrusted-event story would be
+contradicted. Since no foreground input is delivered, the untrusted-event account stands unrefuted —
+but it is an account, not a result, and the honest statement is that the driver's foreground route
+could not be exercised on this machine.
+
+## Fourth: the desk's own ledger agrees it received nothing
+
+`desk_archive_press.py` presses a control and reads `runlogs/toast/archive.jsonl` — the desk's own
+record of what happens to it — instead of a widget field. Pressing `Buffy` through the lane returned:
+
+```
+control Buffy via foreground: pressed=True route=global_input
+archive rows before 8, new 0
+reached_the_page=False
+```
+
+`pressed: True`, a route named, and the product's own ledger wrote nothing. Two independent sources
+agree: the press did not reach the page's handler.
+
+Two bugs had to be fixed before that press was even attempted, and both produced false negatives:
+
+- `--delivery global_input` was rejected by the CLI, which accepts `background`/`foreground`. The
+  route name and the mode name are different words for different things, and passing one where the
+  other belongs made every press fail with `route: None`.
+- An exact name compare failed for `Buffy · +1 (555) 502-9803`: the middle dot does not survive the
+  command line unchanged, so the lane reported `element-not-in-current-tree` with 25 candidates
+  present and the control among them. The match is now a substring in either direction.
+
 ## What stands, after all of that
 
 - **Proven:** a press through the civilian driver lane changes the machine on a native window
   control. `Minimize` on Edge went `minimized false -> true`, bounds `1180x1032 -> 56x21`. The act
   route is real.
 - **Proven:** every control on the desk surface is inert to injected events, for the stated reason.
+- **Proven:** the desk's own archive wrote no row for a press that reported `pressed: true`, so the
+  negative does not rest on a widget field.
 - **Proven:** the body now targets a native, control-rich window instead of the desk.
 - **Not proven:** that a press inside the body's current target changes the machine. `nvplui.exe`
   is 58 elements and 38 invokable, but most modern application surfaces are web or Qt hybrids with
   the same untrusted-event limitation, so finding a control census is not the same as finding a
   control that responds.
+- **Not available:** foreground delivery. `move_cursor` returns `{}` and does not move the pointer, so
+  the driver's `global_input` route cannot be exercised here.
 
 ## Evidence paths
 
@@ -124,6 +174,8 @@ never made. Corrected, pressing explorer's taskbar controls through the lane ret
 - `probes/body_route_check.py` → `body-route-check.json`
 - `probes/desk_state_probe.py` → `desk-state-probe.json`
 - `probes/desk_controls_live.py` → `desk-controls-live.json`
+- `probes/desk_archive_press.py` → `desk-archive-press.json`
+- `probes/foreground_press.py` → `foreground-press.json`
 - `probes/body_targets_report.py` → `body-targets-report.json`
 - `probes/body_target_press.py` → `body-target-press.json`
 - `probes/taskbar_press.py` → `taskbar-press.json`

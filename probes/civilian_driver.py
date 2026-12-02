@@ -174,7 +174,7 @@ def probe_window_state(pid: int, window_id: int, max_elements: int = 120,
 
 def probe_press(pid: int, window_id: int, element_index: int, snapshot_id: str = "",
                 element_token: str = "", role_wanted: str = "", name_wanted: str = "",
-                fresh: bool = True, attempts: int = 4) -> dict:
+                fresh: bool = True, attempts: int = 4, delivery: str = "background") -> dict:
     """Press one element in background mode, and report what the driver says happened.
 
     Background delivery uses the UIA Invoke pattern, so it needs no cursor move and takes no focus;
@@ -196,7 +196,7 @@ def probe_press(pid: int, window_id: int, element_index: int, snapshot_id: str =
     last: dict = {}
     for _ in range(max(1, attempts)):
         last = _press_once(pid, window_id, element_index, snapshot_id, element_token,
-                           role_wanted, name_wanted, fresh)
+                           role_wanted, name_wanted, fresh, delivery)
         if last.get("ok"):
             return last
         code = str(((last.get("result") or {}).get("refusal") or {}).get("code") or "")
@@ -208,7 +208,7 @@ def probe_press(pid: int, window_id: int, element_index: int, snapshot_id: str =
 
 def _press_once(pid: int, window_id: int, element_index: int, snapshot_id: str,
                 element_token: str, role_wanted: str, name_wanted: str,
-                fresh: bool) -> dict:
+                fresh: bool, delivery: str = "background") -> dict:
     if fresh:
         state = probe_window_state(pid, window_id)
         if state.get("refused"):
@@ -218,12 +218,20 @@ def _press_once(pid: int, window_id: int, element_index: int, snapshot_id: str,
         candidates = state.get("invokable") or []
         match = None
         if role_wanted or name_wanted:
-            match = next((row for row in candidates
-                          if (not role_wanted
-                              or str(row.get("role") or "").lower() == role_wanted.lower())
-                          and (not name_wanted
-                               or str(row.get("name") or "").lower() == name_wanted.lower())),
-                         None)
+            wanted = name_wanted.strip().lower()
+            def fits(row):
+                if role_wanted and str(row.get("role") or "").lower() != role_wanted.lower():
+                    return False
+                if not wanted:
+                    return True
+                have = str(row.get("name") or "").strip().lower()
+                # Match on the wanted name as a substring in either direction. Exact equality
+                # failed for `Buffy · +1 (555) 502-9803`: the middle dot and the ellipsis in the
+                # accessible names do not survive a round trip through the command line unchanged,
+                # so an exact compare reported `element-not-in-current-tree` with 25 candidates
+                # present and the control plainly among them.
+                return wanted == have or wanted in have or have in wanted
+            match = next((row for row in candidates if fits(row)), None)
         if match is None and element_index is not None:
             match = next((row for row in candidates
                           if row.get("index") == element_index), None)
@@ -237,7 +245,7 @@ def _press_once(pid: int, window_id: int, element_index: int, snapshot_id: str,
         element_token = match.get("token") or ""
         element_index = match.get("index")
 
-    arguments: dict = {"pid": pid, "window_id": window_id, "delivery_mode": "background"}
+    arguments: dict = {"pid": pid, "window_id": window_id, "delivery_mode": delivery}
     if element_token:
         arguments["element_token"] = element_token
     else:
@@ -286,6 +294,10 @@ def main(argv: list[str]) -> int:
                         help="role to find in a fresh tree walk, e.g. Button")
     parser.add_argument("--name", dest="name_wanted", default="",
                         help="accessible name to find in a fresh tree walk, e.g. Pin")
+    parser.add_argument("--delivery", default="background", choices=("background", "foreground"),
+                        help=("background uses the UIA Invoke pattern and takes no focus; "
+                              "foreground produces real trusted input, which is the only kind a "
+                              "web-hosted control will act on"))
     args = parser.parse_args(argv[1:])
 
     if args.task == "press":
@@ -295,7 +307,8 @@ def main(argv: list[str]) -> int:
             parser.error("press needs --pid, --window-id and an element, a role or a name")
         reading = probe_press(args.pid, args.window_id, args.element_index,
                               snapshot_id=args.snapshot_id, element_token=args.element_token,
-                              role_wanted=args.role_wanted, name_wanted=args.name_wanted)
+                              role_wanted=args.role_wanted, name_wanted=args.name_wanted,
+                              delivery=args.delivery)
     elif args.task == "state":
         if not args.pid or not args.window_id:
             parser.error("state needs --pid and --window-id")

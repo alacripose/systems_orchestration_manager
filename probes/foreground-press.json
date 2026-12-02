@@ -1,0 +1,48 @@
+{
+  "schema": "popit.foreground-press/1",
+  "lane": "lattice",
+  "target": "MIC ON",
+  "window": {
+    "pid": 22364,
+    "window_id": 4197056
+  },
+  "cursor_restored": {
+    "x": 84,
+    "y": 106
+  },
+  "rows": [
+    {
+      "delivery": "background",
+      "pressed": true,
+      "route": "accessibility",
+      "effect": "unverifiable",
+      "before": {
+        "enabled": true,
+        "selected": false,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": false,
+        "value": null
+      },
+      "changed": false
+    },
+    {
+      "delivery": "foreground",
+      "pressed": true,
+      "route": "global_input",
+      "effect": "unverifiable",
+      "before": {
+        "enabled": true,
+        "selected": false,
+        "value": null
+      },
+      "after": null,
+      "changed": false
+    }
+  ],
+  "foreground_works": false,
+  "any_works": false,
+  "conclusion": "neither delivery mode changed the control, so this surface's controls are inert whatever the input route"
+}

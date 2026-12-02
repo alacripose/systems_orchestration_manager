@@ -1,0 +1,19 @@
+{
+  "schema": "popit.desk-archive-press/1",
+  "control": "Buffy",
+  "delivery": "foreground",
+  "window": {
+    "pid": 22364,
+    "window_id": 4197056
+  },
+  "press": {
+    "ok": true,
+    "route": "global_input",
+    "effect": "unverifiable"
+  },
+  "archive_rows_before": 8,
+  "new_archive_rows": 0,
+  "new_rows": [],
+  "reached_the_page": false,
+  "conclusion": "the press wrote no archive row, so it did not reach the page's handler"
+}
