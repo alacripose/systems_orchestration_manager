@@ -104,6 +104,9 @@ WIDTH, HEIGHT = 176, 208
 # How many body-widths of screen a lane may be offset from the right edge. Bounded so a long
 # roster still lands on the screen; four lanes need three gaps.
 LANE_SLOTS = 6
+# Empty screen between two neighbouring lanes. Roam is bounded by half of this, so a body can
+# wander around its own slot but can never enter the strip that belongs to the next lane.
+GAP = 30
 # Roles a press can actually change something in. A Window, Group, Document or Pane exposes the
 # Invoke pattern and does nothing when invoked, so pressing one is a no-op that still reports as a
 # delivered act.
@@ -471,9 +474,6 @@ class DesktopProbe(QRunnable):
         rows.sort(key=lambda row: (rank(row), -(row.get("z_index") or 0)))
         # Never aim at a body window — not this one and not a sibling's. A body window is a small
         # Qt surface with one element, and picking it means the family's bodies press each other
-        # instead of the machine: measured as every lane targeting `python3.13.exe` with 1 element.
-        # Never aim at a body window — not this one and not a sibling's. A body window is a small
-        # Qt surface with one element, and picking it means the family's bodies press each other
         # instead of the machine: measured as every lane targeting `python3.13.exe` 176x208 with
         # one element. Geometry identifies them without any cross-process bookkeeping, because
         # every body is exactly WIDTH by HEIGHT by construction.
@@ -492,8 +492,13 @@ class DesktopProbe(QRunnable):
             self.controls_seen = {pid: count for pid, count in self.controls_seen.items()
                                   if pid in live_pids}
         front = rows[0]
+        # A cold start has no counts, so the ranking falls back to app names and picks a window with
+        # no controls: measured as every lane aiming at the driver's own overlay
+        # (`Cua.AgentCursorOverlay.default`, zero elements). Walk the candidates until one has
+        # controls, and do not stop at the first three — a desktop can hold several control-free
+        # shell windows before the first real application.
         if not (getattr(self, "controls_seen", {}) or {}).get(str(front.get("pid"))):
-            for candidate in rows[:3]:
+            for candidate in rows[:6]:
                 if any(web in str(candidate.get("app") or candidate.get("app_name")
                                   or "").lower() for web in WEB_HOSTS):
                     continue
@@ -640,10 +645,15 @@ class FamilyBody(QWidget):
             sum(ord(character) for character in civilian) % max(1, LANE_SLOTS - len(known)))
         slot = slot % LANE_SLOTS
         self.home = max(screen.left() + 8,
-                        self.right_edge - slot * (WIDTH + 30))
+                        self.right_edge - slot * (WIDTH + GAP))
         # How far a body may wander from its own spot. Half a body-width keeps two lanes from
         # overlapping even when both walk toward each other.
-        self.roam = WIDTH // 2
+        # Roam is bounded by the gap, not by half a body. Lanes sit `WIDTH + 30` apart, so a body
+        # allowed to drift `WIDTH // 2` toward a neighbour can close the gap entirely: measured at
+        # (1315) (1567) (1682) with two windows 115 px apart and 176 px wide, overlapping, and
+        # `separately_visible=False` on the capture. Each body may wander into the empty space
+        # around its own slot but never into the strip that belongs to the next lane.
+        self.roam = max(8, GAP // 2)
         self.move(self.home, self.floor)
 
         self.phase = 0.0

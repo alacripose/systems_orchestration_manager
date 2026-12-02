@@ -11,33 +11,41 @@
     850,
     250
   ],
-  "warm_pixels": 5907,
+  "warm_pixels": 6771,
   "clusters": [
     {
       "left": 30,
       "right": 175,
       "width": 145,
       "top": 33,
-      "bottom": 236,
-      "pixels": 1904
+      "bottom": 238,
+      "pixels": 1990
     },
     {
-      "left": 265,
-      "right": 384,
+      "left": 262,
+      "right": 381,
       "width": 119,
       "top": 33,
-      "bottom": 236,
-      "pixels": 879
+      "bottom": 238,
+      "pixels": 993
     },
     {
-      "left": 556,
-      "right": 705,
-      "width": 149,
+      "left": 480,
+      "right": 596,
+      "width": 116,
       "top": 33,
-      "bottom": 236,
-      "pixels": 2080
+      "bottom": 238,
+      "pixels": 1230
+    },
+    {
+      "left": 671,
+      "right": 787,
+      "width": 116,
+      "top": 33,
+      "bottom": 238,
+      "pixels": 1191
     }
   ],
-  "count": 3,
-  "separately_visible": false
+  "count": 4,
+  "separately_visible": true
 }

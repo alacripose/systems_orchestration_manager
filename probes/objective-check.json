@@ -89,7 +89,7 @@
       "pass": true,
       "evidence": {
         "sight_count": 7,
-        "front_app": "DeepSeek Harness.exe",
+        "front_app": "explorer.exe",
         "controller": "agent:lattice",
         "verbs": [
           "greet",
@@ -154,11 +154,11 @@
             827
           ],
           [
-            1521,
+            1509,
             827
           ],
           [
-            1727,
+            1724,
             827
           ]
         ]

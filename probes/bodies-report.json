@@ -3,13 +3,13 @@
     {
       "civilian": "lattice",
       "state": "framed",
-      "at": "2026-12-02T02:41:26+00:00",
+      "at": "2026-12-02T03:00:25+00:00",
       "controller": "agent:lattice",
       "verbs": 5,
       "sight": 7,
       "refused": null,
-      "front": "NVIDIA Control Panel",
-      "front_app": "nvcplui.exe",
+      "front": "Cua.AgentCursorOverlay.default",
+      "front_app": "cua-driver.exe",
       "elements": 0,
       "invokable": 0,
       "body_type": null
@@ -17,13 +17,13 @@
     {
       "civilian": "buffy",
       "state": "framed",
-      "at": "2026-12-02T02:41:26+00:00",
+      "at": "2026-12-02T03:00:25+00:00",
       "controller": "agent:buffy",
       "verbs": 5,
-      "sight": 8,
+      "sight": 7,
       "refused": null,
-      "front": "NVIDIA Control Panel",
-      "front_app": "nvcplui.exe",
+      "front": "Cua.AgentCursorOverlay.default",
+      "front_app": "cua-driver.exe",
       "elements": 0,
       "invokable": 0,
       "body_type": null
@@ -31,13 +31,13 @@
     {
       "civilian": "qwen",
       "state": "framed",
-      "at": "2026-12-02T02:41:26+00:00",
+      "at": "2026-12-02T03:00:25+00:00",
       "controller": "agent:qwen",
       "verbs": 5,
       "sight": 7,
       "refused": null,
-      "front": "NVIDIA Control Panel",
-      "front_app": "nvcplui.exe",
+      "front": "Cua.AgentCursorOverlay.default",
+      "front_app": "cua-driver.exe",
       "elements": 0,
       "invokable": 0,
       "body_type": null
@@ -45,15 +45,15 @@
     {
       "civilian": "alacrity",
       "state": "framed",
-      "at": "2026-12-02T02:41:25+00:00",
+      "at": "2026-12-02T03:00:25+00:00",
       "controller": "agent:alacrity",
       "verbs": 5,
       "sight": 7,
       "refused": null,
-      "front": "NVIDIA Control Panel",
-      "front_app": "nvcplui.exe",
-      "elements": 9,
-      "invokable": 3,
+      "front": "Cua.AgentCursorOverlay.default",
+      "front_app": "cua-driver.exe",
+      "elements": 0,
+      "invokable": 0,
       "body_type": null
     }
   ]
