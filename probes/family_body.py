@@ -57,6 +57,7 @@ CONTOUR = ROOT / "contour.json"
 ROSTER = ROOT / "runlogs" / "toast" / "dialin.json"
 CALLS = ROOT / "runlogs" / "toast" / "calls.json"
 INPUT_DIR = ROOT / "runlogs" / "toast" / "bodies"
+ACT_LOG = ROOT / "runlogs" / "toast" / "bodies" / "acts.jsonl"
 DRIVER = pathlib.Path(r"C:/Users/ala/AppData/Local/Programs/Cua/cua-driver/bin/cua-driver.exe")
 
 PROFILE_END = (
@@ -202,6 +203,64 @@ def driver(*args: str, timeout: int = 8) -> dict:
         return {}
 
 
+def driver_tool(name: str, arguments: dict, timeout: int = 45) -> dict:
+    """Invoke a driver tool with its arguments as a JSON object on stdin.
+
+    The flag form does not work (`arguments must be a JSON object`), and passing JSON as an argv
+    element loses its quoting to PowerShell. The driver's own hint says to pipe it, and on stdin
+    the payload is the arguments object alone — not a `{name, arguments}` wrapper, which made the
+    driver report a missing `pid` that was sitting one level too deep.
+    """
+    try:
+        done = subprocess.run([str(DRIVER), "call", name], input=json.dumps(arguments),
+                              capture_output=True, text=True, timeout=timeout,
+                              creationflags=CREATE_NO_WINDOW)
+    except (OSError, subprocess.SubprocessError):
+        return {"refused": "driver-unreached"}
+    try:
+        outer = json.loads(done.stdout or "{}")
+    except json.JSONDecodeError:
+        return {"refused": "driver-shape", "detail": (done.stdout or "")[:200]}
+    if isinstance(outer, dict) and "structuredContent" in outer:
+        return outer.get("structuredContent") or {}
+    return outer
+
+
+def act(target: dict) -> dict:
+    """Press one element through the driver, and record the receipt.
+
+    The target carries what the driver demands for a background click: a `pid`, a `window_id`, and
+    something proving the snapshot the index came from — an `element_token`, or `snapshot_id`
+    together with `element_index`. A bare index is refused with `snapshot_id_required`, which was
+    the first thing this probe learned.
+    """
+    arguments = {"pid": target.get("pid"), "window_id": target.get("window_id"),
+                 "delivery_mode": "background"}
+    if target.get("element_token"):
+        arguments["element_token"] = target["element_token"]
+    else:
+        arguments["element_index"] = target.get("element_index")
+        if target.get("snapshot_id"):
+            arguments["snapshot_id"] = target["snapshot_id"]
+    result = driver_tool("click", arguments)
+    refused = bool(result.get("refused") or result.get("refusal") or result.get("error")
+                   or result.get("isError") or result.get("status") == "refused")
+    receipt = {"schema": "popit.body-act/1", "at": ISO_NOW(), "target": target,
+               "arguments": arguments, "result": result,
+               "ok": not refused, "effect": result.get("effect") or "unverified"}
+    try:
+        ACT_LOG.parent.mkdir(parents=True, exist_ok=True)
+        with open(ACT_LOG, "a", encoding="utf-8") as handle:
+            handle.write(json.dumps(receipt) + "\n")
+    except OSError:
+        pass
+    return receipt
+
+
+def ISO_NOW() -> str:
+    return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+
+
 def frame_for(civilian: str, presence: dict, call: dict, cursor: dict | None,
               controller: str = "agent") -> dict:
     return {
@@ -225,6 +284,7 @@ def frame_for(civilian: str, presence: dict, call: dict, cursor: dict | None,
 class _Signals(QObject):
     cursor = Signal(object)   # {"x": int, "y": int} or None
     windows = Signal(object)  # list of window rows
+    act = Signal(object)      # receipt from a driver act
 
 
 class CursorProbe(QRunnable):
@@ -265,16 +325,95 @@ class DesktopProbe(QRunnable):
         rows = [row for row in (answer.get("windows") or [])
                 if isinstance(row, dict) and row.get("is_on_screen")]
         if not rows:
-            self.signals.windows.emit({"count": 0, "front": "", "refused": "windows-empty"})
+            self.signals.windows.emit({"count": 0, "front": "", "refused": "windows-empty",
+                                       "invokable": []})
             return
         rows.sort(key=lambda row: row.get("z_index") or 0, reverse=True)
+        # Prefer a family surface with a real control tree over whatever happens to be frontmost.
+        # The body's own window is a Qt surface with one element, so acting on the front row meant
+        # the body could only ever press itself. The toast is the desk's own window and carries
+        # the roster, so it is the right place for a press to land.
+        def rank(row):
+            title = str(row.get("title") or "")
+            app = str(row.get("app_name") or "")
+            if title == "Popit toast" or "popit" in title.lower():
+                return 0
+            if "pythonw" in app:
+                return 1
+            return 2
+
+        rows.sort(key=lambda row: (rank(row), -(row.get("z_index") or 0)))
         front = rows[0]
-        self.signals.windows.emit({
-            "count": len(rows),
-            "front": str(front.get("title") or "")[:64],
-            "front_app": str(front.get("app_name") or "")[:32],
-            "fields": sorted(front),
-        })
+        reading = {"count": len(rows),
+                   "front": str(front.get("title") or "")[:64],
+                   "front_app": str(front.get("app_name") or "")[:32],
+                   "fields": sorted(front),
+                   "window": {"pid": front.get("pid"),
+                              "window_id": front.get("window_id"),
+                              "title": str(front.get("title") or "")[:64]},
+                   "invokable": []}
+        # Walk the front window's tree so the pinned button has a verified target to press. The
+        # same read that says what the body can see therefore also says what it can act on, and a
+        # press with no invokable element is refused by name instead of clicking blind.
+        try:
+            state = driver_tool("get_window_state",
+                                {"pid": front.get("pid"),
+                                 "window_id": front.get("window_id"),
+                                 "max_elements": 120, "max_depth": 12}, timeout=30)
+
+            def walk(nodes):
+                for node in nodes or []:
+                    yield node
+                    yield from walk(node.get("children") or [])
+
+            elements = state.get("elements") or []
+            invokable = []
+            for node in walk(elements):
+                actions = node.get("actions") or []
+                if "invoke" not in actions:
+                    continue
+                invokable.append({"index": node.get("element_index"),
+                                  "token": node.get("element_token") or "",
+                                  "role": node.get("role"),
+                                  "name": str(node.get("label") or node.get("name") or "")[:40]})
+            reading["invokable"] = invokable[:12]
+            reading["snapshot_id"] = state.get("snapshot_id") or ""
+            reading["elements"] = len(elements)
+        except Exception:  # noqa: BLE001 - sight is worth having even when the tree is unreadable
+            reading["invokable"] = []
+        self.signals.windows.emit(reading)
+
+
+class ActProbe(QRunnable):
+    """Press a target on the desktop through the attested driver, off the paint thread.
+
+    The body draws the pinned button from `contour.json` `controls.plus`, and until now pressing it
+    did nothing: the silhouette was honest and the act was missing. The objective asks the body to
+    probe the Windows machine through civilian drivers with that pinned button, so the press has to
+    become a real act with a receipt rather than a widget toggling a variable.
+
+    Two rules, both learned in this session:
+
+      * **never on the paint thread** — a driver call in the GUI thread froze the frame, which is
+        what made the body appear to draw nothing;
+      * **never steal focus** — the click goes through the UIA Invoke pattern in background mode,
+        so it needs no cursor move and no foreground swap. A guessed foreground click would
+        interrupt the owner mid-sentence.
+    """
+
+    def __init__(self, signals: "_Signals", target: dict) -> None:
+        super().__init__()
+        self.signals = signals
+        self.target = target
+        self.setAutoDelete(True)
+
+    def run(self) -> None:
+        ran = act(self.target)
+        try:
+            self.signals.act.emit(ran)
+        except RuntimeError:
+            # The window closed while the act was in flight; the receipt on disk is the record.
+            pass
 
 
 class FamilyBody(QWidget):
@@ -308,11 +447,15 @@ class FamilyBody(QWidget):
         self.signals = _Signals()
         self.signals.cursor.connect(self.on_cursor)
         self.signals.windows.connect(self.on_windows)
+        self.signals.act.connect(self.on_act)
         self.cursor_busy = False
         self.windows_busy = False
+        self.act_busy = False
+        self.last_act: dict = {}
         # What the body can currently see. A body that reports nothing about its own machine is
         # a sprite, not a probe.
-        self.sight: dict = {"count": 0, "front": "", "front_app": "", "refused": "not-yet-read"}
+        self.sight: dict = {"count": 0, "front": "", "front_app": "",
+                            "refused": "not-yet-read", "invokable": []}
 
         try:
             import civilian_features  # noqa: PLC0415
@@ -696,7 +839,57 @@ class FamilyBody(QWidget):
         bubble(QRectF(ink_area.left(), ink_area.bottom() - height, ink_area.width(), height),
                label, accent)
 
+    def press_pinned(self) -> dict:
+        """Press the pinned button: queue the act, never run it here.
+
+        The target is whatever the last desktop read found invokable, so the press lands on a
+        verified element rather than a guessed coordinate. When nothing invokable is known the
+        press is refused by name instead of clicking blind.
+        """
+        if self.act_busy:
+            return {"refused": "act-in-flight"}
+        target = self.invokable_target()
+        if not target:
+            self.say("no verified target to press", 120)
+            return {"refused": "no-invokable-target"}
+        self.act_busy = True
+        self.pose = "turn"
+        self.pool.start(ActProbe(self.signals, target))
+        return {"state": "queued", "target": target}
+
+    def invokable_target(self) -> dict:
+        """The first invokable element from the last desktop read, or an empty dict."""
+        rows = self.sight.get("invokable") or []
+        for row in rows:
+            if row.get("index") is None:
+                continue
+            return {"pid": (self.sight.get("window") or {}).get("pid"),
+                    "window_id": (self.sight.get("window") or {}).get("window_id"),
+                    "element_index": row.get("index"),
+                    "element_token": row.get("token") or "",
+                    "snapshot_id": self.sight.get("snapshot_id") or "",
+                    "role": row.get("role"), "name": row.get("name")}
+        return {}
+
+    def on_act(self, receipt) -> None:
+        self.act_busy = False
+        if not isinstance(receipt, dict):
+            return
+        self.last_act = receipt
+        if receipt.get("ok"):
+            self.say(f"pressed {(receipt.get('target') or {}).get('name') or 'target'}",
+                     140)
+        else:
+            refusal = (receipt.get("result") or {})
+            self.say(f"press refused · {str(refusal)[:28]}", 140)
+
     def mousePressEvent(self, event) -> None:
+        if event.button() == Qt.LeftButton:
+            # The pinned button is `contour.json` `controls.plus` — `#dpi-up`, radius 0. Pressing
+            # it dispatches a real act through the driver off the paint thread, so the body probes
+            # the machine instead of only drawing a control that looks pressable.
+            self.press_pinned()
+            return
         if event.button() == Qt.RightButton:
             menu = QMenu(self)
             menu.addAction(f"{self.civilian} · {self.row.get('number', '')}", lambda: None)

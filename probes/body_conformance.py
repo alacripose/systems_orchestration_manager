@@ -287,9 +287,33 @@ def check_body_types() -> dict:
                f"{len(rows)} types, all painting, all distinct")
 
 
+def check_body_act() -> dict:
+    """Does pressing the pinned button actually reach the driver?
+
+    A body that draws `#dpi-up` but dispatches nothing is a picture of a control. This holds only
+    when the press produced a driver receipt recorded on disk.
+    """
+    report = OWN / "body-press-check.json"
+    if not report.is_file():
+        return row("body-act", "not-run", "probes/body_press_check.py",
+                   "no press receipt; run body_press_check.py")
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    if not payload.get("target"):
+        return row("body-act", "refused", "body-press-check.json",
+                   "no verified target, so the body refused to press blind")
+    if not payload.get("pressed_through_driver"):
+        return row("body-act", "refused", "body-press-check.json",
+                   "the press produced no driver receipt on disk")
+    receipt = payload.get("receipt") or {}
+    route = str((payload.get("result") or {}).get("route") or "?")
+    return row("body-act", "pass", "body-press-check.json",
+               f"pressed {(payload.get('target') or {}).get('name') or 'target'} "
+               f"through {route} ({receipt.get('effect')})")
+
+
 CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
           check_pose_search, check_no_dice, check_controller_frame,
-          check_interaction_grammar, check_body_types)
+          check_interaction_grammar, check_body_types, check_body_act)
 
 
 def main(argv: list[str]) -> int:

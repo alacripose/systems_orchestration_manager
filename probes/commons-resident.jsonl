@@ -65,3 +65,13 @@
 {"at": 1796172295.5021098, "event": "heard", "from": "Lattice", "text": "You're welcome! No need to think further\u2014just let me know if you need help with anything else.", "cursor": 45543}
 {"at": 1796172295.5023446, "event": "heard", "from": "Qwen", "text": "You're welcome! Let me know if you need any help with the Debian system.", "cursor": 45543}
 {"at": 1796172381.7417278, "event": "heard", "from": "Lattice", "text": "The desk processes each lane sequentially, one at a time, as designed by the Popit CUA system to ensure clear communication and prevent overlap in civilian inputs.", "cursor": 45602}
+{"at": 1796172428.3952081, "event": "joined", "agent": "Lattice", "session": "callbridge-83afec63b55138a6", "call": "call-1796157838-76", "cursor": 45591}
+{"at": 1796172428.5931554, "event": "heard", "from": "Lattice", "text": "Owner: the second voice on Buffy's line was not a harness. The desk answered one word from you with every open lane at once. Row 45535 was your thank you, and rows 45539 and 45543 were Lattice and Qwe", "cursor": 45605}
+{"at": 1796172430.0977483, "event": "said", "text": "Owner: the second voice on Buffy's line was not a harness. The desk answered one word from you with every open lane at once. Row 45535 was your thank you, and rows 45539 and 45543 were Lattice and Qwen both replying to it while Buffy's line was held. The desk now answers the lane you are on, once. Measured: one question, one answer, from Lattice only.", "archive_id": 45605}
+{"at": 1796172430.1063416, "event": "heard", "from": "Buffy", "text": "Buffy here. I heard you.", "cursor": 45606}
+{"at": 1796172430.124604, "event": "heard", "from": "Lattice", "text": "The desk processes each lane sequentially, one at a time, as designed by the Popit CUA system to ensure clear communication and prevent overlap in civilian inputs.", "cursor": 45606}
+{"at": 1796172430.1250405, "event": "heard", "from": "Lattice", "text": "Owner: the second voice on Buffy's line was not a harness. The desk answered one word from you with every open lane at once. Row 45535 was your thank you, and rows 45539 and 45543 were Lattice and Qwe", "cursor": 45606}
+{"at": 1796172430.125304, "event": "heard", "from": "Buffy", "text": "Buffy here. I heard you.", "cursor": 45606}
+{"at": 1796172455.3165886, "event": "left", "answered": 0, "state": null}
+{"at": 1796172902.3713028, "event": "heard", "from": "you", "text": "Thank you.", "cursor": 45608}
+{"at": 1796172951.6390276, "event": "heard", "from": "Lattice", "text": "You're welcome! Let me know if you need anything else.", "cursor": 45612}

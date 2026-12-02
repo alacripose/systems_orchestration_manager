@@ -9,11 +9,11 @@
     3.0
   ],
   "painted_pixels": 35748,
-  "content_pixels": 7590,
+  "content_pixels": 12390,
   "content_outside_ink": 0,
   "rows_with_content": 206,
   "middle_rows_with_content": 99,
-  "gold_pixels": 3099,
+  "gold_pixels": 3145,
   "checks": {
     "paints-something": true,
     "paints-the-middle": true,
