@@ -163,7 +163,11 @@ def probe_window_state(pid: int, window_id: int, max_elements: int = 120,
                           "role": node.get("role"),
                           "name": str(node.get("label") or node.get("name") or "")[:40]})
     return {"ok": bool(elements), "elements": len(elements),
-            "invokable": invokable[:12], "invokable_count": len(invokable),
+            # Not truncated. An earlier version kept the first 12 invokable elements, which hid
+            # every control deeper in the tree: `MIC ON` and the four lane toggles sit behind the
+            # roster buttons, so a press could never name them and the lane reported
+            # `element-not-in-current-tree` for a control that plainly existed.
+            "invokable": invokable, "invokable_count": len(invokable),
             "snapshot_id": state.get("snapshot_id") or "",
             "refused": "" if elements else "tree-empty"}
 

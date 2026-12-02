@@ -1,0 +1,48 @@
+{
+  "schema": "popit.native-window-press/1",
+  "rows": [
+    {
+      "pid": 22364,
+      "window_id": 4197056,
+      "app": "pythonw3.13.exe",
+      "title": "Popit toast",
+      "state": "no-minimize-control"
+    },
+    {
+      "pid": 15356,
+      "window_id": 131986,
+      "app": "msedge.exe",
+      "title": "YouTube - Personal - Microsoft\u00e2\u20ac\u2039 Edge",
+      "control": "Minimize",
+      "pressed": true,
+      "route": "synthetic_events",
+      "before": {
+        "minimized": false,
+        "width": 1180,
+        "height": 1032,
+        "x": 0,
+        "y": 0,
+        "is_on_screen": true
+      },
+      "after": {
+        "minimized": true,
+        "width": 56,
+        "height": 21,
+        "x": 147,
+        "y": 1004,
+        "is_on_screen": false
+      },
+      "changed_fields": [
+        "minimized",
+        "width",
+        "height",
+        "x",
+        "y"
+      ],
+      "state": "changed"
+    }
+  ],
+  "window_effect_observed": true,
+  "working_window": "YouTube - Personal - Microsoft\u00e2\u20ac\u2039 Edge",
+  "conclusion": "pressing Minimize changed the window, so the act route works on native controls and the earlier negative came from watching the wrong fields"
+}

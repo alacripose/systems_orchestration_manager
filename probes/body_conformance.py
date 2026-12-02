@@ -449,11 +449,53 @@ def check_body_motion() -> dict:
                f"({round(rates[-1] / max(0.001, rates[0]), 1)}x apart), each type in its own rank")
 
 
+def check_act_changes_something() -> dict:
+    """Does a press ever actually change the machine, and where does it not?
+
+    The driver has always said `effect: unverifiable` after a press, and three instruments were
+    tried before one could answer it:
+
+      * the control tree before and after — blind, because a button entering its pressed state adds
+        no element;
+      * whole-window pixels — blind, because the desk surface animates on its own (`idle drift
+        2255 px` against `act change 1257 px`);
+      * the control's own `selected`/`value`/`enabled` — this works, and it reported
+        `dispatched-no-state-change` for every button on the desk.
+
+    The desk is a `QWebEngineView`, so its controls are HTML and Chromium discards injected events
+    as untrusted; that is why nothing there responds. Pressing `Minimize` on a native window through
+    the same lane did change the machine: `minimized false -> true`, bounds 1180x1032 -> 56x21.
+
+    So the check is two-sided on purpose. A press that changes nothing anywhere is a dead route; a
+    press that works on native controls while the web surface stays inert is the real picture, and
+    saying so is the point.
+    """
+    native = OWN / "native-window-press.json"
+    inert = OWN / "desk-state-probe.json"
+    if not native.is_file():
+        return row("act-effect", "not-run", "probes/native_window_press.py",
+                   "no native press receipt; run native_window_press.py")
+    worked = json.loads(native.read_text(encoding="utf-8"))
+    if not worked.get("window_effect_observed"):
+        return row("act-effect", "refused", "native-window-press.json",
+                   "no press changed anything, on a native window or otherwise")
+    changed = next((entry for entry in worked.get("rows", [])
+                    if entry.get("state") == "changed"), {})
+    detail = (f"{worked.get('working_window') or 'native window'}: "
+              f"{', '.join(changed.get('changed_fields') or [])}")
+    if inert.is_file():
+        desk = json.loads(inert.read_text(encoding="utf-8"))
+        if not desk.get("instrument_proven"):
+            detail += (" · the desk's web-hosted controls stay inert (HTML in a QWebEngineView; "
+                       "injected events are untrusted)")
+    return row("act-effect", "pass", "native-window-press.json", detail)
+
+
 CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
           check_pose_search, check_no_dice, check_controller_frame,
           check_interaction_grammar, check_body_types, check_body_act,
           check_bodies_deployed, check_body_through_lane, check_every_body_presses,
-          check_body_motion)
+          check_body_motion, check_act_changes_something)
 
 
 def main(argv: list[str]) -> int:

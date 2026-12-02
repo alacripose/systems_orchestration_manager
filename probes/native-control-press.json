@@ -1,0 +1,157 @@
+{
+  "schema": "popit.native-control-press/1",
+  "windows_seen": 6,
+  "rows": [
+    {
+      "window": "@Jackie~! - Discord",
+      "pid": 23796,
+      "app": "Discord.exe",
+      "controls": 0,
+      "state": "no-stateful-controls"
+    },
+    {
+      "window": "Systems orchestration manager introducti",
+      "app": "DeepSeek Harness.exe",
+      "pid": 8656,
+      "control": "Minimize",
+      "role": "Button",
+      "pressed": true,
+      "route": "synthetic_events",
+      "before": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "changed": false,
+      "state": "no-change"
+    },
+    {
+      "window": "Systems orchestration manager introducti",
+      "app": "DeepSeek Harness.exe",
+      "pid": 8656,
+      "control": "Maximize",
+      "role": "Button",
+      "pressed": false,
+      "route": null,
+      "before": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "changed": false,
+      "state": "no-change"
+    },
+    {
+      "window": "Cua.AgentCursorOverlay.default",
+      "pid": 2496,
+      "app": "cua-driver.exe",
+      "controls": 0,
+      "state": "no-stateful-controls"
+    },
+    {
+      "window": "Freebuff: The free coding agent",
+      "app": "Freebuff.exe",
+      "pid": 14952,
+      "control": "Minimize",
+      "role": "Button",
+      "pressed": true,
+      "route": "synthetic_events",
+      "before": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "changed": false,
+      "state": "no-change"
+    },
+    {
+      "window": "Freebuff: The free coding agent",
+      "app": "Freebuff.exe",
+      "pid": 14952,
+      "control": "Maximize",
+      "role": "Button",
+      "pressed": false,
+      "route": null,
+      "before": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "changed": false,
+      "state": "no-change"
+    },
+    {
+      "window": "Windows Input Experience",
+      "pid": 15920,
+      "app": "TextInputHost.exe",
+      "controls": 0,
+      "state": "no-stateful-controls"
+    },
+    {
+      "window": "Program Manager",
+      "app": "explorer.exe",
+      "pid": 11724,
+      "control": "DeepSeek Harness",
+      "role": "Button",
+      "pressed": false,
+      "route": null,
+      "before": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "changed": false,
+      "state": "no-change"
+    },
+    {
+      "window": "Program Manager",
+      "app": "explorer.exe",
+      "pid": 11724,
+      "control": "Popit agent toast \u00c2\u00b7 Debian LXDE",
+      "role": "Button",
+      "pressed": true,
+      "route": "accessibility",
+      "before": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": null,
+        "value": null
+      },
+      "changed": false,
+      "state": "no-change"
+    }
+  ],
+  "changed": 0,
+  "native_press_observable": false,
+  "working_control": "",
+  "conclusion": "no native control changed state either, so the obstacle is not only the web view"
+}

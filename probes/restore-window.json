@@ -1,0 +1,41 @@
+{
+  "schema": "popit.restore-window/1",
+  "pid": 15356,
+  "before": {
+    "minimized": true,
+    "on_screen": false,
+    "bounds": [
+      147,
+      1004,
+      56,
+      21
+    ],
+    "title": "YouTube - Personal - Microsoft\u00e2\u20ac\u2039 Edge"
+  },
+  "after": {
+    "minimized": false,
+    "on_screen": true,
+    "bounds": [
+      0,
+      0,
+      1180,
+      1032
+    ],
+    "title": "YouTube - Personal - Microsoft\u00e2\u20ac\u2039 Edge"
+  },
+  "attempts": [
+    {
+      "tool": "bring_to_front",
+      "answer": {
+        "landed_on_target": true,
+        "now_fg_hwnd": "0x20392",
+        "previous_fg_hwnd": "0x400ac0",
+        "raised": true,
+        "restored": true,
+        "target_hwnd": "0x20392"
+      }
+    }
+  ],
+  "restored": true,
+  "tool": "bring_to_front"
+}

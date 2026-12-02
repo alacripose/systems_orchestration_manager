@@ -1,0 +1,69 @@
+{
+  "schema": "popit.desk-controls-live/1",
+  "lane": "lattice",
+  "window": {
+    "pid": 22364,
+    "window_id": 4197056,
+    "title": "Popit toast"
+  },
+  "rows": [
+    {
+      "name": "Springboard",
+      "index": 8,
+      "pressed": true,
+      "route": "accessibility",
+      "tree_changed": false,
+      "verdict": "no-visible-effect",
+      "controls_after": 12
+    },
+    {
+      "name": "Settings",
+      "index": 9,
+      "pressed": true,
+      "route": "accessibility",
+      "tree_changed": false,
+      "verdict": "no-visible-effect",
+      "controls_after": 12
+    },
+    {
+      "name": "Pin",
+      "index": 10,
+      "pressed": true,
+      "route": "accessibility",
+      "tree_changed": false,
+      "verdict": "no-visible-effect",
+      "controls_after": 12
+    },
+    {
+      "name": "LOCAL",
+      "index": 13,
+      "pressed": true,
+      "route": "accessibility",
+      "tree_changed": false,
+      "verdict": "no-visible-effect",
+      "controls_after": 12
+    },
+    {
+      "name": "MIND",
+      "index": 14,
+      "pressed": false,
+      "route": null,
+      "tree_changed": false,
+      "verdict": "no-visible-effect",
+      "controls_after": 12
+    },
+    {
+      "name": "Alacrity \u00c2\u00b7 +1 (555) 500-2403",
+      "index": 27,
+      "pressed": true,
+      "route": "accessibility",
+      "tree_changed": false,
+      "verdict": "no-visible-effect",
+      "controls_after": 12
+    }
+  ],
+  "tried": 6,
+  "responded": 0,
+  "live_control": "",
+  "note": "the driver cannot confirm a handler ran; comparing the control tree before and after says whether the act changed the surface"
+}

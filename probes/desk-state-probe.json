@@ -1,0 +1,59 @@
+{
+  "schema": "popit.desk-state-probe/1",
+  "lane": "lattice",
+  "window": {
+    "pid": 22364,
+    "window_id": 4197056,
+    "title": "Popit toast"
+  },
+  "buttons_seen": 21,
+  "rows": [
+    {
+      "control": "Springboard",
+      "pressed": true,
+      "route": "accessibility",
+      "changes": [],
+      "responded": false
+    },
+    {
+      "control": "Settings",
+      "pressed": true,
+      "route": "accessibility",
+      "changes": [],
+      "responded": false
+    },
+    {
+      "control": "Pin",
+      "pressed": true,
+      "route": "accessibility",
+      "changes": [],
+      "responded": false
+    },
+    {
+      "control": "LOCAL",
+      "pressed": true,
+      "route": "accessibility",
+      "changes": [],
+      "responded": false
+    },
+    {
+      "control": "MIND",
+      "pressed": true,
+      "route": "accessibility",
+      "changes": [],
+      "responded": false
+    },
+    {
+      "control": "Alacrity \u00c2\u00b7 +1 (555) 500-2403",
+      "pressed": true,
+      "route": "accessibility",
+      "changes": [],
+      "responded": false
+    }
+  ],
+  "tried": 6,
+  "responded": 0,
+  "live_control": "",
+  "instrument_proven": false,
+  "conclusion": "no control on this surface changed state when invoked through the accessibility channel"
+}

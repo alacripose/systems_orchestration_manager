@@ -1,0 +1,53 @@
+{
+  "schema": "popit.body-route-check/1",
+  "lane": "lattice",
+  "target": "MIC ON",
+  "window": {
+    "pid": 22364,
+    "window_id": 4197056
+  },
+  "rows": [
+    {
+      "route": "accessibility",
+      "press": {
+        "route": null,
+        "effect": null,
+        "refused": true
+      },
+      "before": {
+        "enabled": true,
+        "selected": false,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": false,
+        "value": null
+      },
+      "changed": false
+    },
+    {
+      "route": "pixels+postmessage",
+      "press": {
+        "route": "synthetic_events",
+        "effect": "unverifiable",
+        "refused": false
+      },
+      "before": {
+        "enabled": true,
+        "selected": false,
+        "value": null
+      },
+      "after": {
+        "enabled": true,
+        "selected": false,
+        "value": null
+      },
+      "changed": false
+    }
+  ],
+  "a_route_works": false,
+  "working_route": "",
+  "host": "QWebEngineView \u2014 the controls are HTML, not native widgets",
+  "conclusion": "neither route changes the control's state on this surface"
+}

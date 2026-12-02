@@ -1,0 +1,27 @@
+{
+  "schema": "popit.body-effect/1",
+  "lane": "lattice",
+  "target": "Pin",
+  "window": {
+    "pid": 22364,
+    "window_id": 4197056,
+    "box": [
+      1466,
+      140,
+      1963,
+      977
+    ]
+  },
+  "idle_delta": 2255,
+  "act_delta": 1257,
+  "press": {
+    "ok": true,
+    "route": "accessibility",
+    "delivery": "background",
+    "driver_effect": "unverifiable",
+    "receipt": "F:\\Documents\\popit-shell\\runlogs\\toast\\drones\\lattice-press.json"
+  },
+  "observed": false,
+  "verdict": "no-visible-effect",
+  "explains_driver_effect": "the driver reports it cannot confirm the handler ran; comparing the surface before and after, against its own idle drift, says whether the act was visible"
+}

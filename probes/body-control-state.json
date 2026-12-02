@@ -1,0 +1,63 @@
+{
+  "schema": "popit.body-control-state/1",
+  "lane": "lattice",
+  "target": "MIC ON",
+  "window": {
+    "pid": 22364,
+    "window_id": 4197056
+  },
+  "press": {
+    "ok": true,
+    "route": "accessibility",
+    "effect": "unverifiable",
+    "result": {
+      "ok": true,
+      "route": "accessibility",
+      "delivery": "background",
+      "effect": "unverifiable",
+      "pressed": {
+        "role": "Button",
+        "name": "MIC ON",
+        "index": 41,
+        "token": true,
+        "snapshot": true
+      },
+      "result": {
+        "delivery": {
+          "mode": "background"
+        },
+        "effect": "unverifiable",
+        "route": "accessibility"
+      }
+    }
+  },
+  "before": {
+    "enabled": true,
+    "selected": false,
+    "value": null,
+    "role": "Button",
+    "label": "MIC ON",
+    "frame": {
+      "h": 27,
+      "w": 68,
+      "x": 1679,
+      "y": 371
+    }
+  },
+  "after": {
+    "enabled": true,
+    "selected": false,
+    "value": null,
+    "role": "Button",
+    "label": "MIC ON",
+    "frame": {
+      "h": 27,
+      "w": 68,
+      "x": 1679,
+      "y": 371
+    }
+  },
+  "changed_fields": [],
+  "state_observed": false,
+  "verdict": "dispatched-no-state-change"
+}

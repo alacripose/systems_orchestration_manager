@@ -11,7 +11,7 @@
     850,
     250
   ],
-  "warm_pixels": 8039,
+  "warm_pixels": 8119,
   "clusters": [
     {
       "left": 0,
@@ -19,7 +19,7 @@
       "width": 55,
       "top": 34,
       "bottom": 237,
-      "pixels": 2095
+      "pixels": 2137
     },
     {
       "left": 59,
@@ -27,7 +27,7 @@
       "width": 116,
       "top": 33,
       "bottom": 238,
-      "pixels": 1014
+      "pixels": 1040
     },
     {
       "left": 265,
@@ -35,7 +35,7 @@
       "width": 116,
       "top": 33,
       "bottom": 238,
-      "pixels": 958
+      "pixels": 1009
     },
     {
       "left": 471,
@@ -43,7 +43,7 @@
       "width": 116,
       "top": 33,
       "bottom": 238,
-      "pixels": 1209
+      "pixels": 1223
     },
     {
       "left": 677,
@@ -51,7 +51,7 @@
       "width": 116,
       "top": 33,
       "bottom": 238,
-      "pixels": 1189
+      "pixels": 1199
     }
   ],
   "count": 5,

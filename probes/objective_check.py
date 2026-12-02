@@ -193,7 +193,24 @@ def main() -> int:
                      "recovered_without_restart": blind.get("recovered_without_restart")},
     })
 
-    # -- "motion": the bodies move, and each type moves at its own rate --------------------
+    # -- does a press ever change the machine, and where does it not ----------------------
+    native = load(OWN / "native-window-press.json")
+    desk = load(OWN / "desk-state-probe.json")
+    clauses.append({
+        "clause": "a press changes the machine, and the limit of that is measured and named",
+        "pass": bool(native.get("window_effect_observed")),
+        "evidence": {"working": native.get("working_window"),
+                     "changed_fields": next((entry.get("changed_fields")
+                                             for entry in native.get("rows", [])
+                                             if entry.get("state") == "changed"), []),
+                     "desk_controls_proven": desk.get("instrument_proven"),
+                     "why_the_desk_is_inert": (
+                         "the desk is a QWebEngineView; its buttons are HTML and Chromium "
+                         "discards injected events as untrusted"),
+                     "note": ("three instruments were wrong before this one: the control tree "
+                              "does not change on a pressed-state shift, and the desk's own "
+                              "animation swamps a whole-window pixel diff")},
+    })
     still = load(OWN / "body-anim-check.json")
     paced = load(OWN / "body-phase-check.json")
     clauses.append({
