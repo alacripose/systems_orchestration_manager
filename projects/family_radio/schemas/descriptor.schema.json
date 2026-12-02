@@ -1,144 +1,135 @@
 {
-  "$schema": "popit.family-radio.descriptor/2",
-  "title": "Source descriptor \u2014 one audio reference reduced to parameters",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://family.local/schemas/descriptor.schema.json",
+  "title": "Track descriptor \u2014 what this side derives about a track, never what the library stores",
+  "description": "A descriptor is this office's reading of a recording. The library stores `{path, no}` and nothing else (Buffy, 2026-12-02): acoustic data never becomes an entry field, and if it is ever produced it is a sidecar keyed by `no` plus a content digest with its own version. So a descriptor names the catalogue entry it came from (`keyed_by`) and carries the measurements beside it. A descriptor is never authoritative for which tracks exist \u2014 the catalogue is.",
   "type": "object",
   "required": [
     "schema",
-    "source",
-    "mode",
-    "duration_s",
-    "f0_hz",
-    "formants_hz",
-    "brightness",
-    "loudness_curve",
-    "tempo_bpm",
-    "notes",
-    "confidence",
-    "digest"
+    "keyed_by",
+    "envelope"
   ],
+  "additionalProperties": false,
   "properties": {
     "schema": {
       "const": "popit.family-radio.descriptor/2"
     },
-    "source": {
+    "keyed_by": {
       "type": "object",
+      "description": "the catalogue entry this descriptor describes, by `no` and `key`. Both are required: a descriptor that names only a `no` cannot be checked against the catalogue, and a station that trusted it could follow a recycled number. Buffy measured that a number is never reused, but the check is what proves it per read.",
       "required": [
-        "path",
-        "digest",
-        "bytes"
+        "catalogue",
+        "no",
+        "key"
       ],
+      "additionalProperties": false,
       "properties": {
-        "path": {
-          "type": "string"
-        },
-        "digest": {
+        "catalogue": {
           "type": "string",
-          "pattern": "^blake3:"
+          "pattern": "library\\.json$"
         },
-        "bytes": {
-          "type": "integer"
+        "no": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "description": "the FULL lower-cased path, cross-checked against `no`"
+        },
+        "content_digest": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^blake3:",
+          "description": "the recording's content digest where measured. Buffy's sidecar rule keys acoustic data by `no` **plus** a digest, so a descriptor that carries one can be matched to a sidecar."
         }
       }
     },
-    "mode": {
-      "type": "string",
-      "enum": [
-        "full",
-        "instrument-melody"
-      ],
-      "description": "instrument-melody is required for any source the English grapheme-to-phoneme front end cannot read; it may not feed the voice layer"
-    },
-    "language": {
-      "type": "string",
-      "description": "declared, not detected; drives mode"
-    },
-    "duration_s": {
-      "type": "number",
-      "minimum": 0
-    },
-    "f0_hz": {
+    "envelope": {
       "type": "object",
+      "description": "the coarse shape of the recording: where the fundamental sits, how the spectrum tilts, how loud it is. These are the fields the renderer already consumes through `corpus_voice` / `corpus_voice_b`.",
       "required": [
-        "median",
-        "low",
-        "high"
+        "f0_hz",
+        "brightness",
+        "loudness_lufs"
       ],
+      "additionalProperties": false,
       "properties": {
-        "median": {
-          "type": "number"
+        "f0_hz": {
+          "type": "number",
+          "exclusiveMinimum": 0
         },
-        "low": {
-          "type": "number"
-        },
-        "high": {
-          "type": "number"
-        }
-      }
-    },
-    "formants_hz": {
-      "type": "array",
-      "items": {
-        "type": "number"
-      },
-      "minItems": 3,
-      "maxItems": 3
-    },
-    "brightness": {
-      "type": "number",
-      "minimum": 0,
-      "maximum": 1
-    },
-    "loudness_curve": {
-      "type": "array",
-      "items": {
-        "type": "number"
-      },
-      "minItems": 8
-    },
-    "tempo_bpm": {
-      "type": "number",
-      "minimum": 20,
-      "maximum": 300
-    },
-    "notes": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "required": [
-          "onset_s",
-          "duration_s",
-          "midi",
-          "confidence"
-        ],
-        "properties": {
-          "onset_s": {
-            "type": "number"
-          },
-          "duration_s": {
-            "type": "number"
-          },
-          "midi": {
-            "type": "integer",
-            "minimum": 0,
-            "maximum": 127
-          },
-          "confidence": {
+        "f0_range_hz": {
+          "type": "array",
+          "items": {
             "type": "number",
-            "minimum": 0,
-            "maximum": 1
-          }
+            "exclusiveMinimum": 0
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "brightness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "loudness_lufs": {
+          "type": "number"
+        },
+        "noise_floor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
         }
       }
     },
-    "confidence": {
-      "type": "number",
-      "minimum": 0,
-      "maximum": 1,
-      "description": "aggregate; a low value is recorded, never rounded up"
+    "formants": {
+      "type": "array",
+      "description": "measured formant centres, low to high",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
     },
-    "digest": {
-      "type": "string",
-      "pattern": "^blake3:"
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bpm": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "meter": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "swing": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "variant_of": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "the `no` of the track this is a version of. Buffy's answer: `match` is always null in published candidates and holds a basename, so a blend that groups versions needs this field and must ask for it."
+    },
+    "ceiling": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 1,
+      "description": "the score above which a render is `copy-not-version`. Global 0.85 by owner ruling; carried per descriptor so a layer can record a different ceiling without changing the global one."
     }
   }
 }

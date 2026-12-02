@@ -1,0 +1,104 @@
+{
+  "schema": "popit.file-clientside-tickets/1",
+  "repo": "alacripose/cua-clientside-control",
+  "filed": [
+    {
+      "ticket": "CLIENTSIDE-1",
+      "refusal": "permission-prompt-absent",
+      "number": "1",
+      "exit": 0,
+      "err": ""
+    },
+    {
+      "ticket": "CLIENTSIDE-2",
+      "refusal": "focus-stolen",
+      "number": "2",
+      "exit": 0,
+      "err": ""
+    },
+    {
+      "ticket": "CLIENTSIDE-3",
+      "refusal": "non-streamed-format",
+      "number": "3",
+      "exit": 0,
+      "err": ""
+    },
+    {
+      "ticket": "CLIENTSIDE-4",
+      "refusal": "probe-stale",
+      "number": "4",
+      "exit": 0,
+      "err": ""
+    }
+  ],
+  "readback": {
+    "exit": 0,
+    "issues": [
+      {
+        "number": 4,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-4 [probe-stale] A probe signs its start and end time, and reverifies rather than reporting a stale result"
+      },
+      {
+        "number": 3,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-3 [non-streamed-format] The control refuses a non-streamed format"
+      },
+      {
+        "number": 2,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-2 [focus-stolen] A second cursor instance drives the client without changing its window focusing"
+      },
+      {
+        "number": 1,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-1 [permission-prompt-absent] A CUA act on a client application requires a user-guided permission prompt"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "step": "create",
+      "exit": 0,
+      "out": "https://github.com/alacripose/cua-clientside-control",
+      "err": ""
+    },
+    {
+      "step": "clone",
+      "exit": 0,
+      "err": "Cloning into 'F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\cua-clientside-control'...\nwarning: You appear to have cloned an empty repository."
+    },
+    {
+      "step": "copy",
+      "files": 8
+    },
+    {
+      "step": "commit",
+      "exit": 0
+    },
+    {
+      "step": "push",
+      "exit": 0,
+      "err": "To https://github.com/alacripose/cua-clientside-control.git\n * [new branch]      HEAD -> main"
+    }
+  ],
+  "copied": [
+    "AGENTS.md",
+    "decisions.json",
+    "reports/spec.json",
+    "reports/ticket-gap.json",
+    "tickets/CLIENTSIDE-1.md",
+    "tickets/CLIENTSIDE-2.md",
+    "tickets/CLIENTSIDE-3.md",
+    "tickets/CLIENTSIDE-4.md",
+    "README.md"
+  ],
+  "verdict": {
+    "repository_created": true,
+    "spec_pushed": true,
+    "tickets_filed": 4,
+    "tickets_readable": 4,
+    "owner_work_rule_satisfied": true
+  },
+  "digest": "blake3:9cb0731028a66f2a010b9fb3f501b9518dbc18df9efc63d229767f685808637f"
+}

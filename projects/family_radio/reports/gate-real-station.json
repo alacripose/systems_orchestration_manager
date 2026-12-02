@@ -1,0 +1,55 @@
+{
+  "schema": "popit.gate-real-station/1",
+  "station": {
+    "path": "projects/family_radio/fixtures/station.real-catalogue.json",
+    "tracks": 6,
+    "ceiling": 0.85
+  },
+  "real_station": {
+    "held": 6,
+    "refused": []
+  },
+  "misnumbered": {
+    "original_no": 1,
+    "changed_to": 64,
+    "result": {
+      "state": "refused",
+      "refusal": "ref-key-mismatch"
+    },
+    "refused": true
+  },
+  "absent_number": {
+    "result": {
+      "state": "refused",
+      "refusal": "catalogue-entry-absent"
+    },
+    "refused": true
+  },
+  "star_ceiling": {
+    "ceiling": 0.85,
+    "below": {
+      "score": 0.85,
+      "state": "held"
+    },
+    "above": {
+      "score": 0.86,
+      "state": "copy-not-version"
+    },
+    "refuses_perfect": true
+  },
+  "family_gate": {
+    "exit": 0,
+    "tail": "  held    schemas-validate                       8 schema(s); []\n  held    star-ceiling-respected                 0 star(s) above ceiling without copy-not-version\n  held    stars-dual-signed                      two distinct keys each\n  held    layer-named-if-unrendered              missing []; unnamed 0\n  held    segment-has-a-caller-and-a-response    1 caller turn(s), 2 turn(s) linked\n  held    voice-source-not-in-voice-layer        2 source(s), none routed to voice\n  held    decision-recorded                      decisions.json present\n\n  7/7 held  state=held\n",
+    "held_count": 9,
+    "refused": false
+  },
+  "verdict": {
+    "real_station_resolves": true,
+    "misnumbered_ref_refused": true,
+    "absent_number_refused": true,
+    "star_refuses_perfect_score": true,
+    "family_gate_passes": true
+  },
+  "all_held": true,
+  "digest": "blake3:32f6850b34ab3b562182d6f8a6bddfb907cba584ae985d5a4a30d274d023ceb7"
+}

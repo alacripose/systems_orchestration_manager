@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://family.local/schemas/acoustic-sidecar.schema.json",
+  "title": "Acoustic sidecar \u2014 measured signal data, keyed by catalogue number and content digest",
+  "description": "Buffy's rule, verbatim: *\"If acoustic data is ever produced, it is a sidecar keyed by `no` plus a content digest, with its own version. It will not become an entry field.\"* So this shape lives beside the catalogue, is versioned separately, and is never merged into `library.json`. The catalogue's own gate refuses any new entry field, which is what keeps that promise checkable.",
+  "type": "object",
+  "required": [
+    "version",
+    "entries"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "popit.family-radio.acoustic-sidecar/1"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "its own version, independent of the catalogue's"
+    },
+    "catalogue": {
+      "type": "string",
+      "pattern": "library\\.json$"
+    },
+    "entries": {
+      "type": "object",
+      "description": "keyed by `<no>:<content_digest>` \u2014 number plus digest, so a re-linked path cannot silently re-attach measurements from a different recording",
+      "propertyNames": {
+        "pattern": "^[1-9][0-9]*:blake3:"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "no",
+          "content_digest",
+          "measured"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "content_digest": {
+            "type": "string",
+            "pattern": "^blake3:"
+          },
+          "measured": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "lufs_in": {
+                "type": "number"
+              },
+              "lufs_out": {
+                "type": "number"
+              },
+              "seconds": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "kbps": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "f0_hz": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "formants": {
+                "type": "array",
+                "items": {
+                  "type": "number"
+                }
+              },
+              "brightness": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            }
+          },
+          "measured_at": {
+            "type": "string"
+          },
+          "instrument": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "schema": "popit.build-descriptor-contract/1",
+  "catalogue": {
+    "path": "F:/Documents/family_sound_registers/tmp/library.json",
+    "bytes": 14764,
+    "sha256": "sha256:e99f756668c661e8c87ce01a204a2d62091a97fb4231fc413b76e7d8081942d5",
+    "entries": 64,
+    "next": 65
+  },
+  "her_defect_confirmed": {
+    "handoff_sample": {
+      "no": 17,
+      "key": "benny goodman and his orchestra - sing, sing, sing (audio).mp3"
+    },
+    "benny_goodman_is_no": 3,
+    "tim_haywood_is_no": 17,
+    "resolution": {
+      "ref": {
+        "no": 17,
+        "key": "benny goodman and his orchestra - sing, sing, sing (audio).mp3"
+      },
+      "state": "refused",
+      "refusal": "ref-key-mismatch",
+      "expected_key": "amily_sound_registers\\audio_ref\\17 - tim haywood - monkey hermanos.mp3"
+    },
+    "verdict": "the sample is refused by the key cross-check"
+  },
+  "station": {
+    "tracks": 6,
+    "nos": [
+      1,
+      3,
+      7,
+      17,
+      24,
+      40
+    ]
+  },
+  "resolution": {
+    "held": 6,
+    "refused": 0,
+    "rows": [
+      {
+        "ref": {
+          "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+          "no": 1,
+          "key": "f:\\documents\\family_sound_registers\\audio_ref\\01 - abba - lay all your love on me.mp3",
+          "role": "source",
+          "variant_of": null
+        },
+        "state": "held",
+        "path": "F:\\Documents\\family_sound_registers\\audio_ref\\01 - ABBA - Lay All Your Love On Me.mp3",
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\01 - abba - lay all your love on me.mp3"
+      },
+      {
+        "ref": {
+          "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+          "no": 3,
+          "key": "f:\\documents\\family_sound_registers\\audio_ref\\03 - benny goodman and his orchestra - sing, sing, sing.mp3",
+          "role": "source",
+          "variant_of": null
+        },
+        "state": "held",
+        "path": "F:\\Documents\\family_sound_registers\\audio_ref\\03 - Benny Goodman and His Orchestra - Sing, Sing, Sing.mp3",
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\03 - benny goodman and his orchestra - sing, sing, sing.mp3"
+      },
+      {
+        "ref": {
+          "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+          "no": 7,
+          "key": "f:\\documents\\family_sound_registers\\audio_ref\\07 - spiderbait - glockenpop.mp3",
+          "role": "source",
+          "variant_of": null
+        },
+        "state": "held",
+        "path": "F:\\Documents\\family_sound_registers\\audio_ref\\07 - Spiderbait - Glockenpop.mp3",
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\07 - spiderbait - glockenpop.mp3"
+      },
+      {
+        "ref": {
+          "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+          "no": 17,
+          "key": "f:\\documents\\family_sound_registers\\audio_ref\\17 - tim haywood - monkey hermanos.mp3",
+          "role": "source",
+          "variant_of": null
+        },
+        "state": "held",
+        "path": "F:\\Documents\\family_sound_registers\\audio_ref\\17 - Tim Haywood - Monkey Hermanos.mp3",
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\17 - tim haywood - monkey hermanos.mp3"
+      },
+      {
+        "ref": {
+          "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+          "no": 24,
+          "key": "f:\\documents\\family_sound_registers\\audio_ref\\24 - rico nasty - rage [produced by kenny beats].mp3",
+          "role": "source",
+          "variant_of": null
+        },
+        "state": "held",
+        "path": "F:\\Documents\\family_sound_registers\\audio_ref\\24 - Rico Nasty - Rage [Produced by Kenny Beats].mp3",
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\24 - rico nasty - rage [produced by kenny beats].mp3"
+      },
+      {
+        "ref": {
+          "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+          "no": 40,
+          "key": "f:\\documents\\family_sound_registers\\audio_ref\\40 - unknown artist - the hampsterdance song.mp3",
+          "role": "source",
+          "variant_of": null
+        },
+        "state": "held",
+        "path": "F:\\Documents\\family_sound_registers\\audio_ref\\40 - Unknown Artist - The HampsterDance Song.mp3",
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\40 - unknown artist - the hampsterdance song.mp3"
+      }
+    ]
+  },
+  "refuses_a_wrong_ref": {
+    "ref": {
+      "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+      "no": 64,
+      "key": "f:\\documents\\family_sound_registers\\audio_ref\\01 - abba - lay all your love on me.mp3",
+      "role": "source",
+      "variant_of": null
+    },
+    "result": {
+      "ref": {
+        "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+        "no": 64,
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\01 - abba - lay all your love on me.mp3",
+        "role": "source",
+        "variant_of": null
+      },
+      "state": "refused",
+      "refusal": "ref-key-mismatch",
+      "expected_key": "nts\\family_sound_registers\\audio_ref\\64 - unknown artist - release.mp3"
+    },
+    "refused": true
+  },
+  "written": [
+    {
+      "path": "schemas/descriptor.schema.json",
+      "bytes": 4485,
+      "refusal": null
+    },
+    {
+      "path": "schemas/acoustic-sidecar.schema.json",
+      "bytes": 2868,
+      "refusal": null
+    },
+    {
+      "path": "fixtures/station.real-catalogue.json",
+      "bytes": 2181,
+      "refusal": null
+    }
+  ],
+  "validation": {
+    "descriptor_schema_valid": true,
+    "acoustic-sidecar_schema_valid": true,
+    "station_ref_shape_valid": true,
+    "sidecar_sample_valid": true,
+    "sidecar_refuses_number_only_key": true
+  },
+  "verdict": {
+    "her_defect_reproduced": true,
+    "all_refs_resolved": true,
+    "a_wrong_ref_is_refused": true,
+    "both_schemas_valid": true,
+    "sidecar_keyed_by_number_and_digest": true
+  },
+  "all_held": true,
+  "digest": "blake3:2305c68326b9a48e4cd966a1e71b412ca4f3994dce01bed0774d0b0c1a771f68"
+}

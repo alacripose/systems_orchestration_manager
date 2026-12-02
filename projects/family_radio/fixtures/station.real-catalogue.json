@@ -1,0 +1,60 @@
+{
+  "schema": "popit.family-radio.station/2",
+  "id": "real-catalogue-1",
+  "name": "Real catalogue station",
+  "description": "A station whose tracks are resolved catalogue references, not paths. Every ref carries its `no` and its true `key`; the package refuses a ref whose `no` and `key` disagree.",
+  "catalogue": {
+    "path": "F:/Documents/family_sound_registers/tmp/library.json",
+    "sha256": "sha256:e99f756668c661e8c87ce01a204a2d62091a97fb4231fc413b76e7d8081942d5",
+    "entries": 64
+  },
+  "tempo": {
+    "mode": "fixed-grid",
+    "bpm": 92
+  },
+  "ceiling": 0.85,
+  "tracks": [
+    {
+      "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+      "no": 1,
+      "key": "f:\\documents\\family_sound_registers\\audio_ref\\01 - abba - lay all your love on me.mp3",
+      "role": "source",
+      "variant_of": null
+    },
+    {
+      "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+      "no": 3,
+      "key": "f:\\documents\\family_sound_registers\\audio_ref\\03 - benny goodman and his orchestra - sing, sing, sing.mp3",
+      "role": "source",
+      "variant_of": null
+    },
+    {
+      "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+      "no": 7,
+      "key": "f:\\documents\\family_sound_registers\\audio_ref\\07 - spiderbait - glockenpop.mp3",
+      "role": "source",
+      "variant_of": null
+    },
+    {
+      "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+      "no": 17,
+      "key": "f:\\documents\\family_sound_registers\\audio_ref\\17 - tim haywood - monkey hermanos.mp3",
+      "role": "source",
+      "variant_of": null
+    },
+    {
+      "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+      "no": 24,
+      "key": "f:\\documents\\family_sound_registers\\audio_ref\\24 - rico nasty - rage [produced by kenny beats].mp3",
+      "role": "source",
+      "variant_of": null
+    },
+    {
+      "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+      "no": 40,
+      "key": "f:\\documents\\family_sound_registers\\audio_ref\\40 - unknown artist - the hampsterdance song.mp3",
+      "role": "source",
+      "variant_of": null
+    }
+  ]
+}
