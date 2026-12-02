@@ -1,0 +1,26 @@
+{
+  "schema": "popit.family-radio.pr-plan/1",
+  "repo": "https://github.com/alacripose/popit-shell",
+  "branch": "fix/ledger-record-lock",
+  "base": "main",
+  "files": [
+    "tools/cua_devkit/ledger.py",
+    "tools/cua_devkit/dispatch.py",
+    "tools/cua_devkit/test_interlock.py"
+  ],
+  "commands": [
+    "git -C F:/Documents/popit-shell checkout -b fix/ledger-record-lock",
+    "# apply tickets/patches/ledger.py.patch to tools/cua_devkit/ledger.py",
+    "# apply tickets/patches/dispatch.py.patch to tools/cua_devkit/dispatch.py",
+    "# copy tickets/patches/test_interlock.py to tools/cua_devkit/test_interlock.py",
+    "python -m pytest tools/cua_devkit/test_interlock.py -q",
+    "python -m tools.cua_devkit.reproduce",
+    "python tools/heredoc_audit.py"
+  ],
+  "publication_gates": [
+    "heredoc audit",
+    "full-history secret scan"
+  ],
+  "why_not_pushed": "pushing is a publication act; the family requires the heredoc audit and the full-history secret scan before any publication, and those run as their own ticketed step",
+  "digest": "blake3:49468b928caf0494d9e0652cb3ac6264ed097f9b40ce834b38cc1875d73a5195"
+}

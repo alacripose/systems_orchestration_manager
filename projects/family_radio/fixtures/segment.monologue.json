@@ -1,0 +1,24 @@
+{
+  "schema": "popit.family-radio.segment/1",
+  "station": "dust-and-static",
+  "kind": "call-in",
+  "turns": [
+    {
+      "speaker": "Marta Vance",
+      "role": "host",
+      "text": "Line three, you're on Dust and Static.",
+      "answers_turn": null,
+      "in_character": true,
+      "voice_receipt": null
+    },
+    {
+      "speaker": "caller",
+      "role": "caller",
+      "text": "Hi Marta \u2014 is it true the station only plays songs about leaving?",
+      "answers_turn": 0,
+      "in_character": true,
+      "voice_receipt": null
+    }
+  ],
+  "digest": "blake3:seg"
+}

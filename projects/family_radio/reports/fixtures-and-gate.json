@@ -1,0 +1,68 @@
+{
+  "schema": "popit.family-radio.fixtures-and-gate/1",
+  "fixtures": [
+    {
+      "path": "fixtures/stars.sample.json",
+      "bytes": 2710
+    },
+    {
+      "path": "fixtures/segment.sample.json",
+      "bytes": 813
+    },
+    {
+      "path": "fixtures/station.sample.json",
+      "bytes": 616
+    },
+    {
+      "path": "fixtures/segment.monologue.json",
+      "bytes": 583
+    },
+    {
+      "path": "fixtures/station.bad-voice-source.json",
+      "bytes": 611
+    }
+  ],
+  "gate": {
+    "exit": 0,
+    "payload": {
+      "schema": "popit.family-radio.gate/1",
+      "checks": 7,
+      "held": 7,
+      "refusals": [],
+      "state": "held",
+      "digest": "blake3:53c4da6508dfc38bff123cf03908f61d38de0548785d5bfdd73cc6336cc153d9"
+    },
+    "stderr": ""
+  },
+  "negative_controls": {
+    "monologue": {
+      "check": "segment-has-a-caller-and-a-response",
+      "held": false,
+      "detail": "1 caller turn(s), 1 turn(s) linked",
+      "state": "would-refuse"
+    },
+    "voice_source": {
+      "check": "voice-source-not-in-voice-layer",
+      "held": false,
+      "detail": "1 instrument-melody source(s) routed to voice",
+      "state": "would-refuse"
+    },
+    "voice_source_good": {
+      "check": "voice-source-not-in-voice-layer",
+      "held": true,
+      "detail": "2 source(s), none routed to voice",
+      "state": "would-pass"
+    }
+  },
+  "verdict": {
+    "gate_state": "held",
+    "gate_checks": 7,
+    "gate_held": 7,
+    "gate_refusals": [],
+    "monologue_refused": true,
+    "voice_source_refused": true,
+    "good_station_passes": true,
+    "gate_is_falsifiable": true
+  },
+  "digest": "blake3:8f6348b6013fb727b1add9448f61f64d4be0efc0e689d85cfa38fb85f577e36e"
+}

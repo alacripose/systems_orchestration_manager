@@ -1,0 +1,103 @@
+{
+  "stars": [
+    {
+      "schema": "popit.family-radio.star/2",
+      "station": "dust-and-static",
+      "layer": "instrument",
+      "value": 0.62,
+      "ceiling": 0.85,
+      "refusal": null,
+      "evidence": {
+        "reference_digests": [
+          "blake3:aa"
+        ],
+        "render_digest": "blake3:bb",
+        "mix_weights": [
+          0.6,
+          0.4
+        ],
+        "transcription_confidence": 0.71
+      },
+      "signers": [
+        {
+          "name": "Popit settings publisher",
+          "key": "blake3:bd1365d29c356b1ecd218b536f3e8eabee689a73",
+          "signature": "ed25519:bd1365d29c356b1ecd218b536f3e8eab"
+        },
+        {
+          "name": "Owner desk",
+          "key": "blake3:fd55a62beef92470ac4b8d40b7afcd8a0414b8e9",
+          "signature": "ed25519:fd55a62beef92470ac4b8d40b7afcd8a"
+        }
+      ],
+      "state": "held",
+      "digest": "blake3:inst"
+    },
+    {
+      "schema": "popit.family-radio.star/2",
+      "station": "dust-and-static",
+      "layer": "melody",
+      "value": 0.71,
+      "ceiling": 0.85,
+      "refusal": null,
+      "evidence": {
+        "reference_digests": [
+          "blake3:aa"
+        ],
+        "render_digest": "blake3:cc",
+        "mix_weights": [
+          0.6,
+          0.4
+        ],
+        "quantisation_error_s": 0.021,
+        "transcription_confidence": 0.58
+      },
+      "signers": [
+        {
+          "name": "Popit settings publisher",
+          "key": "blake3:bd1365d29c356b1ecd218b536f3e8eabee689a73",
+          "signature": "ed25519:bd1365d29c356b1ecd218b536f3e8eab"
+        },
+        {
+          "name": "Owner desk",
+          "key": "blake3:fd55a62beef92470ac4b8d40b7afcd8a0414b8e9",
+          "signature": "ed25519:fd55a62beef92470ac4b8d40b7afcd8a"
+        }
+      ],
+      "state": "held",
+      "digest": "blake3:mel"
+    },
+    {
+      "schema": "popit.family-radio.star/2",
+      "station": "dust-and-static",
+      "layer": "voice",
+      "value": 0.91,
+      "ceiling": 0.85,
+      "refusal": "copy-not-version",
+      "evidence": {
+        "reference_digests": [
+          "blake3:aa"
+        ],
+        "render_digest": "blake3:dd",
+        "mix_weights": [
+          0.6,
+          0.4
+        ]
+      },
+      "signers": [
+        {
+          "name": "Popit settings publisher",
+          "key": "blake3:bd1365d29c356b1ecd218b536f3e8eabee689a73",
+          "signature": "ed25519:bd1365d29c356b1ecd218b536f3e8eab"
+        },
+        {
+          "name": "Owner desk",
+          "key": "blake3:fd55a62beef92470ac4b8d40b7afcd8a0414b8e9",
+          "signature": "ed25519:fd55a62beef92470ac4b8d40b7afcd8a"
+        }
+      ],
+      "state": "refused",
+      "digest": "blake3:voice"
+    }
+  ]
+}

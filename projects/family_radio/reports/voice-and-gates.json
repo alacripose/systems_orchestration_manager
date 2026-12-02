@@ -1,0 +1,31 @@
+{
+  "schema": "popit.family-radio.voice-and-gates/1",
+  "written": [
+    {
+      "path": "docs/VOICE-LAYER.md",
+      "bytes": 2541,
+      "json_ok": true
+    },
+    {
+      "path": "schemas/segment.schema.json",
+      "bytes": 2028,
+      "json_ok": true
+    },
+    {
+      "path": "tools/gate.py",
+      "bytes": 6152,
+      "json_ok": true
+    }
+  ],
+  "gate_checks": [
+    "star-ceiling-respected",
+    "stars-dual-signed",
+    "layer-named-if-unrendered",
+    "voice-source-not-in-voice-layer",
+    "segment-has-a-caller-and-a-response",
+    "decision-recorded",
+    "schemas-validate"
+  ],
+  "checks": 7,
+  "digest": "blake3:4b29c7c2e10572b2accd5540ad4427b515c210e506ed1d3c51c29a277dd49bf7"
+}

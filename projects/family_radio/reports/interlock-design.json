@@ -1,0 +1,32 @@
+{
+  "schema": "popit.interlock-design/1",
+  "path": "docs/INTERLOCK.md",
+  "bytes": 4543,
+  "refusals_named": {
+    "act-unattested": true,
+    "act-attestation-stale": true,
+    "act-ledger-head-moved": true,
+    "act-mutating-tool-unknown": true
+  },
+  "gates": [
+    "write_file",
+    "run_script",
+    "landing_publish",
+    "store_refresh",
+    "debian_run",
+    "ledger_record"
+  ],
+  "does_not_gate": [
+    "read_file",
+    "list_dir",
+    "search",
+    "ledger_chain",
+    "kit_autology"
+  ],
+  "existing_mechanisms_reused": [
+    "surface.guard",
+    "Dispatch._inside"
+  ],
+  "closes": "projects/family_radio/tickets/POPIT-LEDGER-LOCK.md (from the writer side)",
+  "digest": "blake3:c6b4da893ba45fd27aa6e6cada403003ea2a649dea8d8dad1b43921adbe61104"
+}

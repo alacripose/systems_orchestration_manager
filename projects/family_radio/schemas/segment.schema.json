@@ -1,0 +1,85 @@
+{
+  "$schema": "popit.family-radio.segment/1",
+  "title": "Broadcast segment \u2014 a host bit with a caller inside it",
+  "type": "object",
+  "required": [
+    "schema",
+    "station",
+    "kind",
+    "turns",
+    "digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "popit.family-radio.segment/1"
+    },
+    "station": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "patter",
+        "call-in",
+        "advert",
+        "station-id",
+        "link"
+      ]
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "speaker",
+          "role",
+          "text"
+        ],
+        "properties": {
+          "speaker": {
+            "type": "string",
+            "description": "persona name, or 'caller' for an unnamed civilian on the line"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "host",
+              "co-host",
+              "caller",
+              "character",
+              "announcer"
+            ]
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answers_turn": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "index of the turn this responds to; a caller turn and the host's reply both set it, which is what makes it a bit and not a monologue"
+          },
+          "in_character": {
+            "type": "boolean",
+            "description": "a broadcast construct performing; never a family civilian's own statement"
+          },
+          "voice_receipt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "digest of the renderer receipt for this turn, absent until rendered"
+          }
+        }
+      }
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^blake3:"
+    }
+  }
+}
