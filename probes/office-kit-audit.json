@@ -2,12 +2,12 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 637,
-    "head": "blake3:bf7a71f33953e59a03005ca30eaaf6749501648517ec4ad9c82f97bb46222f5d",
+    "rows": 647,
+    "head": "blake3:a03148b7f551b1f2b4f3b7bee5e2c35b9fc80e9fca07b33709b1a7c52504d719",
     "by_kind": {
-      "act": 367,
-      "call": 264,
-      "collision": 4,
+      "act": 368,
+      "call": 272,
+      "collision": 5,
       "retraction": 1,
       "turn": 1
     }
@@ -16,31 +16,31 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "637 rows, head blake3:bf7a71f33953e59a030",
+      "detail": "647 rows, head blake3:a03148b7f551b1f2b4f",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=367 call=264",
+      "detail": "act=368 call=272",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": true,
-      "detail": "149 accounted",
+      "detail": "157 accounted",
       "code": "act-outside-kit"
     },
     {
       "check": "each project holds kit-written files",
       "ok": true,
-      "detail": "2 project(s)",
+      "detail": "3 project(s)",
       "code": "project-without-kit-receipts"
     },
     {
       "check": "the out-of-kit pass is recorded as a collision",
       "ok": true,
-      "detail": "4 collision row(s)",
+      "detail": "5 collision row(s)",
       "code": "collision-record-lost"
     }
   ],
@@ -53,5 +53,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:e3fbb4d263fa6257709a386e9eae5cf1ac22d0ba5e766f3c2335dfb92af36e17"
+  "digest": "blake3:11f710c71302abfa796d164d92105fb2af0685feafe2684c4ea78a4ca173f4f8"
 }

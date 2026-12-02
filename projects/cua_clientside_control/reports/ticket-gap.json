@@ -1,0 +1,63 @@
+{
+  "schema": "popit.clientside-ticket-gap/1",
+  "rule": "Owner work becomes a github ticket: when the owner names work, a real exhaustive evidence backed cua devkit ticket must appear as a GitHub ticket, before the branch and pull request",
+  "owner_text": "needs its own work because it's going to have user guided computer use permission prompts, a seperate computer curor instance for cua work that does not change window focusing behavior, and refusals to use a non-streamed format, i.e. just like with the family dual signing and https / tls, the drivers do not allow for staleness from their probes, probes must sign the start and end time and if they don't meet those deadlines then the probe needs to reverify.",
+  "owner_placement": "Spec it as a separate project, not inside family_radio",
+  "measured": {
+    "project_exists": true,
+    "project_is_a_git_repository": false,
+    "family_repositories": 21,
+    "repositories_matching_cua_client_control": [],
+    "hyperskill_is_a_question_ledger_not_an_issue_tracker": true,
+    "hyperskill_issues": [],
+    "project_named_in_the_office_roster": false
+  },
+  "what_is_done": {
+    "project": "projects/cua_clientside_control",
+    "files": [
+      "AGENTS.md",
+      "CLIENTSIDE-1.md",
+      "CLIENTSIDE-2.md",
+      "CLIENTSIDE-3.md",
+      "CLIENTSIDE-4.md",
+      "decisions.json",
+      "spec.json"
+    ],
+    "tickets": 4,
+    "refusal_codes": [
+      "permission-prompt-absent",
+      "focus-stolen",
+      "non-streamed-format",
+      "probe-stale"
+    ],
+    "no_code_written": "the four constraints are authorization and freshness requirements; this session's failure was ad-hoc tooling that could not report what it had done, so the replacement is specified rather than rushed"
+  },
+  "what_is_not_done": {
+    "github_ticket": "absent",
+    "why": "no repository exists for this project, `hyperskill` is a question-and-answer ledger rather than an issue tracker, and creating a public repository is not a decision to make as a side effect of a spec pass",
+    "options": [
+      {
+        "option": 1,
+        "action": "create alacripose/cua-clientside-control and file the four tickets as issues",
+        "cost": "creates a new public repository"
+      },
+      {
+        "option": 2,
+        "action": "file the four tickets on alacripose/popit-shell, which owns the CUA driver this control consumes",
+        "cost": "another project's tickets in the shell's tracker"
+      },
+      {
+        "option": 3,
+        "action": "add the project to the family roster first, then create the repository and file the tickets",
+        "cost": "two acts before the ticket the rule asks for"
+      }
+    ]
+  },
+  "why_recorded_not_picked": "a ticket filed in the wrong place reads as done; a recorded gap is visible",
+  "verdict": {
+    "rule_satisfied": false,
+    "spec_complete": true,
+    "gap_recorded": true
+  },
+  "digest": "blake3:4ea0122806885c339c28817281e70afad77520c9f3844ab2d2e9cfa2aa236fc2"
+}

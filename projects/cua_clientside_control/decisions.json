@@ -1,0 +1,47 @@
+{
+  "schema": "popit.cua-clientside-control.decisions/1",
+  "owner_text": "needs its own work because it's going to have user guided computer use permission prompts, a seperate computer curor instance for cua work that does not change window focusing behavior, and refusals to use a non-streamed format, i.e. just like with the family dual signing and https / tls, the drivers do not allow for staleness from their probes, probes must sign the start and end time and if they don't meet those deadlines then the probe needs to reverify.",
+  "placement": "its own project, at projects/cua_clientside_control, not inside family_radio",
+  "owner_text_placement": "Spec it as a separate project, not inside family_radio",
+  "scope": {
+    "owns": [
+      "the permission prompt",
+      "the separate cursor",
+      "the streamed format",
+      "probe deadlines"
+    ],
+    "consumes": [
+      "the existing family CUA driver",
+      "the existing Axis ticket flow"
+    ],
+    "does_not_own": [
+      "a second CUA driver implementation",
+      "the family radio renderer"
+    ]
+  },
+  "supersedes": "the nine probes marked DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL in systems_orchestration_manager/probes/",
+  "tickets": [
+    {
+      "id": "CLIENTSIDE-1",
+      "refusal": "permission-prompt-absent"
+    },
+    {
+      "id": "CLIENTSIDE-2",
+      "refusal": "focus-stolen"
+    },
+    {
+      "id": "CLIENTSIDE-3",
+      "refusal": "non-streamed-format"
+    },
+    {
+      "id": "CLIENTSIDE-4",
+      "refusal": "probe-stale"
+    }
+  ],
+  "measured_reason": {
+    "delivery_attempts_by_legacy_control": 5,
+    "distinct_measurements_returned": 4,
+    "retractions": 3,
+    "what_the_instrument_could_not_do": "report what it had done: a fleet receipt reports carriage, not acceptance"
+  }
+}
