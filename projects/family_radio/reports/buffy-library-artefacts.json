@@ -1,0 +1,534 @@
+{
+  "schema": "popit.read-buffy-library/1",
+  "folder": "F:/Documents/family_sound_registers",
+  "why": "the owner said Buffy already built a better audio reference library here, and that the audio side is not this office's job; this reads her artefacts so the design targets hers",
+  "artefacts": {
+    "tmp/library.json": {
+      "present": true,
+      "bytes": 12380,
+      "parses": true,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "entries",
+          "next",
+          "version"
+        ],
+        "shape": {
+          "entries": {
+            "type": "object",
+            "keys": [
+              "f:\\documents\\civilian-restore\\docs\\family evidence\\ffvii remake hollow.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\abba - lay all your love on me (official lyric video).mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\benny goodman and his orchestra - sing, sing, sing (audio).mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\billy idol - eyes without a face.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\birdbrain (w ok glass) feat. kasane teto.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\body - the servant.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\duke ellington - caravan.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\glockenpop.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\half\u00b7alive - creature w orchestra (official video).mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\high time.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\jimmy eat world - the middle (official music video).mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\johnny cash - you are my sunshine original.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\ken ashcorp - black lily - lone wolf karaoke.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\lady gaga - poker face (official music video).mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\ladytron - ghosts (high quality).mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\littlebigplanet karting soundtrack - the pod.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\lorn - sega sunset.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\mick rippon - alone (m5v-alon.it).mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\monkey hermanos.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\noble oak - twenty past four.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\pop goes the camo.mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\porter robinson - secret sky set (2020).mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\pretty fly (for a white guy).mp3",
+              "f:\\documents\\family_sound_registers\\audio_ref\\radiohead - the king of limbs from the basement (december 2011).mp3"
+            ],
+            "shape": {
+              "f:\\documents\\civilian-restore\\docs\\family evidence\\ffvii remake hollow.mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "61"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\civilian-restore\\docs\\family evidence\\FFVII REMAKE Hollow.mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\abba - lay all your love on me (official lyric video).mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "1"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\ABBA - Lay All Your Love On Me (Official Lyric Video).mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\benny goodman and his orchestra - sing, sing, sing (audio).mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "3"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\Benny Goodman and His Orchestra - Sing, Sing, Sing (Audio).mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\billy idol - eyes without a face.mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "4"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\Billy Idol - Eyes Without A Face.mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\birdbrain (w ok glass) feat. kasane teto.mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "2"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\BIRDBRAIN (w OK Glass) feat. Kasane Teto.mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\body - the servant.mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "5"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\Body - The Servant.mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\duke ellington - caravan.mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "6"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\Duke Ellington - Caravan.mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\glockenpop.mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "7"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\Glockenpop.mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\half\u00b7alive - creature w orchestra (official video).mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "30"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\half\u00b7alive - creature w Orchestra (Official Video).mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\high time.mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "8"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\High Time.mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\jimmy eat world - the middle (official music video).mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "9"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\Jimmy Eat World - The Middle (Official Music Video).mp3"
+                  }
+                }
+              },
+              "f:\\documents\\family_sound_registers\\audio_ref\\johnny cash - you are my sunshine original.mp3": {
+                "type": "object",
+                "keys": [
+                  "no",
+                  "path"
+                ],
+                "shape": {
+                  "no": {
+                    "type": "int",
+                    "value": "10"
+                  },
+                  "path": {
+                    "type": "str",
+                    "value": "F:\\Documents\\family_sound_registers\\audio_ref\\Johnny Cash - You are my Sunshine Original.mp3"
+                  }
+                }
+              }
+            }
+          },
+          "next": {
+            "type": "int",
+            "value": "65"
+          },
+          "version": {
+            "type": "int",
+            "value": "1"
+          }
+        }
+      },
+      "top_level_keys": [
+        "entries",
+        "next",
+        "version"
+      ]
+    },
+    "tmp/candidates.json": {
+      "present": true,
+      "bytes": 14236,
+      "parses": true,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "candidates",
+          "generatedAt",
+          "groups",
+          "referenceCount",
+          "scannedCount",
+          "skippedFormat",
+          "skippedGame",
+          "version"
+        ],
+        "shape": {
+          "candidates": {
+            "type": "array",
+            "length": 37,
+            "item": {
+              "type": "object",
+              "keys": [
+                "album",
+                "artist",
+                "bitrate",
+                "duration",
+                "ext",
+                "key",
+                "match",
+                "name",
+                "path",
+                "size",
+                "title"
+              ],
+              "shape": {
+                "album": {
+                  "type": "NoneType",
+                  "value": "None"
+                },
+                "artist": {
+                  "type": "str",
+                  "value": "Deadlock"
+                },
+                "bitrate": {
+                  "type": "int",
+                  "value": "72868"
+                },
+                "duration": {
+                  "type": "float",
+                  "value": "64.040635"
+                },
+                "ext": {
+                  "type": "str",
+                  "value": ".mp3"
+                },
+                "key": {
+                  "type": "str",
+                  "value": "baroness hotel music soundtrack"
+                },
+                "match": {
+                  "type": "NoneType",
+                  "value": "None"
+                },
+                "name": {
+                  "type": "str",
+                  "value": "Deadlock - Baroness Hotel Music Soundtrack"
+                },
+                "path": {
+                  "type": "str",
+                  "value": "F:\\Downloaded Files\\Deadlock - Baroness Hotel Music  Soundtrack.mp3"
+                },
+                "size": {
+                  "type": "int",
+                  "value": "583318"
+                },
+                "title": {
+                  "type": "str",
+                  "value": "Baroness Hotel Music Soundtrack"
+                }
+              }
+            }
+          },
+          "generatedAt": {
+            "type": "str",
+            "value": "2026-12-02T10:09:22.816Z"
+          },
+          "groups": {
+            "type": "array",
+            "length": 4,
+            "item": {
+              "type": "object",
+              "keys": [
+                "count",
+                "dir",
+                "sample",
+                "seconds"
+              ],
+              "shape": {
+                "count": {
+                  "type": "int",
+                  "value": "2"
+                },
+                "dir": {
+                  "type": "str",
+                  "value": "F:\\Documents"
+                },
+                "sample": {
+                  "type": "array",
+                  "length": 2,
+                  "item": {
+                    "type": "str",
+                    "elided": "depth"
+                  }
+                },
+                "seconds": {
+                  "type": "int",
+                  "value": "616"
+                }
+              }
+            }
+          },
+          "referenceCount": {
+            "type": "int",
+            "value": "32"
+          },
+          "scannedCount": {
+            "type": "int",
+            "value": "2180"
+          },
+          "skippedFormat": {
+            "type": "int",
+            "value": "0"
+          },
+          "skippedGame": {
+            "type": "int",
+            "value": "2068"
+          },
+          "version": {
+            "type": "int",
+            "value": "1"
+          }
+        }
+      },
+      "top_level_keys": [
+        "candidates",
+        "generatedAt",
+        "groups",
+        "referenceCount",
+        "scannedCount",
+        "skippedFormat",
+        "skippedGame",
+        "version"
+      ],
+      "first_candidates": {
+        "path": "F:\\Downloaded Files\\Deadlock - Baroness Hotel Music  Soundtrack.mp3",
+        "size": 583318,
+        "ext": ".mp3",
+        "duration": 64.040635,
+        "bitrate": 72868,
+        "name": "Deadlock - Baroness Hotel Music Soundtrack",
+        "title": "Baroness Hotel Music Soundtrack",
+        "artist": "Deadlock",
+        "album": null,
+        "key": "baroness hotel music soundtrack",
+        "match": null
+      },
+      "first_groups": {
+        "dir": "F:\\Documents",
+        "count": 2,
+        "seconds": 616,
+        "sample": [
+          "Fracture.mp3",
+          "FFVII REMAKE Hollow.mp3"
+        ]
+      }
+    },
+    "tmp/approved.json": {
+      "present": true,
+      "bytes": 2260,
+      "parses": true,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "paths"
+        ],
+        "shape": {
+          "paths": {
+            "type": "array",
+            "length": 32,
+            "item": {
+              "type": "str",
+              "value": "F:\\Downloaded Files\\Deadlock - Baroness Hotel Music  Soundtrack.mp3"
+            }
+          }
+        }
+      },
+      "top_level_keys": [
+        "paths"
+      ],
+      "first_paths": "F:\\Downloaded Files\\Deadlock - Baroness Hotel Music  Soundtrack.mp3"
+    },
+    "harness/mcp.json": {
+      "present": true,
+      "bytes": 170,
+      "parses": true,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "mcpServers"
+        ],
+        "shape": {
+          "mcpServers": {
+            "type": "object",
+            "keys": [
+              "sound-registers-devkit"
+            ],
+            "shape": {
+              "sound-registers-devkit": {
+                "type": "object",
+                "keys": [
+                  "args",
+                  "command"
+                ],
+                "shape": {
+                  "args": {
+                    "type": "array",
+                    "length": 1,
+                    "item": {
+                      "type": "str",
+                      "elided": "depth"
+                    }
+                  },
+                  "command": {
+                    "type": "str",
+                    "value": "node"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "top_level_keys": [
+        "mcpServers"
+      ]
+    }
+  },
+  "audio": {
+    "count": 65,
+    "bytes": 772297384,
+    "sample": [
+      "01 - ABBA - Lay All Your Love On Me.mp3",
+      "02 - Unknown Artist - BIRDBRAIN (w OK Glass) feat. Kasane Teto.mp3",
+      "03 - Benny Goodman and His Orchestra - Sing, Sing, Sing.mp3",
+      "04 - Billy Idol - Eyes Without A Face.mp3",
+      "05 - The Servant - Body.mp3",
+      "06 - Duke Ellington - Caravan.mp3",
+      "07 - Spiderbait - Glockenpop.mp3",
+      "08 - Unknown Artist - High Time.mp3",
+      "09 - Jimmy Eat World - The Middle.mp3",
+      "10 - Johnny Cash - You are my Sunshine Original.mp3"
+    ]
+  },
+  "digest": "blake3:d169b099c7ac814149e9b3f33da783de529f06ed7ae70bef21991d5d1104b068"
+}

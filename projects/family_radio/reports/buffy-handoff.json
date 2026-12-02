@@ -1,0 +1,31 @@
+{
+  "schema": "popit.buffy-handoff/1",
+  "written": [
+    {
+      "path": "docs/BUFFY-HANDOFF.md",
+      "bytes": 5438
+    },
+    {
+      "path": "schemas/catalogue-ref.schema.json",
+      "bytes": 1514
+    }
+  ],
+  "schema_validated": true,
+  "validation": "Draft 2020-12, accepts a measured entry",
+  "measured_against": {
+    "library": "F:/Documents/family_sound_registers/tmp/library.json",
+    "entries": 64,
+    "next": 65,
+    "candidates": 37,
+    "references": 32,
+    "audio_files": 65,
+    "audio_bytes": 772243456
+  },
+  "questions_for_buffy": [
+    "is `no` stable across catalogue edits?",
+    "will the library ever carry acoustic fields (f0, formants, brightness)?",
+    "does `match` ever become non-null, and does a blend resolve through it?"
+  ],
+  "scope_correction": "the audio path belongs to Buffy; this office wrote the design docs, schemas, gate and renderer contract only",
+  "digest": "blake3:e0a2d3a1df174f1b9a7f32900d68ec291a8db55c212b71b88a986ad207d52bef"
+}

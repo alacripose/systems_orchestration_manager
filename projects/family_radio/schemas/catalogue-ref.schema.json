@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://family.local/schemas/catalogue-ref.schema.json",
+  "title": "Catalogue reference \u2014 a track named by Buffy's library, not by a path",
+  "description": "A station refers to a track through the family sound catalogue rather than by file path. The catalogue is authoritative for which tracks exist and in what order; a path stored by a station would be a second copy of it and the two would drift. `no` and `key` come from library.json entries; `path` is deliberately not carried.",
+  "type": "object",
+  "required": [
+    "catalogue",
+    "no",
+    "key"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "popit.family-radio.catalogue-ref/1"
+    },
+    "catalogue": {
+      "type": "string",
+      "pattern": "library\\.json$",
+      "description": "the catalogue file this reference resolves against"
+    },
+    "no": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "the entry's sequence number, as library.json records it"
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the entry's map key \u2014 the lower-cased path in library.json"
+    },
+    "digest": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^blake3:",
+      "description": "the entry's content digest, when the catalogue can supply one. Required if `no` is not stable across catalogue edits; nullable until that is answered."
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "schema": "popit.read-buffy-entries/1",
+  "library": {
+    "version": 1,
+    "entries": 64,
+    "next": 65,
+    "entry_fields": []
+  },
+  "candidates": {
+    "version": 1,
+    "generated_at": "2026-12-02T10:09:22.816Z",
+    "scanned": 2180,
+    "references": 32,
+    "skipped_format": 0,
+    "skipped_game": 2068,
+    "count": 37,
+    "fields": [
+      {
+        "field": "path",
+        "types": [
+          "str"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": "F:\\Downloaded Files\\Deadlock - Baroness Hotel Music  Soundtrack.mp3"
+      },
+      {
+        "field": "size",
+        "types": [
+          "int"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": 583318
+      },
+      {
+        "field": "ext",
+        "types": [
+          "str"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": ".mp3"
+      },
+      {
+        "field": "duration",
+        "types": [
+          "float"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": 64.040635
+      },
+      {
+        "field": "bitrate",
+        "types": [
+          "int"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": 72868
+      },
+      {
+        "field": "name",
+        "types": [
+          "str"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": "Deadlock - Baroness Hotel Music Soundtrack"
+      },
+      {
+        "field": "title",
+        "types": [
+          "str"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": "Baroness Hotel Music Soundtrack"
+      },
+      {
+        "field": "artist",
+        "types": [
+          "NoneType",
+          "str"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": "Deadlock"
+      },
+      {
+        "field": "album",
+        "types": [
+          "NoneType"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": null
+      },
+      {
+        "field": "key",
+        "types": [
+          "str"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": "baroness hotel music soundtrack"
+      },
+      {
+        "field": "match",
+        "types": [
+          "NoneType"
+        ],
+        "present_in": 37,
+        "of_rows": 37,
+        "sample": null
+      }
+    ],
+    "groups": [
+      {
+        "dir": "F:\\Documents",
+        "count": 2,
+        "seconds": 616,
+        "sample": [
+          "Fracture.mp3",
+          "FFVII REMAKE Hollow.mp3"
+        ]
+      },
+      {
+        "dir": "F:\\Downloaded Files",
+        "count": 33,
+        "seconds": 14297,
+        "sample": [
+          "Asterisk.mp3",
+          "BIGBANG - LIES(\uac70\uc9d3\ub9d0) MV.mp3",
+          "Billy - Breakin' Shit.mp3",
+          "C418 - Beton.mp3",
+          "Chris Christodoulou - Once in a Lullaby  ROR2 Survivors of the Void (2022).mp3"
+        ]
+      },
+      {
+        "dir": "C:\\Users\\ala\\Music",
+        "count": 1,
+        "seconds": 75,
+        "sample": [
+          "music_hideout_search_155bpm.mp3"
+        ]
+      },
+      {
+        "dir": "C:\\Users\\ala\\Documents\\testport1\\generated\\swf4\\swf4.artifacts\\audio",
+        "count": 1,
+        "seconds": 127,
+        "sample": [
+          "sound-2.mp3"
+        ]
+      }
+    ]
+  },
+  "design_impact": {
+    "claim": "this office's schemas/descriptor.schema.json was derived from a flat survey of 32 mp3s; Buffy's entry shape is the real contract the renderer must consume",
+    "action": "correct the descriptor schema against her entry fields, and target her library rather than a folder"
+  },
+  "digest": "blake3:6b4137185bedf09c6d721847e99996d2bf9c5d59079afd5d34bf6729fb2e35f1"
+}

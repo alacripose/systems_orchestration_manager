@@ -1,0 +1,535 @@
+{
+  "schema": "popit.buffy-audio-library/1",
+  "folder": "F:/Documents/family_sound_registers",
+  "read_by": "this probe, locally; the office root does not contain the folder and the Debian carrier cannot see a Windows path \u2014 the sanctioned shape for reaching outside is a kept probe that does the reaching and receipts through Dispatch",
+  "owner_correction": "Buffy has already been working in that folder and created a better audio ref library; the audio side is hers, the design docs are this office's",
+  "summary": {
+    "audio_files": 64,
+    "audio_bytes": 772283051,
+    "document_files": 79,
+    "other_files": 16,
+    "directories": 6,
+    "oldest": "2026-12-01T09:47:20",
+    "newest": "2026-12-02T04:18:29"
+  },
+  "directories": [
+    ".freebuff",
+    "audio_ref",
+    "harness",
+    "tmp",
+    "tmp/rc",
+    "tmp/rc/cache"
+  ],
+  "documents": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 36489,
+      "mtime": "2026-12-01T09:47:20"
+    },
+    {
+      "path": "harness/mcp.json",
+      "bytes": 170,
+      "mtime": "2026-12-02T04:18:29"
+    },
+    {
+      "path": "tmp/approved.json",
+      "bytes": 2260,
+      "mtime": "2026-12-02T03:26:19"
+    },
+    {
+      "path": "tmp/candidates.json",
+      "bytes": 14236,
+      "mtime": "2026-12-02T03:09:22"
+    },
+    {
+      "path": "tmp/library.json",
+      "bytes": 12380,
+      "mtime": "2026-12-02T04:18:19"
+    },
+    {
+      "path": "tmp/rc/cache/05c9b8a539aebb56.json",
+      "bytes": 110,
+      "mtime": "2026-12-02T02:59:13"
+    },
+    {
+      "path": "tmp/rc/cache/1509c5930fe45d26.json",
+      "bytes": 4770,
+      "mtime": "2026-12-02T02:52:27"
+    },
+    {
+      "path": "tmp/rc/cache/154e8107dab2dbe2.json",
+      "bytes": 113,
+      "mtime": "2026-12-02T02:59:17"
+    },
+    {
+      "path": "tmp/rc/cache/22208bc3477fb222.json",
+      "bytes": 108,
+      "mtime": "2026-12-02T02:59:16"
+    },
+    {
+      "path": "tmp/rc/cache/2446a2c2420c4576.json",
+      "bytes": 109,
+      "mtime": "2026-12-02T02:59:13"
+    },
+    {
+      "path": "tmp/rc/cache/2c8f34c7142e8d2c.json",
+      "bytes": 100,
+      "mtime": "2026-12-02T02:52:25"
+    },
+    {
+      "path": "tmp/rc/cache/31f17c3a55a997a0.json",
+      "bytes": 108,
+      "mtime": "2026-12-02T02:59:07"
+    },
+    {
+      "path": "tmp/rc/cache/33a05f85493738a2.json",
+      "bytes": 116,
+      "mtime": "2026-12-02T02:59:05"
+    },
+    {
+      "path": "tmp/rc/cache/3738db78ea73c3f1.json",
+      "bytes": 117,
+      "mtime": "2026-12-02T02:59:18"
+    },
+    {
+      "path": "tmp/rc/cache/39967d62c0133cfe.json",
+      "bytes": 110,
+      "mtime": "2026-12-02T02:59:30"
+    },
+    {
+      "path": "tmp/rc/cache/3b871a72a5d320b7.json",
+      "bytes": 94,
+      "mtime": "2026-12-02T02:53:30"
+    },
+    {
+      "path": "tmp/rc/cache/3fb3720488adbce0.json",
+      "bytes": 120,
+      "mtime": "2026-12-02T02:59:19"
+    },
+    {
+      "path": "tmp/rc/cache/42ea5fe393290ff8.json",
+      "bytes": 115,
+      "mtime": "2026-12-02T02:59:21"
+    },
+    {
+      "path": "tmp/rc/cache/47df885b991b2dc9.json",
+      "bytes": 106,
+      "mtime": "2026-12-02T02:59:13"
+    },
+    {
+      "path": "tmp/rc/cache/4b97e46594e7ecf7.json",
+      "bytes": 100,
+      "mtime": "2026-12-02T02:56:28"
+    },
+    {
+      "path": "tmp/rc/cache/4c77ca78a1b8f163.json",
+      "bytes": 126,
+      "mtime": "2026-12-02T02:59:27"
+    },
+    {
+      "path": "tmp/rc/cache/4d58e0aee7368b9e.json",
+      "bytes": 106,
+      "mtime": "2026-12-02T02:59:16"
+    },
+    {
+      "path": "tmp/rc/cache/4d98e2556dfbe399.json",
+      "bytes": 116,
+      "mtime": "2026-12-02T02:59:11"
+    },
+    {
+      "path": "tmp/rc/cache/56239d0bc2f89d82.json",
+      "bytes": 125,
+      "mtime": "2026-12-02T02:59:23"
+    },
+    {
+      "path": "tmp/rc/cache/5d8a8e8d31193dc5.json",
+      "bytes": 16149,
+      "mtime": "2026-12-02T02:52:29"
+    },
+    {
+      "path": "tmp/rc/cache/60047aa347eea764.json",
+      "bytes": 107,
+      "mtime": "2026-12-02T02:59:27"
+    },
+    {
+      "path": "tmp/rc/cache/62441e4c723f301e.json",
+      "bytes": 110,
+      "mtime": "2026-12-02T02:59:11"
+    },
+    {
+      "path": "tmp/rc/cache/62705b96cf5fe547.json",
+      "bytes": 106,
+      "mtime": "2026-12-02T02:59:18"
+    },
+    {
+      "path": "tmp/rc/cache/64b117e9a2edc5f1.json",
+      "bytes": 139,
+      "mtime": "2026-12-02T02:59:30"
+    },
+    {
+      "path": "tmp/rc/cache/656ee13416e56f5f.json",
+      "bytes": 119,
+      "mtime": "2026-12-02T02:59:19"
+    },
+    {
+      "path": "tmp/rc/cache/6576fa51c2c2dc0c.json",
+      "bytes": 114,
+      "mtime": "2026-12-02T02:54:09"
+    },
+    {
+      "path": "tmp/rc/cache/67781bfab8fb4206.json",
+      "bytes": 110,
+      "mtime": "2026-12-02T02:59:17"
+    },
+    {
+      "path": "tmp/rc/cache/6bfbec1362a79ff1.json",
+      "bytes": 108,
+      "mtime": "2026-12-02T02:59:08"
+    },
+    {
+      "path": "tmp/rc/cache/6c06d614fd5b97f6.json",
+      "bytes": 109,
+      "mtime": "2026-12-02T02:59:11"
+    },
+    {
+      "path": "tmp/rc/cache/6f71f90feefb6e2a.json",
+      "bytes": 105,
+      "mtime": "2026-12-02T02:59:16"
+    },
+    {
+      "path": "tmp/rc/cache/727bc560823b33d4.json",
+      "bytes": 108,
+      "mtime": "2026-12-02T02:59:16"
+    },
+    {
+      "path": "tmp/rc/cache/7351efae374115a1.json",
+      "bytes": 116,
+      "mtime": "2026-12-02T02:59:19"
+    },
+    {
+      "path": "tmp/rc/cache/78a2f41fb38fc71f.json",
+      "bytes": 112,
+      "mtime": "2026-12-02T02:59:31"
+    },
+    {
+      "path": "tmp/rc/cache/7beeaf3539b65861.json",
+      "bytes": 111,
+      "mtime": "2026-12-02T02:59:17"
+    },
+    {
+      "path": "tmp/rc/cache/7c84dd51db19bf33.json",
+      "bytes": 108,
+      "mtime": "2026-12-02T02:59:13"
+    },
+    {
+      "path": "tmp/rc/cache/7e4eb7a4cf01ddde.json",
+      "bytes": 117,
+      "mtime": "2026-12-02T02:59:07"
+    },
+    {
+      "path": "tmp/rc/cache/7e718b910a4844a7.json",
+      "bytes": 115,
+      "mtime": "2026-12-02T02:59:17"
+    },
+    {
+      "path": "tmp/rc/cache/7f0a94adefd07ff3.json",
+      "bytes": 107,
+      "mtime": "2026-12-02T02:53:34"
+    },
+    {
+      "path": "tmp/rc/cache/81e3787e339cf262.json",
+      "bytes": 112,
+      "mtime": "2026-12-02T02:59:08"
+    },
+    {
+      "path": "tmp/rc/cache/8d6a0d5cc88a4f9a.json",
+      "bytes": 91,
+      "mtime": "2026-12-02T02:52:24"
+    },
+    {
+      "path": "tmp/rc/cache/8d9b91eb4b6e6250.json",
+      "bytes": 105,
+      "mtime": "2026-12-02T02:59:16"
+    },
+    {
+      "path": "tmp/rc/cache/8e3073c8a9afa992.json",
+      "bytes": 109,
+      "mtime": "2026-12-02T02:59:11"
+    },
+    {
+      "path": "tmp/rc/cache/8e97630be1b1d9f7.json",
+      "bytes": 98,
+      "mtime": "2026-12-02T02:52:25"
+    },
+    {
+      "path": "tmp/rc/cache/92b87377abd97249.json",
+      "bytes": 105,
+      "mtime": "2026-12-02T02:52:25"
+    },
+    {
+      "path": "tmp/rc/cache/9684e7e8175f2a3f.json",
+      "bytes": 114,
+      "mtime": "2026-12-02T02:56:28"
+    },
+    {
+      "path": "tmp/rc/cache/96b1dbd4c51f972d.json",
+      "bytes": 118,
+      "mtime": "2026-12-02T02:59:03"
+    },
+    {
+      "path": "tmp/rc/cache/9cf1115229e11d08.json",
+      "bytes": 103,
+      "mtime": "2026-12-02T02:53:30"
+    },
+    {
+      "path": "tmp/rc/cache/9da3943393f3fb36.json",
+      "bytes": 112,
+      "mtime": "2026-12-02T02:59:20"
+    },
+    {
+      "path": "tmp/rc/cache/9fb528b2315c2475.json",
+      "bytes": 109,
+      "mtime": "2026-12-02T02:59:16"
+    },
+    {
+      "path": "tmp/rc/cache/a85ea20044d2e501.json",
+      "bytes": 109,
+      "mtime": "2026-12-02T02:59:16"
+    },
+    {
+      "path": "tmp/rc/cache/aa359b5900e3ad17.json",
+      "bytes": 106,
+      "mtime": "2026-12-02T02:59:05"
+    },
+    {
+      "path": "tmp/rc/cache/aa7323d52cfd68d5.json",
+      "bytes": 107,
+      "mtime": "2026-12-02T02:59:03"
+    },
+    {
+      "path": "tmp/rc/cache/b1772551fa9eedd0.json",
+      "bytes": 112,
+      "mtime": "2026-12-02T02:59:27"
+    },
+    {
+      "path": "tmp/rc/cache/b8c6af7ad7311ba8.json",
+      "bytes": 109,
+      "mtime": "2026-12-02T02:59:13"
+    },
+    {
+      "path": "tmp/rc/cache/b9f6f1cf317ddeaa.json",
+      "bytes": 100,
+      "mtime": "2026-12-02T02:53:24"
+    },
+    {
+      "path": "tmp/rc/cache/c014db26bd014e68.json",
+      "bytes": 101,
+      "mtime": "2026-12-02T02:59:02"
+    },
+    {
+      "path": "tmp/rc/cache/c0ab4a16e9aec276.json",
+      "bytes": 113,
+      "mtime": "2026-12-02T02:59:13"
+    },
+    {
+      "path": "tmp/rc/cache/c3e2e2b2ee6c6633.json",
+      "bytes": 117,
+      "mtime": "2026-12-02T02:55:54"
+    },
+    {
+      "path": "tmp/rc/cache/c440e775e818cc0e.json",
+      "bytes": 110,
+      "mtime": "2026-12-02T02:59:13"
+    },
+    {
+      "path": "tmp/rc/cache/c999fc90345a8a88.json",
+      "bytes": 110,
+      "mtime": "2026-12-02T02:59:03"
+    },
+    {
+      "path": "tmp/rc/cache/cb78eaa2bb225b96.json",
+      "bytes": 107,
+      "mtime": "2026-12-02T02:52:24"
+    },
+    {
+      "path": "tmp/rc/cache/cbebb3bb89d367fe.json",
+      "bytes": 113,
+      "mtime": "2026-12-02T02:59:19"
+    },
+    {
+      "path": "tmp/rc/cache/cdrive-extra.json",
+      "bytes": 4117,
+      "mtime": "2026-12-02T03:09:13"
+    },
+    {
+      "path": "tmp/rc/cache/d13941b7d7959f6e.json",
+      "bytes": 113,
+      "mtime": "2026-12-02T02:59:11"
+    },
+    {
+      "path": "tmp/rc/cache/d67854242b1d8357.json",
+      "bytes": 116,
+      "mtime": "2026-12-02T02:59:02"
+    },
+    {
+      "path": "tmp/rc/cache/daf7fe31a41aca15.json",
+      "bytes": 108,
+      "mtime": "2026-12-02T02:59:09"
+    },
+    {
+      "path": "tmp/rc/cache/e1dc7e8d36e85de3.json",
+      "bytes": 105,
+      "mtime": "2026-12-02T02:52:24"
+    },
+    {
+      "path": "tmp/rc/cache/e79c87ed97780ce0.json",
+      "bytes": 100,
+      "mtime": "2026-12-02T02:53:26"
+    },
+    {
+      "path": "tmp/rc/cache/ecf063f827eb3051.json",
+      "bytes": 117,
+      "mtime": "2026-12-02T02:59:27"
+    },
+    {
+      "path": "tmp/rc/cache/eed1bfde70e724e2.json",
+      "bytes": 495481,
+      "mtime": "2026-12-02T02:55:46"
+    },
+    {
+      "path": "tmp/rc/cache/f6ebb2269338ebea.json",
+      "bytes": 109,
+      "mtime": "2026-12-02T02:59:03"
+    },
+    {
+      "path": "tmp/ref-index.json",
+      "bytes": 10859,
+      "mtime": "2026-12-02T02:57:48"
+    },
+    {
+      "path": "tmp/rejected.json",
+      "bytes": 614,
+      "mtime": "2026-12-02T04:17:09"
+    },
+    {
+      "path": "tmp/scan.json",
+      "bytes": 405200,
+      "mtime": "2026-12-02T03:09:14"
+    }
+  ],
+  "audio_sample": [
+    {
+      "path": "audio_ref/01 - ABBA - Lay All Your Love On Me.mp3",
+      "bytes": 8987239,
+      "mtime": "2026-12-02T02:15:59"
+    },
+    {
+      "path": "audio_ref/02 - Unknown Artist - BIRDBRAIN (w OK Glass) feat. Kasane Teto.mp3",
+      "bytes": 8183100,
+      "mtime": "2026-12-02T02:16:25"
+    },
+    {
+      "path": "audio_ref/03 - Benny Goodman and His Orchestra - Sing, Sing, Sing.mp3",
+      "bytes": 16701119,
+      "mtime": "2026-12-02T02:42:57"
+    },
+    {
+      "path": "audio_ref/04 - Billy Idol - Eyes Without A Face.mp3",
+      "bytes": 9426913,
+      "mtime": "2026-12-02T02:46:08"
+    },
+    {
+      "path": "audio_ref/05 - The Servant - Body.mp3",
+      "bytes": 9072445,
+      "mtime": "2026-12-02T04:07:09"
+    },
+    {
+      "path": "audio_ref/06 - Duke Ellington - Caravan.mp3",
+      "bytes": 10541176,
+      "mtime": "2026-12-02T04:03:09"
+    },
+    {
+      "path": "audio_ref/07 - Spiderbait - Glockenpop.mp3",
+      "bytes": 6397502,
+      "mtime": "2026-12-02T03:26:32"
+    },
+    {
+      "path": "audio_ref/08 - Unknown Artist - High Time.mp3",
+      "bytes": 6777859,
+      "mtime": "2026-12-02T03:26:53"
+    },
+    {
+      "path": "audio_ref/09 - Jimmy Eat World - The Middle.mp3",
+      "bytes": 5541580,
+      "mtime": "2026-12-02T03:27:04"
+    },
+    {
+      "path": "audio_ref/10 - Johnny Cash - You are my Sunshine Original.mp3",
+      "bytes": 6576452,
+      "mtime": "2026-12-02T03:27:23"
+    },
+    {
+      "path": "audio_ref/11 - Ken Ashcorp - Black Lily - Lone Wolf Karaoke.mp3",
+      "bytes": 7593769,
+      "mtime": "2026-12-02T03:27:46"
+    },
+    {
+      "path": "audio_ref/12 - Lady Gaga - Poker Face.mp3",
+      "bytes": 6838078,
+      "mtime": "2026-12-02T03:27:57"
+    },
+    {
+      "path": "audio_ref/13 - Ladytron - Ghosts.mp3",
+      "bytes": 9049900,
+      "mtime": "2026-12-02T03:28:15"
+    },
+    {
+      "path": "audio_ref/14 - LittleBigPlanet Karting Soundtrack - The Pod.mp3",
+      "bytes": 11687261,
+      "mtime": "2026-12-02T03:28:48"
+    },
+    {
+      "path": "audio_ref/15 - Lorn - Sega Sunset.mp3",
+      "bytes": 5696182,
+      "mtime": "2026-12-02T03:28:57"
+    },
+    {
+      "path": "audio_ref/16 - Mick Rippon - Alone (M5v-alon.it).mp3",
+      "bytes": 6985199,
+      "mtime": "2026-12-02T03:29:09"
+    },
+    {
+      "path": "audio_ref/17 - Tim Haywood - Monkey Hermanos.mp3",
+      "bytes": 3023779,
+      "mtime": "2026-12-02T03:29:19"
+    },
+    {
+      "path": "audio_ref/18 - Noble Oak - Twenty Past Four.mp3",
+      "bytes": 10445055,
+      "mtime": "2026-12-02T03:29:48"
+    },
+    {
+      "path": "audio_ref/19 - Tim Haywood - Pop Goes The Camo.mp3",
+      "bytes": 4674723,
+      "mtime": "2026-12-02T03:29:57"
+    },
+    {
+      "path": "audio_ref/20 - Porter Robinson - Secret Sky Set (2020).mp3",
+      "bytes": 139969792,
+      "mtime": "2026-12-02T03:36:42"
+    }
+  ],
+  "audio_extensions": [
+    ".mp3"
+  ],
+  "git": {
+    "log": [
+      "fatal: not a git repository (or any of the parent directories): .git"
+    ],
+    "status": [
+      "fatal: not a git repository (or any of the parent directories): .git"
+    ],
+    "head": "fatal: not a git repository (or any of the parent directories): .git"
+  },
+  "digest": "blake3:ad47ba3f446e6ed69a08012deb0efada725ac766293bd09b7a89f08247960f05"
+}
