@@ -1,0 +1,11 @@
+{
+  "globs": [
+    "reports/dzn-prereqs.json",
+    "reports/dzn-build.json",
+    "reports/wsl-probe.json"
+  ],
+  "why": "written by probes/dzn_prereqs.py, probes/dzn_build.py and probes/wsl_probe.py, which run inside the Debian distro; a script's output cannot be a write_file call, so it is declared here and an undeclared one is still act-outside-kit",
+  "schema": "popit.kit-artifacts/1",
+  "declared_at": "2026-12-02",
+  "digest": "blake3:8f4510dea627760d5a17b288fc645aefb6f7c1e87a37a64b968ec0baf9807fa8"
+}

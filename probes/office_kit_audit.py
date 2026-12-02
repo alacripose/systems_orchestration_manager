@@ -42,18 +42,27 @@ PROJECTS = OWN / "projects"
 WRITING_TOOLS = ("write_file", "run_script")
 
 
-def written_paths(rows: list[dict]) -> tuple[set[str], set[str]]:
-    """Split the ledger's writes into exact file paths and directory roots a script could write into.
+def written_paths(rows: list[dict]) -> tuple[set[str], set[str], set[str]]:
+    """Split the ledger's writes into exact file paths, declared artifact globs, and run roots.
 
-    A `write_file` row names its exact target. A `run_script` row names only the script, but the
-    script writes wherever it likes: `probes/wsl_probe.py` writes `reports/wsl-probe.json`, which is
-    a sibling directory of the script, not a child. Attributing a run to the script's own parent
-    therefore missed that file and the audit reported `act-outside-kit` for a file the kit had in
-    fact carried. A run is attributable to the **project root** it ran inside, which is what this
-    resolves: the nearest directory that is a direct child of `projects/`.
+    A `write_file` row names its exact target. A `run_script` row names only the script — and a
+    script writes whatever it likes, so attributing a whole project root to one run (the previous
+    version of this function) exempts files that were never written by the kit at all. Measured: a
+    single `run_script` row for `projects/nvbridge/probes/wsl_probe.py` made this audit report
+    `every project file has a kit receipt` while five probes had been written straight from the
+    editor. That is the audit passing by accident, which is worse than failing.
+
+    So a run now exempts only:
+      * the script's own path, and
+      * paths matching a glob the project **declares** in `.kit-artifacts.json`, written through
+        the kit itself.
+
+    An artifact a script leaves without being declared is `act-outside-kit`, and the declaration is
+    the place to fix it — which keeps the exemption falsifiable instead of blanket.
     """
     files: set[str] = set()
-    roots: set[str] = set()
+    globs: set[str] = set()
+    scripts: set[str] = set()
     for row in rows:
         if row.get("kind") != "call" or row.get("tool") not in WRITING_TOOLS:
             continue
@@ -66,15 +75,24 @@ def written_paths(rows: list[dict]) -> tuple[set[str], set[str]]:
         if row.get("tool") == "write_file":
             files.add(resolved.as_posix())
             continue
-        # Find the project root this script lives under, so anything it writes inside that project
-        # is attributable to the kit's run of it.
-        project_root = None
-        for parent in resolved.parents:
-            if parent.parent == PROJECTS.resolve():
-                project_root = parent
-                break
-        roots.add((project_root or resolved.parent).as_posix())
-    return files, roots
+        scripts.add(resolved.as_posix())
+    # Declarations: each project may list artifact globs its kit-run scripts produce.
+    for declaration in sorted(PROJECTS.glob("*/.kit-artifacts.json")):
+        try:
+            payload = json.loads(declaration.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        project = declaration.parent.resolve().as_posix()
+        for pattern in payload.get("globs") or []:
+            globs.add(f"{project}/{pattern}")
+    return files, globs, scripts
+
+
+def matches_glob(path: str, patterns: set[str]) -> bool:
+    """Match a resolved path against declared artifact globs (fnmatch semantics)."""
+    import fnmatch
+
+    return any(fnmatch.fnmatch(path, pattern) for pattern in patterns)
 
 
 def main(argv: list[str]) -> int:
@@ -102,8 +120,8 @@ def main(argv: list[str]) -> int:
     check("the office's acts are in the chain", bool(acts) and bool(calls),
           f"act={len(acts)} call={len(calls)}", "office-acts-absent")
 
-    # 3. Every file in the work product has a receipt.
-    files, roots = written_paths(rows)
+    # 3. Every file in the work product has a receipt or a declared artifact glob.
+    files, globs, scripts = written_paths(rows)
     unaccounted: list[str] = []
     accounted = 0
     if PROJECTS.is_dir():
@@ -111,7 +129,7 @@ def main(argv: list[str]) -> int:
             if not path.is_file():
                 continue
             resolved = path.resolve().as_posix()
-            if resolved in files or any(resolved.startswith(root + "/") for root in roots):
+            if resolved in files or resolved in scripts or matches_glob(resolved, globs):
                 accounted += 1
             else:
                 unaccounted.append(path.relative_to(OWN).as_posix())
