@@ -95,10 +95,14 @@ def main(argv: list[str]) -> int:
     # base64 — one line, no quotes, no `>` inside a quoted string, so the driver's shell cannot mangle
     # it. This is the append itself, not a preparation of one.
     local = PROJECT / "reports" / "authority-row.jsonl"
-    local.write_text(line + "\n", encoding="utf-8")
+    dispatch = Dispatch(OWN, ledger)
+    # Through the kit, not beside it: this probe's earlier version wrote this file with a bare
+    # `write_text` and the office audit caught it as `act-outside-kit`. The row is office data, so it
+    # belongs in the office's ledger of writes like every other byte here.
+    dispatch.call("write_file", {"path": f"{BASE}/reports/authority-row.jsonl",
+                                 "content": line + "\n"})
     import base64
     payload_b64 = base64.b64encode((line + "\n").encode("utf-8")).decode("ascii")
-    dispatch = Dispatch(OWN, ledger)
 
     append = {"state": "not-attempted", "refusal": ""}
     if not present:

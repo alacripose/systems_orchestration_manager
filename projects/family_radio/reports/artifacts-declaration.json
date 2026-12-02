@@ -1,0 +1,12 @@
+{
+  "schema": "popit.family-radio.artifacts/1",
+  "declared": [
+    "tools/__pycache__/*.pyc"
+  ],
+  "matched": [
+    "tools/__pycache__/gate.cpython-313.pyc"
+  ],
+  "bytes": 749,
+  "authority_row_now_through_kit": true,
+  "digest": "blake3:6b2705a5416b9e86dadfd3fb1975c4b5fb027dc39d1073d95d4d7a5299d60b2a"
+}
