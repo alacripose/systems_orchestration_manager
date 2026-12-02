@@ -173,6 +173,21 @@
       }
     },
     {
+      "clause": "the bodies move, and each body type moves at its own rate",
+      "pass": true,
+      "evidence": {
+        "bodies_animating": 4,
+        "phase_per_tick": {
+          "sprite": 0.12,
+          "drone": 0.32,
+          "courier": 0.22,
+          "ear": 0.07
+        },
+        "ranks_match_intent": true,
+        "note": "sampling window position said the bodies were still; a desktop body stays anchored and moves inside its frame"
+      }
+    },
+    {
       "clause": "the body probes through a civilian driver and leaves a signed receipt",
       "pass": true,
       "evidence": {
@@ -256,8 +271,8 @@
         "task": "task-32260fb5",
         "fleet_status": "done",
         "chars_typed": 2277,
-        "composer_chars_now": 221,
-        "composer_now_holds": "Stop the other harness that keeps answering as Buffy on the commons ca",
+        "composer_chars_now": 0,
+        "composer_now_holds": "(empty)",
         "note": "composer holding text now is the owner's own next instruction, not a failed submission"
       }
     }

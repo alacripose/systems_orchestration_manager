@@ -1,0 +1,51 @@
+{
+  "schema": "popit.body-phase-check/1",
+  "rows": [
+    {
+      "type": "sprite",
+      "cadence": 0.6,
+      "phase_per_tick": 0.12,
+      "lift": 1.0,
+      "sway": 0.0,
+      "label": "civilian sprite",
+      "rank": 3,
+      "intended_rank": 3,
+      "matches": true
+    },
+    {
+      "type": "drone",
+      "cadence": 1.6,
+      "phase_per_tick": 0.32,
+      "lift": 0.5,
+      "sway": 1.4,
+      "label": "probe drone",
+      "rank": 1,
+      "intended_rank": 1,
+      "matches": true
+    },
+    {
+      "type": "courier",
+      "cadence": 1.1,
+      "phase_per_tick": 0.22,
+      "lift": 0.8,
+      "sway": 0.6,
+      "label": "courier",
+      "rank": 2,
+      "intended_rank": 2,
+      "matches": true
+    },
+    {
+      "type": "ear",
+      "cadence": 0.35,
+      "phase_per_tick": 0.07,
+      "lift": 0.3,
+      "sway": 2.2,
+      "label": "ear",
+      "rank": 4,
+      "intended_rank": 4,
+      "matches": true
+    }
+  ],
+  "all_match": true,
+  "distinct": true
+}

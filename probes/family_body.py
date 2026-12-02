@@ -118,14 +118,22 @@ FONT_PX = 9
 # cycle with its own probe.
 BODY_TYPES = {
     "sprite": {"head": 0.30, "torso": 0.42, "width": 0.55, "legs": 0.22,
-               "pin_size": 0.62, "eyes": True, "label": "civilian sprite"},
+               "pin_size": 0.62, "eyes": True, "label": "civilian sprite",
+               # A person breathes slowly and evenly.
+               "cadence": 0.6, "lift": 1.0, "sway": 0.0},
     "drone": {"head": 0.0, "torso": 0.30, "width": 0.86, "legs": 0.16,
               "pin_size": 0.42, "eyes": False, "label": "probe drone",
-              "hull": 0.34, "struts": 4},
+              "hull": 0.34, "struts": 4,
+              # A machine hovers: a fast, small, steady lift with a lateral sway, and no breathing.
+              "cadence": 1.6, "lift": 0.5, "sway": 1.4},
     "courier": {"head": 0.22, "torso": 0.50, "width": 0.42, "legs": 0.26,
-                "pin_size": 0.50, "eyes": True, "label": "courier", "packet": True},
+                "pin_size": 0.50, "eyes": True, "label": "courier", "packet": True,
+                # A courier is impatient: quick shallow breaths, a little shift of weight.
+                "cadence": 1.1, "lift": 0.8, "sway": 0.6},
     "ear": {"head": 0.0, "torso": 0.26, "width": 0.78, "legs": 0.10,
-            "pin_size": 0.36, "eyes": False, "label": "ear", "dish": True},
+            "pin_size": 0.36, "eyes": False, "label": "ear", "dish": True,
+            # An ear leans toward what it hears: very slow, wide arc, almost no vertical.
+            "cadence": 0.35, "lift": 0.3, "sway": 2.2},
 }
 
 LANE_FOR = {"lattice": "sprite", "buffy": "courier", "qwen": "ear", "alacrity": "drone"}
@@ -723,7 +731,10 @@ class FamilyBody(QWidget):
             self.steps = 0
             y = self.floor + 8
         else:
-            self.phase += 0.2
+            # The resting cadence belongs to the type, so a drone hovers fast and shallow while an
+            # ear leans slowly and wide. Every pose advanced `phase` by its own fixed amount, which
+            # made four body types animate in step — the same rhythm in four silhouettes.
+            self.phase += 0.2 * float(self.type_spec.get("cadence", 1.0))
             self.steps = 0
             y = self.floor
         self.move(int(x), int(y))
@@ -782,9 +793,18 @@ class FamilyBody(QWidget):
         returning to rest while pressed. Here the pose supplies the transform, so a walking
         body lifts with its stride instead of inventing an animation curve.
         """
-        cx = ink_area.center().x()
-        lift = math.sin(self.phase) * LIFT if self.pose in ("walk", "turn") else 0.0
+        # The lift is the pinned control's own motion — `translateY(-1px)` on hover — so it belongs
+        # to every pose, not only a stride. It was gated on walk/turn, which left a resting body
+        # with no vertical motion at all; the type's own amplitude then decides how much of it a
+        # given silhouette shows.
         spec = self.type_spec
+        type_lift = float(spec.get("lift", 1.0))
+        amplitude = LIFT * type_lift * (1.0 if self.pose in ("walk", "turn") else 0.6)
+        lift = math.sin(self.phase) * amplitude
+        # A drone hovers and an ear leans; a person does not sway sideways when standing. The sway
+        # rides the same phase as the lift so the motion is one gesture, not two animations.
+        sway = math.sin(self.phase * 0.5) * float(spec.get("sway", 0.0))
+        cx = ink_area.center().x() + sway
         top = ink_area.top() + 44 + lift
         bottom = ink_area.bottom() - 30
         span = max(24.0, bottom - top)
@@ -867,9 +887,15 @@ class FamilyBody(QWidget):
                 card(leg_w, leg_h, cx + side * torso_w * 0.26 - leg_w / 2 + offset,
                      torso_bottom, ink, GROUND, 1.1)
         else:
+            # A resting body still breathes. Both the leg swing and the body lift were gated on
+            # walk/turn, so at rest every body was a still picture apart from an eye blink:
+            # `body_anim_check.py` measured 82-140 changed pixels out of 36,608, a 0.2% flicker.
+            # The motion token is not a walking animation, it is the cadence of the surface, so a
+            # body that is standing still should keep its own slow rise and settle.
+            breathe = math.sin(self.phase) * 1.2
             for side in (-1, 1):
-                card(leg_w, leg_h, cx + side * torso_w * 0.26 - leg_w / 2,
-                     torso_bottom, ink, GROUND, 1.1)
+                card(leg_w, leg_h + breathe, cx + side * torso_w * 0.26 - leg_w / 2,
+                     torso_bottom - breathe, ink, GROUND, 1.1)
 
         # A drone carries a hull plate above the torso: the wide flattened card that reads as a
         # chassis. An ear carries a dish instead, so a listening lane is not mistaken for a walker.

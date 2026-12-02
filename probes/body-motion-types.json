@@ -1,0 +1,50 @@
+{
+  "schema": "popit.body-motion-types/1",
+  "samples": 10,
+  "interval": 0.22,
+  "bodies": [
+    {
+      "pid": 24724,
+      "state": "sampled",
+      "samples": 10,
+      "mean_delta": 2186.9,
+      "max_delta": 2473,
+      "flip_rate": 1.0,
+      "changed_ratio": 0.0828,
+      "lift_span": 143
+    },
+    {
+      "pid": 10976,
+      "state": "sampled",
+      "samples": 10,
+      "mean_delta": 1136.0,
+      "max_delta": 1590,
+      "flip_rate": 1.0,
+      "changed_ratio": 0.0728,
+      "lift_span": 143
+    },
+    {
+      "pid": 18268,
+      "state": "sampled",
+      "samples": 10,
+      "mean_delta": 1169.8,
+      "max_delta": 1429,
+      "flip_rate": 1.0,
+      "changed_ratio": 0.0404,
+      "lift_span": 127
+    },
+    {
+      "pid": 25052,
+      "state": "sampled",
+      "samples": 10,
+      "mean_delta": 463.7,
+      "max_delta": 722,
+      "flip_rate": 0.889,
+      "changed_ratio": 0.0291,
+      "lift_span": 107
+    }
+  ],
+  "distinct_cadence": true,
+  "distinct_lift": false,
+  "note": "four silhouettes on one rhythm are one body in four costumes"
+}

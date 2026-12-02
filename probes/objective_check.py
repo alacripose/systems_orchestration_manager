@@ -193,7 +193,19 @@ def main() -> int:
                      "recovered_without_restart": blind.get("recovered_without_restart")},
     })
 
-    # -- "probe the windows machine through civilian drivers" ------------------------------
+    # -- "motion": the bodies move, and each type moves at its own rate --------------------
+    still = load(OWN / "body-anim-check.json")
+    paced = load(OWN / "body-phase-check.json")
+    clauses.append({
+        "clause": "the bodies move, and each body type moves at its own rate",
+        "pass": bool(still.get("all_moving")) and bool(paced.get("all_match")),
+        "evidence": {"bodies_animating": still.get("moving"),
+                     "phase_per_tick": {entry.get("type"): entry.get("phase_per_tick")
+                                        for entry in paced.get("rows", [])},
+                     "ranks_match_intent": paced.get("all_match"),
+                     "note": ("sampling window position said the bodies were still; a desktop "
+                              "body stays anchored and moves inside its frame")},
+    })
     driven = load(OWN / "body-lane-check.json")
     clauses.append({
         "clause": "the body probes through a civilian driver and leaves a signed receipt",

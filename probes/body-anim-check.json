@@ -1,0 +1,41 @@
+{
+  "schema": "popit.body-anim-check/1",
+  "seconds": 3.0,
+  "bodies": [
+    {
+      "pid": 26772,
+      "changed_pixels": 1858,
+      "fraction_changed": 0.0508,
+      "frames": 2,
+      "row_span": 155,
+      "moving": true
+    },
+    {
+      "pid": 24896,
+      "changed_pixels": 2071,
+      "fraction_changed": 0.0566,
+      "frames": 2,
+      "row_span": 156,
+      "moving": true
+    },
+    {
+      "pid": 7060,
+      "changed_pixels": 1331,
+      "fraction_changed": 0.0364,
+      "frames": 2,
+      "row_span": 149,
+      "moving": true
+    },
+    {
+      "pid": 27132,
+      "changed_pixels": 1248,
+      "fraction_changed": 0.0341,
+      "frames": 2,
+      "row_span": 147,
+      "moving": true
+    }
+  ],
+  "moving": 4,
+  "all_moving": true,
+  "note": "a body that is a still picture changes no pixels"
+}

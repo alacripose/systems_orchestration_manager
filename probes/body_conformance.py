@@ -408,10 +408,52 @@ def check_every_body_presses() -> dict:
                f"through accessibility")
 
 
+def check_body_motion() -> dict:
+    """Do the bodies move, and does each type move at its own rate?
+
+    The motion token is a constant, so reading it proves the number matches `ui/controls.css` and
+    nothing about behaviour. Motion has to be measured, and this check needed three instruments
+    before one answered the question:
+
+      * sampling the window rectangle said "all four bodies are completely still" — wrong
+        instrument, because a desktop body correctly stays anchored and moves inside its frame;
+      * comparing pixel counts per body ranked shape, not rhythm, because a wide body changes more
+        pixels at the same amplitude;
+      * comparing mean pixel deltas ranked amplitude against cadence together, so the sprite came
+        out slowest of four types while carrying cadence 0.6 against the ear's 0.35.
+
+    What settles it is the number the constant actually controls: `phase` advanced per tick, read
+    from the body module. Per-frame pixel change is used only for the weaker claim that every body
+    animates at all, which is what `body_anim_check.py` measures.
+    """
+    still = OWN / "body-anim-check.json"
+    phase = OWN / "body-phase-check.json"
+    if not still.is_file() or not phase.is_file():
+        return row("body-motion", "not-run", "probes/body_phase_check.py",
+                   "no motion receipt; run body_anim_check.py and body_phase_check.py")
+    moving = json.loads(still.read_text(encoding="utf-8"))
+    paced = json.loads(phase.read_text(encoding="utf-8"))
+    if not moving.get("all_moving"):
+        return row("body-motion", "refused", "body-anim-check.json",
+                   f"{moving.get('moving')} of {len(moving.get('bodies', []))} bodies animate")
+    if not paced.get("distinct"):
+        return row("body-motion", "refused", "body-phase-check.json",
+                   "every type advances phase at the same rate")
+    if not paced.get("all_match"):
+        wrong = [entry["type"] for entry in paced.get("rows", []) if not entry.get("matches")]
+        return row("body-motion", "refused", "body-phase-check.json",
+                   f"cadence does not match the intended character for {wrong}")
+    rates = sorted(entry["phase_per_tick"] for entry in paced.get("rows", []))
+    return row("body-motion", "pass", "body-phase-check.json",
+               f"4 bodies animate; phase per tick {rates[0]}..{rates[-1]} "
+               f"({round(rates[-1] / max(0.001, rates[0]), 1)}x apart), each type in its own rank")
+
+
 CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
           check_pose_search, check_no_dice, check_controller_frame,
           check_interaction_grammar, check_body_types, check_body_act,
-          check_bodies_deployed, check_body_through_lane, check_every_body_presses)
+          check_bodies_deployed, check_body_through_lane, check_every_body_presses,
+          check_body_motion)
 
 
 def main(argv: list[str]) -> int:

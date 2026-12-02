@@ -1,0 +1,70 @@
+{
+  "schema": "popit.body-motion-check/1",
+  "seconds": 12.0,
+  "interval": 0.08,
+  "frames": 12,
+  "bodies": [
+    {
+      "pid": 22356,
+      "title": "python3",
+      "samples": 12,
+      "distinct_positions": 1,
+      "x_min": 1109,
+      "x_max": 1109,
+      "travel": 0,
+      "y_min": 827,
+      "y_max": 827,
+      "y_drift": 0
+    },
+    {
+      "pid": 25096,
+      "title": "python3",
+      "samples": 12,
+      "distinct_positions": 1,
+      "x_min": 1315,
+      "x_max": 1315,
+      "travel": 0,
+      "y_min": 827,
+      "y_max": 827,
+      "y_drift": 0
+    },
+    {
+      "pid": 22196,
+      "title": "python3",
+      "samples": 12,
+      "distinct_positions": 1,
+      "x_min": 1521,
+      "x_max": 1521,
+      "travel": 0,
+      "y_min": 827,
+      "y_max": 827,
+      "y_drift": 0
+    },
+    {
+      "pid": 26320,
+      "title": "python3",
+      "samples": 12,
+      "distinct_positions": 1,
+      "x_min": 1727,
+      "x_max": 1727,
+      "travel": 0,
+      "y_min": 827,
+      "y_max": 827,
+      "y_drift": 0
+    }
+  ],
+  "moving": 0,
+  "all_moving": false,
+  "travels": {
+    "22356": 0,
+    "25096": 0,
+    "22196": 0,
+    "26320": 0
+  },
+  "vertical_drift": {
+    "22356": 0,
+    "25096": 0,
+    "22196": 0,
+    "26320": 0
+  }
+}
