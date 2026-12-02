@@ -12389,3 +12389,35 @@
 {"at": 1796250522.8706923, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
 {"at": 1796250527.8887632, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
 {"at": 1796250532.9243317, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250537.9536414, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250542.981089, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250548.0240119, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250553.053744, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250558.0998328, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250563.1209486, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250568.1620424, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250573.185922, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250578.2180924, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250583.2509465, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250588.2821188, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250593.3142562, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250598.338421, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250603.3612914, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250608.3823812, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250613.4165182, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250618.4436018, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250623.4736676, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250628.4833968, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250633.5104804, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250638.5346577, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250643.558896, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250648.5741973, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250653.611272, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250658.64652, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250663.6602366, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796250667.6763358, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-session-unknown: callbridge-735b2b139614c5f8"}}
+{"at": 1796250667.7438323, "event": "rejoined", "session": "callbridge-c8127fa327f65225", "was": "callbridge-735b2b139614c5f8"}
+{"at": 1796250670.774998, "event": "heard", "from": "you", "text": "I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. I'm going to do it. ", "cursor": 45666}
+{"at": 1796250670.7754755, "event": "heard", "from": "you", "text": "Thank you.", "cursor": 45666}
+{"at": 1796250670.7757716, "event": "heard", "from": "Lattice", "text": "No problem! Have a great day.", "cursor": 45666}
+{"at": 1796250670.776046, "event": "heard", "from": "Qwen", "text": "Okay, no thinking. Goodbye.", "cursor": 45666}

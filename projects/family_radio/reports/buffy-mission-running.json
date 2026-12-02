@@ -1,0 +1,42 @@
+{
+  "schema": "popit.record-buffy-mission/1",
+  "owner_correction": "the way you're probing it is dogshit, the mission button adds the mission command",
+  "what_was_wrong": {
+    "attempts_by_typing": 6,
+    "typed_the_mode_prefix": "`/mission` is written into the composer by selecting the Mission radio button; typing it made my text compete with the mode",
+    "measured_the_wrong_field": "a mission does not create a `messages` row, so counting messages could never show a running mission",
+    "per_character_typing_unreliable": "measured: one action of 5 chars = 5 arrived; five separate 1-char actions = 3 arrived"
+  },
+  "mechanism": {
+    "select": "radio button 'Mission' via UIAutomationSelectionItemPattern",
+    "type": "one `type` action carrying the whole brief, then a wait",
+    "send": "one `enter` key action",
+    "verify": "a 'Stop mission' button and a 'Pass N' counter in the accessibility tree"
+  },
+  "evidence": {
+    "stop_mission_button": true,
+    "pass_counter": [
+      "Pass 1"
+    ],
+    "working_state": [
+      "Working",
+      "Working",
+      "Working"
+    ],
+    "brief_visible_in_history": [
+      "Read F:/Documents/systems_orchestration_manager/projects/family_radio/docs/BUFFY-HANDOFF.md - the family radio renderer ",
+      "Read using the faily devkit F:/Documents/systems_orchestration_manager/projects/family_radio/docs/BUFFY-HANDOFF.md - the"
+    ],
+    "window": "Freebuff: The free coding agent",
+    "elements_scanned": 517
+  },
+  "mission_running": true,
+  "verdict": {
+    "running": true,
+    "passes": [
+      "Pass 1"
+    ],
+    "why": "the accessibility tree carries a 'Stop mission' button and a pass counter, which only exist while a mission runs"
+  },
+  "digest": "blake3:abc48577ec6ec977f3ddc466cd3803b09f6abcb1a5cae67ec7dd4a7745e976c8"
+}

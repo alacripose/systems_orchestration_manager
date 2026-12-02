@@ -1,0 +1,68 @@
+{
+  "schema": "popit.measure-composer/1",
+  "baseline": [
+    {
+      "chars": 8,
+      "text": "/mission ",
+      "submitted": false,
+      "focus": true,
+      "source": "uia"
+    },
+    {
+      "chars": 8,
+      "text": "/mission ",
+      "submitted": false,
+      "focus": true,
+      "source": "uia"
+    },
+    {
+      "chars": 8,
+      "text": "/mission ",
+      "submitted": false,
+      "focus": true,
+      "source": "uia"
+    }
+  ],
+  "one_action": {
+    "before": {
+      "chars": 0,
+      "text": "",
+      "submitted": false,
+      "focus": true,
+      "source": "image"
+    },
+    "after": {
+      "chars": 5,
+      "text": "ALPHA\n\n",
+      "submitted": false,
+      "focus": true,
+      "source": "uia"
+    },
+    "expected": "ALPHA",
+    "fidelity": true
+  },
+  "per_character": {
+    "after": {
+      "chars": 3,
+      "text": "AVO\n\n",
+      "submitted": false,
+      "focus": true,
+      "source": "uia"
+    },
+    "expected": "BRAVO",
+    "fidelity": false
+  },
+  "verdict": {
+    "baseline_noise": false,
+    "baseline_reads": [
+      8,
+      8,
+      8
+    ],
+    "one_action_fidelity": true,
+    "per_character_fidelity": false,
+    "surface_addressable": false,
+    "why": "the composer reads back what was typed, consistently, so a delivery into it can be verified"
+  },
+  "digest": "blake3:60eb0ec2a978cbb276a2c44924a566a0af82b510e05e4cc4de8b5ee819ac12ee"
+}

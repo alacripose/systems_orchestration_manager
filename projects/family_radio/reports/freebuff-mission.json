@@ -1,0 +1,48 @@
+{
+  "schema": "popit.freebuff-mission/1",
+  "brief_chars": 363,
+  "messages_before": 1,
+  "cleared": {
+    "chars": 8,
+    "text": "/mission ",
+    "submitted": false,
+    "focus": false
+  },
+  "mission_radio_index": 454,
+  "mission_selected": true,
+  "after_select": {
+    "chars": 8,
+    "text": "/mission ",
+    "submitted": false,
+    "focus": false
+  },
+  "typed": {
+    "chars": 8,
+    "text": "/mission ",
+    "submitted": false,
+    "focus": false
+  },
+  "brief_fidelity": false,
+  "send": {
+    "status": "done",
+    "refusal": null
+  },
+  "messages_after": 1,
+  "post": {
+    "chars": 120,
+    "text": "Read F:/Documents/systems_orchestration_manager/projects/family_radio/docs/BUFFY-HANDOFF.md - the family radio r/mission ",
+    "submitted": false,
+    "focus": true
+  },
+  "verdict": {
+    "composer_cleared": false,
+    "mission_mode_selected": true,
+    "brief_arrived_intact": false,
+    "send_carried": true,
+    "message_row_created": false,
+    "messages": "1 -> 1",
+    "composer_after_send": 120,
+    "why": "no message row was created, so the brief did not reach her session"
+  },
+  "digest": "blake3:6731a1093f6a17aabaffe28a68db42c2aa62362d99891607ba9f71443fed24ae"
+}
