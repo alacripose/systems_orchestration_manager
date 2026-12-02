@@ -1,0 +1,72 @@
+{
+  "schema": "popit.verify-instrument-check/1",
+  "window": {
+    "pid": 12152,
+    "window_id": 395210,
+    "app": "FPilot.exe",
+    "title": "This PC - File Pilot v0.8.5"
+  },
+  "rows": [
+    {
+      "case": "window exists",
+      "expect": [
+        {
+          "window": {
+            "exists": true
+          }
+        }
+      ],
+      "must": "satisfied",
+      "status": "satisfied",
+      "stable": true,
+      "reasons": [],
+      "samples": 2,
+      "elapsed_ms": 150,
+      "met_expectation": true
+    },
+    {
+      "case": "present element",
+      "expect": [
+        {
+          "element": {
+            "selector": {
+              "label_contains": "This PC"
+            },
+            "exists": true
+          }
+        }
+      ],
+      "must": "satisfied",
+      "status": "satisfied",
+      "stable": true,
+      "reasons": [],
+      "samples": 2,
+      "elapsed_ms": 224,
+      "met_expectation": true
+    },
+    {
+      "case": "absent element",
+      "expect": [
+        {
+          "element": {
+            "selector": {
+              "label_contains": "zzz-not-a-real-control-zzz"
+            },
+            "exists": true
+          }
+        }
+      ],
+      "must_not": "satisfied",
+      "status": "unknown",
+      "stable": false,
+      "reasons": [
+        "observation_unavailable"
+      ],
+      "samples": 10,
+      "elapsed_ms": 5661,
+      "met_expectation": true
+    }
+  ],
+  "instrument_proven": true,
+  "conclusion": "the verifier returns satisfied for a present element and does not for an absent one, so its unknown verdicts on the body's presses are refusals and not a broken instrument"
+}

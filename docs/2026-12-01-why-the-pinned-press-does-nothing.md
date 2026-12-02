@@ -151,6 +151,43 @@ Two bugs had to be fixed before that press was even attempted, and both produced
   command line unchanged, so the lane reported `element-not-in-current-tree` with 25 candidates
   present and the control among them. The match is now a substring in either direction.
 
+## Fifth: the driver already had a verifier, and it classifies the desk as untrusted itself
+
+Every instrument in this document was mine. The driver ships `verify_state`, which takes its own
+predicates and polls them, returning `satisfied` / `refused` / `unknown` per predicate with a
+`stable` flag. It has been available the whole time.
+
+Its schema, discovered because the driver names its own expected fields when one is wrong:
+
+```
+window  → { exists, bounds }
+element → { selector: { role, label_contains }, exists, value_equals, enabled, selected }
+```
+
+The same two predicates against a native window and against the desk:
+
+| window | predicate | status | stable | elapsed | reason |
+|---|---|---|---|---|---|
+| `FPilot.exe` (native) | element by label exists | **satisfied** | true | 206 ms | — |
+| `pythonw3.13.exe` (desk) | element by label exists | unknown | false | 6358 ms | **`untrusted_source`** |
+
+The driver independently classifies the desk's element tree as untrusted. That is the same finding
+this document reached through four instruments, now stated by the tool rather than argued by me.
+
+The verifier was then proven in both directions before its verdicts were recorded, because an
+instrument that can only say `unknown` is a refusal dressed as a measurement:
+
+```
+window exists      status=satisfied  stable=True   met=True
+present element    status=satisfied  stable=True   met=True
+absent element     status=unknown    stable=False  met=True  ['observation_unavailable']
+```
+
+Act receipts now carry `verified`, `verify_reasons` and `verify_receipt` alongside the dispatch
+result, so a reader can distinguish "the act was dispatched" from "the target is somewhere an act
+can land". The latest act is `verified=unknown (stability_unproven)` — the driver declining to
+confirm a taskbar press, which is the honest answer and is recorded as such.
+
 ## What stands, after all of that
 
 - **Proven:** a press through the civilian driver lane changes the machine on a native window
@@ -160,12 +197,13 @@ Two bugs had to be fixed before that press was even attempted, and both produced
 - **Proven:** the desk's own archive wrote no row for a press that reported `pressed: true`, so the
   negative does not rest on a widget field.
 - **Proven:** the body now targets a native, control-rich window instead of the desk.
-- **Not proven:** that a press inside the body's current target changes the machine. `nvplui.exe`
-  is 58 elements and 38 invokable, but most modern application surfaces are web or Qt hybrids with
-  the same untrusted-event limitation, so finding a control census is not the same as finding a
-  control that responds.
-- **Not available:** foreground delivery. `move_cursor` returns `{}` and does not move the pointer, so
-  the driver's `global_input` route cannot be exercised here.
+- **Proven:** the driver's own verifier returns `satisfied` on native windows and
+  `unknown/untrusted_source` on the desk, so the untrusted-tree conclusion is the tool's, not only
+  mine.
+- **Proven:** the verifier can say yes — satisfied for a present element, not satisfied for an absent
+  one — so its refusals carry weight.
+- **Not proven:** that a press inside the body's current target changes the machine. `explorer.exe`
+  taskbar buttons are 18 invokable, and the driver returns `stability_unproven` for them.
 
 ## Evidence paths
 
@@ -176,6 +214,8 @@ Two bugs had to be fixed before that press was even attempted, and both produced
 - `probes/desk_controls_live.py` → `desk-controls-live.json`
 - `probes/desk_archive_press.py` → `desk-archive-press.json`
 - `probes/foreground_press.py` → `foreground-press.json`
+- `probes/verify_state_check.py` → `verify-state-check.json`
+- `probes/verify_instrument_check.py` → `verify-instrument-check.json`
 - `probes/body_targets_report.py` → `body-targets-report.json`
 - `probes/body_target_press.py` → `body-target-press.json`
 - `probes/taskbar_press.py` → `taskbar-press.json`

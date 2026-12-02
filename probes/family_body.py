@@ -262,6 +262,36 @@ def lane(*args: str, timeout: int = 60) -> dict:
             "schema": payload.get("schema")}
 
 
+def verify_target(target: dict, civilian: str = "lattice") -> dict:
+    """Ask the driver to verify the press target exists, deterministically.
+
+    `verify_state` polls the driver's own predicates and answers `satisfied`, `refused` or
+    `unknown` with a reason. That is stronger than my own before-and-after comparison, which
+    produced four wrong answers in this session by watching the wrong fields.
+
+    The answers differ by host in a way worth carrying rather than hiding: on a native window it
+    returns `satisfied` with `stable: true` in a couple of hundred milliseconds, and on the desk it
+    returns `unknown` with `unknown_reason: "untrusted_source"` after six seconds. So a body can now
+    say *why* a press would be discarded — the driver told it.
+    """
+    if not target.get("pid") or not target.get("window_id"):
+        return {"status": "unknown", "unknown_reason": "no-target"}
+    expect = [{"element": {"selector": {"label_contains": str(target.get("name") or "")},
+                           "exists": True}}] if target.get("name") else \
+             [{"window": {"exists": True}}]
+    answer = lane("--civilian", civilian, "--task", "verify",
+                  "--pid", str(target["pid"]),
+                  "--window-id", str(target["window_id"]),
+                  "--expect", json.dumps(expect), timeout=90)
+    reasons = sorted({str(entry.get("unknown_reason"))
+                      for entry in answer.get("predicates") or []
+                      if entry.get("unknown_reason")})
+    return {"status": answer.get("status"), "stable": answer.get("stable"),
+            "unknown_reasons": reasons,
+            "samples": answer.get("samples"), "elapsed_ms": answer.get("elapsed_ms"),
+            "receipt": answer.get("receipt"), "reading_digest": answer.get("reading_digest")}
+
+
 def act(target: dict, civilian: str = "lattice") -> dict:
     """Press one element through the civilian driver lane, and record the receipt.
 
@@ -295,9 +325,18 @@ def act(target: dict, civilian: str = "lattice") -> dict:
     if target.get("snapshot_id"):
         args += ["--snapshot-id", str(target["snapshot_id"])]
     answer = lane(*args, timeout=90)
+    # Carry the driver's own verdict on the target, not only its verdict on the dispatch. A press
+    # can be delivered and discarded — measured — and the driver will say so here by returning
+    # `unknown` with `untrusted_source` for a web-hosted control, versus `satisfied` for a native
+    # one. Recording both means a reader can tell "the act was dispatched" from "the target is a
+    # place an act can land", which are different claims and were conflated for several rounds.
+    verdict = verify_target(target, civilian)
     receipt = {"schema": "popit.body-act/1", "at": ISO_NOW(), "target": target,
                "lane": answer, "ok": bool(answer.get("ok")),
                "route": answer.get("route"), "effect": answer.get("effect") or "unverified",
+               "verified": verdict.get("status"),
+               "verify_reasons": verdict.get("unknown_reasons") or [],
+               "verify_receipt": verdict.get("receipt") or "",
                "lane_receipt": answer.get("receipt") or "",
                "reading_digest": answer.get("reading_digest") or ""}
     try:
@@ -418,10 +457,10 @@ class DesktopProbe(QRunnable):
                 return 3
             if "popit toast" in title.lower():
                 return 3
-            # Prefer a window this body has already found controls in. Ranking by app name alone
-            # picked `TextInputHost.exe` — a native host with zero elements — the first run after
-            # the web-host rule went in. What matters is whether a window has controls, and that is
-            # only knowable by walking it, so the previous read's count decides.
+            # Prefer a window this body has found controls in. The count is keyed by pid and pruned
+            # to the pids currently on screen before ranking, because a stale entry kept every lane
+            # pointed at `nvcplui.exe` after the NVIDIA panel closed: all four bodies reported 0
+            # elements while windows with hundreds sat on the desktop.
             known = getattr(self, "controls_seen", {}) or {}
             if int(known.get(str(row.get("pid")), 0)) > 0:
                 return 0
@@ -446,6 +485,12 @@ class DesktopProbe(QRunnable):
         usable = [row for row in rows if not is_body_window(row)]
         if usable:
             rows = usable
+        # Drop control counts for windows that are no longer on screen. A remembered pid outlived
+        # its window and pinned every lane to a dead target.
+        if getattr(self, "controls_seen", None):
+            live_pids = {str(row.get("pid")) for row in rows}
+            self.controls_seen = {pid: count for pid, count in self.controls_seen.items()
+                                  if pid in live_pids}
         front = rows[0]
         if not (getattr(self, "controls_seen", {}) or {}).get(str(front.get("pid"))):
             for candidate in rows[:3]:

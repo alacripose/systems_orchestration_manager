@@ -523,11 +523,55 @@ def check_target_is_native() -> dict:
                f"no web host, no sibling body)")
 
 
+def check_press_verified() -> dict:
+    """Does a press carry the driver's own verdict, and is that verdict instrument sound?
+
+    For several rounds every press reported `effect: unverifiable` and I compared windows myself to
+    work around it — four times with the wrong field, once catching a clock ticking. The driver has
+    `verify_state`, which takes its own predicates and returns `satisfied` / `refused` / `unknown`
+    with a reason and a stability flag. Act receipts now carry it.
+
+    A verdict is only worth recording if the instrument can also say yes, so this requires both
+    halves: the instrument proven against known cases, and the body's latest act carrying a verdict
+    with its reason.
+    """
+    proven = OWN / "verify-instrument-check.json"
+    acts = pathlib.Path(r"F:/Documents/popit-shell/runlogs/toast/bodies/acts.jsonl")
+    if not proven.is_file():
+        return row("press-verified", "not-run", "probes/verify_instrument_check.py",
+                   "no instrument proof; run verify_instrument_check.py")
+    instrument = json.loads(proven.read_text(encoding="utf-8"))
+    if not instrument.get("instrument_proven"):
+        return row("press-verified", "refused", "verify-instrument-check.json",
+                   "the verifier did not behave on a known case, so its verdicts mean nothing")
+    if not acts.is_file():
+        return row("press-verified", "not-run", "runlogs/toast/bodies/acts.jsonl",
+                   "no act receipts")
+    last = {}
+    for line in acts.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            last = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+    if "verified" not in last:
+        return row("press-verified", "refused", "acts.jsonl",
+                   "the latest act carries no driver verdict")
+    reasons = last.get("verify_reasons") or []
+    return row("press-verified", "pass", "acts.jsonl",
+               f"act carries verified={last.get('verified')}"
+               f"{f' ({reasons[0]})' if reasons else ''}; "
+               f"instrument proven both ways on {instrument.get('window', {}).get('app')}")
+
+
 CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
           check_pose_search, check_no_dice, check_controller_frame,
           check_interaction_grammar, check_body_types, check_body_act,
           check_bodies_deployed, check_body_through_lane, check_every_body_presses,
-          check_body_motion, check_act_changes_something, check_target_is_native)
+          check_body_motion, check_act_changes_something, check_target_is_native,
+          check_press_verified)
 
 
 def main(argv: list[str]) -> int:

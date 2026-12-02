@@ -209,6 +209,33 @@ def main() -> int:
                               "desk is excluded because its HTML controls discard injected events")},
     })
 
+    # -- a press must carry the driver's own verdict --------------------------------------
+    instrument = load(OWN / "verify-instrument-check.json")
+    acts_path = pathlib.Path(r"F:/Documents/popit-shell/runlogs/toast/bodies/acts.jsonl")
+    last_act = {}
+    if acts_path.is_file():
+        for line in acts_path.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.strip():
+                try:
+                    last_act = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+    clauses.append({
+        "clause": "a press carries the driver's own verdict, from an instrument proven both ways",
+        "pass": bool(instrument.get("instrument_proven")) and "verified" in last_act,
+        "evidence": {
+            "instrument_proven": instrument.get("instrument_proven"),
+            "proven_on": instrument.get("window", {}).get("app"),
+            "cases": [{"case": entry.get("case"), "status": entry.get("status")}
+                      for entry in instrument.get("rows", [])],
+            "last_act_verified": last_act.get("verified"),
+            "last_act_reasons": last_act.get("verify_reasons") or [],
+            "note": ("the verifier returns satisfied for a present element and unknown for an "
+                     "absent one, so its unknown verdicts are refusals rather than a broken "
+                     "instrument"),
+        },
+    })
+
     # -- does a press ever change the machine, and where does it not ----------------------
     native = load(OWN / "native-window-press.json")
     desk = load(OWN / "desk-state-probe.json")

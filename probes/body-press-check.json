@@ -1,20 +1,20 @@
 {
   "schema": "popit.body-press-check/1",
   "sight": {
-    "count": 8,
-    "front": "Popit toast",
-    "elements": 57,
-    "invokable": 12
+    "count": 6,
+    "front": "Program Manager",
+    "elements": 22,
+    "invokable": 18
   },
   "target": {
-    "pid": 22364,
-    "window_id": 4197056,
-    "element_index": 10,
-    "element_token": "s0000057e:10",
-    "snapshot_id": "s0000057e",
+    "pid": 11724,
+    "window_id": 65882,
+    "element_index": 4,
+    "element_token": "s00001bad:4",
+    "snapshot_id": "s00001bad",
     "role": "Button",
-    "name": "Pin",
-    "pinned": true
+    "name": " DeepSeek Harness",
+    "pinned": false
   },
   "pinned": {
     "selector": "#dpi-up",
@@ -24,14 +24,14 @@
   "queued": {
     "state": "queued",
     "target": {
-      "pid": 22364,
-      "window_id": 4197056,
-      "element_index": 10,
-      "element_token": "s0000057e:10",
-      "snapshot_id": "s0000057e",
+      "pid": 11724,
+      "window_id": 65882,
+      "element_index": 4,
+      "element_token": "s00001bad:4",
+      "snapshot_id": "s00001bad",
       "role": "Button",
-      "name": "Pin",
-      "pinned": true
+      "name": " DeepSeek Harness",
+      "pinned": false
     }
   },
   "receipt": {
@@ -40,7 +40,7 @@
     "route": "accessibility",
     "delivery": "background",
     "lane_receipt": "F:\\Documents\\popit-shell\\runlogs\\toast\\drones\\lattice-press.json",
-    "reading_digest": "blake3:14bdb14ce35268531ba5cf276e8a026d7b094a3761e080c88defd682ed066b58"
+    "reading_digest": "blake3:75d64b5b61fccc2cecd190c7b5348580245d56f660e4e6313fa2da676b5cbfc6"
   },
   "result": {
     "delivery": {

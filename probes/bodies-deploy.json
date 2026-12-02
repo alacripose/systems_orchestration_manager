@@ -11,7 +11,7 @@
     {
       "civilian": "lattice",
       "expected_type": "sprite",
-      "pid": 18268,
+      "pid": 22668,
       "running": true,
       "has_frame": true,
       "controller": "agent:lattice",
@@ -23,7 +23,7 @@
     {
       "civilian": "buffy",
       "expected_type": "courier",
-      "pid": 21512,
+      "pid": 25508,
       "running": true,
       "has_frame": true,
       "controller": "agent:buffy",
@@ -35,7 +35,7 @@
     {
       "civilian": "qwen",
       "expected_type": "ear",
-      "pid": 25956,
+      "pid": 13088,
       "running": true,
       "has_frame": true,
       "controller": "agent:qwen",
@@ -47,7 +47,7 @@
     {
       "civilian": "alacrity",
       "expected_type": "drone",
-      "pid": 18692,
+      "pid": 21864,
       "running": true,
       "has_frame": true,
       "controller": "agent:alacrity",

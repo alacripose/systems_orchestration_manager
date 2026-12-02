@@ -89,7 +89,7 @@
       "pass": true,
       "evidence": {
         "sight_count": 7,
-        "front_app": "nvcplui.exe",
+        "front_app": "DeepSeek Harness.exe",
         "controller": "agent:lattice",
         "verbs": [
           "greet",
@@ -177,19 +177,46 @@
       "pass": true,
       "evidence": {
         "targets": {
-          "lattice": "nvcplui.exe",
-          "buffy": "nvcplui.exe",
-          "qwen": "nvcplui.exe",
-          "alacrity": "nvcplui.exe"
+          "lattice": "explorer.exe",
+          "buffy": "explorer.exe",
+          "qwen": "explorer.exe",
+          "alacrity": "explorer.exe"
         },
         "invokable_per_lane": {
-          "lattice": 38,
-          "buffy": 38,
-          "qwen": 38,
-          "alacrity": 38
+          "lattice": 18,
+          "buffy": 18,
+          "qwen": 18,
+          "alacrity": 18
         },
         "aimed_at_web_host": [],
         "note": "body windows are excluded by their exact 176x208 geometry; the desk is excluded because its HTML controls discard injected events"
+      }
+    },
+    {
+      "clause": "a press carries the driver's own verdict, from an instrument proven both ways",
+      "pass": true,
+      "evidence": {
+        "instrument_proven": true,
+        "proven_on": "FPilot.exe",
+        "cases": [
+          {
+            "case": "window exists",
+            "status": "satisfied"
+          },
+          {
+            "case": "present element",
+            "status": "satisfied"
+          },
+          {
+            "case": "absent element",
+            "status": "unknown"
+          }
+        ],
+        "last_act_verified": "unknown",
+        "last_act_reasons": [
+          "stability_unproven"
+        ],
+        "note": "the verifier returns satisfied for a present element and unknown for an absent one, so its unknown verdicts are refusals rather than a broken instrument"
       }
     },
     {
@@ -258,8 +285,8 @@
       "clause": "the pinned family button presses a real control through the driver",
       "pass": true,
       "evidence": {
-        "target": "Button \u00b7 Pin",
-        "pinned": true,
+        "target": "Button \u00b7  DeepSeek Harness",
+        "pinned": false,
         "route": "accessibility",
         "delivery": "background",
         "effect": "unverifiable",

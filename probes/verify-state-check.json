@@ -1,0 +1,46 @@
+{
+  "schema": "popit.verify-state-check/1",
+  "window": {
+    "pid": 22364,
+    "window_id": 4197056,
+    "host": "pythonw3.13.exe"
+  },
+  "label": "Pin",
+  "expect": [
+    {
+      "window": {
+        "exists": true
+      }
+    },
+    {
+      "element": {
+        "selector": {
+          "label_contains": "Pin"
+        },
+        "exists": true
+      }
+    }
+  ],
+  "status": "unknown",
+  "stable": false,
+  "samples": 7,
+  "elapsed_ms": 6358,
+  "predicates": [
+    {
+      "index": 0,
+      "status": "satisfied",
+      "unknown_reason": null,
+      "observed": "{\"bounds\":{\"height\":837,\"width\":497,\"x\":1466,\"y\":140},\"exists\":true}"
+    },
+    {
+      "index": 1,
+      "status": "unknown",
+      "unknown_reason": "untrusted_source",
+      "observed": "{\"matches\":1}"
+    }
+  ],
+  "refused": "",
+  "distinct_unknown_reasons": [
+    "untrusted_source"
+  ]
+}

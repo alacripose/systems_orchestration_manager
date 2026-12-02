@@ -130,6 +130,26 @@ def probe_tree() -> dict:
             "named": [row.get("name") for row in rows[:20] if row.get("name")]}
 
 
+def probe_verify(pid: int, window_id: int, expect: list, timeout: int = 60) -> dict:
+    """Ask the driver to verify bounded predicates against this window, deterministically.
+
+    `verify_state` polls the predicates for a few seconds and returns one of `satisfied`,
+    `refused` or `unknown` per predicate, plus whether the answer was stable. This is the
+    verification the press has been missing: rather than comparing before and after myself and
+    arguing about which difference counts, the driver states whether a condition holds.
+
+    Its own answer about this machine is already informative. On a native window it returns
+    `satisfied` with `stable: true`; on the desk it returns
+    `unknown` with `unknown_reason: "untrusted_source"`, which is the driver independently
+    confirming that the desk's tree cannot be trusted — the same conclusion reached by measurement
+    in `docs/2026-12-01-why-the-pinned-press-does-nothing.md`.
+
+    `expect` is the driver's own predicate list, e.g.
+    `[{"element": {"selector": {"label_contains": "Pin"}, "exists": True}}]`.
+    """
+    return call_tool("verify_state", {"pid": pid, "window_id": window_id, "expect": expect})
+
+
 def probe_window_state(pid: int, window_id: int, max_elements: int = 120,
                        max_depth: int = 12) -> dict:
     """The control tree of one window, with what in it can be invoked.
@@ -283,7 +303,8 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--civilian", default="lattice")
     parser.add_argument("--task", default="windows",
-                        choices=("windows", "cursor", "tree", "all", "state", "press"))
+                        choices=("windows", "cursor", "tree", "all", "state", "press",
+                                 "verify"))
     parser.add_argument("--probe", action="store_true")
     parser.add_argument("--pid", type=int, default=0)
     parser.add_argument("--window-id", type=int, default=0)
@@ -298,6 +319,10 @@ def main(argv: list[str]) -> int:
                         help=("background uses the UIA Invoke pattern and takes no focus; "
                               "foreground produces real trusted input, which is the only kind a "
                               "web-hosted control will act on"))
+    parser.add_argument("--expect", default="",
+                        help=("verify: a JSON list of the driver's own predicates, e.g. "
+                              "'[{\"element\": {\"selector\": {\"label_contains\": \"Pin\"}, "
+                              "\"exists\": true}}]'"))
     args = parser.parse_args(argv[1:])
 
     if args.task == "press":
@@ -309,6 +334,17 @@ def main(argv: list[str]) -> int:
                               snapshot_id=args.snapshot_id, element_token=args.element_token,
                               role_wanted=args.role_wanted, name_wanted=args.name_wanted,
                               delivery=args.delivery)
+    elif args.task == "verify":
+        if not args.pid or not args.window_id:
+            parser.error("verify needs --pid and --window-id")
+        if not args.expect:
+            parser.error("verify needs --expect, a JSON list of predicates")
+        try:
+            expect = json.loads(args.expect)
+        except json.JSONDecodeError as exc:
+            parser.error(f"--expect is not JSON: {exc}")
+        reading = probe_verify(args.pid, args.window_id, expect)
+        reading["ok"] = str(reading.get("status")) == "satisfied"
     elif args.task == "state":
         if not args.pid or not args.window_id:
             parser.error("state needs --pid and --window-id")
