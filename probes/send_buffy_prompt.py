@@ -1,37 +1,13 @@
-"""Send the handoff to Buffy through the desk's own driver, the way this office already does it.
+"""DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL — recorded 2026-12-02.
 
-The owner's correction: *"send the actual prompt to the freebuff window like your systems orchestration
-manager folder kit already does"*.
+Owner ruling, verbatim: *"stop she's already doing work and legacy controls like this need to be
+disallowed for now for a deferred cua control and renderer for clientside work"*.
 
-`probes/prompt_buffy.py` already does exactly this and has done it before:
+This probe drives a client window with ad-hoc controls — UIA pattern casts, `WM_CHAR` typing,
+composer reads, key presses — which is the legacy shape. It is kept on disk because a probe is
+never deleted, and it is not run. The sanctioned route is a CUA control and renderer for client-side
+work; when that lands, this file is superseded rather than repaired.
 
-    cua.Fleet.submit([{focus}, {type}..., {key ENTER}])   ->  a task id
-    cua.Fleet.wait(task_id)                               ->  the receipt
-    freebuff.composer.read over 127.0.0.1:5207/mcp        ->  the composer, to verify
-
-`type` posts `WM_CHAR` to the focused window. The composer is read back afterwards, so the submission
-is verified rather than assumed — and the check is that the composer went to **zero characters**, which
-means the text was taken, not that it was typed.
-
-## What I did wrong, and what this fixes
-
-I wrote `threads.auto_run_prompt` into her SQLite directly instead. That put the text in the store, which
-is real, but it is **not the same act**: a mission prompt in a column is a prompt for the next
-auto-run, not a line typed into her session now. The owner asked for the window. The window is what this
-does.
-
-The SQLite delivery is not undone — the text is in her thread's `auto_run_prompt` either way, and the
-backup is beside the database — but the **window** is the delivery, and this is the second half of it.
-
-## What is sent
-
-`projects/family_radio/tickets/BUFFY-MISSION-PROMPT.md`, chunked on line and word boundaries so no
-`WM_CHAR` batch exceeds the driver's 480-character margin.
-
-    python probes/send_buffy_prompt.py --dry-run
-    python probes/send_buffy_prompt.py
-    python probes/send_buffy_prompt.py --no-submit     type it, leave it in the composer
-"""
 from __future__ import annotations
 
 import argparse
@@ -232,3 +208,4 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+

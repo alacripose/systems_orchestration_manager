@@ -1,0 +1,51 @@
+{
+  "schema": "popit.buffy-read-calls/1",
+  "owner_finding": "she immediately did read only tool calls to access those files which the project gater should have prevented because she did not sign and verify herself on the mcp surface",
+  "what_i_did_wrong": "the brief said 'Read <path>'. An agent told to read a path reads a path. It should have said to read it through the attested devkit, or better, to ask the office for the material so no read of another project's tree is needed at all.",
+  "her_session": {
+    "database": "C:/Users/ala/.config/freebuff-desktop/projects/family_sound_registers-1ef433df-e49f-471b-ac9d-9a9b29fe5837/desktop-v2.db",
+    "messages": 1,
+    "tool_calls": 0,
+    "bare_reads": [],
+    "attested_calls": [],
+    "bare_read_count": 0,
+    "attested_call_count": 0,
+    "all_calls": []
+  },
+  "gater": {
+    "path": "F:/Documents/civilian-restore/probes/session_account.py",
+    "present": true,
+    "lines": 231,
+    "classifies_files": true,
+    "refuses_heredoc": true,
+    "refuses_missing_ledger": true,
+    "mentions_read_only_work": false,
+    "runtime": "after the fact \u2014 it reads the ledger and the tree and classifies what it finds"
+  },
+  "surface": {
+    "path": "F:/Documents/popit-shell/tools/cua_devkit/surface.py",
+    "present": true,
+    "has_admit": true,
+    "trusted_keys": 4,
+    "gates": "a URL handed to a person",
+    "verifies_per_call": true
+  },
+  "dispatch_door": {
+    "present": true,
+    "call_signature": [
+      "def call(self, name: str, args: dict) -> dict:"
+    ],
+    "requires_signature": true,
+    "requires_ticket": true
+  },
+  "verdict": {
+    "she_made_bare_reads": false,
+    "bare_read_count": 0,
+    "she_signed_anything": false,
+    "gater_covers_reads": false,
+    "gater_is_runtime_and_not_interceptive": true,
+    "dispatch_requires_a_signature": true,
+    "where_the_gap_is": "the gater classifies files after the fact, so it cannot refuse a read; and the devkit's own call door takes no signature, so 'sign and verify on the mcp surface' is a check that does not exist to satisfy. The hole is a missing per-call signature on the surface, not one agent's behaviour."
+  },
+  "digest": "blake3:fec227d6d1181faa5ccd0da2ac5ef9eec173cf0a492e5c4635b04efe1eaa5e7b"
+}

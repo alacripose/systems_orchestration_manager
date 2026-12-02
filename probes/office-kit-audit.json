@@ -2,32 +2,33 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 594,
-    "head": "blake3:aad16fbb05634bb65c4505cb9e6724b367c4fb373663b7205b51a4c2aa436a2f",
+    "rows": 614,
+    "head": "blake3:507d39ed100a139ece9007ef899519ae1658481337afefbf24dcffaa7918352c",
     "by_kind": {
-      "act": 354,
-      "call": 237,
-      "collision": 2,
-      "retraction": 1
+      "act": 357,
+      "call": 251,
+      "collision": 4,
+      "retraction": 1,
+      "turn": 1
     }
   },
   "checks": [
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "594 rows, head blake3:aad16fbb05634bb65c4",
+      "detail": "614 rows, head blake3:507d39ed100a139ece9",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=354 call=237",
+      "detail": "act=357 call=251",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
-      "ok": true,
-      "detail": "135 accounted",
+      "ok": false,
+      "detail": "140 accounted, 1 unaccounted: ['projects/family_radio/docs/BUFFY-ANSWERS.md']",
       "code": "act-outside-kit"
     },
     {
@@ -39,18 +40,20 @@
     {
       "check": "the out-of-kit pass is recorded as a collision",
       "ok": true,
-      "detail": "2 collision row(s)",
+      "detail": "4 collision row(s)",
       "code": "collision-record-lost"
     }
   ],
-  "passed": 5,
+  "passed": 4,
   "total": 5,
-  "refused": [],
-  "state": "held",
+  "refused": [
+    "act-outside-kit"
+  ],
+  "state": "refused",
   "probe_dir_exemption": {
     "dir": "probes/",
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:bab70eb39cd0e3c55bf89a1ca81178598bb4a69491a86e3f17b1e4c5f07b5b07"
+  "digest": "blake3:98dc5e40a48ff1c3a593110bddee2806fa1770b431fec8b0748c5c5fc3531b46"
 }

@@ -1,29 +1,13 @@
-"""Measure whether the composer can actually be typed into, before claiming a delivery again.
+"""DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL — recorded 2026-12-02.
 
-Three attempts to send the mission into the Freebuff composer have now produced contradictory readings:
+Owner ruling, verbatim: *"stop she's already doing work and legacy controls like this need to be
+disallowed for now for a deferred cua control and renderer for clientside work"*.
 
-    attempt 1   10 chunks typed, fleet `done`, composer read `None` (surface down)   -> claimed, then retracted
-    attempt 2   `/mission` + 2600 chars typed, composer read 575 chars             -> truncated
-    attempt 3   320 chars typed, composer read 249 chars of *mangled* text          -> corrupted
-    attempt 4   153 chars in ordered chunks, composer read 0 chars                  -> vanished
-    attempt 5   clear, composer read 8 chars when it should be 0                    -> inconsistent
+This probe drives a client window with ad-hoc controls — UIA pattern casts, `WM_CHAR` typing,
+composer reads, key presses — which is the legacy shape. It is kept on disk because a probe is
+never deleted, and it is not run. The sanctioned route is a CUA control and renderer for client-side
+work; when that lands, this file is superseded rather than repaired.
 
-Five readings, four different answers, for the same instrument. That means the instrument is the thing to
-measure — not the target. So this probe does **one** controlled experiment and reports what it observes:
-
-  1. read the composer three times in a row without typing, to measure its **baseline noise** — if three
-     consecutive reads of an untouched composer disagree, no comparison against it means anything;
-  2. type a short known string (`ALPHA`) as one action, wait, read;
-  3. type the same string one character at a time, wait, read;
-  4. report the **fidelity** (how much of what was typed appears) and the **noise** (how much a read
-     disagrees with itself) separately, because those are different failures with different fixes.
-
-If baseline noise is non-zero, then every previous claim about this composer was built on an unstable
-measurement, and the honest conclusion is that the synthesised `messages` row is the delivery and the
-window is not addressable until the surface is fixed.
-
-    python probes/measure_composer.py --receipt
-"""
 from __future__ import annotations
 
 import argparse
@@ -153,3 +137,4 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+

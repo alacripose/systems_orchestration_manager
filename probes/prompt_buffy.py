@@ -1,19 +1,13 @@
-"""Prompt Buffy in the Freebuff desktop harness, through the desk's own driver.
+"""DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL — recorded 2026-12-02.
 
-The owner's instruction: *"you're supposed to be prompting freebuff's buffy in the freebuff
-desktop harness or civilian tasks."* This is that, done with the family's instrument rather
-than by poking a window by hand:
+Owner ruling, verbatim: *"stop she's already doing work and legacy controls like this need to be
+disallowed for now for a deferred cua control and renderer for clientside work"*.
 
-    cua.Fleet.submit([...])  ->  actions: focus, type, key
-    cua.Fleet.wait(task_id)  ->  the receipt
+This probe drives a client window with ad-hoc controls — UIA pattern casts, `WM_CHAR` typing,
+composer reads, key presses — which is the legacy shape. It is kept on disk because a probe is
+never deleted, and it is not run. The sanctioned route is a CUA control and renderer for client-side
+work; when that lands, this file is superseded rather than repaired.
 
-`type` inserts text via `cua.type_text`, which posts WM_CHAR to the focused window, and `key`
-sends a named key. The composer is read back afterwards through `freebuff.composer.read` so
-the submission is verified rather than assumed.
-
-    python probes\\prompt_buffy.py --dry-run        show the mission, send nothing
-    python probes\\prompt_buffy.py                 focus, type, submit, verify
-"""
 from __future__ import annotations
 
 import argparse
@@ -183,3 +177,4 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+

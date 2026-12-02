@@ -1,0 +1,51 @@
+{
+  "schema": "popit.rebrief-buffy/1",
+  "brief_chars": 492,
+  "brief": "Read the family radio handoff through your own kit, not a bare read: python harness/kit_read.py F:/Documents/systems_orchestration_manager/projects/family_radio/docs/BUFFY-HANDOFF.md --raw That path is outside your project root, so a bare read of it is read-outside-devkit per your AGENTS.md. Then answer the handoff's three questions about the sound library: is the entry number stable across catalogue edits, will the library ever carry acoustic fields, and does match ever become non-null.",
+  "before": {
+    "stop_mission": false,
+    "passes": [],
+    "working": 3,
+    "mission_radio": true,
+    "brief_in_history": true
+  },
+  "cleared": {
+    "chars": 0,
+    "text": ""
+  },
+  "mission_radio_index": 390,
+  "select_attempts": [
+    {
+      "attempt": 0,
+      "radio_index": 390
+    }
+  ],
+  "mission_selected": true,
+  "after_select": {
+    "chars": 13,
+    "text": "/mission hive"
+  },
+  "mode_ready": true,
+  "typed": {
+    "chars": 13,
+    "text": "/mission hive"
+  },
+  "brief_arrived": false,
+  "final": {
+    "stop_mission": false,
+    "passes": [],
+    "working": 3,
+    "mission_radio": true,
+    "brief_in_history": true
+  },
+  "brief_in_history": true,
+  "verdict": {
+    "mission_running": false,
+    "passes": [],
+    "new_brief_visible": true,
+    "brief_was_in_composer": false,
+    "new_mission_running": false,
+    "why": "a mission is running but this probe cannot show it is the new one: the composer never held the brief"
+  },
+  "digest": "blake3:9296ce658491b0b32e46376c1b5f326b8551c328b4ea2f2df7b0a80a3b9e55dd"
+}

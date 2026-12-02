@@ -1,39 +1,13 @@
-"""Record that Buffy's mission is running, with the evidence that proves it and the six failed attempts.
+"""DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL — recorded 2026-12-02.
 
-The owner's correction, verbatim: *"the way you're probing it is dogshit, the mission button adds the
-mission command"*. Measured, that was the whole bug. The composer is not a text field with a `/mission`
-prefix to type; selecting the **Mission radio button** makes the app write `/mission` into the composer
-itself. Six attempts typed a prefix the app produces, and the typing then fought the mode for the same
-buffer.
+Owner ruling, verbatim: *"stop she's already doing work and legacy controls like this need to be
+disallowed for now for a deferred cua control and renderer for clientside work"*.
 
-## What a real delivery looks like, and how it was measured
+This probe drives a client window with ad-hoc controls — UIA pattern casts, `WM_CHAR` typing,
+composer reads, key presses — which is the legacy shape. It is kept on disk because a probe is
+never deleted, and it is not run. The sanctioned route is a CUA control and renderer for client-side
+work; when that lands, this file is superseded rather than repaired.
 
-Read from the accessibility tree **after** sending `BRIEF` in one action and one `enter`:
-
-    [488] button   'Stop mission'     <- the mission is running
-    [485] text     'Pass 1'
-    [469] text     'Working'
-    [474] status   'Working'
-    [442] text     'Read F:/Documents/systems_orchestration_manager/projects/family_radio/…'
-
-`Stop mission` only exists while a mission is running, so it is the positive assertion. Her thread's
-`updated_at` also moved to 15:39:39 without `messages` rising, because a mission is **not** a chat
-message: it runs on the thread's mission channel and reports passes, not one user turn. That is why the
-earlier `messages` count could never have shown it — measuring the wrong field was the second half of the
-bug.
-
-## The instrument fix, stated plainly
-
-    what I measured before   messages count, and composer text I typed
-    why it could not work    a mission does not create a message row, and the composer text was
-                             mine rather than the mode's
-    what works               select the Mission radio by SelectionItemPattern, type the brief in ONE
-                             action (per-character typing drops characters — measured 5 of 5 for one
-                             action, 3 of 5 for per-character), send with one enter, then read for a
-                             `Stop mission` button and a pass counter
-
-    python probes/record_buffy_mission.py --receipt
-"""
 from __future__ import annotations
 
 import argparse
@@ -153,3 +127,4 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+

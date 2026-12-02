@@ -1,0 +1,160 @@
+{
+  "schema": "popit.read-buffy-gater/1",
+  "owner_finding": "she immediately did read only tool calls to access those files which the project gater should have prevented because she did not sign and verify herself on the mcp surface",
+  "project_rule_quoted": "No local reads: read-only audits are not authorized. A local read is read-outside-devkit, a collision; every family read is a signed devkit read",
+  "harness": {
+    "mcp-server.mjs": {
+      "present": true,
+      "bytes": 5147,
+      "lines": 142,
+      "signals": {
+        "signature": 0,
+        "refusal": 3,
+        "ticket": 0,
+        "ledger": 0,
+        "bare_read_block": 0,
+        "tool_allowlist": 9
+      },
+      "exports": [],
+      "functions": [
+        "cli",
+        "callTool",
+        "send"
+      ],
+      "tool_names": [
+        "devkit_scan_audio",
+        "devkit_list_candidates",
+        "devkit_normalize",
+        "family-devkit"
+      ],
+      "refusal_strings": [
+        "sound-registers-devkit",
+        "command",
+        "harness",
+        "boolean",
+        "scan-native",
+        "candidates",
+        "normalize",
+        "initialize",
+        "family-devkit"
+      ],
+      "gate_lines": [
+        "return new Promise((resolve, reject) => {",
+        "if (err) reject(new Error(`${err.message}\\n${stderr || \"\"}`));",
+        "throw new Error(`unknown tool: ${name}`);"
+      ]
+    },
+    "devkit.mjs": {
+      "present": true,
+      "bytes": 46359,
+      "lines": 1225,
+      "signals": {
+        "signature": 20,
+        "refusal": 20,
+        "ticket": 0,
+        "ledger": 0,
+        "bare_read_block": 0,
+        "tool_allowlist": 0
+      },
+      "exports": [],
+      "functions": [
+        "log",
+        "cleanName",
+        "matchKey",
+        "parseTrack",
+        "tokens",
+        "jaccard",
+        "parseArgs",
+        "dedupeRoots",
+        "defaultRoots",
+        "inside",
+        "withTimeout",
+        "exists",
+        "probe",
+        "writeJson"
+      ],
+      "tool_names": [],
+      "refusal_strings": [
+        "eclipse",
+        "glockenpop",
+        "ffprobe",
+        "version",
+        "entries",
+        "missing",
+        "unchanged",
+        "kept-current",
+        "all-candidates",
+        "reference-only",
+        "reference",
+        "skipped",
+        "robocopy",
+        "from-cache",
+        "seconds",
+        "selftest",
+        "scan-native",
+        "candidates",
+        "normalize",
+        "catalogue"
+      ],
+      "gate_lines": [
+        "// Titles I could verify when the collection was first read.",
+        "async function* walk(dir, skip, signal, depth = 0) {",
+        "if (signal?.aborted) return;",
+        "yield* walk(full, skip, signal, depth + 1);",
+        "for await (const file of walk(root, skip, abort.signal)) {",
+        "if (!fresh) throw new Error(\"no scan yet: run `node harness/devkit.mjs scan` first\");",
+        "throw new Error(`library-unreadable: ${label} is not JSON (${error.message})`);",
+        "throw new Error(`library-unreadable: ${label} has no entries map; refusing to start a new sequence`);",
+        "throw new Error(`library-unreadable: ${label} has no valid next counter`);",
+        "throw new Error(`library-unreadable: ${LIBRARY} exists but cannot be read (${error.message})`);",
+        "// The catalogue's one invariant: a number is assigned once and never reused.",
+        "function assignNumbers(lib, paths) {",
+        "throw new Error(`library-entry-invalid: ${JSON.stringify(entry)} has no positive integer no`);",
+        "throw new Error(`library-number-duplicate: ${entry.no} appears twice`);"
+      ]
+    },
+    "kit_read.py": {
+      "present": true,
+      "bytes": 2766,
+      "lines": 80,
+      "signals": {
+        "signature": 0,
+        "refusal": 0,
+        "ticket": 0,
+        "ledger": 18,
+        "bare_read_block": 0,
+        "tool_allowlist": 3
+      },
+      "exports": [],
+      "functions": [],
+      "tool_names": [],
+      "refusal_strings": [
+        "receipts",
+        "replace",
+        "content",
+        "seconds"
+      ],
+      "gate_lines": []
+    },
+    "mcp.json": {
+      "present": true,
+      "bytes": 170,
+      "lines": 9,
+      "signals": {
+        "signature": 0,
+        "refusal": 0,
+        "ticket": 0,
+        "ledger": 0,
+        "bare_read_block": 0,
+        "tool_allowlist": 0
+      }
+    }
+  },
+  "verdict": {
+    "harness_present": true,
+    "server_gates_on_signature": false,
+    "server_refuses_anything": true,
+    "why_it_did_not_fire": "she used the agent's own bare file-read tool, which never reaches the MCP server, so a gate inside the server could not have stopped it. The brief said 'Read <path>', so the agent had no reason to route through the kit \u2014 and the surface it used was not the one the gate guards. Both halves are fixable: the brief must say 'through the devkit', and the server must be the only door the agent is given."
+  },
+  "digest": "blake3:1f9280625c76ee9c10650da042693a431d37542bb3a5f93fac09c6738c384a1f"
+}

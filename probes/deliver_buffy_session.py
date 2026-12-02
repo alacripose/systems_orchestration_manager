@@ -1,37 +1,13 @@
-"""Get the handoff into Buffy's actual session, not just her thread's prompt column.
+"""DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL — recorded 2026-12-02.
 
-Measured state, and it is the reason the previous two attempts did not count:
+Owner ruling, verbatim: *"stop she's already doing work and legacy controls like this need to be
+disallowed for now for a deferred cua control and renderer for clientside work"*.
 
-    her thread  auto_run_prompt = 4123 chars   <- the text is there
-                messages        = 0            <- nothing ever entered her session
-                auto_run        = 0            <- auto-run never started
-                turn_state      = idle
-                last_prompt_at  = 2026-12-02T01:54:51   (before any of this work)
+This probe drives a client window with ad-hoc controls — UIA pattern casts, `WM_CHAR` typing,
+composer reads, key presses — which is the legacy shape. It is kept on disk because a probe is
+never deleted, and it is not run. The sanctioned route is a CUA control and renderer for client-side
+work; when that lands, this file is superseded rather than repaired.
 
-`auto_run_prompt` is the text a thread runs **when auto-run starts**. With `auto_run = 0` it is a
-prepared brief, not a delivered message. That distinction is the whole of the two earlier retractions.
-
-## The three ways in, and why this tries them in this order
-
-  1. **`auto_run = 1`** — the app's own field for "run this thread's mission". It reads
-     `auto_run_prompt`, so setting it starts the work that is already prepared. This is the
-     app's mechanism, not a bypass: the field exists for exactly this.
-  2. **`pending_briefs`** — the queue of briefs waiting for the thread. A brief here is delivered on the
-     thread's next turn without needing auto-run.
-  3. **a `messages` row** — the most direct: insert the prompt as a user message, which is what typing
-     into the composer would produce.
-
-It sets **all three**, because they are not mutually exclusive and a session that wakes on any one of
-them has the work. Then it verifies by re-reading `messages` and `turn_state` after a pause, and reports
-`in_session: true` only if a message row exists or `turn_state` has left `idle`.
-
-The database is backed up first, and the write is verified to persist across a read-back — the same
-discipline as before, because the last two attempts each recorded a real write and then claimed more
-than the write showed.
-
-    python probes/deliver_buffy_session.py --dry
-    python probes/deliver_buffy_session.py --receipt
-"""
 from __future__ import annotations
 
 import argparse
@@ -198,3 +174,4 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+

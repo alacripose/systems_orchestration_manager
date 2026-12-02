@@ -1,25 +1,13 @@
-"""Deliver the mission prompt to Buffy's thread, with a backup and a persistence check.
+"""DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL — recorded 2026-12-02.
 
-The owner asked for this delivery explicitly, so the probe attempts it rather than only preparing it.
-But a write into a **live** application's SQLite is the kind of act that reports success and then
-vanishes, so the delivery is only claimed if it **survives**:
+Owner ruling, verbatim: *"stop she's already doing work and legacy controls like this need to be
+disallowed for now for a deferred cua control and renderer for clientside work"*.
 
-  1. **back up** the database beside itself, byte-for-byte, before touching it;
-  2. **record the row before** — the current 153-byte boilerplate prompt and the `updated_at`;
-  3. **write** the prompt into `threads.auto_run_prompt` for her thread;
-  4. **ask the app to notice** — the app caches thread rows, so the row is re-read after a pause and
-     again after a longer one, and the digest of the stored prompt is compared to the digest of the
-     prompt written;
-  5. **report `delivered: true` only if the prompt is still there** on the final read. If the app
-     overwrote it, that is `delivered: false` with the observed value, and the owner applies it by hand
-     from the prepared file.
+This probe drives a client window with ad-hoc controls — UIA pattern casts, `WM_CHAR` typing,
+composer reads, key presses — which is the legacy shape. It is kept on disk because a probe is
+never deleted, and it is not run. The sanctioned route is a CUA control and renderer for client-side
+work; when that lands, this file is superseded rather than repaired.
 
-The database is opened read-write for step 3 and closed immediately, so the app is not held out for
-longer than one statement.
-
-    python probes/deliver_buffy_prompt.py
-    python probes/deliver_buffy_prompt.py --dry
-"""
 from __future__ import annotations
 
 import argparse
@@ -182,3 +170,4 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+

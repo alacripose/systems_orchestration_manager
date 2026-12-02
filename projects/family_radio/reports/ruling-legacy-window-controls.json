@@ -1,0 +1,81 @@
+{
+  "schema": "popit.ruling-legacy-window-controls/1",
+  "owner_ruling": "stop she's already doing work and legacy controls like this need to be disallowed for now for a deferred cua control and renderer for clientside work",
+  "what_is_disallowed": [
+    "UIA pattern casts (SelectionItemPattern, InvokePattern) against a client window",
+    "WM_CHAR typing / `type` actions into a client composer",
+    "composer_read against a client window",
+    "key actions (enter, backspace) driven at a client window",
+    "clicking through a client's mission dialog"
+  ],
+  "why": "five delivery attempts, four different measurements, three retractions. The failure was not the target, it was the instrument: ad-hoc window control cannot report what it did. That is what the deferred control exists to fix.",
+  "deferred_to": "a cua control and renderer for clientside work",
+  "probes_marked": [
+    {
+      "probe": "prompt_buffy.py",
+      "state": "written",
+      "bytes": 8098,
+      "refusal": null
+    },
+    {
+      "probe": "send_buffy_prompt.py",
+      "state": "written",
+      "bytes": 9193,
+      "refusal": null
+    },
+    {
+      "probe": "deliver_buffy_prompt.py",
+      "state": "written",
+      "bytes": 6741,
+      "refusal": null
+    },
+    {
+      "probe": "deliver_buffy_session.py",
+      "state": "written",
+      "bytes": 7944,
+      "refusal": null
+    },
+    {
+      "probe": "freebuff_mission.py",
+      "state": "written",
+      "bytes": 8591,
+      "refusal": null
+    },
+    {
+      "probe": "rebrief_buffy.py",
+      "state": "written",
+      "bytes": 10933,
+      "refusal": null
+    },
+    {
+      "probe": "fill_mission.py",
+      "state": "written",
+      "bytes": 9245,
+      "refusal": null
+    },
+    {
+      "probe": "record_buffy_mission.py",
+      "state": "written",
+      "bytes": 5443,
+      "refusal": null
+    },
+    {
+      "probe": "measure_composer.py",
+      "state": "written",
+      "bytes": 6034,
+      "refusal": null
+    }
+  ],
+  "her_state": {
+    "found": true,
+    "messages": 1,
+    "tool_calls": [],
+    "distinct_tools": [],
+    "text_parts": 1,
+    "turn_state": "idle",
+    "auto_run": 1,
+    "status": "open"
+  },
+  "not_done": "the rebrief was not sent and her window was not touched. The mission she is on is the one already running.",
+  "digest": "blake3:6e04a4190b6a785921d6b382014f1ffda5e36a98f5d495ac45f403ba9565df73"
+}

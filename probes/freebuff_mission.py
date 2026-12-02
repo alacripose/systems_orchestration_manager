@@ -1,38 +1,13 @@
-"""Drive the Freebuff mission composer the way a person does: click the mission mode, fill it, send it.
+"""DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL — recorded 2026-12-02.
 
-Six attempts to deliver the handoff by typing have failed, and the owner named why:
+Owner ruling, verbatim: *"stop she's already doing work and legacy controls like this need to be
+disallowed for now for a deferred cua control and renderer for clientside work"*.
 
-    *"the way you're probing it is dogshit, the mission button adds the mission command"*
+This probe drives a client window with ad-hoc controls — UIA pattern casts, `WM_CHAR` typing,
+composer reads, key presses — which is the legacy shape. It is kept on disk because a probe is
+never deleted, and it is not run. The sanctioned route is a CUA control and renderer for client-side
+work; when that lands, this file is superseded rather than repaired.
 
-Measured, that is exactly right. Reading the accessibility tree shows the composer is not a plain text
-field with a `/mission` prefix I should type:
-
-    radio button   'Mission'                  <- the mode selector
-    button         'Mission configuration'    <- the brief editor for it
-    text           '/mission'                 <- what the mode writes into the composer itself
-    edit           'Message Freebuff'  placeholder 'What should this mission achieve?'
-    button         'Edit prompt'  ... 'Jump to prompt: What do you think of the music in this folder?'
-
-So `/mission` is **produced by selecting the Mission mode**, not typed. My earlier runs typed it, which is
-why the composer held `/mission  ` with nothing else and why the text after it arrived mangled: the mode
-prefix and my text were competing for the same buffer.
-
-## What this does instead
-
-  1. **clear** the composer (backspaces via the driver — measured to work);
-  2. **select the `Mission` radio button** by `SelectionItemPattern` (its rect is unreadable, so a click
-     by coordinates is impossible; the pattern is the correct route for a radio);
-  3. **read back** to confirm `/mission` appeared on its own — that is the signal the mode is on;
-  4. **type the brief in ONE action** (measured: one-action fidelity `True`, per-character `False`);
-  5. **read back** the composer, then **press `enter`** and read again;
-  6. **verify in the store**: a new `messages` row in her thread.
-
-Every step is read back before the next, and the report says which step failed rather than claiming a
-send.
-
-    python probes/freebuff_mission.py --dry
-    python probes/freebuff_mission.py --receipt
-"""
 from __future__ import annotations
 
 import argparse
@@ -225,3 +200,4 @@ def main(argv: list[str]) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main(sys.argv))
+

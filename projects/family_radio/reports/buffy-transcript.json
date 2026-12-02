@@ -1,0 +1,103 @@
+{
+  "schema": "popit.buffy-transcript/1",
+  "why_the_last_probe_saw_nothing": "the live database is 4096 bytes with a 988832-byte -wal beside it; a mode=ro connection on the main file does not replay the WAL, so the transcript was invisible. This reads a copy with its WAL so SQLite recovers it",
+  "transcript": {
+    "copied": [
+      {
+        "file": "desktop-v2.db",
+        "bytes": 4096
+      },
+      {
+        "file": "desktop-v2.db-wal",
+        "bytes": 988832
+      },
+      {
+        "file": "desktop-v2.db-shm",
+        "bytes": 32768
+      }
+    ],
+    "messages_after_wal_replay": 1,
+    "part_types": {
+      "text": 1
+    },
+    "tool_calls": [],
+    "texts": [
+      {
+        "seq": 1,
+        "role": "user",
+        "chars": 4122,
+        "head": "# Mission: the family radio renderer contract, and three questions only you can answer\n\nYou are Buffy. Lattice \u2014 the systems orchestration office \u2014 has been asked to design the family radio\nrenderer from your audio refer"
+      }
+    ],
+    "bare_read_calls": [],
+    "bare_read_count": 0,
+    "attested_count": 0
+  },
+  "gater": {
+    "project": "F:/Documents/family_sound_registers",
+    "present": true,
+    "candidate_files": [
+      "AGENTS.md",
+      "docs/CATALOGUE-CONTRACT.md",
+      "harness/devkit.mjs",
+      "harness/kit_read.py",
+      "harness/mcp-server.mjs",
+      "harness/mcp.json",
+      "tmp/answers.json",
+      "tmp/approved.json",
+      "tmp/candidates.json",
+      "tmp/library.json",
+      "tmp/rc/cache/05c9b8a539aebb56.json",
+      "tmp/rc/cache/1509c5930fe45d26.json",
+      "tmp/rc/cache/154e8107dab2dbe2.json",
+      "tmp/rc/cache/22208bc3477fb222.json",
+      "tmp/rc/cache/2446a2c2420c4576.json",
+      "tmp/rc/cache/2c8f34c7142e8d2c.json",
+      "tmp/rc/cache/31f17c3a55a997a0.json",
+      "tmp/rc/cache/33a05f85493738a2.json",
+      "tmp/rc/cache/3738db78ea73c3f1.json",
+      "tmp/rc/cache/39967d62c0133cfe.json",
+      "tmp/rc/cache/3b871a72a5d320b7.json",
+      "tmp/rc/cache/3fb3720488adbce0.json",
+      "tmp/rc/cache/42ea5fe393290ff8.json",
+      "tmp/rc/cache/47df885b991b2dc9.json"
+    ],
+    "agents_md": {
+      "bytes": 36215,
+      "mentions_gater": false,
+      "mentions_signed": true,
+      "mentions_mcp": true,
+      "mentions_verify": true,
+      "mentions_read_outside": true,
+      "rule_lines": [
+        "**No local reads:** read-only audits are not authorized. A local read is `read-outside-devkit`, a collision; every family read is a signed devkit read with a receipt. The misalignment app shows reads "
+      ]
+    },
+    "harness_files": [
+      "devkit.mjs",
+      "kit_read.py",
+      "mcp-server.mjs",
+      "mcp.json"
+    ],
+    "mcp_json": {
+      "mcpServers": {
+        "sound-registers-devkit": {
+          "command": "node",
+          "args": [
+            "F:\\Documents\\family_sound_registers\\harness\\mcp-server.mjs"
+          ]
+        }
+      }
+    }
+  },
+  "verdict": {
+    "messages_visible_after_replay": 1,
+    "tool_calls": 0,
+    "bare_reads": 0,
+    "she_signed": false,
+    "gater_found_in_her_project": true,
+    "agents_md_mentions_gater": false,
+    "agents_md_mentions_signed": true
+  },
+  "digest": "blake3:58aceb7897af7e54248a4a1c7fd17bba41c7d36167db1d07447585b31d3f46ef"
+}
