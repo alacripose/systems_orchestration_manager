@@ -1,0 +1,55 @@
+{
+  "schema": "popit.office-kit-audit/1",
+  "ledger": {
+    "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
+    "rows": 17,
+    "head": "blake3:bdc67dd8eb4f371723a058022c3168424b4a13cedd5a13eabf8982a9ee40efec",
+    "by_kind": {
+      "act": 4,
+      "call": 12,
+      "collision": 1
+    }
+  },
+  "checks": [
+    {
+      "check": "kit chain unbroken",
+      "ok": true,
+      "detail": "17 rows, head blake3:bdc67dd8eb4f371723a",
+      "code": "kit-chain-broken"
+    },
+    {
+      "check": "the office's acts are in the chain",
+      "ok": true,
+      "detail": "act=4 call=12",
+      "code": "office-acts-absent"
+    },
+    {
+      "check": "every project file has a kit receipt",
+      "ok": true,
+      "detail": "11 accounted",
+      "code": "act-outside-kit"
+    },
+    {
+      "check": "each project holds kit-written files",
+      "ok": true,
+      "detail": "1 project(s)",
+      "code": "project-without-kit-receipts"
+    },
+    {
+      "check": "the out-of-kit pass is recorded as a collision",
+      "ok": true,
+      "detail": "1 collision row(s)",
+      "code": "collision-record-lost"
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "refused": [],
+  "state": "held",
+  "probe_dir_exemption": {
+    "dir": "probes/",
+    "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
+    "counts_as_bypass": false
+  },
+  "digest": "blake3:6c8ae02ec3824c01b200cfe449a890fd4dee89315b8c1b09caedfd428ca15ed4"
+}

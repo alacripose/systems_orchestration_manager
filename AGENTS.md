@@ -234,6 +234,62 @@ forgotten about"*.
 - **Probe:** `data/probes/2026-11-26-harness-folder-boundary.md`; collision row
   `logs/authority/2026-11-26-harness-folder-boundary.jsonl`.
 
+## 2026-12-02 — the office follows the full dev-kit checkout, and cannot descope from it
+
+**Owner instruction, verbatim:** *"please record in your agents that you must still follow the full
+devkit checkout on your side and that you cannot descope from it"*.
+
+- **The rule.** This office rides a **full checkout** of the family dev kit at
+  `F:/Documents/systems_orchestration_manager/devkit`, pinned by `devkit/PINNED.json`. It is not a
+  subset, not a summary, not a reference copy, and not a starting point to be reimplemented. Every
+  act this office performs runs through `devkit.dispatch.Dispatch`, which is the kit's only door:
+  `write_file`, `read_file`, `list_dir`, `search`, `run_script`, `ledger_record`, `debian_*`. A
+  module the kit ships is used as shipped; a module that does not fit is a finding recorded in the
+  ledger, never a reason to write a side door.
+- **No descope, in the specific forms it takes here.** Descoping is not only "did less than asked".
+  For this office it is any of these, and each is a collision:
+  - reading or writing with the editor or a shell instead of `Dispatch.call` — `read-outside-devkit`,
+    `work-outside-devkit`;
+  - running `python -c` or a heredoc instead of a kept probe file — `inline-probe-refused`,
+    `heredoc-invocation`;
+  - reimplementing a kit capability beside the kit, which is how two copies of one thing start to
+    drift — `family-devkits-do-not-drift` applies to the office as much as to the desktop and Debian
+    checkouts;
+  - treating a *scope* ruling as a *bypass* ruling. The owner ruled on 2026-12-02 that office acts
+    may use WSL as a workspace (`logs/authority/2026-12-02-office-may-use-wsl-as-workspace.jsonl`).
+    That authorizes the **workspace**. It does not authorize skipping the kit to reach it, and the
+    first act this office performed under it was still routed through `Dispatch`.
+- **What this session measured, as the reason the rule exists.** The nvbridge work was started by
+  writing `F:/Documents/nvbridge` and running `wsl -d Debian` directly: nine probe and document
+  writes that the kit never saw, recorded as `work-outside-devkit` in
+  `runlogs/cua-devkit/ledger.jsonl` with the tree archived under
+  `runlogs/collisions/nvbridge-outside-devkit`. Rebuilt as `projects/nvbridge`, every byte then came
+  through `Dispatch.call` and the chain shows it: 17 rows, 0 broken links, `by_kind = {act: 4,
+  call: 12, collision: 1}`. The capability findings were identical in both passes — which is the
+  point: the kit was never the thing making the work harder, it was the thing making it auditable.
+- **The kit is the office's instrument, so its limits are named, not routed around.** `Dispatch` has
+  no `python -c` door by construction, and `Dispatch._inside` refuses a path outside the office root.
+  Both are features. When a task needs to reach outside that root — a sibling checkout, the Windows
+  GPU stack through WSL — the sanctioned shape is a **kept probe under `probes/` that calls
+  `Dispatch`**, and the probe's own script does the reaching. `probes/nvbridge_build.py`,
+  `probes/nvbridge_docs.py` and `probes/nvbridge_closeout.py` are the pattern to copy.
+- **The ratchet.** `probes/office_kit_audit.py` is the office's own slow-check, and it runs with
+  `--strict` before this office reports any project complete. Five checks, each failing by name:
+  `kit-chain-broken` (a `prev_digest` that does not match the row before it), `office-acts-absent`
+  (a chain with calls but no acts, so nothing was actually done), `act-outside-kit` (a file in
+  `projects/` that no `write_file` or `run_script` row accounts for), `project-without-kit-receipts`
+  (a project directory holding no kit-written file), and `collision-record-lost` (the out-of-kit
+  pass is no longer in the history). It states its own exemption rather than hiding it: `probes/` is
+  authored with the editor because the family names that as the permitted mechanism for probe files,
+  and the kit governs acts on a project, not the authorship of the instrument that performs them.
+- **It caught itself on the first run, which is why it is worth having.** The audit reported
+  `act-outside-kit` for `projects/nvbridge/reports/wsl-probe.json` — a file the kit had in fact
+  carried, because `run_script` writes it through the script rather than through `write_file`. The
+  attribution was wrong (it looked for the script's own parent, not its project root), not the act.
+  Fixed, then **5/5 held**, digest `blake3:6c8ae02ec3824c01b200cfe449a890fd4dee89315b8c1b09caedfd428ca15ed4`.
+- **Probe:** `probes/nvbridge_closeout.py` (19/19 held); `probes/office_kit_audit.py` (5/5 held);
+  receipts `projects/nvbridge/reports/closeout.json` and `probes/office-kit-audit.json`.
+
 ## Family project audit
 
 **family-project-audit:begin**
