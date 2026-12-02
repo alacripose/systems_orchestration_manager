@@ -1,0 +1,29 @@
+{
+  "schema": "popit.call-external-audit/1",
+  "rows": [
+    {
+      "call": "call-1796157838-76",
+      "agent": "Lattice",
+      "external": false,
+      "session": "",
+      "state": "not-external"
+    },
+    {
+      "call": "call-1796163403-78",
+      "agent": "Qwen",
+      "external": false,
+      "session": "",
+      "state": "not-external"
+    },
+    {
+      "call": "call-1796164517-81",
+      "agent": "Buffy",
+      "external": true,
+      "session": "callbridge-4ce44293997563b3",
+      "session_answers": true,
+      "state": "held"
+    }
+  ],
+  "stale": [],
+  "cleared": []
+}

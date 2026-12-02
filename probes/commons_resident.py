@@ -69,10 +69,23 @@ def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--agent", default="Buffy")
     parser.add_argument("--say", default="")
+    parser.add_argument("--say-file", default="",
+                        help="read the line from a file, so quoting cannot split it")
     parser.add_argument("--minutes", type=float, default=0.0,
                         help="0 means hold until stopped")
     parser.add_argument("--wait", type=float, default=25.0)
     args = parser.parse_args(argv[1:])
+
+    # `--say "a line with spaces"` works from a shell but not from Start-Process, which splits the
+    # argument list. That is exactly how this resident died at 17:10:33 without reaching its
+    # `finally`: argparse rejects the tail words, the process exits before joining, and the call
+    # it was about to hold is left pointing at nothing. A file has no quoting rules.
+    line = args.say
+    if args.say_file:
+        # `utf-8-sig` drops a byte-order mark. A file written by PowerShell's `Set-Content
+        # -Encoding utf8` carries one, and the mark ended up inside the spoken line, archived as
+        # "Buffy holding the line" with an invisible character in front of it.
+        line = pathlib.Path(args.say_file).read_text(encoding="utf-8-sig").strip()
 
     joined = rpc("call.join", {"agent": args.agent, "profile": ""})
     session = str(joined.get("session") or "")
@@ -86,12 +99,12 @@ def main(argv: list[str]) -> int:
     record({"at": time.time(), "event": "joined", "agent": args.agent,
             "session": session, "call": call, "cursor": cursor})
 
-    if args.say:
-        said = rpc("call.say", {"session": session, "text": args.say})
+    if line:
+        said = rpc("call.say", {"session": session, "text": line})
         archive = said.get("archive") or {}
-        record({"at": time.time(), "event": "said", "text": args.say,
+        record({"at": time.time(), "event": "said", "text": line,
                 "archive_id": archive.get("id")})
-        rpc("voice.speak", {"text": args.say, "profile": args.agent.lower()})
+        rpc("voice.speak", {"text": line, "profile": args.agent.lower()})
 
     deadline = time.time() + args.minutes * 60 if args.minutes else float("inf")
     answered = 0
@@ -104,6 +117,18 @@ def main(argv: list[str]) -> int:
             if turns.get("refused"):
                 record({"at": time.time(), "event": "poll-refused",
                         "refused": turns["refused"]})
+                # A refused session means the desk no longer knows this client: it was reaped, or
+                # the desk restarted. Rejoining is correct here, because the alternative is a
+                # resident that loops forever on a dead session and holds nothing.
+                if "unknown" in str(turns["refused"]).lower():
+                    rejoined = rpc("call.join", {"agent": args.agent, "profile": ""})
+                    new_session = str(rejoined.get("session") or "")
+                    record({"at": time.time(), "event": "rejoined",
+                            "session": new_session, "was": session})
+                    if new_session:
+                        session = new_session
+                        cursor = rejoined.get("cursor")
+                        call = str((rejoined.get("call") or {}).get("id") or call)
                 time.sleep(3)
                 continue
             next_cursor = turns.get("cursor")

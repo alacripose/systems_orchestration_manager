@@ -1,0 +1,118 @@
+{
+  "schema": "popit.body-act/1",
+  "discovery": {
+    "window": {
+      "pid": 27428,
+      "window_id": 8391450,
+      "title": "Popit toast",
+      "bounds": {
+        "height": 1072,
+        "width": 497,
+        "x": 589,
+        "y": 9
+      }
+    },
+    "snapshot_id": "s00000004",
+    "elements": 74,
+    "invokable": 22,
+    "candidates": [
+      {
+        "index": 8,
+        "role": "Button",
+        "token": "s00000004:8",
+        "name": "Springboard"
+      },
+      {
+        "index": 9,
+        "role": "Button",
+        "token": "s00000004:9",
+        "name": "Settings"
+      },
+      {
+        "index": 10,
+        "role": "Button",
+        "token": "s00000004:10",
+        "name": "Pin"
+      },
+      {
+        "index": 11,
+        "role": "Button",
+        "token": "s00000004:11",
+        "name": "Close"
+      },
+      {
+        "index": 13,
+        "role": "Button",
+        "token": "s00000004:13",
+        "name": "LOCAL"
+      },
+      {
+        "index": 14,
+        "role": "Button",
+        "token": "s00000004:14",
+        "name": "MIND"
+      },
+      {
+        "index": 27,
+        "role": "Button",
+        "token": "s00000004:27",
+        "name": "Alacrity \u00c2\u00b7 +1 (555) 500-2403"
+      },
+      {
+        "index": 29,
+        "role": "Button",
+        "token": "s00000004:29",
+        "name": "Buffy \u00c2\u00b7 +1 (555) 502-9803"
+      },
+      {
+        "index": 31,
+        "role": "Button",
+        "token": "s00000004:31",
+        "name": "Qwen \u00c2\u00b7 +1 (555) 106-0133"
+      },
+      {
+        "index": 33,
+        "role": "Button",
+        "token": "s00000004:33",
+        "name": "Whisper \u00c2\u00b7 +1 (555) 425-5869"
+      }
+    ],
+    "chosen": {
+      "actions": [
+        "invoke",
+        "set_value"
+      ],
+      "depth": 6,
+      "element_index": 8,
+      "element_token": "s00000004:8",
+      "enabled": true,
+      "frame": {
+        "h": 29,
+        "w": 37,
+        "x": 867,
+        "y": 23
+      },
+      "in_web_content": true,
+      "label": "Springboard",
+      "parent_index": 5,
+      "role": "Button"
+    }
+  },
+  "press": {
+    "target": {
+      "index": 8,
+      "role": "Button",
+      "name": "",
+      "token": true,
+      "snapshot": true
+    },
+    "result": {
+      "delivery": {
+        "mode": "background"
+      },
+      "effect": "unverifiable",
+      "route": "accessibility"
+    },
+    "ok": true
+  }
+}

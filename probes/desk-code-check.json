@@ -1,0 +1,57 @@
+{
+  "schema": "popit.desk-code-check/1",
+  "grace_seconds": 150.0,
+  "checks": [
+    {
+      "method": "bridge_join",
+      "stamps_monotonic": true,
+      "stamps_iso_seen": false,
+      "calls_reaper": true
+    },
+    {
+      "method": "bridge_turns",
+      "stamps_monotonic": true,
+      "stamps_iso_seen": true,
+      "calls_reaper": false
+    },
+    {
+      "method": "bridge_say",
+      "stamps_monotonic": true,
+      "stamps_iso_seen": true,
+      "calls_reaper": false
+    },
+    {
+      "method": "bridge_leave",
+      "stamps_monotonic": false,
+      "stamps_iso_seen": false,
+      "calls_reaper": false
+    },
+    {
+      "method": "reap_bridges",
+      "stamps_monotonic": true,
+      "stamps_iso_seen": false,
+      "calls_reaper": true
+    },
+    {
+      "method": "ask_mind",
+      "stamps_monotonic": false,
+      "stamps_iso_seen": false,
+      "calls_reaper": true
+    },
+    {
+      "method": "_loop",
+      "stamps_monotonic": false,
+      "stamps_iso_seen": false,
+      "calls_reaper": true
+    }
+  ],
+  "fix": {
+    "reaper_exists": true,
+    "reaper_has_grace": true,
+    "reaper_periodic": true,
+    "turns_stamps": true,
+    "join_stamps": true,
+    "say_stamps": true
+  },
+  "complete": true
+}

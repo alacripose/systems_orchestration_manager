@@ -1,0 +1,18 @@
+{
+  "schema": "popit.bridge-reaper-check/1",
+  "agent": "Qwen",
+  "session": "callbridge-4b13a2586aea7c36",
+  "call": "call-1796163403-78",
+  "grace_seconds": 150.0,
+  "after_join": {
+    "external": true,
+    "session": "callbridge-4b13a2586aea7c36"
+  },
+  "probe": "dead",
+  "released": true,
+  "released_after_seconds": 150.1,
+  "final": {
+    "external": false,
+    "session": ""
+  }
+}

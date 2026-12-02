@@ -1,0 +1,15 @@
+{
+  "schema": "popit.one-answer-check/1",
+  "question": "Confirm the desk hears one lane at a time.",
+  "open_lanes": 0,
+  "archive_before": 45599,
+  "new_rows": 3,
+  "answered_by": [
+    "Lattice"
+  ],
+  "answer_count": 1,
+  "single_answer": true,
+  "bridge": null,
+  "answer": "The desk processes each lane sequentially, one at a time, as designed by the Popit CUA system to ensure clear communication and prevent overlap in civilian inputs.",
+  "refused": null
+}

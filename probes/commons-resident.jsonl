@@ -1,4 +1,67 @@
-{"at": 1796170233.9319053, "event": "joined", "agent": "Buffy", "session": "callbridge-4ce44293997563b3", "call": "call-1796164517-81", "cursor": 45321}
-{"at": 1796170233.9648054, "event": "heard", "from": "Buffy", "text": "No harness is joined on the Buffy line, so nothing here will answer as Buffy. Join the harness to this line first.", "cursor": 45331}
-{"at": 1796170233.9651954, "event": "heard", "from": "Lattice", "text": "I am Lattice, the family civilian speaker here. The line \"\" isn't part of our conversation history, so I don't speak for that line.", "cursor": 45331}
-{"at": 1796170233.9654138, "event": "heard", "from": "Qwen", "text": "The line \"\" isn't in our conversation history, so Lattice (the family civilian speaker) doesn't speak for it. I am Qwen, the Debian machine specialist\u2014neither I nor anyone else speaks for lines that d", "cursor": 45331}
+{"at": 1796171969.6679833, "event": "joined", "agent": "Buffy", "session": "callbridge-9f8928ac7ed41e3c", "call": "call-1796164517-81", "cursor": 45520}
+{"at": 1796171969.6966114, "event": "said", "text": "Buffy holding the line. Lattice holds the office and Qwen holds the Debian side.", "archive_id": 45534}
+{"at": 1796171969.7205963, "event": "heard", "from": "Buffy", "text": "\ufeffBuffy holding the line. Lattice holds the office and Qwen holds the Debian side.", "cursor": 45534}
+{"at": 1796171969.721105, "event": "heard", "from": "Buffy", "text": "Buffy holding the line. Lattice holds the office and Qwen holds the Debian side.", "cursor": 45534}
+{"at": 1796171969.7214148, "event": "heard", "from": "Buffy", "text": "Buffy holding the line. Lattice holds the office and Qwen holds the Debian side.", "cursor": 45534}
+{"at": 1796172074.287383, "event": "heard", "from": "you", "text": "Thank you.", "cursor": 45535}
+{"at": 1796172112.9599094, "event": "heard", "from": "Lattice", "text": "You're welcome! No need to think further\u2014just let me know if you need help with anything else.", "cursor": 45539}
+{"at": 1796172134.1219764, "event": "heard", "from": "Qwen", "text": "You're welcome! Let me know if you need any help with the Debian system.", "cursor": 45543}
+{"at": 1796172134.1254761, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172137.1295238, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172140.1334689, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172143.136524, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172146.1401007, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172149.1436315, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172152.1469867, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172155.1502528, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172158.1533165, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172161.157719, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172164.1607854, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172167.163869, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172170.166574, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172173.1702447, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172176.1747015, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172179.2354486, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172182.239449, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172185.2423782, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172188.245268, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172191.2481506, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172194.251189, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172197.2542837, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172200.2804024, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172203.2835703, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172206.2967021, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172209.2995543, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172212.302723, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172215.3055675, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172218.3089054, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172221.3122811, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172224.3344307, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172227.3403378, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172230.3430548, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172233.345872, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172236.348925, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172239.3517284, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172242.3547845, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172245.3578608, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172248.3609817, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172251.3649018, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172254.3673847, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172257.3712738, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172260.3744538, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172263.3773322, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172266.3802962, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172269.383458, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172272.3861756, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172275.3898337, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172278.3926713, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172281.3956144, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172284.3986607, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-line-closed: call-1796164517-81"}}
+{"at": 1796172289.4247718, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796172292.427926, "event": "poll-refused", "refused": {"code": -32000, "message": "bridge-session-unknown: callbridge-9f8928ac7ed41e3c"}}
+{"at": 1796172292.494712, "event": "rejoined", "session": "callbridge-735b2b139614c5f8", "was": "callbridge-9f8928ac7ed41e3c"}
+{"at": 1796172295.5015254, "event": "heard", "from": "Buffy", "text": "Buffy holding the line. Lattice holds the office and Qwen holds the Debian side.", "cursor": 45543}
+{"at": 1796172295.5018344, "event": "heard", "from": "you", "text": "Thank you.", "cursor": 45543}
+{"at": 1796172295.5021098, "event": "heard", "from": "Lattice", "text": "You're welcome! No need to think further\u2014just let me know if you need help with anything else.", "cursor": 45543}
+{"at": 1796172295.5023446, "event": "heard", "from": "Qwen", "text": "You're welcome! Let me know if you need any help with the Debian system.", "cursor": 45543}
+{"at": 1796172381.7417278, "event": "heard", "from": "Lattice", "text": "The desk processes each lane sequentially, one at a time, as designed by the Popit CUA system to ensure clear communication and prevent overlap in civilian inputs.", "cursor": 45602}

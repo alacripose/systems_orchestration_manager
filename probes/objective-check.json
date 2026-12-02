@@ -8,8 +8,8 @@
       "evidence": {
         "engine": "piper",
         "profiles_on_piper": "13/13",
-        "last_state": "played",
-        "last_model": "en_GB-cori-high.onnx"
+        "last_state": null,
+        "last_model": null
       }
     },
     {
