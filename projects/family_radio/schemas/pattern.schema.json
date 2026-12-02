@@ -1,5 +1,5 @@
 {
-  "$schema": "popit.family-radio.pattern/1",
+  "$schema": "popit.family-radio.pattern/2",
   "title": "Station pattern \u2014 the tracker grid a station plays",
   "type": "object",
   "required": [
@@ -13,7 +13,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "popit.family-radio.pattern/1"
+      "const": "popit.family-radio.pattern/2"
     },
     "station": {
       "type": "string",
@@ -22,8 +22,7 @@
     "bpm": {
       "type": "number",
       "minimum": 20,
-      "maximum": 300,
-      "description": "chosen by the owner per station; the grid leads, the corpus is fitted"
+      "maximum": 300
     },
     "rows_per_beat": {
       "type": "integer",
@@ -32,16 +31,14 @@
         2,
         4,
         8
-      ],
-      "description": "tracker resolution; 4 is the classic 16th-note row"
+      ]
     },
     "order": {
       "type": "array",
       "items": {
         "type": "integer"
       },
-      "minItems": 1,
-      "description": "the order list: which pattern plays when"
+      "minItems": 1
     },
     "patterns": {
       "type": "array",
@@ -115,7 +112,7 @@
                     "number",
                     "null"
                   ],
-                  "description": "the pre-quantisation onset, kept so fitting error is measurable"
+                  "description": "pre-quantisation onset, kept so the grid's fitting error stays measurable"
                 }
               }
             }

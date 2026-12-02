@@ -1,5 +1,5 @@
 {
-  "$schema": "popit.family-radio.star/1",
+  "$schema": "popit.family-radio.star/2",
   "title": "Signed axis star \u2014 one per instrument, melody and voice layer",
   "type": "object",
   "required": [
@@ -7,6 +7,7 @@
     "station",
     "layer",
     "value",
+    "ceiling",
     "evidence",
     "signers",
     "state",
@@ -14,7 +15,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "popit.family-radio.star/1"
+      "const": "popit.family-radio.star/2"
     },
     "station": {
       "type": "string"
@@ -31,11 +32,14 @@
       "type": "number",
       "minimum": -1,
       "maximum": 1,
-      "description": "signed: 0 is neither imitative nor foreign, positive leans to the reference, negative leans away"
+      "description": "signed: 0 is neither imitative nor foreign"
     },
     "ceiling": {
       "type": "number",
-      "description": "declared similarity ceiling; a value above it is copy-not-version"
+      "default": 0.85,
+      "minimum": 0,
+      "maximum": 1,
+      "description": "a value above the ceiling is copy-not-version"
     },
     "refusal": {
       "type": [
@@ -47,21 +51,33 @@
         "copy-not-version",
         "signature-absent",
         "signature-not-dual",
-        "layer-unrendered"
+        "layer-unrendered",
+        "layer-needs-full-transcription",
+        "blend-arity-exceeded"
       ]
     },
     "evidence": {
       "type": "object",
       "required": [
-        "reference_digest",
-        "render_digest"
+        "reference_digests",
+        "render_digest",
+        "mix_weights"
       ],
       "properties": {
-        "reference_digest": {
-          "type": "string"
+        "reference_digests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "render_digest": {
           "type": "string"
+        },
+        "mix_weights": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
         },
         "quantisation_error_s": {
           "type": "number"

@@ -1,0 +1,115 @@
+{
+  "$schema": "popit.family-radio.station/1",
+  "title": "Station \u2014 blended sources, a broadcast persona, and the declared ceiling",
+  "type": "object",
+  "required": [
+    "schema",
+    "id",
+    "sources",
+    "mix",
+    "bpm",
+    "persona",
+    "ceiling",
+    "digest"
+  ],
+  "properties": {
+    "schema": {
+      "const": "popit.family-radio.station/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "descriptor",
+          "weight"
+        ],
+        "properties": {
+          "descriptor": {
+            "type": "string",
+            "pattern": "^blake3:"
+          },
+          "weight": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "full",
+              "instrument-melody"
+            ]
+          }
+        }
+      },
+      "description": "several sources per station, per the owner's answer"
+    },
+    "mix": {
+      "type": "object",
+      "required": [
+        "method"
+      ],
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": [
+            "descriptor-weighted"
+          ],
+          "description": "the renderer blends exactly two voices, so N sources mix at descriptor level into one voice"
+        },
+        "renderer_blend": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "optional deliberate A/B inside a layer, using the renderer's own 2-way path"
+        }
+      }
+    },
+    "bpm": {
+      "type": "number",
+      "minimum": 20,
+      "maximum": 300,
+      "description": "chosen per station; the grid leads and the corpus is fitted"
+    },
+    "persona": {
+      "type": "object",
+      "required": [
+        "name",
+        "is_broadcast_construct"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "is_broadcast_construct": {
+          "type": "boolean",
+          "const": true,
+          "description": "a performance inside a fiction, not a family civilian"
+        },
+        "civilian_id": {
+          "type": "null",
+          "description": "must be null; a station naming a civilian is persona-claims-civilian"
+        }
+      }
+    },
+    "ceiling": {
+      "type": "number",
+      "default": 0.85,
+      "minimum": 0,
+      "maximum": 1,
+      "description": "global similarity ceiling, 0.85 by owner answer; above this a star refuses copy-not-version"
+    },
+    "language": {
+      "type": "string"
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^blake3:"
+    }
+  }
+}

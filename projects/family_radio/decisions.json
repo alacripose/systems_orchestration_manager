@@ -1,0 +1,31 @@
+{
+  "schema": "popit.family-radio.owner-answers/1",
+  "answers": {
+    "ceiling": {
+      "value": 0.85,
+      "scope": "global",
+      "source": "owner, 2026-12-02"
+    },
+    "station_sources": {
+      "value": "blend several per station",
+      "method": "descriptor-weighted mix into one voice",
+      "why": "the renderer's own blend is a 2-way morph (corpus_voice/corpus_voice_b/blend); N-way mixing therefore happens on descriptors so the weights stay the evidence"
+    },
+    "non_english": {
+      "value": "instrument and melody only",
+      "mechanism": "descriptor.mode = instrument-melody",
+      "refusals": [
+        "transcription-not-supported",
+        "layer-needs-full-transcription"
+      ]
+    },
+    "persona": {
+      "value": "separate broadcast persona, no civilian accountable",
+      "mechanism": "station.persona.is_broadcast_construct = true, civilian_id null",
+      "refusals": [
+        "persona-claims-civilian"
+      ]
+    }
+  },
+  "digest": "blake3:2653d55e8d1efbf4a1d5f2a2b38340dd35601ec825b8bffd916aea45934809b1"
+}

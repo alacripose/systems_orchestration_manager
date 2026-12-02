@@ -98,3 +98,59 @@ outcome diagnosable instead of mysterious.
 Docs and schemas (this pass), then: **ingest one track → render one pattern → score three stars**,
 end to end on a single source, before the corpus is widened. A slice that runs on one track proves the
 pipeline; a corpus-wide run proves nothing if the pipeline is wrong.
+
+## 9. Owner answers applied (2026-12-02)
+
+Four answers to `docs/OPEN-QUESTIONS.md`, and what each one changed.
+
+### 9.1 Global similarity ceiling — **0.85**
+
+One number for all three layers, declared in the station file and echoed into every star. A layer
+scoring above it is `copy-not-version` and the station refuses. The value is a taste judgement recorded
+as a default, not a measurement, so it is a field and not a constant.
+
+### 9.2 Stations blend several sources — and the renderer only blends two
+
+`spectrogram_voice` carries `corpus_voice`, `corpus_voice_b` and one scalar `blend`;
+`voice_model._voice(profile)` consumes that pair. **It is a 2-way morph.** So "blend several sources
+per station" is designed at the **descriptor** level instead:
+
+```
+sources[]            each reduced to a descriptor (survey -> descriptor.schema.json)
+  -> weighted mix      v = sum(w_i * d_i) / sum(w_i)     over numeric fields only
+  -> one voice         the mix becomes the single voice the renderer is called with
+  -> one render        _frames_for(text, voice_mix)
+```
+
+Why not chained pairwise morphs: each fold re-normalises, the last source dominates, and the order of
+folding ends up hidden inside a receipt. Weighted mixing is commutative and its weights are the
+evidence. A station may still use the renderer's own 2-way blend for a deliberate A/B inside one
+layer; a station asking the **renderer** for more than two voices is refused
+`blend-arity-exceeded` rather than silently approximated.
+
+Weights are stored, not inferred, and they must sum to something the star can report.
+
+### 9.3 Non-English sources — instrument and melody only
+
+The front end is English grapheme-to-phoneme (`voice_frames._words` / `_syllables`). A descriptor
+therefore carries a `mode`:
+
+| mode | what is taken | what is refused |
+|---|---|---|
+| `full` | instrument, melody **and** syllable transcription | nothing |
+| `instrument-melody` | f0, formants, brightness, loudness, tempo, note contours | syllable/phone transcription — `transcription-not-supported` |
+
+A station cannot put an `instrument-melody` source into the `voice` layer; that is
+`layer-needs-full-transcription`. This keeps the corpus usable without pretending the front end can
+read it.
+
+### 9.4 The host is a separate broadcast persona
+
+No family civilian is accountable for what a station says. The persona is a broadcast construct
+recorded in the station file with its own name and voice parameters. It carries **no civilian id**, and
+a station that names one is refused `persona-claims-civilian`.
+
+This matters because family civilians have durable identity and history (Civilian Restore §4: one
+civilian, many execution contexts). A radio persona is a performance inside a fiction; attaching a real
+civilian's identity to it would make the fiction the civilian's own statement. The audit checks this by
+name: `persona_is_broadcast_construct`.

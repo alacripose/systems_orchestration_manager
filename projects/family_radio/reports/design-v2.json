@@ -1,0 +1,33 @@
+{
+  "schema": "popit.family-radio.design-v2/1",
+  "written": [
+    {
+      "path": "docs/DESIGN.md",
+      "bytes": 9178
+    },
+    {
+      "path": "schemas/descriptor.schema.json",
+      "bytes": 2896
+    },
+    {
+      "path": "schemas/station.schema.json",
+      "bytes": 2764
+    },
+    {
+      "path": "schemas/pattern.schema.json",
+      "bytes": 2917
+    },
+    {
+      "path": "schemas/star.schema.json",
+      "bytes": 2550
+    },
+    {
+      "path": "schemas/audit.schema.json",
+      "bytes": 1723
+    }
+  ],
+  "ceiling": 0.85,
+  "schemas": 5,
+  "decisions_digest": "blake3:2653d55e8d1efbf4a1d5f2a2b38340dd35601ec825b8bffd916aea45934809b1",
+  "digest": "blake3:071264d6a20e0d449b6764dd13db17b9a2d190be0a60912d712191549bce44b6"
+}

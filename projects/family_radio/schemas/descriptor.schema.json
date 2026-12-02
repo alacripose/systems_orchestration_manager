@@ -1,10 +1,11 @@
 {
-  "$schema": "popit.family-radio.descriptor/1",
+  "$schema": "popit.family-radio.descriptor/2",
   "title": "Source descriptor \u2014 one audio reference reduced to parameters",
   "type": "object",
   "required": [
     "schema",
     "source",
+    "mode",
     "duration_s",
     "f0_hz",
     "formants_hz",
@@ -17,7 +18,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "popit.family-radio.descriptor/1"
+      "const": "popit.family-radio.descriptor/2"
     },
     "source": {
       "type": "object",
@@ -38,6 +39,18 @@
           "type": "integer"
         }
       }
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "full",
+        "instrument-melody"
+      ],
+      "description": "instrument-melody is required for any source the English grapheme-to-phoneme front end cannot read; it may not feed the voice layer"
+    },
+    "language": {
+      "type": "string",
+      "description": "declared, not detected; drives mode"
     },
     "duration_s": {
       "type": "number",
@@ -121,7 +134,7 @@
       "type": "number",
       "minimum": 0,
       "maximum": 1,
-      "description": "aggregate confidence; a low value is recorded, never rounded up"
+      "description": "aggregate; a low value is recorded, never rounded up"
     },
     "digest": {
       "type": "string",

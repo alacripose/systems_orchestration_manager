@@ -1,5 +1,5 @@
 {
-  "$schema": "popit.family-radio.station-audit/1",
+  "$schema": "popit.family-radio.station-audit/2",
   "title": "Station audit \u2014 behavioural, against post-launch GTA 6 radio and civilian channels",
   "type": "object",
   "required": [
@@ -11,7 +11,7 @@
   ],
   "properties": {
     "schema": {
-      "const": "popit.family-radio.station-audit/1"
+      "const": "popit.family-radio.station-audit/2"
     },
     "station": {
       "type": "string"
@@ -31,14 +31,16 @@
             "enum": [
               "station_has_named_identity",
               "station_has_genre_and_era",
-              "host_persona_is_named",
-              "host_persona_stays_in_character",
+              "persona_is_broadcast_construct",
+              "persona_stays_in_character",
               "civilian_answers_inside_a_running_bit",
               "segments_sit_between_tracks_not_over_them",
               "station_reacts_to_context",
+              "mix_weights_sum_and_are_recorded",
               "no_layer_silently_dropped",
               "stars_are_dual_signed",
-              "no_star_exceeds_its_ceiling"
+              "no_star_exceeds_its_ceiling",
+              "instrument_melody_source_not_in_voice_layer"
             ]
           },
           "result": {
