@@ -1,0 +1,170 @@
+{
+  "schema": "popit.nvbridge-objective/1",
+  "clauses": [
+    {
+      "clause": "it is a sibling project of QuixiAI/nvdriver",
+      "pass": true,
+      "evidence": {
+        "agents_mentions": true,
+        "readme_mentions": true
+      },
+      "note": ""
+    },
+    {
+      "clause": "it uses WSL, and says which distro and kernel",
+      "pass": true,
+      "evidence": {
+        "virt": "wsl",
+        "kernel": "6.18.33.2-microsoft-standard-WSL2",
+        "distro": "Debian GNU/Linux 13 (trixie)"
+      },
+      "note": ""
+    },
+    {
+      "clause": "a Debian Vulkan renderer was built from source",
+      "pass": true,
+      "evidence": {
+        "receipt": "reports/gates.json",
+        "flag": "-Dvulkan-drivers=microsoft-experimental",
+        "artifact": "/srv/nvbridge/mesa-mesa-25.0.7/build/src/microsoft/vulkan/libvulkan_dzn.so",
+        "listing": "-rwxr-xr-x 1 root root 9727160 Dec  1 23:41 /srv/nvbridge/mesa-mesa-25.0.7/build/src/microsoft/vulkan/libvulkan_dzn.so"
+      },
+      "note": ""
+    },
+    {
+      "clause": "the renderer reaches the physical GPU through D3D12, not lavapipe",
+      "pass": true,
+      "evidence": {
+        "deviceName": "Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)",
+        "driverID": "DRIVER_ID_MESA_DOZEN",
+        "vendorID": "0x10de",
+        "deviceType": "PHYSICAL_DEVICE_TYPE_DISCRETE_GPU"
+      },
+      "note": ""
+    },
+    {
+      "clause": "it creates a swapchain and presents frames",
+      "pass": true,
+      "evidence": {
+        "swapchain": "ok   vkCreateSwapchainKHR granted 4 images at 640x360",
+        "present": "ok   additional frames presented: 16/16",
+        "present_modes": "ok   present modes: 4: 0 1 2 3  (0=IMMEDIATE 1=MAILBOX 2=FIFO 3=FIFO_RELAXED)"
+      },
+      "note": ""
+    },
+    {
+      "clause": "the Deadlock question is answered, not left open or overstated",
+      "pass": true,
+      "evidence": {
+        "state": "blocked-by-driver-api-level",
+        "driver_apiVersion": "1.2.305",
+        "symbols": {
+          "vkQueueSubmit2": "absent",
+          "vkCmdPipelineBarrier2": "absent",
+          "vkCmdBeginRendering": "absent",
+          "vkCreateRayTracingPipelinesKHR": "absent",
+          "vkGetPhysicalDeviceToolProperties": "absent"
+        }
+      },
+      "note": "blocked is a completed result when the block is specified"
+    },
+    {
+      "clause": "AGENTS.md carries the family permanent fixture verbatim",
+      "pass": true,
+      "evidence": {
+        "fixture_bytes": 15655,
+        "carried": true,
+        "fixture_digest": "blake3:76e9f03a1f57842967ccd2f119b8fd87cc3cb1a6cc578b05462d54d8692851e3"
+      },
+      "note": ""
+    },
+    {
+      "clause": "there is a measured WSL capability report",
+      "pass": true,
+      "evidence": {
+        "findings": "4/4",
+        "digest": "blake3:a7c7b23a6db7ac5e0c792835b6f6cda5b5541c395e9449f3271ae7c145460056",
+        "rows": 17
+      },
+      "note": ""
+    },
+    {
+      "clause": "there is a GitHub ticket carrying the evidence",
+      "pass": true,
+      "evidence": {
+        "url": "https://github.com/alacripose/deadlock-classic/issues/19",
+        "number": 19,
+        "title": "NVB-0001 \u00e2\u20ac\u201d Build a Linux Vulkan renderer for Deadlock on Windows through WSL2 "
+      },
+      "note": ""
+    },
+    {
+      "clause": "there is a published repository",
+      "pass": true,
+      "evidence": {
+        "url": "https://github.com/alacripose/nvbridge",
+        "default_branch": "main",
+        "page_is_devkit_generated": true
+      },
+      "note": ""
+    },
+    {
+      "clause": "the build path is working or honestly blocked, and was genuinely attempted",
+      "pass": true,
+      "evidence": {
+        "gate1": true,
+        "corrections_recorded": 3,
+        "corrections": [
+          "-Dvulkan-drivers=dzn",
+          "expected failure #1: Dzn may refuse the WSL adapter",
+          "verdict HELD printed on a failed enumeration (log substring match)"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "clause": "no document claims Deadlock runs on this renderer",
+      "pass": true,
+      "evidence": {
+        "overclaims": [],
+        "documents_checked": [
+          "README.md",
+          "docs/GATES.md",
+          "docs/GATE4.md",
+          "AGENTS.md",
+          "index.html"
+        ]
+      },
+      "note": ""
+    },
+    {
+      "clause": "Deadlock's requirement was measured from its own binary",
+      "pass": true,
+      "evidence": {
+        "signals": 24,
+        "dll": "D:\\SteamLibrary\\steamapps\\common\\Deadlock\\game\\bin\\win64\\rendersystemvulkan.dll",
+        "bytes": 6266008
+      },
+      "note": ""
+    },
+    {
+      "clause": "every act was carried through the dev kit, and the chain holds",
+      "pass": true,
+      "evidence": {
+        "rows": 74,
+        "broken_links": 0,
+        "by_kind": {
+          "act": 18,
+          "call": 55,
+          "collision": 1
+        }
+      },
+      "note": ""
+    }
+  ],
+  "passed": 14,
+  "total": 14,
+  "failed": [],
+  "state": "held",
+  "digest": "blake3:26aa6e924b846eae2e6b520942b814f34797dd5db25a3ff63f81ffa1d08d3138"
+}
