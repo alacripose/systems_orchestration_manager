@@ -1,0 +1,32 @@
+{
+  "schema": "popit.declare-write-inventory/1",
+  "notes": [
+    "WRITE_ROUTES already present; verifying rather than rewriting"
+  ],
+  "reproduce": {
+    "exit": 0,
+    "held": true
+  },
+  "tests": {
+    "exit": 0,
+    "tail": "..........                                                               [100%]\n10 passed in 0.85s\n"
+  },
+  "mutations": {
+    "drop_write_file": {
+      "exit": 1,
+      "caught": true
+    },
+    "drop_surface_dual": {
+      "exit": 1,
+      "caught": true
+    }
+  },
+  "verdict": {
+    "reproduce_exits_zero": true,
+    "tests_pass": true,
+    "mutation_drop_write_file_caught": true,
+    "mutation_drop_surface_dual_caught": true
+  },
+  "all_held": true,
+  "digest": "blake3:7e420bbb07eda4bd68291489e468e3526190100cd4b3dc7725d18d682ce5733e"
+}
