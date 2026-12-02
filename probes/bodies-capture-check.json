@@ -1,0 +1,75 @@
+{
+  "schema": "popit.bodies-capture-check/1",
+  "band": [
+    1080,
+    795,
+    1930,
+    1045
+  ],
+  "capture": "bodies-row.png",
+  "size": [
+    850,
+    250
+  ],
+  "warm_pixels": 6973,
+  "clusters": [
+    {
+      "left": 40,
+      "right": 55,
+      "width": 15,
+      "top": 34,
+      "bottom": 237,
+      "pixels": 80
+    },
+    {
+      "left": 59,
+      "right": 175,
+      "width": 116,
+      "top": 33,
+      "bottom": 238,
+      "pixels": 1103
+    },
+    {
+      "left": 265,
+      "right": 381,
+      "width": 116,
+      "top": 33,
+      "bottom": 238,
+      "pixels": 1053
+    },
+    {
+      "left": 447,
+      "right": 467,
+      "width": 20,
+      "top": 34,
+      "bottom": 237,
+      "pixels": 170
+    },
+    {
+      "left": 468,
+      "right": 587,
+      "width": 119,
+      "top": 33,
+      "bottom": 238,
+      "pixels": 1493
+    },
+    {
+      "left": 588,
+      "right": 607,
+      "width": 19,
+      "top": 132,
+      "bottom": 237,
+      "pixels": 131
+    },
+    {
+      "left": 677,
+      "right": 793,
+      "width": 116,
+      "top": 33,
+      "bottom": 238,
+      "pixels": 1196
+    }
+  ],
+  "count": 7,
+  "separately_visible": true
+}
