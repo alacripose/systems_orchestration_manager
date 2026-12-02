@@ -1,0 +1,84 @@
+{
+  "schema": "popit.body-lane-check/1",
+  "lanes": 4,
+  "rows": [
+    {
+      "civilian": "lattice",
+      "state": "through-lane",
+      "cited_receipt": "",
+      "cited_digest": "",
+      "sight": 11,
+      "invokable": 12,
+      "receipt_schema": "popit.drone-reading/1",
+      "receipt_driver": "lattice",
+      "claim": "blake3:35ee540304e69ee47",
+      "recompute": "blake3:35ee540304e69ee47",
+      "digest_holds": true,
+      "names_the_body": true,
+      "authorities": [
+        "button",
+        "contour",
+        "motion"
+      ]
+    },
+    {
+      "civilian": "buffy",
+      "state": "through-lane",
+      "cited_receipt": "",
+      "cited_digest": "",
+      "sight": 11,
+      "invokable": 12,
+      "receipt_schema": "popit.drone-reading/1",
+      "receipt_driver": "buffy",
+      "claim": "blake3:77c6ccc4139366c55",
+      "recompute": "blake3:77c6ccc4139366c55",
+      "digest_holds": true,
+      "names_the_body": true,
+      "authorities": [
+        "button",
+        "contour",
+        "motion"
+      ]
+    },
+    {
+      "civilian": "qwen",
+      "state": "through-lane",
+      "cited_receipt": "",
+      "cited_digest": "",
+      "sight": 11,
+      "invokable": 12,
+      "receipt_schema": "popit.drone-reading/1",
+      "receipt_driver": "qwen",
+      "claim": "blake3:6b4f18e7528bd5233",
+      "recompute": "blake3:6b4f18e7528bd5233",
+      "digest_holds": true,
+      "names_the_body": true,
+      "authorities": [
+        "button",
+        "contour",
+        "motion"
+      ]
+    },
+    {
+      "civilian": "alacrity",
+      "state": "through-lane",
+      "cited_receipt": "",
+      "cited_digest": "",
+      "sight": 11,
+      "invokable": 12,
+      "receipt_schema": "popit.drone-reading/1",
+      "receipt_driver": "alacrity",
+      "claim": "blake3:3890ffc806ce23b2d",
+      "recompute": "blake3:3890ffc806ce23b2d",
+      "digest_holds": true,
+      "names_the_body": true,
+      "authorities": [
+        "button",
+        "contour",
+        "motion"
+      ]
+    }
+  ],
+  "through_lane": 4,
+  "all_through_lane": true
+}

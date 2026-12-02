@@ -173,6 +173,19 @@ def main() -> int:
                      "recovered_without_restart": blind.get("recovered_without_restart")},
     })
 
+    # -- "probe the windows machine through civilian drivers" ------------------------------
+    driven = load(OWN / "body-lane-check.json")
+    clauses.append({
+        "clause": "the body probes through a civilian driver and leaves a signed receipt",
+        "pass": bool(driven.get("all_through_lane")),
+        "evidence": {"through_lane": driven.get("through_lane"),
+                     "lanes": driven.get("lanes"),
+                     "rows": [{"civilian": entry.get("civilian"),
+                               "schema": entry.get("receipt_schema"),
+                               "digest_holds": entry.get("digest_holds")}
+                              for entry in driven.get("rows", [])]},
+    })
+
     # -- "authorized to put a prompt into the freebuff window" -----------------------------
     buffy = load(OWN / "buffy-prompt.json")
     composer = rpc("freebuff.composer.read",

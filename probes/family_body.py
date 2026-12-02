@@ -197,60 +197,80 @@ def open_call(civilian: str) -> dict:
                  if row.get("agent_id") == civilian and row.get("state") == "open"), {})
 
 
-def driver(*args: str, timeout: int = 8) -> dict:
-    try:
-        done = subprocess.run([str(DRIVER), "call", *args], capture_output=True, text=True,
-                              timeout=timeout, creationflags=CREATE_NO_WINDOW)
-        return json.loads(done.stdout or "{}")
-    except (OSError, subprocess.SubprocessError, json.JSONDecodeError):
-        return {}
+# The body probes *through* a civilian driver, not around it. `probes/civilian_driver.py` is the
+# attested lane: it wraps the same driver calls, stamps each reading with a BLAKE3 digest, and
+# writes a `popit.drone-reading/1` receipt under `runlogs/toast/drones/`. Calling `cua-driver`
+# straight from the body bypassed that lane, so a body could read and press with no receipt —
+# which is the descope the objective names when it says the body probes through civilian drivers.
+#
+# The two direct-call helpers that used to sit above (`driver` and `driver_tool`) are removed rather
+# than left unused, so a later edit cannot pick one up and quietly route around the lane again.
+CIVILIAN_DRIVER = OWN / "civilian_driver.py"
 
 
-def driver_tool(name: str, arguments: dict, timeout: int = 45) -> dict:
-    """Invoke a driver tool with its arguments as a JSON object on stdin.
+def lane(*args: str, timeout: int = 60) -> dict:
+    """Ask the civilian driver lane for a reading, and read its receipt.
 
-    The flag form does not work (`arguments must be a JSON object`), and passing JSON as an argv
-    element loses its quoting to PowerShell. The driver's own hint says to pipe it, and on stdin
-    the payload is the arguments object alone — not a `{name, arguments}` wrapper, which made the
-    driver report a missing `pid` that was sitting one level too deep.
+    The lane is the authority for what a body may do, so the body sends it a task and takes the
+    answer back rather than deciding on its own. A refusal from the lane is reported as a refusal,
+    never smoothed into an empty reading.
     """
     try:
-        done = subprocess.run([str(DRIVER), "call", name], input=json.dumps(arguments),
+        done = subprocess.run([sys.executable, str(CIVILIAN_DRIVER), *args],
                               capture_output=True, text=True, timeout=timeout,
-                              creationflags=CREATE_NO_WINDOW)
+                              creationflags=CREATE_NO_WINDOW,
+                              cwd=str(CIVILIAN_DRIVER.parent))
     except (OSError, subprocess.SubprocessError):
-        return {"refused": "driver-unreached"}
+        return {"refused": "lane-unreached"}
+    if done.returncode not in (0, 2):
+        return {"refused": "lane-exit", "detail": (done.stderr or "")[:200]}
     try:
-        outer = json.loads(done.stdout or "{}")
+        summary = json.loads(done.stdout or "{}")
     except json.JSONDecodeError:
-        return {"refused": "driver-shape", "detail": (done.stdout or "")[:200]}
-    if isinstance(outer, dict) and "structuredContent" in outer:
-        return outer.get("structuredContent") or {}
-    return outer
+        return {"refused": "lane-shape", "detail": (done.stdout or "")[:200]}
+    receipt = pathlib.Path(str(summary.get("receipt") or ""))
+    if not receipt.is_file():
+        return {"refused": "lane-receipt-absent", "detail": str(receipt)}
+    try:
+        payload = json.loads(receipt.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {"refused": "lane-receipt-unreadable"}
+    reading = payload.get("reading") or {}
+    return {**reading, "receipt": str(receipt),
+            "reading_digest": payload.get("reading_digest"),
+            "schema": payload.get("schema")}
 
 
-def act(target: dict) -> dict:
-    """Press one element through the driver, and record the receipt.
+def act(target: dict, civilian: str = "lattice") -> dict:
+    """Press one element through the civilian driver lane, and record the receipt.
 
-    The target carries what the driver demands for a background click: a `pid`, a `window_id`, and
-    something proving the snapshot the index came from — an `element_token`, or `snapshot_id`
-    together with `element_index`. A bare index is refused with `snapshot_id_required`, which was
-    the first thing this probe learned.
+    The lane, not the body, decides what a lawful press is: it takes the pid, window id and the
+    snapshot-proven element, calls the driver in background mode, and writes a
+    `popit.drone-reading/1` receipt. The body's own record is a copy of that answer, so a press
+    always points at the signed receipt rather than at the body's word for it.
     """
-    arguments = {"pid": target.get("pid"), "window_id": target.get("window_id"),
-                 "delivery_mode": "background"}
+    if not target.get("pid") or not target.get("window_id"):
+        return {"schema": "popit.body-act/1", "ok": False,
+                "refused": "press-needs-a-window",
+                "why": "an element with no window is not addressable"}
+    if target.get("element_index") is None and not target.get("element_token"):
+        return {"schema": "popit.body-act/1", "ok": False,
+                "refused": "press-needs-an-element",
+                "why": "pressing with no verified element would be a blind click"}
+    args = ["--civilian", civilian, "--task", "press",
+            "--pid", str(target["pid"]), "--window-id", str(target["window_id"])]
     if target.get("element_token"):
-        arguments["element_token"] = target["element_token"]
+        args += ["--element-token", str(target["element_token"])]
     else:
-        arguments["element_index"] = target.get("element_index")
+        args += ["--element-index", str(target["element_index"])]
         if target.get("snapshot_id"):
-            arguments["snapshot_id"] = target["snapshot_id"]
-    result = driver_tool("click", arguments)
-    refused = bool(result.get("refused") or result.get("refusal") or result.get("error")
-                   or result.get("isError") or result.get("status") == "refused")
+            args += ["--snapshot-id", str(target["snapshot_id"])]
+    answer = lane(*args, timeout=90)
     receipt = {"schema": "popit.body-act/1", "at": ISO_NOW(), "target": target,
-               "arguments": arguments, "result": result,
-               "ok": not refused, "effect": result.get("effect") or "unverified"}
+               "lane": answer, "ok": bool(answer.get("ok")),
+               "route": answer.get("route"), "effect": answer.get("effect") or "unverified",
+               "lane_receipt": answer.get("receipt") or "",
+               "reading_digest": answer.get("reading_digest") or ""}
     try:
         ACT_LOG.parent.mkdir(parents=True, exist_ok=True)
         with open(ACT_LOG, "a", encoding="utf-8") as handle:
@@ -290,20 +310,37 @@ class _Signals(QObject):
     act = Signal(object)      # receipt from a driver act
 
 
+def emit(signal, payload) -> None:
+    """Emit on a worker's signal, and stay quiet if the body closed first.
+
+    A probe runs on a worker pool while the window it reports to can be closed at any moment, and
+    emitting then raises `RuntimeError: Signal source has been deleted` inside the Qt event loop —
+    a traceback per probe, printed while the process is shutting down. The reading is already on
+    disk, so there is nothing to report: a closed body has no one to tell.
+    """
+    try:
+        signal.emit(payload)
+    except RuntimeError:
+        pass
+
+
 class CursorProbe(QRunnable):
     """Read the pointer on a worker thread and emit the answer."""
 
-    def __init__(self, signals: _Signals) -> None:
+    def __init__(self, signals: _Signals, civilian: str = "lattice") -> None:
         super().__init__()
         self.signals = signals
+        self.civilian = civilian
         self.setAutoDelete(True)
 
     def run(self) -> None:
-        spot = driver("get_cursor_position")
-        if isinstance(spot.get("x"), (int, float)):
-            self.signals.cursor.emit({"x": int(spot["x"]), "y": int(spot["y"])})
+        # The cursor read goes through the lane for the same reason the window read does: a body
+        # reading the machine should leave a receipt it can be held to.
+        step = lane("--civilian", self.civilian, "--task", "cursor", timeout=45)
+        if isinstance(step.get("x"), (int, float)):
+            emit(self.signals.cursor, {"x": int(step["x"]), "y": int(step["y"])})
         else:
-            self.signals.cursor.emit(None)
+            emit(self.signals.cursor, None)
 
 
 class DesktopProbe(QRunnable):
@@ -318,18 +355,25 @@ class DesktopProbe(QRunnable):
     receipt nobody reads.
     """
 
-    def __init__(self, signals: _Signals) -> None:
+    def __init__(self, signals: _Signals, civilian: str = "lattice") -> None:
         super().__init__()
         self.signals = signals
+        self.civilian = civilian
         self.setAutoDelete(True)
 
     def run(self) -> None:
-        answer = driver("list_windows", timeout=12)
-        rows = [row for row in (answer.get("windows") or [])
-                if isinstance(row, dict) and row.get("is_on_screen")]
-        if not rows:
-            self.signals.windows.emit({"count": 0, "front": "", "refused": "windows-empty",
+        # The whole read goes through the civilian driver lane, so every window list and control
+        # tree this body acts on carries a `popit.drone-reading/1` receipt with its digest.
+        answer = lane("--civilian", self.civilian, "--task", "windows", timeout=60)
+        if answer.get("refused"):
+            emit(self.signals.windows, {"count": 0, "refused": answer["refused"],
                                        "invokable": []})
+            return
+        rows = [row for row in (answer.get("windows") or [])
+                if isinstance(row, dict) and row.get("on_screen")]
+        if not rows:
+            emit(self.signals.windows, {"count": 0, "front": "", "refused": "windows-empty",
+                                       "invokable": [], "receipt": answer.get("receipt")})
             return
         rows.sort(key=lambda row: row.get("z_index") or 0, reverse=True)
         # Prefer a family surface with a real control tree over whatever happens to be frontmost.
@@ -338,7 +382,9 @@ class DesktopProbe(QRunnable):
         # the roster, so it is the right place for a press to land.
         def rank(row):
             title = str(row.get("title") or "")
-            app = str(row.get("app_name") or "")
+            # The lane emits `app`; the raw driver emits `app_name`. Reading only the raw name
+            # meant every row ranked as "other" whenever the body went through the lane.
+            app = str(row.get("app") or row.get("app_name") or "")
             if title == "Popit toast" or "popit" in title.lower():
                 return 0
             if "pythonw" in app:
@@ -349,7 +395,7 @@ class DesktopProbe(QRunnable):
         front = rows[0]
         reading = {"count": len(rows),
                    "front": str(front.get("title") or "")[:64],
-                   "front_app": str(front.get("app_name") or "")[:32],
+                   "front_app": str(front.get("app") or front.get("app_name") or "")[:32],
                    "fields": sorted(front),
                    "window": {"pid": front.get("pid"),
                               "window_id": front.get("window_id"),
@@ -359,32 +405,19 @@ class DesktopProbe(QRunnable):
         # same read that says what the body can see therefore also says what it can act on, and a
         # press with no invokable element is refused by name instead of clicking blind.
         try:
-            state = driver_tool("get_window_state",
-                                {"pid": front.get("pid"),
-                                 "window_id": front.get("window_id"),
-                                 "max_elements": 120, "max_depth": 12}, timeout=30)
-
-            def walk(nodes):
-                for node in nodes or []:
-                    yield node
-                    yield from walk(node.get("children") or [])
-
-            elements = state.get("elements") or []
-            invokable = []
-            for node in walk(elements):
-                actions = node.get("actions") or []
-                if "invoke" not in actions:
-                    continue
-                invokable.append({"index": node.get("element_index"),
-                                  "token": node.get("element_token") or "",
-                                  "role": node.get("role"),
-                                  "name": str(node.get("label") or node.get("name") or "")[:40]})
-            reading["invokable"] = invokable[:12]
+            state = lane("--civilian", self.civilian, "--task", "state",
+                         "--pid", str(front.get("pid")),
+                         "--window-id", str(front.get("window_id")), timeout=60)
+            # The lane already walked the tree and named what in it can be invoked, so the body
+            # takes its answer rather than parsing the driver's shape itself. One lane decides
+            # what a target is, which is what keeps a press and a reading from disagreeing.
+            reading["invokable"] = state.get("invokable") or []
             reading["snapshot_id"] = state.get("snapshot_id") or ""
-            reading["elements"] = len(elements)
+            reading["elements"] = state.get("elements") or 0
+            reading["tree_receipt"] = state.get("receipt") or ""
         except Exception:  # noqa: BLE001 - sight is worth having even when the tree is unreadable
             reading["invokable"] = []
-        self.signals.windows.emit(reading)
+        emit(self.signals.windows, reading)
 
 
 class ActProbe(QRunnable):
@@ -404,16 +437,17 @@ class ActProbe(QRunnable):
         interrupt the owner mid-sentence.
     """
 
-    def __init__(self, signals: "_Signals", target: dict) -> None:
+    def __init__(self, signals: "_Signals", target: dict, civilian: str = "lattice") -> None:
         super().__init__()
         self.signals = signals
         self.target = target
+        self.civilian = civilian
         self.setAutoDelete(True)
 
     def run(self) -> None:
-        ran = act(self.target)
+        ran = act(self.target, self.civilian)
         try:
-            self.signals.act.emit(ran)
+            emit(self.signals.act, ran)
         except RuntimeError:
             # The window closed while the act was in flight; the receipt on disk is the record.
             pass
@@ -592,7 +626,7 @@ class FamilyBody(QWidget):
         if self.cursor_busy:
             return
         self.cursor_busy = True
-        self.pool.start(CursorProbe(self.signals))
+        self.pool.start(CursorProbe(self.signals, self.civilian))
 
     def on_cursor(self, spot) -> None:
         self.cursor_busy = False
@@ -605,7 +639,7 @@ class FamilyBody(QWidget):
         if self.windows_busy:
             return
         self.windows_busy = True
-        self.pool.start(DesktopProbe(self.signals))
+        self.pool.start(DesktopProbe(self.signals, self.civilian))
 
     def on_windows(self, sight) -> None:
         self.windows_busy = False
@@ -891,7 +925,7 @@ class FamilyBody(QWidget):
             return {"refused": "no-invokable-target"}
         self.act_busy = True
         self.pose = "turn"
-        self.pool.start(ActProbe(self.signals, target))
+        self.pool.start(ActProbe(self.signals, target, self.civilian))
         return {"state": "queued", "target": target}
 
     def invokable_target(self) -> dict:

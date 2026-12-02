@@ -10,8 +10,8 @@
     "pid": 22364,
     "window_id": 4197056,
     "element_index": 0,
-    "element_token": "s00000015:0",
-    "snapshot_id": "s00000015",
+    "element_token": "s0000044b:0",
+    "snapshot_id": "s0000044b",
     "role": "Window",
     "name": "Popit toast"
   },
@@ -26,8 +26,8 @@
       "pid": 22364,
       "window_id": 4197056,
       "element_index": 0,
-      "element_token": "s00000015:0",
-      "snapshot_id": "s00000015",
+      "element_token": "s0000044b:0",
+      "snapshot_id": "s0000044b",
       "role": "Window",
       "name": "Popit toast"
     }
@@ -35,12 +35,10 @@
   "receipt": {
     "ok": true,
     "effect": "unverifiable",
-    "arguments": {
-      "pid": 22364,
-      "window_id": 4197056,
-      "delivery_mode": "background",
-      "element_token": "s00000015:0"
-    }
+    "route": "accessibility",
+    "delivery": "background",
+    "lane_receipt": "F:\\Documents\\popit-shell\\runlogs\\toast\\drones\\lattice-press.json",
+    "reading_digest": "blake3:4966fbab1dd9ae5ffc5161f7ce2a6fac1542b9e51f445d77bd8ceac5653a6619"
   },
   "result": {
     "delivery": {

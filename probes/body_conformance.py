@@ -305,10 +305,14 @@ def check_body_act() -> dict:
         return row("body-act", "refused", "body-press-check.json",
                    "the press produced no driver receipt on disk")
     receipt = payload.get("receipt") or {}
-    route = str((payload.get("result") or {}).get("route") or "?")
+    # The press goes through the lane now, so the route and effect live on the body's own copy of
+    # the lane answer rather than in a raw driver `result`. Reading only `result` printed "?".
+    route = str(payload.get("route") or (receipt.get("route"))
+                or ((payload.get("lane") or {}).get("route")) or "lane")
+    effect = str(payload.get("effect") or receipt.get("effect") or "unverified")
     return row("body-act", "pass", "body-press-check.json",
                f"pressed {(payload.get('target') or {}).get('name') or 'target'} "
-               f"through {route} ({receipt.get('effect')})")
+               f"through {route} ({effect})")
 
 
 def check_bodies_deployed() -> dict:
@@ -341,10 +345,33 @@ def check_bodies_deployed() -> dict:
                f"({', '.join(types)}), all placed apart")
 
 
+def check_body_through_lane() -> dict:
+    """Does the body probe through the civilian driver lane, or straight at the driver?
+
+    Both produce the same picture, so the difference is only in what is left behind: the lane
+    writes a signed `popit.drone-reading/1` receipt and the direct call writes nothing. A body that
+    calls the driver itself is reading the machine with no record, which is the descope the
+    objective names.
+    """
+    report = OWN / "body-lane-check.json"
+    if not report.is_file():
+        return row("body-through-lane", "not-run", "probes/body_lane_check.py",
+                   "no lane receipt; run body_lane_check.py")
+    payload = json.loads(report.read_text(encoding="utf-8"))
+    if not payload.get("all_through_lane"):
+        mismatched = [entry["civilian"] for entry in payload.get("rows", [])
+                      if entry.get("state") != "through-lane"]
+        return row("body-through-lane", "refused", "body-lane-check.json",
+                   f"not through the lane: {mismatched}")
+    return row("body-through-lane", "pass", "body-lane-check.json",
+               f"{payload.get('through_lane')}/{payload.get('lanes')} cite a signed "
+               f"drone-reading receipt whose digest recomputes")
+
+
 CHECKS = (check_contour_mask, check_ink_inset, check_pinned, check_motion_token,
           check_pose_search, check_no_dice, check_controller_frame,
           check_interaction_grammar, check_body_types, check_body_act,
-          check_bodies_deployed)
+          check_bodies_deployed, check_body_through_lane)
 
 
 def main(argv: list[str]) -> int:

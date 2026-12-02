@@ -48,6 +48,34 @@ def call(*args: str, timeout: int = 25) -> dict:
         return {"refused": "driver-unreached", "detail": str(error)[:200]}
 
 
+def call_tool(name: str, arguments: dict, timeout: int = 40) -> dict:
+    """Invoke a driver tool with its arguments as a JSON object on stdin.
+
+    Three wrong forms were measured before this one worked, and each fails differently:
+    `cua-driver call <tool> --pid 123` is refused with "arguments must be a JSON object"; passing
+    the JSON as an argv element loses its quoting to PowerShell 5.1, which strips the quotes around
+    field names so the driver receives `{pid: 123}` and answers "key must be a string"; and wrapping
+    it as `{"name": ..., "arguments": {...}}` makes the driver report "Missing required integer
+    field pid" because the pid is one level too deep.
+
+    On stdin the payload is the arguments object alone.
+    """
+    try:
+        done = subprocess.run([str(DRIVER), "call", name], input=json.dumps(arguments),
+                              capture_output=True, text=True, timeout=timeout,
+                              creationflags=CREATE_NO_WINDOW)
+        if done.returncode != 0:
+            return {"refused": "driver-exit", "detail": (done.stderr or "")[:220]}
+        outer = json.loads(done.stdout or "{}")
+    except subprocess.TimeoutExpired:
+        return {"refused": "driver-timeout"}
+    except (OSError, json.JSONDecodeError) as error:
+        return {"refused": "driver-unreached", "detail": str(error)[:200]}
+    if isinstance(outer, dict) and "structuredContent" in outer:
+        return outer.get("structuredContent") or {}
+    return outer
+
+
 def probe_windows() -> dict:
     """What is actually on the desktop, read from the driver rather than described.
 
@@ -75,6 +103,12 @@ def probe_windows() -> dict:
                      "title": row.get("title"),
                      "bounds": row.get("bounds"),
                      "pid": row.get("pid"),
+                     # `window_id` is the HWND the driver needs to walk a window's control tree
+                     # or press an element in it. Leaving it out of this reading meant a body
+                     # saw eleven windows and could address none of them: `bodies_deploy.py`
+                     # reported `sight 11, invok 0` with the window handle null.
+                     "window_id": row.get("window_id"),
+                     "z_index": row.get("z_index"),
                      "on_screen": row.get("is_on_screen")})
     state = "ok" if keep else ("empty" if not windows.get("refused") else "refused")
     return {"ok": state == "ok", "state": state, "count": len(keep),
@@ -96,6 +130,69 @@ def probe_tree() -> dict:
             "named": [row.get("name") for row in rows[:20] if row.get("name")]}
 
 
+def probe_window_state(pid: int, window_id: int, max_elements: int = 120,
+                       max_depth: int = 12) -> dict:
+    """The control tree of one window, with what in it can be invoked.
+
+    A body that can only list windows can see but not act. This walks the tree so a press has a
+    verified element to land on, and reports the snapshot id and per-element token the driver
+    demands: a bare `element_index` is refused with `snapshot_id_required`.
+
+    Reading and acting go through the same walk on purpose. A target picked from a tree read in a
+    different call would index whatever the newer snapshot held, which is how a press lands on the
+    wrong control.
+    """
+    state = call_tool("get_window_state", {"pid": pid, "window_id": window_id,
+                                           "max_elements": max_elements,
+                                           "max_depth": max_depth})
+    if state.get("refused"):
+        return {"ok": False, "refused": state["refused"]}
+
+    def walk(nodes):
+        for node in nodes or []:
+            yield node
+            yield from walk(node.get("children") or [])
+
+    elements = state.get("elements") or []
+    invokable = []
+    for node in walk(elements):
+        if "invoke" not in (node.get("actions") or []):
+            continue
+        invokable.append({"index": node.get("element_index"),
+                          "token": node.get("element_token") or "",
+                          "role": node.get("role"),
+                          "name": str(node.get("label") or node.get("name") or "")[:40]})
+    return {"ok": bool(elements), "elements": len(elements),
+            "invokable": invokable[:12], "invokable_count": len(invokable),
+            "snapshot_id": state.get("snapshot_id") or "",
+            "refused": "" if elements else "tree-empty"}
+
+
+def probe_press(pid: int, window_id: int, element_index: int, snapshot_id: str = "",
+                element_token: str = "") -> dict:
+    """Press one element in background mode, and report what the driver says happened.
+
+    Background delivery uses the UIA Invoke pattern, so it needs no cursor move and takes no focus;
+    a foreground click would interrupt the owner mid-sentence. The driver reports the route it
+    took and whether the effect could be confirmed, and this passes both through unchanged rather
+    than upgrading `unverifiable` to a success claim.
+    """
+    arguments: dict = {"pid": pid, "window_id": window_id, "delivery_mode": "background"}
+    if element_token:
+        arguments["element_token"] = element_token
+    else:
+        arguments["element_index"] = element_index
+        if snapshot_id:
+            arguments["snapshot_id"] = snapshot_id
+    result = call_tool("click", arguments)
+    refused = bool(result.get("refused") or result.get("refusal") or result.get("error")
+                   or result.get("isError") or result.get("status") == "refused")
+    return {"ok": not refused, "route": result.get("route"),
+            "delivery": (result.get("delivery") or {}).get("mode"),
+            "effect": result.get("effect") or "unverified",
+            "result": result}
+
+
 def frame(civilian: str, task: str, reading: dict) -> dict:
     payload = {
         "schema": SCHEMA,
@@ -114,11 +211,27 @@ def frame(civilian: str, task: str, reading: dict) -> dict:
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--civilian", default="lattice")
-    parser.add_argument("--task", default="windows", choices=("windows", "cursor", "tree", "all"))
+    parser.add_argument("--task", default="windows",
+                        choices=("windows", "cursor", "tree", "all", "state", "press"))
     parser.add_argument("--probe", action="store_true")
+    parser.add_argument("--pid", type=int, default=0)
+    parser.add_argument("--window-id", type=int, default=0)
+    parser.add_argument("--element-index", type=int, default=-1)
+    parser.add_argument("--element-token", default="")
+    parser.add_argument("--snapshot-id", default="")
     args = parser.parse_args(argv[1:])
 
-    if args.task == "all":
+    if args.task == "press":
+        if not args.pid or not args.window_id or (
+                args.element_index < 0 and not args.element_token):
+            parser.error("press needs --pid, --window-id and --element-index or --element-token")
+        reading = probe_press(args.pid, args.window_id, args.element_index,
+                              snapshot_id=args.snapshot_id, element_token=args.element_token)
+    elif args.task == "state":
+        if not args.pid or not args.window_id:
+            parser.error("state needs --pid and --window-id")
+        reading = probe_window_state(args.pid, args.window_id)
+    elif args.task == "all":
         parts = {"windows": probe_windows(), "cursor": probe_cursor(), "tree": probe_tree()}
         # A combined read still has to answer `ok`, which it did not: `ok` is `reading.get("ok")`
         # and the combined dict has no such key, so the receipt reported `null` for the very

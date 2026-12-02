@@ -68,8 +68,16 @@ def main() -> int:
         app.processEvents()
         time.sleep(0.2)
     receipt = body.last_act or {}
-    report["receipt"] = {key: receipt.get(key) for key in ("ok", "effect", "arguments")}
-    report["result"] = receipt.get("result")
+    # The press goes through the civilian driver lane, so the answer arrives as `lane` with the
+    # route and effect on it. Reporting only the old raw-driver keys printed nulls for a press
+    # that had in fact reached the accessibility channel.
+    lane = receipt.get("lane") or {}
+    report["receipt"] = {"ok": receipt.get("ok"), "effect": receipt.get("effect"),
+                         "route": receipt.get("route"),
+                         "delivery": lane.get("delivery"),
+                         "lane_receipt": receipt.get("lane_receipt"),
+                         "reading_digest": receipt.get("reading_digest")}
+    report["result"] = lane.get("result")
     after = ACTS.read_text(encoding="utf-8").count("\n") if ACTS.is_file() else 0
     report["acts_recorded"] = after - before
     report["pressed_through_driver"] = bool(receipt) and after > before

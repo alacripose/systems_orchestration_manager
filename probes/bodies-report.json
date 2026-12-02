@@ -3,7 +3,7 @@
     {
       "civilian": "lattice",
       "state": "framed",
-      "at": "2026-12-02T01:00:53+00:00",
+      "at": "2026-12-02T01:12:16+00:00",
       "controller": "agent:lattice",
       "verbs": 5,
       "sight": 11,
@@ -17,7 +17,7 @@
     {
       "civilian": "buffy",
       "state": "framed",
-      "at": "2026-12-02T01:00:53+00:00",
+      "at": "2026-12-02T01:12:15+00:00",
       "controller": "agent:buffy",
       "verbs": 5,
       "sight": 11,
@@ -31,7 +31,7 @@
     {
       "civilian": "qwen",
       "state": "framed",
-      "at": "2026-12-02T01:00:53+00:00",
+      "at": "2026-12-02T01:12:15+00:00",
       "controller": "agent:qwen",
       "verbs": 5,
       "sight": 11,
@@ -45,7 +45,7 @@
     {
       "civilian": "alacrity",
       "state": "framed",
-      "at": "2026-12-02T01:00:53+00:00",
+      "at": "2026-12-02T01:12:15+00:00",
       "controller": "agent:alacrity",
       "verbs": 5,
       "sight": 11,

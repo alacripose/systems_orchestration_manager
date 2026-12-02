@@ -88,7 +88,7 @@
       "clause": "the body sees the desktop and carries the pinned authorities",
       "pass": true,
       "evidence": {
-        "sight_count": 11,
+        "sight_count": 8,
         "front_app": "pythonw3.13.exe",
         "controller": "agent:lattice",
         "verbs": [
@@ -170,6 +170,36 @@
       "evidence": {
         "went_blind": true,
         "recovered_without_restart": true
+      }
+    },
+    {
+      "clause": "the body probes through a civilian driver and leaves a signed receipt",
+      "pass": true,
+      "evidence": {
+        "through_lane": 4,
+        "lanes": 4,
+        "rows": [
+          {
+            "civilian": "lattice",
+            "schema": "popit.drone-reading/1",
+            "digest_holds": true
+          },
+          {
+            "civilian": "buffy",
+            "schema": "popit.drone-reading/1",
+            "digest_holds": true
+          },
+          {
+            "civilian": "qwen",
+            "schema": "popit.drone-reading/1",
+            "digest_holds": true
+          },
+          {
+            "civilian": "alacrity",
+            "schema": "popit.drone-reading/1",
+            "digest_holds": true
+          }
+        ]
       }
     },
     {
