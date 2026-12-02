@@ -1,0 +1,21 @@
+{
+  "schema": "popit.kit-adopt-pr-comments/1",
+  "why": "both files were authored with the editor, so office_kit_audit refused act-outside-kit; a file inside projects/ must be carried by Dispatch or it is unaccounted, and the audit cannot tell an honest editor write from a side door",
+  "adopted": [
+    {
+      "path": "tickets/PR-BODY-UPDATE.md",
+      "state": "written",
+      "bytes": 2785,
+      "refusal": null,
+      "content_unchanged": true
+    },
+    {
+      "path": "tickets/PR-BODY-CORRECTION.md",
+      "state": "written",
+      "bytes": 4117,
+      "refusal": null,
+      "content_unchanged": true
+    }
+  ],
+  "digest": "blake3:f4d1ea7d814a00b180d4113f1b9c85dca321004c5b8a231ef4523ada66508854"
+}

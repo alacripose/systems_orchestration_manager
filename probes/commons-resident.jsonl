@@ -12260,3 +12260,12 @@
 {"at": 1796249873.828818, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
 {"at": 1796249878.863599, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
 {"at": 1796249883.890475, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796249888.9126687, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796249893.9394674, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796249898.9660456, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796249903.991938, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796249909.0312116, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796249914.045675, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796249919.072039, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796249924.0898907, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}
+{"at": 1796249929.1182985, "event": "poll-refused", "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>"}

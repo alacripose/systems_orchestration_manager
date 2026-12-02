@@ -2,11 +2,11 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 575,
-    "head": "blake3:22f185011120fa0b21ed1780f048dca94a53e5c91cc53e3ff7b6d413383ca925",
+    "rows": 579,
+    "head": "blake3:701215d6690a75d497f866d336af8cfa54448e6d364c22b330ad8c040c609f67",
     "by_kind": {
-      "act": 346,
-      "call": 227,
+      "act": 347,
+      "call": 230,
       "collision": 1,
       "retraction": 1
     }
@@ -15,19 +15,19 @@
     {
       "check": "kit chain unbroken",
       "ok": false,
-      "detail": "575 rows, head blake3:22f185011120fa0b21e",
+      "detail": "579 rows, head blake3:701215d6690a75d497f",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=346 call=227",
+      "detail": "act=347 call=230",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
-      "ok": false,
-      "detail": "126 accounted, 2 unaccounted: ['projects/family_radio/tickets/PR-BODY-CORRECTION.md', 'projects/family_radio/tickets/PR-BODY-UPDATE.md']",
+      "ok": true,
+      "detail": "129 accounted",
       "code": "act-outside-kit"
     },
     {
@@ -43,11 +43,10 @@
       "code": "collision-record-lost"
     }
   ],
-  "passed": 3,
+  "passed": 4,
   "total": 5,
   "refused": [
-    "kit-chain-broken",
-    "act-outside-kit"
+    "kit-chain-broken"
   ],
   "state": "refused",
   "probe_dir_exemption": {
@@ -55,5 +54,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:ade926173eb71aa5128c1a9f71a9a66cb971bdeb24136cbc6c74dd786b4b6195"
+  "digest": "blake3:ff9a3707f844185a49770c84bc82886873951555a69b28141737fe85b258224e"
 }
