@@ -9,11 +9,12 @@
   "target": {
     "pid": 22364,
     "window_id": 4197056,
-    "element_index": 0,
-    "element_token": "s0000044b:0",
-    "snapshot_id": "s0000044b",
-    "role": "Window",
-    "name": "Popit toast"
+    "element_index": 10,
+    "element_token": "s0000057e:10",
+    "snapshot_id": "s0000057e",
+    "role": "Button",
+    "name": "Pin",
+    "pinned": true
   },
   "pinned": {
     "selector": "#dpi-up",
@@ -25,11 +26,12 @@
     "target": {
       "pid": 22364,
       "window_id": 4197056,
-      "element_index": 0,
-      "element_token": "s0000044b:0",
-      "snapshot_id": "s0000044b",
-      "role": "Window",
-      "name": "Popit toast"
+      "element_index": 10,
+      "element_token": "s0000057e:10",
+      "snapshot_id": "s0000057e",
+      "role": "Button",
+      "name": "Pin",
+      "pinned": true
     }
   },
   "receipt": {
@@ -38,7 +40,7 @@
     "route": "accessibility",
     "delivery": "background",
     "lane_receipt": "F:\\Documents\\popit-shell\\runlogs\\toast\\drones\\lattice-press.json",
-    "reading_digest": "blake3:4966fbab1dd9ae5ffc5161f7ce2a6fac1542b9e51f445d77bd8ceac5653a6619"
+    "reading_digest": "blake3:14bdb14ce35268531ba5cf276e8a026d7b094a3761e080c88defd682ed066b58"
   },
   "result": {
     "delivery": {

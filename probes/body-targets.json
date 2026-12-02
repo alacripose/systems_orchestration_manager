@@ -1,0 +1,100 @@
+{
+  "schema": "popit.body-targets/1",
+  "count": 12,
+  "controls": 9,
+  "first": {
+    "index": 0,
+    "token": "s000004d9:0",
+    "role": "Window",
+    "name": "Popit toast",
+    "control": false
+  },
+  "first_is_control": false,
+  "rows": [
+    {
+      "index": 0,
+      "token": "s000004d9:0",
+      "role": "Window",
+      "name": "Popit toast",
+      "control": false
+    },
+    {
+      "index": 1,
+      "token": "s000004d9:1",
+      "role": "Group",
+      "name": "QApplication.QMainWindow.QWebEngineView",
+      "control": false
+    },
+    {
+      "index": 2,
+      "token": "s000004d9:2",
+      "role": "Document",
+      "name": "Popit settings package",
+      "control": false
+    },
+    {
+      "index": 8,
+      "token": "s000004d9:8",
+      "role": "Button",
+      "name": "Springboard",
+      "control": true
+    },
+    {
+      "index": 9,
+      "token": "s000004d9:9",
+      "role": "Button",
+      "name": "Settings",
+      "control": true
+    },
+    {
+      "index": 10,
+      "token": "s000004d9:10",
+      "role": "Button",
+      "name": "Pin",
+      "control": true
+    },
+    {
+      "index": 11,
+      "token": "s000004d9:11",
+      "role": "Button",
+      "name": "Close",
+      "control": true
+    },
+    {
+      "index": 13,
+      "token": "s000004d9:13",
+      "role": "Button",
+      "name": "LOCAL",
+      "control": true
+    },
+    {
+      "index": 14,
+      "token": "s000004d9:14",
+      "role": "Button",
+      "name": "MIND",
+      "control": true
+    },
+    {
+      "index": 27,
+      "token": "s000004d9:27",
+      "role": "Button",
+      "name": "Alacrity \u00c2\u00b7 +1 (555) 500-2403",
+      "control": true
+    },
+    {
+      "index": 29,
+      "token": "s000004d9:29",
+      "role": "Button",
+      "name": "Buffy \u00c2\u00b7 +1 (555) 502-9803",
+      "control": true
+    },
+    {
+      "index": 31,
+      "token": "s000004d9:31",
+      "role": "Button",
+      "name": "Qwen \u00c2\u00b7 +1 (555) 106-0133",
+      "control": true
+    }
+  ],
+  "note": "the body pressed `first`; a container is not a control"
+}

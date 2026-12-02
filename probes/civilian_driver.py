@@ -169,14 +169,50 @@ def probe_window_state(pid: int, window_id: int, max_elements: int = 120,
 
 
 def probe_press(pid: int, window_id: int, element_index: int, snapshot_id: str = "",
-                element_token: str = "") -> dict:
+                element_token: str = "", role_wanted: str = "", name_wanted: str = "",
+                fresh: bool = True) -> dict:
     """Press one element in background mode, and report what the driver says happened.
 
     Background delivery uses the UIA Invoke pattern, so it needs no cursor move and takes no focus;
     a foreground click would interrupt the owner mid-sentence. The driver reports the route it
     took and whether the effect could be confirmed, and this passes both through unchanged rather
     than upgrading `unverifiable` to a success claim.
+
+    **The tree is re-walked at press time.** An element token is only valid for the snapshot it
+    came from, and the driver enforces it: a press carrying a token from an earlier read is refused
+    with `stale_element_token`. A body reads its view once and may press much later, so passing the
+    old token through would make every press fail while the body reported it had tried. When
+    `fresh` is set the current tree is walked and the element is found again by role and name,
+    falling back to the caller's index only if the walk cannot identify it.
     """
+    if fresh:
+        state = probe_window_state(pid, window_id)
+        if state.get("refused"):
+            return {"ok": False, "route": None, "delivery": None,
+                    "effect": "unverified", "refused": state["refused"],
+                    "result": state}
+        candidates = state.get("invokable") or []
+        match = None
+        if role_wanted or name_wanted:
+            match = next((row for row in candidates
+                          if (not role_wanted
+                              or str(row.get("role") or "").lower() == role_wanted.lower())
+                          and (not name_wanted
+                               or str(row.get("name") or "").lower() == name_wanted.lower())),
+                         None)
+        if match is None and element_index is not None:
+            match = next((row for row in candidates
+                          if row.get("index") == element_index), None)
+        if match is None:
+            return {"ok": False, "route": None, "delivery": None,
+                    "effect": "unverified", "refused": "element-not-in-current-tree",
+                    "result": {"candidates": len(candidates),
+                               "wanted": {"role": role_wanted, "name": name_wanted,
+                                          "index": element_index}}}
+        snapshot_id = state.get("snapshot_id") or ""
+        element_token = match.get("token") or ""
+        element_index = match.get("index")
+
     arguments: dict = {"pid": pid, "window_id": window_id, "delivery_mode": "background"}
     if element_token:
         arguments["element_token"] = element_token
@@ -190,6 +226,9 @@ def probe_press(pid: int, window_id: int, element_index: int, snapshot_id: str =
     return {"ok": not refused, "route": result.get("route"),
             "delivery": (result.get("delivery") or {}).get("mode"),
             "effect": result.get("effect") or "unverified",
+            "pressed": {"role": role_wanted or None, "name": name_wanted or None,
+                        "index": element_index,
+                        "token": bool(element_token), "snapshot": bool(snapshot_id)},
             "result": result}
 
 
@@ -219,14 +258,20 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--element-index", type=int, default=-1)
     parser.add_argument("--element-token", default="")
     parser.add_argument("--snapshot-id", default="")
+    parser.add_argument("--role", dest="role_wanted", default="",
+                        help="role to find in a fresh tree walk, e.g. Button")
+    parser.add_argument("--name", dest="name_wanted", default="",
+                        help="accessible name to find in a fresh tree walk, e.g. Pin")
     args = parser.parse_args(argv[1:])
 
     if args.task == "press":
         if not args.pid or not args.window_id or (
-                args.element_index < 0 and not args.element_token):
-            parser.error("press needs --pid, --window-id and --element-index or --element-token")
+                args.element_index < 0 and not args.element_token
+                and not (args.role_wanted or args.name_wanted)):
+            parser.error("press needs --pid, --window-id and an element, a role or a name")
         reading = probe_press(args.pid, args.window_id, args.element_index,
-                              snapshot_id=args.snapshot_id, element_token=args.element_token)
+                              snapshot_id=args.snapshot_id, element_token=args.element_token,
+                              role_wanted=args.role_wanted, name_wanted=args.name_wanted)
     elif args.task == "state":
         if not args.pid or not args.window_id:
             parser.error("state needs --pid and --window-id")

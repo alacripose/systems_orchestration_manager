@@ -287,32 +287,49 @@ def check_body_types() -> dict:
                f"{len(rows)} types, all painting, all distinct")
 
 
-def check_body_act() -> dict:
-    """Does pressing the pinned button actually reach the driver?
+def body_module():
+    """The body module, so a check reads the same constants the body acts on."""
+    return load_module("family_body", OWN / "family_body.py")
 
-    A body that draws `#dpi-up` but dispatches nothing is a picture of a control. This holds only
-    when the press produced a driver receipt recorded on disk.
+
+def check_body_act() -> dict:
+    """Does pressing the pinned button reach the driver, on a control rather than a container?
+
+    A body that draws `#dpi-up` but dispatches nothing is a picture of a control. Worse is a body
+    that dispatches onto the window itself: the first version pressed element 0, the **Window**
+    role, which exposes Invoke and does nothing — a delivered act that could never have worked.
+    Both halves are required here, so "pressed something" is not enough.
+
+    The set of roles that count as controls is imported from the body rather than restated, so this
+    check cannot drift from what the body will actually press.
     """
     report = OWN / "body-press-check.json"
     if not report.is_file():
         return row("body-act", "not-run", "probes/body_press_check.py",
                    "no press receipt; run body_press_check.py")
     payload = json.loads(report.read_text(encoding="utf-8"))
-    if not payload.get("target"):
+    target = payload.get("target") or {}
+    if not target:
         return row("body-act", "refused", "body-press-check.json",
                    "no verified target, so the body refused to press blind")
     if not payload.get("pressed_through_driver"):
         return row("body-act", "refused", "body-press-check.json",
                    "the press produced no driver receipt on disk")
+    role = str(target.get("role") or "").lower()
+    module = body_module()
+    controls = set(getattr(module, "CONTROL_ROLES", set()) if module else set())
+    if not controls:
+        return row("body-act", "not-run", "family_body.py",
+                   "the body does not declare which roles count as controls")
+    if role not in controls:
+        return row("body-act", "refused", "body-press-check.json",
+                   f"pressed a {target.get('role')!r} container, which cannot act")
     receipt = payload.get("receipt") or {}
-    # The press goes through the lane now, so the route and effect live on the body's own copy of
-    # the lane answer rather than in a raw driver `result`. Reading only `result` printed "?".
-    route = str(payload.get("route") or (receipt.get("route"))
-                or ((payload.get("lane") or {}).get("route")) or "lane")
+    route = str(payload.get("route") or receipt.get("route") or "lane")
     effect = str(payload.get("effect") or receipt.get("effect") or "unverified")
     return row("body-act", "pass", "body-press-check.json",
-               f"pressed {(payload.get('target') or {}).get('name') or 'target'} "
-               f"through {route} ({effect})")
+               f"pressed {target.get('name') or target.get('role')} ({role}) "
+               f"through {route} · {effect}")
 
 
 def check_bodies_deployed() -> dict:

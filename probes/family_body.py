@@ -103,6 +103,13 @@ WIDTH, HEIGHT = 176, 208
 # How many body-widths of screen a lane may be offset from the right edge. Bounded so a long
 # roster still lands on the screen; four lanes need three gaps.
 LANE_SLOTS = 6
+# Roles a press can actually change something in. A Window, Group, Document or Pane exposes the
+# Invoke pattern and does nothing when invoked, so pressing one is a no-op that still reports as a
+# delivered act.
+CONTROL_ROLES = {"button", "pushbutton", "link", "hyperlink", "menuitem", "tabitem", "checkbox",
+                 "radiobutton", "combobox", "edit", "listitem", "slider", "spinner"}
+# The pinned family button's accessible name on the desk surface.
+PINNED_NAME = "Pin"
 FONT_PX = 9
 
 # Body types. A type is proportions of the ink box, never pixels, because the ink box is what the
@@ -259,12 +266,20 @@ def act(target: dict, civilian: str = "lattice") -> dict:
                 "why": "pressing with no verified element would be a blind click"}
     args = ["--civilian", civilian, "--task", "press",
             "--pid", str(target["pid"]), "--window-id", str(target["window_id"])]
+    # Send role and name, not just the index. The lane re-walks the tree at press time because an
+    # element token is only valid for the snapshot it came from: reusing an older one is refused
+    # with `stale_element_token`, which is how the first version of this press failed while
+    # reporting that it had been attempted. Naming the element lets the fresh walk find it again.
+    if target.get("role"):
+        args += ["--role", str(target["role"])]
+    if target.get("name"):
+        args += ["--name", str(target["name"])]
+    if target.get("element_index") is not None:
+        args += ["--element-index", str(target["element_index"])]
     if target.get("element_token"):
         args += ["--element-token", str(target["element_token"])]
-    else:
-        args += ["--element-index", str(target["element_index"])]
-        if target.get("snapshot_id"):
-            args += ["--snapshot-id", str(target["snapshot_id"])]
+    if target.get("snapshot_id"):
+        args += ["--snapshot-id", str(target["snapshot_id"])]
     answer = lane(*args, timeout=90)
     receipt = {"schema": "popit.body-act/1", "at": ISO_NOW(), "target": target,
                "lane": answer, "ok": bool(answer.get("ok")),
@@ -929,18 +944,35 @@ class FamilyBody(QWidget):
         return {"state": "queued", "target": target}
 
     def invokable_target(self) -> dict:
-        """The first invokable element from the last desktop read, or an empty dict."""
+        """The element the pinned button should press: a control, never a container.
+
+        This took the first invokable entry from the tree walk, and the first entry is the
+        **Window** — a container that exposes the Invoke pattern and does nothing when invoked.
+        Measured by `probes/body_targets.py`: 12 invokable, 9 of them real controls, and the body
+        pressed index 0. `effect: unverifiable` was honest about a press that could never have
+        worked.
+
+        So the choice is by role: a button or a link is a control, a Window or Group is a surface.
+        Among controls, the pinned family button wins when it is present, because that is the
+        control this body is drawn around.
+        """
         rows = self.sight.get("invokable") or []
-        for row in rows:
-            if row.get("index") is None:
-                continue
-            return {"pid": (self.sight.get("window") or {}).get("pid"),
-                    "window_id": (self.sight.get("window") or {}).get("window_id"),
-                    "element_index": row.get("index"),
-                    "element_token": row.get("token") or "",
-                    "snapshot_id": self.sight.get("snapshot_id") or "",
-                    "role": row.get("role"), "name": row.get("name")}
-        return {}
+        controls = [row for row in rows if str(row.get("role") or "").lower() in CONTROL_ROLES]
+        if not controls:
+            return {}
+        # The body is drawn from the pinned button, so pressing it is the act that matches the
+        # silhouette. Fall back to the first control when this surface does not carry one.
+        pinned_row = next((row for row in controls
+                           if str(row.get("name") or "").strip().lower() == PINNED_NAME.lower()),
+                          None)
+        chosen = pinned_row or controls[0]
+        return {"pid": (self.sight.get("window") or {}).get("pid"),
+                "window_id": (self.sight.get("window") or {}).get("window_id"),
+                "element_index": chosen.get("index"),
+                "element_token": chosen.get("token") or "",
+                "snapshot_id": self.sight.get("snapshot_id") or "",
+                "role": chosen.get("role"), "name": chosen.get("name"),
+                "pinned": chosen is pinned_row}
 
     def on_act(self, receipt) -> None:
         self.act_busy = False

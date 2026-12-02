@@ -27,6 +27,26 @@ MCP = "http://127.0.0.1:5207/mcp"
 SCHEMA = "popit.objective-check/1"
 
 
+def control_roles() -> set:
+    """The roles the body itself counts as controls.
+
+    Imported from `family_body` rather than restated, so this check cannot quietly disagree with
+    what the body will actually press. A container (Window, Group, Document) exposes the Invoke
+    pattern and does nothing when invoked, which is why the role is part of the clause.
+    """
+    import importlib.util  # noqa: PLC0415
+
+    spec = importlib.util.spec_from_file_location("family_body", OWN / "family_body.py")
+    if spec is None or spec.loader is None:
+        return set()
+    module = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(module)
+    except Exception:  # noqa: BLE001
+        return set()
+    return set(getattr(module, "CONTROL_ROLES", set()))
+
+
 def rpc(name: str, arguments: dict | None = None, timeout: int = 90) -> dict:
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
                        "params": {"name": name, "arguments": arguments or {}}}).encode("utf-8")
@@ -184,6 +204,24 @@ def main() -> int:
                                "schema": entry.get("receipt_schema"),
                                "digest_holds": entry.get("digest_holds")}
                               for entry in driven.get("rows", [])]},
+    })
+
+    # -- "that have the pinned family button" — pressing it must be a control, not a container
+    pressed = load(OWN / "body-press-check.json")
+    target = pressed.get("target") or {}
+    pressed_receipt = pressed.get("receipt") or {}
+    clauses.append({
+        "clause": "the pinned family button presses a real control through the driver",
+        "pass": bool(pressed.get("pressed_through_driver"))
+        and str(target.get("role") or "").lower() in control_roles()
+        and str(pressed.get("route") or pressed_receipt.get("route")) == "accessibility",
+        "evidence": {"target": f"{target.get('role')} · {target.get('name')}",
+                     "pinned": target.get("pinned"),
+                     "route": pressed.get("route") or pressed_receipt.get("route"),
+                     "delivery": pressed.get("receipt", {}).get("delivery"),
+                     "effect": pressed.get("effect") or pressed_receipt.get("effect"),
+                     "note": ("a Window or Group exposes Invoke and does nothing, so the role is "
+                              "part of the clause")},
     })
 
     # -- "authorized to put a prompt into the freebuff window" -----------------------------

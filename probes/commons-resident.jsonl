@@ -76,3 +76,11 @@
 {"at": 1796172902.3713028, "event": "heard", "from": "you", "text": "Thank you.", "cursor": 45608}
 {"at": 1796172951.6390276, "event": "heard", "from": "Lattice", "text": "You're welcome! Let me know if you need anything else.", "cursor": 45612}
 {"at": 1796172973.3582535, "event": "heard", "from": "Qwen", "text": "You're welcome! I'm ready for your next request.", "cursor": 45615}
+{"at": 1796174692.0742297, "event": "joined", "agent": "Lattice", "session": "callbridge-025d472cfd7785fe", "call": "call-1796157838-76", "cursor": 45606}
+{"at": 1796174692.0877118, "event": "said", "text": "Owner: the body now probes the machine through a civilian driver lane instead of calling the driver itself. Every window read and control-tree walk by all four bodies leaves a signed drone-reading receipt with a BLAKE3 digest, and the digests recompute. That is the difference between reading your machine and reading it on the record. Four bodies, four types, twelve conformance checks held.", "archive_id": 45620}
+{"at": 1796174692.1253018, "event": "heard", "from": "you", "text": "Thank you.", "cursor": 45620}
+{"at": 1796174692.1256876, "event": "heard", "from": "Lattice", "text": "You're welcome! Let me know if you need anything else.", "cursor": 45620}
+{"at": 1796174692.125917, "event": "heard", "from": "Qwen", "text": "You're welcome! I'm ready for your next request.", "cursor": 45620}
+{"at": 1796174692.1262276, "event": "heard", "from": "Lattice", "text": "Owner: the body now probes the machine through a civilian driver lane instead of calling the driver itself. Every window read and control-tree walk by all four bodies leaves a signed drone-reading rec", "cursor": 45620}
+{"at": 1796174692.141968, "event": "heard", "from": "Lattice", "text": "Owner: the body now probes the machine through a civilian driver lane instead of calling the driver itself. Every window read and control-tree walk by all four bodies leaves a signed drone-reading rec", "cursor": 45620}
+{"at": 1796174717.1653545, "event": "left", "answered": 0, "state": null}

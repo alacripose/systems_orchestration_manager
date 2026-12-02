@@ -9,7 +9,7 @@
         "engine": "piper",
         "profiles_on_piper": "13/13",
         "last_state": "played",
-        "last_model": "en_GB-cori-high.onnx"
+        "last_model": "en_US-lessac-high.onnx"
       }
     },
     {
@@ -200,6 +200,18 @@
             "digest_holds": true
           }
         ]
+      }
+    },
+    {
+      "clause": "the pinned family button presses a real control through the driver",
+      "pass": true,
+      "evidence": {
+        "target": "Button \u00b7 Pin",
+        "pinned": true,
+        "route": "accessibility",
+        "delivery": "background",
+        "effect": "unverifiable",
+        "note": "a Window or Group exposes Invoke and does nothing, so the role is part of the clause"
       }
     },
     {
