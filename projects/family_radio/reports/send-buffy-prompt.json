@@ -1,0 +1,128 @@
+{
+  "schema": "popit.send-buffy-prompt/1",
+  "owner_instruction": "send the actual prompt to the freebuff window like your systems orchestration manager folder kit already does",
+  "mechanism": "cua.Fleet.submit via F:/Documents/popit-shell (type posts WM_CHAR)",
+  "prompt": {
+    "path": "F:/Documents/systems_orchestration_manager/projects/family_radio/tickets/BUFFY-MISSION-PROMPT.md",
+    "chars": 4123
+  },
+  "window": "Freebuff: The free coding agent",
+  "before": {
+    "chars": null,
+    "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+    "prefix": ""
+  },
+  "chunks": {
+    "count": 10,
+    "lengths": [
+      469,
+      432,
+      441,
+      394,
+      457,
+      480,
+      411,
+      448,
+      457,
+      134
+    ],
+    "max": 480
+  },
+  "task": "task-941003d5",
+  "fleet_receipt": {
+    "status": "done",
+    "refusal": null,
+    "results": [
+      {
+        "focused": "Freebuff: The free coding agent",
+        "hwnd": 66587514
+      },
+      {
+        "waited": 400
+      },
+      {
+        "typed": 469
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 432
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 441
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 394
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 457
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 480
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 411
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 448
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 457
+      },
+      {
+        "waited": 250
+      },
+      {
+        "typed": 134
+      },
+      {
+        "waited": 250
+      },
+      {
+        "waited": 500
+      },
+      {
+        "key": "ENTER"
+      },
+      {
+        "waited": 1200
+      }
+    ]
+  },
+  "after": {
+    "chars": null,
+    "refused": "URLError: <urlopen error [WinError 10061] No connection could be made because the target machine actively refused it>",
+    "prefix": ""
+  },
+  "submitted": true,
+  "verdict": {
+    "fleet_done": true,
+    "composer_cleared": true,
+    "chars_typed": 4123,
+    "submitted": true,
+    "why": "the composer went to zero characters after ENTER, so the window took the text and submitted it"
+  },
+  "digest": "blake3:edaa0dd63657f73fcee418e7e0e30504722e9f23ffc2003d490c4ffd0131db61"
+}

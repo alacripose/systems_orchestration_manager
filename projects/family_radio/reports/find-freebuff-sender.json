@@ -1,0 +1,239 @@
+{
+  "schema": "popit.find-freebuff-sender/1",
+  "owner_correction": "send the actual prompt to the freebuff window like your systems orchestration manager folder kit already does",
+  "patterns": {
+    "window_handle": [
+      {
+        "probe": "find_freebuff_sender.py",
+        "hits": 7,
+        "sample": "window_handle"
+      }
+    ],
+    "keystroke": [
+      {
+        "probe": "find_freebuff_sender.py",
+        "hits": 7,
+        "sample": "SendKeys"
+      },
+      {
+        "probe": "prompt_buffy.py",
+        "hits": 1,
+        "sample": "WM_CHAR"
+      }
+    ],
+    "clipboard": [
+      {
+        "probe": "find_freebuff_sender.py",
+        "hits": 4,
+        "sample": "clipboard"
+      }
+    ],
+    "accessibility": [
+      {
+        "probe": "find_freebuff_sender.py",
+        "hits": 5,
+        "sample": "uia"
+      }
+    ],
+    "xdotool": [
+      {
+        "probe": "find_freebuff_sender.py",
+        "hits": 2,
+        "sample": "xdotool"
+      }
+    ],
+    "prompt_send": [
+      {
+        "probe": "buffy_mission_prompt.py",
+        "hits": 14,
+        "sample": "auto_run_prompt"
+      },
+      {
+        "probe": "buffy_thread.py",
+        "hits": 23,
+        "sample": "auto_run_prompt"
+      },
+      {
+        "probe": "deliver_buffy_prompt.py",
+        "hits": 4,
+        "sample": "auto_run_prompt"
+      },
+      {
+        "probe": "find_freebuff_sender.py",
+        "hits": 5,
+        "sample": "auto_run_prompt"
+      }
+    ],
+    "driver_task": [
+      {
+        "probe": "axis_civilian_star.py",
+        "hits": 1,
+        "sample": "Axis"
+      },
+      {
+        "probe": "axis_live.py",
+        "hits": 3,
+        "sample": "Axis"
+      },
+      {
+        "probe": "axis_ticket.py",
+        "hits": 8,
+        "sample": "Axis"
+      },
+      {
+        "probe": "buffy_audio_library.py",
+        "hits": 1,
+        "sample": "Axis"
+      },
+      {
+        "probe": "buffy_delivery_surface.py",
+        "hits": 1,
+        "sample": "popit-call"
+      },
+      {
+        "probe": "civilian_freebuff_evidence.py",
+        "hits": 2,
+        "sample": "driver_task"
+      },
+      {
+        "probe": "desk_voice_star.py",
+        "hits": 1,
+        "sample": "Axis"
+      },
+      {
+        "probe": "dialin_locate.py",
+        "hits": 1,
+        "sample": "Axis"
+      },
+      {
+        "probe": "family_radio_design.py",
+        "hits": 1,
+        "sample": "Axis"
+      },
+      {
+        "probe": "family_radio_survey.py",
+        "hits": 6,
+        "sample": "Axis"
+      },
+      {
+        "probe": "find_freebuff_sender.py",
+        "hits": 5,
+        "sample": "driver_task"
+      },
+      {
+        "probe": "gater_git_and_driver.py",
+        "hits": 1,
+        "sample": "popit-call"
+      },
+      {
+        "probe": "gta6_radio_facts.py",
+        "hits": 2,
+        "sample": "driver_task"
+      },
+      {
+        "probe": "kit_reach.py",
+        "hits": 1,
+        "sample": "popit-call"
+      },
+      {
+        "probe": "kit_three_way.py",
+        "hits": 2,
+        "sample": "driver_task"
+      },
+      {
+        "probe": "mirror_decisions.py",
+        "hits": 2,
+        "sample": "driver_task"
+      },
+      {
+        "probe": "read_kit_gate.py",
+        "hits": 2,
+        "sample": "driver_task"
+      },
+      {
+        "probe": "read_session_account.py",
+        "hits": 2,
+        "sample": "driver_task"
+      },
+      {
+        "probe": "star_reference_audit.py",
+        "hits": 1,
+        "sample": "Axis"
+      },
+      {
+        "probe": "verify_star_verdicts.py",
+        "hits": 1,
+        "sample": "Axis"
+      },
+      {
+        "probe": "voice_lattice_profile.py",
+        "hits": 2,
+        "sample": "Axis"
+      },
+      {
+        "probe": "voice_own_speaker_high.py",
+        "hits": 1,
+        "sample": "Axis"
+      }
+    ]
+  },
+  "probe_docstrings": {
+    "desktop_census.py": "Census the desktop: which windows have controls, which are native, and what that leaves. Every attempt to find a responsive control has been one window at a time, and each attempt failed for a reason that was about the window rather than the control. This asks the question once, for the whole desktop, and records the answer: * every on-screen window with its app, size, control count and invokable ",
+    "family_body.py": "The family body: a civilian sprite that carries the contour as the desk does. ## What was wrong, and why each fix is here **1. The body blocked its own main thread.** `look()` called `cua-driver.exe` with `subprocess.run` on a `QTimer` in the GUI thread. Every cursor poll froze the event loop while a process spawned, so painting stalled mid-frame: the frame drew, the figure did not, and visible te",
+    "find_responsive_control.py": "Find a control on this desktop that actually responds to the accessibility invoke. The body presses `Pin` on the desk and the press is discarded, so the body has a button that acts and nothing that answers. Everything measured so far pressed a control and watched it not change. Rather than test one window at a time, this scans every on-screen native window for a control whose state or whose window",
+    "body_targets_report.py": "Show which window each body aims at, and whether a press there could work. A body that targets a window whose controls cannot respond is a body that acts into a void. The desk was ranked first, and it is the one surface where a press is measurably inert \u2014 the toast is a QWebEngineView, so its buttons are HTML and Chromium discards injected events as untrusted. This prints, per lane, the window the"
+  },
+  "verdict": {
+    "mechanism_named": {
+      "window_handle": [
+        "find_freebuff_sender.py"
+      ],
+      "keystroke": [
+        "find_freebuff_sender.py",
+        "prompt_buffy.py"
+      ],
+      "clipboard": [
+        "find_freebuff_sender.py"
+      ],
+      "accessibility": [
+        "find_freebuff_sender.py"
+      ],
+      "xdotool": [
+        "find_freebuff_sender.py"
+      ],
+      "prompt_send": [
+        "buffy_mission_prompt.py",
+        "buffy_thread.py",
+        "deliver_buffy_prompt.py",
+        "find_freebuff_sender.py"
+      ],
+      "driver_task": [
+        "axis_civilian_star.py",
+        "axis_live.py",
+        "axis_ticket.py",
+        "buffy_audio_library.py",
+        "buffy_delivery_surface.py",
+        "civilian_freebuff_evidence.py",
+        "desk_voice_star.py",
+        "dialin_locate.py",
+        "family_radio_design.py",
+        "family_radio_survey.py",
+        "find_freebuff_sender.py",
+        "gater_git_and_driver.py",
+        "gta6_radio_facts.py",
+        "kit_reach.py",
+        "kit_three_way.py",
+        "mirror_decisions.py",
+        "read_kit_gate.py",
+        "read_session_account.py",
+        "star_reference_audit.py",
+        "verify_star_verdicts.py",
+        "voice_lattice_profile.py",
+        "voice_own_speaker_high.py"
+      ]
+    },
+    "has_window_control": true,
+    "has_prompt_sender": true
+  },
+  "digest": "blake3:c596e84e931a9c1766b54783b1eae551df3f46d8244ab9430d68502f91bbc353"
+}
