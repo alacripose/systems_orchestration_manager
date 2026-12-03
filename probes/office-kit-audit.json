@@ -2,12 +2,12 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 872,
-    "head": "blake3:56b927df0be19fadeb6232f8af85b34a6ef85a1c6fc9354443447f9d20abf062",
+    "rows": 909,
+    "head": "blake3:19edfa6e45e43eb34922ae13ce2816512d5759253f29bc7eb2ca13eaa4355218",
     "by_kind": {
-      "act": 429,
-      "call": 428,
-      "collision": 13,
+      "act": 440,
+      "call": 452,
+      "collision": 15,
       "retraction": 1,
       "turn": 1
     }
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "872 rows, head blake3:56b927df0be19fadeb6",
+      "detail": "909 rows, head blake3:19edfa6e45e43eb3492",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=429 call=428",
+      "detail": "act=440 call=452",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": false,
-      "detail": "227 accounted, 1 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md']",
+      "detail": "229 accounted, 1 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md']",
       "code": "act-outside-kit"
     },
     {
@@ -40,7 +40,7 @@
     {
       "check": "the out-of-kit pass is recorded as a collision",
       "ok": true,
-      "detail": "13 collision row(s)",
+      "detail": "15 collision row(s)",
       "code": "collision-record-lost"
     }
   ],
@@ -55,5 +55,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:5612b39167f7f0cd9a61fef1c857382e990f41157fa62e8280c5f70b877c2167"
+  "digest": "blake3:790330839747fd8e4fbf2dcf596e7bf1e5a269164fd677fa71396dcd30037d58"
 }

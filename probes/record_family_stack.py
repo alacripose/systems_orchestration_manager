@@ -123,8 +123,14 @@ JOINED = [
      "evidence": "2,637-byte module on Debian, skd-val exit 0"},
     {"join": "nvbridge -> presentation", "state": "verified",
      "evidence": "17 frames VK_SUCCESS, RTX 2070 SUPER"},
-    {"join": "Shokado SPIR-V -> nvbridge renderer", "state": "NOT JOINED",
-     "why": "no Shokado-produced module has been fed to nvbridge's renderer; this is the next real join"},
+    {"join": "Shokado SPIR-V -> nvbridge renderer", "state": "verified",
+     "evidence": ("bto-c -> skd-llc --target=spirv -> 552-byte module -> vkCreateShaderModule VK_SUCCESS and "
+                  "vkCreatePipelineLayout VK_SUCCESS on Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER), "
+                  "api 1.2.305, dzn=1")},
+    # Kept as an explicit open item rather than deleted, because the join closing does not close the gate.
+    {"join": "Shokado SPIR-V 1.3 features -> Dzn", "state": "NOT JOINED",
+     "why": ("Dzn is Vulkan 1.2 and the target renderer wants 1.3 plus ray tracing. A module accepted at 1.2 "
+             "says nothing about 1.3 features, so nvbridge's gate 4 stays blocked.")},
     {"join": "gpui surface -> popit-shell contour", "state": "verified",
      "evidence": "28/28 selftest held, contour prints its ten roles and its derived ground"},
 ]

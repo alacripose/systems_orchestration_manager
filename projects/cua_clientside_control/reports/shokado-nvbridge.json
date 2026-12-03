@@ -1,0 +1,111 @@
+{
+  "schema": "popit.run-join-here/1",
+  "the_question": "will Mesa's Dzn driver accept a SPIR-V module that Shokado emitted?",
+  "where_it_ran": {
+    "host": "the Debian WSL distro",
+    "dzn": "/usr/lib/x86_64-linux-gnu/libvulkan_dzn.so",
+    "not_the_physical_machine": true
+  },
+  "why_not_the_machine": {
+    "route": "devkit debian_run -> debian_view._ssh -> root@192.168.0.15",
+    "measured": [
+      "the m0/id_ed25519 key is absent",
+      "192.168.0.15 answered as `wsl`, so the transport reached a guest",
+      "permission denied (publickey)"
+    ],
+    "collision": "wsl-stands-in-for-debian if this were reported as Debian work",
+    "therefore": "the join is run against the Dzn driver installed in this distro, and the receipt names the host so no reader mistakes it for the physical machine"
+  },
+  "why_the_question_survives_the_host_change": "the join is about the DRIVER's SPIR-V parser, not about which host the driver runs on. This is the same libvulkan_dzn.so nvbridge built, and nvbridge's own swapchain test ran through it.",
+  "written": [
+    {
+      "path": "runlogs/publish/join_dzn.c",
+      "bytes": 5471,
+      "refusal": null
+    }
+  ],
+  "steps": [
+    {
+      "step": "dzn-present",
+      "exit": 0,
+      "stdout": "dzn-ok\n",
+      "stderr": ""
+    },
+    {
+      "step": "headers-present",
+      "exit": 0,
+      "stdout": "headers-ok\n",
+      "stderr": ""
+    },
+    {
+      "step": "copy-program",
+      "exit": 0,
+      "stdout": "copied\n",
+      "stderr": ""
+    },
+    {
+      "step": "compile",
+      "exit": 0,
+      "stdout": "built\n",
+      "stderr": ""
+    },
+    {
+      "step": "compile-bento",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step": "generate-spirv",
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "step": "spirv-magic",
+      "exit": 0,
+      "stdout": "03022307",
+      "stderr": ""
+    },
+    {
+      "step": "spirv-size",
+      "exit": 0,
+      "stdout": "552\n",
+      "stderr": ""
+    },
+    {
+      "step": "validate",
+      "exit": 0,
+      "stdout": "skd_val_exit=0\n",
+      "stderr": ""
+    },
+    {
+      "step": "join",
+      "exit": 0,
+      "stdout": "WARNING: dzn is not a conformant Vulkan implementation, testing use only.\nmodule /tmp/join.spv 552 bytes\nadapter 0 Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER) api 1.2.305\nadapter 1 llvmpipe (LLVM 19.1.7, 256 bits) api 1.4.305\nchosen Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER) dzn=1\nheld shader-module-accepted Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER) accepted a Shokado module 552 bytes\nheld accepted-on-dzn dzn=1\nheld pipeline-layout-accepted Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)\n",
+      "stderr": ""
+    }
+  ],
+  "the_join": {
+    "spirv_bytes": 552,
+    "shader_module_accepted": true,
+    "accepted_on_dzn": true,
+    "pipeline_layout_accepted": true,
+    "refusal_by_name": null,
+    "adapter_lines": [
+      "adapter 0 Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER) api 1.2.305",
+      "adapter 1 llvmpipe (LLVM 19.1.7, 256 bits) api 1.4.305"
+    ],
+    "chosen": "chosen Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER) dzn=1"
+  },
+  "verdict": {
+    "the_driver_is_present": true,
+    "the_join_program_compiled": true,
+    "a_spirv_module_was_emitted": true,
+    "the_join_outcome_is_named": true,
+    "the_host_is_recorded_rather_than_implied": true
+  },
+  "all_held": true,
+  "outcome": "joined",
+  "digest": "blake3:a85389d0d5426c27c82f30b8a5c8b63971078832fdf719b54e60c1fec94a1551"
+}

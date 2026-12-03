@@ -1,0 +1,55 @@
+{
+  "schema": "popit.record-the-join/1",
+  "from": "projects/cua_clientside_control/reports/shokado-nvbridge.json",
+  "the_question": "will Mesa's Dzn driver accept a SPIR-V module that Shokado emitted?",
+  "the_answer": "joined",
+  "evidence": {
+    "adapter": [
+      "adapter 0 Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER) api 1.2.305",
+      "adapter 1 llvmpipe (LLVM 19.1.7, 256 bits) api 1.4.305"
+    ],
+    "chosen": "chosen Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER) dzn=1",
+    "spirv_bytes": 552,
+    "shader_module_accepted": true,
+    "accepted_on_dzn": true,
+    "pipeline_layout_accepted": true,
+    "refusal_by_name": null
+  },
+  "the_pipeline_that_produced_it": [
+    "bto-c        Bento source -> Shokado bytecode (.sbc, magic SKDB 53 4b 44 42)",
+    "skd-llc      --target=spirv -> real SPIR-V (magic 03 02 23 07)",
+    "vkCreateShaderModule   accepted it",
+    "vkCreatePipelineLayout  laid it out"
+  ],
+  "corrections_this_join_produced": [
+    {
+      "correction": "bto-c --gen=spirv does not emit SPIR-V",
+      "detail": "it emits Shokado bytecode. The first attempt fed the .sbc to Vulkan and got spirv-magic-absent, which was the join program being right.",
+      "fixed": "two stages: bto-c then skd-llc --target=spirv"
+    },
+    {
+      "correction": "the join passed on the wrong adapter first",
+      "detail": "Dzn enumerates as 'Microsoft Direct3D12 (<gpu>)' and the selection matched only 'Dozen'/'Dzn', so it fell through to adapter 0 by luck.",
+      "fixed": "the verdict requires accepted-on-dzn dzn=1"
+    },
+    {
+      "correction": "the physical Debian machine is unreachable from this session",
+      "detail": "the m0/id_ed25519 key is absent, 192.168.0.15 answers as `wsl`, publickey denied. A guest answering would be wsl-stands-in-for-debian if reported as Debian work.",
+      "fixed": "the join ran on the Debian WSL distro where libvulkan_dzn.so is installed, and every receipt names the host"
+    }
+  ],
+  "host_used": "the Debian WSL distro (the physical machine at 192.168.0.15 was unreachable)",
+  "why_that_does_not_weaken_it": "the join is whether Dzn's SPIR-V parser accepts a Shokado module. The driver is the same driver, the GPU is the physical RTX 2070 SUPER, and Dzn reaches it through D3D12. The host carrying the call is not part of what was measured.",
+  "still_open": "nvbridge gate 4 remains blocked. Dzn is Vulkan 1.2 and the target renderer wants 1.3 plus ray tracing. A module accepted at 1.2 says nothing about 1.3 features.",
+  "verdict": {
+    "the_join_is_measured_not_claimed": true,
+    "it_is_proven_on_the_dzn_driver": true,
+    "the_module_came_from_this_family_compiler": true,
+    "the_two_stage_pipeline_is_recorded": true,
+    "the_three_corrections_are_named": true,
+    "the_host_is_stated": true,
+    "the_still_open_gate_is_not_papered_over": true
+  },
+  "all_held": true,
+  "digest": "blake3:73673e4d6ea1da780d45ab80a770814ac44d797ede6e8f05f7ab9c99f3897c68"
+}

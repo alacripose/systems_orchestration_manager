@@ -40,7 +40,8 @@ no nvbridge or gpui to paint it is a CSS file.
 |---|---|---|
 | Shokado -> SPIR-V | verified | 2,637-byte module on Debian, skd-val exit 0 |
 | nvbridge -> presentation | verified | 17 frames VK_SUCCESS, RTX 2070 SUPER |
-| Shokado SPIR-V -> nvbridge renderer | NOT JOINED | no Shokado-produced module has been fed to nvbridge's renderer; this is the next real join |
+| Shokado SPIR-V -> nvbridge renderer | verified | bto-c -> skd-llc --target=spirv -> 552-byte module -> vkCreateShaderModule VK_SUCCESS and vkCreatePipelineLayout VK_SUCCESS on Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER), api 1.2.305, dzn=1 |
+| Shokado SPIR-V 1.3 features -> Dzn | NOT JOINED | Dzn is Vulkan 1.2 and the target renderer wants 1.3 plus ray tracing. A module accepted at 1.2 says nothing about 1.3 features, so nvbridge's gate 4 stays blocked. |
 | gpui surface -> popit-shell contour | verified | 28/28 selftest held, contour prints its ten roles and its derived ground |
 
 ## The measured limit
