@@ -68,7 +68,7 @@ impl SpriteLane {
         for tag in &sprite.tags {
             match tag {
                 Tag::ShowFrame => frame += 1,
-                Tag::Actions { init, instructions } => {
+                Tag::Actions { init, instructions, .. } => {
                     // `DoInitAction` inside a sprite belongs to the sprite's first frame, the same rule as the movie's.
                     let at = if *init { 0 } else { frame };
                     programs

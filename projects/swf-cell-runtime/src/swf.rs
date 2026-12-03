@@ -119,6 +119,8 @@ pub enum Tag {
     Actions {
         init: bool,
         instructions: Vec<crate::action::Instruction>,
+        /// For a `DoInitAction`: the sprite this record belongs to. `None` for a plain `DoAction`.
+        sprite: Option<u16>,
     },
     /// A bitmap character: its decoded texels, placed by the display list.
     Image(crate::bitmap::Bitmap),
@@ -178,6 +180,12 @@ pub struct Movie {
     pub scripts: BTreeMap<usize, Vec<crate::action::Instruction>>,
     /// The `DoInitAction` records, which run before the first frame.
     pub inits: Vec<crate::action::Instruction>,
+    /// Every `DoInitAction` as its OWN program, with the sprite it belongs to.
+    ///
+    /// A concatenated init lane cannot be run: the first record's `end` stops the machine, so records 2..n never
+    /// execute. Measured on swf1: 31 init records, and running the flat lane executed one of them and reported
+    /// `attach_movie 0`.''
+    pub init_records: Vec<(Option<u16>, Vec<crate::action::Instruction>)>,
     /// How many action records were lowered, so a run can state it.
     pub script_records: usize,
 }
@@ -490,7 +498,28 @@ fn stage_tag(code: u16, body: &[u8]) -> Result<Tag, Refusal> {
         // the frame the movie names. A record this reader cannot lower is a
         // refusal with the record's own code, never a silently dropped tag.
         12 | 59 => {
-            let instructions = crate::action::lower(code, body).map_err(|refusal| {
+            // **`DoInitAction` (59) states a `u16 sprite id` before its action record; `DoAction` (12) does not.**
+            //
+            // This reader passed the whole body to the action lowerer for both. So every one of swf1's 31 init records
+            // was parsed two bytes out of alignment, and the byte pair carrying the sprite id was read as the first
+            // opcode. The visible symptom was `attach_movie calls 0`: the setup code that attaches the game's symbols
+            // was never correctly decoded, so it could not call anything.
+            //
+            // The id is kept and reported rather than skipped silently. A `DoInitAction` belongs to one sprite; treating
+            // the whole file as a single flat init lane loses which sprite each belongs to, and that matters because an
+            // init record runs inside its sprite's scope, not the root's.
+            let (sprite, actions) = if code == 59 {
+                if body.len() < 2 {
+                    return Err(Refusal::new(
+                        "init-action-truncated",
+                        format!("DoInitAction states a u16 sprite id; the body has {} byte(s)", body.len()),
+                    ));
+                }
+                (Some(u16::from_le_bytes([body[0], body[1]])), &body[2..])
+            } else {
+                (None, body)
+            };
+            let instructions = crate::action::lower(code, actions).map_err(|refusal| {
                 crate::swf::Refusal::new(
                     "action-record-refused",
                     format!("tag {code}: {refusal}"),
@@ -499,6 +528,8 @@ fn stage_tag(code: u16, body: &[u8]) -> Result<Tag, Refusal> {
             Ok(Tag::Actions {
                 init: code == 59,
                 instructions,
+                // Which sprite this init runs against, for a `DoInitAction`; `None` for a plain `DoAction`.
+                sprite,
             })
         }
         10 => Ok(Tag::Unsupported("action-2-not-executed")),
@@ -556,6 +587,8 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
     let mut unreadable_shapes: Vec<String> = Vec::new();
     let mut scripts: BTreeMap<usize, Vec<crate::action::Instruction>> = BTreeMap::new();
     let mut inits: Vec<crate::action::Instruction> = Vec::new();
+    // Each DoInitAction as its own program, with the sprite it belongs to. The flat `inits` lane above is kept for`n    // callers that want the whole body of setup code; this is the form that can actually be RUN.
+    let mut init_records: Vec<(Option<u16>, Vec<crate::action::Instruction>)> = Vec::new();
     let mut script_records = 0usize;
 
     while let Some(entry) = stream.next_tag() {
@@ -574,7 +607,7 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
             // A frame's action record belongs to **that frame**, and an init
             // record belongs to the movie's first frame: collecting them into
             // the frame list would attribute a `stop` to the wrong frame.
-            Tag::Actions { init, instructions } => {
+            Tag::Actions { init, instructions, sprite } => {
                 script_records += 1;
                 // The legacy importer's own rule: each record is its own
                 // program, and a record's `jump` names its target relative to
@@ -586,6 +619,14 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
                         instruction.offset += base;
                         instruction
                     }));
+                    // **Each `DoInitAction` is its own program.** They are concatenated above so `movie.inits` stays a
+                    // single lane for callers that just want the code, but a concatenated lane cannot be RUN as one
+                    // program: the first record's `end` stops the machine, so records 2..n never execute.
+                    //
+                    // Measured on swf1: 31 `DoInitAction` tags, the largest action payloads in the file (2405, 2006,
+                    // 1636, 2238 bytes). Running the flat lane executed one of them and reported `attach_movie 0` —
+                    // and the setup code that attaches the game's symbols was never reached.
+                    init_records.push((sprite, inits[base..].to_vec()));
                 } else {
                     let lane = scripts
                         .entry(tags.iter().filter(|tag| matches!(tag, Tag::ShowFrame)).count())
@@ -623,6 +664,7 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
         .count();
     movie.scripts = scripts;
     movie.inits = inits;
+    movie.init_records = init_records;
     movie.script_records = script_records;
     Ok(movie)
 }

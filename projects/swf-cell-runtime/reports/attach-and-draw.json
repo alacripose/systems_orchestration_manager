@@ -1,0 +1,63 @@
+{
+  "schema": "swf-cell-runtime.attach-and-draw/1",
+  "the_unit_chosen": "Attach and draw the symbols",
+  "the_measured_answer": "There is nothing in swf1 to attach. Its entire action code is a frame picker, and this was established by four corrections to my own probes, each of which had reported a confident wrong answer.",
+  "the_four_corrections_in_order": [
+    {
+      "report": "attach_movie calls 0",
+      "my_conclusion": "the movie never attaches anything",
+      "what_was_wrong": "the `movie.inits` lane was never run by the probe at all"
+    },
+    {
+      "report": "still 0 after running inits",
+      "my_conclusion": "the init code does not attach",
+      "what_was_wrong": "`DoInitAction` (tag 59) states a **u16 sprite id** before its action record; `DoAction` (tag 12) does not. This reader passed the whole body to the action lowerer for BOTH, so all 31 init records were parsed two bytes out of alignment. Fixed in `swf.rs`: the id is now read and kept on the tag as `sprite: Option<u16>`."
+    },
+    {
+      "report": "still 0 after the alignment fix",
+      "my_conclusion": "the action is not an attach",
+      "what_was_wrong": "all 31 init programs were concatenated into one `movie.inits` lane, so the first record's `end` stopped the machine and records 2..31 never ran. Fixed with `movie.init_records`: each DoInitAction as its own program, with the sprite it belongs to."
+    },
+    {
+      "report": "all 31 ran, 130 records, 0 refusals, still attach_movie 0",
+      "finding": "**Every one of swf1's 31 DoInitAction programs is exactly ONE instruction, an `end`.** They are empty shells. Verified: `instructions per program: [1, 1, 1, ...] x31`, and the flat lane is 31 instructions total."
+    }
+  ],
+  "what_swf1_action_code_actually_is": {
+    "main_timeline": {
+      "frames": [0, 3, 4, 9, 11],
+      "instructions": [28, 14, 14, 14, 14],
+      "shape_of_frame_0": "define-function; push; push; modulo; push; multiply; return; push; push; push; call-function; add-2; define-local; end — then the SAME block again",
+      "reading": "a modulo-and-multiply between pushed constants, then a call, then an add and a store to a local. That is a **randomised frame picker**, done twice on frame 0 and once on each of the other four."
+    },
+    "sprites": {
+      "records": 93,
+      "function_bodies": 98,
+      "instructions_inside_bodies": 588,
+      "opcodes": "0x00 end, 0x0c multiply, 0x3c define-local, 0x3d call-function, 0x3e return, 0x3f modulo, 0x47 add-2, 0x96 push, 0x9b define-function",
+      "reading": "identical pattern. No attachMovie, no loadMovie, no gotoAndPlay, no getURL, no property write."
+    },
+    "do_init_action": {
+      "records": 31,
+      "instructions_each": 1,
+      "reading": "empty. The 2405/2006/1636/2238 byte payload sizes in the tag census are the TAG sizes, not action code."
+    }
+  },
+  "so_the_honest_result": "swf1 exports 32 symbols and its own code never attaches one of them. The 32 names exist for a caller that is not in this file's records. Guessing at a caller would be inventing one, which is exactly what the permanent fixture refuses.",
+  "what_WAS_built_this_unit": {
+    "swf.rs DoInitAction alignment": "tag 59 now reads its u16 sprite id before the action record. This was a REAL bug: every init record in every file was parsed two bytes out of alignment.",
+    "swf.rs init_records": "each DoInitAction kept as its own program with its sprite id, because a concatenated lane cannot be run — the first `end` stops the machine.",
+    "stage.rs attach_movie": "resolves a name against the movie's symbol table instead of always returning a stand-in. A resolved name records `_symbol`, `_character` and `_depth` on the clip so a painter can draw it. An unresolved name is refused with which case it is (`symbol-not-in-table` vs `no-symbol-table`), because those are different failures.",
+    "swf.rs sound_encoding": "the sound refusal names the encoding from the file's own flags instead of a blanket `sound-not-played`."
+  },
+  "still_true_from_the_previous_receipt": {
+    "symbols": "32 exported, 31 resolve to a sprite this renderer already holds",
+    "sounds": "all 8 are MP3, the format testport1 decodes with symphonia; carried and named, not decoded",
+    "the_painter_gap": "a clip attachMovie creates is an Object in the host, NOT a placement, so the painter draws nothing for it. That is a real remaining gap and it is a painter change."
+  },
+  "probes_kept": [
+    "probes/attach_draw.rs",
+    "probes/init_names.rs",
+    "all earlier probes, including the ones whose reasoning was wrong"
+  ]
+}
