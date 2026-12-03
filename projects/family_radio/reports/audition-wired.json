@@ -1,0 +1,29 @@
+{
+  "schema": "popit.wire-audition/1",
+  "owner_instruction": "device 37 is for all radio audio work i should be able to hear the tests as they run",
+  "device_name": "Speakers (4- High Definition Audio Device)",
+  "written": [
+    {
+      "path": "tools/audition.py",
+      "bytes": 3748,
+      "refusal": null
+    }
+  ],
+  "device": {
+    "index": 37,
+    "name": "Speakers (4- High Definition Audio Device)",
+    "hostapi": 1,
+    "channels": 2
+  },
+  "refuses_when_absent": true,
+  "verdict": {
+    "module_imports": true,
+    "device_resolves_by_name": true,
+    "the_named_device_is_the_radio_device": true,
+    "a_play_completed": true,
+    "the_refusal_fires_on_an_absent_name": true,
+    "winsound_and_ffplay_are_refused_in_the_docstring": true
+  },
+  "all_held": true,
+  "digest": "blake3:e6cfcdd7e5e7b6ccb84f30bdd13903be7831600f25da3f47f2613278849dc48a"
+}
