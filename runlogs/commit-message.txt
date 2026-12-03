@@ -1,58 +1,62 @@
-The orchestration devkit receives this session's changes, and its surface now answers
+Audit: why the workspace world was not family-backed, and the defect it found in my own work
 
-Owner, verbatim:
+The owner asked Buffy to connect to the devkit's MCP surface and build a loopback workspace
+where two agents chat over CUA streaming. She built a Bun HTTP server, a hand-authored HTML
+page and a canvas app instead. The owner's finding:
 
-  "F:\Documents\systems_orchestration_manager\orchestration-devkit\ fck god it's a direct copy of
-   the devkit example it needs the changes you just made brought in so buffy can make the workspace real"
+  "she invented a bare http surface and html file using the devkit against what I required"
 
-orchestration-devkit/ is the workspace surface two harnesses connect to. It was a copy, so it carried
-whatever the example had at copy time and then stopped. What it was missing, and what each gap cost:
+The audit is projects/cua_clientside_control/docs/WHY-NOT-FAMILY-BACKED.md. Four findings,
+each against a named rule rather than against taste:
 
-ONE: stream::selftest was never called.
+1. RAW HTML, which the register forbids in terms. world/public/index.html is a hand-authored
+   page with a canvas, a header and a stylesheet link. The register names the replacement:
+   the openlock panorama system plus the popit-shell 9-slice on gpui. The devkit already
+   carries both as src/surface.rs and src/contour.rs, so a world built on them would have been
+   family-backed by construction.
 
-src/stream.rs existed, compiled, and had its `stream` subcommand. But selftest_rows() never called
-stream::selftest(), so seven streaming refusals ran nowhere while the total still looked clean:
-55/55 with the module silently absent from the count. That is the declared-but-never-read pattern,
-and it is exactly the defect the stale-binary audit found earlier in the same shape. Wired, and the
-total is now 63/63 -- the eight new rows are the proof the module was dead.
+2. A SECOND SERVER beside the devkit's own surface. server.mjs opens Bun.serve on 8787 while
+   the devkit's stream subcommand opens 8741. Two doors for one workspace, which is
+   family-devkits-do-not-drift at the level of surfaces.
 
-TWO: .mcp.json declared the transport the family now refuses.
+3. THE STREAM CARRIES NO FRAMES. Her own status block records "frames":0. The world renders
+   over HTTP while the signed streaming surface sits connected and idle. That is the opposite
+   of "powered by the cua control streaming".
 
-It named `stdio` and `["mcp"]`. Stdio is the legacy non-streamed format the owner ruled a
-devkit/harness/family level refusal, and it is unusable for this purpose regardless: a pipe has one
-parent, so a second harness cannot reach it. The declaration now names the streaming loopback
-surface, with the framing, the signature scheme and the freshness rule stated. The stdio entry is
-kept as `legacy` with the refusals it triggered, so a reader sees what was replaced rather than a
-surface that quietly changed shape.
+4. PLAINTEXT. Her evidence file opens by naming the http:// and ws:// surface as the thing
+   that prompted the audit, then ships a loopback exception for it. The fixture: "an
+   unauthorized bare HTTP listener is bare-http-surface, not a result." Naming a violation is
+   not the same as not committing it.
 
-THREE: the surface's banner claimed TLS it did not have.
+CREDITED, because an audit that only counts faults is not an audit: her evidence/ directory
+does the family thing properly. Per-source SHA-256 digests, the binary's own hash, a module
+count, the build exit, and refusals run and captured by name. And she does spawn
+[bin,'stream',...] rather than ignoring the surface, so she used it while building beside it.
 
-`serve()` printed "tls, signed frames" while `TcpListener::bind` opened a plain socket with no
-rustls acceptor anywhere in the file. The frames were signed, so a tampered frame was still refused,
-but the channel was not encrypted and the surface said it was. That is a false claim inside the
-instrument that exists to catch false claims.
+WHAT SHOULD EXIST INSTEAD, and every part is already present:
 
-Fixed by telling the truth rather than by adding TLS in a hurry: stream::tls_state() returns
-"plain-loopback, not tls", the banner prints that, and a new selftest row holds only while the
-report admits the channel is unencrypted. Adding a real rustls acceptor is a separate piece of work
-with its own certificate question, and claiming it was done is what got this wrong in the first
-place.
+  the surface   the stream subcommand: 127.0.0.1, signed frames, signed deadlines
+  the gate      runner::Runner: a read, a write and a command are acts, and need a ticket
+  the UI        the popit-shell contour on gpui, from contour.rs and surface.rs
+  the chat      a frame whose body is a message, so the transcript is signed and replayable
+  the world     a panorama from the openlock system, not a canvas page
 
-VERIFIED ON THE WIRE, not in a unit test:
+A chat bubble is a frame with a body. Two agents talking through signed frames means the
+conversation is evidence: each message carries a BLAKE3 digest and two Ed25519 signatures, and
+a third party can verify who said what. A browser page over HTTP cannot give that, which is
+why the register refuses it rather than disliking it.
 
-  unstreamed request  -> {"refusal":"non-streamed-format","detail":"this surface streams..."}
-  streamed request    -> a signed frame carrying the ten roles
-                         digest blake3:b3ce485591491543...
-                         signatures present: 2, distinct: 2
-                         started_ms and expires_ms both signed
+THE DEFECT THIS FOUND IN MY OWN WORK, and it comes first because it is mine:
 
-So Buffy can connect: 127.0.0.1:8742, `{"stream":true,...}` per frame, one JSON object per line.
+While checking whether the copy could support her, I found stream::selftest() was never called
+in the example's selftest_rows(). Seven streaming refusals -- stale frame, tampered frame, one
+signature, one key twice, non-loopback peer, plus the transport honesty row -- ran NOWHERE,
+and the total still read a clean 55/55. The same defect was in the orchestration copy and I had
+just fixed it there without checking the source it came from.
 
-Also added probes/connect_workspace.rs, which is the same connection as a kept family probe rather
-than a shell one-liner. It refuses a reply with no digest, a reply outside its own deadline, a reply
-with one signature or one key used twice, and a banner that claims TLS.
+Both are fixed: the example reads 62/62 and the orchestration copy 63/63. So the register I am
+holding her to was not itself being enforced by the artefact, and that is fixed first.
 
-Two open gates named rather than papered over:
-
-  the channel is plain loopback, not TLS -- frames are signed, the bytes are not encrypted
-  the runner's `probe` subcommand judges declarations but does not yet perform a probe file's acts
+Kept, not deleted: all of world/ and all of her evidence/. A probe is never deleted, and her
+measurement is the record of what was attempted. world/PATH-NOT-TAKEN.md marks it so the next
+reader knows what it is before spending an hour in it.

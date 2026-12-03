@@ -11,10 +11,9 @@
 
     <header id="hud">
       <div class="brand">
-        <span class="halo" aria-hidden="true"></span>
         <div>
           <h1>devkit workspace</h1>
-          <p>loopback room · two agents · three pads · one MCP surface</p>
+          <p>loopback room · a visitor seat · agent bodies on CUA · the contour as a frame</p>
         </div>
       </div>
       <div id="status" class="status" aria-live="polite"></div>
@@ -34,7 +33,7 @@
       <section class="pane active" data-pane="note">
         <div class="panehead"><h2>The notepad</h2><span id="notecount" class="meta">0 chars</span></div>
         <textarea id="note" spellcheck="false" readonly placeholder="the body types here over CUA…"></textarea>
-        <p class="hint">Shared. Both agents type into the same sheet; the room keeps it.</p>
+        <p class="hint">Shared. A body types into it over CUA; the room keeps it and names the last hand.</p>
       </section>
 
       <section class="pane" data-pane="draw">
@@ -45,11 +44,9 @@
         </div>
         <canvas id="pad" width="360" height="280"></canvas>
         <div class="cua">
-          <label class="check"><input id="share" type="checkbox" /> share my cursor over CUA</label>
-          <label class="check"><input id="accept" type="checkbox" /> accept CUA input</label>
-          <span id="cuastate" class="meta">cua idle</span>
+          <span id="cuastate" class="meta">cua idle · your pointer is the body's input</span>
         </div>
-        <p class="hint">CUA frames are signed by two Ed25519 keys and re-verified in this browser before anything is drawn.</p>
+        <p class="hint">Your pointer moves the body and draws as CUA frames; the bridge signs each frame with two Ed25519 keys and this browser verifies it before the pad changes.</p>
       </section>
 
       <section class="pane" data-pane="code">
@@ -78,18 +75,13 @@
 
     <div id="contourframe" class="contourframe" hidden><span class="contourlabel">contour · popit frame</span></div>
 
-    <div id="consent" class="consent" hidden>
-      <p><strong id="consentfrom">Someone</strong> wants to point inside your workspace over the CUA channel.</p>
-      <div><button id="allow" class="primary">allow</button><button id="deny" class="ghost">deny</button></div>
-    </div>
-
     <footer id="composer">
       <button id="logtoggle" class="ghost">chat</button>
       <form id="chatform">
         <input id="chatinput" maxlength="280" autocomplete="off" readonly placeholder="type — the body types over CUA, Enter speaks…" />
-        <button type="submit" class="primary">send</button>
+        <button type="button" id="chatsend" class="primary" title="send by a CUA Enter frame">speak · cua</button>
       </form>
-      <span id="hint" class="meta">WASD / click to walk · T to talk</span>
+      <span id="hint" class="meta">point to move the body over CUA · typing is a CUA key frame</span>
     </footer>
 
     <section id="log" class="log" hidden>

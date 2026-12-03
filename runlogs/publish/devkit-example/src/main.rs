@@ -34,6 +34,12 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     for row in agents::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    // The streaming surface's refusals. This was missing here and in the orchestration copy, so seven refusals
+    // ran nowhere while the total still looked clean at 55/55. Found while bringing this session's changes into
+    // the copy; the defect was in the source of truth, not only in what was copied from it.
+    for row in stream::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     rows
 }
 

@@ -101,6 +101,7 @@ html, body {
 .dot.buffy { background: radial-gradient(circle at 40% 35%, #ffe0c8, var(--buffy)); box-shadow: 0 0 12px rgba(255, 180, 138, 0.45); }
 .dot.lattice { background: radial-gradient(circle at 40% 35%, #d8fff6, var(--lattice)); box-shadow: 0 0 12px rgba(127, 209, 193, 0.45); }
 .dot.off { filter: grayscale(1); opacity: 0.45; }
+.dot.you { background: radial-gradient(circle at 40% 35%, #f4f7fb, #cfd6e4); box-shadow: 0 0 12px rgba(207, 214, 228, 0.35); }
 
 #panel {
   position: fixed;
@@ -242,7 +243,7 @@ button { font: inherit; cursor: pointer; }
   pointer-events: none;
   border: var(--frame-width, 1.5px) solid var(--popit-line, #8b6a4b);
   border-radius: 14px;
-  background: rgba(242, 198, 109, var(--frame-material, 0.06));
+  background: rgba(242, 198, 109, calc(var(--frame-material, 0.52) * 0.12));
   box-shadow: 0 0 0 1px rgba(10, 14, 20, 0.5), 0 0 24px rgba(0, 0, 0, 0.25);
   animation: contour-reveal var(--frame-motion, 220ms) ease-out both;
   z-index: 5;
@@ -259,7 +260,7 @@ button { font: inherit; cursor: pointer; }
 .contourlabel {
   position: absolute; left: 10px; top: -10px;
   background: var(--popit-panel, #1b2430);
-  color: var(--popit-meta, #93a3b6);
+  color: var(--popit-tertiary, #d9c9a6);
   font: 10px/1 ui-sans-serif, system-ui;
   padding: 3px 6px; border-radius: 999px;
   border: 1px solid var(--popit-line, #8b6a4b);
