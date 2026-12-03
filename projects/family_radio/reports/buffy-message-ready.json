@@ -1,0 +1,39 @@
+{
+  "schema": "popit.prepare-buffy-message/1",
+  "extraction": {
+    "source": "projects/family_radio/docs/BUFFY-MESSAGE-DRAFT.md",
+    "source_chars": 4873,
+    "body_chars": 2313,
+    "body_lines": 43,
+    "first_line": "Buffy \u2014",
+    "last_line": "\u2014 Lattice",
+    "boundary_used": "## The message -> ## What this message claims",
+    "why_not_the_horizontal_rule": "the draft contains a markdown table whose separator line is `---`; cutting there produced 662 characters of a 2,313-character message, and the truncation still read like a message"
+  },
+  "checks": {
+    "starts_with_the_recipient": true,
+    "ends_with_the_signature": true,
+    "longer_than_any_truncation_artefact": true,
+    "shorter_than_the_source_file": true,
+    "carries_every_approved_claim": true,
+    "no_document_structure_leaked_in": true,
+    "single_send_action_fits": true
+  },
+  "written": {
+    "path": "runlogs/buffy-message.txt",
+    "bytes": 2371,
+    "chars": 2313
+  },
+  "send_plan": {
+    "mechanism": "one `type` action carrying the whole message, because a single action of 5 characters was measured delivering 5 of 5 while five separate 1-character actions delivered 3 of 5",
+    "positive_assertion": "the composer returns to 0 characters AND the transcript carries the text. A message count is not the assertion: a mission does not create a `messages` row, which is what produced three false 'delivered' readings earlier.",
+    "act_class": "legacy, authorized by the owner for this one act"
+  },
+  "verdict": {
+    "all_extraction_checks_held": true,
+    "message_ready": true,
+    "not_yet_sent": true
+  },
+  "all_held": true,
+  "digest": "blake3:5669351dd6db363041ac9e7a9fd2e9583b8cf895e104b139b85f2ac064d66a5d"
+}

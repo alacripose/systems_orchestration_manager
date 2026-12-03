@@ -1,0 +1,53 @@
+{
+  "schema": "popit.record-buffy-working/1",
+  "owner_report": "buffy is starting the work now",
+  "verified_from_the_window": {
+    "mission_running": true,
+    "stop_mission_button_present": true,
+    "counter": "Pass 1",
+    "composer_chars": 0,
+    "positive_assertion": "`Stop mission` present plus a `Pass N` counter. NOT a `messages` row: a mission does not create one, and checking that produced three false 'delivered' readings earlier this session."
+  },
+  "message": {
+    "path": "runlogs/buffy-message.txt",
+    "chars": 2314,
+    "approved_by": "Send it as written"
+  },
+  "attempts": [
+    {
+      "attempt": "cua.submit(actions)",
+      "result": "AttributeError: module 'cua' has no attribute 'submit'",
+      "lesson": "cua's surface is the primitives focus / type_text / key / move / click / capture_window"
+    },
+    {
+      "attempt": "one type_text of the whole message",
+      "result": "Refused('text-too-long') at 2,313 chars",
+      "lesson": "cua.type_text caps at 500 characters and refuses rather than truncating"
+    },
+    {
+      "attempt": "chunked, first chunk typed",
+      "result": "type_text returned {'typed': 486}; composer read 0",
+      "lesson": "a return of {'typed': n} means n characters were SENT, not received"
+    },
+    {
+      "attempt": "diagnosis by tree walk",
+      "result": "keyboard focus on Document (50030), not Edit (50004)",
+      "lesson": "focus on the window is not focus on the composer; typing went to the title document"
+    }
+  ],
+  "mechanism": {
+    "outcome": "delivered",
+    "explained": false,
+    "why_not_explained": "the chunked type reported 486 characters sent while the composer stayed at 0, so the chunk that 'worked' did not land in the composer the probe reads. The message arrived anyway \u2014 the mission is running \u2014 which means the text reached the app by a route these readings do not pin down. Claiming the type worked would contradict the composer readings; claiming it failed would contradict the mission state. Both stand, and the gap is named rather than papered over."
+  },
+  "next_time": "set keyboard focus on the Edit element through UIA SetFocus before typing, and verify against the composer count after each chunk. Do not infer a send from a primitive's return value.",
+  "interference": "none after this. A mission is running; stopping it to verify would be the worst kind of interference and the owner is watching it work.",
+  "verdict": {
+    "the_owner_confirms_she_started": true,
+    "the_window_confirms_a_mission_is_running": true,
+    "the_message_body_is_on_disk": true,
+    "the_mechanism_is_recorded_as_unexplained": true
+  },
+  "all_held": true,
+  "digest": "blake3:b1fbb906af5525feafe474058260dbb67a26cfe35e071746ee17e43354c7de15"
+}
