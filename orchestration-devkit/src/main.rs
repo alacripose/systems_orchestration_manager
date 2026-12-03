@@ -10,6 +10,7 @@ mod cursor;
 mod envelope;
 mod manifest;
 mod mcp;
+mod pad;
 mod stack;
 mod stream;
 mod surface;
@@ -32,6 +33,9 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(manifest::selftest());
     rows.extend(stack::selftest());
     rows.extend(mcp::selftest());
+    for row in pad::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     for row in chat::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }

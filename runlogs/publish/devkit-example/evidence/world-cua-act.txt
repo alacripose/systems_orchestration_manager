@@ -1,14 +1,16 @@
-# CUA act gate, measured 2026-12-03T01:24:12-07:00
+# CUA act gate, measured 2026-12-03T01:51:04-07:00
 
 $ bun server.mjs --selftest
 held  visitor-is-the-default-seat                no name given
-held  agent-seat-needs-an-explicit-name          as: lattice
+held  agent-seat-needs-an-explicit-name-and-token as: lattice + token
+held  a-wrong-agent-token-is-a-visitor           wrong token
 held  direct-pad-mutation-is-refused             dom-mutation-not-cua
 held  body-control-is-cua-only                   body-control-not-cua
 held  permission-prompt-absent-fires             no permit
 held  focus-stolen-fires                         focused target
 held  non-streamed-format-fires                  one frame
 held  probe-stale-fires                          expired
+held  permit-nonce-is-required                   wrong nonce
 held  loopback-is-permitted                      127.0.0.1
 held  a-wildcard-peer-is-refused                 0.0.0.0
 held  a-lan-peer-is-refused                      192.168.1.10
@@ -16,22 +18,23 @@ held  plaintext-is-refused-by-default            no cert, no exception
 held  plaintext-needs-an-explicit-loopback-exception WORLD_ALLOW_PLAINTEXT=loopback
 held  tls-is-selected-when-certificates-exist    WORLD_CERT + WORLD_KEY
 
-14/14 held
+16/16 held
 
-$ bun state/cua-check.mjs
-seat visitor-s3 role visitor name You
+$ node state/cua-check.mjs
+seat visitor role visitor name You
 refused body-control-not-cua
 refused dom-mutation-not-cua
 cua move 560,380
 cua move 560,380
 refused permission-prompt-absent
+permit challenge chat 1df88d…
 permit chat
 cua draft "x" via cua
 cua move 640,400
 
 $ curl /api/status (CUA-relevant fields)
 {
-  "bin": "60980f22cbaa923fd51cc7d83f61391cb5ddf7d3f934233574a37816055f483b",
+  "bin": "F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\devkit-example\\target\\release\\devkit-example.exe",
   "security": {
     "mode": "http",
     "host": "127.0.0.1",
@@ -46,15 +49,64 @@ $ curl /api/status (CUA-relevant fields)
       "stack",
       "selftest",
       "audit",
-      "judge"
+      "judge",
+      "say",
+      "transcript"
     ]
   },
   "stream": {
     "status": "connected",
-    "detail": "plaintext loopback; frames carry BLAKE3 digests and two Ed25519 signatures"
+    "detail": "plaintext loopback; frames carry BLAKE3 digests and two Ed25519 signatures",
+    "present": true,
+    "frames": 0
   },
   "contour": {
-    "roles": 10,
+    "roles": [
+      {
+        "variable": "--popit-surface",
+        "hex": "#14100b"
+      },
+      {
+        "variable": "--popit-primary",
+        "hex": "#b08d57"
+      },
+      {
+        "variable": "--popit-tertiary",
+        "hex": "#d9c9a6"
+      },
+      {
+        "variable": "--popit-emphasis",
+        "hex": "#f0c454"
+      },
+      {
+        "variable": "--popit-ink",
+        "hex": "#e6dbc2"
+      },
+      {
+        "variable": "--popit-line",
+        "hex": "#b08d57"
+      },
+      {
+        "variable": "--popit-panel",
+        "hex": "#14100b"
+      },
+      {
+        "variable": "--popit-card",
+        "hex": "#2a2012"
+      },
+      {
+        "variable": "--popit-meta",
+        "hex": "#0b0d0f"
+      },
+      {
+        "variable": "--popit-deep",
+        "hex": "#0c0e11"
+      }
+    ],
+    "ground": {
+      "hex": "#0c0e11",
+      "derived_from": "deep"
+    },
     "frame": {
       "identity": "popit",
       "stroke": 0.62,
@@ -69,9 +121,10 @@ $ curl /api/status (CUA-relevant fields)
       "name": "reveal",
       "millis": 220
     },
-    "digest": "blake3:f10701e5fc79e5f1e7ad981ac3dff887275c52e337a634361cc3380c9d0f92f9"
+    "evidence_digest": "blake3:f10701e5fc79e5f1e7ad981ac3dff887275c52e337a634361cc3380c9d0f92f9"
   }
 }
 
-# Preview tab, measured with window.world (hidden tab; still frame)
-seat visitor; note ZQR typed by CUA key frames; frames 2 after reload; contourframe 408x516 over a 398x507 note pane; permit banner appeared for note and draw, then the act ran; screenshot world/screenshot-cua-2.png
+# The browser did not attach during this capture (preview panel not rendering), so there is no new
+# screenshot claim here. The probe above is the measured CUA path. focus-stolen and probe-stale are
+# structural: the bridge builds target.focused=false and a fresh deadline, so only the selftest can fire them.

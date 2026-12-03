@@ -91,6 +91,24 @@ pub fn tools() -> Vec<Tool> {
             }),
         },
         Tool {
+            name: "pad",
+            description: "Edit a shared pad, or read it. Every edit is an operation with an author, a sequence and a BLAKE3 digest, so two agents editing one surface produce one document and every character is attributable.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "pad": { "type": "string", "description": "Which pad: notepad, codepad, or drawing." },
+                    "from": { "type": "string" },
+                    "kind": { "type": "string", "enum": ["insert", "delete", "stroke", "read"] },
+                    "offset": { "type": "integer" },
+                    "text": { "type": "string" },
+                    "length": { "type": "integer" },
+                    "points": { "type": "array", "items": { "type": "array" } },
+                    "colour": { "type": "string" }
+                },
+                "required": ["pad"]
+            }),
+        },
+        Tool {
             name: "transcript",
             description: "Read the workspace conversation. Every line carries its own BLAKE3 digest, so a line edited after the fact is refused by name instead of shown as if it were said.",
             input_schema: json!({
@@ -364,6 +382,72 @@ pub fn call(name: &str, arguments: &Value) -> Value {
         "transcript" => {
             let limit = arguments.get("limit").and_then(Value::as_u64).unwrap_or(50) as usize;
             crate::chat::transcript(limit)
+        }
+        "pad" => {
+            // A pad edit is an act: it names its author, it takes the next sequence, and its digest covers what it
+            // claims to do. So two agents editing one surface produce one document rather than the last writer's.
+            use crate::pad::{Kind, Operation};
+            let pad = arguments.get("pad").and_then(Value::as_str).unwrap_or("notepad");
+            let kind = arguments.get("kind").and_then(Value::as_str).unwrap_or("read");
+            if kind == "read" {
+                return crate::pad::read(pad);
+            }
+            let from = arguments.get("from").and_then(Value::as_str).unwrap_or("");
+            if from.trim().is_empty() {
+                return json!({ "held": false, "refusal": "pad-edit-without-an-author",
+                               "detail": "an unattributable edit is refused" });
+            }
+            let payload = match kind {
+                "insert" => Kind::Insert {
+                    offset: arguments.get("offset").and_then(Value::as_u64).unwrap_or(0) as usize,
+                    text: arguments.get("text").and_then(Value::as_str).unwrap_or("").to_string(),
+                },
+                "delete" => Kind::Delete {
+                    offset: arguments.get("offset").and_then(Value::as_u64).unwrap_or(0) as usize,
+                    length: arguments.get("length").and_then(Value::as_u64).unwrap_or(0) as usize,
+                },
+                "stroke" => Kind::Stroke {
+                    points: arguments
+                        .get("points")
+                        .and_then(Value::as_array)
+                        .map(|rows| rows.iter().filter_map(|pair| {
+                            let pair = pair.as_array()?;
+                            Some((pair.first()?.as_f64()? as f32, pair.get(1)?.as_f64()? as f32))
+                        }).collect())
+                        .unwrap_or_default(),
+                    colour: arguments.get("colour").and_then(Value::as_str)
+                        .unwrap_or("#f0c454").to_string(),
+                },
+                other => return json!({ "held": false, "refusal": "pad-kind-unknown",
+                                        "detail": format!("{other} is not an edit") }),
+            };
+            let sequence = crate::pad::operations(pad).map(|rows| rows.len() as u64 + 1).unwrap_or(1);
+            let at_ms = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|elapsed| elapsed.as_millis() as u64)
+                .unwrap_or(0);
+            let operation = Operation {
+                pad: pad.to_string(), sequence, from: from.to_string(), at_ms, kind: payload,
+            };
+            match crate::pad::apply(&operation) {
+                Ok(line) => {
+                    let after = crate::pad::read(pad);
+                    json!({
+                        "held": true,
+                        "refusal": Value::Null,
+                        "sequence": sequence,
+                        "digest": operation.digest(),
+                        "bytes": line.len(),
+                        "pad_now": {
+                            "operations": after.get("operations"),
+                            "digest": after.get("digest"),
+                            "text_bytes": after.get("text").and_then(Value::as_str).map(str::len),
+                        },
+                    })
+                }
+                Err(refusal) => json!({ "held": false, "refusal": refusal,
+                                        "detail": format!("{from} on {pad}") }),
+            }
         }
         other => json!({
             "held": false,

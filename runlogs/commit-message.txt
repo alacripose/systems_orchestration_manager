@@ -1,46 +1,64 @@
-A chat bubble is a frame with a body: the workspace can talk now
+The pad: two agents edit one surface, and every edit is an act
 
-The owner asked for a workspace where two agents chat with overhead chat bubbles, powered by the
-CUA streaming. Buffy answered with a browser page over bare HTTP. This is the same requirement built
-the family's way.
+The owner asked for "a notepad/drawing pad/code ide pad" where two agents "really navigate the
+workspace world". This is the pad half, built the way the chat half was: operations with digests,
+not a saved document.
 
-src/chat.rs. A Message is canonicalised with a fixed field separator rather than JSON key order,
-because two agents computing a digest over the same message must agree. It is digested with BLAKE3
-and appended to an append-only transcript. Every line carries its own digest.
+WHY OPERATIONS AND NOT A DOCUMENT
 
-Two MCP tools, so the conversation happens THROUGH the surface rather than beside it:
+A pad that stores its current text is a pad where the last writer wins silently. The other agent's
+edit is gone and nothing says so. So the pad stores OPERATIONS and the document is what you get by
+applying them in order. That makes three things true:
 
-  say          a message becomes a signed frame body; the digest is returned so the sender can
-               show that what it said is what the other agent will read
-  transcript   the conversation, with a forged line refused by name and by its line number
+  every edit is attributable, because an operation names its author
+  every edit is ordered, because operations carry a sequence
+  every edit is checkable, because an operation carries its own BLAKE3 digest
 
-VERIFIED WITH A REAL CONVERSATION, through the surface, not in a unit test:
+This is the same reason the family's ledgers are append-only.
 
-  lattice -> buffy   blake3:b727f27af88a4e4d1d53a8f2444f9214b5ef30262f7f8c4c797aa9968323d3eb
-  buffy -> lattice   blake3:c67cb6eb5e29baf053da68f11026debae725826c5201cd795ca6e935d0490289
+THE THREE PAYLOADS, NAMED RATHER THAN UNIFIED
 
-Then I tampered the first body in place while keeping its declared digest, and asked again. The
-surface returned total_lines 2, shown 1, and
+  Kind::Insert   text at an offset, so a notepad and a code pad both work
+  Kind::Delete   a range, so an edit is a removal and an addition rather than a rewrite
+  Kind::Stroke   points and a colour, so the drawing pad is the same mechanism with a different body
 
-  tampered: [{ "line": 1, "refusal": "transcript-line-tampered" }]
+They are deliberately NOT collapsed into "a patch". A stroke is not a text range, and pretending
+otherwise would make both worse. What they share is the envelope: author, sequence, time, digest.
+That is the real abstraction and it is the only one taken, per the Rule of Three.
 
-So the forged message is refused by name and by line, and it is NOT silently dropped. A reader sees
-that a line was refused rather than believing the conversation was shorter than it was.
+WHAT IT REFUSES
 
-That property is the reason the register refuses a browser page rather than merely disliking one.
-A server can rewrite an HTTP transcript. A signed line fails its own digest.
+  pad-operation-tampered       the body does not match its declared digest
+  pad-operation-out-of-order   a sequence that would reorder history
+  pad-offset-refused           an offset past the current length
+  pad-stroke-empty             a stroke with no points draws nothing
+  pad-edit-without-an-author   an unattributable edit
 
-74/74 held in the example and 74/74 in orchestration-devkit, zero drift across all eleven shared
+The offset refusal matters more than it looks: an insert at offset 999 into a 20-character document
+would either fail or fabricate 979 spaces. A pad that quietly invents content is worse than one that
+says no.
+
+VERIFIED THROUGH THE SURFACE, with both agents editing:
+
+  seq 1  lattice -> notepad   blake3:65f29f6f9ad3e1a9...
+  seq 2  buffy   -> notepad   blake3:80280c7f24aa2ea2...
+  seq 1  buffy   -> drawing   blake3:2f6cea3a8a0a423e...   3 points, #f0c454
+
+Then a read returned one document with operations: 2 and the text both edits produced. And on an
+earlier attempt with offset 63 into a 53-character pad, the surface refused with pad-offset-refused
+rather than padding the file with spaces. That refusal was correct and it is the reason the
+attribution model holds.
+
+MY OWN TOOLING FAULT, RECORDED: the first attempt to drive this session built the JSON by string
+concatenation inside PowerShell, and all three requests came back as -32700 parse error. The
+requests then went into a kept file and were piped, which worked. That is the same class as the
+inline -m commit fault: parameter interpolation in the shell rewriting a payload. The file is the
+mechanism.
+
+82/82 held in the example and 82/82 in orchestration-devkit, zero drift across all twelve shared
 modules by SHA-256.
 
-ALSO: this commit message itself demonstrated the fault it documents. The first attempt used
-git commit -m with the transcript JSON quoted inside it, and PowerShell interpolated the message:
-it tried to run a command named /shown and the commit failed with "Invalid path". The recorded rule
-is to write the message to a file and pass it with -F, and I did not follow it on the first try.
-That is the fourth recorded instance of this exact fault in this session, and the rule exists
-precisely because it is not avoidable by care.
-
-Still open and named: the notepad and drawing pad half of the owner's request is not built. The
-surface draws the contour and the halo cursor. A shared pad that two agents edit is the next piece,
-and it wants the same treatment: a pad operation is an act, so it goes through the transcript and
-the runner rather than beside them.
+Still open: the code ide half. Delete exists and is exercised; syntax-aware editing, selection and
+undo-as-compensation are not built. A pad that can only insert and delete is a notepad and a
+drawing pad, and calling it a code ide before it can express a range edit would be the prose-claim
+fault this session keeps finding.

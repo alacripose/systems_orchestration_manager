@@ -2,3 +2,7 @@ devkit world on http://127.0.0.1:8787 (plaintext loopback, explicitly allowed)
   binary  F:\Documents\systems_orchestration_manager\runlogs\publish\devkit-example\target\release\devkit-example.exe
   mcp     handshaking
   stream  starting
+devkit world on http://127.0.0.1:8787 (plaintext loopback, explicitly allowed)
+  binary  F:\Documents\systems_orchestration_manager\runlogs\publish\devkit-example\target\release\devkit-example.exe
+  mcp     handshaking
+  stream  starting

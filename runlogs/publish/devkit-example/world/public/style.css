@@ -253,7 +253,8 @@ button { font: inherit; cursor: pointer; }
 .contourframe {
   position: fixed;
   pointer-events: none;
-  border: var(--frame-width, 1.5px) solid color-mix(in srgb, var(--popit-line, #8b6a4b) calc(var(--frame-stroke, 0.62) * 100%), transparent);
+  border: var(--frame-width, 1.5px) solid var(--popit-line, #8b6a4b);
+  border-color: color-mix(in srgb, var(--popit-line, #8b6a4b) calc(var(--frame-stroke, 0.62) * 100%), transparent);
   border-radius: 14px;
   background: rgba(242, 198, 109, calc(var(--frame-material, 0.52) * 0.12));
   box-shadow: 0 0 0 1px rgba(10, 14, 20, 0.5), 0 0 24px rgba(0, 0, 0, 0.25);
