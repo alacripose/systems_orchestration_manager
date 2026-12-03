@@ -149,15 +149,47 @@ impl Envelope {
     /// This lives beside the example's own signing rather than in `stream.rs`, because a second signing path is
     /// two copies of one rule and the copies drift. The surface calls this; it does not sign its own way.
     pub fn sign_demo(body: &str) -> Result<Vec<String>, String> {
-        use ed25519_dalek::{Signer, SigningKey};
-        use rand::rngs::OsRng;
-        let mut rng = OsRng;
-        let key_a = SigningKey::generate(&mut rng);
-        let key_b = SigningKey::generate(&mut rng);
+        use ed25519_dalek::Signer;
+        let (key_a, key_b) = demo_keys();
         let bytes = body.as_bytes();
         Ok(vec![
             hex(&key_a.sign(bytes).to_bytes()),
             hex(&key_b.sign(bytes).to_bytes()),
         ])
     }
+}
+
+/// The surface's two signing keys, kept for the life of the process.
+///
+/// **This is the fix for a real defect, and the defect was serious.** The previous `sign_demo` generated both keys
+/// inside the call and dropped them on return, so every frame carried two signatures and no signers. No third party
+/// could verify one: not a peer, not a tool, and not this process either. There was no public key anywhere, ever.
+///
+/// An outside auditor found it, and was right. The frames were signature-shaped and proved nothing, which is
+/// `signature-absent`, a family collision code, committed by the instrument whose job is to catch it.
+///
+/// So the keys are generated once and kept, and `demo_signers()` publishes them. A signature nobody can check is a
+/// decoration, and the family register does not accept a decoration in place of a signature.
+fn demo_keys() -> &'static (SigningKey, SigningKey) {
+    use std::sync::OnceLock;
+    static KEYS: OnceLock<(SigningKey, SigningKey)> = OnceLock::new();
+    KEYS.get_or_init(|| {
+        use rand::rngs::OsRng;
+        let mut rng = OsRng;
+        // Two distinct keys, generated once. A second call signs with the SAME pair, which is what makes a
+        // sequence of frames checkable against one another.
+        (SigningKey::generate(&mut rng), SigningKey::generate(&mut rng))
+    })
+}
+
+/// The public keys, so a verifier holding only the frame has what it needs.
+///
+/// Published because a key a peer cannot reach is a key a peer cannot check against. That is the whole reason the
+/// previous version was unverifiable, and it is why this function exists rather than being folded into signing.
+pub fn demo_signers() -> Vec<String> {
+    let (key_a, key_b) = demo_keys();
+    vec![
+        hex(key_a.verifying_key().as_bytes()),
+        hex(key_b.verifying_key().as_bytes()),
+    ]
 }

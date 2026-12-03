@@ -196,6 +196,20 @@ pub fn tools() -> Vec<Tool> {
             }),
         },
         Tool {
+            name: "verify",
+            description: "Verify a frame using only the frame. Recomputes the body digest and checks both Ed25519 signatures against the two public keys the frame itself names. If it answers held, a third party holding the same bytes reaches the same conclusion.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "frame": {
+                        "type": "string",
+                        "description": "The frame's JSON, verbatim. Omit to verify the most recent frame this surface served."
+                    }
+                },
+                "required": []
+            }),
+        },
+        Tool {
             name: "transcript",
             description: "Read the workspace conversation. Every line carries its own BLAKE3 digest, so a line edited after the fact is refused by name instead of shown as if it were said.",
             input_schema: json!({
@@ -567,6 +581,27 @@ pub fn call(name: &str, arguments: &Value) -> Value {
             }
             world.report()
         }
+        // Verification is a property of the frame, not of this process. The tool takes bytes and answers whether
+        // they hold, which is what lets a peer check a frame it received rather than trust the surface that sent it.
+        "verify" => match arguments.get("frame").and_then(Value::as_str) {
+            Some(frame) => match crate::stream::verify_frame(frame) {
+                Ok(how) => json!({ "held": true, "refusal": Value::Null, "verified": how }),
+                Err(code) => json!({ "held": false, "refusal": code }),
+            },
+            None => {
+                // No frame given: verify the freshest one on the wire, so the tool is useful without a paste.
+                let text = std::fs::read_to_string("workspace.last-frame.json").unwrap_or_default();
+                if text.trim().is_empty() {
+                    json!({ "held": false, "refusal": "frame-absent",
+                            "detail": "no frame was given and no recent frame is on disk" })
+                } else {
+                    match crate::stream::verify_frame(text.trim()) {
+                        Ok(how) => json!({ "held": true, "refusal": Value::Null, "verified": how }),
+                        Err(code) => json!({ "held": false, "refusal": code }),
+                    }
+                }
+            }
+        },
         "transcript" => {
             let limit = arguments.get("limit").and_then(Value::as_u64).unwrap_or(50) as usize;
             crate::chat::transcript(limit)
