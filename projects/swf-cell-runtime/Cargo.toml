@@ -80,3 +80,11 @@ path = "probes/action_proof.rs"
 [[bin]]
 name = "swf-bitmap-colour"
 path = "probes/bitmap_colour.rs"
+
+[[bin]]
+name = "swf-live-stage"
+path = "probes/live_stage.rs"
+
+[[bin]]
+name = "swf-sprite-decisions"
+path = "probes/sprite_decisions.rs"

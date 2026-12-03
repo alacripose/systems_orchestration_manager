@@ -275,6 +275,7 @@ fn paint_frame(
     report: &mut PaintReport,
     depth: usize,
     clock: usize,
+    lanes: &BTreeMap<u16, usize>,
 ) {
     for placement in frame.placements.values() {
         report.placements += 1;
@@ -289,7 +290,7 @@ fn paint_frame(
                     report.shapes_painted += 1;
                     canvas.fill_image(image, matrix);
                 } else if let Some(sprite) = movie.sprites.get(&id) {
-                    paint_sprite(movie, sprite, matrix, canvas, report, depth, clock);
+                    paint_sprite(movie, sprite, id, matrix, canvas, report, depth, clock, lanes);
                 } else if let Some(shape) = movie.shapes.get(&id) {
                     report.shapes_painted += 1;
                     canvas.fill_shape(shape, matrix, report);
@@ -304,7 +305,7 @@ fn paint_frame(
                     canvas.fill_shape(shape, matrix, report);
                 }
                 None => match movie.sprites.get(&id) {
-                    Some(sprite) => paint_sprite(movie, sprite, matrix, canvas, report, depth, clock),
+                    Some(sprite) => paint_sprite(movie, sprite, id, matrix, canvas, report, depth, clock, lanes),
                     None => report.placeholder(id, canvas, matrix),
                 },
             },
@@ -316,7 +317,7 @@ fn paint_frame(
                 None => report.placeholder(id, canvas, matrix),
             },
             Character::Sprite(id) => match movie.sprites.get(&id) {
-                Some(sprite) => paint_sprite(movie, sprite, matrix, canvas, report, depth, clock),
+                Some(sprite) => paint_sprite(movie, sprite, id, matrix, canvas, report, depth, clock, lanes),
                 None => match movie.shapes.get(&id) {
                     Some(shape) => {
                         report.shapes_painted += 1;
@@ -332,11 +333,13 @@ fn paint_frame(
 fn paint_sprite(
     movie: &Movie,
     sprite: &Sprite,
+    id: u16,
     matrix: Matrix,
     canvas: &mut Canvas,
     report: &mut PaintReport,
     depth: usize,
     clock: usize,
+    lanes: &BTreeMap<u16, usize>,
 ) {
     // A sprite this renderer is already inside is refused rather than followed
     // forever, because a file can name itself and a stack overflow is not a
@@ -360,9 +363,11 @@ fn paint_sprite(
     // own frame list for the movie's frame, and a sprite with fewer frames
     // shows its last frame. `% len` wrapped a short sprite back to its first
     // frames, which is how a loader showed its empty frame for a whole movie.
-    let index = clock;
+    // **The sprite's own frame if a lane says so**, otherwise the movie's. This is the line that decides whether a
+    // loader advances or freezes, and it was the movie's frame for every sprite.
+    let index = lanes.get(&id).copied().unwrap_or(clock);
     let frame = &sprite.frames[index.min(sprite.frames.len() - 1)];
-    paint_frame(movie, frame, matrix, canvas, report, depth + 1, clock);
+    paint_frame(movie, frame, matrix, canvas, report, depth + 1, clock, lanes);
 }
 
 
@@ -386,6 +391,29 @@ impl PaintReport {
 }
 
 pub fn paint(movie: &Movie, frame: usize, canvas: &mut Canvas) -> PaintReport {
+    // No sprite lanes given, so a sprite falls back to the movie's own frame number. That is the old behaviour and it is
+    // still correct for a caller that has no sprite clocks: a bitmap movie paints the same either way. A caller that
+    // DOES track sprite timelines calls `paint_with_sprites` and a loader's bar advances.
+    paint_with_sprites(movie, frame, canvas, &BTreeMap::new())
+}
+
+/// Paint one frame, with each sprite drawn at its OWN frame.
+///
+/// **This is where a loader's bar starts moving.** The previous painter indexed every sprite by the movie's frame
+/// number: `sprite.frames[movie_frame.min(len - 1)]`. A sprite with fewer frames than the movie therefore clamped to its
+/// last frame, and a loader — which is a short sprite placed on a long timeline — showed its final frame for the whole
+/// run. The importer's own test names the consequence:
+///
+/// > *"re-reading the first frame for every tick is what made all twelve frames identical and left the bar motionless"*
+///
+/// `lanes` is the sprite clock a live stage keeps: for each scripted sprite, the frame it is currently on. A sprite not
+/// in the map keeps the old fallback, so this is additive rather than a second painting path.
+pub fn paint_with_sprites(
+    movie: &Movie,
+    frame: usize,
+    canvas: &mut Canvas,
+    lanes: &BTreeMap<u16, usize>,
+) -> PaintReport {
     let (width, height) = movie.header.rect.pixels();
     if canvas.width != width || canvas.height != height {
         *canvas = Canvas::new(width, height, movie.background);
@@ -394,10 +422,6 @@ pub fn paint(movie: &Movie, frame: usize, canvas: &mut Canvas) -> PaintReport {
     }
 
     let index = frame % movie.frames.len();
-    // The clock is an argument now, not a thread-local. A sprite that reads
-    // implicit state is a sprite whose own timeline cannot own its frames,
-    // which is the defect the importer's own test names: "re-reading the first
-    // frame for every tick is what made all twelve frames identical".
 
     let mut report = PaintReport::default();
     paint_frame(
@@ -407,8 +431,9 @@ pub fn paint(movie: &Movie, frame: usize, canvas: &mut Canvas) -> PaintReport {
         canvas,
         &mut report,
         0,
-        // The clock is the movie's own frame number, passed down rather than smuggled through a thread-local.
+        // The movie's own frame number, and the sprite clocks that override it.
         index,
+        lanes,
     );
     // Placement accounting is in `paint_frame`: a placement with no definition
     // painted a placeholder block bounded by its own matrix, and `placeholders`

@@ -59,6 +59,7 @@ pub mod nvbridge;
 pub mod png;
 pub mod player;
 pub mod stage;
+pub mod stage_live;
 pub mod raster;
 pub mod script;
 pub mod reader;

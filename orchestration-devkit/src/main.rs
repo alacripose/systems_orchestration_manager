@@ -13,6 +13,7 @@ mod manifest;
 mod mcp;
 mod nvbridge;
 mod pad;
+mod player;
 mod stack;
 mod stream;
 mod surface;
@@ -154,6 +155,25 @@ fn main() {
                 });
             }
         }
+        // A drawable window on a movie: the owner asked for one so a person can click and see a swf run.
+        //
+        // The file is required rather than defaulted. A player that opens on whatever it finds first is the same
+        // failure as a probe that reports a pass for a file it never opened: the window would show SOME movie and the
+        // person would reasonably think it was the one they named.
+        Some("player") => match args.get(1) {
+            Some(path) => match player::run(std::path::PathBuf::from(path)) {
+                Ok(()) => {}
+                Err(refusal) => {
+                    eprintln!("REFUSED player-window-refused: {refusal}");
+                    std::process::exit(2);
+                }
+            },
+            None => {
+                eprintln!("REFUSED swf-file-absent: `player` needs a path to a .swf");
+                eprintln!("  usage: devkit-example player <file.swf>");
+                std::process::exit(2);
+            }
+        },
         _ => surface::run(),
     }
 }
