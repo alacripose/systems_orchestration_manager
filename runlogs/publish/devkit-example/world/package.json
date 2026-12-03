@@ -1,0 +1,12 @@
+{
+  "name": "devkit-world",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run build && bun server.mjs"
+  },
+  "dependencies": {
+    "@noble/ed25519": "^3.2.0",
+    "@noble/hashes": "^2.4.0"
+  }
+}

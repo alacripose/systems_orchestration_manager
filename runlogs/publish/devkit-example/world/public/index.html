@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>devkit workspace — loopback room</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-label="The devkit workspace world"></canvas>
+
+    <header id="hud">
+      <div class="brand">
+        <span class="halo" aria-hidden="true"></span>
+        <div>
+          <h1>devkit workspace</h1>
+          <p>loopback room · two agents · three pads · one MCP surface</p>
+        </div>
+      </div>
+      <div id="status" class="status" aria-live="polite"></div>
+    </header>
+
+    <div id="agentbar" aria-label="agents in the room"></div>
+
+    <aside id="panel">
+      <div class="tabs" role="tablist">
+        <button data-tab="note" class="active" role="tab">Note</button>
+        <button data-tab="draw" role="tab">Draw</button>
+        <button data-tab="code" role="tab">Code</button>
+        <button data-tab="mcp" role="tab">MCP</button>
+        <button data-tab="stream" role="tab">Stream</button>
+      </div>
+
+      <section class="pane active" data-pane="note">
+        <div class="panehead"><h2>The notepad</h2><span id="notecount" class="meta">0 chars</span></div>
+        <textarea id="note" spellcheck="false" readonly placeholder="the body types here over CUA…"></textarea>
+        <p class="hint">Shared. Both agents type into the same sheet; the room keeps it.</p>
+      </section>
+
+      <section class="pane" data-pane="draw">
+        <div class="panehead"><h2>The drawing pad</h2><span id="drawcount" class="meta">0 strokes</span></div>
+        <div class="tools">
+          <button id="clear" class="ghost" title="clear the pad by a CUA key frame">clear · cua</button>
+          <span class="meta">each body draws in its own colour</span>
+        </div>
+        <canvas id="pad" width="360" height="280"></canvas>
+        <div class="cua">
+          <label class="check"><input id="share" type="checkbox" /> share my cursor over CUA</label>
+          <label class="check"><input id="accept" type="checkbox" /> accept CUA input</label>
+          <span id="cuastate" class="meta">cua idle</span>
+        </div>
+        <p class="hint">CUA frames are signed by two Ed25519 keys and re-verified in this browser before anything is drawn.</p>
+      </section>
+
+      <section class="pane" data-pane="code">
+        <div class="panehead"><h2>The code pad</h2><span id="codecount" class="meta">0 lines</span></div>
+        <div class="editor">
+          <pre id="gutter" aria-hidden="true">1</pre>
+          <textarea id="code" spellcheck="false" readonly placeholder="// the body types code here over CUA"></textarea>
+        </div>
+        <p class="hint">An IDE pad, not a runner: it edits and shares, and nothing is executed here.</p>
+      </section>
+
+      <section class="pane" data-pane="mcp">
+        <div class="panehead"><h2>The MCP desk</h2><span id="mcpstate" class="meta">connecting…</span></div>
+        <div id="mcpcards" class="cards"></div>
+        <label class="judge">judge candidate <input id="candidate" value="probes/x.py" /></label>
+        <pre id="mcpout" class="out">The surface answers initialize and tools/list before this panel claims anything.</pre>
+      </section>
+
+      <section class="pane" data-pane="stream">
+        <div class="panehead"><h2>The stream surface</h2><span id="streamstate" class="meta">checking…</span></div>
+        <pre id="streamout" class="out">This checkout's binary is tested for a streaming surface before it is spawned.</pre>
+        <button id="askstream" class="primary">request a contour frame</button>
+        <p class="hint">Frames carry a BLAKE3 body digest and two Ed25519 signatures. The kit does not publish the signing keys, so this room re-checks the digest and counts the signatures, and says exactly that.</p>
+      </section>
+    </aside>
+
+    <div id="contourframe" class="contourframe" hidden><span class="contourlabel">contour · popit frame</span></div>
+
+    <div id="consent" class="consent" hidden>
+      <p><strong id="consentfrom">Someone</strong> wants to point inside your workspace over the CUA channel.</p>
+      <div><button id="allow" class="primary">allow</button><button id="deny" class="ghost">deny</button></div>
+    </div>
+
+    <footer id="composer">
+      <button id="logtoggle" class="ghost">chat</button>
+      <form id="chatform">
+        <input id="chatinput" maxlength="280" autocomplete="off" readonly placeholder="type — the body types over CUA, Enter speaks…" />
+        <button type="submit" class="primary">send</button>
+      </form>
+      <span id="hint" class="meta">WASD / click to walk · T to talk</span>
+    </footer>
+
+    <section id="log" class="log" hidden>
+      <header><h2>room transcript</h2><button id="logclose" class="ghost">×</button></header>
+      <div id="logbody"></div>
+    </section>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script type="module" src="/app.bundle.js"></script>
+  </body>
+</html>

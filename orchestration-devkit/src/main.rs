@@ -34,6 +34,12 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     for row in agents::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    // The streaming surface's refusals, exercised here because a module that compiles but whose selftest is
+    // never called is the "declared but never read" pattern. It was absent from this collector in the copy, so
+    // its seven refusals ran nowhere while the total still looked clean.
+    for row in stream::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     rows
 }
 

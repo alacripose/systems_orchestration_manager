@@ -291,6 +291,48 @@ if (sessionsText.includes("cannot access 'AGENTS.md'") && sessionsText.includes(
   });
 }
 
+// The HTTP surface audit: the kit's refusal is a parser, not a policy.
+const transportSource = fs.readFileSync('src/transport.rs', 'utf8');
+const streamSource = fs.readFileSync('src/stream.rs', 'utf8');
+const mainSource = fs.readFileSync('src/main.rs', 'utf8');
+const worldServer = fs.readFileSync('world/server.mjs', 'utf8');
+
+if (streamSource.includes('TcpListener::bind') && streamSource.includes('tls, signed frames')) {
+  add('finding', {
+    code: 'kit-stream-claims-tls-binds-plaintext',
+    severity: 'claim-without-receipt',
+    detail: 'stream.rs prints "(tls, ...)" and its module doc claims TLS on loopback, while serve() binds a plain TcpListener and no rustls/TLS handshake exists in the module',
+    ref: 'src/stream.rs',
+    sha256: fileSha('src/stream.rs'),
+  });
+}
+if (streamSource.includes('pub fn selftest') && !mainSource.includes('stream::selftest')) {
+  add('finding', {
+    code: 'kit-stream-refusals-uncollected',
+    severity: 'unverified-check',
+    detail: `stream.rs defines ${(streamSource.match(/check: "/g) ?? []).length} refusal rows and main.rs collects none of them; the binary reports 55/55 without a single stream row`,
+    ref: 'src/main.rs',
+    sha256: fileSha('src/main.rs'),
+  });
+}
+if (transportSource.includes('plain-http-refused') && !transportSource.includes('TcpListener')) {
+  add('finding', {
+    code: 'http-refusal-is-parser-scoped',
+    severity: 'policy-gap',
+    detail: 'transport::parse refuses http:// inside one function; no listener, process or harness admission consults it, so a surface that never calls parse is never refused',
+    ref: 'src/transport.rs',
+    sha256: fileSha('src/transport.rs'),
+  });
+}
+if (worldServer.includes('transportPlan') && worldServer.includes('plain-http-refused')) {
+  add('outcome', {
+    code: 'workspace-http-surface-guarded',
+    detail: 'the bridge refuses plaintext by default, refuses non-loopback hosts, and serves TLS when certificates are supplied; the running room uses the named loopback exception and labels it',
+    ref: 'world/server.mjs',
+    sha256: fileSha('world/server.mjs'),
+  });
+}
+
 fs.writeFileSync(`${dir}/ledger.jsonl`, rows.map((row) => JSON.stringify(row)).join('\n') + '\n');
 fs.writeFileSync(`${dir}/ledger-head.txt`, prev + '\n');
 console.log(`${rows.length} rows, head ${prev}, stray ${stray.length}`);
