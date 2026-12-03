@@ -485,8 +485,7 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
 /// bounds the definition states, painted flat grey and labelled with the
 /// refusal, so the movie draws and the refusal stays readable in
 /// `Shape::unpainted` rather than silently disappearing.
-pub fn placeholder(tag_code: u16, body: &[u8], reason: &'static str) -> Shape {
-    let _ = tag_code;
+pub fn placeholder(body: &[u8], reason: &'static str) -> Shape {
     let id = if body.len() >= 2 {
         u16::from_le_bytes([body[0], body[1]])
     } else {
@@ -528,6 +527,9 @@ pub fn placeholder(tag_code: u16, body: &[u8], reason: &'static str) -> Shape {
             points,
         }],
         fill1_loops: 0,
-        unpainted: vec![(reason, 1)],
+        // The sentinel says this geometry is a placeholder; the refusal code
+        // stays beside it so the reason is not lost. `Movie` counts the
+        // sentinel as `placeholder_shapes`, separate from `unreadable_shapes`.
+        unpainted: vec![("shape-parse-placeholder", 1), (reason, 1)],
     }
 }
