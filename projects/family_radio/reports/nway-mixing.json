@@ -1,0 +1,163 @@
+{
+  "schema": "popit.prove-nway-mixing/1",
+  "why": "`spectrogram_voice` blends two sources with a scalar. The station draws six, so mixing happens once in descriptor space rather than N times through a 2-way primitive, which would make the result order-dependent and the weights meaningless.",
+  "n_way": 6,
+  "station": {
+    "path": "fixtures/station.real-catalogue.json",
+    "nos": [
+      1,
+      3,
+      7,
+      17,
+      24,
+      40
+    ]
+  },
+  "inputs": [
+    {
+      "f0_hz": 88.58,
+      "brightness": 0.1929,
+      "loudness_rms": 0.10145,
+      "noise_floor": 0.8929,
+      "no": 1
+    },
+    {
+      "f0_hz": 163.86,
+      "brightness": 0.0803,
+      "loudness_rms": 0.11348,
+      "noise_floor": 0.375,
+      "no": 3
+    },
+    {
+      "f0_hz": 297.08,
+      "brightness": 0.1154,
+      "loudness_rms": 0.07836,
+      "noise_floor": 0.4683,
+      "no": 7
+    },
+    {
+      "f0_hz": 98.57,
+      "brightness": 0.1604,
+      "loudness_rms": 0.13404,
+      "noise_floor": 0.4497,
+      "no": 17
+    },
+    {
+      "f0_hz": 56.29,
+      "brightness": 0.2712,
+      "loudness_rms": 0.0581,
+      "noise_floor": 0.4678,
+      "no": 24
+    },
+    {
+      "f0_hz": 327.73,
+      "brightness": 0.2735,
+      "loudness_rms": 0.07601,
+      "noise_floor": 0.674,
+      "no": 40
+    }
+  ],
+  "equal_weight_blend": {
+    "f0_hz": 172.01833,
+    "brightness": 0.18228,
+    "loudness_rms": 0.09357,
+    "noise_floor": 0.55462
+  },
+  "claim_1_valid": {
+    "held": true,
+    "detail": "4/4 fields present"
+  },
+  "claim_2_between": {
+    "rows": {
+      "f0_hz": {
+        "min": 56.29,
+        "max": 327.73,
+        "blend": 172.01833,
+        "inside": true
+      },
+      "brightness": {
+        "min": 0.0803,
+        "max": 0.2735,
+        "blend": 0.18228,
+        "inside": true
+      },
+      "loudness_rms": {
+        "min": 0.0581,
+        "max": 0.13404,
+        "blend": 0.09357,
+        "inside": true
+      },
+      "noise_floor": {
+        "min": 0.375,
+        "max": 0.8929,
+        "blend": 0.55462,
+        "inside": true
+      }
+    },
+    "held": true
+  },
+  "claim_3_weights": {
+    "sweep": [
+      {
+        "weight_on_brightest": 0.0,
+        "brightness": 0.0803
+      },
+      {
+        "weight_on_brightest": 0.25,
+        "brightness": 0.1286
+      },
+      {
+        "weight_on_brightest": 0.5,
+        "brightness": 0.1769
+      },
+      {
+        "weight_on_brightest": 0.75,
+        "brightness": 0.2252
+      },
+      {
+        "weight_on_brightest": 1.0,
+        "brightness": 0.2735
+      }
+    ],
+    "monotone": true,
+    "low_no": 3,
+    "high_no": 40,
+    "held": true
+  },
+  "claim_4_order": {
+    "attempts": 5,
+    "identical": true,
+    "held": true,
+    "baseline": {
+      "f0_hz": 172.01833,
+      "brightness": 0.18228,
+      "loudness_rms": 0.09357,
+      "noise_floor": 0.55462
+    },
+    "why": "a chained 2-way blend depends on which source is the carrier and which is the modulator, so reordering changes the result. A true N-way mix does not."
+  },
+  "rendered_blend": {
+    "f0_hz": 187.15,
+    "brightness": 0.1207,
+    "loudness_rms": 0.11801,
+    "noise_floor": 0.8689
+  },
+  "audition": {
+    "played": true,
+    "device": "Speakers (4- High Definition Audio Device)",
+    "index": 37,
+    "rate": 16000,
+    "samples": 14848,
+    "seconds": 0.928
+  },
+  "rendered_blend_uses_the_blend": true,
+  "verdict": {
+    "the_six_station_tracks_were_measured": true,
+    "the_blend_is_a_valid_descriptor": true,
+    "the_blend_sits_between_its_inputs": true,
+    "the_weights_move_the_blend_monotonically": true,
+    "the_mix_is_order_independent": true
+  },
+  "all_held": true,
+  "digest": "blake3:beb1b2968c493cf9cfd5fce0d4cd7869d6b80a923b074b77d0edf69989cb2d20"
+}
