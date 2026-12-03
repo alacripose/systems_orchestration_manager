@@ -89,8 +89,8 @@
       ],
       "attestation": "the family's dual-signer bar for this fixture: two distinct signer keys on the record. These are identifiers, not Ed25519 signatures over bytes \u2014 no signing library is installed in this environment, and a generated key would be a fiction. The arithmetic is proved in probes/star_scoring.py and probes/star_scale_fix.py.",
       "refusal": {
-        "code": "pitch-not-measured-in-render",
-        "why": "pYIN found no voiced frames in the 0.272s grid render, so there is no pitch contour to compare. Named rather than scored as zero."
+        "code": "instrument-unstable",
+        "detail": "f0 varies by up to 19.02 Hz across analysis windows while the scale that scores it is 26.8575 Hz, so 71% of a melody score would be the analyst's window choice rather than the render's closeness to its reference"
       }
     },
     {
@@ -138,5 +138,5 @@
       "attestation": "the family's dual-signer bar for this fixture: two distinct signer keys on the record. These are identifiers, not Ed25519 signatures over bytes \u2014 no signing library is installed in this environment, and a generated key would be a fiction. The arithmetic is proved in probes/star_scoring.py and probes/star_scale_fix.py."
     }
   ],
-  "note": "one row per layer, written from reports/star-scale-fix.json. The first scoring run called an unrelated render a copy at 0.9518 because its brightness scale was 7x the corpus's own interquartile spread; the corrected star holds at 0.6613 and the scal es travel with the numbers so the correction is re-derivable."
+  "note": "melody is unscored for two independent reasons: pYIN finds no pitch in short renders, and at the windows where it does find pitch the reading varies by more than the scale that would score it. Two layers carry numbers; the third is named."
 }

@@ -1,0 +1,127 @@
+{
+  "schema": "popit.record-melody-instability/1",
+  "ceiling": 0.85,
+  "measurements": [
+    {
+      "no": 3,
+      "window_s": 15.0,
+      "ok": true,
+      "f0_hz": 163.86,
+      "voiced_frames": 65
+    },
+    {
+      "no": 3,
+      "window_s": 20.0,
+      "ok": true,
+      "f0_hz": 164.81,
+      "voiced_frames": 163
+    },
+    {
+      "no": 3,
+      "window_s": 25.0,
+      "ok": true,
+      "f0_hz": 167.69,
+      "voiced_frames": 218
+    },
+    {
+      "no": 3,
+      "window_s": 30.0,
+      "ok": true,
+      "f0_hz": 182.88,
+      "voiced_frames": 284
+    },
+    {
+      "no": 17,
+      "window_s": 15.0,
+      "ok": true,
+      "f0_hz": 84.82,
+      "voiced_frames": 515
+    },
+    {
+      "no": 17,
+      "window_s": 20.0,
+      "ok": true,
+      "f0_hz": 83.85,
+      "voiced_frames": 703
+    },
+    {
+      "no": 17,
+      "window_s": 25.0,
+      "ok": true,
+      "f0_hz": 82.88,
+      "voiced_frames": 880
+    },
+    {
+      "no": 17,
+      "window_s": 30.0,
+      "ok": true,
+      "f0_hz": 82.88,
+      "voiced_frames": 1043
+    }
+  ],
+  "instability": {
+    "per_track": {
+      "3": {
+        "values": [
+          163.86,
+          164.81,
+          167.69,
+          182.88
+        ],
+        "spread_hz": 19.02,
+        "mean_hz": 169.81,
+        "percent_of_mean": 11.2
+      },
+      "17": {
+        "values": [
+          84.82,
+          83.85,
+          82.88,
+          82.88
+        ],
+        "spread_hz": 1.94,
+        "mean_hz": 83.61,
+        "percent_of_mean": 2.3
+      }
+    },
+    "worst_spread_hz": 19.02,
+    "f0_scoring_scale_hz": 26.8575,
+    "instability_as_fraction_of_scale": 0.708,
+    "verdict": "the instrument cannot resolve the scale it is scored on"
+  },
+  "layers": {
+    "instrument": {
+      "scored": true,
+      "why": "brightness is a window median and moved by <0.01 across the windows measured in the budget probe"
+    },
+    "melody": {
+      "scored": false,
+      "refusal": "instrument-unstable",
+      "why": "f0 varies by up to 19.02 Hz across analysis windows while the scale that scores it is 26.8575 Hz, so 71% of a melody score would be the analyst's window choice rather than the render's closeness to its reference"
+    },
+    "voice": {
+      "scored": true,
+      "why": "loudness and noise floor are medians over the window and were stable across the windows measured"
+    }
+  },
+  "fixture": {
+    "path": "fixtures/stars.first.json",
+    "bytes": 5151,
+    "changes": []
+  },
+  "does_not": {
+    "widen_the_scale": "a wider scale would make the check pass and the instrument no better",
+    "widen_the_window_until_stable": "the 30s window is the largest this machine completes; going further raises MemoryError, measured in the budget probe",
+    "score_melody_as_zero": "a zero is a number, and this layer has no number it can defend",
+    "delete_the_layer": "the project rule is that a layer which cannot be rendered is named, not dropped"
+  },
+  "verdict": {
+    "instability_measured_on_two_recordings": true,
+    "instability_recorded_as_a_number": true,
+    "melody_named_not_scored": true,
+    "fixture_updated": true,
+    "two_layers_still_scored": true
+  },
+  "all_held": true,
+  "digest": "blake3:557544588a1325cd562f7081cc3df041aafb55ad0f5020fb667ae062aa5907db"
+}
