@@ -2,8 +2,8 @@
 
 A navigable room with a visitor seat, two agent bodies (Buffy and Lattice, shown away unless they connect),
 three shared pads (notepad, drawing pad, code pad), overhead chat bubbles, a real MCP desk, a stream panel,
-and a signed CUA body channel. The kit's contour is applied as a frame over the active pane and the visitor's
-body, not as decoration.
+and a signed CUA body channel. The kit's contour is applied as a frame over the element being acted on (the
+note, pad, editor or output) and the visitor's body, not as decoration.
 
 It is built against this checkout — `runlogs/publish/devkit-example` — and its binary at
 `target/release/devkit-example.exe`.
@@ -18,16 +18,19 @@ WORLD_ALLOW_PLAINTEXT=loopback bun server.mjs   # http://127.0.0.1:8787
 ```
 
 Opening the page seats you as **visitor**. That is the default: a user does not inherit Buffy's name, halo or
-history. An agent seat is claimed only by an explicit name:
+history, and no seat is restored from browser storage. An agent seat needs both an explicit name and the
+owner-issued `WORLD_AGENT_TOKEN`:
 
-- `http://127.0.0.1:8787/?as=buffy`
-- `http://127.0.0.1:8787/?as=lattice`
+- `http://127.0.0.1:8787/?as=buffy&token=<WORLD_AGENT_TOKEN>`
+- `http://127.0.0.1:8787/?as=lattice&token=<WORLD_AGENT_TOKEN>`
 
-If an agent is already online, the second claim becomes a visitor seat rather than replacing it.
+With no token configured the bridge generates a random one and no client can claim an agent seat; a wrong token
+is a visitor seat, not a failed login. If an agent is already online, the second claim becomes a visitor seat
+rather than replacing it.
 
 Environment: `WORLD_PORT` (8787), `DEVKIT_BIN` (this checkout's release binary), `STREAM_PORT` (8741),
 `STREAM_TTL` (30000 ms), `WORLD_HOST` (127.0.0.1), `WORLD_ALLOW_PLAINTEXT` (unset by default),
-`WORLD_CERT` + `WORLD_KEY` (TLS).
+`WORLD_CERT` + `WORLD_KEY` (TLS), `WORLD_AGENT_TOKEN` (user-issued agent seat token).
 
 ## Transport policy
 
@@ -39,7 +42,7 @@ and plain HTTP to that port fails. The running room's `/api/status` says which m
 { "mode": "http", "refusal": "plaintext-loopback", "allow_plaintext": "loopback" }
 ```
 
-`bun server.mjs --selftest` checks the transport rows **and** the CUA rows (14/14 at the time of writing).
+`bun server.mjs --selftest` checks the transport rows **and** the CUA rows (16/16 at the time of writing).
 
 ## What is connected, and what is not
 
@@ -47,8 +50,8 @@ and plain HTTP to that port fails. The running room's `/api/status` says which m
 |---|---|---|
 | MCP stdio | live | spawns `devkit-example mcp`, `initialize`, `tools/list`, `tools/call` for `contour`, `stack`, `selftest`, `audit`, `judge` |
 | Kit stream | depends on the binary | reads the binary for `streaming surface` before spawning `stream`; on a binary without it the panel says `absent` and no frame is invented |
-| CUA body channel | live, our own loop | every frame is BLAKE3-digested and signed by two Ed25519 keys the bridge generates; the browser verifies before a pad changes |
-| Contour frame | live from the `contour` tool | ten CSS roles plus `frame`/`material`/`motion`; the frame wraps the active pane and the visitor body |
+| CUA body channel | live, our own loop | every frame is BLAKE3-digested and signed by two Ed25519 keys the bridge generates; the bridge applies an act only after its gate, and the browser verifies the same frame for its observer ring |
+| Contour frame | live from the `contour` tool | ten CSS roles plus `frame`/`material`/`motion`; the frame wraps the active element and the visitor body |
 
 ### The kit stream's two honest caveats
 
@@ -64,7 +67,8 @@ The bridge owns two Ed25519 keypairs for the process lifetime and publishes both
 frame. A frame body is `{agent, kind, pad, x, y, down, key, at_ms, stream: {frames, sequence},
 deadline: {started_ms, expires_ms}, target: {label, focused}}`; the digest covers `JSON.stringify(body)` and
 both signatures cover the same bytes. The browser re-hashes the body with BLAKE3, verifies both signatures
-with `@noble/ed25519`, refuses stale frames (`expires_ms`), and only then moves a ring or applies a stroke.
+with `@noble/ed25519`, refuses stale frames (`expires_ms`), and uses that verified frame to paint the observer
+ring. The mutation itself is the bridge's after its act gate; the signature is not the browser's write path.
 
 A body moves by pointing; the pointer sends a CUA move frame, and the body follows the signed echo. Drawing is
 a stream of CUA pointer frames; the bridge builds the stroke. Typing — note, code, chat — is a stream of CUA
@@ -80,15 +84,19 @@ Every mutating act passes the kit's `manifest::Act` constraints, in the manifest
 | a live frame stream (two signed frames) | `non-streamed-format` |
 | a signed start/end deadline | `probe-stale` |
 
-The permit banner appears once per pad; `allow once` sends `{type: 'permit', pad}` and the queued act, and the
-permit lasts five minutes. The bridge re-checks all four; the browser's own verification is a second gate.
+The permit banner is opened by the bridge, not by the client: a refused act returns a one-use nonce, `allow
+once` answers `{type: 'permit', pad, nonce}`, and only then are the queued acts sent; the permit lasts five
+minutes. `focus-stolen` and `probe-stale` are structural rather than client-reachable — the bridge builds every
+body with `target.focused: false` and signs a fresh deadline, so the selftest is the only place those two rows
+can fire. They are enforced checks, but a client cannot supply the failing values.
 
 ## The contour frame
 
 The `contour` tool is called once at handshake. Its roles become CSS variables (`--popit-*`); its `frame` is
 a popit frame with a 1.5 px stroke, its `material` a paper wash, and its `motion` a 220 ms reveal. The frame is
-positioned over the active pane and drawn around the visitor's body with the corner marks and a
-`contour · popit frame` label. Measured at 408×516 around a 398×507 note pane; see `screenshot-cua-2.png`.
+positioned over the element being acted on and drawn around the visitor's body with the corner marks and a
+`contour · popit frame` label. The frame follows `#note`, `#pad`, `.editor` or the active output, not the whole
+pane; the old pane-sized measurement is superseded by the element-sized frame.
 
 ## Files
 

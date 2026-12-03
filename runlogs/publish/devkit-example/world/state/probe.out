@@ -1,0 +1,12 @@
+seat visitor role visitor name You
+refused body-control-not-cua
+refused dom-mutation-not-cua
+cua move 560,380
+cua move 560,380
+refused permission-prompt-absent
+permit challenge chat 6331fb…
+refused permit-nonce-invalid
+refused permit-nonce-invalid
+permit chat
+cua draft "x" via cua
+cua move 640,400
