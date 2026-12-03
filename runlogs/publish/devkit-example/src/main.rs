@@ -141,8 +141,11 @@ fn main() {
             }
             println!("\n  joins:");
             for (name, join) in stack::JOINS {
-                println!("    {:<12} {name}", match join {
+                println!("    {:<18} {name}", match join {
                     stack::Join::Verified => "verified",
+                    // The middle state, printed as what it is. An outside audit measured this join as
+                    // "draws, does not return the frame", and a two-valued print had nowhere to put it.
+                    stack::Join::JoinedForDraw => "joined-for-draw",
                     stack::Join::NotJoined => "NOT JOINED",
                 });
             }

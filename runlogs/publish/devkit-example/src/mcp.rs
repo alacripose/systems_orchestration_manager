@@ -239,14 +239,55 @@ fn audit(orchestrator: &Path) -> Value {
     }
 
     // What the orchestrator has, counted rather than characterised.
+    //
+    // THE SECOND ROOT MUST REFUSE WHEN IT CANNOT BE READ. This function used to walk the root and let every
+    // failure fall through to zero: `walk` returned early on a `read_dir` error and `read_to_string` used
+    // `unwrap_or_default`. So a root that did not exist, a root that was a project rather than the office, and a
+    // correct root all reported `orchestrator_probes: 0` and looked the same. An outside auditor found it by
+    // pointing the audit at a third root and getting "0 modules and 0 probes" as a pass.
+    //
+    // That is the failed-read-reports-success pattern with the polish of an argument. So the root is checked
+    // first, and an unreadable root is a refusal by name rather than a zero.
+    let mut refused: Vec<String> = Vec::new();
+    if !orchestrator.is_dir() {
+        refused.push(format!("orchestrator-root-absent: {} is not a directory", orchestrator.display()));
+    }
+    let agents = orchestrator.join("AGENTS.md");
+    if !agents.is_file() {
+        refused.push(format!("orchestrator-register-absent: {} is not a file", agents.display()));
+    }
+    if !refused.is_empty() {
+        return json!({
+            "schema": "popit.devkit-audit/1",
+            "held": false,
+            "refusal": refused.join("; "),
+            "orchestrator_root": orchestrator.display().to_string(),
+            "why_this_refuses": "a root that cannot be read would otherwise report zero of everything, which reads as a clean comparison against an empty kit",
+        });
+    }
+
     let mut probes = Vec::new();
     walk(&orchestrator.join("probes"),
          &|path| path.extension().and_then(|v| v.to_str()) == Some("py"), &mut probes, 0);
     let mut kit = Vec::new();
     walk(&orchestrator.join("devkit"),
          &|path| path.extension().and_then(|v| v.to_str()) == Some("py"), &mut kit, 0);
-    let agents = orchestrator.join("AGENTS.md");
     let agents_text = std::fs::read_to_string(&agents).unwrap_or_default();
+
+    // A root that HAS an AGENTS.md but no probes and no devkit is a project, not the office. Saying so is more
+    // useful than reporting its two zeroes as a comparison.
+    if probes.is_empty() && kit.is_empty() {
+        return json!({
+            "schema": "popit.devkit-audit/1",
+            "held": false,
+            "refusal": format!(
+                "orchestrator-root-is-not-the-office: {} has a register but no probes/ and no devkit/",
+                orchestrator.display()),
+            "orchestrator_root": orchestrator.display().to_string(),
+            "agents_bytes": agents_text.len(),
+            "detail": "point the audit at the office root, or at a root that carries probes/ and devkit/",
+        });
+    }
 
     // The comparison. Each row names one side's feature and whether the other side has it.
     let mut rows: Vec<Value> = Vec::new();
