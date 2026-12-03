@@ -3,6 +3,7 @@
 //!
 //! Run `devkit-example selftest` to see every refusal fire. Run `devkit-example` with no arguments to open the
 //! window.
+mod act;
 mod agents;
 mod chat;
 mod contour;
@@ -34,6 +35,9 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(manifest::selftest());
     rows.extend(stack::selftest());
     rows.extend(mcp::selftest());
+    for row in act::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     for row in world::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }

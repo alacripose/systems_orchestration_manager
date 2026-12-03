@@ -1,0 +1,42 @@
+{
+  "schema": "devkit.world-paint/1",
+  "what": "the workspace world painted on gpui, from the panorama pass",
+  "the_owner_choice": "Paint the world on gpui",
+  "what_the_window_draws": [
+    "the ground, from contour.rs Theme::fallback()",
+    "the shell bar at the reserved top inset, in the panel role, so the edge is drawn as an edge",
+    "the three panels at the rectangles world::place() returned, absolutely positioned",
+    "each panel's title row at the chrome height the pass reserved",
+    "the halo cursor as a banded disc in this window's own paint pass, so it cannot steal focus",
+    "the halo reading, because a cursor whose meaning is not legible is decoration"
+  ],
+  "what_the_window_does_not_draw": [
+    "the pad's text",
+    "the conversation's messages"
+  ],
+  "why_not": "a window that showed placeholder text where a real document belongs would be the mock this office keeps recording. It shows each panel's measured state instead: the pad's operation count and text digest, the transcript's message and tampered counts, and whether the register is live.",
+  "the_defect_this_fixed": {
+    "before": "surface.rs opened a 760x520 window while world.rs computed for 1024x768",
+    "consequence": "every panel would have been drawn at coordinates describing a different screen",
+    "after": "the window is sized to the pass and the pass is told the window's size, so there is one screen and not two"
+  },
+  "measured": {
+    "window_geometry": "1040x807, which is 1024x768 of client plus border and title bar",
+    "panels": 3,
+    "refusals": 0,
+    "layout_rows_held": [
+      "a-closed-shell-leaves-a-panel-where-it-asked",
+      "the-pass-reserves-the-bar-and-the-panel-chrome",
+      "the-available-box-is-the-screen-minus-the-reserved-edges",
+      "the-workspace-panels-fit-the-debian-display",
+      "a-fixed-size-panel-is-refused-on-a-screen-that-cannot-hold-it",
+      "the-proportional-layout-adapts-to-a-smaller-screen"
+    ]
+  },
+  "what_i_could_not_verify": {
+    "the_pixels": "I captured the screen to world-window.png and cannot reliably read it. So the claim here is window GEOMETRY matching the pass, which is measurable, and not that the painting looks right.",
+    "why_that_is_the_right_claim": "the defect being fixed was geometry disagreeing with the pass. Whether the colours are pleasant is the owner's call and not something a probe should assert."
+  },
+  "selftest": "92/92 held",
+  "open_gate": "the streaming surface's channel is plain loopback, not TLS. Frames are signed; the bytes are not encrypted."
+}
