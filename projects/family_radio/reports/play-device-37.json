@@ -1,0 +1,17 @@
+{
+  "schema": "popit.play-device-37/1",
+  "device": {
+    "index": 37,
+    "name": "Speakers (4- High Definition Audio Device)",
+    "requested_name": "Speakers (4- High Definition Audio Device)",
+    "matches": true
+  },
+  "tone": {
+    "path": "family-chime.wav",
+    "rate": 44100,
+    "seconds": 2.1
+  },
+  "played": true,
+  "note": "`sd.play` + `sd.wait()` blocks until the device has consumed the buffer, so the play is not a fire-and-forget call the way `winsound.PlaySound` was",
+  "digest": "blake3:b5728154a7dfc3204fbff45f564c6b0c8126360ca5fcf42afb2c2667fb7f8723"
+}

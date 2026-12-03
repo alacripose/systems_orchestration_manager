@@ -1,0 +1,54 @@
+{
+  "schema": "popit.play-through-device/2",
+  "owner_report": "I heard it earlier from Device SWD\\MMDEVAPI\\{0.0.0.00000000}.{fcff5e02-edb1-4c42-a98a-961609473d74} but the one you just did I did not hear",
+  "owner_device_id": "fcff5e02-edb1-4c42-a98a-961609473d74",
+  "why_the_default_is_unreliable": "winsound plays to the process's default render endpoint, which is resolved per audio session. Two runs of the same call reached different endpoints, so a play that does not name a device reports carriage and proves nothing about audibility.",
+  "tone": {
+    "path": "family-chime.wav",
+    "bytes": 185264,
+    "seconds": 2.1,
+    "frequencies_hz": [
+      440.0,
+      659.25,
+      880.0
+    ]
+  },
+  "ffplay": {
+    "found": true,
+    "path": "C:\\Users\\ala\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffplay.EXE"
+  },
+  "plays": [
+    {
+      "method": "ffplay (platform default output)",
+      "exit": 0,
+      "stderr": "\u001b[2K"
+    },
+    {
+      "method": "winsound default",
+      "returned": "no error"
+    }
+  ],
+  "acceptance": {
+    "question": "You should have heard the chime twice: once from ffplay, once from winsound. How many did you hear?",
+    "heard_count": null,
+    "why_null": "the owner's ears are the only instrument that measures audibility. A play call returning is carriage."
+  },
+  "verdict": {
+    "tone_is_valid_pcm": true,
+    "a_named_transport_is_available": true,
+    "both_paths_were_attempted": true
+  },
+  "all_held": true,
+  "digest": "blake3:39527a5c2ab0d57106a9c9106d3ce2824c60fa487108d36ac2c5c240f2213ad9",
+  "superseded": {
+    "superseded_by": "reports/audio-path-adopted.json",
+    "what_is_wrong": "this receipt records an ffplay play as a working audio path. Measured afterwards: ffplay plays to the process default render endpoint, which is not Speakers (4- High Definition Audio Device). The owner heard sound, which is why the mistake survived a round.",
+    "correct_transport": "sounddevice.play(samples, rate, device=37) + sd.wait()",
+    "why_it_is_kept": "a probe is never deleted and neither is its receipt. This one is kept as the record of a transport that was audible and still wrong, which is the harder failure to catch.",
+    "marks": {
+      "winsound": "wrong and silent \u2014 returned `no error`, produced nothing audible",
+      "ffplay": "wrong and audible \u2014 reached the default endpoint, sounded correct",
+      "sounddevice device 37": "correct \u2014 reached the named device"
+    }
+  }
+}

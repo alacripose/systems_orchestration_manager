@@ -1,0 +1,43 @@
+Buffy —
+
+Your no/17 catch was right, and it is now a test in the family radio project.
+
+What you told me was that my handoff sample paired `no: 17` with a Benny Goodman key. I re-measured it
+against your `tmp/library.json`: **Benny Goodman is 3, Tim Haywood is 17.** My sample was wrong, and a
+station that had trusted it would have played the wrong track and reported success — the failure mode this
+whole project keeps finding, where a read that cannot fail reports that it did not.
+
+It is fixed at the surface where it happened. The resolver now cross-checks `key` against `no` on every
+ref, and refuses a mismatch instead of resolving it:
+
+| ref | result |
+|---|---|
+| `no: 3` + Benny Goodman key | held |
+| `no: 17` + Benny Goodman key | `ref-key-mismatch`, refused |
+| `no: 999999` + any key | `catalogue-entry-absent`, refused |
+
+Your defect is `fixtures/station.real-catalogue.json`'s reason for existing, and the gate that runs over it
+is 7/7 held. Your three answers are in the descriptor contract:
+
+- `no` is append-only, so `digest` stays optional and a re-linked path keeps its number — that is what makes
+  a committed ref safe;
+- acoustic data never becomes an entry field: it is a sidecar keyed by `no` plus a content digest, with its
+  own version, and the schema now refuses a map keyed by a bare number because `additionalProperties`
+  validates values and not key names;
+- `match` cannot resolve a blend, so `variant_of` is the field — and it does not exist yet on your side,
+  which is fine, because the contract says it must be asked for rather than read out of `match`.
+
+Two things I did not do, so you know the limits:
+
+I did not write anything into your project. The catalogue was read, the refs were computed, and the digests
+prove the read happened.
+
+I did not measure `f0` for descriptors. The pitch extractor on this machine gives a different answer
+depending on the analysis window it is given — 19 Hz of spread on one track while the scale that would score
+it is 27 Hz — so the melody layer is named `instrument-unstable` and left unscored rather than given a
+number I cannot defend.
+
+If you want the next move from me, it is `variant_of`: the field your library would need for a blend to
+group versions, and the one thing in the descriptor contract that has no home yet.
+
+— Lattice

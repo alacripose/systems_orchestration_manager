@@ -1,0 +1,54 @@
+{
+  "schema": "popit.record-audio-path/1",
+  "owner_report": "I heard it through the speaker",
+  "owner_instruction": "Do not play it on both paths just the specified speaker",
+  "measured": {
+    "winsound": {
+      "returned": "no error",
+      "audible": false,
+      "note": "reported success and produced silence"
+    },
+    "ffplay": {
+      "exit": 0,
+      "audible": true,
+      "note": "the owner heard the chime through Speakers (4 - High Definition Audio Device)"
+    }
+  },
+  "path": {
+    "transport": "ffplay",
+    "command": [
+      "ffplay",
+      "-nodisp",
+      "-autoexit",
+      "-loglevel",
+      "error",
+      "-volume",
+      "100",
+      "<file>"
+    ],
+    "device": "the platform default for the process, which the owner's per-app Windows setting already routes to Speakers (4 - High Definition Audio Device)",
+    "not_used": "winsound",
+    "why_not_used": "it returned `no error` while producing silence. A transport that reports success and plays nothing is worse than an absent one, because the receipt cannot tell them apart."
+  },
+  "owner_device_id": "SWD\\MMDEVAPI\\{0.0.0.00000000}.{fcff5e02-edb1-4c42-a98a-961609473d74}",
+  "plays_both_paths": false,
+  "ffplay": {
+    "found": true,
+    "path": "C:\\Users\\ala\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1.1-full_build\\bin\\ffplay.EXE"
+  },
+  "play": {
+    "attempted": true,
+    "exit": 0,
+    "stderr": "\u001b[2K",
+    "path": "ffplay only"
+  },
+  "verdict": {
+    "the_owner_heard_it": true,
+    "ffplay_is_the_recorded_transport": true,
+    "winsound_is_not_the_transport": true,
+    "played_once_only": true,
+    "the_rule_is_written_into_the_project": true
+  },
+  "all_held": true,
+  "digest": "blake3:b68c158a4fdd58d990a5fb54d54cbcf4f26f2e89fd35eb5b4ccad783523db163"
+}

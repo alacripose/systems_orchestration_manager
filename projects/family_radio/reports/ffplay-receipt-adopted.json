@@ -1,0 +1,20 @@
+{
+  "schema": "popit.adopt-ffplay-receipt/1",
+  "already_adopted": false,
+  "written": {
+    "bytes": 2560,
+    "refusal": null
+  },
+  "reread": {
+    "carries_superseded_block": true,
+    "names_the_correct_transport": true,
+    "keeps_the_original_plays": true
+  },
+  "verdict": {
+    "receipt_adopted_through_the_kit": true,
+    "the_false_claim_is_marked": true,
+    "the_original_evidence_is_kept": true
+  },
+  "all_held": true,
+  "digest": "blake3:3c015f70260497cd2316464ceec9432f284ad5af2c639175dcb5e8304a1dca00"
+}

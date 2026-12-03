@@ -1,0 +1,54 @@
+{
+  "schema": "popit.adopt-audio-path-doc/1",
+  "transports": [
+    {
+      "transport": "winsound.PlaySound",
+      "reported": "no error",
+      "audible": false,
+      "destination": "unknown; produced silence",
+      "verdict": "wrong"
+    },
+    {
+      "transport": "ffplay -nodisp -autoexit",
+      "reported": "exit 0",
+      "audible": true,
+      "destination": "the process default render endpoint, NOT the family speaker",
+      "verdict": "wrong device"
+    },
+    {
+      "transport": "sounddevice.play(device=37) + wait()",
+      "reported": "wait() returned after buffer drained",
+      "audible": true,
+      "destination": "Speakers (4- High Definition Audio Device)",
+      "verdict": "correct"
+    }
+  ],
+  "owner_text": [
+    "speakers 4 high definition audio device that's currently the rhe fgamilies output audio device",
+    "in windows audio settings I set python from the dialin desk to Speakers (4 - High Definition Audio device)",
+    "it plays but you're playing through my default endpoint now instead of the family speaker",
+    "Do not play it on both paths just the specified speaker"
+  ],
+  "verification": {
+    "names_device_37": true,
+    "names_sounddevice_as_the_transport": true,
+    "does_not_claim_ffplay_is_correct": true,
+    "records_that_winsound_played_silence": true,
+    "carries_the_owner_words": true
+  },
+  "written": {
+    "path": "docs/AUDIO-OUTPUT-PATH.md",
+    "bytes": 2536,
+    "refusal": null
+  },
+  "verdict": {
+    "doc_carried_by_write_file": true,
+    "names_device_37": true,
+    "names_sounddevice_as_the_transport": true,
+    "does_not_claim_ffplay_is_correct": true,
+    "records_that_winsound_played_silence": true,
+    "carries_the_owner_words": true
+  },
+  "all_held": true,
+  "digest": "blake3:ce10f75f4fc59a6234fbf76bf1ead336a660c794820296624e6d1a4e2bbe935a"
+}
