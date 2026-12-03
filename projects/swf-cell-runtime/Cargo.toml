@@ -56,3 +56,7 @@ path = "probes/gpu_frame_where.rs"
 [[bin]]
 name = "swf-timeline"
 path = "probes/timeline_assumption.rs"
+
+[[bin]]
+name = "swf-where-content"
+path = "probes/where_content_dies.rs"

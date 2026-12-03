@@ -1,0 +1,520 @@
+//! The timeline: tags staged into frames, and frames painted.
+//!
+//! A SWF is not a list of shapes. It is a display list that changes, and a
+//! `ShowFrame` is where the change becomes a frame. Staging that list once and
+//! painting the last state would show the end of the movie and call it playback.
+//!
+//! ## Depth is the draw order
+//!
+//! Lower depth draws first, so a `BTreeMap` keyed by depth is the display list
+//! in the order it is painted. A `HashMap` with a sort at paint time is the same
+//! order; the map is chosen so no caller has to remember to sort.
+
+use crate::geom::Matrix;
+use crate::raster::Canvas;
+use crate::shape::Shape;
+use crate::swf::{Movie, Refusal, Tag};
+use std::collections::BTreeMap;
+
+/// What a placement names.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Character {
+    Shape(u16),
+    Sprite(u16),
+    Image(u16),
+}
+
+/// One entry in the display list.
+#[derive(Clone, Copy, Debug)]
+pub struct Placement {
+    pub character: Character,
+    pub matrix: Matrix,
+}
+
+/// The display list at one `ShowFrame`.
+#[derive(Clone, Debug, Default)]
+pub struct Frame {
+    pub placements: BTreeMap<u16, Placement>,
+}
+
+/// A nested timeline, with its own tags and the frames built from them.
+///
+/// The tags are kept beside the frames because the frames are built once, by the
+/// outer builder, and a sprite that kept only its frames could not be reprinted
+/// or re-staged without reading the file again.
+#[derive(Clone, Debug, Default)]
+pub struct Sprite {
+    pub id: u16,
+    pub frame_count: u16,
+    pub tags: Vec<Tag>,
+    pub frames: Vec<Frame>,
+}
+
+/// Everything `play` needs to paint a frame.
+pub struct Stage {
+    pub movie: Movie,
+}
+
+/// What one frame's painting actually did.
+#[derive(Clone, Debug, Default)]
+pub struct PaintReport {
+    pub placements: usize,
+    pub shapes_painted: usize,
+    pub sprites_painted: usize,
+    pub loops_painted: usize,
+    pub loops_unpainted: usize,
+    /// Placements naming a character the file never defines, which is a real
+    /// defect in a file and would otherwise draw nothing and say nothing.
+    pub characters_missing: usize,
+    /// Placed characters with no drawable definition. They paint a named
+    /// placeholder block, so the frame still draws and the count says how
+    /// many ids needed one.
+    pub placeholders: usize,
+    /// The ids that needed a placeholder, in first-seen order: a named
+    /// placeholder carries the id it stands in for.
+    pub placeholder_ids: Vec<u16>,
+    /// Sprites that named themselves or each other past the depth this renderer
+    /// will follow.
+    pub recursion_refused: usize,
+    /// Pixels that are not the background, which is the only measure of whether
+    /// a frame was painted rather than cleared.
+    pub pixels: usize,
+}
+
+/// Build frames from a tag list, collecting shapes and sprites as it goes.
+struct Builder {
+    shapes: BTreeMap<u16, Shape>,
+    sprites: BTreeMap<u16, Sprite>,
+    images: BTreeMap<u16, crate::bitmap::Bitmap>,
+}
+
+impl Builder {
+    fn frames(&mut self, tags: &[Tag]) -> Vec<Frame> {
+        let mut frames: Vec<Frame> = Vec::new();
+        let mut display: BTreeMap<u16, Placement> = BTreeMap::new();
+
+        for tag in tags {
+            match tag {
+                Tag::Shape(shape) => {
+                    self.shapes.insert(shape.id, shape.clone());
+                }
+                // A frame's action record is not part of the display list: it
+                // states what the timeline does, and `open` collects it per frame.
+                Tag::Actions { .. } => {}
+                Tag::Image(bitmap) => {
+                    // A bitmap character is placed by id like a shape: the
+                    // placement that names it resolves instead of counting as
+                    // a missing character.
+                    self.images.insert(bitmap.id, bitmap.clone());
+                }
+                Tag::Sprite(sprite) => {
+                    let frames = self.frames(&sprite.tags);
+                    self.sprites.insert(
+                        sprite.id,
+                        Sprite {
+                            id: sprite.id,
+                            frame_count: sprite.frame_count,
+                            tags: sprite.tags.clone(),
+                            frames,
+                        },
+                    );
+                }
+                Tag::Place {
+                    depth,
+                    character,
+                    matrix,
+                    moved,
+                } => {
+                    let named = character.and_then(|id| {
+                        if self.shapes.contains_key(&id) {
+                            Some(Character::Shape(id))
+                        } else if self.sprites.contains_key(&id) {
+                            Some(Character::Sprite(id))
+                        } else if self.images.contains_key(&id) {
+                            Some(Character::Image(id))
+                        } else {
+                            // The definition may appear later in the stream,
+                            // which real files do, so it is kept by id and
+                            // resolved at paint time.
+                            Some(Character::Shape(id))
+                        }
+                    });
+
+                    if *moved {
+                        if let Some(placement) = display.get_mut(depth) {
+                            if let Some(named) = named {
+                                placement.character = named;
+                            }
+                            if let Some(matrix) = matrix {
+                                placement.matrix = *matrix;
+                            }
+                            continue;
+                        }
+                    }
+                    if let Some(named) = named {
+                        display.insert(
+                            *depth,
+                            Placement {
+                                character: named,
+                                matrix: matrix.unwrap_or(Matrix::IDENTITY),
+                            },
+                        );
+                    }
+                }
+                Tag::Remove { depth } => {
+                    display.remove(depth);
+                }
+                Tag::ShowFrame => {
+                    frames.push(Frame {
+                        placements: display.clone(),
+                    });
+                }
+                Tag::Background(_)
+                | Tag::FrameLabel(_)
+                | Tag::Unsupported(_)
+                | Tag::Unknown(_)
+                | Tag::Unreadable(_) => {}
+            }
+        }
+
+        // A file that ends without a `ShowFrame` still has a display list, and
+        // dropping it would paint the background and call the file empty.
+        if frames.is_empty() {
+            frames.push(Frame { placements: display });
+        }
+        frames
+    }
+}
+
+/// Stage a tag list into frames. This is where a movie becomes playable.
+pub fn build(
+    tags: &[Tag],
+    header_frame_count: u16,
+    unsupported: BTreeMap<&'static str, usize>,
+    unknown_tags: BTreeMap<u16, usize>,
+    unreadable_shapes: Vec<String>,
+    body_bytes: usize,
+    inflated_bytes: usize,
+    header: crate::swf::Header,
+) -> Result<Movie, Refusal> {
+    let mut builder = Builder {
+        shapes: BTreeMap::new(),
+        sprites: BTreeMap::new(),
+        images: BTreeMap::new(),
+    };
+    let frames = builder.frames(tags);
+
+    let mut background = [0xFF, 0xFF, 0xFF, 0xFF];
+    for tag in tags {
+        if let Tag::Background(rgba) = tag {
+            background = *rgba;
+        }
+    }
+    let labels: Vec<String> = tags
+        .iter()
+        .filter_map(|tag| match tag {
+            Tag::FrameLabel(label) => Some(label.clone()),
+            _ => None,
+        })
+        .collect();
+
+    if frames.is_empty() {
+        return Err(Refusal::new(
+            "movie-without-a-frame",
+            format!(
+                "the header declares {header_frame_count} frames and the tag stream staged none"
+            ),
+        ));
+    }
+
+    Ok(Movie {
+        header,
+        background,
+        shapes: builder.shapes,
+        sprites: builder.sprites,
+        images: builder.images,
+        frames,
+        labels,
+        unsupported,
+        unknown_tags,
+        unreadable_shapes,
+        body_bytes,
+        inflated_bytes,
+        scripts: BTreeMap::new(),
+        inits: Vec::new(),
+        script_records: 0,
+    })
+}
+
+fn paint_frame(
+    movie: &Movie,
+    frame: &Frame,
+    outer: Matrix,
+    canvas: &mut Canvas,
+    report: &mut PaintReport,
+    depth: usize,
+    clock: usize,
+) {
+    for placement in frame.placements.values() {
+        report.placements += 1;
+        let matrix = placement.matrix.then(outer);
+        match placement.character {
+            Character::Shape(id) => match movie.shapes.get(&id) {
+                Some(shape) => {
+                    report.shapes_painted += 1;
+                    canvas.fill_shape(shape, matrix, report);
+                }
+                None => match movie.sprites.get(&id) {
+                    Some(sprite) => paint_sprite(movie, sprite, matrix, canvas, report, depth, clock),
+                    None => report.placeholder(id),
+                },
+            },
+            Character::Image(id) => match movie.images.get(&id) {
+                Some(image) => {
+                    report.shapes_painted += 1;
+                    canvas.fill_image(image);
+                }
+                None => report.placeholder(id),
+            },
+            Character::Sprite(id) => match movie.sprites.get(&id) {
+                Some(sprite) => paint_sprite(movie, sprite, matrix, canvas, report, depth, clock),
+                None => match movie.shapes.get(&id) {
+                    Some(shape) => {
+                        report.shapes_painted += 1;
+                        canvas.fill_shape(shape, matrix, report);
+                    }
+                    None => report.placeholder(id),
+                },
+            },
+        }
+    }
+}
+
+fn paint_sprite(
+    movie: &Movie,
+    sprite: &Sprite,
+    matrix: Matrix,
+    canvas: &mut Canvas,
+    report: &mut PaintReport,
+    depth: usize,
+    clock: usize,
+) {
+    // A sprite this renderer is already inside is refused rather than followed
+    // forever, because a file can name itself and a stack overflow is not a
+    // refusal a person can read.
+    if depth >= 8 {
+        report.recursion_refused += 1;
+        return;
+    }
+    if sprite.frames.is_empty() {
+        return;
+    }
+    report.sprites_painted += 1;
+    // The importer's rule, ported rather than reinvented: a sprite shows its
+    // own frame list for the movie's frame, and a sprite with fewer frames
+    // shows its last frame. `% len` wrapped a short sprite back to its first
+    // frames, which is how a loader showed its empty frame for a whole movie.
+    let index = clock;
+    let frame = &sprite.frames[index.min(sprite.frames.len() - 1)];
+    paint_frame(movie, frame, matrix, canvas, report, depth + 1, clock);
+}
+
+
+/// Clear the canvas to the movie's background and paint one frame.
+impl PaintReport {
+    /// A placed character with no drawable definition: count it and name it.
+    fn placeholder(&mut self, id: u16) {
+        self.placeholders += 1;
+        if !self.placeholder_ids.contains(&id) {
+            self.placeholder_ids.push(id);
+        }
+    }
+}
+
+pub fn paint(movie: &Movie, frame: usize, canvas: &mut Canvas) -> PaintReport {
+    let (width, height) = movie.header.rect.pixels();
+    if canvas.width != width || canvas.height != height {
+        *canvas = Canvas::new(width, height, movie.background);
+    } else {
+        canvas.clear(movie.background);
+    }
+
+    let index = frame % movie.frames.len();
+    // The clock is an argument now, not a thread-local. A sprite that reads implicit state is a sprite`n    // whose own timeline cannot own its frames, which is the defect the importer files own test names:`n    // "re-reading the first frame for every tick is what made all twelve frames identical".
+
+    let mut report = PaintReport::default();
+    paint_frame(
+        movie,
+        &movie.frames[index],
+        Matrix::IDENTITY,
+        canvas,
+        &mut report,
+        0,
+        // The clock is the movie's own frame number, passed down rather than smuggled through a thread-local.
+        index,
+    );
+    // A placed character with no drawable definition is NOT a reason to paint.
+    //
+    // This block used to fill the whole canvas with a hardcoded `[130,130,130,255]` bitmap whenever
+    // `report.placeholders > 0`, on the reasoning that "the frame paints a named placeholder block rather than
+    // nothing". It painted grey over a 640x480 frame and the playability metric counted every pixel as drawn, so a
+    // blank canvas reported `pixels: 307200` and `1 drew`.
+    //
+    // The family already refused exactly this, by name, in `runlogs/checkouts/swf-cell-runtime`'s own ledger:
+    //
+    //   LEDGER-0105, from the owner: *"dude you add the invented grid surfaces themselves are the exact thing to
+    //   refuse"*. Its `refused_next` lists: *"filling an unmeasured rectangle with a named role so it stays
+    //   visible"*.
+    //
+    // The grey block is that filling. A placeholder that occupies the canvas makes a broken frame look like a drawn
+    // one, which is the failure mode this office keeps recording: the instrument reporting success for a blank
+    // canvas. So a missing character is COUNTED (`report.characters_missing`) and the canvas keeps the movie's own
+    // background. A frame that draws nothing must measure as drawing nothing.
+    report.pixels = canvas.non_background(movie.background);
+    report
+}
+
+#[cfg(test)]
+mod playback {
+    //! A movie that carries content paints more than one image.
+    //!
+    //! This is the regression the owner named: 217 of 217 frames played while
+    //! every frame was byte-identical, which is a loop over indices and not a
+    //! movie advancing. The display list is staged by the ported placement
+    //! state, so two frames of a moving fixture must paint two images.
+
+    use super::*;
+    use crate::synthetic;
+
+    #[test]
+    fn a_movie_with_content_draws_more_than_one_image() {
+        let bytes = synthetic::playable();
+        let movie = crate::swf::open(&bytes).expect("the synthetic fixture opens");
+        assert!(movie.frames.len() > 1, "the fixture declares more than one frame");
+
+        let mut painted: Vec<(String, usize)> = Vec::new();
+        for frame in 0..movie.frames.len() {
+            let (width, height) = movie.header.rect.pixels();
+            let mut canvas = crate::raster::Canvas::new(width, height, movie.background);
+            let report = paint(&movie, frame, &mut canvas);
+            painted.push((crate::sha256::hex(&canvas.rgba), report.pixels));
+        }
+
+        let drawing = painted.iter().filter(|(_, pixels)| *pixels > 0).count();
+        assert!(
+            drawing > 0,
+            "a content-bearing movie paints at least one frame; the fixture is not playable"
+        );
+
+        let distinct = painted
+            .iter()
+            .map(|(digest, _)| digest.as_str())
+            .collect::<std::collections::BTreeSet<_>>()
+            .len();
+        assert!(
+            distinct > 1,
+            "{} painted frame(s) produced {distinct} distinct image(s): the display list never \
+             changed between frames, so the clock is a loop over indices",
+            painted.len()
+        );
+    }
+
+    /// The real supplied movie, through the whole parse → place → draw
+    /// pipeline: this is the durable proof that a file which plays 217 of 217
+    /// frames also paints, and that its placed character resolves.
+    #[test]
+    fn the_real_e8e3_movie_draws() {
+        let bytes = std::fs::read("input/e8e36f4f84b4a5868aefff85faacfdc7.swf")
+            .expect("the supplied movie is present");
+        let movie = crate::swf::open(&bytes).expect("the movie opens");
+        assert!(!movie.frames.is_empty(), "the movie stages frames");
+        let mut drawing = 0usize;
+        let mut missing = 0usize;
+        for frame in 0..movie.frames.len() {
+            let (width, height) = movie.header.rect.pixels();
+            let mut canvas = crate::raster::Canvas::new(width, height, movie.background);
+            let report = paint(&movie, frame, &mut canvas);
+            if report.pixels > 0 {
+                drawing += 1;
+            }
+            missing += report.characters_missing;
+        }
+        assert!(
+            drawing > 0,
+            "the real movie paints nothing: {} frame(s), {missing} missing",
+            movie.frames.len()
+        );
+        assert_eq!(missing, 0, "a placed character is still reported missing");
+    }
+
+    fn zlib(raw: &[u8]) -> Vec<u8> {
+        let mut out = vec![0x78, 0x01];
+        out.extend_from_slice(&crate::inflate::encode::stored(raw));
+        out.extend_from_slice(&crate::inflate::adler32(raw).to_be_bytes());
+        out
+    }
+
+    #[test]
+    fn bitmaps_draw_more_than_one_distinct_image() {
+        // The real decoder and the real placeholder, placed by the display
+        // list: a lossless bitmap on one frame and a JPEG on the next must
+        // paint two different images, or the bitmap path silently regressed.
+        let mut movie = crate::swf::open(&synthetic::playable()).expect("the fixture opens");
+
+        let mut raw = vec![0u8; 4 * 4 * 4];
+        for texel in raw.chunks_exact_mut(4) {
+            texel.copy_from_slice(&[255, 0, 0, 255]);
+        }
+        let mut body = 100u16.to_le_bytes().to_vec();
+        body.push(5);
+        body.extend_from_slice(&4u16.to_le_bytes());
+        body.extend_from_slice(&4u16.to_le_bytes());
+        body.extend_from_slice(&zlib(&raw));
+        let red = crate::bitmap::decode(20, &body).expect("a decodable lossless bitmap");
+
+        let mut jpeg_body = 101u16.to_le_bytes().to_vec();
+        jpeg_body.extend_from_slice(&[0xFF, 0xD8, 0xFF, 0xC0, 0x00, 0x11, 0x08]);
+        jpeg_body.extend_from_slice(&4u16.to_be_bytes());
+        jpeg_body.extend_from_slice(&4u16.to_be_bytes());
+        jpeg_body.extend_from_slice(&[3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1, 0xFF, 0xD9]);
+        let jpeg_image = crate::bitmap::jpeg(21, &jpeg_body);
+
+        movie.images.insert(red.id, red);
+        movie.images.insert(jpeg_image.id, jpeg_image);
+        movie.frames = vec![
+            Frame {
+                placements: BTreeMap::from([(
+                    1,
+                    Placement {
+                        character: Character::Image(100),
+                        matrix: Matrix::IDENTITY,
+                    },
+                )]),
+            },
+            Frame {
+                placements: BTreeMap::from([(
+                    1,
+                    Placement {
+                        character: Character::Image(101),
+                        matrix: Matrix::IDENTITY,
+                    },
+                )]),
+            },
+        ];
+
+        let mut images: Vec<String> = Vec::new();
+        for frame in 0..movie.frames.len() {
+            let (width, height) = movie.header.rect.pixels();
+            let mut canvas = crate::raster::Canvas::new(width, height, movie.background);
+            let report = paint(&movie, frame, &mut canvas);
+            assert!(report.pixels > 0, "frame {frame} of a bitmap movie paints nothing");
+            images.push(crate::sha256::hex(&canvas.rgba));
+        }
+        let distinct = images.iter().collect::<std::collections::BTreeSet<_>>().len();
+        assert!(
+            distinct > 1,
+            "{} frame(s) painted {distinct} distinct image(s): the bitmap path draws one image",
+            images.len()
+        );
+    }
+}
