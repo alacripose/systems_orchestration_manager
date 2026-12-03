@@ -606,6 +606,8 @@ const server = Bun.serve({
             dir: existing?.dir ?? 1,
             online: true,
             joined_at: existing?.joined_at ?? new Date().toISOString(),
+            cua: { frames: 0, sequence: 0 },
+            permit: null,
           };
           agents.set(name, agent);
           socket.data = { ...(typeof socket.data === 'object' ? socket.data : {}), agent: name };
@@ -649,9 +651,14 @@ const server = Bun.serve({
         }
         case 'cua': {
           const name = socketAgent(socket);
-          if (!name) return;
+          const agent = name && agents.get(name);
+          if (!agent) return;
           const kind = message.kind === 'key' ? 'key' : message.kind === 'pointer' ? 'pointer' : 'move';
           const pad = ['note', 'code', 'draw', 'chat', 'world'].includes(message.pad) ? message.pad : 'world';
+          const framesBefore = agent.cua?.frames ?? 0;
+          const frames = framesBefore + 1;
+          const sequence = (agent.cua?.sequence ?? 0) + 1;
+          const started = now();
           const body = {
             agent: name,
             kind,
@@ -660,11 +667,31 @@ const server = Bun.serve({
             y: Number(message.y) || 0,
             down: Boolean(message.down),
             key: typeof message.key === 'string' ? message.key.slice(0, 24) : null,
-            at_ms: now(),
+            at_ms: started,
+            stream: { frames, sequence },
+            deadline: { started_ms: started, expires_ms: started + 1500 },
+            target: { label: pad, focused: false },
           };
+          // The same four constraints the kit's manifest::Act::check carries, in the same order.
+          const refusal = actRefusal(agent, body, framesBefore);
+          if (refusal) {
+            socket.send(JSON.stringify({ type: 'refused', refusal, detail: refusalDetail(refusal) }));
+            break;
+          }
+          agent.cua = { frames, sequence };
           const frame = cuaFrame(name, body);
           broadcast({ type: 'cua', frame });
           applyCua(name, body);
+          break;
+        }
+        case 'permit': {
+          const name = socketAgent(socket);
+          const agent = name && agents.get(name);
+          if (!agent) return;
+          const pad = String(message.pad ?? '').slice(0, 24);
+          if (!['note', 'code', 'draw', 'chat'].includes(pad)) return;
+          agent.permit = { pad, expires_ms: now() + 5 * 60 * 1000 };
+          socket.send(JSON.stringify({ type: 'permitted', pad, expires_ms: agent.permit.expires_ms }));
           break;
         }
         case 'cua-consent': {
@@ -737,6 +764,29 @@ const server = Bun.serve({
 
 function socketAgent(socket) {
   return typeof socket.data === 'object' ? socket.data?.agent ?? null : null;
+}
+
+function actRefusal(agent, body, framesBefore) {
+  const permit = agent.permit;
+  if (body.kind !== 'move') {
+    if (!permit || permit.expires_ms < now() || permit.pad !== body.pad) return 'permission-prompt-absent';
+  }
+  if (body.target?.focused) return 'focus-stolen';
+  if (body.kind !== 'move' && framesBefore < 2) return 'non-streamed-format';
+  if (!body.deadline || body.deadline.expires_ms <= body.deadline.started_ms || now() > body.deadline.expires_ms) {
+    return 'probe-stale';
+  }
+  return null;
+}
+
+function refusalDetail(refusal) {
+  switch (refusal) {
+    case 'permission-prompt-absent': return 'the surface shows a permission prompt before a body writes; allow it first';
+    case 'focus-stolen': return 'the act targets a focused element; the cursor never takes focus';
+    case 'non-streamed-format': return 'a single frame is not a stream; two signed frames must arrive first';
+    case 'probe-stale': return 'the signed deadline has expired; reverify';
+    default: return 'refused';
+  }
 }
 
 function seatFor(requested, socketId) {
@@ -836,7 +886,7 @@ function applyKey(name, pad, key) {
       drafts.set(name, '');
     } else if (key.length === 1) drafts.set(name, draft + key);
     else return;
-    broadcast({ type: 'chat-draft', agent: name, text: drafts.get(name) ?? '' });
+    broadcast({ type: 'chat-draft', agent: name, text: drafts.get(name) ?? '', via: 'cua' });
   }
 }
 

@@ -37,7 +37,7 @@ const S = {
   ws: null,
   connected: false,
   agents: new Map(),
-  self: { x: 300, y: 380, tx: null, ty: null, dir: 1 },
+  self: { x: 300, y: 380, tx: null, ty: null, dir: 1, moving: false },
   away: null,
   keys: new Set(),
   room: null,
@@ -45,7 +45,7 @@ const S = {
   pads: { note: '', code: '', draw: [] },
   chat: [],
   devkit: null,
-  cua: { share: false, accept: false, frames: 0, peers: new Map(), live: new Map(), asked: new Set() },
+  cua: { frames: 0, peers: new Map(), live: new Map() },
   lastSent: 0,
   lastMove: { x: 0, y: 0 },
   toast: null,
@@ -56,7 +56,8 @@ const S = {
 // ---------------------------------------------------------------- transport
 
 function connect() {
-  const ws = new WebSocket(`ws://${location.host}/ws`);
+  const scheme = location.protocol === 'https:' ? 'wss' : 'ws';
+  const ws = new WebSocket(`${scheme}://${location.host}/ws`);
   S.ws = ws;
   ws.onopen = () => {
     S.connected = true;
@@ -88,6 +89,7 @@ function handle(message) {
       S.pads = message.pads ?? S.pads;
       S.chat = message.chat ?? [];
       S.devkit = message.devkit;
+      applyContour(message.devkit?.contour);
       for (const agent of message.agents ?? []) S.agents.set(agent.id, agent);
       applyPads();
       renderLog();
@@ -145,19 +147,42 @@ function handle(message) {
     case 'pad': {
       if (message.pad === 'note' || message.pad === 'code') {
         S.pads[message.pad] = message.value;
-        if (message.from !== S.me) applyPads(message.pad);
+        if (message.last_edit) S.pads.last_edit = message.last_edit;
+        applyPads();
       }
       break;
     }
     case 'draw': {
+      S.cua.live.delete(message.from);
       if (message.clear) S.pads.draw = [];
       else if (message.stroke) S.pads.draw.push(message.stroke);
+      if (message.last_edit) S.pads.last_edit = message.last_edit;
       updateCounts();
       renderPad();
       break;
     }
+    case 'draw-live': {
+      const entry = S.cua.live.get(message.agent) ?? { points: [] };
+      entry.points.push(message.point);
+      if (entry.points.length > 600) entry.points.shift();
+      S.cua.live.set(message.agent, entry);
+      renderPad();
+      break;
+    }
+    case 'chat-draft': {
+      if (message.agent === S.me) {
+        $('#chatinput').value = message.text;
+        $('#chatinput').scrollLeft = $('#chatinput').scrollWidth;
+      }
+      break;
+    }
+    case 'refused': {
+      toast(`refused ${message.refusal}: ${message.detail ?? 'not a CUA frame'}`);
+      break;
+    }
     case 'devkit': {
       S.devkit = message.devkit;
+      applyContour(message.devkit?.contour);
       renderStatus();
       renderMcp();
       renderStream();
@@ -201,35 +226,30 @@ function setTab(tab) {
   for (const button of $$('.tabs button')) button.classList.toggle('active', button.dataset.tab === tab);
   for (const pane of $$('.pane')) pane.classList.toggle('active', pane.dataset.pane === tab);
   if (tab === 'draw') renderPad();
+  positionContourFrame();
 }
 
 function update(dt) {
   const self = S.self;
   const speed = 260;
-  let dx = 0;
-  let dy = 0;
-  if (S.keys.has('w') || S.keys.has('arrowup')) dy -= 1;
-  if (S.keys.has('s') || S.keys.has('arrowdown')) dy += 1;
-  if (S.keys.has('a') || S.keys.has('arrowleft')) dx -= 1;
-  if (S.keys.has('d') || S.keys.has('arrowright')) dx += 1;
-  if (dx || dy) {
-    const length = Math.hypot(dx, dy) || 1;
-    self.x = clamp(self.x + (dx / length) * speed * dt, WORLD.margin, WORLD.width - WORLD.margin);
-    self.y = clamp(self.y + (dy / length) * speed * dt, WORLD.margin, WORLD.height - WORLD.margin);
-    self.dir = dx < 0 ? -1 : dx > 0 ? 1 : self.dir;
-    self.tx = self.ty = null;
-  } else if (self.tx != null) {
+  // Movement is the body following its CUA pointer. There are no direct control keys: the pointer
+  // sends a move frame, the bridge signs it, and every client verifies that frame.
+  if (self.tx != null && self.ty != null) {
     const ddx = self.tx - self.x;
     const ddy = self.ty - self.y;
     const distance = Math.hypot(ddx, ddy);
     if (distance < 4) {
       self.tx = self.ty = null;
+      self.moving = false;
     } else {
       const step = Math.min(distance, speed * dt);
       self.x += (ddx / distance) * step;
       self.y += (ddy / distance) * step;
       self.dir = ddx < 0 ? -1 : 1;
+      self.moving = true;
     }
+  } else {
+    self.moving = false;
   }
 
   const room = roomAt(self.x, self.y);
@@ -246,7 +266,7 @@ function update(dt) {
   if (S.connected && (t - S.lastSent > 90) && (Math.abs(self.x - S.lastMove.x) > 1 || Math.abs(self.y - S.lastMove.y) > 1)) {
     S.lastSent = t;
     S.lastMove = { x: self.x, y: self.y };
-    send({ type: 'move', x: self.x, y: self.y, dir: self.dir });
+    send({ type: 'cua', kind: 'move', x: Math.round(self.x), y: Math.round(self.y) });
   }
 
   const viewW = window.innerWidth;
@@ -282,6 +302,7 @@ function render(time) {
   for (const room of ROOMS) drawRoom(ctx, room, time);
   for (const agent of sortedAgents()) drawAgent(ctx, agent, time);
   for (const agent of sortedAgents()) drawBubble(ctx, agent, time);
+  drawContourBodyFrame(ctx);
 
   ctx.restore();
 }
@@ -503,10 +524,10 @@ function sortedAgents() {
 }
 
 function drawAgent(context, agent, time) {
-  const style = STYLE[agent.id] ?? STYLE.buffy;
+  const style = styleFor(agent.id);
   const alive = agent.online !== false;
   const bob = alive ? Math.sin(time * 2.6 + (agent.id === 'lattice' ? 1.7 : 0)) * 1.8 : 0;
-  const moving = agent.me ? (S.keys.size > 0 || S.self.tx != null) : Math.hypot((agent.tx ?? agent.x) - agent.x, (agent.ty ?? agent.y) - agent.y) > 2;
+  const moving = agent.me ? Boolean(S.self.moving || S.self.tx != null) : false;
 
   context.save();
   context.translate(agent.x, agent.y + bob);
@@ -550,7 +571,8 @@ function drawAgent(context, agent, time) {
   context.stroke();
 
   if (agent.id === 'buffy') drawBuffyHead(context, style, time);
-  else drawLatticeHead(context, style, time);
+  else if (agent.id === 'lattice') drawLatticeHead(context, style, time);
+  else drawVisitorHead(context, style);
 
   if (agent.away) {
     context.fillStyle = 'rgba(147, 163, 182, 0.9)';
@@ -685,6 +707,108 @@ function drawLatticeHead(context, style, time) {
   context.fill();
 }
 
+function drawVisitorHead(context, style) {
+  context.fillStyle = style.hair;
+  context.beginPath();
+  context.arc(0, -58, 16, 0, Math.PI * 2);
+  context.fill();
+  context.fillStyle = style.skin;
+  context.beginPath();
+  context.arc(0, -56, 12.6, 0, Math.PI * 2);
+  context.fill();
+  context.fillStyle = style.hair;
+  context.beginPath();
+  context.arc(0, -64, 13, Math.PI * 0.98, Math.PI * 2.02);
+  context.fill();
+  context.fillStyle = '#2b3340';
+  context.beginPath();
+  context.arc(-4.4, -57, 1.6, 0, Math.PI * 2);
+  context.arc(4.4, -57, 1.6, 0, Math.PI * 2);
+  context.fill();
+  context.strokeStyle = 'rgba(90, 100, 115, 0.8)';
+  context.lineWidth = 1;
+  context.beginPath();
+  context.arc(0, -51, 2.6, 0.2, Math.PI - 0.2);
+  context.stroke();
+  // A visitor has no halo: a halo is an agent's mark, not a seat a user inherits.
+}
+
+// The contour is a frame over an element, not a palette sprinkled on art: the kit's stroke, material
+// and motion wrap the active pane and the body the visitor actually controls.
+function drawContourBodyFrame(context) {
+  if (!S.me) return;
+  const root = getComputedStyle(document.documentElement);
+  const line = root.getPropertyValue('--popit-line').trim() || '#8b6a4b';
+  const accent = root.getPropertyValue('--popit-emphasis').trim() || '#f2c66d';
+  const width = parseFloat(root.getPropertyValue('--frame-width')) || 1.5;
+  const x = S.self.x - 32;
+  const y = S.self.y - 122;
+  const w = 64;
+  const h = 142;
+  context.save();
+  context.strokeStyle = line;
+  context.lineWidth = width;
+  rounded(context, x, y, w, h, 12);
+  context.stroke();
+  context.strokeStyle = accent;
+  context.lineWidth = 2;
+  context.beginPath();
+  context.moveTo(x, y + 14);
+  context.lineTo(x, y);
+  context.lineTo(x + 14, y);
+  context.moveTo(x + w - 14, y + h);
+  context.lineTo(x + w, y + h);
+  context.lineTo(x + w, y + h - 14);
+  context.stroke();
+  const label = 'contour · popit frame';
+  context.font = '10px ui-sans-serif, system-ui';
+  const tw = context.measureText(label).width;
+  context.fillStyle = 'rgba(15, 21, 29, 0.88)';
+  rounded(context, x + w / 2 - tw / 2 - 8, y - 10, tw + 16, 18, 9);
+  context.fill();
+  context.strokeStyle = line;
+  context.lineWidth = 1;
+  rounded(context, x + w / 2 - tw / 2 - 8, y - 10, tw + 16, 18, 9);
+  context.stroke();
+  context.fillStyle = accent;
+  context.textAlign = 'center';
+  context.fillText(label, x + w / 2, y + 3);
+  context.textAlign = 'left';
+  context.restore();
+}
+
+function applyContour(contour) {
+  if (!contour) return;
+  const root = document.documentElement;
+  for (const role of contour.roles ?? []) {
+    if (role?.variable && role?.hex) root.style.setProperty(role.variable, role.hex);
+  }
+  root.style.setProperty('--frame-width', `${contour.frame?.width ?? 1.5}px`);
+  root.style.setProperty('--frame-material', String(contour.material?.opacity ?? 0.06));
+  root.style.setProperty('--frame-motion', `${contour.motion?.millis ?? 220}ms`);
+  const frame = $('#contourframe');
+  frame.dataset.material = contour.material?.name ?? 'paper';
+  frame.dataset.motion = contour.motion?.name ?? 'reveal';
+  const label = frame.querySelector('.contourlabel');
+  if (label) label.textContent = `contour · ${contour.frame?.identity ?? 'popit'} frame · ${contour.material?.name ?? 'paper'}`;
+  positionContourFrame();
+}
+
+function positionContourFrame() {
+  const pane = document.querySelector('.pane.active');
+  const frame = $('#contourframe');
+  if (!pane || !frame) {
+    if (frame) frame.hidden = true;
+    return;
+  }
+  const rect = pane.getBoundingClientRect();
+  frame.hidden = false;
+  frame.style.left = `${rect.left - 6}px`;
+  frame.style.top = `${rect.top - 6}px`;
+  frame.style.width = `${rect.width + 12}px`;
+  frame.style.height = `${rect.height + 12}px`;
+}
+
 function drawBubble(context, agent, time) {
   if (!agent.bubble) return;
   const remaining = agent.bubble.until - performance.now();
@@ -693,7 +817,7 @@ function drawBubble(context, agent, time) {
     return;
   }
   const alpha = Math.min(1, remaining / 700);
-  const style = STYLE[agent.id] ?? STYLE.buffy;
+  const style = styleFor(agent.id);
   const text = agent.bubble.text;
   const maxWidth = 230;
   const fontSize = 12;
@@ -765,8 +889,11 @@ function rounded(context, x, y, width, height, radius) {
 function applyPads() {
   $('#note').value = S.pads.note;
   $('#code').value = S.pads.code;
+  $('#note').scrollTop = $('#note').scrollHeight;
+  $('#code').scrollTop = $('#code').scrollHeight;
   updateCounts();
   renderPad();
+  positionContourFrame();
 }
 
 function updateCounts() {
@@ -783,38 +910,11 @@ $('#code').addEventListener('scroll', () => {
   $('#gutter').scrollTop = $('#code').scrollTop;
 });
 
-const PALETTE = ['#ffb48a', '#7fd1c1', '#a9b8ff', '#c7a7ff', '#f2c66d', '#ff8f9c', '#f5f1e6'];
-let brushColor = PALETTE[0];
-let brushSize = 6;
-let erasing = false;
-let activeStroke = null;
 let drawing = false;
 
-for (const color of PALETTE) {
-  const dot = document.createElement('button');
-  dot.className = 'swatch' + (color === brushColor ? ' active' : '');
-  dot.style.background = color;
-  dot.title = color;
-  dot.addEventListener('click', () => {
-    brushColor = color;
-    erasing = false;
-    $('#eraser').textContent = 'eraser';
-    for (const swatch of $$('.swatch')) swatch.classList.toggle('active', swatch === dot);
-  });
-  $('#swatches').append(dot);
-}
-
-$('#brush').addEventListener('input', (event) => {
-  brushSize = Number(event.target.value);
-});
-$('#eraser').addEventListener('click', () => {
-  erasing = !erasing;
-  $('#eraser').textContent = erasing ? 'pen' : 'eraser';
-});
 $('#clear').addEventListener('click', () => {
-  send({ type: 'draw', clear: true });
-  S.pads.draw = [];
-  renderPad();
+  send({ type: 'cua', kind: 'key', pad: 'draw', key: 'Clear' });
+  toast('clear requested over CUA');
 });
 
 function padPoint(event) {
@@ -825,44 +925,25 @@ function padPoint(event) {
   };
 }
 
+// The pad is an element a body draws on. A pointer here is a CUA pointer frame; the bridge builds
+// the stroke, so the client never paints into the shared pad by itself.
 padCanvas.addEventListener('pointerdown', (event) => {
   padCanvas.setPointerCapture(event.pointerId);
-  const point = padPoint(event);
-  activeStroke = { color: erasing ? '#0b1118' : brushColor, size: erasing ? brushSize * 3 : brushSize, points: [[point.x, point.y]] };
   drawing = true;
-  renderPad();
-  if (S.cua.share) sendCua(point, true);
+  const point = padPoint(event);
+  send({ type: 'cua', kind: 'pointer', pad: 'draw', x: point.x, y: point.y, down: true });
 });
-
 padCanvas.addEventListener('pointermove', (event) => {
+  if (!drawing) return;
   const point = padPoint(event);
-  if (drawing && activeStroke) {
-    activeStroke.points.push([point.x, point.y]);
-    renderPad();
-  }
-  if (S.cua.share) sendCua(point, drawing);
+  send({ type: 'cua', kind: 'pointer', pad: 'draw', x: point.x, y: point.y, down: true });
 });
-
 padCanvas.addEventListener('pointerup', (event) => {
+  if (!drawing) return;
+  drawing = false;
   const point = padPoint(event);
-  if (drawing && activeStroke) {
-    activeStroke.points.push([point.x, point.y]);
-    send({ type: 'draw', stroke: activeStroke });
-    S.pads.draw.push({ ...activeStroke, agent: S.me ?? 'buffy' });
-    activeStroke = null;
-    drawing = false;
-    renderPad();
-  }
-  if (S.cua.share) sendCua(point, false);
+  send({ type: 'cua', kind: 'pointer', pad: 'draw', x: point.x, y: point.y, down: false });
 });
-
-let lastCua = 0;
-function sendCua(point, down) {
-  const timestamp = performance.now();
-  if (!down && timestamp - lastCua < 50) return;
-  lastCua = timestamp;
-  send({ type: 'cua', x: point.x, y: point.y, down, pad: 'draw' });
-}
 
 function renderPad() {
   const width = 360;
@@ -876,11 +957,10 @@ function renderPad() {
   padCtx.clearRect(0, 0, width, height);
 
   for (const stroke of S.pads.draw) paintStroke(padCtx, stroke);
-  if (activeStroke) paintStroke(padCtx, activeStroke);
 
   for (const [agent, entry] of S.cua.live) {
     if (entry.points.length > 1) {
-      paintStroke(padCtx, { color: STYLE[agent]?.accent ?? '#fff', size: 3, points: entry.points });
+      paintStroke(padCtx, { color: styleFor(agent).accent, size: 3, points: entry.points, agent });
     }
   }
 
@@ -889,7 +969,7 @@ function renderPad() {
       S.cua.peers.delete(agent);
       continue;
     }
-    const color = STYLE[agent]?.accent ?? '#fff';
+    const color = styleFor(agent).accent;
     padCtx.strokeStyle = color;
     padCtx.lineWidth = 2;
     padCtx.beginPath();
@@ -899,7 +979,7 @@ function renderPad() {
     padCtx.fill();
     padCtx.fillStyle = color;
     padCtx.font = '600 9px ui-sans-serif, system-ui';
-    padCtx.fillText(STYLE[agent]?.label ?? agent, cursor.x + 13, cursor.y + 3);
+    padCtx.fillText(styleFor(agent).label, cursor.x + 13, cursor.y + 3);
   }
 }
 
@@ -963,65 +1043,12 @@ async function verifyAndApply(frame) {
   }
   if (agent === S.me) return;
 
-  S.cua.peers.set(agent, { x: frame.body.x, y: frame.body.y, until: performance.now() + 1500 });
   $('#cuastate').textContent = `cua · ${S.cua.frames} frames · last verified`;
-
-  if (frame.body.down) {
-    if (!S.cua.accept) {
-      if (!S.cua.asked.has(agent)) {
-        S.cua.asked.add(agent);
-        showConsent(agent);
-      }
-      return;
-    }
-    const entry = S.cua.live.get(agent) ?? { points: [] };
-    entry.points.push([frame.body.x, frame.body.y]);
-    if (entry.points.length > 400) entry.points.shift();
-    S.cua.live.set(agent, entry);
-  } else {
-    const entry = S.cua.live.get(agent);
-    if (entry && entry.points.length > 1 && S.cua.accept) {
-      send({
-        type: 'draw',
-        stroke: {
-          color: STYLE[agent]?.accent ?? '#ffffff',
-          size: 5,
-          points: entry.points,
-        },
-      });
-    }
-    S.cua.live.delete(agent);
+  if (frame.body.kind === 'pointer' && frame.body.pad === 'draw') {
+    S.cua.peers.set(agent, { x: frame.body.x, y: frame.body.y, until: performance.now() + 1500 });
   }
   renderPad();
 }
-
-let consentAgent = null;
-function showConsent(agent) {
-  consentAgent = agent;
-  $('#consentfrom').textContent = STYLE[agent]?.label ?? agent;
-  $('#consent').hidden = false;
-}
-$('#allow').addEventListener('click', () => {
-  S.cua.accept = true;
-  $('#accept').checked = true;
-  $('#consent').hidden = true;
-  if (consentAgent) send({ type: 'cua-consent', to: consentAgent, allow: true });
-  toast('CUA input accepted');
-});
-$('#deny').addEventListener('click', () => {
-  $('#consent').hidden = true;
-  if (consentAgent) send({ type: 'cua-consent', to: consentAgent, allow: false });
-  toast('CUA input denied');
-});
-
-$('#share').addEventListener('change', (event) => {
-  S.cua.share = event.target.checked;
-  toast(S.cua.share ? 'your cursor is on the CUA stream' : 'your cursor left the CUA stream');
-});
-$('#accept').addEventListener('change', (event) => {
-  S.cua.accept = event.target.checked;
-  toast(S.cua.accept ? 'CUA input accepted' : 'CUA input refused');
-});
 
 // -------------------------------------------------------------------- MCP
 
@@ -1136,6 +1163,8 @@ function renderStatus() {
       chips.push(`<span class="chip ${secure ? 'ok' : 'warn'}" title="${secure ? 'TLS on loopback' : 'plaintext on loopback; the bridge refuses plaintext unless WORLD_ALLOW_PLAINTEXT=loopback'}">${secure ? 'https' : 'plaintext loopback'}</span>`);
     }
   }
+  if (S.me) chips.push(`<span class="chip">seat <b>${styleFor(S.me).label}</b>${S.me.startsWith('visitor') ? ' · visitor' : ''}</span>`);
+  if (devkit?.contour) chips.push(`<span class="chip">contour <b>${escapeHtml(devkit.contour.frame?.identity ?? 'popit')}</b></span>`);
   if (S.room) chips.push(`<span class="chip">at <b>${S.room.name}</b></span>`);
   if (S.cua.frames) chips.push(`<span class="chip ok">cua <b>${S.cua.frames}</b> verified</span>`);
   $('#status').innerHTML = chips.join('');
@@ -1151,6 +1180,12 @@ function renderAgents() {
     const chip = document.createElement('div');
     chip.className = 'agent';
     chip.innerHTML = `<span class="dot ${id} ${online ? '' : 'off'}"></span><span>${style.label}${online ? '' : ' · away'}</span>`;
+    bar.append(chip);
+  }
+  if (S.me && !['buffy', 'lattice'].includes(S.me)) {
+    const chip = document.createElement('div');
+    chip.className = 'agent';
+    chip.innerHTML = '<span class="dot you"></span><span>You · visitor</span>';
     bar.append(chip);
   }
   renderStatus();
@@ -1174,7 +1209,7 @@ function renderLog() {
 }
 
 function labelOf(id) {
-  return STYLE[id]?.label ?? id;
+  return styleFor(id).label;
 }
 
 function escapeHtml(text) {
@@ -1196,6 +1231,9 @@ for (const button of $$('.tabs button')) {
 }
 
 $('#chatform').addEventListener('submit', (event) => event.preventDefault());
+$('#chatsend').addEventListener('click', () => {
+  send({ type: 'cua', kind: 'key', pad: 'chat', key: 'Enter' });
+});
 
 $('#logtoggle').addEventListener('click', () => {
   const log = $('#log');
@@ -1210,26 +1248,29 @@ $('#logclose').addEventListener('click', () => {
 });
 
 window.addEventListener('keydown', (event) => {
-  const typing = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
   if (event.key === 'Escape') {
     document.activeElement?.blur();
     $('#log').hidden = true;
     return;
   }
-  if (typing) return;
-  if (event.key === 't' || event.key === 'T') {
+  if (event.metaKey || event.ctrlKey || event.altKey) return;
+  const target = event.target;
+  if (target instanceof HTMLInputElement && target.id !== 'chatinput' && !target.readOnly) return;
+  // Keys are typed by the body over CUA. The text surfaces are read-only, so there is no second path
+  // by which a user or an agent could write a pad through the DOM.
+  const room = S.room?.id;
+  const pad = room === 'note' || room === 'code' ? room : 'chat';
+  const key = event.key;
+  if (key === 'Backspace' || key === 'Enter' || key === 'Tab' || key.length === 1) {
     event.preventDefault();
-    $('#chatinput').focus();
-    return;
-  }
-  const key = event.key.toLowerCase();
-  if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(key)) {
-    event.preventDefault();
-    S.keys.add(key);
+    send({ type: 'cua', kind: 'key', pad, key });
   }
 });
-window.addEventListener('keyup', (event) => {
-  S.keys.delete(event.key.toLowerCase());
+canvas.addEventListener('pointermove', (event) => {
+  const x = event.clientX + S.camera.x;
+  const y = event.clientY + S.camera.y;
+  S.self.tx = clamp(x, WORLD.margin, WORLD.width - WORLD.margin);
+  S.self.ty = clamp(y, WORLD.margin, WORLD.height - WORLD.margin);
 });
 canvas.addEventListener('pointerdown', (event) => {
   const x = event.clientX + S.camera.x;
@@ -1238,7 +1279,10 @@ canvas.addEventListener('pointerdown', (event) => {
   S.self.ty = clamp(y, WORLD.margin, WORLD.height - WORLD.margin);
 });
 
-window.addEventListener('resize', () => renderPad());
+window.addEventListener('resize', () => {
+  renderPad();
+  positionContourFrame();
+});
 
 // Expose a small, read-only test surface so a harness can check the room without clicking.
 window.world = {
@@ -1249,6 +1293,12 @@ window.world = {
   frame: () => S.cua.frames,
   devkit: () => S.devkit,
   room: () => S.room?.id ?? null,
+  seat: () => S.me,
+  contour: () => S.devkit?.contour ?? null,
+  tick: (dt = 0.016) => {
+    update(dt);
+    render(performance.now() / 1000);
+  },
 };
 
 applyPads();
@@ -1258,6 +1308,7 @@ renderStatus();
 renderAgents();
 renderLog();
 setTab('note');
+positionContourFrame();
 connect();
 
 let previous = performance.now();
