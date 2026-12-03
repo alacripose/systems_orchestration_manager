@@ -1,0 +1,113 @@
+{
+  "schema": "swf-cell-runtime.tag-stream/1",
+  "the_owner_s_instruction": "measure the gaps that you keep ignoring from the legacy testport1 and the ruffle emulator in docs",
+  "why_the_earlier_measurements_were_wrong": {
+    "first_attempt": "probes/tag_census.rs asked the READER what it dropped and got `Unknown (253) x92` and `Unknown (45) x117`. Those are the reader's own words about codes it never named. Taking them at face value is how a misparse becomes a 'feature gap'.",
+    "second_attempt": "probes/unnamed_tags.rs walked the raw bytes and reported confidently that NEITHER 45 nor 253 exists in the stream at all. swf1 is `CWS`, so the tag stream is zlib after the first 8 bytes - the scan read compressed bytes as tags, failed to find a stream, and then stated a conclusion about it.",
+    "the_pattern": "both produced a clean-looking answer from a stream they had not actually read. This is the same fault the session keeps finding: a failed read reporting success."
+  },
+  "what_works": "probes/tag_stream.rs does not compute the rect offset. It inflates when the signature is CWS, then SEARCHES for the offset whose tag walk reaches `End` exactly at the stream end. Garbage cannot satisfy that, so the only accepted offset is the real one. It found the stream at byte 21 with 600 tags.",
+  "swf1_measured": {
+    "file": "swf1.swf",
+    "signature": "CWS",
+    "inflated": "530805 -> 841484 bytes",
+    "tag_stream_at": 21,
+    "tags": 600,
+    "stage": "640x480",
+    "frames": 12,
+    "frame_rate_stated": "0.16 (a nonsense rate; 40/256 fixed point - this movie states 0.16 fps which is itself worth noting)",
+    "shapes": 138,
+    "images": 18,
+    "sprites": 129
+  },
+  "the_tag_inventory": {
+    "1 ShowFrame": 12,
+    "2 DefineShape": 81,
+    "9 SetBackgroundColor": 1,
+    "11 DefineText": 22,
+    "12 DoAction": 6,
+    "14 DefineSound": 8,
+    "20 DefineBitsLossless": 16,
+    "21 DefineBitsJPEG2": 2,
+    "22 DefineShape2": 10,
+    "26 PlaceObject2": 64,
+    "28 RemoveObject2": 3,
+    "32 DefineShape3": 26,
+    "33 DefineText2": 15,
+    "34 DefineButton2": 22,
+    "37 DefineEditText": 14,
+    "39 DefineSprite": 129,
+    "43 FrameLabel": 3,
+    "45 SoundStreamHead2": 1,
+    "46 DefineMorphShape": 10,
+    "56 ExportAssets": 32,
+    "59 DoInitAction": 31,
+    "69 FileAttributes": 1,
+    "70 PlaceObject3": 3,
+    "73 DefineFontAlignZones": 6,
+    "74 CSMTextSettings": 2,
+    "75 DefineFont3": 6,
+    "83 DefineShape4": 21,
+    "253": 52,
+    "255": 1
+  },
+  "the_gaps_this_names_against_testport1_and_ruffle": {
+    "text": {
+      "tags_in_file": "DefineText 22, DefineText2 15, DefineEditText 14",
+      "this_renderer": "DROPPED - no text rendering at all",
+      "testport1": "reads them",
+      "ruffle": "renders them",
+      "why_it_matters": "Ruffle draws a loading screen with a PERCENTAGE on it. 51 text tags is how that percentage and every label in the game get drawn. This renderer has none, which is the largest single visual gap in the file."
+    },
+    "fonts": {
+      "tags_in_file": "DefineFont3 6, DefineFontAlignZones 6, CSMTextSettings 2",
+      "this_renderer": "DROPPED",
+      "testport1": "reads them",
+      "ruffle": "renders them",
+      "why_it_matters": "a font is what a text tag needs in order to draw a character. Dropping the font and drawing the text would produce boxes."
+    },
+    "buttons": {
+      "tags_in_file": "DefineButton2 22",
+      "this_renderer": "DROPPED",
+      "testport1": "reads them",
+      "ruffle": "renders them",
+      "why_it_matters": "22 buttons is a menu. A Bloons title screen is buttons. Without them the game can never be started even if it loads."
+    },
+    "sound": {
+      "tags_in_file": "DefineSound 8, SoundStreamHead2 1",
+      "this_renderer": "reads and refuses by name (`sound-not-played`)",
+      "testport1": "plays them",
+      "ruffle": "plays them",
+      "why_it_matters": "8 sound definitions and a stream header. Not a drawing gap, and the refusal is named rather than silent."
+    },
+    "morph_shapes": {
+      "tags_in_file": "DefineMorphShape 10",
+      "this_renderer": "refused by name (`morph-shape-not-played`)",
+      "testport1": "reads them",
+      "ruffle": "renders them",
+      "why_it_matters": "10 morphing shapes. A morph is a shape that animates between two definitions, so a still frame can legitimately draw one endpoint."
+    },
+    "jpeg": {
+      "tags_in_file": "DefineBitsJPEG2 2 (102036 and 58601 bytes)",
+      "this_renderer": "decodes to ONE SAMPLED COLOUR",
+      "testport1": "decodes with zune_jpeg",
+      "ruffle": "decodes",
+      "why_it_matters": "two large JPEGs at 102 KB and 58 KB. These are the biggest bitmaps in the file and they currently draw as flat blocks."
+    },
+    "export_assets": {
+      "tags_in_file": "ExportAssets 32",
+      "this_renderer": "DROPPED (lands in Unknown)",
+      "testport1": "reads them",
+      "ruffle": "reads them",
+      "why_it_matters": "**This is the loader's interface.** ExportAssets names characters for attachMovie. 32 of them, combined with 31 DoInitAction records, is a movie that builds its game by attaching exported symbols. attach_movie returning a stand-in is therefore not a guess: this file exports 32 symbols to attach."
+    },
+    "unidentified": {
+      "tags_in_file": "code 253 x52, code 255 x1",
+      "reading": "253 and 255 are not in the SWF tag list. Their payload sizes are plausible (166 to 7478 bytes), so they are not misread headers - they are a vendor extension or a newer tag. testport1's importer labels these; the next measurement is to read its table rather than guess."
+    }
+  },
+  "the_one_that_explains_the_loop": {
+    "export_assets_plus_do_init_action": "32 ExportAssets and 31 DoInitAction tags is a movie whose game is built by attachMovie from exported symbols. The preloader loops because nothing it attaches appears: attach_movie is counted and returns a stand-in, so the loader waits forever for content this renderer never instantiates.",
+    "this_is_the_gap_to_close": "not a clock, not a decoder. The character library: ExportAssets -> symbol table, and attach_movie instantiating from it."
+  }
+}

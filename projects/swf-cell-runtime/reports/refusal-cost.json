@@ -1,0 +1,86 @@
+{
+  "schema": "swf-cell-runtime.refusal-cost/1",
+  "the_owner_s_instruction": "measure the gaps that you keep ignoring from the legacy testport1 and the ruffle emulator in docs",
+  "how_this_was_measured_and_how_the_first_two_attempts_failed": {
+    "attempt_1": "probes/tag_census.rs asked the READER what it dropped, and got `Unknown (253) x92` and `Unknown (45) x117`. Those are the reader's own words about codes it never named. Taking them at face value turns a misparse into a 'feature gap'.",
+    "attempt_2": "probes/unnamed_tags.rs walked the raw bytes and reported confidently that neither code exists in the stream. swf1 is `CWS`; the scan read zlib bytes as tags, failed to find a stream, and then stated a conclusion about it.",
+    "attempt_3_the_one_that_works": "probes/tag_stream.rs inflates on `CWS`, then SEARCHES for the offset whose tag walk reaches `End` exactly at the stream end. Garbage cannot satisfy that, so the only accepted offset is the real one. Found the stream at byte 21 with 600 tags.",
+    "the_pattern_being_refused": "both failures produced a clean-looking answer from a stream they had not read. That is the fault this whole session keeps finding, and it is recorded here rather than quietly fixed."
+  },
+  "swf1_measured": {
+    "signature": "CWS",
+    "inflated": "530805 -> 841484 bytes",
+    "tag_stream_at_byte": 21,
+    "tags": 600,
+    "stage": "640x480",
+    "frames": 12,
+    "renderer_totals": {
+      "modelled": 408,
+      "modelled_percent": 68,
+      "refused_by_name": 104,
+      "refused_percent": 17,
+      "silently_dropped": 88,
+      "dropped_percent": 15
+    }
+  },
+  "the_gaps_named_by_count": {
+    "ExportAssets_tag_56": {
+      "count": 32,
+      "this_renderer": "DROPPED SILENTLY - tag 56 is not in the reader's tag table at all, so it reaches `other => Tag::Unknown` and the symbol table it carries is discarded with no name",
+      "testport1": "its importer does not read it either, so this is NOT a testport1 comparison - it is a gap both legacy and this renderer share",
+      "ruffle": "reads it: ExportAssets is how attachMovie finds a symbol",
+      "why_this_is_THE_finding": "32 ExportAssets against 31 DoInitAction records is a movie that builds its game by attaching exported symbols. `attach_movie` returning a stand-in is therefore a CONSEQUENCE of a reading gap, not a feature that was never planned. This is why the preloader loops: it attaches symbols, nothing appears, so it waits."
+    },
+    "text_tags_11_33_37": {
+      "count": 51,
+      "this_renderer": "REFUSED by name as text-not-played",
+      "testport1": "reads them",
+      "ruffle": "renders them",
+      "why": "Ruffle draws a loading screen with a PERCENTAGE. 51 text tags is how that percentage and every label get drawn. This is the largest named visual refusal in the file."
+    },
+    "button_tags_7_34": {
+      "count": 22,
+      "this_renderer": "REFUSED by name as button-not-played",
+      "why": "a Bloons title screen is buttons. Without them the game cannot be started even once it loads."
+    },
+    "font_tags_75_73": {
+      "count": 12,
+      "this_renderer": "REFUSED by name as font-not-played",
+      "why": "a font is what a text tag needs to draw a glyph. The text gap and the font gap are one unit."
+    },
+    "morph_shapes_46": {
+      "count": 10,
+      "this_renderer": "REFUSED by name as morph-shape-not-played",
+      "why": "a morph animates between two definitions, so a still frame can legitimately draw one endpoint."
+    },
+    "sound_14_45": {
+      "count": 9,
+      "this_renderer": "REFUSED by name as sound-not-played"
+    },
+    "jpeg_21": {
+      "count": 2,
+      "sizes": [102036, 58601],
+      "this_renderer": "decodes to ONE SAMPLED COLOUR",
+      "testport1": "decodes with zune_jpeg",
+      "why": "the two largest bitmaps in the file at 102 KB and 58 KB, currently flat blocks"
+    },
+    "unnamed_253_255": {
+      "count": "52 + 1",
+      "measured_payloads": "52 payloads with 52 DISTINCT leading 16-bit values, sizes 166 to 16280 bytes, high entropy (a2 2d a8 37 7d 31 1b d3 ...), and ZERO overlap with the ids of DefineShape/DefineShape4/DefineFont3",
+      "reading": "not a per-character companion (no id overlap) and not a definition with a shared id. 253 is above every tag the SWF spec defines (highest is 91), so it is a later-version or vendor tag carrying opaque data. Reported as unidentified rather than named, because a wrong name here would be a silent lie in every later census. Code 255 with a one-byte payload of 0x20 appears once and is a marker."
+    }
+  },
+  "what_to_build_next_decided_by_the_counts": [
+    "1. ExportAssets (32 tags) - the only SILENT drop that matters, and the reason the loader loops",
+    "2. text (51) + font (12) - the largest named refusal, and what a loading percentage needs",
+    "3. buttons (22) - what a title screen needs",
+    "4. morph (10), sound (9) - smallest, and both already refused by name"
+  ],
+  "the_probes_kept": {
+    "probes/tag_stream.rs": "the inventory, by validating search over the inflated stream",
+    "probes/refusal_cost.rs": "the three-way split: modelled / refused by name / dropped silently",
+    "probes/unnamed_payloads.rs": "the payload reading for codes 253 and 255",
+    "probes/loader_interface.rs": "98 function bodies decoded, 588 instructions inside them, and every one is modulo/multiply/add/push - so swf1's sprites are animation pickers, PROVEN rather than assumed",
+    "note": "none deleted. The two probes whose reasoning was wrong are kept and their errors are recorded in the receipts above, because a probe that failed is a row, not a file to remove."
+  }
+}
