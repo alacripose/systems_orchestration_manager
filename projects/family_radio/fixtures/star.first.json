@@ -1,0 +1,28 @@
+{
+  "schema": "popit.family-radio.star/2",
+  "station": "arrangement-real-1",
+  "reference": {
+    "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+    "no": 3,
+    "key": "f:\\documents\\family_sound_registers\\audio_ref\\03 - benny goodman and his orchestra - sing, sing, sing.mp3"
+  },
+  "ceiling": 0.85,
+  "layers": {
+    "instrument": 0.9518,
+    "melody": null,
+    "voice": 0.7395
+  },
+  "pieces": {
+    "brightness": 0.9518,
+    "f0": null,
+    "loudness": 0.9520833333333333,
+    "noise_floor": 0.5270000000000001
+  },
+  "state": "copy-not-version",
+  "refusal": {
+    "code": "copy-not-version",
+    "layers": [
+      "instrument"
+    ]
+  }
+}

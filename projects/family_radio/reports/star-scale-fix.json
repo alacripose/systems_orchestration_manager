@@ -1,0 +1,120 @@
+{
+  "schema": "popit.star-scale-fix/1",
+  "ceiling": 0.85,
+  "sample": {
+    "every": 8,
+    "requested": 8,
+    "measured": 8,
+    "unmeasured": [],
+    "nos": [
+      1,
+      9,
+      17,
+      25,
+      33,
+      41,
+      49,
+      57
+    ]
+  },
+  "scales": {
+    "brightness": {
+      "iqr": 0.07115,
+      "min": 0.0297,
+      "max": 0.2577,
+      "usable": true
+    },
+    "f0_hz": {
+      "iqr": 26.8575,
+      "min": 73.63,
+      "max": 145.15,
+      "usable": true
+    },
+    "loudness_rms": {
+      "iqr": 0.08323,
+      "min": 0.01787,
+      "max": 0.15108,
+      "usable": true
+    },
+    "noise_floor": {
+      "iqr": 0.0955,
+      "min": 0.2634,
+      "max": 0.8572,
+      "usable": true
+    }
+  },
+  "hand_picked_vs_measured": {
+    "hand": {
+      "brightness": 0.5,
+      "f0_hz": 400.0,
+      "loudness_rms": 0.12,
+      "noise_floor": 0.8
+    },
+    "ratio": {
+      "brightness": 7.0,
+      "f0_hz": 14.9,
+      "loudness_rms": 1.4,
+      "noise_floor": 8.4
+    },
+    "why_the_first_run_was_wrong": "the hand-picked brightness scale was 7.0x the corpus's own interquartile spread, so two unrelated recordings scored ~0.99 close"
+  },
+  "reference": {
+    "measured": true,
+    "f0_hz": 164.81,
+    "brightness": 0.0732,
+    "loudness_rms": 0.12224,
+    "noise_floor": 0.3899
+  },
+  "render": {
+    "measured": true,
+    "f0_hz": null,
+    "brightness": 0.0973,
+    "loudness_rms": 0.11649,
+    "noise_floor": 0.7683
+  },
+  "comparison": {
+    "first_run": {
+      "layers": {
+        "instrument": 0.9518,
+        "melody": null,
+        "voice": 0.7395
+      },
+      "state": "copy-not-version",
+      "worst": 0.9518
+    },
+    "corrected": {
+      "layers": {
+        "instrument": 0.6613,
+        "melody": null,
+        "voice": 0.4654
+      },
+      "state": "held",
+      "worst": 0.6613
+    }
+  },
+  "ceiling_proof": {
+    "identical": {
+      "worst": 1.0,
+      "state": "copy-not-version"
+    },
+    "halfway": {
+      "worst": 0.5,
+      "state": "held"
+    },
+    "unrelated": {
+      "worst": 0.0,
+      "state": "held"
+    }
+  },
+  "verdict": {
+    "corpus_sample_measured": true,
+    "every_field_has_a_usable_scale": true,
+    "the_first_run_was_over_generous": true,
+    "corrected_render_is_not_called_a_copy": true,
+    "identical_still_refused": true,
+    "an_unrelated_render_is_held_not_refused": true,
+    "a_halfway_render_is_held": true
+  },
+  "all_held": true,
+  "digest": "blake3:b3b76ff4839f590116e3c096674f5f02803610ad9cd19b71027406f87d35956f"
+}

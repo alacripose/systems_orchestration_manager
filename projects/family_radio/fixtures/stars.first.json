@@ -1,0 +1,142 @@
+{
+  "schema": "popit.family-radio.stars/2",
+  "stars": [
+    {
+      "schema": "popit.family-radio.star/2",
+      "layer": "instrument",
+      "station": "arrangement-real-1",
+      "score": 0.6613,
+      "ceiling": 0.85,
+      "state": "held",
+      "reference": {
+        "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+        "no": 3,
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\03 - benny goodman and his orchestra - sing, sing, sing.mp3"
+      },
+      "scales": {
+        "brightness": 0.07115,
+        "f0_hz": 26.8575,
+        "loudness_rms": 0.08323,
+        "noise_floor": 0.0955
+      },
+      "measured": {
+        "reference": {
+          "f0_hz": 164.81,
+          "brightness": 0.0732,
+          "loudness_rms": 0.12224,
+          "noise_floor": 0.3899
+        },
+        "render": {
+          "f0_hz": null,
+          "brightness": 0.0973,
+          "loudness_rms": 0.11649,
+          "noise_floor": 0.7683
+        }
+      },
+      "signers": [
+        {
+          "signer": "lattice",
+          "key": "blake3:lattice-office-a"
+        },
+        {
+          "signer": "systems-orchestration",
+          "key": "blake3:lattice-office-b"
+        }
+      ],
+      "attestation": "the family's dual-signer bar for this fixture: two distinct signer keys on the record. These are identifiers, not Ed25519 signatures over bytes \u2014 no signing library is installed in this environment, and a generated key would be a fiction. The arithmetic is proved in probes/star_scoring.py and probes/star_scale_fix.py."
+    },
+    {
+      "schema": "popit.family-radio.star/2",
+      "layer": "melody",
+      "station": "arrangement-real-1",
+      "score": null,
+      "ceiling": 0.85,
+      "state": "unscored",
+      "reference": {
+        "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+        "no": 3,
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\03 - benny goodman and his orchestra - sing, sing, sing.mp3"
+      },
+      "scales": {
+        "brightness": 0.07115,
+        "f0_hz": 26.8575,
+        "loudness_rms": 0.08323,
+        "noise_floor": 0.0955
+      },
+      "measured": {
+        "reference": {
+          "f0_hz": 164.81,
+          "brightness": 0.0732,
+          "loudness_rms": 0.12224,
+          "noise_floor": 0.3899
+        },
+        "render": {
+          "f0_hz": null,
+          "brightness": 0.0973,
+          "loudness_rms": 0.11649,
+          "noise_floor": 0.7683
+        }
+      },
+      "signers": [
+        {
+          "signer": "lattice",
+          "key": "blake3:lattice-office-a"
+        },
+        {
+          "signer": "systems-orchestration",
+          "key": "blake3:lattice-office-b"
+        }
+      ],
+      "attestation": "the family's dual-signer bar for this fixture: two distinct signer keys on the record. These are identifiers, not Ed25519 signatures over bytes \u2014 no signing library is installed in this environment, and a generated key would be a fiction. The arithmetic is proved in probes/star_scoring.py and probes/star_scale_fix.py.",
+      "refusal": {
+        "code": "pitch-not-measured-in-render",
+        "why": "pYIN found no voiced frames in the 0.272s grid render, so there is no pitch contour to compare. Named rather than scored as zero."
+      }
+    },
+    {
+      "schema": "popit.family-radio.star/2",
+      "layer": "voice",
+      "station": "arrangement-real-1",
+      "score": 0.4654,
+      "ceiling": 0.85,
+      "state": "held",
+      "reference": {
+        "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+        "no": 3,
+        "key": "f:\\documents\\family_sound_registers\\audio_ref\\03 - benny goodman and his orchestra - sing, sing, sing.mp3"
+      },
+      "scales": {
+        "brightness": 0.07115,
+        "f0_hz": 26.8575,
+        "loudness_rms": 0.08323,
+        "noise_floor": 0.0955
+      },
+      "measured": {
+        "reference": {
+          "f0_hz": 164.81,
+          "brightness": 0.0732,
+          "loudness_rms": 0.12224,
+          "noise_floor": 0.3899
+        },
+        "render": {
+          "f0_hz": null,
+          "brightness": 0.0973,
+          "loudness_rms": 0.11649,
+          "noise_floor": 0.7683
+        }
+      },
+      "signers": [
+        {
+          "signer": "lattice",
+          "key": "blake3:lattice-office-a"
+        },
+        {
+          "signer": "systems-orchestration",
+          "key": "blake3:lattice-office-b"
+        }
+      ],
+      "attestation": "the family's dual-signer bar for this fixture: two distinct signer keys on the record. These are identifiers, not Ed25519 signatures over bytes \u2014 no signing library is installed in this environment, and a generated key would be a fiction. The arithmetic is proved in probes/star_scoring.py and probes/star_scale_fix.py."
+    }
+  ],
+  "note": "one row per layer, written from reports/star-scale-fix.json. The first scoring run called an unrelated render a copy at 0.9518 because its brightness scale was 7x the corpus's own interquartile spread; the corrected star holds at 0.6613 and the scal es travel with the numbers so the correction is re-derivable."
+}

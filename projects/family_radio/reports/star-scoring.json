@@ -1,0 +1,102 @@
+{
+  "schema": "popit.star-scoring/1",
+  "ceiling": 0.85,
+  "reference": {
+    "no": 3,
+    "key": "\\audio_ref\\03 - benny goodman and his orchestra - sing, sing, sing.mp3",
+    "path_exists": true,
+    "descriptor": {
+      "measured": true,
+      "seconds_analysed": 20.0,
+      "f0_hz": 164.81,
+      "f0_span_hz": [
+        122.76,
+        242.7
+      ],
+      "voiced_fraction": 0.189,
+      "brightness": 0.0732,
+      "loudness_rms": 0.12224,
+      "noise_floor": 0.3899
+    }
+  },
+  "render": {
+    "measured": true,
+    "seconds_analysed": 0.27,
+    "f0_hz": null,
+    "brightness": 0.0973,
+    "loudness_rms": 0.11649,
+    "noise_floor": 0.7683
+  },
+  "star": {
+    "schema": "popit.family-radio.star/2",
+    "station": "arrangement-real-1",
+    "reference": {
+      "catalogue": "F:/Documents/family_sound_registers/tmp/library.json",
+      "no": 3,
+      "key": "f:\\documents\\family_sound_registers\\audio_ref\\03 - benny goodman and his orchestra - sing, sing, sing.mp3"
+    },
+    "ceiling": 0.85,
+    "layers": {
+      "instrument": 0.9518,
+      "melody": null,
+      "voice": 0.7395
+    },
+    "pieces": {
+      "brightness": 0.9518,
+      "f0": null,
+      "loudness": 0.9520833333333333,
+      "noise_floor": 0.5270000000000001
+    },
+    "state": "copy-not-version",
+    "refusal": {
+      "code": "copy-not-version",
+      "layers": [
+        "instrument"
+      ]
+    }
+  },
+  "ceiling_proof": {
+    "identical": {
+      "layers": {
+        "instrument": 1.0,
+        "melody": 1.0,
+        "voice": 1.0
+      },
+      "worst": 1.0,
+      "state": "copy-not-version"
+    },
+    "halfway": {
+      "layers": {
+        "instrument": 0.5,
+        "melody": 0.5,
+        "voice": 0.5
+      },
+      "worst": 0.5,
+      "state": "held"
+    },
+    "different": {
+      "layers": {
+        "instrument": 0.0,
+        "melody": 0.0,
+        "voice": 0.0
+      },
+      "worst": 0.0,
+      "state": "held"
+    }
+  },
+  "written": {
+    "path": "fixtures/star.first.json",
+    "bytes": 673,
+    "refusal": null
+  },
+  "verdict": {
+    "reference_measured_from_a_real_recording": true,
+    "render_measured": true,
+    "star_scored_three_layers": true,
+    "a_render_sharing_nothing_is_not_called_close": false,
+    "an_identical_render_is_refused": true,
+    "a_different_render_is_held": true
+  },
+  "all_held": false,
+  "digest": "blake3:dcd5754bf3fc79ec13d1b5b83cb67a64eb8c8657229343b16724f31465a0a3bf"
+}

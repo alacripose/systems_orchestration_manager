@@ -1,0 +1,38 @@
+{
+  "schema": "popit.write-star-fixture/2",
+  "from": {
+    "path": "projects/family_radio/reports/star-scale-fix.json",
+    "digest": "blake3:b3b76ff4839f590116e3c096674f5f02803610ad9cd19b71027406f87d35956f"
+  },
+  "written": {
+    "path": "fixtures/stars.first.json",
+    "bytes": 5148,
+    "refusal": null
+  },
+  "gate_legs": {
+    "stars-dual-signed": {
+      "held": true,
+      "detail": "3 row(s), two distinct keys each"
+    },
+    "layer-named-if-unrendered": {
+      "held": true,
+      "detail": "missing []"
+    },
+    "star-ceiling-respected": {
+      "held": true,
+      "detail": "0 row(s) above ceiling"
+    }
+  },
+  "verdict": {
+    "built_from_a_measured_receipt": true,
+    "reference_names_a_real_catalogue_entry": true,
+    "one_row_per_layer": true,
+    "dual_signed": true,
+    "unscored_layer_is_named": true,
+    "ceiling_respected": true,
+    "at_least_one_layer_actually_scored": true,
+    "note_does_not_claim_ed25519": true
+  },
+  "all_held": true,
+  "digest": "blake3:611d83c0bfedc0b45fa8b96c342b551a586567e1e3cc887d2093cfcccd9300c8"
+}
