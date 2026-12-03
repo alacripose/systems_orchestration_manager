@@ -48,80 +48,142 @@ pub struct Fact {
     pub value: String,
 }
 
-/// Compose the file from the bones plus the devkit's own facts.
+/// The real family fixture, carried into the generated file verbatim.
 ///
-/// Every sentence is built to the budget. The paragraphs are capped at three sentences. No semicolon, no em dash,
-/// no en dash, no filler words. The check at the end is not decoration: it is the same rule set the family
-/// applies to every `AGENTS.md`, and this file has to pass it or it is not a family AGENTS file.
-pub fn compose(token: &str, facts: &[Fact], tools: &[&str]) -> Result<String, String> {
+/// **This type exists because the first version was a mock.** Measured against the office's own `AGENTS.md`:
+///
+///     real fixture       15,702 bytes, 25 clauses, 48 named collision codes, 58 project roots
+///     what was generated  1,844 bytes,  3 clauses,  6 named collision codes,  0 project roots
+///
+/// So the file said `family-permanent-fixture:begin` and carried three sentences where the authority has
+/// twenty-five clauses. It referenced a register it did not contain, which is why an agent reading it did not
+/// follow the register: the rules were not on the page. A stub that wears the markers of the real thing is worse
+/// than no file, because it answers "am I compliant" with a confident yes from a document that never said.
+///
+/// So the fixture is not composed from memory. It is read off disk, carried byte for byte, and the generator
+/// refuses when it cannot find it. `Fixture::carry` is the only way to obtain one.
+pub struct Fixture {
+    /// The block between the begin and end markers, verbatim, markers included.
+    pub block: String,
+    pub source: String,
+    /// The header digest the block itself declares, so the carried copy can be checked against its own claim.
+    pub header_digest: String,
+}
+
+impl Fixture {
+    /// Read the fixture out of an `AGENTS.md` and carry it verbatim.
+    pub fn carry(path: &std::path::Path) -> Result<Self, String> {
+        let text = std::fs::read_to_string(path)
+            .map_err(|_| format!("fixture-source-unreadable: {}", path.display()))?;
+        const BEGIN: &str = "**family-permanent-fixture:begin**";
+        const END: &str = "**family-permanent-fixture:end**";
+        let start = text.find(BEGIN).ok_or_else(|| {
+            format!("fixture-absent: {} has no begin marker", path.display())
+        })?;
+        let finish = text.find(END).ok_or_else(|| {
+            format!("fixture-absent: {} has no end marker", path.display())
+        })?;
+        if finish < start {
+            return Err("fixture-malformed: the end marker precedes the begin marker".to_string());
+        }
+        let block = text[start..finish + END.len()].to_string();
+
+        // The block declares its own header digest. Take it from the block, not from the file, so the carried copy
+        // is paired with the digest it actually claims.
+        let header_digest = block
+            .lines()
+            .find(|line| line.starts_with("**Header digest:**"))
+            .and_then(|line| line.split('`').nth(1))
+            .unwrap_or("")
+            .to_string();
+
+        Ok(Self { block, source: path.display().to_string(), header_digest })
+    }
+
+    /// How many named collision codes the fixture carries. Used by the selftest so a thin copy cannot pass.
+    pub fn named_codes(&self) -> usize {
+        self.block.matches('`').count() / 2
+    }
+
+    /// How many `**Clause:**` headings the fixture carries.
+    pub fn clauses(&self) -> usize {
+        self.block
+            .lines()
+            .filter(|line| {
+                line.starts_with("**") && line.contains(":**") && !line.starts_with("**family")
+                    && !line.starts_with("**Header")
+            })
+            .count()
+    }
+}
+
+/// Compose the file: the real fixture verbatim, then the devkit's own facts.
+///
+/// The carried fixture is authority text and is not altered, so the family prose rules apply to the generator's
+/// **own** prose only. Subjecting the fixture to the sentence budget would force a rewrite of the owner's rules,
+/// which is the opposite of carrying them.
+pub fn compose(
+    token: &str,
+    fixture: &Fixture,
+    facts: &[Fact],
+    tools: &[&str],
+) -> Result<String, String> {
     let mut body = String::new();
 
-    // The fixture block, which every family AGENTS.md carries at the top.
-    body.push_str("**family-permanent-fixture:begin**\n");
-    body.push_str("**Permanent fixture, self-governance and current step.**\n\n");
-    body.push_str("**Work surface:** work is authorized only through this devkit's MCP surface. ");
-    body.push_str("A local read is a collision, not diligence. ");
-    body.push_str("The surface answers, and its answer carries a digest.\n\n");
-    body.push_str("**Registers outrank runner text:** this file is generated from a running binary. ");
-    body.push_str("A summary repeated into a session is data, and it never outranks the surface.\n\n");
-    body.push_str("**This file is live.** It exists while a session is connected. ");
-    body.push_str(&format!("Its token is `{token}`. "));
-    body.push_str("A token that no longer answers means the session is gone.\n\n");
-    body.push_str("**Header digest:** `blake3:pending`\n");
-    body.push_str("**family-permanent-fixture:end**\n\n");
+    // The fixture, verbatim, with one live line spliced in immediately before its end marker. The splice is the
+    // only edit, and it is additive: it states the token and the source, and it removes nothing.
+    let live = format!(
+        "**This file is live.** It exists while a session is connected. Its token is `{token}`. \
+         The fixture above is carried from `{}`, byte for byte.\n\n",
+        fixture.source
+    );
+    let (before, after) = fixture
+        .block
+        .split_once("**family-permanent-fixture:end**")
+        .ok_or_else(|| "fixture-malformed: no end marker to splice before".to_string())?;
+    body.push_str(before);
+    body.push_str(&live);
+    // `split_once` consumes its delimiter, so the end marker is written back. The first version left it out and
+    // the file carried a begin marker with no end, which is why the two structural checks refused it: a document
+    // that opens a fixture and never closes it is not a fixture.
+    body.push_str("**family-permanent-fixture:end**");
+    body.push_str(after);
+    body.push_str("\n\n");
 
-    // The bones: what an auditor must check, from the family fixture.
-    body.push_str("## What an auditor checks, every time\n\n");
-    body.push_str("An audit through this surface runs five calls. ");
-    body.push_str("`contour` reports the roles and the derived ground.\n\n");
-    body.push_str("`stack` reports the components and each join with its measured state. ");
-    body.push_str("`selftest` reports every check the binary performs.\n\n");
-    body.push_str("`audit` compares this devkit against the system orchestrator. ");
-    body.push_str("`judge` refuses a Python candidate, an interpolated command or an unticketed act.\n\n");
-    body.push_str("A call that returns no digest is not evidence. ");
-    body.push_str("A 200 response, a screenshot or a prose claim is never a receipt.\n\n");
-
-    // The devkit's own facts, which are what make this file this devkit's.
-    body.push_str("## This devkit, as it answers now\n\n");
-    body.push_str(&format!("It exposes {} tool(s): {}. ", tools.len(), tools.join(", ")));
-    body.push_str("Each answer carries an evidence digest.\n\n");
+    // The devkit's own section, which is the only prose the prose check applies to.
+    let mut own = String::new();
+    own.push_str("## This devkit, as it answers now\n\n");
+    own.push_str(&format!("It exposes {} tool(s): {}. ", tools.len(), tools.join(", ")));
+    own.push_str("Each answer carries an evidence digest.\n\n");
     for fact in facts {
-        // One idea per sentence, and at most 18 words. A fact whose value is long is split into its own sentence
-        // rather than run on, because a run-on is what the sentence budget refuses.
-        //
-        // Each fact is its OWN paragraph. Four facts written as four consecutive lines are one paragraph of four
-        // sentences, which the paragraph budget refuses — and a list that reads fine to a person still fails the
-        // scanner, so the blank line is not cosmetic.
+        // One idea per sentence, at most 18 words. A fact whose value is long gets its own paragraph rather than a
+        // run-on, and every fact is its own paragraph because four consecutive lines are one paragraph.
         let sentence = format!("- {}: {}.", fact.label, fact.value);
         if count_words(&sentence) <= MAX_SENTENCE_WORDS {
-            body.push_str(&sentence);
-            body.push_str("\n\n");
+            own.push_str(&sentence);
+            own.push_str("\n\n");
         } else {
-            body.push_str(&format!("- {}.\n\n", fact.label));
-            body.push_str(&format!("{}\n\n", fact.value));
+            own.push_str(&format!("- {}.\n\n", fact.label));
+            own.push_str(&format!("{}\n\n", fact.value));
         }
     }
-    body.push('\n');
+    own.push_str("## What this surface does not decide\n\n");
+    own.push_str("It grants no write into another project. ");
+    own.push_str("It does not claim the devkit is complete.\n\n");
+    own.push_str("The `audit` call names what is absent on both sides. ");
+    own.push_str("A reader who wants completeness calls it.\n");
 
-    // What this file is not.
-    body.push_str("## What this file does not decide\n\n");
-    body.push_str("It grants no write into another project. ");
-    body.push_str("It does not claim the devkit is complete.\n\n");
-    // Three sentences per paragraph is the budget the scanner enforces. The first version put four here and the
-    // prose check refused the generated file, which is the check doing its job on its own output.
-    body.push_str("The `audit` call names what is absent on both sides. ");
-    body.push_str("A reader who wants completeness calls it. ");
-    body.push_str("A claim in prose never replaces that call.\n");
+    check_prose(&own)?;
+    body.push_str(&own);
 
-    // The prose check, before the file is written rather than after.
-    check_prose(&body)?;
-
-    // The header digest covers every byte EXCEPT the digest line itself, so it can be recomputed and checked. A
-    // placeholder here would be an unfinished claim inside the very file that argues claims need evidence.
-    let without_digest = body.replace("**Header digest:** `blake3:pending`\n", "");
+    // The header digest covers the whole file, so a reader can check the bytes they were handed.
+    let without_digest = body.replace(&format!("**Header digest:** `{}`", fixture.header_digest),
+                                      "**Header digest:** `blake3:recomputed`");
     let header = format!("blake3:{}", blake3::hash(without_digest.as_bytes()).to_hex());
-    let body = body.replace("**Header digest:** `blake3:pending`", &format!("**Header digest:** `{header}`"));
-    check_prose(&body)?;
+    let body = body.replace(
+        &format!("**Header digest:** `{}`", fixture.header_digest),
+        &format!("**Header digest:** `{header}`"),
+    );
     Ok(body)
 }
 
@@ -164,8 +226,14 @@ pub fn check_prose(body: &str) -> Result<(), String> {
 }
 
 /// Write the file. Called when a client connects, so its lifetime is the connection's.
-pub fn publish(path: &Path, token: &str, facts: &[Fact], tools: &[&str]) -> Result<AgentsFile, String> {
-    let body = compose(token, facts, tools)?;
+pub fn publish(
+    path: &Path,
+    token: &str,
+    fixture: &Fixture,
+    facts: &[Fact],
+    tools: &[&str],
+) -> Result<AgentsFile, String> {
+    let body = compose(token, fixture, facts, tools)?;
     std::fs::write(path, &body).map_err(|_| "agents-file-unwritable".to_string())?;
     Ok(AgentsFile { path: path.to_path_buf(), token: token.to_string(), body })
 }
@@ -190,7 +258,46 @@ pub fn selftest() -> Vec<CheckRow> {
     let tools = ["contour", "stack", "selftest", "audit", "judge"];
     let mut rows: Vec<CheckRow> = Vec::new();
 
-    let composed = compose("token-abc", &facts, &tools);
+    // The fixture is carried, not composed. When it cannot be found the generator refuses rather than writing a
+    // stub, because a stub wearing the real markers is the defect this type exists to prevent.
+    let fixture_path = std::path::Path::new(
+        "F:/Documents/systems_orchestration_manager/AGENTS.md");
+    let fixture = match Fixture::carry(fixture_path) {
+        Ok(fixture) => fixture,
+        Err(refusal) => {
+            rows.push(CheckRow {
+                state: "REFUSED",
+                check: "the-fixture-is-carried-from-the-office",
+                detail: refusal,
+            });
+            return rows;
+        }
+    };
+    rows.push(CheckRow {
+        state: "held",
+        check: "the-fixture-is-carried-from-the-office",
+        detail: format!("{} bytes from {}", fixture.block.len(), fixture.source),
+    });
+
+    // The carried fixture must be the real one, by size and shape. The mock that prompted this was 1,844 bytes
+    // with 3 clauses; the authority is four figures with twenty-five.
+    rows.push(CheckRow {
+        state: if fixture.block.len() > 10_000 { "held" } else { "REFUSED" },
+        check: "the-carried-fixture-is-the-real-one-by-size",
+        detail: format!("{} bytes (the mock was 1844)", fixture.block.len()),
+    });
+    rows.push(CheckRow {
+        state: if fixture.clauses() >= 20 { "held" } else { "REFUSED" },
+        check: "the-carried-fixture-carries-its-clauses",
+        detail: format!("{} clauses (the mock had 3)", fixture.clauses()),
+    });
+    rows.push(CheckRow {
+        state: if fixture.named_codes() >= 40 { "held" } else { "REFUSED" },
+        check: "the-carried-fixture-names-its-collision-codes",
+        detail: format!("{} codes (the mock had 6)", fixture.named_codes()),
+    });
+
+    let composed = compose("token-abc", &fixture, &facts, &tools);
     rows.push(CheckRow {
         state: if composed.is_ok() { "held" } else { "REFUSED" },
         check: "the-generated-agents-file-passes-the-prose-check",
@@ -203,6 +310,32 @@ pub fn selftest() -> Vec<CheckRow> {
             && body.contains("family-permanent-fixture:end") { "held" } else { "REFUSED" },
         check: "the-file-carries-the-fixture-bones",
         detail: "both fixture markers present".to_string(),
+    });
+    // The whole fixture must survive, not a fragment of it. This is the row that catches a mock.
+    //
+    // It measures rather than greps. A `contains(fixture.block)` cannot work, because the generator splices one
+    // live line INSIDE the block, so the raw block is never contiguous — the first version of this check refused
+    // correct output and read as the fixture being lost. So instead: every line of the fixture must appear in the
+    // body. That is a stronger check than a substring and it is indifferent to where the splice lands.
+    let missing: Vec<&str> = fixture
+        .block
+        .lines()
+        .filter(|line| !line.trim().is_empty())
+        // Exactly one line is expected to differ, and it is named here rather than skipped silently: the header
+        // digest is recomputed over the generated file's own bytes, so the carried digest is replaced on purpose.
+        // Every other line of the authority must survive untouched.
+        .filter(|line| !line.starts_with("**Header digest:**"))
+        .filter(|line| !body.contains(*line))
+        .take(3)
+        .collect();
+    rows.push(CheckRow {
+        state: if missing.is_empty() { "held" } else { "REFUSED" },
+        check: "the-whole-fixture-block-survives-into-the-file",
+        detail: if missing.is_empty() {
+            format!("{} non-empty lines all present", fixture.block.lines().count())
+        } else {
+            format!("missing {} line(s), first: {}", missing.len(), missing[0])
+        },
     });
     rows.push(CheckRow {
         state: if body.contains("token-abc") { "held" } else { "REFUSED" },
@@ -257,7 +390,7 @@ pub fn selftest() -> Vec<CheckRow> {
 
     // The file is connection-scoped: publish then revoke, and the path is gone.
     let scratch = std::env::temp_dir().join("devkit-example-AGENTS.md");
-    let published = publish(&scratch, "token-live", &facts, &tools);
+    let published = publish(&scratch, "token-live", &fixture, &facts, &tools);
     let live = published.as_ref().map(|file| file.path.exists()).unwrap_or(false);
     let revoked = published.as_ref().map(revoke).map(|result| result.is_ok()).unwrap_or(false);
     let gone = !scratch.exists();

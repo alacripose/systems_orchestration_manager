@@ -1,0 +1,74 @@
+# kit CUA contract, measured 2026-12-03T01:22:25-07:00
+
+$ sha256sum target/release/devkit-example.exe
+60980f22cbaa923fd51cc7d83f61391cb5ddf7d3f934233574a37816055f483b *../target/release/devkit-example.exe
+
+$ devkit-example.exe selftest | tail -3
+held      a-non-loopback-peer-is-refused     192.168.0.15
+
+62/62 held
+
+$ selftest rows by module
+63
+held      transport-not-https                transport-not-https
+held      the-cursor-target-does-not-take-focus focused=false
+held      non-streamed-format-fires          Err("non-streamed-format")
+
+$ grep -c Act::check src
+../src/agents.rs:0
+../src/contour.rs:0
+../src/cursor.rs:0
+../src/envelope.rs:0
+../src/main.rs:0
+../src/manifest.rs:14
+../src/mcp.rs:0
+../src/stack.rs:0
+../src/stream.rs:0
+../src/surface.rs:0
+
+$ grep -c visitor/seat/identity src
+../src/agents.rs:0
+../src/contour.rs:2
+../src/cursor.rs:0
+../src/envelope.rs:2
+../src/main.rs:0
+../src/manifest.rs:0
+../src/mcp.rs:1
+../src/stack.rs:0
+../src/stream.rs:0
+../src/surface.rs:0
+../src/transport.rs:0
+
+$ tools from the MCP handshake
+{
+  "tools": [
+    "contour",
+    "stack",
+    "selftest",
+    "audit",
+    "judge"
+  ],
+  "contour": {
+    "roles": 10,
+    "frame": {
+      "identity": "popit",
+      "stroke": 0.62,
+      "width": 1.5
+    },
+    "material": {
+      "name": "paper",
+      "opacity": 0.52,
+      "rim": 0.38
+    },
+    "motion": {
+      "name": "reveal",
+      "millis": 220
+    },
+    "digest": "blake3:f10701e5fc79e5f1e7ad981ac3dff887275c52e337a634361cc3380c9d0f92f9"
+  }
+}
+
+$ stream selftest calls collected by main.rs
+30:    rows.extend(cursor::selftest());
+31:    rows.extend(manifest::selftest());
+40:    for row in stream::selftest() {

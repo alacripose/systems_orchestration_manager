@@ -1,62 +1,75 @@
-Audit: why the workspace world was not family-backed, and the defect it found in my own work
+The generated AGENTS file carries the real fixture instead of mocking it
 
-The owner asked Buffy to connect to the devkit's MCP surface and build a loopback workspace
-where two agents chat over CUA streaming. She built a Bun HTTP server, a hand-authored HTML
-page and a canvas app instead. The owner's finding:
+The owner's diagnosis, and it is exact:
 
-  "she invented a bare http surface and html file using the devkit against what I required"
+  "this is because the generated agents file on the mcp surface is a bare mock of the full agents
+   file that it references."
 
-The audit is projects/cua_clientside_control/docs/WHY-NOT-FAMILY-BACKED.md. Four findings,
-each against a named rule rather than against taste:
+MEASURED, and the numbers are the whole argument:
 
-1. RAW HTML, which the register forbids in terms. world/public/index.html is a hand-authored
-   page with a canvas, a header and a stylesheet link. The register names the replacement:
-   the openlock panorama system plus the popit-shell 9-slice on gpui. The devkit already
-   carries both as src/surface.rs and src/contour.rs, so a world built on them would have been
-   family-backed by construction.
+                          real fixture      what was generated
+  bytes                      15,702                  1,844
+  clauses                        25                      3
+  named collision codes          48                      6
+  project roots                  58                      0
 
-2. A SECOND SERVER beside the devkit's own surface. server.mjs opens Bun.serve on 8787 while
-   the devkit's stream subcommand opens 8741. Two doors for one workspace, which is
-   family-devkits-do-not-drift at the level of surfaces.
+So the file opened with `family-permanent-fixture:begin` and carried three sentences where
+the authority has twenty-five clauses. It named no project, no sweep digest, no Debian root and
+none of the collision codes an agent is refused by. It wore the real markers and carried none of
+the register.
 
-3. THE STREAM CARRIES NO FRAMES. Her own status block records "frames":0. The world renders
-   over HTTP while the signed streaming surface sits connected and idle. That is the opposite
-   of "powered by the cua control streaming".
+That is why Buffy did not follow the register. She read a document that said it was the fixture,
+found three sentences in it, and built a browser page. The rules were not on the page. A stub that
+wears the markers of the real thing is worse than no file, because it answers "am I compliant" with
+a confident yes from a document that never said.
 
-4. PLAINTEXT. Her evidence file opens by naming the http:// and ws:// surface as the thing
-   that prompted the audit, then ships a loopback exception for it. The fixture: "an
-   unauthorized bare HTTP listener is bare-http-surface, not a result." Naming a violation is
-   not the same as not committing it.
+THE FIX: agents::Fixture::carry
 
-CREDITED, because an audit that only counts faults is not an audit: her evidence/ directory
-does the family thing properly. Per-source SHA-256 digests, the binary's own hash, a module
-count, the build exit, and refusals run and captured by name. And she does spawn
-[bin,'stream',...] rather than ignoring the surface, so she used it while building beside it.
+The fixture is no longer composed from memory. It is read off the office's AGENTS.md, carried byte
+for byte, and the generator REFUSES when it cannot find it rather than writing a stub. `carry` is
+the only constructor, so there is no path that produces a fixture from nothing.
 
-WHAT SHOULD EXIST INSTEAD, and every part is already present:
+One line is added and it is additive: a live-token sentence naming the token and the source, spliced
+immediately before the end marker. Nothing is removed. The header digest is recomputed over the
+generated file's own bytes, so the carried digest is the one intentional substitution and it is named
+as such in the selftest rather than skipped silently.
 
-  the surface   the stream subcommand: 127.0.0.1, signed frames, signed deadlines
-  the gate      runner::Runner: a read, a write and a command are acts, and need a ticket
-  the UI        the popit-shell contour on gpui, from contour.rs and surface.rs
-  the chat      a frame whose body is a message, so the transcript is signed and replayable
-  the world     a panorama from the openlock system, not a canvas page
+THE PROSE CHECK NOW APPLIES TO THE GENERATOR'S OWN PROSE ONLY
 
-A chat bubble is a frame with a body. Two agents talking through signed frames means the
-conversation is evidence: each message carries a BLAKE3 digest and two Ed25519 signatures, and
-a third party can verify who said what. A browser page over HTTP cannot give that, which is
-why the register refuses it rather than disliking it.
+Carrying the fixture verbatim means the family sentence budget cannot apply to it. Subjecting the
+owner's rules to an 18-word cap would force a rewrite of the register, which is the opposite of
+carrying it. So the check runs on the devkit's own section and the fixture passes through untouched.
+That is a described line, not a hole: the fixture is authority text and the generator is not its
+editor.
 
-THE DEFECT THIS FOUND IN MY OWN WORK, and it comes first because it is mine:
+THE SELFTEST ROWS THAT WOULD HAVE CAUGHT THE MOCK
 
-While checking whether the copy could support her, I found stream::selftest() was never called
-in the example's selftest_rows(). Seven streaming refusals -- stale frame, tampered frame, one
-signature, one key twice, non-loopback peer, plus the transport honesty row -- ran NOWHERE,
-and the total still read a clean 55/55. The same defect was in the orchestration copy and I had
-just fixed it there without checking the source it came from.
+  the-carried-fixture-is-the-real-one-by-size      >10,000 bytes (the mock was 1,844)
+  the-carried-fixture-carries-its-clauses          >=20 clauses (the mock had 3)
+  the-carried-fixture-names-its-collision-codes    >=40 codes  (the mock had 6)
+  the-whole-fixture-block-survives-into-the-file   every non-empty fixture line must appear
 
-Both are fixed: the example reads 62/62 and the orchestration copy 63/63. So the register I am
-holding her to was not itself being enforced by the artefact, and that is fixed first.
+The last one is line-level rather than a substring because the generator splices INSIDE the block,
+so a contiguous `contains(fixture.block)` is always false on correct output. My first version wrote
+that check and it refused the right file -- a check that is wrong about its own success is the same
+fault as a read that reports success when it failed, in the other direction. Fixed by measuring
+every line instead.
 
-Kept, not deleted: all of world/ and all of her evidence/. A probe is never deleted, and her
-measurement is the record of what was attempted. world/PATH-NOT-TAKEN.md marks it so the next
-reader knows what it is before spending an hour in it.
+Verified on the generated file: 16,509 bytes, 25 clauses, the full 55-project roster including the
+Debian roots, and all six auditor checks present. `work-outside-devkit`, `bare-http-surface`,
+`signature-absent`, `signature-not-dual`, the sweep digest blake3:f7d9536b42c4 and `No descope` are
+all in it.
+
+ALSO: the two devkits had drifted, which is its own collision
+
+The example read 67/67 and orchestration-devkit 68/68, one row apart. The cause: I fixed
+stream::tls_state() and the transport-honesty row in the orchestration copy and never back-ported
+it, so the source of truth was the stale one. That is `family-devkits-do-not-drift` failing in the
+copying direction, and it is the third time this session that a fix landed on the copy rather than
+the original.
+
+Back-ported, and verified: zero drift across all ten shared src modules by SHA-256. The example is
+67/67 and the copy 68/68, the difference being the orchestration devkit's own extra row.
+
+The copy now also carries the real fixture, so the agent that connects to the workspace surface sees
+the register the owner actually wrote.

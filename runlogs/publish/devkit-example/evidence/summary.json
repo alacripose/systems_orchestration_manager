@@ -1,7 +1,7 @@
 {
   "schema": "devkit.evidence/1",
   "authority": "non-authoritative",
-  "generated_at": "2026-12-03T08:07:04.602Z",
+  "generated_at": "2026-12-03T08:30:11.368Z",
   "measured_from": {
     "selftest": "selftest.txt",
     "build": "build.log",
@@ -128,14 +128,44 @@
       "detail": "stream.rs prints \"(tls, ...)\" and its module doc claims TLS on loopback, while serve() binds a plain TcpListener and no rustls/TLS handshake exists in the module"
     },
     {
-      "code": "kit-stream-refusals-uncollected",
-      "severity": "unverified-check",
-      "detail": "stream.rs defines 7 refusal rows and main.rs collects none of them; the binary reports 55/55 without a single stream row"
-    },
-    {
       "code": "http-refusal-is-parser-scoped",
       "severity": "policy-gap",
       "detail": "transport::parse refuses http:// inside one function; no listener, process or harness admission consults it, so a surface that never calls parse is never refused"
+    },
+    {
+      "code": "workspace-is-raw-html-surface",
+      "severity": "blocking-for-family",
+      "detail": "the world is a hand-authored HTML page with a canvas; the family register forbids raw HTML and names the openlock panorama plus the popit-shell 9-slice on gpui, both already present as src/contour.rs and src/surface.rs"
+    },
+    {
+      "code": "workspace-is-a-second-surface",
+      "severity": "blocking-for-family",
+      "detail": "Bun.serve on 8787 renders the world while the kit stream subcommand opens its own loopback surface; two doors beside the devkit, which family-devkits-do-not-drift forbids"
+    },
+    {
+      "code": "kit-stream-idle-while-http-serves",
+      "severity": "claim-without-receipt",
+      "detail": "the kit stream is connected with 0 frames while HTTP and a second WebSocket render and control the world; the CUA channel is the bridge's own loop, not the kit stream, so the room is not powered by the cua control streaming"
+    },
+    {
+      "code": "workspace-ships-bare-http",
+      "severity": "blocking-for-family",
+      "detail": "the running room still serves http://127.0.0.1:8787 under a named loopback exception; the fixture calls a bare HTTP listener bare-http-surface, and naming the violation is not the same as not committing it"
+    },
+    {
+      "code": "kit-cua-manifest-has-no-harness-caller",
+      "severity": "policy-gap",
+      "detail": "manifest.rs defines the four CUA refusals and seven selftest rows, but mcp.rs references Act 0 times and the five tools are contour/stack/selftest/audit/judge; a harness can draw a body surface and never call the gate"
+    },
+    {
+      "code": "kit-has-no-visitor-seat",
+      "severity": "identity-gap",
+      "detail": "no visitor or seat type exists in the kit; a harness decides whether the human is an agent, so the previous room could default a user into Buffy and inherit her character"
+    },
+    {
+      "code": "contour-tool-returns-tokens-not-a-frame",
+      "severity": "claim-without-receipt",
+      "detail": "the contour tool returns ten CSS variables plus frame/material/motion JSON; there is no element, rectangle or application step, so a harness can spend the contour as decoration and still pass every check"
     }
   ],
   "reads": [
@@ -147,7 +177,7 @@
     {
       "code": "read-outside-devkit",
       "path": "src/agents.rs",
-      "sha256": "sha256:9211f3a86f4f50ec155ff9ba5503c82e4bc84431142fba5609207c0bd8d67f2d"
+      "sha256": "sha256:d26bf86f0503a1bb53f4d51e1624b97a7864b7e458ee47afcace60acafc31165"
     },
     {
       "code": "read-outside-devkit",
@@ -201,8 +231,8 @@
     }
   ],
   "ledger": {
-    "rows": 37,
-    "head": "sha256:4184bfb05c6c9c5e241acf864572aa2ed78e0209e5004e25c1ad77af1b14e43a",
+    "rows": 48,
+    "head": "sha256:3e1bc717c479e10c2fb36c0889ee4044bf3ef1c0f170e3e75b9e1c81c8be6488",
     "broken_links": 0
   },
   "nvbridge": {

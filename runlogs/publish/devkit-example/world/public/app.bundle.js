@@ -955,6 +955,8 @@ var S = {
   chat: [],
   devkit: null,
   cua: { frames: 0, peers: new Map, live: new Map },
+  permit: null,
+  pending: null,
   lastSent: 0,
   lastMove: { x: 0, y: 0 },
   toast: null,
@@ -1013,6 +1015,8 @@ function handle(message) {
       S.me = message.agent.id;
       S.self.x = message.agent.x;
       S.self.y = message.agent.y;
+      send({ type: "cua", kind: "move", x: Math.round(S.self.x), y: Math.round(S.self.y) });
+      setTimeout(() => send({ type: "cua", kind: "move", x: Math.round(S.self.x), y: Math.round(S.self.y) }), 40);
       if (message.agent.role === "agent")
         localStorage.setItem("world.as", S.me);
       else
@@ -1780,8 +1784,20 @@ $("#code").addEventListener("scroll", () => {
   $("#gutter").scrollTop = $("#code").scrollTop;
 });
 var drawing = false;
+function sendAct(act) {
+  document.activeElement?.blur();
+  const permit = S.permit;
+  if (permit && permit.pad === act.pad && permit.until > Date.now()) {
+    send(act);
+    return;
+  }
+  S.pending = act;
+  $("#permitpad").textContent = act.pad;
+  $("#permit").hidden = false;
+  toast("CUA act waiting for your permission");
+}
 $("#clear").addEventListener("click", () => {
-  send({ type: "cua", kind: "key", pad: "draw", key: "Clear" });
+  sendAct({ type: "cua", kind: "key", pad: "draw", key: "Clear" });
   toast("clear requested over CUA");
 });
 function padPoint(event) {
@@ -1795,20 +1811,20 @@ padCanvas.addEventListener("pointerdown", (event) => {
   padCanvas.setPointerCapture(event.pointerId);
   drawing = true;
   const point = padPoint(event);
-  send({ type: "cua", kind: "pointer", pad: "draw", x: point.x, y: point.y, down: true });
+  sendAct({ type: "cua", kind: "pointer", pad: "draw", x: point.x, y: point.y, down: true });
 });
 padCanvas.addEventListener("pointermove", (event) => {
   if (!drawing)
     return;
   const point = padPoint(event);
-  send({ type: "cua", kind: "pointer", pad: "draw", x: point.x, y: point.y, down: true });
+  sendAct({ type: "cua", kind: "pointer", pad: "draw", x: point.x, y: point.y, down: true });
 });
 padCanvas.addEventListener("pointerup", (event) => {
   if (!drawing)
     return;
   drawing = false;
   const point = padPoint(event);
-  send({ type: "cua", kind: "pointer", pad: "draw", x: point.x, y: point.y, down: false });
+  sendAct({ type: "cua", kind: "pointer", pad: "draw", x: point.x, y: point.y, down: false });
 });
 function renderPad() {
   const width = 360;
@@ -2084,7 +2100,23 @@ for (const button of $$(".tabs button")) {
 }
 $("#chatform").addEventListener("submit", (event) => event.preventDefault());
 $("#chatsend").addEventListener("click", () => {
-  send({ type: "cua", kind: "key", pad: "chat", key: "Enter" });
+  sendAct({ type: "cua", kind: "key", pad: "chat", key: "Enter" });
+});
+$("#permitallow").addEventListener("click", () => {
+  const act = S.pending;
+  $("#permit").hidden = true;
+  S.pending = null;
+  if (!act)
+    return;
+  send({ type: "permit", pad: act.pad });
+  S.permit = { pad: act.pad, until: Date.now() + 5 * 60 * 1000 };
+  send(act);
+  toast(`permitted ${act.pad} over CUA`);
+});
+$("#permitdeny").addEventListener("click", () => {
+  $("#permit").hidden = true;
+  S.pending = null;
+  toast("CUA act declined");
 });
 $("#logtoggle").addEventListener("click", () => {
   const log = $("#log");
@@ -2113,7 +2145,7 @@ window.addEventListener("keydown", (event) => {
   const key = event.key;
   if (key === "Backspace" || key === "Enter" || key === "Tab" || key.length === 1) {
     event.preventDefault();
-    send({ type: "cua", kind: "key", pad, key });
+    sendAct({ type: "cua", kind: "key", pad, key });
   }
 });
 canvas.addEventListener("pointermove", (event) => {
@@ -2145,6 +2177,10 @@ window.world = {
   tick: (dt = 0.016) => {
     update(dt);
     render(performance.now() / 1000);
+  },
+  permit: (pad) => {
+    send({ type: "permit", pad });
+    S.permit = { pad, until: Date.now() + 5 * 60 * 1000 };
   }
 };
 applyPads();

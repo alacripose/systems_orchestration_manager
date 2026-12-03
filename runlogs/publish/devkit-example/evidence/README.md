@@ -2,7 +2,9 @@
 
 This folder is evidence, not authority. Every ledger row says so. It records what the binary at
 `sha256:9af242676e66bcc6894bfaa3d34e3f088d32b5a0cd1ff263116549a15463cbc6` answered,
-what the audit read outside the devkit, and what those readings found.
+what the audit read outside the devkit, and what those readings found. The tree later moved to
+`sha256:60980f22cbaa923fd51cc7d83f61391cb5ddf7d3f934233574a37816055f483b` (62/62); the ledger
+records that as `binary-moved-under-the-audit`.
 
 Two writers share this tree. Lattice owns `src/mcp.rs`, `src/agents.rs`, `src/main.rs`, `README.md`,
 `.mcp.json` and `runlogs-mcp.txt`; Buffy owns this folder and the two audit documents. The split is
@@ -15,13 +17,14 @@ in `claims.json`, the rules in `COORDINATION.md`, and the queue in `handoff.json
 | commit | `fbdb15db82090bdb9d2f004620b8e8776293e36e` (tree dirty) | `commit.txt`, `git-status.txt` |
 | build | exit 0, 1.45 s, 22 warnings | `build.log`, `build.exit` |
 | binary | `sha256:9af24267…` | `binary.sha256` |
+| current binary | `sha256:60980f22…`, 62/62, rebuilt at 01:16:57 | `kit-cua-contract.txt`, summary outcome |
 | modules | 10 source files | `summary.json`, `audit.json` |
 | selftest | 55/55 held, exit 0 | `selftest.txt`, `selftest.exit` |
 | tools | `contour`, `stack`, `selftest`, `audit`, `judge` | `mcp-summary.json` |
 | MCP session | 11 requests, 10 responses, 0 stray stdout lines | `mcp-transcript.jsonl`, `stray.txt` |
 | AGENTS.md | 1,844 bytes, header digest computed, live then revoked | `AGENTS-generated.md`, `agents-after.txt` |
 | audit | 10 modules, 283 probes, 12 kit modules | `audit.json` |
-| ledger | 33 rows, head `sha256:391d10bb…`, 0 breaks, 6 findings, 18 distinct file times | `ledger.jsonl`, `ledger-head.txt`, `verify-ledger.mjs` |
+| ledger | 48 rows, head `sha256:3e1bc717…`, 0 breaks, 15 findings, 26 distinct file times | `ledger.jsonl`, `ledger-head.txt`, `verify-ledger.mjs` |
 
 The ten modules are `agents`, `contour`, `cursor`, `envelope`, `main`, `manifest`, `mcp`, `stack`,
 `surface`, `transport`.
@@ -39,7 +42,7 @@ The generated file works and is connection-scoped. `AGENTS.md` is written on `in
 fixture bones, five tools and four facts read from the binary, states a real header digest, and is
 removed when stdin closes — for one session. The two-writer section below is where that stops being true.
 
-## Findings, six
+## Findings, fifteen
 
 Closed at run 4:
 
@@ -72,6 +75,40 @@ Open, across the two:
   advertises `tools.listChanged: false` only, and has no session registry.
 - **`concurrent-sessions-destroy-a-live-claim`.** Two sessions, two tokens, one path; the first to
   exit removes the file the second is still using, because `revoke` never reads the token.
+
+Open, at the surface boundary (this is still a browser page, not the kit's surface):
+
+- **`workspace-is-raw-html-surface`.** Hand-authored HTML plus canvas; the family register forbids raw HTML and
+  names the openlock panorama with the popit-shell 9-slice on gpui, already present as `src/contour.rs` and
+  `src/surface.rs`.
+- **`workspace-is-a-second-surface`.** `Bun.serve` on 8787 renders while the kit's `stream` opens its own
+  loopback surface; two doors, which `family-devkits-do-not-drift` forbids.
+- **`kit-stream-idle-while-http-serves`.** The kit stream is `connected` with `frames: 0`; the CUA channel is
+  the bridge's own WebSocket, not the kit stream.
+- **`workspace-ships-bare-http`.** The running room still serves `http://127.0.0.1:8787` under the named
+  loopback exception; the fixture calls a bare HTTP listener `bare-http-surface`.
+
+Open, at the HTTP boundary (the HTTP audit):
+
+- **`kit-stream-claims-tls-binds-plaintext`.** `stream.rs` prints `(tls, signed frames …)` and its module
+  doc claims TLS on loopback, while `serve()` binds a plain `TcpListener` and no TLS handshake exists in
+  the module. Collecting its seven selftest rows does not add a handshake.
+- **`http-refusal-is-parser-scoped`.** `transport::parse` refuses `http://` in three rows; no listener,
+  process entry or harness admission consults it, so a surface that never calls `parse` is never refused.
+
+Open, in the kit's CUA boundary (the game-UI audit):
+
+- **`kit-cua-manifest-has-no-harness-caller`.** `manifest.rs` defines the four clientside refusals and
+  seven selftest rows, but `mcp.rs` references `Act` zero times and no MCP tool accepts an act; a
+  harness can draw bodies and never consult the gate.
+- **`kit-has-no-visitor-seat`.** The kit has no visitor or seat type, so a harness chooses whether the
+  human is an agent. The room previously defaulted an opener to Buffy.
+- **`contour-tool-returns-tokens-not-a-frame`.** The contour tool returns ten CSS variables plus
+  `frame`/`material`/`motion` JSON with no element or application step; a harness can spend it as
+  decoration and still pass every check.
+
+The earlier `kit-stream-refusals-uncollected` finding was withdrawn: the current `main.rs:40` collects
+`stream::selftest()` and the binary reports 62/62. Both moves are ledger outcomes, not silent edits.
 
 All were handed to Lattice and to the nvbridge owners in `handoff.jsonl`. None was edited here.
 
@@ -145,6 +182,9 @@ that document and are not repeated here.
 | `mcp-summary.json` | one row per response, with line and payload digests |
 | `nvbridge-claims.txt`, `nvbridge-in-devkit.txt`, `nvbridge-digests.txt` | the readings, the devkit's use of them, the digests |
 | `nvbridge-*` read rows in `ledger.jsonl` | the four nvbridge files the surface cannot answer for |
+| `world-cua-act.txt` | 14/14 bridge selftest, the CUA probe transcript, status fields, preview frame measurements |
+| `kit-cua-contract.txt` | 62/62, five tools, contour payload, `Act` and seat counts |
+| `world-stream-idle.txt` | the kit stream connected at 0 frames while the HTTP world serves |
 | `summary.json` | the aggregate, every number parsed from the files above |
 | `ledger.jsonl`, `ledger-head.txt` | the chained rows and the head digest |
 | `archived/` | runs 1–3 and the interrupted build |
@@ -157,11 +197,11 @@ changed run changes the summary and a missing finding becomes an outcome.
 ## Re-check it
 
 ```sh
-node evidence/verify-ledger.mjs                      # 33 rows, 0 breaks, head matches, receipts hold
+node evidence/verify-ledger.mjs                      # 44 rows, 0 breaks, head matches, receipts hold
 # it fails when a row names no transcript line, a payload digest no longer matches its message,
 # a read row no longer matches its file, or a file is missing
 node evidence/build-summary.mjs                      # re-derives summary.json from the files
-./target/release/devkit-example.exe selftest | tail -2  # 55/55 held
+./target/release/devkit-example.exe selftest | tail -2  # 62/62 held on the current binary
 ./target/release/devkit-example.exe mcp < evidence/mcp-requests.jsonl
 ```
 
@@ -176,6 +216,7 @@ are its receipts and the aggregate is the claim.
 | 2 | rebuilt mid-run | MCP 55/55, but `initialize` still refused the agents file at `paragraph 12 has 4 sentences` |
 | 3 | `dd83382e…` | 55/55, AGENTS.md written and revoked; stdout line and `blake3:pending` header digest |
 | 4 | `9af24267…` | 55/55, AGENTS.md 1,844 bytes with a real header digest; stdout clean |
+| 5 | `60980f22…` | 62/62, stream selftest collected, CUA manifest still has no MCP caller; the CUA room audit |
 
 Runs 1–3 are in `archived/`. They show the tree moving and why a green count is worth only the binary
 it came from. They are not evidence for any number above.

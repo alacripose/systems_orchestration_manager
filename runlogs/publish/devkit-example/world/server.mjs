@@ -75,6 +75,17 @@ function policySelftest() {
   add('agent-seat-needs-an-explicit-name', requestedSeat('lattice') === 'lattice', 'as: lattice');
   add('direct-pad-mutation-is-refused', REFUSE.directPad === 'dom-mutation-not-cua', REFUSE.directPad);
   add('body-control-is-cua-only', REFUSE.body === 'body-control-not-cua', REFUSE.body);
+  const act = {
+    kind: 'key',
+    pad: 'note',
+    target: { focused: false },
+    deadline: { started_ms: Date.now(), expires_ms: Date.now() + 1500 },
+  };
+  const permitted = { permit: { pad: 'note', expires_ms: Date.now() + 60000 } };
+  add('permission-prompt-absent-fires', actRefusal({ permit: null }, act, 2) === 'permission-prompt-absent', 'no permit');
+  add('focus-stolen-fires', actRefusal(permitted, { ...act, target: { focused: true } }, 2) === 'focus-stolen', 'focused target');
+  add('non-streamed-format-fires', actRefusal(permitted, act, 1) === 'non-streamed-format', 'one frame');
+  add('probe-stale-fires', actRefusal(permitted, { ...act, deadline: { started_ms: 1, expires_ms: 2 } }, 2) === 'probe-stale', 'expired');
   add('loopback-is-permitted', permitHost('127.0.0.1').ok, '127.0.0.1');
   add('a-wildcard-peer-is-refused', permitHost('0.0.0.0').refusal === 'non-loopback-peer-refused', '0.0.0.0');
   add('a-lan-peer-is-refused', permitHost('192.168.1.10').refusal === 'non-loopback-peer-refused', '192.168.1.10');
@@ -525,7 +536,7 @@ function welcome(socket) {
       you,
       pads,
       chat: chat.slice(-80),
-      agents: [...agents.values()],
+      agents: liveAgentList(),
       devkit: devkitStatus(),
       cua_keys: CUA_KEYS,
       world: { width: 1600, height: 1000 },
@@ -533,8 +544,22 @@ function welcome(socket) {
   );
 }
 
+// A seat whose socket is gone is not a body in the room. Visitors disappear; the two agents stay
+// as a labelled away.
+function liveAgentList() {
+  const live = new Set();
+  for (const socket of sockets) {
+    const id = socket.data?.agent;
+    if (id) live.add(id);
+  }
+  for (const [id, agent] of agents) {
+    if (agent.online && !live.has(id)) agent.online = false;
+  }
+  return [...agents.values()].filter((agent) => agent.online || agent.id === 'buffy' || agent.id === 'lattice');
+}
+
 function presence() {
-  broadcast({ type: 'agents', agents: [...agents.values()] });
+  broadcast({ type: 'agents', agents: liveAgentList() });
 }
 
 const plan = transportPlan();
@@ -769,11 +794,11 @@ function socketAgent(socket) {
 function actRefusal(agent, body, framesBefore) {
   const permit = agent.permit;
   if (body.kind !== 'move') {
-    if (!permit || permit.expires_ms < now() || permit.pad !== body.pad) return 'permission-prompt-absent';
+    if (!permit || permit.expires_ms < Date.now() || permit.pad !== body.pad) return 'permission-prompt-absent';
   }
   if (body.target?.focused) return 'focus-stolen';
   if (body.kind !== 'move' && framesBefore < 2) return 'non-streamed-format';
-  if (!body.deadline || body.deadline.expires_ms <= body.deadline.started_ms || now() > body.deadline.expires_ms) {
+  if (!body.deadline || body.deadline.expires_ms <= body.deadline.started_ms || Date.now() > body.deadline.expires_ms) {
     return 'probe-stale';
   }
   return null;

@@ -213,6 +213,18 @@ button { font: inherit; cursor: pointer; }
   background: rgba(0, 0, 0, 0.18); font: 12px/1.55 "Cascadia Code", Consolas, monospace;
   overflow: hidden; user-select: none;
 }
+#note, #code, #chatinput { pointer-events: none; }
+
+.permit {
+  position: fixed; left: 50%; top: 96px; transform: translateX(-50%);
+  width: min(460px, calc(100vw - 32px));
+  background: rgba(20, 27, 36, 0.98); border: 1px solid var(--popit-line, #8b6a4b);
+  border-radius: 12px; padding: 14px 16px; z-index: 30;
+  box-shadow: 0 20px 46px rgba(0, 0, 0, 0.5);
+}
+.permit p { margin: 0 0 10px; font-size: 13px; line-height: 1.45; }
+.permit div { display: flex; gap: 8px; justify-content: flex-end; }
+
 #code { border: none; border-radius: 0; resize: none; padding: 12px; height: 100%; }
 
 .cards { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
