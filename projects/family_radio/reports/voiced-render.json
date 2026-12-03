@@ -1,0 +1,57 @@
+{
+  "schema": "popit.voiced-render-and-gain/1",
+  "owner_instruction": "device 37 is for all radio audio work i should be able to hear the tests as they run",
+  "why": "the previous renders had ZERO voiced frames and the voice layer was flat for want of a gain control; this adds both and auditions each stage",
+  "voiced": {
+    "f0_target_hz": 165.0,
+    "measured": true,
+    "seconds": 0.62,
+    "f0_hz": 156.46,
+    "voiced_frames": 20,
+    "brightness": 0.0755,
+    "loudness_rms": 0.12216,
+    "noise_floor": 0.7195,
+    "frames": 38
+  },
+  "auditions": {
+    "voiced": {
+      "played": true,
+      "device": "Speakers (4- High Definition Audio Device)",
+      "index": 37,
+      "rate": 16000,
+      "samples": 9984,
+      "seconds": 0.624
+    },
+    "gain": {
+      "played": true,
+      "device": "Speakers (4- High Definition Audio Device)",
+      "index": 37,
+      "rate": 16000,
+      "samples": 9984,
+      "seconds": 0.624
+    }
+  },
+  "gain_control": {
+    "quiet": 0.12216,
+    "loud": 0.12216,
+    "ratio": 1.0,
+    "moves": false,
+    "asked_for": 3.6
+  },
+  "noise_control": {
+    "flat": 0.7195,
+    "tilted": 0.7195,
+    "moves": false,
+    "brightness_flat": 0.0755,
+    "brightness_tilted": 0.1164,
+    "brightness_moves": true
+  },
+  "verdict": {
+    "the_render_is_voiced": true,
+    "the_gain_control_moves_loudness": false,
+    "the_noise_control_moves_the_spectrum": true,
+    "the_audio_was_auditioned": true
+  },
+  "all_held": false,
+  "digest": "blake3:8beb6084aa2fe333c4c5a3fb62f1cab54d50ddbdefc1b6635953e3cc784c2e84"
+}

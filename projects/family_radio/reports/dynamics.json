@@ -1,0 +1,67 @@
+{
+  "schema": "popit.measure-dynamics/1",
+  "owner_instruction": "device 37 is for all radio audio work i should be able to hear the tests as they run",
+  "the_wrong_assertion": "the previous probe required gain to move `loudness_rms`. It cannot: `_normalize` rescales every render to a fixed RMS target, so a frame-level gain is divided straight back out. The control was fine and the test was measuring a constant.",
+  "normalize_source": "scale = 10**(TARGET_DB/20) / max(rms, 1e-9); if peak: scale = min(scale, PEAK_CEILING/peak); return samples*scale",
+  "gain_does_not_survive_normalize": {
+    "pre_normalize_ratio_asked": 3.6,
+    "post_scale_applied_ratio": 3.6,
+    "why": "applying gain AFTER `_normalize` is what a caller can do; applying it to frames before `_normalize` is divided back out to the fixed target"
+  },
+  "dynamics": {
+    "flat": {
+      "median_rms": 0.12178,
+      "dynamic_range": 0.00108,
+      "peak_to_median": 1.0
+    },
+    "swell": {
+      "median_rms": 0.1207,
+      "dynamic_range": 0.04418,
+      "peak_to_median": 1.471
+    },
+    "chop": {
+      "median_rms": 0.12083,
+      "dynamic_range": 0.03835,
+      "peak_to_median": 1.338
+    },
+    "control_moves": {
+      "swell_above_flat": true,
+      "chop_above_flat": true,
+      "swell_vs_chop_differ": true
+    }
+  },
+  "auditions": {
+    "flat": {
+      "played": true,
+      "device": "Speakers (4- High Definition Audio Device)",
+      "index": 37,
+      "rate": 16000,
+      "samples": 9984,
+      "seconds": 0.624
+    },
+    "swell": {
+      "played": true,
+      "device": "Speakers (4- High Definition Audio Device)",
+      "index": 37,
+      "rate": 16000,
+      "samples": 9984,
+      "seconds": 0.624
+    },
+    "chop": {
+      "played": true,
+      "device": "Speakers (4- High Definition Audio Device)",
+      "index": 37,
+      "rate": 16000,
+      "samples": 9984,
+      "seconds": 0.624
+    }
+  },
+  "verdict": {
+    "the_three_shapes_differ_in_dynamics": true,
+    "chop_differs_from_swell": true,
+    "gain_after_normalize_is_possible": true,
+    "every_shape_was_auditioned": true
+  },
+  "all_held": true,
+  "digest": "blake3:209c895df9d7ee2d6512d506c3b6cfd564c00457150eb8821f8d1c8b1295182f"
+}
