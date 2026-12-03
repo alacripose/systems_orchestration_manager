@@ -2,11 +2,11 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 954,
-    "head": "blake3:4e8d63e6c2bc0db02bb299e8519922c730e61c220c301292f7c83c10d9d7c37c",
+    "rows": 964,
+    "head": "blake3:1441551d1067394698a7abf26b92cc34860b9e03562318de4603ef088a11880f",
     "by_kind": {
-      "act": 452,
-      "call": 484,
+      "act": 454,
+      "call": 492,
       "collision": 16,
       "retraction": 1,
       "turn": 1
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "954 rows, head blake3:4e8d63e6c2bc0db02bb",
+      "detail": "964 rows, head blake3:1441551d1067394698a",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=452 call=484",
+      "detail": "act=454 call=492",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": false,
-      "detail": "245 accounted, 312 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md', 'projects/cua_clientside_control/framework/.gitignore', 'projects/cua_clientside_control/framework/Cargo.lock', 'projects/cua_clientside_control/framework/gater-err.log']",
+      "detail": "247 accounted, 312 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md', 'projects/cua_clientside_control/framework/.gitignore', 'projects/cua_clientside_control/framework/Cargo.lock', 'projects/cua_clientside_control/framework/gater-err.log']",
       "code": "act-outside-kit"
     },
     {
@@ -55,5 +55,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:fdfef851f44eccd51cf791608c502f987b969500718980c6aad613c2b5e15b7c"
+  "digest": "blake3:0d3e1848834a280c4e77f797aa4e2157fdb57e93bdfbdde3410936ad77958587"
 }

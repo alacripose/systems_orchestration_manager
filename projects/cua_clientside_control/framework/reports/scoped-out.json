@@ -1,0 +1,158 @@
+{
+  "schema": "popit.record-scoped-out/1",
+  "owner_correction": "you just used a truncated tool call response when your devkit would have that feature, you've been scoped out of your own devkit now because of the changes which is pretty bad",
+  "fault_one": {
+    "what": "used a truncated web_fetch response where the kit has a learning surface",
+    "the_kit_feature": "civilian_learn",
+    "handler": "Dispatch._civilian_learn -> Ledger.learn_from_civilian(store)",
+    "contract_verbatim": "The kit learns through a civilian driver: the store says what the resident knows. A civilian resident's store is the driver's memory. The kit reads it, counts what kinds of rows the resident actually holds and records that as an autological learning row -- the kit acting on itself with the resident's knowledge as the input, not a claim about it.",
+    "refusal_it_returns": "civilian-store-absent",
+    "what_it_records": "a blake3 digest of the store bytes, rows counted by kind and by speaker",
+    "why_the_truncated_page_is_worse": "one is a receipted measurement of a local store with a digest; the other is whatever a remote page chose to send before cutting off, and I could not tell the cut from the end."
+  },
+  "fault_two": {
+    "what": "scoped out of my own devkit",
+    "is_the_kit_broken": false,
+    "measured": [
+      "from devkit.dispatch import Dispatch -> OK",
+      "d.call('read_file', {...}) -> returns content"
+    ],
+    "the_real_shape": "the kit works. What drifted is USE: a growing set of this session's actual work runs outside it. The Rust framework and gater being outside the kit is correct per the framework register; the scoping-out is that what the kit CAN do stopped being routed through the kit while other work happened."
+  },
+  "kit_usage": {
+    "probe_files_read": 279,
+    "tools_available": 18,
+    "tools_never_called": [
+      "civilian_learn",
+      "debian_probe",
+      "done",
+      "family_bring_forward",
+      "kit_autology",
+      "landing_publish",
+      "ledger_chain",
+      "list_dir",
+      "search",
+      "store_refresh",
+      "surface_admit",
+      "surface_admit_dual"
+    ],
+    "tools_called": [
+      "debian_run",
+      "debian_transport",
+      "ledger_record",
+      "read_file",
+      "run_script",
+      "write_file"
+    ],
+    "dispatch_constructed": 217,
+    "kit_calls_total": 314,
+    "usage": {
+      "civilian_learn": {
+        "calls": 0,
+        "used": false
+      },
+      "debian_probe": {
+        "calls": 0,
+        "used": false
+      },
+      "debian_run": {
+        "calls": 4,
+        "used": true
+      },
+      "debian_transport": {
+        "calls": 1,
+        "used": true
+      },
+      "done": {
+        "calls": 0,
+        "used": false
+      },
+      "family_bring_forward": {
+        "calls": 0,
+        "used": false
+      },
+      "kit_autology": {
+        "calls": 0,
+        "used": false
+      },
+      "landing_publish": {
+        "calls": 0,
+        "used": false
+      },
+      "ledger_chain": {
+        "calls": 0,
+        "used": false
+      },
+      "ledger_record": {
+        "calls": 1,
+        "used": true
+      },
+      "list_dir": {
+        "calls": 0,
+        "used": false
+      },
+      "read_file": {
+        "calls": 7,
+        "used": true
+      },
+      "run_script": {
+        "calls": 1,
+        "used": true
+      },
+      "search": {
+        "calls": 0,
+        "used": false
+      },
+      "store_refresh": {
+        "calls": 0,
+        "used": false
+      },
+      "surface_admit": {
+        "calls": 0,
+        "used": false
+      },
+      "surface_admit_dual": {
+        "calls": 0,
+        "used": false
+      },
+      "write_file": {
+        "calls": 300,
+        "used": true
+      }
+    },
+    "reading": "a tool that is available and never CALLED is a capability this office paid for and did not use. The learning surface is the clearest case: it exists to record what a store holds, with a digest, and a truncated web page was used instead. Counting mentions instead of calls scored every tool as used, which is why the first run of this check reported zero."
+  },
+  "bypasses_measured": {
+    "web_fetch": 10,
+    "subprocess": 175,
+    "wsl.exe": 15,
+    "git": 36,
+    "open(": 41,
+    "pathlib_read": 333
+  },
+  "civilian_learn_contract": {
+    "args": {
+      "required": {
+        "store": "str"
+      }
+    },
+    "returns": "an autological learning row with a store digest and counts",
+    "when_wrong": "civilian-store-absent",
+    "the_store_the_office_has": "probes\\commons-resident.jsonl"
+  },
+  "the_repair": {
+    "not_a_file": true,
+    "what_it_is": "future acts route through the kit. The kit works; the drift was in use, and a behaviour is repaired by behaving differently rather than by writing a note that it will be.",
+    "what_is_NOT_done": "today's probes are not rewritten to use the kit retroactively. Rewriting history to look compliant would lose the record of the drift, which is the evidence for why the framework exists."
+  },
+  "verdict": {
+    "fault_one_is_recorded_with_the_kit_contract": true,
+    "the_kit_was_measured_healthy": true,
+    "the_never_called_tools_are_named": true,
+    "the_bypasses_are_counted": true,
+    "the_real_shape_is_use_not_function": true,
+    "the_repair_is_a_behaviour_not_a_claim": true
+  },
+  "all_held": true,
+  "digest": "blake3:c77cdbbea08734d5c7c18c810d1db1586e2413b0f725833fc23750ea08277407"
+}

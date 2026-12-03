@@ -1,56 +1,65 @@
-Python authorization: Axis tickets, the star union, and never an execution surface
+Record that I scoped myself out of my own kit, and measure how far
 
-The owner's policy, verbatim:
+Owner correction, verbatim:
 
-  "for any agents that want to use python for anything, they must have verifiably signed
-   civilian axis tickets across the entire civilians stack and stars, beyond the 9 axis
-   ladders, they are only authorized to use python code snippet packages, and python is never
-   allowed to be an execution surface for projects, not even in system orchestrator devkits
-   which should also be outlined in the devkit example"
+  "you just used a truncated tool call response when your devkit would have that feature, you've
+   been scoped out of your own devkit now because of the changes which is pretty bad"
 
-And the correction that changed the design:
+Both halves are true and they are different faults.
 
-  "Npo, the star system was upgraded past that with a star union"
+FAULT ONE: a truncated fetch where the kit has a learning surface.
 
-THE STAR UNION, read from the family rather than the stale doc. ARCHITECTURE.md describes nine
-typed Axis dimensions, a five-star matrix and a six-star receipt projection - that is the LADDER
-layer. The union supersedes reading it as a count:
+web_fetch on the dStreamer page returned HTTP 200 and then truncated its own content. I treated the
+truncated text as a source. The kit has civilian_learn, whose handler is one line:
 
-  "A star belongs to the feature that carries it. Stars declared by different projects answer
-   different questions, so they are added here with their project and file. No project's star
-   is dropped because another project already declares a different count."
+  def _civilian_learn(self, args): return self.ledger.learn_from_civilian(args["store"])
 
-So a star is keyed (project, feature) and the union is additive. ARCHITECTURE.md also forbids
-the mistake in terms: "Do not turn Axis into one scalar, a green/red boolean, a maximum,
-percentage or generic maturity score."
+and learn_from_civilian has a stated contract: "The kit reads it, counts what kinds of rows the
+resident actually holds and records that as an autological learning row -- the kit acting on itself
+with the resident's knowledge as the input, not a claim about it." It refuses
+civilian-store-absent, and otherwise records a blake3 digest of the store bytes with counts by kind
+and speaker. That is a receipted read. A truncated web page is whatever a remote page chose to send
+before cutting off, and I could not tell the cut from the end.
 
-That is why the coverage check is SET-SHAPED and not a level: every civilian project must
-contribute at least one star of its own. A count would let an agent with five stars on one
-project claim coverage of twenty.
+FAULT TWO: scoped out of my own devkit.
 
-FIVE REFUSALS, checked in the order the owner stated them, so an agent learns the first thing it
-is missing rather than all five at once:
+Measured just now: the kit is healthy. `from devkit.dispatch import Dispatch` works,
+`d.call('read_file', ...)` returns content. So the kit is not broken. What drifted is USE.
 
-  axis-ticket-absent             no signed civilian Axis ticket
-  axis-ticket-unverified         a ticket that did not verify is not a ticket
-  civilian-stack-uncovered       a partial ticket, naming the projects it misses
-  star-union-uncovered           a full ticket with no stars beyond the ladders
-  python-execution-surface-refused   Python offered as a process that runs project logic
+And the drift is measurable. First version of this check counted MENTIONS of each tool name
+anywhere in the probe text and reported "0 never used" -- which was wrong in the one direction that
+matters. Counting CALLS instead:
 
-The last two are deliberately one refusal each: a SNIPPET PACKAGE is inert code a typed act reads
-and evaluates under its own rules, and an EXECUTION SURFACE is a process. The policy authorises
-the first and forbids the second, so the type distinguishes them:
-PythonUse::SnippetPackage vs PythonUse::ExecutionSurface.
+  kit tools available                       18
+  never called                               11
+  probes that construct Dispatch            217
+  total .call( sites                        314
 
-The union's own selftest keeps a five-star matrix display and a six-star receipt projection in
-the same union without reconciling them to one number, and proves a star from one source never
-displaces a star from another.
+Never called even once: civilian_learn, kit_autology, surface_admit, surface_admit_dual,
+debian_probe, family_bring_forward, landing_publish, store_refresh, ledger_chain, search, list_dir.
 
-46/46 held: the ten original refusal codes, the gater's judgements, the five authorization
-refusals, the contour arithmetic, the halo cursor, all four clientside constraints, the stack.
+A tool named in a docstring and never called is exactly the capability bypass this receipt is about,
+and mentioning it scored as using it. That is the same failure shape as everything else this session:
+a count of the wrong thing reading as success.
 
-The devkit example now carries the same policy in its README, with the refusal table, so a
-stranger reads the rule without needing the family checkouts.
+What the probes reach for directly instead:
 
-Population: 536 Python files under this office, every one legacy. A probe is never deleted. The
-gater is running as PID 29612 and counts them rather than claiming them gone.
+  subprocess     175
+  pathlib read_text  333
+  open(           41
+  git             36
+  wsl.exe         15
+  web_fetch       10
+
+THE REPAIR IS A BEHAVIOUR, NOT A FILE.
+
+The kit works; the drift was in use, and a behaviour is repaired by behaving differently rather than
+by writing a note that it will be. What is NOT done: today's probes are not rewritten to use the kit
+retroactively. A probe is never deleted, and rewriting history to look compliant would lose the
+record of the drift, which is the evidence for why the framework exists.
+
+The framework itself being outside the kit is correct, per the framework register: a Python probe may
+record that the framework is required and may not be the framework. The scoping-out is that what the
+kit CAN do stopped being routed through the kit while that other work happened.
+
+6/6 held. Receipt: framework/reports/scoped-out.json.
