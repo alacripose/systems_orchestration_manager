@@ -24,7 +24,7 @@ in `claims.json`, the rules in `COORDINATION.md`, and the queue in `handoff.json
 | MCP session | 11 requests, 10 responses, 0 stray stdout lines | `mcp-transcript.jsonl`, `stray.txt` |
 | AGENTS.md | 1,844 bytes, header digest computed, live then revoked | `AGENTS-generated.md`, `agents-after.txt` |
 | audit | 10 modules, 283 probes, 12 kit modules | `audit.json` |
-| ledger | 48 rows, head `sha256:3e1bc717…`, 0 breaks, 15 findings, 26 distinct file times | `ledger.jsonl`, `ledger-head.txt`, `verify-ledger.mjs` |
+| ledger | 46 rows, head `sha256:9871b86d…`, 0 breaks, 14 findings, 25 distinct file times | `ledger.jsonl`, `ledger-head.txt`, `verify-ledger.mjs` |
 
 The ten modules are `agents`, `contour`, `cursor`, `envelope`, `main`, `manifest`, `mcp`, `stack`,
 `surface`, `transport`.
@@ -42,7 +42,7 @@ The generated file works and is connection-scoped. `AGENTS.md` is written on `in
 fixture bones, five tools and four facts read from the binary, states a real header digest, and is
 removed when stdin closes — for one session. The two-writer section below is where that stops being true.
 
-## Findings, fifteen
+## Findings, fourteen
 
 Closed at run 4:
 
@@ -90,9 +90,9 @@ Open, at the surface boundary (this is still a browser page, not the kit's surfa
 
 Open, at the HTTP boundary (the HTTP audit):
 
-- **`kit-stream-claims-tls-binds-plaintext`.** `stream.rs` prints `(tls, signed frames …)` and its module
-  doc claims TLS on loopback, while `serve()` binds a plain `TcpListener` and no TLS handshake exists in
-  the module. Collecting its seven selftest rows does not add a handshake.
+- **`kit-stream-claims-tls-binds-plaintext` (withdrawn at this revision).** The module banner still says
+  TLS, but `stream.rs` now reports `plain-loopback, not tls` through `tls_state()` and refuses its own
+  misleading banner in a selftest row; the ledger withdraws the finding and keeps the measured state.
 - **`http-refusal-is-parser-scoped`.** `transport::parse` refuses `http://` in three rows; no listener,
   process entry or harness admission consults it, so a surface that never calls `parse` is never refused.
 

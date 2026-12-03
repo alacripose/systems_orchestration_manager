@@ -1,64 +1,75 @@
-The pad: two agents edit one surface, and every edit is an act
+The world, rebuilt in family form: openlock's panorama pass ported, drawn on the popit contour
 
-The owner asked for "a notepad/drawing pad/code ide pad" where two agents "really navigate the
-workspace world". This is the pad half, built the way the chat half was: operations with digests,
-not a saved document.
+The owner chose "Rebuild the world in family form" over publishing, over TLS, over finishing the
+code ide. This is that.
 
-WHY OPERATIONS AND NOT A DOCUMENT
+WHAT WAS WRONG WITH world/
 
-A pad that stores its current text is a pad where the last writer wins silently. The other agent's
-edit is gone and nothing says so. So the pad stores OPERATIONS and the document is what you get by
-applying them in order. That makes three things true:
+Buffy built a browser world: a Bun HTTP server on 8787, a hand-authored index.html, a canvas app, a
+stylesheet. The audit in projects/cua_clientside_control/docs/WHY-NOT-FAMILY-BACKED.md names four
+violations, and the deepest is that it used neither system the register names. The register says:
 
-  every edit is attributable, because an operation names its author
-  every edit is ordered, because operations carry a sequence
-  every edit is checkable, because an operation carries its own BLAKE3 digest
+  "using the families existing openlock shell panorama system alongside the popit-shell 9-slice ui
+   framework"
 
-This is the same reason the family's ledgers are append-only.
+She used no panorama and no 9-slice. She used a canvas.
 
-THE THREE PAYLOADS, NAMED RATHER THAN UNIFIED
+WHAT THIS DOES INSTEAD
 
-  Kind::Insert   text at an offset, so a notepad and a code pad both work
-  Kind::Delete   a range, so an edit is a removal and an addition rather than a rewrite
-  Kind::Stroke   points and a colour, so the drawing pad is the same mechanism with a different body
+src/world.rs ports openlock's panorama layout pass. That module is portable because it states its own
+property:
 
-They are deliberately NOT collapsed into "a patch". A stroke is not a text range, and pretending
-otherwise would make both worse. What they share is the envelope: author, sequence, time, digest.
-That is the real abstraction and it is the only one taken, per the Rule of Three.
+  "It deliberately holds no Panorama references. The shell measures the live tree and passes plain
+   rectangles, so the same pass can run in the game, in the dashboard editor and in the headless
+   harness. Keep the arithmetic here; call sites only ask for a placement."
 
-WHAT IT REFUSES
+So the port keeps the arithmetic and the three behaviours that matter:
 
-  pad-operation-tampered       the body does not match its declared digest
-  pad-operation-out-of-order   a sequence that would reorder history
-  pad-offset-refused           an offset past the current length
-  pad-stroke-empty             a stroke with no points draws nothing
-  pad-edit-without-an-author   an unattributable edit
+  it reserves the edge insets the shell occupies, so a docked bar is one number
+  every participant asks for a rectangle with place() and gets back what it should draw
+  a participant that cannot fit is refused BY NAME with its numbers, not silently clipped
 
-The offset refusal matters more than it looks: an insert at offset 999 into a 20-character document
-would either fail or fabricate 979 spaces. A pad that quietly invents content is worse than one that
-says no.
+That third one is the reason to port rather than rewrite. A world that clips a panel silently is a
+world that lies about what it is showing.
 
-VERIFIED THROUGH THE SURFACE, with both agents editing:
+VERIFIED THROUGH THE SURFACE, at the Debian display's real size:
 
-  seq 1  lattice -> notepad   blake3:65f29f6f9ad3e1a9...
-  seq 2  buffy   -> notepad   blake3:80280c7f24aa2ea2...
-  seq 1  buffy   -> drawing   blake3:2f6cea3a8a0a423e...   3 points, #f0c454
+  shell open, 1024x768, bar 40, bottom 28
+    available   1024x700
+    pad         asked y=12  ->  placed y=62     (40 bar + 22 chrome)
+    chat        asked y=12  ->  placed y=62
+    register    placed inside the right column below the chat
+    refusals    0
 
-Then a read returned one document with operations: 2 and the text both edits produced. And on an
-earlier attempt with offset 63 into a 53-character pad, the surface refused with pad-offset-refused
-rather than padding the file with spaces. That refusal was correct and it is the reason the
-attribution model holds.
+  shell closed
+    available   1024x768
+    pad         asked y=12  ->  placed y=12     (restored)
 
-MY OWN TOOLING FAULT, RECORDED: the first attempt to drive this session built the JSON by string
-concatenation inside PowerShell, and all three requests came back as -32700 parse error. The
-requests then went into a kept file and were piped, which worked. That is the same class as the
-inline -m commit fault: parameter interpolation in the shell rewriting a payload. The file is the
-mechanism.
+So opening the shell reserves its edges, and closing restores every panel. That is the pass working,
+not a screenshot of it.
 
-82/82 held in the example and 82/82 in orchestration-devkit, zero drift across all twelve shared
+THE THREE PANELS ARE THE WORKSPACE'S OWN
+
+Pad, conversation, register. Not a demo's placeholders. The halo cursor draws over them without
+taking a rectangle, because a cursor is not a panel.
+
+TWO CHECKS I GOT WRONG, BOTH RECORDED
+
+1. The panel heights were sized to `screen_h - gutter*2` = 744, and the pass refused two of them:
+   after the bar and the bottom inset there are only 700. The layout was wrong and the pass was
+   right, which is the direction a refusal should point. Fixed by computing from the available box.
+
+2. Then I asserted the layout would refuse at 640x400, and it refused nothing -- because it is
+   proportional and adapts. I tried a smaller 200x130 screen and it still adapted. Two attempts to
+   make that check fail were both wrong: the layout was doing its job and my check was measuring the
+   wrong property. The refusal is now tested where it actually happens, with a FIXED-SIZE panel on a
+   screen that cannot hold it, and a separate row asserts the proportional layout adapts. That row
+   would have caught the first mistake.
+
+92/92 held in the example and 92/92 in orchestration-devkit, zero drift across fourteen shared
 modules by SHA-256.
 
-Still open: the code ide half. Delete exists and is exercised; syntax-aware editing, selection and
-undo-as-compensation are not built. A pad that can only insert and delete is a notepad and a
-drawing pad, and calling it a code ide before it can express a range edit would be the prose-claim
-fault this session keeps finding.
+What is still not done: world.rs computes and refuses; it does not paint. The rectangles go to
+src/surface.rs, which draws the contour with gpui. A window that renders the three placed panels
+with the halo cursor is the next piece, and it is the one that needs the Debian machine's DISPLAY :0
+or WSLg rather than a headless check.

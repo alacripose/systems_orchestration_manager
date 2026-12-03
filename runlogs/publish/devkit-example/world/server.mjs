@@ -728,7 +728,6 @@ const server = Bun.serve({
           if (!agent) return;
           const pad = String(message.pad ?? '').slice(0, 24);
           if (!['note', 'code', 'draw', 'chat'].includes(pad)) return;
-          console.log(`permit attempt ${name} ${pad} ${String(message.nonce ?? '').slice(0, 8)} challenge=${String(agent.permitNonce?.nonce ?? '').slice(0, 8)}`);
           if (!permitValid(agent, pad, String(message.nonce ?? ''))) {
             socket.send(JSON.stringify({
               type: 'refused',

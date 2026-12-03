@@ -85,8 +85,9 @@ Every mutating act passes the kit's `manifest::Act` constraints, in the manifest
 | a signed start/end deadline | `probe-stale` |
 
 The permit banner is opened by the bridge, not by the client: a refused act returns a one-use nonce, `allow
-once` answers `{type: 'permit', pad, nonce}`, and only then are the queued acts sent; the permit lasts five
-minutes. `focus-stolen` and `probe-stale` are structural rather than client-reachable — the bridge builds every
+once` answers `{type: 'permit', pad, nonce}`, the bridge answers `permitted`, and only then are the queued acts
+sent; the permit lasts five minutes. Measured in the preview: `a` opened the banner, `b` and `c` queued, and
+`allow once` produced `abc`; denying a draw closed the banner and the next move did not reopen it. `focus-stolen` and `probe-stale` are structural rather than client-reachable — the bridge builds every
 body with `target.focused: false` and signs a fresh deadline, so the selftest is the only place those two rows
 can fire. They are enforced checks, but a client cannot supply the failing values.
 
@@ -96,7 +97,8 @@ The `contour` tool is called once at handshake. Its roles become CSS variables (
 a popit frame with a 1.5 px stroke, its `material` a paper wash, and its `motion` a 220 ms reveal. The frame is
 positioned over the element being acted on and drawn around the visitor's body with the corner marks and a
 `contour · popit frame` label. The frame follows `#note`, `#pad`, `.editor` or the active output, not the whole
-pane; the old pane-sized measurement is superseded by the element-sized frame.
+pane. Measured: 797×202 around a 785×190 note, 782×288 around a 770×276 pad, kit stroke alpha 0.62; the old
+pane-sized 408×516 measurement is superseded.
 
 ## Files
 

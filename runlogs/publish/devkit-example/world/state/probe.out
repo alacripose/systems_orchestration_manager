@@ -4,9 +4,7 @@ refused dom-mutation-not-cua
 cua move 560,380
 cua move 560,380
 refused permission-prompt-absent
-permit challenge chat 26d5b1…
-refused permit-nonce-invalid
-refused permit-nonce-invalid
+permit challenge chat 3d1bc0…
 permit chat
-cua draft "xx" via cua
+cua draft "x" via cua
 cua move 640,400
