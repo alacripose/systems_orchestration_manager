@@ -11,6 +11,7 @@ mod cursor;
 mod envelope;
 mod manifest;
 mod mcp;
+mod nvbridge;
 mod pad;
 mod stack;
 mod stream;
@@ -35,6 +36,9 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(manifest::selftest());
     rows.extend(stack::selftest());
     rows.extend(mcp::selftest());
+    for row in nvbridge::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     for row in act::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }

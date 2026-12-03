@@ -181,6 +181,21 @@ pub fn tools() -> Vec<Tool> {
             }),
         },
         Tool {
+            name: "nvbridge",
+            description: "The Vulkan-on-D3D12 path: the adapter, each stage a frame travels, what was measured at each, and the receipt it came from. Refuses a claim about the path that names no measurement.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "operation": {
+                        "type": "string",
+                        "description": "Optional: ask what one operation's state is. Omit for the whole record."
+                    },
+                    "receipt": { "type": "string", "description": "The receipt backing the query." }
+                },
+                "required": []
+            }),
+        },
+        Tool {
             name: "transcript",
             description: "Read the workspace conversation. Every line carries its own BLAKE3 digest, so a line edited after the fact is refused by name instead of shown as if it were said.",
             input_schema: json!({
@@ -520,6 +535,22 @@ pub fn call(name: &str, arguments: &Value) -> Value {
                 .unwrap_or_default(),
             arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
         ),
+        "nvbridge" => {
+            // A query about one operation is an act of the same kind: without a receipt it is refused rather than
+            // answered, which is the point of the module and the reason it exists.
+            match arguments.get("operation").and_then(Value::as_str) {
+                Some(operation) => {
+                    let receipt = arguments.get("receipt").and_then(Value::as_str).unwrap_or("");
+                    match crate::nvbridge::check_claim(operation, receipt) {
+                        Ok(state) => json!({ "held": true, "refusal": Value::Null,
+                                             "operation": operation, "state": state }),
+                        Err(error) => json!({ "held": false, "refusal": error,
+                                              "operation": operation }),
+                    }
+                }
+                None => crate::nvbridge::report(),
+            }
+        }
         "world" => {
             // The panorama layout pass, computed from the real screen size and the real insets. The panels are the
             // workspace's own three: the pad, the conversation, the register.
