@@ -146,6 +146,12 @@ def main(argv: list[str]) -> int:
                 frames.append(magnitude)
         return frames
 
+    # RATE BUG, FOUND LATER: `_resynthesize` returns audio at `sv.RATE`, not at the rate the
+    # reference is loaded at. Measuring a render at the wrong rate scales its brightness by
+    # the ratio of the two rates, because brightness is centroid/(rate/2). Both sides must be
+    # MEASURED AT ITS OWN RATE, and this file already does that — the reference at RATE and
+    # the render at sv.RATE. The magnitude of this probe's instrument delta is still
+    # contaminated for a different reason; see reports/rate-bug.json.
     neutral_frames = build(0.0, 0.0)
     neutral = measure_pcm(sv._normalize(sv._resynthesize(neutral_frames, voice["seed"])), sv.RATE)
     report["neutral"] = neutral

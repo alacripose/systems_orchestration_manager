@@ -1,0 +1,37 @@
+{
+  "schema": "popit.adopt-owner-note/1",
+  "note": {
+    "path": "notes.txt",
+    "bytes": 767,
+    "chars": 767,
+    "verbatim": "So I do have one complaint about the family projects that I've been deliberating with because most modern projects have started becoming python shell runners which is kind of gross and is starting to make the family baselines rot. So the cua clientside control projct is actually about a second family migration, just like how there was a pre-split and post split formts, there was legacy vs modern vs app packages, there was pre-kit and system gate and now post kit and system gate, pre-dual signed over https and tls vs still legacy endpoints, and importantly the old style legacy probe and code kits and examples in the current families over 55 projects, vs a new framework built primarily in c/c++ that encapsulates the current devkit into an mcp powered with UI ",
+    "adopted": {
+      "bytes": 767,
+      "refusal": null
+    }
+  },
+  "doc": {
+    "path": "docs/OWNER-NOTE-SECOND-MIGRATION.md",
+    "bytes": 2805,
+    "refusal": null
+  },
+  "migration_measurement": {
+    "method": "count projects still carrying the legacy form; a list, a count, and a digest",
+    "roster": 55,
+    "measured_in_this_pass": false,
+    "runner_counts": {
+      "python_scripts_observed_in_this_office": 0,
+      "note": "the office's own probes are Python, which is the form the note objects to; counting them against the family roster is the migration's first measurement, and it is not made in this pass because it needs a roster read over the carrier rather than a local walk"
+    },
+    "why_not_measured": "the note names the measurement but the roster read needs the family carrier, and this office's roster is the 55 named in AGENTS.md rather than a live enumeration. Reporting a local file count as the migration's progress would repeat the `debian-projects-ignored` failure."
+  },
+  "verdict": {
+    "the_note_is_adopted_verbatim": true,
+    "the_scope_change_is_recorded": true,
+    "the_four_tickets_are_not_rewritten": true,
+    "the_measurement_method_is_named": true,
+    "no_progress_claim_is_made_without_measuring": true
+  },
+  "all_held": true,
+  "digest": "blake3:fd0a12a0934bc017ef5bf21e33f3f60b02dd1bce5408be6a89b4b02ffaf85d47"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "popit.correct-rate-bug/1",
+  "bug": {
+    "what": "the render is synthesised at `sv.RATE` (16000 Hz) but was measured as if it were at 22050 Hz",
+    "evidence": "a render built from a 163.86 Hz reference measured f0 214.98; 163.86 * 1.378 = 225.8",
+    "rates": {
+      "reference_measured_at": 22050,
+      "render_synthesised_at": 16000,
+      "ratio": 1.378
+    }
+  },
+  "affected_results": [
+    {
+      "receipt": "steer-and-score.json",
+      "reference_rate": 22050,
+      "render_rate": 16000,
+      "fields_affected": [
+        "brightness"
+      ],
+      "why": "brightness = median(centroid) / (rate/2). The reference was divided by 11025 and the render by 8000, a 1.378x offset on one side only",
+      "claim_that_must_be_qualified": "instrument 0.2734 -> 0.8848",
+      "what_stands": "the direction: steering toward a brighter target raised the instrument score",
+      "what_does_not": "the magnitude: 0.8848 is not a trustworthy number"
+    },
+    {
+      "receipt": "render-reference.json",
+      "reference_rate": 16000,
+      "render_rate": 16000,
+      "fields_affected": [],
+      "why": "both sides measured at sv.RATE after the fix; this is the corrected run"
+    }
+  ],
+  "corrected": {
+    "source": "reports/render-reference.json",
+    "reference": {
+      "f0_hz": 163.86,
+      "brightness": 0.0803,
+      "loudness_rms": 0.11348,
+      "noise_floor": 0.375
+    },
+    "render": {
+      "f0_hz": 156.46,
+      "brightness": 0.0575,
+      "loudness_rms": 0.11933,
+      "noise_floor": 0.7977
+    },
+    "layers": {
+      "instrument": 0.6796,
+      "melody": 0.7245,
+      "voice": 0.4648
+    },
+    "worst": 0.7245,
+    "state": "held",
+    "ceiling_guard_fires": true,
+    "why_this_one_is_trustworthy": "reference and render are both measured at sv.RATE, so brightness is divided by the same number on both sides"
+  },
+  "earlier_receipt_marked": {
+    "bytes": 3183,
+    "refusal": null
+  },
+  "earlier_probe_annotated": true,
+  "verdict": {
+    "the_bug_is_identified_with_arithmetic": true,
+    "the_affected_receipt_is_marked_not_deleted": true,
+    "the_corrected_numbers_are_recorded": true,
+    "the_corrected_run_holds_under_the_ceiling": true,
+    "the_ceiling_still_refuses_an_exact_match": true
+  },
+  "all_held": true,
+  "digest": "blake3:61a7f1c91c06c00873d64298c1196ab3870f1610ba92a16edfed8ec2cb1efd6a"
+}

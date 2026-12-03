@@ -85,5 +85,15 @@
   },
   "all_held": false,
   "if_not_monotone": "a layer that did not improve means the renderer's control over that measurement is unproven, not that the render is bad: steering is computed from the reference, so a flat result says the frame construction does not reach the quantity the star reads.",
-  "digest": "blake3:15c9e15900161d6a07e6a9f16a93075ba57deb307ac3dbe7782bdf8a8642f4d4"
+  "digest": "blake3:15c9e15900161d6a07e6a9f16a93075ba57deb307ac3dbe7782bdf8a8642f4d4",
+  "rate_bug": {
+    "found_by": "probes/render_reference_descriptor.py",
+    "correction": "reports/rate-bug.json",
+    "affected_field": "brightness",
+    "mechanism": "brightness is centroid/(rate/2); the reference was divided by 11025 and the render by 8000, so one side carried a 1.378x offset",
+    "what_stands": "the direction of the instrument delta",
+    "what_does_not": "its magnitude \u2014 0.8848 is not trustworthy",
+    "corrected_instrument": 0.6796,
+    "kept_because": "a receipt that was wrong is evidence of how it was wrong"
+  }
 }

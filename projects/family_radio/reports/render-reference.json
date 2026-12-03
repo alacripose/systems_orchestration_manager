@@ -1,0 +1,68 @@
+{
+  "schema": "popit.render-reference-descriptor/1",
+  "ceiling": 0.85,
+  "owner_instruction": "device 37 is for all radio audio work i should be able to hear the tests as they run",
+  "question": "can a render built from the reference's four measured numbers land near the reference without exceeding the ceiling?",
+  "reference": {
+    "measured": true,
+    "seconds": 12.0,
+    "f0_hz": 163.86,
+    "voiced_frames": 45,
+    "brightness": 0.0803,
+    "loudness_rms": 0.11348,
+    "noise_floor": 0.375,
+    "no": 3
+  },
+  "reference_dynamics": 0.5849,
+  "render": {
+    "measured": true,
+    "seconds": 0.93,
+    "f0_hz": 156.46,
+    "voiced_frames": 30,
+    "brightness": 0.0575,
+    "loudness_rms": 0.11933,
+    "noise_floor": 0.7977
+  },
+  "scores": {
+    "layers": {
+      "instrument": 0.6796,
+      "melody": 0.7245,
+      "voice": 0.4648
+    },
+    "worst": 0.7245,
+    "state": "held"
+  },
+  "ceiling_guard": {
+    "an_exact_match_score": {
+      "layers": {
+        "instrument": 1.0,
+        "melody": 1.0,
+        "voice": 1.0
+      },
+      "worst": 1.0,
+      "state": "copy-not-version",
+      "fires": true
+    },
+    "fires": true,
+    "why": "a render that reproduces its reference exactly is a copy, not a version. If this does not trip the ceiling, the ceiling is not watching and the score above is uninterpreted."
+  },
+  "audition": {
+    "played": true,
+    "device": "Speakers (4- High Definition Audio Device)",
+    "index": 37,
+    "rate": 16000,
+    "samples": 14848,
+    "seconds": 0.928
+  },
+  "verdict": {
+    "the_reference_was_measured": true,
+    "the_render_is_voiced": true,
+    "the_render_lands_nearer_than_the_steered_one": false,
+    "the_render_does_not_exceed_the_ceiling": true,
+    "the_ceiling_still_refuses_an_exact_match": true,
+    "the_render_was_auditioned": true
+  },
+  "all_held": false,
+  "if_low": "a low score means the four-number model cannot reach the reference on these dimensions, which is a finding about the parameterisation rather than about the star. The star already discriminated correctly at 0.27 and 0.88.",
+  "digest": "blake3:89f3c1bae7d9bbdd938708d4cb431d56eaa3b95da49090694a0aadeab22fb452"
+}

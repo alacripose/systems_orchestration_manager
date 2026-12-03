@@ -1,0 +1,49 @@
+{
+  "schema": "popit.adopt-ticket-gap-receipt/1",
+  "repo": "alacripose/cua-clientside-control",
+  "measured": {
+    "repository": {
+      "exists": true,
+      "url": "https://github.com/alacripose/cua-clientside-control",
+      "private": false,
+      "default_branch": "main"
+    },
+    "issues": [
+      {
+        "number": 4,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-4 [probe-stale] A probe signs its start and end time, and reverifies rather than reporting a stale result"
+      },
+      {
+        "number": 3,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-3 [non-streamed-format] The control refuses a non-streamed format"
+      },
+      {
+        "number": 2,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-2 [focus-stolen] A second cursor instance drives the client without changing its window focusing"
+      },
+      {
+        "number": 1,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-1 [permission-prompt-absent] A CUA act on a client application requires a user-guided permission prompt"
+      }
+    ],
+    "issue_count": 4
+  },
+  "written": {
+    "bytes": 4218,
+    "refusal": null
+  },
+  "verdict": {
+    "receipt_adopted_through_the_kit": true,
+    "the_resolution_is_in_the_stored_receipt": true,
+    "the_repository_exists": true,
+    "all_four_tickets_are_open": true,
+    "the_original_gap_is_still_readable": true,
+    "owner_work_rule_now_satisfied": true
+  },
+  "all_held": true,
+  "digest": "blake3:9854a436cf0c984f2bbb5db23502c90bdc9ed84ea9243eefdf19d8b859085692"
+}

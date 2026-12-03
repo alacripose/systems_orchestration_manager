@@ -59,5 +59,39 @@
     "spec_complete": true,
     "gap_recorded": true
   },
-  "digest": "blake3:4ea0122806885c339c28817281e70afad77520c9f3844ab2d2e9cfa2aa236fc2"
+  "digest": "blake3:4ea0122806885c339c28817281e70afad77520c9f3844ab2d2e9cfa2aa236fc2",
+  "resolution": {
+    "resolved": true,
+    "option_chosen": 1,
+    "owner_words": "Create alacripose/cua-clientside-control",
+    "repository": "https://github.com/alacripose/cua-clientside-control",
+    "issues": [
+      {
+        "number": 4,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-4 [probe-stale] A probe signs its start and end time, and reverifies rather than reporting a stale result"
+      },
+      {
+        "number": 3,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-3 [non-streamed-format] The control refuses a non-streamed format"
+      },
+      {
+        "number": 2,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-2 [focus-stolen] A second cursor instance drives the client without changing its window focusing"
+      },
+      {
+        "number": 1,
+        "state": "OPEN",
+        "title": "CLIENTSIDE-1 [permission-prompt-absent] A CUA act on a client application requires a user-guided permission prompt"
+      }
+    ],
+    "spec_pushed": true,
+    "supersedes": "this receipt's `what_is_not_done.github_ticket: absent` and its three options. Option 1 was chosen and executed.",
+    "evidence": [
+      "repository exists and is readable",
+      "4 issue(s) listed by `gh issue list`"
+    ]
+  }
 }
