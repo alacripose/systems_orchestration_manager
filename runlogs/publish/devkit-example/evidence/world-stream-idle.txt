@@ -1,0 +1,19 @@
+# the kit stream is connected and idle; the world renders over HTTP
+$ curl /api/status
+{
+  "stream": {
+    "status": "connected",
+    "detail": "plaintext loopback; frames carry BLAKE3 digests and two Ed25519 signatures",
+    "present": true,
+    "frames": 0
+  },
+  "security": {
+    "mode": "http",
+    "host": "127.0.0.1",
+    "loopback": true,
+    "refusal": "plaintext-loopback",
+    "allow_plaintext": "loopback"
+  },
+  "cua_channel": "world/server.mjs Bun.serve WebSocket",
+  "kit_stream_frames": 0
+}

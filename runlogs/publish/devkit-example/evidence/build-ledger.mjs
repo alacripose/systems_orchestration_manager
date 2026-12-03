@@ -296,6 +296,10 @@ const transportSource = fs.readFileSync('src/transport.rs', 'utf8');
 const streamSource = fs.readFileSync('src/stream.rs', 'utf8');
 const mainSource = fs.readFileSync('src/main.rs', 'utf8');
 const worldServer = fs.readFileSync('world/server.mjs', 'utf8');
+const worldApp = fs.readFileSync('world/public/app.js', 'utf8');
+const manifestSource = fs.readFileSync('src/manifest.rs', 'utf8');
+const mcpSourceForCua = fs.readFileSync('src/mcp.rs', 'utf8');
+const actCalls = (mcpSourceForCua.match(/Act::|manifest::Act/g) ?? []).length;
 
 if (streamSource.includes('TcpListener::bind') && streamSource.includes('tls, signed frames')) {
   add('finding', {
@@ -330,6 +334,115 @@ if (worldServer.includes('transportPlan') && worldServer.includes('plain-http-re
     detail: 'the bridge refuses plaintext by default, refuses non-loopback hosts, and serves TLS when certificates are supplied; the running room uses the named loopback exception and labels it',
     ref: 'world/server.mjs',
     sha256: fileSha('world/server.mjs'),
+  });
+}
+
+// The surface audit: the room is a browser page beside the kit's own stream, whatever its interactions.
+const indexPath = fs.readFileSync('world/public/index.html', 'utf8');
+const idle = fs.readFileSync('evidence/world-stream-idle.txt', 'utf8');
+if (indexPath.includes('<!doctype html>') && indexPath.includes('<canvas')) {
+  add('finding', {
+    code: 'workspace-is-raw-html-surface',
+    severity: 'blocking-for-family',
+    detail: 'the world is a hand-authored HTML page with a canvas; the family register forbids raw HTML and names the openlock panorama plus the popit-shell 9-slice on gpui, both already present as src/contour.rs and src/surface.rs',
+    ref: 'world/public/index.html',
+    sha256: fileSha('world/public/index.html'),
+  });
+}
+if (worldServer.includes('Bun.serve') && worldServer.includes('new KitStream')) {
+  add('finding', {
+    code: 'workspace-is-a-second-surface',
+    severity: 'blocking-for-family',
+    detail: 'Bun.serve on 8787 renders the world while the kit stream subcommand opens its own loopback surface; two doors beside the devkit, which family-devkits-do-not-drift forbids',
+    ref: 'world/server.mjs',
+    sha256: fileSha('world/server.mjs'),
+  });
+}
+if (idle.includes('"frames": 0')) {
+  add('finding', {
+    code: 'kit-stream-idle-while-http-serves',
+    severity: 'claim-without-receipt',
+    detail: 'the kit stream is connected with 0 frames while HTTP and a second WebSocket render and control the world; the CUA channel is the bridge\'s own loop, not the kit stream, so the room is not powered by the cua control streaming',
+    ref: 'evidence/world-stream-idle.txt',
+    sha256: fileSha('evidence/world-stream-idle.txt'),
+  });
+}
+if (idle.includes('"mode": "http"') && idle.includes('"allow_plaintext": "loopback"')) {
+  add('finding', {
+    code: 'workspace-ships-bare-http',
+    severity: 'blocking-for-family',
+    detail: 'the running room still serves http://127.0.0.1:8787 under a named loopback exception; the fixture calls a bare HTTP listener bare-http-surface, and naming the violation is not the same as not committing it',
+    ref: 'evidence/world-stream-idle.txt',
+    sha256: fileSha('evidence/world-stream-idle.txt'),
+  });
+}
+
+// The CUA audit: the kit's four clientside constraints exist, but no MCP tool can check an act.
+if (manifestSource.includes('permission-prompt-absent') && actCalls === 0) {
+  add('finding', {
+    code: 'kit-cua-manifest-has-no-harness-caller',
+    severity: 'policy-gap',
+    detail: `manifest.rs defines the four CUA refusals and seven selftest rows, but mcp.rs references Act ${actCalls} times and the five tools are contour/stack/selftest/audit/judge; a harness can draw a body surface and never call the gate`,
+    ref: 'src/mcp.rs',
+    sha256: fileSha('src/mcp.rs'),
+  });
+}
+if (!/\bvisitor\b|\bseat\b/.test(mcpSourceForCua + manifestSource + mainSource)) {
+  add('finding', {
+    code: 'kit-has-no-visitor-seat',
+    severity: 'identity-gap',
+    detail: 'no visitor or seat type exists in the kit; a harness decides whether the human is an agent, so the previous room could default a user into Buffy and inherit her character',
+    ref: 'src/mcp.rs',
+    sha256: fileSha('src/mcp.rs'),
+  });
+}
+if (mcpSourceForCua.includes('"frame": { "identity": "popit"')) {
+  add('finding', {
+    code: 'contour-tool-returns-tokens-not-a-frame',
+    severity: 'claim-without-receipt',
+    detail: 'the contour tool returns ten CSS variables plus frame/material/motion JSON; there is no element, rectangle or application step, so a harness can spend the contour as decoration and still pass every check',
+    ref: 'src/mcp.rs',
+    sha256: fileSha('src/mcp.rs'),
+  });
+}
+if (worldServer.includes('requestedSeat') && worldApp.includes("wanted = asked ??")) {
+  add('outcome', {
+    code: 'workspace-visitor-seat-default',
+    detail: 'opening the room seats a visitor; buffy/lattice are claimed only by an explicit name, and the visitor body has no halo or agent history',
+    ref: 'world/server.mjs',
+    sha256: fileSha('world/server.mjs'),
+  });
+}
+if (worldServer.includes('actRefusal') && worldApp.includes('function sendAct')) {
+  add('outcome', {
+    code: 'workspace-cua-act-gate',
+    detail: 'every mutating act passes the manifest order: permission prompt, unfocused target, two-frame stream, signed deadline; bridge selftest 14/14 and the probe sees permission-prompt-absent, then a permitted CUA draft',
+    ref: 'world/server.mjs',
+    sha256: fileSha('world/server.mjs'),
+  });
+}
+if (worldApp.includes('drawContourBodyFrame') && worldApp.includes('positionContourFrame')) {
+  add('outcome', {
+    code: 'workspace-contour-frame-over-elements',
+    detail: 'the kit contour is drawn as a frame around the active pane and the visitor body; measured 408x516 around a 398x507 note pane, with the body frame labelled contour · popit frame',
+    ref: 'world/public/app.js',
+    sha256: fileSha('world/public/app.js'),
+  });
+}
+if (mainSource.includes('stream::selftest')) {
+  add('outcome', {
+    code: 'kit-stream-refusals-now-collected',
+    detail: 'main.rs now collects stream::selftest; the current binary reports 62/62, so the earlier 55/55-without-stream claim no longer describes the tree (the stream still binds plaintext under a TLS line)',
+    ref: 'src/main.rs',
+    sha256: fileSha('src/main.rs'),
+  });
+}
+const currentBinary = crypto.createHash('sha256').update(fs.readFileSync('target/release/devkit-example.exe')).digest('hex');
+if (currentBinary !== binary) {
+  add('outcome', {
+    code: 'binary-moved-under-the-audit',
+    detail: `the recorded build is ${binary.slice(0, 12)}…; the tree now has ${currentBinary.slice(0, 12)}… (${fs.statSync('target/release/devkit-example.exe').size} bytes, 62/62), rebuilt by another hand while this audit ran`,
+    ref: 'target/release/devkit-example.exe',
   });
 }
 

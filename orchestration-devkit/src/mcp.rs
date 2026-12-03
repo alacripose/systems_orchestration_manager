@@ -369,12 +369,26 @@ pub fn serve() -> std::io::Result<()> {
                     },
                 ];
                 let names: Vec<&str> = tools().iter().map(|tool| tool.name).collect();
-                match crate::agents::publish(std::path::Path::new("AGENTS.md"), &token, &facts, &names) {
-                    Ok(file) => {
-                        live_agents = Some(file);
-                        eprintln!("generated AGENTS.md while connected");
-                    }
-                    Err(refusal) => eprintln!("refused agents-file {refusal}"),
+                // The fixture is CARRIED from the office, not composed. The first version wrote a 1,844-byte stub
+                // with the real markers on it, against a 15,702-byte authority holding 25 clauses and 58 project
+                // roots. An agent that read the stub saw three sentences where the register has twenty-five, which
+                // is why the register was not followed: the rules were not on the page.
+                let office = std::path::Path::new("F:/Documents/systems_orchestration_manager/AGENTS.md");
+                match crate::agents::Fixture::carry(office) {
+                    Ok(fixture) => match crate::agents::publish(
+                        std::path::Path::new("AGENTS.md"), &token, &fixture, &facts, &names) {
+                        Ok(file) => {
+                            eprintln!(
+                                "generated AGENTS.md while connected: {} bytes, fixture {} bytes / {} clauses",
+                                file.body.len(), fixture.block.len(), fixture.clauses()
+                            );
+                            live_agents = Some(file);
+                        }
+                        Err(refusal) => eprintln!("refused agents-file {refusal}"),
+                    },
+                    // The office AGENTS.md is not reachable. Refuse rather than write a stub: a file wearing the
+                    // real markers while carrying none of the register is worse than no file.
+                    Err(refusal) => eprintln!("refused agents-file fixture-not-carried {refusal}"),
                 }
                 json!({
                     "jsonrpc": "2.0", "id": id,

@@ -1,6 +1,8 @@
 const ws = new WebSocket('ws://127.0.0.1:8787/ws');
 const out = [];
 let done = false;
+let permitted = false;
+let draftSeen = false;
 
 const finish = (code) => {
   if (done) return;
@@ -22,15 +24,24 @@ ws.onmessage = (event) => {
     if (message.refusal === 'body-control-not-cua') {
       ws.send(JSON.stringify({ type: 'pad', pad: 'note', value: 'direct write' }));
     } else if (message.refusal === 'dom-mutation-not-cua') {
-      ws.send(JSON.stringify({ type: 'cua', kind: 'key', pad: 'chat', key: 'x' }));
+      ws.send(JSON.stringify({ type: 'cua', kind: 'move', x: 560, y: 380 }));
+      ws.send(JSON.stringify({ type: 'cua', kind: 'move', x: 560, y: 380 }));
+      setTimeout(() => ws.send(JSON.stringify({ type: 'cua', kind: 'key', pad: 'chat', key: 'x' })), 60);
+    } else if (message.refusal === 'permission-prompt-absent' && !permitted) {
+      permitted = true;
+      ws.send(JSON.stringify({ type: 'permit', pad: 'chat' }));
     }
+  } else if (message.type === 'permitted') {
+    out.push(`permit ${message.pad}`);
+    ws.send(JSON.stringify({ type: 'cua', kind: 'key', pad: 'chat', key: 'x' }));
   } else if (message.type === 'chat-draft') {
+    draftSeen = true;
     out.push(`cua draft ${JSON.stringify(message.text)} via ${message.via}`);
     ws.send(JSON.stringify({ type: 'cua', kind: 'move', x: 640, y: 400 }));
   } else if (message.type === 'agent-move') {
     out.push(`cua move ${Math.round(message.x)},${Math.round(message.y)}`);
-    finish(0);
+    if (draftSeen) finish(0);
   }
 };
 
-setTimeout(() => finish(1), 5000);
+setTimeout(() => finish(1), 6000);

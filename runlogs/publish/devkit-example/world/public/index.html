@@ -32,7 +32,7 @@
 
       <section class="pane active" data-pane="note">
         <div class="panehead"><h2>The notepad</h2><span id="notecount" class="meta">0 chars</span></div>
-        <textarea id="note" spellcheck="false" readonly placeholder="the body types here over CUA…"></textarea>
+        <textarea id="note" spellcheck="false" readonly tabindex="-1" placeholder="the body types here over CUA…"></textarea>
         <p class="hint">Shared. A body types into it over CUA; the room keeps it and names the last hand.</p>
       </section>
 
@@ -53,7 +53,7 @@
         <div class="panehead"><h2>The code pad</h2><span id="codecount" class="meta">0 lines</span></div>
         <div class="editor">
           <pre id="gutter" aria-hidden="true">1</pre>
-          <textarea id="code" spellcheck="false" readonly placeholder="// the body types code here over CUA"></textarea>
+          <textarea id="code" spellcheck="false" readonly tabindex="-1" placeholder="// the body types code here over CUA"></textarea>
         </div>
         <p class="hint">An IDE pad, not a runner: it edits and shares, and nothing is executed here.</p>
       </section>
@@ -75,10 +75,15 @@
 
     <div id="contourframe" class="contourframe" hidden><span class="contourlabel">contour · popit frame</span></div>
 
+    <div id="permit" class="permit" hidden>
+      <p><strong>Your body</strong> asks to write into the <b id="permitpad">note</b> over CUA. The kit's manifest requires a prompt before the act, an unfocused target, a live stream and a fresh deadline.</p>
+      <div><button id="permitallow" class="primary">allow once</button><button id="permitdeny" class="ghost">not now</button></div>
+    </div>
+
     <footer id="composer">
       <button id="logtoggle" class="ghost">chat</button>
       <form id="chatform">
-        <input id="chatinput" maxlength="280" autocomplete="off" readonly placeholder="type — the body types over CUA, Enter speaks…" />
+        <input id="chatinput" maxlength="280" autocomplete="off" readonly tabindex="-1" placeholder="type — the body types over CUA, Enter speaks…" />
         <button type="button" id="chatsend" class="primary" title="send by a CUA Enter frame">speak · cua</button>
       </form>
       <span id="hint" class="meta">point to move the body over CUA · typing is a CUA key frame</span>
