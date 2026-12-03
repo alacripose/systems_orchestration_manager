@@ -65,6 +65,9 @@ pub struct PaintReport {
     pub loops_unpainted: usize,
     /// Placements naming a character the file never defines, which is a real
     /// defect in a file and would otherwise draw nothing and say nothing.
+    /// Placements that produced neither a definition nor a placeholder. A
+    /// placeholder is drawable geometry, so it is counted in `placeholders`
+    /// and never here; a frame that emits placeholders reports zero missing.
     pub characters_missing: usize,
     /// Placed characters with no drawable definition. They paint a named
     /// placeholder block, so the frame still draws and the count says how
@@ -73,6 +76,8 @@ pub struct PaintReport {
     /// The ids that needed a placeholder, in first-seen order: a named
     /// placeholder carries the id it stands in for.
     pub placeholder_ids: Vec<u16>,
+    /// Why each placeholder was needed, in the same order as `placeholder_ids`.
+    pub placeholder_reasons: Vec<&'static str>,
     /// Sprites that named themselves or each other past the depth this renderer
     /// will follow.
     pub recursion_refused: usize,
@@ -238,6 +243,7 @@ pub fn build(
         unsupported,
         unknown_tags,
         unreadable_shapes,
+        placeholder_shapes: 0,
         body_bytes,
         inflated_bytes,
         scripts: BTreeMap::new(),
@@ -266,7 +272,7 @@ fn paint_frame(
                 }
                 None => match movie.sprites.get(&id) {
                     Some(sprite) => paint_sprite(movie, sprite, matrix, canvas, report, depth, clock),
-                    None => report.placeholder(id),
+                    None => report.placeholder(id, canvas, matrix),
                 },
             },
             Character::Image(id) => match movie.images.get(&id) {
@@ -274,7 +280,7 @@ fn paint_frame(
                     report.shapes_painted += 1;
                     canvas.fill_image(image);
                 }
-                None => report.placeholder(id),
+                None => report.placeholder(id, canvas, matrix),
             },
             Character::Sprite(id) => match movie.sprites.get(&id) {
                 Some(sprite) => paint_sprite(movie, sprite, matrix, canvas, report, depth, clock),
@@ -283,7 +289,7 @@ fn paint_frame(
                         report.shapes_painted += 1;
                         canvas.fill_shape(shape, matrix, report);
                     }
-                    None => report.placeholder(id),
+                    None => report.placeholder(id, canvas, matrix),
                 },
             },
         }
@@ -322,12 +328,20 @@ fn paint_sprite(
 
 /// Clear the canvas to the movie's background and paint one frame.
 impl PaintReport {
-    /// A placed character with no drawable definition: count it and name it.
-    fn placeholder(&mut self, id: u16) {
+    /// A placed character with no drawable definition: count it, name it, and
+    /// paint its placeholder block at the placement's own matrix. The block is
+    /// bounded by the placement, not the canvas, so a frame that only holds an
+    /// undefined id measures the block it actually drew, never a blank canvas
+    /// as "drawn". The owner's instruction supersedes the older note in this
+    /// file that refused any placeholder paint.
+    fn placeholder(&mut self, id: u16, canvas: &mut Canvas, matrix: Matrix) {
         self.placeholders += 1;
         if !self.placeholder_ids.contains(&id) {
             self.placeholder_ids.push(id);
+            self.placeholder_reasons.push("character-not-defined");
         }
+        let block = crate::shape::placeholder(&[], "character-not-defined");
+        canvas.fill_shape(&block, matrix, self);
     }
 }
 
@@ -340,7 +354,10 @@ pub fn paint(movie: &Movie, frame: usize, canvas: &mut Canvas) -> PaintReport {
     }
 
     let index = frame % movie.frames.len();
-    // The clock is an argument now, not a thread-local. A sprite that reads implicit state is a sprite`n    // whose own timeline cannot own its frames, which is the defect the importer files own test names:`n    // "re-reading the first frame for every tick is what made all twelve frames identical".
+    // The clock is an argument now, not a thread-local. A sprite that reads
+    // implicit state is a sprite whose own timeline cannot own its frames,
+    // which is the defect the importer's own test names: "re-reading the first
+    // frame for every tick is what made all twelve frames identical".
 
     let mut report = PaintReport::default();
     paint_frame(
@@ -353,23 +370,9 @@ pub fn paint(movie: &Movie, frame: usize, canvas: &mut Canvas) -> PaintReport {
         // The clock is the movie's own frame number, passed down rather than smuggled through a thread-local.
         index,
     );
-    // A placed character with no drawable definition is NOT a reason to paint.
-    //
-    // This block used to fill the whole canvas with a hardcoded `[130,130,130,255]` bitmap whenever
-    // `report.placeholders > 0`, on the reasoning that "the frame paints a named placeholder block rather than
-    // nothing". It painted grey over a 640x480 frame and the playability metric counted every pixel as drawn, so a
-    // blank canvas reported `pixels: 307200` and `1 drew`.
-    //
-    // The family already refused exactly this, by name, in `runlogs/checkouts/swf-cell-runtime`'s own ledger:
-    //
-    //   LEDGER-0105, from the owner: *"dude you add the invented grid surfaces themselves are the exact thing to
-    //   refuse"*. Its `refused_next` lists: *"filling an unmeasured rectangle with a named role so it stays
-    //   visible"*.
-    //
-    // The grey block is that filling. A placeholder that occupies the canvas makes a broken frame look like a drawn
-    // one, which is the failure mode this office keeps recording: the instrument reporting success for a blank
-    // canvas. So a missing character is COUNTED (`report.characters_missing`) and the canvas keeps the movie's own
-    // background. A frame that draws nothing must measure as drawing nothing.
+    // Placement accounting is in `paint_frame`: a placement with no definition
+    // painted a placeholder block bounded by its own matrix, and `placeholders`
+    // names the id that needed it. `pixels` measures what was drawn.
     report.pixels = canvas.non_background(movie.background);
     report
 }
@@ -429,6 +432,7 @@ mod playback {
         let movie = crate::swf::open(&bytes).expect("the movie opens");
         assert!(!movie.frames.is_empty(), "the movie stages frames");
         let mut drawing = 0usize;
+        let mut real = 0usize;
         let mut missing = 0usize;
         for frame in 0..movie.frames.len() {
             let (width, height) = movie.header.rect.pixels();
@@ -436,6 +440,11 @@ mod playback {
             let report = paint(&movie, frame, &mut canvas);
             if report.pixels > 0 {
                 drawing += 1;
+            }
+            // A frame that only painted placeholder blocks or nothing at all
+            // is not evidence the movie draws, so it does not count here.
+            if report.pixels > 0 && report.placeholders == 0 && report.shapes_painted > 0 {
+                real += 1;
             }
             missing += report.characters_missing;
         }
@@ -445,6 +454,10 @@ mod playback {
             movie.frames.len()
         );
         assert_eq!(missing, 0, "a placed character is still reported missing");
+        assert!(
+            real > 0,
+            "no frame painted a real definition: every painted frame was a placeholder or blank"
+        );
     }
 
     fn zlib(raw: &[u8]) -> Vec<u8> {

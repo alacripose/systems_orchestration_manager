@@ -150,6 +150,10 @@ pub struct Movie {
     pub unknown_tags: BTreeMap<u16, usize>,
     /// Every definition that was read and could not be walked, with its refusal.
     pub unreadable_shapes: Vec<String>,
+    /// Definitions that failed to parse and were kept as a named placeholder.
+    /// They are geometry the frame can draw, so they are not `unreadable`, but
+    /// the parse did fail and the count says so.
+    pub placeholder_shapes: usize,
     /// How many bytes of the file were the body, before decompression.
     pub body_bytes: usize,
     /// How many bytes the body was after decompression.
@@ -432,7 +436,7 @@ fn stage_tag(code: u16, body: &[u8]) -> Result<Tag, Refusal> {
             // display list places: it degrades to a named placeholder block,
             // labelled in `Shape::unpainted`, instead of resolving to a
             // missing character that paints nothing.
-            Err(refusal) => Ok(Tag::Shape(shape::placeholder(code, body, refusal.code))),
+            Err(refusal) => Ok(Tag::Shape(shape::placeholder(body, refusal.code))),
         },
         5 => {
             // `RemoveObject`: the character id is followed by the depth.
@@ -580,6 +584,16 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
         inflated_bytes,
         header,
     )?;
+    movie.placeholder_shapes = movie
+        .shapes
+        .values()
+        .filter(|shape| {
+            shape
+                .unpainted
+                .iter()
+                .any(|(code, _)| *code == "shape-parse-placeholder")
+        })
+        .count();
     movie.scripts = scripts;
     movie.inits = inits;
     movie.script_records = script_records;

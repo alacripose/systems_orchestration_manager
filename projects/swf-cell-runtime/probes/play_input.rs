@@ -28,9 +28,10 @@ use swf_cell_runtime::{json, sha256, swf};
 const MAX_DEPTH: usize = 4;
 const GAME_FOLDER: &str = "BTD5Dfree";
 
-/// The build this probe is. It is compiled into the binary and printed first,
-/// so a receipt can never be produced by an old executable without saying so.
-const PROBE_BUILD: &str = "swf-play-input/3 (2026-12-03 placeholder-characters)";
+/// The build this probe is, emitted by `build.rs` at compile time and printed
+/// first, so a receipt can never be produced by an old executable without
+/// saying so and the identity names the actual build rather than a constant.
+const PROBE_BUILD: &str = env!("SWF_BUILD_ID");
 
 fn main() {
     println!("probe build {PROBE_BUILD}");
@@ -116,7 +117,7 @@ fn main() {
 
         // What the header says, so a row for a file `play` refuses still says
         // what was read from it.
-        let (frames, width, height, unreadable_shapes, records) = match swf::open(&bytes) {
+        let (frames, width, height, unreadable_shapes, placeholder_shapes, records) = match swf::open(&bytes) {
             Ok(movie) => {
                 let (width, height) = movie.header.rect.pixels();
                 (
@@ -124,10 +125,11 @@ fn main() {
                     width,
                     height,
                     movie.unreadable_shapes.len(),
+                    movie.placeholder_shapes,
                     movie.script_records,
                 )
             }
-            Err(_) => (0, 0, 0, 0, 0),
+            Err(_) => (0, 0, 0, 0, 0, 0),
         };
 
         match swf_cell_runtime::play(&bytes, &output, None) {
@@ -148,9 +150,16 @@ fn main() {
                         frame_rows.push(',');
                     }
                     let report = &played.reports[frame];
+                    let placeholder_ids = report
+                        .placeholder_ids
+                        .iter()
+                        .map(u16::to_string)
+                        .collect::<Vec<_>>()
+                        .join("+");
+                    let placeholder_reasons = report.placeholder_reasons.join("+");
                     frame_rows.push_str(&format!(
                         "{{\"frame\":{frame},\"pixels\":{},\"shapes\":{},\"sprites\":{},\
-                         \"characters_missing\":{},\"placeholders\":{},\"digest\":\"{digest}\"}}",
+                         \"characters_missing\":{},\"placeholders\":{},\"placeholder_ids\":\"{placeholder_ids}\",\"placeholder_reasons\":\"{placeholder_reasons}\",\"digest\":\"{digest}\"}}",
                         report.pixels,
                         report.shapes_painted,
                         report.sprites_painted,
@@ -163,7 +172,7 @@ fn main() {
                      \"digest\":\"{file_digest}\",\"frames\":{frames},\"played\":{},\"drew\":{drawing},\"distinct\":{distinct},\
                      \"width\":{width},\"height\":{height},\
                      \"action_records\":{records},\"executed\":{},\"refusals\":{},\
-                     \"unreadable_shapes\":{unreadable_shapes},\
+                     \"unreadable_shapes\":{unreadable_shapes},\"placeholder_shapes\":{placeholder_shapes},\
                      \"frames_detail\":[{frame_rows}]}}",
                     bytes.len(),
                     played.frames,

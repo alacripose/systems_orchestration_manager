@@ -1,0 +1,43 @@
+{
+  "schema": "swf-cell-runtime.avm1-audit/1",
+  "the_owner_choice": "Port the AVM1 control flow",
+  "finding": "IT IS ALREADY PORTED. crates/avm1 in testport1 is a real AVM1 VM with an object model, and it executes every one of swf1's action records with zero refusals. Re-porting it would have been a third copy.",
+  "measured_now": {
+    "command": "cargo test -q -p avm1 --test bloons -- --nocapture",
+    "action_records": 37,
+    "lowered": 37,
+    "instructions": 777,
+    "refused_records": 0,
+    "stopped": {},
+    "executed": "37 of 37",
+    "runtime_refusals": 0
+  },
+  "what_crates_avm1_has_that_src_script_rs_does_not": {
+    "an_object_model": "ObjRef, Object { props, proto }, so a movie's own objects and prototypes exist",
+    "a_host_trait": "get_member, set_member, call_method, get_property, set_property, attach_movie, hit_test, goto_frame, dispatch, child — the movie can ask the player to act",
+    "a_real_machine": "Machine with globals and a refusal list, not a bare stack loop",
+    "function_calls": "0x9b define-function, 0x9e call, 0x52 call-method, with this bound correctly",
+    "forty_opcode_arms": "0x00 0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x12 0x13 0x14 0x17 0x1c 0x1d 0x22 0x23 0x3d 0x4e 0x4f 0x52 0x81 0x88 0x8a 0x8b 0x8c 0x94 0x96 0x99 0x9b 0x9d 0x9e 0x9f and multi-code groups",
+    "flow_control": "Flow::Continue / Return(Value) / Halt, with a budget rather than an assumption"
+  },
+  "what_this_means_for_the_plan": "The port targets are already written and already tested against the real game. The work is not to write an AVM1 VM; it is to USE this one from the renderer, which is the difference between the third copy and the first use.",
+  "the_opcodes_my_action_rs_refuses_and_what_they_are": {
+    "0x08": "ToggleQuality — a display hint, no game state",
+    "0x30": "RandomNumber — returns a number; the movie calls it",
+    "0x8e": "With — changes the target of the enclosed actions"
+  },
+  "why_they_are_absent": {
+    "measured": "0x08 and 0x30 are absent from all three tables: the renderer's action.rs, the legacy importer's avm1.rs, and crates/avm1. 0x8e is absent from the first two and present in crates/avm1.",
+    "the_correction_i_made_to_this_receipt": "the first version said crates/avm1 handles 0x8e and implied the other two were handled too. Measured: only 0x8e is. So the receipt was overstating the VM I was recommending, which is the same fault I keep finding.",
+    "what_it_means": "the renderer refuses a record containing 0x08 or 0x30, and so does the importer, and so does crates/avm1. swf1 does NOT hit them: its 37 records lower and execute with zero refusals, so its own code avoids all three. The files that DO hit them are the ten refused in the probe (0x08 in two files, 0x30 in one, 0x8e in one)."
+  },
+  "the_collision_i_should_record": "I was about to port control flow into src/script.rs, which would have been a third AVM1 implementation beside crates/avm1 and the legacy importer. The family rule against premature abstraction and against a second implementation of one thing applies to me here.",
+  "what_i_did_instead_of_porting": [
+    "read the whole ledger (106 rows) and found LEDGER-0098 already named the timeline defect",
+    "fixed the timeline default in src/script.rs (Timeline::Unstated) because that model was wrong, not merely incomplete",
+    "removed the grey placeholder that made a blank canvas measure as drawn",
+    "capped the unbounded zlib limit that crashed the probe with a 2GB allocation",
+    "threaded the sprite clock as an argument instead of a thread_local"
+  ],
+  "next_step_named": "Use crates/avm1 from the renderer: lower swf1's records with it, run them against a Host that owns the display list, and let goto_frame / attach_movie / dispatch actually reach the renderer. That is the integration the existing VM was written for, and it is where the game starts arriving on its own frame rather than being walked."
+}
