@@ -1,0 +1,56 @@
+{
+  "schema": "popit.containment/1",
+  "question": "is there a way we can use our nvbridge shokado renderer to sandbox these electron apps to proton binaries while keeping them contained where they are?",
+  "owner_decision": "Contain with bwrap, drop Proton",
+  "answer": {
+    "containment": "yes, bwrap, already installed in the Debian WSL at /usr/bin/bwrap",
+    "renderer": "yes, Dzn is reachable inside the cage with its ICD selectable",
+    "proton": "no, and dropping it costs nothing because it is absent"
+  },
+  "the_working_cage": "bwrap --dev-bind / / --dev-bind /dev /dev --tmpfs /tmp --die-with-parent --unshare-pid --unshare-ipc --setenv VK_ICD_FILENAMES /usr/share/vulkan/icd.d/dzn_icd.x86_64.json",
+  "measured_9_of_9": [
+    "the-containment-primitive-is-present                /usr/bin/bwrap",
+    "a-caged-process-reads-files-where-they-are          still-here",
+    "a-cage-hides-what-it-is-not-given                   0 entries visible",
+    "dev-bind-carries-the-gpu-and-dev-does-not           --dev /dev: dxg absent, --dev-bind /dev /dev: dxg visible",
+    "a-caged-process-can-open-the-gpu-device             /dev/dxg opens",
+    "the-dzn-renderer-and-its-icd-are-reachable-inside-the-cage",
+    "the-cage-can-be-told-to-use-dzn                     dzn_icd.x86_64.json",
+    "the-whole-cage-specification-runs-with-the-renderer-selected   alive / GPU / TMP-PRIVATE / RENDERER",
+    "proton-is-absent-so-dropping-it-costs-nothing       0 of 4 present"
+  ],
+  "the_finding_that_cost_a_cycle": {
+    "wrong_flag": "--dev /dev",
+    "what_it_does": "creates a FRESH minimal /dev, so /dev/dxg does not exist and the cage silently has no GPU",
+    "right_flag": "--dev-bind /dev /dev",
+    "what_it_does": "passes the real device tree through, and /dev/dxg both exists and opens",
+    "why_it_matters": "the first test reported 'dxg ABSENT' and read as containment breaking the GPU. It was the wrong flag. That distinction is the reason the probe measures rather than documents."
+  },
+  "why_proton_is_dropped": {
+    "it_is_a_wine_layer": "Proton runs Windows .exe binaries under Wine",
+    "these_apps_are_already_native": "the Electron apps are native Windows binaries on this machine, so Proton would reimplement their windows under Wine to get less than the native path gives",
+    "it_is_also_absent": "pressure-vessel-unruntime, wine, wine64 and steam-runtime-launch-client are all missing from the Debian WSL, so this is not preferring a simpler path over an available one"
+  },
+  "two_probe_faults_of_mine": [
+    {
+      "check": "the-cage-can-be-told-to-use-dzn",
+      "wrong": "printed 'ICD=$VK_ICD_FILENAMES' literally",
+      "cause": "the \\$ that survives PowerShell does not survive Rust's format string into bash, so the variable never expanded",
+      "fix": "printenv VK_ICD_FILENAMES, which needs no escaping",
+      "note": "this is the fifth recorded instance of a shell rewriting a payload in this office, and the reason on_debian takes one script string rather than letting call sites build one"
+    },
+    {
+      "check": "the-whole-cage-specification-runs",
+      "wrong": "reported 'No such file or directory' as a failure",
+      "cause": "the marker was written to the host's /tmp, which the cage hides behind its own --tmpfs by design",
+      "fix": "put the marker in /root and assert /tmp isolation separately with TMP-PRIVATE",
+      "note": "the isolation was working; the probe was testing its own setup and calling it a bug"
+    }
+  ],
+  "not_settled_here": [
+    "whether a given Electron app accepts Dzn as its GL/Vulkan backend",
+    "whether a contained window presents to the WSLg display server"
+  ],
+  "why_those_remain": "both need the application running, not the cage tested. The cage, the GPU device and the ICD are settled. The app is the next step and is named rather than implied.",
+  "memory_note": "the same measurement found the actual memory cost: the 157 processes under 25 MB hold 813 MB between them, while five Electron families hold 5,105 MB. The app COUNT looks like the cause and is a symptom of Chromium's multi-process model."
+}
