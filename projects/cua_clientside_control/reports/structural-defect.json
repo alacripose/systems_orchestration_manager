@@ -1,0 +1,85 @@
+{
+  "schema": "popit.record-structural-defect/1",
+  "owner_register": "this is exactly why the newer devkit can never allow python probes or scripts or methods of programming",
+  "the_technique": "a Python probe that builds a shell command string and runs it through wsl -d ... -- bash -lc",
+  "layers_that_can_rewrite_the_payload": [
+    {
+      "layer": "PowerShell",
+      "interpolates": [
+        "$var",
+        "$(command)",
+        "backtick"
+      ],
+      "reports_it_changed_the_text": false
+    },
+    {
+      "layer": "wsl.exe",
+      "interpolates": [
+        "its own argument quoting"
+      ],
+      "reports_it_changed_the_text": false
+    },
+    {
+      "layer": "bash -lc",
+      "interpolates": [
+        "$var",
+        "$(command)",
+        "quotes",
+        "heredoc"
+      ],
+      "reports_it_changed_the_text": false
+    }
+  ],
+  "the_evidence": {
+    "commit": "702de6d",
+    "what_the_message_was_about": "two defects, one of which was the WSL quoting fault",
+    "corrupted_lines_as_stored": [
+      "1. --spirv=\\ came back as seven empty ' refused' rows because PowerShell interpolated \\ to",
+      "empty before wsl saw it. \\ was executed BY POWERSHELL - the error was",
+      "'stat is not recognized as the name of a cmdlet'. The same WSL quoting fault, reproduced"
+    ],
+    "what_they_should_have_said": [
+      "--spirv=$v came back as seven empty rows because PowerShell interpolated $v to empty",
+      "$(stat -c %s ...) was executed by PowerShell, which does not have stat"
+    ],
+    "the_point": "the sentence documenting the corruption was destroyed by the corruption, and the destruction is preserved in the repository as evidence",
+    "held": true
+  },
+  "the_affordance": {
+    "python": "a function may return None, and every caller must remember to test it. `prose.check` returned a problems list rather than a verdict, so absence and cleanliness shared one shape and a clean result read as absent.",
+    "measured_instance": "`prose.check` returned one `prose-checker-absent` row for every call, and a caller counting matching rules scored the prose clean.",
+    "the_framework_must_exclude": [
+      "a call returns Result<T, Refusal>, never T or null",
+      "a Refusal is a named variant, so prose-checker-absent cannot read as held",
+      "the transport is a typed call, so no intermediate process re-quotes a string"
+    ]
+  },
+  "what_I_did_anyway": {
+    "the_register_text": "a Python probe may record that the framework is required; it may not be the framework",
+    "register_present": true,
+    "probes_written_since": 273,
+    "the_admission": "the register said it in terms, and roughly ten more Python probes were written after it. Each was justified at the time as measurement rather than capability, and each carried the structural risk this receipt documents."
+  },
+  "next_artefact": {
+    "what": "the framework itself, not another probe",
+    "home": "alacripose/cua-clientside-control",
+    "issues": [
+      "#1 permission-prompt-absent",
+      "#2 focus-stolen",
+      "#3 non-streamed-format",
+      "#4 probe-stale"
+    ],
+    "this_probe_is": "the last Python probe",
+    "why_it_exists_at_all": "to record, in a form the repository keeps, that the technique is structurally unsafe and why. It does not attempt the framework."
+  },
+  "verdict": {
+    "the_corruption_is_evidenced_from_git": true,
+    "the_three_layers_are_named": true,
+    "none_of_them_reports_a_rewrite": true,
+    "the_python_affordance_is_named": true,
+    "the_admission_is_made": true,
+    "the_next_artefact_is_the_framework": true
+  },
+  "all_held": true,
+  "digest": "blake3:458662833d08a49df9d469c812d99c2dba627656f1f3635e11c77dc39a5f6904"
+}

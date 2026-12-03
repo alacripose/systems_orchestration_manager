@@ -1,0 +1,62 @@
+The structural proof: Python plus shell corrupted the record of its own corruption
+
+The owner named the reason the newer devkit can never allow Python probes:
+
+  "this is exactly why the newer devkit can never allow python probes or scripts or methods of
+   programming"
+
+The proof is in the repository. Commit 702de6d was written to record two defects. Its message
+described the WSL quoting fault, which involves a shell variable and a command substitution.
+Here is what git actually stored:
+
+  1. --spirv=\ came back as seven empty ' refused' rows because PowerShell interpolated \ to
+     empty before wsl saw it. \ was executed BY POWERSHELL - the error was
+     'stat is not recognized as the name of a cmdlet'.
+
+The variable became a backslash. The command substitution became a backslash AND ran under
+PowerShell, which does not have stat, and printed that error into the commit. The sentence
+documenting the failure was destroyed by the failure, and the destruction is preserved.
+
+That is not bad luck. It is the structural property of the technique:
+
+  a probe contains a shell command
+    -> through PowerShell, which interpolates $var and runs $(...)
+      -> through wsl.exe, which has its own argument quoting
+        -> through bash -lc, which has a third
+          -> any layer may silently rewrite the payload
+
+Three layers, three interpolation rules, and none of them reports that it changed the text. A
+payload can lose a variable, gain a backslash, or execute a substitution, and the probe still
+exits 0 with a plausible number. This session measured that shape at least eleven times:
+type_text reporting 486 typed with the composer at 0; ffplay exiting 0 onto the wrong device;
+.kit-artifacts.json declaring into a key nobody reads; prose.check returning
+prose-checker-absent for a clean result.
+
+WHY PYTHON PERMITS IT AND THE FRAMEWORK MUST NOT
+
+Python lets a function return None, and every caller must remember to test it. prose.check
+returned a problems list rather than a verdict, so absence and cleanliness shared one shape and
+a clean result read as absent. That is a language affordance, not a mistake made once.
+
+The framework must exclude it by construction:
+
+  a call returns Result<T, Refusal>, never T or null
+  a Refusal is a named variant, so prose-checker-absent cannot read as held
+  the transport is a typed call, so no intermediate process re-quotes a string
+
+THE ADMISSION
+
+FRAMEWORK-REGISTER.md says in terms: a Python probe may record that the framework is required;
+it may not be the framework. After that was recorded, roughly ten more Python probes were
+written. Each was justified at the time as measurement rather than capability, and each carried
+the risk this receipt documents. There are now 273 Python probes in this office and no
+framework artefact.
+
+This probe is the last one. Its purpose is to record, in a form the repository keeps, that the
+technique is structurally unsafe and why. It does not attempt the framework, does not patch the
+kit, and does not claim any gap is closed.
+
+The framework work has its own home: alacripose/cua-clientside-control, issues #1 to #4, and the
+owner's register in notes.txt.
+
+Receipt: projects/cua_clientside_control/reports/structural-defect.json
