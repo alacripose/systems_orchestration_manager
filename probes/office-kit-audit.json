@@ -2,12 +2,12 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 780,
-    "head": "blake3:ff1068e2065935820bfe31ec14013c69730ff8530dc64070febd847119d12a67",
+    "rows": 784,
+    "head": "blake3:97593acad636e2aa63670a1997b8dcf9c71f94779b8144e2c26de81fcdbc4bfc",
     "by_kind": {
-      "act": 413,
-      "call": 357,
-      "collision": 8,
+      "act": 414,
+      "call": 359,
+      "collision": 9,
       "retraction": 1,
       "turn": 1
     }
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "780 rows, head blake3:ff1068e2065935820bf",
+      "detail": "784 rows, head blake3:97593acad636e2aa636",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=413 call=357",
+      "detail": "act=414 call=359",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": true,
-      "detail": "210 accounted",
+      "detail": "212 accounted",
       "code": "act-outside-kit"
     },
     {
@@ -40,7 +40,7 @@
     {
       "check": "the out-of-kit pass is recorded as a collision",
       "ok": true,
-      "detail": "8 collision row(s)",
+      "detail": "9 collision row(s)",
       "code": "collision-record-lost"
     }
   ],
@@ -53,5 +53,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:c41e3f50c08453f2a70410acf3603ce9971ef705b525e0fb8f33940130bc7ff7"
+  "digest": "blake3:ae1e6beca7f3f0f76d29d1918e510bfbf7bdc76f94ccab984932f38cc9884911"
 }

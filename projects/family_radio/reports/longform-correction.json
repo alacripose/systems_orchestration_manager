@@ -1,0 +1,115 @@
+{
+  "schema": "popit.record-longform-correction/1",
+  "owner_correction": "the current spectrogram renderer is still pretty bad and was made for voices which is cool but doesn't really doesn't fit instruments and audio tracks and long form playback which is why there's long form audio files in the folder",
+  "corpus": {
+    "manifest": "F:/Documents/family_sound_registers/audio_ref/manifest.tsv",
+    "source_of_truth": "read from her manifest, not re-measured",
+    "files": 64,
+    "total_seconds": 24128.7,
+    "total_minutes": 402.1,
+    "total_gib": 0.72,
+    "total_mib": 736.5,
+    "formats": {
+      "mp3": 64
+    },
+    "longest": [
+      {
+        "seconds": 4374.0,
+        "title": "Secret Sky Set (2020)",
+        "artist": "Porter Robinson"
+      },
+      {
+        "seconds": 3648.4,
+        "title": "The King Of Limbs From The Basement (December 2011)",
+        "artist": "Radiohead"
+      },
+      {
+        "seconds": 939.9,
+        "title": "Release",
+        "artist": "Unknown Artist"
+      }
+    ],
+    "over_four_minutes": 35,
+    "over_two_minutes": 60
+  },
+  "engine": {
+    "module": "voice_frames.py (spectrogram_voice.py is a shim)",
+    "organised_around": [
+      "VOWELS",
+      "FRICATIVES",
+      "NASALS",
+      "STOPS",
+      "APPROXIMANTS"
+    ],
+    "entry_point": "_frames_for(text, voice) -> [np.ndarray]",
+    "rate_hz": 16000,
+    "why_that_rate": "a telephony rate chosen for formant analysis. It caps the render at 8 kHz, so cymbals, snares and breath are deleted before they are ever rendered.",
+    "normalisation": "_normalize rescales every render to a fixed RMS target, so gain cannot survive",
+    "resynthesis": "_resynthesize builds the whole buffer in one array and walks phase; no streaming",
+    "mismatches": [
+      {
+        "property": "bandwidth",
+        "engine": "16 kHz, 8 kHz ceiling",
+        "music_needs": "44.1 kHz"
+      },
+      {
+        "property": "sustain",
+        "engine": "phone-length frames (60-200 ms)",
+        "music_needs": "notes held"
+      },
+      {
+        "property": "polyphony",
+        "engine": "one voice path by design",
+        "music_needs": "many at once"
+      },
+      {
+        "property": "loudness",
+        "engine": "fixed RMS target",
+        "music_needs": "dynamics per note"
+      },
+      {
+        "property": "duration",
+        "engine": "whole buffer in memory",
+        "music_needs": "73-minute sets"
+      },
+      {
+        "property": "content",
+        "engine": "regenerates from formant envelopes",
+        "music_needs": "the audio the files already contain"
+      }
+    ]
+  },
+  "directions": [
+    {
+      "id": "A",
+      "name": "a real player",
+      "what": "the station becomes a transport over the corpus files with descriptor metadata for selection; the star scores the FILE, not a resynthesis",
+      "why_the_corpus_points_here": "736 MiB of real music across 402 minutes. Nothing about that needs regenerating from vowel envelopes.",
+      "cost": "the synthesis work in this project is mostly retired, not extended"
+    },
+    {
+      "id": "B",
+      "name": "a music renderer",
+      "what": "keep resynthesis, replace the voice engine with one built for instruments: sustained spectra, polyphony, full-band rate, per-note mixing",
+      "why": "if the project's value is generating new material rather than playing existing material",
+      "cost": "a new engine, not a patch"
+    },
+    {
+      "id": "C",
+      "name": "hybrid",
+      "what": "play the corpus and synthesise only what is missing (chimes, station IDs)",
+      "why": "the family chime already is this",
+      "cost": "two paths to keep working"
+    }
+  ],
+  "not_chosen": "the owner has not picked a direction. Building one before the choice is how this session built four things that had to be corrected.",
+  "verdict": {
+    "the_corpus_is_measured_from_her_manifest": true,
+    "it_is_long_form_not_short_clips": true,
+    "the_engine_is_voice_shaped_and_that_is_named": true,
+    "three_directions_are_named": true,
+    "none_is_built_before_the_choice": true
+  },
+  "all_held": true,
+  "digest": "blake3:63f01c608cb511c508fc80a219198a3a894a068901c5dc99f54d2fb4a37fb7ca"
+}

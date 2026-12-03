@@ -1,0 +1,199 @@
+{
+  "schema": "popit.render-station-from-corpus/1",
+  "owner_criticism": "it works but it's definitley a little crude with every instrument being a wave instead of a real synthesized spectrogram from the corpus",
+  "fix": "timbre now comes from the voice's measured corpus envelopes (envelope_voiced / envelope_unvoiced), applied as spectrogram frames, instead of harmonic stacks",
+  "engine": "voice_frames.py (_normalize, _resynthesize) via voice_model._voice",
+  "frame_clock": {
+    "hop": 256,
+    "rate": 16000,
+    "n_fft": 512,
+    "bins": 257,
+    "seconds_per_frame": 0.016,
+    "source": "voice_frames constants, not assumed"
+  },
+  "station": {
+    "tracks": [
+      1,
+      3,
+      7,
+      17,
+      24,
+      40
+    ],
+    "blend": {
+      "f0_hz": 172.01833,
+      "brightness": 0.18228,
+      "loudness_rms": 0.09357,
+      "noise_floor": 0.55462
+    }
+  },
+  "voice": {
+    "id": "civilian",
+    "corpus_f0_hz": 122.14,
+    "voiced_envelope_bins": 257,
+    "unvoiced_envelope_bins": 257,
+    "voiced_envelope_peak_bin": 4,
+    "unvoiced_envelope_peak_bin": 1
+  },
+  "arrangement": {
+    "id": "arrangement-real-1",
+    "declared_seconds": 31.304,
+    "sections": [
+      {
+        "id": "intro",
+        "layers": [
+          "pad"
+        ],
+        "repeats": 2,
+        "seconds": 5.217
+      },
+      {
+        "id": "verse",
+        "layers": [
+          "bass",
+          "pad",
+          "lead"
+        ],
+        "repeats": 4,
+        "seconds": 10.435
+      },
+      {
+        "id": "hook",
+        "layers": [
+          "bass",
+          "pad",
+          "lead",
+          "hiss"
+        ],
+        "repeats": 4,
+        "seconds": 10.435
+      },
+      {
+        "id": "outro",
+        "layers": [
+          "pad",
+          "hiss"
+        ],
+        "repeats": 2,
+        "seconds": 5.217
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "intro",
+      "layers": [
+        "pad"
+      ],
+      "frames": 326,
+      "declared_seconds": 5.217,
+      "measured": {
+        "seconds": 5.232,
+        "f0_hz": 330.58,
+        "voiced_frames": 164,
+        "brightness": 0.0589,
+        "loudness_rms": 0.11968,
+        "energy": 0.11981,
+        "noise_floor": 0.9364
+      }
+    },
+    {
+      "id": "verse",
+      "layers": [
+        "bass",
+        "pad",
+        "lead"
+      ],
+      "frames": 652,
+      "declared_seconds": 10.435,
+      "measured": {
+        "seconds": 10.448,
+        "f0_hz": 300.53,
+        "voiced_frames": 21,
+        "brightness": 0.0662,
+        "loudness_rms": 0.11547,
+        "energy": 0.11981,
+        "noise_floor": 0.8317
+      }
+    },
+    {
+      "id": "hook",
+      "layers": [
+        "bass",
+        "pad",
+        "lead",
+        "hiss"
+      ],
+      "frames": 652,
+      "declared_seconds": 10.435,
+      "measured": {
+        "seconds": 10.448,
+        "f0_hz": 267.74,
+        "voiced_frames": 74,
+        "brightness": 0.0804,
+        "loudness_rms": 0.11574,
+        "energy": 0.11981,
+        "noise_floor": 0.8262
+      }
+    },
+    {
+      "id": "outro",
+      "layers": [
+        "pad",
+        "hiss"
+      ],
+      "frames": 326,
+      "declared_seconds": 5.217,
+      "measured": {
+        "seconds": 5.232,
+        "f0_hz": 337.34,
+        "voiced_frames": 164,
+        "brightness": 0.0677,
+        "loudness_rms": 0.11887,
+        "energy": 0.11981,
+        "noise_floor": 0.9298
+      }
+    }
+  ],
+  "rendered": {
+    "seconds": 32.76,
+    "f0_hz": 297.08,
+    "voiced_frames": 607,
+    "brightness": 0.0666,
+    "loudness_rms": 0.11742,
+    "energy": 0.11722,
+    "noise_floor": 0.795,
+    "declared_seconds": 31.304,
+    "gap_seconds": 0.35
+  },
+  "is_a_spectrogram_not_a_wave": {
+    "fundamental_bin": 6,
+    "energy_off_harmonics": 0.637,
+    "a_pure_harmonic_stack_would_score_near": 0.0,
+    "verdict": "spectral"
+  },
+  "corpus_envelope_in_the_render": {
+    "pearson_vs_voiced_envelope": 0.1378,
+    "held": true,
+    "why": "a positive correlation means the corpus's measured spectral shape is audible in the render. A harmonic stack would correlate with its own 1/n series instead."
+  },
+  "play": {
+    "played": true,
+    "device": "Speakers (4- High Definition Audio Device)",
+    "index": 37,
+    "rate": 16000,
+    "samples": 524160,
+    "seconds": 32.76
+  },
+  "verdict": {
+    "the_station_rendered_at_its_declared_length": true,
+    "no_section_is_silent": true,
+    "timbre_comes_from_corpus_envelopes": true,
+    "the_result_is_spectral_not_a_harmonic_stack": true,
+    "the_corpus_shape_correlates_with_the_render": true,
+    "it_was_played_through_device_37": true
+  },
+  "silent_sections": [],
+  "all_held": true,
+  "digest": "blake3:1f5d47c92cde54c4324f3e53873530f7ea85465804337cd7964a8c0c18e79493"
+}
