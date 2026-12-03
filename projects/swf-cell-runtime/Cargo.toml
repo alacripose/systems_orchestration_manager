@@ -68,3 +68,15 @@ path = "probes/timeline_obeys.rs"
 [[bin]]
 name = "swf-sprite-loader"
 path = "probes/sprite_loader.rs"
+
+[[bin]]
+name = "swf-bitmap-art"
+path = "probes/bitmap_art.rs"
+
+[[bin]]
+name = "swf-action-proof"
+path = "probes/action_proof.rs"
+
+[[bin]]
+name = "swf-bitmap-colour"
+path = "probes/bitmap_colour.rs"

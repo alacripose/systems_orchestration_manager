@@ -1,0 +1,68 @@
+{
+  "schema": "swf-cell-runtime.bitmap-path/1",
+  "the_owner_s_claim": "the legacy testport1 can display full frames from the swf files bitmaps",
+  "the_auditor_s_finding": "Single most valuable next pass: repair the orphaned block in Canvas::fill_image (src/raster.rs:140-165) and the crate::display::Matrix path, then fix synthetic::jumping() to emit [0x81, 0x02, 0x00, 0x02, 0x00], re-run swf-play-actions, and add a player::play test over jumping() asserting the visited sequence actually skips to frame 2",
+  "what_was_measured_on_the_audit": {
+    "orphaned_block": "ALREADY FIXED before the audit was read. raster.rs compiles clean at 136-160 and `cargo build --release` and `cargo test --release --lib` both pass (24 tests). The auditor read a snapshot taken during the edit.",
+    "the_tautology": "CORRECT AND SERIOUS. probes/play_actions.rs measured `played.frames == 2` for a movie whose record says goto frame 2. That number is 2 whether the jump landed on frame 1, frame 2, or nowhere.",
+    "the_fixture": "CORRECT AND SERIOUS. synthetic::jumping() emitted (12, vec![0x81, 0x02, 0x00]) — opcode plus TWO bytes. The reader treats those two bytes as a LENGTH, declares 2 payload bytes, finds none, and refuses the whole record action-record-truncated. The fixture never lowered, so no jump ever happened."
+  },
+  "the_four_defects_found_and_fixed": [
+    {
+      "defect": "the fixture's action record was malformed",
+      "file": "src/synthetic.rs",
+      "fix": "(12, vec![0x81, 0x02, 0x00, 0x03, 0x00]) — opcode, u16 length 2, u16 one-based target 3, and the record moved BEFORE the first ShowFrame so it fires on frame 0",
+      "why_target_3": "in a three-frame movie a target of 1 or 2 from frame 0 lands where advancing lands, so the visit sequence cannot distinguish a jump from a walk. Target 3 from frame 0 skips frame 1 and produces [0, 2], which is the only arrangement where the sequence is the evidence."
+    },
+    {
+      "defect": "goto-frame is ONE-BASED and the executor clamped it straight into zero-based frames",
+      "files": ["src/script.rs", "src/stage.rs"],
+      "fix": "operand n names frame n-1, converted in exactly one place per convention owner: script::run for the decoder-driven executor, Stage::goto_frame and Stage::call_method for the vendored AVM1 host",
+      "why_it_matters": "an off-by-one here moves every loader to the wrong frame and looks like a rendering bug for a whole session. Measured: before, an operand of 3 on a three-frame movie set tick 3, the driver saw a tick past the end and held on the first frame."
+    },
+    {
+      "defect": "the player never consulted the record's timeline at all",
+      "file": "src/player.rs",
+      "fix": "script::run is now called before painting each tick; a decided timeline moves the clock and marks the visit script-chosen",
+      "measured_before_after": "before: chosen by script [false, false, true] on a plain walk. after: [false, true] with visited [0, 2]"
+    },
+    {
+      "defect": "a placement was classified as a Shape before its definition arrived, and never re-checked",
+      "files": ["src/display.rs", "src/tessellate.rs"],
+      "fix": "Character::Unresolved(id) keeps the id; display::paint and tessellate::frame_triangles both resolve it from the complete tables at paint time",
+      "measured": "swf1 carries 18 images, 16 of them colour with 29-31 distinct texels each, and `images 0` on every frame before this fix. The bitmaps decoded correctly and were never placed."
+    }
+  ],
+  "the_action_proof_now": {
+    "probe": "probes/action_proof.rs (bin swf-action-proof)",
+    "fixture": "three frames, one goto-frame record on frame 0 with one-based target 3",
+    "assertion": "the visit sequence itself",
+    "result": {
+      "visited": [0, 2],
+      "chosen_by_script": [false, true],
+      "frame_1_skipped": true,
+      "verdict": "held"
+    },
+    "why_this_cannot_be_a_tautology": "a walk produces [0, 1, 2] and a jump produces [0, 2]. The probe asserts the difference, so it fails for any player that ignores its records."
+  },
+  "the_bitmap_path_now": {
+    "decoder": "16 of swf1's 18 images decode to colour with 29-31 distinct texels. 2 are single-colour by their own data. The lossless formats 3, 4 and 5 all decode.",
+    "painter": "Canvas::fill_image now takes the placement matrix and draws the image where and at the size the matrix says. Before: a one-texel placeholder looped over EVERY canvas pixel, and every image was stretched to the full canvas.",
+    "placed": "16 placements on frames 10 and 11 now resolve as images instead of being frozen as shapes",
+    "frame_10_now": {
+      "distinct_colours": 16,
+      "top": "#a0a0a0 306160 px, then #8b9b8b, #9ea09e, #077c05 green 114 px",
+      "before": "3 colours, all grey"
+    }
+  },
+  "still_wrong_and_named": {
+    "the_grey_wash": "#a0a0a0 covers 306,160 of 307,200 pixels on swf1 frame 10. 16 colours exist behind it, so images ARE painting, but something still paints a near-full-stage field. That is the next defect and it is in the frame, not in the decoder.",
+    "jpeg": "tags 6, 21 and 35 are still not decoded: bitmap::jpeg samples the compressed bytes for a mean colour and returns one texel. testport1 decodes them with zune_jpeg. swf1 is only 2 JPEGs of 18, so this is not the grey frame's cause, but it is a real gap for the ten files that carry JPEG art.",
+    "sprite_records": "93 action records live inside sprites (39 of 129 sprites) and are still never lowered or run. The loader is among them.",
+    "the_player_still_primarily_walks": "player::play follows a decided timeline, but probes/play_input.rs (the playability receipt) still iterates frames 0..n. The two players disagree, and the receipt is the one the owner reads."
+  },
+  "collisions_recorded": {
+    "probe-deleted": "logs/authority/2026-12-03-probe-deleted.jsonl — two probes were removed earlier with Remove-Item, against this project's rule that a probe is never deleted",
+    "taskbar_pattern_avoided": "the audit named a SECOND agent's write to the same worktree (buffy modified src/raster.rs and src/display.rs while I was editing them). The tree compiles because the edits were to different regions, but concurrent writes to one file are not coordinated and the next one may not be so lucky."
+  }
+}

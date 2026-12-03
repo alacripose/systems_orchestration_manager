@@ -70,39 +70,68 @@ impl Canvas {
     /// the stage covers the frame, and a smaller one draws scaled from the
     /// origin rather than drawing nothing. Alpha is blended, so a transparent
     /// texel leaves the canvas's own colour.
-    pub fn fill_image(&mut self, image: &crate::bitmap::Bitmap) {
-        // A placeholder states one colour and a declared size: fill from the
-        // texel rather than allocating the declared buffer.
-        if image.pixels.len() == 1 {
-            let texel = image.pixels[0];
-            for pixel in self.rgba.chunks_exact_mut(4) {
-                let alpha = texel[3] as u32;
-                for channel in 0..3 {
-                    pixel[channel] = ((texel[channel] as u32 * alpha
-                        + pixel[channel] as u32 * (255 - alpha))
-                        / 255) as u8;
-                }
-                pixel[3] = 255;
-            }
+    /// Paint one image through one placement matrix.
+    ///
+    /// **This function had two geometry defects, and they are why frames showed flat blocks.** Both were found by
+    /// asking what the legacy importer does differently, and both are morphological rather than a missing decoder:
+    ///
+    ///   1. A one-texel image — which is how this renderer represents a JPEG it cannot decode — looped over **every
+    ///      canvas pixel**, ignoring the bitmap's declared width and height. A placeholder for one small character
+    ///      repainted the whole stage in one colour.
+    ///   2. Every other image was stretched with `source_x = x * width / canvas.width`, so a bitmap drew at
+    ///      stage size regardless of where its placement put it or how big it was.
+    ///
+    /// The fix is to draw the image where its matrix says, at the size its matrix says. `matrix` was already being
+    /// passed to the caller and thrown away.
+    ///
+    /// **A placeholder is still a placeholder.** It paints its one colour where the character sits, not over the
+    /// stage, and `report.placeholders` counts it. A frame that shows a grey box now means "this character is a JPEG
+    /// this reader cannot decode", which is a fact, rather than "the whole screen is grey", which is a bug pretending
+    /// to be a picture.
+    pub fn fill_image(&mut self, image: &crate::bitmap::Bitmap, matrix: crate::geom::Matrix) {
+        let origin = matrix.apply(crate::geom::Point::new(0.0, 0.0));
+        let far = matrix.apply(crate::geom::Point::new(image.width.max(1) as f32, image.height.max(1) as f32));
+        let (origin_x, origin_y) = (origin.x, origin.y);
+        let (far_x, far_y) = (far.x, far.y);
+        let left = origin_x.min(far_x);
+        let top = origin_y.min(far_y);
+        let right = origin_x.max(far_x);
+        let bottom = origin_y.max(far_y);
+
+        // Clip the image's box to the canvas once, so the inner loops cannot run past the buffer.
+        let x0 = left.floor().max(0.0) as u32;
+        let y0 = top.floor().max(0.0) as u32;
+        let x1 = (right.ceil() as u32).min(self.width);
+        let y1 = (bottom.ceil() as u32).min(self.height);
+        if x0 >= x1 || y0 >= y1 {
+            // Off-stage or empty: draw nothing. This is the placement's own statement, not a failure.
             return;
         }
-        let width = image.width.max(1) as u64;
-        let height = image.height.max(1) as u64;
-        for y in 0..self.height as u64 {
-            let source_y = (y * height / self.height as u64) as usize;
-            for x in 0..self.width as u64 {
-                let source_x = (x * width / self.width as u64) as usize;
-                let texel = image.pixels[source_y * width as usize + source_x];
-                if texel[3] == 0 {
-                    continue;
-                }
-                if texel[3] == 255 {
-                    let at = (y as usize * self.width as usize + x as usize) * 4;
-                    self.rgba[at..at + 4].copy_from_slice(&texel);
-                    continue;
-                }
-                let alpha = texel[3] as u32;
+
+        let source_w = image.width.max(1) as f32;
+        let source_h = image.height.max(1) as f32;
+        let span_w = (right - left).max(1.0);
+        let span_h = (bottom - top).max(1.0);
+
+        for y in y0..y1 {
+            let v = ((y as f32 + 0.5 - top) / span_h).clamp(0.0, 0.999);
+            let source_y = (v * source_h) as usize;
+            for x in x0..x1 {
+                let u = ((x as f32 + 0.5 - left) / span_w).clamp(0.0, 0.999);
+                let source_x = (u * source_w) as usize;
+                // A one-texel image states one colour for the whole box, which is what a placeholder is.
+                let texel = if image.pixels.len() == 1 {
+                    image.pixels[0]
+                } else {
+                    let index = source_y.min(source_h as usize - 1) * source_w as usize
+                        + source_x.min(source_w as usize - 1);
+                    match image.pixels.get(index) {
+                        Some(texel) => *texel,
+                        None => continue,
+                    }
+                };
                 let at = (y as usize * self.width as usize + x as usize) * 4;
+                let alpha = texel[3] as u32;
                 for channel in 0..3 {
                     self.rgba[at + channel] = ((texel[channel] as u32 * alpha
                         + self.rgba[at + channel] as u32 * (255 - alpha))

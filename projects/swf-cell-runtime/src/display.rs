@@ -22,6 +22,13 @@ pub enum Character {
     Shape(u16),
     Sprite(u16),
     Image(u16),
+    /// A character id whose definition had not arrived when the placement was read.
+    ///
+    /// A real file may `PlaceObject` a bitmap before it `DefineBits` it, so the classification cannot be made at read
+    /// time. Resolving it early to `Shape` froze the wrong answer for the whole run: measured on swf1, 16 colour
+    /// bitmaps decoded and `images 0` on every frame, because every image placement had already been classified as a
+    /// shape before its definition arrived.
+    Unresolved(u16),
 }
 
 /// One entry in the display list.
@@ -138,10 +145,18 @@ impl Builder {
                         } else if self.images.contains_key(&id) {
                             Some(Character::Image(id))
                         } else {
-                            // The definition may appear later in the stream,
-                            // which real files do, so it is kept by id and
-                            // resolved at paint time.
-                            Some(Character::Shape(id))
+                            // **The definition may appear later in the stream**, which real files do, so the id is
+                            // kept and resolved at paint time.
+                            //
+                            // The previous version resolved it to `Character::Shape(id)` HERE and never looked again.
+                            // A movie that places a bitmap before defining it therefore froze the placement as a
+                            // shape for the whole run, and `paint` found no shape with that id and counted the
+                            // character missing. Measured on swf1: 16 colour bitmaps decoded, and `images 0` on every
+                            // single frame, because every image placement had been classified as a shape before its
+                            // definition arrived.
+                            //
+                            // `Character::Unresolved` keeps the id and nothing else, and `paint` decides then.
+                            Some(Character::Unresolved(id))
                         }
                     });
 
@@ -265,6 +280,24 @@ fn paint_frame(
         report.placements += 1;
         let matrix = placement.matrix.then(outer);
         match placement.character {
+            // **The deferred classification.** By paint time every `DefineBits` and `DefineShape` has been read, so an
+            // id that was unknown when the placement was staged can now be resolved truthfully. Checking the image
+            // table FIRST matters: a movie that places a bitmap before defining it would otherwise find no shape, fall
+            // through to the placeholder, and paint nothing.
+            Character::Unresolved(id) => {
+                if let Some(image) = movie.images.get(&id) {
+                    report.shapes_painted += 1;
+                    canvas.fill_image(image, matrix);
+                } else if let Some(sprite) = movie.sprites.get(&id) {
+                    paint_sprite(movie, sprite, matrix, canvas, report, depth, clock);
+                } else if let Some(shape) = movie.shapes.get(&id) {
+                    report.shapes_painted += 1;
+                    canvas.fill_shape(shape, matrix, report);
+                } else {
+                    // Still nothing by paint time: the character genuinely is not defined.
+                    report.placeholder(id, canvas, matrix);
+                }
+            }
             Character::Shape(id) => match movie.shapes.get(&id) {
                 Some(shape) => {
                     report.shapes_painted += 1;
@@ -278,7 +311,7 @@ fn paint_frame(
             Character::Image(id) => match movie.images.get(&id) {
                 Some(image) => {
                     report.shapes_painted += 1;
-                    canvas.fill_image(image);
+                    canvas.fill_image(image, matrix);
                 }
                 None => report.placeholder(id, canvas, matrix),
             },
