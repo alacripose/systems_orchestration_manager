@@ -1,0 +1,89 @@
+{
+  "schema": "popit.steer-and-score/1",
+  "ceiling": 0.85,
+  "window_seconds": 15.0,
+  "why_this_window": "the 30s window raised MemoryError under this machine's paging pressure; measure_analysis_budget.py measured which windows complete, and the same window is used for the reference and every render so the comparison is like for like.",
+  "scales": {
+    "brightness": 0.07115,
+    "f0_hz": 26.8575,
+    "loudness_rms": 0.08323,
+    "noise_floor": 0.0955
+  },
+  "reference": {
+    "measured": true,
+    "seconds": 15.0,
+    "f0_hz": 163.86,
+    "voiced_frames": 65,
+    "brightness": 0.063,
+    "loudness_rms": 0.11135,
+    "noise_floor": 0.3908,
+    "no": 3
+  },
+  "neutral": {
+    "measured": true,
+    "seconds": 1.55,
+    "f0_hz": null,
+    "voiced_frames": 0,
+    "brightness": 0.1147,
+    "loudness_rms": 0.11916,
+    "noise_floor": 0.9711
+  },
+  "steering": {
+    "pattern_median_hz": 329.63,
+    "reference_f0_hz": 163.86,
+    "semitone_shift": -12.1,
+    "brightness_ratio": 0.549,
+    "brightness_boost": -0.451
+  },
+  "steered": {
+    "measured": true,
+    "seconds": 1.55,
+    "f0_hz": null,
+    "voiced_frames": 0,
+    "brightness": 0.0548,
+    "loudness_rms": 0.12015,
+    "noise_floor": 0.9819
+  },
+  "scores": {
+    "neutral": {
+      "instrument": 0.2734,
+      "melody": null,
+      "voice": 0.4531
+    },
+    "steered": {
+      "instrument": 0.8848,
+      "melody": null,
+      "voice": 0.4471
+    },
+    "scored_layers": [
+      "instrument",
+      "voice"
+    ],
+    "melody_withheld": "instrument-unstable: f0 varies 19 Hz across windows against a 26.86 Hz scale, so a melody number would report the window choice"
+  },
+  "monotonicity": {
+    "instrument": {
+      "neutral": 0.2734,
+      "steered": 0.8848,
+      "improved": true,
+      "delta": 0.6114
+    },
+    "voice": {
+      "neutral": 0.4531,
+      "steered": 0.4471,
+      "improved": false,
+      "delta": -0.006
+    }
+  },
+  "verdict": {
+    "the_analysis_completed_within_the_memory_budget": true,
+    "the_reference_and_renders_used_one_window": true,
+    "steering_is_computed_from_the_reference_not_tuned": true,
+    "instrument_moved_toward_the_reference": true,
+    "voice_moved_toward_the_reference": false,
+    "melody_is_named_not_scored": true
+  },
+  "all_held": false,
+  "if_not_monotone": "a layer that did not improve means the renderer's control over that measurement is unproven, not that the render is bad: steering is computed from the reference, so a flat result says the frame construction does not reach the quantity the star reads.",
+  "digest": "blake3:15c9e15900161d6a07e6a9f16a93075ba57deb307ac3dbe7782bdf8a8642f4d4"
+}
