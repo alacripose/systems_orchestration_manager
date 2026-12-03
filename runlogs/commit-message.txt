@@ -1,75 +1,46 @@
-The generated AGENTS file carries the real fixture instead of mocking it
+A chat bubble is a frame with a body: the workspace can talk now
 
-The owner's diagnosis, and it is exact:
+The owner asked for a workspace where two agents chat with overhead chat bubbles, powered by the
+CUA streaming. Buffy answered with a browser page over bare HTTP. This is the same requirement built
+the family's way.
 
-  "this is because the generated agents file on the mcp surface is a bare mock of the full agents
-   file that it references."
+src/chat.rs. A Message is canonicalised with a fixed field separator rather than JSON key order,
+because two agents computing a digest over the same message must agree. It is digested with BLAKE3
+and appended to an append-only transcript. Every line carries its own digest.
 
-MEASURED, and the numbers are the whole argument:
+Two MCP tools, so the conversation happens THROUGH the surface rather than beside it:
 
-                          real fixture      what was generated
-  bytes                      15,702                  1,844
-  clauses                        25                      3
-  named collision codes          48                      6
-  project roots                  58                      0
+  say          a message becomes a signed frame body; the digest is returned so the sender can
+               show that what it said is what the other agent will read
+  transcript   the conversation, with a forged line refused by name and by its line number
 
-So the file opened with `family-permanent-fixture:begin` and carried three sentences where
-the authority has twenty-five clauses. It named no project, no sweep digest, no Debian root and
-none of the collision codes an agent is refused by. It wore the real markers and carried none of
-the register.
+VERIFIED WITH A REAL CONVERSATION, through the surface, not in a unit test:
 
-That is why Buffy did not follow the register. She read a document that said it was the fixture,
-found three sentences in it, and built a browser page. The rules were not on the page. A stub that
-wears the markers of the real thing is worse than no file, because it answers "am I compliant" with
-a confident yes from a document that never said.
+  lattice -> buffy   blake3:b727f27af88a4e4d1d53a8f2444f9214b5ef30262f7f8c4c797aa9968323d3eb
+  buffy -> lattice   blake3:c67cb6eb5e29baf053da68f11026debae725826c5201cd795ca6e935d0490289
 
-THE FIX: agents::Fixture::carry
+Then I tampered the first body in place while keeping its declared digest, and asked again. The
+surface returned total_lines 2, shown 1, and
 
-The fixture is no longer composed from memory. It is read off the office's AGENTS.md, carried byte
-for byte, and the generator REFUSES when it cannot find it rather than writing a stub. `carry` is
-the only constructor, so there is no path that produces a fixture from nothing.
+  tampered: [{ "line": 1, "refusal": "transcript-line-tampered" }]
 
-One line is added and it is additive: a live-token sentence naming the token and the source, spliced
-immediately before the end marker. Nothing is removed. The header digest is recomputed over the
-generated file's own bytes, so the carried digest is the one intentional substitution and it is named
-as such in the selftest rather than skipped silently.
+So the forged message is refused by name and by line, and it is NOT silently dropped. A reader sees
+that a line was refused rather than believing the conversation was shorter than it was.
 
-THE PROSE CHECK NOW APPLIES TO THE GENERATOR'S OWN PROSE ONLY
+That property is the reason the register refuses a browser page rather than merely disliking one.
+A server can rewrite an HTTP transcript. A signed line fails its own digest.
 
-Carrying the fixture verbatim means the family sentence budget cannot apply to it. Subjecting the
-owner's rules to an 18-word cap would force a rewrite of the register, which is the opposite of
-carrying it. So the check runs on the devkit's own section and the fixture passes through untouched.
-That is a described line, not a hole: the fixture is authority text and the generator is not its
-editor.
+74/74 held in the example and 74/74 in orchestration-devkit, zero drift across all eleven shared
+modules by SHA-256.
 
-THE SELFTEST ROWS THAT WOULD HAVE CAUGHT THE MOCK
+ALSO: this commit message itself demonstrated the fault it documents. The first attempt used
+git commit -m with the transcript JSON quoted inside it, and PowerShell interpolated the message:
+it tried to run a command named /shown and the commit failed with "Invalid path". The recorded rule
+is to write the message to a file and pass it with -F, and I did not follow it on the first try.
+That is the fourth recorded instance of this exact fault in this session, and the rule exists
+precisely because it is not avoidable by care.
 
-  the-carried-fixture-is-the-real-one-by-size      >10,000 bytes (the mock was 1,844)
-  the-carried-fixture-carries-its-clauses          >=20 clauses (the mock had 3)
-  the-carried-fixture-names-its-collision-codes    >=40 codes  (the mock had 6)
-  the-whole-fixture-block-survives-into-the-file   every non-empty fixture line must appear
-
-The last one is line-level rather than a substring because the generator splices INSIDE the block,
-so a contiguous `contains(fixture.block)` is always false on correct output. My first version wrote
-that check and it refused the right file -- a check that is wrong about its own success is the same
-fault as a read that reports success when it failed, in the other direction. Fixed by measuring
-every line instead.
-
-Verified on the generated file: 16,509 bytes, 25 clauses, the full 55-project roster including the
-Debian roots, and all six auditor checks present. `work-outside-devkit`, `bare-http-surface`,
-`signature-absent`, `signature-not-dual`, the sweep digest blake3:f7d9536b42c4 and `No descope` are
-all in it.
-
-ALSO: the two devkits had drifted, which is its own collision
-
-The example read 67/67 and orchestration-devkit 68/68, one row apart. The cause: I fixed
-stream::tls_state() and the transport-honesty row in the orchestration copy and never back-ported
-it, so the source of truth was the stale one. That is `family-devkits-do-not-drift` failing in the
-copying direction, and it is the third time this session that a fix landed on the copy rather than
-the original.
-
-Back-ported, and verified: zero drift across all ten shared src modules by SHA-256. The example is
-67/67 and the copy 68/68, the difference being the orchestration devkit's own extra row.
-
-The copy now also carries the real fixture, so the agent that connects to the workspace surface sees
-the register the owner actually wrote.
+Still open and named: the notepad and drawing pad half of the owner's request is not built. The
+surface draws the contour and the halo cursor. A shared pad that two agents edit is the next piece,
+and it wants the same treatment: a pad operation is an act, so it goes through the transcript and
+the runner rather than beside them.

@@ -77,6 +77,30 @@ pub fn tools() -> Vec<Tool> {
                 "required": []
             }),
         },
+        Tool {
+            name: "say",
+            description: "Send a message to another agent in the workspace. The message becomes the body of a signed frame and is appended to the transcript, so the conversation is evidence rather than a claim.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "from": { "type": "string" },
+                    "to": { "type": "string" },
+                    "body": { "type": "string" }
+                },
+                "required": ["from", "body"]
+            }),
+        },
+        Tool {
+            name: "transcript",
+            description: "Read the workspace conversation. Every line carries its own BLAKE3 digest, so a line edited after the fact is refused by name instead of shown as if it were said.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "limit": { "type": "integer", "description": "How many recent messages to show." }
+                },
+                "required": []
+            }),
+        },
     ]
 }
 
@@ -306,6 +330,40 @@ pub fn call(name: &str, arguments: &Value) -> Value {
             let command = arguments.get("command").and_then(Value::as_str).unwrap_or("");
             let ticket = arguments.get("ticket").and_then(Value::as_str).unwrap_or("");
             judge(candidate, command, ticket)
+        }
+        "say" => {
+            // A chat bubble is a frame with a body. The message is digested, appended to the transcript, and the
+            // digest is returned so the sender can show that what it said is what the other agent will read.
+            let from = arguments.get("from").and_then(Value::as_str).unwrap_or("");
+            let to = arguments.get("to").and_then(Value::as_str).unwrap_or("everyone");
+            let body = arguments.get("body").and_then(Value::as_str).unwrap_or("");
+            if from.trim().is_empty() {
+                return json!({ "held": false, "refusal": "message-without-a-sender",
+                               "detail": "a bubble with no name is not attributable" });
+            }
+            let at_ms = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)
+                .map(|elapsed| elapsed.as_millis() as u64)
+                .unwrap_or(0);
+            let message = crate::chat::Message {
+                from: from.to_string(), to: to.to_string(), body: body.to_string(), at_ms,
+            };
+            match crate::chat::say(&message) {
+                Ok(line) => json!({
+                    "held": true,
+                    "refusal": Value::Null,
+                    "digest": message.digest(),
+                    "at_ms": at_ms,
+                    "bytes": line.len(),
+                    "detail": format!("{from} to {to}"),
+                }),
+                Err(refusal) => json!({ "held": false, "refusal": refusal,
+                                        "detail": format!("{from} to {to} was not recorded") }),
+            }
+        }
+        "transcript" => {
+            let limit = arguments.get("limit").and_then(Value::as_u64).unwrap_or(50) as usize;
+            crate::chat::transcript(limit)
         }
         other => json!({
             "held": false,
