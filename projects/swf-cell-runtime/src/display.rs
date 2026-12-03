@@ -98,6 +98,8 @@ struct Builder {
     shapes: BTreeMap<u16, Shape>,
     sprites: BTreeMap<u16, Sprite>,
     images: BTreeMap<u16, crate::bitmap::Bitmap>,
+    /// The movie's exported symbol names, gathered from every ExportAssets tag walked here.
+    symbols: BTreeMap<String, u16>,
 }
 
 impl Builder {
@@ -113,6 +115,14 @@ impl Builder {
                 // A frame's action record is not part of the display list: it
                 // states what the timeline does, and `open` collects it per frame.
                 Tag::Actions { .. } => {}
+                // The symbol table is collected here because this is the one place that walks every tag, so carrying it
+                // through the builder keeps a single assembly route. Keeping the LAST table wins, matching how a later
+                // `ExportAssets` for the same name overrides an earlier one.
+                Tag::Exports(symbols) => {
+                    for (name, id) in symbols {
+                        self.symbols.insert(name.clone(), *id);
+                    }
+                }
                 Tag::Image(bitmap) => {
                     // A bitmap character is placed by id like a shape: the
                     // placement that names it resolves instead of counting as
@@ -221,6 +231,7 @@ pub fn build(
         shapes: BTreeMap::new(),
         sprites: BTreeMap::new(),
         images: BTreeMap::new(),
+        symbols: BTreeMap::new(),
     };
     let frames = builder.frames(tags);
 
@@ -253,6 +264,7 @@ pub fn build(
         shapes: builder.shapes,
         sprites: builder.sprites,
         images: builder.images,
+        symbols: builder.symbols,
         frames,
         labels,
         unsupported,

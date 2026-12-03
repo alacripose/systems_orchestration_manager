@@ -112,3 +112,15 @@ path = "probes/unnamed_payloads.rs"
 [[bin]]
 name = "swf-refusal-cost"
 path = "probes/refusal_cost.rs"
+
+[[bin]]
+name = "swf-symbol-table"
+path = "probes/symbol_table.rs"
+
+[[bin]]
+name = "swf-export-bytes"
+path = "probes/export_bytes.rs"
+
+[[bin]]
+name = "swf-sound-formats"
+path = "probes/sound_formats.rs"

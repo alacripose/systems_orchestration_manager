@@ -122,6 +122,12 @@ pub enum Tag {
     },
     /// A bitmap character: its decoded texels, placed by the display list.
     Image(crate::bitmap::Bitmap),
+    /// The symbol table a movie exports, for `attachMovie`.
+    ///
+    /// `ExportAssets` (tag 56) states a list of names and the character each names. Keeping it as a tag rather than
+    /// reading it straight into `Movie` means the existing `display::build` path carries it the same way it carries
+    /// every other tag, instead of a second assembly route that could disagree with the first.
+    Exports(Vec<(String, u16)>),
     /// A tag this renderer reads and does not play, with its refusal code.
     Unsupported(&'static str),
     /// A definition whose walk was refused, kept as a row instead of failing the
@@ -148,6 +154,15 @@ pub struct Movie {
     pub unsupported: BTreeMap<&'static str, usize>,
     /// Each tag code this renderer does not know, with its count.
     pub unknown_tags: BTreeMap<u16, usize>,
+    /// The names this movie exports, and the character each one names.
+    ///
+    /// **`ExportAssets` (tag 56) is the loader's interface**, and this renderer used to route it to
+    /// `other => Tag::Unknown(56)` and discard it with no name. Measured on swf1: 32 `ExportAssets` against 31
+    /// `DoInitAction` records, which is a movie that builds its game by attaching exported symbols. Discarding the
+    /// table is why `attach_movie` could only ever return a stand-in: there was nothing to look a name up in.
+    ///
+    /// A symbol map is name to character id, which is exactly what `attachMovie("name", instance, depth)` needs.
+    pub symbols: BTreeMap<String, u16>,
     /// Every definition that was read and could not be walked, with its refusal.
     pub unreadable_shapes: Vec<String>,
     /// Definitions that failed to parse and were kept as a named placeholder.
@@ -501,8 +516,20 @@ fn stage_tag(code: u16, body: &[u8]) -> Result<Tag, Refusal> {
         // places: its stated size and a sampled colour make a coherent block,
         // which is playability over fidelity rather than nothing.
         6 | 21 | 35 => Ok(Tag::Image(crate::bitmap::jpeg(code, body))),
-        14 | 15 | 34 | 73 => Ok(Tag::Unsupported("sound-not-played")),
+        // `DefineSound` states its ENCODING in its own flags byte, so the refusal can say what is held rather than only
+        // that nothing is played. Measured on swf1: all 8 of its sounds are format 2 (MP3), which is exactly what
+        // testport1 decodes with symphonia — so a blanket `sound-not-played` was a descope wearing a name.
+        //
+        // Naming the encoding costs nothing and changes what the row means: `sound-carried-mp3-not-decoded` says the
+        // payload IS here and the decoder is not, which is a task. `sound-not-played` said neither.
+        14 => Ok(Tag::Unsupported(sound_encoding(body))),
+        15 | 34 | 73 => Ok(Tag::Unsupported("sound-not-played")),
         75 => Ok(Tag::Unsupported("font-not-played")),
+        // `ExportAssets` states a u16 count, then that many `name\0` + u16 character-id pairs. It is the symbol table
+        // `attachMovie` looks a name up in, and it used to fall through to `other => Tag::Unknown(56)` and be discarded
+        // with no name. A malformed table is refused by name rather than dropped, so the count in `unknown_tags` can no
+        // longer hide it.
+        56 => read_exports(body),
         other => Ok(Tag::Unknown(other)),
     }
 }
@@ -598,4 +625,81 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
     movie.inits = inits;
     movie.script_records = script_records;
     Ok(movie)
+}
+/// Read `ExportAssets` (tag 56): a u16 count, then for each symbol a **u16 character id followed by a NUL-terminated
+/// name**.
+///
+/// **The field order was wrong in the first version and the bytes corrected it.** I wrote name-then-id and the refusal
+/// said so precisely:
+///
+///     ExportAssets pair 0 (s\u{1}__Packages.MochiAd) states no character id (at byte 23)
+///
+/// A name of `s\x01__Packages.MochiAd` is not a name — the stray `s` and the `0x01` are an id being read as text. Dumping
+/// the payloads settled it:
+///
+///     01 00 01 00 63 6c 69 6e 6b 00        count 1, id 1, name "clink"
+///     01 00 0a 00 70 6c 61 69 6e 31 00     count 1, id 10, name "plain1"
+///
+/// So the id comes FIRST. `clink` and `plain1` are the real exported names, and reading them as characters is what would
+/// have put a symbol called `s\x01__Packages.MochiAd` into the table and then failed every `attachMovie` against it.
+///
+/// A malformed table is refused **by name, with the byte it failed at**, rather than dropped. A table this reader cannot
+/// walk is a fact about the file and it must not disappear into a count.
+fn read_exports(body: &[u8]) -> Result<Tag, Refusal> {
+    if body.len() < 2 {
+        return Err(Refusal::new(
+            "exports-truncated",
+            format!("ExportAssets states a u16 count; the body has {} byte(s)", body.len()),
+        ));
+    }
+    let count = u16::from_le_bytes([body[0], body[1]]) as usize;
+    let mut at = 2usize;
+    let mut symbols: Vec<(String, u16)> = Vec::with_capacity(count.min(64));
+    for index in 0..count {
+        if at + 2 > body.len() {
+            return Err(Refusal::new(
+                "exports-id-truncated",
+                format!("ExportAssets pair {index} of {count} states no character id (at byte {at})"),
+            ));
+        }
+        let id = u16::from_le_bytes([body[at], body[at + 1]]);
+        at += 2;
+        let Some(end) = body.get(at..).and_then(|rest| rest.iter().position(|byte| *byte == 0)) else {
+            return Err(Refusal::new(
+                "exports-name-unterminated",
+                format!("ExportAssets pair {index} of {count} (id {id}) has no NUL terminator (at byte {at})"),
+            ));
+        };
+        let name = String::from_utf8_lossy(&body[at..at + end]).to_string();
+        at += end + 1;
+        symbols.push((name, id));
+    }
+    Ok(Tag::Exports(symbols))
+}
+/// The encoding a `DefineSound` (tag 14) states, as the refusal code this reader reports for it.
+///
+/// The body begins `u16 id`, then a flags byte whose **bits 4-7 are the format**. SWF's own format values:
+///
+///     0  uncompressed native-endian PCM   4  Nellymoser 8kHz
+///     1  ADPCM                            5  Nellymoser 16kHz
+///     2  MP3                              6  Nellymoser
+///     3  uncompressed little-endian PCM   11 Speex
+///
+/// **Why this returns a distinct code per encoding rather than one.** A blanket `sound-not-played` reads as "sound is
+/// out of scope". It is not: the family's legacy client decodes MP3 with symphonia, and measured on swf1 every one of
+/// its 8 sounds is MP3. Saying `sound-carried-mp3-not-decoded` is a different sentence from `sound-not-played` � it says
+/// the payload is here and the decoder is what is missing, which is work rather than a boundary.
+fn sound_encoding(body: &[u8]) -> &'static str {
+    let Some(flags) = body.get(2) else {
+        return "sound-body-truncated";
+    };
+    match (flags >> 4) & 0x0f {
+        0 | 3 => "sound-carried-pcm-not-decoded",
+        1 => "sound-carried-adpcm-not-decoded",
+        // MP3 is the one the family can already decode, so it is named separately and first.
+        2 => "sound-carried-mp3-not-decoded",
+        4 | 5 | 6 => "sound-carried-nellymoser-not-decoded",
+        11 => "sound-carried-speex-not-decoded",
+        _ => "sound-carried-unknown-encoding",
+    }
 }

@@ -80,6 +80,7 @@ fn main() {
             Tag::Background(_) => "Background (9)",
             Tag::Shape(_) => "DefineShape (2/22/32)",
             Tag::Image(_) => "DefineBits* (6/20/21/35/36)",
+            Tag::Exports(_) => "ExportAssets (56)",
             Tag::Sprite(_) => "DefineSprite (39)",
             Tag::Place { .. } => "PlaceObject (4/26/70)",
             Tag::Remove { .. } => "RemoveObject (5/28)",
