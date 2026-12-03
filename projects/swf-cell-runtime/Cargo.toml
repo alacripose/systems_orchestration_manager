@@ -124,3 +124,11 @@ path = "probes/export_bytes.rs"
 [[bin]]
 name = "swf-sound-formats"
 path = "probes/sound_formats.rs"
+
+[[bin]]
+name = "swf-attach-draw"
+path = "probes/attach_draw.rs"
+
+[[bin]]
+name = "swf-init-names"
+path = "probes/init_names.rs"

@@ -72,7 +72,7 @@ fn main() {
         for tag in &sprite.tags {
             match tag {
                 Tag::ShowFrame => frame += 1,
-                Tag::Actions { init, instructions } => {
+                Tag::Actions { init, instructions, .. } => {
                     let _ = init;
                     records.push((frame, instructions.len()));
                     // Name the opcodes, because "which instruction" is what makes a record identifiable.

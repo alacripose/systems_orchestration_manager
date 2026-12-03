@@ -274,6 +274,7 @@ pub fn build(
         body_bytes,
         inflated_bytes,
         scripts: BTreeMap::new(),
+        init_records: Vec::new(),
         inits: Vec::new(),
         script_records: 0,
     })
