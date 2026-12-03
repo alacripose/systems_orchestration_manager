@@ -676,7 +676,7 @@ impl Machine {
 }
 /// `ActionDefineFunction` payload: `name `, `nparams: u16`, the parameter names, then the body
 /// length as `u16`. `ActionDefineFunction2` adds two register fields before the parameters.
-fn parse_function(code: u8, payload: &[u8]) -> Option<(String, Vec<String>, usize, usize)> {
+pub fn parse_function(code: u8, payload: &[u8]) -> Option<(String, Vec<String>, usize, usize)> {
     let text_at = |at: &mut usize| -> Option<String> {
         let end = payload[*at..].iter().position(|byte| *byte == 0)? + *at;
         let text = String::from_utf8_lossy(&payload[*at..end]).to_string();
@@ -739,7 +739,7 @@ pub fn decode(bytes: &[u8]) -> Vec<Instruction> {
 }
 /// A jump's offset is a **byte** displacement from the end of the jump, not an instruction count, so
 /// the program counter is translated through the byte position of every instruction.
-fn encoded_len(code: u8, payload: &[u8]) -> usize {
+pub fn encoded_len(code: u8, payload: &[u8]) -> usize {
     // Fixed-width actions carry their operand directly after the opcode and have no length field.
     match code {
         0x81 => 3,

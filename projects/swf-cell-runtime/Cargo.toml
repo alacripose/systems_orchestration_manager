@@ -88,3 +88,27 @@ path = "probes/live_stage.rs"
 [[bin]]
 name = "swf-sprite-decisions"
 path = "probes/sprite_decisions.rs"
+
+[[bin]]
+name = "swf-loader-interface"
+path = "probes/loader_interface.rs"
+
+[[bin]]
+name = "swf-tag-census"
+path = "probes/tag_census.rs"
+
+[[bin]]
+name = "swf-unnamed-tags"
+path = "probes/unnamed_tags.rs"
+
+[[bin]]
+name = "swf-tag-stream"
+path = "probes/tag_stream.rs"
+
+[[bin]]
+name = "swf-unnamed-payloads"
+path = "probes/unnamed_payloads.rs"
+
+[[bin]]
+name = "swf-refusal-cost"
+path = "probes/refusal_cost.rs"
