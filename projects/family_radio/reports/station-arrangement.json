@@ -1,0 +1,132 @@
+{
+  "schema": "popit.station-arrangement/1",
+  "manifest": {
+    "path": "F:/Documents/family_sound_registers/audio_ref/manifest.tsv",
+    "bytes": 14269,
+    "rows": 64,
+    "filled": {
+      "status": 64,
+      "lufs_in": 6,
+      "lufs_out": 64,
+      "seconds": 64,
+      "kbps": 64,
+      "artist": 64,
+      "title": 64
+    },
+    "complete_where_it_matters": true
+  },
+  "corpus": {
+    "total_seconds": 24128.7,
+    "total_minutes": 402.1,
+    "loudness_min": -14.1,
+    "loudness_max": -13.4,
+    "loudness_mean": -13.92,
+    "kbps_values": [
+      256
+    ]
+  },
+  "arrangement": {
+    "sections": 4,
+    "total_seconds": 31.304,
+    "pattern_seconds": 2.609,
+    "note": "the station is 12 repeats of a 16-step pattern at 92 BPM, so its length is arithmetic rather than a guess"
+  },
+  "timbres": {
+    "instruments": [
+      "noise",
+      "pad",
+      "pluck",
+      "saw"
+    ],
+    "pairs_tested": 6,
+    "all_pairs_differ": true,
+    "rows": [
+      {
+        "pair": "saw vs pad",
+        "abs_diff": 0.46,
+        "differ": true
+      },
+      {
+        "pair": "saw vs pluck",
+        "abs_diff": 1.03,
+        "differ": true
+      },
+      {
+        "pair": "saw vs noise",
+        "abs_diff": 1.26,
+        "differ": true
+      },
+      {
+        "pair": "pad vs pluck",
+        "abs_diff": 1.43,
+        "differ": true
+      },
+      {
+        "pair": "pad vs noise",
+        "abs_diff": 1.38,
+        "differ": true
+      },
+      {
+        "pair": "pluck vs noise",
+        "abs_diff": 1.97,
+        "differ": true
+      }
+    ],
+    "envelopes": {
+      "saw": {
+        "attack": 1,
+        "decay": 3,
+        "partials": 8
+      },
+      "pad": {
+        "attack": 6,
+        "decay": 10,
+        "partials": 8
+      },
+      "pluck": {
+        "attack": 1,
+        "decay": 2,
+        "partials": 8
+      },
+      "noise": {
+        "attack": 1,
+        "decay": 6,
+        "partials": 8
+      }
+    }
+  },
+  "audio": {
+    "attempted": true,
+    "samples": 4352,
+    "seconds": 0.272,
+    "peak": 0.6116,
+    "non_silent": true,
+    "layers": [
+      "bass",
+      "pad",
+      "lead",
+      "hiss"
+    ]
+  },
+  "written": [
+    {
+      "path": "fixtures/arrangement.json",
+      "bytes": 1206,
+      "refusal": null
+    },
+    {
+      "path": "fixtures/timbres.json",
+      "bytes": 843,
+      "refusal": null
+    }
+  ],
+  "verdict": {
+    "manifest_read_not_remeasured": true,
+    "corpus_has_real_durations": true,
+    "arrangement_length_computed": true,
+    "instruments_produce_different_frames": true,
+    "hook_section_reaches_audio": true
+  },
+  "all_held": true,
+  "digest": "blake3:5f3523970f830952f8edc06d004a1f21abf867c36bc9a6992803da447f5aa3c1"
+}

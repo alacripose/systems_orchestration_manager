@@ -2,11 +2,11 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 684,
-    "head": "blake3:ba73026c250cca610b6e54030c104c5589d98d20acb9f6112359406ac002398a",
+    "rows": 688,
+    "head": "blake3:9918a34df36985ac4779bbc9956434f3c7650f7891d98d7f1a01c80294718df0",
     "by_kind": {
-      "act": 379,
-      "call": 298,
+      "act": 380,
+      "call": 301,
       "collision": 5,
       "retraction": 1,
       "turn": 1
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "684 rows, head blake3:ba73026c250cca610b6",
+      "detail": "688 rows, head blake3:9918a34df36985ac477",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=379 call=298",
+      "detail": "act=380 call=301",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": true,
-      "detail": "170 accounted",
+      "detail": "173 accounted",
       "code": "act-outside-kit"
     },
     {
@@ -53,5 +53,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:dd33bb98ef8f76bafadb79d1b2732ac07eb7d4b855fc75915bbc712a9bb23cf0"
+  "digest": "blake3:de6781c16108bc6aca2ad0751b811754f72b456fea5ee9ac31f6e69f6445083b"
 }

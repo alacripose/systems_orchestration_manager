@@ -1,0 +1,59 @@
+{
+  "schema": "popit.family-radio.arrangement/1",
+  "id": "arrangement-real-1",
+  "description": "Sections over one pattern, each naming the layers that sound. The station's length is computed, not estimated: repeats x pattern length.",
+  "tempo": {
+    "bpm": 92,
+    "steps_per_beat": 4
+  },
+  "sections": [
+    {
+      "id": "intro",
+      "pattern": "pattern.grid.json",
+      "repeats": 2,
+      "layers": [
+        "pad"
+      ],
+      "role": "instrument",
+      "seconds": 5.217
+    },
+    {
+      "id": "verse",
+      "pattern": "pattern.grid.json",
+      "repeats": 4,
+      "layers": [
+        "bass",
+        "pad",
+        "lead"
+      ],
+      "role": "instrument+melody",
+      "seconds": 10.435
+    },
+    {
+      "id": "hook",
+      "pattern": "pattern.grid.json",
+      "repeats": 4,
+      "layers": [
+        "bass",
+        "pad",
+        "lead",
+        "hiss"
+      ],
+      "role": "all",
+      "seconds": 10.435
+    },
+    {
+      "id": "outro",
+      "pattern": "pattern.grid.json",
+      "repeats": 2,
+      "layers": [
+        "pad",
+        "hiss"
+      ],
+      "role": "instrument+voice",
+      "seconds": 5.217
+    }
+  ],
+  "total_seconds": 31.304,
+  "total_minutes": 0.52
+}
