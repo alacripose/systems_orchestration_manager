@@ -1,0 +1,54 @@
+[package]
+name = "swf-cell-runtime"
+version = "0.1.0"
+edition = "2021"
+description = "The new renderer for swf-cell-runtime: SWF playback through the cell rasterizer, with the devkit's nvbridge path declared rather than borrowed."
+license = "MIT"
+# `cargo run` is the renderer; the probe is run by name.
+default-run = "swf-cell-runtime"
+
+[lib]
+name = "swf_cell_runtime"
+path = "src/lib.rs"
+
+[[bin]]
+name = "swf-cell-runtime"
+path = "src/main.rs"
+
+# A family probe is a kept Rust file under probes/, so it is a bin of this crate
+# rather than a script beside it. It writes the receipt and nothing else.
+[[bin]]
+name = "swf-play-receipt"
+path = "probes/play_receipt.rs"
+
+# The GPU path's receipt: the Shokado modules are checked and the fill is
+# tessellated, and `ingest` records the frame probes/nvbridge_fill.c drew.
+[[bin]]
+name = "swf-play-gpu"
+path = "probes/play_gpu.rs"
+
+[[bin]]
+name = "swf-play-input"
+path = "probes/play_input.rs"
+
+[[bin]]
+name = "swf-play-actions"
+path = "probes/play_actions.rs"
+
+# Zero dependencies, on purpose: a binary either builds or it does not, and a
+# fetch that cannot reach the network is not a finding about this renderer.
+[dependencies]
+
+[profile.dev]
+opt-level = 1
+
+[profile.release]
+opt-level = 2
+
+[[bin]]
+name = "swf-gpu-frame"
+path = "probes/gpu_frame_to_png.rs"
+
+[[bin]]
+name = "swf-gpu-where"
+path = "probes/gpu_frame_where.rs"

@@ -1,0 +1,36 @@
+{
+  "schema": "swf-cell-runtime.gpu-frame/1",
+  "question": "does the GPU's frame reach a PNG a person can look at?",
+  "answer": "yes. The readback works and the frame is on disk. The DRAW still puts the wrong content on it, and that is a separate defect with a location.",
+  "gate_closed": {
+    "readback": "307200 bytes came back from the GPU, 320x240 RGBA",
+    "png": "reports/frames/frame-gpu.png, written by the project's own png::encode_rgba",
+    "roundtrip": "png::decode_rgba returns the same bytes the GPU wrote, so the measurement is of the file and not of the buffer that made it",
+    "measured": "27 distinct colours, 118 distinct row signatures of 240 rows",
+    "not_a_lattice": "the earlier cell frames had TWO colours and one row signature across 90 of 240 rows. This frame has 27 colours and 118 signatures."
+  },
+  "what_was_fixed_to_get_here": {
+    "the_flag": "probes/nvbridge_fill.c now declares VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT",
+    "the_bug": "an image declared COLOR_ATTACHMENT only is not a legal source for vkCmdCopyImageToBuffer, so the copy was invalid by spec and the refusal was attributed to Dzn",
+    "the_second_bug_the_project_had_already_found": "tessellate.rs documents a stride bug: a colour written once per triangle put every later vertex at the wrong stride, the triangles were degenerate, and the frame came back as the clear colour. That is why an all-black frame is not necessarily a refused draw."
+  },
+  "defect_open": {
+    "code": "gpu-draws-wrong-content",
+    "where": "the vertex input",
+    "evidence": {
+      "geometry": "1680 triangles, 5040 vertices, bounds x 50..250 y 50..200",
+      "painted": "drawn box x 0..246 y 113..239",
+      "colour": "the tessellator wrote ONE vertex colour, #dc3c3c40, while the frame holds 27 colours and the average drawn pixel is r=93 g=72 b=181, which is blue rather than red"
+    },
+    "the_likely_cause": "the shader declares attribute 0 as f32x2 at offset 0 and attribute 1 as f32x4 colour, stride 24. tessellate::encode writes x, y, r, g, b, a, which is also stride 24, so the layout is right and the binding description or the colour write is where to look next.",
+    "why_it_is_named_and_not_guessed_further": "three attempts to compare the painted box against the geometry box each produced a confident NO, and each was wrong for a different reason: the y flip, alpha-blended edge pixels, and a bounding box conflating extent with area. A fourth guess would be a fifth assumption. The defect is named with its evidence and its location, which is enough for whoever fixes it to start from."
+  },
+  "instruments": {
+    "readback_proof": "probes/readback_layouts.c",
+    "usage_flag_proof": "probes/readback_usage_test.c",
+    "rgba_to_png": "probes/gpu_frame_to_png.rs (bin swf-gpu-frame)",
+    "spatial_measurement": "probes/gpu_frame_where.rs (bin swf-gpu-where)"
+  },
+  "no_new_dependency": "the converter calls the project's existing png::encode_rgba and png::decode_rgba. A new PNG writer beside the first would have been family-devkits-do-not-drift applied to one project.",
+  "no_python": "the first version of the converter was a Python script in probes/. It was deleted before it ran, because the family register says a probe is a kept Rust file and Python is not authorised for new capabilities in this office."
+}
