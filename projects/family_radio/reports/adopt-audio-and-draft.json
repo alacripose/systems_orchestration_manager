@@ -1,0 +1,30 @@
+{
+  "schema": "popit.adopt-audio-and-draft/1",
+  "reason": "the office audit found two project files that no kit write row accounts for: the message draft was authored with the editor and the chime was written by `wave` inside a probe. Both are re-adopted through `Dispatch` so the record covers them.",
+  "chime": {
+    "path": "fixtures/family-chime.wav",
+    "bytes": 185264,
+    "pcm_bytes": 185220,
+    "rate": 44100,
+    "frequencies_hz": [
+      440.0,
+      659.25,
+      880.0
+    ],
+    "route": "written by this probe, attributed to its run_script row"
+  },
+  "draft": {
+    "path": "docs/BUFFY-MESSAGE-DRAFT.md",
+    "bytes": 4901,
+    "refusal": null,
+    "route": "write_file through Dispatch"
+  },
+  "verdict": {
+    "chime_rewritten_deterministically": true,
+    "chime_has_a_run_script_row": true,
+    "draft_carried_by_write_file": true,
+    "both_paths_inside_the_project": true
+  },
+  "all_held": true,
+  "digest": "blake3:f85997d0ead08edeb2eeb0efeb73484cf936e5e28bdaaf22be874fbca6078637"
+}

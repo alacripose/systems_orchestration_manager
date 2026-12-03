@@ -1,0 +1,86 @@
+{
+  "schema": "popit.declare-kit-artifacts/1",
+  "project": "projects/family_radio",
+  "glob_check": {
+    "declared": [
+      "fixtures/*.wav"
+    ],
+    "matched": [
+      "fixtures/family-chime.wav"
+    ],
+    "not_matched": [
+      "fixtures/arrangement.json",
+      "fixtures/events.grid.json",
+      "fixtures/pattern.grid.json",
+      "fixtures/pattern.ingested.json",
+      "fixtures/segment.monologue.json",
+      "fixtures/segment.sample.json",
+      "fixtures/star.first.json",
+      "fixtures/stars.first.json",
+      "fixtures/stars.ingested.json",
+      "fixtures/stars.sample.json",
+      "fixtures/station.bad-voice-source.json",
+      "fixtures/station.real-catalogue.json",
+      "fixtures/station.sample.json",
+      "fixtures/timbres.json"
+    ]
+  },
+  "falsification": {
+    "rows": [
+      {
+        "path": "fixtures/pattern.grid.json",
+        "declared": false,
+        "should_be_declared": false,
+        "correct": true
+      },
+      {
+        "path": "fixtures/timbres.json",
+        "declared": false,
+        "should_be_declared": false,
+        "correct": true
+      },
+      {
+        "path": "reports/star-scoring.json",
+        "declared": false,
+        "should_be_declared": false,
+        "correct": true
+      },
+      {
+        "path": "docs/BUFFY-MESSAGE-DRAFT.md",
+        "declared": false,
+        "should_be_declared": false,
+        "correct": true
+      },
+      {
+        "path": "fixtures/family-chime.wav",
+        "declared": true,
+        "should_be_declared": true,
+        "correct": true
+      },
+      {
+        "path": "fixtures/anything.wav",
+        "declared": true,
+        "should_be_declared": true,
+        "correct": true
+      }
+    ],
+    "all_correct": true,
+    "why": "a declaration that accepts everything is not a declaration. These rows show the glob accepts the WAV class and refuses JSON, reports and docs in the same project"
+  },
+  "written": {
+    "bytes": 1192,
+    "refusal": null,
+    "reread_globs": [
+      "fixtures/*.wav"
+    ]
+  },
+  "verdict": {
+    "declaration_written_through_the_kit": true,
+    "it_matches_the_refused_file": true,
+    "it_does_not_match_json_or_reports": true,
+    "the_exemption_is_falsifiable": true,
+    "unmatched_files_keep_their_own_rows": true
+  },
+  "all_held": true,
+  "digest": "blake3:c5424b5bd4e6dc88b58daeca6d5f64a7518225e04b96f20161cd18e7373e1a10"
+}

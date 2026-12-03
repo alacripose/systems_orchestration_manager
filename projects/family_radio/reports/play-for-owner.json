@@ -1,0 +1,32 @@
+{
+  "schema": "popit.play-for-owner/1",
+  "owner_setting": "in windows audio settings I set python from the dialin desk to Speakers (4 - High Definition Audio device)",
+  "requirement": "from npow on as your working make sure I can hear any audio worked on through the speakers 4 high definition audio device that's currently the rhe fgamilies output audio device",
+  "tone": {
+    "path": "family-chime.wav",
+    "bytes": 185264,
+    "rate": 44100,
+    "seconds": 2.1,
+    "frequencies_hz": [
+      440.0,
+      659.25,
+      880.0
+    ],
+    "description": "A4, E5, A5 rising, each 0.45s, with a quarter-second gap between"
+  },
+  "play": {
+    "attempted": true,
+    "library": "winsound",
+    "returned": "no error"
+  },
+  "carried": {
+    "wav_is_valid_pcm": true,
+    "play_call_returned_without_error": true
+  },
+  "acceptance": {
+    "question_for_the_owner": "Did you hear three rising tones \u2014 A4, then E5, then A5 \u2014 through Speakers (4 - High Definition Audio Device)?",
+    "audible": null,
+    "why_null": "carriage is not audibility. The family rule is that a 200 never replaces the signed receipt, and the same applies here: a play call returning never replaces hearing it. Only the owner can fill this in."
+  },
+  "digest": "blake3:41427ba6d2a631c80f06816465baff610c7c33bf24282ade77c51f06e8a4cb91"
+}

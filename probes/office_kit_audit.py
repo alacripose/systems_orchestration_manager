@@ -128,6 +128,14 @@ def main(argv: list[str]) -> int:
         for path in sorted(PROJECTS.rglob("*")):
             if not path.is_file():
                 continue
+            # Python bytecode is a build product, not a project artifact: it appears because someone
+            # imported a module, and it is recreated from source on the next import. Counting it as
+            # `act-outside-kit` makes the audit red for the act of running the project's own gate, which
+            # is a check that punishes the thing it exists to encourage. Named here rather than left as a
+            # blanket folder skip: `__pycache__` and `.pyc` are the whole exemption, and a stray `.py` in
+            # the same folder is still counted.
+            if "__pycache__" in path.parts or path.suffix == ".pyc":
+                continue
             resolved = path.resolve().as_posix()
             if resolved in files or resolved in scripts or matches_glob(resolved, globs):
                 accounted += 1

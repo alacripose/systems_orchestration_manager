@@ -1,0 +1,61 @@
+{
+  "schema": "popit.fix-clientside-fixture/1",
+  "canonical": {
+    "path": "AGENTS.md",
+    "bytes": 15655,
+    "digest": "blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4",
+    "stated": "c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4"
+  },
+  "before": {
+    "path": "projects/cua_clientside_control/AGENTS.md",
+    "bytes": 2943,
+    "block_bytes": 253,
+    "block_digest": "blake3:0df3f0193f9837fcc135584c5b4954f4bb0edf71d7db4aaf8815018752a85296",
+    "statement": "a three-line pointer, not the fixture"
+  },
+  "after": {
+    "bytes": 18345,
+    "block_bytes": 15655,
+    "block_digest": "blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4",
+    "reproduces_the_canonical_digest": true
+  },
+  "written": {
+    "bytes": 18345,
+    "refusal": null
+  },
+  "reread": {
+    "bytes": 18345,
+    "block_bytes": 15655,
+    "digest": "blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4",
+    "carries_the_fixture": true,
+    "digest_matches_canonical": true
+  },
+  "snapshots": [
+    {
+      "path": "runlogs/publish/cua-clientside-control/AGENTS.md",
+      "block_bytes": 253,
+      "stated": null,
+      "computed": "0df3f0193f9837fc",
+      "is_a_snapshot_of": "this project's earlier stub",
+      "why_not_repaired": "a snapshot that recomputes its digest would claim to be current. It keeps the digest of the file it copied, and the honest label is that it is a snapshot."
+    },
+    {
+      "path": "runlogs/publish/popit-shell-worktree/AGENTS.md",
+      "block_bytes": 5339,
+      "stated": null,
+      "computed": "d7ca954f2eec4aa0",
+      "is_a_snapshot_of": "popit-shell at an older commit",
+      "why_not_repaired": "a snapshot that recomputes its digest would claim to be current. It keeps the digest of the file it copied, and the honest label is that it is a snapshot."
+    }
+  ],
+  "verdict": {
+    "the_fixture_was_a_pointer_before": true,
+    "it_is_the_full_fixture_after": true,
+    "the_written_block_reproduces": true,
+    "the_reread_file_carries_it": true,
+    "the_reread_digest_matches": true,
+    "snapshots_are_labelled_not_hidden": true
+  },
+  "all_held": true,
+  "digest": "blake3:73a0e9ee0b67a28ec8ac5855cf0a367c5462e8368473bda40f0cd19b1303f791"
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "popit.fix-all-header-digests/1",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "kind": "live-register",
+      "stated": "c607201fd7a75e55",
+      "computed": "c607201fd7a75e55",
+      "has_block": true,
+      "current": true,
+      "written": false
+    },
+    {
+      "path": "projects/cua_clientside_control/AGENTS.md",
+      "kind": "live-register",
+      "stated": "c607201fd7a75e55",
+      "computed": "c607201fd7a75e55",
+      "has_block": true,
+      "current": true,
+      "written": false
+    },
+    {
+      "path": "projects/family_radio/AGENTS.md",
+      "kind": "live-register",
+      "stated": "c607201fd7a75e55",
+      "computed": "c607201fd7a75e55",
+      "has_block": true,
+      "current": true,
+      "written": false
+    },
+    {
+      "path": "projects/nvbridge/AGENTS.md",
+      "kind": "live-register",
+      "stated": "c607201fd7a75e55",
+      "computed": "c607201fd7a75e55",
+      "has_block": true,
+      "current": true,
+      "written": false
+    },
+    {
+      "path": "runlogs/publish/cua-clientside-control/AGENTS.md",
+      "kind": "snapshot",
+      "stated": null,
+      "computed": "0df3f0193f9837fc",
+      "has_block": true,
+      "current": false,
+      "written": false
+    },
+    {
+      "path": "runlogs/publish/nvbridge/AGENTS.md",
+      "kind": "snapshot",
+      "stated": "c607201fd7a75e55",
+      "computed": "c607201fd7a75e55",
+      "has_block": true,
+      "current": true,
+      "written": false
+    },
+    {
+      "path": "runlogs/publish/popit-shell-followup/AGENTS.md",
+      "kind": "snapshot",
+      "stated": "0d29052c66180c11",
+      "computed": "0d29052c66180c11",
+      "has_block": true,
+      "current": true,
+      "written": false
+    },
+    {
+      "path": "runlogs/publish/popit-shell-worktree/AGENTS.md",
+      "kind": "snapshot",
+      "stated": null,
+      "computed": "d7ca954f2eec4aa0",
+      "has_block": true,
+      "current": false,
+      "written": false
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "stale": 2,
+    "fixed": 0,
+    "unfixed": [
+      "runlogs/publish/cua-clientside-control/AGENTS.md",
+      "runlogs/publish/popit-shell-worktree/AGENTS.md"
+    ],
+    "dry_run": false
+  },
+  "why_per_file": "each file's block digest is recomputed from its own bytes with its digest line blanked, because a shared constant would be wrong for at least one copy \u2014 the project registers carry different fixture blocks",
+  "snapshots": [
+    {
+      "path": "runlogs/publish/cua-clientside-control/AGENTS.md",
+      "stated": null,
+      "computed": "0df3f0193f9837fc",
+      "why": "a published snapshot keeps the digest of the file it copied; recomputing would make a historical copy claim to be current"
+    },
+    {
+      "path": "runlogs/publish/popit-shell-worktree/AGENTS.md",
+      "stated": null,
+      "computed": "d7ca954f2eec4aa0",
+      "why": "a published snapshot keeps the digest of the file it copied; recomputing would make a historical copy claim to be current"
+    }
+  ],
+  "verdict": {
+    "every_file_has_a_block": true,
+    "every_live_register_is_current": true,
+    "every_rewrite_reproduced": true,
+    "stale_snapshots_are_labelled": true
+  },
+  "all_held": true,
+  "digest": "blake3:35e6730e110b671d05dda1742409ba23f9a9af79538ae5a1fb9c2a770180a407"
+}
