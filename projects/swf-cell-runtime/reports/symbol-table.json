@@ -1,0 +1,67 @@
+{
+  "schema": "swf-cell-runtime.symbol-table-and-sound/1",
+  "the_owner_s_two_corrections": [
+    "ExportAssets: the symbol table (chosen from the measured gap list)",
+    "why would sound be refused by name if the project basis itself of the testport1 family legacy library"
+  ],
+  "part_one_export_assets_now_read": {
+    "the_field_order_was_wrong_and_the_bytes_corrected_it": {
+      "first_version": "I wrote count -> name\\0 -> u16 id, and the refusal said so precisely: `ExportAssets pair 0 (s\\u{1}__Packages.MochiAd) states no character id (at byte 23)`. A name of `s\\x01__Packages.MochiAd` is not a name - the stray `s` and the `0x01` are an id being read as text.",
+      "the_bytes": [
+        "01 00 01 00 63 6c 69 6e 6b 00        count 1, id 1, name clink",
+        "01 00 0a 00 70 6c 61 69 6e 31 00     count 1, id 10, name plain1",
+        "01 00 11 00 70 6c 61 69 6e 36 00     count 1, id 17, name plain6"
+      ],
+      "the_real_layout": "u16 count, then per symbol: u16 character id, then NUL-terminated name. The id comes FIRST.",
+      "what_the_wrong_order_would_have_done": "put a symbol called `s\\x01__Packages.MochiAd` into the table and then fail every attachMovie against it, with the failure blamed on the movie rather than on the reader."
+    },
+    "measured_on_swf1": {
+      "symbols_exported": 32,
+      "resolve_to_a_sprite": 31,
+      "resolve_to_a_shape": 0,
+      "resolve_to_an_image": 0,
+      "unresolved": 1
+    },
+    "the_names_are_the_game": [
+      "__Packages.BloonsTD", "__Packages.Bloon", "__Packages.Bullet", "__Packages.MochiAd",
+      "__Packages.Tower", "__Packages.mx.core.UIObject", "__Packages.mx.managers.DepthManager",
+      "__Packages.mx.skins.SkinElement", "__Packages.mx.styles.CSSStyleDeclaration",
+      "__Packages.mx.styles.CSSTextStyles", "__Packages.mx.styles.StyleManager",
+      "__Packages.mx.utils.Delegate", "bloon22", "bomb", "dart", "ice", "spikey",
+      "plain1", "plain2", "plain3", "plain4", "plain5", "plain6", "clink"
+    ],
+    "what_this_proves": "The character library `attach_movie` said it did not have was IN THE FILE all along. 31 of 32 exported names resolve to a sprite this renderer already holds. The stand-in was never a missing feature; it was a tag routed to Unknown(56).",
+    "the_one_unresolved_name_is_a_sound": "clink exports id 1, and id 1 is DefineSound - the first MP3 in the file. That is not a reader failure, it is the sound descope below."
+  },
+  "part_two_the_sound_refusal_IS_a_descope": {
+    "the_owner_was_right": "A refusal that names itself is still a descope when the family already has the capability.",
+    "what_testport1_has": {
+      "file": "testport1/crates/planet-client/src/audio.rs",
+      "quotes": [
+        "Decode. Sink::push hands the payload to a real MPEG-audio decoder and keeps the samples",
+        "Nothing in this module synthesises audio. Every sample it holds came out of a decoder reading the file."
+      ],
+      "dependency": "symphonia = { version = \"0.5\", default-features = false, features = [\"mp3\"] }"
+    },
+    "measured_on_swf1_define_sound_tags": [
+      {"id": 1,   "format": 2, "payload": 841,  "encoding": "MP3"},
+      {"id": 8,   "format": 2, "payload": 737,  "encoding": "MP3"},
+      {"id": 15,  "format": 2, "payload": 633,  "encoding": "MP3"},
+      {"id": 28,  "format": 2, "payload": 633,  "encoding": "MP3"},
+      {"id": 33,  "format": 2, "payload": 633,  "encoding": "MP3"},
+      {"id": 107, "format": 2, "payload": 2401, "encoding": "MP3"},
+      {"id": 108, "format": 2, "payload": 8537, "encoding": "MP3"},
+      {"id": 113, "format": 2, "payload": 6249, "encoding": "MP3"}
+    ],
+    "formats_present": "format 2 (MP3) x8, and nothing else",
+    "so": "**Every sound in this file is MP3**, and MP3 is exactly the format testport1 decodes. The refusal is not a statement that the format is unsupported by the family; it is this renderer declining work the family has done.",
+    "the_constraint_that_is_real": "this renderer is deliberately zero-dependency so it builds in a guest with no network. A symphonia call is not available here. That is a real constraint and it is NOT a reason to call the refusal adequate - it means either the dependency policy changes for audio or the payload is carried and named without being decoded, and the receipt records which.",
+    "what_is_honest_now": "the reader can state the ENCODING from the file's own flags without decoding it. That is available today and it turns `sound-not-played` from a blanket refusal into `sound-carried-mp3-not-decoded`, which says exactly what is held and what is missing."
+  },
+  "probes_kept": [
+    "probes/export_bytes.rs - dumped the ExportAssets payload bytes and tested two candidate layouts, which is how the field order was found",
+    "probes/symbol_table.rs - the 32 names, each resolved against the characters the renderer holds",
+    "probes/sound_formats.rs - the format nibble of every DefineSound, which is what decided the descope claim"
+  ],
+  "nothing_deleted": "All three are kept. The refusal in read_exports is what produced the byte offset that corrected the layout, so the failure is part of the evidence."
+}

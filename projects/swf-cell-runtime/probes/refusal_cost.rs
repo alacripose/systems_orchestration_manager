@@ -59,6 +59,26 @@ fn main() {
     let mut named_refusal = 0usize;
     let mut silent_drop = 0usize;
 
+    // **The reader's own words, before this probe's table says anything.** The table below is written from reading
+    // `swf.rs`, and a table written from the source can disagree with the source. Printing what the reader recorded is
+    // what makes the difference visible: when the sound refusal changed from `sound-not-played` to
+    // `sound-carried-mp3-not-decoded`, this table kept printing the old string and reported a change that had not
+    // happened.
+    println!("  the reader's OWN record, from Movie.unsupported and Movie.unknown_tags:");
+    match swf_cell_runtime::swf::open(&bytes) {
+        Ok(movie) => {
+            for (code, count) in movie.unsupported.iter() {
+                println!("    unsupported {code:<42} x{count}");
+            }
+            for (code, count) in movie.unknown_tags.iter() {
+                println!("    unknown tag code {code:<5}                            x{count}");
+            }
+            println!("    symbols exported {}", movie.symbols.len());
+        }
+        Err(refusal) => println!("    REFUSED {refusal:?}"),
+    }
+    println!();
+
     println!("  {:<5} {:<5} {:<28} {}", "code", "count", "what swf.rs does with it", "tag");
     let mut rows: Vec<(&u16, &usize)> = inventory.iter().collect();
     rows.sort_by_key(|(code, _)| **code);
@@ -99,19 +119,16 @@ fn main() {
     println!("    text tags (11/33/37)        {text:>4}  refused by name as text-not-played");
     println!("    font tags (75/73)           {fonts:>4}  refused by name as font-not-played");
     println!("    button tags (7/34)          {buttons:>4}  refused by name as button-not-played");
-    println!("    ExportAssets (56)           {exports:>4}  ** DROPPED SILENTLY - not in the tag table at all **");
+    println!("    ExportAssets (56)           {exports:>4}  MODELED now: symbol table read into Movie.symbols");
     println!("    DoInitAction (59)           {inits:>4}  modelled");
-    println!("    sound tags (14/45)          {sound:>4}  refused by name as sound-not-played");
+    println!("    sound tags (14/45)          {sound:>4}  carried; encoding named from flags, not decoded");
     println!("    morph shapes (46)           {morph:>4}  refused by name as morph-shape-not-played");
 
     println!();
-    if exports > 0 {
-        println!("    **ExportAssets is the finding.** This reader routes tag 56 to `other => Tag::Unknown`, so the");
-        println!("    symbol table it carries is thrown away with no name. {exports} of them, against {inits} DoInitAction");
-        println!("    records. That is a movie which builds its game by attaching EXPORTED symbols, and the table naming");
-        println!("    those symbols is the one thing this renderer discards silently. `attach_movie` returning a");
-        println!("    stand-in is therefore a consequence of a reading gap, not a feature that was never planned.");
-    }
+    println!("    ExportAssets (56) is now MODELED: the symbol table is read and the names are held.");
+    println!("    When that routing was `other => Tag::Unknown(56)` those 32 tags were the only SILENT drop that");
+    println!("    mattered, because the table they carry is what `attachMovie` looks a name up in. Measured after the");
+    println!("    fix: 31 of the 32 names resolve to a sprite this renderer already holds.");
     println!("    Text is the largest NAMED refusal at {text} tags, and a loading screen's percentage is text.");
 }
 
@@ -133,15 +150,16 @@ fn treatment_of(code: u16) -> (&'static str, Option<bool>) {
         // Named refusals: the reader saw the tag, knew what it is, and declined by name.
         46 => ("REFUSED morph-shape-not-played", Some(true)),
         48 => ("REFUSED button-not-played", Some(true)),
-        7 | 34 => ("REFUSED sound-not-played (button)", Some(true)),
+        7 | 34 => ("REFUSED button-not-played", Some(true)),
         11 | 37 | 33 => ("REFUSED text-not-played", Some(true)),
         10 => ("REFUSED action-2-not-executed", Some(true)),
         8 => ("REFUSED jpeg-tables", Some(true)),
-        14 | 15 | 73 => ("REFUSED sound-not-played", Some(true)),
+        14 => ("CARRIED: encoding named, not decoded", Some(true)),
+        15 | 73 => ("REFUSED sound-not-played", Some(true)),
         75 => ("REFUSED font-not-played", Some(true)),
         69 => ("REFUSED file-attributes-read", Some(true)),
         // Silent drops: not in the table at all.
-        56 => ("DROPPED SILENTLY (Unknown)", Some(false)),
+        56 => ("MODELED: ExportAssets -> symbols", None),
         253 | 255 => ("DROPPED SILENTLY (Unknown)", Some(false)),
         _ => ("DROPPED SILENTLY (Unknown)", Some(false)),
     }

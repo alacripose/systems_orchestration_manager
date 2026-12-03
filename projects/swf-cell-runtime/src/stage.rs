@@ -73,8 +73,21 @@ pub struct FilmHost {
     pub report: RefCell<ScriptReport>,
     /// The root clip a script addresses as `_root`, so `_root.x = 5` lands somewhere real.
     pub root: ObjRef,
-    /// Named clips, so `child()` can find one a script made. Currently only the root and stand-ins.
+    /// Named clips, so `child()` can find one a script made. Currently only the root and attach_movie's clips.
     pub clips: RefCell<BTreeMap<String, ObjRef>>,
+    /// The movie's exported symbol table, name to character id.
+    ///
+    /// **`attachMovie` needs this and used to have nothing.** The reason given for returning a stand-in was that there
+    /// was no character library — and that was true only because `ExportAssets` (tag 56) was routed to
+    /// `other => Tag::Unknown(56)` and discarded. Measured on swf1: 32 exported names, 31 resolving to a sprite this
+    /// renderer already holds (`__Packages.BloonsTD`, `__Packages.Bloon`, `dart`, `bomb`, `ice`, `spikey`, ...).
+    pub symbols: BTreeMap<String, u16>,
+    /// Whether the movie stated a symbol table at all.
+    ///
+    /// A movie with no `ExportAssets` and a movie whose table was read but lacks a name are different failures, and a
+    /// script author debugging an `attachMovie` needs to know which. Collapsing them to one message is the same fault as
+    /// a count that hides an id.
+    pub symbols_known: bool,
 }
 
 impl FilmHost {
@@ -93,6 +106,8 @@ impl FilmHost {
             report: RefCell::new(ScriptReport::default()),
             root,
             clips: RefCell::new(clips),
+            symbols: BTreeMap::new(),
+            symbols_known: false,
         }
     }
 
@@ -184,18 +199,59 @@ impl Host for FilmHost {
         false
     }
 
+    /// Attach an exported symbol, resolving the name against the movie's own `ExportAssets` table.
+    ///
+    /// **This used to return a stand-in unconditionally.** The reason given was that there was no character library to
+    /// instantiate from, and that was true — because `ExportAssets` (tag 56) was being routed to
+    /// `other => Tag::Unknown(56)` and discarded. Measured on swf1: 32 exported symbols, **31 of which resolve to a
+    /// sprite this renderer already holds**. Names like `__Packages.BloonsTD`, `__Packages.Bloon`, `__Packages.Tower`,
+    /// `dart`, `bomb`, `ice` and `spikey`. The library was in the file the whole time.
+    ///
+    /// So a lookup that resolves now records the character and returns a clip carrying its symbol and id. A lookup that
+    /// does NOT resolve is still refused by name — `clink` on swf1 exports id 1, which is a sound, and this renderer
+    /// refuses sound, so that one is genuinely absent rather than a failure to look.
     fn attach_movie(&mut self, _target: &Value, linkage: &str, name: &str, depth: i32) -> Option<Value> {
         let mut report = self.report.borrow_mut();
         report.attach_movie += 1;
-        // A named gap, recorded rather than papered over: there is no character library here to instantiate from, so a
-        // stand-in object is returned and the request is counted. The stand-in is NOT painted.
-        report
-            .refused
-            .push(format!("attach-movie-not-instantiated {linkage} at depth {depth}"));
-        let stand_in = Rc::new(RefCell::new(Object { props: BTreeMap::new(), proto: None }));
-        stand_in.borrow_mut().props.insert("_name".to_string(), Value::Str(Rc::new(name.to_string())));
-        self.clips.borrow_mut().insert(name.to_string(), stand_in.clone());
-        Some(Value::Object(stand_in))
+        let character = self.symbols.get(linkage).copied();
+        match character {
+            Some(id) => {
+                drop(report);
+                let clip = Rc::new(RefCell::new(Object { props: BTreeMap::new(), proto: None }));
+                {
+                    let mut object = clip.borrow_mut();
+                    object.props.insert("_name".to_string(), Value::Str(Rc::new(name.to_string())));
+                    // The symbol and the character id the movie exported it as. A painter reads these two to know what
+                    // to draw; a script reads `_name` and the symbol to find the clip again.
+                    object
+                        .props
+                        .insert("_symbol".to_string(), Value::Str(Rc::new(linkage.to_string())));
+                    object
+                        .props
+                        .insert("_character".to_string(), Value::Number(f64::from(id)));
+                    object.props.insert("_depth".to_string(), Value::Number(f64::from(depth)));
+                }
+                self.clips.borrow_mut().insert(name.to_string(), clip.clone());
+                Some(Value::Object(clip))
+            }
+            None => {
+                // Named, and with the reason: the symbol is not in the table at all, or it is in the table and names a
+                // character this reader does not hold. Those are different and the message says which.
+                let reason = if self.symbols_known {
+                    format!("attach-movie-symbol-not-in-table {linkage} at depth {depth}")
+                } else {
+                    format!("attach-movie-no-symbol-table {linkage} at depth {depth}")
+                };
+                report.refused.push(reason);
+                let stand_in = Rc::new(RefCell::new(Object { props: BTreeMap::new(), proto: None }));
+                stand_in
+                    .borrow_mut()
+                    .props
+                    .insert("_name".to_string(), Value::Str(Rc::new(name.to_string())));
+                self.clips.borrow_mut().insert(name.to_string(), stand_in.clone());
+                Some(Value::Object(stand_in))
+            }
+        }
     }
 
     fn hit_test(&mut self, _target: &Value, _x: f64, _y: f64, _shape: bool) -> Option<bool> {
