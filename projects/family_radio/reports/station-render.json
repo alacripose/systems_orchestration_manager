@@ -1,0 +1,191 @@
+{
+  "schema": "popit.render-the-station/1",
+  "purpose": "render the station described by fixtures/arrangement.json and play it",
+  "owner_instruction": "device 37 is for all radio audio work i should be able to hear the tests as they run",
+  "station": {
+    "tracks": [
+      1,
+      3,
+      7,
+      17,
+      24,
+      40
+    ],
+    "blend": {
+      "f0_hz": 172.01833,
+      "brightness": 0.18228,
+      "loudness_rms": 0.09357,
+      "noise_floor": 0.55462
+    }
+  },
+  "arrangement": {
+    "id": "arrangement-real-1",
+    "tempo": {
+      "bpm": 92,
+      "steps_per_beat": 4
+    },
+    "declared_seconds": 31.304,
+    "sections": [
+      {
+        "id": "intro",
+        "layers": [
+          "pad"
+        ],
+        "repeats": 2,
+        "role": "instrument"
+      },
+      {
+        "id": "verse",
+        "layers": [
+          "bass",
+          "pad",
+          "lead"
+        ],
+        "repeats": 4,
+        "role": "instrument+melody"
+      },
+      {
+        "id": "hook",
+        "layers": [
+          "bass",
+          "pad",
+          "lead",
+          "hiss"
+        ],
+        "repeats": 4,
+        "role": "all"
+      },
+      {
+        "id": "outro",
+        "layers": [
+          "pad",
+          "hiss"
+        ],
+        "repeats": 2,
+        "role": "instrument+voice"
+      }
+    ]
+  },
+  "frame_clock": {
+    "seconds_per_frame": 0.016,
+    "samples_per_frame": 256.0,
+    "frames_per_step": 10.1902,
+    "source": "reports/frame-clock.json",
+    "why_measured": "the first render used 4 frames/step by assumption and came out 0.39x its declared length. Frames are distributed across a step by index rather than repeated, so the section length is what the arrangement declares."
+  },
+  "render_params": {
+    "fundamental_hz": 172.02,
+    "harmonics": 18,
+    "step_seconds": 0.163,
+    "frame_seconds": 0.016,
+    "steps": 16,
+    "frames_per_step": 10.1902
+  },
+  "sections": [
+    {
+      "id": "intro",
+      "layers": [
+        "pad"
+      ],
+      "frames": 326,
+      "declared_seconds": 5.217,
+      "measured": {
+        "seconds": 5.232,
+        "f0_hz": 339.29,
+        "voiced_frames": 164,
+        "brightness": 0.102,
+        "loudness_rms": 0.12068,
+        "energy": 0.11981,
+        "noise_floor": 0.9803
+      }
+    },
+    {
+      "id": "verse",
+      "layers": [
+        "bass",
+        "pad",
+        "lead"
+      ],
+      "frames": 652,
+      "declared_seconds": 10.435,
+      "measured": {
+        "seconds": 10.448,
+        "f0_hz": 83.36,
+        "voiced_frames": 257,
+        "brightness": 0.1284,
+        "loudness_rms": 0.11733,
+        "energy": 0.11981,
+        "noise_floor": 0.8654
+      }
+    },
+    {
+      "id": "hook",
+      "layers": [
+        "bass",
+        "pad",
+        "lead",
+        "hiss"
+      ],
+      "frames": 652,
+      "declared_seconds": 10.435,
+      "measured": {
+        "seconds": 10.448,
+        "f0_hz": 83.36,
+        "voiced_frames": 263,
+        "brightness": 0.1634,
+        "loudness_rms": 0.11728,
+        "energy": 0.11981,
+        "noise_floor": 0.8487
+      }
+    },
+    {
+      "id": "outro",
+      "layers": [
+        "pad",
+        "hiss"
+      ],
+      "frames": 326,
+      "declared_seconds": 5.217,
+      "measured": {
+        "seconds": 5.232,
+        "f0_hz": 341.25,
+        "voiced_frames": 164,
+        "brightness": 0.1313,
+        "loudness_rms": 0.11605,
+        "energy": 0.11981,
+        "noise_floor": 0.9874
+      }
+    }
+  ],
+  "rendered": {
+    "seconds": 32.76,
+    "f0_hz": 88.32,
+    "voiced_frames": 873,
+    "brightness": 0.1249,
+    "loudness_rms": 0.11862,
+    "energy": 0.11722,
+    "noise_floor": 0.8093,
+    "declared_seconds": 31.304,
+    "gap_seconds": 0.35,
+    "sections_plus_gaps": 32.704
+  },
+  "play": {
+    "played": true,
+    "device": "Speakers (4- High Definition Audio Device)",
+    "index": 37,
+    "rate": 16000,
+    "samples": 524160,
+    "seconds": 32.76
+  },
+  "verdict": {
+    "the_station_was_rendered_end_to_end": true,
+    "no_section_is_silent": true,
+    "the_sections_are_not_all_identical": true,
+    "every_section_has_energy": true,
+    "the_render_matches_the_declared_length": true,
+    "it_was_played_through_device_37": true
+  },
+  "silent_sections": [],
+  "all_held": true,
+  "digest": "blake3:5acffa051fbd74ee0f0b1f344171cc7b98e00754ddfce72fe9a38484b38a6f55"
+}

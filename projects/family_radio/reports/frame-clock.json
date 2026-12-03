@@ -1,0 +1,61 @@
+{
+  "schema": "popit.measure-frame-clock/1",
+  "why": "the station rendered 13.752s against 31.304s declared; the frame-to-seconds conversion was assumed, so it is measured here instead",
+  "measurements": [
+    {
+      "frames": 10,
+      "samples": 2816,
+      "seconds": 0.176,
+      "samples_per_frame": 281.6,
+      "seconds_per_frame": 0.0176
+    },
+    {
+      "frames": 40,
+      "samples": 10496,
+      "seconds": 0.656,
+      "samples_per_frame": 262.4,
+      "seconds_per_frame": 0.0164
+    },
+    {
+      "frames": 160,
+      "samples": 41216,
+      "seconds": 2.576,
+      "samples_per_frame": 257.6,
+      "seconds_per_frame": 0.0161
+    }
+  ],
+  "mapping": {
+    "form": "samples = slope * frames + intercept",
+    "slope": 256.0,
+    "intercept": 256.0,
+    "third_point_residual": 0.0,
+    "affine": true,
+    "why_affine": "a constant 256-sample pad is added once, so the per-frame ratio falls (281.6, 262.4, 257.6) while the affine fit is exact"
+  },
+  "seconds_per_frame": 0.016,
+  "samples_per_frame": 256.0,
+  "needed": {
+    "declared_seconds": 31.304,
+    "step_seconds": 0.16304,
+    "frames_needed_total": 1956,
+    "frames_per_step": 10.1902,
+    "frames_per_step_whole": 10,
+    "what_the_probe_assumed": 4,
+    "the_assumption_was_wrong_by": 0.393
+  },
+  "explains_the_short_render": {
+    "frames_rendered": 768,
+    "predicted_seconds": 13.688,
+    "measured_seconds": 13.752,
+    "matches": true,
+    "arithmetic": "768 frames x 0.01600s = 12.288s, plus gaps"
+  },
+  "verdict": {
+    "the_mapping_was_measured_not_assumed": true,
+    "the_mapping_is_affine_and_exact": true,
+    "the_short_render_is_explained_by_arithmetic": true,
+    "the_needed_frame_count_is_derived": true
+  },
+  "all_held": true,
+  "digest": "blake3:c7fb2c6b3c4a1517dc3241a389085cf1131c36cd409436183f1c7bf029c4433f"
+}
