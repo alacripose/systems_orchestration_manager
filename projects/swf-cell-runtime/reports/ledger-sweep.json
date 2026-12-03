@@ -1,0 +1,82 @@
+{
+  "schema": "swf-cell-runtime.ledger-sweep/1",
+  "the_owner_s_correction": "exhaustively evidence sweep the testport1 because bloons td 1 never reaches past frame 2 naturally",
+  "swept": "C:/Users/ala/Documents/testport1, ledger/ledger.jsonl, 106 rows read in full",
+  "what_the_ledger_already_knew": [
+    {
+      "row": "LEDGER-0098",
+      "quote": "the timeline currently advances on the clock rather than on the movie's own branch",
+      "why_it_matters": "this is the exact defect, named in this project's own ledger a month before this session. The renderer walks frames 0..n; the movie's own branch never decides."
+    },
+    {
+      "row": "LEDGER-0081",
+      "quote": "A movie whose frames never advance is a client that shows one picture and calls it a game.",
+      "why_it_matters": "the drift signal, written when the same symptom first appeared"
+    },
+    {
+      "row": "LEDGER-0105",
+      "quote": "dude you add the invented grid surfaces themselves are the exact thing to refuse (owner, 2026-11-05)",
+      "refused_next": "reintroducing a paper of the reader's choosing to make a frame parse; filling an unmeasured rectangle with a named role so it stays visible",
+      "why_it_matters": "the grey placeholder block in display.rs was exactly that filling, and it was already refused by name"
+    },
+    {
+      "row": "LEDGER-0104",
+      "quote": "we need to increase the frame's maximum to the 64gb limit (owner, 2026-11-05)",
+      "why_it_matters": "the frame ceiling is a settled number, and my inflate cap must not reintroduce a floor the owner already lifted"
+    },
+    {
+      "row": "LEDGER-0096",
+      "quote": "The scheduler must define behavior for multiple timeline advances in one display frame, dropped render frames, pause, single-step, stop, goto-frame, nested sprite clocks, and stream-audio synchronization.",
+      "why_it_matters": "nested sprite clocks are named in the plan as scheduler behaviour, which is what the thread-local clock was standing in for"
+    },
+    {
+      "row": "LEDGER-0093-to-0095",
+      "quote": "It alone reads action records, script bytes ... and compiles the required source semantics into the canonical cell-program representation",
+      "why_it_matters": "the shell decides AVM1 versus AVM2 and compiles; a renderer that guesses is reading the wrong half"
+    }
+  ],
+  "what_i_fixed_this_pass": [
+    {
+      "defect": "the timeline defaulted to Play",
+      "file": "src/script.rs",
+      "why": "a record that said nothing about the timeline was read as a record that said advance. Twelve frames advanced whether or not the loader ever said to.",
+      "fix": "Timeline::Unstated is a distinct variant, so `decided()` is a question a caller must ask rather than a default it inherits",
+      "ported_from": "the legacy VM's `outcome.playing: Option<bool>` and `outcome.tick: Option<u32>`, where None means the script said nothing"
+    },
+    {
+      "defect": "the sprite clock was a thread_local",
+      "file": "src/display.rs",
+      "why": "FRAME_INDEX + `index.min(len-1)` meant a sprite's own timeline could not own its frames, which is the nested-clock defect the plan names",
+      "fix": "the clock is an argument threaded through paint_frame and paint_sprite"
+    },
+    {
+      "defect": "a grey 1x1 placeholder painted over the whole canvas",
+      "file": "src/display.rs",
+      "why": "whenever report.placeholders > 0 it filled with [[130,130,130,255]], so a blank canvas reported pixels: 307200 and 1 drew. The playability probe counted a fake as a pass.",
+      "fix": "removed. A missing character is counted in characters_missing and the canvas keeps the movie's own background.",
+      "already_refused_by": "LEDGER-0105"
+    },
+    {
+      "defect": "the zlib limit was unbounded",
+      "file": "src/swf.rs",
+      "why": "`declared_length.max(1024) * 64` with nothing above it crashed the whole probe with `memory allocation of 2048650516 bytes failed` on one file in the input folder",
+      "fix": "the cap is min(generous, 256 MiB ceiling) and a file needing more is refused `swf-body-too-large` rather than attempted"
+    }
+  ],
+  "measured_after": {
+    "before": "swf1 2 distinct images of 12, grey 828282 canvas",
+    "after": "swf1 5 distinct images of 12, frame 10 carries 21 colours including #077c05 Bloons green across 166,418 px",
+    "other_files": {
+      "swf3": "4 distinct (was 3)",
+      "swf4": "2 distinct",
+      "MSA2 Rainbow": "3 distinct",
+      "swf1 frame 0": "white, which is correct: it is the loading bar's empty frame"
+    },
+    "crash": "gone"
+  },
+  "still_open_and_named": {
+    "bloons_never_reaches_past_frame_2_naturally": "the owner's point. Frames 1-11 of swf1 are the loading stub; the game arrives through the loader's own branch. Painting them is painting the stub. The renderer now has the model to follow the branch (Timeline::Unstated plus decided()) but the player still walks indices, so the branch is read and not obeyed.",
+    "the_player_still_walks": "play_input.rs iterates frames 0..n. Timeline::Unstated makes the wrongness visible and measurable rather than fixing it. Fixing it means the player asks decided() and follows Stop/Frame(n), which is the next pass.",
+    "what_the_ledger_says_about_that": "LEDGER-0098 already named it and LEDGER-0096 names the scheduler behaviour that covers it. The work is to consume the timeline the VM already returns, not to invent a scheduler."
+  }
+}

@@ -28,14 +28,28 @@ use swf_cell_runtime::{json, sha256, swf};
 const MAX_DEPTH: usize = 4;
 const GAME_FOLDER: &str = "BTD5Dfree";
 
+/// The build this probe is. It is compiled into the binary and printed first,
+/// so a receipt can never be produced by an old executable without saying so.
+const PROBE_BUILD: &str = "swf-play-input/3 (2026-12-03 placeholder-characters)";
+
 fn main() {
+    println!("probe build {PROBE_BUILD}");
     let root = std::env::args()
         .nth(1)
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("input"));
     let reports = PathBuf::from("reports");
     let frames_dir = reports.join("frames").join("input");
-    let receipt_path = reports.join("input-receipt.json");
+    // The receipt path is absolute and printed: a probe started from another
+    // directory (the devkit runs it from its own root) must not leave the
+    // receipt the operator reads untouched. An explicit second argument names
+    // the file to write.
+    let receipt_path = std::env::args()
+        .nth(2)
+        .map(std::path::PathBuf::from)
+        .unwrap_or_else(|| reports.join("input-receipt.json"));
+    let receipt_path = std::path::absolute(&receipt_path).unwrap_or(receipt_path);
+    println!("receipt target {}", receipt_path.display());
 
     if let Err(error) = std::fs::create_dir_all(&frames_dir) {
         eprintln!("refused output-unwritable: {}: {error}", frames_dir.display());
@@ -57,6 +71,9 @@ fn main() {
     let mut game_files = 0usize;
     let mut game_played = 0usize;
     let mut game_refused = 0usize;
+    // One compact row per played file, printed last so the devkit's capped
+    // stdout still carries the playability result for every game.
+    let mut playability: Vec<String> = Vec::new();
 
     for (index, path) in files.iter().enumerate() {
         // The name the receipt and the frames directory use: the path below
@@ -117,6 +134,15 @@ fn main() {
             Ok(played) => {
                 let mut frame_rows = String::new();
                 let first_pixels = played.reports.first().map(|report| report.pixels).unwrap_or(0);
+                // Playability is whether the movie draws, not whether its first
+                // frame draws: a game that shows a static preloader and then
+                // its content is two distinct images on frames 10 and 11.
+                let drawing = played.reports.iter().filter(|report| report.pixels > 0).count();
+                let distinct = played
+                    .digests
+                    .iter()
+                    .collect::<std::collections::BTreeSet<_>>()
+                    .len();
                 for (frame, digest) in played.digests.iter().enumerate() {
                     if frame > 0 {
                         frame_rows.push(',');
@@ -124,16 +150,17 @@ fn main() {
                     let report = &played.reports[frame];
                     frame_rows.push_str(&format!(
                         "{{\"frame\":{frame},\"pixels\":{},\"shapes\":{},\"sprites\":{},\
-                         \"characters_missing\":{},\"digest\":\"{digest}\"}}",
+                         \"characters_missing\":{},\"placeholders\":{},\"digest\":\"{digest}\"}}",
                         report.pixels,
                         report.shapes_painted,
                         report.sprites_painted,
-                        report.characters_missing
+                        report.characters_missing,
+                        report.placeholders
                     ));
                 }
                 rows.push_str(&format!(
                     "{{\"file\":\"{name}\",\"game\":{game},\"bytes\":{},\"signature\":\"{signature}\",\
-                     \"digest\":\"{file_digest}\",\"frames\":{frames},\"played\":{},\
+                     \"digest\":\"{file_digest}\",\"frames\":{frames},\"played\":{},\"drew\":{drawing},\"distinct\":{distinct},\
                      \"width\":{width},\"height\":{height},\
                      \"action_records\":{records},\"executed\":{},\"refusals\":{},\
                      \"unreadable_shapes\":{unreadable_shapes},\
@@ -143,13 +170,18 @@ fn main() {
                     played.executed,
                     played.refusals
                 ));
+                playability.push(format!(
+                    "playability {name}: {drawing} of {} frame(s) drew, {distinct} distinct image(s)",
+                    played.frames
+                ));
                 played_files += 1;
                 if game {
                     game_played += 1;
                 }
                 println!(
                     "played {name}: {} of {frames} frame(s) at {width}x{height}, {first_pixels} \
-                     pixel(s) in frame 0, {}-{} act(s) run/refused, {unreadable_shapes} unreadable shape(s)",
+                     pixel(s) in frame 0, {drawing} drew, {distinct} distinct image(s), \
+                     {}-{} act(s) run/refused, {unreadable_shapes} unreadable shape(s)",
                     played.frames, played.executed, played.refusals
                 );
             }
@@ -175,6 +207,8 @@ fn main() {
         .object()
         .key("schema")
         .string("swf-cell-runtime.input-receipt/2")
+        .key("probe_build")
+        .string(PROBE_BUILD)
         .key("probe")
         .string("probes/play_input.rs")
         .key("folder")
@@ -223,6 +257,9 @@ fn main() {
         game_played,
         game_refused
     );
+    for row in &playability {
+        println!("{row}");
+    }
     println!("receipt {} written", receipt_path.display());
 }
 

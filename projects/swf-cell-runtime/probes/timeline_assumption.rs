@@ -63,8 +63,12 @@ fn read_report(path: &Path) -> Option<Claim> {
 
     Some(Claim {
         file: path.display().to_string(),
-        declared_frames: number("declared_frames")?,
-        painted_frames: number("played_frames").unwrap_or(painted),
+        // The receipt's own keys: `frames` is what the file declares, `played`
+        // is how many frames ran, and `frames_detail` is where the per-frame
+        // pixels live. Reading `declared_frames` skipped every fresh receipt,
+        // so the instrument could never go green from a fix.
+        declared_frames: number("frames")?,
+        painted_frames: number("played").unwrap_or(painted),
         labels: Vec::new(),
         frames_with_pixels: text
             .split("\"pixels\":")
