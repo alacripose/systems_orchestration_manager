@@ -25,7 +25,8 @@ const audit = JSON.parse(read('audit', 'json'));
 const selftestText = read('selftest', 'txt');
 const selftest = selftestText.match(/(\d+)\/(\d+) held/);
 const buildExit = Number(read('build', 'exit').trim());
-const agents = fs.readFileSync(`${dir}/AGENTS-generated.md`);
+const agentsText = fs.readFileSync(`${dir}/AGENTS-generated.md`).toString('utf8');
+const agentsBytes = fs.statSync(`${dir}/AGENTS-generated.md`).size;
 
 const at = new Date().toISOString();
 const rows = [];
@@ -113,8 +114,8 @@ for (const [path, why] of [
 add('outcome', {
   code: 'agents-file-live-then-revoked',
   detail: 'AGENTS.md exists mid-session and is gone after EOF',
-  bytes: agents.length,
-  sha256: 'sha256:' + sha(agents),
+  bytes: agentsBytes,
+  sha256: 'sha256:' + sha(agentsText),
   ref: `evidence/${name('AGENTS-generated', 'md')}`,
 });
 
@@ -141,7 +142,7 @@ if (stray.length > 0) {
   });
 }
 
-if (agents.includes('blake3:pending')) {
+if (agentsText.includes('blake3:pending')) {
   add('finding', {
     code: 'header-digest-pending',
     severity: 'claim-without-receipt',
@@ -149,7 +150,7 @@ if (agents.includes('blake3:pending')) {
     ref: `evidence/${name('AGENTS-generated', 'md')}`,
   });
 } else {
-  const digest = agents.match(/\*\*Header digest:\*\* `(blake3:[0-9a-f]+)`/);
+  const digest = agentsText.match(/\*\*Header digest:\*\* `(blake3:[0-9a-f]+)`/);
   add('outcome', {
     code: 'header-digest-computed',
     detail: `the generated file states ${digest ? digest[1] : 'a digest that is not blake3:pending'}`,

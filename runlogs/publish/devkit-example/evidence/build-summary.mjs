@@ -62,7 +62,7 @@ const out = {
     total,
     refused: total - held,
     cli_exit: selftestExit,
-    source: name('selftest', 'txt'),
+    source: `evidence/${name('selftest', 'txt')}`,
   },
   surface: {
     transport: 'stdio JSON-RPC, one message per line',
@@ -73,8 +73,8 @@ const out = {
     agents_file: {
       bytes: agents.length,
       sha256: sha(agents),
-      present_mid_session: !agentsAfter.includes('cannot access'),
-      present_after_eof: false,
+      present_mid_session: fs.existsSync(`${dir}/AGENTS-generated.md`),
+      present_after_eof: !agentsAfter.includes('cannot access'),
     },
   },
   audit: {

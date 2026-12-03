@@ -2,11 +2,11 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 969,
-    "head": "blake3:66ac2e97e6075a79914b9bbbc59860cbb0494b7c01fbb53d4d41b83b1fc5dd86",
+    "rows": 1007,
+    "head": "blake3:0a54f1e4c2aeab66f9e9242b1891f4a25b29cbf0876ab2dfae2f54f1bf726810",
     "by_kind": {
-      "act": 454,
-      "call": 495,
+      "act": 467,
+      "call": 520,
       "collision": 18,
       "retraction": 1,
       "turn": 1
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "969 rows, head blake3:66ac2e97e6075a79914",
+      "detail": "1007 rows, head blake3:0a54f1e4c2aeab66f9e",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=454 call=495",
+      "detail": "act=467 call=520",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": false,
-      "detail": "248 accounted, 312 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md', 'projects/cua_clientside_control/framework/.gitignore', 'projects/cua_clientside_control/framework/Cargo.lock', 'projects/cua_clientside_control/framework/gater-err.log']",
+      "detail": "255 accounted, 313 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md', 'projects/cua_clientside_control/framework/.gitignore', 'projects/cua_clientside_control/framework/Cargo.lock', 'projects/cua_clientside_control/framework/gater-err.log']",
       "code": "act-outside-kit"
     },
     {
@@ -55,5 +55,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:c67f139c563272a03b73fc2a8e6cb3119cae27ceeb52982757505a2cb256f75d"
+  "digest": "blake3:74882cedb9cc317a58bfb3ee0373d5fbf2b5862eb76160fcd2e889d6a343600e"
 }
