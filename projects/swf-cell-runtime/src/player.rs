@@ -127,6 +127,32 @@ pub fn play(movie: &Movie, budget: usize) -> Played {
 
         // 1. Run this tick's action record before painting, which is when a SWF runs it: a frame's actions fire as the
         //    frame it names is shown.
+        //
+        //    The record is offered to BOTH interpreters, and that is deliberate rather than redundant:
+        //
+        //      * `script::run` is this crate's own decoder-driven executor. It answers the timeline question
+        //        (`Timeline::Frame(n)`, `Stop`, `Play`) directly from the record's opcodes, and it is what knows the
+        //        one-based `goto-frame` convention.
+        //      * the vendored `avm1` runtime is the full AVM1: values, scope chain, function calls, objects. It knows
+        //        what a loader's `tellTarget` and `setProperty` mean, which this crate's executor does not model.
+        //
+        //    A record whose timeline the simple executor can answer is followed from there; the AVM1 pass still runs
+        //    so the movie's objects and functions exist for later frames. Before this, `script::run` was never called
+        //    while playing at all, so a `goto-frame` lowered correctly and was then ignored: the probe measured
+        //    `chosen by script [false, false, true]` on a walk, which is exactly what an ignored jump looks like.
+        if let Some(record) = movie.scripts.get(&tick) {
+            let decided = crate::script::run(record, tick, movie.frames.len());
+            if decided.timeline.decided() {
+                if let crate::script::Timeline::Frame(target) = decided.timeline {
+                    stage.borrow_mut().clock.borrow_mut().tick = target as i32;
+                    stage.borrow_mut().clock.borrow_mut().moved_by_script = true;
+                } else if let crate::script::Timeline::Stop = decided.timeline {
+                    stage.borrow_mut().clock.borrow_mut().playing = false;
+                } else if let crate::script::Timeline::Play = decided.timeline {
+                    stage.borrow_mut().clock.borrow_mut().playing = true;
+                }
+            }
+        }
         if let Some(program) = programs.get(&tick) {
             match run_at(&mut machine, program, &env, 0) {
                 Ok(_) => {}

@@ -35,6 +35,13 @@ pub fn frame_triangles(movie: &Movie, frame: &Frame, outer: Matrix) -> Vec<Trian
             Character::Shape(id) => (id, None),
             Character::Sprite(id) => (id, None),
             Character::Image(id) => (0, movie.images.get(&id)),
+            // Resolved here exactly as `display::paint` resolves it: an id that was unknown when the placement was
+            // staged is looked up now that every definition has been read. The GPU path and the cell path must make
+            // the same decision from the same tables, or they draw two different frames and the receipt says one.
+            Character::Unresolved(id) => match movie.images.get(&id) {
+                Some(image) => (0, Some(image)),
+                None => (id, None),
+            },
         };
         // A bitmap's texels are not tessellated; the block it states is two
         // triangles of its average colour, so the GPU path draws the same

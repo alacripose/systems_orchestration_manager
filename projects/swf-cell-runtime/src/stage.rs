@@ -140,9 +140,10 @@ impl Host for Stage {
                 return Some(Value::Null);
             }
             "gotoAndPlay" | "gotoAndStop" => {
-                let target_frame = args.first().map(|value| value.number() as i32).unwrap_or(0);
+                let target_frame = args.first().map(|value| value.number() as i32).unwrap_or(1);
                 let mut clock = self.clock.borrow_mut();
-                clock.tick = target_frame;
+                // One-based, like `goto_frame` above and for the same reason: `gotoAndPlay(1)` is the first frame.
+                clock.tick = if target_frame <= 0 { 0 } else { target_frame - 1 };
                 clock.playing = name == "gotoAndPlay";
                 clock.moved_by_script = true;
                 return Some(Value::Null);
@@ -203,7 +204,17 @@ impl Host for Stage {
         report.goto_frame += 1;
         drop(report);
         let mut clock = self.clock.borrow_mut();
-        clock.tick = frame;
+        // **`goto-frame` names a ONE-BASED frame**, and this clock is zero-based.
+        //
+        // The vendored AVM1 runtime hands `goto_frame` the operand exactly as the record states it, which is correct:
+        // the runtime is not the thing that knows this renderer stores frames from zero. Converting here is what keeps
+        // ONE convention in ONE place. Without it, `gotoAndPlay(3)` on a three-frame movie set the clock to 3, the
+        // driver saw a tick past the end and held, and the movie showed one frame — which is exactly the symptom this
+        // renderer had.
+        //
+        // An operand of 0 means the first frame under either reading; it is the one value both conventions agree on.
+        let zero_based = if frame <= 0 { 0 } else { frame - 1 };
+        clock.tick = zero_based;
         clock.playing = play;
         clock.moved_by_script = true;
         true

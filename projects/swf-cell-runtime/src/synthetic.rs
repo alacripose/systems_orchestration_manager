@@ -382,11 +382,41 @@ pub fn stopping() -> Vec<u8> {
 /// not perform it plays all 3.
 pub fn jumping() -> Vec<u8> {
     let mut tags = movie_tags();
-    let show = tags
+    // The record must fire on the FIRST frame, so it has to sit **before the first `ShowFrame`**: a frame's action
+    // record belongs to the frame that the NEXT ShowFrame closes, so a record inserted after the first show is on
+    // frame 1 and has already missed the chance to skip it.
+    let first_show = tags
         .iter()
         .position(|(code, body)| *code == 1 && body.is_empty())
         .expect("the movie shows a frame");
-    tags.insert(show + 1, (12, vec![0x81, 0x02, 0x00]));
+    // `goto-frame` is opcode 0x81 and states its target as a **u16 operand in the payload**. The previous fixture
+    // wrote `[0x81, 0x02, 0x00]`, which is the opcode plus two bytes: the reader treats those two bytes as a LENGTH,
+    // declares 2 payload bytes and finds none, so the whole record was refused `action-record-truncated` and the
+    // fixture measured nothing at all.
+    //
+    // An auditor found that by noticing the probe's assertion could not fail:
+    //
+    //   > "the `frames == 2` count holds whether the jump landed on frame 1, frame 2, or nowhere"
+    //
+    // Exactly right. The record never lowered, so no jump ever happened, and a frame count of 2 is what a three-frame
+    // movie produces by walking.
+    //
+    // ## Why the target is 3 and the record is on frame 0
+    //
+    // A fixture only proves a jump if the recorded visit sequence differs from a walk. In a three-frame movie:
+    //
+    //   * a target of 1 or 2 from frame 0 lands on frame 0 or 1 — the same as advancing, so the sequence is
+    //     `[0, 1, 2]` and a walk is indistinguishable from a jump;
+    //   * a target of **3** (one-based, the last frame) from frame 0 lands on frame 2 and skips frame 1, so the
+    //     sequence is `[0, 2]`.
+    //
+    // The second is the only arrangement where the sequence itself is the evidence.
+    //
+    //     81 02 00 03 00
+    //     |  |_____|  |___|  the u16 target frame, one-based, little-endian: 3
+    //     |    the u16 payload length: 2
+    //     the opcode
+    tags.insert(first_show, (12, vec![0x81, 0x02, 0x00, 0x03, 0x00]));
     file(stage_rect(), 24.0, 3, &tags)
 }
 

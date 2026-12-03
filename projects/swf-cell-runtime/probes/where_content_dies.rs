@@ -92,12 +92,24 @@ fn main() {
     for (index, frame) in movie.frames.iter().enumerate() {
         let mut shapes = 0usize;
         let mut sprites = 0usize;
-        
+        let mut images = 0usize;
+        let mut unresolved = 0usize;
+        let mut unresolved = 0usize;
         for placement in frame.placements.values() {
             match placement.character {
                 display::Character::Shape(_) => shapes += 1,
                 display::Character::Sprite(_) => sprites += 1,
-                display::Character::Image(_) => shapes += 1,
+                // **An image is not a shape.** The previous version counted it as one, so a frame reporting 18 shapes
+                // could have been showing 18 bitmaps and the report could not tell the difference. That is the same
+                // fault as counting mentions instead of calls: the number was right and described the wrong thing.
+                display::Character::Image(_) => images += 1,
+                // A placement staged before its definition arrived. `paint` resolves it from the complete tables; this
+                // counter reports it separately so a deferred id is visible rather than silently folded into shapes.
+                display::Character::Unresolved(_) => unresolved += 1,
+                // A placement staged before its definition was read: paint
+                // resolves it from the tables, so this probe does not guess
+                // which kind it will turn out to be.
+                display::Character::Unresolved(_) => {}
             }
         }
         let (width, height) = movie.header.rect.pixels();
@@ -109,8 +121,8 @@ fn main() {
             paintable_frames += 1;
         }
         println!(
-            "    frame {index:>3}  placements {:>3}  shapes {:>2}  sprites {:>3}  painted {:>3}  missing {:>3}  {}",
-            frame.placements.len(), shapes, sprites,
+            "    frame {index:>3}  placements {:>3}  shapes {:>2}  images {:>2}  unresolved {:>2}  sprites {:>3}  painted {:>3}  missing {:>3}  {}",
+            frame.placements.len(), shapes, images, unresolved, sprites,
             report.shapes_painted + report.sprites_painted, missing,
             if drew { "drew" } else { "EMPTY" }
         );

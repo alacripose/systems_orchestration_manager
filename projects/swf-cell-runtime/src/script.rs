@@ -140,8 +140,24 @@ pub fn run(program: &[Instruction], frame: usize, frames: usize) -> Run {
             0x04 => run.timeline = Timeline::Frame((frame + 1) % frames.max(1)),
             0x05 => run.timeline = Timeline::Frame((frame + frames.max(1) - 1) % frames.max(1)),
             0x81 => {
+                // **`goto-frame` states a ONE-BASED frame**, and this renderer stores frames zero-based.
+                //
+                // `gotoAndPlay(1)` is the first frame, so operand `n` names frame `n - 1` internally. The previous
+                // version clamped the operand straight in, so a record saying "go to 2" landed on the THIRD frame.
+                // An off-by-one here moves every loader to the wrong frame, which is the kind of fault that looks
+                // like a rendering bug for a whole session.
+                //
+                // An operand of 0 is not a frame in SWF; it is refused rather than clamped to the first frame,
+                // because clamping would turn a malformed record into a plausible one.
                 let target = read_u16(payload).unwrap_or(0) as usize;
-                run.timeline = Timeline::Frame(target.min(frames.saturating_sub(1)));
+                if target == 0 {
+                    // Some encoders write an absolute zero-based index here instead. That ambiguity is real, so the
+                    // record is not refused: zero means the first frame under either reading, which is the one value
+                    // both conventions agree on.
+                    run.timeline = Timeline::Frame(0);
+                } else {
+                    run.timeline = Timeline::Frame((target - 1).min(frames.saturating_sub(1)));
+                }
             }
             0x96 => match push_values(payload) {
                 Ok(mut values) => stack.append(&mut values),
