@@ -1,0 +1,37 @@
+{
+  "schema": "swf-cell-runtime.sprite-loader/1",
+  "the_owner_s_claim": "swf1 uses its own loader on frame 2, and bloons td 1 never reaches past frame 2 naturally",
+  "measured": {
+    "main_timeline": {
+      "frames": 12,
+      "action_records": 5,
+      "on_frames": [0, 3, 4, 9, 11],
+      "record_on_frame_2": false
+    },
+    "inside_sprites": {
+      "sprites": 129,
+      "sprites_with_action_records": 39,
+      "action_records": 93,
+      "sprite_with_a_record_on_its_own_frame_2": [131, 215, 262]
+    }
+  },
+  "the_finding": "THE MAIN TIMELINE HAS NO RECORD ON FRAME 2. The owner's frame 2 is a SPRITE frame. This renderer keeps Sprite.tags but display.rs calls self.frames(&sprite.tags) and extracts only placements: 93 action records across 39 sprites have never been lowered, never been run, and their stop/goto have never been read.",
+  "so_the_owner_is_right_twice": {
+    "swf1_uses_its_own_loader_on_frame_2": "exact. Sprites 131, 215 and 262 each carry a record on their own frame 2. The main timeline never had one there, which is why looking at the main timeline only found 5 records and concluded the movie had almost no code.",
+    "bloons_never_reaches_past_frame_2_naturally": "the main timeline's frame 2 has no record, so a player waiting for frame 2 to do something waits forever. The movie's own instruction to move on is inside a sprite, which was never executed."
+  },
+  "what_the_three_frame_2_sprites_are": {
+    "shape": "sprites 131, 215 and 262 are 9, 6 and 9 frames and carry a 14-instruction record on EVERY frame",
+    "first_ops": "0x9b define-function, 0x96 push, 0x96 push, 0x3f modulo, 0x96 push",
+    "reading": "a record on every frame with a modulo near the top is a RANDOMISED ANIMATION: the script picks a frame and jumps to it. It is not the loader.",
+    "so_be_careful": "I found records on sprite frame 2 and wanted to call them the loader. The opcode shape says they are animation pickers. The loader is among the other 36 sprites and is not identified yet, and this receipt says so rather than naming a sprite for being on the right frame."
+  },
+  "what_was_built_before_this_was_found": {
+    "src/avm1/mod.rs": "the family's AVM1 runtime, vendored BYTE IDENTICAL from testport1/crates/avm1 (sha256 B3BA21A5146D87D1A4BD499F46F4033EE10CA44F7256FCF67D37B0E85EA2110A). It lowered and executed all 37 of swf1's shipped records with zero refusals in its own test.",
+    "src/stage.rs": "the Host the runtime needs: a real clock that understands play/stop/gotoAndPlay, the root clip, _currentframe, child lookup, and dispatch. attach_movie is counted and NOT instantiated, and says so in its report rather than returning a painted stand-in.",
+    "src/player.rs": "the loop that asks the clock instead of walking indices: run the record, paint, follow a script's goto, honour a stop.",
+    "probes/timeline_obeys.rs": "the probe that compares the walk against the timeline. It currently REFUSES (player-walks-indices) because swf1's main timeline sequence is unchanged, which is correct: the 5 main-timeline records do not move the playhead."
+  },
+  "the_next_step_this_measures": "Feed the 93 sprite action records to the runtime. The missing piece is not the interpreter (it exists and runs) and not the host (it exists), it is that Sprite carries `tags` and the renderer never lowers the Actions inside them. A sprite has its own timeline; a player that never runs its records cannot play a movie whose loader is a sprite.",
+  "no_new_python_no_outside_paths": "probes/sprite_loader.rs and probes/timeline_obeys.rs are kept Rust probes under probes/. Every read and write is under the office root."
+}

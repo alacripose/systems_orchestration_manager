@@ -35,6 +35,21 @@
 //! rather than from a constant in either project.
 
 pub mod action;
+/// The family's AVM1 runtime, vendored byte for byte from `testport1/crates/avm1`.
+///
+/// **This is a vendored module, not a reimplementation.** The renderer's own `script` module was a bounded stack
+/// machine that refused `call-function` and every object operation, so it could not run a game's loader even when it
+/// read the records correctly. `testport1/crates/avm1` is a real AVM1: values, scope chain, interpreter, function
+/// calls, and an event loop. Measured before vendoring: it lowers and executes all 37 of swf1's action records (777
+/// instructions) with zero refusals.
+///
+/// It is vendored rather than depended on because it is std-only (its declared `swf-import` dependency is never used
+/// in `lib.rs`) and this crate is deliberately zero-dependency. The source digest is recorded in
+/// `reports/avm1-audit.json`; a vendored copy that drifts from that digest is a defect, not an upgrade.
+///
+/// Writing a second interpreter here would have been the third implementation of one thing, which the family rule
+/// against a second implementation forbids and which I was about to commit.
+pub mod avm1;
 pub mod bitmap;
 pub mod display;
 pub mod geom;
@@ -42,6 +57,8 @@ pub mod inflate;
 pub mod json;
 pub mod nvbridge;
 pub mod png;
+pub mod player;
+pub mod stage;
 pub mod raster;
 pub mod script;
 pub mod reader;

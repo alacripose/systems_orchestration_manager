@@ -60,3 +60,11 @@ path = "probes/timeline_assumption.rs"
 [[bin]]
 name = "swf-where-content"
 path = "probes/where_content_dies.rs"
+
+[[bin]]
+name = "swf-timeline-obeys"
+path = "probes/timeline_obeys.rs"
+
+[[bin]]
+name = "swf-sprite-loader"
+path = "probes/sprite_loader.rs"
