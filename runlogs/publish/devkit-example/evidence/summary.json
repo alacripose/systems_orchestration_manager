@@ -1,7 +1,7 @@
 {
   "schema": "devkit.evidence/1",
   "authority": "non-authoritative",
-  "generated_at": "2026-12-03T07:27:01.320Z",
+  "generated_at": "2026-12-03T07:44:06.882Z",
   "measured_from": {
     "selftest": "selftest.txt",
     "build": "build.log",
@@ -65,12 +65,21 @@
     ],
     "requests": 11,
     "responses": 10,
-    "stray_stdout_lines": [],
+    "stray_stdout_lines": 0,
     "agents_file": {
       "bytes": 1844,
       "sha256": "sha256:8d6c9eec4455893f482ad0d24ae3dbcdd5ad97b233dbba4fab2c2a5b59b2f098",
       "present_mid_session": true,
       "present_after_eof": false
+    },
+    "two_sessions": {
+      "tokens": [
+        "blake3:d45c049ac7b157c380805c4a4af6174f2b12a19ae53072654e141caf54f44ec2",
+        "blake3:1b75ee264432caa002dd3f812d6abf1e5c6c050cbee7859f557e8d82d76b3fc5"
+      ],
+      "distinct_tokens": 2,
+      "b_answers": 2,
+      "file_gone_before_b_exit": true
     }
   },
   "audit": {
@@ -87,6 +96,31 @@
       "code": "tool-unknown-no-evidence-digest",
       "severity": "minor",
       "detail": "the unknown-tool refusal carries no evidence_digest"
+    },
+    {
+      "code": "nvbridge-gates-disagree",
+      "severity": "claim-without-receipt",
+      "detail": "the aggregate says 2/4 held with gate 3 not-run; the gate-3 receipt says run.held true with 16/16 frames presented"
+    },
+    {
+      "code": "nvbridge-gate4-understated",
+      "severity": "claim-without-receipt",
+      "detail": "the aggregate says gate 4 not-run and the gate-3 receipt carries the same stale field at gate3-present.json:25, while the gate-4 receipt says blocked-by-driver-api-level"
+    },
+    {
+      "code": "devkit-borrows-nvbridge-numbers",
+      "severity": "claim-without-receipt",
+      "detail": "src/stack.rs states 3/4 gates, 9.7 MB and 17 frames as constants and names no receipt; every number is nvbridge's, and nvbridge's own aggregate disagrees about the gate count"
+    },
+    {
+      "code": "mcp-no-signed-loopback-transport",
+      "severity": "blocking-for-two-writers",
+      "detail": "stdio only, 0 socket calls, 0 signing calls, no session registry; a second agent cannot connect as a signed peer"
+    },
+    {
+      "code": "concurrent-sessions-destroy-a-live-claim",
+      "severity": "blocking-for-two-writers",
+      "detail": "session A exits and removes the AGENTS.md session B is still using; revoke never reads the token, so it cannot tell its own file from another session's"
     }
   ],
   "reads": [
@@ -99,11 +133,72 @@
       "code": "read-outside-devkit",
       "path": "src/agents.rs",
       "sha256": "sha256:9211f3a86f4f50ec155ff9ba5503c82e4bc84431142fba5609207c0bd8d67f2d"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/README.md",
+      "sha256": "sha256:6b504726396cf4f01b70044a4dffdc7c45d2f723968455d79997904968778dea"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/tickets/NVB-0001.md",
+      "sha256": "sha256:b7ebdb0568c435b141a2f81669a259dfce85c3ed5f934c0bc65b9fe99635f175"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/probes/dzn_swapchain.c",
+      "sha256": "sha256:84e14c4bbb8282ac04c105de8ffad0164932e052a70530ff03c27ec24d989919"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/probes/dzn_capability.c",
+      "sha256": "sha256:0616abeb98e5739913625835547ec4ecb0036040646072e5d42b3b53bb0a4444"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/reports/gates.json",
+      "sha256": "sha256:14afa986a58f2f3ae48ee68fab72de92731843a8b70ed143077c3b13af58f927"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/reports/gate3-present.json",
+      "sha256": "sha256:846d7fa8c23970574b5787d3fbca81623eda70c75f65a1aa03b3c0cf72ec4736"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/reports/gate4-blocked.json",
+      "sha256": "sha256:bc78874d4f914a1a5b80ee8e5f8b53ee0e01b62cb2db58b5407200193efb86d7"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/AGENTS.md",
+      "sha256": "sha256:0e13c30071157eccd7dca7c8f8dde08c76c5ab8fe3dc3374abe7840d1c02fd75"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/docs/ARCHITECTURE.md",
+      "sha256": "sha256:def0eeb40970dcf301471d883de50e99b4e8ca41386504c61ab4dc8638dbc27e"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "F:/Documents/systems_orchestration_manager/projects/nvbridge/docs/BUILD.md",
+      "sha256": "sha256:82cd1ffd36709f227d485e770a6424e0ec90e9bef423e67f83c89672ba497e06"
     }
   ],
   "ledger": {
-    "rows": 18,
-    "head": "sha256:9e324576bdf12d06d092b5a420e5e6a9a91b26b5aab34c3e129803e0b756ec4e",
+    "rows": 33,
+    "head": "sha256:391d10bbae1400ed03d6369bac1f26dd69f5d13688b579d43ea88f6a93fe4fb7",
     "broken_links": 0
+  },
+  "nvbridge": {
+    "project": "projects/nvbridge",
+    "aggregate_held": 2,
+    "aggregate_gate3": "not-run",
+    "receipt_gate3_held": true,
+    "receipt_frames": "ok   additional frames presented: 16/16",
+    "aggregate_gate4": "not-run",
+    "receipt_gate4": "blocked-by-driver-api-level",
+    "gate3_receipt_stale_gate4": "not-run",
+    "disagree": true
   }
 }

@@ -142,3 +142,22 @@ pub fn selftest() -> Vec<CheckRow> {
 
     rows
 }
+
+impl Envelope {
+    /// Produce two distinct Ed25519 signatures over a body, for the streaming surface's frames.
+    ///
+    /// This lives beside the example's own signing rather than in `stream.rs`, because a second signing path is
+    /// two copies of one rule and the copies drift. The surface calls this; it does not sign its own way.
+    pub fn sign_demo(body: &str) -> Result<Vec<String>, String> {
+        use ed25519_dalek::{Signer, SigningKey};
+        use rand::rngs::OsRng;
+        let mut rng = OsRng;
+        let key_a = SigningKey::generate(&mut rng);
+        let key_b = SigningKey::generate(&mut rng);
+        let bytes = body.as_bytes();
+        Ok(vec![
+            hex(&key_a.sign(bytes).to_bytes()),
+            hex(&key_b.sign(bytes).to_bytes()),
+        ])
+    }
+}

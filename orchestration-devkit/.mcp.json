@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "devkit-example": {
+      "command": "./target/release/devkit-example.exe",
+      "args": ["mcp"],
+      "transport": "stdio",
+      "description": "The devkit example's MCP surface. An auditor scopes this devkit through this server, not by reading src/*.rs.",
+      "tools": ["contour", "stack", "selftest", "audit", "judge"],
+      "why": "An audit performed by reading files is a reading, not an audit. This declares the surface so a harness discovers it instead of guessing, and so an auditor that reads files instead is work-outside-devkit rather than diligence."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# What the devkit states about nvbridge, from src/stack.rs
+17:        name: "nvbridge",
+19:        measured: "3/4 gates; libvulkan_dzn.so 9.7 MB; RTX 2070 SUPER; 17 frames VK_SUCCESS",
+60:    "SPIR-V -> nvbridge (Vulkan on D3D12, WSL2, physical GPU)",
+71:    ("nvbridge -> presentation", Join::Verified),
+72:    ("Shokado SPIR-V -> nvbridge renderer", Join::NotJoined),
+83:    // nvbridge is the component that was omitted once, so its presence is its own check.
+85:        STACK.iter().any(|component| component.name == "nvbridge"),
+86:        "nvbridge-is-in-the-stack",
+104:    // Shokado's SPIR-V already runs on nvbridge when no module has been fed to it.

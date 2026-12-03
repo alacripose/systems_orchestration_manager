@@ -1,0 +1,20 @@
+AGENTS.md across one session and across two, run 4 (evidence index)
+
+one session
+  mid-session          present, 1844 bytes, header digest blake3:4f386bf2... (a hash of the file's header,
+                        not an admission token; the file's token is blake3 of the current time and anyone can mint it)
+  after EOF            absent (agents-after.txt)
+
+two sessions, same working directory
+  A initialize         present, A's token d45c049a...
+  B initialize         present, B's token 1b75ee26...  -> A's file overwritten (agents-b-live.md)
+  A exit 0, revoke     absent                         -> B's live file removed while B answered 2 messages
+  B exit 0, revoke     nothing to remove (agents-final.txt)
+
+The raw captures are agents-before-a-exit.txt, agents-after-a-exit.txt, agents-final.txt and
+agents-a.md/agents-b-live.md; this file is the index, not the receipt. The finding is
+concurrent-sessions-destroy-a-live-claim in ledger.jsonl.
+
+The point: "the file exists only while the session is connected" is true for one session and false
+for two. revoke (src/agents.rs:174-179) removes the path without reading its token, so the first
+session to exit deletes the second's live claim.

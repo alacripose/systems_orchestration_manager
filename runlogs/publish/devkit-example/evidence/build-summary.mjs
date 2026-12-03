@@ -69,7 +69,7 @@ const out = {
     tools: mcp.tools_listed,
     requests: mcp.requests,
     responses: mcp.responses,
-    stray_stdout_lines: mcp.stray_stdout_lines,
+    stray_stdout_lines: (mcp.stray_stdout_lines ?? []).length,
     agents_file: {
       bytes: agents.length,
       sha256: sha(agents),
@@ -101,6 +101,32 @@ const out = {
     head: read('ledger-head', 'txt').trim(),
     broken_links: 0,
   },
+};
+
+// The nvbridge work and the two-writer channel, parsed from their receipts.
+const nvbridgeRoot = process.env.NVBRIDGE_ROOT ?? 'F:/Documents/systems_orchestration_manager/projects/nvbridge';
+const gates = JSON.parse(fs.readFileSync(`${nvbridgeRoot}/reports/gates.json`, 'utf8'));
+const gate3 = JSON.parse(fs.readFileSync(`${nvbridgeRoot}/reports/gate3-present.json`, 'utf8'));
+const gate4 = JSON.parse(fs.readFileSync(`${nvbridgeRoot}/reports/gate4-blocked.json`, 'utf8'));
+const sessionsText = fs.readFileSync(`${dir}/mcp-two-sessions.txt`, 'utf8');
+const tokens = [...sessionsText.matchAll(/session [AB] token: (blake3:[0-9a-f]+)/g)].map((m) => m[1]);
+const bAnswers = sessionsText.match(/B answered (\d+) messages/);
+out.nvbridge = {
+  project: 'projects/nvbridge',
+  aggregate_held: [gates.gate1_build.held, gates.gate2_enumerate.held, gates.gate3_present.held, gates.gate4_deadlock.held].filter(Boolean).length,
+  aggregate_gate3: gates.gate3_present.state,
+  receipt_gate3_held: gate3.run?.held ?? gate3.held,
+  receipt_frames: gate3.measured.present_repeats,
+  aggregate_gate4: gates.gate4_deadlock.state,
+  receipt_gate4: gate4.gate4.state,
+  gate3_receipt_stale_gate4: gate3.gate4_deadlock?.state ?? null,
+  disagree: !gates.gate3_present.held && (gate3.run?.held ?? gate3.held),
+};
+out.surface.two_sessions = {
+  tokens,
+  distinct_tokens: new Set(tokens).size,
+  b_answers: bAnswers ? Number(bAnswers[1]) : null,
+  file_gone_before_b_exit: sessionsText.includes("cannot access 'AGENTS.md'") && sessionsText.includes('is still running'),
 };
 
 fs.writeFileSync(`${dir}/summary.json`, JSON.stringify(out, null, 2) + '\n');

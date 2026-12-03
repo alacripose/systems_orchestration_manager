@@ -7,6 +7,7 @@ mod authorize;
 mod contour;
 mod cursor;
 mod manifest;
+mod runner;
 mod security;
 mod stack;
 mod family;
@@ -31,6 +32,7 @@ fn main() {
                 .chain(cursor::selftest())
                 .chain(security::selftest())
                 .chain(family::selftest())
+                .chain(runner::selftest())
                 .chain(manifest::selftest())
                 .chain(stack::selftest());
             rows.extend(merged.map(|row| (row.held, row.check, row.detail)));
@@ -41,6 +43,48 @@ fn main() {
             println!("\n{}/{} held{}", rows.len() - refused, rows.len(),
                 if refused == 0 { String::new() } else { format!(", {refused} refused") });
             std::process::exit(if refused == 0 { 0 } else { 1 });
+        }
+        Some("probe") => {
+            // The office's only door. A session does not read a file, write a file or run a command directly: it
+            // names a kept probe file under probes/, and this runner performs the acts that probe declares.
+            //
+            // The owner's instruction: "I expect family probes. But they cannot be written in python ... it has to
+            // be explicit that you are not authorized to do work outside of the new devkit." So every act is
+            // refused unless a probe declares it, and every path is refused unless it is inside the office root.
+            let root = std::path::PathBuf::from(flag(&args, "--root").unwrap_or_else(|| ".".into()));
+            let mut declared = std::collections::BTreeSet::new();
+            if let Ok(entries) = std::fs::read_dir(root.join("probes")) {
+                for entry in entries.flatten() {
+                    let path = entry.path();
+                    if path.extension().and_then(|value| value.to_str()) == Some("rs") {
+                        if let Some(stem) = path.file_stem().and_then(|value| value.to_str()) {
+                            declared.insert(stem.to_string());
+                        }
+                    }
+                }
+            }
+            let runner = match runner::Runner::start(root.clone(), declared) {
+                Ok(runner) => runner,
+                Err(refusal) => {
+                    println!("refused {} {}", refusal.code(), refusal.detail());
+                    std::process::exit(2);
+                }
+            };
+            let name = flag(&args, "--probe").unwrap_or_default();
+            let ticket = flag(&args, "--ticket").unwrap_or_default();
+            let probe = runner::Probe { name: name.clone(), ticket, acts: Vec::new() };
+            // A run with no acts is a declaration check: it proves the probe is declared and ticketed without
+            // performing anything. That is what a session calls to learn whether it may proceed.
+            match runner.judge(&probe) {
+                Ok(()) => {
+                    println!("held {} may run under {}", name, probe.ticket);
+                    std::process::exit(0);
+                }
+                Err(refusal) => {
+                    println!("refused {} {}", refusal.code(), refusal.detail());
+                    std::process::exit(1);
+                }
+            }
         }
         Some("judge") => {
             // A one-shot judgement, so the gater is usable from a script without the server.

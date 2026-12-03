@@ -16,6 +16,8 @@ const read = (base, ext) => fs.readFileSync(`${dir}/${name(base, ext)}`, 'utf8')
 const sha = (text) => crypto.createHash('sha256').update(text).digest('hex');
 const fileSha = (path) => 'sha256:' + sha(fs.readFileSync(path));
 const binary = read('binary', 'sha256').trim().split(/\s+/)[0];
+const mtime = (path) => fs.statSync(path).mtime.toISOString();
+const transcriptPath = `evidence/${name('mcp-transcript', 'jsonl')}`;
 
 const raw = read('mcp-transcript', 'jsonl').trim().split(/\r?\n/);
 const stray = raw.filter((line) => !line.startsWith('{'));
@@ -33,12 +35,16 @@ const rows = [];
 let prev = null;
 
 function add(kind, fields) {
+  // The row's time is the file's time. The surface logs no clock, so a single
+  // build time for every row would record the wrong moment for 26 of them.
+  const { at: rowAt, ...rest } = fields;
+  const refTime = rowAt == null && fields.ref && fs.existsSync(fields.ref) ? mtime(fields.ref) : null;
   const row = {
     seq: rows.length,
-    at,
+    at: rowAt ?? refTime ?? at,
     kind,
     authority: 'non-authoritative',
-    ...fields,
+    ...rest,
     prev_digest: prev,
   };
   const canonical = JSON.stringify(row);
@@ -48,6 +54,7 @@ function add(kind, fields) {
 }
 
 add('build', {
+  at: mtime(`evidence/${name('build', 'log')}`),
   run: run || 'canonical',
   cargo_exit: buildExit,
   binary_sha256: binary,
@@ -61,6 +68,7 @@ add('build', {
 for (const response of summary.rows) {
   if (response.id === 1) {
     add('handshake', {
+      at: mtime(transcriptPath),
       route: 'mcp',
       request_id: 1,
       protocol: '2024-11-05',
@@ -71,6 +79,7 @@ for (const response of summary.rows) {
   }
   if (response.id === 2) {
     add('discovery', {
+      at: mtime(transcriptPath),
       route: 'mcp',
       request_id: 2,
       tools: response.tools,
@@ -79,6 +88,7 @@ for (const response of summary.rows) {
     continue;
   }
   add('act', {
+    at: mtime(transcriptPath),
     route: 'mcp',
     tool: response.tool,
     request_id: response.id,
@@ -103,6 +113,7 @@ for (const [path, why] of [
   ],
 ]) {
   add('read', {
+    at: mtime(path),
     code: 'read-outside-devkit',
     path,
     bytes: fs.statSync(path).size,
@@ -112,6 +123,7 @@ for (const [path, why] of [
 }
 
 add('outcome', {
+  at: mtime(`evidence/${name('AGENTS-generated', 'md')}`),
   code: 'agents-file-live-then-revoked',
   detail: 'AGENTS.md exists mid-session and is gone after EOF',
   bytes: agentsBytes,
@@ -120,6 +132,7 @@ add('outcome', {
 });
 
 add('outcome', {
+  at: mtime(`evidence/${name('selftest', 'txt')}`),
   code: `selftest-${selftest[1]}-of-${selftest[2]}`,
   detail: `CLI exit ${read('selftest', 'exit').trim()} and the selftest tool agree at this binary`,
   ref: `evidence/${name('selftest', 'txt')}`,
@@ -172,6 +185,109 @@ if (unknown && unknown.evidence_digest == null) {
     code: 'every-refusal-carries-a-digest',
     detail: 'the unknown-tool refusal carries an evidence digest',
     ref: `evidence/${name('mcp-transcript', 'jsonl')}`,
+  });
+}
+
+// The nvbridge work, read from its own receipts rather than repeated from a constant.
+const nvbridgeRoot = process.env.NVBRIDGE_ROOT ?? 'F:/Documents/systems_orchestration_manager/projects/nvbridge';
+const gates = JSON.parse(fs.readFileSync(`${nvbridgeRoot}/reports/gates.json`, 'utf8'));
+const gate3 = JSON.parse(fs.readFileSync(`${nvbridgeRoot}/reports/gate3-present.json`, 'utf8'));
+const gate4 = JSON.parse(fs.readFileSync(`${nvbridgeRoot}/reports/gate4-blocked.json`, 'utf8'));
+const nvbridgeFiles = [
+  ['README.md', 'the project states three of four gates held'],
+  ['tickets/NVB-0001.md', 'the four acceptance gates as stated before any of them was measured'],
+  ['probes/dzn_swapchain.c', 'gate 3 is measured by a program that prints the VkResult of every call, not by an exit code'],
+  ['probes/dzn_capability.c', 'gate 4 is measured by dlsym on the ICD and by the advertised features, not inferred from a version'],
+  ['reports/gates.json', 'the aggregate the devkit repeats, which disagrees with two receipts'],
+  ['reports/gate3-present.json', 'the gate-3 receipt: a swapchain and 17 frames on the physical adapter'],
+  ['reports/gate4-blocked.json', 'the gate-4 block, specified rather than guessed'],
+  ['AGENTS.md', 'the rules this project states for itself, which say a blocked route is reported as blocked'],
+  ['docs/ARCHITECTURE.md', 'the three routes and why two are rejected'],
+  ['docs/BUILD.md', 'the Dzn build steps and their expected failure points'],
+];
+for (const [path, why] of nvbridgeFiles) {
+  add('read', {
+    at: mtime(`${nvbridgeRoot}/${path}`),
+    code: 'read-outside-devkit',
+    path: `${nvbridgeRoot}/${path}`,
+    bytes: fs.statSync(`${nvbridgeRoot}/${path}`).size,
+    sha256: fileSha(`${nvbridgeRoot}/${path}`),
+    why,
+  });
+}
+
+const aggregateHeld = [
+  gates.gate1_build.held,
+  gates.gate2_enumerate.held,
+  gates.gate3_present.held,
+  gates.gate4_deadlock.held,
+].filter(Boolean).length;
+const gate3Held = gate3.run?.held ?? gate3.held;
+if (gate3Held === undefined) {
+  throw new Error('the gate-3 receipt carries no held field, so the check would pass for the wrong reason');
+}
+if (!gates.gate3_present.held && gate3Held) {
+  add('finding', {
+    code: 'nvbridge-gates-disagree',
+    severity: 'claim-without-receipt',
+    detail: `the aggregate says ${aggregateHeld}/4 held with gate 3 ${gates.gate3_present.state}; the gate-3 receipt says run.held true with ${(gate3.measured.present_repeats.match(/\d+\/\d+/) ?? [])[0] ?? 'a repeat count'} frames presented`,
+    ref: `${nvbridgeRoot}/reports/gates.json`,
+    receipt: `${nvbridgeRoot}/reports/gate3-present.json`,
+  });
+}
+if (!gates.gate4_deadlock.held && gate4.gate4.state === 'blocked-by-driver-api-level') {
+  add('finding', {
+    code: 'nvbridge-gate4-understated',
+    severity: 'claim-without-receipt',
+    detail: `the aggregate says gate 4 ${gates.gate4_deadlock.state} and the gate-3 receipt carries the same stale field at gate3-present.json:25, while the gate-4 receipt says ${gate4.gate4.state}`,
+    ref: `${nvbridgeRoot}/reports/gates.json`,
+    receipt: `${nvbridgeRoot}/reports/gate4-blocked.json`,
+    second_receipt: `${nvbridgeRoot}/reports/gate3-present.json`,
+  });
+}
+
+// The devkit states nvbridge's numbers as its own constants.
+const stackSource = fs.readFileSync('src/stack.rs', 'utf8');
+if (/3\/4 gates/.test(stackSource) && !stackSource.includes('reports/gates.json')) {
+  add('finding', {
+    code: 'devkit-borrows-nvbridge-numbers',
+    severity: 'claim-without-receipt',
+    detail: 'src/stack.rs states 3/4 gates, 9.7 MB and 17 frames as constants and names no receipt; every number is nvbridge\'s, and nvbridge\'s own aggregate disagrees about the gate count',
+    ref: 'src/stack.rs',
+    sha256: fileSha('src/stack.rs'),
+  });
+}
+
+// A signed loopback transport would need a socket, TLS and a signature per message.
+const mcpSource = fs.readFileSync('src/mcp.rs', 'utf8');
+const sockets = (mcpSource.match(/TcpListener|TcpStream|127\.0\.0\.1|bind\(/g) ?? []).length;
+const signing = (mcpSource.match(/sign\(|Signature|ed25519/g) ?? []).length;
+if (sockets === 0 && signing === 0) {
+  add('finding', {
+    code: 'mcp-no-signed-loopback-transport',
+    severity: 'blocking-for-two-writers',
+    detail: `stdio only, ${sockets} socket calls, ${signing} signing calls, no session registry; a second agent cannot connect as a signed peer`,
+    ref: 'src/mcp.rs',
+    sha256: fileSha('src/mcp.rs'),
+  });
+} else {
+  // If the source grows a listener or a signature, the finding must stop being claimed.
+  add('outcome', {
+    code: 'mcp-signed-transport-present',
+    detail: `${sockets} socket calls and ${signing} signing calls are now in the source`,
+    ref: 'src/mcp.rs',
+  });
+}
+
+// Two concurrent sessions: the first to exit removes the other's live file.
+const sessionsText = fs.readFileSync('evidence/mcp-two-sessions.txt', 'utf8');
+if (sessionsText.includes("cannot access 'AGENTS.md'") && sessionsText.includes('is still running')) {
+  add('finding', {
+    code: 'concurrent-sessions-destroy-a-live-claim',
+    severity: 'blocking-for-two-writers',
+    detail: 'session A exits and removes the AGENTS.md session B is still using; revoke never reads the token, so it cannot tell its own file from another session\'s',
+    ref: 'evidence/mcp-two-sessions.txt',
+    sha256: fileSha('evidence/mcp-two-sessions.txt'),
   });
 }
 

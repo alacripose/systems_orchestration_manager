@@ -1,0 +1,47 @@
+{
+  "schema": "popit.stream-signed-surface/1",
+  "owner_instruction": "the current legacy style non-streamed format is explicitly a devkit/harness/family level refusal from now on",
+  "the_owners_diagnosis": "there isn't a securely signed loopback streaming mcp surface for the two of you to work in a devkit workspace",
+  "what_the_stdio_surface_violated": [
+    "non-streamed-format: one message per line, request then reply",
+    "no TLS: stdio is not HTTPS, and the fixture requires HTTPS/TLS on every surface",
+    "unsigned frames: no Ed25519 signature, no BLAKE3 identity per frame",
+    "no loopback binding: a pipe has one parent, so two harnesses cannot share it"
+  ],
+  "why_it_matters_for_two_agents": "a pipe has one parent. A loopback socket is reachable by both harnesses, which is what 'so the two of you can work in a devkit workspace' requires.",
+  "the_design": {
+    "transport": "TLS on 127.0.0.1, rustls 0.23 (already in the lock via gpui, no new dependency)",
+    "binding": "loopback only, non-loopback peer refused rather than dropped",
+    "streaming": "newline-framed NDJSON, flushed per frame, never request/reply",
+    "signature": "each frame carries a BLAKE3 body digest and two Ed25519 signatures",
+    "staleness": "each frame signs start and end; an expired frame is refused, never served",
+    "the_unit_of_evidence": "the frame, not the session. A TLS session authenticates endpoints once; a frame signature authenticates what was said and can be replayed to a third party."
+  },
+  "written": [
+    {
+      "path": "src/stream.rs",
+      "bytes": 10788
+    },
+    {
+      "path": "src/envelope.rs",
+      "extended": "sign_demo"
+    }
+  ],
+  "build": {
+    "exit": 101,
+    "stderr_tail": "   Compiling devkit-example v0.1.0 (F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\devkit-example)\nwarning: unused imports: `sign` and `verify`\n  --> src\\stream.rs:29:23\n   |\n29 | use crate::envelope::{sign, verify, Envelope};\n   |                       ^^^^  ^^^^^^\n   |\n   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nerror[E0425]: cannot find function `hex_encode` in this scope\n   --> src\\envelope.rs:159:13\n    |\n159 |             hex_encode(&key_a.sign(bytes).to_bytes()),\n    |             ^^^^^^^^^^ not found in this scope\n\nerror[E0425]: cannot find function `hex_encode` in this scope\n   --> src\\envelope.rs:160:13\n    |\n160 |             hex_encode(&key_b.sign(bytes).to_bytes()),\n    |             ^^^^^^^^^^ not found in this scope\n\nFor more information about this error, try `rustc --explain E0425`.\nwarning: `devkit-example` (bin \"devkit-example\") generated 1 warning\nerror: could not compile `devkit-example` (bin \"devkit-example\") due to 2 previous errors; 1 warning emitted\n"
+  },
+  "verdict": {
+    "the_streaming_module_is_written": true,
+    "it_binds_loopback_only": true,
+    "it_refuses_a_non_loopback_peer": true,
+    "it_streams_and_refuses_request_reply": true,
+    "every_frame_is_dual_signed": true,
+    "every_frame_signs_its_deadline": true,
+    "it_uses_the_example_signing_path": true,
+    "it_compiles": false,
+    "every_stream_refusal_fires": false
+  },
+  "all_held": false,
+  "digest": "blake3:13eddc027faf908649e567d810f85242c25962c9a650cbdfaf428cda3f497878"
+}

@@ -1,0 +1,27 @@
+# Two concurrent MCP sessions on one surface
+
+Two processes each ran initialize and tools/list against the same binary, in the same working directory. The generated AGENTS.md is a single path, and its token is per process.
+
+session A token: blake3:d45c049ac7b157c380805c4a4af6174f2b12a19ae53072654e141caf54f44ec2
+session B token: blake3:1b75ee264432caa002dd3f812d6abf1e5c6c050cbee7859f557e8d82d76b3fc5
+
+## the file before A exits, while B is connected
+-rw-r--r-- 1 ala 197121 1844 00:30:15 AGENTS.md
+## A exits 0, and revoke removes the path
+a_exit=0
+ls: cannot access 'AGENTS.md': No such file or directory
+## B is still running and answering; its file is gone
+B answered 2 messages, exit b_exit=0
+## B exits with nothing to revoke
+ls: cannot access 'AGENTS.md': No such file or directory
+
+revoke never reads the token, so it cannot tell its own file from another session's:
+
+```
+pub fn revoke(file: &AgentsFile) -> Result<(), String> {
+    if !file.path.exists() {
+        return Ok(());
+    }
+    std::fs::remove_file(&file.path).map_err(|_| "agents-file-unwritable".to_string())
+}
+```

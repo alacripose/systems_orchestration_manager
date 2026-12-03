@@ -1,0 +1,40 @@
+# nvbridge: receipts and the aggregate that disagrees
+
+## README headline
+6:Short answer, measured: **it renders, it does not run Deadlock.** Three of four gates held; the fourth
+
+## reports/gates.json (the aggregate)
+3:  "gate1_build": {
+4:    "held": true,
+11:  "gate2_enumerate": {
+12:    "held": true,
+34:  "gate3_present": {
+35:    "held": false,
+36:    "state": "not-run"
+38:  "gate4_deadlock": {
+39:    "held": false,
+40:    "state": "not-run"
+62:  "state": "gates 1-2 held",
+
+## reports/gate3-present.json (the gate-3 receipt)
+9:    "exit": 0,
+10:    "held": true
+17:    "swapchain": "ok   vkCreateSwapchainKHR granted 4 images at 640x360",
+20:    "present_repeats": "ok   additional frames presented: 16/16",
+21:    "verdict": "VERDICT: HELD \u00e2\u20ac\u201d Dzn created an XCB swapchain on the physical adapter and presented 17 frames."
+23:  "raw_tail": "=== 1. instance with xcb surface support ===\nok   vkCreateInstance(xcb surface)\n\n=== 2. physical device ===\nok   device: Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)\n     type: 2 (2 = DISCRETE_GPU)  apiVersion: 1.2.305\nok   graphics queue family: 0\n\n=== 3. X11 window + Vulkan surface ===\nok   xcb window 0x600000 mapped on 1920x1080 screen\nok   vkCreateXcbSurfaceKHR\n\n=== 4. what Dzn offers on this surface ===\nok   vkGetPhysicalDeviceSurfaceCapabilitiesKHR\n     extent: 640x360  minImages: 3  maxImages: 0\nok   surface formats: 2, first = VkFormat 50, colorspace 0\nok   present modes: 4: 0 1 2 3  (0=IMMEDIATE 1=MAILBOX 2=FIFO 3=FIFO_RELAXED)\n\n=== 5. device ===\nok   vkCreateDevice(swapchain ext)\n\n=== 6. THE SWAPCHAIN ===\nok   vkCreateSwapchainKHR granted 4 images at 640x360\n\n=== 7. acquire + present a real frame ===\n     vkAcquireNextImageKHR -> VK_SUCCESS (image 0)\n     vkQueuePresentKHR   -> VK_SUCCESS\nok   additional frames presented: 16/16\n\nVERDICT: HELD \u00e2\u20ac\u201d Dzn created an XCB swapchain on the physical adapter and presented 17 frames.\nWARNING: dzn is not a conformant Vulkan implementation, testing use only.",
+
+## reports/gate4-blocked.json (the gate-4 block)
+22:    "apiVersion": "1.2.305",
+38:    "held": false,
+39:    "state": "blocked-by-driver-api-level",
+40:    "why": "the renderer references Vulkan 1.3 entry points and ray tracing; Dzn advertises apiVersion 1.2.305 and does not export them. The 1.3 features are advertised (`dynamicRendering: YES`) and unreachable, because core-1.3 symbols are only promised when apiVersion >= 1.3."
+42:  "architecture": "rendersystemvulkan.dll is a Windows PE loaded through Windows' vulkan-1.dll; Dzn is a Linux .so loaded by the Linux loader inside WSL. A Linux ICD cannot serve a Windows process, so gate 4 could never have meant 'deadlock.exe loads the WSL driver'. Wine/Proton would hit the same 1.2 ceiling.",
+47:  "raw_tail": "e driver advertises ===\ndeviceName      : Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)\napiVersion      : 1.2.305\ndriverVersion   : 25.0.7 (vendor-encoded)\ndeviceType      : 2 (2 = DISCRETE_GPU)\nvendorID        : 0x10de\n\n=== 2. the Vulkan 1.2 features Deadlock's renderer names ===\ntimelineSemaphore      : YES\nbufferDeviceAddress    : YES\ndrawIndirectCount      : YES\n\n=== 3. the Vulkan 1.3 features the renderer references ===\napiVersion >= 1.3      : no   <-- dynamic rendering / sync2 unavailable at this version\ndynamicRendering       : YES\nsynchronization2       : YES\n\n=== 4. device extensions Dzn exposes ===\ncount: 46\n  VK_KHR_swapchain                           YES\n  VK_KHR_ray_tracing_pipeline                no\n  VK_KHR_acceleration_structure              no\n  VK_KHR_synchronization2                    YES\n  VK_KHR_dynamic_rendering                   YES\n  VK_KHR_timeline_semaphore                  YES\n  VK_KHR_buffer_device_address               YES\n\n=== 5. do the 1.3 entry points actually resolve in the ICD? ===\n  vkQueueSubmit2                         ABSENT\n  vkCmdPipelineBarrier2                  ABSENT\n  vkCmdBeginRendering                    ABSENT\n  vkCreateRayTracingPipelinesKHR         ABSENT\n  vkGetPhysicalDeviceToolProperties      ABSENT\n\n=== VERDICT ===\nVulkan 1.3 (dynamic rendering + sync2): MISSING\nRay tracing pipeline                  : MISSING\nVulkan 1.2 features (timeline/BDA)    : provided\n\nGate 4 is BLOCKED BY THE DRIVER'S API LEVEL, measured:\n  - the renderer references Vulkan 1.3 but the device advertises 1.2\n  - the renderer references ray tracing but the extension is not exposed\n  This is a finding about Dzn, not about Deadlock, and it is the honest gate-4 result.\nWARNING: dzn is not a conformant Vulkan implementation, testing use only.",
+
+## docs/GATES.md
+1:# nvbridge gates — three held, one not run
+9:| 3 — presentation | can a swapchain be created and frames presented | **HELD** |
+10:| 4 — Deadlock | does the game's Vulkan path run | **not run** |
+54:## Gate 3 — presentation: HELD
+81:## Gate 4 — Deadlock: not run

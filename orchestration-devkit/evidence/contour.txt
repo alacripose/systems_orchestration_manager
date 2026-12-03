@@ -1,0 +1,15 @@
+roles:
+  --popit-surface        #14100b
+  --popit-primary        #b08d57
+  --popit-tertiary       #d9c9a6
+  --popit-emphasis       #f0c454
+  --popit-ink            #e6dbc2
+  --popit-line           #b08d57
+  --popit-panel          #14100b
+  --popit-card           #2a2012
+  --popit-meta           #0b0d0f
+  --popit-deep           #0c0e11
+ground  #0c0e11  (derived from deep, not copied)
+frame   popit  stroke 0.62 at 1.5px
+material paper  opacity 0.52 rim 0.38
+motion  reveal  220ms

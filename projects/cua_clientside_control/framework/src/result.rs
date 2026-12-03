@@ -70,7 +70,10 @@ pub enum Refusal {
     /// The audit omitted one of the fixture's six checks.
     AuditorInstructionOmitted { missing: Vec<&'static str> },
 
-
+    /// An act with no kept probe file naming it. The owner expects probes, not raw tool calls.
+    NoProbeDeclared { name: String },
+    /// An act that could not be performed, named so the caller knows which one.
+    ActFailed { act: String },
 
 }
 
@@ -103,8 +106,8 @@ impl Refusal {
             Refusal::RosterIncomplete { .. } => "roster-incomplete",
             Refusal::SweepUnverified { .. } => "sweep-unverified-claim",
             Refusal::AuditorInstructionOmitted { .. } => "auditor-instruction-omitted",
-
-
+            Refusal::NoProbeDeclared { .. } => "no-probe-declared",
+            Refusal::ActFailed { .. } => "act-failed",
 
         }
     }
@@ -153,8 +156,10 @@ impl Refusal {
             Refusal::AuditorInstructionOmitted { missing } => {
                 format!("the audit omitted: {}", missing.join(", "))
             }
-
-
+            Refusal::NoProbeDeclared { name } => {
+                format!("{name} has no kept probe file under probes/; a raw tool call is refused")
+            }
+            Refusal::ActFailed { act } => format!("{act} could not be performed"),
 
         }
     }

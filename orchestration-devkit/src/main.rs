@@ -1,0 +1,130 @@
+//! A signed, attested call, built the family way: one Rust binary, a gpui surface, TLS only, and the family
+//! contour and CUA halo cursor in code.
+//!
+//! Run `devkit-example selftest` to see every refusal fire. Run `devkit-example` with no arguments to open the
+//! window.
+mod agents;
+mod contour;
+mod cursor;
+mod envelope;
+mod manifest;
+mod mcp;
+mod stack;
+mod stream;
+mod surface;
+mod transport;
+
+/// Every selftest row, so the MCP surface reports exactly what the binary's own selftest reports.
+///
+/// A second collector would let `selftest` and the `selftest` tool disagree, and the disagreement would be
+/// invisible because both would look plausible.
+pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
+    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    for row in envelope::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    for row in transport::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    rows.extend(contour::selftest());
+    rows.extend(cursor::selftest());
+    rows.extend(manifest::selftest());
+    rows.extend(stack::selftest());
+    rows.extend(mcp::selftest());
+    for row in agents::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    rows
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match args.first().map(String::as_str) {
+        Some("selftest") => {
+            let rows = selftest_rows();
+
+            for (held, check, detail) in &rows {
+                println!(
+                    "{:<9} {:<34} {}",
+                    if *held { "held" } else { "REFUSED" },
+                    check,
+                    detail
+                );
+            }
+            let refused = rows.iter().filter(|row| !row.0).count();
+            println!("\n{}/{} held{}", rows.len() - refused, rows.len(),
+                if refused == 0 { String::new() } else { format!(", {refused} refused") });
+            std::process::exit(if refused == 0 { 0 } else { 1 });
+        }
+        Some("stream") => {
+            // The streaming, signed, loopback surface. Port and frame TTL from the arguments, so a caller
+            // chooses a free port rather than discovering a conflict.
+            let port: u16 = args.get(1).and_then(|value| value.parse().ok()).unwrap_or(8741);
+            let ttl: u64 = args.get(2).and_then(|value| value.parse().ok()).unwrap_or(30_000);
+            if let Err(refusal) = stream::serve(port, ttl) {
+                eprintln!("refused {refusal}");
+                std::process::exit(2);
+            }
+        }
+        Some("mcp") => {
+            // The surface a second harness connects to. stdio, one JSON-RPC message per line, no network port:
+            // no listener means nothing to reach with a bare http client and nothing to expose.
+            if let Err(error) = mcp::serve() {
+                eprintln!("refused mcp-stdio-failed {error}");
+                std::process::exit(2);
+            }
+        }
+        Some("audit") => {
+            // The feature-by-feature comparison, runnable without an MCP client so a reader can see it first.
+            let root = args.get(1).cloned()
+                .unwrap_or_else(|| "F:/Documents/systems_orchestration_manager".into());
+            let answer = mcp::call("audit", &serde_json::json!({ "orchestrator": root }));
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+        }
+        Some("verify") => {
+            let path = args.get(1).cloned().unwrap_or_else(|| "envelope.json".into());
+            match envelope::verify_file(&path) {
+                Ok(summary) => println!("held  {summary}"),
+                Err(refusal) => {
+                    println!("refused  {refusal}");
+                    std::process::exit(1);
+                }
+            }
+        }
+        Some("contour") => {
+            // Print the ground the contour derives, so the surface's own arithmetic is inspectable outside a
+            // window. This is the family ground with the family palette, not a hard-coded colour.
+            let theme = contour::Theme::fallback();
+            println!("roles:");
+            for role in contour::Role::ALL {
+                println!("  {:<22} {}", role.variable(), theme.get(role).to_hex());
+            }
+            println!("ground  {}  (derived from deep, not copied)",
+                     theme.ground().to_hex());
+            println!("frame   {}  stroke {} at {}px",
+                     theme.frame.name(), theme.frame.stroke().0, theme.frame.stroke().1);
+            println!("material {}  opacity {} rim {}",
+                     theme.material.name(), theme.material.layer().0, theme.material.layer().1);
+            println!("motion  {}  {}ms", theme.motion.name(), theme.motion_millis());
+        }
+        Some("stack") => {
+            println!("the family stack, and which joins are measured:\n");
+            for component in stack::STACK {
+                println!("  {:<14} {}", component.name, component.role);
+                println!("  {:<14} {}", "", component.measured);
+            }
+            println!("\n  the shader path:");
+            for step in stack::PATH {
+                println!("    {step}");
+            }
+            println!("\n  joins:");
+            for (name, join) in stack::JOINS {
+                println!("    {:<12} {name}", match join {
+                    stack::Join::Verified => "verified",
+                    stack::Join::NotJoined => "NOT JOINED",
+                });
+            }
+        }
+        _ => surface::run(),
+    }
+}

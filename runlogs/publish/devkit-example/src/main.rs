@@ -10,6 +10,7 @@ mod envelope;
 mod manifest;
 mod mcp;
 mod stack;
+mod stream;
 mod surface;
 mod transport;
 
@@ -54,6 +55,16 @@ fn main() {
             println!("\n{}/{} held{}", rows.len() - refused, rows.len(),
                 if refused == 0 { String::new() } else { format!(", {refused} refused") });
             std::process::exit(if refused == 0 { 0 } else { 1 });
+        }
+        Some("stream") => {
+            // The streaming, signed, loopback surface. Port and frame TTL from the arguments, so a caller
+            // chooses a free port rather than discovering a conflict.
+            let port: u16 = args.get(1).and_then(|value| value.parse().ok()).unwrap_or(8741);
+            let ttl: u64 = args.get(2).and_then(|value| value.parse().ok()).unwrap_or(30_000);
+            if let Err(refusal) = stream::serve(port, ttl) {
+                eprintln!("refused {refusal}");
+                std::process::exit(2);
+            }
         }
         Some("mcp") => {
             // The surface a second harness connects to. stdio, one JSON-RPC message per line, no network port:

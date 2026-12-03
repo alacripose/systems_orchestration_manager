@@ -1,0 +1,13 @@
+-rw-r--r-- 1 ala 197121      605 23:56:17 .mcp.json
+-rw-r--r-- 1 ala 197121     7063 23:59:13 README.md
+-rw-r--r-- 1 ala 197121    14346 00:19:42 src/agents.rs
+-rw-r--r-- 1 ala 197121    12071 21:46:33 src/contour.rs
+-rw-r--r-- 1 ala 197121     9305 21:46:33 src/cursor.rs
+-rw-r--r-- 1 ala 197121     5469 21:08:34 src/envelope.rs
+-rw-r--r-- 1 ala 197121     5192 00:09:35 src/main.rs
+-rw-r--r-- 1 ala 197121     5984 21:46:33 src/manifest.rs
+-rw-r--r-- 1 ala 197121    22302 00:23:10 src/mcp.rs
+-rw-r--r-- 1 ala 197121     4468 23:41:47 src/stack.rs
+-rw-r--r-- 1 ala 197121     5286 23:41:47 src/surface.rs
+-rw-r--r-- 1 ala 197121     2790 21:08:34 src/transport.rs
+-rwxr-xr-x 2 ala 197121 11527168 00:23:18 target/release/devkit-example.exe

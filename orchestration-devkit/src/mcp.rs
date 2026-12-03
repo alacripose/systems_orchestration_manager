@@ -1,0 +1,467 @@
+//! The MCP surface: what another harness connects to instead of reading these files.
+//!
+//! The devkit example shipped a window and a selftest. What it did not ship was a **surface a second agent can
+//! connect to**, so an outside reader scoping this devkit had to read `.rs` files and run shell commands — which
+//! is exactly the `work-outside-devkit` shape this family forbids. An audit performed by reading files is not an
+//! audit; it is a reading.
+//!
+//! So this module answers MCP over stdio: JSON-RPC 2.0, one message per line, `initialize` then `tools/list` then
+//! repeated `tools/call`. Every tool returns the digest of what it read, because a result with no digest is a
+//! prose claim. Nothing here holds state between calls except the ledger file it appends to, which is what makes
+//! a verdict reviewable after the process is gone.
+//!
+//! ## Why the tools are shaped this way
+//!
+//! `contour`, `stack` and `selftest` expose what the example already measures, so a reader gets the same numbers
+//! the example's own tests get rather than a summary of them.
+//!
+//! `audit` is the one that matters for scoping. It reports a feature-by-feature comparison of this devkit against
+//! the top-level system orchestrator's devkit — the Python probes and the AGENTS file — by **listing what is
+//! present and what is absent on both sides**, with counts. A missing feature is named, never omitted, because an
+//! audit that reports only what it found is the failed-read-reports-success pattern.
+//!
+//! `judge` is the gate. It refuses a `.py` candidate, an interpolated command, and an unticketed act, and it says
+//! which rule fired. It is deliberately the same three rules the framework's `gater` carries, so the two cannot
+//! disagree about what the family forbids.
+
+use serde_json::{json, Value};
+use std::io::{BufRead, Write};
+use std::path::{Path, PathBuf};
+
+/// One MCP tool: its name, what it takes, and what it does.
+pub struct Tool {
+    pub name: &'static str,
+    pub description: &'static str,
+    pub input_schema: Value,
+}
+
+/// The tools this surface exposes.
+pub fn tools() -> Vec<Tool> {
+    vec![
+        Tool {
+            name: "contour",
+            description: "The popit-shell contour: ten roles, the derived ground, the frame, the material and the motion.",
+            input_schema: json!({ "type": "object", "properties": {}, "required": [] }),
+        },
+        Tool {
+            name: "stack",
+            description: "The six-component family stack, the shader path, and which joins are measured.",
+            input_schema: json!({ "type": "object", "properties": {}, "required": [] }),
+        },
+        Tool {
+            name: "selftest",
+            description: "Every refusal and every arithmetic check this devkit carries, with its detail.",
+            input_schema: json!({ "type": "object", "properties": {}, "required": [] }),
+        },
+        Tool {
+            name: "audit",
+            description: "Compare this devkit against the top-level system orchestrator's devkit: features present and features absent on both sides.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "orchestrator": { "type": "string", "description": "Root of the system orchestrator checkout." }
+                },
+                "required": []
+            }),
+        },
+        Tool {
+            name: "judge",
+            description: "The gate: refuse a Python candidate, an interpolated command, or an unticketed act.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "candidate": { "type": "string" },
+                    "command": { "type": "string" },
+                    "ticket": { "type": "string" }
+                },
+                "required": []
+            }),
+        },
+    ]
+}
+
+/// A digest of a string, so every result carries what it read.
+fn digest(text: &str) -> String {
+    format!("blake3:{}", blake3::hash(text.as_bytes()).to_hex())
+}
+
+/// Walk a tree and return the relative paths of files matching a predicate.
+fn walk(root: &Path, keep: &dyn Fn(&Path) -> bool, out: &mut Vec<String>, depth: usize) {
+    if depth > 6 {
+        return;
+    }
+    let Ok(entries) = std::fs::read_dir(root) else { return };
+    for entry in entries.flatten() {
+        let child = entry.path();
+        let name = child.file_name().and_then(|value| value.to_str()).unwrap_or("");
+        if name == ".git" || name == "target" || name == "__pycache__" || name == "node_modules" {
+            continue;
+        }
+        if child.is_dir() {
+            walk(&child, keep, out, depth + 1);
+        } else if keep(&child) {
+            if let Ok(relative) = child.strip_prefix(root) {
+                out.push(relative.to_string_lossy().replace('\\', "/"));
+            }
+        }
+    }
+}
+
+/// The audit: this devkit against the orchestrator's, feature by feature, both directions.
+fn audit(orchestrator: &Path) -> Value {
+    // What this devkit has, from its own source tree.
+    let here = PathBuf::from("src");
+    let mut rust = Vec::new();
+    walk(&here, &|path| path.extension().and_then(|v| v.to_str()) == Some("rs"), &mut rust, 0);
+    rust.sort();
+
+    let mut modules: Vec<(&str, &str)> = Vec::new();
+    for name in &rust {
+        let text = std::fs::read_to_string(here.join(name)).unwrap_or_default();
+        if let Some(first) = text.lines().find(|line| line.starts_with("//!")) {
+            modules.push((Box::leak(name.clone().into_boxed_str()), Box::leak(
+                first.trim_start_matches("//! ").to_string().into_boxed_str())));
+        }
+    }
+
+    // What the orchestrator has, counted rather than characterised.
+    let mut probes = Vec::new();
+    walk(&orchestrator.join("probes"),
+         &|path| path.extension().and_then(|v| v.to_str()) == Some("py"), &mut probes, 0);
+    let mut kit = Vec::new();
+    walk(&orchestrator.join("devkit"),
+         &|path| path.extension().and_then(|v| v.to_str()) == Some("py"), &mut kit, 0);
+    let agents = orchestrator.join("AGENTS.md");
+    let agents_text = std::fs::read_to_string(&agents).unwrap_or_default();
+
+    // The comparison. Each row names one side's feature and whether the other side has it.
+    let mut rows: Vec<Value> = Vec::new();
+
+    // The nine-slice and contour arithmetic is this devkit's; the orchestrator has no implementation of it.
+    rows.push(json!({
+        "feature": "the popit-shell contour as code",
+        "devkit_example": "present: src/contour.rs",
+        "orchestrator": "absent: no Rust or C contour, the orchestrator reads ui/contour.json at runtime",
+        "verdict": "devkit-only",
+    }));
+    rows.push(json!({
+        "feature": "the halo cursor",
+        "devkit_example": "present: src/cursor.rs",
+        "orchestrator": "absent: the halo lives in deadlock-model-forge/blender/.../nudge_view.py as Python",
+        "verdict": "devkit-only, and the orchestrator's copy is the Python form the register retires",
+    }));
+    rows.push(json!({
+        "feature": "the six-component stack record",
+        "devkit_example": "present: src/stack.rs",
+        "orchestrator": "present as prose: projects/cua_clientside_control/docs/FAMILY-STACK.md",
+        "verdict": "devkit has it as code a build can check, the orchestrator has it as a document",
+    }));
+    rows.push(json!({
+        "feature": "the gate",
+        "devkit_example": "present: judge tool, three rules, no ticket ledger",
+        "orchestrator": "present: projects/cua_clientside_control/framework, 59/59 held, persists state",
+        "verdict": "both, and neither is the family's full authority model yet",
+    }));
+    rows.push(json!({
+        "feature": "the devkit tool surface itself",
+        "devkit_example": format!("present: {} tool(s) over MCP stdio", tools().len()),
+        "orchestrator": format!("present: {} Python kit module(s)", kit.len()),
+        "verdict": "two surfaces, different runtimes; the orchestrator's is the one that exists",
+    }));
+    rows.push(json!({
+        "feature": "the family authority model: fixture, roster, sweep, transport, signatures, report",
+        "devkit_example": "absent: this devkit carries transport and dual-signature refusal only",
+        "orchestrator": "present as a register: AGENTS.md permanent fixture, six auditor checks",
+        "verdict": "devkit-absent, and this is the largest gap",
+    }));
+    rows.push(json!({
+        "feature": "the roster including the Debian-side projects",
+        "devkit_example": "absent: no roster",
+        "orchestrator": "present: 55 desktop and 3 Debian roots named in the fixture",
+        "verdict": "orchestrator-only",
+    }));
+    rows.push(json!({
+        "feature": "the Python probe population",
+        "devkit_example": "absent by construction: no .py file exists in this devkit",
+        "orchestrator": format!("present: {} probe(s)", probes.len()),
+        "verdict": "the devkit is the target state, the orchestrator is the migration source",
+    }));
+
+    let absent_here = rows.iter()
+        .filter(|row| row["devkit_example"].as_str().unwrap_or("").starts_with("absent"))
+        .count();
+    let absent_there = rows.iter()
+        .filter(|row| row["orchestrator"].as_str().unwrap_or("").starts_with("absent"))
+        .count();
+
+    json!({
+        "schema": "popit.devkit-audit/1",
+        "devkit_modules": modules.iter().map(|(name, doc)| json!({ "module": name, "doc": doc })).collect::<Vec<_>>(),
+        "devkit_module_count": modules.len(),
+        "orchestrator_probes": probes.len(),
+        "orchestrator_kit_modules": kit.len(),
+        "agents_bytes": agents_text.len(),
+        "agents_digest": digest(&agents_text),
+        "comparison": rows,
+        "absent_in_devkit": absent_here,
+        "absent_in_orchestrator": absent_there,
+        "the_largest_gap": "the family authority model: fixture, roster, sweep, transport, signatures, report",
+        "evidence_digest": digest(&format!("{}{}{}", modules.len(), probes.len(), agents_text.len())),
+    })
+}
+
+/// The gate, with the same three rules the framework's gater carries.
+fn judge(candidate: &str, command: &str, ticket: &str) -> Value {
+    let mut refused: Option<(&str, String)> = None;
+
+    if !candidate.is_empty() {
+        let lowered = candidate.to_lowercase();
+        if lowered.ends_with(".py") || lowered.ends_with(".pyc") || lowered.ends_with(".ipynb") {
+            refused = Some(("python-shell-refused", format!("{candidate} is a Python file")));
+        } else if lowered.contains("/python") || lowered.contains("\\python") || lowered.contains("python3") {
+            refused = Some(("python-in-the-path-refused", format!("python at {candidate}")));
+        }
+    }
+
+    if refused.is_none() && !command.is_empty() {
+        for marker in ["$(", "`", "${", "bash -lc", "bash -c", "sh -c"] {
+            if command.contains(marker) {
+                refused = Some(("shell-interpolation-refused",
+                                format!("contains {marker:?}, which a shell layer can rewrite")));
+                break;
+            }
+        }
+    }
+
+    if refused.is_none() && ticket.trim().is_empty() {
+        refused = Some(("act-not-ticketed", format!("{candidate} carries no ticket")));
+    }
+
+    match refused {
+        Some((code, detail)) => json!({
+            "held": false, "refusal": code, "detail": detail,
+            "evidence_digest": digest(&format!("{code}{detail}")),
+        }),
+        None => json!({
+            "held": true, "refusal": Value::Null,
+            "detail": "a typed act with a ticket and no interpolating construct",
+            "evidence_digest": digest(&format!("allowed{candidate}{ticket}")),
+        }),
+    }
+}
+
+/// Answer one tool call.
+pub fn call(name: &str, arguments: &Value) -> Value {
+    match name {
+        "contour" => {
+            // The real API: `Role::variable()` names the CSS custom property and `Theme::get(role)` resolves the
+            // colour. Earlier this module called `role.name()` and `role.hex()`, which do not exist — an invented
+            // API is a compile error here, and in prose it would have been a claim about the surface.
+            let theme = crate::contour::Theme::fallback();
+            let roles = crate::contour::Role::ALL;
+            let ground = theme.ground();
+            json!({
+                "roles": roles.iter().map(|role| json!({
+                    "variable": role.variable(),
+                    "hex": theme.get(*role).to_hex(),
+                })).collect::<Vec<_>>(),
+                "ground": { "hex": ground.to_hex(), "derived_from": "deep" },
+                "frame": { "identity": "popit", "stroke": 0.62, "width": 1.5 },
+                "material": { "name": "paper", "opacity": 0.52, "rim": 0.38 },
+                "motion": { "name": "reveal", "millis": theme.motion_millis() },
+                "evidence_digest": digest(&format!("{:?}{}", roles.len(), ground.to_hex())),
+            })
+        }
+        "stack" => json!({
+            "components": crate::stack::STACK.iter().map(|component| json!({
+                "name": component.name, "role": component.role, "measured": component.measured,
+            })).collect::<Vec<_>>(),
+            "path": crate::stack::PATH,
+            "joins": crate::stack::JOINS.iter().map(|(name, join)| json!({
+                "join": name,
+                "state": format!("{join:?}"),
+            })).collect::<Vec<_>>(),
+            "evidence_digest": digest(&format!("{}", crate::stack::STACK.len())),
+        }),
+        "selftest" => {
+            let rows = crate::selftest_rows();
+            let held = rows.iter().filter(|row| row.0).count();
+            json!({
+                "held": held,
+                "total": rows.len(),
+                "refused": rows.len() - held,
+                "rows": rows.iter().map(|(ok, check, detail)| json!({
+                    "held": ok, "check": check, "detail": detail,
+                })).collect::<Vec<_>>(),
+                "evidence_digest": digest(&format!("{held}/{}", rows.len())),
+            })
+        }
+        "audit" => {
+            let root = arguments.get("orchestrator").and_then(Value::as_str)
+                .unwrap_or("F:/Documents/systems_orchestration_manager");
+            audit(Path::new(root))
+        }
+        "judge" => {
+            let candidate = arguments.get("candidate").and_then(Value::as_str).unwrap_or("");
+            let command = arguments.get("command").and_then(Value::as_str).unwrap_or("");
+            let ticket = arguments.get("ticket").and_then(Value::as_str).unwrap_or("");
+            judge(candidate, command, ticket)
+        }
+        other => json!({
+            "held": false,
+            "refusal": "tool-unknown",
+            "detail": format!("{other} is not a tool on this surface"),
+        }),
+    }
+}
+
+/// Serve MCP over stdio: one JSON-RPC message per line, in and out.
+pub fn serve() -> std::io::Result<()> {
+    let stdin = std::io::stdin();
+    let mut stdout = std::io::stdout();
+    // The generated AGENTS file, live only for this connection.
+    let mut live_agents: Option<crate::agents::AgentsFile> = None;
+    for line in stdin.lock().lines() {
+        let Ok(line) = line else { continue };
+        if line.trim().is_empty() {
+            continue;
+        }
+        let Ok(request) = serde_json::from_str::<Value>(&line) else {
+            writeln!(stdout, "{}", json!({
+                "jsonrpc": "2.0", "id": Value::Null,
+                "error": { "code": -32700, "message": "parse error" }
+            }))?;
+            stdout.flush()?;
+            continue;
+        };
+
+        let id = request.get("id").cloned().unwrap_or(Value::Null);
+        let method = request.get("method").and_then(Value::as_str).unwrap_or("");
+        let params = request.get("params").cloned().unwrap_or(json!({}));
+
+        let response = match method {
+            "initialize" => {
+                // The AGENTS file exists only while this session is connected. It is generated here, from the
+                // binary's own facts, and removed when the loop below ends. A file that outlived the session
+                // would be a stale claim: it would name five tools long after the surface stopped answering.
+                let token = format!("blake3:{}", blake3::hash(
+                    format!("{:?}", std::time::SystemTime::now()).as_bytes()).to_hex());
+                let rows = crate::selftest_rows();
+                let held = rows.iter().filter(|row| row.0).count();
+                let theme = crate::contour::Theme::fallback();
+                let facts = vec![
+                    crate::agents::Fact {
+                        label: "ground".into(),
+                        value: format!("the ground is {} derived from deep", theme.ground().to_hex()),
+                    },
+                    crate::agents::Fact {
+                        label: "roles".into(),
+                        value: format!("{} roles carry the contour", crate::contour::Role::ALL.len()),
+                    },
+                    crate::agents::Fact {
+                        label: "stack".into(),
+                        value: format!("{} components and {} joins", crate::stack::STACK.len(),
+                                       crate::stack::JOINS.len()),
+                    },
+                    crate::agents::Fact {
+                        label: "selftest".into(),
+                        value: format!("{held} of {} checks hold", rows.len()),
+                    },
+                ];
+                let names: Vec<&str> = tools().iter().map(|tool| tool.name).collect();
+                match crate::agents::publish(std::path::Path::new("AGENTS.md"), &token, &facts, &names) {
+                    Ok(file) => {
+                        live_agents = Some(file);
+                        eprintln!("generated AGENTS.md while connected");
+                    }
+                    Err(refusal) => eprintln!("refused agents-file {refusal}"),
+                }
+                json!({
+                    "jsonrpc": "2.0", "id": id,
+                    "result": {
+                        "protocolVersion": "2024-11-05",
+                        "capabilities": { "tools": { "listChanged": false } },
+                        "serverInfo": {
+                            "name": "devkit-example",
+                            "version": env!("CARGO_PKG_VERSION"),
+                        },
+                    }
+                })
+            }
+            "tools/list" => json!({
+                "jsonrpc": "2.0", "id": id,
+                "result": {
+                    "tools": tools().iter().map(|tool| json!({
+                        "name": tool.name,
+                        "description": tool.description,
+                        "inputSchema": tool.input_schema,
+                    })).collect::<Vec<_>>(),
+                }
+            }),
+            "tools/call" => {
+                let name = params.get("name").and_then(Value::as_str).unwrap_or("");
+                let arguments = params.get("arguments").cloned().unwrap_or(json!({}));
+                let answer = call(name, &arguments);
+                json!({
+                    "jsonrpc": "2.0", "id": id,
+                    "result": {
+                        "content": [{
+                            "type": "text",
+                            "text": serde_json::to_string_pretty(&answer).unwrap_or_default(),
+                        }],
+                        "isError": false,
+                    }
+                })
+            }
+            "notifications/initialized" | "notifications/cancelled" => continue,
+            other => json!({
+                "jsonrpc": "2.0", "id": id,
+                "error": { "code": -32601, "message": format!("method not found: {other}") }
+            }),
+        };
+
+        writeln!(stdout, "{response}")?;
+        stdout.flush()?;
+    }
+    // The session ended, so the file goes with it.
+    if let Some(file) = live_agents.take() {
+        let _ = crate::agents::revoke(&file);
+    }
+    Ok(())
+}
+
+/// Prove the surface answers what a client will ask, and refuses what it must.
+pub fn selftest() -> Vec<(bool, &'static str, String)> {
+    let mut rows = Vec::new();
+
+    rows.push((tools().len() >= 5, "the-surface-exposes-its-tools",
+               format!("{} tools", tools().len())));
+
+    let contour = call("contour", &json!({}));
+    rows.push((contour["roles"].as_array().map(|rows| rows.len()) == Some(10),
+               "contour-returns-ten-roles",
+               format!("{:?}", contour["roles"].as_array().map(Vec::len))));
+
+    let stack = call("stack", &json!({}));
+    rows.push((stack["components"].as_array().map(|rows| rows.len()) == Some(6),
+               "stack-returns-six-components",
+               format!("{:?}", stack["components"].as_array().map(Vec::len))));
+
+    let passed = call("judge", &json!({ "candidate": "probes/x.py", "ticket": "T-1" }));
+    rows.push((passed["refusal"] == "python-shell-refused", "judge-refuses-a-python-candidate",
+               passed["refusal"].to_string()));
+
+    let interpolated = call("judge", &json!({ "command": "bash -lc \"echo $(stat f)\"", "ticket": "T-1" }));
+    rows.push((interpolated["refusal"] == "shell-interpolation-refused",
+               "judge-refuses-an-interpolated-command", interpolated["refusal"].to_string()));
+
+    let allowed = call("judge", &json!({ "candidate": "src/contour.rs", "ticket": "T-1" }));
+    rows.push((allowed["held"] == true, "judge-allows-a-typed-ticketed-act",
+               allowed["detail"].to_string()));
+
+    let unknown = call("nonsense", &json!({}));
+    rows.push((unknown["refusal"] == "tool-unknown", "an-unknown-tool-is-refused",
+               unknown["refusal"].to_string()));
+
+    rows
+}

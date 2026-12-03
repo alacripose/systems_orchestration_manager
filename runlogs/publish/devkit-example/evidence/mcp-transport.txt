@@ -1,0 +1,27 @@
+# The MCP surface has no signed loopback transport
+
+Read from src/mcp.rs at the run-4 binary. There is no listener, no TLS, no signature over a message, and no session registry.
+
+## no socket, stdio only
+320:    let stdin = std::io::stdin();
+321:    let mut stdout = std::io::stdout();
+
+## no signature over a JSON-RPC message
+0
+signing calls in src/mcp.rs: 0
+
+## capabilities
+383:                        "capabilities": { "tools": { "listChanged": false } },
+384-                        "serverInfo": {
+385-                            "name": "devkit-example",
+
+## the token is content, not admission
+8:**This file is live.** It exists while a session is connected. Its token is `blake3:d9b1645ae4cae5ba040e2d034974892e5436f77c662dcbb1fbb2b5eab7983173`. A token that no longer answers means the session is gone.
+
+## revoke removes the path without reading the token
+pub fn revoke(file: &AgentsFile) -> Result<(), String> {
+    if !file.path.exists() {
+        return Ok(());
+    }
+    std::fs::remove_file(&file.path).map_err(|_| "agents-file-unwritable".to_string())
+}

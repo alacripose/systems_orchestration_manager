@@ -1,0 +1,57 @@
+held      dual-signature                     two distinct keys over the same claim
+held      signature-absent                   signature-absent
+held      signature-not-dual                 signature-not-dual
+held      envelope-tampered                  envelope-tampered
+held      https-accepted                     https:// parses
+held      plain-http-refused                 plain-http-refused: no plain-HTTP path exists
+held      transport-not-https                transport-not-https
+held      ground-from-dark-is-unchanged      #0c0e11 -> #0c0e11
+held      ground-caps-a-saturated-palette    #2060ff -> #06112c
+held      ground-keeps-the-hue               #06112c keeps b>=g>=r
+held      fallback-ground-is-the-family-ground #0c0e11
+held      reduced-motion-holds-still         reveal -> 0ms
+held      nine-slice-fits-the-surface        (0.0,0.0) -> (640.0,400.0)
+held      fresh-probe-reads-blue             #3ab1d5
+held      stale-probe-reads-red              #ff3d38
+held      heat-ramp-is-monotone-toward-red   [51, 65, 102, 204, 255, 255]
+held      alpha-reaches-zero-at-the-rim      0.0000
+held      alpha-falls-outward                0.34 > 0.13 > 0.00
+held      an-unpermitted-act-draws-no-halo   Some("permission-prompt-absent")
+held      the-cursor-target-does-not-take-focus focused=false
+held      a-draw-failure-is-recorded-not-raised gpu batch rejected
+held      a-complete-act-is-permitted        Ok(())
+held      permission-prompt-absent-fires     Err("permission-prompt-absent")
+held      an-empty-prompt-is-absent          Err("permission-prompt-absent")
+held      focus-stolen-fires                 Err("focus-stolen")
+held      non-streamed-format-fires          Err("non-streamed-format")
+held      probe-stale-fires-on-expiry        Err("probe-stale")
+held      an-unsigned-deadline-is-stale      Err("probe-stale")
+held      six-components-are-named           6 components
+held      nvbridge-is-in-the-stack           nvbridge, Shokado, Bento, dl-openshell, gpui, popit-shell
+held      every-component-carries-a-measurement 6 measured
+held      the-path-is-longer-than-the-list   9 steps, 6 components
+held      the-unjoined-stage-is-stated       Shokado SPIR-V -> nvbridge renderer
+held      most-joins-are-measured            3/4 verified
+held      the-surface-exposes-its-tools      5 tools
+held      contour-returns-ten-roles          Some(10)
+held      stack-returns-six-components       Some(6)
+held      judge-refuses-a-python-candidate   "python-shell-refused"
+held      judge-refuses-an-interpolated-command "shell-interpolation-refused"
+held      judge-allows-a-typed-ticketed-act  "a typed act with a ticket and no interpolating construct"
+held      an-unknown-tool-is-refused         "tool-unknown"
+held      the-generated-agents-file-passes-the-prose-check Ok(1605)
+held      the-file-carries-the-fixture-bones both fixture markers present
+held      the-file-carries-a-live-token      token-abc
+held      the-file-names-each-tool           contour
+held      the-file-names-each-tool           stack
+held      the-file-names-each-tool           selftest
+held      the-file-names-each-tool           audit
+held      the-file-names-each-tool           judge
+held      a-semicolon-is-refused             Some("prose-refused: no-semicolon: paragraph 1 contains a semicolon")
+held      an-em-dash-is-refused              Some("prose-refused: no-dash: paragraph 1 contains an em or en dash")
+REFUSED   a-long-sentence-is-refused         None
+held      a-four-sentence-paragraph-is-refused Some("prose-refused: paragraph-budget: paragraph 1 has 4 sentences")
+held      clean-prose-passes                 two sentences
+held      the-file-exists-while-connected-and-not-after published=true revoked=true gone=true
+
+54/55 held, 1 refused

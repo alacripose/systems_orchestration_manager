@@ -234,6 +234,41 @@ forgotten about"*.
 - **Probe:** `data/probes/2026-11-26-harness-folder-boundary.md`; collision row
   `logs/authority/2026-11-26-harness-folder-boundary.jsonl`.
 
+## 2026-12-03 — this office is not authorized to work outside the new devkit, and not in Python
+
+**Owner instruction, verbatim:**
+
+> *"I expect family probes. But they cannot be written in python. You're no longer authorized that kind of call in
+> the system orchestration manager repository. Just like any other family project it has to be explicit that you
+> are not authorized to do work outside of the new devkit."*
+
+> *"I said, I expect probes. No raw tool calling in the deepseek harness. That was the purpose of the gate"*
+
+- **The rule, in five statements.** A family probe is a **kept Rust file under `probes/`**, not a Python file. No
+  raw tool calling: a read, a write and a command are acts and they run through `runner::Runner`. No Python at
+  all, not a probe, not a script, not `python -c`, not a heredoc. No path outside the office root. A read is an
+  act, so it carries a ticket and returns the digest of the bytes read rather than a count of files.
+- **Why "explicit" and not "preferred".** The owner named the difference. A rule that says "author probes in Rust"
+  is a rule an agent can skip in one line. So the office's register carries it as an authorization boundary: work
+  outside the new devkit is **not authorized**, and the refusal is `scope-out` rather than a warning.
+- **The mechanism.** `projects/cua_clientside_control/framework/src/runner.rs` is the office's only door, and its
+  selftest requires five refusals to fire by name: `no-probe-declared`, `act-not-ticketed`,
+  `python-execution-surface-refused`, `python-shell-refused`, `scope-out`. A shell is refused outright rather than
+  filtered, so there is no command string for an intermediate layer to rewrite. That is the structural fix for
+  the WSL quoting fault recorded earlier in this file.
+- **Why the gate and not the diff.** The owner's phrase is *"that was the purpose of the gate"*. A gate that
+  refuses when asked is a note. `runner::Runner::judge` checks every act **before the first one runs**, so a probe
+  that would fail on act three cannot have performed acts one and two.
+- **What it replaces, measured.** 538 Python files in this office, every one legacy and kept as evidence. 314 kit
+  call sites, with **eleven of eighteen kit tools never called once** — counted by calls, not mentions, because
+  the first version of that check counted mentions and reported zero. And a commit message that documented the
+  WSL quoting fault was corrupted by that fault, with `$v` becoming a backslash and `$(stat ...)` running under
+  PowerShell inside the sentence describing it.
+- **What is kept.** Every existing probe, in either language. A probe is never deleted; the Python files are the
+  evidence for everything recorded in this office, and they are simply not added to.
+- **Registers.** `projects/cua_clientside_control/docs/FRAMEWORK-REGISTER.md` carries the five statements and the
+  refusal table. This section is the office-level statement of the same boundary.
+
 ## 2026-12-02 — the office follows the full dev-kit checkout, and cannot descope from it
 
 **Owner instruction, verbatim:** *"please record in your agents that you must still follow the full

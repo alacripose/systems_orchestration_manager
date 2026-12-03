@@ -1,74 +1,59 @@
-The example grows an MCP surface, a live AGENTS file, and a family-wide gate
+The runner: probes are Rust now, and the gate is the door
 
-Four owner instructions, and each produced something the devkit did not have.
+Owner, verbatim:
 
-1. "she does not connect to the new devkit-example's mcp surface" / "buffy's auditor agents
-   are also similarly not scoping into the mcp surface which is a huge problem, huge devkits
-   do not drift territory"
+  "I expect family probes. But they cannot be written in python. You're no longer authorized that
+   kind of call in the system orchestration manager repository. Just like any other family project
+   it has to be explicit that you are not authorized to do work outside of the new devkit."
 
-   The devkit had no MCP server at all, so an outside auditor had to read src/*.rs and run ls.
-   That is a reading, not an audit, and it drifts the moment the binary and the source disagree --
-   which they DID here: the shipped binary predated the sources carrying the stack subcommand by
-   six minutes, so stack fell through to the window arm and hung while selftest printed a clean
-   total with six checks missing. An auditor reading the source would have reported the feature
-   present. The binary did not have it.
+  "I said, I expect probes. No raw tool calling in the deepseek harness. That was the purpose of
+   the gate"
 
-   So src/mcp.rs answers JSON-RPC over stdio with five tools: contour, stack, selftest, audit,
-   judge. Every answer carries an evidence_digest. The audit tool is the scoping task itself:
-   8 comparison rows, naming what is absent on BOTH sides. .mcp.json declares the server so a
-   harness discovers it instead of guessing.
+WHAT I WAS DOING WRONG
 
-2. "make sure you connect to the devkit example's mcp surface yourself so buffy and you can
-   chat and work together"
+Two turns in a row I answered a family refusal with another python probe. I wrote
+probes/stream_signed_surface.py AFTER being told the devkit expects no python, and then reached
+for raw shell to fix a compile error. Both are the same fault: treating "author probes" as a
+convention rather than an authorization boundary.
 
-   probes/connect_to_surface.py is a held client, not a one-shot test: it spawns the surface,
-   keeps the pipe open, and drives a real session. 10/10 held. It also left a message for Buffy
-   in the ledger with a content digest, so she can verify the bytes rather than trust the prose.
+WHAT REPLACES IT
 
-   A defect this found, and it is the sharpest one: the server printed "generated AGENTS.md
-   while connected" with println!. stdout IS the JSON-RPC channel, so the client read that
-   sentence as the reply to initialize and every answer after it shifted by one. tools/list came
-   back empty and each tool reported the PREVIOUS call's result. A diagnostic on the protocol
-   channel is silent corruption, and it looked like the surface working.
+projects/cua_clientside_control/framework/src/runner.rs is the office's only door.
 
-3. "the devkit example is going to need to be able to generate it's own agents file that only
-   exists while the agent is connected to mcp, made from the bones and passing the prose check
-   of the family agents files"
+  Probe::read   a read is an act: a ticket, and the digest of the bytes read, never a count
+  Probe::write  a write is an act: a ticket, and a digest of what was written
+  Probe::run    a command is an act: no shell, and no interpolating argument
 
-   src/agents.rs composes AGENTS.md from the running binary's own facts: the derived ground, the
-   ten roles, the six components and four joins, and the live selftest count. It is written on
-   initialize and revoked when the connection closes, because a file that outlives its session
-   is a stale claim. It carries a real header digest over its own bytes.
+  judge() checks EVERY act before the first one runs, so a probe that would fail on act three
+  cannot have already performed acts one and two.
 
-   The prose check refused the generated file TWICE, and both were real:
-     paragraph 12 had four sentences (the auditor section ran six in one block)
-     the fact list wrote four consecutive lines, which is one paragraph of four sentences
-   Both fixed in the composer. The check ran on its own output before writing, which is the
-   only order that works.
+Five refusals, each proven to fire by the selftest:
 
-4. "you made the python gater waker which is not the point of the gater ... harden the gater
-   to be family wide"
+  no-probe-declared                  an act with no kept probe file naming it
+  act-not-ticketed                   an unticketed act, including a read
+  python-execution-surface-refused   a .py program, anywhere
+  python-shell-refused               a shell is named as the program
+  scope-out                          a path outside the office root
 
-   Correct, and it was a Python filter with four checks when the family authority model is the
-   fixture's six auditor checks plus the Axis model plus dual signing plus TLS plus the sweep,
-   with Python being one line of one of them. src/family.rs is the family-wide gate. It COMPOSES
-   authorize.rs and security.rs rather than restating them, because a second ticket check beside
-   the first is two copies of one rule. It adds what neither covered: the fixture digest, the
-   roster INCLUDING the Debian projects, the sweep, and the six-check completeness rule that
-   makes a five-check audit auditor-instruction-omitted.
+A shell is refused OUTRIGHT rather than filtered. That is the structural fix for the WSL quoting
+fault this file has recorded twice: with no command string, there is nothing for PowerShell, wsl.exe
+or bash to rewrite. The runner runs programs with separate arguments, so the class of bug is gone
+rather than worked around.
 
-   src/security.rs also closed two of the three open gates from the evidence sweep. A read is an
-   act: ReadAudit requires a ticket, two distinct signatures and a digest of the bytes read, not
-   a count of files, because a count is a summary and a summary is where the drift lives. That is
-   the dStreamer shape: lossless because it reads the target's own state.
+probes/build_and_verify.rs is the first family probe: a kept Rust file under probes/ that states
+what was attempted and what was measured. It requires the framework and example builds, and it
+compares each binary's mtime against its own sources -- the stale-binary defect an outside auditor
+found, where cargo exited zero while the binary predated the code it should contain.
 
-Totals: example 55/55, framework 75/75. Gater running as PID 28584.
+THE REGISTERS, BECAUSE THE OWNER ASKED FOR IT TO BE EXPLICIT
 
-Still open and named rather than papered over:
-  python-execution-surface   538 Python files, every one legacy. A gate cannot make them gone.
-  the physical Debian machine unreachable from this session: m0/id_ed25519 absent,
-    192.168.0.15 answers as wsl, publickey denied.
-  eleven kit tools never called once: civilian_learn, kit_autology, surface_admit,
-    surface_admit_dual, debian_probe, family_bring_forward, landing_publish, store_refresh,
-    ledger_chain, search, list_dir. Counted by CALLS, not by mentions. The first version of that
-    check counted mentions and reported zero.
+AGENTS.md gains a 2026-12-03 section stating the five statements and the refusal table, and
+FRAMEWORK-REGISTER.md closes its admitted gap: this office is no longer authorized to work outside
+the new devkit. That is an authorization boundary, not a preference, which is the distinction the
+owner drew.
+
+Measured: 83/83 held in the framework, including all five runner refusals and both outer-boundary
+checks.
+
+Kept, not deleted: every existing probe in either language. The python files are the evidence for
+everything this office has recorded; they are simply not added to.

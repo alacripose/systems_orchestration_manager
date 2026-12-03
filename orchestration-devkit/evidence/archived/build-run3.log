@@ -1,0 +1,196 @@
+warning: fields `token` and `body` are never read
+  --> src\agents.rs:41:9
+   |
+38 | pub struct AgentsFile {
+   |            ---------- fields in this struct
+...
+41 |     pub token: String,
+   |         ^^^^^
+42 |     pub body: String,
+   |         ^^^^
+   |
+   = note: `AgentsFile` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated function `from_hex` is never used
+  --> src\contour.rs:67:12
+   |
+62 | impl Rgb {
+   | -------- associated function in this implementation
+...
+67 |     pub fn from_hex(text: &str) -> Option<Self> {
+   |            ^^^^^^^^
+
+warning: variants `Ios`, `Material`, and `Touchwiz` are never constructed
+   --> src\contour.rs:105:5
+    |
+103 | pub enum Frame {
+    |          ----- variants in this enum
+104 |     Popit,
+105 |     Ios,
+    |     ^^^
+106 |     Material,
+    |     ^^^^^^^^
+107 |     Touchwiz,
+    |     ^^^^^^^^
+    |
+    = note: `Frame` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Card`, `Glass`, `Tint`, `Ink`, `Accent`, and `Bare` are never constructed
+   --> src\contour.rs:135:5
+    |
+133 | pub enum Material {
+    |          -------- variants in this enum
+134 |     Paper,
+135 |     Card,
+    |     ^^^^
+136 |     Glass,
+    |     ^^^^^
+137 |     Tint,
+    |     ^^^^
+138 |     Ink,
+    |     ^^^
+139 |     Accent,
+    |     ^^^^^^
+140 |     Bare,
+    |     ^^^^
+    |
+    = note: `Material` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `wash_role` is never used
+   --> src\contour.rs:158:18
+    |
+143 | impl Material {
+    | ------------- method in this implementation
+...
+158 |     pub const fn wash_role(self) -> Option<Role> {
+    |                  ^^^^^^^^^
+
+warning: variants `Pop`, `Fold`, `Snap`, and `Sweep` are never constructed
+   --> src\contour.rs:186:5
+    |
+184 | pub enum Motion {
+    |          ------ variants in this enum
+185 |     Reveal,
+186 |     Pop,
+    |     ^^^
+187 |     Fold,
+    |     ^^^^
+188 |     Snap,
+    |     ^^^^
+189 |     Sweep,
+    |     ^^^^^
+    |
+    = note: `Motion` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: associated constant `BEZIER` is never used
+   --> src\contour.rs:203:15
+    |
+192 | impl Motion {
+    | ----------- associated constant in this implementation
+...
+203 |     pub const BEZIER: (f32, f32, f32, f32) = (0.22, 0.68, 0.28, 1.0);
+    |               ^^^^^^
+
+warning: constant `SOURCE` is never used
+   --> src\contour.rs:218:15
+    |
+218 |     pub const SOURCE: &str = "F:/Documents/portal-shell/internal/shell/outline.go, measured from the page 9 PDF";
+    |               ^^^^^^
+
+warning: constant `START` is never used
+   --> src\contour.rs:223:15
+    |
+223 |     pub const START: (f32, f32) = (461.43, 634.0);
+    |               ^^^^^
+
+warning: constant `SEGMENTS` is never used
+   --> src\contour.rs:226:15
+    |
+226 |     pub const SEGMENTS: [[f32; 6]; 8] = [
+    |               ^^^^^^^^
+
+warning: constant `WARM` is never used
+  --> src\cursor.rs:21:11
+   |
+21 | pub const WARM: Rgb = Rgb::new(1_u8.wrapping_mul(0xff), 0x85, 0x24);
+   |           ^^^^
+
+warning: constant `COOL` is never used
+  --> src\cursor.rs:23:11
+   |
+23 | pub const COOL: Rgb = Rgb::new(0x33, 0xb8, 0xff);
+   |           ^^^^
+
+warning: constant `COOL_BRIGHT` is never used
+  --> src\cursor.rs:25:11
+   |
+25 | pub const COOL_BRIGHT: Rgb = Rgb::new(0x7a, 0xeb, 0xff);
+   |           ^^^^^^^^^^^
+
+warning: constant `FIELD_SEGMENTS` is never used
+  --> src\cursor.rs:30:11
+   |
+30 | pub const FIELD_SEGMENTS: usize = 36;
+   |           ^^^^^^^^^^^^^^
+
+warning: method `colour` is never used
+   --> src\cursor.rs:116:12
+    |
+ 89 | impl Reason {
+    | ----------- method in this implementation
+...
+116 |     pub fn colour(self) -> Rgb {
+    |            ^^^^^^
+
+warning: fields `x` and `y` are never read
+   --> src\cursor.rs:129:9
+    |
+127 | pub struct Halo {
+    |            ---- fields in this struct
+128 |     /// Position in surface pixels.
+129 |     pub x: f32,
+    |         ^
+130 |     pub y: f32,
+    |         ^
+    |
+    = note: `Halo` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `colour` is never used
+   --> src\cursor.rs:144:12
+    |
+135 | impl Halo {
+    | --------- method in this implementation
+...
+144 |     pub fn colour(&self) -> Rgb {
+    |            ^^^^^^
+
+warning: method `clear` is never used
+   --> src\cursor.rs:189:12
+    |
+174 | impl Cursor {
+    | ----------- method in this implementation
+...
+189 |     pub fn clear(&mut self) {
+    |            ^^^^^
+
+warning: field `label` is never read
+  --> src\manifest.rs:48:9
+   |
+47 | pub struct Target {
+   |            ------ field in this struct
+48 |     pub label: String,
+   |         ^^^^^
+   |
+   = note: `Target` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: function `fetch_with` is never used
+  --> src\transport.rs:33:8
+   |
+33 | pub fn fetch_with<F>(url: &str, client: F) -> Result<String, &'static str>
+   |        ^^^^^^^^^^
+
+warning: `devkit-example` (bin "devkit-example") generated 20 warnings
+    Finished `release` profile [optimized] target(s) in 1.50s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
