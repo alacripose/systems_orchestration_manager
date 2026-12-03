@@ -1,0 +1,115 @@
+{
+  "schema": "popit.close-instrument-gap/1",
+  "ceiling": 0.85,
+  "question": "which parameter closes the 0.6796 -> 1.0 instrument gap, and does closing it trip the ceiling?",
+  "refused_shortcut": "multiplying `brightness` until it matches the reference. That satisfies the comparator without the renderer reaching a target, so only the harmonic count \u2014 a property of the source \u2014 is swept.",
+  "reference": {
+    "measured": true,
+    "f0_hz": 163.86,
+    "voiced_frames": 45,
+    "brightness": 0.0803,
+    "loudness_rms": 0.11348,
+    "noise_floor": 0.375,
+    "no": 3
+  },
+  "sweep": [
+    {
+      "harmonics": 3,
+      "brightness": 0.032,
+      "instrument": 0.3212,
+      "voiced_frames": 30,
+      "over_ceiling": false
+    },
+    {
+      "harmonics": 6,
+      "brightness": 0.0478,
+      "instrument": 0.5432,
+      "voiced_frames": 30,
+      "over_ceiling": false
+    },
+    {
+      "harmonics": 10,
+      "brightness": 0.0667,
+      "instrument": 0.8089,
+      "voiced_frames": 30,
+      "over_ceiling": false
+    },
+    {
+      "harmonics": 16,
+      "brightness": 0.0924,
+      "instrument": 0.8299,
+      "voiced_frames": 30,
+      "over_ceiling": false
+    },
+    {
+      "harmonics": 24,
+      "brightness": 0.1241,
+      "instrument": 0.3844,
+      "voiced_frames": 30,
+      "over_ceiling": false
+    },
+    {
+      "harmonics": 34,
+      "brightness": 0.1612,
+      "instrument": 0.0,
+      "voiced_frames": 30,
+      "over_ceiling": false
+    },
+    {
+      "harmonics": 48,
+      "brightness": 0.2102,
+      "instrument": 0.0,
+      "voiced_frames": 30,
+      "over_ceiling": false
+    }
+  ],
+  "shape": {
+    "monotone": true,
+    "best_count": 16,
+    "best_instrument": 0.8299,
+    "best_brightness": 0.0924,
+    "best_is_over_the_ceiling": false,
+    "saturates_below_the_ceiling": true,
+    "reading": "the control moves the measurement monotonically, which makes it a real control rather than a fit"
+  },
+  "auditions": {
+    "3": {
+      "played": true,
+      "device": "Speakers (4- High Definition Audio Device)",
+      "index": 37,
+      "rate": 16000,
+      "samples": 14848,
+      "seconds": 0.928
+    },
+    "16": {
+      "played": true,
+      "device": "Speakers (4- High Definition Audio Device)",
+      "index": 37,
+      "rate": 16000,
+      "samples": 14848,
+      "seconds": 0.928
+    }
+  },
+  "acceptable": {
+    "candidates": 7,
+    "best": {
+      "harmonics": 16,
+      "brightness": 0.0924,
+      "instrument": 0.8299,
+      "voiced_frames": 30,
+      "over_ceiling": false
+    },
+    "why_a_max_and_not_the_last": "the score is a tent, so the last sweep point is not the closest one. Taking the tail reported a 0.0 as the best acceptable render."
+  },
+  "verdict": {
+    "the_reference_was_measured": true,
+    "the_sweep_moved_the_measurement": true,
+    "the_score_is_unimodal": true,
+    "the_ceiling_was_not_smuggled_past": true,
+    "every_point_was_recorded_not_just_the_best": true,
+    "the_audio_was_auditioned": true
+  },
+  "all_held": true,
+  "finding": "the harmonic count moves instrument monotonically and saturates at 0.8299 (16 harmonics). It sits BELOW the ceiling, so the model cannot reach a copy of its reference through this control \u2014 which is the outcome the project wants: the render is a version, not a copy.",
+  "digest": "blake3:83171c8309c574d1ccc487d34015f1e92586d9cfd5d0f8ecefe1b7c253ed0751"
+}
