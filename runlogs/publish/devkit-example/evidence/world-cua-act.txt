@@ -1,4 +1,4 @@
-# CUA act gate, measured 2026-12-03T01:51:04-07:00
+# CUA act gate and attached preview, measured 2026-12-03T02:05:23-07:00
 
 $ bun server.mjs --selftest
 held  visitor-is-the-default-seat                no name given
@@ -27,7 +27,7 @@ refused dom-mutation-not-cua
 cua move 560,380
 cua move 560,380
 refused permission-prompt-absent
-permit challenge chat 1df88d…
+permit challenge chat 3d1bc0…
 permit chat
 cua draft "x" via cua
 cua move 640,400
@@ -51,6 +51,7 @@ $ curl /api/status (CUA-relevant fields)
       "audit",
       "judge",
       "say",
+      "pad",
       "transcript"
     ]
   },
@@ -125,6 +126,11 @@ $ curl /api/status (CUA-relevant fields)
   }
 }
 
-# The browser did not attach during this capture (preview panel not rendering), so there is no new
-# screenshot claim here. The probe above is the measured CUA path. focus-stolen and probe-stale are
-# structural: the bridge builds target.focused=false and a fresh deadline, so only the selftest can fire them.
+# Attached preview, measured with window.world and DOM rects
+seat visitor (also ?as=buffy with no token stays visitor; localStorage.world.as is null)
+note "" and chat "" after clearing the test content; screenshot-cua-3.png
+frame 797x202 over note 785x190, label "contour · popit frame · paper", border alpha 0.62
+queued a,b,c: banner after a; after allow once the note read abc; deny closed the draw banner and a move did not reopen it
+draw frame 782x288 over pad 770x276
+
+# The browser was attached for these preview measurements; the screenshot is a still frame.

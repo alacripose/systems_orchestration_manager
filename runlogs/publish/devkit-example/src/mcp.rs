@@ -109,6 +109,21 @@ pub fn tools() -> Vec<Tool> {
             }),
         },
         Tool {
+            name: "world",
+            description: "The workspace world: openlock's panorama layout pass, ported. Reserves the shell's edges, gives every panel the rectangle it should draw, and refuses by name a panel that cannot fit rather than clipping it.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "open": { "type": "boolean", "description": "Whether the shell is open and reserving edges." },
+                    "width": { "type": "integer" },
+                    "height": { "type": "integer" },
+                    "top": { "type": "integer", "description": "Top inset the shell occupies." },
+                    "bottom": { "type": "integer" }
+                },
+                "required": []
+            }),
+        },
+        Tool {
             name: "transcript",
             description: "Read the workspace conversation. Every line carries its own BLAKE3 digest, so a line edited after the fact is refused by name instead of shown as if it were said.",
             input_schema: json!({
@@ -378,6 +393,22 @@ pub fn call(name: &str, arguments: &Value) -> Value {
                 Err(refusal) => json!({ "held": false, "refusal": refusal,
                                         "detail": format!("{from} to {to} was not recorded") }),
             }
+        }
+        "world" => {
+            // The panorama layout pass, computed from the real screen size and the real insets. The panels are the
+            // workspace's own three: the pad, the conversation, the register.
+            let width = arguments.get("width").and_then(Value::as_f64).unwrap_or(1024.0) as f32;
+            let height = arguments.get("height").and_then(Value::as_f64).unwrap_or(768.0) as f32;
+            let top = arguments.get("top").and_then(Value::as_f64).unwrap_or(40.0) as f32;
+            let bottom = arguments.get("bottom").and_then(Value::as_f64).unwrap_or(28.0) as f32;
+            let mut world = crate::world::World::new(width, height);
+            if arguments.get("open").and_then(Value::as_bool).unwrap_or(true) {
+                world.open_shell(crate::world::Insets { top, right: 0.0, bottom, left: 0.0 });
+            }
+            for (id, rect, extra) in crate::world::workspace_panels(width, height) {
+                let _ = world.place(id, rect, extra);
+            }
+            world.report()
         }
         "transcript" => {
             let limit = arguments.get("limit").and_then(Value::as_u64).unwrap_or(50) as usize;

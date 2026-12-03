@@ -1,7 +1,7 @@
 {
   "schema": "devkit.evidence/1",
   "authority": "non-authoritative",
-  "generated_at": "2026-12-03T08:30:11.368Z",
+  "generated_at": "2026-12-03T09:05:45.714Z",
   "measured_from": {
     "selftest": "selftest.txt",
     "build": "build.log",
@@ -123,11 +123,6 @@
       "detail": "session A exits and removes the AGENTS.md session B is still using; revoke never reads the token, so it cannot tell its own file from another session's"
     },
     {
-      "code": "kit-stream-claims-tls-binds-plaintext",
-      "severity": "claim-without-receipt",
-      "detail": "stream.rs prints \"(tls, ...)\" and its module doc claims TLS on loopback, while serve() binds a plain TcpListener and no rustls/TLS handshake exists in the module"
-    },
-    {
       "code": "http-refusal-is-parser-scoped",
       "severity": "policy-gap",
       "detail": "transport::parse refuses http:// inside one function; no listener, process or harness admission consults it, so a surface that never calls parse is never refused"
@@ -172,12 +167,12 @@
     {
       "code": "read-outside-devkit",
       "path": "src/mcp.rs",
-      "sha256": "sha256:84cbbcae8a37d236e4e33bc18594cbaba0ebdc36cbfbfddd1c74770c7afe6d29"
+      "sha256": "sha256:526d71cd707f1d0583d1ea5417546731f3710f225f334de782aa8a36f923229c"
     },
     {
       "code": "read-outside-devkit",
       "path": "src/agents.rs",
-      "sha256": "sha256:d26bf86f0503a1bb53f4d51e1624b97a7864b7e458ee47afcace60acafc31165"
+      "sha256": "sha256:0f2f919c5a75464baffa557effc7ec11387dd2f98392bdcf7d609c4940ffbff1"
     },
     {
       "code": "read-outside-devkit",
@@ -231,8 +226,8 @@
     }
   ],
   "ledger": {
-    "rows": 48,
-    "head": "sha256:3e1bc717c479e10c2fb36c0889ee4044bf3ef1c0f170e3e75b9e1c81c8be6488",
+    "rows": 46,
+    "head": "sha256:9871b86d36bf167ac7cae3f1ea061fede2fa657a6ffb4fe2436d56fe0b6ebb85",
     "broken_links": 0
   },
   "nvbridge": {

@@ -190,6 +190,15 @@ function handle(message) {
       toast('CUA act waiting for your permission');
       break;
     }
+    case 'permitted': {
+      const acts = S.pending;
+      S.pending = [];
+      S.pendingNonce = null;
+      S.permit = { pad: message.pad, until: message.expires_ms };
+      for (const act of acts) send(act);
+      toast(`permitted ${message.pad} over CUA`);
+      break;
+    }
     case 'devkit': {
       S.devkit = message.devkit;
       applyContour(message.devkit?.contour);
@@ -1275,11 +1284,9 @@ $('#permitallow').addEventListener('click', () => {
   S.pending = [];
   S.pendingNonce = null;
   if (!acts.length || !nonce) return;
-  const pad = acts[0].pad;
-  send({ type: 'permit', pad, nonce });
-  S.permit = { pad, until: Date.now() + 5 * 60 * 1000 };
-  for (const act of acts) send(act);
-  toast(`permitted ${pad} over CUA`);
+  // The bridge answers with `permitted`; only then are the queued acts released, so a rejected
+  // permit cannot look accepted in the browser.
+  send({ type: 'permit', pad: acts[0].pad, nonce });
 });
 $('#permitdeny').addEventListener('click', () => {
   $('#permit').hidden = true;

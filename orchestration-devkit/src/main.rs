@@ -15,6 +15,7 @@ mod stack;
 mod stream;
 mod surface;
 mod transport;
+mod world;
 
 /// Every selftest row, so the MCP surface reports exactly what the binary's own selftest reports.
 ///
@@ -33,6 +34,9 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(manifest::selftest());
     rows.extend(stack::selftest());
     rows.extend(mcp::selftest());
+    for row in world::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     for row in pad::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
