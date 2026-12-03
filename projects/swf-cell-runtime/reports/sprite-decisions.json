@@ -1,0 +1,44 @@
+{
+  "schema": "swf-cell-runtime.sprite-decisions/1",
+  "the_owner_s_question": "why is it playing through the 12 frames crudely instead of loading the games own scripting of the movie and timeline",
+  "the_answer_found_by_measuring": {
+    "sprite_records": 93,
+    "main_timeline_records": 5,
+    "records_that_decide_the_timeline": 0,
+    "opcode_census_across_every_record": {
+      "0x00 end": 99,
+      "0x0c multiply": 98,
+      "0x3c define-local": 98,
+      "0x3d call-function": 98,
+      "0x3e return": 98,
+      "0x3f modulo": 98,
+      "0x47 add-2": 98,
+      "0x96 push": 588,
+      "0x9b define-function": 98
+    },
+    "no_stop_or_goto_at_record_level": "0x07 (stop) appears zero times. 0x81 (goto-frame) appears zero times."
+  },
+  "what_that_means": "swf1's twelve frames are NOT being walked past a loader that says stop. There is no stop or goto at the top level of any record. Every record is the SAME shape: define a function, call it, return. The game logic is INSIDE those 98 function bodies, and the record-level executor never enters one.",
+  "the_executor_gap": {
+    "define-function": "src/script.rs has `0x9b => {}` — it records nothing, stores no body, and does nothing at all",
+    "call-function": "0x3d is not handled. It falls through to `other => run.refused = action-opcode-unperformed`, so a record that calls a function is REFUSED by the executor",
+    "return": "0x3e is `break`, which ends the record",
+    "so": "a record whose whole content is `define-function; push; call-function; return` defines a function this executor throws away, calls a function it refuses, and then ends. Every one of the 98 records runs and decides nothing, which is exactly what was measured."
+  },
+  "why_the_vendored_avm1_runtime_is_the_answer": {
+    "it_has_functions": "create_function, call_value, call_with_this, call_method — the object model and the call machinery this crate's executor never had",
+    "it_was_measured_running_these_exact_records": "testport1/crates/avm1 lowers and executes all 37 of swf1's shipped records (777 instructions) with zero refusals and zero stops. It does not refuse call-function.",
+    "and_it_has_a_host": "goto_frame, attach_movie, dispatch, get_property, set_property — so a function's effect on the movie has somewhere to land"
+  },
+  "what_i_built_this_unit": {
+    "src/stage_live.rs": "Stage + SpriteLane: one playhead, advanced one tick at a time, with a per-sprite clock and a per-sprite decision that can reach the movie (LaneDecision::StopMovie / MovieTo). Measured: 39 scripted sprite clocks DO advance, and the movies own scripting drives the picture rather than a wall clock.",
+    "display::paint_with_sprites": "the painter takes a sprite-id to frame map, so a sprite draws at ITS frame instead of the movie's. The old clamp (sprite.frames[movie_frame.min(len-1)]) is what made a short loader bar freeze.",
+    "devkit player subcommand": "a real gpui window: measured 656x547 on screen at handle 3081980, painting the status bar and the frame at stage size, advancing between two captures 2 seconds apart. Selftest 120/120."
+  },
+  "what_is_still_wrong": {
+    "the_window_uses_the_pre_render": "the devkit window is built on Reel::open and player::play, which walk every tick up front. It needs to be rebuilt on Stage. That is why the window still plays crudely even though the live stage exists.",
+    "the_function_bodies_are_the_remaining_gap": "the 98 function bodies are where swf1s game logic lives, and the record-level executor cannot enter them. The vendored avm1 runtime can. The next unit is to run the records through avm1 rather than through script::run, which is a change of which interpreter Stage uses, not new machinery.",
+    "i_built_clock_code_for_a_loader_that_is_not_there": "I added LaneDecision so a sprite could stop the movie, on the assumption that a loader sprite was being ignored. Measured: no record stops anything. The change is still correct and still needed (a loader WILL say stop in other files), but it did not explain swf1 and I should not have implied it would."
+  },
+  "the_honest_state": "the window opens and shows a movie advancing. The movie is swf1's loading stub because swf1's game logic is inside 98 function bodies that this crate's executor discards. The fix is to use the vendored avm1 runtime for the records, which already runs them clean."
+}

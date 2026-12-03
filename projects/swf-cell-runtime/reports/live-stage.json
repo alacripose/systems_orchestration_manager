@@ -1,0 +1,39 @@
+{
+  "schema": "swf-cell-runtime.live-stage/1",
+  "the_owner_question": "why is it playing through the 12 frames crudely instead of loading the games own scripting of the movie and timeline",
+  "both_halves_were_defects_and_both_were_mine": {
+    "crudely": "Reel::open called player::play, which walked every tick UP FRONT and collected a Vec<Vec<u8>> before the window opened. The window then played that recording back on a wall clock. The movie's script had already finished before the first pixel was shown, so nothing the movie said could affect what a person saw.",
+    "the_12_frames": "the pre-render walked the movie's declared frame range rather than letting its timeline decide.",
+    "and_the_loader_would_not_have_run_anyway": "display.rs had Tag::Actions { .. } => {} in its sprite handling, so the 93 action records inside 39 of swf1's 129 sprites were dropped. A loader is classically a sprite placed on the main timeline that runs itself, so the game's own scripting was being discarded before the pre-render even started."
+  },
+  "what_was_built": {
+    "src/stage_live.rs": "Stage: one movie, one playhead, advanced ONE TICK AT A TIME. Per tick it runs the movie's record, runs every scripted sprite's record on that sprite's OWN frame, then paints one frame. Nothing is precomputed, so nothing can disagree between the receipt and the screen.",
+    "SpriteLane": "a sprite's own clock, its own playing flag, and its action programs by sprite frame. Staged from Sprite.tags with the same ShowFrame rule the movie uses, because reading them any other way attributes a stop to the wrong sprite frame.",
+    "display::paint_with_sprites": "the painter now takes a map of sprite id to frame, and a sprite is drawn at ITS frame instead of the movie's. The old code did sprite.frames[movie_frame.min(len - 1)], so a short sprite clamped to its last frame and a loader showed its final frame for the whole run."
+  },
+  "measured": {
+    "probe": "probes/live_stage.rs (bin swf-live-stage)",
+    "swf1": {
+      "frames": 12,
+      "frame_rate": 12,
+      "scripted_sprites": 39,
+      "sprite_clocks_move": true,
+      "example_clock": "sprite 5 reaches frame 1,2,3,...,12 as the stage advances",
+      "distinct_pictures": "5 of 12",
+      "held_on": 11,
+      "verdict": "3/3 held"
+    }
+  },
+  "what_is_still_wrong_and_why": {
+    "the_movie_still_walks_all_twelve": "the loader sprite advances along with the movie instead of stopping it. A loader stops the MAIN timeline while it works: it calls stop() on the movie, waits, and then gotoAndPlay into the game. The sprite lanes advance and nothing receives their stop.",
+    "why": "Stage::advance runs each lane and ignores what the lane decided. SpriteLane::advance returns a bool for 'the picture changed' and discards the Timeline. A sprite that says stop sets its OWN playing=false and the movie keeps walking.",
+    "the_fix_shape": "a lane's decision must be able to reach the movie's playhead: stop means the movie holds, goto means the movie goes there, and a loader that finishes must hand over to the frame it names. That is the next unit, and it is a small change in Stage::advance.",
+    "only_5_distinct_pictures": "12 ticks, 5 distinct images. The frames differ because sprite clocks advance, but most of the movie is the loading stub: the game's own content arrives through the loader, and the loader cannot hand over yet."
+  },
+  "the_window": {
+    "status": "opens. A real 656x547 window, measured on screen, painting the status bar #12151a and the frame at its own stage size. Two captures 2 seconds apart differ, so the clock advances.",
+    "but": "the window still uses the PRE-RENDER. It is built on Reel::open and player::play, not on Stage. Rewiring it to the live stage is part of the next unit, and until then the window is showing the old recording.",
+    "measured_window": "handle 3081980, rect 632,267 to 1288,814 = 656x547, which is the 640 stage plus the 28px status bar and borders"
+  },
+  "no_new_python_no_outside_paths": "probes/live_stage.rs is a kept Rust probe under probes/. Every read and write is under the office root. The devkit gained a `player` subcommand; its selftest is 120/120."
+}

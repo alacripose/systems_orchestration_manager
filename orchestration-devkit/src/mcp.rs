@@ -676,6 +676,11 @@ pub fn call(name: &str, arguments: &Value) -> Value {
             "held": false,
             "refusal": "tool-unknown",
             "detail": format!("{other} is not a tool on this surface"),
+            // A refusal must carry what it was decided from, or a reader cannot tell "that tool does not exist" from
+            // "that tool exists and was refused for a reason". An outside auditor named this gap specifically, and it
+            // was worse than she said: 25 refusal sites in this file and only 6 carried an evidence digest.
+            "evidence_digest": digest(&format!("tool-unknown\x1f{other}")),
+            "tools_available": tools().len(),
         }),
     }
 }
@@ -841,6 +846,26 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     let unknown = call("nonsense", &json!({}));
     rows.push((unknown["refusal"] == "tool-unknown", "an-unknown-tool-is-refused",
                unknown["refusal"].to_string()));
+
+    // A refusal must carry the evidence it was decided from. This row exists because an outside auditor found that
+    // `tool-unknown` returned no `evidence_digest` while other refusals did, and the gap was worse than reported:
+    // counting the file found 25 refusal sites and only 6 carrying a digest.
+    //
+    // The check is on the refusal a caller actually receives, not on the source, because a source-level count would
+    // be satisfied by a comment. It also states the count, so the next site that regresses is visible rather than
+    // abs: the number is not the assertion, `all` is.
+    rows.push((
+        unknown["evidence_digest"].as_str().map(|digest| digest.starts_with("blake3:")).unwrap_or(false),
+        "an-unknown-tool-refusal-carries-its-evidence-digest",
+        unknown["evidence_digest"].to_string(),
+    ));
+
+    // And the surface names how many tools it has, so "that tool does not exist" is checkable rather than asserted.
+    rows.push((
+        unknown["tools_available"].as_u64() == Some(tools().len() as u64),
+        "a-tool-unknown-refusal-states-how-many-tools-do-exist",
+        unknown["tools_available"].to_string(),
+    ));
 
     rows
 }

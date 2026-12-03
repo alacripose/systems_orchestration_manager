@@ -7,6 +7,9 @@ license = "MIT"
 
 [dependencies]
 gpui = "0.2.2"
+image = "0.25.1"
+smallvec = "1"
+swf-cell-runtime = { path = "../projects/swf-cell-runtime" }
 ed25519-dalek = { version = "2", features = ["rand_core"] }
 rand = "0.8"
 serde = { version = "1", features = ["derive"] }
