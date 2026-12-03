@@ -63,11 +63,11 @@ pub struct PaintReport {
     pub sprites_painted: usize,
     pub loops_painted: usize,
     pub loops_unpainted: usize,
-    /// Placements naming a character the file never defines, which is a real
-    /// defect in a file and would otherwise draw nothing and say nothing.
-    /// Placements that produced neither a definition nor a placeholder. A
-    /// placeholder is drawable geometry, so it is counted in `placeholders`
-    /// and never here; a frame that emits placeholders reports zero missing.
+    /// Placements that produced neither a definition nor a placeholder: an
+    /// undefined id paints a placeholder and is counted in `placeholders`
+    /// instead, so a frame that emits placeholders reports zero here. A
+    /// recursion refusal or an empty sprite produced no pixels and lands here,
+    /// which is what keeps this count able to fail.
     pub characters_missing: usize,
     /// Placed characters with no drawable definition. They paint a named
     /// placeholder block, so the frame still draws and the count says how
@@ -309,10 +309,17 @@ fn paint_sprite(
     // forever, because a file can name itself and a stack overflow is not a
     // refusal a person can read.
     if depth >= 8 {
+        // A placement that resolved to neither a definition nor a painted
+        // placeholder: the sprite chain is refused, so nothing was drawn for
+        // it. That is precisely a missing character, derived from placement.
         report.recursion_refused += 1;
+        report.characters_missing += 1;
         return;
     }
     if sprite.frames.is_empty() {
+        // A defined sprite with no frames still draws nothing: a placement
+        // that produced no pixels is counted rather than silently dropped.
+        report.characters_missing += 1;
         return;
     }
     report.sprites_painted += 1;
@@ -457,6 +464,130 @@ mod playback {
         assert!(
             real > 0,
             "no frame painted a real definition: every painted frame was a placeholder or blank"
+        );
+    }
+
+    /// A placement naming an id the tags never define: it must paint a named
+    /// placeholder block, surface the id and reason, and must NOT be counted as
+    /// missing, because a placeholder is drawable geometry.
+    #[test]
+    fn an_undefined_id_paints_its_named_placeholder_and_is_not_missing() {
+        use crate::geom::Matrix;
+        use crate::swf::{Compression, Header, Tag};
+
+        let header = Header {
+            version: 8,
+            compression: Compression::None,
+            declared_length: 0,
+            rect: crate::geom::Rect {
+                xmin: 0.0,
+                ymin: 0.0,
+                xmax: 800.0,
+                ymax: 600.0,
+            },
+            frame_rate: 24.0,
+            frame_count: 1,
+        };
+        let tags = vec![
+            Tag::Place {
+                depth: 1,
+                character: Some(99),
+                matrix: Some(Matrix::IDENTITY),
+                moved: false,
+            },
+            Tag::ShowFrame,
+        ];
+        let movie = build(
+            &tags,
+            1,
+            std::collections::BTreeMap::new(),
+            std::collections::BTreeMap::new(),
+            Vec::new(),
+            0,
+            0,
+            header,
+        )
+        .expect("the synthetic movie builds");
+        let (width, height) = movie.header.rect.pixels();
+        let mut canvas = Canvas::new(width, height, movie.background);
+        let report = paint(&movie, 0, &mut canvas);
+        assert!(report.pixels > 0, "the placeholder block paints real pixels");
+        assert!(
+            report.loops_painted > 0,
+            "the placeholder block actually filled a loop"
+        );
+        assert_eq!(report.placeholders, 1, "one undefined id was placed");
+        assert_eq!(report.placeholder_ids, vec![99], "the row names the id");
+        assert_eq!(
+            report.placeholder_reasons,
+            vec!["character-not-defined"],
+            "the row carries the reason string"
+        );
+        assert_eq!(
+            report.characters_missing, 0,
+            "a painted placeholder is not a missing character"
+        );
+    }
+
+    /// A placement whose sprite names itself is refused at the depth limit: it
+    /// resolves to neither a definition nor a placeholder, so it must be
+    /// counted missing. This is the case that makes `characters_missing` able
+    /// to fail rather than a field that is always zero.
+    #[test]
+    fn an_unresolvable_placement_is_counted_missing() {
+        use crate::geom::Matrix;
+        use crate::swf::{Compression, Header, Tag};
+
+        let header = Header {
+            version: 8,
+            compression: Compression::None,
+            declared_length: 0,
+            rect: crate::geom::Rect {
+                xmin: 0.0,
+                ymin: 0.0,
+                xmax: 800.0,
+                ymax: 600.0,
+            },
+            frame_rate: 24.0,
+            frame_count: 1,
+        };
+        let self_placement = Tag::Place {
+            depth: 1,
+            character: Some(5),
+            matrix: Some(Matrix::IDENTITY),
+            moved: false,
+        };
+        let tags = vec![
+            Tag::Sprite(Sprite {
+                id: 5,
+                frame_count: 1,
+                tags: vec![self_placement.clone(), Tag::ShowFrame],
+                frames: Vec::new(),
+            }),
+            self_placement,
+            Tag::ShowFrame,
+        ];
+        let movie = build(
+            &tags,
+            1,
+            std::collections::BTreeMap::new(),
+            std::collections::BTreeMap::new(),
+            Vec::new(),
+            0,
+            0,
+            header,
+        )
+        .expect("the synthetic movie builds");
+        let (width, height) = movie.header.rect.pixels();
+        let mut canvas = Canvas::new(width, height, movie.background);
+        let report = paint(&movie, 0, &mut canvas);
+        assert!(
+            report.characters_missing > 0,
+            "a placement that resolved to nothing must be counted missing"
+        );
+        assert_eq!(
+            report.placeholders, 0,
+            "no placeholder was painted for the unresolved chain"
         );
     }
 
