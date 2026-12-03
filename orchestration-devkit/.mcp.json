@@ -8,9 +8,15 @@
       "framing": "newline-framed NDJSON, flushed per frame",
       "signatures": "two distinct Ed25519 signatures per frame over a BLAKE3 body digest",
       "freshness": "each frame signs its own start and expiry; an expired frame is refused, never served",
-      "tools": ["contour", "stack", "selftest", "audit", "judge"],
-      "description": "The orchestration devkit's workspace surface. Two harnesses connect here and work in one workspace.",
+      "tools": ["contour", "stack", "selftest", "audit", "judge", "say", "transcript", "pad"],
+      "description": "The orchestration devkit's workspace surface. Two harnesses connect here and work in one workspace: one conversation, one shared pad, one register.",
+      "workspace": {
+        "chat": "say sends a message, transcript reads it. Every line carries its own BLAKE3 digest, so a forged line is refused by name and line number rather than shown as if it were said.",
+        "pad": "pad edits or reads a shared surface. Every edit is an operation with an author, a sequence and a digest, so two agents produce one document and every character is attributable.",
+        "register": "the generated AGENTS.md carries the office's real fixture byte for byte, and exists only while a session is connected."
+      },
       "why_streaming_and_not_stdio": "stdio is the legacy non-streamed format and is refused at devkit, harness and family level. It is also unusable for two agents: a pipe has one parent, so a second harness cannot reach it. This is a loopback socket instead, which both can reach.",
+      "open_gate": "the channel is plain loopback, not TLS. Frames are signed and the bytes are not encrypted, and stream::tls_state() reports that rather than claiming otherwise.",
       "legacy": {
         "transport": "stdio",
         "args": ["mcp"],

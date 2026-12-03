@@ -25,7 +25,7 @@ ws.onmessage = (event) => {
       ws.send(JSON.stringify({ type: 'pad', pad: 'note', value: 'direct write' }));
     } else if (message.refusal === 'permit-nonce-invalid' && challenge) {
       out.push('refused permit-nonce-invalid');
-      ws.send(JSON.stringify({ type: 'permit', pad: challenge.pad, nonce: challenge.nonce }));
+      setTimeout(() => ws.send(JSON.stringify({ type: 'permit', pad: challenge.pad, nonce: challenge.nonce })), 50);
     } else if (message.refusal === 'dom-mutation-not-cua') {
       ws.send(JSON.stringify({ type: 'cua', kind: 'move', x: 560, y: 380 }));
       ws.send(JSON.stringify({ type: 'cua', kind: 'move', x: 560, y: 380 }));
