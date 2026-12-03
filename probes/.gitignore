@@ -1,0 +1,3 @@
+# compiled probe artifacts: rustc writes these beside the source, and the source is what is kept
+probes/*.exe
+probes/*.pdb

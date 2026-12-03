@@ -124,6 +124,63 @@ pub fn tools() -> Vec<Tool> {
             }),
         },
         Tool {
+            name: "read_file",
+            description: "Read a file as an act: a ticket, the BLAKE3 digest of the bytes, and the bytes themselves rather than an excerpt. Refuses a path outside the office.",
+            input_schema: json!({
+                "type": "object",
+                "properties": { "path": { "type": "string" }, "ticket": { "type": "string" } },
+                "required": ["path", "ticket"]
+            }),
+        },
+        Tool {
+            name: "write_file",
+            description: "Write a file as an act: a ticket, and the digest of what was written.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "path": { "type": "string" },
+                    "content": { "type": "string" },
+                    "ticket": { "type": "string" }
+                },
+                "required": ["path", "content", "ticket"]
+            }),
+        },
+        Tool {
+            name: "list_dir",
+            description: "List a directory as an act: names, sizes and a digest over the sorted listing itself.",
+            input_schema: json!({
+                "type": "object",
+                "properties": { "path": { "type": "string" }, "ticket": { "type": "string" } },
+                "required": ["path", "ticket"]
+            }),
+        },
+        Tool {
+            name: "search",
+            description: "Search file contents as an act. A search is a read, so it takes the same ticket and returns a digest over its hits.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "pattern": { "type": "string" },
+                    "path": { "type": "string" },
+                    "ticket": { "type": "string" }
+                },
+                "required": ["pattern", "ticket"]
+            }),
+        },
+        Tool {
+            name: "run_script",
+            description: "Run a program as an act. No shell and no Python: a shell is refused outright so no intermediate layer can rewrite a command string.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "program": { "type": "string" },
+                    "args": { "type": "array", "items": { "type": "string" } },
+                    "ticket": { "type": "string" }
+                },
+                "required": ["program", "ticket"]
+            }),
+        },
+        Tool {
             name: "transcript",
             description: "Read the workspace conversation. Every line carries its own BLAKE3 digest, so a line edited after the fact is refused by name instead of shown as if it were said.",
             input_schema: json!({
@@ -394,6 +451,34 @@ pub fn call(name: &str, arguments: &Value) -> Value {
                                         "detail": format!("{from} to {to} was not recorded") }),
             }
         }
+        // The act path, ported from the legacy kit. These five are the block that closed the largest gap: measured
+        // before they existed, the two kits shared zero tools and these were why.
+        "read_file" => crate::act::read(
+            arguments.get("path").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "write_file" => crate::act::write(
+            arguments.get("path").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("content").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "list_dir" => crate::act::list(
+            arguments.get("path").and_then(Value::as_str).unwrap_or("."),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "search" => crate::act::search(
+            arguments.get("pattern").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("path").and_then(Value::as_str).unwrap_or("."),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "run_script" => crate::act::run(
+            arguments.get("program").and_then(Value::as_str).unwrap_or(""),
+            &arguments.get("args").and_then(Value::as_array)
+                .map(|rows| rows.iter().filter_map(|row| row.as_str().map(str::to_string))
+                    .collect::<Vec<String>>())
+                .unwrap_or_default(),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+        ),
         "world" => {
             // The panorama layout pass, computed from the real screen size and the real insets. The panels are the
             // workspace's own three: the pad, the conversation, the register.
