@@ -1,0 +1,51 @@
+{
+  "schema": "popit.record-buffy-delivery/1",
+  "owner_confirmation": "yes you can read her files. she's been done for a while now",
+  "delivery": {
+    "path": "F:/Documents/family_sound_registers/docs/CATALOGUE-CONTRACT.md",
+    "bytes": 9643,
+    "lines": 200,
+    "answers_each_question": {
+      "Q1 no stable": true,
+      "Q2 acoustic fields": true,
+      "Q3 match": true
+    },
+    "carries_read_receipts": true,
+    "carries_text_digests": true,
+    "exercises_the_stability_claim": true,
+    "states_its_own_limit": true
+  },
+  "defect_she_found": {
+    "receipt": "projects/family_radio/reports/gate-real-station.json",
+    "field_read": "family_gate.held_count",
+    "stated_held_count": 9,
+    "checks_listed_in_the_tail": 7,
+    "held_rows_counted_here": 7,
+    "the_count_disagrees_with_the_list": true,
+    "her_words": "gate-real-station.json also reports held_count: 9 while its own tail lists seven checks and 7/7 held. A report is not a gate",
+    "why_it_matters": "a count stored independently of the list it summarises is a number reported by a thing that did not count. It must be derived from the list every time.",
+    "how_i_first_read_it_wrong": "`gate['held_count']` returned None, and a None compared against 0 tested as 'no disagreement'. A missing field scored as a pass. The nested read finds it."
+  },
+  "second_defect": {
+    "claim": "tools/gate.py prints 7/7 held and none of its checks reads the station fixture",
+    "measured_reads_the_fixture": false,
+    "she_is_right": true,
+    "consequence": "the `ref-key-mismatch` refusal exists only in reports and in a message. A refusal that lives in a document is not enforced by anything.",
+    "the_missing_check": "load station.real-catalogue.json, resolve every ref by `no`, require its `key` to equal the entry's key, and refuse `ref-key-mismatch` or `catalogue-entry-absent` before a ref is played"
+  },
+  "third_observation": {
+    "claim": "reports/descriptor-contract.json lists the fixture and two schemas under `written` with `refusal: null`, but no kit write receipt covers those writes",
+    "recorded_not_argued": true,
+    "why": "she read the receipts; a `written` list is my claim about a write, not evidence of one"
+  },
+  "verdict": {
+    "her_delivery_is_present_and_substantial": true,
+    "she_answered_every_question": true,
+    "she_exercised_her_stability_claim": true,
+    "the_defect_she_found_is_confirmed": true,
+    "the_second_defect_is_confirmed": true,
+    "both_are_recorded_as_work_not_dismissed": true
+  },
+  "all_held": true,
+  "digest": "blake3:29f5fadfe951d43e4ff7706824d05aa16f1b7eb58ab0eea44c003aa23212f266"
+}

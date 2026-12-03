@@ -1,0 +1,39 @@
+{
+  "schema": "popit.carry-framework-register/1",
+  "targets": [
+    "AGENTS.md",
+    "projects/cua_clientside_control/AGENTS.md"
+  ],
+  "not_touched": "the 55 family projects. A rule that says 'no sweeping change' is not obeyed by sweeping 55 checkouts with it.",
+  "written": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 48866,
+      "refusal": null,
+      "reread_carries_it": true,
+      "grew_by": 2719
+    },
+    {
+      "path": "projects/cua_clientside_control/AGENTS.md",
+      "bytes": 21064,
+      "refusal": null,
+      "reread_carries_it": true,
+      "grew_by": 2719
+    }
+  ],
+  "advisory_status": {
+    "is_a_gate": false,
+    "why_not": "no C/C++ or gpui surface exists in this checkout, so a 'no new Python file' check would be red on every run and would be ignored",
+    "what_it_becomes": "a gate that refuses a new Python probe once the framework carries work",
+    "stated_in_the_section": true
+  },
+  "verdict": {
+    "every_target_carries_the_register": true,
+    "nothing_outside_this_office_was_touched": true,
+    "the_five_rules_are_present": true,
+    "the_boundary_line_is_present": true,
+    "advisory_status_is_stated_rather_than_disguised": true
+  },
+  "all_held": true,
+  "digest": "blake3:ccbeaf12eee6444fba4c86abafd1e611e24ec6cb4307f99882f277dd2c68cc30"
+}

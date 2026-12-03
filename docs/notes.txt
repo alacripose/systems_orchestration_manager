@@ -1,0 +1,35 @@
+Tesla Reality View (introduced with FSD v15 starting November 21, 2026) is a real-time, AI-generated 3D bird's-eye visualization of the road around your car. Check out the Not a Tesla App FSD v15 Reality View Breakdown for a full walkthrough.
+
+How It Works Under the Hood
+
+• Shared Vision Encoder: Eight exterior cameras feed video into a universal vision encoder updating at ~18 Hz, producing visual features shared across FSD, Robotaxi, and Optimus.
+• Painter Model (~1B Parameters): Instead of stitching together explicit object detections or running a traditional game engine, a generative model (~1B parameters) reuses the vision encoder's features and refines the previous frame using single-step generation (MeanFlow) in 8-bit integer math.
+• Compute & Frame Rate: Runs on roughly half of one AI4 (HW4) neural accelerator, generating bursts of 8 frames that play back at 36 fps while actually using less compute than the prior visualization stack.
+
+Key Features & Rollout
+
+• Virtual Camera & Views: Streams a live overhead/drone-like perspective from an arbitrary virtual camera above the vehicle. Supports fullscreen, map/split views, and a Quiet Mode that strips animations down to core info.
+• Driving & Navigation Cues: Shows planned paths, upcoming navigation turns/chevrons, Autopark spot selection, and speed camera slowdowns.
+• Hardware & Release Timing: Built for AI4 / HW4 vehicles; initial FSD v15 early access rolled out November 21, 2026, with a broader/holiday rollout slated for December 2026.
+
+Quirks, Latency, and Tradeoffs
+
+• ~1-Second Delay: Because the model encodes, plans, and paints frames, the screen sits roughly a second behind real time—meaning you always need to watch the actual road rather than the screen.
+• Generative Artifacts & Hallucinations: Because it paints an approximate scene rather than a 3D scan or raw sensor dump, it can invent unseen details (like roofs or hidden areas) and show artifacts like smearing pedestrians, wobbly lines, or melting distant objects. For more real-world clips of weather and crowds, see the Basenor FSD v15 Reality View Rendering Guide.
+Watch these breakdowns to see how the vision encoder, painter model, and 36 fps virtual camera behave on real streets:
+9:39
+How Tesla Reality View Works
+10K views · 3 days ago
+YouTube · Jia-Bin Huang
+Tesla's Reality View uses an AI model, trained on millions of videos, to generate 3D street views from 8 cameras at 36 fps.
+4m
+Tesla Built a God's Eye View of Your Car. Here's How It Works.
+359K views · 9 days ago
+YouTube · Bilawal Sidhu
+Tesla's "reality view" fuses all car cameras into a 360-degree "drone view" using diffusion, not a game engine, with minimal compute.
+12:04
+How Tesla's FSD v15 Reality View Actually Works
+9.6K views · 6 days ago
+YouTube · Explaining Tech Like You're Five
+Tesla FSD Reality View makes your car see the world like a video game ... breakdown is for anyone curious about the tech inside their Tesla ...
+Are you looking to dig deeper into the AI model architecture (like the vision encoder and MeanFlow generation), hardware compatibility for a specific Tesla, or practical driving quirks like the 1-second lag?

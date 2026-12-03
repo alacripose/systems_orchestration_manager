@@ -128,3 +128,48 @@ don’t prematurely abstract. don’t write code if someone else already did it 
 **Current work, current step:** a-engine-tunnel-session=held, b-civ01-store=held, c-popit-package-and-desk=held.
 **Header digest:** `blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4`
 **family-permanent-fixture:end**
+
+## 2026-12-02 — the family framework register (advisory)
+
+**Owner register, verbatim:** *"with the framework in notes.txt w will no longer author python probes or
+scripts entirely and edit_files must work through the devkit. The ui must still use the popit-shell contour
+but use gpui and the linked framework and cua will never be allowed to run through python from there on. The
+family upgrade will use toast.html from the popit-shell as it's idea but we will also no longer allow raw html
+ever again from windows or applications, using the families existing openlock shell panorama system alongside
+the popit-shell 9-slice ui framework."*
+
+**And the limit, in the same breath:** *"that's not an authorization to push a massive sweeping change to the
+family but it should begin to shape everything from how you work, updating family systems as you work, so when
+the debian system get's it's upgrade, it can start participating in work with you on another harness."*
+
+### The five rules
+
+| rule | what it replaces |
+|---|---|
+| no new Python probes or scripts | the kept-`.py`-under-`probes/` form is now legacy |
+| `edit_files` works through the devkit | a write that lands beside the kit |
+| the UI keeps the popit-shell contour, on **gpui** | the current web surface substrate |
+| CUA never runs through Python | `cua.py` and the Python driver path |
+| no raw HTML from windows or applications | hand-authored html; instead the **openlock shell panorama system** plus the **popit-shell 9-slice UI framework**. `toast.html` is the idea for the notification surface, not the mechanism |
+
+### The boundary
+
+**A Python probe may record that the framework is required. It may not be the framework.**
+
+Probes already written are kept — a probe is never deleted, and they are the evidence for everything recorded
+in this office. What is not allowed is a **new capability** added in Python. Recording this register required
+a Python probe; that is the boundary crossing, and it is the last one.
+
+### Advisory, and what it will become
+
+This section is advisory because there is no C/C++ or gpui surface in this checkout yet. A check "no new
+Python file exists" would be red on every run until the framework lands, and a permanently red check is
+ignored. **It becomes a gate that refuses a new Python probe once the framework carries work.**
+
+### Why it points at Debian
+
+Two harnesses, desktop and Debian, working the same projects. A Python-only path cannot be picked up by a
+second harness with a different runtime, which is why the constraint is not mere tidiness.
+
+**Receipt:** `projects/cua_clientside_control/reports/framework-register.json`;
+**doc:** `projects/cua_clientside_control/docs/FRAMEWORK-REGISTER.md`.
