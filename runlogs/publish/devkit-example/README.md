@@ -101,3 +101,34 @@ script makes it easy to reach for plain HTTP, so this example has no code path t
 ## Licence
 
 MIT.
+
+## Python is never an execution surface
+
+This example is Rust and C because the family moved off Python as an execution surface. The rule, from the
+owner:
+
+> *"for any agents that want to use python for anything, they must have verifiably signed civilian axis tickets
+> across the entire civilians stack and stars, beyond the 9 axis ladders, they are only authorized to use python
+> code snippet packages, and python is never allowed to be an execution surface for projects, not even in system
+> orchestrator devkits."*
+
+So there is no `.py` file in this repository, and no script is the entry point. What the rule permits is a
+**snippet package**: inert code a typed act reads and evaluates under its own rules. What it forbids is an
+**execution surface**: a process that runs project logic.
+
+An agent may use Python only when all five hold, and each fails by name:
+
+| requirement | refusal |
+|---|---|
+| a verifiably signed civilian Axis ticket | `axis-ticket-absent`, `axis-ticket-unverified` |
+| covering the entire civilians stack | `civilian-stack-uncovered` |
+| and the star union, beyond the 9 axis ladders | `star-union-uncovered` |
+| Python used only as a snippet package | `python-execution-surface-refused` |
+| never as a project's execution surface | `python-execution-surface-refused` |
+
+**The star union is not a level.** A star belongs to the feature that carries it, so a five-star matrix display
+and a six-star receipt projection are both kept, with their project and file. No project's star is dropped
+because another project declares a different count. The coverage check is set-shaped for that reason: a count
+would let an agent with five stars on one project claim coverage of twenty.
+
+The framework carries this as `src/authorize.rs`, and its selftest requires every refusal above to fire.

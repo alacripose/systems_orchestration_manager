@@ -1,5 +1,5 @@
 {
-  "legacy_python": 535,
+  "legacy_python": 536,
   "policy": {
     "forbidden_extensions": [
       "py",

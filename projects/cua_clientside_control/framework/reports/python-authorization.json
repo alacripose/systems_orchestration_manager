@@ -1,0 +1,37 @@
+{
+  "schema": "popit.build-python-authorization/1",
+  "owner_policy": "for any agents that want to use python for anything, they must have verifiably signed civilian axis tickets across the entire civilians stack and stars, beyond the 9 axis ladders, they are only authorized to use python code snippet packages, and python is never allowed to be an execution surface for projects, not even in system orchestrator devkits",
+  "owner_correction": "Npo, the star system was upgraded past that with a star union",
+  "the_star_union": {
+    "what_it_is_not": "a level, a count, or a scalar",
+    "read_from": "popit-shell/runlogs/driver/staging/patch_audit_stars.py",
+    "verbatim": "A star belongs to the feature that carries it. Stars declared by different projects answer different questions, so they are added here with their project and file. No project's star is dropped because another project already declares a different count.",
+    "architecture_forbids": "Do not turn Axis into one scalar, a green/red boolean, a maximum, percentage or generic maturity score.",
+    "so_the_check_is": "set-shaped: every civilian project must contribute at least one star of its own"
+  },
+  "written": [
+    {
+      "path": "src/authorize.rs",
+      "bytes": 9876
+    }
+  ],
+  "devkit_example_outlined": true,
+  "build": {
+    "exit": 0,
+    "stderr_tail": " Aging,\n   |     ^^^^^\n...\n87 |     Frozen,\n   |     ^^^^^^\n   |\n   = note: `Reason` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: method `colour` is never used\n   --> src\\cursor.rs:117:12\n    |\n 90 | impl Reason {\n    | ----------- method in this implementation\n...\n117 |     pub fn colour(self) -> Rgb {\n    |            ^^^^^^\n\nwarning: fields `x` and `y` are never read\n   --> src\\cursor.rs:130:9\n    |\n128 | pub struct Halo {\n    |            ---- fields in this struct\n129 |     /// Position in surface pixels.\n130 |     pub x: f32,\n    |         ^\n131 |     pub y: f32,\n    |         ^\n    |\n    = note: `Halo` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: method `colour` is never used\n   --> src\\cursor.rs:145:12\n    |\n136 | impl Halo {\n    | --------- method in this implementation\n...\n145 |     pub fn colour(&self) -> Rgb {\n    |            ^^^^^^\n\nwarning: method `clear` is never used\n   --> src\\cursor.rs:190:12\n    |\n175 | impl Cursor {\n    | ----------- method in this implementation\n...\n190 |     pub fn clear(&mut self) {\n    |            ^^^^^\n\nwarning: method `ratio` is never used\n  --> src\\manifest.rs:37:12\n   |\n25 | impl Deadline {\n   | ------------- method in this implementation\n...\n37 |     pub fn ratio(&self, now_ms: u64) -> f32 {\n   |            ^^^^^\n\nwarning: field `label` is never read\n  --> src\\manifest.rs:50:9\n   |\n49 | pub struct Target {\n   |            ------ field in this struct\n50 |     pub label: String,\n   |         ^^^^^\n   |\n   = note: `Target` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: method `reason` is never used\n   --> src\\manifest.rs:104:12\n    |\n 85 | impl Act {\n    | -------- method in this implementation\n...\n104 |     pub fn reason(&self) -> crate::cursor::Reason {\n    |            ^^^^^^\n\nwarning: field `role` is never read\n  --> src\\stack.rs:12:9\n   |\n10 | pub struct Component {\n   |            --------- field in this struct\n11 |     pub name: &'static str,\n12 |     pub role: &'static str,\n   |         ^^^^\n   |\n   = note: `Component` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: `cua-clientside-control` (bin \"cua-gater\") generated 27 warnings\n    Finished `release` profile [optimized] target(s) in 2.63s\n"
+  },
+  "selftest": {
+    "exit": 0,
+    "tail": "stale-probe-reads-red                      #ff3d38\nheld      heat-ramp-is-monotone-toward-red           [51, 65, 102, 204, 255, 255]\nheld      alpha-reaches-zero-at-the-rim              0.0000\nheld      alpha-falls-outward                        0.34 > 0.13 > 0.00\nheld      an-unpermitted-act-draws-no-halo           Some(\"permission-prompt-absent\")\nheld      the-cursor-target-does-not-take-focus      focused=false\nheld      a-draw-failure-is-recorded-not-raised      gpu batch rejected\nheld      a-complete-act-is-permitted                Ok(())\nheld      permission-prompt-absent-fires             Err(\"permission-prompt-absent\")\nheld      an-empty-prompt-is-absent                  Err(\"permission-prompt-absent\")\nheld      focus-stolen-fires                         Err(\"focus-stolen\")\nheld      non-streamed-format-fires                  Err(\"non-streamed-format\")\nheld      probe-stale-fires-on-expiry                Err(\"probe-stale\")\nheld      an-unsigned-deadline-is-stale              Err(\"probe-stale\")\nheld      six-components-are-named                   6 components\nheld      nvbridge-is-in-the-stack                   nvbridge, Shokado, Bento, dl-openshell, gpui, popit-shell\nheld      every-component-carries-a-measurement      6 measured\nheld      the-path-is-longer-than-the-list           9 steps, 6 components\nheld      the-unjoined-stage-is-stated               Shokado SPIR-V -> nvbridge renderer\nheld      most-joins-are-measured                    3/4 verified\n\n46/46 held\n"
+  },
+  "verdict": {
+    "the_authorization_module_is_written": true,
+    "the_five_refusals_are_added_to_the_result_type": true,
+    "the_star_union_is_set_shaped_not_a_level": true,
+    "the_devkit_example_outlines_it": true,
+    "it_compiles": true,
+    "every_authorization_refusal_fires": true
+  },
+  "all_held": true,
+  "digest": "blake3:dae6ce33d6fe4726352b78faddc302a01737930dce92003296bd486f03bec689"
+}

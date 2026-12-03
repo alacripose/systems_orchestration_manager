@@ -36,6 +36,18 @@ pub enum Refusal {
     ProbeUnsigned,
     /// The driver returned a result the caller did not ask for.
     TransportRefused { code: String },
+
+    /// No Axis ticket at all.
+    AxisTicketAbsent,
+    /// A ticket that did not verify.
+    AxisTicketUnsigned { id: String },
+    /// A ticket that does not cover every civilian project.
+    CivilianStackUncovered { missing: Vec<String> },
+    /// The star union does not cover the civilian stack.
+    StarUnionUncovered { covered: usize, required: usize },
+    /// Python offered as an execution surface for a project.
+    PythonExecutionSurface { at: String },
+
 }
 
 impl Refusal {
@@ -52,6 +64,12 @@ impl Refusal {
             Refusal::ProbeStale { .. } => "probe-stale",
             Refusal::ProbeUnsigned => "probe-unsigned",
             Refusal::TransportRefused { .. } => "transport-refused",
+            Refusal::AxisTicketAbsent => "axis-ticket-absent",
+            Refusal::AxisTicketUnsigned { .. } => "axis-ticket-unverified",
+            Refusal::CivilianStackUncovered { .. } => "civilian-stack-uncovered",
+            Refusal::StarUnionUncovered { .. } => "star-union-uncovered",
+            Refusal::PythonExecutionSurface { .. } => "python-execution-surface-refused",
+
         }
     }
 
@@ -70,6 +88,18 @@ impl Refusal {
             }
             Refusal::ProbeUnsigned => "the probe did not sign both ends".to_string(),
             Refusal::TransportRefused { code } => format!("the driver refused: {code}"),
+            Refusal::AxisTicketAbsent => "no signed civilian Axis ticket".to_string(),
+            Refusal::AxisTicketUnsigned { id } => format!("ticket {id} did not verify"),
+            Refusal::CivilianStackUncovered { missing } => {
+                format!("{} civilian project(s) uncovered: {}", missing.len(), missing.join(", "))
+            }
+            Refusal::StarUnionUncovered { covered, required } => {
+                format!("star union covers {covered} of {required} project(s)")
+            }
+            Refusal::PythonExecutionSurface { at } => {
+                format!("python at {at} would be an execution surface")
+            }
+
         }
     }
 }

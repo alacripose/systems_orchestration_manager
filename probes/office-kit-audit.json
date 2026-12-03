@@ -2,11 +2,11 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 935,
-    "head": "blake3:73b5e75c94b233b24fb160d34e9349675cc2af5e5720ecab8258727879eb39e2",
+    "rows": 954,
+    "head": "blake3:4e8d63e6c2bc0db02bb299e8519922c730e61c220c301292f7c83c10d9d7c37c",
     "by_kind": {
-      "act": 448,
-      "call": 469,
+      "act": 452,
+      "call": 484,
       "collision": 16,
       "retraction": 1,
       "turn": 1
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "935 rows, head blake3:73b5e75c94b233b24fb",
+      "detail": "954 rows, head blake3:4e8d63e6c2bc0db02bb",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=448 call=469",
+      "detail": "act=452 call=484",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": false,
-      "detail": "232 accounted, 1 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md']",
+      "detail": "245 accounted, 312 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md', 'projects/cua_clientside_control/framework/.gitignore', 'projects/cua_clientside_control/framework/Cargo.lock', 'projects/cua_clientside_control/framework/gater-err.log']",
       "code": "act-outside-kit"
     },
     {
@@ -55,5 +55,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:4df9a0184ed953960b18ae13711fb3b99b7ada9379c657b351185372ffdad17a"
+  "digest": "blake3:fdfef851f44eccd51cf791608c502f987b969500718980c6aad613c2b5e15b7c"
 }

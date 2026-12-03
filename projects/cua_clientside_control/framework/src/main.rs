@@ -3,6 +3,7 @@
 //! Two modes. `selftest` proves every refusal fires. With no argument it runs as the server and stays up, which
 //! is what "persistent" means: a check that only runs when remembered is the failure this office keeps recording.
 mod adapt;
+mod authorize;
 mod contour;
 mod cursor;
 mod manifest;
@@ -22,8 +23,9 @@ fn main() {
             // They report `adapt::Row`, which carries a Refusal on failure; `result::selftest` and
             // `gater::selftest` report the simpler tuple. Convert at this boundary rather than teaching either
             // side the other's shape: a row that failed keeps its refusal in the detail, so nothing is lost.
-            let merged = contour::selftest()
+            let merged = authorize::selftest()
                 .into_iter()
+                .chain(contour::selftest())
                 .chain(cursor::selftest())
                 .chain(manifest::selftest())
                 .chain(stack::selftest());
