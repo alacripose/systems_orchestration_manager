@@ -1,0 +1,13 @@
+{
+  "schema": "popit.cua-gater-policy/1",
+  "why": "The framework's refusal policy, on disk so it is reviewable rather than compiled in.",
+  "forbidden_extensions": ["py", "pyc", "ipynb"],
+  "interpolation_markers": ["$(", "`", "${", "&& bash", "bash -lc", "bash -c", "sh -c"],
+  "require_ticket": true,
+  "evidence": {
+    "python_shell": "273 Python probes in this office and no framework artefact",
+    "interpolation": "commit 702de6d: the message describing this fault was corrupted by it",
+    "untyped_return": "devkit/prose.py check() returned prose-checker-absent, read as clean"
+  },
+  "legacy": "existing probes are kept and reported as a count, never deleted"
+}

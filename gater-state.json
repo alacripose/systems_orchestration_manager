@@ -1,0 +1,24 @@
+{
+  "legacy_python": 535,
+  "policy": {
+    "forbidden_extensions": [
+      "py",
+      "pyc",
+      "ipynb"
+    ],
+    "interpolation_markers": [
+      "$(",
+      "`",
+      "${",
+      "; \\",
+      "&& bash",
+      "bash -lc",
+      "bash -c",
+      "sh -c"
+    ],
+    "require_ticket": true
+  },
+  "refusals": 0,
+  "schema": "popit.cua-gater/1",
+  "verdicts": 0
+}

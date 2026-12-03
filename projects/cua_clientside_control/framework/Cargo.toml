@@ -1,0 +1,18 @@
+[package]
+name = "cua-clientside-control"
+version = "0.1.0"
+edition = "2021"
+description = "The clientside CUA control: typed refusals, a halo cursor, and a persistent MCP gater."
+license = "MIT"
+
+[[bin]]
+name = "cua-gater"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+blake3 = "1"
+
+[profile.release]
+opt-level = 2

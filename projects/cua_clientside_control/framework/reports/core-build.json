@@ -1,0 +1,70 @@
+{
+  "schema": "popit.build-framework-core/1",
+  "owner_instruction": "yes 1 because you'll have to start using the devit example yourself by merging it's changes into the family and refuse implementations of python shells using a persistent mcp gater",
+  "the_three_decisions": [
+    {
+      "from_the_instruction": "start using the devkit example yourself",
+      "decision": "the example is the framework, not a demo; its modules are the office's own surface"
+    },
+    {
+      "from_the_instruction": "merging its changes into the family",
+      "decision": "one artefact; family-devkits-do-not-drift applies to what this office ships"
+    },
+    {
+      "from_the_instruction": "refuse python shells using a persistent mcp gater",
+      "decision": "a long-lived process with a state file and a ledger, not a document that says probes will be checked"
+    }
+  ],
+  "type_surface": {
+    "only_shape": "Result<T, Refusal>",
+    "no_option": true,
+    "no_bare_value": true,
+    "why": "devkit/prose.py returned a problems list rather than a verdict, so prose-checker-absent and a clean result shared one shape and a caller scored the prose clean"
+  },
+  "written": [
+    {
+      "path": "Cargo.toml",
+      "bytes": 373,
+      "refusal": null
+    },
+    {
+      "path": "src/result.rs",
+      "bytes": 6462,
+      "refusal": null
+    },
+    {
+      "path": "src/gater.rs",
+      "bytes": 10065,
+      "refusal": null
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 5077,
+      "refusal": null
+    },
+    {
+      "path": "policy.json",
+      "bytes": 674,
+      "refusal": null
+    }
+  ],
+  "build": {
+    "exit": 0,
+    "stderr_tail": " Compiling rustversion v1.0.23\n   Compiling quote v1.0.47\n   Compiling unicode-ident v1.0.27\n   Compiling shlex v2.0.1\n   Compiling find-msvc-tools v0.1.16\n   Compiling serde_core v1.0.229\n   Compiling zmij v1.0.23\n   Compiling serde v1.0.229\n   Compiling serde_json v1.0.154\n   Compiling arrayvec v0.7.9\n   Compiling cpufeatures v0.3.1\n   Compiling itoa v1.0.19\n   Compiling memchr v2.8.3\n   Compiling cfg-if v1.0.5\nkache: cache hits are restored by COPY because the cache and build tree are on different volumes (C:\\ vs F:\\), and copy-on-write block-cloning cannot span volumes \u2014 so they do not share storage blocks, roughly doubling disk for cached content. Put the cache and build dir on the SAME volume (ideally a ReFS Dev Drive) for zero-copy dedup. If this layout is intentional, silence this advice with `[cache] storage_layout_advice = false` (clone faults are still reported).\n         cache blob:   C:/kache\\store\\blobs\\f2\\f2f7aabacecf20b874fbb2cf48428e5ce2d53881111c150a2189e139f2d9ad35\n         build output: F:\\Documents\\systems_orchestration_manager\\projects\\cua_clientside_control\\framework\\target\\release\\deps\\libshlex-774284f130671ede.rmeta\n   Compiling cc v1.12.0\n   Compiling blake3 v1.8.9\n   Compiling constant_time_eq v0.6.2\n   Compiling syn v3.0.10\n   Compiling serde_derive v1.0.229\n   Compiling cua-clientside-control v0.1.0 (F:\\Documents\\systems_orchestration_manager\\projects\\cua_clientside_control\\framework)\n    Finished `release` profile [optimized] target(s) in 29.86s\n"
+  },
+  "selftest": {
+    "exit": 0,
+    "out": "held      every-refusal-has-a-distinct-code          10 codes for 10 variants\nheld      all-codes-are-reachable                    10 declared, 10 produced\nheld      every-refusal-explains-itself              10 details\nheld      a-success-carries-a-value                  Ok(7) is not a problems list\nheld      gater-starts                               policy loaded\nheld      a-python-shell-is-refused                  Ok(Verdict { allowed: false, code: Some(\"python-shell-refused\"), detai\nheld      python-in-the-path-is-refused              Ok(Verdict { allowed: false, code: Some(\"python-in-the-path-refused\"),\nheld      an-unticketed-act-is-refused               Err(NotTicketed { act: \"act/tls.json\" })\nheld      an-interpolated-command-is-refused         Ok(Verdict { allowed: false, code: Some(\"shell-interpolation-refused\")\nheld      a-plain-command-is-allowed                 Ok(Verdict { allowed: true, code: None, detail: \"no interpolating cons\nheld      a-typed-act-with-a-ticket-is-allowed       Ok(Verdict { allowed: true, code: None, detail: \"a typed act with a ti\n\n11/11 held\n"
+  },
+  "verdict": {
+    "the_framework_tree_is_written": true,
+    "it_compiles": true,
+    "every_refusal_fires": true,
+    "there_is_no_option_return_in_the_public_surface": true,
+    "the_gater_is_persistent": true,
+    "the_gater_refuses_python_shells": true,
+    "legacy_python_is_counted_not_deleted": true
+  },
+  "all_held": true,
+  "digest": "blake3:1ffd9d34c73ebbfb4c8bc1469cc34fcdd9b945ad52c1082153274d8b7c40fe76"
+}

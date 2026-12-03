@@ -1,0 +1,97 @@
+{
+  "schema": "popit.record-gater-running/1",
+  "owner_instruction": "refuse implementations of python shells using a persistent mcp gater",
+  "why_running_matters": "a framework that compiles is not a framework that is in the path. family_radio/tools/gate.py printed 7/7 held while none of its checks read the station fixture, and a report is not a gate.",
+  "process": {
+    "running": true,
+    "pid": "13180",
+    "binary": "projects\\cua_clientside_control\\framework\\target\\release\\cua-gater.exe"
+  },
+  "state": {
+    "legacy_python": 0,
+    "forbidden_extensions": [
+      "py",
+      "pyc",
+      "ipynb"
+    ],
+    "interpolation_markers": 8
+  },
+  "judgements": [
+    {
+      "args": [
+        "--candidate",
+        "../../probes/build_framework_core.py"
+      ],
+      "exit": 1,
+      "stdout": "refused python-shell-refused ../../probes/build_framework_core.py is a .py file",
+      "refused": true
+    },
+    {
+      "args": [
+        "--candidate",
+        "src/result.rs",
+        "--ticket",
+        "T-1"
+      ],
+      "exit": 0,
+      "stdout": "held allowed a typed act with a ticket",
+      "refused": false
+    },
+    {
+      "args": [
+        "--candidate",
+        "probes/x.py",
+        "--ticket",
+        "T-1"
+      ],
+      "exit": 1,
+      "stdout": "refused python-shell-refused probes/x.py is a .py file",
+      "refused": true
+    },
+    {
+      "args": [
+        "--command",
+        "bash -lc \"if x; then echo $(stat -c %s f); fi\""
+      ],
+      "exit": 1,
+      "stdout": "refused shell-interpolation-refused contains \"$(\", which a shell layer can rewrite",
+      "refused": true
+    },
+    {
+      "args": [
+        "--command",
+        "cua-gater judge --candidate src/result.rs --ticket T-1"
+      ],
+      "exit": 0,
+      "stdout": "held allowed no interpolating construct",
+      "refused": false
+    }
+  ],
+  "the_limitation": {
+    "claim": "refuse implementations of python shells",
+    "honoured_in_this_sense": "the gate exists, runs as a persistent process, and refuses a .py candidate or an interpolated command when asked",
+    "NOT_yet_honoured_in_this_sense": "nothing forces a probe to ask. A Python script can still run without calling `cua-gater judge`, so an unasked probe is not blocked by the operating system.",
+    "what_that_would_need": [
+      "a wrapper on python.exe",
+      "an ACL on the probe directory",
+      "moving the act path so the kit's own call goes through the gater"
+    ],
+    "why_it_is_recorded": "calling the gate enforced on the strength of a running process would be the half-truth this office keeps finding"
+  },
+  "counts": {
+    "judged": 5,
+    "refused": 3,
+    "held": 2
+  },
+  "verdict": {
+    "the_gater_process_is_running": true,
+    "it_wrote_its_state_file": true,
+    "it_refuses_a_python_shell": true,
+    "it_refuses_an_interpolated_command": true,
+    "it_allows_a_typed_act_with_a_ticket": true,
+    "the_limitation_is_recorded_rather_than_hidden": true,
+    "the_legacy_population_is_counted_not_claimed_absent": true
+  },
+  "all_held": true,
+  "digest": "blake3:c25cd184d5ed1b7e54c242eb2e831fda9ebc46b596ce3db0f0823276d80d03f2"
+}

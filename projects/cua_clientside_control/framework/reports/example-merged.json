@@ -1,0 +1,75 @@
+{
+  "schema": "popit.merge-example-into-framework/1",
+  "owner_instruction": "you'll have to start using the devit example yourself by merging it's changes into the family",
+  "merges": [
+    "contour",
+    "cursor",
+    "manifest",
+    "stack"
+  ],
+  "does_not_merge": {
+    "envelope": "dual-signing is the example's teaching material, not this control's job",
+    "transport": "the example's TLS refusal; this framework takes transport from the gater",
+    "surface": "the example's window; this control's surface is the permission prompt"
+  },
+  "why_the_modules_are_adapted_not_copied": "the example reports a selftest as (bool, name, detail). That tuple is the untyped shape this framework refuses, so merged modules return Row and a failing row carries a Refusal.",
+  "written": [
+    {
+      "path": "src/adapt.rs",
+      "bytes": 1460
+    },
+    {
+      "path": "src/contour.rs",
+      "bytes": 11807,
+      "adapted_from": "runlogs\\publish\\devkit-example\\src\\contour.rs"
+    },
+    {
+      "path": "src/cursor.rs",
+      "bytes": 9114,
+      "adapted_from": "runlogs\\publish\\devkit-example\\src\\cursor.rs"
+    },
+    {
+      "path": "src/manifest.rs",
+      "bytes": 5894,
+      "adapted_from": "runlogs\\publish\\devkit-example\\src\\manifest.rs"
+    },
+    {
+      "path": "src/stack.rs",
+      "bytes": 4447,
+      "adapted_from": "runlogs\\publish\\devkit-example\\src\\stack.rs"
+    }
+  ],
+  "refused_to_merge": [
+    {
+      "module": "envelope",
+      "why": "dual-signing is the example's teaching material, not this control's job"
+    },
+    {
+      "module": "transport",
+      "why": "the example's TLS refusal; this framework takes transport from the gater"
+    },
+    {
+      "module": "surface",
+      "why": "the example's window; this control's surface is the permission prompt"
+    }
+  ],
+  "declared_modules": [
+    "adapt",
+    "contour",
+    "cursor",
+    "manifest",
+    "stack"
+  ],
+  "build": {
+    "exit": 101,
+    "stderr_tail": "------------------- expected `bool`, found `&'static str`\n    |\nnote: function defined here\n   --> src\\adapt.rs:32:8\n    |\n 32 | pub fn require(check: &'static str, ok: bool, detail: impl Into<String>) -> Row {\n    |        ^^^^^^^\nhelp: swap these arguments\n    |\n 99 ~     rows.push(require(\n100 +         \"the-path-is-longer-than-the-list\",\n101 +         PATH.len() > STACK.len(),\n102 +         format!(\"{} steps, {} components\", PATH.len(), STACK.len()),\n103 ~     ));\n    |\n\nerror[E0308]: arguments to this function are incorrect\n   --> src\\stack.rs:107:15\n    |\n107 |     rows.push(require(\n    |               ^^^^^^^\n108 |         JOINS.iter().any(|(_, join)| *join == Join::NotJoined),\n    |         ------------------------------------------------------ expected `&'static str`, found `bool`\n109 |         \"the-unjoined-stage-is-stated\",\n    |         ------------------------------ expected `bool`, found `&'static str`\n    |\nnote: function defined here\n   --> src\\adapt.rs:32:8\n    |\n 32 | pub fn require(check: &'static str, ok: bool, detail: impl Into<String>) -> Row {\n    |        ^^^^^^^\nhelp: swap these arguments\n    |\n107 ~     rows.push(require(\n108 +         \"the-unjoined-stage-is-stated\",\n109 +         JOINS.iter().any(|(_, join)| *join == Join::NotJoined),\n110 +         JOINS.iter().filter(|(_, join)| *join == Join::NotJoined)\n111 +             .map(|(name, _)| *name).collect::<Vec<_>>().join(\", \"),\n112 ~     ));\n    |\n\nerror[E0308]: arguments to this function are incorrect\n   --> src\\stack.rs:115:15\n    |\n115 |     rows.push(require(verified >= 3, \"most-joins-are-measured\",\n    |               ^^^^^^^ -------------  ------------------------- expected `bool`, found `&'static str`\n    |                       |\n    |                       expected `&'static str`, found `bool`\n    |\nnote: function defined here\n   --> src\\adapt.rs:32:8\n    |\n 32 | pub fn require(check: &'static str, ok: bool, detail: impl Into<String>) -> Row {\n    |        ^^^^^^^\nhelp: swap these arguments\n    |\n115 -     rows.push(require(verified >= 3, \"most-joins-are-measured\",\n116 -                format!(\"{verified}/{} verified\", JOINS.len())));\n115 +     rows.push(require(\"most-joins-are-measured\", verified >= 3, format!(\"{verified}/{} verified\", JOINS.len())));\n    |\n\nSome errors have detailed explanations: E0308, E0425.\nFor more information about an error, try `rustc --explain E0308`.\nerror: could not compile `cua-clientside-control` (bin \"cua-gater\") due to 36 previous errors\n"
+  },
+  "verdict": {
+    "the_adapter_is_written": true,
+    "all_four_modules_merged": true,
+    "the_non_merging_modules_are_refused_by_name": true,
+    "the_framework_compiles_with_them": false
+  },
+  "all_held": false,
+  "digest": "blake3:bcd85b09faf21dd84e313aa745e7ede9978ba2ce742ee5bc5038c3b7fb1d9eab"
+}

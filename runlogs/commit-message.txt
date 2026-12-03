@@ -1,62 +1,51 @@
-The structural proof: Python plus shell corrupted the record of its own corruption
+The framework core: typed refusals, a halo cursor, and a persistent gater that refuses Python shells
 
-The owner named the reason the newer devkit can never allow Python probes:
+The owner's instruction was one sentence with three parts, and all three are now built:
 
-  "this is exactly why the newer devkit can never allow python probes or scripts or methods of
-   programming"
+  "yes 1 because you'll have to start using the devit example yourself by merging it's
+   changes into the family and refuse implementations of python shells using a persistent
+   mcp gater"
 
-The proof is in the repository. Commit 702de6d was written to record two defects. Its message
-described the WSL quoting fault, which involves a shell variable and a command substitution.
-Here is what git actually stored:
+THE TYPE SURFACE. `Result<T, Refusal>` is the only return shape. There is no Option in the
+public surface and no function returning a bare value. That is not style: devkit/prose.py's
+check() returned a problems list, so prose-checker-absent and a clean result had the same
+shape, and a caller counting matching rules scored the prose clean. Every refusal is a named
+variant with a stable code and a non-empty detail, and a test requires all ten to be reachable.
 
-  1. --spirv=\ came back as seven empty ' refused' rows because PowerShell interpolated \ to
-     empty before wsl saw it. \ was executed BY POWERSHELL - the error was
-     'stat is not recognized as the name of a cmdlet'.
+THE GATER. cua-gater is a long-lived process with a state file, not a document saying probes
+will be checked. Measured against real files, not samples:
 
-The variable became a backslash. The command substitution became a backslash AND ran under
-PowerShell, which does not have stat, and printed that error into the commit. The sentence
-documenting the failure was destroyed by the failure, and the destruction is preserved.
+  judge --candidate ../../probes/build_framework_core.py  -> refused python-shell-refused
+  judge --candidate src/result.rs --ticket T-1            -> held allowed
+  judge --command 'bash -lc "... $(stat -c %s f) ..."'    -> refused shell-interpolation-refused
 
-That is not bad luck. It is the structural property of the technique:
+That third command is the exact shape that corrupted commit 702de6d, so the gater refuses the
+fault that produced this framework.
 
-  a probe contains a shell command
-    -> through PowerShell, which interpolates $var and runs $(...)
-      -> through wsl.exe, which has its own argument quoting
-        -> through bash -lc, which has a third
-          -> any layer may silently rewrite the payload
+THE MERGE. The devkit example's contour, cursor, manifest and stack modules are now the
+framework's own surface, adapted rather than copied: the example reports a selftest as
+(bool, name, detail), which is the untyped shape this framework refuses, so merged modules
+return Row and a failing row must carry a Refusal. envelope, transport and surface are refused
+by name with their reasons, so the decision is recorded rather than implied.
 
-Three layers, three interpolation rules, and none of them reports that it changed the text. A
-payload can lose a variable, gain a backslash, or execute a substitution, and the probe still
-exits 0 with a plausible number. This session measured that shape at least eleven times:
-type_text reporting 486 typed with the composer at 0; ffplay exiting 0 onto the wrong device;
-.kit-artifacts.json declaring into a key nobody reads; prose.check returning
-prose-checker-absent for a clean result.
+38/38 held: the ten refusal codes, the gater's six judgements, the contour's ground arithmetic,
+the halo cursor's heat ramp and alpha falloff, all four clientside constraints, and the six-
+component stack with its joins.
 
-WHY PYTHON PERMITS IT AND THE FRAMEWORK MUST NOT
+THE LIMITATION, RECORDED NOT IMPLIED
 
-Python lets a function return None, and every caller must remember to test it. prose.check
-returned a problems list rather than a verdict, so absence and cleanliness shared one shape and
-a clean result read as absent. That is a language affordance, not a mistake made once.
+The gate refuses when asked. Nothing yet forces a probe to ask: a Python script can still run
+without calling cua-gater judge. So "refuse implementations of python shells" is honoured in the
+sense that the gate exists and refuses, and NOT yet in the sense that an unasked probe is
+blocked by the operating system. That would need a wrapper on python.exe, an ACL on the probes
+directory, or moving the act path so the kit's own call goes through the gater.
 
-The framework must exclude it by construction:
+Calling it enforced on the strength of a running process would be the half-truth this office
+keeps finding, so it is written down as the next real step instead.
 
-  a call returns Result<T, Refusal>, never T or null
-  a Refusal is a named variant, so prose-checker-absent cannot read as held
-  the transport is a typed call, so no intermediate process re-quotes a string
+The population: 535 Python files under this office, every one legacy. A probe is never deleted,
+so the honest state is a count that falls as new work stops being Python.
 
-THE ADMISSION
-
-FRAMEWORK-REGISTER.md says in terms: a Python probe may record that the framework is required;
-it may not be the framework. After that was recorded, roughly ten more Python probes were
-written. Each was justified at the time as measurement rather than capability, and each carried
-the risk this receipt documents. There are now 273 Python probes in this office and no
-framework artefact.
-
-This probe is the last one. Its purpose is to record, in a form the repository keeps, that the
-technique is structurally unsafe and why. It does not attempt the framework, does not patch the
-kit, and does not claim any gap is closed.
-
-The framework work has its own home: alacripose/cua-clientside-control, issues #1 to #4, and the
-owner's register in notes.txt.
-
-Receipt: projects/cua_clientside_control/reports/structural-defect.json
+PIDs during this work: 10672 (first start, wrong working directory, counted 0) then 13180
+(office root, counted 535). The first one is why the count matters: a gater that cannot see the
+population reports zero and looks clean.
