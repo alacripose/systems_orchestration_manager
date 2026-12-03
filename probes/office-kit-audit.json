@@ -2,12 +2,12 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 806,
-    "head": "blake3:bf8983e46bcda7a035fdf5b468952334329890dd783d294f35ffe4bd00a68eb2",
+    "rows": 868,
+    "head": "blake3:9b08037903fb86382d49daff581ca10b81b757429cc7d88d6b20d1c8b602d916",
     "by_kind": {
-      "act": 421,
-      "call": 373,
-      "collision": 10,
+      "act": 427,
+      "call": 426,
+      "collision": 13,
       "retraction": 1,
       "turn": 1
     }
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "806 rows, head blake3:bf8983e46bcda7a035f",
+      "detail": "868 rows, head blake3:9b08037903fb86382d4",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=421 call=373",
+      "detail": "act=427 call=426",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
-      "ok": true,
-      "detail": "218 accounted",
+      "ok": false,
+      "detail": "226 accounted, 1 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md']",
       "code": "act-outside-kit"
     },
     {
@@ -40,18 +40,20 @@
     {
       "check": "the out-of-kit pass is recorded as a collision",
       "ok": true,
-      "detail": "10 collision row(s)",
+      "detail": "13 collision row(s)",
       "code": "collision-record-lost"
     }
   ],
-  "passed": 5,
+  "passed": 4,
   "total": 5,
-  "refused": [],
-  "state": "held",
+  "refused": [
+    "act-outside-kit"
+  ],
+  "state": "refused",
   "probe_dir_exemption": {
     "dir": "probes/",
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:0310bbc4d440a901309598899932c08a761384b078d54b759f7c1258af4c4934"
+  "digest": "blake3:63be738fad1eb59f1648af503d6c4b64c36ee14c3ce14322023aea8666576fc7"
 }

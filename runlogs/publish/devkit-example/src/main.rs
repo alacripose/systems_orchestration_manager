@@ -1,0 +1,89 @@
+//! A signed, attested call, built the family way: one Rust binary, a gpui surface, TLS only, and the family
+//! contour and CUA halo cursor in code.
+//!
+//! Run `devkit-example selftest` to see every refusal fire. Run `devkit-example` with no arguments to open the
+//! window.
+mod contour;
+mod cursor;
+mod envelope;
+mod manifest;
+mod stack;
+mod surface;
+mod transport;
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match args.first().map(String::as_str) {
+        Some("selftest") => {
+            let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+            for row in envelope::selftest() {
+                rows.push((row.state == "held", row.check, row.detail));
+            }
+            for row in transport::selftest() {
+                rows.push((row.state == "held", row.check, row.detail));
+            }
+            rows.extend(contour::selftest());
+            rows.extend(cursor::selftest());
+            rows.extend(manifest::selftest());
+            rows.extend(stack::selftest());
+
+            for (held, check, detail) in &rows {
+                println!(
+                    "{:<9} {:<34} {}",
+                    if *held { "held" } else { "REFUSED" },
+                    check,
+                    detail
+                );
+            }
+            let refused = rows.iter().filter(|row| !row.0).count();
+            println!("\n{}/{} held{}", rows.len() - refused, rows.len(),
+                if refused == 0 { String::new() } else { format!(", {refused} refused") });
+            std::process::exit(if refused == 0 { 0 } else { 1 });
+        }
+        Some("verify") => {
+            let path = args.get(1).cloned().unwrap_or_else(|| "envelope.json".into());
+            match envelope::verify_file(&path) {
+                Ok(summary) => println!("held  {summary}"),
+                Err(refusal) => {
+                    println!("refused  {refusal}");
+                    std::process::exit(1);
+                }
+            }
+        }
+        Some("contour") => {
+            // Print the ground the contour derives, so the surface's own arithmetic is inspectable outside a
+            // window. This is the family ground with the family palette, not a hard-coded colour.
+            let theme = contour::Theme::fallback();
+            println!("roles:");
+            for role in contour::Role::ALL {
+                println!("  {:<22} {}", role.variable(), theme.get(role).to_hex());
+            }
+            println!("ground  {}  (derived from deep, not copied)",
+                     theme.ground().to_hex());
+            println!("frame   {}  stroke {} at {}px",
+                     theme.frame.name(), theme.frame.stroke().0, theme.frame.stroke().1);
+            println!("material {}  opacity {} rim {}",
+                     theme.material.name(), theme.material.layer().0, theme.material.layer().1);
+            println!("motion  {}  {}ms", theme.motion.name(), theme.motion_millis());
+        }
+        Some("stack") => {
+            println!("the family stack, and which joins are measured:\n");
+            for component in stack::STACK {
+                println!("  {:<14} {}", component.name, component.role);
+                println!("  {:<14} {}", "", component.measured);
+            }
+            println!("\n  the shader path:");
+            for step in stack::PATH {
+                println!("    {step}");
+            }
+            println!("\n  joins:");
+            for (name, join) in stack::JOINS {
+                println!("    {:<12} {name}", match join {
+                    stack::Join::Verified => "verified",
+                    stack::Join::NotJoined => "NOT JOINED",
+                });
+            }
+        }
+        _ => surface::run(),
+    }
+}

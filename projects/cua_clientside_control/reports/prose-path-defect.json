@@ -1,0 +1,187 @@
+{
+  "schema": "popit.record-prose-path-defect/1",
+  "owner_question": "the probes you're making with the debkit aren't flagging refusals for the family prose registry?",
+  "defect": {
+    "module": "devkit/prose.py",
+    "lines": [
+      "SHELL  = Path(__file__).resolve().parents[2]",
+      "FAMILY = SHELL.parent",
+      "GATE   = FAMILY / \"prose-fundamentals\" / \"tools\" / \"family_prose_gate.py\""
+    ],
+    "computed_here": "F:\\prose-fundamentals\\tools\\family_prose_gate.py",
+    "computed_exists": false,
+    "real_path": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+    "real_exists": true,
+    "why": "the kit resolves its scanner relative to its own checkout layout. In the source layout parents[2] is popit-shell; pinned into this office it is F:\\Documents, so GATE lands one directory level short and the scanner is never found.",
+    "the_consequence": "`_scanner()` returns None, `check()` returns a single `prose-checker-absent` row, and a caller counting problems concludes the prose is fine. A failed read reporting success, inside the check that exists to prevent exactly that.",
+    "the_fix_that_is_NOT_a_local_edit": "editing devkit/prose.py would diverge the office's pinned copy from the family superset and `family-devkits-do-not-drift` applies here. The defect is recorded and reported upstream."
+  },
+  "what_the_kit_returns": {
+    "problems": [
+      "prose-checker-absent: the fundamentals gate is not on disk"
+    ],
+    "reading": "one row, and it is about the scanner rather than the text. A caller that treats a non-empty problem list as a failure would go red for the wrong reason; a caller that counts matching rules would go green for no reason at all."
+  },
+  "scanner": {
+    "path": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+    "has_scan": true,
+    "signature": "(paths)"
+  },
+  "the_scanner_refuses_known_bad_text": {
+    "strings_seen": 2,
+    "hits": [
+      "no-semicolon",
+      "ui-budget 13w/72c",
+      "word: actually",
+      "word: really",
+      "ui-budget 15w/83c"
+    ],
+    "held": true
+  },
+  "documents": [
+    {
+      "path": "projects/cua_clientside_control/docs/FRAMEWORK-REGISTER.md",
+      "strings_seen": 39,
+      "hits": 20,
+      "by_rule": {
+        "no-dash": 1,
+        "sentence-budget 22": 1,
+        "sentence-budget 28": 2,
+        "sentence-budget 41": 1,
+        "read-aloud: symbol": 6,
+        "word: harness": 5,
+        "sentence-budget 49": 1,
+        "no-semicolon": 1,
+        "sentence-budget 26": 1,
+        "sentence-budget 23": 1
+      },
+      "first": [
+        "no-dash: em or en dash",
+        "sentence-budget 22: with the framework in notes.txt w will no longer author python probes ",
+        "sentence-budget 28: The ui must still use the popit-shell contour but use gpui and the lin"
+      ]
+    },
+    {
+      "path": "projects/cua_clientside_control/docs/SHOKADO.md",
+      "strings_seen": 58,
+      "hits": 9,
+      "by_rule": {
+        "sentence-budget 23": 1,
+        "sentence-budget 24": 1,
+        "read-aloud: repeated-word": 2,
+        "read-aloud: symbol": 1,
+        "no-semicolon": 1,
+        "paragraph-budget 4": 2,
+        "sentence-budget 29": 1
+      },
+      "first": [
+        "sentence-budget 23: whhy did you ignore the linked thng this was supposed to be a core com",
+        "sentence-budget 24: Shokado does for GPU languages what LLVM does for CPU ones: an IR, a v",
+        "read-aloud: repeated-word: shokado"
+      ]
+    },
+    {
+      "path": "projects/cua_clientside_control/docs/FAMILY-STACK.md",
+      "strings_seen": 44,
+      "hits": 31,
+      "by_rule": {
+        "no-dash": 1,
+        "sentence-budget 22": 1,
+        "no-semicolon": 5,
+        "sentence-budget 29": 1,
+        "read-aloud: symbol": 12,
+        "read-aloud: token": 2,
+        "sentence-budget 23": 2,
+        "read-aloud: repeated-word": 3,
+        "sentence-budget 21": 1,
+        "paragraph-budget 4": 2,
+        "sentence-budget 20": 1
+      },
+      "first": [
+        "no-dash: em or en dash",
+        "sentence-budget 22: Both were the same fault \u2014 a stack built from what I had read recently",
+        "no-semicolon: the Vulkan renderer path: Mesa Dzn (Vulkan-on-D3D12) in WSL2 onto the "
+      ]
+    },
+    {
+      "path": "projects/cua_clientside_control/docs/HALO-CURSOR.md",
+      "strings_seen": 73,
+      "hits": 30,
+      "by_rule": {
+        "no-dash": 5,
+        "no-semicolon": 4,
+        "read-aloud: symbol": 10,
+        "sentence-budget 95": 1,
+        "read-aloud: spacing": 2,
+        "phrase: not just": 1,
+        "sentence-budget 22": 1,
+        "sentence-budget 42": 1,
+        "sentence-budget 74": 1,
+        "sentence-budget 36": 1,
+        "sentence-budget 29": 1,
+        "paragraph-budget 6": 1,
+        "sentence-budget 21": 1
+      },
+      "first": [
+        "no-dash: em or en dash",
+        "no-semicolon: Warm halos belong to the custom rig; cool halos belong to the hero tar",
+        "no-semicolon: Drawing is a POST_PIXEL handler; a failure is recorded in code and nev"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "one-idea",
+      "statement": "One sentence carries one idea."
+    },
+    {
+      "id": "sentence-budget",
+      "statement": "A prose sentence is at most 18 words."
+    },
+    {
+      "id": "paragraph-budget",
+      "statement": "A prose paragraph is at most 3 sentences."
+    },
+    {
+      "id": "ui-budget",
+      "statement": "A UI string is at most 12 words and 56 characters."
+    },
+    {
+      "id": "no-semicolon",
+      "statement": "No semicolon joins two claims."
+    },
+    {
+      "id": "no-dash",
+      "statement": "No em dash or en dash stands in for a pause."
+    },
+    {
+      "id": "no-filler",
+      "statement": "No banned filler word carries empty confidence."
+    },
+    {
+      "id": "no-meta",
+      "statement": "No meta scaffolding tells the reader about the text."
+    },
+    {
+      "id": "read-aloud",
+      "statement": "All text must flow naturally left to right regardless of any other checks, if said out loud would cause a pause or confusion that is a loud refusal."
+    }
+  ],
+  "counts_from_the_fundamentals": {
+    "accounted": 1,
+    "register-only": 36,
+    "stale": 7,
+    "unreached": 11
+  },
+  "total_hits": 90,
+  "verdict": {
+    "the_path_defect_is_recorded_with_its_arithmetic": true,
+    "the_kit_returns_prose_checker_absent": true,
+    "the_real_scanner_was_loaded": true,
+    "the_scanner_refuses_known_bad_text": true,
+    "the_office_documents_were_measured": true,
+    "the_pinned_kit_was_not_edited_to_hide_it": true
+  },
+  "all_held": true,
+  "digest": "blake3:b0a089792c60c074efb9874ca266d5da19f7632d6acc41b8824a9517fac66a7d"
+}

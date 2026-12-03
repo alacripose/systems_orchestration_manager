@@ -1,0 +1,68 @@
+{
+  "schema": "popit.build-instrument-renderer/1",
+  "built_from": "projects/family_radio/reports/training-set-frames.json",
+  "parameters": {
+    "rate_hz": 44100,
+    "n_fft": 2048,
+    "hop": 512,
+    "frame_seconds": 0.01161,
+    "bandwidth_90_hz": 7838.1,
+    "energy_above_8khz": 0.0966,
+    "sustain_seconds": 0.174,
+    "sustain_max_seconds": 0.58,
+    "polyphony_bands": 3,
+    "within_file_variation": 0.13,
+    "between_file_similarity": 0.8292,
+    "source": "reports/training-set-frames.json \u2014 every number measured over 64 corpus files"
+  },
+  "training_shape": {
+    "bins": 1025,
+    "energy_fraction_above_8khz": 0.2756,
+    "cumulative_90_hz": 14879.4,
+    "target_above_8khz": 0.0966,
+    "target_cumulative_90_hz": 7838.1
+  },
+  "grid": {
+    "steps": 16,
+    "step_seconds": 0.163,
+    "frames_per_step": 14,
+    "sustain_frames": 15,
+    "max_sustain_frames": 50,
+    "sustain_frames_measured": 0.1741496598639456,
+    "max_sustain_frames_measured": 0.5804988662131519
+  },
+  "frames": {
+    "count": 689,
+    "bins": 1025,
+    "seconds": 7.999
+  },
+  "render_measurement": {
+    "seconds": 8.034,
+    "energy_above_8khz": 0.3393,
+    "training_energy_above_8khz": 0.0966,
+    "bandwidth_90_hz": 16279.1,
+    "training_bandwidth_90_hz": 7838.1,
+    "cosine_similarity_to_training_shape": 0.9853,
+    "sustain_frames_rendered": 50,
+    "sustain_seconds_rendered": 0.58
+  },
+  "play": {
+    "played": true,
+    "device": "Speakers (4- High Definition Audio Device)",
+    "index": 37,
+    "rate": 44100,
+    "samples": 354304,
+    "seconds": 8.034
+  },
+  "verdict": {
+    "the_renderer_is_built_from_measurements_not_guesses": true,
+    "it_renders_at_the_corpus_rate": true,
+    "it_carries_energy_above_8khz": true,
+    "its_bandwidth_reaches_the_training_set": true,
+    "its_shape_is_similar_to_the_training_shape": true,
+    "sustain_reaches_the_measured_median": true,
+    "it_was_played_through_device_37": true
+  },
+  "all_held": true,
+  "digest": "blake3:ba02d51787f5e63a218f0d160b7f5b958549053e03c705d4cd803e34f5c67170"
+}

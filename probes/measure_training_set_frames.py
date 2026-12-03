@@ -257,6 +257,10 @@ def main(argv: list[str]) -> int:
         stack = np.stack(shapes)
         mean_shape = stack.mean(axis=0)
         report["spectral_shape"] = {
+            # The full mean shape, so a renderer can be compared against the CORPUS rather than against its
+            # own reconstruction of the corpus. 1,025 floats is about 10 KB of JSON, which is a small price for
+            # removing a guess that was measured 2.9x wrong.
+            "mean_shape": [round(float(value), 10) for value in mean_shape.tolist()],
             "bins": int(mean_shape.size),
             "bin_hz": round(ANALYSIS_RATE / N_FFT, 2),
             "peak_bin_hz": round(float(np.argmax(mean_shape)) * ANALYSIS_RATE / N_FFT, 1),

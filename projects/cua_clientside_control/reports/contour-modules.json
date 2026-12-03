@@ -1,0 +1,51 @@
+{
+  "schema": "popit.write-contour-modules/1",
+  "why": "the devkit example's UI must conform to the family contour in code, and the CUA clientside cursor must follow the family halo cursor design",
+  "sources_read": [
+    "F:/Documents/popit-shell/ui/package.js  -- ROLE_VARS and groundFrom",
+    "F:/Documents/popit-shell/ui/contour-theme.css  -- materials, frame weights, motion",
+    "F:/Documents/popit-shell/ui/contour.json  -- the measured nine-slice outline",
+    "~/Documents/deadlock-model-forge/blender/hero_retarget_workbench/nudge_view.py  -- the halo cursor",
+    "projects/cua_clientside_control/AGENTS.md  -- the four constraints"
+  ],
+  "no_invented_values": "every colour, material, motion curve and nine-slice point cites the file it was read from",
+  "written": [
+    {
+      "path": "src/contour.rs",
+      "bytes": 11711,
+      "refusal": null
+    },
+    {
+      "path": "src/cursor.rs",
+      "bytes": 9042,
+      "refusal": null
+    },
+    {
+      "path": "src/manifest.rs",
+      "bytes": 5798,
+      "refusal": null
+    }
+  ],
+  "conformance": {
+    "ten_roles": true,
+    "ground_from_is_the_js_rule": true,
+    "frame_weights_match_the_css": true,
+    "materials_match_the_css": true,
+    "motion_curve_is_shared": true,
+    "nine_slice_is_the_measured_outline": true,
+    "the_halo_uses_the_overlay_palette": true,
+    "the_halo_has_24_steps_and_36_segments": true,
+    "alpha_reaches_zero_at_the_rim": true,
+    "all_four_refusals_are_named": true,
+    "the_cursor_cannot_take_focus": true
+  },
+  "verdict": {
+    "the_modules_are_written_through_the_kit": true,
+    "the_contour_conforms_to_popit_shell": true,
+    "the_cursor_follows_the_halo_design": true,
+    "all_four_clientside_refusals_are_present": true,
+    "no_value_was_invented": true
+  },
+  "all_held": true,
+  "digest": "blake3:93e740ea29b968be4bd79cfac0e790485e31121522257bf8488794957c1211be"
+}

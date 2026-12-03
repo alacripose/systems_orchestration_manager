@@ -1,0 +1,12 @@
+﻿# Local build override: this machine's ~/.cargo/config.toml sets rustc-wrapper = "kache" and
+# CC_KNOWN_WRAPPER_CUSTOM = "kache". kache invokes the C compiler as \kache <path-to-cl.exe> <args>\,
+# which cc-rs reports as "unrecognized subcommand". ring (pulled in by gpui via hyper-rustls) needs a
+# working C toolchain, so the wrapper is disabled here.
+#
+# This file is committed on purpose: CI on ubuntu-latest has neither kache nor this config, so the
+# override is inert there. An empty rustc-wrapper is the documented way to disable one.
+[build]
+rustc-wrapper = ""
+
+[env]
+CC_KNOWN_WRAPPER_CUSTOM = ""

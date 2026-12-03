@@ -1,0 +1,103 @@
+# devkit-example
+
+A signed, attested call with a **gpui** surface — the family devkit convention in one self-contained
+repository. No family projects needed, no Python entry point, and **no plain HTTP anywhere**.
+
+This exists so someone can read one repository and see the convention working, rather than being told about it.
+
+## Install, through WSL
+
+On Windows, use a WSL distro. On Linux, skip to the next section.
+
+```sh
+wsl --install -d Debian
+wsl -d Debian
+```
+
+Then, inside the distro:
+
+```sh
+sudo apt-get update
+sudo apt-get install -y build-essential pkg-config libssl-dev libxkbcommon-dev     libwayland-dev libvulkan-dev libasound2-dev
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+. "$HOME/.cargo/env"
+```
+
+**Use WSL2 with WSLg** if you want the window. WSLg provides a display; without it the binary still runs
+`selftest` and `verify`, which is where the teaching content is.
+
+## Build and run
+
+```sh
+git clone https://github.com/alacripose/devkit-example
+cd devkit-example
+cargo build --release
+```
+
+Watch every refusal fire:
+
+```sh
+cargo run --release -- selftest
+```
+
+Open the surface:
+
+```sh
+cargo run --release
+```
+
+The first build takes a while — gpui is a large dependency graph, and a cold build is minutes, not seconds.
+
+## What it demonstrates
+
+**A dual-signed envelope.** A claim is canonical JSON; its identity is BLAKE3 over those bytes; it carries two
+signatures from two *distinct* Ed25519 keys.
+
+**Refusals with names.** Each one is a distinct code, so a caller learns what is wrong instead of being told
+"invalid":
+
+| refusal | when |
+|---|---|
+| `signature-absent` | one signature, not two |
+| `signature-not-dual` | the same key used twice |
+| `envelope-tampered` | the claim changed after signing |
+| `signature-malformed` | a key or signature is not valid hex/bytes |
+| `signature-invalid` | the signature does not verify |
+| `plain-http-refused` | the transport is `http://` |
+| `transport-not-https` | any scheme other than `https` |
+
+**`selftest` proves each refusal fires.** That is the point of the repository: a check that cannot fail is not
+a check. `selftest` constructs a good envelope, then breaks it four ways and requires each break to be refused.
+If a refusal ever stops firing, `selftest` exits non-zero and CI goes red.
+
+**TLS only, by construction.** `transport::parse` has no branch that returns an `http://` URL. It is not a
+warning, a rewrite or an upgrade — it is a refusal. There is no fallback path to remove later, because one was
+never written.
+
+**A gpui surface.** The window shows the selftest's actual results. The four colour tokens are published as
+constants: the *shape* of the family contour, not the family's asset.
+
+## Verify a real envelope
+
+```sh
+cargo run --release -- verify envelope.json
+```
+
+## Why a Rust binary and not a script
+
+Because the convention this example teaches is the one the family moved to: a compiled artifact with a real
+UI, not a script plus a browser. A script's dependencies drift; a binary either builds or does not. And a
+script makes it easy to reach for plain HTTP, so this example has no code path that permits it.
+
+## Layout
+
+| file | what it holds |
+|---|---|
+| `src/main.rs` | the entry point and the two subcommands |
+| `src/envelope.rs` | signing, verification, and four refusals |
+| `src/transport.rs` | HTTPS-only parsing, and the refusal that makes it real |
+| `src/surface.rs` | the gpui window and the contour tokens |
+
+## Licence
+
+MIT.

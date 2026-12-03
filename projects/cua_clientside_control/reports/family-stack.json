@@ -1,0 +1,114 @@
+{
+  "schema": "popit.record-family-stack/1",
+  "owner_corrections": [
+    "whhy did you ignore the linked thng this was supposed to be a core component of the moving family structure from notes.txt https://shokado.org/",
+    "don't forget we have nvbridge as well"
+  ],
+  "the_fault": "the stack list was built from what I had read recently instead of from the family's own records; nvbridge is a real project with measured gates and omitting it is half the sentence",
+  "components": [
+    {
+      "component": "nvbridge",
+      "role": "the Vulkan renderer path: Mesa Dzn (Vulkan-on-D3D12) in WSL2 onto the physical NVIDIA GPU",
+      "measured": {
+        "gates_held": 3,
+        "gates_total": 4,
+        "artifact": "libvulkan_dzn.so, 9.7 MB",
+        "adapter": "RTX 2070 SUPER, DRIVER_ID_MESA_DOZEN",
+        "presentation": "4 images, 17 frames, all VK_SUCCESS",
+        "blocked": "gate 4: Dzn is Vulkan 1.2; the target renderer references 1.3 + ray tracing"
+      },
+      "evidence": "projects/nvbridge/README.md, projects/nvbridge/reports/closeout.json"
+    },
+    {
+      "component": "Shokado",
+      "role": "the GPU compiler: IR, verifier, linker, optimizer, codegen (SPIR-V, DXIL, AIR, GLSL), VM",
+      "measured": {
+        "language": "C",
+        "dependencies": "none",
+        "build": "make; make install; make unified",
+        "verified_here": "built on Debian 13.5 / gcc 14.2; Bento fragment shader -> 2,637-byte SPIR-V; skd-val exit 0"
+      },
+      "evidence": "github.com/shokado/shokado"
+    },
+    {
+      "component": "Bento",
+      "role": "the GPU language on Shokado",
+      "measured": {
+        "relationship": "a client of the infrastructure, like clang for LLVM"
+      },
+      "evidence": "shokado.org/language.html"
+    },
+    {
+      "component": "dl-openshell",
+      "role": "panorama UI shell and window manager",
+      "measured": {
+        "lineage": "the family's existing shell the register names instead of raw html"
+      },
+      "evidence": "family repo dl-openshell"
+    },
+    {
+      "component": "gpui",
+      "role": "the window and input surface",
+      "measured": {
+        "version": "0.2.2",
+        "verified_here": "builds and produces an 11.4 MB binary"
+      },
+      "evidence": "F:/gpui-probe/build.log"
+    },
+    {
+      "component": "popit-shell",
+      "role": "the contour: roles, materials, frame identities, motion, nine-slice",
+      "measured": {
+        "roles": 10,
+        "materials": 7,
+        "frames": 4,
+        "motions": 5,
+        "nine_slice": "8 cubic segments, measured from the page 9 PDF content stream"
+      },
+      "evidence": "F:/Documents/popit-shell/ui/{package.js,contour-theme.css,contour.json}"
+    }
+  ],
+  "pipeline": [
+    "Bento source",
+    "bto-c --gen=<target>",
+    "Shokado IR -> verifier -> optimizer",
+    "SPIR-V -> nvbridge (Vulkan on D3D12, WSL2, physical GPU)",
+    "DXIL -> D3D12 directly",
+    "AIR -> Metal",
+    "GLSL -> OpenGL / GLES",
+    "gpui window, painted from the popit-shell contour",
+    "dl-openshell panorama shell"
+  ],
+  "joins": [
+    {
+      "join": "Shokado -> SPIR-V",
+      "state": "verified",
+      "evidence": "2,637-byte module on Debian, skd-val exit 0"
+    },
+    {
+      "join": "nvbridge -> presentation",
+      "state": "verified",
+      "evidence": "17 frames VK_SUCCESS, RTX 2070 SUPER"
+    },
+    {
+      "join": "Shokado SPIR-V -> nvbridge renderer",
+      "state": "NOT JOINED",
+      "why": "no Shokado-produced module has been fed to nvbridge's renderer; this is the next real join"
+    },
+    {
+      "join": "gpui surface -> popit-shell contour",
+      "state": "verified",
+      "evidence": "28/28 selftest held, contour prints its ten roles and its derived ground"
+    }
+  ],
+  "verdict": {
+    "nvbridge_is_included_with_its_measured_gates": true,
+    "all_six_components_are_named": true,
+    "each_component_cites_its_evidence": true,
+    "the_shader_path_is_written_as_a_path_not_a_list": true,
+    "the_unjoined_pipeline_stage_is_stated": true,
+    "shokado_and_nvbridge_are_not_claimed_to_be_joined": true
+  },
+  "all_held": true,
+  "digest": "blake3:e07491519fa9ba99834a03bda36e44f0ef16ff8c062e5cb1ce1fbebd57a792d1"
+}
