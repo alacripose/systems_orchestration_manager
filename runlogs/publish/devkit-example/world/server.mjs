@@ -26,6 +26,9 @@ const HOST = process.env.WORLD_HOST ?? '127.0.0.1';
 const ALLOW_PLAINTEXT = process.env.WORLD_ALLOW_PLAINTEXT ?? '';
 const CERT = process.env.WORLD_CERT ?? null;
 const KEY = process.env.WORLD_KEY ?? null;
+// An agent seat is user-issued, not self-asserted: the token is supplied by the owner, never by merely
+// opening the page. With no token configured, buffy/lattice cannot be claimed at all.
+const AGENT_TOKEN = process.env.WORLD_AGENT_TOKEN ?? crypto.randomBytes(16).toString('hex');
 const LOOPBACK = new Set(['127.0.0.1', '::1', 'localhost']);
 
 // The kit's `transport::parse` refuses http:// as a string. That refusal cannot reach a listener another
@@ -60,19 +63,21 @@ function transportPlan(env = process.env) {
 const REFUSE = {
   directPad: 'dom-mutation-not-cua',
   body: 'body-control-not-cua',
-  identity: 'agent-identity-inherited',
 };
 
-// A seat is a visitor unless an agent name is said out loud. Opening the page is not claiming a character.
-function requestedSeat(requested) {
-  return requested === 'buffy' || requested === 'lattice' ? requested : 'visitor';
+// A seat is a visitor unless an agent name and the owner-issued token are both supplied. Opening the page
+// is not claiming a character, and a wrong token is a visitor seat, not a failed login.
+function requestedSeat(requested, token, expected = AGENT_TOKEN) {
+  if (requested !== 'buffy' && requested !== 'lattice') return 'visitor';
+  return token === expected ? requested : 'visitor';
 }
 
 function policySelftest() {
   const rows = [];
   const add = (check, held, detail) => rows.push({ check, held, detail });
   add('visitor-is-the-default-seat', requestedSeat(undefined) === 'visitor', 'no name given');
-  add('agent-seat-needs-an-explicit-name', requestedSeat('lattice') === 'lattice', 'as: lattice');
+  add('agent-seat-needs-an-explicit-name-and-token', requestedSeat('lattice', AGENT_TOKEN) === 'lattice', 'as: lattice + token');
+  add('a-wrong-agent-token-is-a-visitor', requestedSeat('lattice', 'wrong') === 'visitor', 'wrong token');
   add('direct-pad-mutation-is-refused', REFUSE.directPad === 'dom-mutation-not-cua', REFUSE.directPad);
   add('body-control-is-cua-only', REFUSE.body === 'body-control-not-cua', REFUSE.body);
   const act = {
@@ -86,6 +91,7 @@ function policySelftest() {
   add('focus-stolen-fires', actRefusal(permitted, { ...act, target: { focused: true } }, 2) === 'focus-stolen', 'focused target');
   add('non-streamed-format-fires', actRefusal(permitted, act, 1) === 'non-streamed-format', 'one frame');
   add('probe-stale-fires', actRefusal(permitted, { ...act, deadline: { started_ms: 1, expires_ms: 2 } }, 2) === 'probe-stale', 'expired');
+  add('permit-nonce-is-required', permitValid({ permitNonce: { nonce: 'n1', pad: 'note', expires_ms: Date.now() + 1000 } }, 'note', 'n2') === false, 'wrong nonce');
   add('loopback-is-permitted', permitHost('127.0.0.1').ok, '127.0.0.1');
   add('a-wildcard-peer-is-refused', permitHost('0.0.0.0').refusal === 'non-loopback-peer-refused', '0.0.0.0');
   add('a-lan-peer-is-refused', permitHost('192.168.1.10').refusal === 'non-loopback-peer-refused', '192.168.1.10');
@@ -618,7 +624,7 @@ const server = Bun.serve({
         case 'hello': {
           // A visitor is the default seat. A user does not inherit an agent's character, name or history;
           // a seat is claimed as buffy/lattice only by saying so, and never by opening the page.
-          const name = seatFor(message.as, id);
+          const name = seatFor(message.as, message.token, id);
           const existing = agents.get(name);
           const isAgent = name === 'buffy' || name === 'lattice';
           const agent = {
@@ -633,6 +639,7 @@ const server = Bun.serve({
             joined_at: existing?.joined_at ?? new Date().toISOString(),
             cua: { frames: 0, sequence: 0 },
             permit: null,
+            permitNonce: null,
           };
           agents.set(name, agent);
           socket.data = { ...(typeof socket.data === 'object' ? socket.data : {}), agent: name };
@@ -701,6 +708,12 @@ const server = Bun.serve({
           const refusal = actRefusal(agent, body, framesBefore);
           if (refusal) {
             socket.send(JSON.stringify({ type: 'refused', refusal, detail: refusalDetail(refusal) }));
+            if (refusal === 'permission-prompt-absent') {
+              const nonce = crypto.randomBytes(8).toString('hex');
+              const expires = Date.now() + 60000;
+              agent.permitNonce = { nonce, pad: body.pad, expires_ms: expires };
+              socket.send(JSON.stringify({ type: 'permit-required', pad: body.pad, nonce, expires_ms: expires }));
+            }
             break;
           }
           agent.cua = { frames, sequence };
@@ -715,19 +728,17 @@ const server = Bun.serve({
           if (!agent) return;
           const pad = String(message.pad ?? '').slice(0, 24);
           if (!['note', 'code', 'draw', 'chat'].includes(pad)) return;
+          if (!permitValid(agent, pad, String(message.nonce ?? ''))) {
+            socket.send(JSON.stringify({
+              type: 'refused',
+              refusal: 'permit-nonce-invalid',
+              detail: 'the permit must answer the nonce the bridge issued for this pad',
+            }));
+            return;
+          }
           agent.permit = { pad, expires_ms: now() + 5 * 60 * 1000 };
+          agent.permitNonce = null;
           socket.send(JSON.stringify({ type: 'permitted', pad, expires_ms: agent.permit.expires_ms }));
-          break;
-        }
-        case 'cua-consent': {
-          const name = socketAgent(socket);
-          if (!name) return;
-          broadcast({
-            type: 'cua-consent',
-            from: name,
-            to: message.to === 'lattice' ? 'lattice' : 'buffy',
-            allow: Boolean(message.allow),
-          });
           break;
         }
         case 'mcp': {
@@ -791,6 +802,11 @@ function socketAgent(socket) {
   return typeof socket.data === 'object' ? socket.data?.agent ?? null : null;
 }
 
+function permitValid(agent, pad, nonce, at = Date.now()) {
+  const challenge = agent?.permitNonce;
+  return Boolean(challenge && challenge.pad === pad && challenge.nonce === nonce && challenge.expires_ms >= at);
+}
+
 function actRefusal(agent, body, framesBefore) {
   const permit = agent.permit;
   if (body.kind !== 'move') {
@@ -814,8 +830,8 @@ function refusalDetail(refusal) {
   }
 }
 
-function seatFor(requested, socketId) {
-  const asked = requestedSeat(requested);
+function seatFor(requested, token, socketId) {
+  const asked = requestedSeat(requested, token);
   if (asked === 'visitor') {
     const current = agents.get('visitor');
     return current?.online && current.socket !== socketId ? `visitor-${socketId}` : 'visitor';

@@ -27,10 +27,10 @@ ws.onmessage = (event) => {
       ws.send(JSON.stringify({ type: 'cua', kind: 'move', x: 560, y: 380 }));
       ws.send(JSON.stringify({ type: 'cua', kind: 'move', x: 560, y: 380 }));
       setTimeout(() => ws.send(JSON.stringify({ type: 'cua', kind: 'key', pad: 'chat', key: 'x' })), 60);
-    } else if (message.refusal === 'permission-prompt-absent' && !permitted) {
-      permitted = true;
-      ws.send(JSON.stringify({ type: 'permit', pad: 'chat' }));
     }
+  } else if (message.type === 'permit-required') {
+    out.push(`permit challenge ${message.pad} ${message.nonce.slice(0, 6)}…`);
+    ws.send(JSON.stringify({ type: 'permit', pad: message.pad, nonce: message.nonce }));
   } else if (message.type === 'permitted') {
     out.push(`permit ${message.pad}`);
     ws.send(JSON.stringify({ type: 'cua', kind: 'key', pad: 'chat', key: 'x' }));

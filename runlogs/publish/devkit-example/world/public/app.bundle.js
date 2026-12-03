@@ -947,8 +947,6 @@ var S = {
   connected: false,
   agents: new Map,
   self: { x: 300, y: 380, tx: null, ty: null, dir: 1, moving: false },
-  away: null,
-  keys: new Set,
   room: null,
   tab: "note",
   pads: { note: "", code: "", draw: [] },
@@ -956,7 +954,8 @@ var S = {
   devkit: null,
   cua: { frames: 0, peers: new Map, live: new Map },
   permit: null,
-  pending: null,
+  pending: [],
+  pendingNonce: null,
   lastSent: 0,
   lastMove: { x: 0, y: 0 },
   toast: null,
@@ -1005,10 +1004,11 @@ function handle(message) {
       renderStream();
       renderStatus();
       renderAgents();
-      const asked = new URLSearchParams(location.search).get("as");
-      const remembered = localStorage.getItem("world.as");
-      const wanted = asked ?? (remembered === "buffy" || remembered === "lattice" ? remembered : "visitor");
-      send({ type: "hello", as: wanted });
+      const params = new URLSearchParams(location.search);
+      const asked = params.get("as");
+      const token = params.get("token");
+      const wanted = asked === "buffy" || asked === "lattice" ? asked : "visitor";
+      send({ type: "hello", as: wanted, token });
       break;
     }
     case "you": {
@@ -1017,10 +1017,6 @@ function handle(message) {
       S.self.y = message.agent.y;
       send({ type: "cua", kind: "move", x: Math.round(S.self.x), y: Math.round(S.self.y) });
       setTimeout(() => send({ type: "cua", kind: "move", x: Math.round(S.self.x), y: Math.round(S.self.y) }), 40);
-      if (message.agent.role === "agent")
-        localStorage.setItem("world.as", S.me);
-      else
-        localStorage.removeItem("world.as");
       renderAgents();
       renderStatus();
       break;
@@ -1098,6 +1094,13 @@ function handle(message) {
       toast(`refused ${message.refusal}: ${message.detail ?? "not a CUA frame"}`);
       break;
     }
+    case "permit-required": {
+      S.pendingNonce = message.nonce;
+      $("#permitpad").textContent = message.pad.replace(/^./, (c) => c.toUpperCase());
+      $("#permit").hidden = false;
+      toast("CUA act waiting for your permission");
+      break;
+    }
     case "devkit": {
       S.devkit = message.devkit;
       applyContour(message.devkit?.contour);
@@ -1116,12 +1119,6 @@ function handle(message) {
     }
     case "cua": {
       verifyAndApply(message.frame);
-      break;
-    }
-    case "cua-consent": {
-      if (message.to === S.me) {
-        toast(`${labelOf(message.to)} ${message.allow ? "allowed" : "denied"} your CUA input`);
-      }
       break;
     }
     default:
@@ -1662,6 +1659,7 @@ function applyContour(contour) {
       root.style.setProperty(role.variable, role.hex);
   }
   root.style.setProperty("--frame-width", `${contour.frame?.width ?? 1.5}px`);
+  root.style.setProperty("--frame-stroke", String(contour.frame?.stroke ?? 0.62));
   root.style.setProperty("--frame-material", String(contour.material?.opacity ?? 0.06));
   root.style.setProperty("--frame-motion", `${contour.motion?.millis ?? 220}ms`);
   const frame = $("#contourframe");
@@ -1672,15 +1670,24 @@ function applyContour(contour) {
     label.textContent = `contour · ${contour.frame?.identity ?? "popit"} frame · ${contour.material?.name ?? "paper"}`;
   positionContourFrame();
 }
+var FRAME_TARGETS = {
+  note: "#note",
+  draw: "#pad",
+  code: ".editor",
+  mcp: "#mcpout",
+  stream: "#streamout"
+};
 function positionContourFrame() {
-  const pane = document.querySelector(".pane.active");
+  const target = document.querySelector(FRAME_TARGETS[S.tab] ?? ".pane.active");
   const frame = $("#contourframe");
-  if (!pane || !frame) {
-    if (frame)
-      frame.hidden = true;
+  if (!frame)
+    return;
+  const element = target && target.getBoundingClientRect().width > 0 ? target : document.querySelector(".pane.active");
+  if (!element) {
+    frame.hidden = true;
     return;
   }
-  const rect = pane.getBoundingClientRect();
+  const rect = element.getBoundingClientRect();
   frame.hidden = false;
   frame.style.left = `${rect.left - 6}px`;
   frame.style.top = `${rect.top - 6}px`;
@@ -1791,10 +1798,9 @@ function sendAct(act) {
     send(act);
     return;
   }
-  S.pending = act;
-  $("#permitpad").textContent = act.pad;
-  $("#permit").hidden = false;
-  toast("CUA act waiting for your permission");
+  S.pending.push(act);
+  if (!S.pendingNonce)
+    send(act);
 }
 $("#clear").addEventListener("click", () => {
   sendAct({ type: "cua", kind: "key", pad: "draw", key: "Clear" });
@@ -2103,19 +2109,25 @@ $("#chatsend").addEventListener("click", () => {
   sendAct({ type: "cua", kind: "key", pad: "chat", key: "Enter" });
 });
 $("#permitallow").addEventListener("click", () => {
-  const act = S.pending;
+  const acts = S.pending;
+  const nonce = S.pendingNonce;
   $("#permit").hidden = true;
-  S.pending = null;
-  if (!act)
+  S.pending = [];
+  S.pendingNonce = null;
+  if (!acts.length || !nonce)
     return;
-  send({ type: "permit", pad: act.pad });
-  S.permit = { pad: act.pad, until: Date.now() + 5 * 60 * 1000 };
-  send(act);
-  toast(`permitted ${act.pad} over CUA`);
+  const pad = acts[0].pad;
+  send({ type: "permit", pad, nonce });
+  S.permit = { pad, until: Date.now() + 5 * 60 * 1000 };
+  for (const act of acts)
+    send(act);
+  toast(`permitted ${pad} over CUA`);
 });
 $("#permitdeny").addEventListener("click", () => {
   $("#permit").hidden = true;
-  S.pending = null;
+  S.pending = [];
+  S.pendingNonce = null;
+  drawing = false;
   toast("CUA act declined");
 });
 $("#logtoggle").addEventListener("click", () => {
@@ -2178,8 +2190,8 @@ window.world = {
     update(dt);
     render(performance.now() / 1000);
   },
-  permit: (pad) => {
-    send({ type: "permit", pad });
+  permit: (pad, nonce) => {
+    send({ type: "permit", pad, nonce });
     S.permit = { pad, until: Date.now() + 5 * 60 * 1000 };
   }
 };
