@@ -1,0 +1,165 @@
+{
+  "schema": "popit.record-prose-gate/1",
+  "owner_sequence": "Gate new prose first, rewrite after",
+  "the_gate": {
+    "module": "probes/prose_gate.py",
+    "calls": [
+      "gate(texts, label)",
+      "require(texts, label)"
+    ],
+    "scanner": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+    "no_rule_is_reimplemented": true
+  },
+  "clean_holds": {
+    "held": true,
+    "strings_seen": 2
+  },
+  "planted": {
+    "semicolon": {
+      "held": false,
+      "refusal": "prose-refused: 3 hit(s), first rule no-semicolon",
+      "by_rule": {
+        "no-semicolon": 1,
+        "sentence-budget 26": 1,
+        "ui-budget 26w/147c": 1
+      }
+    },
+    "long": {
+      "held": false,
+      "refusal": "prose-refused: 2 hit(s), first rule sentence-budget 58",
+      "by_rule": {
+        "sentence-budget 58": 1,
+        "ui-budget 58w/291c": 1
+      }
+    },
+    "filler": {
+      "held": false,
+      "refusal": "prose-refused: 4 hit(s), first rule word: actually",
+      "by_rule": {
+        "word: actually": 1,
+        "word: basically": 1,
+        "word: really": 1,
+        "ui-budget 14w/91c": 1
+      }
+    }
+  },
+  "absent_scanner": {
+    "held": false,
+    "refusal": "prose-checker-absent"
+  },
+  "gate_agrees_with_the_raw_scanner": {
+    "gate_rules": [
+      "no-semicolon",
+      "sentence-budget 26",
+      "ui-budget 26w/147c"
+    ],
+    "raw_rules": [
+      "no-semicolon",
+      "sentence-budget 26",
+      "ui-budget 26w/147c"
+    ],
+    "identical": true
+  },
+  "pending_rewrite": [
+    {
+      "path": "projects/cua_clientside_control/docs/FRAMEWORK-REGISTER.md",
+      "hits": 16,
+      "by_rule": {
+        "no-dash": 1,
+        "ui-budget 17w/89c": 1,
+        "read-aloud: symbol": 2,
+        "ui-budget 15w/88c": 1,
+        "ui-budget 12w/69c": 1,
+        "word: harness": 2,
+        "sentence-budget 28": 1,
+        "ui-budget 28w/168c": 1,
+        "sentence-budget 26": 1,
+        "ui-budget 26w/136c": 1,
+        "ui-budget 14w/85c": 1,
+        "ui-budget 9w/61c": 1,
+        "sentence-budget 23": 1,
+        "ui-budget 23w/136c": 1
+      }
+    },
+    {
+      "path": "projects/cua_clientside_control/docs/SHOKADO.md",
+      "hits": 10,
+      "by_rule": {
+        "ui-budget 15w/79c": 1,
+        "ui-budget 11w/72c": 1,
+        "no-semicolon": 1,
+        "ui-budget 18w/130c": 1,
+        "ui-budget 14w/68c": 1,
+        "ui-budget 12w/64c": 1,
+        "sentence-budget 29": 1,
+        "ui-budget 29w/170c": 1,
+        "ui-budget 15w/80c": 1,
+        "read-aloud: symbol": 1
+      }
+    },
+    {
+      "path": "projects/cua_clientside_control/docs/FAMILY-STACK.md",
+      "hits": 17,
+      "by_rule": {
+        "ui-budget 18w/109c": 1,
+        "no-dash": 1,
+        "sentence-budget 22": 1,
+        "ui-budget 22w/112c": 1,
+        "sentence-budget 21": 1,
+        "ui-budget 21w/108c": 1,
+        "read-aloud: symbol": 3,
+        "ui-budget 13w/75c": 1,
+        "ui-budget 18w/100c": 1,
+        "read-aloud: token": 1,
+        "ui-budget 15w/65c": 1,
+        "ui-budget 11w/68c": 1,
+        "sentence-budget 23": 1,
+        "ui-budget 23w/121c": 1,
+        "ui-budget 16w/97c": 1
+      }
+    },
+    {
+      "path": "projects/cua_clientside_control/docs/HALO-CURSOR.md",
+      "hits": 52,
+      "by_rule": {
+        "ui-budget 3w/75c": 1,
+        "read-aloud: symbol": 15,
+        "no-dash": 3,
+        "ui-budget 10w/63c": 1,
+        "ui-budget 16w/98c": 1,
+        "ui-budget 12w/65c": 1,
+        "ui-budget 8w/58c": 1,
+        "read-aloud: unbalanced": 5,
+        "read-aloud: spacing": 9,
+        "sentence-budget 23": 1,
+        "ui-budget 23w/123c": 1,
+        "read-aloud: token": 1,
+        "ui-budget 6w/61c": 1,
+        "ui-budget 15w/92c": 1,
+        "sentence-budget 74": 1,
+        "ui-budget 74w/398c": 1,
+        "ui-budget 10w/67c": 1,
+        "sentence-budget 36": 1,
+        "ui-budget 36w/181c": 1,
+        "sentence-budget 29": 1,
+        "ui-budget 29w/184c": 1,
+        "ui-budget 13w/66c": 1,
+        "ui-budget 2w/59c": 1,
+        "ui-budget 13w/67c": 1
+      }
+    }
+  ],
+  "pending_total": 95,
+  "verdict": {
+    "clean_text_holds": true,
+    "a_planted_semicolon_is_refused": true,
+    "a_long_sentence_is_refused": true,
+    "filler_is_refused": true,
+    "an_absent_scanner_refuses_rather_than_passing": true,
+    "the_gate_agrees_with_the_raw_scanner": true,
+    "the_rewrite_backlog_is_measured": true,
+    "a_clean_paragraph_is_not_refused_for_length": true
+  },
+  "all_held": true,
+  "digest": "blake3:8a118377ce809427349ce46e1eaed582dbbd1e2f9e1f81103b77d9200b116d88"
+}
