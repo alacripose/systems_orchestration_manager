@@ -1,0 +1,15 @@
+WARNING: dzn is not a conformant Vulkan implementation, testing use only.
+triangles 1680 from triangles.bin
+adapter 0 Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER) api 1.2.305
+adapter 1 llvmpipe (LLVM 19.1.7, 256 bits) api 1.4.305
+chosen Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER) dzn=1
+format R8G8B8A8_UNORM optimal drawable
+held shader-module-accepted fill.vert.spv 1060 bytes
+held shader-module-accepted fill.frag.spv 364 bytes
+held pipeline-layout-accepted Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)
+held graphics-pipeline-accepted vertex=project fragment=shade
+held uniform-buffer-bound 320x240
+held recorded 5040 vertices
+held submitted-and-presented 320x240
+held readback pixel 0 0 0 255
+held frame-written frames/frame-0000.rgba 320x240

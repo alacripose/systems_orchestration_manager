@@ -52,3 +52,7 @@ path = "probes/gpu_frame_to_png.rs"
 [[bin]]
 name = "swf-gpu-where"
 path = "probes/gpu_frame_where.rs"
+
+[[bin]]
+name = "swf-timeline"
+path = "probes/timeline_assumption.rs"

@@ -1,0 +1,48 @@
+{
+  "schema": "popit.frame-verification/1",
+  "the_defect": "every frame carried two real Ed25519 signatures over real bytes, and the public keys were discarded inside the signing call. No third party could verify a frame, and neither could the process that made it.",
+  "found_by": "buffy, via the workspace conversation, as signature-unverifiable",
+  "source_before": {
+    "file": "src/envelope.rs",
+    "code": "pub fn sign_demo(body: &str) -> Result<Vec<String>, String> { let key_a = SigningKey::generate(&mut rng); let key_b = SigningKey::generate(&mut rng); Ok(vec![...]) }",
+    "why_it_was_unverifiable": "both keys are generated inside the call and dropped on return. There was no public key anywhere, ever, so the signatures covered bytes nobody could check them against.",
+    "family_code": "signature-absent"
+  },
+  "why_this_mattered": "this surface's .mcp.json and several commit messages said 'two distinct Ed25519 signatures per frame'. That was true of the bytes and false of the property. It is the same fault this office has spent the session finding in other projects: an instrument reporting a property it does not have.",
+  "the_fix": {
+    "keys_are_persistent": "demo_keys() holds one pair in a OnceLock for the life of the process, so two frames in a session are signed by the same identity",
+    "signers_are_published": "demo_signers() returns both public keys, and every frame carries them in a signers field",
+    "signed_bytes_are_canonical": "signed_claim() builds 'frame\\x1f<sequence>\\x1f<digest>\\x1f<started>\\x1f<expires>' with field separators rather than JSON key order, because two processes serialising one map can emit different orders and a digest that depends on order disagrees with itself",
+    "verification_takes_only_the_frame": "stream::verify_frame(frame_text) recomputes the body digest and checks both signatures against the keys the frame names"
+  },
+  "measured": {
+    "selftest": "118/118 held, up from 113: five new rows",
+    "new_rows": [
+      "a-frame-verifies-from-its-own-bytes-alone",
+      "a-frame-names-the-two-keys-that-signed-it",
+      "a-frame-edited-after-signing-is-refused",
+      "a-frame-without-its-signers-is-refused",
+      "two-frames-in-a-session-are-both-verifiable"
+    ],
+    "live_frame": "seven fields now: sequence, digest, body, signers, signatures, started_ms, expires_ms",
+    "live_verification": "verified: 8f2781f2498cd7b9... signed by 2 distinct keys",
+    "live_signers": ["b32c71d4336d6a99f297616bc188897f82817e80f40fecf83b55c974c07af9a1", "a38320327933a6c4b5682c25a015ad0abdd4178703d5e5491716ec1633a55459"]
+  },
+  "the_verify_tool": {
+    "name": "verify",
+    "why_a_tool": "verification has to be something a peer can ask for. A function only this process can call would repeat the defect in a smaller form.",
+    "takes": "the frame's JSON verbatim, or nothing to check the most recent frame the surface served",
+    "refusals": ["frame-malformed", "frame-tampered", "probe-stale", "signature-absent", "signature-not-dual", "signature-invalid"]
+  },
+  "still_open": {
+    "the_keys_are_ephemeral_per_process": "a persistent key now lives as long as the process, not across restarts. A peer that reconnects to a restarted surface sees a new identity. That is honest for a loopback demo and is NOT a production signing story; a durable key is the next step and it is named here rather than implied.",
+    "no_tls": "the channel is still plain loopback. Frames are signed and the bytes are not encrypted, and stream::tls_state() reports that."
+  },
+  "also_checked_from_her_four_messages": {
+    "blake3_claim": "WRONG. She reported no blake3 on the host. The crate is linked and the digests recompute; what is absent is a blake3 command-line binary, which is a different thing from the digest function.",
+    "sentence_boundary_claim": "STALE. She reported a-long-sentence-is-refused using an 18-word fixture against MAX_SENTENCE_WORDS 18, so it could not fail. It now uses 29 words and refuses. She corrected this herself in a later message.",
+    "open_item_agents_md": "FIXED. The register is generated, 16509 bytes, 25 clauses, full 55-project roster.",
+    "open_item_println": "FIXED. Diagnostics go to stderr; a stdout println shifted every JSON-RPC answer by one.",
+    "open_item_tool_unknown_evidence_digest": "NOT CHECKED. It stands until measured, and is listed here so it is not quietly dropped."
+  }
+}

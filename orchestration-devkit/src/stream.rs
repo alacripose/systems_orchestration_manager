@@ -182,32 +182,113 @@ fn handle(mut stream: TcpStream, ttl_ms: u64) -> Result<(), String> {
 }
 
 /// Build a signed frame. The signature covers the digest, and the digest covers the body.
+/// The exact bytes a frame's signatures cover.
+///
+/// One function, used by the signer and by the verifier, so the two cannot disagree about what was signed. The
+/// first version of the verification path rebuilt this string in two places with slightly different shapes, which
+/// is how a signature scheme starts failing for no visible reason. Field separator, not JSON order: two processes
+/// serialising the same map can emit different key orders, and a digest that depends on key order is a digest that
+/// disagrees with itself.
+pub fn signed_claim(sequence: u64, digest: &str, started_ms: u64, expires_ms: u64) -> String {
+    format!("frame\x1f{sequence}\x1f{digest}\x1f{started_ms}\x1f{expires_ms}")
+}
+
 fn signed_frame(sequence: u64, body: Value, ttl_ms: u64) -> String {
     let digest = format!("blake3:{}", blake3::hash(
         serde_json::to_string(&body).unwrap_or_default().as_bytes()).to_hex());
     let started = now_ms();
-    let envelope = json!({
-        "sequence": sequence,
-        "digest": digest,
-        "body": body,
-        "started_ms": started,
-        "expires_ms": started + ttl_ms,
-    });
-    // Two signatures from two distinct keys. The example's own signer produces them, so this surface does not
-    // invent a second signing path beside the one the example already teaches.
-    let signatures = match Envelope::sign_demo(&serde_json::to_string(&envelope).unwrap_or_default()) {
+    let expires = started + ttl_ms;
+
+    // Sign the canonical claim, and publish the public keys alongside the signatures.
+    //
+    // The `signers` field is the fix for a real defect: the frame used to carry `signatures` and no signers, and
+    // `sign_demo` discarded its keys on return, so no third party could verify a frame -- and neither could this
+    // process. An outside auditor found it. A signature nobody can check is a decoration.
+    let claim = signed_claim(sequence, &digest, started, expires);
+    let signers = crate::envelope::demo_signers();
+    let signatures = match Envelope::sign_demo(&claim) {
         Ok(pair) => pair,
         Err(_) => vec![String::new(), String::new()],
     };
+
     let frame = json!({
         "sequence": sequence,
         "digest": digest,
         "body": body,
+        "signers": signers,
         "signatures": signatures,
         "started_ms": started,
-        "expires_ms": started + ttl_ms,
+        "expires_ms": expires,
     });
-    serde_json::to_string(&frame).unwrap_or_default()
+    let frame_text = serde_json::to_string(&frame).unwrap_or_default();
+    // Keep the freshest frame on disk so `verify` can check one without the caller pasting JSON.
+    //
+    // This is a convenience, not a security boundary: a frame is verified from its own bytes, so a peer that
+    // pastes its own bytes gets its own answer. The file only saves typing in the common case.
+    let _ = std::fs::write("workspace.last-frame.json", &frame_text);
+    frame_text
+}
+
+/// Verify a frame using **only what the frame itself carries**.
+///
+/// This is the function the surface lacked. It exists because the previous frame could not be verified by anyone:
+/// the signatures were real Ed25519 signatures over real bytes, and the public keys had been thrown away. A peer
+/// receiving such a frame could check the body digest and nothing else.
+///
+/// So verification is a property of the frame, not of the process that made it. If this returns `Ok`, a third
+/// party holding the same bytes reaches the same conclusion.
+pub fn verify_frame(frame_text: &str) -> Result<String, String> {
+    let frame: Value = serde_json::from_str(frame_text).map_err(|_| "frame-malformed".to_string())?;
+
+    // 1. The body digest. Recomputed, never trusted.
+    let body = frame.get("body").cloned().unwrap_or(Value::Null);
+    let declared = frame.get("digest").and_then(Value::as_str).unwrap_or("").to_string();
+    let actual = format!("blake3:{}", blake3::hash(
+        serde_json::to_string(&body).unwrap_or_default().as_bytes()).to_hex());
+    if declared != actual {
+        return Err("frame-tampered".to_string());
+    }
+
+    // 2. Freshness, from the frame's own signed deadlines.
+    let sequence = frame.get("sequence").and_then(Value::as_u64).unwrap_or(0);
+    let started = frame.get("started_ms").and_then(Value::as_u64).unwrap_or(0);
+    let expires = frame.get("expires_ms").and_then(Value::as_u64).unwrap_or(0);
+    if expires == 0 || expires <= started {
+        return Err("probe-stale".to_string());
+    }
+    if now_ms() > expires {
+        return Err("probe-stale".to_string());
+    }
+
+    // 3. The signatures, against the signers THE FRAME NAMES.
+    let signers: Vec<String> = frame.get("signers").and_then(Value::as_array)
+        .map(|rows| rows.iter().filter_map(|row| row.as_str().map(str::to_string)).collect())
+        .unwrap_or_default();
+    let signatures: Vec<String> = frame.get("signatures").and_then(Value::as_array)
+        .map(|rows| rows.iter().filter_map(|row| row.as_str().map(str::to_string)).collect())
+        .unwrap_or_default();
+    if signers.len() != 2 || signatures.len() != 2 {
+        return Err("signature-absent".to_string());
+    }
+    if signers[0] == signers[1] {
+        return Err("signature-not-dual".to_string());
+    }
+
+    // 4. Rebuild the exact bytes that were signed, and check both signatures over it.
+    let claim = signed_claim(sequence, &declared, started, expires);
+    let envelope = crate::envelope::Envelope {
+        digest: {
+            let mut hex = String::new();
+            for byte in blake3::hash(claim.as_bytes()).as_bytes() {
+                hex.push_str(&format!("{byte:02x}"));
+            }
+            hex
+        },
+        claim,
+        signers,
+        signatures,
+    };
+    crate::envelope::verify(&envelope).map_err(str::to_string)
 }
 
 /// Prove every refusal fires, in the order the surface applies them.
@@ -272,6 +353,54 @@ pub fn selftest() -> Vec<crate::envelope::CheckRow> {
         state: if permit_peer("192.168.0.15:5000").is_err() { "held" } else { "REFUSED" },
         check: "a-non-loopback-peer-is-refused",
         detail: "192.168.0.15".to_string(),
+    });
+
+    // A frame must be verifiable by a third party holding ONLY the frame. This is the check the surface lacked,
+    // and its absence is why frames carried two real signatures and no public key: nobody could check them, not
+    // even this process. An outside auditor found it. A signature nobody can check is a decoration.
+    let frame = signed_frame(1, json!({ "held": true, "detail": "the verification check's own frame" }), 60_000);
+    let verified = verify_frame(&frame);
+    rows.push(CheckRow {
+        state: if verified.is_ok() { "held" } else { "REFUSED" },
+        check: "a-frame-verifies-from-its-own-bytes-alone",
+        detail: match &verified { Ok(how) => how.clone(), Err(code) => code.clone() },
+    });
+
+    // And the frame must actually carry the signers, or the check above could pass on a frame that does not.
+    let parsed: Value = serde_json::from_str(&frame).unwrap_or(Value::Null);
+    let signers = parsed.get("signers").and_then(Value::as_array).map(Vec::len).unwrap_or(0);
+    rows.push(CheckRow {
+        state: if signers == 2 { "held" } else { "REFUSED" },
+        check: "a-frame-names-the-two-keys-that-signed-it",
+        detail: format!("{signers} signer(s) in the frame"),
+    });
+
+    // A frame whose body was edited must fail its own digest.
+    let tampered = frame.replace("\"held\":true", "\"held\":false");
+    let tampered_result = verify_frame(&tampered);
+    rows.push(CheckRow {
+        state: if tampered_result.is_err() { "held" } else { "REFUSED" },
+        check: "a-frame-edited-after-signing-is-refused",
+        detail: match &tampered_result { Ok(how) => how.clone(), Err(code) => code.clone() },
+    });
+
+    // A frame with its signers stripped must be refused, since that is what the old frame looked like.
+    let stripped = frame.replace("\"signers\":[\"", "\"nosigners\":[\"");
+    let stripped_result = verify_frame(&stripped);
+    rows.push(CheckRow {
+        state: if stripped_result.as_ref().map(|_| false).unwrap_or(true) { "held" } else { "REFUSED" },
+        check: "a-frame-without-its-signers-is-refused",
+        detail: match &stripped_result { Ok(how) => how.clone(), Err(code) => code.clone() },
+    });
+
+    // Two frames in one session must be signed by the SAME keys, or a peer cannot follow a conversation. The old
+    // `sign_demo` generated a fresh pair per call, so every frame was signed by a different identity.
+    let first = verify_frame(&signed_frame(1, json!({"n": 1}), 60_000)).is_ok();
+    let second = verify_frame(&signed_frame(2, json!({"n": 2}), 60_000)).is_ok();
+    rows.push(CheckRow {
+        state: if first && second { "held" } else { "REFUSED" },
+        check: "two-frames-in-a-session-are-both-verifiable",
+        detail: format!("frame 1 {first}, frame 2 {second}"),
     });
 
     // The transport must describe itself truthfully. This row holds when the report says the channel is NOT
