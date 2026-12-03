@@ -1,0 +1,38 @@
+{
+  "schema": "swf-cell-runtime.ticks-not-frames/1",
+  "the_owner_s_correction": "it still advanced the frames instead of the ticks",
+  "correct_and_the_root_cause": {
+    "the_fault": "The AVM1 machine ran the movie's records, the movie's own code called goto_frame on the host, and Stage::advance then incremented its own counter regardless. The script's answer was written to the host's clock and never read back.",
+    "why_it_was_invisible": "The machine reported 3135 steps and 0 refusals, so it LOOKED like the scripting was running. It was. Its result was discarded, which is worse than not running it, because the receipt said the work had happened.",
+    "the_two_copy_fault": "FilmHost::new() gave the host a private RefCell<Clock>. Stage had its own tick field. One movie, two clocks, and the one the movie wrote was not the one the stage read. This is the same shape as the earlier defects this session: a value computed, recorded, and then read from the wrong place."
+  },
+  "the_fix": {
+    "one_clock": "FilmHost::with_clock(Rc<RefCell<Clock>>) takes the clock the caller already owns. Stage holds that handle as film_clock and reads it in advance().",
+    "the_read": "after the AVM1 pass, Stage reads film.tick and film.moved_by_script. If the movie moved the playhead, the stage follows it and returns. Only if the movie said nothing does the stage fall back to its own advance.",
+    "copy_on_clock": "Clock gained Copy so it can be read out of the RefCell without moving it."
+  },
+  "measured_before_and_after": {
+    "before": "tick sequence 0,1,2,3,4,5,6,7,8,9,10,11 — a plain walk of every declared frame",
+    "after": "tick sequence 0,1,2,3,0,1,2,3,0,1,2,3,0,1 — the movie's own 4-frame preloader loop, obeyed",
+    "what_that_means": "swf1's code writes a goto back to the start of its 4-frame preloader. That is the game's timeline, not a frame counter. The stage now shows what the movie says to show.",
+    "runtime_steps": 3135,
+    "runtime_refusals": 0
+  },
+  "the_window": {
+    "built_on": "stage_live::Stage, not player::play",
+    "the_old_window": "called player::play during Reel::open, which walked every tick up front and collected every frame. The window then played that recording back on a wall clock. That is what 'crudely' meant: the script finished before the window opened.",
+    "the_new_window": "holds a Stage, asks it for one frame per due tick, and repaints only when the stage shows a different frame",
+    "measured": "656x547 at 632,267, two captures 260 ms apart differ, 7480 distinct colours in the stage area",
+    "selftest": "120/120 held"
+  },
+  "what_the_tick_sequence_proves": {
+    "not_a_walk": "a stage that walked would never return to frame 0 after frame 3",
+    "the_movie_is_the_authority": "the 0,1,2,3 cycle comes from a goto the movie's own function body executed. Nothing in the stage contains the number 4 or the word preload.",
+    "and_it_holds": "the loop runs forever because swf1's preloader waits for content that this renderer cannot fetch. It is the movie holding itself, not the stage running out of frames."
+  },
+  "still_wrong_and_named": {
+    "the_preloader_never_completes": "swf1's 4-frame loop waits for loader progress. The records run and the goto fires, but attach_movie is counted and not instantiated, so the game the loader would build is never built. That is the next gap and it is a character-library problem, not a clock problem.",
+    "jpeg": "tags 6, 21 and 35 still decode to one sampled colour. testport1 uses zune_jpeg.",
+    "the_grey_wash": "#a0a0a0 covered 306160 of 307200 pixels on the earlier frame 10. The window now paints 7480 distinct colours, so that is improved, but a full-stage field is still worth measuring on a frame with content."
+  }
+}

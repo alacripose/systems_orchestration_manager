@@ -31,7 +31,7 @@ use std::collections::BTreeMap;
 use std::rc::Rc;
 
 /// Where the movie's own scripts have put the playhead.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Clock {
     /// The frame the driver should paint next.
     pub tick: i32,
@@ -68,8 +68,8 @@ pub struct ScriptReport {
 }
 
 /// The stage: the movie's scripts on one side, this renderer's display list on the other.
-pub struct Stage {
-    pub clock: RefCell<Clock>,
+pub struct FilmHost {
+    pub clock: Rc<RefCell<Clock>>,
     pub report: RefCell<ScriptReport>,
     /// The root clip a script addresses as `_root`, so `_root.x = 5` lands somewhere real.
     pub root: ObjRef,
@@ -77,13 +77,19 @@ pub struct Stage {
     pub clips: RefCell<BTreeMap<String, ObjRef>>,
 }
 
-impl Stage {
-    pub fn new() -> Self {
+impl FilmHost {
+    /// Build the host around a clock the caller already owns, so what the movie's code writes is what the stage reads.
+    ///
+    /// **This is the fix for the frames-instead-of-ticks fault.** The previous version gave the host its own private clock.
+    /// The movie called gotoAndPlay and the host moved ITS clock, and the stage never looked at it, so the script's
+    /// decision was written into a copy nobody read. One clock, shared, or the script's answer is discarded by
+    /// construction.
+    pub fn with_clock(clock: Rc<RefCell<Clock>>) -> Self {
         let root = Rc::new(RefCell::new(Object { props: BTreeMap::new(), proto: None }));
         let mut clips = BTreeMap::new();
         clips.insert("_root".to_string(), root.clone());
         Self {
-            clock: RefCell::new(Clock::default()),
+            clock,
             report: RefCell::new(ScriptReport::default()),
             root,
             clips: RefCell::new(clips),
@@ -96,7 +102,7 @@ impl Stage {
     }
 }
 
-impl Host for Stage {
+impl Host for FilmHost {
     fn root(&self) -> Value {
         Value::Object(self.root.clone())
     }

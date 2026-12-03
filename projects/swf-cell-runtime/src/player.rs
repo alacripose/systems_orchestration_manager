@@ -37,7 +37,7 @@
 use crate::avm1::{run_at, Env, Instruction, Machine, Refusal, Value};
 use crate::display;
 use crate::raster::Canvas;
-use crate::stage::{ScriptReport, Stage};
+use crate::stage::{FilmHost, ScriptReport};
 use crate::swf::Movie;
 use std::cell::RefCell;
 use std::collections::BTreeMap;
@@ -68,7 +68,8 @@ pub struct Played {
 /// `budget` is the number of frames to show before stopping. It is a parameter rather than a constant so a probe can
 /// play a long game and a test can play a short one without either pretending the other's limit is a fact.
 pub fn play(movie: &Movie, budget: usize) -> Played {
-    let stage = Rc::new(RefCell::new(Stage::new()));
+    let film_clock = Rc::new(RefCell::new(crate::stage::Clock::default()));
+    let stage = Rc::new(RefCell::new(FilmHost::with_clock(film_clock)));
     let host: Box<dyn crate::avm1::Host> = Box::new(StageProxy(stage.clone()));
     let mut machine = Machine::new(host);
 
@@ -239,40 +240,40 @@ fn describe(refusal: &Refusal) -> String {
 ///
 /// The driver needs to read the clock after the runtime has borrowed the host, so the host cannot be the only owner of
 /// it. This proxy forwards every call and lets the driver hold a second handle on the same stage.
-struct StageProxy(Rc<RefCell<Stage>>);
+struct StageProxy(Rc<RefCell<FilmHost>>);
 
 impl crate::avm1::Host for StageProxy {
     fn root(&self) -> Value {
         self.0.borrow().root()
     }
     fn get_member(&mut self, target: &Value, name: &str) -> Option<Value> {
-        Stage::get_member(&mut self.0.borrow_mut(), target, name)
+        FilmHost::get_member(&mut self.0.borrow_mut(), target, name)
     }
     fn set_member(&mut self, target: &Value, name: &str, value: Value) -> bool {
-        Stage::set_member(&mut self.0.borrow_mut(), target, name, value)
+        FilmHost::set_member(&mut self.0.borrow_mut(), target, name, value)
     }
     fn call_method(&mut self, target: &Value, name: &str, args: Vec<Value>) -> Option<Value> {
-        Stage::call_method(&mut self.0.borrow_mut(), target, name, args)
+        FilmHost::call_method(&mut self.0.borrow_mut(), target, name, args)
     }
     fn get_property(&mut self, target: &Value, index: i32) -> Option<Value> {
-        Stage::get_property(&mut self.0.borrow_mut(), target, index)
+        FilmHost::get_property(&mut self.0.borrow_mut(), target, index)
     }
     fn set_property(&mut self, target: &Value, index: i32, value: Value) -> bool {
-        Stage::set_property(&mut self.0.borrow_mut(), target, index, value)
+        FilmHost::set_property(&mut self.0.borrow_mut(), target, index, value)
     }
     fn attach_movie(&mut self, target: &Value, linkage: &str, name: &str, depth: i32) -> Option<Value> {
-        Stage::attach_movie(&mut self.0.borrow_mut(), target, linkage, name, depth)
+        FilmHost::attach_movie(&mut self.0.borrow_mut(), target, linkage, name, depth)
     }
     fn hit_test(&mut self, target: &Value, x: f64, y: f64, shape: bool) -> Option<bool> {
-        Stage::hit_test(&mut self.0.borrow_mut(), target, x, y, shape)
+        FilmHost::hit_test(&mut self.0.borrow_mut(), target, x, y, shape)
     }
     fn goto_frame(&mut self, target: &Value, frame: i32, play: bool) -> bool {
-        Stage::goto_frame(&mut self.0.borrow_mut(), target, frame, play)
+        FilmHost::goto_frame(&mut self.0.borrow_mut(), target, frame, play)
     }
     fn dispatch(&mut self, target: &Value, event: &str) -> bool {
-        Stage::dispatch(&mut self.0.borrow_mut(), target, event)
+        FilmHost::dispatch(&mut self.0.borrow_mut(), target, event)
     }
     fn child(&mut self, parent: &Value, name: &str) -> Option<Value> {
-        Stage::child(&mut self.0.borrow_mut(), parent, name)
+        FilmHost::child(&mut self.0.borrow_mut(), parent, name)
     }
 }
