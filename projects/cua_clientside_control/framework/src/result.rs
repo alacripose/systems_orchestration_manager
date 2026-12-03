@@ -48,6 +48,30 @@ pub enum Refusal {
     /// Python offered as an execution surface for a project.
     PythonExecutionSurface { at: String },
 
+    /// Fewer than two signatures on a work record.
+    SignatureAbsent { have: usize },
+    /// Two signatures from one key.
+    SignatureNotDual { signer: String },
+    /// A signature that covers no content identity.
+    SignatureUnbound,
+    /// A bare HTTP surface where the family requires TLS.
+    BareHttpSurface { url: String },
+    /// A path outside the roots this office owns.
+    ScopeOut { path: String },
+
+    /// The fixture header digest the audit recorded is not the roster's.
+    FixtureDigestMismatch { recorded: String, expected: String },
+    /// The roster has no Debian-side project.
+    DebianProjectsIgnored,
+    /// The roster is smaller than the family.
+    RosterIncomplete { have: usize, expected: usize },
+    /// The sweep does not cover the roster or is not a digest.
+    SweepUnverified { detail: String },
+    /// The audit omitted one of the fixture's six checks.
+    AuditorInstructionOmitted { missing: Vec<&'static str> },
+
+
+
 }
 
 impl Refusal {
@@ -69,6 +93,18 @@ impl Refusal {
             Refusal::CivilianStackUncovered { .. } => "civilian-stack-uncovered",
             Refusal::StarUnionUncovered { .. } => "star-union-uncovered",
             Refusal::PythonExecutionSurface { .. } => "python-execution-surface-refused",
+            Refusal::SignatureAbsent { .. } => "signature-absent",
+            Refusal::SignatureNotDual { .. } => "signature-not-dual",
+            Refusal::SignatureUnbound => "signature-unbound",
+            Refusal::BareHttpSurface { .. } => "bare-http-surface",
+            Refusal::ScopeOut { .. } => "scope-out",
+            Refusal::FixtureDigestMismatch { .. } => "fixture-digest-mismatch",
+            Refusal::DebianProjectsIgnored => "debian-projects-ignored",
+            Refusal::RosterIncomplete { .. } => "roster-incomplete",
+            Refusal::SweepUnverified { .. } => "sweep-unverified-claim",
+            Refusal::AuditorInstructionOmitted { .. } => "auditor-instruction-omitted",
+
+
 
         }
     }
@@ -99,6 +135,26 @@ impl Refusal {
             Refusal::PythonExecutionSurface { at } => {
                 format!("python at {at} would be an execution surface")
             }
+            Refusal::SignatureAbsent { have } => format!("{have} signature(s), two required"),
+            Refusal::SignatureNotDual { signer } => format!("both signatures from {signer}"),
+            Refusal::SignatureUnbound => "the signature covers no content identity".to_string(),
+            Refusal::BareHttpSurface { url } => format!("bare http surface: {url}"),
+            Refusal::ScopeOut { path } => format!("{path} is outside the roots this office owns"),
+            Refusal::FixtureDigestMismatch { recorded, expected } => {
+                format!("the audit recorded {recorded}, the roster holds {expected}")
+            }
+            Refusal::DebianProjectsIgnored => {
+                "the roster reads only the desktop; Debian projects are family".to_string()
+            }
+            Refusal::RosterIncomplete { have, expected } => {
+                format!("{have} projects, the family has {expected}")
+            }
+            Refusal::SweepUnverified { detail } => format!("the sweep does not verify: {detail}"),
+            Refusal::AuditorInstructionOmitted { missing } => {
+                format!("the audit omitted: {}", missing.join(", "))
+            }
+
+
 
         }
     }

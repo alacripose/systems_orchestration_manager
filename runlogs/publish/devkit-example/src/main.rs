@@ -3,29 +3,44 @@
 //!
 //! Run `devkit-example selftest` to see every refusal fire. Run `devkit-example` with no arguments to open the
 //! window.
+mod agents;
 mod contour;
 mod cursor;
 mod envelope;
 mod manifest;
+mod mcp;
 mod stack;
 mod surface;
 mod transport;
+
+/// Every selftest row, so the MCP surface reports exactly what the binary's own selftest reports.
+///
+/// A second collector would let `selftest` and the `selftest` tool disagree, and the disagreement would be
+/// invisible because both would look plausible.
+pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
+    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    for row in envelope::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    for row in transport::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    rows.extend(contour::selftest());
+    rows.extend(cursor::selftest());
+    rows.extend(manifest::selftest());
+    rows.extend(stack::selftest());
+    rows.extend(mcp::selftest());
+    for row in agents::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    rows
+}
 
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
         Some("selftest") => {
-            let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
-            for row in envelope::selftest() {
-                rows.push((row.state == "held", row.check, row.detail));
-            }
-            for row in transport::selftest() {
-                rows.push((row.state == "held", row.check, row.detail));
-            }
-            rows.extend(contour::selftest());
-            rows.extend(cursor::selftest());
-            rows.extend(manifest::selftest());
-            rows.extend(stack::selftest());
+            let rows = selftest_rows();
 
             for (held, check, detail) in &rows {
                 println!(
@@ -39,6 +54,21 @@ fn main() {
             println!("\n{}/{} held{}", rows.len() - refused, rows.len(),
                 if refused == 0 { String::new() } else { format!(", {refused} refused") });
             std::process::exit(if refused == 0 { 0 } else { 1 });
+        }
+        Some("mcp") => {
+            // The surface a second harness connects to. stdio, one JSON-RPC message per line, no network port:
+            // no listener means nothing to reach with a bare http client and nothing to expose.
+            if let Err(error) = mcp::serve() {
+                eprintln!("refused mcp-stdio-failed {error}");
+                std::process::exit(2);
+            }
+        }
+        Some("audit") => {
+            // The feature-by-feature comparison, runnable without an MCP client so a reader can see it first.
+            let root = args.get(1).cloned()
+                .unwrap_or_else(|| "F:/Documents/systems_orchestration_manager".into());
+            let answer = mcp::call("audit", &serde_json::json!({ "orchestrator": root }));
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
         }
         Some("verify") => {
             let path = args.get(1).cloned().unwrap_or_else(|| "envelope.json".into());

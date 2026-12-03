@@ -2,12 +2,12 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 964,
-    "head": "blake3:1441551d1067394698a7abf26b92cc34860b9e03562318de4603ef088a11880f",
+    "rows": 969,
+    "head": "blake3:66ac2e97e6075a79914b9bbbc59860cbb0494b7c01fbb53d4d41b83b1fc5dd86",
     "by_kind": {
       "act": 454,
-      "call": 492,
-      "collision": 16,
+      "call": 495,
+      "collision": 18,
       "retraction": 1,
       "turn": 1
     }
@@ -16,19 +16,19 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "964 rows, head blake3:1441551d1067394698a",
+      "detail": "969 rows, head blake3:66ac2e97e6075a79914",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=454 call=492",
+      "detail": "act=454 call=495",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": false,
-      "detail": "247 accounted, 312 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md', 'projects/cua_clientside_control/framework/.gitignore', 'projects/cua_clientside_control/framework/Cargo.lock', 'projects/cua_clientside_control/framework/gater-err.log']",
+      "detail": "248 accounted, 312 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md', 'projects/cua_clientside_control/framework/.gitignore', 'projects/cua_clientside_control/framework/Cargo.lock', 'projects/cua_clientside_control/framework/gater-err.log']",
       "code": "act-outside-kit"
     },
     {
@@ -40,7 +40,7 @@
     {
       "check": "the out-of-kit pass is recorded as a collision",
       "ok": true,
-      "detail": "16 collision row(s)",
+      "detail": "18 collision row(s)",
       "code": "collision-record-lost"
     }
   ],
@@ -55,5 +55,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:0d3e1848834a280c4e77f797aa4e2157fdb57e93bdfbdde3410936ad77958587"
+  "digest": "blake3:c67f139c563272a03b73fc2a8e6cb3119cae27ceeb52982757505a2cb256f75d"
 }

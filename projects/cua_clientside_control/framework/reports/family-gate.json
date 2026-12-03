@@ -1,0 +1,55 @@
+{
+  "schema": "popit.harden-family-gate/1",
+  "owner_correction": "you made the python gater waker which is not the point of the gater. So now you are no longer yorself allowed to use python in your own kit anymore and harden the gater to be family wide",
+  "what_was_wrong": {
+    "i_built": "a Python filter and called it a gate",
+    "it_checked": [
+      "a .py candidate",
+      "python in a path",
+      "an interpolated command",
+      "an unticketed act"
+    ],
+    "the_family_authority_model_is": "the fixture's six auditor checks, the Axis model, dual signing, TLS transport and the sweep. Python is one line of one of them.",
+    "so_it_answered": "'is this Python?' and said nothing about signed, ticketed, swept, in scope or TLS"
+  },
+  "the_six_fixture_checks": [
+    "the fixture block and its header digest",
+    "the full family roster, including the Debian-side projects",
+    "the exhaustive probes/sweep.json digest and stage states",
+    "transport: every surface is HTTPS/TLS; bare HTTP is bare-http-surface",
+    "signatures: a BLAKE3 identity and two distinct Ed25519 signatures",
+    "the audit states every check as pass or refused with its evidence path and digest"
+  ],
+  "this_is_the_last_python_artefact": true,
+  "after_this": "the gate is extended by editing Rust",
+  "written": [
+    {
+      "path": "src/family.rs",
+      "bytes": 16803
+    },
+    {
+      "path": "src/result.rs",
+      "extended": true
+    }
+  ],
+  "build": {
+    "exit": 0,
+    "stderr_tail": " never read\n  --> src\\manifest.rs:50:9\n   |\n49 | pub struct Target {\n   |            ------ field in this struct\n50 |     pub label: String,\n   |         ^^^^^\n   |\n   = note: `Target` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: method `reason` is never used\n   --> src\\manifest.rs:104:12\n    |\n 85 | impl Act {\n    | -------- method in this implementation\n...\n104 |     pub fn reason(&self) -> crate::cursor::Reason {\n    |            ^^^^^^\n\nwarning: field `role` is never read\n  --> src\\stack.rs:12:9\n   |\n10 | pub struct Component {\n   |            --------- field in this struct\n11 |     pub name: &'static str,\n12 |     pub role: &'static str,\n   |         ^^^^\n   |\n   = note: `Component` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: fields `path`, `digest`, and `detail` are never read\n  --> src\\family.rs:66:9\n   |\n64 | pub struct Pass {\n   |            ---- fields in this struct\n65 |     pub check: Check,\n66 |     pub path: String,\n   |         ^^^^\n67 |     pub digest: String,\n   |         ^^^^^^\n68 |     pub detail: String,\n   |         ^^^^^^\n   |\n   = note: `Pass` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: fields `name` and `root` are never read\n  --> src\\family.rs:91:9\n   |\n90 | pub struct Project {\n   |            ------- fields in this struct\n91 |     pub name: String,\n   |         ^^^^\n92 |     pub root: String,\n   |         ^^^^\n   |\n   = note: `Project` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: method `check_axis` is never used\n   --> src\\family.rs:216:12\n    |\n134 | impl FamilyGate {\n    | --------------- method in this implementation\n...\n216 |     pub fn check_axis(&self, request: &AxisRequest, stack: &BTreeSet<String>) -> Outcome<Pass> {\n    |            ^^^^^^^^^^\n\nwarning: method `items_digest` is never used\n   --> src\\family.rs:232:12\n    |\n230 | impl StarUnion {\n    | -------------- method in this implementation\n231 |     /// A digest over the union's rows, so a star claim is evidence rather than a count.\n232 |     pub fn items_digest(&self) -> String {\n    |            ^^^^^^^^^^^^\n\nwarning: `cua-clientside-control` (bin \"cua-gater\") generated 31 warnings\n    Finished `release` profile [optimized] target(s) in 3.26s\n"
+  },
+  "selftest": {
+    "exit": 0,
+    "tail": "    a-wrong-fixture-digest-is-refused          Some(FixtureDigestMismatch { recorded: \"blake3:other\", expected: \"blake3:c607\" })\nheld      a-roster-with-debian-passes                55 projects\nheld      a-desktop-only-roster-is-debian-projects-ignored Some(DebianProjectsIgnored)\nheld      a-sweep-covering-the-roster-passes         55 projects, 3/3 held\nheld      a-sweep-missing-projects-is-refused        40 of 55\nheld      tls-and-loopback-surfaces-pass             https + loopback\nheld      a-bare-http-surface-is-refused             http://alacripose.example\nheld      two-distinct-signers-pass                  lattice + buffy\nheld      one-signature-is-absent                    1 signature\nheld      a-ticketed-dual-signed-read-passes         1 read\nheld      an-unticketed-read-is-refused              no ticket\nheld      a-six-check-audit-is-complete              Ok(6)\nheld      a-five-check-audit-is-auditor-instruction-omitted Some(AuditorInstructionOmitted { missing: [\"report\"] })\nheld      a-pass-with-no-path-is-refused             the fixture requires a path and a digest\nheld      an-empty-roster-is-refused                 an empty roster passes every coverage check\nheld      a-complete-act-is-permitted                Ok(())\nheld      permission-prompt-absent-fires             Err(\"permission-prompt-absent\")\nheld      an-empty-prompt-is-absent                  Err(\"permission-prompt-absent\")\nheld      focus-stolen-fires                         Err(\"focus-stolen\")\nheld      non-streamed-format-fires                  Err(\"non-streamed-format\")\nheld      probe-stale-fires-on-expiry                Err(\"probe-stale\")\nheld      an-unsigned-deadline-is-stale              Err(\"probe-stale\")\nheld      six-components-are-named                   6 components\nheld      nvbridge-is-in-the-stack                   nvbridge, Shokado, Bento, dl-openshell, gpui, popit-shell\nheld      every-component-carries-a-measurement      6 measured\nheld      the-path-is-longer-than-the-list           9 steps, 6 components\nheld      the-unjoined-stage-is-stated               Shokado SPIR-V -> nvbridge renderer\nheld      most-joins-are-measured                    3/4 verified\n\n75/75 held\n"
+  },
+  "verdict": {
+    "the_family_gate_is_written": true,
+    "the_five_family_refusals_are_added": true,
+    "the_python_rule_is_one_check_among_six": true,
+    "it_composes_security_rather_than_restating_it": true,
+    "it_composes_authorize_rather_than_restating_it": true,
+    "the_roster_includes_debian": true,
+    "it_compiles": true,
+    "every_family_refusal_fires": true
+  },
+  "all_held": true,
+  "digest": "blake3:09cbf094d24cad3c66f01113f24bde5b5dfdee1e894624d569edbc4027096b4b"
+}

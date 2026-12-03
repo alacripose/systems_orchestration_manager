@@ -7,7 +7,9 @@ mod authorize;
 mod contour;
 mod cursor;
 mod manifest;
+mod security;
 mod stack;
+mod family;
 mod gater;
 mod result;
 
@@ -27,6 +29,8 @@ fn main() {
                 .into_iter()
                 .chain(contour::selftest())
                 .chain(cursor::selftest())
+                .chain(security::selftest())
+                .chain(family::selftest())
                 .chain(manifest::selftest())
                 .chain(stack::selftest());
             rows.extend(merged.map(|row| (row.held, row.check, row.detail)));

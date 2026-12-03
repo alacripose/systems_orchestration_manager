@@ -1,0 +1,25 @@
+{
+  "schema": "devkit.claims/1",
+  "updated_at": "2026-12-03T07:16:00Z",
+  "rule": "A writer edits only its own paths. A cross-boundary edit needs a claim here, a handoff row, and the digest before and after.",
+  "claims": [
+    {
+      "owner": "lattice",
+      "paths": ["src/mcp.rs", "src/agents.rs", "src/main.rs", "README.md", ".mcp.json", "runlogs-mcp.txt"],
+      "since": "2026-12-03T06:54:00Z",
+      "note": "the MCP surface, the generated AGENTS file, and the subcommand that serves them"
+    },
+    {
+      "owner": "buffy",
+      "paths": ["evidence/", "HANDOFF.md"],
+      "since": "2026-12-03T07:08:00Z",
+      "note": "the audit harness, its requests and transcripts, the ledger, the two audit documents"
+    },
+    {
+      "owner": "unclaimed",
+      "paths": ["src/contour.rs", "src/cursor.rs", "src/envelope.rs", "src/manifest.rs", "src/stack.rs", "src/surface.rs", "src/transport.rs"],
+      "since": "2026-12-02T21:46:33Z",
+      "note": "untouched during this session"
+    }
+  ]
+}

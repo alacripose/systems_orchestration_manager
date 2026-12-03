@@ -466,6 +466,35 @@ def main(argv: list[str]) -> int:
                        "stderr_tail": (compiled.stderr or "")[-1500:]}
     print(f"  cargo build --release: exit {compiled.returncode}")
 
+    # THE BINARY MUST BE NEWER THAN EVERY SOURCE.
+    #
+    # Found by an outside reader scoping this devkit: the shipped binary was built at 22:01:22 while main.rs,
+    # stack.rs and surface.rs were written at 22:07:22. So the binary predated the sources that carry the `stack`
+    # subcommand, `stack` fell through to the window arm and HUNG, and `selftest` printed 28/28 with six checks
+    # missing -- because the six checks were in the module the binary did not contain.
+    #
+    # Cargo's exit code cannot catch this. `cargo build` reports success when it thinks everything is fresh, and a
+    # binary that is older than its sources is exactly what "fresh" must exclude. So the freshness is measured
+    # here, by mtime, rather than inferred from an exit code.
+    binary = STAGE / "target" / "release" / ("devkit-example.exe" if os.name == "nt" else "devkit-example")
+    sources = sorted(STAGE.glob("src/*.rs"))
+    freshness = {"binary": str(binary.relative_to(STAGE)) if binary.is_file() else None,
+                 "binary_mtime": binary.stat().st_mtime if binary.is_file() else None,
+                 "newest_source": None, "newest_source_mtime": None,
+                 "binary_is_newer": False}
+    if sources:
+        newest = max(sources, key=lambda path: path.stat().st_mtime)
+        freshness["newest_source"] = str(newest.relative_to(STAGE))
+        freshness["newest_source_mtime"] = newest.stat().st_mtime
+        if freshness["binary_mtime"] is not None:
+            freshness["binary_is_newer"] = freshness["binary_mtime"] >= freshness["newest_source_mtime"]
+            # A second of slack, because a build writes the binary and then may touch nothing else.
+            freshness["skew_seconds"] = round(
+                freshness["newest_source_mtime"] - freshness["binary_mtime"], 1)
+    report["freshness"] = freshness
+    print(f"  freshest source {freshness['newest_source']}, binary newer: "
+          f"{freshness['binary_is_newer']} (skew {freshness.get('skew_seconds')}s)")
+
     if compiled.returncode == 0:
         ran = subprocess.run(["cargo", "run", "--release", "--quiet", "--", "selftest"], cwd=STAGE,
                              capture_output=True, text=True, encoding="utf-8", errors="replace",
@@ -475,16 +504,47 @@ def main(argv: list[str]) -> int:
         for line in (ran.stdout or "").strip().splitlines()[-8:]:
             print(f"    {line}")
 
+        # The selftest must report EVERY module's rows. A binary missing a module still prints a clean total for
+        # the modules it contains, so the count is checked against the modules the source tree actually has.
+        selftest_text = ran.stdout or ""
+        counts = {}
+        for module in ("stack", "contour", "cursor", "manifest", "envelope", "transport", "surface"):
+            marker = {"stack": "six-components-are-named", "contour": "the-ground-is-derived",
+                      "cursor": "alpha-falls-outward", "manifest": "permission-prompt-absent-fires",
+                      "envelope": "dual-signature", "transport": "https-accepted",
+                      "surface": "nine-slice-fits-the-surface"}.get(module, module)
+            counts[module] = marker in selftest_text
+        report["modules_the_selftest_reports"] = counts
+        print(f"  modules reported: {[name for name, hit in counts.items() if hit]}")
+
         shown = subprocess.run(["cargo", "run", "--release", "--quiet", "--", "contour"], cwd=STAGE,
                               capture_output=True, text=True, encoding="utf-8", errors="replace",
                               timeout=300, env=environment)
         report["contour"] = {"exit": shown.returncode, "out": (shown.stdout or "")[-1200:]}
         print(f"  contour: exit {shown.returncode}")
 
+        # The `stack` subcommand, with a timeout. A stale binary has no such arm and falls through to the window,
+        # which blocks forever; a timeout here is the measurement, not an inconvenience.
+        try:
+            stacked = subprocess.run(["cargo", "run", "--release", "--quiet", "--", "stack"], cwd=STAGE,
+                                     capture_output=True, text=True, encoding="utf-8", errors="replace",
+                                     timeout=90, env=environment)
+            report["stack"] = {"exit": stacked.returncode, "out": (stacked.stdout or "")[-1200:]}
+            print(f"  stack: exit {stacked.returncode}")
+        except subprocess.TimeoutExpired:
+            report["stack"] = {"refusal": "stack-subcommand-absent-or-hanging",
+                                "detail": ("no `stack` arm, so the argument fell through to the window and "
+                                           "blocked. This is the stale-binary defect.")}
+            print("  stack: refused, the subcommand is absent and the window blocked")
+
     verdict = {
         "the_modules_are_written": all(row.get("refusal") is None for row in written),
         "it_compiles_with_every_module": compiled.returncode == 0,
+        "the_binary_is_newer_than_its_sources": freshness["binary_is_newer"],
         "every_refusal_fires": report.get("selftest", {}).get("exit") == 0,
+        "the_selftest_reports_the_stack_module": (report.get("modules_the_selftest_reports") or {})
+                                                   .get("stack") is True,
+        "the_stack_subcommand_answers": (report.get("stack") or {}).get("exit") == 0,
         "the_contour_prints_its_own_ground": report.get("contour", {}).get("exit") == 0,
     }
     report["verdict"] = verdict

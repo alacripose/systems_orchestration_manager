@@ -22,12 +22,23 @@
     "exit": 101,
     "stderr_tail": "ed=CC_ENABLE_DEBUG_OUTPUT\n  cargo:rerun-if-env-changed=EXTERNAL_INCLUDE\n  cargo:rerun-if-env-changed=CL\n  cargo:rerun-if-env-changed=_CL_\n  cargo:rerun-if-env-changed=LIBPATH\n  cargo:rerun-if-env-changed=CRATE_CC_NO_DEFAULTS\n  CRATE_CC_NO_DEFAULTS = None\n  cargo:rerun-if-env-changed=CPPFLAGS\n  CPPFLAGS = None\n  cargo:rerun-if-env-changed=HOST_CPPFLAGS\n  HOST_CPPFLAGS = None\n  cargo:rerun-if-env-changed=CPPFLAGS_x86_64_pc_windows_msvc\n  CPPFLAGS_x86_64_pc_windows_msvc = None\n  cargo:rerun-if-env-changed=CPPFLAGS_x86_64-pc-windows-msvc\n  CPPFLAGS_x86_64-pc-windows-msvc = None\n  cargo:rerun-if-env-changed=CFLAGS\n  CFLAGS = None\n  cargo:rerun-if-env-changed=HOST_CFLAGS\n  HOST_CFLAGS = None\n  cargo:rerun-if-env-changed=CFLAGS_x86_64_pc_windows_msvc\n  CFLAGS_x86_64_pc_windows_msvc = None\n  cargo:rerun-if-env-changed=CFLAGS_x86_64-pc-windows-msvc\n  CFLAGS_x86_64-pc-windows-msvc = None\n  windows.c\n  src/arch/windows.c(1): fatal error C1083: Cannot open include file: 'windows.h': No such file or directory\n\n  --- stderr\n\n\n  error occurred in cc-rs: command did not execute successfully (status code exit code: 2): \"C:\\\\Program Files\\\\Microsoft Visual Studio\\\\2022\\\\Community\\\\VC\\\\Tools\\\\MSVC\\\\14.44.35207\\\\bin\\\\Hostx64\\\\x64\\\\cl.exe\" \"-nologo\" \"-MD\" \"-O2\" \"-Brepro\" \"-I\" \"src/arch\" \"-W4\" \"-DWINDOWS\" \"-FoF:\\\\Documents\\\\systems_orchestration_manager\\\\runlogs\\\\publish\\\\devkit-example\\\\target\\\\release\\\\build\\\\stacker-c52ea92fd973357f\\\\out\\\\11138bdc1c366a6e-windows.o\" \"-c\" \"src/arch/windows.c\"\n\n\n"
   },
+  "freshness": {
+    "binary": "target\\release\\devkit-example.exe",
+    "binary_mtime": 1796280065.1622407,
+    "newest_source": "src\\stack.rs",
+    "newest_source_mtime": 1796280107.8131926,
+    "binary_is_newer": false,
+    "skew_seconds": 42.7
+  },
   "verdict": {
     "the_modules_are_written": true,
     "it_compiles_with_every_module": false,
+    "the_binary_is_newer_than_its_sources": false,
     "every_refusal_fires": false,
+    "the_selftest_reports_the_stack_module": false,
+    "the_stack_subcommand_answers": false,
     "the_contour_prints_its_own_ground": false
   },
   "all_held": false,
-  "digest": "blake3:c2518de6645b9942b799dbe7c5bf44f7d39f369215c218636e0c71337afbd06e"
+  "digest": "blake3:23376018781207ac5e6cd8aae017e50d638f9effe8c53bec2edda802db93559c"
 }

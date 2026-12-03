@@ -1,0 +1,89 @@
+{
+  "schema": "popit.declare-mcp-surface/1",
+  "owner_correction": "she does not connect to the new devkit-example's mcp surface ... buffy's auditor agents are also similarly not scoping into the mcp surface which is a huge problem, huge devkits do not drift territory",
+  "why_this_is_devkit_drift": {
+    "the_divergence": [
+      {
+        "auditor_reads": "src/stack.rs",
+        "concludes": "the stack module exists, six components"
+      },
+      {
+        "surface_answers": "tools/call stack",
+        "concludes": "six components, and each join with its measured state"
+      },
+      {
+        "auditor_runs": "ls on a directory",
+        "produces": "a file listing with no digest"
+      },
+      {
+        "surface_answers": "tools/call selftest",
+        "produces": "the held count the binary actually reports"
+      }
+    ],
+    "both_describe": "the devkit; only one is the devkit",
+    "when_they_disagree": "the file-reading audit is wrong and quiet about it",
+    "measured_here": "the shipped binary predated the sources carrying the stack subcommand by six minutes, so stack fell through to the window and hung while selftest printed a clean total with six checks missing",
+    "the_receipt_problem": "a file read in a sibling checkout carries no digest of what the binary answers, so nothing can be re-run against it"
+  },
+  "declaration": {
+    "path": "runlogs/publish/devkit-example/.mcp.json",
+    "servers": [
+      "devkit-example"
+    ],
+    "transport": "stdio",
+    "tools": [
+      "contour",
+      "stack",
+      "selftest",
+      "audit",
+      "judge"
+    ]
+  },
+  "readme_updated": false,
+  "answers": {
+    "count": 7,
+    "ids": [
+      1,
+      2,
+      10,
+      11,
+      12,
+      13,
+      14
+    ]
+  },
+  "listed_tools": [
+    "contour",
+    "stack",
+    "selftest",
+    "audit",
+    "judge"
+  ],
+  "answered_tools": {
+    "contour": true,
+    "stack": true,
+    "selftest": true,
+    "audit": true,
+    "judge": true
+  },
+  "the_audit_tool": {
+    "answered": true,
+    "absent_in_devkit": 3,
+    "absent_in_orchestrator": 2,
+    "the_largest_gap": "the family authority model: fixture, roster, sweep, transport, signatures, report",
+    "orchestrator_probes": 282,
+    "comparison_rows": 8
+  },
+  "verdict": {
+    "the_surface_is_declared": true,
+    "it_declares_stdio_and_its_tools": true,
+    "the_readme_names_the_right_instrument": true,
+    "initialize_answers": true,
+    "tools_list_matches_the_declaration": true,
+    "every_declared_tool_answers": true,
+    "the_audit_tool_answers_the_scoping_question": true,
+    "the_audit_names_what_is_absent": true
+  },
+  "all_held": true,
+  "digest": "blake3:afde17816b567f7693be130fe5ae0fccdb583067bdf7a2dc5b5b0287152cc644"
+}

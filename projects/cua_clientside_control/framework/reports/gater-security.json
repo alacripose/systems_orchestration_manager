@@ -1,0 +1,48 @@
+{
+  "schema": "popit.extend-gater-security/1",
+  "owner_instruction": "it has to extend the families evidence backed axis security model so read only audits and unsigned activity is also gated by the kit in case the agent scopes out, with dual signing https tls, but with the additional scope from the notes.txt files",
+  "the_open_gates_being_closed": {
+    "unsigned-activity": "closed in the gater: DualSignature::verify",
+    "transport": "closed in the gater: authorize_transport",
+    "python-execution-surface": "NOT closed here and cannot be: 538 files exist. A gate claiming otherwise would be the failed-read-reports-success pattern again."
+  },
+  "why_reads_must_be_gated": {
+    "fixture_quote": "No local reads: read-only audits are not authorized. A local read is `read-outside-devkit`, a collision; every family read is a signed devkit read with a receipt.",
+    "the_hole": "the kit ledgers a read as a call, but nothing required the read to carry a ticket or a signature. So a read was the cheapest way out of the model: change nothing, run no command, and still learn everything.",
+    "why_other_gates_miss_it": "every gate that only looks at writes is blind to it"
+  },
+  "the_design_decision": {
+    "these_return": "Err, not a verdict with allowed: false",
+    "why": "a Verdict can be ignored by a caller that forgets to check it; a Result cannot be unwrapped without handling the error. A gate you can ignore is a note."
+  },
+  "the_dstreamer_rule": {
+    "lossless_means": "reads the target's own state, not a summary of it",
+    "so_a_read_audit_carries": "the digest of the bytes read and the path, so the receipt can be checked against the file rather than trusted",
+    "not": "a count of files read, because a count is a summary and a summary is where the drift lives"
+  },
+  "written": [
+    {
+      "path": "src/security.rs",
+      "bytes": 9871
+    }
+  ],
+  "build": {
+    "exit": 0,
+    "stderr_tail": "ion\n...\n117 |     pub fn colour(self) -> Rgb {\n    |            ^^^^^^\n\nwarning: fields `x` and `y` are never read\n   --> src\\cursor.rs:130:9\n    |\n128 | pub struct Halo {\n    |            ---- fields in this struct\n129 |     /// Position in surface pixels.\n130 |     pub x: f32,\n    |         ^\n131 |     pub y: f32,\n    |         ^\n    |\n    = note: `Halo` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: method `colour` is never used\n   --> src\\cursor.rs:145:12\n    |\n136 | impl Halo {\n    | --------- method in this implementation\n...\n145 |     pub fn colour(&self) -> Rgb {\n    |            ^^^^^^\n\nwarning: method `clear` is never used\n   --> src\\cursor.rs:190:12\n    |\n175 | impl Cursor {\n    | ----------- method in this implementation\n...\n190 |     pub fn clear(&mut self) {\n    |            ^^^^^\n\nwarning: method `ratio` is never used\n  --> src\\manifest.rs:37:12\n   |\n25 | impl Deadline {\n   | ------------- method in this implementation\n...\n37 |     pub fn ratio(&self, now_ms: u64) -> f32 {\n   |            ^^^^^\n\nwarning: field `label` is never read\n  --> src\\manifest.rs:50:9\n   |\n49 | pub struct Target {\n   |            ------ field in this struct\n50 |     pub label: String,\n   |         ^^^^^\n   |\n   = note: `Target` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: method `reason` is never used\n   --> src\\manifest.rs:104:12\n    |\n 85 | impl Act {\n    | -------- method in this implementation\n...\n104 |     pub fn reason(&self) -> crate::cursor::Reason {\n    |            ^^^^^^\n\nwarning: field `bytes` is never read\n  --> src\\security.rs:76:9\n   |\n69 | pub struct ReadAudit {\n   |            --------- field in this struct\n...\n76 |     pub bytes: usize,\n   |         ^^^^^\n   |\n   = note: `ReadAudit` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: field `role` is never read\n  --> src\\stack.rs:12:9\n   |\n10 | pub struct Component {\n   |            --------- field in this struct\n11 |     pub name: &'static str,\n12 |     pub role: &'static str,\n   |         ^^^^\n   |\n   = note: `Component` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: `cua-clientside-control` (bin \"cua-gater\") generated 28 warnings\n    Finished `release` profile [optimized] target(s) in 3.73s\n"
+  },
+  "selftest": {
+    "exit": 0,
+    "tail": "eturn { call: \"read projects/x/reports/r.json without a digest\" })\nheld      one-key-used-twice-is-not-dual             Err(SignatureNotDual { signer: \"lattice\" })\nheld      one-signature-is-absent-not-a-weaker-pass  Err(SignatureAbsent { have: 1 })\nheld      a-signature-over-no-content-is-refused     Err(SignatureUnbound)\nheld      https-is-permitted                         https://...\nheld      bare-http-to-a-host-is-refused             http://alacripose.example\nheld      loopback-http-is-permitted                 a local port is not a family surface\nheld      an-owned-path-is-in-scope                  projects/x/a.json\nheld      a-path-outside-the-owned-roots-is-a-scope-out F:/Documents/other-project\nheld      the-star-union-travels-with-the-security-model 5 stars, 1 projects\nheld      a-complete-act-is-permitted                Ok(())\nheld      permission-prompt-absent-fires             Err(\"permission-prompt-absent\")\nheld      an-empty-prompt-is-absent                  Err(\"permission-prompt-absent\")\nheld      focus-stolen-fires                         Err(\"focus-stolen\")\nheld      non-streamed-format-fires                  Err(\"non-streamed-format\")\nheld      probe-stale-fires-on-expiry                Err(\"probe-stale\")\nheld      an-unsigned-deadline-is-stale              Err(\"probe-stale\")\nheld      six-components-are-named                   6 components\nheld      nvbridge-is-in-the-stack                   nvbridge, Shokado, Bento, dl-openshell, gpui, popit-shell\nheld      every-component-carries-a-measurement      6 measured\nheld      the-path-is-longer-than-the-list           9 steps, 6 components\nheld      the-unjoined-stage-is-stated               Shokado SPIR-V -> nvbridge renderer\nheld      most-joins-are-measured                    3/4 verified\n\n59/59 held\n"
+  },
+  "verdict": {
+    "the_security_module_is_written": true,
+    "the_five_security_refusals_are_added": true,
+    "reads_require_a_ticket_and_two_signatures": true,
+    "transport_is_tls_only": true,
+    "the_star_union_travels_with_the_security_model": true,
+    "it_compiles": true,
+    "every_security_refusal_fires": true
+  },
+  "all_held": true,
+  "digest": "blake3:5a03b302339effcbaf024ffed2d82666a66be5c8028df020278413268f26a774"
+}

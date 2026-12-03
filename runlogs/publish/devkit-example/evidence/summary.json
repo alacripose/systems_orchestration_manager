@@ -1,0 +1,109 @@
+{
+  "schema": "devkit.evidence/1",
+  "authority": "non-authoritative",
+  "generated_at": "2026-12-03T07:18:10.565Z",
+  "run": "run3",
+  "commit": "fbdb15db82090bdb9d2f004620b8e8776293e36e",
+  "build": {
+    "exit": 0,
+    "binary_sha256": "dd83382eb71c889e883c1c9a3b45f2f3d0e54575a043dcea2c6f7ec011e3962e",
+    "source_digests": [
+      "01e1d8a325dcf3962232656d517df3b8f0e5ff53b7f3304777dcf3361ec09fde *src/agents.rs",
+      "8a64c142b822c11444fdd8755b3db8848a159fbb3e107856a6955b34f4971e3e *src/contour.rs",
+      "f979de02d6f13022170bae879c90a4d4a4ad5145c92f3de690c7b64ff49ffdef *src/cursor.rs",
+      "6b8815f7e1553ebb7aaaee7b87ce7d788a3fedb3a0207bc281fc1debeff4b5c1 *src/envelope.rs",
+      "9a3b5e9a37465341062e3978abd67cdb9dc5503dc0eb44405ace59124379a416 *src/main.rs",
+      "c5c1913fa2be63a0e8e19ab22441e6cafd1d83629d857eae3f9f86a1e34703f1 *src/manifest.rs",
+      "669867620dbab328dccd58db88d13b10d75e83d900bb653f3aa2f01a5f1c8362 *src/mcp.rs",
+      "98b07ba98c531160c8e2a287e1c2e3d2856987c30f79e72eb0fc1b30627a3e0a *src/stack.rs",
+      "bb12069f0f78ecc226c20ffdeb3e07fe26cd32fca5728008ccf4a8aa90e7404f *src/surface.rs",
+      "bc9d25c09f41c5fc56b0ee9da7b0b1c69b2477d332e237a136c84f8b8163148f *src/transport.rs",
+      "af239663566136d127c36e033bf6ecccc05c788fa7ba9e844310b2d55ff35efc *README.md"
+    ]
+  },
+  "modules": {
+    "count": 10,
+    "files": [
+      "agents.rs",
+      "contour.rs",
+      "cursor.rs",
+      "envelope.rs",
+      "main.rs",
+      "manifest.rs",
+      "mcp.rs",
+      "stack.rs",
+      "surface.rs",
+      "transport.rs"
+    ]
+  },
+  "selftest": {
+    "held": 55,
+    "total": 55,
+    "refused": 0,
+    "cli_exit": 0,
+    "source": "evidence/selftest-run3.txt"
+  },
+  "surface": {
+    "transport": "stdio JSON-RPC, one message per line",
+    "tools": [
+      "contour",
+      "stack",
+      "selftest",
+      "audit",
+      "judge"
+    ],
+    "requests": 11,
+    "responses": 10,
+    "stray_stdout_lines": [
+      "generated AGENTS.md while connected"
+    ],
+    "agents_file": {
+      "bytes": 1787,
+      "sha256": "sha256:98118f9acca10771e9664f420663eff8b04429528aa1632cbea329be0e40748c",
+      "present_mid_session": true,
+      "present_after_eof": false
+    }
+  },
+  "audit": {
+    "orchestrator_probes": 282,
+    "orchestrator_kit_modules": 12,
+    "agents_bytes": 49312,
+    "agents_digest": "blake3:c502ae6e028aeb0abe4ad6c1444530bf585c59640d82c450418d9dfe3cbc7b9a",
+    "largest_gap": "the family authority model: fixture, roster, sweep, transport, signatures, report",
+    "absent_in_devkit": 3,
+    "absent_in_orchestrator": 2
+  },
+  "findings": [
+    {
+      "code": "stdout-not-json",
+      "severity": "blocking-for-clients",
+      "detail": "line 1 of the protocol stream is the human text \"generated AGENTS.md while connected\""
+    },
+    {
+      "code": "header-digest-pending",
+      "severity": "claim-without-receipt",
+      "detail": "the generated file states blake3:pending as its header digest"
+    },
+    {
+      "code": "tool-unknown-no-evidence-digest",
+      "severity": "minor",
+      "detail": "the unknown-tool refusal carries no evidence_digest"
+    }
+  ],
+  "reads": [
+    {
+      "code": "read-outside-devkit",
+      "path": "src/mcp.rs",
+      "sha256": "sha256:669867620dbab328dccd58db88d13b10d75e83d900bb653f3aa2f01a5f1c8362"
+    },
+    {
+      "code": "read-outside-devkit",
+      "path": "src/agents.rs",
+      "sha256": "sha256:01e1d8a325dcf3962232656d517df3b8f0e5ff53b7f3304777dcf3361ec09fde"
+    }
+  ],
+  "ledger": {
+    "rows": 18,
+    "head": "sha256:dfe8b371154841c176a63e8b18306b7604c106b0f98d624ce5f0590d1ad26f6d"
+  }
+}

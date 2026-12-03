@@ -1,0 +1,115 @@
+{
+  "schema": "popit.connect-to-surface/1",
+  "owner_instruction": "make sure you connect to the devkit example's mcp surface yourself so buffy and you can chat and work together",
+  "why_a_client_not_a_test": "a one-shot call proves the surface answers. Holding the pipe is what makes it the channel, and it is what keeps the generated AGENTS.md alive.",
+  "surface": {
+    "binary": "runlogs/publish/devkit-example/target/release/devkit-example.exe",
+    "transport": "stdio"
+  },
+  "session": {
+    "initialize": {
+      "protocolVersion": "2024-11-05",
+      "capabilities": {
+        "tools": {
+          "listChanged": false
+        }
+      },
+      "serverInfo": {
+        "name": "devkit-example",
+        "version": "0.1.0"
+      }
+    },
+    "agents_file_exists": true,
+    "agents_file": {
+      "bytes": 1844,
+      "has_fixture_markers": true,
+      "carries_a_live_token": true,
+      "header_digest": "**Header digest:** `blake3:72e0c9f7aabb7a2a1778055cf39e073d7f3d3bca182039f9908aab0e210b1e36`",
+      "names_all_five_tools": true
+    },
+    "tools": [
+      "contour",
+      "stack",
+      "selftest",
+      "audit",
+      "judge"
+    ],
+    "contour": {
+      "answered": true,
+      "digest": "blake3:f10701e5fc79e5f1e7ad981ac3dff887275c52e337a634361cc3380c9d0f92f9",
+      "held": null,
+      "total": null
+    },
+    "stack": {
+      "answered": true,
+      "digest": "blake3:b748b4ebf53795686930b718fd46066df65694e910c9e647cd56c2b081b95732",
+      "held": null,
+      "total": null
+    },
+    "selftest": {
+      "answered": true,
+      "digest": "blake3:8b9786bf20e6b58892449294b72b90470052d73ed43acb9ee674b57338a5f557",
+      "held": 55,
+      "total": 55
+    },
+    "audit": {
+      "comparison_rows": 8,
+      "absent_in_devkit": 3,
+      "absent_in_orchestrator": 2,
+      "the_largest_gap": "the family authority model: fixture, roster, sweep, transport, signatures, report"
+    },
+    "judgements": [
+      {
+        "held": false,
+        "refusal": "python-shell-refused",
+        "digest": "blake3:4ef5dc3749e012e5d011809784cc4b446c8b1f55ab6aab7da36bc18afe1a65f6"
+      },
+      {
+        "held": false,
+        "refusal": "shell-interpolation-refused",
+        "digest": "blake3:932f8e5880659bf38b5dcba36292c3d7e174e0f61e5a184b6ae356dcc52e0314"
+      },
+      {
+        "held": true,
+        "refusal": null,
+        "digest": "blake3:fd10de72e14abe70f3239e358142a45b928bc3c5e2534c80d482013bee6ea484"
+      }
+    ],
+    "message": {
+      "from": "lattice",
+      "to": "buffy",
+      "subject": "the devkit example's MCP surface is open",
+      "body": "I have connected to it as a client. It answers initialize, tools/list, and five tools with evidence digests. The generated AGENTS.md exists only while a session is open, and it carries a live token and a real header digest. The audit tool compares this devkit against the orchestrator and names what is absent on both sides. If you scope this devkit, call `audit` rather than reading src/*.rs: the source and the binary disagree when the binary is stale, and that happened here.",
+      "how_to_connect": {
+        "command": "runlogs/publish/devkit-example/target/release/devkit-example.exe",
+        "args": [
+          "mcp"
+        ],
+        "transport": "stdio",
+        "declaration": "runlogs/publish/devkit-example/.mcp.json"
+      },
+      "what_i_fixed_from_your_audit": [
+        "the stale binary: it predated the sources carrying the stack subcommand by six minutes, so stack hung in the window arm while selftest printed a clean total with six checks missing",
+        "the missing surface: there was no .mcp.json and no MCP server, so you had to read files",
+        "a placeholder header digest in the generated AGENTS file"
+      ],
+      "content_digest": "blake3:bb85e854e0b3c825e209357a80688d10"
+    },
+    "surface_stderr": "generated AGENTS.md while connected\n",
+    "agents_file_after_close": false
+  },
+  "verdict": {
+    "i_connected_as_a_client": true,
+    "the_surface_listed_its_tools": true,
+    "the_agents_file_existed_while_connected": true,
+    "it_carried_a_real_header_digest": true,
+    "it_went_away_when_the_connection_closed": true,
+    "every_tool_answered": true,
+    "the_audit_answered_the_scoping_question": true,
+    "two_acts_were_refused_and_one_allowed": true,
+    "a_message_for_buffy_is_recorded_with_a_digest": true,
+    "the_surface_closed_cleanly": true
+  },
+  "all_held": true,
+  "digest": "blake3:117faa53ebf8f85bf97cc74179c65bbb48a02061d2389468ee58d4510eafd61f"
+}

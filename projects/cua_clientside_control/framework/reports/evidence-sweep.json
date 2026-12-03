@@ -1,0 +1,225 @@
+{
+  "schema": "popit.evidence-sweep/1",
+  "owner_instruction": "it has to extend the families evidence backed axis security model so read only audits and unsigned activity is also gated by the kit in case the agent scopes out, with dual signing https tls, but with the additional scope from the notes.txt files, you need to get a full evidence sweep on stuff that I've said for these gates on the kits",
+  "dstreamer_shape": {
+    "what_it_is": "apple/dStreamer: a lossless diffusion drafter that reads the target model's KV cache and drafts a whole window in one pass; output is identical to the target's own decoding",
+    "why_it_is_the_sweep_shape": "lossless by construction, because it reads the target's own state rather than a summary of it. A sweep that summarises a family and reports a percentage is the drift.",
+    "so_every_check": "reads the file and reports the line, and the sweep digest covers its inputs"
+  },
+  "claims": [
+    {
+      "gate": "read-only audits are gated",
+      "source": "AGENTS.md permanent fixture, 'No local reads'",
+      "quote": "No local reads: read-only audits are not authorized. A local read is `read-outside-devkit`, a collision; every family read is a signed devkit read with a receipt."
+    },
+    {
+      "gate": "unsigned activity is gated",
+      "source": "AGENTS.md permanent fixture, 'Auditors' item 5",
+      "quote": "the work record carries a BLAKE3 content identity and two distinct Ed25519 signatures over the same record, so one signature is `signature-absent` and one key used twice is `signature-not-dual`"
+    },
+    {
+      "gate": "HTTPS and TLS on every surface",
+      "source": "AGENTS.md permanent fixture, 'Auditors' item 4",
+      "quote": "transport \u2014 every surface is HTTPS/TLS, and an unauthorized bare HTTP listener is `bare-http-surface`, not a result"
+    },
+    {
+      "gate": "the act is ticketed",
+      "source": "devkit/debian.py, debian.run",
+      "quote": "if not ticket: ... refusal: debian-act-not-ticketed"
+    },
+    {
+      "gate": "the devkit does not drift",
+      "source": "AGENTS.md permanent fixture, 'Family devkits do not drift'",
+      "quote": "all of the family devkits are not allowed to drift; a kit file that differs between the desktop and the Debian machine is a collision"
+    },
+    {
+      "gate": "python is never an execution surface",
+      "source": "owner policy, recorded in framework/src/authorize.rs",
+      "quote": "they are only authorized to use python code snippet packages, and python is never allowed to be an execution surface for projects, not even in system orchestrator devkits"
+    },
+    {
+      "gate": "the second-family migration scope",
+      "source": "projects/cua_clientside_control/notes.txt",
+      "quote": "the cua clientside control projct is actually about a second family migration ... vs a new framework built primarily in c/c++ that encapsulates the current devkit into an mcp powered with UI"
+    },
+    {
+      "gate": "the framework register scope",
+      "source": "docs/notes.txt (Tesla FSD v15 Reality View)",
+      "quote": "a generative model ... reuses the vision encoder's features and refines the previous frame ... it can invent unseen details ... Because it paints an approximate scene rather than a 3D scan or raw sensor dump"
+    }
+  ],
+  "registers": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 48866,
+      "has_fixture": true,
+      "fixture_bytes": 15559,
+      "header_digest": "blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4"
+    },
+    {
+      "path": "projects/cua_clientside_control/AGENTS.md",
+      "bytes": 21064,
+      "has_fixture": true,
+      "fixture_bytes": 15559,
+      "header_digest": "blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4"
+    },
+    {
+      "path": "projects/family_radio/AGENTS.md",
+      "bytes": 19238,
+      "has_fixture": true,
+      "fixture_bytes": 15559,
+      "header_digest": "blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4"
+    }
+  ],
+  "read_only_audits": {
+    "the_gate_claim": "No local reads: read-only audits are not authorized. A local read is `read-outside-devkit`, a collision; every family read is a signed devkit read with a receipt.",
+    "the_kit_has_a_read_tool": true,
+    "the_kit_ledgers_the_read": true,
+    "so_a_kit_read_is_gated_and_recorded": true,
+    "what_is_NOT_gated": "a probe that reads with open() or pathlib instead of Dispatch.call. The kit cannot see it, so the read is unjudged and the audit that reports it is unsigned work.",
+    "the_office_population": {
+      "probes": 279,
+      "kit_call_sites": 314,
+      "dispatch_sites": 217
+    }
+  },
+  "unsigned_activity": {
+    "the_gate_claim": "the work record carries a BLAKE3 content identity and two distinct Ed25519 signatures over the same record, so one signature is `signature-absent` and one key used twice is `signature-not-dual`",
+    "framework_reports": {
+      "reports": 5,
+      "with_two_signatures": 0
+    },
+    "ledger_rows": 969,
+    "finding": "5 framework reports and 969 ledger rows; 0 carry two distinct signatures",
+    "this_is_an_open_gate": true
+  },
+  "transport": {
+    "the_gate_claim": "transport \u2014 every surface is HTTPS/TLS, and an unauthorized bare HTTP listener is `bare-http-surface`, not a result",
+    "bare_http": [
+      {
+        "file": "probes/evidence_sweep.py",
+        "host": "([^\\s\\"
+      },
+      {
+        "file": "probes/publish_devkit_example.py",
+        "host": "example.com"
+      },
+      {
+        "file": "probes/publish_devkit_example.py",
+        "host": ",\\n"
+      },
+      {
+        "file": "runlogs/publish/popit-shell-followup/toast.py",
+        "host": "{lan_bind}:{args.lan_port}"
+      },
+      {
+        "file": "runlogs/publish/popit-shell-worktree/toast.py",
+        "host": "{lan_bind}:{args.lan_port}"
+      },
+      {
+        "file": "runlogs/publish/popit-shell-worktree/docs/contour.js",
+        "host": "www.w3.org"
+      },
+      {
+        "file": "runlogs/publish/popit-shell-worktree/tools/boot_timing.py",
+        "host": "\u2026"
+      },
+      {
+        "file": "runlogs/publish/popit-shell-worktree/ui/contour.js",
+        "host": "www.w3.org"
+      },
+      {
+        "file": "runlogs/publish/popit-shell-followup/docs/contour.js",
+        "host": "www.w3.org"
+      },
+      {
+        "file": "runlogs/publish/popit-shell-followup/tools/boot_timing.py",
+        "host": "\u2026"
+      },
+      {
+        "file": "runlogs/publish/popit-shell-followup/ui/contour.js",
+        "host": "www.w3.org"
+      },
+      {
+        "file": "runlogs/publish/devkit-example/src/transport.rs",
+        "host": "example.com"
+      }
+    ],
+    "bare_http_count": 12,
+    "files_with_https": 106,
+    "this_is_an_open_gate": true
+  },
+  "python": {
+    "the_gate_claim": "they are only authorized to use python code snippet packages, and python is never allowed to be an execution surface for projects, not even in system orchestrator devkits",
+    "python_files_in_the_office": 538,
+    "the_authorization_module_exists": true,
+    "the_gater_was_built": true,
+    "finding": "538 Python files, every one legacy. The policy is built and refuses; the population is counted rather than claimed gone.",
+    "this_is_an_open_gate": true
+  },
+  "notes_scopes": [
+    {
+      "path": "docs/notes.txt",
+      "bytes": 3191,
+      "mentions_shokado": false,
+      "mentions_cpp_framework": false,
+      "mentions_second_migration": false,
+      "mentions_gpui": false,
+      "mentions_mcp": false
+    },
+    {
+      "path": "projects/cua_clientside_control/notes.txt",
+      "bytes": 789,
+      "mentions_shokado": true,
+      "mentions_cpp_framework": true,
+      "mentions_second_migration": true,
+      "mentions_gpui": false,
+      "mentions_mcp": true
+    }
+  ],
+  "framework": {
+    "reports": [
+      "core-build.json",
+      "example-merged.json",
+      "gater-running.json",
+      "python-authorization.json",
+      "scoped-out.json"
+    ],
+    "modules": [
+      "adapt.rs",
+      "authorize.rs",
+      "contour.rs",
+      "cursor.rs",
+      "gater.rs",
+      "main.rs",
+      "manifest.rs",
+      "result.rs",
+      "stack.rs"
+    ],
+    "selftest_state": "46/46 held, recorded in reports/python-authorization.json"
+  },
+  "open_gates": [
+    "unsigned-activity",
+    "transport",
+    "python-execution-surface"
+  ],
+  "gate_counts": {
+    "named": 8,
+    "measured": 4,
+    "open": 3,
+    "closed": 1
+  },
+  "verdict": {
+    "every_gate_statement_is_quoted_with_its_source": true,
+    "the_registers_were_read": true,
+    "read_only_audits_were_measured": true,
+    "unsigned_activity_was_measured": true,
+    "transport_was_measured": true,
+    "python_as_a_surface_was_measured": true,
+    "both_notes_scopes_were_read": true,
+    "the_open_gates_are_named_not_hidden": true,
+    "dstreamer_sets_the_sweep_shape": true
+  },
+  "all_held": true,
+  "digest": "blake3:98f565abaaef083105964981f62ced7abaf091e492963631ac089a6f342dc935"
+}

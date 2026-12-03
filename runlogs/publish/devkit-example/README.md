@@ -132,3 +132,29 @@ because another project declares a different count. The coverage check is set-sh
 would let an agent with five stars on one project claim coverage of twenty.
 
 The framework carries this as `src/authorize.rs`, and its selftest requires every refusal above to fire.
+
+## Scope this devkit through its MCP surface, not by reading its source
+
+This devkit answers MCP over stdio. `./target/release/devkit-example mcp` starts it, and `.mcp.json` declares it
+so a harness discovers the server instead of guessing at it.
+
+**An audit that reads `src/*.rs` is reading a different artefact from the one this devkit produces.** The source
+says what was written; the surface says what the built binary answers, and in this devkit's own history those
+disagreed: a shipped binary predated the sources that carried the `stack` subcommand by six minutes, so `stack`
+fell through to the window and hung while `selftest` still printed a clean total with six checks missing. An
+auditor reading the source would have reported the feature present. The binary did not have it.
+
+So an auditor calls the surface:
+
+| tool | answers |
+|---|---|
+| `tools/call contour` | the ten roles, the derived ground, the frame, the material, the motion |
+| `tools/call stack` | the six components, the shader path, and each join with its measured state |
+| `tools/call selftest` | every check the binary actually performs, with its held count |
+| `tools/call audit` | the feature-by-feature comparison against the system orchestrator's devkit |
+| `tools/call judge` | whether an act is permitted: Python refused, interpolation refused, unticketed refused |
+
+Every answer carries an `evidence_digest`, because a result with no digest is a prose claim.
+
+Two auditors describing this devkit differently is the drift the family forbids. Both must be describing the
+same binary, and only the surface can guarantee that.

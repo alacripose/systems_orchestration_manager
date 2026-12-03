@@ -205,6 +205,13 @@ def main(argv: list[str]) -> int:
     dispatch_py = OWN / "devkit" / "dispatch.py"
     dispatch_text = dispatch_py.read_text(encoding="utf-8") if dispatch_py.is_file() else ""
     read_gated = "_read_file" in dispatch_text and "state" in dispatch_text
+
+    # Count CALL SITES, not mentions. A probe that names a tool in a docstring and never calls it is the
+    # capability bypass, and mentioning it scored as using it in an earlier check that reported "0 never used".
+    probe_blob = "\n".join(path.read_text(encoding="utf-8", errors="replace")
+                           for path in probes.glob("*.py"))
+    dispatch_sites = len(re.findall(r"Dispatch\(", probe_blob))
+    kit_call_sites = len(re.findall(r"\.call\(", probe_blob))
     report["read_only_audits"] = {
         "the_gate_claim": GATE_CLAIMS[0]["quote"],
         "the_kit_has_a_read_tool": "_read_file" in dispatch_text,
@@ -215,9 +222,8 @@ def main(argv: list[str]) -> int:
                               "unsigned work."),
         "the_office_population": {
             "probes": len(list(probes.glob("*.py"))),
-            "reads_via_dispatch": len(re.findall(r"Dispatch\\(|\\.call\\(", "\n".join(
-                path.read_text(encoding="utf-8", errors="replace")
-                for path in list(probes.glob("*.py"))[:80]))),
+            "kit_call_sites": kit_call_sites,
+            "dispatch_sites": dispatch_sites,
         },
     }
     print(f"\n  read-only audits: kit read tool={report['read_only_audits']['the_kit_has_a_read_tool']} "

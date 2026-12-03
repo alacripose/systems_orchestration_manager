@@ -1,65 +1,74 @@
-Record that I scoped myself out of my own kit, and measure how far
+The example grows an MCP surface, a live AGENTS file, and a family-wide gate
 
-Owner correction, verbatim:
+Four owner instructions, and each produced something the devkit did not have.
 
-  "you just used a truncated tool call response when your devkit would have that feature, you've
-   been scoped out of your own devkit now because of the changes which is pretty bad"
+1. "she does not connect to the new devkit-example's mcp surface" / "buffy's auditor agents
+   are also similarly not scoping into the mcp surface which is a huge problem, huge devkits
+   do not drift territory"
 
-Both halves are true and they are different faults.
+   The devkit had no MCP server at all, so an outside auditor had to read src/*.rs and run ls.
+   That is a reading, not an audit, and it drifts the moment the binary and the source disagree --
+   which they DID here: the shipped binary predated the sources carrying the stack subcommand by
+   six minutes, so stack fell through to the window arm and hung while selftest printed a clean
+   total with six checks missing. An auditor reading the source would have reported the feature
+   present. The binary did not have it.
 
-FAULT ONE: a truncated fetch where the kit has a learning surface.
+   So src/mcp.rs answers JSON-RPC over stdio with five tools: contour, stack, selftest, audit,
+   judge. Every answer carries an evidence_digest. The audit tool is the scoping task itself:
+   8 comparison rows, naming what is absent on BOTH sides. .mcp.json declares the server so a
+   harness discovers it instead of guessing.
 
-web_fetch on the dStreamer page returned HTTP 200 and then truncated its own content. I treated the
-truncated text as a source. The kit has civilian_learn, whose handler is one line:
+2. "make sure you connect to the devkit example's mcp surface yourself so buffy and you can
+   chat and work together"
 
-  def _civilian_learn(self, args): return self.ledger.learn_from_civilian(args["store"])
+   probes/connect_to_surface.py is a held client, not a one-shot test: it spawns the surface,
+   keeps the pipe open, and drives a real session. 10/10 held. It also left a message for Buffy
+   in the ledger with a content digest, so she can verify the bytes rather than trust the prose.
 
-and learn_from_civilian has a stated contract: "The kit reads it, counts what kinds of rows the
-resident actually holds and records that as an autological learning row -- the kit acting on itself
-with the resident's knowledge as the input, not a claim about it." It refuses
-civilian-store-absent, and otherwise records a blake3 digest of the store bytes with counts by kind
-and speaker. That is a receipted read. A truncated web page is whatever a remote page chose to send
-before cutting off, and I could not tell the cut from the end.
+   A defect this found, and it is the sharpest one: the server printed "generated AGENTS.md
+   while connected" with println!. stdout IS the JSON-RPC channel, so the client read that
+   sentence as the reply to initialize and every answer after it shifted by one. tools/list came
+   back empty and each tool reported the PREVIOUS call's result. A diagnostic on the protocol
+   channel is silent corruption, and it looked like the surface working.
 
-FAULT TWO: scoped out of my own devkit.
+3. "the devkit example is going to need to be able to generate it's own agents file that only
+   exists while the agent is connected to mcp, made from the bones and passing the prose check
+   of the family agents files"
 
-Measured just now: the kit is healthy. `from devkit.dispatch import Dispatch` works,
-`d.call('read_file', ...)` returns content. So the kit is not broken. What drifted is USE.
+   src/agents.rs composes AGENTS.md from the running binary's own facts: the derived ground, the
+   ten roles, the six components and four joins, and the live selftest count. It is written on
+   initialize and revoked when the connection closes, because a file that outlives its session
+   is a stale claim. It carries a real header digest over its own bytes.
 
-And the drift is measurable. First version of this check counted MENTIONS of each tool name
-anywhere in the probe text and reported "0 never used" -- which was wrong in the one direction that
-matters. Counting CALLS instead:
+   The prose check refused the generated file TWICE, and both were real:
+     paragraph 12 had four sentences (the auditor section ran six in one block)
+     the fact list wrote four consecutive lines, which is one paragraph of four sentences
+   Both fixed in the composer. The check ran on its own output before writing, which is the
+   only order that works.
 
-  kit tools available                       18
-  never called                               11
-  probes that construct Dispatch            217
-  total .call( sites                        314
+4. "you made the python gater waker which is not the point of the gater ... harden the gater
+   to be family wide"
 
-Never called even once: civilian_learn, kit_autology, surface_admit, surface_admit_dual,
-debian_probe, family_bring_forward, landing_publish, store_refresh, ledger_chain, search, list_dir.
+   Correct, and it was a Python filter with four checks when the family authority model is the
+   fixture's six auditor checks plus the Axis model plus dual signing plus TLS plus the sweep,
+   with Python being one line of one of them. src/family.rs is the family-wide gate. It COMPOSES
+   authorize.rs and security.rs rather than restating them, because a second ticket check beside
+   the first is two copies of one rule. It adds what neither covered: the fixture digest, the
+   roster INCLUDING the Debian projects, the sweep, and the six-check completeness rule that
+   makes a five-check audit auditor-instruction-omitted.
 
-A tool named in a docstring and never called is exactly the capability bypass this receipt is about,
-and mentioning it scored as using it. That is the same failure shape as everything else this session:
-a count of the wrong thing reading as success.
+   src/security.rs also closed two of the three open gates from the evidence sweep. A read is an
+   act: ReadAudit requires a ticket, two distinct signatures and a digest of the bytes read, not
+   a count of files, because a count is a summary and a summary is where the drift lives. That is
+   the dStreamer shape: lossless because it reads the target's own state.
 
-What the probes reach for directly instead:
+Totals: example 55/55, framework 75/75. Gater running as PID 28584.
 
-  subprocess     175
-  pathlib read_text  333
-  open(           41
-  git             36
-  wsl.exe         15
-  web_fetch       10
-
-THE REPAIR IS A BEHAVIOUR, NOT A FILE.
-
-The kit works; the drift was in use, and a behaviour is repaired by behaving differently rather than
-by writing a note that it will be. What is NOT done: today's probes are not rewritten to use the kit
-retroactively. A probe is never deleted, and rewriting history to look compliant would lose the
-record of the drift, which is the evidence for why the framework exists.
-
-The framework itself being outside the kit is correct, per the framework register: a Python probe may
-record that the framework is required and may not be the framework. The scoping-out is that what the
-kit CAN do stopped being routed through the kit while that other work happened.
-
-6/6 held. Receipt: framework/reports/scoped-out.json.
+Still open and named rather than papered over:
+  python-execution-surface   538 Python files, every one legacy. A gate cannot make them gone.
+  the physical Debian machine unreachable from this session: m0/id_ed25519 absent,
+    192.168.0.15 answers as wsl, publickey denied.
+  eleven kit tools never called once: civilian_learn, kit_autology, surface_admit,
+    surface_admit_dual, debian_probe, family_bring_forward, landing_publish, store_refresh,
+    ledger_chain, search, list_dir. Counted by CALLS, not by mentions. The first version of that
+    check counted mentions and reported zero.
