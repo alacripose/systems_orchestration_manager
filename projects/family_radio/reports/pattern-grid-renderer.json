@@ -1,0 +1,153 @@
+{
+  "schema": "popit.pattern-grid-renderer/2",
+  "renderer_surface": {
+    "synthesize": {
+      "present": true,
+      "signature": "(profile, text, target)",
+      "lines": 26
+    },
+    "_frames_for": {
+      "present": true,
+      "signature": "(text, voice)",
+      "lines": 45
+    },
+    "_resynthesize": {
+      "present": true,
+      "signature": "(frames, seed)",
+      "lines": 19
+    },
+    "_normalize": {
+      "present": true,
+      "signature": "(samples)",
+      "lines": 8
+    },
+    "_voice": {
+      "present": true,
+      "signature": "(profile)",
+      "lines": 59
+    }
+  },
+  "baseline": {
+    "voices": [
+      "alacrity",
+      "ash",
+      "assistant",
+      "bram",
+      "buffy",
+      "civilian",
+      "cua-2",
+      "cua-3"
+    ],
+    "rate": 16000,
+    "hum": 46.0,
+    "lowpass": 180.0
+  },
+  "voice": {
+    "profile": {
+      "corpus_voice": "alacrity"
+    },
+    "resolved": true,
+    "keys": [
+      "blend",
+      "breath",
+      "corpus_voice",
+      "corpus_voice_b",
+      "envelope_unvoiced",
+      "envelope_voiced",
+      "f0",
+      "model",
+      "name",
+      "rate",
+      "seed",
+      "shift"
+    ],
+    "error": null
+  },
+  "text_path": {
+    "frames": {
+      "count": 87,
+      "type": "ndarray",
+      "shape": [
+        257
+      ],
+      "dtype": "float64",
+      "min": 0.00017903160001453406,
+      "max": 0.01697192533479281
+    },
+    "error": null
+  },
+  "determinism": {
+    "checked": true,
+    "same_bytes": true,
+    "digest": "7f1241ce17f6afe92c4716"
+  },
+  "interop": {
+    "text_shape": {
+      "count": 87,
+      "type": "ndarray",
+      "shape": [
+        257
+      ],
+      "dtype": "float64",
+      "min": 0.00017903160001453406,
+      "max": 0.01697192533479281
+    },
+    "grid_shape": {
+      "count": 16,
+      "type": "ndarray",
+      "shape": [
+        257
+      ],
+      "dtype": "float32",
+      "min": 0.0,
+      "max": 0.6000000238418579
+    },
+    "same_shape": true,
+    "same_rank": true,
+    "adapter_needed": false,
+    "why": "a frame is a 1-D float array over the STFT bins, and a grid event is a partial placed in those bins, so the grid produces frames `_resynthesize` cannot distinguish from text frames"
+  },
+  "audio": {
+    "attempted": true,
+    "samples": 4352,
+    "seconds": 0.272,
+    "peak": 0.529,
+    "non_silent": true
+  },
+  "written": [
+    {
+      "path": "fixtures/pattern.grid.json",
+      "bytes": 1594,
+      "refusal": null
+    },
+    {
+      "path": "fixtures/events.grid.json",
+      "bytes": 11518,
+      "refusal": null
+    }
+  ],
+  "grid": {
+    "pattern_id": "pattern-real-1",
+    "steps": 16,
+    "tracks": 4,
+    "events": 64,
+    "sounding": 40,
+    "rests_named": 24,
+    "roles": [
+      "instrument",
+      "melody",
+      "voice"
+    ]
+  },
+  "verdict": {
+    "renderer_surface_read": true,
+    "voice_resolves": true,
+    "text_path_deterministic": true,
+    "grid_matches_text_frame_shape": true,
+    "grid_names_its_rests": true,
+    "three_layers_present": true,
+    "grid_frames_reach_audio": true
+  },
+  "all_held": true,
+  "digest": "blake3:67535b95dc2b69de9425654544ae8503e3c3894098ec5c9c768fd08fdf3e1d0a"
+}

@@ -1,0 +1,583 @@
+{
+  "schema": "popit.family-radio.events/1",
+  "pattern": "pattern-real-1",
+  "steps": 16,
+  "events": [
+    {
+      "step": 0,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": true,
+      "note": 36,
+      "f0_hz": 65.40639132514966
+    },
+    {
+      "step": 0,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 60,
+      "f0_hz": 261.6255653005986
+    },
+    {
+      "step": 0,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 72,
+      "f0_hz": 523.2511306011972
+    },
+    {
+      "step": 0,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 1,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 1,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 60,
+      "f0_hz": 261.6255653005986
+    },
+    {
+      "step": 1,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 1,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 2,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": true,
+      "note": 36,
+      "f0_hz": 65.40639132514966
+    },
+    {
+      "step": 2,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 64,
+      "f0_hz": 329.6275569128699
+    },
+    {
+      "step": 2,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 74,
+      "f0_hz": 587.3295358348151
+    },
+    {
+      "step": 2,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": true,
+      "note": 84,
+      "f0_hz": 1046.5022612023945
+    },
+    {
+      "step": 3,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 3,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 64,
+      "f0_hz": 329.6275569128699
+    },
+    {
+      "step": 3,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 76,
+      "f0_hz": 659.2551138257398
+    },
+    {
+      "step": 3,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 4,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": true,
+      "note": 43,
+      "f0_hz": 97.99885899543733
+    },
+    {
+      "step": 4,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 67,
+      "f0_hz": 391.99543598174927
+    },
+    {
+      "step": 4,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 4,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 5,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 5,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 67,
+      "f0_hz": 391.99543598174927
+    },
+    {
+      "step": 5,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 76,
+      "f0_hz": 659.2551138257398
+    },
+    {
+      "step": 5,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 6,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": true,
+      "note": 43,
+      "f0_hz": 97.99885899543733
+    },
+    {
+      "step": 6,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 64,
+      "f0_hz": 329.6275569128699
+    },
+    {
+      "step": 6,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 74,
+      "f0_hz": 587.3295358348151
+    },
+    {
+      "step": 6,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": true,
+      "note": 84,
+      "f0_hz": 1046.5022612023945
+    },
+    {
+      "step": 7,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 7,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 64,
+      "f0_hz": 329.6275569128699
+    },
+    {
+      "step": 7,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 72,
+      "f0_hz": 523.2511306011972
+    },
+    {
+      "step": 7,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 8,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": true,
+      "note": 41,
+      "f0_hz": 87.30705785825097
+    },
+    {
+      "step": 8,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 60,
+      "f0_hz": 261.6255653005986
+    },
+    {
+      "step": 8,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 71,
+      "f0_hz": 493.8833012561241
+    },
+    {
+      "step": 8,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 9,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 9,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 60,
+      "f0_hz": 261.6255653005986
+    },
+    {
+      "step": 9,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 9,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 10,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": true,
+      "note": 41,
+      "f0_hz": 87.30705785825097
+    },
+    {
+      "step": 10,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 64,
+      "f0_hz": 329.6275569128699
+    },
+    {
+      "step": 10,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 72,
+      "f0_hz": 523.2511306011972
+    },
+    {
+      "step": 10,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": true,
+      "note": 84,
+      "f0_hz": 1046.5022612023945
+    },
+    {
+      "step": 11,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 11,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 64,
+      "f0_hz": 329.6275569128699
+    },
+    {
+      "step": 11,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 74,
+      "f0_hz": 587.3295358348151
+    },
+    {
+      "step": 11,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 12,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": true,
+      "note": 38,
+      "f0_hz": 73.41619197935188
+    },
+    {
+      "step": 12,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 62,
+      "f0_hz": 293.6647679174076
+    },
+    {
+      "step": 12,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 12,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 13,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 13,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 62,
+      "f0_hz": 293.6647679174076
+    },
+    {
+      "step": 13,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 74,
+      "f0_hz": 587.3295358348151
+    },
+    {
+      "step": 13,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 14,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": true,
+      "note": 38,
+      "f0_hz": 73.41619197935188
+    },
+    {
+      "step": 14,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 59,
+      "f0_hz": 246.94165062806206
+    },
+    {
+      "step": 14,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 72,
+      "f0_hz": 523.2511306011972
+    },
+    {
+      "step": 14,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": true,
+      "note": 84,
+      "f0_hz": 1046.5022612023945
+    },
+    {
+      "step": 15,
+      "track": "bass",
+      "role": "instrument",
+      "instrument": "saw",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    },
+    {
+      "step": 15,
+      "track": "pad",
+      "role": "instrument",
+      "instrument": "pad",
+      "sounding": true,
+      "note": 59,
+      "f0_hz": 246.94165062806206
+    },
+    {
+      "step": 15,
+      "track": "lead",
+      "role": "melody",
+      "instrument": "pluck",
+      "sounding": true,
+      "note": 71,
+      "f0_hz": 493.8833012561241
+    },
+    {
+      "step": 15,
+      "track": "hiss",
+      "role": "voice",
+      "instrument": "noise",
+      "sounding": false,
+      "note": null,
+      "f0_hz": null
+    }
+  ]
+}

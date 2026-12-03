@@ -1,0 +1,103 @@
+{
+  "schema": "popit.family-radio.pattern/2",
+  "id": "pattern-real-1",
+  "description": "A 16-step grid: four tracks, each holding a note or a rest per step. A rest is `null`, not a missing cell, so a layer that does not sound is named rather than dropped.",
+  "tempo": {
+    "bpm": 92,
+    "steps_per_beat": 4
+  },
+  "tracks": [
+    {
+      "id": "bass",
+      "instrument": "saw",
+      "role": "instrument",
+      "steps": [
+        36,
+        null,
+        36,
+        null,
+        43,
+        null,
+        43,
+        null,
+        41,
+        null,
+        41,
+        null,
+        38,
+        null,
+        38,
+        null
+      ]
+    },
+    {
+      "id": "pad",
+      "instrument": "pad",
+      "role": "instrument",
+      "steps": [
+        60,
+        60,
+        64,
+        64,
+        67,
+        67,
+        64,
+        64,
+        60,
+        60,
+        64,
+        64,
+        62,
+        62,
+        59,
+        59
+      ]
+    },
+    {
+      "id": "lead",
+      "instrument": "pluck",
+      "role": "melody",
+      "steps": [
+        72,
+        null,
+        74,
+        76,
+        null,
+        76,
+        74,
+        72,
+        71,
+        null,
+        72,
+        74,
+        null,
+        74,
+        72,
+        71
+      ]
+    },
+    {
+      "id": "hiss",
+      "instrument": "noise",
+      "role": "voice",
+      "steps": [
+        null,
+        null,
+        84,
+        null,
+        null,
+        null,
+        84,
+        null,
+        null,
+        null,
+        84,
+        null,
+        null,
+        null,
+        84,
+        null
+      ]
+    }
+  ]
+}
