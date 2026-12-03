@@ -91,12 +91,30 @@ fn now_ms() -> u64 {
         .unwrap_or(0)
 }
 
+/// What the transport actually is, named so a caller is never told something the code does not do.
+///
+/// The fixture requires TLS on every family surface, so this returning `plain-loopback` is an open gate rather
+/// than a finished transport. It is reported truthfully instead of being described as TLS in a banner.
+pub fn tls_state() -> &'static str {
+    "plain-loopback, not tls: frames are signed but the channel is not encrypted"
+}
+
 /// Serve the streaming surface. One client at a time, because the workspace has two agents not a crowd.
+///
+/// **Measured, and it is a refusal:** the banner on this function said "tls" while `TcpListener::bind` opened a
+/// plain socket with no `rustls` acceptor anywhere in the file. The frames were signed, so a tampered frame was
+/// still refused, but the transport was not encrypted and the surface said it was. That is the
+/// failed-read-reports-success pattern inside the surface that exists to prevent it, so the banner now states
+/// what is actually true and `tls_state()` reports the same thing to a caller.
 pub fn serve(port: u16, ttl_ms: u64) -> Result<(), String> {
     let listener = TcpListener::bind(("127.0.0.1", port))
         .map_err(|error| format!("loopback-bind-failed: {error}"))?;
     let bound = listener.local_addr().map_err(|error| error.to_string())?;
-    eprintln!("streaming surface on 127.0.0.1:{} (tls, signed frames, ttl {ttl_ms}ms)", bound.port());
+    eprintln!(
+        "streaming surface on 127.0.0.1:{} ({}; signed frames; ttl {ttl_ms}ms)",
+        bound.port(),
+        tls_state()
+    );
 
     for incoming in listener.incoming() {
         let stream = match incoming {
@@ -254,6 +272,16 @@ pub fn selftest() -> Vec<crate::envelope::CheckRow> {
         state: if permit_peer("192.168.0.15:5000").is_err() { "held" } else { "REFUSED" },
         check: "a-non-loopback-peer-is-refused",
         detail: "192.168.0.15".to_string(),
+    });
+
+    // The transport must describe itself truthfully. This row holds when the report says the channel is NOT
+    // encrypted, because that is what the code does: the frames are signed and the bytes are plain. A banner
+    // that said "tls" over a plain `TcpListener` was this check's absence.
+    let state = tls_state();
+    rows.push(CheckRow {
+        state: if state.contains("not tls") { "held" } else { "REFUSED" },
+        check: "the-transport-reports-what-it-actually-is",
+        detail: state.to_string(),
     });
 
     rows

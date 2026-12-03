@@ -1,0 +1,9 @@
+# TLS mode, measured (self-signed cert for 127.0.0.1)
+
+$ curl -ks https://127.0.0.1:8789/api/status
+{"bin":"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\devkit-example\\target\\release\\devkit-example.exe","bin_sha256":"abf9afa9b492d1e82a7e460001c2f4e23a477e031e1819d1707ce6744afc109f","mcp":{"status":"connected","server":{"name":"devkit-example","version":"0.1.0"},"tools":["contour","stack","selftest","audit","judge"],"error":null},"stream":{"status":"error","detail":"the stream surface did not announce itself within 4s","present":true,"frames":0},"security":{"mode":"https","host":"127.0.0.1","loopback":true,"refusal":null,"allow_plaintext":null}}
+
+$ curl -s http://127.0.0.1:8789/api/status   # plain HTTP against the TLS port
+curl exit 52  bytes 0
+
+# the same binary, same MCP tools, on https

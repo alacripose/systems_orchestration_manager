@@ -1,0 +1,18 @@
+# The workspace HTTP surface — before and after this audit
+
+## before (the surface that prompted the audit)
+Bun.serve({ port: 8787, hostname: "127.0.0.1" })  ->  http://127.0.0.1:8787 and ws://127.0.0.1:8787/ws
+no TLS option, no refusal, no loopback check beyond the literal hostname
+
+## after: the running room, status security block
+{"bin":"F:\\Documents\\systems_orchestration_manager\\runlogs\\publish\\devkit-example\\target\\release\\devkit-example.exe","bin_sha256":"abf9afa9b492d1e82a7e460001c2f4e23a477e031e1819d1707ce6744afc109f","mcp":{"status":"connected","server":{"name":"devkit-example","version":"0.1.0"},"tools":["contour","stack","selftest","audit","judge"],"error":null},"stream":{"status":"connected","detail":"plaintext loopback; frames carry BLAKE3 digests and two Ed25519 signatures","present":true,"frames":0},"security":{"mode":"http","host":"127.0.0.1","loopback":true,"refusal":"plaintext-loopback","allow_plaintext":"loopback"}}
+
+## after: the policy selftest (bun server.mjs --selftest)
+held  loopback-is-permitted                      127.0.0.1
+held  a-wildcard-peer-is-refused                 0.0.0.0
+held  a-lan-peer-is-refused                      192.168.1.10
+held  plaintext-is-refused-by-default            no cert, no exception
+held  plaintext-needs-an-explicit-loopback-exception WORLD_ALLOW_PLAINTEXT=loopback
+held  tls-is-selected-when-certificates-exist    WORLD_CERT + WORLD_KEY
+
+6/6 held

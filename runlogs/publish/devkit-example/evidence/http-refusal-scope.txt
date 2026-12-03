@@ -1,0 +1,39 @@
+# The HTTP refusal, measured — 2026-12-03
+
+binary abf9afa9b492d1e82a7e460001c2f4e23a477e031e1819d1707ce6744afc109f
+
+## transport::parse refuses http:// (a pure function)
+/// Parse a transport URL, refusing anything that is not `https://`.
+pub fn parse(url: &str) -> Result<&str, &'static str> {
+    let scheme = url.split("://").next().unwrap_or("");
+    match scheme {
+        "https" => Ok(url),
+        "http" => Err(REFUSAL_PLAIN_HTTP),
+        _ => Err("transport-not-https"),
+    }
+
+## stream::serve binds a plain TCP listener, and prints "(tls, ...)"
+32:use std::net::{TcpListener, TcpStream};
+95:pub fn serve(port: u16, ttl_ms: u64) -> Result<(), String> {
+96:    let listener = TcpListener::bind(("127.0.0.1", port))
+99:    eprintln!("streaming surface on 127.0.0.1:{} (tls, signed frames, ttl {ttl_ms}ms)", bound.port());
+
+## the stream stays plaintext: no TLS handshake anywhere in stream.rs
+1
+
+## stream::selftest exists but is never collected by main.rs
+rows defined: 7
+collected: 0
+
+## the binary reports its own count, which excludes every stream row
+55/55 held
+
+## README claims the rule is family-wide
+4:repository. No family projects needed, no Python entry point, and **no plain HTTP anywhere**.
+73:**TLS only, by construction.** `transport::parse` has no branch that returns an `http://` URL. It is not a
+
+## the workspace surface this audit is about
+31:// The kit's `transport::parse` refuses http:// as a string. That refusal cannot reach a listener another
+295:        hostname: '127.0.0.1',
+525:const server = Bun.serve({
+527:  hostname: HOST,

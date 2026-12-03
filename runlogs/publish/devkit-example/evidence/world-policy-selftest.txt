@@ -1,0 +1,8 @@
+held  loopback-is-permitted                      127.0.0.1
+held  a-wildcard-peer-is-refused                 0.0.0.0
+held  a-lan-peer-is-refused                      192.168.1.10
+held  plaintext-is-refused-by-default            no cert, no exception
+held  plaintext-needs-an-explicit-loopback-exception WORLD_ALLOW_PLAINTEXT=loopback
+held  tls-is-selected-when-certificates-exist    WORLD_CERT + WORLD_KEY
+
+6/6 held

@@ -1,4 +1,4 @@
 cua-gater running · policy: 3 forbidden extensions, 8 interpolation markers
-legacy python held: 542
+legacy python held: 543
 state: gater-state.json
 This process refuses Python shells and interpolated commands for as long as it runs.

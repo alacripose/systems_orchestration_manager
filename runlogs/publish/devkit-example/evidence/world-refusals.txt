@@ -1,0 +1,9 @@
+
+# the refusals, run
+$ bun server.mjs
+refused plain-http-refused on 127.0.0.1: pass WORLD_CERT/WORLD_KEY for TLS, or WORLD_ALLOW_PLAINTEXT=loopback for a loopback preview
+exit 2
+
+$ WORLD_HOST=0.0.0.0 WORLD_ALLOW_PLAINTEXT=loopback bun server.mjs
+refused non-loopback-peer-refused on 0.0.0.0
+exit 2
