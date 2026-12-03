@@ -128,6 +128,13 @@ fn main() {
     println!();
     println!("  distinct pictures  live {} of {}", distinct.len(), pictures.len());
     println!("  sprite clocks moved        {}", moved_sprites);
+    // Did the AVM1 runtime actually execute the records, or refuse them? A stage whose machine refused every record
+    // would report identical pictures and look exactly like a stage with nothing to run.
+    println!("  runtime steps              {}", stage.machine.steps);
+    println!("  runtime refusals           {}", stage.refusals.len());
+    for refusal in stage.refusals.iter().take(4) {
+        println!("    {refusal}");
+    }
 
     println!("\n  reading:");
     if stage.scripted_sprites() == 0 {

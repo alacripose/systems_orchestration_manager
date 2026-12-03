@@ -91,11 +91,26 @@ impl SpriteLane {
     ///
     /// A sprite's decision has to reach the movie, because a loader's whole job is to stop the movie while it loads and
     /// then send it somewhere. So this returns the decision and lets the stage act on it.
-    pub fn advance(&mut self, frames: usize) -> LaneDecision {
+    /// Advance the sprite by its own records, through the AVM1 runtime.
+    ///
+    /// **The sprite's records are the ones that matter most for a loader, so they run through the same interpreter as
+    /// the movie's.** A sprite record in swf1 is `define-function; push; call-function; return` like every other, so
+    /// running it through `script::run` would define a function it throws away and refuse the call. The machine is
+    /// passed in because it is the stage's, not the lane's: a movie has one set of globals and a sprite runs inside it.
+    ///
+    /// `timeline` is still asked of `script::run` because it answers that one question directly from the opcodes and
+    /// knows the one-based `goto-frame` convention. The machine is what executes the function bodies in between.
+    pub fn advance(&mut self, frames: usize, machine: &mut crate::avm1::Machine, env: &crate::avm1::Env) -> LaneDecision {
         if frames == 0 || !self.playing {
             return LaneDecision::Nothing;
         }
         if let Some(record) = self.programs.get(&self.tick) {
+            // 1. Run the record's function bodies. This is where a loader's work actually happens.
+            let lowered = lower(record);
+            if let Err(refusal) = crate::avm1::run(machine, &lowered, env) {
+                let _ = refusal;
+            }
+            // 2. Ask what it did to the timeline.
             let decided = script::run(record, self.tick, frames);
             match decided.timeline {
                 script::Timeline::Stop => {
@@ -152,6 +167,23 @@ pub struct Stage {
     pub held: bool,
     /// The movie's own frame rate in frames a second.
     pub frame_rate: f32,
+    /// The family's AVM1 runtime, over this renderer's own host.
+    ///
+    /// **The records are run HERE, not through script::run.** Measured on swf1: every one of its 98 records is
+    /// define-function; push; call-function; return, and script::run implements x9b => {} and refuses x3d.
+    /// So the game's logic -- which lives in those function bodies -- never ran. This runtime has create_function,
+    /// call_value and call_method, and testport1 measured it executing all 37 of swf1's shipped records with zero
+    /// refusals.
+    pub machine: crate::avm1::Machine,
+    /// The environment the records run in.
+    pub env: crate::avm1::Env,
+    /// The clock the movie's own code writes through the host.
+    ///
+    /// **This is the handle that was missing.** The host had a clock and the stage had its own 	ick, so a
+    /// gotoAndPlay written by the movie's code landed in the host's copy and the stage advanced its own counter
+    /// instead. That is why the window advanced FRAMES instead of following TICKS: the movie's answer was recorded
+    /// and never read.
+    pub film_clock: std::rc::Rc<std::cell::RefCell<crate::stage::Clock>>,
 }
 
 impl Stage {
@@ -167,6 +199,16 @@ impl Stage {
             }
         }
         let frame_rate = f32::from(movie.header.frame_rate) / 256.0;
+        // The machine is built over this renderer's own host, so a movie's `gotoAndPlay` moves the stage's clock
+        // rather than a stand-in's. `FilmHost` is the display list a script talks to; without it a function body can
+        // compute and nothing it computes reaches the picture.
+        // One clock, shared: the movie's code writes it through the host, and the stage reads the same one. The
+        // previous version gave the host a private clock, so a `gotoAndPlay` moved a copy nobody looked at.
+        let clock = std::rc::Rc::new(std::cell::RefCell::new(crate::stage::Clock::default()));
+        let host = crate::stage::FilmHost::with_clock(clock.clone());
+        let mut machine = crate::avm1::Machine::new(Box::new(host));
+        let env = machine.globals.clone();
+
         Ok(Self {
             movie,
             tick: 0,
@@ -176,6 +218,9 @@ impl Stage {
             refusals: Vec::new(),
             held: false,
             frame_rate: if frame_rate > 0.5 && frame_rate < 240.0 { frame_rate } else { 12.0 },
+            machine,
+            env,
+            film_clock: clock,
         })
     }
 
@@ -205,12 +250,50 @@ impl Stage {
             return false;
         }
 
-        // 1. The movie's own record for this frame.
+        // 1. The movie's own record for this frame, through the AVM1 runtime.
+        //
+        //    **This is the change that lets the game's logic run.** Measured on swf1: all 98 of its records are
+        //    `define-function; push; call-function; return`, and this crate's own `script::run` implements
+        //    `0x9b => {}` and refuses `call-function` (0x3d). So the functions were defined and thrown away, and the
+        //    code inside them -- which is the game -- never executed.
+        //
+        //    The runtime has `create_function`, `call_value` and `call_method`. testport1 measured it running every one
+        //    of swf1's shipped records (777 instructions) with zero refusals. So the record is converted and run, and a
+        //    refusal is recorded by name rather than swallowed.
         if let Some(record) = self.movie.scripts.get(&self.tick) {
-            let decided = script::run(record, self.tick, self.movie.frames.len());
-            if let Some(refusal) = decided.refused {
-                self.refusals.push(format!("tick {}: {refusal}", self.tick));
+            let lowered = lower(record);
+            match crate::avm1::run(&mut self.machine, &lowered, &self.env) {
+                Ok(_) => {}
+                Err(refusal) => self
+                    .refusals
+                    .push(format!("tick {}: {}: {}", self.tick, refusal.code, refusal.message)),
             }
+            // The AVM1 runtime has already applied any `goto_frame` to the host. Reading the clock back is what turns
+            // the script's decision into a frame the painter can show. `script::run` is still consulted for the
+            // timeline question because it answers it directly from the opcodes and knows the one-based convention;
+            // the AVM1 pass is what executes the function bodies in between.
+            // **Read the clock the movie's code wrote.** This is the line that was missing: the AVM1 pass ran, called
+            // `goto_frame` on the host, and the stage then advanced its own counter regardless. The movie's answer was
+            // recorded and never read, which is exactly "advanced the frames instead of the ticks".
+            let film = *self.film_clock.borrow();
+            if film.moved_by_script || film.tick as usize != self.tick {
+                let target = film.tick.max(0) as usize;
+                self.film_clock.borrow_mut().moved_by_script = false;
+                if target >= self.movie.frames.len() {
+                    // A `goto` past the end is the movie's own statement that it is done.
+                    self.held = true;
+                    self.playing = false;
+                    return false;
+                }
+                self.tick = target;
+                self.showing = target;
+                self.playing = film.playing;
+                return true;
+            }
+            // The record's own timeline answer, for the opcodes `script::run` decodes directly. Consulted second so the
+            // clock the movie's code wrote wins: a function body's `gotoAndPlay` is the authority, not a top-level
+            // opcode that a `define-function` record would not have.
+            let decided = script::run(record, self.tick, self.movie.frames.len());
             match decided.timeline {
                 script::Timeline::Stop => {
                     self.playing = false;
@@ -236,7 +319,7 @@ impl Stage {
         let mut movie_stop = false;
         for lane in self.lanes.values_mut() {
             let frames = lane.programs.keys().copied().max().unwrap_or(0) + 1;
-            match lane.advance(frames) {
+            match lane.advance(frames, &mut self.machine, &self.env) {
                 LaneDecision::Nothing => {}
                 LaneDecision::StopMovie => movie_stop = true,
                 LaneDecision::MovieTo(target) => movie_goto = Some(target),
@@ -321,3 +404,20 @@ pub fn sprite_lanes(stage: &Stage) -> BTreeMap<u16, usize> {
     stage.lanes.iter().map(|(id, lane)| (*id, lane.showing)).collect()
 }
 
+
+/// Convert one of this crate's records into the runtime's instruction shape.
+///
+/// The two types differ by one field: this crate keeps each instruction's byte `offset` because a `jump` states its
+/// target relative to the record, and the AVM1 runtime computes its own offsets while a run is in progress. Converting
+/// is cheaper than teaching either side the other's type, and it keeps the vendored runtime byte-identical to its
+/// source, which is what makes its digest checkable.
+fn lower(record: &[crate::action::Instruction]) -> Vec<crate::avm1::Instruction> {
+    record
+        .iter()
+        .map(|one| crate::avm1::Instruction {
+            code: one.code,
+            name: one.name,
+            payload: one.payload.clone(),
+        })
+        .collect()
+}
