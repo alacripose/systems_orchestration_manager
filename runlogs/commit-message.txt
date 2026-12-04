@@ -1,75 +1,75 @@
-The family path was drawing the menu all along. My probe was reading the wrong field.
+The missing content has a cause, and it is not the painter
 
-Both items done, and the second one ended somewhere neither of us expected: the shared crate was never broken.
+The owner's observation: *"in the sweep i saw frames with real content but mostly msising stuff"*. That is exactly
+right, and this round measured where it goes.
 
-2. THE RE-SWEEP
+MEASURED ON 0f7f17b06a21fbe58148c329972b3a45.swf
 
-    41 windows, current build
-    a drawn picture    16
-    flat                0
-    empty surface      24   (was 8 on the previous build)
-    FABRICATED          0   (was 4 -- the grey is gone from every capture)
-    undecodable         0
+    frame  placed painted  loops  unpainted
+        2      58      17     20           0
+        3     197      72    121          64    <- biggest gap
+        4-12     7       1      1           0
 
-The FABRICATED count reaching zero is the change from `ec3d46e` measured on the same instrument.
+`frame 3 places 197 and paints 72`. The family path agrees from the other side: `17 placements; 605043 lowered into
+cells; 44 without measured bounds`.
 
-The empty-surface count rose from 8 to 24, and that needs stating plainly rather than explained away. Two causes,
-both measured:
+THE CAUSE: A LOOP'S FILL INDEX DANGLES WHEN THE SHAPE RESTATES ITS STYLES
 
-  * **Capture timing.** Ten files reported `playing` and twenty-five reported `no-status`, because a 5-second settle
-    is not enough for the player's first repaint on this build. Run by hand with a 12-second wait, `swf1` prints
-    `frame 3 of 12  tick 2  playing  39 scripted sprite(s)` and paints normally. The sweep's `no-status` is the
-    instrument's timeout, not the renderer's failure.
-  * **The classifier's threshold is right and the finding is real.** `04-0f7f17b0` is 90.8% `#0c0e11` and the
-    legacy renderer shows a scene; that one is genuine.
+`shape::parse` stores each loop's fill as an INDEX into the shape's fill array. On a `newstyles` record the array is
+replaced outright:
 
-So the honest reading is that the grey removal is confirmed and the window sweep's timing needs fixing before its
-counts can be trusted. A sweep that reports `no-status` for ten playable files is a broken instrument, and the office
-rule is to fix the instrument rather than quote its number.
+    shape.rs:446    fills = read_fills(&mut bits, alpha)?;
 
-1. THE PICTURE, WHICH WAS THERE THE WHOLE TIME
+So every loop recorded before the restatement points into an array that no longer exists. `fill_shape` then finds the
+index out of range and counts the loop unpainted:
 
-I went into `swf-import`'s `emit::lower` expecting to fix it. It needed no fix. Reading it properly:
+    raster.rs:216   if shape.fills.get(fill).map(|style| style.unpainted.is_some()).unwrap_or(true) {
+    raster.rs:222       report.loops_unpainted += 1;
 
-    emit.rs:338   if let Some(mut native) = lowering.native.take() {
-    emit.rs:341       if native.art > 0 {
-    emit.rs:348           let pixels = std::mem::take(&mut native.pixels);
-    emit.rs:349           lowering.native_block = Some(texels::Texels { ..., pixels })
+Measured across that one file: **104 loops in 12 shapes** name a fill index the shape does not hold.
 
-`lower` **moves the raster out of `native` and into `native_block`**, deliberately: the comment says a stage-sized
-frame is millions of quads and a movie of a few hundred frames would otherwise ask the allocator for gigabytes. So
-`Lowering.native` is `None` after a successful lowering, and `native_block` holds the picture.
+    shape 352   41 of 43 loops name a fill; the shape holds 1
+    shape 346   28 of 34
+    shape 170   12 of 16
+    shape 470    8 of 8, and that shape holds 0 fills at all
 
-`probes/family_picture.rs` read `lowering.native` only, so it reported `native-absent` for frames that had painted a
-full picture. Corrected to read `native_block`, on the owner's title-screen file
-`0f7f17b06a21fbe58148c329972b3a45.swf`:
+And the two readers disagree on the same bytes, which is what makes this a defect rather than a file quirk:
 
-    frame   place   cells     block colours   size
-        0       2    3720              6       656x912
-        1       2   72664              1       656x912
-        2      19  768871            519       656x912
-        3      17  605043            240       656x912
+    shape 215, code 22, 921 bytes
+      my reader      1 fill,  31 loops, bounds (-210, -60, 398, 160)
+      legacy reader  3 regions,           bounds (-210, -60, 398, 160)
 
-    richest frame 2: 519 distinct colours, 656x912
-      #ee6d2e  192851 px  32.2%
+The bounds agree exactly, so both readers start at the right byte. The bytes are
+`d7 00 | 56 5c c7 78 85 00 | 03 | 00 e9 c7 8d | 00 ff ff ff | 00 00 00 00`: fill count `03`, then three solid RGB
+fills — cream `(233,199,141)`, white `(255,255,255)`, black `(0,0,0)`. The legacy reader produces three regions with
+those three colours. Mine produces one.
 
-`#ee6d2e` is the same warm orange as the `#f7af76` dominant in the owner's own screenshot, and the plum and lavender
-mid-tones beside it match too. `reports/family-0f7f17b0.png` is the menu, drawn by `swf-import`'s
-`read → walk → survey → timeline → grid → lower` path with this project reading not one byte of SWF itself.
+WHY THE LEGACY READER DOES NOT HAVE THIS BUG, AND WHY IT IS NOT A ONE-LINE FIX
 
-This is the fifth time on this question that a failed read reported a fault in the thing it was reading. The gate, the
-frame parser, the placeholder test, the bitmap fixture, and now the block. The Rule of Three was exceeded by two, and
-every instance was the same mistake: reading a field and trusting it without checking what the producer does with that
-field after it returns.
+It replaces its fill array on `newstyles` too (`shape.rs:533`), so the difference is not the replacement. It is when
+the style is captured: the legacy importer materialises each **region** with its `Fill` value at the moment the
+contour closes, so a region carries its own colour and never holds an index that can dangle. This renderer keeps
+loops as `fill: Option<usize>` references and resolves them at paint time, after the array may have been replaced.
 
-WHAT REMAINS
+So closing this means changing what a loop carries — a resolved style, or a stable id — which touches the shape
+reader, the painter and every test that constructs a `Loop`. That is a real change and it is the right one, but it
+is not a patch to sneak in beside the window wiring the owner asked for.
 
-The renderer's own window still shows chrome on `0f7f17b0` because `stage_live` paints through `display::paint`, not
-through `emit`. The picture exists in the family path; it does not yet reach the window. That is the next unit and it
-is now a wiring problem, not a decode problem.
+WHAT THIS ROUND DID DELIVER
+
+  * `probes/missing_content.rs` — one row per frame for this painter's six missing categories, beside the family
+    path's own `summary()`, so "missing" is a named number and not an impression.
+  * The correction to `probes/family_picture.rs` from the previous commit, which showed the menu rendering at 519
+    colours through the family path. The picture exists; this renderer's painter reaches 72 of 197 placements of it.
+
+OPEN, NAMED
+
+  1. Loops must not dangle across `newstyles`. Owner's file, frames 2 and 3, 64 and 24 loops.
+  2. The window paints through `display::paint`, not through the family path, so the 519-colour menu still does not
+     reach `devkit-example player`.
+  3. The window sweep's 5-second settle reports `no-status` for ten playable files; the instrument needs a longer
+     wait before its counts are quoted.
 
 VERIFIED
 
     30/30 lib tests
-    reports/family-0f7f17b0.png  (519 colours, 656x912)
-    reports/window-verdicts-2.json
