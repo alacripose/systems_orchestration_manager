@@ -40,6 +40,17 @@ path = "probes/play_actions.rs"
 # record's crate has no dependencies and lives in this checkout.
 [dependencies]
 devkit-nvbridge = { path = "../../orchestration-devkit/nvbridge" }
+# JPEG decoding, the same codec the family's legacy importer uses.
+#
+# **I claimed this crate was "deliberately zero-dependency" and refused every JPEG image for that reason. That
+# claim was false and it is the reason 775 of the corpus's 1116 image characters stopped drawing.** Measured:
+# `testport1/crates/swf-import/Cargo.toml` carries `zune-jpeg = "0.4"`, and this crate already depends on
+# `devkit-nvbridge` above. There was never a zero-dependency rule, so refusing the images on that basis was a
+# constraint I invented and then obeyed against the evidence.
+#
+# The legacy tree's own comment, which is the standard the owner pointed at: it decodes through `zune-jpeg` and the
+# family has no rule against it.
+zune-jpeg = "0.4"
 
 [profile.dev]
 opt-level = 1
@@ -163,3 +174,15 @@ path = "probes/image_fidelity.rs"
 [[bin]]
 name = "swf-window-pixels"
 path = "probes/window_pixels.rs"
+
+[[bin]]
+name = "swf-jpeg-pictures"
+path = "probes/jpeg_pictures.rs"
+
+[[bin]]
+name = "swf-id-collisions"
+path = "probes/id_collisions.rs"
+
+[[bin]]
+name = "swf-bitmap-fill-path"
+path = "probes/bitmap_fill_path.rs"

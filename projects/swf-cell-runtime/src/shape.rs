@@ -23,6 +23,13 @@ pub struct FillStyle {
     pub rgba: [u8; 4],
     /// `None` when it is drawn; `Some(reason)` when it was read and not drawn.
     pub unpainted: Option<&'static str>,
+    /// For a bitmap fill: the character whose texels fill the region, and the matrix mapping texel space into the
+    /// shape's own coordinates. `None` for a solid or gradient fill.
+    ///
+    /// **This used to be discarded.** A bitmap fill stated its character id, the reader read it, and then threw it
+    /// away and marked the fill `bitmap-fill-not-painted`. Measured on `e8e36f4f`: 87 JPEGs decoded correctly and
+    /// 217 shape placements drew flat grey, because the id that would have drawn them was dropped here.
+    pub fill_bitmap: Option<(u16, crate::geom::Matrix)>,
 }
 
 /// A line style, in twips, with the colour it strokes.
@@ -106,6 +113,7 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
                 FillStyle {
                     rgba: colour,
                     unpainted: None,
+                    fill_bitmap: None,
                 }
             }
             0x10 => {
@@ -116,6 +124,7 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
                 FillStyle {
                     rgba: [0, 0, 0, 0],
                     unpainted: Some("gradient-fill-not-painted"),
+                    fill_bitmap: None,
                 }
             }
             0x12 => {
@@ -126,6 +135,7 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
                 FillStyle {
                     rgba: [0, 0, 0, 0],
                     unpainted: Some("radial-fill-not-painted"),
+                    fill_bitmap: None,
                 }
             }
             0x13 => {
@@ -140,20 +150,29 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
                 FillStyle {
                     rgba: [0, 0, 0, 0],
                     unpainted: Some("radial-fill-not-painted"),
+                    fill_bitmap: None,
                 }
             }
             // A bitmap fill is 0x40 to 0x43, not 0x20: `0x40` repeating,
             // `0x41` clipped, `0x42` non-smoothed repeating, `0x43`
             // non-smoothed clipped. Only the clipped pair carries a mask byte.
             0x40 | 0x41 | 0x42 | 0x43 => {
-                let _ = word(bits, "fill-bitmap-id")?;
-                let _ = bits.read_matrix("fill-bitmap-matrix")?;
+                // **The bitmap id is KEPT, not discarded.** It names the character whose decoded texels fill this
+                // region, and dropping it is why a file can carry 87 correctly decoded JPEGs and draw none of them.
+                //
+                // Measured on `e8e36f4f`: shape ids are EVEN (2, 4, 6 ...) and image ids are ODD (1, 3, 5 ...), which
+                // is the classic SWF pattern where each shape is a bitmap-filled rectangle 1.2x its source image. Every
+                // one of its 217 placements resolved to a Shape and NONE to an Image, so the pictures were decoded,
+                // held, and never drawn — and the shape painted flat `[160,160,160]` from its own bounds instead.
+                let bitmap = word(bits, "fill-bitmap-id")?;
+                let matrix = bits.read_matrix("fill-bitmap-matrix")?;
                 if kind == 0x41 || kind == 0x43 {
                     let _ = octet(bits, "fill-clip-mask")?;
                 }
                 FillStyle {
                     rgba: [0, 0, 0, 0],
-                    unpainted: Some("bitmap-fill-not-painted"),
+                    unpainted: None,
+                    fill_bitmap: Some((bitmap, matrix)),
                 }
             }
             other => {
@@ -519,6 +538,7 @@ pub fn placeholder(body: &[u8], reason: &'static str) -> Shape {
         fills: vec![FillStyle {
             rgba: [160, 160, 160, 255],
             unpainted: None,
+            fill_bitmap: None,
         }],
         lines: Vec::new(),
         loops: vec![Loop {
