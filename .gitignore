@@ -8,3 +8,20 @@ docs/client_secret*.json
 client_secret*.json
 **/token*.json
 
+# **Build output is not source, and tracking it made every commit take fifteen minutes.**
+#
+# Measured 2026-12-04: `projects/swf-cell-runtime/target` carried 1741 tracked files, and `git add -A` walked
+# 11 GB of build output (`orchestration-devkit` 7.9 GB, `runlogs` 1.9 GB) on every commit. A commit that takes
+# fifteen minutes is a commit that stops being made, so the artifacts go untracked and stay on disk.
+#
+# The patterns are anchored so a directory that merely *contains* the word "target" is not swallowed -- a probe
+# called `target_table.rs` is source and stays tracked.
+target/
+target-lattice/
+**/target/
+**/target-lattice/
+*.rlib
+*.rmeta
+*.spv.tmp
+
+
