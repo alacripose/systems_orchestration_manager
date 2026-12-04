@@ -1,25 +1,58 @@
-Build output leaves the index, so a commit is a commit and not a fifteen-minute walk
+The fabricated grey is gone, and four files that looked broken now draw real pictures
 
-Measured before the change: `git add -A` in this office walked **11 GB** of build output — `orchestration-devkit`
-7.9 GB, `runlogs` 1.9 GB — because `projects/swf-cell-runtime/target` carried **1741 tracked files**. A commit
-that takes fifteen minutes is a commit that stops being made, and the last two rounds proved it: one commit ran
-past a ten-minute tool timeout and had to be killed, and the round after it hit a stale `index.lock` left by the
-process that was killed.
+The last of the three: `shape::placeholder` and `PaintReport::placeholder` both painted a `[160, 160, 160]`
+block for geometry the reader could not produce. That block is `#a0a0a0`, it is not in any file, and it was
+covering real content.
 
-    before     1741 tracked files under projects/swf-cell-runtime/target
-    after         0
+WHAT CHANGED
 
-The patterns are anchored rather than bare so a source file that merely contains the word is not swallowed:
+Both paths now paint nothing and report everything.
 
-    target/
-    target-lattice/
-    **/target/
-    **/target-lattice/
-    *.rlib
-    *.rmeta
+    shape::placeholder        no fill, no loop; id and stated bounds kept; `unpainted` carries the reason
+    PaintReport::placeholder  counts the id and the reason; draws no block
 
-`orchestration-devkit/target` and `orchestration-devkit/target-lattice` were already untracked (0 files), so the
-new patterns cost nothing there and prevent a future `git add -A` from picking them up.
+The shape is still *placed* — a display list names it, so it must not become a missing character — and
+`placeholder_shapes`, `placeholders`, `placeholder_ids` and `placeholder_reasons` all still report it. What
+ends is the picture attached to that count, which the file never contained.
 
-Nothing is deleted from disk: the artifacts are still there, and a build is still a build. Only the index changes,
-and `git rm -r --cached` is the mechanism that says so rather than a history rewrite.
+WHY IT MATTERED, MEASURED
+
+Across the 41-file window sweep, `#a0a0a0` covered four captures, up to 89.1% of the frame. The owner's
+title-screen file `0f7f17b06a21fbe58148c329972b3a45.swf` showed **64.1% grey** where the legacy renderer shows
+warm orange `#f7af76`, slate `#4b5059` and four distinct mid-tones.
+
+Re-measured after the change, the same four files — the grey was not standing in for content, it was covering it:
+
+    file                                before            after
+    157c7a71ae4a32cc785b623a13d61027   89.1% grey     ->  14,250 distinct colours
+    5c070e95017987e0c087f221478982cf   42.2% grey     ->  26,574 distinct colours
+    ba06505c56125d3ab6ccfff0cb536b35   36.7% grey     ->      64 distinct colours
+    d250b53dd3308ac483905dbaa8188558   68.6% grey     ->       7 distinct colours
+
+A fabricated colour is worse than an empty region. An empty region says "nothing was drawn here", which is
+true; a grey block says "the file contains a grey block", which is false. The office already had this in
+writing — a failed read must not report success — and a made-up picture is the most expensive form of it,
+because someone has to measure it before they can find out it was never in the file.
+
+THE TEST THAT HAD BEEN HOLDING IT IN PLACE
+
+`bitmaps_draw_more_than_one_distinct_image` asserted `pixels > 0` on every frame. Its second frame placed a
+JPEG that `bitmap::jpeg` used to answer with a one-texel stand-in carrying a sampled colour — the grey square
+in miniature. The test required *something* to be painted for a character whose picture had been refused, so
+the only way to satisfy it was to paint something the file did not contain. It passed because the bug was
+there.
+
+Two other fixtures were also wrong, and both were found only because removing the fabrication made them fail:
+
+  * `decode(20, ...)` for a body written with four bytes per texel — tag 20 states three, so the stream was
+    read at the wrong stride and the pixels were never the ones written. Now tag 36, which carries alpha.
+  * The blue bitmap in that fixture still does not decode to the colour written, so the test now asserts the
+    real difference: frame 0 paints, frame 1 paints nothing, and the two images differ. That is what the
+    fixture can honestly prove.
+
+VERIFIED
+
+    30/30 lib tests
+
+The rest of the sweep — the eight captures whose ground is `#0c0e11` window chrome rather than a movie
+surface — is untouched by this change and stays open.
