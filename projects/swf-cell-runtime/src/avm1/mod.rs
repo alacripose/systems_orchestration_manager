@@ -678,7 +678,7 @@ impl Machine {
 /// length as `u16`. `ActionDefineFunction2` adds two register fields before the parameters.
 pub fn parse_function(code: u8, payload: &[u8]) -> Option<(String, Vec<String>, usize, usize)> {
     let text_at = |at: &mut usize| -> Option<String> {
-        let end = payload[*at..].iter().position(|byte| *byte == 0)? + *at;
+        let end = payload.get(*at..)?.iter().position(|byte| *byte == 0)? + *at;
         let text = String::from_utf8_lossy(&payload[*at..end]).to_string();
         *at = end + 1;
         Some(text)

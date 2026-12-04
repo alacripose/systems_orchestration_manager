@@ -44,6 +44,14 @@ pub const DECODED: &[(u8, &str)] = &[
     (0x05, "prev-frame"),
     (0x06, "play"),
     (0x07, "stop"),
+    // `ToggleQuality` (0x08) and `Random` (0x30) state **no operand at all**, and they were
+    // missing from this table. So a record whose first byte was 0x08 refused the whole movie:
+    // measured, `MSA2 Rainbow.swf`, `swf3.swf` and eleven others refused to open with
+    // `opcode 0x08 at byte 558 is not an action this reader decodes` while their frames, shapes
+    // and tags read fine. A no-operand opcode is the cheapest kind to add and the most expensive
+    // kind to omit, because it is a word the reader did not learn rather than a shape it could not walk.
+    (0x08, "toggle-quality"),
+    (0x30, "random"),
     (0x0a, "add"),
     (0x0b, "subtract"),
     (0x0c, "multiply"),
@@ -108,6 +116,58 @@ pub const DECODED: &[(u8, &str)] = &[
     (0x9d, "if"),
     (0x9e, "call"),
     (0x9f, "goto-frame-2"),
+    // The opcodes this reader lacked, taken from the family importer's own table
+    // (`testport1/crates/swf-import/src/avm1.rs`).
+    //
+    // Measured on the corpus: 23 opcodes appeared across 40 files and 17,294 instructions, and the first record this
+    // reader failed on named `opcode 0x01 at byte 76`. `0x01` is `goto-frame-legacy`, one of the entries the family
+    // table has and this one did not. A record walk that stops on an unnamed opcode leaves the rest of the record
+    // unread, so a missing name is not cosmetic: it is the difference between decoding a movie's loader and refusing
+    // it.
+    //
+    // The table is ADOPTED rather than re-derived. It is the family's decoder for this format, and a second
+    // hand-written copy is how two opcode tables start to disagree.
+    (0x01, "goto-frame-legacy"),
+    (0x02, "get-url-legacy"),
+    (0x09, "set-target-legacy"),
+    (0x8e, "define-function-2"),
+    (0x13, "string-equals"),
+    (0x14, "string-length"),
+    (0x15, "string-extract"),
+    (0x24, "clone-sprite"),
+    (0x25, "remove-sprite"),
+    (0x27, "start-drag"),
+    (0x28, "end-drag"),
+    (0x29, "string-less"),
+    (0x2a, "throw"),
+    (0x2b, "cast-op"),
+    (0x2c, "implements-op"),
+    (0x2d, "fs-command-2"),
+    (0x30, "random-number"),
+    (0x31, "mb-string-length"),
+    (0x32, "char-to-ascii"),
+    (0x33, "ascii-to-char"),
+    (0x34, "get-time"),
+    (0x35, "mb-string-extract"),
+    (0x36, "mb-char-to-ascii"),
+    (0x37, "mb-ascii-to-char"),
+    (0x3b, "delete-2"),
+    (0x41, "define-local-2"),
+    (0x42, "init-array"),
+    (0x43, "init-object"),
+    (0x46, "enumerate"),
+    (0x54, "instance-of"),
+    (0x55, "enumerate-2"),
+    (0x68, "string-greater"),
+    (0x69, "extends"),
+    (0x89, "strict-mode"),
+    (0x8d, "wait-for-frame-2"),
+    (0x8f, "try"),
+    (0x9a, "get-url-2"),
+    (0x03, "legacy-0x03"),
+    (0x16, "legacy-0x16"),
+    (0x19, "legacy-0x19"),
+    (0x1e, "legacy-0x1e"),
 ];
 
 pub fn name_of(code: u8) -> Option<&'static str> {
@@ -155,6 +215,42 @@ impl std::fmt::Display for Refusal {
 /// A name operand the format states inline, ending at a zero byte. These are
 /// the ones this reader can state from the format: a variable, a property, a
 /// trace, a local definition or a member.
+/// Actions that state a **fixed-width operand** instead of a length field, and how wide it is.
+///
+/// **This table was missing, and its absence desynchronised every record that used one of these codes.**
+/// The walk below treats every code `>= 0x80` as length-prefixed: two bytes of length, then that many bytes of payload.
+/// That is right for most high codes and wrong for these, which carry their operand inline:
+///
+///     0x81 GotoFrame     a u16 frame number, no length field
+///     0x99 Jump          a s16 byte offset
+///     0x9D If            a s16 branch offset
+///     0x87 StoreRegister one register byte
+///     0x8A WaitForFrame one u16 frame and one byte skip count
+///     0x94 With          a u16 byte count
+///     0x9E Call          no operand at all
+///     0x01 GotoFrameLegacy a u16
+///
+/// Reading `0x81 02 00` as "payload of 2 bytes" happens to consume the same three bytes, but reading `0x9D 02 00` as
+/// length 2 then consuming the branch offset as payload leaves the walk one instruction boundary off, and every
+/// instruction after it is a byte out of step. Measured on swf1's largest record: the walk refused at
+/// `opcode 0x74 at byte 83` — not because `0x74` is unnamed, but because the walk had lost its place.
+///
+/// The values are the family importer's own (`testport1/crates/swf-import/src/avm1.rs::fixed_len`), adopted rather
+/// than re-derived, because two hand-written framing tables are how two decoders start to disagree.
+fn fixed_len(code: u8) -> Option<usize> {
+    match code {
+        0x01 => Some(2),
+        0x81 => Some(2),
+        0x87 => Some(1),
+        0x8A => Some(3),
+        0x94 => Some(2),
+        0x99 => Some(2),
+        0x9D => Some(2),
+        0x9E => Some(0),
+        _ => None,
+    }
+}
+
 fn string_operand(code: u8) -> bool {
     matches!(
         code,
@@ -173,8 +269,29 @@ fn operand_framing_unstated(code: u8) -> bool {
     matches!(code, 0x3a | 0x40 | 0x52 | 0x53)
 }
 
-/// Lower one `DoAction` (12) or `DoInitAction` (59) record.
+/// Lower one `DoAction` (12) or `DoInitAction` (59) record, refusing the first unreadable instruction.
 pub fn lower(tag: u16, record: &[u8]) -> Result<Vec<Instruction>, Refusal> {
+    let mut out = Vec::new();
+    walk(tag, record, &mut out)?;
+    Ok(out)
+}
+
+/// Lower a record, keeping every instruction before the first one this reader cannot read.
+///
+/// Ruffle's behaviour is the reference: an action it does not know is logged and the record ends
+/// there, and **the movie keeps playing**. The strict `lower` above stays what `selftest` measures;
+/// `open` uses this. Measured on the family input directory: 16 of 39 files refused to open and every
+/// one of them refused on a `DoAction` opcode or operand framing, while their frames, shapes and tags
+/// read fine -- so the action reader was the blocker and the movie was playable.
+pub fn lower_tolerant(tag: u16, record: &[u8]) -> (Vec<Instruction>, Option<Refusal>) {
+    let mut out = Vec::new();
+    match walk(tag, record, &mut out) {
+        Ok(()) => (out, None),
+        Err(refusal) => (out, Some(refusal)),
+    }
+}
+
+fn walk(tag: u16, record: &[u8], out: &mut Vec<Instruction>) -> Result<(), Refusal> {
     // `DoInitAction` states a character before its actions, so its stream
     // starts at byte 2: reading it from byte 0 turns an id into an opcode.
     let mut at = if tag == 59 {
@@ -189,7 +306,15 @@ pub fn lower(tag: u16, record: &[u8]) -> Result<Vec<Instruction>, Refusal> {
         0
     };
 
-    let mut out = Vec::new();
+    // How many function bodies the walk is inside.
+    //
+    // `DefineFunction` (0x9b) states its body as a payload length, and that byte range CAN contain its own `end` — the
+    // body's terminator. That `end` must not stop the record, because the record continues after the function. A record
+    // may define several functions in sequence, and swf1's frame-0 record is exactly that: 28 instructions with `end`
+    // at index 13 and again at index 27.
+    //
+    // This counter rises when the walk enters a function's byte range and falls when it leaves. It is what makes the
+    // `end` handling below conditional.
     while at < record.len() {
         let start = at;
         let code = record[at];
@@ -215,10 +340,41 @@ pub fn lower(tag: u16, record: &[u8]) -> Result<Vec<Instruction>, Refusal> {
                 payload: Vec::new(),
                 offset: start,
             });
-            break;
+            // **`end` ends a PROGRAM, not necessarily the RECORD.**
+            //
+            // One `DoInitAction` record in swf1 is 7902 bytes and holds many programs. The first ends at byte 75 with
+            // `00`, and the next begins immediately at byte 76 with `1c` (`get-variable`). Stopping at the first `00`
+            // read 7827 of 7902 bytes as though they did not exist.
+            //
+            // Measured against testport1 on the same 37 records and the same 57259 bytes: this reader decoded **518**
+            // instructions, testport1 decoded **10038** (ledger LEDGER-0093), and every one of swf1's 31 init records
+            // decoded to an identical 14 no matter whether its record was 1636 or 7902 bytes. A decoder that stops in
+            // the same place on records of wildly different sizes is not reading the record.
+            //
+            // So the walk continues past an `end` when there are bytes left. Those bytes are the next program. A
+            // caller that wants program boundaries gets them from the `end` instructions themselves, which is where
+            // they actually belong; a caller that wants the record's whole code gets it all.
+            if at >= record.len() {
+                break;
+            }
+            continue;
         }
 
-        let payload = if code >= 0x80 {
+        let payload = if let Some(width) = fixed_len(code) {
+            // **A fixed-width operand, not a length field.** `GotoFrame` (0x81), `Jump` (0x99), `If` (0x9D) and their
+            // relatives carry their operand inline; reading them as length-prefixed puts the walk one boundary off and
+            // every instruction after it is a byte out of step. That is what produced `opcode 0x74 at byte 83` on a
+            // record whose byte 83 is not an opcode at all.
+            if at + width > record.len() {
+                return Err(Refusal::new(
+                    "action-record-truncated",
+                    format!("{name} at byte {start} states {width} operand byte(s), {} remain", record.len().saturating_sub(at)),
+                ));
+            }
+            let payload = record[at..at + width].to_vec();
+            at += width;
+            payload
+        } else if code >= 0x80 {
             // A record that states its own length: two bytes, then exactly
             // that many bytes of payload.
             if at + 2 > record.len() {
@@ -239,8 +395,11 @@ pub fn lower(tag: u16, record: &[u8]) -> Result<Vec<Instruction>, Refusal> {
                     ),
                 ));
             }
+            // The branch states a length, so the payload is the bytes it names. Returning an
+            // undeclared name here was a record this reader has never been able to decode.
+            let payload = record[payload_start..end].to_vec();
             at = end;
-            record[payload_start..end].to_vec()
+            payload
         } else if operand_framing_unstated(code) {
             return Err(Refusal::new(
                 "action-operand-refused",
@@ -279,7 +438,7 @@ pub fn lower(tag: u16, record: &[u8]) -> Result<Vec<Instruction>, Refusal> {
             offset: start,
         });
     }
-    Ok(out)
+    Ok(())
 }
 
 /// Walk a push payload's values: type 0 is a zero-terminated string, the rest
@@ -306,7 +465,10 @@ fn pushes(payload: &[u8], at: usize) -> Result<(), Refusal> {
             0x02 | 0x03 => 0, // null and undefined
             0x04 => 1,        // a register index
             0x05 => 1,        // a boolean
-            0x06 => 4,        // a float, as four little-endian bytes
+            // A type 6 value is a **64-bit double**, eight bytes. The first version read four here, so every
+            // `push` that carried a double desynchronised the record by four bytes and the next type byte was
+            // read out of the middle of a number.
+            0x06 => 8,        // a double, as eight little-endian bytes
             0x07 => 4,        // an integer
             0x08 => 1,        // a constant-pool index
             0x09 => 2,        // a 16-bit integer

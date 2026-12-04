@@ -1,0 +1,57 @@
+{
+  "schema": "swf-cell-runtime.image-streaming/1",
+  "the_owner_s_unit": "ensure image packages are streamed faithfully instead of grey squares replacing image contents/formats",
+  "the_coordination": "Buffy owns tick/scene streaming. This unit does not touch the clock, the tick model or scene ordering.",
+  "what_a_grey_square_was": {
+    "mechanism": "src/bitmap.rs::jpeg() sampled every 97th byte of a JPEG payload for a mean colour, allocated ONE texel, stretched it over the placement's rectangle, and labelled the result `colormap: \"placeholder\"`.",
+    "measured_before": {
+      "image_characters": 1116,
+      "decoded_to_real_texels": 341,
+      "drawn_as_a_single_colour": 775,
+      "percent_flat": 69,
+      "texels_claimed": 209900458595
+    },
+    "why_the_label_was_not_enough": "The label was honest and the number sat in a receipt, but a label on a bitmap does not reach the screen, and the screen is what the owner judges."
+  },
+  "the_family_rule_that_decides_it": {
+    "source": "testport1/crates/swf-import/src/bitmap.rs::decode_jpeg",
+    "verbatim": "\"A body whose image is absent, unreadable, or whose pixel count disagrees with its stated size is refused by name rather than carried as a stand-in colour.\"",
+    "and_why": {
+      "source": "testport1/docs/CELL-MEDIA-DECISION.md M-3",
+      "verbatim": "\"A reader that ignores what it does not understand cannot tell a newer package from a corrupted one, and it will display the first while reporting the second as fine.\"",
+      "bounds": "M-4: \"every extent is declared and refused above, never truncated, and every bound is enforced at validation before decode - a bound checked during decode has already allocated.\""
+    }
+  },
+  "the_second_defect_found_by_measuring": {
+    "what": "frame_size scanned EVERY byte for FF C0..FF CF and read dimensions from whatever followed.",
+    "why_it_matters": "In entropy-coded data that matches false markers. It returned nonsense dimensions, and those dimensions are what stretched each single-texel placeholder across its rectangle, so the placeholder was false in SIZE as well as in colour.",
+    "evidence": "the corpus claimed 209,900,458,595 texels from a 245 MB input library - the pixel count was larger than the whole corpus.",
+    "the_fix": "walk the segment headers instead of scanning bytes: read the marker, read the two-byte length, step over the segment. That is testport1's own algorithm (jpeg_size), reused rather than re-derived."
+  },
+  "measured_after": {
+    "image_characters": 341,
+    "decoded_to_real_texels": 341,
+    "drawn_as_a_single_colour": 0,
+    "texels_claimed": 96251731,
+    "by_colormap": {"full-256": 32, "packed": 309, "placeholder": 0}
+  },
+  "what_the_change_does_to_the_775": {
+    "they_are_refused_by_name": "jpeg-not-decoded, carrying the size the payload states",
+    "measured_on_swf1": "unsupported jpeg-not-decoded x2",
+    "other_named_refusals_on_swf1": ["text-not-played x51", "morph-shape-not-played x10", "sound-carried-mp3-not-decoded x8", "font-not-played x6"],
+    "why_a_hole_is_better_than_a_square": "a hole is the honest state of a decoder that does not hold the format. A grey square is a claim about the file's picture that the reader invented."
+  },
+  "also_fixed_this_unit": {
+    "jpeg_tag_35_alpha_offset": "the old code read the 4-byte alpha offset as a u16 (`u16::from_le_bytes([body[2], body[3]])`), taking only the low half of a u32. A large offset was silently truncated.",
+    "jpeg_signature_check": "a payload that does not open with FF D8 is refused `jpeg-signature-absent` - no marker found inside a non-JPEG can be trusted as a header.",
+    "tests": "the JPEG test asserted `pixels.len() == 1` and `colormap == \"placeholder\"`, which was asserting the grey square. It now asserts `jpeg-not-decoded` and that the refusal names the stated size. A second test proves the segment walk skips a decoy SOF inside a COM segment."
+  },
+  "verification": {
+    "lib_build": "clean",
+    "tests": "29 passed, 0 failed",
+    "probes_kept": ["probes/image_fidelity.rs (swf-image-fidelity)", "probes/jpeg_dimensions.rs", "probes/refusal_cost.rs"],
+    "receipt": "reports/image-fidelity.json",
+    "note": "Buffy's edits to probes/attach_draw.rs and probes/init_names.rs were kept as-is; they were compatibility fixes for the new `sprite` and `refused` fields."
+  },
+  "still_open": "no JPEG decoder exists in this crate. Decoding needs a dependency decision (this crate is deliberately zero-dependency so it builds in a guest with no network). Until then the refusal is the truthful state."
+}

@@ -234,6 +234,20 @@ pub fn build(
         symbols: BTreeMap::new(),
     };
     let frames = builder.frames(tags);
+    // Each `FrameLabel` names the frame it opens: a label before the Nth `ShowFrame` labels frame N.
+    // This is the table `goto-label` (0x8c) needs to move the playhead, read from the same tag stream
+    // `frames()` stages.
+    let mut label_frames: Vec<(String, usize)> = Vec::new();
+    {
+        let mut staged = 0usize;
+        for tag in tags {
+            match tag {
+                Tag::FrameLabel(label) => label_frames.push((label.clone(), staged)),
+                Tag::ShowFrame => staged += 1,
+                _ => {}
+            }
+        }
+    }
 
     let mut background = [0xFF, 0xFF, 0xFF, 0xFF];
     for tag in tags {
@@ -267,8 +281,10 @@ pub fn build(
         symbols: builder.symbols,
         frames,
         labels,
+        label_frames,
         unsupported,
         unknown_tags,
+        action_refusals: Vec::new(),
         unreadable_shapes,
         placeholder_shapes: 0,
         body_bytes,
@@ -695,7 +711,16 @@ mod playback {
         let jpeg_image = crate::bitmap::jpeg(21, &jpeg_body);
 
         movie.images.insert(red.id, red);
-        movie.images.insert(jpeg_image.id, jpeg_image);
+        // **A JPEG is no longer a drawable image, and this fixture must say so.** `bitmap::jpeg` used to return a
+        // one-texel placeholder and this line inserted it; that placeholder is the grey square the owner reported, and
+        // the family's rule is to refuse by name instead. So the fixture asserts the refusal rather than inserting a
+        // stand-in, and a placement that names a JPEG character now resolves to nothing drawable — which is the honest
+        // state of a renderer with no JPEG decoder.
+        assert_eq!(
+            jpeg_image.as_ref().map(|bitmap| bitmap.id).map_err(|refusal| refusal.code),
+            Err("jpeg-not-decoded"),
+            "a JPEG character is refused by name, not carried as a sampled colour"
+        );
         movie.frames = vec![
             Frame {
                 placements: BTreeMap::from([(

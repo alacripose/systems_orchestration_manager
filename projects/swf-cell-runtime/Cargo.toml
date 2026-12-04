@@ -35,9 +35,11 @@ path = "probes/play_input.rs"
 name = "swf-play-actions"
 path = "probes/play_actions.rs"
 
-# Zero dependencies, on purpose: a binary either builds or it does not, and a
-# fetch that cannot reach the network is not a finding about this renderer.
+# One path dependency, and no network: the devkit's own `nvbridge` record, so this
+# renderer imports the measurements of the path instead of restating them. The
+# record's crate has no dependencies and lives in this checkout.
 [dependencies]
+devkit-nvbridge = { path = "../../orchestration-devkit/nvbridge" }
 
 [profile.dev]
 opt-level = 1
@@ -132,3 +134,28 @@ path = "probes/attach_draw.rs"
 [[bin]]
 name = "swf-init-names"
 path = "probes/init_names.rs"
+
+# One real movie, frame by frame, so "the frames advance" is a row rather than a total.
+[[bin]]
+name = "swf-play-progress"
+path = "probes/play_progress.rs"
+
+[[bin]]
+name = "swf-instruction-gap"
+path = "probes/instruction_gap.rs"
+
+[[bin]]
+name = "swf-corpus-ingest"
+path = "probes/corpus_ingest.rs"
+
+[[bin]]
+name = "swf-record-walk"
+path = "probes/record_walk.rs"
+
+[[bin]]
+name = "swf-width-table"
+path = "probes/width_table.rs"
+
+[[bin]]
+name = "swf-image-fidelity"
+path = "probes/image_fidelity.rs"

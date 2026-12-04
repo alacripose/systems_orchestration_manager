@@ -85,6 +85,8 @@ pub struct Played {
     pub executed: usize,
     /// How many records refused, by name.
     pub refusals: usize,
+    /// How many times the movie's own records sent the playhead back, which is a title menu loop.
+    pub playhead_loops: usize,
     /// What each record's timeline answered, one row per frame that ran one.
     pub timelines: Vec<String>,
     pub report: String,
@@ -117,11 +119,16 @@ pub fn play(bytes: &[u8], output: &Path, frames: Option<usize>) -> Result<Played
     // Read once, so the receipt and the state cannot describe two runs.
     let gpu = nvbridge::measured();
 
-    let mut count = frames
-        .unwrap_or(movie.frames.len())
-        .min(movie.frames.len());
-    let (width, height) = movie.header.rect.pixels();
-    let mut canvas = raster::Canvas::new(width, height, movie.background);
+    // The stage is the same player the window holds, so the receipt and the screen run one walk. Frames
+    // advance only when the file's own control records advance them: a movie whose records end after ten
+    // ticks is ten frames, never padded to the cap. This replaces the painted-frame loop.
+    let mut stage = stage_live::Stage::open(bytes)
+        .map_err(|refusal| swf::Refusal::new("play-stage-refused", refusal))?;
+    // The caller's cap bounds a cycle, but it never pads a movie past its own length: the frames
+    // reported are the frames the file's own records advance to, one pass at most.
+    let staged = stage.movie.frames.len();
+    let cap = frames.unwrap_or(staged).min(staged).max(1);
+    let (width, height) = stage.movie.header.rect.pixels();
 
     let mut pngs = Vec::new();
     let mut digests = Vec::new();
@@ -140,11 +147,14 @@ pub fn play(bytes: &[u8], output: &Path, frames: Option<usize>) -> Result<Played
     let mut timelines: Vec<String> = Vec::new();
     let mut executed = 0usize;
     let mut refusals = 0usize;
-    let mut stopped_at: Option<usize> = None;
     // An init record exists only when the file states one: a row for a record
     // the movie does not carry is a claim the receipt cannot stand behind.
+    // Every refusal is named, including the init record's: a count with no name is a refusal nobody
+    // can work, and the corpus counted one on swf1 and swf2 that no row carried.
+    let mut refusal_names: Vec<String> = Vec::new();
     if !movie.inits.is_empty() {
-        let held = crate::script::run(&movie.inits, 0, movie.frames.len());
+        let held =
+            crate::script::run_labelled(&movie.inits, 0, movie.frames.len(), &movie.label_frames);
         executed += held.executed;
         let mut row = format!(
             "{{\"frame\":\"init\",\"executed\":{},\"timeline\":\"{}\"",
@@ -153,56 +163,28 @@ pub fn play(bytes: &[u8], output: &Path, frames: Option<usize>) -> Result<Played
         );
         if let Some(refusal) = &held.refused {
             refusals += 1;
+            refusal_names.push(refusal.clone());
             row.push_str(&format!(",\"refused\":{}", quote(refusal)));
         }
         row.push('}');
         timelines.push(row);
-        if held.refused.is_some() {
-            // The movie's behaviour is unknown, so no frame is claimed.
-            count = 0;
-        }
+        // A refused init record no longer zeroes the playback. Ruffle is the reference: an action it cannot
+        // run is logged and **the movie still plays**. Zeroing the count was written when a refusal meant the
+        // record was unreadable from its first byte; now the action reader keeps every instruction before
+        // the byte it refused at, so the frames the movie stages are still the frames the file states. The
+        // refusal is in the row above, so a reader can see which record ended early, and `swf2.swf` plays
+        // its twelve frames with one refused record instead of refusing the file.
     }
 
-    // A record that names a frame **moves the movie there**: the timeline is a
-    // result the product performs, or it is not claimed at all.
-    let mut frame = 0usize;
-    let mut move_to: Option<usize> = None;
-    // The movie's own records decide where the walk goes next: a `goto` is a
-    // record the movie states, so the player performs it. A step bound here
-    // was the player presuming the platform would fail, which the family's
-    // "trust the platform" rule refuses.
-    while frame < count {
-        // A frame's record states what the movie does after that frame shows.
-        if let Some(program) = movie.scripts.get(&frame) {
-            let result = crate::script::run(program, frame, movie.frames.len());
-            executed += result.executed;
-            let refused = result.refused.clone();
-            let mut row = format!(
-                "{{\"frame\":{frame},\"executed\":{},\"timeline\":\"{}\"",
-                result.executed,
-                result.timeline.name()
-            );
-            if let Some(refusal) = &refused {
-                refusals += 1;
-                row.push_str(&format!(",\"refused\":{}", quote(refusal)));
-            }
-            row.push('}');
-            timelines.push(row);
-            if refused.is_some() {
-                // The record's act was not performed, so the movie holds on
-                // this frame rather than playing a behaviour never read.
-                stopped_at = Some(frame);
-            } else {
-                match result.timeline {
-                    crate::script::Timeline::Stop => stopped_at = Some(frame),
-                    crate::script::Timeline::Frame(next) if next != frame && next < count => {
-                        move_to = Some(next)
-                    }
-                    _ => {}
-                }
-            }
-        }
-        let report = display::paint(&movie, frame, &mut canvas);
+    // Paint one frame per tick the file advanced to. The picture comes from the same painter the
+    // window uses, and the playhead is the movie's own: nothing is painted for a frame the file did
+    // not advance to, and nothing is padded after the file's records hold.
+    let mut painted = 0usize;
+    loop {
+        let frame = stage.showing();
+        let mut canvas = raster::Canvas::new(width, height, stage.movie.background);
+        let lanes = stage_live::sprite_lanes(&stage);
+        let report = display::paint_with_sprites(&stage.movie, frame, &mut canvas, &lanes);
         missing += report.characters_missing;
 
         let encoded = png::encode_rgba(canvas.width, canvas.height, &canvas.rgba);
@@ -212,11 +194,11 @@ pub fn play(bytes: &[u8], output: &Path, frames: Option<usize>) -> Result<Played
         })?;
 
         let digest = sha256::receipt_bytes(&encoded);
-        if frame > 0 {
+        if painted > 0 {
             frame_rows.push(',');
         }
         frame_rows.push_str(&format!(
-            "{{\"frame\":{frame},\"png\":\"{}\",\"bytes\":{},\"digest\":\"{}\",\
+            "{{\"frame\":{painted},\"png\":\"{}\",\"bytes\":{},\"digest\":\"{}\",\
              \"placements\":{},\"shapes\":{},\"sprites\":{},\"loops_painted\":{},\
              \"loops_unpainted\":{},\"characters_missing\":{},\"pixels\":{}}}",
             path.file_name()
@@ -236,13 +218,22 @@ pub fn play(bytes: &[u8], output: &Path, frames: Option<usize>) -> Result<Played
         pngs.push(path);
         digests.push(digest);
         reports.push(report);
-        if let Some(stop) = stopped_at {
-            // The movie holds here: `count` was already sized, so the loop's own
-            // end is what stops the frames after this one.
-            count = stop + 1;
+        painted += 1;
+        if painted >= cap {
             break;
         }
-        frame = move_to.take().unwrap_or(frame + 1);
+        if !stage.advance() {
+            // The file's own records held the movie: an explicit stop, or its frames ran out.
+            break;
+        }
+    }
+    executed += stage.executed;
+    refusals += stage.refusals.len();
+    for row in stage.left.iter() {
+        timelines.push(format!(
+            "{{\"frame\":\"leaving-file\",\"executed\":0,\"timeline\":\"unstated\",\"left\":{}}}",
+            quote(row)
+        ));
     }
 
     let mut report = json::Json::new();
@@ -270,13 +261,30 @@ pub fn play(bytes: &[u8], output: &Path, frames: Option<usize>) -> Result<Played
         .key("staged_frames")
         .int(movie.frames.len() as u64)
         .key("played_frames")
-        .int(count as u64)
+        .int(painted as u64)
         .key("action_records")
         .int(movie.script_records as u64)
         .key("action_instructions_executed")
         .int(executed as u64)
         .key("action_refusals")
         .int(refusals as u64)
+        // The names, so a remaining refusal can be worked by its action rather than by a count.
+        .key("playhead_loops")
+        .int(stage.loops as u64)
+        .key("looped_to")
+        .int(stage.looped_to.map(|frame| frame as u64).unwrap_or(u64::MAX))
+        .key("action_refusals_by_name")
+        .raw(&format!(
+            "[{}]",
+            refusal_names
+                .iter()
+                .chain(stage.refusals.iter())
+                .map(|row| quote(row))
+                .collect::<Vec<_>>()
+                .join(",")
+        ))
+        .key("action_records_leaving_the_file")
+        .int(stage.left.len() as u64)
         .key("timelines")
         .raw(&format!("[{}]", timelines.join(",")))
         .key("body_bytes")
@@ -302,6 +310,8 @@ pub fn play(bytes: &[u8], output: &Path, frames: Option<usize>) -> Result<Played
         .end_object()
         .key("characters_missing")
         .int(missing as u64)
+        .key("build")
+        .string(env!("SWF_BUILD_ID"))
         .key("nvbridge")
         .object()
         .key("join")
@@ -319,13 +329,14 @@ pub fn play(bytes: &[u8], output: &Path, frames: Option<usize>) -> Result<Played
     let report = report.finish();
 
     Ok(Played {
-        frames: count,
+        frames: painted,
         pngs,
         digests,
         reports,
         missing_characters: missing,
         executed,
         refusals,
+        playhead_loops: stage.loops,
         timelines,
         report,
     })
@@ -381,6 +392,13 @@ pub fn summary(movie: &swf::Movie) -> String {
             .map(|(code, times)| format!("{code} x{times}"))
             .collect();
         lines.push(format!("read and not played: {}", named.join(", ")));
+    }
+    if !movie.action_refusals.is_empty() {
+        lines.push(format!(
+            "{} action record(s) ended early: {}",
+            movie.action_refusals.len(),
+            movie.action_refusals.join("; ")
+        ));
     }
     if !movie.unknown_tags.is_empty() {
         let named: Vec<String> = movie

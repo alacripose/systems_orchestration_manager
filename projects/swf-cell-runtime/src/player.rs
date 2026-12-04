@@ -142,7 +142,8 @@ pub fn play(movie: &Movie, budget: usize) -> Played {
         //    while playing at all, so a `goto-frame` lowered correctly and was then ignored: the probe measured
         //    `chosen by script [false, false, true]` on a walk, which is exactly what an ignored jump looks like.
         if let Some(record) = movie.scripts.get(&tick) {
-            let decided = crate::script::run(record, tick, movie.frames.len());
+            let decided =
+                crate::script::run_labelled(record, tick, movie.frames.len(), &movie.label_frames);
             if decided.timeline.decided() {
                 if let crate::script::Timeline::Frame(target) = decided.timeline {
                     stage.borrow_mut().clock.borrow_mut().tick = target as i32;

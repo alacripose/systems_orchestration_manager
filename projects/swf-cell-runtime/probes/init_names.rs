@@ -50,6 +50,7 @@ fn main() {
     let lengths: Vec<usize> = movie.init_records.iter().map(|(_, p)| p.len()).collect();
     println!("  instructions per program: {:?}", lengths);
     println!("  flat lane instructions  {}", movie.inits.len());
+    println!("  script_records reported {}", movie.script_records);
     let total: usize = lengths.iter().sum();
     println!("  total across programs   {}", total);
 

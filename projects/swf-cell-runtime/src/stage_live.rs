@@ -54,6 +54,9 @@ pub struct SpriteLane {
     pub playing: bool,
     /// The frame the sprite shows.
     pub showing: usize,
+    /// How many instructions this sprite's records ran, for the receipt. A movie whose logic lives
+    /// inside a sprite ran actions that a movie-only count reported as zero.
+    pub executed: usize,
 }
 
 impl SpriteLane {
@@ -79,7 +82,7 @@ impl SpriteLane {
                 _ => {}
             }
         }
-        Self { programs, tick: 0, playing: true, showing: 0 }
+        Self { programs, tick: 0, playing: true, showing: 0, executed: 0 }
     }
 
     /// Advance the sprite by its own records.
@@ -100,7 +103,13 @@ impl SpriteLane {
     ///
     /// `timeline` is still asked of `script::run` because it answers that one question directly from the opcodes and
     /// knows the one-based `goto-frame` convention. The machine is what executes the function bodies in between.
-    pub fn advance(&mut self, frames: usize, machine: &mut crate::avm1::Machine, env: &crate::avm1::Env) -> LaneDecision {
+    pub fn advance(
+        &mut self,
+        frames: usize,
+        machine: &mut crate::avm1::Machine,
+        env: &crate::avm1::Env,
+        labels: &[(String, usize)],
+    ) -> LaneDecision {
         if frames == 0 || !self.playing {
             return LaneDecision::Nothing;
         }
@@ -110,13 +119,19 @@ impl SpriteLane {
             if let Err(refusal) = crate::avm1::run(machine, &lowered, env) {
                 let _ = refusal;
             }
-            // 2. Ask what it did to the timeline.
-            let decided = script::run(record, self.tick, frames);
+            // 2. Ask what it did to the timeline — with the movie's own `FrameLabel` table and its
+            // `0x88` constant pools, so a window and a probe answer the same question the same way.
+            let decided = script::run_labelled(record, self.tick, frames, labels);
+            self.executed += decided.executed;
             match decided.timeline {
                 script::Timeline::Stop => {
                     self.playing = false;
-                    // The sprite speaks to the movie. A loader stopping IS the movie stopping.
-                    return LaneDecision::StopMovie;
+                    // A `stop` in a sprite holds the SPRITE, and the movie keeps playing. Measured on
+                    // swf2: 77 scripted sprites and one of them stopped itself on frame 0, which took
+                    // the movie down before it painted anything but the background. Flash's `stop()`
+                    // stops the clip it runs in; only `_root.stop()` or `stopAll` reaches the movie,
+                    // and neither is modelled yet, so the decision stays in its lane.
+                    return LaneDecision::Nothing;
                 }
                 script::Timeline::Play => {
                     self.playing = true;
@@ -163,6 +178,10 @@ pub struct Stage {
     pub showing: usize,
     /// Named refusals, so a movie that stops for a reason says which.
     pub refusals: Vec<String>,
+    /// How many instructions the movie's own records ran, for the receipt.
+    pub executed: usize,
+    /// The acts that leave the file, recorded rather than halting the picture.
+    pub left: Vec<String>,
     /// Whether the movie has held itself.
     pub held: bool,
     /// The movie's own frame rate in frames a second.
@@ -184,6 +203,11 @@ pub struct Stage {
     /// instead. That is why the window advanced FRAMES instead of following TICKS: the movie's answer was recorded
     /// and never read.
     pub film_clock: std::rc::Rc<std::cell::RefCell<crate::stage::Clock>>,
+    /// How many times the movie's own records sent the playhead back to an earlier frame, which is
+    /// what a title menu does when it loops: swf1 reaches its menu at frame 3 and returns to frame 0.
+    pub loops: usize,
+    /// The frame a loop returned to, so the receipt names the loop instead of padding frames.
+    pub looped_to: Option<usize>,
 }
 
 impl Stage {
@@ -216,6 +240,10 @@ impl Stage {
             lanes,
             showing: 0,
             refusals: Vec::new(),
+            executed: 0,
+            left: Vec::new(),
+            loops: 0,
+            looped_to: None,
             held: false,
             frame_rate: if frame_rate > 0.5 && frame_rate < 240.0 { frame_rate } else { 12.0 },
             machine,
@@ -285,6 +313,12 @@ impl Stage {
                     self.playing = false;
                     return false;
                 }
+                if target <= self.tick {
+                    // The movie's own code sent the playhead back: a title menu returning to its first
+                    // frame. That is a loop the file states, and it is recorded as one.
+                    self.loops += 1;
+                    self.looped_to = Some(target);
+                }
                 self.tick = target;
                 self.showing = target;
                 self.playing = film.playing;
@@ -294,6 +328,9 @@ impl Stage {
             // clock the movie's code wrote wins: a function body's `gotoAndPlay` is the authority, not a top-level
             // opcode that a `define-function` record would not have.
             let decided = script::run(record, self.tick, self.movie.frames.len());
+            // The receipt asks this stage what ran, so the number comes from the run itself rather than a walk.
+            self.executed += decided.executed;
+            self.left.extend(decided.left.iter().cloned());
             match decided.timeline {
                 script::Timeline::Stop => {
                     self.playing = false;
@@ -302,6 +339,10 @@ impl Stage {
                 }
                 script::Timeline::Play => self.playing = true,
                 script::Timeline::Frame(target) => {
+                    if target <= self.tick {
+                        self.loops += 1;
+                        self.looped_to = Some(target);
+                    }
                     self.showing = target.min(self.movie.frames.len().saturating_sub(1));
                     self.tick = self.showing;
                     return true;
@@ -319,11 +360,13 @@ impl Stage {
         let mut movie_stop = false;
         for lane in self.lanes.values_mut() {
             let frames = lane.programs.keys().copied().max().unwrap_or(0) + 1;
-            match lane.advance(frames, &mut self.machine, &self.env) {
+            match lane.advance(frames, &mut self.machine, &self.env, &self.movie.label_frames) {
                 LaneDecision::Nothing => {}
                 LaneDecision::StopMovie => movie_stop = true,
                 LaneDecision::MovieTo(target) => movie_goto = Some(target),
             }
+            self.executed += lane.executed;
+            lane.executed = 0;
         }
         if movie_stop {
             // The loader stopped the movie. The picture stays on this frame, which is what a loading screen does.

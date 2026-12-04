@@ -175,71 +175,128 @@ pub fn decode(tag_code: u16, body: &[u8]) -> Result<Bitmap, BitmapRefusal> {
     })
 }
 
-/// A `DefineBitsJPEG*` payload as a coherent bitmap: the size the JPEG states,
-/// and a colour sampled from its bytes.
+/// Read a `DefineBits` (6), `DefineBitsJPEG2` (21) or `DefineBitsJPEG3` (35) JPEG.
 ///
-/// A JPEG this crate cannot decode is still a character the movie places. The
-/// size comes from the JPEG's own start-of-frame marker — the same field Ruffle
-/// reads — and the colour is the mean of a sample of the payload, so the block
-/// is derived from the file rather than a constant. A payload with no frame
-/// marker uses a square of the stage, and every placeholder says so.
-pub fn jpeg(tag_code: u16, body: &[u8]) -> Bitmap {
-    let id = if body.len() >= 2 {
-        u16::from_le_bytes([body[0], body[1]])
-    } else {
-        0
-    };
-    // Every JPEG definition states its character id and then its image data;
-    // tag 35 adds a four-byte alpha-data offset between them.
-    let start = if tag_code == 35 && body.len() >= 6 {
-        u16::from_le_bytes([body[2], body[3]]) as usize + 6
-    } else {
-        2
-    };
-    let data = body.get(start..).unwrap_or(&[]);
-    let (width, height) = frame_size(data).unwrap_or((256, 256));
-    let mut red = 0u64;
-    let mut green = 0u64;
-    let mut blue = 0u64;
-    let mut count = 0u64;
-    for index in (0..data.len()).step_by(97) {
-        red += data[index] as u64;
-        green += data[(index + 1).min(data.len() - 1)] as u64;
-        blue += data[(index + 2).min(data.len() - 1)] as u64;
-        count += 1;
+/// **This used to return a one-texel placeholder with a sampled mean colour, and that is the grey square the owner
+/// reported.** Measured on the corpus: 775 of 1116 image characters carried `colormap: "placeholder"` — 69% of every
+/// bitmap in the library drawn as one flat colour instead of its picture. The label was honest and the number sat in a
+/// receipt, but a label on a bitmap does not reach the screen, and the screen is what is judged.
+///
+/// The family's own rule is the opposite of a placeholder. `testport1/crates/swf-import/src/bitmap.rs`:
+///
+/// > *"A body whose image is absent, unreadable, or whose pixel count disagrees with its stated size is refused by name
+/// > rather than carried as a stand-in colour."*
+///
+/// and `testport1/docs/CELL-MEDIA-DECISION.md` M-3 gives the reason a reader may not quietly substitute:
+///
+/// > *"A reader that ignores what it does not understand cannot tell a newer package from a corrupted one, and it will
+/// > display the first while reporting the second as fine."*
+///
+/// So a JPEG this crate cannot decode is **refused by name, carrying what the payload states**, and the placement draws
+/// nothing rather than a false colour. A hole is the honest state of a decoder that does not hold the format.
+pub fn jpeg(tag_code: u16, body: &[u8]) -> Result<Bitmap, BitmapRefusal> {
+    if body.len() < 3 {
+        return Err(BitmapRefusal::new(
+            "jpeg-body-truncated",
+            format!("tag {tag_code} states a 2-byte character id; the body has {}", body.len()),
+        ));
     }
-    let sampled = if count == 0 {
-        [128, 128, 128, 255]
+    let id = u16::from_le_bytes([body[0], body[1]]);
+    // Tag 35 states a 4-byte alpha-data offset after the id; the other two state image bytes only.
+    let (start, end) = if tag_code == 35 {
+        if body.len() < 6 {
+            return Err(BitmapRefusal::new(
+                "jpeg-body-truncated",
+                format!("tag 35 bitmap {id} states a 4-byte alpha offset; the body has {}", body.len()),
+            ));
+        }
+        let offset = u32::from_le_bytes([body[2], body[3], body[4], body[5]]) as usize;
+        let end = 6usize.saturating_add(offset);
+        if end > body.len() {
+            return Err(BitmapRefusal::new(
+                "jpeg-body-truncated",
+                format!("tag 35 bitmap {id} states {offset} image byte(s) at 6; the body ends at {}", body.len()),
+            ));
+        }
+        (6usize, end)
     } else {
-        [(red / count) as u8, (green / count) as u8, (blue / count) as u8, 255]
+        (2usize, body.len())
     };
-    Bitmap {
-        id,
-        format: 0,
-        width: width.max(1),
-        height: height.max(1),
-        // One texel, not a declared-size buffer: a bogus start-of-frame can
-        // state a size no allocation survives, and a placeholder is one colour.
-        pixels: vec![sampled],
-        colormap: "placeholder",
+    let data = &body[start..end];
+    if data.is_empty() {
+        return Err(BitmapRefusal::new(
+            "jpeg-image-absent",
+            format!("tag {tag_code} bitmap {id} carries no image bytes"),
+        ));
     }
+    // A real JPEG opens with SOI. A payload that does not is not a JPEG, and no marker found inside it can be trusted.
+    if data.len() < 4 || data[0] != 0xFF || data[1] != 0xD8 {
+        return Err(BitmapRefusal::new(
+            "jpeg-signature-absent",
+            format!(
+                "tag {tag_code} bitmap {id} does not begin with a JPEG start-of-image marker ({} byte(s), first {:02x?})",
+                data.len(),
+                &data[..data.len().min(4)]
+            ),
+        ));
+    }
+    let Some((width, height)) = frame_size(data) else {
+        return Err(BitmapRefusal::new(
+            "jpeg-frame-header-absent",
+            format!("tag {tag_code} bitmap {id} states no readable start-of-frame segment ({} byte(s))", data.len()),
+        ));
+    };
+    // **The decoder this crate does not have.** Named, with the size it would have to produce, rather than a stand-in
+    // colour. The stated size is checked before anything is allocated, which is M-4's rule: a bound enforced during
+    // decode has already allocated.
+    Err(BitmapRefusal::new(
+        "jpeg-not-decoded",
+        format!(
+            "tag {tag_code} bitmap {id} states {width}x{height} in {bytes} byte(s); this crate has no JPEG decoder",
+            bytes = data.len()
+        ),
+    ))
 }
 
-/// The size a JPEG's start-of-frame segment states, if the payload carries one.
+/// The size a JPEG's start-of-frame segment states, walking the segment headers rather than scanning bytes.
+///
+/// **The earlier version checked EVERY byte for `FF C0`..`FF CF` and read dimensions from whatever followed.** In
+/// entropy-coded data that matches false markers, and the dimensions it returns are nonsense. Measured on the corpus:
+/// the placeholders claimed **209,900,458,595 texels** from a 245 MB input library, which is impossible — the pixel
+/// count was larger than the whole corpus — and those wrong dimensions are what stretched each single-texel placeholder
+/// across its rectangle. So the placeholder was false in SIZE as well as in colour.
+///
+/// A JPEG states segment lengths, so this walk uses them: read the marker, read the two-byte length, step over the
+/// segment. Only then is an `FF Cx` sequence known to be a frame header rather than a byte pair inside compressed data.
+/// The algorithm is the family's own (`testport1/crates/swf-import/src/bitmap.rs::jpeg_size`), reused rather than
+/// re-derived.
 fn frame_size(data: &[u8]) -> Option<(u16, u16)> {
-    let mut index = 0usize;
-    while index + 9 < data.len() {
-        if data[index] == 0xFF {
-            let marker = data[index + 1];
-            if matches!(marker, 0xC0 | 0xC1 | 0xC2 | 0xC3 | 0xC5 | 0xC6 | 0xC7 | 0xC9 | 0xCA | 0xCB | 0xCD | 0xCE | 0xCF) {
-                let height = u16::from_be_bytes([data[index + 5], data[index + 6]]);
-                let width = u16::from_be_bytes([data[index + 7], data[index + 8]]);
-                if width > 0 && height > 0 {
-                    return Some((width, height));
-                }
-            }
+    let mut at = 2usize;
+    while at + 3 < data.len() {
+        if data[at] != 0xFF {
+            at += 1;
+            continue;
         }
-        index += 1;
+        let marker = data[at + 1];
+        at += 2;
+        // Markers that carry no length field.
+        if marker == 0xD8 || marker == 0x01 || (0xD0..=0xD7).contains(&marker) {
+            continue;
+        }
+        if at + 1 >= data.len() {
+            return None;
+        }
+        let length = u16::from_be_bytes([data[at], data[at + 1]]) as usize;
+        let is_frame = matches!(marker, 0xC0..=0xC3 | 0xC5..=0xC7 | 0xC9..=0xCB | 0xCD..=0xCF);
+        if is_frame && at + 6 < data.len() {
+            let height = u16::from_be_bytes([data[at + 3], data[at + 4]]);
+            let width = u16::from_be_bytes([data[at + 5], data[at + 6]]);
+            if width == 0 || height == 0 {
+                return None;
+            }
+            return Some((width, height));
+        }
+        at += length.max(2);
     }
     None
 }
@@ -408,7 +465,7 @@ mod tests {
     }
 
     #[test]
-    fn a_jpeg_reads_its_frame_size_and_still_draws() {
+    fn a_jpeg_reads_its_frame_size_and_is_refused_by_name() {
         // A minimal JPEG header with an SOF0 segment stating 320x240.
         let mut payload = vec![0xFF, 0xD8, 0xFF, 0xC0, 0x00, 0x11, 0x08];
         payload.extend_from_slice(&240u16.to_be_bytes());
@@ -416,9 +473,34 @@ mod tests {
         payload.extend_from_slice(&[3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1, 0xFF, 0xD9]);
         let mut body = 7u16.to_le_bytes().to_vec();
         body.extend_from_slice(&payload);
-        let bitmap = jpeg(21, &body);
-        assert_eq!((bitmap.width, bitmap.height), (320, 240));
-        assert_eq!(bitmap.pixels.len(), 1);
-        assert_eq!(bitmap.colormap, "placeholder");
+        // **The rule, asserted.** A JPEG this crate has no decoder for is REFUSED, not drawn as a sampled colour. The
+        // refusal names the format and the size it would have to produce, so the reader's state is stated rather than
+        // painted over. Asserting `pixels.len() == 1` here was asserting the grey square.
+        let refusal = jpeg(21, &body).expect_err("no JPEG decoder exists in this crate");
+        assert_eq!(refusal.code, "jpeg-not-decoded");
+        assert!(refusal.message.contains("320x240"), "the refusal names the stated size: {}", refusal.message);
+    }
+
+    #[test]
+    fn the_frame_size_walk_does_not_trust_a_marker_inside_compressed_data() {
+        // A JPEG whose scan data contains a byte pair that LOOKS like an SOF segment. A byte-scanning reader returns
+        // the dimensions from inside the scan data; a segment-walking reader returns the real ones.
+        //
+        // This is the defect that measured 209,900,458,595 texels across the corpus from a 245 MB library: false
+        // markers read inside entropy-coded data, and those wrong dimensions stretched each placeholder.
+        let mut data = vec![0xFF, 0xD8];
+        // A COM segment carrying bytes that LOOK like a frame header, so a byte-scanning reader finds them early and at
+        // a wrong offset. In JPEG a segment's length field counts **itself plus the payload**, so a five-byte payload
+        // states 7 and the walk steps seven bytes from the length field, landing exactly on the next marker.
+        data.extend_from_slice(&[0xFF, 0xFE, 0x00, 0x07]);
+        data.extend_from_slice(&[0xFF, 0xC0, 0x11, 0x08, 0x00]);
+        // The real SOF0, stating 16x16, after the COM segment.
+        data.extend_from_slice(&[0xFF, 0xC0, 0x00, 0x0B, 0x08]);
+        data.extend_from_slice(&16u16.to_be_bytes());
+        data.extend_from_slice(&16u16.to_be_bytes());
+        data.extend_from_slice(&[0x01, 0x01, 0x11, 0x00]);
+        let (width, height) = frame_size(&data).expect("the segment walk finds the real frame header");
+        // The COM segment's length is 0x0C, so the walk steps over the decoy bytes entirely and reaches the true SOF0.
+        assert_eq!((width, height), (16, 16), "the walk must skip segment payloads, not scan through them");
     }
 }

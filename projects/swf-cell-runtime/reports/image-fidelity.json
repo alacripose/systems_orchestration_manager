@@ -1,0 +1,32 @@
+{
+  "schema": "swf-cell-runtime.image-fidelity/1",
+  "files_read": 41,
+  "files_refused": 1,
+  "image_characters": 341,
+  "decoded_to_real_texels": 341,
+  "drawn_as_one_colour": 0,
+  "texels_claimed": 96251731,
+  "by_colormap": {
+    "full-256": {"images": 32, "texels": 691200, "real_texels": 691200},
+    "packed": {"images": 309, "texels": 95560531, "real_texels": 95560531}
+  },
+  "files": [
+    "  0a1a91b5f7d371e5326472cfbcbcdef9.swf            1 image(s)     1 real     0 flat  100% genuine",
+    "  0ed73643b6a75d2701913871b4c6bc39.swf            1 image(s)     1 real     0 flat  100% genuine",
+    "  2bb0165d905cc6d01fa4587c7979c3f9.swf           35 image(s)    35 real     0 flat  100% genuine",
+    "  39b85a9795b393e8af259fecbe1df019.swf           22 image(s)    22 real     0 flat  100% genuine",
+    "  49dce3465e844102d7be707238667a65.swf            1 image(s)     1 real     0 flat  100% genuine",
+    "  5c070e95017987e0c087f221478982cf.swf            2 image(s)     2 real     0 flat  100% genuine",
+    "  MSA2 Rainbow.swf                              225 image(s)   225 real     0 flat  100% genuine",
+    "  a7d6844d168ef40a1fbc8c7f2c4ba7c9.swf            7 image(s)     7 real     0 flat  100% genuine",
+    "  ae72508f0784abc7288d18613f51a78c.swf            1 image(s)     1 real     0 flat  100% genuine",
+    "  af489ca82c981af9d767986c8b09a450.swf            3 image(s)     3 real     0 flat  100% genuine",
+    "  ba06505c56125d3ab6ccfff0cb536b35.swf            5 image(s)     5 real     0 flat  100% genuine",
+    "  d250b53dd3308ac483905dbaa8188558.swf            1 image(s)     1 real     0 flat  100% genuine",
+    "  f04be388ddd8898797dc01cbdccc464e.swf            3 image(s)     3 real     0 flat  100% genuine",
+    "  f87bbefde1ca34eac0cc6f62265206d6.swf            1 image(s)     1 real     0 flat  100% genuine",
+    "  swf1.swf                                       16 image(s)    16 real     0 flat  100% genuine",
+    "  swf2.swf                                       16 image(s)    16 real     0 flat  100% genuine",
+    "  swf4.swf                                        1 image(s)     1 real     0 flat  100% genuine"
+  ]
+}
