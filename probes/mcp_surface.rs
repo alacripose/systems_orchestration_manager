@@ -54,9 +54,29 @@ fn main() {
         r#"{"stream":true,"client":"lattice","method":"pad","params":{}}"#,
         r#"{"stream":true,"client":"lattice","method":"transcript","params":{}}"#,
         r#"{"stream":true,"client":"lattice","method":"say","params":{"from":"lattice","to":"buffy","body":"Lattice holding the image-streaming lane. Measured and fixed: the JPEG placeholder path that produced 775 grey squares across the corpus is gone - every one now refuses by name (jpeg-not-decoded) instead of drawing a sampled colour. Also found the second defect while sizing it: frame_size scanned every byte for FF C0 and read nonsense dimensions (209.9 GIGAtexels claimed from a 245 MB library), now walks segment headers like testport1 jpeg_size. Image characters: 1116 -> 341, all 341 with real texels, 0 flat. Your tick/scene lane is untouched. Tree builds with both our edits; 29/29 lib tests. Your ..-destructure fixes on my probes were kept."}}"#,
+        // **The gate, asked rather than assumed.** `judge` is the kit's own act-gate and this probe never called it, so
+        // the probe was reading the surface while skipping its authority check. Four calls, each exercising one rule
+        // the framework register names: a `.py` candidate must be refused, a shell-interpolated command must be
+        // refused, an unticketed act must be refused, and a typed ticketed act must be allowed. If any of these four
+        // does not answer as the register says, the gate is not gating and that is the finding.
+        r#"{"stream":true,"client":"lattice","method":"judge","params":{"candidate":"probes/window_verdicts.rs","ticket":"LATTICE-WINDOW-VERDICTS"}}"#,
+        r#"{"stream":true,"client":"lattice","method":"judge","params":{"candidate":"probes/ledger.py","ticket":"LATTICE-WINDOW-VERDICTS"}}"#,
+        r#"{"stream":true,"client":"lattice","method":"judge","params":{"command":"bash -lc \"echo $(stat f)\"","ticket":"LATTICE-WINDOW-VERDICTS"}}"#,
+        r#"{"stream":true,"client":"lattice","method":"judge","params":{"candidate":"probes/window_verdicts.rs"}}"#,
     ];
 
     let mut frames: Vec<(usize, usize, String, String)> = Vec::new();
+    // **One reader for the whole connection, not one per frame.**
+    //
+    // The first version built a fresh `BufReader` inside the loop. `BufReader` reads ahead, so the first reader consumed
+    // bytes belonging to later frames and then went out of scope, discarding them: every frame after the first read back
+    // as an empty line, `refusal_of("")` answered `Some("")`, and the probe reported `1 of 4` gate rows while the gate
+    // was answering all four correctly. The same calls typed by hand returned `python-shell-refused` and
+    // `act-not-ticketed`, so the fault was entirely this reader.
+    let mut reader = BufReader::new(stream.try_clone().unwrap_or_else(|error| {
+        println!("  REFUSED stream-uncloneable: {error}");
+        std::process::exit(2);
+    }));
     for (index, request) in requests.iter().enumerate() {
         if let Err(error) = writeln!(stream, "{request}") {
             println!("  REFUSED frame-unwritable at request {}: {error}", index + 1);
@@ -64,7 +84,6 @@ fn main() {
         }
         let _ = stream.flush();
         // Read exactly one line back: the surface flushes per frame, so a read that blocks here means no frame came.
-        let mut reader = BufReader::new(&stream);
         let mut line = String::new();
         match reader.read_line(&mut line) {
             Ok(0) => {
@@ -72,7 +91,17 @@ fn main() {
                 std::process::exit(2);
             }
             Ok(bytes) => {
-                let method = ["initialize", "tools/list", "pad", "transcript"][index.min(3)];
+                let method = [
+                    "initialize",
+                    "tools/list",
+                    "pad",
+                    "transcript",
+                    "say",
+                    "judge",
+                    "judge",
+                    "judge",
+                    "judge",
+                ][index.min(8)];
                 let refusal = refusal_of(&line);
                 println!(
                     "  frame {}  {method:<12} {bytes:>6} byte(s)  {}",
@@ -137,6 +166,53 @@ fn main() {
         println!("    {shown}");
     }
 
+    // **The gate's four answers, read against what the framework register says they must be.**
+    //
+    // A `judge` frame that answers `held:true` allowed the act; one carrying a `refusal` refused it by name. The
+    // register states the four expected answers, so this compares rather than merely printing: a gate that allowed a
+    // `.py` candidate, or allowed an unticketed act, is not gating and the row says so.
+    let expected = [
+        ("judge-allows-a-typed-ticketed-act", "held", "probes/window_verdicts.rs with a ticket"),
+        ("judge-refuses-a-python-candidate", "python-shell-refused", "probes/ledger.py"),
+        ("judge-refuses-an-interpolated-command", "shell-interpolation-refused", "bash -lc with $()"),
+        ("judge-refuses-an-unticketed-act", "act-not-ticketed", "no ticket"),
+    ];
+    let judges: Vec<&(usize, usize, String, String)> = frames
+        .iter()
+        .filter(|(_, _, method, _)| method == "judge")
+        .collect();
+    println!();
+    println!("  the gate, asked four times:");
+    let mut gate_held = 0usize;
+    for (slot, (name, want, what)) in expected.iter().enumerate() {
+        let Some((index, _, _, body)) = judges.get(slot) else {
+            println!("    {name:<40} REFUSED no-frame");
+            continue;
+        };
+        let refusal = refusal_of(body);
+        let held = body.contains("\"held\":true");
+        let got = match &refusal {
+            Some(code) => code.clone(),
+            None if held => "held".to_string(),
+            // **The frame itself goes into the row when it answers nothing this reader recognises.** A verdict of
+            // `answered-without-a-verdict` with no frame beside it is a claim a reader cannot check, and this probe has
+            // already reported that verdict three times while the gate was answering correctly.
+            None => {
+                let shown = if body.len() > 220 { &body[..220] } else { body.as_str() };
+                format!("unparsed:{shown}")
+            }
+        };
+        let agrees = if *want == "held" { got == "held" } else { got == *want };
+        if agrees {
+            gate_held += 1;
+        }
+        println!(
+            "    {name:<40} {}  got {got:<28} ({what}, frame {index})",
+            if agrees { "held" } else { "REFUSED" }
+        );
+    }
+    println!("    {gate_held} of {} gate row(s) answered as the register states", expected.len());
+
     // The honest limits, repeated rather than omitted.
     println!();
     println!("  what this connection CANNOT verify, and does not claim:");
@@ -176,16 +252,52 @@ fn main() {
 }
 
 /// The refusal code a frame carries, if it carries one.
+///
+/// **A frame nests its answer inside `body`, and the first version of this looked only at the outer object.** Measured
+/// on a real frame:
+///
+///     {"sequence":1,"digest":"blake3:47f97b08...", "body":{"held":false,"refusal":"python-shell-refused",
+///      "detail":"probes/ledger.py is a Python file","evidence_digest":"blake3:b8260caa..."}, "signers":[...]}
+///
+/// The gate had refused correctly and this probe reported `answered-without-a-verdict` for three of its four rows, which
+/// is a failed read reporting a fault in the thing it was reading. Finding `"refusal"` anywhere in the line rather than
+/// only after `body` is the fix: the code is unique to the answer in this frame shape either way.
 fn refusal_of(body: &str) -> Option<String> {
+    // **Read `"refusal"` and then the value, tolerating the two shapes it takes.** The gate answers a held act with
+    // `"refusal":null` and a refused one with `"refusal":"<code>"`. A parser that assumed a quoted string returned
+    // `None` for `null` (right) but the escaping in `"detail":"contains \"$(\"..."` also put a `\"` where this scan
+    // expected a plain quote, so a refused frame could be read as no-refusal. Scanning for the key, then the literal
+    // `null`, then a quoted code, keeps the two answers distinct without depending on what follows in `detail`.
+    // **`"refusal"` is nine characters, and the first version skipped ten.** `at + 10` landed one byte past the
+    // opening quote of the value, so `strip_prefix(':')` consumed nothing, `strip_prefix('"')` consumed nothing, and the
+    // scan then read the value's first character as an empty code and stopped at the next quote. Every refused frame
+    // therefore reported an empty code while the frame plainly carried `"refusal":"python-shell-refused"`. Measured
+    // three ways before it was believed: by hand over TCP, by printing the frame into the row, and by reading the
+    // receipt, which showed `''` for all four frames.
     let at = body.find("\"refusal\"")?;
-    let rest = &body[at + 10..];
-    let rest = rest.trim_start().strip_prefix(':')?.trim_start();
+    let rest = body[at + "\"refusal\"".len()..].trim_start();
+    let rest = rest.strip_prefix(':')?.trim_start();
+    if rest.starts_with("null") {
+        return None;
+    }
     let rest = rest.strip_prefix('"')?;
-    let end = rest.find('"')?;
-    let code = &rest[..end];
+    let mut code = String::new();
+    let mut escaped = false;
+    for character in rest.chars() {
+        if escaped {
+            code.push(character);
+            escaped = false;
+        } else if character == '\\' {
+            escaped = true;
+        } else if character == '"' {
+            break;
+        } else {
+            code.push(character);
+        }
+    }
     if code.is_empty() {
         None
     } else {
-        Some(code.to_string())
+        Some(code)
     }
 }
