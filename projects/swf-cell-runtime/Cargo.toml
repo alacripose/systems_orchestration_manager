@@ -274,3 +274,53 @@ path = "probes/lane_probe.rs"
 [[bin]]
 name = "swf-frame-record"
 path = "probes/frame_record.rs"
+
+[[bin]]
+name = "swf-six-files"
+path = "probes/six_files.rs"
+
+[[bin]]
+name = "swf-img-probe"
+path = "probes/img_probe.rs"
+
+[[bin]]
+name = "swf-fm-probe"
+path = "probes/fm_probe.rs"
+
+
+[[bin]]
+name = "swf-frame-scan"
+path = "probes/frame_scan.rs"
+
+[[bin]]
+name = "swf-stop-probe"
+path = "probes/stop_probe.rs"
+
+[[bin]]
+name = "swf-scatter-probe"
+path = "probes/scatter_probe.rs"
+
+
+[[bin]]
+name = "swf-crop-cmp"
+path = "probes/crop_cmp.rs"
+
+[[bin]]
+name = "swf-shape-detail"
+path = "probes/shape_detail.rs"
+
+[[bin]]
+name = "swf-stage-coverage"
+path = "probes/stage_coverage.rs"
+
+[[bin]]
+name = "swf-rect-probe"
+path = "probes/rect_probe.rs"
+
+[[bin]]
+name = "swf-frame-match"
+path = "probes/frame_match.rs"
+
+[[bin]]
+name = "swf-painter-only"
+path = "probes/painter_only.rs"

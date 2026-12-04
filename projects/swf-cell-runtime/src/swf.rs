@@ -106,6 +106,27 @@ pub enum Tag {
         character: Option<u16>,
         matrix: Option<Matrix>,
         moved: bool,
+        /// **The last depth this placement clips, when the record declares one.**
+        ///
+        /// A placement carrying a clip depth is a **mask**, not a drawn character: it defines the region where the
+        /// depths below it are visible. Painting it as an ordinary rectangle is how a full-stage mask turns the whole
+        /// picture into one colour — which is exactly the fault the owner reported twice from the 2026-12-04 sweep:
+        ///
+        ///     14-695f50aa  "horizontal bands cover the screen"
+        ///     15-7793ee01  "flickered back and forth between a real image and a mask"
+        ///
+        /// The legacy importer carries this as `Placement::clip_depth`
+        /// (`testport1/crates/swf-import/src/placement.rs:141`) and states why: *"a full-stage mask turns the whole
+        /// picture into one colour, so the fact travels here and the lowering declines to draw it, naming the gap rather
+        /// than filling it with a shape the file did not state."* This renderer had no such field and never read the
+        /// bits, so every mask in the corpus was drawn as artwork.
+        clip_depth: Option<u16>,
+        /// **True when the record's colour transform sets the alpha multiplier to zero.**
+        ///
+        /// Such a placement paints nothing — it is the shape a movie fades in or out of, and drawing it opaque is how a
+        /// transparent white curtain comes out as a white screen. Same legacy field, same reason
+        /// (`placement.rs:147`).
+        invisible: bool,
     },
     Remove {
         depth: u16,
@@ -408,25 +429,69 @@ fn read_place(body: &[u8], placement2: bool) -> Result<Tag, Refusal> {
 
     // The remaining fields are consumed so the next tag starts where it should.
     // A `PlaceObject` with a colour transform or a ratio is still a placement.
+    let mut invisible = false;
     if flags & 0x08 != 0 && placement2 {
         // `CXFORMWITHALPHA`: has-add, has-mult, then the terms it declares.
         let has_add = bite(bits.read_bits(1, "cxform.has-add"))?;
         let has_mult = bite(bits.read_bits(1, "cxform.has-mult"))?;
         let nbits = bite(bits.read_bits(4, "cxform.nbits"))?;
         let count = (usize::from(has_mult == 1) + usize::from(has_add == 1)) * 4;
+        let mut terms: Vec<i32> = Vec::with_capacity(count);
         for _ in 0..count {
-            let _ = bite(bits.read_signed(nbits, "cxform.term"))?;
+            terms.push(bite(bits.read_signed(nbits, "cxform.term"))?);
         }
+        // **The alpha MULTIPLIER is term 3 of the multiply block, and zero means this placement paints nothing.**
+        //
+        // A movie fades a shape out by driving that multiplier to zero, and drawing it opaque is how a transparent white
+        // curtain comes out as a white screen. Only the one unambiguous state is acted on; a partial alpha is still drawn
+        // opaque because blending is not modelled here, and that limit is stated rather than approximated.
+        //
+        // `CXFORMWITHALPHA` orders its multiply terms R, G, B, A, so index 3 is alpha when `has_mult` is set and the
+        // record declares four of them. The multiplier is stored as an 8.8 fixed number by most encoders, so zero is zero
+        // either way, which is the only value this test needs to be exact about.
+        if has_mult == 1 && terms.len() >= 4 && terms[3] == 0 {
+            invisible = true;
+        }
+        // **`CXFORMWITHALPHA` ends on a byte boundary, and not aligning here misread every field after it.**
+        //
+        // The legacy importer's own `cxform` ends with `bits.align()` (`testport1/crates/swf-import/src/placement.rs`),
+        // and that call is what puts the ratio, name and clip-depth fields at the offsets the format states. Without it
+        // the next field began mid-byte: measured immediately after adding the clip-depth parse, `swf1.swf` refused with
+        //
+        //     reader-end: PlaceObject.name ran past bit 176
+        //
+        // which is a name scan running through the end of the record because it started in the wrong place.
+        bits.align();
     }
     if flags & 0x10 != 0 && placement2 {
         let _ratio = bite(bits.read_u16("PlaceObject.ratio"))?;
     }
+    if flags & 0x20 != 0 && placement2 {
+        // `HasName`: a NUL-terminated string this renderer does not use, consumed so the next field is aligned.
+        let mut length = 0usize;
+        loop {
+            let byte = bite(bits.read_u8("PlaceObject.name"))?;
+            length += 1;
+            if byte == 0 || length > 1024 {
+                break;
+            }
+        }
+    }
+    // **`HasClipDepth`, and this is what a mask IS.** Without this field the bit stayed in the stream and every mask in
+    // the corpus was drawn as an ordinary rectangle over the picture beneath it.
+    let clip_depth = if flags & 0x40 != 0 && placement2 {
+        Some(bite(bits.read_u16("PlaceObject.clip-depth"))?)
+    } else {
+        None
+    };
 
     Ok(Tag::Place {
         depth,
         character,
         matrix,
         moved,
+        clip_depth,
+        invisible,
     })
 }
 
