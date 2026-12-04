@@ -157,6 +157,38 @@ fn main() {
         }
         // A drawable window on a movie: the owner asked for one so a person can click and see a swf run.
         //
+        // **Every frame of a movie written as a PNG, with no screen capture anywhere.**
+        //
+        // The owner named the fault in the existing instrument: *"swf1 when you capture it you are too slow and don't
+        // capture the starting frames, you need to stop using crude frame grabbers"*. A screen grab costs a process
+        // launch, a window settle and a `CopyFromScreen`, and by the time it fires the movie has left the frame that was
+        // wanted — so a comparison against Ruffle's start was comparing Ruffle's frame 0 with some later frame of mine.
+        // Measured: `probes/frame_match.rs` found **no frame of mine within a plausible distance of Ruffle's profile**, and
+        // the cause was the comparison moments, not the renderer.
+        //
+        // This mode renders each frame through the same `Stage::paint` the window uses and writes it directly, so frame N
+        // is frame N. It is deterministic, it needs no window, and it can be diffed against a reference without racing it.
+        Some("stills") => match args.get(1) {
+            Some(path) => {
+                let out = args.get(2).cloned().unwrap_or_else(|| "reports/stills".to_string());
+                let limit: usize = args
+                    .get(3)
+                    .and_then(|value| value.parse().ok())
+                    .unwrap_or(usize::MAX);
+                match player::stills(std::path::PathBuf::from(path), std::path::PathBuf::from(out), limit) {
+                    Ok(count) => println!("wrote {count} frame(s)"),
+                    Err(refusal) => {
+                        eprintln!("REFUSED stills-refused: {refusal}");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            None => {
+                eprintln!("REFUSED swf-file-absent: `stills` needs a path to a .swf");
+                eprintln!("  usage: devkit-example stills <file.swf> [out-dir] [frame-limit]");
+                std::process::exit(2);
+            }
+        },
         // The file is required rather than defaulted. A player that opens on whatever it finds first is the same
         // failure as a probe that reports a pass for a file it never opened: the window would show SOME movie and the
         // person would reasonably think it was the one they named.

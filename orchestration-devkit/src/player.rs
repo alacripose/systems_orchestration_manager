@@ -284,6 +284,56 @@ impl Render for Player {
 
 /// Open the window on one file.
 ///
+/// Render every frame of a movie to a PNG, with no window and no screen capture.
+///
+/// **Why this exists.** The owner named the fault in the previous instrument: *"swf1 when you capture it you are too slow
+/// and don't capture the starting frames, you need to stop using crude frame grabbers"*. A screen grab costs a process
+/// launch, a window settle and a `CopyFromScreen`, so by the time it fires the movie has moved past the frame that was
+/// wanted. Any comparison built on it silently compares two different moments — which is exactly what happened when
+/// Ruffle's frame 0 was compared against a later frame of this renderer and the difference was read as a geometry fault.
+///
+/// This renders frame N as frame N, through the same `Stage::paint` the window uses, and writes it directly. It is
+/// deterministic, needs no window, and cannot race anything.
+pub fn stills(start: PathBuf, out_dir: PathBuf, limit: usize) -> Result<usize, String> {
+    let bytes = std::fs::read(&start).map_err(|error| format!("{}: {error}", start.display()))?;
+    let mut stage = Stage::open(&bytes)?;
+    std::fs::create_dir_all(&out_dir).map_err(|error| format!("{}: {error}", out_dir.display()))?;
+
+    let frames = stage.family_frames.len().min(limit);
+    let width = stage.width();
+    let height = stage.height();
+    let mut written = 0usize;
+    for index in 0..frames {
+        stage.showing = index;
+        let painted = stage.paint();
+        // **`Stage::paint` hands back RGBA, and a PNG is written from RGBA — so nothing is swapped here.**
+        //
+        // The first version called `rgba_image` (which copies the buffer and swaps ITS OWN copy to BGRA for gpui) and
+        // then swapped this copy too, "to swap back". There was nothing to swap back from: `painted` was never touched,
+        // so every still this function wrote had red and blue exchanged — a `#ee6d2e` menu came out `#2e6dee`, the same
+        // fault already fixed once in `rgba_image` and reintroduced here in the reverse direction.
+        //
+        // The window needs BGRA and converts inside `rgba_image`; a still needs RGBA and is written directly. The two
+        // destinations want different channel orders and only the destination converts.
+        let expected = u64::from(width) * u64::from(height) * 4;
+        if painted.len() as u64 != expected {
+            return Err(format!(
+                "frame {index}: Stage::paint returned {} bytes, {width}x{height}x4 is {expected}",
+                painted.len()
+            ));
+        }
+        let Some(frame) = image::RgbaImage::from_raw(width, height, painted) else {
+            return Err(format!("frame {index} does not fill {width}x{height}"));
+        };
+        let path = out_dir.join(format!("frame-{index:04}.png"));
+        frame
+            .save(&path)
+            .map_err(|error| format!("{}: {error}", path.display()))?;
+        written += 1;
+    }
+    Ok(written)
+}
+
 /// The stage is opened BEFORE the window, so an unreadable file reports its refusal at the terminal rather than opening
 /// a window that says nothing. A window that appears whether or not the movie loaded is the same fault as a probe that
 /// reports a pass for a file it never opened.

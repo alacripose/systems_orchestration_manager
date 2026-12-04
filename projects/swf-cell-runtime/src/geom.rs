@@ -102,6 +102,33 @@ impl Matrix {
         }
     }
 
+    /// The same transform, expressed for a consumer that works in **pixels** rather than twips.
+    ///
+    /// A bitmap fill's matrix maps texel space into the shape's own coordinate space, and this renderer's shape space is
+    /// twips. `raster::Canvas::fill_image` applies its matrix to texel coordinates and reads the result as pixels, so the
+    /// two disagree by `TWIPS_PER_PIXEL` until this is applied.
+    ///
+    /// Measured on `695f50aa881e7e903d32300a4d5526d3.swf`, whose 162 bitmap fills all landed **off an 830x610 stage**:
+    ///
+    ///     tx -3484   ty -3720   scale 9.116      (twips)
+    ///     tx  -174   ty  -186   scale 0.456      (the same fill in pixels)
+    ///
+    /// Because every fill was off-canvas, each fill's scratch layer came back with zero non-transparent pixels and the
+    /// shape showed only the colour beneath it — which is the horizontal banding the owner reported.
+    ///
+    /// Every component is divided, not just the translation: `a`/`b`/`c`/`d` map a texel step to a twip step, so they
+    /// carry the same unit as `tx`/`ty`. Dividing only the translation would leave the image twenty times too large.
+    pub fn scaled_to_pixels(self) -> Self {
+        Matrix {
+            a: self.a / TWIPS_PER_PIXEL,
+            b: self.b / TWIPS_PER_PIXEL,
+            c: self.c / TWIPS_PER_PIXEL,
+            d: self.d / TWIPS_PER_PIXEL,
+            tx: self.tx / TWIPS_PER_PIXEL,
+            ty: self.ty / TWIPS_PER_PIXEL,
+        }
+    }
+
     /// Whether this matrix only moves and scales by whole units, which is the
     /// cheap path and also the one a test can predict by hand.
     pub fn is_axis_aligned(self) -> bool {

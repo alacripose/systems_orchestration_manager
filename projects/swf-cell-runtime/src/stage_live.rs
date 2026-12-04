@@ -178,6 +178,12 @@ pub struct FamilyPicture {
     /// How many distinct colours the raster holds. A frame that carries only a backdrop has one or two, and the local
     /// painter is preferred then so its own accounting stays visible.
     pub colours: usize,
+    /// **The percentage of pixels that are not fully transparent.**
+    ///
+    /// `player::rgba_image` forces alpha to 255, so a transparent pixel becomes opaque black. A raster that is mostly
+    /// transparent therefore renders as a mostly-black window, which is what `44a5c089` did over 280 of its 397 frames:
+    /// **96.4%** of those rasters were alpha 0.
+    pub opaque_percent: f64,
 }
 
 impl FamilyPicture {
@@ -195,6 +201,27 @@ impl FamilyPicture {
         seen.len()
     }
 
+    /// **How much of this raster is actually opaque.**
+    ///
+    /// `emit::lower` leaves a pixel transparent when no region painted it, and `player::rgba_image` forces every alpha to
+    /// 255 before handing the buffer to gpui — which turns transparent black into OPAQUE BLACK. That is why
+    /// `44a5c0896c8c1bc31fd437395e39aa76.swf` showed "mostly black" in the window while its background is `#cccccc`.
+    ///
+    /// Measured over all 397 of its frames (`reports/44a5-frames.json`): frames 0..280 came back from this path with
+    /// **96.4% of their pixels at alpha 0**, so the window drew 96.4% solid black. Frames 280 and later were painted by the
+    /// cell rasterizer with real alpha and looked correct, which is why the movie "animated and drew some things" while
+    /// being mostly black.
+    ///
+    /// A raster that is mostly transparent is not a picture. Reporting the share lets `Stage::paint` decline it and fall
+    /// back to the painter whose alpha this renderer controls.
+    fn opaque_share(pixels: &[[u8; 4]]) -> f64 {
+        if pixels.is_empty() {
+            return 0.0;
+        }
+        let opaque = pixels.iter().filter(|pixel| pixel[3] > 0).count();
+        100.0 * opaque as f64 / pixels.len() as f64
+    }
+
     /// Lower every frame of the file through the family path. A frame it produces no raster for stays `None`.
     fn all(bytes: &[u8]) -> Vec<Option<FamilyPicture>> {
         let Ok(header) = swf_import::read(bytes) else { return Vec::new() };
@@ -209,11 +236,13 @@ impl FamilyPicture {
                 let lowering = swf_import::emit::lower(&state.placements, &inventory, cols, rows, index);
                 let block = lowering.native_block?;
                 let colours = FamilyPicture::count_colours(&block.pixels);
+                let opaque = FamilyPicture::opaque_share(&block.pixels);
                 Some(FamilyPicture {
                     width: u32::from(block.width),
                     height: u32::from(block.height),
                     pixels: block.pixels,
                     colours,
+                    opaque_percent: opaque,
                 })
             })
             .collect()
@@ -255,6 +284,12 @@ pub struct Stage {
     pub executed: usize,
     /// The acts that leave the file, recorded rather than halting the picture.
     pub left: Vec<String>,
+    /// **The movie played through its last frame.** Distinct from `held`, which means something stopped it.
+    ///
+    /// The owner asked for this distinction: a movie that ran out is answering the file, while a movie that holds is
+    /// answering its own script or a loader. Without this flag both looked like "held", and the window's status line could
+    /// only say the second.
+    pub finished: bool,
     /// Whether the movie has held itself.
     pub held: bool,
     /// The movie's own frame rate in frames a second.
@@ -337,6 +372,7 @@ impl Stage {
             loops: 0,
             looped_to: None,
             held: false,
+            finished: false,
             frame_rate: if frame_rate > 0.5 && frame_rate < 240.0 { frame_rate } else { 12.0 },
             machine,
             env,
@@ -542,9 +578,26 @@ impl Stage {
         }
         self.tick += 1;
         if self.tick >= self.movie.frames.len() {
-            // A movie whose frames run out has finished, which is a fact about the file and not a decision.
+            // **A movie whose frames ran out has FINISHED, and saying "held" made that indistinguishable from a halt.**
+            //
+            // The owner reported exactly this on `9a1a10cb32ea8b4cbd33d9dc0f9dace7.swf`: *"played the full visible frames but
+            // stopped 'itself' wrongly instead of the swf file handling it"*. Measured with `probes/stop_probe.rs`:
+            //
+            //     30 frame(s) declared, frame reached 29 (the last)
+            //     held true, playing true, and NO reason recorded
+            //
+            // Two faults in one line. `playing` stayed true while `held` became true, so the window's own `!self.stage.held`
+            // guard stopped the clock while the status line still claimed to be playing. And the halt was reported as a
+            // hold, which is the same word a loader uses when it stops on purpose — so a movie that simply ran out could not
+            // be told apart from one that refused to continue.
+            //
+            // Running out of frames is the file finishing, so `playing` goes false with it. `finished` records it as its own
+            // fact, because a window that says "finished" is answering a different question from one that says "held".
+            self.playing = false;
             self.held = true;
+            self.finished = true;
             self.tick = self.movie.frames.len().saturating_sub(1);
+            self.showing = self.tick;
             return false;
         }
         self.showing = self.tick;
@@ -582,7 +635,14 @@ impl Stage {
         if let Some(Some(picture)) = self.family_frames.get(self.showing) {
             // A raster with more than two colours is a picture; one or two is a backdrop the local painter already draws
             // with its own accounting, and preferring a wash would hide what this renderer did.
-            if picture.colours > 2 {
+            //
+            // **And it must be mostly opaque, because `rgba_image` forces alpha to 255.** A transparent pixel therefore
+            // becomes opaque black, so a raster that is 96% transparent renders as a 96% black window. Measured on
+            // `44a5c0896c8c1bc31fd437395e39aa76.swf`: frames 0..280 came back from this path at **96.4% alpha 0** while
+            // the movie's own background is `#cccccc`, and the owner saw exactly that — "the frame is still mostly
+            // black". The cell rasterizer below fills its canvas with the movie's background first, so its alpha is
+            // always real, and it is the honest fallback here.
+            if picture.colours > 2 && picture.opaque_percent >= 50.0 {
                 // **The family raster is padded to whole cells, so it is cropped to the stage rather than refused.**
                 //
                 // `emit::grid` quantises the stage into cells — 8x16 device pixels each — so its raster is the grid's

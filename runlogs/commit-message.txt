@@ -1,67 +1,93 @@
-The title screen reaches its menu in the window, and the last fault was a channel swap
+The colour swap came back in the new instrument, and the owner caught it
 
-The owner's original request was to see this file render as the legacy loader renders it. It does now.
+Three fixes this round, one withdrawn claim, and a fault I put into my own replacement instrument.
 
-    reports/window-menu-corrected.png   666x967 window, 1238 distinct colours
-      #ee6d2e  192851 px  29.9%
-      #000000  106097 px  16.5%
-      #514550   18694 px   2.9%
-      #6a5868   17326 px   2.7%
+## 1. THE STILLS I SHOWED WERE COLOUR-SWAPPED
 
-The family path's own raster for that frame is `#ee6d2e` over 192851 pixels — the same number of the same colour.
-Graphics, no text, exactly as the owner described the legacy loader.
+The owner: *"you swapped rgba brga though"*. Correct. `rgba_image` copies the buffer and swaps its **own** copy to BGRA for
+gpui; the caller's `painted` is untouched RGBA. The new `stills()` called `rgba_image` and then swapped the caller's copy
+again "to swap back" — there was nothing to swap back from. Every still written by that function had red and blue exchanged.
 
-FIVE FAULTS BETWEEN "THE STAGE HAS THE PICTURE" AND "THE WINDOW SHOWS IT"
+Measured, the same frame through both instruments after the fix:
 
-Each was found by measuring the next thing rather than by reasoning about the last one.
+    reports/stills-0f-correct/frame-0002.png   #ee6d2e  192851 px
+    the window on the same frame               #ee6d2e  192851 px
 
-1. **The window never asked for a picture.** `repaint()` was called only inside `if due > 0`, and the window opens with
-   `picture: None`, so it drew "paint pending" over its own `#0c0e11` background until the first clock tick — and if no
-   tick was due, forever. The first paint is not a clock event.
+Identical pixel count and identical colour. Before the fix the still read `#2e6dee` — the same channel swap already fixed
+once inside `rgba_image`, reintroduced in the reverse direction by the caller. **A still and a window now agree, and that is
+the check that was missing all along**, because until they agree neither is trustworthy as the standard.
 
-2. **The clock stopped being asked.** A render that schedules no next frame stops being called, so `Due::offer` was
-   never consulted again and the movie sat on frame 0. `cx.on_next_frame` keeps the question alive; `Due::offer` still
-   decides how many frames are owed, so nothing runs faster than the file's rate.
+## 2. GRADIENTS: READ, KEPT, AND NOW DRAWN
 
-3. **The family raster is padded to whole cells and the wiring refused it.** `emit::grid` quantises the stage into 8x16
-   cells, so its raster is **656x912** for a **650x900** stage. Requiring equal sizes refused the picture on every frame
-   while reporting "family path painted 0". It crops now; a raster SMALLER than the stage is still refused.
+The reader parsed a gradient's stops only to advance the bit stream, then threw them away and marked the fill
+`gradient-fill-not-painted` with `rgba: [0,0,0,0]`. The owner named the symptom on `10-44b70fc2` — *"grey/black in place of
+content, likely gradient alpha maps not being respected"*.
 
-4. **A self-target froze the playhead, in two places.** Frame 1 of this file carries one act — `goto-frame 0x81`,
-   operand 2, which is zero-based frame 1, the frame it is on — and a loader sprite sends `MovieTo(1)` on every tick.
+A `FillStyle` now carries `fill_gradient: Option<Gradient>` with its stops, spread mode, radial flag and matrix, and
+`Canvas::fill_gradient_loops` paints it: linear samples the ratio along the gradient matrix's x axis, radial samples the
+distance from its centre, and the pad/reflect/repeat spread modes are honoured. This is the same fix the bitmap fills
+needed one unit earlier — keep what the file states instead of refusing on the reader's behalf.
 
-       TRACE movie_goto -> 1 from a sprite lane (tick 1)     (every tick, forever)
+## 3. MASKS STENCIL INSTEAD OF DELETING
 
-   Both branches set `showing`/`tick` to the value they already held and returned, so `advance()` reported progress while
-   the movie never moved. Measured: the playhead went `0 -> 1` and held at 1 for eleven further steps. **A `gotoAndPlay`
-   naming the current frame is a request to PLAY, not a decision to stay** — the player supplies the next tick — so the
-   self-target is recorded as the loop it is and the ordinary advance runs. The playhead now alternates 1 <-> 2 and
-   frame 2 is the menu.
+The owner reported three separate symptoms, all one field:
 
-   This also withdraws two earlier claims of mine: that the file "holds itself at frame 0", and that the 90.8% `#0c0e11`
-   capture was the file's own state. Both were renderer faults, and the file was doing what it was written to do.
+    14-695f50aa  "horizontal bands cover the screen"     the mask drawn as ordinary artwork
+    44b70fc2     grey/black in place of content         the clipped depths hidden, so nothing painted
+    (both)       bands from the other side              the shapes beneath drawn unclipped
 
-5. **gpui's `RenderImage` is BGRA and it was fed RGBA.** `gpui/src/assets.rs:41` says *"A cached and processed image, in
-   BGRA format"*. So every colour reaching the screen had red and blue exchanged:
+A `PlaceObject` with `clip_depth` is a mask: the depths it names are visible only inside its geometry. `Placement` now
+carries `clips: Option<u16>` and `Character::Mask(u16)` keeps the character whose loops ARE the stencil. `paint_frame`
+paints the clipped depths into one scratch layer per mask, so overlapping clipped placements blend with each other and not
+with the canvas, then `Canvas::stencil` composites that layer through the mask's loops.
 
-       family path raster   #ee6d2e  192851 px
-       window showed        #2e6dee  192851 px
+Measured on `44b70fc2`, whose mask covers the whole picture and whose painter drew **0 pixels**:
 
-   The identical pixel count with a different colour is what makes this a channel-order fault rather than a colour or
-   decode fault. It is also why no receipt in this project could name it: every other measurement reads the RGBA buffer,
-   which was always correct, and the swap happened on the last line before the screen.
+    placed 113   painted 56   mask-named 1   mask-hid 1   mask-app 1   mask-unres 0   pixels 345600
 
-DANGLING LOOPS, ALSO THIS ROUND
+`mask-app 1` is the proof it stencils rather than deletes: the clipped layer was composited through the mask's geometry.
 
-A `Loop` now carries its resolved `fill_style`/`line_style` captured when the contour closes, so a `newstyles` record
-replacing the fill array cannot strand it.
+## 4. THE COMPARISON INSTRUMENT WAS WRONG, AND IT OVERRULED THE OWNER
 
-    loops that cannot paint   23696 -> 3     (22 of 41 files -> 3)
-    painter skipped           13536 -> 10
+The owner said `44a5c089`'s elements are *"scattered"*. I compared an 8x4 grid between Ruffle's capture and mine and used
+its output — "Ruffle 19 cells, this build 8" — to conclude the elements were not scattered. That grid divided **each whole
+window** into cells: Ruffle's 605x391 with a menu bar, mine 589x328 with no chrome, so the rows held different heights. Its
+"background" was the most common colour in the whole capture, which for Ruffle was its window chrome `#202020`, not the
+stage's `#cccccc`. Two faults, and the number it produced was an artefact of both.
 
-VERIFIED
+Corrected by cropping both to their stage rectangles (Ruffle 564x328, mine 589x328) and measuring the same eight bands:
+
+    band:    1   2   3   4   5   6   7   8
+    Ruffle   0   2  13  26  22  33  29  26%     stable across four captures two seconds apart
+    mine     0   4  28  28  16  20  22  16%
+
+Mine over-draws at the top and under-draws at the bottom. The owner's diagnosis stands and mine is withdrawn.
+`probes/crop_cmp.rs`'s cell comparison is retired; `probes/stage_coverage.rs` replaces it and states its own limit.
+
+**And `probes/frame_match.rs` caught the same mistake again in its own first verdict**: it reported "frame 122 matches,
+distance 34.2 of 61 for the worst" and called that a match, when a best of 34 against a worst of 61 is a flat field meaning
+no frame matches. It now tests the best against the median and reports "NO frame matches", which is what the numbers say.
+
+## 5. SCREEN GRABS ARE WITHDRAWN AS AN INSTRUMENT
+
+The owner: *"you need to stop using crude frame grabbers"*. A grab costs a process launch, a window settle and a
+`CopyFromScreen`; by the time it fires the movie has left the wanted frame, so every comparison built on one compares two
+different moments. `devkit-example stills <file> <out-dir> [limit]` renders frame N as frame N through the same
+`Stage::paint` the window uses, with no window and no capture.
+
+That also means `swf1` is **unjudged**: it was never on the owner's near-perfect list, and I had claimed it was.
+
+## 6. TWO CLAIMS WITHDRAWN
+
+  * **"swf1 draws near perfectly"** — the owner's list names `34-e8e36f4f`, `19-9a1a10cb` and `05-157c7a71`. swf1 appears
+    only as the example where the capture is too slow. `reports/owner-verdicts-2026-12-04.md` keeps the sentence verbatim.
+  * **"the grey/black row had no filename"** — the harness dropped `10-44b70fc2` from that line and the owner restored it.
+    The record now attributes it correctly and says the earlier note was the fault.
+
+## VERIFIED
 
     30/30 lib tests
-    reports/window-menu-corrected.png  (window, #ee6d2e 29.9%)
-    reports/stage-final.png            (the same frame through Stage::paint)
-    reports/dangling-loops-after.json
+    reports/stills-0f-correct/frame-0002.png   #ee6d2e 192851 px — identical to the window
+    reports/masked-44b70fc2/frame-0000.png
+    reports/regress-e8e36f4f/frame-0000.png      the owner's "near perfectly" file, still 1280x720 and unchanged
+    probes/painter_only.rs                      the masking numbers above
