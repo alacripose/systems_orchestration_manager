@@ -99,7 +99,7 @@ function handle(message) {
       renderStatus();
       renderAgents();
       // Opening the page does not claim a character. A visitor is the default seat; buffy/lattice must be
-      // asked for by name, and a remembered agent seat is the only thing localStorage may restore.
+      // asked for by name and owner token; nothing is restored from localStorage.
       const params = new URLSearchParams(location.search);
       const asked = params.get('as');
       const token = params.get('token');
@@ -191,12 +191,15 @@ function handle(message) {
       break;
     }
     case 'permitted': {
-      const acts = S.pending;
-      S.pending = [];
-      S.pendingNonce = null;
-      S.permit = { pad: message.pad, until: message.expires_ms };
-      for (const act of acts) send(act);
-      toast(`permitted ${message.pad} over CUA`);
+      const pad = message.pad;
+      const mine = S.pending.filter((act) => act.pad === pad);
+      S.pending = S.pending.filter((act) => act.pad !== pad);
+      S.pendingNonce = S.pending.length ? null : S.pendingNonce;
+      S.permit = { pad, until: message.expires_ms };
+      for (const act of mine) send(act);
+      toast(`permitted ${pad} over CUA`);
+      // Acts queued for another pad need their own challenge; ask with the first of them.
+      if (S.pending.length) send(S.pending[0]);
       break;
     }
     case 'devkit': {
@@ -1281,11 +1284,9 @@ $('#permitallow').addEventListener('click', () => {
   const acts = S.pending;
   const nonce = S.pendingNonce;
   $('#permit').hidden = true;
-  S.pending = [];
-  S.pendingNonce = null;
   if (!acts.length || !nonce) return;
-  // The bridge answers with `permitted`; only then are the queued acts released, so a rejected
-  // permit cannot look accepted in the browser.
+  // Keep the queue here: the bridge answers `permitted`, and that handler releases the acts for
+  // this pad. Clearing it now would lose exactly the typing the banner interrupted.
   send({ type: 'permit', pad: acts[0].pad, nonce });
 });
 $('#permitdeny').addEventListener('click', () => {
@@ -1360,10 +1361,7 @@ window.world = {
     update(dt);
     render(performance.now() / 1000);
   },
-  permit: (pad, nonce) => {
-    send({ type: 'permit', pad, nonce });
-    S.permit = { pad, until: Date.now() + 5 * 60 * 1000 };
-  },
+
 };
 
 applyPads();

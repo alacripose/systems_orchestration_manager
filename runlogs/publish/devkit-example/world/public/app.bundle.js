@@ -1102,13 +1102,16 @@ function handle(message) {
       break;
     }
     case "permitted": {
-      const acts = S.pending;
-      S.pending = [];
-      S.pendingNonce = null;
-      S.permit = { pad: message.pad, until: message.expires_ms };
-      for (const act of acts)
+      const pad = message.pad;
+      const mine = S.pending.filter((act) => act.pad === pad);
+      S.pending = S.pending.filter((act) => act.pad !== pad);
+      S.pendingNonce = S.pending.length ? null : S.pendingNonce;
+      S.permit = { pad, until: message.expires_ms };
+      for (const act of mine)
         send(act);
-      toast(`permitted ${message.pad} over CUA`);
+      toast(`permitted ${pad} over CUA`);
+      if (S.pending.length)
+        send(S.pending[0]);
       break;
     }
     case "devkit": {
@@ -2122,8 +2125,6 @@ $("#permitallow").addEventListener("click", () => {
   const acts = S.pending;
   const nonce = S.pendingNonce;
   $("#permit").hidden = true;
-  S.pending = [];
-  S.pendingNonce = null;
   if (!acts.length || !nonce)
     return;
   send({ type: "permit", pad: acts[0].pad, nonce });
@@ -2194,10 +2195,6 @@ window.world = {
   tick: (dt = 0.016) => {
     update(dt);
     render(performance.now() / 1000);
-  },
-  permit: (pad, nonce) => {
-    send({ type: "permit", pad, nonce });
-    S.permit = { pad, until: Date.now() + 5 * 60 * 1000 };
   }
 };
 applyPads();
