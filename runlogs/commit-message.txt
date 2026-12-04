@@ -1,75 +1,53 @@
-The missing content has a cause, and it is not the painter
+Dangling fill indices cost 9.9% of the corpus's loops, measured across all 41 files
 
-The owner's observation: *"in the sweep i saw frames with real content but mostly msising stuff"*. That is exactly
-right, and this round measured where it goes.
+The owner asked for the count before the fix, so this round is the count and nothing else.
 
-MEASURED ON 0f7f17b06a21fbe58148c329972b3a45.swf
+    files read                  41
+    files with the defect       22
+    shapes                      22755
+    shapes holding a dangle      2558
+    loops                      238608
+    loops that dangle           23696   (9.9%)
 
-    frame  placed painted  loops  unpainted
-        2      58      17     20           0
-        3     197      72    121          64    <- biggest gap
-        4-12     7       1      1           0
+    be1cf62fa5a70fca41d8546c33ee324d.swf   17375 dangling loop(s) in 1872 shape(s)
+    ae72508f0784abc7288d18613f51a78c.swf    2514 in  175
+    swf4.swf                                 848 in   59
+    b3f238587a2c64e5d38971c66ab21262.swf     605 in  102
+    5c070e95017987e0c087f221478982cf.swf     522 in  124
+    157c7a71ae4a32cc785b623a13d61027.swf     498 in   65
+    swf3.swf                                 302 in   33
+    af489ca82c981af9d767986c8b09a450.swf     280 in   32
+    f87bbefde1ca34eac0cc6f62265206d6.swf     165 in   23
+    7793ee01841011d13d68917ec4db94ef.swf     160 in   17
 
-`frame 3 places 197 and paints 72`. The family path agrees from the other side: `17 placements; 605043 lowered into
-cells; 44 without measured bounds`.
+TWO COUNTS, AND THEY ARE NOT THE SAME KIND OF NUMBER
 
-THE CAUSE: A LOOP'S FILL INDEX DANGLES WHEN THE SHAPE RESTATES ITS STYLES
+`loops that dangle` is **unique**: one loop, counted once, in the shape that holds it. It is the size of the defect.
 
-`shape::parse` stores each loop's fill as an INDEX into the shape's fill array. On a `newstyles` record the array is
-replaced outright:
+`loops the painter skipped` sums `PaintReport.loops_unpainted` over up to 64 frames per file, and it reached
+**13536**. A loop that dangles is skipped again every time its shape is placed, so that number counts placements as
+well as loops and is not comparable with the 23696 above. Stating them side by side without saying which is which
+would be the failed-read pattern this session keeps finding, so the receipt carries both under distinct names:
+`loops_that_dangle` and `loops_the_painter_skipped`.
 
-    shape.rs:446    fills = read_fills(&mut bits, alpha)?;
+THE SHAPE OF THE DEFECT, FROM THE MEASUREMENT
 
-So every loop recorded before the restatement points into an array that no longer exists. `fill_shape` then finds the
-index out of range and counts the loop unpainted:
+  * It is **not** one file's quirk. 22 of 41 files carry it.
+  * It is **not** uniform. `0a91a1ee` has 621 loops and none dangle; `be1cf62f` has 17375 in 1872 of its shapes.
+  * It is concentrated in `DefineShape4`-era artwork — the tags that use `newstyles` to restate style arrays mid
+    record. A file whose shapes never restate their styles is untouched, which is why `swf1` and `swf2` are clean and
+    `swf3` and `swf4` are not.
+  * `0f7f17b0`, the owner's title screen, carries 108 in 12 shapes — matching the 104 measured on it directly by the
+    previous round, with the four extra being line indices.
 
-    raster.rs:216   if shape.fills.get(fill).map(|style| style.unpainted.is_some()).unwrap_or(true) {
-    raster.rs:222       report.loops_unpainted += 1;
+WHAT WAS NOT DONE
 
-Measured across that one file: **104 loops in 12 shapes** name a fill index the shape does not hold.
-
-    shape 352   41 of 43 loops name a fill; the shape holds 1
-    shape 346   28 of 34
-    shape 170   12 of 16
-    shape 470    8 of 8, and that shape holds 0 fills at all
-
-And the two readers disagree on the same bytes, which is what makes this a defect rather than a file quirk:
-
-    shape 215, code 22, 921 bytes
-      my reader      1 fill,  31 loops, bounds (-210, -60, 398, 160)
-      legacy reader  3 regions,           bounds (-210, -60, 398, 160)
-
-The bounds agree exactly, so both readers start at the right byte. The bytes are
-`d7 00 | 56 5c c7 78 85 00 | 03 | 00 e9 c7 8d | 00 ff ff ff | 00 00 00 00`: fill count `03`, then three solid RGB
-fills — cream `(233,199,141)`, white `(255,255,255)`, black `(0,0,0)`. The legacy reader produces three regions with
-those three colours. Mine produces one.
-
-WHY THE LEGACY READER DOES NOT HAVE THIS BUG, AND WHY IT IS NOT A ONE-LINE FIX
-
-It replaces its fill array on `newstyles` too (`shape.rs:533`), so the difference is not the replacement. It is when
-the style is captured: the legacy importer materialises each **region** with its `Fill` value at the moment the
-contour closes, so a region carries its own colour and never holds an index that can dangle. This renderer keeps
-loops as `fill: Option<usize>` references and resolves them at paint time, after the array may have been replaced.
-
-So closing this means changing what a loop carries — a resolved style, or a stable id — which touches the shape
-reader, the painter and every test that constructs a `Loop`. That is a real change and it is the right one, but it
-is not a patch to sneak in beside the window wiring the owner asked for.
-
-WHAT THIS ROUND DID DELIVER
-
-  * `probes/missing_content.rs` — one row per frame for this painter's six missing categories, beside the family
-    path's own `summary()`, so "missing" is a named number and not an impression.
-  * The correction to `probes/family_picture.rs` from the previous commit, which showed the menu rendering at 519
-    colours through the family path. The picture exists; this renderer's painter reaches 72 of 197 placements of it.
-
-OPEN, NAMED
-
-  1. Loops must not dangle across `newstyles`. Owner's file, frames 2 and 3, 64 and 24 loops.
-  2. The window paints through `display::paint`, not through the family path, so the 519-colour menu still does not
-     reach `devkit-example player`.
-  3. The window sweep's 5-second settle reports `no-status` for ten playable files; the instrument needs a longer
-     wait before its counts are quoted.
+No fix. The owner asked to measure first, and the measurement is the deliverable. The fix changes what a `Loop`
+carries — a resolved style rather than an index into an array that `newstyles` can replace — which touches the shape
+reader, the painter and every test that constructs a `Loop`. That is the next unit, and it now has a baseline to be
+judged against instead of a claim that it helps.
 
 VERIFIED
 
     30/30 lib tests
+    reports/dangling-loops.json  (7742 bytes, one row per file, schema swf-cell-runtime.dangling-loops/2)
