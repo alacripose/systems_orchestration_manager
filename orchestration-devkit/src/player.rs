@@ -95,6 +95,22 @@ impl Due {
 }
 
 /// One RGBA buffer as a gpui image, or `None` if the buffer does not match its stated size.
+///
+/// **gpui's `RenderImage` wants BGRA, and passing RGBA swapped red and blue on every movie.**
+///
+/// `gpui/src/assets.rs:41` states it: *"A cached and processed image, in BGRA format"*, and `gpui::color` carries
+/// `swap_rgba_pa_to_bgra` for exactly this conversion. This function fed it RGBA, so what reached the screen had its red
+/// and blue channels exchanged. Measured on the owner's title screen, in the same window, at the same pixel count:
+///
+///     the family path's raster   #ee6d2e   192851 px   (warm orange, matching the legacy screenshot)
+///     what the window showed     #2e6dee   192851 px   (the same pixels, red and blue swapped)
+///
+/// The count being identical while the colour is not is what makes this a channel-order fault rather than a colour or
+/// decode fault, and it is why the picture looked wrong in a way no receipt could name: every other measurement in this
+/// project reads the RGBA buffer, which was always correct. The swap happened on the last line before the screen.
+///
+/// A movie whose palette happens to be grey looks fine; one with a strong hue looks wrong. That is why it survived this
+/// long.
 fn rgba_image(bytes: &[u8], width: u32, height: u32) -> Option<Arc<gpui::RenderImage>> {
     if (bytes.len() as u64) != u64::from(width) * u64::from(height) * 4 {
         // Refused rather than painted: gpui would read past the buffer or show a skewed image and neither says so.
@@ -102,6 +118,9 @@ fn rgba_image(bytes: &[u8], width: u32, height: u32) -> Option<Arc<gpui::RenderI
     }
     let mut pixels = bytes.to_vec();
     for pixel in pixels.chunks_exact_mut(4) {
+        // RGBA -> BGRA, and alpha forced opaque because a movie's own transparency is composited by the rasterizer, not
+        // by the window. Swapping in place is safe: the two channels are read before either is written.
+        pixel.swap(0, 2);
         pixel[3] = 255;
     }
     let frame = image::Frame::new(image::RgbaImage::from_raw(width, height, pixels)?);
