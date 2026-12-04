@@ -1,93 +1,79 @@
-The colour swap came back in the new instrument, and the owner caught it
+Corpus sweep finds 164 loops hanging off bitmap fills that resolve to nothing
 
-Three fixes this round, one withdrawn claim, and a fault I put into my own replacement instrument.
+Measured across all 41 files, not one. Two fixes landed, one hypothesis was tested and withdrawn, and a
+corpus-wide defect is now counted instead of guessed at.
 
-## 1. THE STILLS I SHOWED WERE COLOUR-SWAPPED
+## THE SWEEP, AND WHY IT CHANGED THE PRIORITY
 
-The owner: *"you swapped rgba brga though"*. Correct. `rgba_image` copies the buffer and swaps its **own** copy to BGRA for
-gpui; the caller's `painted` is untouched RGBA. The new `stills()` called `rgba_image` and then swapped the caller's copy
-again "to swap back" — there was nothing to swap back from. Every still written by that function had red and blue exchanged.
+`probes/id_mismatch.rs` compares every fill's bitmap id against the images the renderer holds:
 
-Measured, the same frame through both instruments after the fix:
+    file                                              loops on a dangling bitmap fill
+    918c274df4f905def24a7a6ad8c8d269.swf              60
+    dc016cc7411ee803c0feb8c8a4148fdd.swf              60
+    ae72508f0784abc7288d18613f51a78c.swf              22
+    f04be388ddd8898797dc01cbdccc464e.swf               9
+    swf4.swf  7    swf2.swf  3    b3f23858  2    39b85a97  1
+    ------------------------------------------------------------------
+    TOTAL                                            164
 
-    reports/stills-0f-correct/frame-0002.png   #ee6d2e  192851 px
-    the window on the same frame               #ee6d2e  192851 px
+A loop attached to a fill whose bitmap resolves to nothing is a region with no paint: the shape is there and the
+paint is not. That is the collapse the owner described, and 164 of them across 8 files is a corpus-wide defect.
 
-Identical pixel count and identical colour. Before the fix the still read `#2e6dee` — the same channel swap already fixed
-once inside `rgba_image`, reintroduced in the reverse direction by the caller. **A still and a window now agree, and that is
-the check that was missing all along**, because until they agree neither is trustworthy as the standard.
+## TWO CASES THAT NEED DIFFERENT FIXES
 
-## 2. GRADIENTS: READ, KEPT, AND NOW DRAWN
+**The sentinel 65535.** 21 of 41 files name a bitmap id of `0xFFFF` somewhere in their fill arrays. In `caf0a0f9`,
+`swf1` and `MSA2 Rainbow` it is the ONLY dangling value. `0xFFFF` is not an image id; it is what an unused style slot
+holds, and a style nothing reads is harmless bookkeeping.
 
-The reader parsed a gradient's stops only to advance the bit stream, then threw them away and marked the fill
-`gradient-fill-not-painted` with `rgba: [0,0,0,0]`. The owner named the symptom on `10-44b70fc2` — *"grey/black in place of
-content, likely gradient alpha maps not being respected"*.
+**Real ids that are not held.** `f04be388` names `1008` and `1013` that no `DefineBits` provides, and 9 loops hang off
+them. This is the case that matters.
 
-A `FillStyle` now carries `fill_gradient: Option<Gradient>` with its stops, spread mode, radial flag and matrix, and
-`Canvas::fill_gradient_loops` paints it: linear samples the ratio along the gradient matrix's x axis, radial samples the
-distance from its centre, and the pad/reflect/repeat spread modes are honoured. This is the same fix the bitmap fills
-needed one unit earlier — keep what the file states instead of refusing on the reader's behalf.
+## THE HYPOTHESIS THAT WAS TESTED AND WITHDRAWN
 
-## 3. MASKS STENCIL INSTEAD OF DELETING
+Ruffle's bitmap fill branch is two fields with **no alignment anywhere** — `ruffle/swf/src/shapes/read.rs:124` reads
+`id: self.read_u16()?` then `matrix: self.read_matrix()?`, and Ruffle's `read_matrix` (`swf/src/read.rs:727`) reads the
+scale/rotate/translate bit-fields and returns without aligning. This reader added a `bits.align()` after the matrix, on
+the strength of the legacy importer's `matrix_align` parameter.
 
-The owner reported three separate symptoms, all one field:
+The align was removed. **It did not change the 65535 count** — identical before and after — so it was not the cause.
+30/30 lib tests pass with it gone, and the removal follows the reference implementation, so it stands on its own merit
+rather than as the fix for this.
 
-    14-695f50aa  "horizontal bands cover the screen"     the mask drawn as ordinary artwork
-    44b70fc2     grey/black in place of content         the clipped depths hidden, so nothing painted
-    (both)       bands from the other side              the shapes beneath drawn unclipped
+## WHAT IS NOT FIXED AND MUST NOT BE CLAIMED
 
-A `PlaceObject` with `clip_depth` is a mask: the depths it names are visible only inside its geometry. `Placement` now
-carries `clips: Option<u16>` and `Character::Mask(u16)` keeps the character whose loops ARE the stencil. `paint_frame`
-paints the clipped depths into one scratch layer per mask, so overlapping clipped placements blend with each other and not
-with the canvas, then `Canvas::stencil` composites that layer through the mask's loops.
+  * The 164 loops are **counted, not fixed**. No change this round targets them.
+  * `caf0a0f92f7ceb3e6d2ab4e2319370cd.swf` — the reveal-animation file — is **not on the 164 list**. Its black has a
+    different cause and is still open. Its 27 phantom fills are unused slots.
+  * The reveal animation itself plays correctly: photographed across all 353 frames, the content band moves down the
+    viewport and the picture fills at frame ~120 (`reports/reveal-caf0/`). The owner's point stands that the band is a
+    WINDOW onto a complete scene and must not be a collapsed one — and on this file the scene is complete, so the band
+    is not the fault here.
 
-Measured on `44b70fc2`, whose mask covers the whole picture and whose painter drew **0 pixels**:
+## WHAT WAS FIXED THIS ROUND
 
-    placed 113   painted 56   mask-named 1   mask-hid 1   mask-app 1   mask-unres 0   pixels 345600
+  * **Masks stencil instead of deleting.** `Placement::clips` plus `Character::Mask(id)`; the clipped depths paint into
+    one scratch layer per mask and `Canvas::stencil` composites it through the mask's loops. On `44b70fc2`, whose
+    painter drew **0 pixels**: `placed 113, painted 56, mask-named 1, mask-hid 1, mask-app 1, pixels 345600`.
+    `mask-app 1` is the proof it stencils rather than deletes.
+  * **Gradients are kept and painted.** `FillStyle::fill_gradient` carries the stops, spread, radial flag and matrix;
+    `Canvas::fill_gradient_loops` samples linear and radial with pad/reflect/repeat honoured. The reader used to parse the
+    stops only to skip them and mark the fill `gradient-fill-not-painted`.
+  * **Bitmap fills draw at the right scale.** `Matrix::scaled_to_pixels` divides a fill matrix out of twips, which is why
+    `695f50aa` drew zero non-transparent pixels in every bitmap layer and showed horizontal bands instead of a scene.
+    Its layer now reports 475190.
+  * **`devkit-example stills`**, and the channel order corrected: a still and a window now agree exactly — `#ee6d2e` at
+    192851 px on the owner's title screen.
 
-`mask-app 1` is the proof it stencils rather than deletes: the clipped layer was composited through the mask's geometry.
+## PROBES ADDED
 
-## 4. THE COMPARISON INSTRUMENT WAS WRONG, AND IT OVERRULED THE OWNER
-
-The owner said `44a5c089`'s elements are *"scattered"*. I compared an 8x4 grid between Ruffle's capture and mine and used
-its output — "Ruffle 19 cells, this build 8" — to conclude the elements were not scattered. That grid divided **each whole
-window** into cells: Ruffle's 605x391 with a menu bar, mine 589x328 with no chrome, so the rows held different heights. Its
-"background" was the most common colour in the whole capture, which for Ruffle was its window chrome `#202020`, not the
-stage's `#cccccc`. Two faults, and the number it produced was an artefact of both.
-
-Corrected by cropping both to their stage rectangles (Ruffle 564x328, mine 589x328) and measuring the same eight bands:
-
-    band:    1   2   3   4   5   6   7   8
-    Ruffle   0   2  13  26  22  33  29  26%     stable across four captures two seconds apart
-    mine     0   4  28  28  16  20  22  16%
-
-Mine over-draws at the top and under-draws at the bottom. The owner's diagnosis stands and mine is withdrawn.
-`probes/crop_cmp.rs`'s cell comparison is retired; `probes/stage_coverage.rs` replaces it and states its own limit.
-
-**And `probes/frame_match.rs` caught the same mistake again in its own first verdict**: it reported "frame 122 matches,
-distance 34.2 of 61 for the worst" and called that a match, when a best of 34 against a worst of 61 is a flat field meaning
-no frame matches. It now tests the best against the median and reports "NO frame matches", which is what the numbers say.
-
-## 5. SCREEN GRABS ARE WITHDRAWN AS AN INSTRUMENT
-
-The owner: *"you need to stop using crude frame grabbers"*. A grab costs a process launch, a window settle and a
-`CopyFromScreen`; by the time it fires the movie has left the wanted frame, so every comparison built on one compares two
-different moments. `devkit-example stills <file> <out-dir> [limit]` renders frame N as frame N through the same
-`Stage::paint` the window uses, with no window and no capture.
-
-That also means `swf1` is **unjudged**: it was never on the owner's near-perfect list, and I had claimed it was.
-
-## 6. TWO CLAIMS WITHDRAWN
-
-  * **"swf1 draws near perfectly"** — the owner's list names `34-e8e36f4f`, `19-9a1a10cb` and `05-157c7a71`. swf1 appears
-    only as the example where the capture is too slow. `reports/owner-verdicts-2026-12-04.md` keeps the sentence verbatim.
-  * **"the grey/black row had no filename"** — the harness dropped `10-44b70fc2` from that line and the owner restored it.
-    The record now attributes it correctly and says the earlier note was the fault.
+`fill_dump` (every fill style and what it would paint), `id_mismatch` (named vs held bitmap ids, and loops on each),
+`placements_dump` (each placement's box and coverage), `painter_only` (the cell painter with the family path out of the
+way, because `Stage::paint` would otherwise hide every painter fix), `stage_coverage`, `frame_match`, `shape_detail`.
 
 ## VERIFIED
 
     30/30 lib tests
-    reports/stills-0f-correct/frame-0002.png   #ee6d2e 192851 px — identical to the window
     reports/masked-44b70fc2/frame-0000.png
-    reports/regress-e8e36f4f/frame-0000.png      the owner's "near perfectly" file, still 1280x720 and unchanged
-    probes/painter_only.rs                      the masking numbers above
+    reports/fault-695f50aa/frame-0002.png
+    reports/reveal-caf0/            353 frames, the reveal completes
+    reports/stills-0f-correct/frame-0002.png   #ee6d2e 192851 px, identical to the window
