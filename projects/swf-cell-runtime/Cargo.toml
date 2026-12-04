@@ -242,3 +242,11 @@ path = "probes/stage_advances.rs"
 [[bin]]
 name = "swf-window-sweep"
 path = "probes/window_sweep.rs"
+
+[[bin]]
+name = "swf-family-picture"
+path = "probes/family_picture.rs"
+
+[[bin]]
+name = "swf-window-verdicts"
+path = "probes/window_verdicts.rs"

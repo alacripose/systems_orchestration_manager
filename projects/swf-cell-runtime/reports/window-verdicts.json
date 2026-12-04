@@ -1,49 +1,55 @@
 {
   "schema": "swf-cell-runtime.window-verdicts/1",
-  "the_register_rule": "a version is only judged from a window the owner has seen; a verdict with no window behind it is `window-less-verdict` and is withdrawn",
-  "windows_opened": 3,
-  "the_verdicts": {
-    "swf1.swf": {
-      "window": "reports/player-window-swf1.png, 656x547, captured while the process was running",
-      "distinct_colours": 1905,
-      "dominant": "#ffffff at 82.4%",
-      "mid_grey_percent": 3.6,
-      "verdict": "NOT a grey wash. Before this unit mid-grey covered 99.7% of this window; now it covers 3.6% and the picture carries 1905 distinct colours. The file draws.",
-      "caveat": "swf1's frames are largely white and its two JPEGs now refuse; the picture is the file's own lossless art and shapes, not its JPEGs."
-    },
-    "e8e36f4f84b4a5868aefff85faacfdc7.swf": {
-      "window": "reports/window-e8e36f4f.png, 1296x787",
-      "distinct_colours": 1607,
-      "dominant": "#0c0e11 at 90.3%",
-      "mid_grey_percent": 0.2,
-      "refusals": {"jpeg-not-decoded": 87},
-      "verdict": "HONEST HOLE, NOT A PICTURE. This file is 87 JPEGs and nothing else - no text, no sounds, no lossless art. Before this unit it drew 87 grey squares; now it draws 1607 distinct colours over a background. What is visible is the window's chrome and placeholder, not the file's images.",
-      "why_this_is_the_sharpest_measurement": "it isolates the JPEG question completely. A file that is nothing but JPEGs shows exactly what happens to them and nothing else."
-    },
-    "f04be388ddd8898797dc01cbdccc464e.swf": {
-      "window": "reports/window-f04be388.png, 816x667",
-      "distinct_colours": 9,
-      "dominant": "#0c0e11 at 99.9%",
-      "refusals": {"jpeg-not-decoded": 99, "text-not-played": 1775, "sound-not-played": 844, "font-not-played": 8},
-      "verdict": "BLANK, and the JPEGs are not why. 1775 text tags and 8 fonts against 99 JPEGs: this file's screen is made of text, and this renderer has no text at all. Removing the grey squares made that visible instead of hiding it behind 99 false colours."
-    }
-  },
-  "what_the_change_actually_did": {
-    "removed": "the sampled-colour placeholder  -- measured across the corpus: 775 of 1116 image characters were one flat colour",
-    "revealed": "the files whose screens are text, fonts and buttons rather than bitmaps",
-    "the_honest_number": "image characters 1116 -> 341, real texels 341/341, flat 0",
-    "what_is_NOT_claimed": "that the renderer now draws JPEGs. It does not. It refuses them by name, which is the family's rule and the truthful state."
-  },
-  "this_is_a_trade_the_family_rule_requires": {
-    "before": "grey squares: a picture the reader invented, drawn where the file's own picture could not be",
-    "after": "holes: nothing drawn where the format is not held",
-    "why": "testport1/crates/swf-import/src/bitmap.rs: \"A body whose image is absent, unreadable, or whose pixel count disagrees with its stated size is refused by name rather than carried as a stand-in colour.\" and CELL-MEDIA-DECISION M-3: \"A reader that ignores what it does not understand cannot tell a newer package from a corrupted one, and it will display the first while reporting the second as fine.\"",
-    "the_consequence_the_owner_will_see": "files that were 87 grey squares are now mostly background. That is a visible regression in apparent content and a correctness improvement. It cannot be resolved by drawing a colour; it is resolved by a JPEG decoder."
-  },
-  "the_next_real_unit": {
-    "what": "a JPEG decoder, or a decision to carry a dependency for one",
-    "why_it_is_blocked_code_not_defect": "this crate is deliberately zero-dependency so it builds in a guest with no network. symphonia covers audio in testport1; the equivalent here is a decision about whether this crate may take a dependency, and that decision is the owner's.",
-    "what_is_already_true": "the reader names the format, the stated size and the byte count of every JPEG it refuses, so the moment a decoder exists every one of those rows becomes drawable with no further measurement."
-  },
-  "probes_kept": ["probes/window_pixels.rs (swf-window-pixels)", "probes/image_fidelity.rs", "probes/jpeg_dimensions.rs", "probes/mcp_surface.rs"]
+  "folder": "reports\windows",
+  "captures": 41,
+  "drawn_picture": 29,
+  "flat": 0,
+  "empty_surface": 8,
+  "fabricated": 4,
+  "undecodable": 0,
+  "family_ground": "#0c0e11",
+  "fabricated_grey": "#a0a0a0",
+  "rows": [
+    {"capture": "01-0a1a91b5f7d371e5326472cfbcbcdef9.swf.png", "kind": "empty-surface", "colours": 2078, "width": 606, "height": 945, "ground_percent": 90.36, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 90.36, "detail": ""},
+    {"capture": "01-swf1.png", "kind": "picture", "colours": 1439, "width": 656, "height": 547, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#ffffff", "dominant_percent": 82.44, "detail": ""},
+    {"capture": "02-0a91a1ee056bdc9f94e1772832e470ee.swf.png", "kind": "picture", "colours": 9422, "width": 736, "height": 547, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#4aa450", "dominant_percent": 22.51, "detail": ""},
+    {"capture": "03-0ed73643b6a75d2701913871b4c6bc39.swf.png", "kind": "empty-surface", "colours": 2166, "width": 616, "height": 367, "ground_percent": 79.39, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 79.39, "detail": ""},
+    {"capture": "04-0f7f17b06a21fbe58148c329972b3a45.swf.png", "kind": "empty-surface", "colours": 2812, "width": 666, "height": 967, "ground_percent": 90.75, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 90.75, "detail": ""},
+    {"capture": "05-157c7a71ae4a32cc785b623a13d61027.swf.png", "kind": "FABRICATED", "colours": 2518, "width": 916, "height": 717, "ground_percent": 0.00, "grey_percent": 89.07, "dominant": "#a0a0a0", "dominant_percent": 89.07, "detail": ""},
+    {"capture": "06-2bb0165d905cc6d01fa4587c7979c3f9.swf.png", "kind": "empty-surface", "colours": 2736, "width": 1216, "height": 1100, "ground_percent": 88.87, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 88.87, "detail": ""},
+    {"capture": "07-39b85a9795b393e8af259fecbe1df019.swf.png", "kind": "empty-surface", "colours": 3092, "width": 1296, "height": 819, "ground_percent": 90.64, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 90.64, "detail": ""},
+    {"capture": "08-43cd0f38320fee7b525b810fd75611ce.swf.png", "kind": "empty-surface", "colours": 3723, "width": 766, "height": 567, "ground_percent": 86.22, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 86.22, "detail": ""},
+    {"capture": "09-44a5c0896c8c1bc31fd437395e39aa76.swf.png", "kind": "empty-surface", "colours": 2002, "width": 605, "height": 395, "ground_percent": 80.62, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 80.62, "detail": ""},
+    {"capture": "10-44b70fc2eb4144f0cb59cf31941b7502.swf.png", "kind": "picture", "colours": 30725, "width": 736, "height": 547, "ground_percent": 40.05, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 40.05, "detail": ""},
+    {"capture": "11-49dce3465e844102d7be707238667a65.swf.png", "kind": "picture", "colours": 14817, "width": 916, "height": 712, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#000000", "dominant_percent": 44.51, "detail": ""},
+    {"capture": "12-5c070e95017987e0c087f221478982cf.swf.png", "kind": "FABRICATED", "colours": 7732, "width": 1296, "height": 787, "ground_percent": 0.00, "grey_percent": 42.23, "dominant": "#a0a0a0", "dominant_percent": 42.23, "detail": ""},
+    {"capture": "13-60688678aba6b6686b1e84c9d5311683.swf.png", "kind": "picture", "colours": 1091, "width": 736, "height": 547, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#000000", "dominant_percent": 85.83, "detail": ""},
+    {"capture": "14-695f50aa881e7e903d32300a4d5526d3.swf.png", "kind": "picture", "colours": 2026, "width": 846, "height": 677, "ground_percent": 0.00, "grey_percent": 23.31, "dominant": "#ffffff", "dominant_percent": 59.68, "detail": ""},
+    {"capture": "15-7793ee01841011d13d68917ec4db94ef.swf.png", "kind": "picture", "colours": 1730, "width": 566, "height": 467, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#ffffff", "dominant_percent": 82.52, "detail": ""},
+    {"capture": "16-805f98ca1db9ebbff8aa95849cdff02e.swf.png", "kind": "picture", "colours": 673, "width": 1031, "height": 931, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#230107", "dominant_percent": 38.94, "detail": ""},
+    {"capture": "17-812babff390c558f3520d3d2343cd39c.swf.png", "kind": "picture", "colours": 4247, "width": 892, "height": 738, "ground_percent": 42.33, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 42.33, "detail": ""},
+    {"capture": "18-918c274df4f905def24a7a6ad8c8d269.swf.png", "kind": "picture", "colours": 659, "width": 916, "height": 807, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#000000", "dominant_percent": 90.09, "detail": ""},
+    {"capture": "19-9a1a10cb32ea8b4cbd33d9dc0f9dace7.swf.png", "kind": "picture", "colours": 1858, "width": 1216, "height": 797, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#54485a", "dominant_percent": 42.25, "detail": ""},
+    {"capture": "20-AirLoader.swf.png", "kind": "picture", "colours": 651, "width": 516, "height": 442, "ground_percent": 37.24, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 37.24, "detail": ""},
+    {"capture": "21-BTD5Dfree_Bloons_TD_5_Deluxe_AirLoader.swf.png", "kind": "picture", "colours": 651, "width": 516, "height": 442, "ground_percent": 37.24, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 37.24, "detail": ""},
+    {"capture": "23-MSA2_Rainbow.swf.png", "kind": "picture", "colours": 2200, "width": 1216, "height": 967, "ground_percent": 44.19, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 44.19, "detail": ""},
+    {"capture": "24-a7d6844d168ef40a1fbc8c7f2c4ba7c9.swf.png", "kind": "picture", "colours": 1913, "width": 916, "height": 967, "ground_percent": 43.43, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 43.43, "detail": ""},
+    {"capture": "25-ae72508f0784abc7288d18613f51a78c.swf.png", "kind": "empty-surface", "colours": 995, "width": 566, "height": 467, "ground_percent": 83.03, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 83.03, "detail": ""},
+    {"capture": "26-af489ca82c981af9d767986c8b09a450.swf.png", "kind": "picture", "colours": 1670, "width": 816, "height": 667, "ground_percent": 41.54, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 41.54, "detail": ""},
+    {"capture": "27-b3f238587a2c64e5d38971c66ab21262.swf.png", "kind": "picture", "colours": 914, "width": 616, "height": 467, "ground_percent": 38.45, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 38.45, "detail": ""},
+    {"capture": "28-ba06505c56125d3ab6ccfff0cb536b35.swf.png", "kind": "FABRICATED", "colours": 1240, "width": 796, "height": 567, "ground_percent": 0.00, "grey_percent": 36.71, "dominant": "#a0a0a0", "dominant_percent": 36.71, "detail": ""},
+    {"capture": "29-be1cf62fa5a70fca41d8546c33ee324d.swf.png", "kind": "picture", "colours": 1324, "width": 766, "height": 567, "ground_percent": 40.48, "grey_percent": 0.00, "dominant": "#0c0e11", "dominant_percent": 40.48, "detail": ""},
+    {"capture": "30-caf0a0f92f7ceb3e6d2ab4e2319370cd.swf.png", "kind": "picture", "colours": 702, "width": 516, "height": 769, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#000000", "dominant_percent": 86.91, "detail": ""},
+    {"capture": "31-ce85a2dc5abd180b708bf9df76676587.swf.png", "kind": "picture", "colours": 3883, "width": 1096, "height": 1100, "ground_percent": 0.00, "grey_percent": 0.83, "dominant": "#ffffff", "dominant_percent": 89.75, "detail": ""},
+    {"capture": "32-d250b53dd3308ac483905dbaa8188558.swf.png", "kind": "FABRICATED", "colours": 1639, "width": 916, "height": 777, "ground_percent": 0.00, "grey_percent": 68.57, "dominant": "#a0a0a0", "dominant_percent": 68.57, "detail": ""},
+    {"capture": "33-dc016cc7411ee803c0feb8c8a4148fdd.swf.png", "kind": "picture", "colours": 1127, "width": 901, "height": 749, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#000000", "dominant_percent": 90.33, "detail": ""},
+    {"capture": "34-e8e36f4f84b4a5868aefff85faacfdc7.swf.png", "kind": "picture", "colours": 1656, "width": 1296, "height": 787, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#fefefe", "dominant_percent": 90.35, "detail": ""},
+    {"capture": "35-e9ca61e108a6050cfa9afc9c70d662d7.swf.png", "kind": "picture", "colours": 13370, "width": 716, "height": 817, "ground_percent": 0.00, "grey_percent": 22.48, "dominant": "#ffffff", "dominant_percent": 32.50, "detail": ""},
+    {"capture": "36-f04be388ddd8898797dc01cbdccc464e.swf.png", "kind": "picture", "colours": 2561, "width": 816, "height": 667, "ground_percent": 0.00, "grey_percent": 4.57, "dominant": "#000000", "dominant_percent": 83.52, "detail": ""},
+    {"capture": "37-f87bbefde1ca34eac0cc6f62265206d6.swf.png", "kind": "picture", "colours": 1303, "width": 1096, "height": 742, "ground_percent": 0.00, "grey_percent": 0.59, "dominant": "#000000", "dominant_percent": 86.25, "detail": ""},
+    {"capture": "38-swf1.swf.png", "kind": "picture", "colours": 3609, "width": 656, "height": 547, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#ffffff", "dominant_percent": 82.44, "detail": ""},
+    {"capture": "39-swf2.swf.png", "kind": "picture", "colours": 1740, "width": 656, "height": 547, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#ffffff", "dominant_percent": 85.61, "detail": ""},
+    {"capture": "40-swf3.swf.png", "kind": "picture", "colours": 2151, "width": 656, "height": 547, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#ccbb22", "dominant_percent": 19.67, "detail": ""},
+    {"capture": "41-swf4.swf.png", "kind": "picture", "colours": 1384, "width": 656, "height": 727, "ground_percent": 0.00, "grey_percent": 0.00, "dominant": "#ffffff", "dominant_percent": 88.57, "detail": ""}
+  ]
 }
