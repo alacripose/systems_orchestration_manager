@@ -186,3 +186,17 @@ path = "probes/id_collisions.rs"
 [[bin]]
 name = "swf-bitmap-fill-path"
 path = "probes/bitmap_fill_path.rs"
+
+[[bin]]
+name = "swf-shape-diff"
+path = "probes/shape_diff.rs"
+
+[[bin]]
+name = "swf-shape-bits"
+path = "probes/shape_bits.rs"
+
+[[bin]]
+name = "swf-synthetic-shape"
+path = "probes/synthetic_shape.rs"
+
+

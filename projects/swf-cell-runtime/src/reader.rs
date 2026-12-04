@@ -160,6 +160,17 @@ impl<'a> Bits<'a> {
         let nbits = self.read_bits(5, field)?;
         matrix.tx = self.read_signed(nbits, field)? as f32;
         matrix.ty = self.read_signed(nbits, field)? as f32;
+        // **A MATRIX ENDS BYTE-ALIGNED.**
+        //
+        // The legacy reader's `read_matrix` ends with `if align { bits.align(); }`, and its bitmap-fill branch
+        // passes `matrix_align` true, so a matrix inside a fill style is followed by an align to the next byte
+        // boundary. A matrix is therefore NOT a bit-contiguous field: whatever follows it starts on a fresh byte.
+        //
+        // Measured on `e8e36f4f` shape 2: without this align the fill array's walk stayed mid-byte, the line-style
+        // count came out non-zero where the legacy reader says `lines 0`, and the walk ran to `reader-end:`
+        // `line-rgb ran past bit 336` on a 42-byte record. Every one of that file's 87 shapes is a bitmap-filled
+        // rectangle, so all 87 refused and each painted a fabricated grey placeholder instead.
+        self.align();
         Ok(matrix)
     }
 

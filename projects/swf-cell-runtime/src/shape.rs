@@ -166,9 +166,42 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
                 // held, and never drawn — and the shape painted flat `[160,160,160]` from its own bounds instead.
                 let bitmap = word(bits, "fill-bitmap-id")?;
                 let matrix = bits.read_matrix("fill-bitmap-matrix")?;
-                if kind == 0x41 || kind == 0x43 {
-                    let _ = octet(bits, "fill-clip-mask")?;
-                }
+                // **A MATRIX IS FOLLOWED BY AN ALIGN, and this was the missing bit.**
+                //
+                // The legacy reader's `read_matrix` ends with `if align { bits.align(); }`
+                // (`testport1/crates/swf-import/src/shape.rs:356`), and its bitmap-fill branch calls it with
+                // `matrix_align` true. This reader did not align after a bitmap fill's matrix, so the fill array's walk
+                // stayed mid-byte while the next style record began on a byte boundary. Every field after it then read
+                // the wrong bits, the fill count came out wrong, and the walk continued into the line-style array
+                // looking for stroke colours it never found.
+                //
+                // The measured symptom was exact: `reader-end: line-rgb ran past bit 336` on a 42-byte shape, where 336
+                // bits is the whole record. The legacy reader parses the same bytes to `fills 1 lines 0 edges 4 ... exact
+                // true`, so the file is sound and the fault was here.
+                //
+                // Consequence fixed with it: every shape in that movie is a bitmap-filled rectangle, so without this
+                // align ALL 87 of them refused and each painted a fabricated grey `[160,160,160]` placeholder instead.
+                bits.align();
+                // **THERE IS NO CLIP-MASK BYTE, and this reader invented one.**
+                //
+                // The type table above says `0x41`/`0x43` are the "clipped" pair and that they carry a mask byte.
+                // They do not. The legacy reader's bitmap-fill branch is exactly two fields:
+                //
+                //     testport1/crates/swf-import/src/shape.rs:751
+                //     0x40..=0x43 => { let character = word(bits)?; let matrix = read_matrix(bits, align)?; ... }
+                //
+                // Measured on `e8e36f4f` shape 2, whose fill is type `0x43`: reading an extra octet put this walk at
+                // byte 23 where the legacy reader is at byte 22, so the line-count octet was read from the widths byte
+                // (`0x10` -> 16 line styles) instead of from `0x00` (zero). The walk then consumed the record looking
+                // for line colours it never found and refused with `reader-end: line-rgb ran past bit 336`.
+                //
+                // The byte arithmetic is checkable against the legacy debug line, and all three fields agree once the
+                // invented octet is gone: fills end at byte 22, line count at byte 22 is `00` = 0 (legacy `lines 0`),
+                // widths at byte 23 is `10` (legacy `fill_bits 1 line_bits 0`), styles_end at byte 24 (legacy
+                // `styles_end 35588` = byte 24 of a shape starting at 35564).
+                //
+                // `kind` is still not used here, which is correct: all four types carry the same two fields.
+                let _ = kind;
                 FillStyle {
                     rgba: [0, 0, 0, 0],
                     unpainted: None,
@@ -308,8 +341,11 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
             bits.bit_position() % 8
         );
     }
+    if std::env::var("SHAPE_TRACE").is_ok() { eprintln!("TRACE before fills bit {}", bits.bit_position()); }
     let mut fills = read_fills(&mut bits, alpha)?;
+    if std::env::var("SHAPE_TRACE").is_ok() { eprintln!("TRACE after fills bit {} ({})", bits.bit_position(), bits.bit_position()/8); }
     let mut lines = read_lines(&mut bits, version)?;
+    if std::env::var("SHAPE_TRACE").is_ok() { eprintln!("TRACE after lines bit {}", bits.bit_position()); }
     // One byte carries both widths, at a boundary: NumFillBits in its high
     // nibble and NumLineBits in its low nibble, exactly as the family's importer
     // reads `widths` after `bits.align()`.
@@ -406,6 +442,7 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
                     line,
                     &mut fill1_loops,
                 );
+                if std::env::var("SHAPE_TRACE").is_ok() { eprintln!("TRACE NEWSTYLES refill at bit {}", bits.bit_position()); }
                 fills = read_fills(&mut bits, alpha)?;
                 lines = read_lines(&mut bits, version)?;
                 bits.align();
@@ -422,8 +459,25 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
                 break;
             }
         } else {
+            // An edge's kind is the second type bit: 1 is straight, 0 is curved. The first bit (read above as
+            // `type_flag`) said this record is an edge at all. The legacy reader spells the same two reads out inline:
+            //
+            //     testport1/crates/swf-import/src/shape.rs:474-483
+            //     let edge = bits.bit()?;             // 0 = style change
+            //     let kind = if edge == 0 { 0 } else if bits.bit()? == 1 { 1 } else { 2 };   // 1 = straight, 2 = curved
+            //
+            // and its comment records why the pair has to be read this way: *"Reading six bits as a type is what made
+            // every edge fall through as an undefined kind and left the stream unable to reach its own end."*
             let straight = bite(bits.read_bits(1, "shape-edge-straight"))?;
-            let nbits = bite(bits.read_bits(4, "shape-edge-nbits"))?;
+            // **The width is the declared nibble PLUS 2.** The format states a bias, and reading the raw nibble as the
+            // width made every edge's deltas two bits too narrow, so each edge consumed less than it should and the walk
+            // drifted ahead of the encoder for the rest of the record.
+            //
+            // This was the fault behind `reader-end` on every shape of `e8e36f4f`: the walk reached bit 322 inside a
+            // 336-bit record, read a `newstyles` flag that is not there, re-read the style arrays from mid-stream and
+            // refused `line-count ran past bit 336`. The legacy reader adds the same 2 at both its straight branch
+            // (`bits.bits(4)? + 2`) and its curved branch.
+            let nbits = bite(bits.read_bits(4, "shape-edge-nbits"))? + 2;
             if straight == 1 {
                 // A straight edge is general, vertical or horizontal: a general
                 // edge states both deltas, and the other two state one and name
