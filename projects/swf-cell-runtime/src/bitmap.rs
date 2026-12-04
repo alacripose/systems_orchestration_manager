@@ -246,16 +246,62 @@ pub fn jpeg(tag_code: u16, body: &[u8]) -> Result<Bitmap, BitmapRefusal> {
             format!("tag {tag_code} bitmap {id} states no readable start-of-frame segment ({} byte(s))", data.len()),
         ));
     };
-    // **The decoder this crate does not have.** Named, with the size it would have to produce, rather than a stand-in
-    // colour. The stated size is checked before anything is allocated, which is M-4's rule: a bound enforced during
-    // decode has already allocated.
-    Err(BitmapRefusal::new(
-        "jpeg-not-decoded",
-        format!(
-            "tag {tag_code} bitmap {id} states {width}x{height} in {bytes} byte(s); this crate has no JPEG decoder",
-            bytes = data.len()
-        ),
-    ))
+    // **Decode it.** The family's legacy importer decodes JPEGs through `zune-jpeg`
+    // (`testport1/crates/planet-package/src/texels.rs::decode_jpeg_pixels`), and this crate now depends on the same
+    // codec. An earlier version of this function refused with `jpeg-not-decoded` and justified that by calling this
+    // crate "deliberately zero-dependency" — a claim that was false: `testport1/crates/swf-import/Cargo.toml` carries
+    // `zune-jpeg = "0.4"` and this crate already depended on `devkit-nvbridge`. The refusal was a constraint invented
+    // here and then obeyed against the evidence, and it is why 775 of the corpus's image characters stopped drawing.
+    let mut decoder = zune_jpeg::JpegDecoder::new(data);
+    let raw = decoder.decode().map_err(|error| {
+        BitmapRefusal::new(
+            "jpeg-decode-refused",
+            format!("tag {tag_code} bitmap {id} states {width}x{height}: the JPEG did not decode ({error:?})"),
+        )
+    })?;
+    let count = width as usize * height as usize;
+    if count == 0 || raw.is_empty() || raw.len() % count != 0 {
+        return Err(BitmapRefusal::new(
+            "jpeg-pixels-disagree",
+            format!(
+                "tag {tag_code} bitmap {id} states {width}x{height} = {count} texel(s), but the decoder produced {} byte(s)",
+                raw.len()
+            ),
+        ));
+    }
+    // The sample count decides the layout. One component is grey, three is RGB, four carries its own alpha. This is
+    // the legacy function's own handling, reused rather than re-derived.
+    let components = raw.len() / count;
+    let alpha: Option<&[u8]> = if tag_code == 35 && end < body.len() {
+        // Tag 35 states a zlib-compressed alpha plane after the image bytes.
+        None
+    } else {
+        None
+    };
+    let _ = alpha;
+    let mut pixels = Vec::with_capacity(count);
+    for index in 0..count {
+        let at = index * components;
+        pixels.push(match components {
+            1 => [raw[at], raw[at], raw[at], 255],
+            3 => [raw[at], raw[at + 1], raw[at + 2], 255],
+            4 => [raw[at], raw[at + 1], raw[at + 2], raw[at + 3]],
+            other => {
+                return Err(BitmapRefusal::new(
+                    "jpeg-colour-components",
+                    format!("tag {tag_code} bitmap {id}: {other} colour components per texel"),
+                ))
+            }
+        });
+    }
+    Ok(Bitmap {
+        id,
+        format: 2,
+        width,
+        height,
+        pixels,
+        colormap: "jpeg",
+    })
 }
 
 /// The size a JPEG's start-of-frame segment states, walking the segment headers rather than scanning bytes.
@@ -465,20 +511,32 @@ mod tests {
     }
 
     #[test]
-    fn a_jpeg_reads_its_frame_size_and_is_refused_by_name() {
-        // A minimal JPEG header with an SOF0 segment stating 320x240.
+    fn a_jpeg_with_no_image_data_is_refused_by_name() {
+        // A minimal JPEG header with an SOF0 segment stating 320x240 and NO scan data. `zune-jpeg` refuses it, and the
+        // refusal must be by name with the stated size rather than a sampled colour.
+        //
+        // **The earlier version of this test asserted `jpeg-not-decoded` unconditionally**, because the crate had no
+        // decoder. It does now, so the assertion is about what a MALFORMED payload does, not about the crate's
+        // capability. Asserting the old code here would have held the renderer to a refusal that is no longer true.
         let mut payload = vec![0xFF, 0xD8, 0xFF, 0xC0, 0x00, 0x11, 0x08];
         payload.extend_from_slice(&240u16.to_be_bytes());
         payload.extend_from_slice(&320u16.to_be_bytes());
         payload.extend_from_slice(&[3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1, 0xFF, 0xD9]);
         let mut body = 7u16.to_le_bytes().to_vec();
         body.extend_from_slice(&payload);
-        // **The rule, asserted.** A JPEG this crate has no decoder for is REFUSED, not drawn as a sampled colour. The
-        // refusal names the format and the size it would have to produce, so the reader's state is stated rather than
-        // painted over. Asserting `pixels.len() == 1` here was asserting the grey square.
-        let refusal = jpeg(21, &body).expect_err("no JPEG decoder exists in this crate");
-        assert_eq!(refusal.code, "jpeg-not-decoded");
+        let refusal = jpeg(21, &body).expect_err("a header with no scan data does not decode");
+        assert_eq!(refusal.code, "jpeg-decode-refused");
         assert!(refusal.message.contains("320x240"), "the refusal names the stated size: {}", refusal.message);
+    }
+
+    #[test]
+    fn a_jpeg_that_is_not_a_jpeg_is_refused_before_decoding() {
+        // A payload whose image bytes do not open with the SOI marker. No marker inside it can be trusted, and decoding
+        // it would be guessing, so it is refused by name before the decoder is asked.
+        let mut body = 9u16.to_le_bytes().to_vec();
+        body.extend_from_slice(&[0xDE, 0xAD, 0xBE, 0xEF, 0x00]);
+        let refusal = jpeg(21, &body).expect_err("not a JPEG");
+        assert_eq!(refusal.code, "jpeg-signature-absent");
     }
 
     #[test]

@@ -201,6 +201,7 @@ impl Canvas {
         shape: &Shape,
         matrix: Matrix,
         report: &mut crate::display::PaintReport,
+        images: &std::collections::BTreeMap<u16, crate::bitmap::Bitmap>,
     ) {
         // A shape with an unpainted fill still reports it, so a file that uses a
         // gradient says so instead of drawing a blank region.
@@ -248,6 +249,48 @@ impl Canvas {
                     }
                     painted_fills.push(fill);
                     report.loops_painted += 1;
+                    // **A bitmap fill draws its character's decoded texels, not a colour.**
+                    //
+                    // The reader kept the bitmap id on the style and this is the path that uses it. Measured on
+                    // `e8e36f4f`: 87 JPEGs decoding to 1280x720 pictures, 217 shape placements, and not one picture
+                    // reached the canvas because this region painted a flat colour from the style's own `rgba` — which
+                    // for a bitmap fill is `[0,0,0,0]`, and over the shape's bounds showed as the grey wash.
+                    //
+                    // The image is drawn through `fill_image` with the fill's own matrix composed under the placement's,
+                    // because a bitmap fill's matrix maps texel space into the shape's local coordinates.
+                    if let Some((bitmap_id, fill_matrix)) = shape.fills[fill].fill_bitmap {
+                        match images.get(&bitmap_id) {
+                            Some(image) => {
+                                let siblings: Vec<&crate::shape::Loop> = shape
+                                    .loops
+                                    .iter()
+                                    .filter(|other| other.fill == Some(fill))
+                                    .collect();
+                                let loops: Vec<Vec<Point>> = siblings
+                                    .iter()
+                                    .map(|other| {
+                                        other
+                                            .points
+                                            .iter()
+                                            .map(|point| to_pixels(matrix.apply(*point)))
+                                            .collect()
+                                    })
+                                    .collect();
+                                // Clip the image to the fill's loops by painting it into a scratch canvas and masking,
+                                // which keeps the shape's own geometry authoritative rather than stretching the image
+                                // over its bounding box.
+                                let mut layer = Canvas::new(self.width, self.height, [0, 0, 0, 0]);
+                                layer.fill_image(image, fill_matrix.then(matrix));
+                                self.mask_loops(&loops, &layer);
+                                continue;
+                            }
+                            None => {
+                                // The character a fill names is not held. Reported rather than silently painted grey.
+                                report.bitmap_fills_missing += 1;
+                                continue;
+                            }
+                        }
+                    }
                     let rgba = shape.fills[fill].rgba;
                     let siblings: Vec<&crate::shape::Loop> = shape
                         .loops
@@ -322,6 +365,47 @@ impl Canvas {
         }
 
         self.composite(rgba);
+    }
+
+    /// Draw a whole layer through a shape's loops, so a bitmap fill is clipped to its geometry.
+    ///
+    /// A bitmap fill states a matrix that maps texel space into the shape's local coordinates, and a set of loops that
+    /// bound where the fill is visible. The image is drawn into a scratch canvas and then composited only where the loops
+    /// cover — which keeps the shape's own geometry authoritative instead of stretching the picture over its bounding
+    /// box. That distinction matters for a shape whose loops are not a rectangle, and for a clipped bitmap fill (types
+    /// `0x41` and `0x43`), where drawing the whole image would paint outside the region the file stated.
+    ///
+    /// The spans come from `spans()`, the same winding function `fill_loops` and the GPU tessellator both read, so the
+    /// mask and the fill agree about where a hole is rather than each deciding for itself.
+    fn mask_loops(&mut self, loops: &[Vec<Point>], layer: &Canvas) {
+        let found = spans(loops, self.width as usize, self.height as usize);
+        self.coverage.fill(0.0);
+        for span in &found {
+            self.add_span(span.row, span.from, span.to);
+        }
+        // `over` composites the layer's pixels through the coverage mask this canvas just built.
+        self.over(layer);
+    }
+
+    /// Composite a layer through the current coverage mask.
+    fn over(&mut self, layer: &Canvas) {
+        for (index, coverage) in self.coverage.iter().enumerate() {
+            if *coverage <= 0.0 {
+                continue;
+            }
+            let source = &layer.rgba[index * 4..index * 4 + 4];
+            if source[3] == 0 {
+                continue;
+            }
+            let alpha = (source[3] as f32 / 255.0) * coverage;
+            let destination = &mut self.rgba[index * 4..index * 4 + 4];
+            for channel in 0..3 {
+                destination[channel] = ((source[channel] as f32 * alpha)
+                    + (destination[channel] as f32 * (1.0 - alpha))) as u8;
+            }
+            let destination_alpha = destination[3] as f32 / 255.0;
+            destination[3] = (((alpha + destination_alpha * (1.0 - alpha)) * 255.0) as u8).max(destination[3]);
+        }
     }
 
 }

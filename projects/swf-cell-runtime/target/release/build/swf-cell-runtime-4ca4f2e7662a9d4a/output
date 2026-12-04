@@ -4,15 +4,18 @@ cargo:rerun-if-changed=probes\action_proof.rs
 cargo:rerun-if-changed=probes\attach_draw.rs
 cargo:rerun-if-changed=probes\bitmap_art.rs
 cargo:rerun-if-changed=probes\bitmap_colour.rs
+cargo:rerun-if-changed=probes\bitmap_fill_path.rs
 cargo:rerun-if-changed=probes\corpus_ingest.rs
 cargo:rerun-if-changed=probes\export_bytes.rs
 cargo:rerun-if-changed=probes\first_playable_slice.rs
 cargo:rerun-if-changed=probes\gpu_frame_to_png.rs
 cargo:rerun-if-changed=probes\gpu_frame_where.rs
+cargo:rerun-if-changed=probes\id_collisions.rs
 cargo:rerun-if-changed=probes\image_fidelity.rs
 cargo:rerun-if-changed=probes\init_names.rs
 cargo:rerun-if-changed=probes\instruction_gap.rs
 cargo:rerun-if-changed=probes\jpeg_dimensions.rs
+cargo:rerun-if-changed=probes\jpeg_pictures.rs
 cargo:rerun-if-changed=probes\live_stage.rs
 cargo:rerun-if-changed=probes\loader_interface.rs
 cargo:rerun-if-changed=probes\patch_definition_loose.rs
@@ -61,5 +64,5 @@ cargo:rerun-if-changed=src\stage_live.rs
 cargo:rerun-if-changed=src\swf.rs
 cargo:rerun-if-changed=src\synthetic.rs
 cargo:rerun-if-changed=src\tessellate.rs
-cargo:warning=identity 0655cfa078412120 over 62 file(s)
-cargo:rustc-env=SWF_BUILD_ID=swf-cell-runtime src 0655cfa078412120
+cargo:warning=identity 4746cfa153b93883 over 65 file(s)
+cargo:rustc-env=SWF_BUILD_ID=swf-cell-runtime src 4746cfa153b93883
