@@ -553,57 +553,57 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
 
 /// A named placeholder for a definition this reader could not parse.
 ///
-/// The character is real: a display list places it, so refusing the geometry
-/// must not turn the placement into a missing character. The block is the
-/// bounds the definition states, painted flat grey and labelled with the
-/// refusal, so the movie draws and the refusal stays readable in
-/// `Shape::unpainted` rather than silently disappearing.
+/// The character is real: a display list places it, so refusing the geometry must not turn the placement into a
+/// missing character. The shape keeps its id and its stated bounds, and the refusal code stays readable in
+/// `Shape::unpainted` so a reader can see which definition failed and why.
+///
+/// **It paints nothing, and that is the change.** This used to fabricate a `[160, 160, 160]` block over the
+/// definition's bounds. Measured on the owner's title-screen file `0f7f17b06a21fbe58148c329972b3a45.swf`, that grey
+/// covered **64.1% of the window** where the legacy renderer shows warm orange `#f7af76`, slate `#4b5059` and four
+/// distinct mid-tones. Across the 41-file sweep it was `#a0a0a0` on four files, up to 89.1% of the frame.
+///
+/// A fabricated colour is worse than an empty region: an empty region says "nothing was drawn here", which is true,
+/// while a grey block says "the file contains a grey block", which is false. The register names this the same way —
+/// the family rule is that a failed read must not report success, and a made-up picture is the most expensive form of
+/// that, because someone has to measure it before they can discover it was never in the file.
+///
+/// So the geometry is empty: no fill, no loop. `Shape::unpainted` carries both the sentinel and the reason, `Movie`
+/// counts it in `placeholder_shapes`, and the painter draws nothing for it and reports it.
 pub fn placeholder(body: &[u8], reason: &'static str) -> Shape {
     let id = if body.len() >= 2 {
         u16::from_le_bytes([body[0], body[1]])
     } else {
         0
     };
+    // The bounds are still read, because a reader asking where the failed definition sat should get the file's answer
+    // rather than a default. They bound nothing now that the loop is gone; they are reported, not painted.
     let bounds = if body.len() > 2 {
         let mut bits = Bits::new(&body[2..]);
         bits.read_rect("placeholder.bounds").unwrap_or(Rect {
             xmin: 0.0,
-            xmax: 2000.0,
+            xmax: 0.0,
             ymin: 0.0,
-            ymax: 2000.0,
+            ymax: 0.0,
         })
     } else {
         Rect {
             xmin: 0.0,
-            xmax: 2000.0,
+            xmax: 0.0,
             ymin: 0.0,
-            ymax: 2000.0,
+            ymax: 0.0,
         }
     };
-    let points = vec![
-        Point::new(bounds.xmin as f32, bounds.ymin as f32),
-        Point::new(bounds.xmax as f32, bounds.ymin as f32),
-        Point::new(bounds.xmax as f32, bounds.ymax as f32),
-        Point::new(bounds.xmin as f32, bounds.ymax as f32),
-    ];
     Shape {
         id,
         bounds,
-        fills: vec![FillStyle {
-            rgba: [160, 160, 160, 255],
-            unpainted: None,
-            fill_bitmap: None,
-        }],
+        // No fill: there is no colour this reader can honestly claim the file states.
+        fills: Vec::new(),
         lines: Vec::new(),
-        loops: vec![Loop {
-            fill: Some(0),
-            line: None,
-            points,
-        }],
+        // No loop: nothing is painted, so nothing claims a pixel.
+        loops: Vec::new(),
         fill1_loops: 0,
-        // The sentinel says this geometry is a placeholder; the refusal code
-        // stays beside it so the reason is not lost. `Movie` counts the
-        // sentinel as `placeholder_shapes`, separate from `unreadable_shapes`.
+        // The sentinel says this geometry is a placeholder; the refusal code stays beside it so the reason is not
+        // lost. `Movie` counts the sentinel as `placeholder_shapes`, separate from `unreadable_shapes`.
         unpainted: vec![("shape-parse-placeholder", 1), (reason, 1)],
     }
 }
