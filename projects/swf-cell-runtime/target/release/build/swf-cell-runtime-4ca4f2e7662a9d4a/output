@@ -16,6 +16,7 @@ cargo:rerun-if-changed=probes\init_names.rs
 cargo:rerun-if-changed=probes\instruction_gap.rs
 cargo:rerun-if-changed=probes\jpeg_dimensions.rs
 cargo:rerun-if-changed=probes\jpeg_pictures.rs
+cargo:rerun-if-changed=probes\legacy_reader.rs
 cargo:rerun-if-changed=probes\live_stage.rs
 cargo:rerun-if-changed=probes\loader_interface.rs
 cargo:rerun-if-changed=probes\patch_definition_loose.rs
@@ -67,5 +68,5 @@ cargo:rerun-if-changed=src\stage_live.rs
 cargo:rerun-if-changed=src\swf.rs
 cargo:rerun-if-changed=src\synthetic.rs
 cargo:rerun-if-changed=src\tessellate.rs
-cargo:warning=identity abdf934507b69a41 over 68 file(s)
-cargo:rustc-env=SWF_BUILD_ID=swf-cell-runtime src abdf934507b69a41
+cargo:warning=identity cea81f63bbe9318a over 69 file(s)
+cargo:rustc-env=SWF_BUILD_ID=swf-cell-runtime src cea81f63bbe9318a
