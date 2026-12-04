@@ -70,6 +70,9 @@ pub struct PaintReport {
     pub sprites_painted: usize,
     pub loops_painted: usize,
     pub loops_unpainted: usize,
+    /// Bitmap fills whose character is not held, so the region drew nothing. Reported rather than painted grey:
+    /// a fill that names an absent bitmap is the same fault as an image that refuses, one level down.
+    pub bitmap_fills_missing: usize,
     /// Placements that produced neither a definition nor a placeholder: an
     /// undefined id paints a placeholder and is counted in `placeholders`
     /// instead, so a frame that emits placeholders reports zero here. A
@@ -322,7 +325,7 @@ fn paint_frame(
                     paint_sprite(movie, sprite, id, matrix, canvas, report, depth, clock, lanes);
                 } else if let Some(shape) = movie.shapes.get(&id) {
                     report.shapes_painted += 1;
-                    canvas.fill_shape(shape, matrix, report);
+                    canvas.fill_shape(shape, matrix, report, &movie.images);
                 } else {
                     // Still nothing by paint time: the character genuinely is not defined.
                     report.placeholder(id, canvas, matrix);
@@ -331,7 +334,7 @@ fn paint_frame(
             Character::Shape(id) => match movie.shapes.get(&id) {
                 Some(shape) => {
                     report.shapes_painted += 1;
-                    canvas.fill_shape(shape, matrix, report);
+                    canvas.fill_shape(shape, matrix, report, &movie.images);
                 }
                 None => match movie.sprites.get(&id) {
                     Some(sprite) => paint_sprite(movie, sprite, id, matrix, canvas, report, depth, clock, lanes),
@@ -350,7 +353,7 @@ fn paint_frame(
                 None => match movie.shapes.get(&id) {
                     Some(shape) => {
                         report.shapes_painted += 1;
-                        canvas.fill_shape(shape, matrix, report);
+                        canvas.fill_shape(shape, matrix, report, &movie.images);
                     }
                     None => report.placeholder(id, canvas, matrix),
                 },
@@ -415,7 +418,9 @@ impl PaintReport {
             self.placeholder_reasons.push("character-not-defined");
         }
         let block = crate::shape::placeholder(&[], "character-not-defined");
-        canvas.fill_shape(&block, matrix, self);
+        // A placeholder is a solid block by construction, so it has no bitmap fill to resolve and the image table is
+        // passed empty rather than threading the movie through a path that cannot use it.
+        canvas.fill_shape(&block, matrix, self, &std::collections::BTreeMap::new());
     }
 }
 
@@ -718,8 +723,8 @@ mod playback {
         // state of a renderer with no JPEG decoder.
         assert_eq!(
             jpeg_image.as_ref().map(|bitmap| bitmap.id).map_err(|refusal| refusal.code),
-            Err("jpeg-not-decoded"),
-            "a JPEG character is refused by name, not carried as a sampled colour"
+            Err("jpeg-decode-refused"),
+            "a JPEG header with no scan data is refused by name, not carried as a sampled colour"
         );
         movie.frames = vec![
             Frame {
