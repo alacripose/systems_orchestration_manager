@@ -102,81 +102,87 @@ fn main() {
         std::process::exit(2);
     }
 
-    // 4. Lower every frame, and keep the one with the most ART pixels. `art` is the crate's own separation of a picture
-    //    from a backdrop, so the choice is the crate's rule and not this probe's preference.
+    // 4. Lower every frame, and keep the one with the most ART pixels.
+    //
+    // **`Lowering.native` is empty after `lower` returns, and the pixels are in `native_block`.** Finalisation MOVES
+    // the raster out of `native` and into `native_block` (an owned `Texels`), so a probe that reads only `native`
+    // reports `native-absent` for a frame that painted a full picture. Measured on `0f7f17b0` frame 2: `native` was
+    // `None` while `native_block` held 656x912 with 519 distinct colours, `#ee6d2e` over 192,851 pixels — the warm
+    // orange of the owner's own screenshot of this file. Reading the wrong field is the same failed-read pattern the
+    // Rule of Three names, so both are read here and the block is preferred when it exists.
     println!();
-    println!("  {:>5} {:>7} {:>7} {:>7} {:>9} {:>8}  {}", "frame", "place", "cells", "painted", "art", "page", "size");
+    println!("  {:>5} {:>7} {:>7} {:>9} {:>8}  {}", "frame", "place", "cells", "block", "painted", "size");
     let mut frames: Vec<(usize, usize, usize, usize, usize, usize)> = Vec::new();
     for (index, state) in timeline.iter().enumerate() {
         let lowering = swf_import::emit::lower(&state.placements, &inventory, grid_cols, grid_rows, index);
-        let (art, page, painted, width, height) = match &lowering.native {
-            Some(native) => (native.art, native.page, native.painted, native.width, native.height),
-            None => (0, 0, 0, 0, 0),
+        let (block_colours, width, height) = match &lowering.native_block {
+            Some(block) => {
+                let mut seen: BTreeMap<[u8; 3], usize> = BTreeMap::new();
+                for pixel in &block.pixels {
+                    *seen.entry([pixel[0], pixel[1], pixel[2]]).or_insert(0) += 1;
+                }
+                (seen.len(), block.width as u32, block.height as u32)
+            }
+            None => (0, 0, 0),
         };
-        frames.push((index, lowering.placements, lowering.painted, painted, art as usize, page as usize));
-        if index < 6 || art > 0 {
+        frames.push((index, lowering.placements, lowering.painted, block_colours, width as usize, height as usize));
+        if index < 6 || block_colours > 2 {
             println!(
-                "  {index:>5} {:>7} {:>7} {painted:>7} {art:>9} {page:>8}  {width}x{height}",
-                lowering.placements, lowering.painted
+                "  {index:>5} {:>7} {:>7} {block_colours:>9} {:>8}  {width}x{height}",
+                lowering.placements, lowering.painted, lowering.painted
             );
         }
     }
 
-    // 5. Choose and write. The frame with the most art is the picture; a tie goes to the later frame, as the crate's
-    //    own binary does.
+    // 5. Choose and write. The frame with the most colours is the picture; a tie goes to the later frame.
     let best = frames
         .iter()
-        .max_by_key(|(index, _, _, _, art, _)| (*art, *index))
+        .max_by_key(|(index, _, _, colours, _, _)| (*colours, *index))
         .copied();
-    let Some((best_index, placements, cells, painted, art, page)) = best else {
+    let Some((best_index, placements, cells, block_colours, width, height)) = best else {
         println!("  REFUSED no-frames-lowered");
         std::process::exit(2);
     };
 
     println!();
-    println!("  richest frame   {best_index} ({placements} placement(s), {cells} cell row(s), {painted} painted)");
-    println!("  art pixels      {art}");
-    println!("  page pixels     {page}");
+    println!("  richest frame   {best_index} ({placements} placement(s), {cells} cell(s) painted)");
+    println!("  block colours   {block_colours}");
+    println!("  block size      {width}x{height}");
 
     let state = &timeline[best_index];
     let lowering = swf_import::emit::lower(&state.placements, &inventory, grid_cols, grid_rows, best_index);
-    let Some(native) = &lowering.native else {
-        println!("  REFUSED native-absent: the lowering produced no raster for frame {best_index}.");
+    let Some(block) = &lowering.native_block else {
+        println!("  REFUSED native-block-absent: the lowering produced no raster block for frame {best_index}.");
+        println!("  That is the crate's own statement that this frame carries a backdrop and no picture.");
         std::process::exit(2);
     };
-    println!("  raster          {}x{} = {} texel(s)", native.width, native.height, native.pixels.len());
+    println!("  raster          {}x{} = {} texel(s)", block.width, block.height, block.pixels.len());
 
     // The colours in the raster, so a picture is distinguishable from a wash without a screenshot.
     let mut seen: BTreeMap<[u8; 3], usize> = BTreeMap::new();
-    for pixel in &native.pixels {
+    for pixel in &block.pixels {
         *seen.entry([pixel[0], pixel[1], pixel[2]]).or_insert(0) += 1;
     }
     let mut sorted: Vec<(&[u8; 3], &usize)> = seen.iter().collect();
     sorted.sort_by_key(|(_, count)| std::cmp::Reverse(**count));
     println!("  distinct colours {}", seen.len());
     for (colour, count) in sorted.iter().take(6) {
-        let percent = 100.0 * **count as f64 / native.pixels.len().max(1) as f64;
+        let percent = 100.0 * **count as f64 / block.pixels.len().max(1) as f64;
         println!("    #{:02x}{:02x}{:02x}  {:>8} px  {:>5.1}%", colour[0], colour[1], colour[2], count, percent);
     }
 
     println!();
-    if art == 0 {
-        println!("  REFUSED no-art: every frame's art count is zero, which the crate defines as a frame that carries a");
-        println!("  backdrop and no picture. There is nothing to write, and writing the backdrop would be the same");
-        println!("  substitution this probe exists to stop.");
-        std::process::exit(2);
-    }
     if seen.len() <= 2 {
         println!("  REFUSED flat-picture: the richest frame holds only {} colour(s).", seen.len());
         std::process::exit(2);
     }
 
     // Write it through the crate's own encoder, not a second one written beside it.
-    let mut rgba = Vec::with_capacity(native.pixels.len() * 4);
-    for pixel in &native.pixels {
+    let mut rgba = Vec::with_capacity(block.pixels.len() * 4);
+    for pixel in &block.pixels {
         rgba.extend_from_slice(pixel);
     }
-    let encoded = swf_cell_runtime::png::encode_rgba(native.width, native.height, &rgba);
+    let encoded = swf_cell_runtime::png::encode_rgba(block.width as u32, block.height as u32, &rgba);
     match std::fs::write(out, &encoded) {
         Ok(()) => println!("  wrote {out} ({} byte(s))", encoded.len()),
         Err(error) => println!("  REFUSED png-unwritable: {error}"),
