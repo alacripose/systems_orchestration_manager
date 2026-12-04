@@ -153,14 +153,45 @@ impl Player {
         self.picture = rgba_image(&bytes, self.stage.width(), self.stage.height());
         self.painted_from = Some(showing);
         self.status = self.stage.status();
+        // The window states its own frame in the launch log, so a per-file reading is the window's
+        // word rather than a receipt nobody on screen wrote.
+        println!("{} {}", self.path.display(), self.status);
     }
 }
 
 impl Render for Player {
-    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+    fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
+        // **The first paint is not a clock event, and requiring one is why the window opened blank.**
+        //
+        // `repaint()` used to be called only from inside `if due > 0` — that is, only when the movie's clock said a
+        // frame was owed. The window opens with `picture: None`, so until the first tick arrived it drew the "paint
+        // pending" line over the window's own `#0c0e11` background. Measured: `reports/window-0f-live3.png` is **90.8%
+        // `#0c0e11`** — the background colour `player.rs` sets on its root div — while `probes/player_sequence.rs` shows
+        // `Stage::paint()` returning exactly 2340000 bytes (650x900x4) from the family path. The picture existed and the
+        // window never asked for it.
+        //
+        // A stage opened before the window has a frame to show from the first moment. Painting it here also means a
+        // HELD movie (one that stops itself) still shows its frame, which is the case the `!self.stage.held` guard would
+        // otherwise hide.
+        if self.picture.is_none() {
+            self.repaint();
+            cx.notify();
+        }
         // The clock is asked, not assumed. A repaint that finds nothing due advances nothing, which is what stops the
         // window from counting frames on its own.
         if self.playing && !self.stage.held {
+            // **A render that asks for no next frame stops being called, and then the clock is never consulted again.**
+            //
+            // `Due::offer` returns 0 when no frame is owed, and this render then schedules nothing — so the window sat on
+            // frame 0 forever. Measured: `reports/window-0f-menu.png` taken **10 seconds** into a 24 fps movie still shows
+            // frame 0 (91.4% of the movie's own black background, where the menu frame is 519 colours of orange and plum),
+            // while `probes/player_sequence.rs` proves `advance()` returns `true` and moves `showing` whenever it is called.
+            // The stage was never broken; nothing was asking it to move.
+            //
+            // Asking for the next frame unconditionally is what makes the clock a clock. `Due::offer` still decides how
+            // many frames are owed, so this does not advance the movie faster than its rate — it only guarantees the
+            // question keeps being asked.
+            cx.on_next_frame(window, |_, _, cx| cx.notify());
             let due = self.clock.offer(Instant::now());
             if due > 0 {
                 // One advance per due frame, capped, so a long pause does not run the movie away in one repaint.

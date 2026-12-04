@@ -49,6 +49,23 @@ pub struct Loop {
     pub fill: Option<usize>,
     pub line: Option<usize>,
     pub points: Vec<Point>,
+    /// **The fill this loop was stated with, captured when the contour closed.**
+    ///
+    /// `fill` is an index into the shape's fill array, and a `newstyles` record replaces that array outright — so a loop
+    /// closed before the restatement holds an index that no longer addresses its own style, and `fill_shape` finds it
+    /// out of range and skips the loop. Measured across the corpus before this field existed
+    /// (`reports/dangling-loops.json`): **23696 of 238608 loops dangle — 9.9%, in 22 of 41 files**, worst case
+    /// `be1cf62f` with 17375 in 1872 shapes, and the owner's title screen with 108 in 12.
+    ///
+    /// The legacy importer never has this bug because it materialises a `Region` carrying its resolved `Fill` the
+    /// moment the contour closes (`testport1/crates/swf-import/src/shape.rs:518`, `finish(...&fills...)`). This field is
+    /// the same guarantee: the style is resolved while the array still holds it, so no later record can strand the loop.
+    ///
+    /// `fill` is kept because loops of one fill are painted together as one non-zero-winding region, and grouping by
+    /// index is how that set is found. Both are true: the index groups, this field paints.
+    pub fill_style: Option<FillStyle>,
+    /// The line style this loop was stated with, captured the same way and for the same reason.
+    pub line_style: Option<LineStyle>,
 }
 
 /// A shape's geometry, ready to place on the stage.
@@ -371,12 +388,20 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
     let mut fill1_loops = 0usize;
     let mut unpainted: Vec<(&'static str, usize)> = Vec::new();
 
+    // **The style arrays are passed in on every call, not captured by the closure.**
+    //
+    // The first version of the resolve-on-close fix captured `fills` and `lines` by reference, which made the
+    // `newstyles` assignment at the bottom of the record loop a borrow conflict: "cannot assign to `fills` because it
+    // is borrowed". Passing them as parameters keeps the resolution inside `close`, where it belongs, while leaving the
+    // arrays free to be replaced by the record stream.
     let close = |loops: &mut Vec<Loop>,
-                     points: &mut Vec<Point>,
-                     fill0: Option<usize>,
-                     fill1: Option<usize>,
-                     line: Option<usize>,
-                     fill1_loops: &mut usize| {
+                 points: &mut Vec<Point>,
+                 fill0: Option<usize>,
+                 fill1: Option<usize>,
+                 line: Option<usize>,
+                 fill1_loops: &mut usize,
+                 fills: &[FillStyle],
+                 lines: &[LineStyle]| {
         if points.len() >= 3 {
             let fill = fill0.or(fill1);
             if fill.is_none() && line.is_none() {
@@ -386,10 +411,19 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
             if fill0.is_none() && fill1.is_some() {
                 *fill1_loops += 1;
             }
+            // **Resolve the style NOW, while the arrays still hold it.** A `newstyles` record later in this record stream
+            // replaces `fills`/`lines` outright, so an index captured here would address a different style — or none —
+            // by the time anything painted it. Copying the style the contour was actually stated with is what makes the
+            // loop independent of any later restatement, which is the guarantee the legacy importer gets by building a
+            // `Region` around its resolved `Fill` at this same moment.
+            let fill_style = fill.and_then(|index| fills.get(index)).cloned();
+            let line_style = line.and_then(|index| lines.get(index)).cloned();
             loops.push(Loop {
                 fill,
                 line,
                 points: std::mem::take(points),
+                fill_style,
+                line_style,
             });
         } else {
             points.clear();
@@ -413,6 +447,8 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
                     fill1,
                     line,
                     &mut fill1_loops,
+                    &fills,
+                    &lines,
                 );
                 current.push(cursor);
             }
@@ -441,6 +477,8 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
                     fill1,
                     line,
                     &mut fill1_loops,
+                    &fills,
+                    &lines,
                 );
                 if std::env::var("SHAPE_TRACE").is_ok() { eprintln!("TRACE NEWSTYLES refill at bit {}", bits.bit_position()); }
                 fills = read_fills(&mut bits, alpha)?;
@@ -519,6 +557,8 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
         fill1,
         line,
         &mut fill1_loops,
+        &fills,
+        &lines,
     );
 
     for fill in &fills {
