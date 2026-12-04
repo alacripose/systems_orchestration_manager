@@ -159,3 +159,7 @@ path = "probes/width_table.rs"
 [[bin]]
 name = "swf-image-fidelity"
 path = "probes/image_fidelity.rs"
+
+[[bin]]
+name = "swf-window-pixels"
+path = "probes/window_pixels.rs"

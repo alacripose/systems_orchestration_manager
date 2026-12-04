@@ -6,6 +6,7 @@ description = "A signed, attested call with a gpui surface: the family devkit co
 license = "MIT"
 
 [dependencies]
+devkit-nvbridge = { path = "nvbridge" }
 gpui = "0.2.2"
 image = "0.25.1"
 smallvec = "1"
@@ -18,3 +19,7 @@ blake3 = "1"
 
 [profile.dev]
 opt-level = 1
+
+[[bin]]
+name = "mcp-surface-probe"
+path = "../probes/mcp_surface.rs"
