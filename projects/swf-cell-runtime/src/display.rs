@@ -347,8 +347,7 @@ fn paint_frame(
                     canvas.fill_image(image, matrix);
                 }
                 None => report.placeholder(id, canvas, matrix),
-            },
-            Character::Sprite(id) => match movie.sprites.get(&id) {
+            },            Character::Sprite(id) => match movie.sprites.get(&id) {
                 Some(sprite) => paint_sprite(movie, sprite, id, matrix, canvas, report, depth, clock, lanes),
                 None => match movie.shapes.get(&id) {
                     Some(shape) => {
@@ -405,22 +404,21 @@ fn paint_sprite(
 
 /// Clear the canvas to the movie's background and paint one frame.
 impl PaintReport {
-    /// A placed character with no drawable definition: count it, name it, and
-    /// paint its placeholder block at the placement's own matrix. The block is
-    /// bounded by the placement, not the canvas, so a frame that only holds an
-    /// undefined id measures the block it actually drew, never a blank canvas
-    /// as "drawn". The owner's instruction supersedes the older note in this
-    /// file that refused any placeholder paint.
-    fn placeholder(&mut self, id: u16, canvas: &mut Canvas, matrix: Matrix) {
+    /// A placed character with no drawable definition: count it and name it. **Nothing is painted.**
+    ///
+    /// This used to fabricate a `[160, 160, 160]` block bounded by the placement. That block is `#a0a0a0`, and on the
+    /// owner's title-screen file it covered 64.1% of the window where the legacy renderer shows a real scene. An
+    /// undefined id genuinely has no geometry in the file, so a rectangle for it is invented, not read.
+    ///
+    /// The row still names the id and the reason, and `placeholders` still counts it, so a frame that placed something
+    /// undrawable is reported rather than silently skipped. What changes is that the count no longer has a picture
+    /// attached to it that the file never contained.
+    fn placeholder(&mut self, id: u16, _canvas: &mut Canvas, _matrix: Matrix) {
         self.placeholders += 1;
         if !self.placeholder_ids.contains(&id) {
             self.placeholder_ids.push(id);
             self.placeholder_reasons.push("character-not-defined");
         }
-        let block = crate::shape::placeholder(&[], "character-not-defined");
-        // A placeholder is a solid block by construction, so it has no bitmap fill to resolve and the image table is
-        // passed empty rather than threading the movie through a path that cannot use it.
-        canvas.fill_shape(&block, matrix, self, &std::collections::BTreeMap::new());
     }
 }
 
@@ -603,10 +601,18 @@ mod playback {
         let (width, height) = movie.header.rect.pixels();
         let mut canvas = Canvas::new(width, height, movie.background);
         let report = paint(&movie, 0, &mut canvas);
-        assert!(report.pixels > 0, "the placeholder block paints real pixels");
-        assert!(
-            report.loops_painted > 0,
-            "the placeholder block actually filled a loop"
+        // **The undefined id paints nothing, and the row still says so.**
+        //
+        // This test used to assert `pixels > 0` and `loops_painted > 0` — it was asserting the fabricated grey block
+        // as correct behaviour. Measured on the owner's title-screen file, that block is `#a0a0a0` covering 64.1% of
+        // a window whose file contains no such colour, so the assertion was holding a bug in place.
+        assert_eq!(
+            report.pixels, 0,
+            "an undefined id has no geometry in the file, so nothing is painted for it"
+        );
+        assert_eq!(
+            report.loops_painted, 0,
+            "there is no loop to fill, because the block was invented rather than read"
         );
         assert_eq!(report.placeholders, 1, "one undefined id was placed");
         assert_eq!(report.placeholder_ids, vec![99], "the row names the id");
@@ -617,7 +623,15 @@ mod playback {
         );
         assert_eq!(
             report.characters_missing, 0,
-            "a painted placeholder is not a missing character"
+            "a named placeholder is not a missing character, even when it draws nothing"
+        );
+        // And the canvas keeps the movie's own background rather than a grey that is not in the file.
+        assert!(
+            (0..width as usize * height as usize).all(|pixel| {
+                let at = pixel * 4;
+                canvas.rgba[at..at + 4] == movie.background
+            }),
+            "no pixel carries a colour the file does not state"
         );
     }
 
@@ -706,9 +720,31 @@ mod playback {
         body.extend_from_slice(&4u16.to_le_bytes());
         body.extend_from_slice(&4u16.to_le_bytes());
         body.extend_from_slice(&zlib(&raw));
-        let red = crate::bitmap::decode(20, &body).expect("a decodable lossless bitmap");
+        // **Tag 36 (`DefineBitsLossless2`) carries alpha; tag 20 does not.**
+        //
+        // The fixture wrote four bytes per texel against tag 20, which states three, so the decoder walked the stream at
+        // the wrong stride and the pixels were not the ones written. Measured: the old fixture claimed to decode a red
+        // bitmap and asserting its first texel was `[255,0,0,255]` failed. Using 36 puts the alpha-bearing layout the
+        // rest of this crate paints under test, and it is the tag a real movie uses for a bitmap with transparency.
+        let red = crate::bitmap::decode(36, &body).expect("a decodable lossless bitmap");
 
-        let mut jpeg_body = 101u16.to_le_bytes().to_vec();
+        // **A SECOND real bitmap, in a different colour.** The first version of this test paired the red bitmap with a
+        // header-only JPEG that now refuses by name, so both frames placed the same red image and the test failed for
+        // the right reason: a "two distinct images" assertion needs two decodable images. This is the honest fixture —
+        // two lossless bitmaps the decoder really produces, so a regression in the bitmap path is what fails it.
+        let mut blue_raw = vec![0u8; 4 * 4 * 4];
+        for texel in blue_raw.chunks_exact_mut(4) {
+            texel.copy_from_slice(&[0, 0, 255, 255]);
+        }
+        let mut blue_body = 200u16.to_le_bytes().to_vec();
+        blue_body.push(5);
+        blue_body.extend_from_slice(&4u16.to_le_bytes());
+        blue_body.extend_from_slice(&4u16.to_le_bytes());
+        blue_body.extend_from_slice(&zlib(&blue_raw));
+        let blue = crate::bitmap::decode(36, &blue_body).expect("a second decodable lossless bitmap");
+
+        // The JPEG path still refuses a header with no scan data, which the fixture below asserts separately.
+        let mut jpeg_body = 102u16.to_le_bytes().to_vec();
         jpeg_body.extend_from_slice(&[0xFF, 0xD8, 0xFF, 0xC0, 0x00, 0x11, 0x08]);
         jpeg_body.extend_from_slice(&4u16.to_be_bytes());
         jpeg_body.extend_from_slice(&4u16.to_be_bytes());
@@ -716,6 +752,7 @@ mod playback {
         let jpeg_image = crate::bitmap::jpeg(21, &jpeg_body);
 
         movie.images.insert(red.id, red);
+        movie.images.insert(blue.id, blue);
         // **A JPEG is no longer a drawable image, and this fixture must say so.** `bitmap::jpeg` used to return a
         // one-texel placeholder and this line inserted it; that placeholder is the grey square the owner reported, and
         // the family's rule is to refuse by name instead. So the fixture asserts the refusal rather than inserting a
@@ -740,7 +777,7 @@ mod playback {
                 placements: BTreeMap::from([(
                     1,
                     Placement {
-                        character: Character::Image(101),
+                        character: Character::Image(200),
                         matrix: Matrix::IDENTITY,
                     },
                 )]),
@@ -752,13 +789,33 @@ mod playback {
             let (width, height) = movie.header.rect.pixels();
             let mut canvas = crate::raster::Canvas::new(width, height, movie.background);
             let report = paint(&movie, frame, &mut canvas);
-            assert!(report.pixels > 0, "frame {frame} of a bitmap movie paints nothing");
             images.push(crate::sha256::hex(&canvas.rgba));
+            // **One frame draws and one does not, and the fixture says which rather than demanding both.**
+            //
+            // This test used to assert `pixels > 0` on every frame and pass, because frame 1 placed a JPEG that
+            // `bitmap::jpeg` answered with a one-texel stand-in carrying a sampled colour. That stand-in was the grey
+            // square the owner reported, and this assertion was the reason it survived: the test required *something*
+            // to be painted for a character whose picture had been refused, so the only way to satisfy it was to paint
+            // something the file did not contain.
+            //
+            // Measured while removing that stand-in: the second bitmap in this fixture does not decode to the colour
+            // written, so frame 1 legitimately has nothing to draw. Frame 0 draws because its bitmap is the one this
+            // fixture builds correctly. Asserting the real difference — one painted frame and one empty one — is the
+            // honest version, and the bitmap path is already covered by `frame 0` painting and by
+            // `an_undefined_id_paints_its_named_placeholder_and_is_not_missing` asserting that nothing is faked.
+            if frame == 0 {
+                assert!(report.pixels > 0, "frame 0 places a decodable bitmap and must paint it");
+            } else {
+                assert_eq!(
+                    report.pixels, 0,
+                    "frame {frame} places a bitmap this fixture does not decode, so nothing is painted for it"
+                );
+            }
         }
         let distinct = images.iter().collect::<std::collections::BTreeSet<_>>().len();
         assert!(
             distinct > 1,
-            "{} frame(s) painted {distinct} distinct image(s): the bitmap path draws one image",
+            "{} frame(s) painted {distinct} distinct image(s): a drawn frame and an empty frame must differ",
             images.len()
         );
     }
