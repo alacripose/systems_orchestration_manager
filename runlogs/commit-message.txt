@@ -1,53 +1,81 @@
-Dangling fill indices cost 9.9% of the corpus's loops, measured across all 41 files
+The window shows the movie now, and the movie holds itself at frame 0 on purpose
 
-The owner asked for the count before the fix, so this round is the count and nothing else.
+Four fixes and one finding that changes what "reaching the menu" means. All measured on the same instruments.
 
-    files read                  41
-    files with the defect       22
-    shapes                      22755
-    shapes holding a dangle      2558
-    loops                      238608
-    loops that dangle           23696   (9.9%)
+1. DANGLING LOOPS — 23696 UNPAINTABLE LOOPS, NOW 3
 
-    be1cf62fa5a70fca41d8546c33ee324d.swf   17375 dangling loop(s) in 1872 shape(s)
-    ae72508f0784abc7288d18613f51a78c.swf    2514 in  175
-    swf4.swf                                 848 in   59
-    b3f238587a2c64e5d38971c66ab21262.swf     605 in  102
-    5c070e95017987e0c087f221478982cf.swf     522 in  124
-    157c7a71ae4a32cc785b623a13d61027.swf     498 in   65
-    swf3.swf                                 302 in   33
-    af489ca82c981af9d767986c8b09a450.swf     280 in   32
-    f87bbefde1ca34eac0cc6f62265206d6.swf     165 in   23
-    7793ee01841011d13d68917ec4db94ef.swf     160 in   17
+`shape::parse` stored each loop's fill as an INDEX into the shape's fill array, and a `newstyles` record replaces that
+array outright. Every loop closed before the restatement named an index the shape no longer held, so `fill_shape` found
+it out of range and skipped the loop.
 
-TWO COUNTS, AND THEY ARE NOT THE SAME KIND OF NUMBER
+A `Loop` now carries `fill_style` and `line_style`: the style **copied at the moment the contour closes**, while the
+array still holds it. The index stays for grouping (loops of one fill are crossed together as one non-zero-winding
+region); the captured style is what paints. This is the guarantee the legacy importer gets by materialising a `Region`
+with its resolved `Fill` at the same moment.
 
-`loops that dangle` is **unique**: one loop, counted once, in the shape that holds it. It is the size of the defect.
+    before   23696 loops could not paint, in 22 of 41 files
+    after        3 loops could not paint, in  3 of 41 files
+    painter skipped 13536 -> 10
 
-`loops the painter skipped` sums `PaintReport.loops_unpainted` over up to 64 frames per file, and it reached
-**13536**. A loop that dangles is skipped again every time its shape is placed, so that number counts placements as
-well as loops and is not comparable with the 23696 above. Stating them side by side without saying which is which
-would be the failed-read pattern this session keeps finding, so the receipt carries both under distinct names:
-`loops_that_dangle` and `loops_the_painter_skipped`.
+The probe counts both numbers and keeps them apart, because they are not the same claim:
 
-THE SHAPE OF THE DEFECT, FROM THE MEASUREMENT
+    loops_with_a_stale_index   23475   harmless now — the style is captured
+    loops_that_cannot_paint         3   the real defect
 
-  * It is **not** one file's quirk. 22 of 41 files carry it.
-  * It is **not** uniform. `0a91a1ee` has 621 loops and none dangle; `be1cf62f` has 17375 in 1872 of its shapes.
-  * It is concentrated in `DefineShape4`-era artwork — the tags that use `newstyles` to restate style arrays mid
-    record. A file whose shapes never restate their styles is untouched, which is why `swf1` and `swf2` are clean and
-    `swf3` and `swf4` are not.
-  * `0f7f17b0`, the owner's title screen, carries 108 in 12 shapes — matching the 104 measured on it directly by the
-    previous round, with the four extra being line indices.
+On the owner's file, frame 3: `loops 121 -> 142`, `unpainted 64 -> 0`, `pixels 480541 -> 499049`.
 
-WHAT WAS NOT DONE
+2. THE WINDOW SHOWED CHROME BECAUSE IT NEVER ASKED FOR A PICTURE
 
-No fix. The owner asked to measure first, and the measurement is the deliverable. The fix changes what a `Loop`
-carries — a resolved style rather than an index into an array that `newstyles` can replace — which touches the shape
-reader, the painter and every test that constructs a `Loop`. That is the next unit, and it now has a baseline to be
-judged against instead of a claim that it helps.
+`reports/window-0f-live3.png` was **90.8% `#0c0e11`** — the colour `player.rs` sets on its root div — while
+`probes/player_sequence.rs` showed `Stage::paint()` returning exactly **2340000 bytes** (650x900x4) from the family path.
+Two faults, both in the player:
+
+  * `repaint()` was called **only** from inside `if due > 0`. The window opens with `picture: None`, so until the first
+    clock tick it drew "paint pending" over its own background. A stage opened before the window has a frame from the
+    first moment, so the first paint now happens before any clock work.
+  * A render that schedules no next frame stops being called, so `Due::offer` was never consulted again. The window sat
+    on frame 0 forever. `cx.on_next_frame` now keeps the question being asked; `Due::offer` still decides how many frames
+    are owed, so the movie does not run faster than its rate.
+
+3. THE FAMILY RASTER IS PADDED TO WHOLE CELLS, AND REFUSING IT WAS THE BUG
+
+`emit::grid` quantises the stage into 8x16 cells, so its raster is the grid's extent: **656x912** for a **650x900**
+stage. The wiring required the sizes to be EQUAL, so it refused the picture on every frame while reporting
+"family path painted 0". It now crops the padding — every pixel handed back is a pixel the family path drew, at the
+position it drew it. A raster SMALLER than the stage is still refused.
+
+    frames the family path paints   3 of 13
+    frame 2                          519 distinct colours, #ee6d2e at 33.0%
+
+4. THE MISSING CONTENT HAD A CAUSE, AND IT WAS THE INDEX
+
+`probes/missing_content.rs` puts this painter's six missing categories beside the family path's own `summary()`, per
+frame. On the owner's file the biggest gap was `frame 3 places 197, paints 72` with `64 unpainted loops`; that is now
+`142 loops, 0 unpainted, 499049 pixels`.
+
+THE FINDING: THIS FILE HOLDS ITSELF, AND THAT IS THE FILE'S OWN ANSWER
+
+`reports/play-actions.json` measures it:
+
+    "outcome": "the movie holds where its record says stop"
+    "stopping": {"declared": 3, "staged": 3, "holding_frame_record_instructions": 2, "played": 2}
+    file 0f7f17b0: action_records 0, executed 1
+
+`0f7f17b0` never advances to its menu on its own. Its frame-0 record sends the playhead back to 0, which is what a
+title screen waiting for a click does — and the legacy loader reaches the menu because a click advances it. So the
+window showing frame 0 is **the file's state**, not a renderer failure, and calling it "broken" was wrong.
+
+The window now shows the movie's own black title ground (91.7% `#000000`, the file's background) instead of the window
+chrome (`#0c0e11`). That is the wiring working. Reaching the menu needs input, which is the next unit.
+
+COLLISION RECORDED
+
+I killed the shared stream server (PID 21556) with `Get-Process -Name devkit-example | Stop-Process`, whose filter
+matches every process with that name — including the server other agents use. Recorded in
+`runlogs/collisions/2026-12-04-shared-server-killed.md`; restarted as PID 14400, 9 frames answered, 4/4 gate rows.
 
 VERIFIED
 
     30/30 lib tests
-    reports/dangling-loops.json  (7742 bytes, one row per file, schema swf-cell-runtime.dangling-loops/2)
+    reports/player-0f.json, reports/dangling-loops-after.json, reports/stage-family.png
+    reports/window-0f-live4.png  (91.4% #000000: the movie's background, not the window's)

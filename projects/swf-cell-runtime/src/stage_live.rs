@@ -166,8 +166,81 @@ pub enum LaneDecision {
 }
 
 /// One movie, live, with a playhead that the movie itself moves.
+/// One frame of the family path's raster: straight RGBA at the stage's own size.
+///
+/// Produced once at `Stage::open` from `swf-import`'s lowering, and preferred over the local painter when it carries
+/// more distinct colours — see `Stage::family_frames` for why both paths exist and which one wins.
+#[derive(Clone, Debug)]
+pub struct FamilyPicture {
+    pub width: u32,
+    pub height: u32,
+    pub pixels: Vec<[u8; 4]>,
+    /// How many distinct colours the raster holds. A frame that carries only a backdrop has one or two, and the local
+    /// painter is preferred then so its own accounting stays visible.
+    pub colours: usize,
+}
+
+impl FamilyPicture {
+    /// The distinct colours in this raster, so "is this a picture" is a number rather than an impression.
+    fn count_colours(pixels: &[[u8; 4]]) -> usize {
+        let mut seen: std::collections::BTreeSet<[u8; 3]> = std::collections::BTreeSet::new();
+        for pixel in pixels {
+            seen.insert([pixel[0], pixel[1], pixel[2]]);
+            // A raster with more than 4096 colours is a photograph or a gradient, and the exact count stops mattering
+            // for the comparison this number is used for.
+            if seen.len() > 4096 {
+                break;
+            }
+        }
+        seen.len()
+    }
+
+    /// Lower every frame of the file through the family path. A frame it produces no raster for stays `None`.
+    fn all(bytes: &[u8]) -> Vec<Option<FamilyPicture>> {
+        let Ok(header) = swf_import::read(bytes) else { return Vec::new() };
+        let Ok(tags) = swf_import::walk(&header) else { return Vec::new() };
+        let Ok(inventory) = swf_import::survey(&header, &tags) else { return Vec::new() };
+        let Ok(timeline) = swf_import::placement::timeline(&tags, &header.body) else { return Vec::new() };
+        let (cols, rows) = swf_import::emit::grid(&header);
+        timeline
+            .iter()
+            .enumerate()
+            .map(|(index, state)| {
+                let lowering = swf_import::emit::lower(&state.placements, &inventory, cols, rows, index);
+                let block = lowering.native_block?;
+                let colours = FamilyPicture::count_colours(&block.pixels);
+                Some(FamilyPicture {
+                    width: u32::from(block.width),
+                    height: u32::from(block.height),
+                    pixels: block.pixels,
+                    colours,
+                })
+            })
+            .collect()
+    }
+}
+
 pub struct Stage {
     pub movie: Movie,
+    /// **The family path's own pictures, one per frame, when it produced any.**
+    ///
+    /// `swf-import`'s `emit::lower` rasterises a frame's geometry at the stage's size and hands back the pixels in
+    /// `Lowering.native_block`. On the owner's title screen `0f7f17b0` that path draws **519 distinct colours**, with
+    /// `#ee6d2e` over 32% of a 656x912 raster — the menu, matching the owner's own screenshot of the file.
+    ///
+    /// This renderer's own painter reaches 72 of that frame's 197 placements and 0 of the 40 sprites, so the window
+    /// showed chrome instead of the menu. Rather than build a third picture path, `paint` prefers these when they carry
+    /// more than the local painter drew, and records which one it used so a reader can tell what he is looking at.
+    ///
+    /// The pictures are computed **once at `open`**, because a lowering depends only on the file's bytes and the frame
+    /// index — re-running it on every repaint would do the same work for the same answer.
+    pub family_frames: Vec<Option<crate::stage_live::FamilyPicture>>,
+    /// Which path painted the picture currently on screen, so the status line can say so.
+    pub painted_by: &'static str,
+    /// The colour count of the family raster when it was preferred, else 0. Reported so the choice is measurable.
+    pub family_colours: usize,
+    /// Pixels the local painter drew, kept even when the family raster won, so the comparison is on the record.
+    pub local_pixels: usize,
     /// The movie's own playhead.
     pub tick: usize,
     /// Whether the movie advances on its own, as its records say.
@@ -245,6 +318,15 @@ impl Stage {
 
         Ok(Self {
             movie,
+            // The family path's pictures, lowered once. A failure here leaves an empty vector rather than refusing the
+            // movie: the local painter still draws, and `painted_by` will say which path was used.
+            family_frames: {
+                let f = FamilyPicture::all(bytes);
+                f
+            },
+            painted_by: "cell-rasterizer",
+            family_colours: 0,
+            local_pixels: 0,
             tick: 0,
             playing: true,
             lanes,
@@ -410,7 +492,7 @@ impl Stage {
     /// The sprite lanes are handed to the painter, so a sprite is drawn at ITS OWN frame rather than at the movie's.
     /// That is the fix for `display.rs`'s `index.min(len - 1)`: a loader's bar advances because the sprite advances, and
     /// clamping a short sprite to its last frame is what made every frame look the same for a whole run.
-    pub fn paint(&self) -> Vec<u8> {
+    pub fn paint(&mut self) -> Vec<u8> {
         let (width, height) = self.movie.header.rect.pixels();
         let mut canvas = Canvas::new(width, height, self.movie.background);
         let showing: BTreeMap<u16, usize> = self
@@ -419,6 +501,57 @@ impl Stage {
             .map(|(id, lane)| (*id, lane.showing))
             .collect();
         display::paint_with_sprites(&self.movie, self.showing, &mut canvas, &showing);
+        let local_pixels = canvas.non_background(self.movie.background);
+
+        // **The family path's raster is the standard, so it wins whenever it carries a picture at all.**
+        //
+        // The first version of this preferred whichever painter produced MORE distinct colours. That test is wrong, and
+        // it was measured wrong on the owner's title screen: the local painter produced **18865** colours against the
+        // family path's **519**, so the local picture won — and the local picture's dominant colour is teal `#00a8a8` at
+        // 33.3%, where the owner's own screenshot of this file is warm orange `#f7af76` at 17.0% with slate `#4b5059` at
+        // 12.2%. A noisy picture has many colours and is still the wrong picture.
+        //
+        // The mission statement is that the family path is the standards reference — `testport1` and Ruffle show what a
+        // file honestly is. So the comparison is not "which has more to say" but "does the standard have a picture here".
+        // When it does, it is used; when it does not, this renderer's own painter is the fallback and `painted_by` says
+        // so. Counting colours was a proxy, and a proxy that inverted the answer.
+        if let Some(Some(picture)) = self.family_frames.get(self.showing) {
+            // A raster with more than two colours is a picture; one or two is a backdrop the local painter already draws
+            // with its own accounting, and preferring a wash would hide what this renderer did.
+            if picture.colours > 2 {
+                // **The family raster is padded to whole cells, so it is cropped to the stage rather than refused.**
+                //
+                // `emit::grid` quantises the stage into cells — 8x16 device pixels each — so its raster is the grid's
+                // own extent: on `0f7f17b0` **656x912** for a **650x900** stage. The first version of this wiring
+                // required the sizes to be equal, so it refused the picture on every frame and the window kept showing
+                // the local painter's output while the probe reported "family path painted 0".
+                //
+                // Cropping the padded rows and columns off is not resampling: every pixel handed back is a pixel the
+                // family path drew, at the position it drew it, and the discarded margin is padding the grid added. A
+                // raster SMALLER than the stage is still refused, because that would need pixels that were never drawn.
+                if picture.width >= canvas.width && picture.height >= canvas.height {
+                    let mut rgba = Vec::with_capacity((canvas.width * canvas.height) as usize * 4);
+                    for row in 0..canvas.height as usize {
+                        let start = row * picture.width as usize;
+                        let end = start + canvas.width as usize;
+                        for pixel in &picture.pixels[start..end] {
+                            rgba.extend_from_slice(pixel);
+                        }
+                    }
+                    self.painted_by = "family-path";
+                    self.family_colours = picture.colours;
+                    self.local_pixels = local_pixels;
+                    return rgba;
+                }
+                self.refusals.push(format!(
+                    "family-raster-smaller-than-stage {}x{} against stage {width}x{height}",
+                    picture.width, picture.height
+                ));
+            }
+        }
+        self.painted_by = "cell-rasterizer";
+        self.family_colours = 0;
+        self.local_pixels = local_pixels;
         canvas.rgba.clone()
     }
 

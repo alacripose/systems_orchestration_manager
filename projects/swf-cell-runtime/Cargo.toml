@@ -258,3 +258,11 @@ path = "probes/missing_content.rs"
 [[bin]]
 name = "swf-dangling-loops"
 path = "probes/dangling_loops.rs"
+
+[[bin]]
+name = "swf-stage-family"
+path = "probes/stage_family.rs"
+
+[[bin]]
+name = "swf-player-sequence"
+path = "probes/player_sequence.rs"
