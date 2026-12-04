@@ -324,3 +324,15 @@ path = "probes/frame_match.rs"
 [[bin]]
 name = "swf-painter-only"
 path = "probes/painter_only.rs"
+
+[[bin]]
+name = "swf-placements-dump"
+path = "probes/placements_dump.rs"
+
+[[bin]]
+name = "swf-fill-dump"
+path = "probes/fill_dump.rs"
+
+[[bin]]
+name = "swf-id-mismatch"
+path = "probes/id_mismatch.rs"

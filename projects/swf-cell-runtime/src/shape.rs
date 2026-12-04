@@ -205,41 +205,29 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
                 // held, and never drawn — and the shape painted flat `[160,160,160]` from its own bounds instead.
                 let bitmap = word(bits, "fill-bitmap-id")?;
                 let matrix = bits.read_matrix("fill-bitmap-matrix")?;
-                // **A MATRIX IS FOLLOWED BY AN ALIGN, and this was the missing bit.**
+                // **NO `bits.align()` HERE, and the align this reader used to add is what corrupted the style walk.**
                 //
-                // The legacy reader's `read_matrix` ends with `if align { bits.align(); }`
-                // (`testport1/crates/swf-import/src/shape.rs:356`), and its bitmap-fill branch calls it with
-                // `matrix_align` true. This reader did not align after a bitmap fill's matrix, so the fill array's walk
-                // stayed mid-byte while the next style record began on a byte boundary. Every field after it then read
-                // the wrong bits, the fill count came out wrong, and the walk continued into the line-style array
-                // looking for stroke colours it never found.
+                // Ruffle's bitmap branch is exactly two fields with no alignment anywhere
+                // (`ruffle/swf/src/shapes/read.rs:124`):
                 //
-                // The measured symptom was exact: `reader-end: line-rgb ran past bit 336` on a 42-byte shape, where 336
-                // bits is the whole record. The legacy reader parses the same bytes to `fills 1 lines 0 edges 4 ... exact
-                // true`, so the file is sound and the fault was here.
+                //     0x40..=0x43 => FillStyle::Bitmap {
+                //         id: self.read_u16()?,
+                //         matrix: self.read_matrix()?,
+                //         ...
+                //     },
                 //
-                // Consequence fixed with it: every shape in that movie is a bitmap-filled rectangle, so without this
-                // align ALL 87 of them refused and each painted a fabricated grey `[160,160,160]` placeholder instead.
-                bits.align();
-                // **THERE IS NO CLIP-MASK BYTE, and this reader invented one.**
+                // and Ruffle's `read_matrix` does NOT align at the end either (`swf/src/read.rs:727` — it reads the
+                // scale, rotate and translate bit-fields and returns). The align this reader added put the walk at the
+                // wrong bit, so the NEXT fill's type byte was read from the middle of the previous matrix.
                 //
-                // The type table above says `0x41`/`0x43` are the "clipped" pair and that they carry a mask byte.
-                // They do not. The legacy reader's bitmap-fill branch is exactly two fields:
+                // Measured on `caf0a0f92f7ceb3e6d2ab4e2319370cd.swf`, the reveal-animation file: every one of its 28
+                // shapes carries a bitmap fill, and with the align **27 of them read a bogus id 65535 and 27 loops
+                // attached to that phantom fill** — while the real bitmap sat at the index no loop used. The painter then
+                // filled the entire 500x702 stage with nothing and the film showed 98.2% black with a reveal band over it,
+                // which the owner read correctly as *"bands of content can't be collapsed like that"*.
                 //
-                //     testport1/crates/swf-import/src/shape.rs:751
-                //     0x40..=0x43 => { let character = word(bits)?; let matrix = read_matrix(bits, align)?; ... }
-                //
-                // Measured on `e8e36f4f` shape 2, whose fill is type `0x43`: reading an extra octet put this walk at
-                // byte 23 where the legacy reader is at byte 22, so the line-count octet was read from the widths byte
-                // (`0x10` -> 16 line styles) instead of from `0x00` (zero). The walk then consumed the record looking
-                // for line colours it never found and refused with `reader-end: line-rgb ran past bit 336`.
-                //
-                // The byte arithmetic is checkable against the legacy debug line, and all three fields agree once the
-                // invented octet is gone: fills end at byte 22, line count at byte 22 is `00` = 0 (legacy `lines 0`),
-                // widths at byte 23 is `10` (legacy `fill_bits 1 line_bits 0`), styles_end at byte 24 (legacy
-                // `styles_end 35588` = byte 24 of a shape starting at 35564).
-                //
-                // `kind` is still not used here, which is correct: all four types carry the same two fields.
+                // The lesson is the family's own rule: the reference implementation answers this, so read it instead of
+                // deriving an alignment from the legacy reader's own `matrix_align` parameter.
                 let _ = kind;
                 FillStyle {
                     rgba: [0, 0, 0, 0],
