@@ -51,6 +51,22 @@ devkit-nvbridge = { path = "../../orchestration-devkit/nvbridge" }
 # The legacy tree's own comment, which is the standard the owner pointed at: it decodes through `zune-jpeg` and the
 # family has no rule against it.
 zune-jpeg = "0.4"
+# **The family's own SWF importer, used rather than reimplemented.**
+#
+# `testport1/crates/swf-import` parses these files to `exact true`, with a shape reader, a bitmap decoder, an
+# AVM1 decoder, a tag walker and a placement model that already work. This project re-derived those tables by
+# hand and got four of them wrong in a single file, and every one was found only by manually diffing against
+# *this very crate*:
+#
+#   * a bitmap fill's matrix ends byte-aligned (`read_matrix` ends `bits.align()`);
+#   * there is no clip-mask byte on fill types `0x41`/`0x43`;
+#   * a coordinate width is the declared nibble PLUS 2, because the format states a bias;
+#   * the bitmap fill's character id must be kept, not discarded.
+#
+# Depending on it is what the family's *"don't write code if someone else already did it"* rule asks for, and
+# it removes a second authoritative copy of the SWF format — which is exactly how two decoders start to
+# disagree (`family-devkits-do-not-drift`).
+swf-import = { path = "C:/Users/ala/Documents/testport1/crates/swf-import" }
 
 [profile.dev]
 opt-level = 1
@@ -199,4 +215,6 @@ path = "probes/shape_bits.rs"
 name = "swf-synthetic-shape"
 path = "probes/synthetic_shape.rs"
 
-
+[[bin]]
+name = "swf-legacy-reader"
+path = "probes/legacy_reader.rs"
