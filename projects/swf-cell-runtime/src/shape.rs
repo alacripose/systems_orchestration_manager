@@ -18,7 +18,10 @@ use crate::reader::Bits;
 use crate::swf::{bite, Refusal};
 
 /// A fill style, and whether this renderer paints it.
-#[derive(Clone, Copy, Debug)]
+///
+/// Not `Copy`, because a gradient carries its stops as a `Vec`. Everything else about this type is unchanged; the clone
+/// at the contour close already copied it, so this only removes a derive that could no longer hold.
+#[derive(Clone, Debug)]
 pub struct FillStyle {
     pub rgba: [u8; 4],
     /// `None` when it is drawn; `Some(reason)` when it was read and not drawn.
@@ -30,6 +33,14 @@ pub struct FillStyle {
     /// away and marked the fill `bitmap-fill-not-painted`. Measured on `e8e36f4f`: 87 JPEGs decoded correctly and
     /// 217 shape placements drew flat grey, because the id that would have drawn them was dropped here.
     pub fill_bitmap: Option<(u16, crate::geom::Matrix)>,
+    /// **For a gradient fill: its stops and matrix.** `None` for a solid or bitmap fill.
+    ///
+    /// The same fault the bitmap fills had, one unit later: the stops were read to advance the bit stream and then
+    /// dropped, and the fill was marked `gradient-fill-not-painted` with `rgba: [0, 0, 0, 0]`. The owner named the result
+    /// on `10-44b70fc2eb4144f0cb59cf31941b7502.swf` — *"grey/black in place of content, likely gradient alpha maps not
+    /// being respected"* — a file whose frame 0 places two characters and painted **0 pixels** because both shapes are
+    /// gradient-filled and both were refused in the reader.
+    pub fill_gradient: Option<Gradient>,
 }
 
 /// A line style, in twips, with the colour it strokes.
@@ -48,6 +59,16 @@ pub struct LineStyle {
 pub struct Loop {
     pub fill: Option<usize>,
     pub line: Option<usize>,
+    /// **Which `newstyles` layer this contour belongs to.**
+    ///
+    /// A new style list restarts the indices from zero, so fill index 0 in layer 0 and fill index 0 in layer 1 are
+    /// different fills with the same number. Ruffle states the rule at `ruffle/render/src/shape_utils.rs:443` — *"A new
+    /// style list is also used to indicate a new drawing layer"* — and keeps one pending path per index per layer.
+    ///
+    /// Grouping by the bare index skipped every loop of index 0 in every later layer, because the first one had already
+    /// been crossed. Measured on `44a5c0896c8c1bc31fd437395e39aa76.swf`: 505 of 734 loops carry index 0, and the capture
+    /// held content in **8 of 32 grid cells against Ruffle's 19**.
+    pub layer: usize,
     pub points: Vec<Point>,
     /// **The fill this loop was stated with, captured when the contour closed.**
     ///
@@ -131,28 +152,28 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
                     rgba: colour,
                     unpainted: None,
                     fill_bitmap: None,
+                    fill_gradient: None,
                 }
             }
             0x10 => {
-                // Linear gradient: matrix, then the gradient record.
-                let _ = bits.read_matrix("fill-gradient-matrix")?;
-                bits.align();
-                read_gradient(bits, alpha)?;
+                // Linear gradient. The stops and matrix are KEPT, so the painter can draw the gradient the file states
+                // instead of refusing it in the reader.
+                let gradient = read_gradient(bits, alpha, false)?;
                 FillStyle {
                     rgba: [0, 0, 0, 0],
-                    unpainted: Some("gradient-fill-not-painted"),
+                    unpainted: None,
                     fill_bitmap: None,
+                    fill_gradient: Some(gradient),
                 }
             }
             0x12 => {
-                // Radial gradient: matrix, then the gradient record.
-                let _ = bits.read_matrix("fill-gradient-matrix")?;
-                bits.align();
-                read_gradient(bits, alpha)?;
+                // Radial gradient, kept for the same reason.
+                let gradient = read_gradient(bits, alpha, true)?;
                 FillStyle {
                     rgba: [0, 0, 0, 0],
-                    unpainted: Some("radial-fill-not-painted"),
+                    unpainted: None,
                     fill_bitmap: None,
+                    fill_gradient: Some(gradient),
                 }
             }
             0x13 => {
@@ -162,12 +183,13 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
                 // every stop record two bytes out.
                 let _ = bits.read_matrix("fill-gradient-matrix")?;
                 bits.align();
-                read_gradient(bits, alpha)?;
+
                 let _ = bits.read_fixed16("fill-focal-point")?;
                 FillStyle {
                     rgba: [0, 0, 0, 0],
                     unpainted: Some("radial-fill-not-painted"),
                     fill_bitmap: None,
+                    fill_gradient: None,
                 }
             }
             // A bitmap fill is 0x40 to 0x43, not 0x20: `0x40` repeating,
@@ -223,6 +245,7 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
                     rgba: [0, 0, 0, 0],
                     unpainted: None,
                     fill_bitmap: Some((bitmap, matrix)),
+                    fill_gradient: None,
                 }
             }
             other => {
@@ -237,20 +260,100 @@ fn read_fills(bits: &mut Bits, alpha: bool) -> Result<Vec<FillStyle>, Refusal> {
     Ok(fills)
 }
 
-fn read_gradient(bits: &mut Bits, alpha: bool) -> Result<(), Refusal> {
-    // Spread and interpolation mode are packed in one byte, then the stop count,
-    // and the family's format reads that byte at a boundary.
-    let packed = octet(bits, "gradient-packed")?;
-    let count = u32::from(packed & 0x0F) + 1;
-    for _ in 0..count {
-        let _position = octet(bits, "gradient-stop-position")?;
-        if alpha {
-            let _ = rgba(bits, "gradient-stop-rgba")?;
-        } else {
-            let _ = rgb(bits, "gradient-stop-rgb")?;
+/// One stop of a gradient: where it sits and what colour it is.
+#[derive(Clone, Copy, Debug)]
+pub struct GradientStop {
+    /// Position along the gradient, 0..=255 as the file states it.
+    pub ratio: u8,
+    pub rgba: [u8; 4],
+}
+
+/// A gradient fill's stops, kept so the painter can actually draw it.
+///
+/// **The reader used to throw these away and mark the fill `gradient-fill-not-painted`.** The stops were read only to
+/// advance the bit stream, and the fill carried `rgba: [0, 0, 0, 0]` with an `unpainted` reason. The owner saw the result
+/// and named it exactly: *"grey/black in place of content, likely gradient alpha maps not being respected"* — on
+/// `10-44b70fc2eb4144f0cb59cf31941b7502.swf`, whose frame 0 places two characters and paints **0 pixels**, because both
+/// of its shapes are gradient-filled and both were refused here.
+///
+/// This is the same fault the bitmap fills had and the same fix: keep what the file states, and let the painter use it
+#[derive(Clone, Debug)]
+/// instead of refusing on the reader's behalf.
+pub struct Gradient {
+    /// Spreading mode: 0 pad, 1 reflect, 2 repeat. Recorded so a painter can honour it rather than guessing.
+    pub spread: u8,
+    /// True for a radial gradient, false for linear.
+    pub radial: bool,
+    /// The matrix mapping gradient space into the shape's own coordinates.
+    pub matrix: crate::geom::Matrix,
+    /// The stops, in the order the file states them.
+    pub stops: Vec<GradientStop>,
+}
+
+impl Gradient {
+    /// The colour at `ratio` (0..=255), interpolated between the surrounding stops.
+    ///
+    /// A gradient with no stops is a refusal rather than a black wash: a fill the file did not describe must not become
+    /// a colour chosen here.
+    pub fn colour_at(&self, ratio: f32) -> Option<[u8; 4]> {
+        let first = self.stops.first()?;
+        let last = self.stops.last()?;
+        if ratio <= f32::from(first.ratio) {
+            return Some(first.rgba);
         }
+        if ratio >= f32::from(last.ratio) {
+            return Some(last.rgba);
+        }
+        for pair in self.stops.windows(2) {
+            let (from, to) = (&pair[0], &pair[1]);
+            let low = f32::from(from.ratio);
+            let high = f32::from(to.ratio);
+            if ratio >= low && ratio <= high {
+                // A pair of stops at one ratio is a hard edge, not a division by zero.
+                if (high - low).abs() < f32::EPSILON {
+                    return Some(to.rgba);
+                }
+                let t = (ratio - low) / (high - low);
+                let mut out = [0u8; 4];
+                for channel in 0..4 {
+                    let a = f32::from(from.rgba[channel]);
+                    let b = f32::from(to.rgba[channel]);
+                    out[channel] = (a + (b - a) * t).clamp(0.0, 255.0) as u8;
+                }
+                return Some(out);
+            }
+        }
+        Some(last.rgba)
     }
-    Ok(())
+}
+
+/// Read a gradient's stops, spread mode and matrix, and return them rather than discarding them.
+fn read_gradient(bits: &mut Bits, alpha: bool, radial: bool) -> Result<Gradient, Refusal> {
+    let matrix = bits.read_matrix("fill-gradient-matrix")?;
+    bits.align();
+    // Spread and interpolation mode are packed in one byte, then the stop count, and the family's format reads that
+    // byte at a boundary.
+    let packed = octet(bits, "gradient-packed")?;
+    let spread = (packed >> 6) & 0x03;
+    let count = u32::from(packed & 0x0F) + 1;
+    let mut stops = Vec::with_capacity(count as usize);
+    for _ in 0..count {
+        let ratio = octet(bits, "gradient-stop-position")?;
+        let rgba = if alpha {
+            rgba(bits, "gradient-stop-rgba")?
+        } else {
+            // `rgb` already returns four channels, with alpha opaque; a `DefineShape`/`DefineShape2` gradient states
+            // only three, which is why `alpha` decides whether the fourth was in the stream at all.
+            rgb(bits, "gradient-stop-rgb")?
+        };
+        stops.push(GradientStop { ratio, rgba });
+    }
+    Ok(Gradient {
+        spread,
+        radial,
+        matrix,
+        stops,
+    })
 }
 
 fn read_lines(bits: &mut Bits, version: u8) -> Result<Vec<LineStyle>, Refusal> {
@@ -363,6 +466,10 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
     if std::env::var("SHAPE_TRACE").is_ok() { eprintln!("TRACE after fills bit {} ({})", bits.bit_position(), bits.bit_position()/8); }
     let mut lines = read_lines(&mut bits, version)?;
     if std::env::var("SHAPE_TRACE").is_ok() { eprintln!("TRACE after lines bit {}", bits.bit_position()); }
+    // Which `newstyles` layer is being read. A restatement starts a new layer and restarts the fill indices, so two
+    // loops with the same index in different layers are different fills. Ruffle states the rule at
+    // `ruffle/render/src/shape_utils.rs:443`: *"A new style list is also used to indicate a new drawing layer."*
+    let mut layer: usize = 0;
     // One byte carries both widths, at a boundary: NumFillBits in its high
     // nibble and NumLineBits in its low nibble, exactly as the family's importer
     // reads `widths` after `bits.align()`.
@@ -401,7 +508,8 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
                  line: Option<usize>,
                  fill1_loops: &mut usize,
                  fills: &[FillStyle],
-                 lines: &[LineStyle]| {
+                 lines: &[LineStyle],
+                 layer: usize| {
         if points.len() >= 3 {
             let fill = fill0.or(fill1);
             if fill.is_none() && line.is_none() {
@@ -421,6 +529,7 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
             loops.push(Loop {
                 fill,
                 line,
+                layer,
                 points: std::mem::take(points),
                 fill_style,
                 line_style,
@@ -449,6 +558,7 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
                     &mut fill1_loops,
                     &fills,
                     &lines,
+                    layer,
                 );
                 current.push(cursor);
             }
@@ -479,10 +589,28 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
                     &mut fill1_loops,
                     &fills,
                     &lines,
+                    layer,
                 );
                 if std::env::var("SHAPE_TRACE").is_ok() { eprintln!("TRACE NEWSTYLES refill at bit {}", bits.bit_position()); }
                 fills = read_fills(&mut bits, alpha)?;
                 lines = read_lines(&mut bits, version)?;
+                // **A new style list starts a new drawing LAYER, and the indices restart with it.**
+                //
+                // Ruffle's converter says this in one line (`ruffle/render/src/shape_utils.rs:443`):
+                //
+                //     // A new style list is also used to indicate a new drawing layer.
+                //     self.flush_layer();
+                //
+                // and then resizes its per-index pending paths. The consequence is that fill index 0 in layer 0 and
+                // fill index 0 in layer 1 are **different fills that happen to share a number**. This renderer grouped
+                // sibling loops by the raw index alone, so every loop of index 0 in every later layer was skipped as
+                // "already painted". Measured on `44a5c0896c8c1bc31fd437395e39aa76.swf`: 505 of its 734 loops carry
+                // index 0, and its captures held content in **8 of 32 grid cells against Ruffle's 19** — which is the
+                // "elements are scattered" the owner reported, from the other side: most regions were never filled.
+                //
+                // The layer number makes the identity unique, so grouping crosses a fill's siblings together while
+                // keeping separate layers apart.
+                layer += 1;
                 bits.align();
                 let widths = bite(bits.read_u8("NumFillBits/NumLineBits"))?;
                 fill_bits = u32::from(widths >> 4);
@@ -559,6 +687,7 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
         &mut fill1_loops,
         &fills,
         &lines,
+        layer,
     );
 
     for fill in &fills {

@@ -209,7 +209,7 @@ impl Canvas {
         // A fill is painted once for every loop it owns, not once per loop: a
         // hole is a second loop of the same fill, and painting that fill twice
         // would blend its alpha twice and darken both loops.
-        let mut painted_fills: Vec<usize> = Vec::new();
+        let mut painted_fills: Vec<(usize, usize)> = Vec::new();
         for loop_ in &shape.loops {
             // **The loop's own captured style is the authority, not an index into the shape's array.**
             //
@@ -257,12 +257,24 @@ impl Canvas {
 
             match loop_.fill {
                 Some(fill) => {
-                    if painted_fills.contains(&fill) {
+                    // **A fill is identified by its index AND its layer, never by the index alone.**
+                    //
+                    // A `newstyles` record starts a new drawing layer and restarts the fill indices from zero, so index
+                    // 0 in layer 0 and index 0 in layer 1 are different fills that happen to share a number. Grouping by
+                    // the bare index skipped every loop of index 0 in every later layer as "already painted":
+                    // `44a5c0896c8c1bc31fd437395e39aa76.swf` has 505 of its 734 loops at index 0, and its capture held
+                    // content in **8 of 32 grid cells against Ruffle's 19** on the same frame. That is the owner's
+                    // "elements are scattered" — most regions of the character were never filled.
+                    //
+                    // Ruffle keeps one pending path per index and calls `flush_layer()` before a restatement replaces the
+                    // style lists (`ruffle/render/src/shape_utils.rs:443`), which is the same separation expressed its way.
+                    let key = (fill, loop_.layer);
+                    if painted_fills.contains(&key) {
                         // The loops of one fill are crossed together below, so
                         // the second loop of a hole is not a second paint.
                         continue;
                     }
-                    painted_fills.push(fill);
+                    painted_fills.push(key);
                     report.loops_painted += 1;
                     // **A bitmap fill draws its character's decoded texels, not a colour.**
                     //
@@ -284,7 +296,7 @@ impl Canvas {
                                 let siblings: Vec<&crate::shape::Loop> = shape
                                     .loops
                                     .iter()
-                                    .filter(|other| other.fill == Some(fill))
+                                    .filter(|other| other.fill == Some(fill) && other.layer == loop_.layer)
                                     .collect();
                                 let loops: Vec<Vec<Point>> = siblings
                                     .iter()
@@ -299,8 +311,26 @@ impl Canvas {
                                 // Clip the image to the fill's loops by painting it into a scratch canvas and masking,
                                 // which keeps the shape's own geometry authoritative rather than stretching the image
                                 // over its bounding box.
+                                //
+                                // **The fill matrix is in TWIPS, and `fill_image` applies its matrix to PIXELS.**
+                                //
+                                // A bitmap fill's matrix maps texel space into the shape's own coordinate space, and this
+                                // renderer's shape space is twips — the same space `to_pixels` divides by 20 for every
+                                // shape point. `fill_image` takes a matrix in pixels. Composing them without the divisor
+                                // put every bitmap fill off the canvas by a factor of twenty.
+                                //
+                                // Measured on `695f50aa881e7e903d32300a4d5526d3.swf`, whose 162 bitmap fills all
+                                // reported `OFF CANVAS`:
+                                //
+                                //     tx -3484  ty -3720  scale 9.116    -> origin (-3484,-3720) on an 830x610 stage
+                                //
+                                // divided by 20 that same fill is tx -174, ty -186, scale 0.456 — on the stage. Because
+                                // every fill was off-canvas, the scratch layer came back with **0 non-transparent
+                                // pixels** and each shape showed only the colour beneath it, which is the horizontal
+                                // banding the owner reported: "horizontal bands cover the screen".
+                                let composed = fill_matrix.then(matrix).scaled_to_pixels();
                                 let mut layer = Canvas::new(self.width, self.height, [0, 0, 0, 0]);
-                                layer.fill_image(image, fill_matrix.then(matrix));
+                                layer.fill_image(image, composed);
                                 if std::env::var("FILL_TRACE").is_ok() { let nb = layer.non_background([0,0,0,0]); eprintln!("TRACE layer after fill_image: {} non-transparent px", nb); }
                                 self.mask_loops(&loops, &layer);
                                 continue;
@@ -312,13 +342,43 @@ impl Canvas {
                             }
                         }
                     }
+                    // **A gradient fill paints a gradient, and it used to paint nothing at all.**
+                    //
+                    // The reader now keeps the stops; this is the path that draws them. Before it existed, the fill
+                    // carried `rgba: [0,0,0,0]` and an `unpainted` reason, so every gradient region was skipped.
+                    //
+                    // The owner named the symptom on `10-44b70fc2eb4144f0cb59cf31941b7502.swf`: *"grey/black in place of
+                    // content, likely gradient alpha maps not being respected"*. That file's frame 0 places two
+                    // characters and painted **0 pixels**.
+                    if let Some(gradient) = captured.and_then(|style| style.fill_gradient.as_ref()) {
+                        let siblings: Vec<&crate::shape::Loop> = shape
+                            .loops
+                            .iter()
+                            .filter(|other| other.fill == Some(fill) && other.layer == loop_.layer)
+                            .collect();
+                        let loops: Vec<Vec<Point>> = siblings
+                            .iter()
+                            .map(|other| {
+                                other
+                                    .points
+                                    .iter()
+                                    .map(|point| to_pixels(matrix.apply(*point)))
+                                    .collect()
+                            })
+                            .collect();
+                        // The gradient's own matrix maps gradient space into the shape's coordinates, so it composes
+                        // under the placement matrix exactly as a bitmap fill's does — including the twips divisor.
+                        let composed = gradient.matrix.then(matrix).scaled_to_pixels();
+                        self.fill_gradient_loops(&loops, gradient, composed);
+                        continue;
+                    }
                     // The colour comes from the loop's own captured style, for the same reason: the array index is the
                     // thing a restatement can invalidate, and this value cannot be invalidated by anything.
                     let rgba = captured.map(|style| style.rgba).unwrap_or([0, 0, 0, 0]);
                     let siblings: Vec<&crate::shape::Loop> = shape
                         .loops
                         .iter()
-                        .filter(|other| other.fill == Some(fill))
+                        .filter(|other| other.fill == Some(fill) && other.layer == loop_.layer)
                         .collect();
                     let loops: Vec<Vec<Point>> = siblings
                         .iter()
@@ -399,16 +459,163 @@ impl Canvas {
         self.composite(rgba);
     }
 
+    /// **Fill a set of loops with a gradient, sampling the stops along the gradient's own axis.**
+    ///
+    /// The coverage machinery is the same as a solid fill — `spans` gives the covered pixels of the crossed loops and
+    /// `add_span` writes the coverage — but the colour is looked up per pixel instead of being constant. That is the whole
+    /// reason this is a separate function: `composite` takes one colour for the entire span set.
+    ///
+    /// **Linear** samples the ratio from the pixel's position along the axis the gradient matrix defines; **radial**
+    /// samples from its distance to the centre. Both are read in the gradient's OWN space, which is why the matrix is
+    /// inverted: a gradient can be scaled, rotated or translated independently of the shape it fills.
+    ///
+    /// The `spread` mode is honoured — 0 pad (clamp to the end stops), 1 reflect (bounce), 2 repeat (wrap) — because a
+    /// gradient that pads where the file says repeat is a visibly different picture. A gradient with no stops paints
+    /// nothing: the file described no colour and this renderer will not invent one.
+    ///
+    /// Before this existed, every gradient region was skipped: the reader marked the fill `gradient-fill-not-painted` with
+    /// `rgba: [0,0,0,0]`. The owner named the symptom on `10-44b70fc2eb4144f0cb59cf31941b7502.swf` — *"grey/black in
+    /// place of content, likely gradient alpha maps not being respected"* — a file whose frame 0 places two characters
+    /// and painted **0 pixels**.
+    pub fn fill_gradient_loops(
+        &mut self,
+        loops: &[Vec<Point>],
+        gradient: &crate::shape::Gradient,
+        matrix: crate::geom::Matrix,
+    ) {
+        if gradient.stops.is_empty() {
+            return;
+        }
+        let found = spans(loops, self.width as usize, self.height as usize);
+        if found.is_empty() {
+            return;
+        }
+        // **The gradient matrix is inverted by hand, because `Matrix` has no `inverted()`.**
+        //
+        // A 2x3 affine transform's inverse is the standard adjugate over determinant; writing it here rather than adding
+        // a method to `geom.rs` follows the rule of three — this is the first caller that needs one.
+        let determinant = matrix.a * matrix.d - matrix.b * matrix.c;
+        if determinant.abs() < 1.0e-9 {
+            // Singular: every pixel maps to one point, so the gradient is one colour there. The file states that colour as
+            // the first stop; refusing would drop the whole region instead.
+            let colour = gradient.stops[0].rgba;
+            self.fill_loops(loops, colour);
+            return;
+        }
+        let inverse = crate::geom::Matrix {
+            a: matrix.d / determinant,
+            b: -matrix.b / determinant,
+            c: -matrix.c / determinant,
+            d: matrix.a / determinant,
+            tx: (matrix.c * matrix.ty - matrix.d * matrix.tx) / determinant,
+            ty: (matrix.b * matrix.tx - matrix.a * matrix.ty) / determinant,
+        };
+
+        let top = found.iter().map(|span| span.row).min().unwrap_or(0);
+        let bottom = found.iter().map(|span| span.row).max().unwrap_or(0) + 1;
+        for row in top..bottom {
+            let start = row * self.width as usize;
+            let end = start + self.width as usize;
+            self.coverage[start..end].fill(0.0);
+        }
+        for span in &found {
+            self.add_span(span.row, span.from, span.to);
+        }
+
+        // Walk the coverage this fill just built, exactly as `composite` does, and take the colour from the gradient
+        // instead of from one constant. `from`/`to` are the span's horizontal extent in pixels; the coverage array is
+        // the authority on what is actually inside the loops, so a pixel only paints when its coverage is positive.
+        for row in top..bottom {
+            for column in 0..self.width as usize {
+                let at = row * self.width as usize + column;
+                let coverage = self.coverage[at].min(1.0);
+                if coverage <= 0.0 {
+                    continue;
+                }
+                let point = inverse.apply(Point::new(column as f32 + 0.5, row as f32 + 0.5));
+                let raw = if gradient.radial {
+                    (point.x * point.x + point.y * point.y).sqrt()
+                } else {
+                    point.x
+                };
+                let ratio = match gradient.spread {
+                    0 => raw.clamp(0.0, 1.0),
+                    1 => {
+                        let folded = raw.rem_euclid(2.0);
+                        if folded > 1.0 {
+                            2.0 - folded
+                        } else {
+                            folded
+                        }
+                    }
+                    _ => raw.rem_euclid(1.0),
+                };
+                let Some(rgba) = gradient.colour_at(ratio * 255.0) else {
+                    continue;
+                };
+                let alpha = f32::from(rgba[3]) / 255.0;
+                let blend = coverage * alpha;
+                if blend <= 0.0 {
+                    continue;
+                }
+                let index = at * 4;
+                for channel in 0..3 {
+                    let destination = f32::from(self.rgba[index + channel]);
+                    let source = f32::from(rgba[channel]);
+                    let value = destination * (1.0 - blend) + source * blend;
+                    self.rgba[index + channel] = value.round().clamp(0.0, 255.0) as u8;
+                }
+                let destination = f32::from(self.rgba[index + 3]);
+                let value = destination * (1.0 - blend) + 255.0 * blend;
+                self.rgba[index + 3] = value.round().clamp(0.0, 255.0) as u8;
+            }
+        }
+
+        // The coverage belongs to this fill; leaving it set would let the NEXT fill composite through a mask that is not
+        // its own, which is a whole-frame artefact rather than a local one.
+        for row in top..bottom {
+            let start = row * self.width as usize;
+            let end = start + self.width as usize;
+            self.coverage[start..end].fill(0.0);
+        }
+    }
+
+    /// **Composite a scratch layer through a mask's own loops.**
+    ///
+    /// A `PlaceObject` carrying `clip_depth` is a mask: the depths it names are visible only inside its geometry. The
+    /// clipped depths are painted into a scratch layer (so overlapping clipped placements blend with each other and not
+    /// with the canvas), and this stencils that layer through the mask's loops and composites the result.
+    ///
+    /// It reuses `spans` and `over`, the same pair `mask_loops` uses for a bitmap fill, so the mask and the fill agree
+    /// about where a hole is rather than each deciding for itself.
+    ///
+    /// A mask with fewer than three points in every loop confines nothing and the layer is dropped: an empty stencil is a
+    /// region with no visible area, not a licence to paint the layer whole.
+    pub fn stencil(&mut self, loops: &[Vec<Point>], layer: &Canvas) {
+        let found = spans(loops, self.width as usize, self.height as usize);
+        if found.is_empty() {
+            return;
+        }
+        let top = found.iter().map(|span| span.row).min().unwrap_or(0);
+        let bottom = found.iter().map(|span| span.row).max().unwrap_or(0) + 1;
+        for row in top..bottom {
+            let start = row * self.width as usize;
+            let end = start + self.width as usize;
+            self.coverage[start..end].fill(0.0);
+        }
+        for span in &found {
+            self.add_span(span.row, span.from, span.to);
+        }
+        self.over(layer);
+        // The coverage belongs to this stencil; leaving it set would let the NEXT fill composite through it.
+        for row in top..bottom {
+            let start = row * self.width as usize;
+            let end = start + self.width as usize;
+            self.coverage[start..end].fill(0.0);
+        }
+    }
+
     /// Draw a whole layer through a shape's loops, so a bitmap fill is clipped to its geometry.
-    ///
-    /// A bitmap fill states a matrix that maps texel space into the shape's local coordinates, and a set of loops that
-    /// bound where the fill is visible. The image is drawn into a scratch canvas and then composited only where the loops
-    /// cover — which keeps the shape's own geometry authoritative instead of stretching the picture over its bounding
-    /// box. That distinction matters for a shape whose loops are not a rectangle, and for a clipped bitmap fill (types
-    /// `0x41` and `0x43`), where drawing the whole image would paint outside the region the file stated.
-    ///
-    /// The spans come from `spans()`, the same winding function `fill_loops` and the GPU tessellator both read, so the
-    /// mask and the fill agree about where a hole is rather than each deciding for itself.
     fn mask_loops(&mut self, loops: &[Vec<Point>], layer: &Canvas) {
         let found = spans(loops, self.width as usize, self.height as usize);
         if std::env::var("FILL_TRACE").is_ok() { eprintln!("TRACE mask_loops {} loop(s) {} span(s), first loop {} pts", loops.len(), found.len(), loops.first().map(|l| l.len()).unwrap_or(0)); for p in loops.first().map(|l| l.as_slice()).unwrap_or(&[]) { eprintln!("  pt ({}, {})", p.x, p.y); } }
