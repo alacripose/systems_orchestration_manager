@@ -251,3 +251,7 @@ path = "probes/family_picture.rs"
 name = "swf-window-verdicts"
 path = "probes/window_verdicts.rs"
 
+[[bin]]
+name = "swf-missing-content"
+path = "probes/missing_content.rs"
+
