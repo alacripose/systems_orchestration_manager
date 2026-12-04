@@ -1,0 +1,13 @@
+# This machine's ~/.cargo/config.toml sets rustc-wrapper = "kache", which invokes
+# the C compiler as `kache <path-to-cl.exe> <args>`. This crate is pure Rust with no
+# C dependency, so the override costs nothing, and it is recorded rather than left as
+# a difference between this project and the kit that carries the same file.
+#
+# The kit's own note: /projects/../orchestration-devkit/.cargo/config.toml, where
+# ring (pulled in by gpui via hyper-rustls) needed the wrapper gone. An empty
+# rustc-wrapper is the documented way to disable one.
+[build]
+rustc-wrapper = ""
+
+[env]
+CC_KNOWN_WRAPPER_CUSTOM = ""
