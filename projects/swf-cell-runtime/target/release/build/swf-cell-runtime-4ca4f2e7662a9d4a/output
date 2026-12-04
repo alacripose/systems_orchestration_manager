@@ -27,10 +27,13 @@ cargo:rerun-if-changed=probes\play_progress.rs
 cargo:rerun-if-changed=probes\play_receipt.rs
 cargo:rerun-if-changed=probes\record_walk.rs
 cargo:rerun-if-changed=probes\refusal_cost.rs
+cargo:rerun-if-changed=probes\shape_bits.rs
+cargo:rerun-if-changed=probes\shape_diff.rs
 cargo:rerun-if-changed=probes\sound_formats.rs
 cargo:rerun-if-changed=probes\sprite_decisions.rs
 cargo:rerun-if-changed=probes\sprite_loader.rs
 cargo:rerun-if-changed=probes\symbol_table.rs
+cargo:rerun-if-changed=probes\synthetic_shape.rs
 cargo:rerun-if-changed=probes\tag_census.rs
 cargo:rerun-if-changed=probes\tag_stream.rs
 cargo:rerun-if-changed=probes\timeline_assumption.rs
@@ -64,5 +67,5 @@ cargo:rerun-if-changed=src\stage_live.rs
 cargo:rerun-if-changed=src\swf.rs
 cargo:rerun-if-changed=src\synthetic.rs
 cargo:rerun-if-changed=src\tessellate.rs
-cargo:warning=identity 4746cfa153b93883 over 65 file(s)
-cargo:rustc-env=SWF_BUILD_ID=swf-cell-runtime src 4746cfa153b93883
+cargo:warning=identity abdf934507b69a41 over 68 file(s)
+cargo:rustc-env=SWF_BUILD_ID=swf-cell-runtime src abdf934507b69a41

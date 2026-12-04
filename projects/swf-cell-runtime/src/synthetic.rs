@@ -175,8 +175,21 @@ impl ShapeSink {
     pub fn line_to(&mut self, dx: i32, dy: i32) {
         self.writer.bits(1, 1); // an edge
         self.writer.bits(1, 1); // straight
+        // **`nbits` comes BEFORE the general flag, not after.**
+        //
+        // The format states the width first and the presence flag second. This writer emitted them the other way
+        // round, so every edge was read one nibble out of place: the reader took the `general` bit plus three bits of
+        // the writer's declared width as its own width, and every delta after that came out shifted by one bit.
+        //
+        // Measured: the round-trip test expected a 5-point rectangle and the reader produced 3 points ending
+        // `(9000, 1003)` — the first delta read as 8000,3 where the writer had written 4000,0. A delta of 4000 read as
+        // 8000 is the signature of a one-bit shift, and this is the shift.
+        //
+        // The writer had been wrong since it was written, and the old reader agreed with it because the old reader also
+        // read the flag first. Two wrong halves agreeing is why this never failed until the reader was corrected against
+        // the legacy importer (`testport1/crates/swf-import/src/shape.rs:575`, `nbits` then the presence bit).
+        self.writer.bits(13, 4); // declared nibble = width - 2; the format states a bias
         self.writer.bits(1, 1); // general, so both deltas follow
-        self.writer.bits(15, 4);
         self.writer.signed(dx, 15);
         self.writer.signed(dy, 15);
         self.cursor = Point::new(self.cursor.x + dx as f32, self.cursor.y + dy as f32);
@@ -189,7 +202,7 @@ impl ShapeSink {
         // One width for all four deltas: a curved edge states its control
         // delta and its anchor delta at the same width, with no second
         // `nbits` and no presence flag.
-        self.writer.bits(15, 4);
+        self.writer.bits(13, 4); // declared = width - 2, the format states a bias
         self.writer.signed(control.0, 15);
         self.writer.signed(control.1, 15);
         self.writer.signed(anchor.0, 15);

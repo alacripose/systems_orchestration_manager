@@ -258,9 +258,11 @@ impl Canvas {
                     //
                     // The image is drawn through `fill_image` with the fill's own matrix composed under the placement's,
                     // because a bitmap fill's matrix maps texel space into the shape's local coordinates.
+                    if std::env::var("FILL_TRACE").is_ok() { eprintln!("TRACE fill_shape fill {} bitmap {:?} loops {}", fill, shape.fills[fill].fill_bitmap.map(|(b,_)| b), shape.loops.len()); }
                     if let Some((bitmap_id, fill_matrix)) = shape.fills[fill].fill_bitmap {
                         match images.get(&bitmap_id) {
                             Some(image) => {
+                                if std::env::var("FILL_TRACE").is_ok() { eprintln!("TRACE drawing bitmap {} {}x{} onto {}x{}", bitmap_id, image.width, image.height, self.width, self.height); }
                                 let siblings: Vec<&crate::shape::Loop> = shape
                                     .loops
                                     .iter()
@@ -281,6 +283,7 @@ impl Canvas {
                                 // over its bounding box.
                                 let mut layer = Canvas::new(self.width, self.height, [0, 0, 0, 0]);
                                 layer.fill_image(image, fill_matrix.then(matrix));
+                                if std::env::var("FILL_TRACE").is_ok() { let nb = layer.non_background([0,0,0,0]); eprintln!("TRACE layer after fill_image: {} non-transparent px", nb); }
                                 self.mask_loops(&loops, &layer);
                                 continue;
                             }
@@ -379,12 +382,31 @@ impl Canvas {
     /// mask and the fill agree about where a hole is rather than each deciding for itself.
     fn mask_loops(&mut self, loops: &[Vec<Point>], layer: &Canvas) {
         let found = spans(loops, self.width as usize, self.height as usize);
-        self.coverage.fill(0.0);
+        if std::env::var("FILL_TRACE").is_ok() { eprintln!("TRACE mask_loops {} loop(s) {} span(s), first loop {} pts", loops.len(), found.len(), loops.first().map(|l| l.len()).unwrap_or(0)); for p in loops.first().map(|l| l.as_slice()).unwrap_or(&[]) { eprintln!("  pt ({}, {})", p.x, p.y); } }
+        if found.is_empty() {
+            return;
+        }
+        // **Clear only the rows this fill covers, exactly as `fill_loops` does.**
+        //
+        // The first version of this cleared the WHOLE coverage buffer (`self.coverage.fill(0.0)`), which wiped the
+        // coverage of everything already drawn on the canvas — so a movie that painted a solid fill and then a bitmap
+        // fill lost the first. Measured: `raster::tests::the_synthetic_movie_paints_its_fill_and_keeps_its_hole` read
+        // the background where it expected `[220, 60, 60, 255]`, and `PaintReport` reported `pixels: 0` with
+        // `loops_painted: 1`. The rows-bounded clear is what `fill_loops` has always done and the same rule applies.
+        let top = found.iter().map(|span| span.row).min().unwrap_or(0);
+        let bottom = found.iter().map(|span| span.row).max().unwrap_or(0) + 1;
+        for row in top..bottom {
+            let start = row * self.width as usize;
+            let end = start + self.width as usize;
+            self.coverage[start..end].fill(0.0);
+        }
         for span in &found {
             self.add_span(span.row, span.from, span.to);
         }
+        if std::env::var("FILL_TRACE").is_ok() { let nonzero = self.coverage.iter().filter(|c| **c > 0.0).count(); let sum: f32 = self.coverage.iter().sum(); eprintln!("TRACE before over(): {} nonzero coverage, sum {}", nonzero, sum); }
         // `over` composites the layer's pixels through the coverage mask this canvas just built.
         self.over(layer);
+        if std::env::var("FILL_TRACE").is_ok() { let nb = self.non_background([12,14,17,255]); eprintln!("TRACE after over(): {} non-bg", nb); }
     }
 
     /// Composite a layer through the current coverage mask.
