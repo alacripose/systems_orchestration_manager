@@ -29,6 +29,11 @@ pub enum Character {
     /// bitmaps decoded and `images 0` on every frame, because every image placement had already been classified as a
     /// shape before its definition arrived.
     Unresolved(u16),
+    /// **A mask, carrying the character whose loops ARE the stencil.**
+    ///
+    /// It paints no pixels of its own. `Placement::clips` names the last depth it hides; `paint_frame` paints those depths
+    /// into a scratch layer and composites that layer through these loops, which is what `clip_depth` describes.
+    Mask(u16),
 }
 
 /// One entry in the display list.
@@ -36,6 +41,13 @@ pub enum Character {
 pub struct Placement {
     pub character: Character,
     pub matrix: Matrix,
+    /// **A mask: this placement hides the depths between its own and this one, outside its own geometry.**
+    ///
+    /// `None` for ordinary artwork. The owner reported both directions of getting this wrong: drawing the mask as
+    /// artwork puts "horizontal bands cover the screen" on `695f50aa`; skipping it leaves the shapes beneath unclipped,
+    /// which is the same bands from the other side; and hiding the clipped depths makes `44b70fc2` paint nothing at all,
+    /// because its mask covers the whole picture.
+    pub clips: Option<u16>,
 }
 
 /// The display list at one `ShowFrame`.
@@ -73,6 +85,14 @@ pub struct PaintReport {
     /// Bitmap fills whose character is not held, so the region drew nothing. Reported rather than painted grey:
     /// a fill that names an absent bitmap is the same fault as an image that refuses, one level down.
     pub bitmap_fills_missing: usize,
+    /// Placements that are **masks**: their geometry defines where the depths below are visible, and they paint no pixels.
+    pub masks_named: usize,
+    /// Placements painted into a scratch layer because a mask covers them.
+    pub masks_hidden: usize,
+    /// Layers stencilled through their mask's loops.
+    pub masks_applied: usize,
+    /// Mask placements whose shape this renderer does not hold, so their layer was dropped rather than painted whole.
+    pub masks_unresolved: usize,
     /// Placements that produced neither a definition nor a placeholder: an
     /// undefined id paints a placeholder and is counted in `placeholders`
     /// instead, so a frame that emits placeholders reports zero here. A
@@ -103,6 +123,10 @@ struct Builder {
     images: BTreeMap<u16, crate::bitmap::Bitmap>,
     /// The movie's exported symbol names, gathered from every ExportAssets tag walked here.
     symbols: BTreeMap<String, u16>,
+    /// Placements that carry a `clip_depth`, which makes them **masks** rather than artwork.
+    masks_named: usize,
+    /// Placements whose alpha multiplier is zero, which paint nothing at all.
+    invisible_named: usize,
 }
 
 impl Builder {
@@ -149,7 +173,36 @@ impl Builder {
                     character,
                     matrix,
                     moved,
+                    clip_depth,
+                    invisible,
                 } => {
+                    // **A mask is not drawn, but its RANGE and its GEOMETRY are both kept.**
+                    //
+                    // A placement carrying a `clip_depth` defines the region where the depths below it are visible. The
+                    // first fix skipped the mask entirely, which left the shapes beneath it drawn unclipped — the bands
+                    // stayed on `695f50aa`, the same symptom from the other direction. The second version hid the
+                    // clipped placements too, which on `44b70fc2` (whose mask covers the whole picture) painted **0
+                    // pixels** where the owner expected a scene.
+                    //
+                    // So the mask keeps the character whose loops ARE the stencil, and `clips` names the last depth it
+                    // hides. `paint_frame` paints those depths into a scratch layer and composites through the loops.
+                    if let Some(clip_to) = clip_depth {
+                        self.masks_named += 1;
+                        display.insert(
+                            *depth,
+                            Placement {
+                                character: Character::Mask(character.unwrap_or(0)),
+                                matrix: matrix.unwrap_or(Matrix::IDENTITY),
+                                clips: Some(*clip_to),
+                            },
+                        );
+                        continue;
+                    }
+                    if *invisible {
+                        self.invisible_named += 1;
+                        continue;
+                    }
+
                     let named = character.and_then(|id| {
                         if self.shapes.contains_key(&id) {
                             Some(Character::Shape(id))
@@ -190,6 +243,7 @@ impl Builder {
                             Placement {
                                 character: named,
                                 matrix: matrix.unwrap_or(Matrix::IDENTITY),
+                                clips: None,
                             },
                         );
                     }
@@ -235,6 +289,8 @@ pub fn build(
         sprites: BTreeMap::new(),
         images: BTreeMap::new(),
         symbols: BTreeMap::new(),
+        masks_named: 0,
+        invisible_named: 0,
     };
     let frames = builder.frames(tags);
     // Each `FrameLabel` names the frame it opens: a label before the Nth `ShowFrame` labels frame N.
@@ -309,10 +365,107 @@ fn paint_frame(
     clock: usize,
     lanes: &BTreeMap<u16, usize>,
 ) {
-    for placement in frame.placements.values() {
+    // **The masks this frame declares, as (own depth, last clipped depth).**
+    //
+    // A `PlaceObject` carrying a `clip_depth` makes every placement whose depth lies in `own + 1 ..= clip_to` visible only
+    // inside the mask's own geometry. The owner reported all three ways of getting this wrong:
+    //
+    //     14-695f50aa  "horizontal bands cover the screen"    — the mask drawn as ordinary artwork
+    //     44b70fc2     grey/black in place of content        — the clipped depths hidden, so nothing painted at all
+    //     (both)       the shapes beneath drawn unclipped    — the same bands from the other side
+    //
+    // So the clipped depths are painted into a scratch layer and that layer is stencilled through the mask's loops, which is
+    // what the format describes and what Ruffle does.
+    let clips: Vec<(u16, u16, u16)> = frame
+        .placements
+        .iter()
+        .filter_map(|(depth, placement)| match placement.character {
+            Character::Mask(id) => placement.clips.map(|to| (*depth, id, to)),
+            _ => None,
+        })
+        .collect();
+
+    // The mask above a depth, if that depth is clipped: (mask depth, mask's character).
+    let mask_for = |slot: u16| -> Option<(u16, u16)> {
+        clips
+            .iter()
+            .find(|(mask_depth, _, clip_to)| slot > *mask_depth && slot <= *clip_to)
+            .map(|(mask_depth, id, _)| (*mask_depth, *id))
+    };
+
+    // One scratch layer per mask, so several clipped depths composite through the SAME stencil instead of each dimming
+    // the one before it.
+    let mut layers: BTreeMap<u16, Canvas> = BTreeMap::new();
+
+    for (slot, placement) in frame.placements.iter() {
         report.placements += 1;
         let matrix = placement.matrix.then(outer);
-        match placement.character {
+
+        // A mask paints nothing of its own; its geometry is what confines the depths below it.
+        if matches!(placement.character, Character::Mask(_)) {
+            report.masks_named += 1;
+            continue;
+        }
+
+        match mask_for(*slot) {
+            Some((mask_depth, _)) => {
+                let layer = layers
+                    .entry(mask_depth)
+                    .or_insert_with(|| Canvas::new(canvas.width, canvas.height, [0, 0, 0, 0]));
+                paint_character(movie, placement.character, matrix, layer, report, depth, clock, lanes);
+                report.masks_hidden += 1;
+            }
+            None => paint_character(movie, placement.character, matrix, canvas, report, depth, clock, lanes),
+        }
+    }
+
+    // Stencil each layer through its mask's loops. A mask whose shape is not held confines nothing, so its layer is
+    // dropped rather than painted whole — that is a gap to report, not a picture to invent.
+    for (mask_depth, layer) in layers {
+        let Some((_, mask_id, _)) = clips.iter().find(|(d, _, _)| *d == mask_depth) else {
+            continue;
+        };
+        let Some(shape) = movie.shapes.get(mask_id) else {
+            report.masks_unresolved += 1;
+            continue;
+        };
+        let mask_matrix = frame
+            .placements
+            .get(&mask_depth)
+            .map(|placement| placement.matrix.then(outer))
+            .unwrap_or(outer);
+        let loops: Vec<Vec<crate::geom::Point>> = shape
+            .loops
+            .iter()
+            .map(|loop_| {
+                loop_
+                    .points
+                    .iter()
+                    .map(|point| crate::raster::to_pixels(mask_matrix.apply(*point)))
+                    .collect()
+            })
+            .collect();
+        canvas.stencil(&loops, &layer);
+        report.masks_applied += 1;
+    }
+}
+
+/// Paint one character onto a canvas.
+///
+/// Split out of `paint_frame` so a masked placement is painted into its scratch layer by exactly the code that paints an
+/// unmasked one onto the canvas: one painter, two destinations, no second copy to drift.
+fn paint_character(
+    movie: &Movie,
+    character: Character,
+    matrix: Matrix,
+    canvas: &mut Canvas,
+    report: &mut PaintReport,
+    depth: usize,
+    clock: usize,
+    lanes: &BTreeMap<u16, usize>,
+) {
+    {
+        match character {
             // **The deferred classification.** By paint time every `DefineBits` and `DefineShape` has been read, so an
             // id that was unknown when the placement was staged can now be resolved truthfully. Checking the image
             // table FIRST matters: a movie that places a bitmap before defining it would otherwise find no shape, fall
@@ -357,6 +510,11 @@ fn paint_frame(
                     None => report.placeholder(id, canvas, matrix),
                 },
             },
+            // A mask is filtered out before this match, so reaching here means one arrived through a path that did not
+            // check. Counted, never painted: a mask is a region, not artwork.
+            Character::Mask(_) => {
+                report.masks_named += 1;
+            }
         }
     }
 }
@@ -584,6 +742,8 @@ mod playback {
                 character: Some(99),
                 matrix: Some(Matrix::IDENTITY),
                 moved: false,
+                clip_depth: None,
+                invisible: false,
             },
             Tag::ShowFrame,
         ];
@@ -662,6 +822,8 @@ mod playback {
             character: Some(5),
             matrix: Some(Matrix::IDENTITY),
             moved: false,
+                clip_depth: None,
+                invisible: false,
         };
         let tags = vec![
             Tag::Sprite(Sprite {
@@ -770,6 +932,7 @@ mod playback {
                     Placement {
                         character: Character::Image(100),
                         matrix: Matrix::IDENTITY,
+                        clips: None,
                     },
                 )]),
             },
@@ -779,6 +942,7 @@ mod playback {
                     Placement {
                         character: Character::Image(200),
                         matrix: Matrix::IDENTITY,
+                        clips: None,
                     },
                 )]),
             },

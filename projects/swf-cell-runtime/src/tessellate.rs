@@ -42,6 +42,13 @@ pub fn frame_triangles(movie: &Movie, frame: &Frame, outer: Matrix) -> Vec<Trian
                 Some(image) => (0, Some(image)),
                 None => (id, None),
             },
+            // **A mask contributes no triangles.** It defines a region where other depths are visible; it is not a
+            // surface, and tessellating it would put a lit quad over the picture it is meant to reveal. The cell path
+            // makes the same decision in `display::paint_frame`, so both paths draw the same frame.
+            // **A mask contributes no triangles.** It defines a region where other depths are visible; it is not a
+            // surface, and tessellating it would put a lit quad over the picture it is meant to reveal. The cell path
+            // makes the same decision in `display::paint_frame`, so both paths draw the same frame.
+            Character::Mask(_) => continue,
         };
         // A bitmap's texels are not tessellated; the block it states is two
         // triangles of its average colour, so the GPU path draws the same
