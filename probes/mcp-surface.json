@@ -1,0 +1,16 @@
+{
+  "schema": "swf-cell-runtime.mcp-surface/1",
+  "address": "127.0.0.1:8742",
+  "frames_sent": 5,
+  "frames_answered": 5,
+  "refused": 0,
+  "tools_listed": [],
+  "rows": [
+    {"frame": 1, "method": "initialize", "bytes": 787, "refusal": null},
+    {"frame": 2, "method": "tools/list", "bytes": 787, "refusal": null},
+    {"frame": 3, "method": "pad", "bytes": 734, "refusal": null},
+    {"frame": 4, "method": "transcript", "bytes": 7761, "refusal": null},
+    {"frame": 5, "method": "transcript", "bytes": 756, "refusal": null}
+  ],
+  "unverified": ["digest-not-recomputed", "signatures-unverifiable", "plain-loopback"]
+}
