@@ -266,3 +266,11 @@ path = "probes/stage_family.rs"
 [[bin]]
 name = "swf-player-sequence"
 path = "probes/player_sequence.rs"
+
+[[bin]]
+name = "swf-lane-probe"
+path = "probes/lane_probe.rs"
+
+[[bin]]
+name = "swf-frame-record"
+path = "probes/frame_record.rs"
