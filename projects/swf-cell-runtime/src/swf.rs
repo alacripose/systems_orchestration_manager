@@ -121,6 +121,11 @@ pub enum Tag {
         instructions: Vec<crate::action::Instruction>,
         /// For a `DoInitAction`: the sprite this record belongs to. `None` for a plain `DoAction`.
         sprite: Option<u16>,
+        /// The refusal this record ended on, if this reader could not read all of it.
+        ///
+        /// A record that ends early is still a record: the instructions it did read are kept and the
+        /// refusal goes with the movie, so one unreadable opcode is not an unplayable file.
+        refused: Option<String>,
     },
     /// A bitmap character: its decoded texels, placed by the display list.
     Image(crate::bitmap::Bitmap),
@@ -152,6 +157,8 @@ pub struct Movie {
     pub sprites: BTreeMap<u16, Sprite>,
     pub frames: Vec<Frame>,
     pub labels: Vec<String>,
+    /// Each `FrameLabel` with the frame index it names, so `goto-label` can move the playhead.
+    pub label_frames: Vec<(String, usize)>,
     /// Each unsupported tag, with how many times it occurred.
     pub unsupported: BTreeMap<&'static str, usize>,
     /// Each tag code this renderer does not know, with its count.
@@ -167,6 +174,12 @@ pub struct Movie {
     pub symbols: BTreeMap<String, u16>,
     /// Every definition that was read and could not be walked, with its refusal.
     pub unreadable_shapes: Vec<String>,
+    /// Every action record that ended early, with the byte it stopped at.
+    ///
+    /// A movie with one of these still plays. It is not `unsupported`: the record's instructions
+    /// before the refusal DID run, so the row says which instruction was missing rather than that
+    /// actions are out of scope.
+    pub action_refusals: Vec<String>,
     /// Definitions that failed to parse and were kept as a named placeholder.
     /// They are geometry the frame can draw, so they are not `unreadable`, but
     /// the parse did fail and the count says so.
@@ -498,38 +511,32 @@ fn stage_tag(code: u16, body: &[u8]) -> Result<Tag, Refusal> {
         // the frame the movie names. A record this reader cannot lower is a
         // refusal with the record's own code, never a silently dropped tag.
         12 | 59 => {
-            // **`DoInitAction` (59) states a `u16 sprite id` before its action record; `DoAction` (12) does not.**
+            // **`action::lower` ALREADY skips the `DoInitAction` character id.** It reads tag 59's stream from byte 2
+            // because, as its own comment says, "reading it from byte 0 turns an id into an opcode".
             //
-            // This reader passed the whole body to the action lowerer for both. So every one of swf1's 31 init records
-            // was parsed two bytes out of alignment, and the byte pair carrying the sprite id was read as the first
-            // opcode. The visible symptom was `attach_movie calls 0`: the setup code that attaches the game's symbols
-            // was never correctly decoded, so it could not call anything.
+            // So an earlier version of this code that jumped two bytes here and passed `body[2..]` skipped the id
+            // TWICE, throwing away the first two bytes of the actual action record. That is the same defect as not
+            // skipping it at all, in the opposite direction, and it is worth recording because both produced plausible
+            // output: the reader reported empty init programs and no refusal.
             //
-            // The id is kept and reported rather than skipped silently. A `DoInitAction` belongs to one sprite; treating
-            // the whole file as a single flat init lane loses which sprite each belongs to, and that matters because an
-            // init record runs inside its sprite's scope, not the root's.
-            let (sprite, actions) = if code == 59 {
-                if body.len() < 2 {
-                    return Err(Refusal::new(
-                        "init-action-truncated",
-                        format!("DoInitAction states a u16 sprite id; the body has {} byte(s)", body.len()),
-                    ));
-                }
-                (Some(u16::from_le_bytes([body[0], body[1]])), &body[2..])
+            // The id is read here only to REPORT which sprite the record belongs to. The stream handed to the lowerer
+            // is the whole body, because the lowerer is the one place that knows both tags' framing.
+            let sprite = if code == 59 && body.len() >= 2 {
+                Some(u16::from_le_bytes([body[0], body[1]]))
             } else {
-                (None, body)
+                None
             };
-            let instructions = crate::action::lower(code, actions).map_err(|refusal| {
-                crate::swf::Refusal::new(
-                    "action-record-refused",
-                    format!("tag {code}: {refusal}"),
-                )
-            })?;
+            // A record this reader cannot read ends at the instruction it could not read and the movie
+            // still plays (Ruffle's behaviour). The refusal is kept with the movie rather than returned
+            // as an open failure: measured, 16 of 39 family files refused to open on a `DoAction`
+            // opcode or operand framing and none of them on a frame, shape or tag.
+            let (instructions, refused) = crate::action::lower_tolerant(code, body);
+            let refused = refused.map(|refusal| format!("tag {code}: {refusal}"));
             Ok(Tag::Actions {
                 init: code == 59,
                 instructions,
-                // Which sprite this init runs against, for a `DoInitAction`; `None` for a plain `DoAction`.
                 sprite,
+                refused,
             })
         }
         10 => Ok(Tag::Unsupported("action-2-not-executed")),
@@ -546,7 +553,18 @@ fn stage_tag(code: u16, body: &[u8]) -> Result<Tag, Refusal> {
         // A JPEG this crate cannot decode is still a character the movie
         // places: its stated size and a sampled colour make a coherent block,
         // which is playability over fidelity rather than nothing.
-        6 | 21 | 35 => Ok(Tag::Image(crate::bitmap::jpeg(code, body))),
+        // A JPEG this crate cannot decode is **refused by name**, not carried as a stand-in colour. The family's rule
+        // (`testport1/crates/swf-import/src/bitmap.rs`): *"A body whose image is absent, unreadable, or whose pixel count
+        // disagrees with its stated size is refused by name rather than carried as a stand-in colour."*
+        //
+        // The previous behaviour was the opposite and it is what the owner reported as grey squares: measured on the
+        // corpus, 775 of 1116 image characters were drawn as one sampled colour. A refusal draws nothing at that
+        // placement, which is a hole rather than a false picture — and a hole is the honest state of a decoder that does
+        // not hold the format.
+        6 | 21 | 35 => match crate::bitmap::jpeg(code, body) {
+            Ok(bitmap) => Ok(Tag::Image(bitmap)),
+            Err(refusal) => Ok(Tag::Unsupported(refusal.code)),
+        },
         // `DefineSound` states its ENCODING in its own flags byte, so the refusal can say what is held rather than only
         // that nothing is played. Measured on swf1: all 8 of its sounds are format 2 (MP3), which is exactly what
         // testport1 decodes with symphonia — so a blanket `sound-not-played` was a descope wearing a name.
@@ -585,6 +603,11 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
     let mut unsupported: BTreeMap<&'static str, usize> = BTreeMap::new();
     let mut unknown_tags: BTreeMap<u16, usize> = BTreeMap::new();
     let mut unreadable_shapes: Vec<String> = Vec::new();
+    /// Each action record this reader could not read to its end, with the byte it stopped at.
+    ///
+    /// Kept beside the movie because the file still plays: the record's remaining instructions are
+    /// what is missing, not the movie's frames.
+    let mut action_refusals: Vec<String> = Vec::new();
     let mut scripts: BTreeMap<usize, Vec<crate::action::Instruction>> = BTreeMap::new();
     let mut inits: Vec<crate::action::Instruction> = Vec::new();
     // Each DoInitAction as its own program, with the sprite it belongs to. The flat `inits` lane above is kept for`n    // callers that want the whole body of setup code; this is the form that can actually be RUN.
@@ -607,8 +630,11 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
             // A frame's action record belongs to **that frame**, and an init
             // record belongs to the movie's first frame: collecting them into
             // the frame list would attribute a `stop` to the wrong frame.
-            Tag::Actions { init, instructions, sprite } => {
+            Tag::Actions { init, instructions, sprite, refused } => {
                 script_records += 1;
+                if let Some(refusal) = refused {
+                    action_refusals.push(refusal);
+                }
                 // The legacy importer's own rule: each record is its own
                 // program, and a record's `jump` names its target relative to
                 // that record. Records merged onto one lane are rebased so one
@@ -662,6 +688,7 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
                 .any(|(code, _)| *code == "shape-parse-placeholder")
         })
         .count();
+    movie.action_refusals = action_refusals;
     movie.scripts = scripts;
     movie.inits = inits;
     movie.init_records = init_records;

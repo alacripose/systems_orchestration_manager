@@ -1,0 +1,40 @@
+38 of 39 file(s) paint, non-blank pixels 541488360, elapsed 93.223 s, build swf-cell-runtime src 41497eb2020a65a6
+0a1a91b5f7d371e5326472cfbcbcdef9.swf             zlib v15 590x878  18 fps  staged 108  painted  60  7.534 s  125.57 ms/frame  digests 60  non-blank 31059554 px  blank   0  painted
+0a91a1ee056bdc9f94e1772832e470ee.swf             zlib v15 720x480  60 fps  staged  40  painted  40  2.758 s   68.94 ms/frame  digests  1  non-blank 13824000 px  blank   0  painted
+0ed73643b6a75d2701913871b4c6bc39.swf             zlib v10 600x300  35 fps  staged   1  painted   1  0.042 s   42.02 ms/frame  digests  1  non-blank  180000 px  blank   0  painted
+0f7f17b06a21fbe58148c329972b3a45.swf             zlib v15 650x900  24 fps  staged  13  painted  13  0.457 s   35.18 ms/frame  digests  1  non-blank 7605000 px  blank   0  painted
+157c7a71ae4a32cc785b623a13d61027.swf             zlib v17 900x650  30 fps  staged   3  painted   3  0.410 s  136.60 ms/frame  digests  3  non-blank 1755000 px  blank   0  painted
+2bb0165d905cc6d01fa4587c7979c3f9.swf             zlib v17 1200x1215 13.097656 fps  staged   3  painted   3  0.477 s  158.98 ms/frame  digests  1  non-blank 4374000 px  blank   0  painted
+39b85a9795b393e8af259fecbe1df019.swf             none v15 1280x752  24 fps  staged 434  painted   1  0.085 s   85.32 ms/frame  digests  1  non-blank  961280 px  blank   0  painted
+43cd0f38320fee7b525b810fd75611ce.swf             zlib v9  750x500  20 fps  staged 2735  painted  60  3.118 s   51.96 ms/frame  digests  2  non-blank 22411501 px  blank   0  painted
+44a5c0896c8c1bc31fd437395e39aa76.swf             zlib v15 589x328  12 fps  staged 397  painted  60  1.181 s   19.68 ms/frame  digests 49  non-blank 8389787 px  blank   0  painted
+44b70fc2eb4144f0cb59cf31941b7502.swf             zlib v10 720x480  32 fps  staged   1  painted   1  0.116 s  116.26 ms/frame  digests  1  non-blank  345600 px  blank   0  painted
+49dce3465e844102d7be707238667a65.swf             zlib v15 900x645  24 fps  staged  90  painted  60  2.478 s   41.30 ms/frame  digests  2  non-blank 17829150 px  blank   0  painted
+5c070e95017987e0c087f221478982cf.swf             zlib v15 1280x720  60 fps  staged  41  painted  41  9.464 s  230.82 ms/frame  digests  3  non-blank 37785600 px  blank   0  painted
+60688678aba6b6686b1e84c9d5311683.swf             zlib v15 720x480  60 fps  staged  40  painted  40  2.929 s   73.22 ms/frame  digests  1  non-blank 13824000 px  blank   0  painted
+695f50aa881e7e903d32300a4d5526d3.swf             zlib v10 830x610  45 fps  staged 113  painted  60  8.229 s  137.16 ms/frame  digests  1  non-blank 30378000 px  blank   0  painted
+7793ee01841011d13d68917ec4db94ef.swf             zlib v10 550x400  24 fps  staged 383  painted  60  0.874 s   14.57 ms/frame  digests  2  non-blank 6862500 px  blank   0  painted
+805f98ca1db9ebbff8aa95849cdff02e.swf             zlib v15 1015x864  15 fps  staged  60  painted  60  2.932 s   48.87 ms/frame  digests  1  non-blank 52617600 px  blank   0  painted
+812babff390c558f3520d3d2343cd39c.swf             zlib v8  876x671  24 fps  staged  12  painted   1  0.021 s   20.84 ms/frame  digests  1  non-blank   10201 px  blank   0  painted
+918c274df4f905def24a7a6ad8c8d269.swf             none v3  900x740 29.96875 fps  staged  60  painted  60  2.271 s   37.85 ms/frame  digests  1  non-blank 39960000 px  blank   0  painted
+9a1a10cb32ea8b4cbd33d9dc0f9dace7.swf             zlib v34 1200x730  24 fps  staged  30  painted  30  1.442 s   48.06 ms/frame  digests  1  non-blank 26280000 px  blank   0  painted
+AirLoader.swf                                    zlib v13 500x375  24 fps  staged   1  painted   1  0.005 s    4.59 ms/frame  digests  1  non-blank       0 px  blank   1  no picture yet: frame 1 of 1  tick 0  playing
+MSA2 Rainbow.swf                                 zlib v15 1200x900  24 fps  staged  20  painted  20  2.532 s  126.62 ms/frame  digests  3  non-blank 14040000 px  blank   7  painted
+a7d6844d168ef40a1fbc8c7f2c4ba7c9.swf             zlib v15 900x900  24 fps  staged  38  painted  38  3.544 s   93.27 ms/frame  digests  1  non-blank 30780000 px  blank   0  painted
+ae72508f0784abc7288d18613f51a78c.swf             zlib v15 550x400  20 fps  staged 1753  painted  60  1.595 s   26.58 ms/frame  digests  1  non-blank 13200000 px  blank   0  painted
+af489ca82c981af9d767986c8b09a450.swf             zlib v9  800x600  25 fps  staged  10  painted  10  1.268 s  126.76 ms/frame  digests  1  non-blank 4800000 px  blank   0  painted
+b3f238587a2c64e5d38971c66ab21262.swf             zlib v8  600x400  24 fps  staged 12194  painted   1  0.009 s    8.65 ms/frame  digests  1  non-blank   70138 px  blank   0  painted
+ba06505c56125d3ab6ccfff0cb536b35.swf             none v9  780x500  30 fps  staged  44  painted  44  3.764 s   85.55 ms/frame  digests  1  non-blank 17160000 px  blank   0  painted
+be1cf62fa5a70fca41d8546c33ee324d.swf             zlib v9  750x500  20 fps  staged 3356  painted   1  0.089 s   89.47 ms/frame  digests  1  non-blank  375000 px  blank   0  painted
+caf0a0f92f7ceb3e6d2ab4e2319370cd.swf             zlib v36 500x702  14 fps  staged 353  painted  60  1.136 s   18.93 ms/frame  digests  1  non-blank 21060000 px  blank   0  painted
+ce85a2dc5abd180b708bf9df76676587.swf             zlib v21 1080x1080  60 fps  staged  30  painted  30  0.862 s   28.74 ms/frame  digests  1  non-blank  300000 px  blank   0  painted
+d250b53dd3308ac483905dbaa8188558.swf             zlib v9  900x710  24 fps  staged  63  painted   2  0.113 s   56.71 ms/frame  digests  1  non-blank 1278000 px  blank   0  painted
+dc016cc7411ee803c0feb8c8a4148fdd.swf             none v3  885x682 29.96875 fps  staged  60  painted  60  2.023 s   33.72 ms/frame  digests  1  non-blank 36214200 px  blank   0  painted
+e8e36f4f84b4a5868aefff85faacfdc7.swf             zlib v15 1280x720  12 fps  staged 217  painted  60  3.056 s   50.93 ms/frame  digests  1  non-blank 55296000 px  blank   0  painted
+e9ca61e108a6050cfa9afc9c70d662d7.swf             zlib v10 700x750  30 fps  staged   4  painted   4  0.400 s  100.09 ms/frame  digests  1  non-blank 2100000 px  blank   0  painted
+f04be388ddd8898797dc01cbdccc464e.swf             zlib v10 800x600  30 fps  staged 309  painted  60  1.665 s   27.75 ms/frame  digests  3  non-blank 14627279 px  blank   0  painted
+f87bbefde1ca34eac0cc6f62265206d6.swf             zlib v15 1080x675  24 fps  staged   9  painted   9  0.901 s  100.06 ms/frame  digests  1  non-blank 6561000 px  blank   0  painted
+swf1.swf                                         zlib v8  640x480  40 fps  staged  12  painted  12  0.091 s    7.62 ms/frame  digests  2  non-blank  102510 px  blank   3  painted
+swf2.swf                                         zlib v8  640x480  40 fps  staged  12  painted  12  0.094 s    7.81 ms/frame  digests  2  non-blank  102510 px  blank   3  painted
+swf3.swf                                         zlib v9  640x480  40 fps  staged  12  painted  12  1.756 s  146.29 ms/frame  digests  4  non-blank 1900150 px  blank   1  painted
+swf4.swf                                         zlib v10 640x660  35 fps  staged  12  painted  12  7.972 s  664.33 ms/frame  digests  2  non-blank 5068800 px  blank   0  painted

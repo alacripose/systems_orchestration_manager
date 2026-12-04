@@ -83,7 +83,7 @@ fn main() {
     let mut init_with_attach = 0usize;
     for (id, sprite) in movie.sprites.iter() {
         for tag in &sprite.tags {
-            if let Tag::Actions { instructions, init, sprite: owner } = tag {
+            if let Tag::Actions { instructions, init, sprite: owner, .. } = tag {
                 if !*init {
                     continue;
                 }
