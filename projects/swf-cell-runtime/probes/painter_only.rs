@@ -21,6 +21,10 @@ fn main() {
     let args: Vec<String> = std::env::args().collect();
     let folder = args.get(1).map(String::as_str).unwrap_or("input");
     let want = args.get(2).map(String::as_str).unwrap_or("44b70fc2eb4144f0cb59cf31941b7502.swf");
+    // **A frame cap, because one file in this corpus has 1753 frames and painting every frame of every file is what made
+    // a corpus sweep run for half an hour without finishing.** The cap is a stride, not a truncation: samples are spread
+    // across the whole timeline, so a fault that only appears late is still seen. Pass `0` for every frame.
+    let cap: usize = args.get(3).and_then(|value| value.parse().ok()).unwrap_or(24);
 
     println!("what this renderer's own painter draws, with the family path out of the way\n");
 
@@ -49,7 +53,13 @@ fn main() {
     );
     let mut best: Option<(usize, usize)> = None;
     let mut worst_gap: Vec<(usize, usize, usize)> = Vec::new();
-    for index in 0..movie.frames.len() {
+    let frame_count = movie.frames.len();
+    let stride = if cap == 0 || frame_count <= cap {
+        1
+    } else {
+        frame_count.div_ceil(cap)
+    };
+    for index in (0..frame_count).step_by(stride) {
         let mut canvas =
             swf_cell_runtime::raster::Canvas::new(width.max(1), height.max(1), movie.background);
         let report = swf_cell_runtime::display::paint(&movie, index, &mut canvas);
