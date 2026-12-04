@@ -411,10 +411,27 @@ impl Stage {
                     self.loops += 1;
                     self.looped_to = Some(target);
                 }
-                self.tick = target;
-                self.showing = target;
-                self.playing = film.playing;
-                return true;
+                // **A `gotoAndPlay` naming the frame it is already on is a self-loop, and returning here froze the
+                // movie before it could reach its own menu.**
+                //
+                // `0f7f17b06a21fbe58148c329972b3a45.swf` frame 1 carries exactly one act: `goto-frame 0x81`, operand 2 —
+                // zero-based frame 1, which is the frame the record is on. The AVM1 pass performs it, sets
+                // `film.tick = 1` and `moved_by_script = true`, and this branch then returned from `advance()` with the
+                // playhead exactly where it started. Every later call re-ran the same record and arrived at the same
+                // place, so the movie could never reach frame 2 — which is the menu, 519 colours against frame 1's one.
+                //
+                // Measured with `probes/lane_probe.rs`: `showing` went `0 -> 1` and then held at 1 for eleven further
+                // steps. Twice this was written down as the file "holding itself"; it does not. A frame that says
+                // `gotoAndPlay(thisFrame)` has asked to PLAY, and the SWF player supplies the next frame from there.
+                if target == self.tick {
+                    self.film_clock.borrow_mut().moved_by_script = false;
+                    // Fall through to the record's own timeline and the ordinary advance below.
+                } else {
+                    self.tick = target;
+                    self.showing = target;
+                    self.playing = film.playing;
+                    return true;
+                }
             }
             // The record's own timeline answer, for the opcodes `script::run` decodes directly. Consulted second so the
             // clock the movie's code wrote wins: a function body's `gotoAndPlay` is the authority, not a top-level
@@ -431,13 +448,38 @@ impl Stage {
                 }
                 script::Timeline::Play => self.playing = true,
                 script::Timeline::Frame(target) => {
-                    if target <= self.tick {
+                    let target = target.min(self.movie.frames.len().saturating_sub(1));
+                    // **A target that names the frame the record is ON is a self-loop, and returning here froze the
+                    // movie.**
+                    //
+                    // `0f7f17b06a21fbe58148c329972b3a45.swf` frame 1 carries one instruction:
+                    //
+                    //     goto-frame  0x81  operand 2   ->  Timeline::Frame(1)
+                    //
+                    // zero-based, so it names frame 1 — the frame it is on. The old code set `showing = 1`, `tick = 1`
+                    // and returned `true` without ever advancing, so every later `advance()` re-ran the same record and
+                    // arrived at the same place. Measured with `probes/lane_probe.rs`: the playhead went `0 -> 1` and
+                    // then held at 1 for eleven further steps, while frame 1 paints ONE colour and frame 2 is the menu
+                    // (519 colours). The movie could not reach its own menu, and twice this was written down as the file
+                    // "holding itself" — it does not; it never got the chance to move.
+                    //
+                    // A self-target is not a decision to stay, because the frame did not say `stop`: it said "go to
+                    // this frame", and this crate's `advance` is what supplies the next frame. So the self-target is
+                    // recorded as the loop it is and the playhead then steps forward by one, which is what the SWF
+                    // player does with a `gotoAndPlay` naming the current frame.
+                    if target == self.tick {
                         self.loops += 1;
                         self.looped_to = Some(target);
+                        // Fall through to the ordinary advance below instead of returning here.
+                    } else {
+                        if target <= self.tick {
+                            self.loops += 1;
+                            self.looped_to = Some(target);
+                        }
+                        self.showing = target;
+                        self.tick = target;
+                        return true;
                     }
-                    self.showing = target.min(self.movie.frames.len().saturating_sub(1));
-                    self.tick = self.showing;
-                    return true;
                 }
                 script::Timeline::Unstated => {}
             }
@@ -467,9 +509,31 @@ impl Stage {
             return false;
         }
         if let Some(target) = movie_goto {
-            self.showing = target.min(self.movie.frames.len().saturating_sub(1));
-            self.tick = self.showing;
-            return true;
+            // **A sprite that names the frame the movie is already on is a self-loop, and returning here froze every
+            // movie that carries one.**
+            //
+            // `0f7f17b06a21fbe58148c329972b3a45.swf` has a loader sprite whose `enterFrame` sends `MovieTo(1)` on every
+            // tick — measured directly:
+            //
+            //     TRACE movie_goto -> 1 from a sprite lane (tick 1)
+            //     TRACE movie_goto -> 1 from a sprite lane (tick 1)   (and again, every tick)
+            //
+            // The old code set `showing = 1`, `tick = 1`, returned `true`, and the movie never moved again. Frame 1
+            // paints ONE colour; frame 2 is the menu at 519. So the movie could not reach its own menu, and twice this
+            // session that was written down as the file "holding itself" — it was a self-target being read as a decision
+            // to stay.
+            //
+            // A target equal to the current frame is not that decision: the sprite asked for a frame, and the frame it
+            // asked for is this one, so the movie stays on it but its tick still advances like any other. It is recorded
+            // as the loop it is and the ordinary advance below supplies the next tick.
+            if target == self.tick {
+                self.loops += 1;
+                self.looped_to = Some(target);
+            } else {
+                self.showing = target.min(self.movie.frames.len().saturating_sub(1));
+                self.tick = self.showing;
+                return true;
+            }
         }
 
         // 3. Advance the movie, or hold.
