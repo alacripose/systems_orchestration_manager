@@ -255,3 +255,6 @@ path = "probes/window_verdicts.rs"
 name = "swf-missing-content"
 path = "probes/missing_content.rs"
 
+[[bin]]
+name = "swf-dangling-loops"
+path = "probes/dangling_loops.rs"
