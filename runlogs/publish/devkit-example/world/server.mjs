@@ -728,6 +728,7 @@ const server = Bun.serve({
           if (!agent) return;
           const pad = String(message.pad ?? '').slice(0, 24);
           if (!['note', 'code', 'draw', 'chat'].includes(pad)) return;
+          console.log(`permit got ${pad} nonce=${String(message.nonce ?? '').slice(0, 8)} want=${String(agent.permitNonce?.nonce ?? '').slice(0, 8)}`);
           if (!permitValid(agent, pad, String(message.nonce ?? ''))) {
             socket.send(JSON.stringify({
               type: 'refused',
@@ -738,6 +739,7 @@ const server = Bun.serve({
           }
           agent.permit = { pad, expires_ms: now() + 5 * 60 * 1000 };
           agent.permitNonce = null;
+          console.log(`permit accepted ${pad}`);
           socket.send(JSON.stringify({ type: 'permitted', pad, expires_ms: agent.permit.expires_ms }));
           break;
         }
