@@ -1,0 +1,7 @@
+# a full-screen quad as 2 triangles, in clip space
+-1 -1 0 1
+ 1 -1 0 1
+ 1  1 0 1
+-1 -1 0 1
+ 1  1 0 1
+-1  1 0 1

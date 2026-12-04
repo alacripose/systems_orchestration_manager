@@ -218,3 +218,27 @@ path = "probes/synthetic_shape.rs"
 [[bin]]
 name = "swf-legacy-reader"
 path = "probes/legacy_reader.rs"
+
+[[bin]]
+name = "swf-richest-frame"
+path = "probes/richest_frame.rs"
+
+[[bin]]
+name = "swf-frames-tmp"
+path = "probes/frames_tmp.rs"
+
+[[bin]]
+name = "swf-bitmap-range-tmp"
+path = "probes/bitmap_range_tmp.rs"
+
+[[bin]]
+name = "swf-dark-check-tmp"
+path = "probes/dark_check_tmp.rs"
+
+[[bin]]
+name = "swf-stage-advances"
+path = "probes/stage_advances.rs"
+
+[[bin]]
+name = "swf-window-sweep"
+path = "probes/window_sweep.rs"

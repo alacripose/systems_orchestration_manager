@@ -222,7 +222,17 @@ impl Stage {
                 lanes.insert(*id, lane);
             }
         }
-        let frame_rate = f32::from(movie.header.frame_rate) / 256.0;
+        // **The frame rate is already a real number, and dividing it again is why the window froze on frame 0.**
+        //
+        // `SwfHeader.frame_rate` is read by `reader::read_fixed8`, which divides the stored u16 by 256 — so the field
+        // holds 12.0 for a 12 fps movie, not 3072. This line then divided by 256 a SECOND time, producing 0.046875 fps:
+        // one frame every 21.3 seconds. Measured on `e8e36f4f` (217 frames at 12 fps): the window showed frame 0 and
+        // never advanced, which is exactly what the owner reported as "just a frame".
+        //
+        // The guard below then hid the damage: `if frame_rate > 0.5 && frame_rate < 240.0` replaced the impossible
+        // 0.047 with the 12.0 default, so the movie *looked* configured correctly while the clock was an order of
+        // magnitude wrong. A guard that silently substitutes is not a check.
+        let frame_rate = movie.header.frame_rate;
         // The machine is built over this renderer's own host, so a movie's `gotoAndPlay` moves the stage's clock
         // rather than a stand-in's. `FilmHost` is the display list a script talks to; without it a function body can
         // compute and nothing it computes reaches the picture.
