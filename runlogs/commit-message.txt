@@ -1,89 +1,25 @@
-The gate answers 4 of 4, the 41 windows are a table, and the table is not good news
+Build output leaves the index, so a commit is a commit and not a fifteen-minute walk
 
-Two instructions this round: stay inside the devkit MCP harness, and stop typing in Chinese. Both are now
-carried by instruments rather than by intent.
+Measured before the change: `git add -A` in this office walked **11 GB** of build output — `orchestration-devkit`
+7.9 GB, `runlogs` 1.9 GB — because `projects/swf-cell-runtime/target` carried **1741 tracked files**. A commit
+that takes fifteen minutes is a commit that stops being made, and the last two rounds proved it: one commit ran
+past a ten-minute tool timeout and had to be killed, and the round after it hit a stale `index.lock` left by the
+process that was killed.
 
-THE GATE, ASKED RATHER THAN ASSUMED
+    before     1741 tracked files under projects/swf-cell-runtime/target
+    after         0
 
-`probes/mcp_surface.rs` spoke to the surface for a day and never once called `judge` — the kit's own act
-gate — so the probe was reading the surface while skipping its authority check. It now sends four calls,
-one per rule the framework register names, and compares each answer against what the register says it must
-be:
+The patterns are anchored rather than bare so a source file that merely contains the word is not swallowed:
 
-    judge-allows-a-typed-ticketed-act        held                        held
-    judge-refuses-a-python-candidate         python-shell-refused        held
-    judge-refuses-an-interpolated-command    shell-interpolation-refused held
-    judge-refuses-an-unticketed-act          act-not-ticketed            held
-    4 of 4 gate row(s) answered as the register states
+    target/
+    target-lattice/
+    **/target/
+    **/target-lattice/
+    *.rlib
+    *.rmeta
 
-    9 frames sent, 9 answered, 0 transport refusals
+`orchestration-devkit/target` and `orchestration-devkit/target-lattice` were already untracked (0 files), so the
+new patterns cost nothing there and prevent a future `git add -A` from picking them up.
 
-GETTING THERE COST FOUR FAULTS, ALL IN MY READER, NONE IN THE GATE
-
-The gate refused correctly on the first call. The probe reported `1 of 4` for a while, and every step of
-finding out was a failed read reporting a fault in the thing it was reading — the same pattern the Rule of
-Three names, this time pointed at the devkit itself.
-
-1. **A fresh `BufReader` inside the frame loop.** `BufReader` reads ahead, so the first reader consumed bytes
-   belonging to later frames and then went out of scope, discarding them. Every frame after the first read
-   back empty. Fixed with one reader for the connection.
-2. **`"refusal":null` read as a code.** A held act answers `{"held":true,"refusal":null,...}`; the scan took
-   the four characters `null` for a refusal. Fixed by testing the literal before the quoted form.
-3. **`at + 10` for a nine-character key.** `"refusal"` is 9 bytes, so the scan started one past the opening
-   quote, consumed nothing, and read an empty code. This is the one that lasted longest: three separate
-   measurements (by hand over TCP, by printing the frame into the row, by reading the receipt) all said the
-   frame carried `python-shell-refused` while the parser said `''`. Fixed with `"\"refusal\"".len()` so the
-   arithmetic cannot drift from the key.
-4. **An unrecognised answer printed as the bare words `answered-without-a-verdict`.** A verdict with no
-   frame beside it is a claim a reader cannot check, which is how three correct refusals stayed invisible.
-   The row now carries the frame.
-
-THE 41 WINDOWS, AS A TABLE A PERSON CAN JUDGE
-
-`probes/window_verdicts.rs` reads every capture from the sweep and sorts it by what it contains, because two
-colours in this office are never a movie's own picture:
-
-- `#0c0e11` is the family web-dark ground — window chrome. A capture mostly this colour means the movie's
-  own surface never reached the window.
-- `#a0a0a0` is `[160,160,160]`, the colour `shape::placeholder` invented for a shape whose parse failed. It
-  is not in any file.
-
-    a drawn picture        29
-    flat (a backdrop)       0
-    empty surface           8    the movie's surface did not reach the window
-    FABRICATED              4    a refused shape painted [160,160,160]
-    undecodable             0
-
-    FAKE, by file                          grey      EMPTY, by file                    ground
-    05-157c7a71...swf.png                  89.1%     01-0a1a91b5...swf.png              90.4%
-    12-5c070e95...swf.png                  42.2%     03-0ed73643...swf.png              79.4%
-    28-ba06505c...swf.png                  36.7%     04-0f7f17b0...swf.png              90.8%
-    32-d250b53d...swf.png                  68.6%     06-2bb0165d...swf.png              88.9%
-                                                     07-39b85a97...swf.png              90.6%
-                                                     08-43cd0f38...swf.png              86.2%
-                                                     09-44a5c089...swf.png              80.6%
-                                                     25-ae72508f...swf.png              83.0%
-
-`0f7f17b0` is the file on the owner's title-screen screenshot, and it lands in the empty group. That matches
-the `#0c0e11` measured on it directly. It is not dressed up.
-
-WHAT THE SHARED PICTURE PATH DID, AND WHY IT IS STILL NOT THE ANSWER
-
-`probes/family_picture.rs` calls `swf-import`'s own sequence — `read`, `walk`, `survey`, `placement::timeline`,
-`emit::grid`, `emit::lower` — and never reads a SWF byte itself. On `0f7f17b0`:
-
-    stage 650x900, 24 fps, 13 frames, 705 tags, cell grid 82x57
-    frame 0  2 placements   3720 cells   art 0   native 0x0
-    frame 2 19 placements 768871 cells   art 0   native 0x0
-    frame 3 17 placements 605043 cells   art 0   native 0x0
-    REFUSED native-absent: the lowering produced no raster
-
-Every frame lowers but carries no `Native`, so the shared path has the same gap this renderer has, and the
-probe refuses by name rather than writing the backdrop. That is a finding about the shared crate, recorded
-instead of papered over.
-
-VERIFIED
-
-    30/30 lib tests
-    MCP surface: 9 frames sent, 9 answered, 4/4 gate rows held
-    receipts: orchestration-devkit/reports/mcp-surface.json, projects/swf-cell-runtime/reports/window-verdicts.json
+Nothing is deleted from disk: the artifacts are still there, and a build is still a build. Only the index changes,
+and `git rm -r --cached` is the mechanism that says so rather than a history rewrite.
