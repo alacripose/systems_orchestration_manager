@@ -1,0 +1,40 @@
+{
+  "schema": "swf-cell-runtime.coordination/1",
+  "date": "2026-12-04",
+  "the_owner_s_ruling": "buffy is working on tick/scene streaming so you should focus on ensuring image packages are streamed faithfully instead of grey squares replacing image contents/formats",
+  "the_second_ruling": "continue please remember buffy is also doing work so we should be foxusing on compatibility",
+  "lane_split": {
+    "buffy": "tick and scene streaming - the clock, the tick model, and the order in which scenes are entered",
+    "lattice": "image streaming - bitmap payload formats, faithful texels, and what happens to a format this reader does not hold",
+    "boundary": "this unit did not touch src/stage_live.rs's tick model, the Clock, the Due timeline, or scene ordering."
+  },
+  "measured_compatibility_state": {
+    "buffy_edits_kept": [
+      "probes/attach_draw.rs: added `..` to the `Tag::Actions` destructure so the new `refused` field does not break the pattern",
+      "probes/init_names.rs: added `script_records reported {}` line"
+    ],
+    "why_they_were_needed": "this session added `sprite: Option<u16>` and `refused: Option<String>` to `Tag::Actions`. Buffy's edits were the compatibility fix, not a conflict.",
+    "tree_builds_with_both": true,
+    "tests_with_both": "29 passed, 0 failed"
+  },
+  "the_shared_surface_was_not_disturbed": {
+    "what": "PID 21556, devkit-example.exe, listening on 127.0.0.1:8742 - the streaming workspace surface two harnesses connect to",
+    "why_it_matters": "the binary cannot be replaced while it runs (`Access is denied (os error 5)`), and stopping it would take the shared workspace away from Buffy mid-unit",
+    "what_was_done_instead": "built to a separate target directory (`target-lattice`) so a window could be opened without touching the running server",
+    "refusal_recorded": "rebuild-in-place-refused: the devkit binary is held by the shared stream server"
+  },
+  "a_correction_to_my_own_earlier_work": {
+    "what": "a `fixed_len` table and a `define-function` body skip were added to src/action.rs, and both were wrong in different ways",
+    "fixed_len": "the table itself was right and is kept - it is the family's own (`testport1/crates/swf-import/src/avm1.rs::fixed_len`), and without it `0x81`/`0x99`/`0x9D` were read as length-prefixed when they carry a fixed-width operand inline",
+    "body_skip_was_wrong": "the `define-function` body lives INSIDE the declared payload, which the existing test `a_define_function_record_is_decoded_with_its_length` asserts. The skip pulled body bytes into the payload and made an 8-byte payload report 9. It was removed; the test was right.",
+    "the_end_handling": "`end` was briefly made conditional on a `body_depth` that no path raised. It is back to stopping the walk, which is correct for a record holding one program.",
+    "how_the_corpus_is_counted": "373 instructions this reader produces versus testport1's 10038 on swf1 is NOT settled by this unit. swf1 is one file. The corpus probe (probes/corpus_ingest.rs) reports 17,294 instructions over 23 opcodes across 40 files, which is the instrument that question should be argued against."
+  },
+  "image_fidelity_result": {
+    "before": {"image_characters": 1116, "real_texels": 341, "one_colour": 775, "texels_claimed": 209900458595},
+    "after": {"image_characters": 341, "real_texels": 341, "one_colour": 0, "texels_claimed": 96251731},
+    "refusals_are_named": "jpeg-not-decoded, carrying the size the payload states",
+    "receipt": "reports/image-streaming.json",
+    "commit": "a6d981d"
+  }
+}

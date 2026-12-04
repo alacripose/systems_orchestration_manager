@@ -1,0 +1,49 @@
+{
+  "schema": "swf-cell-runtime.window-verdicts/1",
+  "the_register_rule": "a version is only judged from a window the owner has seen; a verdict with no window behind it is `window-less-verdict` and is withdrawn",
+  "windows_opened": 3,
+  "the_verdicts": {
+    "swf1.swf": {
+      "window": "reports/player-window-swf1.png, 656x547, captured while the process was running",
+      "distinct_colours": 1905,
+      "dominant": "#ffffff at 82.4%",
+      "mid_grey_percent": 3.6,
+      "verdict": "NOT a grey wash. Before this unit mid-grey covered 99.7% of this window; now it covers 3.6% and the picture carries 1905 distinct colours. The file draws.",
+      "caveat": "swf1's frames are largely white and its two JPEGs now refuse; the picture is the file's own lossless art and shapes, not its JPEGs."
+    },
+    "e8e36f4f84b4a5868aefff85faacfdc7.swf": {
+      "window": "reports/window-e8e36f4f.png, 1296x787",
+      "distinct_colours": 1607,
+      "dominant": "#0c0e11 at 90.3%",
+      "mid_grey_percent": 0.2,
+      "refusals": {"jpeg-not-decoded": 87},
+      "verdict": "HONEST HOLE, NOT A PICTURE. This file is 87 JPEGs and nothing else - no text, no sounds, no lossless art. Before this unit it drew 87 grey squares; now it draws 1607 distinct colours over a background. What is visible is the window's chrome and placeholder, not the file's images.",
+      "why_this_is_the_sharpest_measurement": "it isolates the JPEG question completely. A file that is nothing but JPEGs shows exactly what happens to them and nothing else."
+    },
+    "f04be388ddd8898797dc01cbdccc464e.swf": {
+      "window": "reports/window-f04be388.png, 816x667",
+      "distinct_colours": 9,
+      "dominant": "#0c0e11 at 99.9%",
+      "refusals": {"jpeg-not-decoded": 99, "text-not-played": 1775, "sound-not-played": 844, "font-not-played": 8},
+      "verdict": "BLANK, and the JPEGs are not why. 1775 text tags and 8 fonts against 99 JPEGs: this file's screen is made of text, and this renderer has no text at all. Removing the grey squares made that visible instead of hiding it behind 99 false colours."
+    }
+  },
+  "what_the_change_actually_did": {
+    "removed": "the sampled-colour placeholder  -- measured across the corpus: 775 of 1116 image characters were one flat colour",
+    "revealed": "the files whose screens are text, fonts and buttons rather than bitmaps",
+    "the_honest_number": "image characters 1116 -> 341, real texels 341/341, flat 0",
+    "what_is_NOT_claimed": "that the renderer now draws JPEGs. It does not. It refuses them by name, which is the family's rule and the truthful state."
+  },
+  "this_is_a_trade_the_family_rule_requires": {
+    "before": "grey squares: a picture the reader invented, drawn where the file's own picture could not be",
+    "after": "holes: nothing drawn where the format is not held",
+    "why": "testport1/crates/swf-import/src/bitmap.rs: \"A body whose image is absent, unreadable, or whose pixel count disagrees with its stated size is refused by name rather than carried as a stand-in colour.\" and CELL-MEDIA-DECISION M-3: \"A reader that ignores what it does not understand cannot tell a newer package from a corrupted one, and it will display the first while reporting the second as fine.\"",
+    "the_consequence_the_owner_will_see": "files that were 87 grey squares are now mostly background. That is a visible regression in apparent content and a correctness improvement. It cannot be resolved by drawing a colour; it is resolved by a JPEG decoder."
+  },
+  "the_next_real_unit": {
+    "what": "a JPEG decoder, or a decision to carry a dependency for one",
+    "why_it_is_blocked_code_not_defect": "this crate is deliberately zero-dependency so it builds in a guest with no network. symphonia covers audio in testport1; the equivalent here is a decision about whether this crate may take a dependency, and that decision is the owner's.",
+    "what_is_already_true": "the reader names the format, the stated size and the byte count of every JPEG it refuses, so the moment a decoder exists every one of those rows becomes drawable with no further measurement."
+  },
+  "probes_kept": ["probes/window_pixels.rs (swf-window-pixels)", "probes/image_fidelity.rs", "probes/jpeg_dimensions.rs", "probes/mcp_surface.rs"]
+}
