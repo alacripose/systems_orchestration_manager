@@ -69,27 +69,40 @@ fn main() {
             }
         };
 
-        // Count the dangling loops, and how many distinct shapes they sit in.
+        // **Count what can no longer paint, not what merely looks wrong.**
+        //
+        // Before the fix, a loop named a fill index and the shape resolved it at paint time, so an index past the end of
+        // a replaced array meant the loop could not be drawn. `loop_.fill_style` now carries the style captured when the
+        // contour closed, so an out-of-range INDEX is harmless: the loop still paints. Counting indices would therefore
+        // report the defect as unchanged while it was actually fixed — measured exactly that way on the first run after
+        // the fix, where `dangling` stayed at 23696 and `loops the painter skipped` fell from 13536 to 10.
+        //
+        // So both are counted and kept apart:
+        //   `stale_index`   the index is out of range of the shape's current array (harmless now, historically fatal)
+        //   `unpaintable`   the loop has no captured style, so nothing can draw it (the real defect)
         let mut total_loops = 0usize;
-        let mut dangling_loops = 0usize;
-        let mut dangling_shapes = 0usize;
+        let mut stale_index = 0usize;
+        let mut unpaintable = 0usize;
+        let mut stale_shapes = 0usize;
         for shape in movie.shapes.values() {
             total_loops += shape.loops.len();
-            let bad = shape
-                .loops
-                .iter()
-                .filter(|loop_| loop_.fill.map(|fill| fill >= shape.fills.len()).unwrap_or(false))
-                .count();
-            if bad > 0 {
-                dangling_shapes += 1;
-                dangling_loops += bad;
+            let mut stale_here = 0usize;
+            for loop_ in &shape.loops {
+                let stale = loop_.fill.map(|fill| fill >= shape.fills.len()).unwrap_or(false)
+                    || loop_.line.map(|line| line >= shape.lines.len()).unwrap_or(false);
+                if stale {
+                    stale_here += 1;
+                }
+                // A loop that names a style but carries no captured copy of it cannot paint at all.
+                let named = loop_.fill.is_some() || loop_.line.is_some();
+                if named && loop_.fill_style.is_none() && loop_.line_style.is_none() {
+                    unpaintable += 1;
+                }
             }
-            let bad_line = shape
-                .loops
-                .iter()
-                .filter(|loop_| loop_.line.map(|line| line >= shape.lines.len()).unwrap_or(false))
-                .count();
-            dangling_loops += bad_line;
+            if stale_here > 0 {
+                stale_shapes += 1;
+                stale_index += stale_here;
+            }
         }
 
         // What those loops cost in painted pixels: paint each frame and sum the unpainted count the painter reports.
@@ -109,8 +122,8 @@ fn main() {
             truncate(&name, 48),
             movie.shapes.len(),
             total_loops,
-            dangling_loops,
-            dangling_shapes,
+            stale_index,
+            stale_shapes,
             painted
         );
         rows.push(Row {
@@ -118,65 +131,69 @@ fn main() {
             kind: "read".to_string(),
             shapes: movie.shapes.len(),
             loops: total_loops,
-            dangling_loops,
-            dangling_shapes,
-            unpainted,
+            stale_index,
+            stale_shapes,
+            unpaintable,
             painted,
         });
     }
 
     let read: Vec<&Row> = rows.iter().filter(|row| row.kind == "read").collect();
-    let with_defect = read.iter().filter(|row| row.dangling_loops > 0).count();
+    let with_defect = read.iter().filter(|row| row.unpaintable > 0).count();
     let loops: usize = read.iter().map(|row| row.loops).sum();
-    let dangling: usize = read.iter().map(|row| row.dangling_loops).sum();
+    let stale: usize = read.iter().map(|row| row.stale_index).sum();
     let shapes: usize = read.iter().map(|row| row.shapes).sum();
-    let bad_shapes: usize = read.iter().map(|row| row.dangling_shapes).sum();
-    let unpainted: usize = read.iter().map(|row| row.unpainted).sum();
+    let bad_shapes: usize = read.iter().map(|row| row.stale_shapes).sum();
+    let unpaintable: usize = read.iter().map(|row| row.unpaintable).sum();
 
     println!();
-    println!("  files read              {}", read.len());
-    println!("  files with the defect   {with_defect}");
-    println!("  shapes                  {shapes}");
-    println!("  shapes holding one      {bad_shapes}");
-    println!("  loops                   {loops}");
-    println!("  loops that dangle       {dangling}   ({:.1}%)", 100.0 * dangling as f64 / loops.max(1) as f64);
-    println!("  loops the painter skipped {unpainted}");
+    println!("  files read                    {}", read.len());
+    println!("  files a loop cannot paint in  {with_defect}");
+    println!("  shapes                        {shapes}");
+    println!("  shapes holding a stale index  {bad_shapes}");
+    println!("  loops                         {loops}");
+    println!("  loops with a stale index      {stale}   (harmless with a captured style)");
+    println!(
+        "  loops that CANNOT paint       {unpaintable}   ({:.2}%)",
+        100.0 * unpaintable as f64 / loops.max(1) as f64
+    );
 
     // The files where it costs most, named so the worst are not buried in a total.
-    let mut worst: Vec<&&Row> = read.iter().filter(|row| row.dangling_loops > 0).collect();
-    worst.sort_by_key(|row| std::cmp::Reverse(row.dangling_loops));
+    let mut worst: Vec<&&Row> = read.iter().filter(|row| row.unpaintable > 0).collect();
+    worst.sort_by_key(|row| std::cmp::Reverse(row.unpaintable));
     println!();
-    println!("  the worst files:");
+    println!("  the worst files, by loops that cannot paint:");
     for row in worst.iter().take(10) {
         println!(
-            "    {:<48} {:>5} dangling loop(s) in {:>3} shape(s)",
+            "    {:<48} {:>5} unpaintable loop(s) in {:>3} shape(s)",
             truncate(&row.name, 48),
-            row.dangling_loops,
-            row.dangling_shapes
+            row.unpaintable,
+            row.stale_shapes
         );
     }
     if worst.is_empty() {
-        println!("    (none - the defect does not appear in this folder)");
+        println!("    (none - every loop in this folder carries a style it can paint with)");
     }
 
-    // The receipt.
-    let mut json = String::from("{\n  \"schema\": \"swf-cell-runtime.dangling-loops/2\",\n");
+    // The receipt. The two numbers are named for what they are: a stale index is harmless now that a loop carries its
+    // own style, and `unpaintable` is the real defect count.
+    let mut json = String::from("{\n  \"schema\": \"swf-cell-runtime.dangling-loops/3\",\n");
     json.push_str(&format!("  \"folder\": \"{folder}\",\n"));
     json.push_str(&format!("  \"files\": {},\n", read.len()));
-    json.push_str(&format!("  \"files_with_the_defect\": {with_defect},\n"));
+    json.push_str(&format!("  \"files_with_an_unpaintable_loop\": {with_defect},\n"));
     json.push_str(&format!("  \"shapes\": {shapes},\n"));
-    json.push_str(&format!("  \"shapes_holding_a_dangling_loop\": {bad_shapes},\n"));
+    json.push_str(&format!("  \"shapes_holding_a_stale_index\": {bad_shapes},\n"));
     json.push_str(&format!("  \"loops\": {loops},\n"));
-    json.push_str(&format!("  \"loops_that_dangle\": {dangling},\n"));
-    json.push_str(&format!("  \"loops_the_painter_skipped\": {unpainted},\n"));
+    json.push_str(&format!("  \"loops_with_a_stale_index\": {stale},\n"));
+    json.push_str(&format!("  \"loops_that_cannot_paint\": {unpaintable},\n"));
     json.push_str("  \"rows\": [\n");
     let body: Vec<String> = rows
         .iter()
         .map(|row| {
             format!(
                 "    {{\"file\": {:?}, \"kind\": {:?}, \"shapes\": {}, \"loops\": {}, \
-                 \"dangling_loops\": {}, \"dangling_shapes\": {}, \"loops_unpainted\": {}, \"painted\": {}}}",
-                row.name, row.kind, row.shapes, row.loops, row.dangling_loops, row.dangling_shapes, row.unpainted,
+                 \"stale_index_loops\": {}, \"stale_index_shapes\": {}, \"unpaintable_loops\": {}, \"painted\": {}}}",
+                row.name, row.kind, row.shapes, row.loops, row.stale_index, row.stale_shapes, row.unpaintable,
                 row.painted
             )
         })
@@ -194,9 +211,9 @@ struct Row {
     kind: String,
     shapes: usize,
     loops: usize,
-    dangling_loops: usize,
-    dangling_shapes: usize,
-    unpainted: usize,
+    stale_index: usize,
+    stale_shapes: usize,
+    unpaintable: usize,
     painted: usize,
 }
 
@@ -207,9 +224,9 @@ impl Row {
             kind: "refused".to_string(),
             shapes: 0,
             loops: 0,
-            dangling_loops: 0,
-            dangling_shapes: 0,
-            unpainted: 0,
+            stale_index: 0,
+            stale_shapes: 0,
+            unpaintable: 0,
             painted: 0,
         }
     }

@@ -211,25 +211,40 @@ impl Canvas {
         // would blend its alpha twice and darken both loops.
         let mut painted_fills: Vec<usize> = Vec::new();
         for loop_ in &shape.loops {
+            // **The loop's own captured style is the authority, not an index into the shape's array.**
+            //
+            // `loop_.fill_style` was resolved when the contour closed, so it survives a `newstyles` record that replaces
+            // the array. Looking the index up here is what made a dangle visible: `shape.fills.get(fill)` returned
+            // `None`, `unwrap_or(true)` treated that as unpainted, and the loop was skipped. Measured before this
+            // change: 23696 of 238608 loops across the corpus, 9.9%, in 22 of 41 files.
+            //
+            // The index is still what groups sibling loops, because loops of one fill are crossed together as one
+            // non-zero-winding region — the grouping is by index below and is unchanged.
             match (loop_.fill, loop_.line) {
-                (Some(fill), _) => {
-                    if shape
-                        .fills
-                        .get(fill)
-                        .map(|style| style.unpainted.is_some())
-                        .unwrap_or(true)
-                    {
+                (Some(_), _) => {
+                    let style = match &loop_.fill_style {
+                        Some(style) => style,
+                        // No captured style: the loop named a fill the shape never held even at its own record, which
+                        // is a malformed file rather than a dangling index. Reported, not faked.
+                        None => {
+                            report.loops_unpainted += 1;
+                            continue;
+                        }
+                    };
+                    if style.unpainted.is_some() {
                         report.loops_unpainted += 1;
                         continue;
                     }
                 }
-                (None, Some(line)) => {
-                    if shape
-                        .lines
-                        .get(line)
-                        .map(|style| style.unpainted.is_some())
-                        .unwrap_or(true)
-                    {
+                (None, Some(_)) => {
+                    let style = match &loop_.line_style {
+                        Some(style) => style,
+                        None => {
+                            report.loops_unpainted += 1;
+                            continue;
+                        }
+                    };
+                    if style.unpainted.is_some() {
                         report.loops_unpainted += 1;
                         continue;
                     }
@@ -258,8 +273,11 @@ impl Canvas {
                     //
                     // The image is drawn through `fill_image` with the fill's own matrix composed under the placement's,
                     // because a bitmap fill's matrix maps texel space into the shape's local coordinates.
-                    if std::env::var("FILL_TRACE").is_ok() { eprintln!("TRACE fill_shape fill {} bitmap {:?} loops {}", fill, shape.fills[fill].fill_bitmap.map(|(b,_)| b), shape.loops.len()); }
-                    if let Some((bitmap_id, fill_matrix)) = shape.fills[fill].fill_bitmap {
+                    if std::env::var("FILL_TRACE").is_ok() { eprintln!("TRACE fill_shape fill {} loops {}", fill, shape.loops.len()); }
+                    // The captured style, never `shape.fills[fill]`: that index is the one a `newstyles` record can
+                    // strand, and indexing with it directly panics on the files where it does.
+                    let captured = loop_.fill_style.as_ref();
+                    if let Some((bitmap_id, fill_matrix)) = captured.and_then(|style| style.fill_bitmap) {
                         match images.get(&bitmap_id) {
                             Some(image) => {
                                 if std::env::var("FILL_TRACE").is_ok() { eprintln!("TRACE drawing bitmap {} {}x{} onto {}x{}", bitmap_id, image.width, image.height, self.width, self.height); }
@@ -294,7 +312,9 @@ impl Canvas {
                             }
                         }
                     }
-                    let rgba = shape.fills[fill].rgba;
+                    // The colour comes from the loop's own captured style, for the same reason: the array index is the
+                    // thing a restatement can invalidate, and this value cannot be invalidated by anything.
+                    let rgba = captured.map(|style| style.rgba).unwrap_or([0, 0, 0, 0]);
                     let siblings: Vec<&crate::shape::Loop> = shape
                         .loops
                         .iter()
@@ -314,8 +334,17 @@ impl Canvas {
                 }
                 None => {
                     report.loops_painted += 1;
-                    if let Some(line) = loop_.line {
-                        let style = shape.lines[line];
+                    if loop_.line.is_some() {
+                        // The captured line style, for the same reason as the fill: `shape.lines[line]` panics once a
+                        // `newstyles` record has replaced the array under a loop that was closed before it. Measured:
+                        // this exact index panicked with `index out of bounds: the len is 0 but the index is 0`.
+                        let style = match &loop_.line_style {
+                            Some(style) => style,
+                            None => {
+                                report.loops_unpainted += 1;
+                                continue;
+                            }
+                        };
                         let half = (style.width / TWIPS_PER_PIXEL / 2.0).max(0.35);
                         let points = &loop_.points;
                         if points.len() < 2 {
