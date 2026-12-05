@@ -561,15 +561,16 @@ impl Render for Player {
         // The list is the stub view the owner asked for: double-clicking the player, or a shortcut to it, opens this and
         // shows every `.swf` the player can find.
         //
-        // **The picture is CLIPPED to the window and drawn at its own size.** The window is sized once, from whichever file
-        // it opened on, and `reload` never resizes it — so stepping to a movie with a different stage geometry draws a
-        // picture bigger than the window. Measured: `0a1a91b5` is 590x878 and `swf4` is 640x660, so `<<` from the first reel
-        // either overflows or under-fills depending on which way the sizes differ. gpui terminated the process with
-        // `STATUS_ACCESS_VIOLATION` on exactly that transition in the click test, and a mouse would hit the same crash.
+        // **The picture is scaled to FIT the window, and it was not.**
         //
-        // `.overflow_hidden()` is the honest fix rather than resizing the window: a player that resized itself on every step
-        // would jump around the desktop, and a picture clipped to the frame is what a person expects. The stage's true size
-        // is still in the bar, so nothing is hidden about the movie — only the pixels outside the frame are.
+        // It used to be drawn at the movie's own stage size inside a window sized once from the first file. Measured: the
+        // corpus has `590x878`, `650x900`, `1200x1215` and `1280x752` stages, and the window is 900x700 — so `2bb0165d` at
+        // 1200x1215 had most of itself cut off with no way to see it. `.overflow_hidden()` was added first and only stopped
+        // the crash; it did not make the movie visible.
+        //
+        // `ObjectFit::ScaleDown` is the right fit rather than `Contain`: it shrinks a movie too big for the window and leaves
+        // a smaller one at its exact native size, so the many small corpus files are not blown up and blurred. That matters
+        // because this player is used to judge whether a renderer is faithful, and a rescaled picture is not the picture.
         let picture = match (&self.picture, self.stage.as_ref()) {
             (Some(image), Some(stage)) => div()
                 .flex()
@@ -577,9 +578,11 @@ impl Render for Player {
                 .justify_center()
                 .flex_grow()
                 .w_full()
+                .min_h(px(0.0))
                 .overflow_hidden()
                 .child(
                     gpui::img(ImageSource::Render(image.clone()))
+                        .object_fit(gpui::ObjectFit::ScaleDown)
                         .w(px(stage.width() as f32))
                         .h(px(stage.height() as f32)),
                 ),
@@ -953,9 +956,20 @@ pub fn run(start: Option<PathBuf>) -> Result<(), String> {
     };
 
     Application::new().run(move |cx: &mut App| {
+        // **The window is sized to the movie but capped to the display, and the cap is the fix.**
+        //
+        // It used to be `width.max(480) x height + 28`, so a 1200x1215 movie asked for a 1200x1243 window on a 1024x768
+        // screen and the window was larger than the desktop — which is how a person ends up with a movie they cannot see and
+        // a title bar off the top of the screen. `Bounds::centered` clamps nothing.
+        //
+        // The cap leaves room for the bar (30px) and the taskbar, so the picture's `ObjectFit::ScaleDown` has a window it can
+        // actually fit inside.
         let bounds = Bounds::centered(
             None,
-            size(px(width.max(480.0)), px(height.max(320.0) + 28.0)),
+            size(
+                px(width.clamp(480.0, 1000.0)),
+                px((height + 30.0).clamp(320.0, 720.0)),
+            ),
             cx,
         );
         let focus = cx.focus_handle();
