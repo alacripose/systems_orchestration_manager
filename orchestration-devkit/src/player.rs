@@ -401,12 +401,50 @@ impl Render for Player {
         // `Stage::paint()` returning exactly 2340000 bytes (650x900x4) from the family path. The picture existed and the
         // window never asked for it.
         //
-        // A stage opened before the window has a frame to show from the first moment. Painting it here also means a
-        // HELD movie (one that stops itself) still shows its frame, which is the case the `!self.stage.held` guard would
-        // otherwise hide.
-        if self.picture.is_none() {
+        // **A stage, if one is loaded, has a frame to show from the first moment.**
+        //
+        // This exists because the window used to open blank: `repaint()` was only called from inside the `due > 0` branch, so
+        // until the first tick arrived it drew "paint pending" over the window's own background. Painting here also means a
+        // HELD movie (one that stops itself) still shows its frame.
+        //
+        // **But only when a stage exists, and that guard was missing.** With no movie loaded, `repaint()` returns early and
+        // leaves `picture` as `None` — so this branch re-ran in every frame, forever. Measured on the stub view with nothing
+        // playing: **6.72 seconds of CPU in 15** (45%), for a window showing a static list. A player that burns half a core
+        // to display a file listing is not idle, it is spinning.
+        //
+        // The list needs no paint: it is drawn from `reels`, which only changes when a file is chosen. So there is nothing to
+        // ask for again once it is up.
+        if self.picture.is_none() && self.stage.is_some() {
             self.repaint();
             cx.notify();
+        }
+        // **A finished movie must stop asking for frames.**
+        //
+        // `advance()` returns false when the playhead cannot move — the last frame of a non-looping movie, or a movie that
+        // held itself. The loop below `break`s on that, but `self.playing` stayed true, so the render kept scheduling a next
+        // frame and kept calling `offer` for a movie that would never advance again. Measured: **1.17 seconds of CPU in 15**
+        // on a 3-frame movie that finished in about a tenth of a second.
+        //
+        // Setting `playing` false is what a transport does at the end of a film, and the bar says so rather than claiming to
+        // still be playing. `r` restarts, and `space` resumes if the movie can still move.
+        if self.playing {
+            let finished = self
+                .stage
+                .as_ref()
+                .map(|stage| stage.finished || stage.held)
+                .unwrap_or(false);
+            if finished {
+                self.playing = false;
+                let stage_status = self
+                    .stage
+                    .as_ref()
+                    .map(|stage| stage.status())
+                    .unwrap_or_default();
+                // Only speak when something changed, or the status would be rewritten on every render.
+                if self.status != stage_status {
+                    self.status = stage_status;
+                }
+            }
         }
         // The clock is asked, not assumed. A repaint that finds nothing due advances nothing, which is what stops the
         // window from counting frames on its own.
@@ -939,17 +977,29 @@ pub fn run(start: Option<PathBuf>) -> Result<(), String> {
         .as_ref()
         .and_then(|wanted| reels.iter().position(|reel| reel == wanted))
         .unwrap_or(0);
-    let path = first
-        .clone()
-        .or_else(|| reels.get(at).cloned())
-        .unwrap_or_else(|| root.join("-- no .swf found --"));
+    // **With no file named, the window opens on the LIST and loads nothing.**
+    //
+    // It used to fall back to `reels.get(at)` and open the first movie anyway, so double-clicking `PLAY.cmd` — the one action
+    // whose purpose is "let me choose" — immediately started playing whatever sorted first. Measured: launching with only a
+    // folder passed in began a 108-frame movie (`0a1a91b5`), and the file list was never on screen at all.
+    //
+    // `path` still needs a value because the bar shows a name; an empty one is honest, and `show_reel` fills it in when a file
+    // is chosen with a click or a key.
+    let path = match first.clone() {
+        Some(named) => named,
+        None => PathBuf::new(),
+    };
 
     // A file that will not open is shown as unopened, not refused: the list is still worth a window.
     let opened = std::fs::read(&path).ok().and_then(|bytes| Stage::open(&bytes).ok());
     let frame_rate = opened.as_ref().map(|stage| stage.frame_rate).unwrap_or(24.0);
     let width = opened.as_ref().map(|stage| stage.width() as f32).unwrap_or(560.0);
     let height = opened.as_ref().map(|stage| stage.height() as f32).unwrap_or(420.0);
-    let status = if opened.is_none() {
+    // A named file that will not open is shown as unopened, not refused: the list is still worth a window. With no file
+    // named there is nothing to fail to open, and the bar says what to do instead of reporting an empty path as an error.
+    let status = if path.as_os_str().is_empty() {
+        format!("{} file(s)  click one, or press n", reels.len())
+    } else if opened.is_none() {
         format!("could not open {}  {} file(s) listed", path.display(), reels.len())
     } else {
         String::new()
