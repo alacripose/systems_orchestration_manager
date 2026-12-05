@@ -594,6 +594,8 @@ fn stage_tag(code: u16, body: &[u8]) -> Result<Tag, Refusal> {
         33 => match crate::text::read(body, true) {
             Ok(text) => Ok(Tag::Text(text)),
             Err(refusal) => Ok(Tag::Unsupported(refusal.code)),
+            Ok(text) => Ok(Tag::Text(text)),
+            Err(refusal) => Ok(Tag::Unsupported(refusal.code)),
         },
         // **`DefineEditText` is a LIVE field, and it stays named as a gap.** Its text is assigned by ActionScript at runtime
         // and is not in this body: what the tag carries is the box, the font, the colour and an initial string that a
