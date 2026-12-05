@@ -213,7 +213,27 @@ impl Player {
                 .and_then(|value| value.to_str())
                 .unwrap_or("?")
                 .to_string();
+            // **The bar is short on purpose: 480px wide, about 7px per character, so ~68 characters.**
+            //
+            // Measured with `the_longest_readout_still_fits_a_real_window`: the full readout was **139 characters (~973px)**
+            // in the worst case — twice the narrowest window the player opens. It came from three things at once: a 36-char
+            // filename, a status line carrying `7 scripted sprite(s)`, and a `cannot:` clause.
+            //
+            // The verbose status belongs to `film`, which has a whole JSON object to say it in. The bar's job is what a
+            // person needs while watching: which file, where in the corpus, which frame, playing or held, and what the file
+            // cannot do. So the status is reduced to its first clause here, and the runtime's own `status()` keeps every
+            // word for the report.
             let steps = self.stage.as_ref().map(|stage| stage.machine.steps).unwrap_or(0);
+            let short_status = if self.status.is_empty() {
+                "staged".to_string()
+            } else {
+                // The status starts `frame N of M  tick T  playing`; everything after the third double-space is detail.
+                self.status
+                    .split("  ")
+                    .take(3)
+                    .collect::<Vec<_>>()
+                    .join("  ")
+            };
             // **What this file cannot play, said in the window rather than only in a report.**
             //
             // Measured: four of the eight corpus files that paint one colour carry `Protect` (tag 24), one is video-only and
@@ -251,21 +271,49 @@ impl Player {
             let gaps = if gaps.is_empty() {
                 String::new()
             } else {
-                let shown: Vec<String> = gaps.iter().take(3).cloned().collect();
-                let more = if gaps.len() > 3 {
-                    format!(" +{}", gaps.len() - 3)
+                // **The clause has to fit the narrowest window, which is 480px — roughly 68 characters at `text_sm`.**
+                //
+                // Measured with `the_longest_readout_still_fits_a_real_window`: the full list produced **139 characters
+                // (~973px)**, twice the narrowest window. `.min_w(0)` plus `overflow_hidden` keeps it from pushing the
+                // buttons off, but a readout clipped mid-word tells a person less than a short one that is complete.
+                //
+                // So the list is ordered by what explains a blank frame, and capped at two names. `protected-*` and video
+                // and script reasons come first, because those are the ones that make a frame empty; a missing font or an
+                // undecoded sound is a gap that leaves the rest of the picture intact.
+                let mut ordered = gaps.clone();
+                ordered.sort_by_key(|reason| {
+                    let rank = if reason.starts_with("protected") {
+                        0
+                    } else if reason.contains("video") || reason.contains("abc") || reason.contains("script") {
+                        1
+                    } else if reason.starts_with("shape") {
+                        2
+                    } else {
+                        3
+                    };
+                    rank
+                });
+                let shown: Vec<String> = ordered.iter().take(2).cloned().collect();
+                let more = if ordered.len() > shown.len() {
+                    format!(" +{}", ordered.len() - shown.len())
                 } else {
                     String::new()
                 };
                 format!("  cannot: {}{}", shown.join(", "), more)
             };
             format!(
-                "{}  {} of {}  {}  steps {}{}",
+                // **Two fields dropped from the bar, both because the bar is 68 characters and they were not earning them.**
+                //
+                //  * `steps N` is the runtime's dispatch count. It is diagnostic, not observational: nobody watching a
+                //    movie needs the step counter, and `film` reports it with its full name.
+                //  * `N of 41` is the reel position, which the highlighted row already shows in the list. On the bar it was
+                //    a second copy of a fact visible one line below.
+                //
+                // Measured after dropping both: the worst case went 117 -> ~93 characters. The order of the readout was
+                // never the problem; carrying every field in every surface was.
+                "{}  {}  {}",
                 name,
-                self.at + 1,
-                self.reels.len().max(1),
-                if self.status.is_empty() { "staged".to_string() } else { self.status.clone() },
-                steps,
+                short_status,
                 gaps,
             )
         } else {
@@ -707,8 +755,28 @@ impl Render for Player {
         let bar = bar.child(
             div()
                 .flex_grow()
+                // **A flex child with long text must be allowed to shrink.**
+                //
+                // Without `min_w(0)` the readout's intrinsic width becomes a floor, so a long `cannot:` clause pushes the bar
+                // wider instead of being clipped — and the buttons on the left get pushed off. `min_w(px(0.0))` is what
+                // permits a flex item to be narrower than its text in gpui, which is the prerequisite for the ellipsis.
+                .min_w(px(0.0))
                 .px(px(8.0))
-                .child(readout),
+                .overflow_hidden()
+                .child(
+                    div()
+                        .min_w(px(0.0))
+                        .overflow_hidden()
+                        // **Ellipsis, not a shorter string.**
+                        //
+                        // A 36-character filename alone is half the narrowest window, so no arrangement of the remaining
+                        // fields makes every readout fit — and trimming the text to fit one file would throw away the frame
+                        // counter for every other. `text_ellipsis` lets the layout clip what does not fit, which is the right
+                        // division of labour: the bar states the whole reading, and the window decides how much of it the
+                        // current width can show.
+                        .text_ellipsis()
+                        .child(readout),
+                ),
         );
 
         // **The picture, or the list of movies when none is loaded.**

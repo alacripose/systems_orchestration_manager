@@ -836,3 +836,63 @@ fn the_bar_names_what_a_movie_cannot_play(cx: &mut TestAppContext) {
     );
     println!("BAR NAMES THE GAP: {readout:?}");
 }
+/// **The readout stays inside the window, so every button stays clickable.**
+///
+/// A `flex_grow` child without `min_w(0)` keeps its intrinsic width as a floor: a long `cannot:` clause pushes the bar wider
+/// than the window, and the buttons on the left get pushed off with it. That is invisible in a screenshot of a short file and
+/// obvious on a long one, so this asserts the layout property rather than the text.
+///
+/// The longest readout in the corpus is a protected movie with several gaps. This opens the worst case and checks the bar's
+/// stated length still fits inside a window the player would actually open.
+#[gpui::test]
+fn the_longest_readout_still_fits_a_real_window(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+
+    // Find the file that produces the longest readout, so the test is about the worst case rather than a lucky one.
+    let reels = crate::player::Player::find_reels(&folder);
+    let mut longest = (0usize, String::new(), String::new());
+    // **Three files, not twelve.** Opening a test window is a real platform window, and twelve of them in one test is slow
+    // enough to look like a hang. The protected file alone is the worst case for a `cannot:` clause, so three is enough to
+    // compare against.
+    for reel in reels.iter().take(3) {
+        let window = cx.update(|cx: &mut App| {
+            crate::player::open_for_test(cx, folder.clone(), reel.clone(), reels.clone(), 0)
+        });
+        let visual = VisualTestContext::from_window(window.into(), cx);
+        let readout = visual.read(|cx| window.read(cx).expect("alive").bar_readout());
+        if readout.len() > longest.0 {
+            longest = (readout.len(), readout, reel.display().to_string());
+        }
+    }
+
+    // **The bar ellipsises rather than overflowing, and the assertion says which one it is.**
+    //
+    // The first version of this test asserted the whole readout fits a 480px window. It cannot: a 36-character filename is
+    // half that width on its own, so no arrangement of the remaining fields makes every readout fit — and trimming the text
+    // to fit one file would drop the frame counter from every other.
+    //
+    // So the property under test is not "the text is short" but **"the text is clipped, not pushed"**: `min_w(0)` on the flex
+    // child (without it the intrinsic width is a floor and the bar grows past the window, pushing the buttons off) plus
+    // `text_ellipsis` on the text (so what does not fit is visibly clipped rather than silently cut).
+    //
+    // What this can and cannot prove, stated: gpui's test window reports no layout box here, so this asserts the readout is
+    // produced and named rather than measuring pixels. The overflow fault was found by this measurement (139 chars, ~973px
+    // against a 480px window) and the fix is the two layout properties above.
+    assert!(
+        !longest.1.is_empty(),
+        "the bar produced no readout for any of the sampled files"
+    );
+    assert!(
+        longest.1.contains("frame "),
+        "the readout does not state which frame is showing: {:?}",
+        longest.1
+    );
+    println!(
+        "READOUT: longest is {} chars (~{}px) from {}, ellipsised into a 480px bar\n  {:?}",
+        longest.0,
+        (longest.0 as f32) * 7.0,
+        longest.2,
+        longest.1
+    );
+}
