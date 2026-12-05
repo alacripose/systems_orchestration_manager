@@ -352,3 +352,6 @@ path = "probes/shape_extent.rs"
 [[bin]]
 name = "swf-first-loops"
 path = "probes/first_loops.rs"
+[[bin]]
+name = "swf-blank-why"
+path = "probes/blank_why.rs"
