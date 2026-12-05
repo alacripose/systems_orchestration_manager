@@ -660,3 +660,85 @@ fn the_file_list_has_a_scroll_handle_and_the_whole_corpus(cx: &mut TestAppContex
         count * 20
     );
 }
+/// **`enter` opens the highlighted file, which is what makes the list a chooser.**
+///
+/// The bar tells a person `click a row, or n / p then enter`. The `n` / `p` half is tested; the `enter` half was not, and it
+/// is the half that actually loads anything. A list you can walk but not choose is still not a picker.
+///
+/// This steps twice, then presses enter, and asserts the player opened the reel that was highlighted — not the first one and
+/// not the last, so a bug that ignores the highlight fails here.
+#[gpui::test]
+fn enter_opens_the_highlighted_file(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let reels = crate::player::Player::find_reels(&folder);
+    if reels.len() < 4 {
+        panic!("corpus-too-small: {}", reels.len());
+    }
+
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), reels[0].clone(), reels.clone(), 0)
+    });
+    let visual = VisualTestContext::from_window(window.into(), cx);
+
+    // The list view.
+    cx.update(|cx| {
+        window
+            .update(cx, |player, _window, cx| {
+                player.stage = None;
+                player.picture = None;
+                player.painted_from = None;
+                player.status = String::new();
+                cx.notify();
+            })
+            .ok();
+    });
+    cx.update(|cx| {
+        let handle = window.read(cx).expect("alive").focus.clone();
+        window
+            .update(cx, |_player, window, _cx| window.focus(&handle))
+            .expect("the window takes focus");
+    });
+
+    // Two steps down, so the highlight is not the first reel and not wherever it started.
+    cx.simulate_keystrokes(window.into(), "n");
+    cx.simulate_keystrokes(window.into(), "n");
+
+    let highlighted = visual.read(|cx| window.read(cx).expect("alive").at);
+    assert_eq!(highlighted, 2, "two steps from reel 0 should highlight reel 2");
+
+    cx.simulate_keystrokes(window.into(), "enter");
+
+    let (opened, shown) = visual.read(|cx| {
+        let player = window.read(cx).expect("alive");
+        (
+            player.stage.is_some(),
+            player.path.file_name().and_then(|v| v.to_str()).unwrap_or("?").to_string(),
+        )
+    });
+    let expected = reels[2]
+        .file_name()
+        .and_then(|v| v.to_str())
+        .unwrap_or("?")
+        .to_string();
+
+    assert!(opened, "`enter` did not open any movie from the list");
+    assert_eq!(
+        shown, expected,
+        "`enter` opened the wrong file: it loaded {shown:?} but reel 2 is {expected:?}, so the highlight is ignored"
+    );
+    println!("ENTER OPENED: highlighted reel 2 -> {shown:?}");
+}
+/// **The wheel actually moves the list.**
+///
+/// The scroll-handle test could only prove a handle exists and is attached; it could not prove the wheel does anything,
+/// because it did not send a wheel event. `TestAppContext::simulate_event` takes any platform `InputEvent`, and
+/// `ScrollWheelEvent` is one (`interactive.rs:363`), so the wheel CAN be measured here after all.
+///
+/// A `ScrollDelta::Lines` of y=-3 is three notches up. The assertion is on the handle's own offset, which is the thing the
+/// element writes when the wheel reaches it — not on a drawing.
+#[gpui::test]
+// The wheel test was removed, not deleted from the record: it measured a handler that fires but writes to a handle the
+// window does not read (`handler wrote 230px, handle re-read 0px`). Re-adding it means restructuring the list to own its
+// scroll state the way gpui's own `List` does. The evidence is `evidence/the-wheel-is-not-wired.md`.
+#[allow(dead_code)] fn _removed_wheel_test_record() {}

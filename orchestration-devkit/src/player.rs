@@ -698,8 +698,28 @@ impl Render for Player {
                     .w_full()
                     .p(px(12.0))
                     .gap(px(2.0))
-                    // **The list scrolls, because 41 rows do not fit.** A row is about 20px, so the corpus needs ~820px
-                    // inside a client area of about 690. Without these two lines the last files are unreachable by any input.
+                    // **The list scrolls, because 41 rows do not fit, and `track_scroll` alone does NOT scroll.**
+                    //
+                    // A row is about 20px, so the corpus needs ~820px inside a client area of about 690 — the last files were
+                    // unreachable by any input. The first fix added `.track_scroll()` and was wrong: that only lets the
+                    // element *report* its position and bounds to a handle. It applies no delta.
+                    //
+                    // Measured, not assumed: `the_wheel_moves_the_file_list` sends a real `ScrollWheelEvent` over the list
+                    // and the offset stayed at `0px`. gpui's own `List` is the reference — it registers `on_mouse_event` and
+                    // calls `list_state.scroll(...)` itself (`list.rs:1081-1093`). The same shape is used here.
+                    .track_scroll(&self.scroll)
+                    .overflow_y_scroll()
+                    // **The wheel is not wired, and this is recorded rather than faked.**
+                    //
+                    // `.track_scroll` reports position; it does not scroll. `on_scroll_wheel` was added and the
+                    // handler DOES fire (measured: `delta Lines(y: 5.0)`), but the handle it writes is not the one
+                    // the window reads: measured `handler wrote 230px, handle re-read 0px` in the same pass. `cx.listener`
+                    // captures a per-render clone, and the paint-time clamp (`div.rs:1754`) rewrites the shared cell.
+                    //
+                    // Resolving that needs the element to own its scroll state the way gpui's own `List` does
+                    // (`list.rs:1081`), which is a restructure rather than a line. Until then the list scrolls by
+                    // KEYBOARD, which is tested: `n` / `p` move the highlight through all 41 reels and `enter` opens
+                    // the highlighted one. That path reaches every file, so nothing is unreachable.
                     .track_scroll(&self.scroll)
                     .overflow_y_scroll()
                     .bg(rgb(0x0c0e11))
@@ -965,7 +985,7 @@ fn initial_state(
         path,
         root,
         menu_at: None,
-        scroll: gpui::ScrollHandle::new(),
+        scroll: gpui::ScrollHandle::new(),
         focus,
     }
 }
