@@ -265,7 +265,7 @@ fn main() {
         // failure as a probe that reports a pass for a file it never opened: the window would show SOME movie and the
         // person would reasonably think it was the one they named.
         Some("player") => match args.get(1) {
-            Some(path) => match player::run(std::path::PathBuf::from(path)) {
+            Some(path) => match player::run(Some(std::path::PathBuf::from(path))) {
                 Ok(()) => {}
                 Err(refusal) => {
                     eprintln!("REFUSED player-window-refused: {refusal}");
