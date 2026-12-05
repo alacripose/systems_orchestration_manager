@@ -69,6 +69,17 @@ fn main() {
         movie.unsupported.len(),
         movie.unknown_tags.len(),
     );
+    println!("text blocks: {}", movie.texts.len());
+    for (id, text) in movie.texts.iter().take(4) {
+        let glyphs: usize = text.records.iter().map(|r| r.glyphs.len()).sum();
+        let fonts: Vec<u16> = text.records.iter().filter_map(|r| r.font_id).collect();
+        let colours: Vec<[u8; 4]> = text.records.iter().filter_map(|r| r.rgba).collect();
+        println!("  text {id}: {} record(s), {glyphs} glyph(s), fonts {fonts:?}, colours {colours:?}", text.records.len());
+        for record in text.records.iter().take(2) {
+            let first: Vec<String> = record.glyphs.iter().take(8).map(|(g, a)| format!("{g}/{a}")).collect();
+            println!("    height {:?} at ({:?}, {:?}) glyph/advance: {}", record.height, record.x_offset, record.y_offset, first.join(" "));
+        }
+    }
     if !movie.unsupported.is_empty() {
         println!("unsupported: {:?}", movie.unsupported.keys().collect::<Vec<_>>());
     }

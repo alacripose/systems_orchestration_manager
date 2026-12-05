@@ -121,6 +121,8 @@ struct Builder {
     shapes: BTreeMap<u16, Shape>,
     sprites: BTreeMap<u16, Sprite>,
     images: BTreeMap<u16, crate::bitmap::Bitmap>,
+    /// Static text blocks, by character id. A text block is placed like any other character.
+    texts: BTreeMap<u16, crate::text::Text>,
     /// The movie's exported symbol names, gathered from every ExportAssets tag walked here.
     symbols: BTreeMap<String, u16>,
     /// Placements that carry a `clip_depth`, which makes them **masks** rather than artwork.
@@ -138,6 +140,14 @@ impl Builder {
             match tag {
                 Tag::Shape(shape) => {
                     self.shapes.insert(shape.id, shape.clone());
+                }
+                // **A text block is a character like a shape or a bitmap: it is placed by id.**
+                //
+                // It is collected here for the same reason the other definitions are — this is the one place that walks every
+                // tag — so a `PlaceObject2` naming a text id resolves instead of counting as a missing character. Drawing the
+                // glyphs is the painter's job; this only makes the id resolvable.
+                Tag::Text(text) => {
+                    self.texts.insert(text.id, text.clone());
                 }
                 // A frame's action record is not part of the display list: it
                 // states what the timeline does, and `open` collects it per frame.
@@ -288,6 +298,7 @@ pub fn build(
         shapes: BTreeMap::new(),
         sprites: BTreeMap::new(),
         images: BTreeMap::new(),
+        texts: Default::default(),
         symbols: BTreeMap::new(),
         masks_named: 0,
         invisible_named: 0,
@@ -337,6 +348,7 @@ pub fn build(
         shapes: builder.shapes,
         sprites: builder.sprites,
         images: builder.images,
+        texts: builder.texts,
         symbols: builder.symbols,
         frames,
         labels,

@@ -109,6 +109,14 @@ impl<'a> Bits<'a> {
         Ok(u16::from_le_bytes([low, high]))
     }
 
+    /// A signed 16-bit little-endian field.
+    ///
+    /// `DefineText`'s record offsets are signed: a run of glyphs may be placed to the left of or above its block origin, and
+    /// reading them unsigned would put every such run on the wrong side of the origin.
+    pub fn read_i16(&mut self, field: &'static str) -> Result<i16, ReadError> {
+        Ok(self.read_u16(field)? as i16)
+    }
+
     pub fn read_u32(&mut self, field: &'static str) -> Result<u32, ReadError> {
         let bytes = [
             self.read_u8(field)?,
