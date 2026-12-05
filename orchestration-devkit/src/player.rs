@@ -253,7 +253,7 @@ impl Player {
     ///
     /// Sorted by the path as a string, so the order is stable and matches what a file manager shows, and so a nested file
     /// appears with its folder rather than sorted away from it.
-    fn find_reels(root: &std::path::Path) -> Vec<PathBuf> {
+    pub fn find_reels(root: &std::path::Path) -> Vec<PathBuf> {
         fn walk(into: &std::path::Path, found: &mut Vec<PathBuf>) {
             let Ok(entries) = std::fs::read_dir(into) else { return };
             for entry in entries.flatten() {
