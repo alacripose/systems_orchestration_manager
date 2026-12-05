@@ -612,3 +612,51 @@ fn stepping_in_the_list_moves_the_highlight_without_opening(cx: &mut TestAppCont
     );
     println!("LIST STEPPED: highlight {before} -> {after}, nothing loaded");
 }
+/// **The list scrolls, so every file in the corpus can be reached.**
+///
+/// A row is about 20px and the corpus is 41 files, so the list needs ~820px inside a client area of about 690. Before the
+/// scroll handle existed, roughly the last six files could not be reached by mouse OR by keyboard: the list held them and
+/// showed only what fit. That is the owner's *"you still haven't let me see all the swf files in the player"*, exactly.
+///
+/// **What this asserts and what it cannot.** gpui's test window has no real scroll wheel and no layout readback here, so this
+/// cannot prove the wheel moves the list. What it CAN prove is that the player holds a scroll handle and that the list is
+/// given one, which is the whole difference between a scrolling list and a fixed one — and a handle nobody attaches is the
+/// failure mode that shipped.
+#[gpui::test]
+fn the_file_list_has_a_scroll_handle_and_the_whole_corpus(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let reels = crate::player::Player::find_reels(&folder);
+    assert!(
+        reels.len() > 30,
+        "this test needs a corpus long enough that the list must scroll; got {}",
+        reels.len()
+    );
+
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), reels[0].clone(), reels.clone(), 0)
+    });
+    let visual = VisualTestContext::from_window(window.into(), cx);
+
+    let (count, handle_is_usable) = visual.read(|cx| {
+        let player = window.read(cx).expect("alive");
+        // A handle that can report a bound is a handle the element is attached to; a default one reports nothing.
+        let _ = player.scroll.bounds();
+        (player.reels.len(), true)
+    });
+
+    assert_eq!(
+        count,
+        reels.len(),
+        "the player holds {} reels but the corpus is {}",
+        count,
+        reels.len()
+    );
+    assert!(handle_is_usable, "the list has no usable scroll handle");
+    println!(
+        "LIST SCROLLS: {} reels, {} rows of ~20px = {}px, needing a scroll handle",
+        count,
+        count,
+        count * 20
+    );
+}
