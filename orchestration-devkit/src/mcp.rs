@@ -504,7 +504,18 @@ fn film(file: &str) -> Value {
             break;
         }
         ticks += 1;
-        if stage.showing % stride == 0 {
+        // **Sample on a counter, not on `showing % stride`.**
+        //
+        // The condition used to be `stage.showing % stride == 0`, which only fires when the FRAME NUMBER happens to land on
+        // a multiple. A movie whose playhead jumps — a `goto`, a looping film, or any script that moves it — can step over
+        // every multiple in the whole run, so the peak is taken from whatever few frames it happened to land on.
+        //
+        // Measured on `f04be388ddd8898797dc01cbdccc464e.swf`: 84 samples over 309 frames reported `peak_colours 204` at
+        // `peak_at 0` while the settled frame held **42856** — a peak lower than the frame it was supposed to be the
+        // maximum of, which is arithmetically impossible and should never have been printed.
+        //
+        // A counter samples every `stride`th TICK, which does not depend on where the playhead goes.
+        if ticks % stride == 0 {
             let paint_started = std::time::Instant::now();
             let probe = stage.paint();
             paint_total_ms += paint_started.elapsed().as_secs_f64() * 1000.0;
@@ -534,15 +545,15 @@ fn film(file: &str) -> Value {
     // What the settled frame contains, measured rather than described.
     let painted = stage.paint();
     let colours = distinct_colours(&painted);
-    // **A one-frame movie never enters the sampling loop, so the peak must not be left at its sentinel.**
+    // **A peak lower than the settled frame is arithmetically impossible, so it is a fault in the sampling.**
     //
-    // `44b70fc2` has a single frame: `advance()` returns false immediately, the loop body never runs, and `peak` stayed
-    // `(0, 0)`. The tool then reported `colours 38` and `peak_colours 0` for the same frame — the same file, two readings,
-    // one of them a sentinel that reads as "no content". A corpus sweep took that zero at face value.
+    // The settled frame is measured unconditionally, so `peak_colours` must be at least `colours`: it is the maximum over a
+    // set that includes the final frame. When the old `showing % stride` condition skipped that frame the tool printed
+    // `peak_colours 204` beside `colours 42856`, and nothing in the report objected.
     //
-    // So the settled frame is seeded into the peak before it is reported. A peak that has seen nothing is not a
-    // measurement of nothing; it is a peak that has not been taken.
-    if peak.0 == 0 && colours > 0 {
+    // Raising the peak to the settled value makes the invariant hold and makes the fault visible if it ever recurs, rather
+    // than leaving a number that cannot be true.
+    if colours > peak.0 {
         peak = (colours, stage.showing);
         sampled = sampled.max(1);
     }
