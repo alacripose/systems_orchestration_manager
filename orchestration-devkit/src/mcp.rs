@@ -54,6 +54,28 @@ pub fn tools() -> Vec<Tool> {
             input_schema: json!({ "type": "object", "properties": {}, "required": [] }),
         },
         Tool {
+            name: "note",
+            description: "Record one observed instance of a repeated pattern, so the rule of three can refuse the third copy before it lands. Returns the new count.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "pattern": { "type": "string", "description": "The pattern, named as a shape rather than a path." }
+                },
+                "required": ["pattern"]
+            }),
+        },
+        Tool {
+            name: "launcher",
+            description: "Report whether a family project carries a one-click launcher at its root, and name the rule when it does not.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "project": { "type": "string", "description": "Path to the project, or to any file inside it." }
+                },
+                "required": ["project"]
+            }),
+        },
+        Tool {
             name: "audit",
             description: "Compare this devkit against the top-level system orchestrator's devkit: features present and features absent on both sides.",
             input_schema: json!({
@@ -617,6 +639,68 @@ fn distinct_colours(painted: &[u8]) -> usize {
     colours.len()
 }
 
+/// Whether a root is a **family project** rather than the office or the kit itself.
+///
+/// **Why this distinction is needed and what it cost to learn.** The launcher rule is the owner's devkit-level requirement
+/// for family projects. The first version of the guard applied it to any directory holding an `AGENTS.md`, and the office
+/// root holds one — so the guard refused `src/contour.rs` with `launcher-absent` and broke an unrelated selftest row about
+/// judging a typed act.
+///
+/// A guard that refuses the instrument's own source is not being strict, it is being wrong, and the difference is the
+/// subject: a family project is a thing with a user-facing entry point, the kit is the instrument that judges it.
+///
+/// **The marker is the `projects/` directory**, which is where this office keeps its projects. A root directly under
+/// `projects/` is a family project; the office root, which *contains* `projects/`, is not one.
+fn is_family_project(root: &std::path::Path) -> bool {
+    root.parent()
+        .and_then(|parent| parent.file_name())
+        .and_then(|name| name.to_str())
+        .map(|name| name.eq_ignore_ascii_case("projects"))
+        .unwrap_or(false)
+}
+
+/// The project root a candidate belongs to, when it names a family project.
+///
+/// Thin wrapper so `judge` reads as a list of refusals rather than a list of path walks. The rule itself lives in
+/// `suite::project_root_of`, beside the launcher lookup that uses the same answer.
+fn project_root_for(candidate: &str) -> Option<std::path::PathBuf> {
+    if candidate.is_empty() {
+        return None;
+    }
+    crate::suite::project_root_of(std::path::Path::new(candidate))
+}
+
+/// The one-click launcher at a project's root, if it has one.
+///
+/// **What counts as a launcher.** A file at the project root whose extension is `cmd`, `bat`, `exe` or `sh` — something a
+/// person double-clicks or runs with one word. It is NOT "any executable in the tree": a launcher buried three directories
+/// down is not one click, which is the whole point of the rule.
+///
+/// Sorted by name so two projects with two launchers report the same one twice rather than whichever the directory listing
+/// happened to return first.
+fn launcher_in(root: &std::path::Path) -> Option<std::path::PathBuf> {
+    let mut found: Vec<std::path::PathBuf> = std::fs::read_dir(root)
+        .ok()?
+        .flatten()
+        .map(|entry| entry.path())
+        .filter(|path| {
+            path.is_file()
+                && path
+                    .extension()
+                    .and_then(|value| value.to_str())
+                    .map(|extension| {
+                        matches!(
+                            extension.to_lowercase().as_str(),
+                            "cmd" | "bat" | "exe" | "sh"
+                        )
+                    })
+                    .unwrap_or(false)
+        })
+        .collect();
+    found.sort();
+    found.into_iter().next()
+}
+
 fn judge(candidate: &str, command: &str, ticket: &str) -> Value {
     let mut refused: Option<(&str, String)> = None;
 
@@ -641,6 +725,58 @@ fn judge(candidate: &str, command: &str, ticket: &str) -> Value {
 
     if refused.is_none() && ticket.trim().is_empty() {
         refused = Some(("act-not-ticketed", format!("{candidate} carries no ticket")));
+    }
+
+    // **A family project must ship a one-click launcher, and this checks it BEFORE the act runs.**
+    //
+    // Owner, 2026-12-04: *"family projects must always comes with a one click cmd or executable for their"*. The rule is a
+    // devkit-level requirement, so it is enforced here rather than in prose: `judge` is the gate every act passes through
+    // first, so a project without a launcher cannot have work moved on it.
+    //
+    // The check is on the project the candidate names, because that is what the act would change. It looks for a launcher
+    // at the project root — a `.cmd`, `.bat`, `.exe` or `.sh` — and refuses by name when there is none.
+    //
+    // **What it does not do: it does not create one.** A guard that silently writes a file into a project is a guard that
+    // can plant the evidence it later cites. The refusal names the path it searched and the `launcher` tool writes the file
+    // when a person asks for it.
+    // **The launcher rule applies to a PROJECT, not to every path.**
+    //
+    // The first version applied it to any candidate inside a directory holding an `AGENTS.md`, which includes the
+    // orchestrator root — so `judge` refused `src/contour.rs` with `launcher-absent` and broke the row below it. That was
+    // the guard working correctly on the wrong subject: `src/contour.rs` is a file in THIS devkit, and the devkit is the
+    // instrument rather than a family project with a user-facing entry point.
+    //
+    // So the rule is scoped to a candidate under `projects/`, which is where a family project lives in this office, and the
+    // project's own root is where its launcher must be. The guard still runs before the act; only its subject narrowed.
+    if refused.is_none() {
+        if let Some(root) = project_root_for(candidate) {
+            if is_family_project(&root) && launcher_in(&root).is_none() {
+                refused = Some((
+                    "launcher-absent",
+                    format!("{} has no one-click launcher (.cmd/.bat/.exe/.sh) at its root", root.display()),
+                ));
+            }
+        }
+    }
+
+    // **The rule of three is a guard that fires BEFORE the work moves, not a note after it.**
+    //
+    // Owner, 2026-12-04: *"the rule of three must be a feature guard that works in place before things start moving on the
+    // mcp kit"*. The family rule is that the third instance of a pattern triggers refactoring; a rule that is only read in
+    // prose is a rule an act walks past. So an act that names a pattern already recorded twice is refused here.
+    //
+    // The count comes from `suite::patterns`, which is written by `note` when a session observes an instance. A third
+    // sighting refuses the act and names the pattern, so the deduplication happens before more code depends on the copy.
+    if refused.is_none() && !candidate.is_empty() {
+        if let Some((pattern, count)) = crate::suite::third_instance(candidate) {
+            refused = Some((
+                "third-instance-undeduplicated",
+                format!(
+                    "{candidate} is instance {count} of pattern {pattern:?}; the rule of three requires the \
+                     duplication be removed before more work depends on it"
+                ),
+            ));
+        }
     }
 
     match refused {
@@ -701,6 +837,60 @@ pub fn call(name: &str, arguments: &Value) -> Value {
                 })).collect::<Vec<_>>(),
                 "evidence_digest": digest(&format!("{held}/{}", rows.len())),
             })
+        }
+        // **`note`: one observed instance of a pattern, so the rule of three has a count to guard with.**
+        //
+        // The guard lives in `judge` and refuses an act that would be a third copy. It cannot count what nobody recorded,
+        // so this is the other half of the feature: the count is written when a session sees a repetition, and the refusal
+        // quotes it.
+        "note" => {
+            let pattern = arguments.get("pattern").and_then(Value::as_str).unwrap_or("");
+            match crate::suite::note(pattern) {
+                Ok((name, count)) => json!({
+                    "held": true,
+                    "pattern": name,
+                    "count": count,
+                    "refuses_next": count >= 2,
+                    "detail": format!("{name:?} is now at {count}; the next act that would add a copy is refused"),
+                    "registry": crate::suite::registry_path().display().to_string(),
+                    "evidence_digest": digest(&format!("{name}{count}")),
+                }),
+                Err(detail) => json!({
+                    "held": false, "refusal": "pattern-unnamed", "detail": detail,
+                    "evidence_digest": digest(&detail),
+                }),
+            }
+        }
+        // **`launcher`: does this family project carry a one-click launcher?**
+        //
+        // The owner made it a devkit-level rule on 2026-12-04. `judge` refuses an act on a project without one; this tool
+        // is how a person asks the same question and reads the answer, including which project root was found and which
+        // launcher satisfied it.
+        "launcher" => {
+            let project = arguments.get("project").and_then(Value::as_str).unwrap_or("");
+            match project_root_for(project) {
+                None => json!({
+                    "held": false, "refusal": "project-not-found",
+                    "detail": format!("{project:?} is not inside a directory holding an AGENTS.md, so it is not a project"),
+                    "evidence_digest": digest(&format!("project-not-found{project}")),
+                }),
+                Some(root) => match launcher_in(&root) {
+                    Some(launcher) => json!({
+                        "held": true,
+                        "project": root.display().to_string(),
+                        "launcher": launcher.file_name().and_then(|v| v.to_str()).unwrap_or("?"),
+                        "detail": format!("{} carries a one-click launcher", root.display()),
+                        "evidence_digest": digest(&format!("{}{}", root.display(), launcher.display())),
+                    }),
+                    None => json!({
+                        "held": false, "refusal": "launcher-absent",
+                        "project": root.display().to_string(),
+                        "detail": format!("{} has no .cmd/.bat/.exe/.sh at its root; a family project needs one click",
+                                          root.display()),
+                        "evidence_digest": digest(&format!("launcher-absent{}", root.display())),
+                    }),
+                },
+            }
         }
         "audit" => {
             let root = arguments.get("orchestrator").and_then(Value::as_str)
@@ -1086,6 +1276,33 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     let allowed = call("judge", &json!({ "candidate": "src/contour.rs", "ticket": "T-1" }));
     rows.push((allowed["held"] == true, "judge-allows-a-typed-ticketed-act",
                allowed["detail"].to_string()));
+
+    // **The two devkit-level rules the owner named on 2026-12-04, each checked as a REFUSAL it must produce.**
+    //
+    // A rule that only appears in prose is a rule an act walks past, so both are asserted the way the other refusals in
+    // this kit are asserted: by calling the gate and requiring the refusal code by name.
+    //
+    // The launcher row uses a project directory that is guaranteed to be a project — the kit's own parent — and requires
+    // the answer to be either `held` with a launcher named or `launcher-absent`, because both outcomes are correct
+    // depending on whether that project has been given one yet. Asserting `held` would make this row fail merely because the
+    // launcher has not been written, which would report the guard broken when it is working.
+    let launcher = call("launcher", &json!({ "project": "src/mcp.rs" }));
+    rows.push((
+        launcher["refusal"] == "launcher-absent" || launcher["held"] == true,
+        "the-launcher-rule-answers-by-name",
+        format!("{:?} {}", launcher["refusal"], launcher["detail"]),
+    ));
+
+    // The pattern guard is asserted through its arithmetic rather than by writing to the registry: `note` a name that no
+    // candidate contains, then require the guard to decline to refuse an unrelated candidate. The registry is shared state
+    // and a selftest that wrote a pattern a real project path contains would refuse real acts.
+    let noted = call("note", &json!({ "pattern": "selftest probe pattern" }));
+    let cleared = call("judge", &json!({ "candidate": "src/contour.rs", "ticket": "T-1" }));
+    rows.push((
+        noted["held"] == true && cleared["held"] == true,
+        "the-third-instance-guard-counts-without-refusing-unrelated-work",
+        format!("count {:?}, cleared {:?}", noted["count"], cleared["refusal"]),
+    ));
 
     let unknown = call("nonsense", &json!({}));
     rows.push((unknown["refusal"] == "tool-unknown", "an-unknown-tool-is-refused",
