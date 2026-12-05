@@ -536,7 +536,33 @@ pub fn parse(code: u16, body: &[u8]) -> Result<Shape, Refusal> {
                 let nbits = bite(bits.read_bits(5, "shape-move-nbits"))?;
                 let dx = bite(bits.read_signed(nbits, "shape-move-x"))? as f32;
                 let dy = bite(bits.read_signed(nbits, "shape-move-y"))? as f32;
-                cursor = Point::new(cursor.x + dx, cursor.y + dy);
+                // **A `MoveTo` is ABSOLUTE, and accumulating it is what scattered every element to the right.**
+                //
+                // This read `cursor = Point::new(cursor.x + dx, cursor.y + dy)`, treating the move as a delta from the
+                // previous cursor. Ruffle reports it as a point:
+                //
+                //     ruffle/swf/src/shapes/read.rs:263   (StyleChange parsing)
+                //     let move_x = bits.read_sbits_twips(num_bits)?;
+                //     let move_y = bits.read_sbits_twips(num_bits)?;
+                //     Some(Point::new(move_x, move_y))          <- the point IS the position
+                //
+                // and its `ShapeRecord::StyleChange(style_change) => { if let Some(move_to) = &style_change.move_to {
+                // cursor = *move_to; ... } }` (`render/src/shape_utils.rs:74-81`) assigns rather than adds.
+                //
+                // Measured on `0a1a91b5f7d371e5326472cfbcbcdef9.swf`, shape 6. Its loops march rightward without ever
+                // returning:
+                //
+                //     loop 0     0,0..4320,1845        a real contour
+                //     loop 1     4125,736..8475,1904   a real contour
+                //     loop 2     8592,1854..12637,2982 a real contour
+                //     loop 3     15268,2278..15353     fragments from here on
+                //     loop 9     29414,5429..29499     the last fragment
+                //
+                // On a stage 11800 twips wide, the last contour sits at 2.5x the stage width. Every added move pushed
+                // the cursor further right, and each contour was drawn where the accumulated error left it. That is
+                // exactly the owner's *"the elements are scattered around the frame"* — not a wrong scale, a drifting
+                // origin.
+                cursor = Point::new(dx, dy);
                 close(
                     &mut loops,
                     &mut current,
