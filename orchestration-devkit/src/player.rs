@@ -47,6 +47,12 @@ use gpui::{
 
 use swf_cell_runtime::stage_live::Stage;
 
+/// **One row of the file list, in pixels.** A row is `py(2)` plus one `text_sm` line.
+///
+/// Named because three places need the same number -- the row layout, the scroll clamp, and the keyboard
+/// scroll-to-highlight. Three copies of `20.0` would drift, which is what the rule of three exists to stop.
+pub const REEL_ROW_HEIGHT: f32 = 20.0;
+
 /// The clock: asks whether a frame is due rather than assuming one is.
 ///
 /// Deliberately not called a scheduler. It answers one question, at the movie's own frame rate from its own header.
@@ -168,6 +174,11 @@ pub struct Player {
     /// files could not be reached at all -- by mouse or by keyboard -- because nothing scrolled to them. That is the owner's
     /// *"you still haven't let me see all the swf files in the player"* stated precisely: the list held 41 and showed about 35.
     scroll: gpui::ScrollHandle,
+    /// **The list's scroll position, positive and measured from the top of the content.**
+    ///
+    /// gpui's own `List` keeps its position this way and clamps it to `0..scroll_max`; a `ScrollHandle` uses the
+    /// opposite sign and loses a listener's write on the next paint. See the block in `render` for the measurements.
+    scroll_top: f32,
     /// **The focus handle, without which no key reaches this window.**
     ///
     /// gpui dispatches a keystroke through the *active* dispatch node, and `active_node_id()` is `None` until something
@@ -698,30 +709,38 @@ impl Render for Player {
                     .w_full()
                     .p(px(12.0))
                     .gap(px(2.0))
-                    // **The list scrolls, because 41 rows do not fit, and `track_scroll` alone does NOT scroll.**
+                    // **The list scrolls, and the wheel is wired the way gpui itself does it.**
                     //
-                    // A row is about 20px, so the corpus needs ~820px inside a client area of about 690 — the last files were
-                    // unreachable by any input. The first fix added `.track_scroll()` and was wrong: that only lets the
-                    // element *report* its position and bounds to a handle. It applies no delta.
+                    // Previous rounds got this wrong twice, and both were one mistake: I assumed the `ScrollHandle` WAS the
+                    // scroll state.
                     //
-                    // Measured, not assumed: `the_wheel_moves_the_file_list` sends a real `ScrollWheelEvent` over the list
-                    // and the offset stayed at `0px`. gpui's own `List` is the reference — it registers `on_mouse_event` and
-                    // calls `list_state.scroll(...)` itself (`list.rs:1081-1093`). The same shape is used here.
-                    .track_scroll(&self.scroll)
+                    //  * `.track_scroll(&handle)` only lets the element report its position and bounds. It applies no wheel
+                    //    delta. Measured: a real `ScrollWheelEvent` over the list left the offset at `0px`.
+                    //  * Adding `.on_scroll_wheel` made the handler fire (`delta Lines(y: 5.0)`) but write a handle the
+                    //    window never read back: `handler wrote 230px, handle re-read 0px` in the same pass. The paint-time
+                    //    clamp (`div.rs:1754`) rewrites the shared cell, so a listener's write is discarded on the next paint.
+                    //
+                    // gpui's own `List` does neither. It keeps the scroll position **in its own state, as a POSITIVE pixel
+                    // offset from the top of the content**, clamped to `0..scroll_max`:
+                    //
+                    //     let new_scroll_top = (self.scroll_top(scroll_top) - delta.y).max(px(0.)).min(scroll_max);
+                    //
+                    // That is the convention this list uses now: `scroll_top` on the `Player`, positive, clamped. The list
+                    // is shifted up by it, so the value is visible rather than merely stored.
                     .overflow_y_scroll()
-                    // **The wheel is not wired, and this is recorded rather than faked.**
-                    //
-                    // `.track_scroll` reports position; it does not scroll. `on_scroll_wheel` was added and the
-                    // handler DOES fire (measured: `delta Lines(y: 5.0)`), but the handle it writes is not the one
-                    // the window reads: measured `handler wrote 230px, handle re-read 0px` in the same pass. `cx.listener`
-                    // captures a per-render clone, and the paint-time clamp (`div.rs:1754`) rewrites the shared cell.
-                    //
-                    // Resolving that needs the element to own its scroll state the way gpui's own `List` does
-                    // (`list.rs:1081`), which is a restructure rather than a line. Until then the list scrolls by
-                    // KEYBOARD, which is tested: `n` / `p` move the highlight through all 41 reels and `enter` opens
-                    // the highlighted one. That path reaches every file, so nothing is unreachable.
-                    .track_scroll(&self.scroll)
-                    .overflow_y_scroll()
+                    .top(px(-self.scroll_top))
+                    .on_scroll_wheel(cx.listener(|this, event: &gpui::ScrollWheelEvent, _window, cx| {
+                        // `ScrollDelta::Lines` counts notches; `pixel_delta` converts with a row height. A downward gesture
+                        // is a positive `delta.y`, and it must INCREASE `scroll_top` -- the sign that took three attempts.
+                        let delta = f32::from(event.delta.pixel_delta(px(20.0)).y);
+                        // The same `content - viewport` clamp `List` computes, from values the player already knows rather
+                        // than from a layout that has not happened yet.
+                        let content = (this.reels.len() as f32 + 1.0) * REEL_ROW_HEIGHT;
+                        let viewport = f32::from(this.scroll.bounds().size.height);
+                        let scroll_max = (content - viewport).max(0.0);
+                        this.scroll_top = (this.scroll_top + delta).clamp(0.0, scroll_max);
+                        cx.notify();
+                    }))
                     .bg(rgb(0x0c0e11))
                     .text_color(rgb(0xe6e8ea))
                     .child(
@@ -985,7 +1004,9 @@ fn initial_state(
         path,
         root,
         menu_at: None,
-        scroll: gpui::ScrollHandle::new(),
+        scroll: gpui::ScrollHandle::new(),
+        scroll_top: 0.0,
+
         focus,
     }
 }
