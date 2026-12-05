@@ -241,9 +241,27 @@ pub fn jpeg(tag_code: u16, body: &[u8]) -> Result<Bitmap, BitmapRefusal> {
         ));
     }
     let Some((width, height)) = frame_size(data) else {
+        // **An abbreviated JPEG has no start-of-frame segment, and that is legal in a SWF.**
+        //
+        // Measured on `918c274d` and `dc016cc7`: every `DefineBitsJPEG2` body begins `ff d8 ff db` and ends `ff d9`, with a
+        // DQT (132 bytes), a DHT (418 bytes) and scan data between them — and no SOF anywhere. Walking the markers lands
+        // `FFdb` -> `FFc4` -> `FFd9`, end of image. The JPEG is not corrupt; it is *abbreviated*, which the SWF
+        // specification allows precisely because the dimensions are carried by the placing `DefineShape` instead.
+        //
+        // **This function cannot fix it, and it should not pretend to.** The dimensions are not in these bytes: scan data
+        // holds entropy-coded coefficients, not a header, so no amount of re-reading finds a size that is not there.
+        // Refusing with `jpeg-frame-header-absent` is therefore correct HERE — what was wrong was the message, which said
+        // the JPEG stated no readable header without saying that a legal SWF may deliberately omit it.
+        //
+        // The fix belongs one layer up: the display list knows the shape that places this image, and its bounding box is the
+        // stated size. Recorded as `tickets/SWF-0003-abbreviated-jpeg.md` rather than half-implemented here.
         return Err(BitmapRefusal::new(
             "jpeg-frame-header-absent",
-            format!("tag {tag_code} bitmap {id} states no readable start-of-frame segment ({} byte(s))", data.len()),
+            format!(
+                "tag {tag_code} bitmap {id} is an abbreviated JPEG: {} byte(s) with no start-of-frame segment, so its size \
+                 is the placing shape's bounding box and not its own header",
+                data.len()
+            ),
         ));
     };
     // **Decode it.** The family's legacy importer decodes JPEGs through `zune-jpeg`
