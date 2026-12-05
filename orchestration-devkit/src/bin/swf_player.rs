@@ -25,19 +25,19 @@
 mod player;
 
 fn main() {
-    let mut args = std::env::args().skip(1);
-    let Some(path) = args.next() else {
-        // A player launched with no file cannot guess one, and a blank window is worse than a sentence: it looks like a
-        // broken player rather than a missing argument.
-        eprintln!("REFUSED swf-file-absent: the player needs a path to a .swf");
-        eprintln!();
-        eprintln!("  swf-player <file.swf>");
-        eprintln!();
-        eprintln!("  space  play or pause     right  step one frame");
-        eprintln!("  r      restart           n / p  next or previous file in the folder");
-        std::process::exit(2);
-    };
-    match player::run(std::path::PathBuf::from(&path)) {
+    // **No argument opens the list, which is what makes double-click do something.**
+    //
+    // This used to refuse without a file and exit 2 with a usage sentence. The owner named the consequence: *"the launcher
+    // should open a stub view for loading files"*. A double-click, or a shortcut with no argument, is the most common way a
+    // person starts a player, and it produced no window at all.
+    //
+    // So the argument is optional and all three shapes are useful:
+    //
+    //     swf-player                  the list of every .swf it can find, ready to step through
+    //     swf-player <folder>         the list under that folder, recursively
+    //     swf-player <file.swf>       that movie, with the list built around it
+    let path = std::env::args().nth(1).map(std::path::PathBuf::from);
+    match player::run(path) {
         Ok(()) => {}
         Err(refusal) => {
             eprintln!("REFUSED player-window-refused: {refusal}");
