@@ -521,6 +521,28 @@ fn film(file: &str) -> Value {
     let started = std::time::Instant::now();
     let mut painted_during = 0usize;
     let mut paint_total_ms = 0.0f64;
+    // **A movie that is ALREADY finished never entered this loop, and its frame still exists.**
+    //
+    // `while stage.playing` is false from the start for a one-frame movie that holds itself, so the loop body never ran,
+    // `painted_during` stayed 0, and `film` reported `paints: 0` about a movie whose frame has 58 distinct colours. Measured
+    // on `0ed73643b6a75d2701913871b4c6bc39.swf`: `paints: 0`, `paint_ms: 0.0`, `colours: 58`, `showing: 0 of 1`.
+    //
+    // That is a contradiction a reader has to notice, which is the whole fault: a zero paint count next to a non-zero colour
+    // count is arithmetically impossible, and the coverage probe built on top of these fields classified the file as `blank`.
+    // So one honest field was hiding a good file from the corpus report.
+    //
+    // One sample before the loop covers every "already settled" case, including a film that stops on its first frame.
+    {
+        let paint_started = std::time::Instant::now();
+        let probe = stage.paint();
+        paint_total_ms += paint_started.elapsed().as_secs_f64() * 1000.0;
+        painted_during += 1;
+        let distinct = distinct_colours(&probe);
+        sampled += 1;
+        if distinct > peak.0 {
+            peak = (distinct, stage.showing);
+        }
+    }
     while stage.playing && ticks < tick_budget {
         if !stage.advance() {
             break;
