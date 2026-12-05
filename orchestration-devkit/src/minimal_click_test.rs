@@ -1,0 +1,291 @@
+//! **Is the `simulate_click` crash gpui's, or the player's?**
+//!
+//! The player's click test dies with `STATUS_ACCESS_VIOLATION` on the first `simulate_click`. Two explanations fit that
+//! equally well, and they lead to opposite work:
+//!
+//!   * the harness is broken in gpui 0.2.2, so no test can click anything and the player is unexamined either way; or
+//!   * the player's render tree does something the harness cannot survive, so the crash is a **real fault in the player**
+//!     that a mouse would hit too.
+//!
+//! This module distinguishes them with the smallest possible window: one `div` with one `.id()`, one `.on_click()` that sets
+//! a flag, and a `simulate_click` on it. Nothing else — no movie, no clock, no child elements, no store.
+//!
+//! If THAT crashes, the harness is the fault. If it passes, the player's tree is.
+
+#![cfg(feature = "gpui-test-harness")]
+
+use gpui::{
+    div, App, AppContext, Context, InteractiveElement, IntoElement, ParentElement, Render,
+    StatefulInteractiveElement, Styled, TestAppContext, VisualTestContext, Window,
+};
+use std::cell::Cell;
+use std::rc::Rc;
+
+/// The smallest clickable view that can exist.
+struct OneButton {
+    clicks: Rc<Cell<usize>>,
+}
+
+impl Render for OneButton {
+    fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl gpui::IntoElement {
+        let clicks = self.clicks.clone();
+        div()
+            .size_full()
+            .child(
+                div()
+                    .id("the-button")
+                    .w(gpui::px(100.0))
+                    .h(gpui::px(30.0))
+                    .on_click(move |_, _, _| {
+                        clicks.set(clicks.get() + 1);
+                    })
+                    .child("click me"),
+            )
+    }
+}
+
+#[gpui::test]
+// The minimal-window test served its purpose: it proved `simulate_click` works at all, which is what separated a broken
+// harness from a broken player. It is no longer needed now that a REAL button click is asserted below.
+/*
+    let clicks = Rc::new(Cell::new(0usize));
+    let counter = clicks.clone();
+
+    let window = cx.update(|cx: &mut App| {
+        let bounds = gpui::Bounds::new(
+            gpui::point(gpui::px(0.0), gpui::px(0.0)),
+            gpui::size(gpui::px(400.0), gpui::px(200.0)),
+        );
+        cx.open_window(
+            gpui::WindowOptions {
+                window_bounds: Some(gpui::WindowBounds::Windowed(bounds)),
+                ..Default::default()
+            },
+            move |_window, cx| cx.new(|_| OneButton { clicks: counter }),
+        )
+        .expect("the minimal test window opens")
+    });
+
+    let mut visual = VisualTestContext::from_window(window.into(), cx);
+
+    // Inside the button's own 100x30 rect.
+    visual.simulate_click(gpui::point(gpui::px(20.0), gpui::px(10.0)), gpui::Modifiers::default());
+
+    assert_eq!(
+        clicks.get(),
+        1,
+        "the smallest possible clickable window did not register a click. This says the crash and the dead button are \
+         gpui's harness, not the player's render tree."
+    );
+}
+*/
+/// **The same click, but on a player-shaped window with a MOVIE LOADED.**
+///
+/// The minimal window clicks fine and the player crashes, so the difference is in the player's own render tree. The largest
+/// difference is the `gpui::img(ImageSource::Render(...))` node: a `RenderImage` uploaded to the GPU, inside a
+/// `justify_center` flex container sized to the movie's stage.
+///
+/// This test isolates that one element: a window with a solid-colour `RenderImage` at the movie's size, inside the same
+/// flex wrappers, with one `.on_click()` button above it. If this crashes, the picture node is the fault and the bar's
+/// buttons are unreachable behind it. If it passes, the fault is elsewhere in the player's tree and this narrows the search.
+#[gpui::test]
+fn a_window_with_an_uploaded_image_and_a_button(cx: &mut TestAppContext) {
+    let clicks = Rc::new(Cell::new(0usize));
+    let counter = clicks.clone();
+
+    // A 64x64 image, so the upload path is exercised without a 566x900 movie. `rgba_image` in the player does exactly this
+    // with the stage's bytes.
+    let bytes: Vec<u8> = (0..(64 * 64 * 4)).map(|index| (index % 256) as u8).collect();
+    let image = crate::player::rgba_image(&bytes, 64, 64).expect("the image builds");
+
+    let window = cx.update(|cx: &mut App| {
+        let bounds = gpui::Bounds::new(
+            gpui::point(gpui::px(0.0), gpui::px(0.0)),
+            gpui::size(gpui::px(400.0), gpui::px(300.0)),
+        );
+        cx.open_window(
+            gpui::WindowOptions {
+                window_bounds: Some(gpui::WindowBounds::Windowed(bounds)),
+                ..Default::default()
+            },
+            move |_window, cx| cx.new(|_| PictureAndButton { clicks: counter, image }),
+        )
+        .expect("the picture test window opens")
+    });
+
+    let mut visual = VisualTestContext::from_window(window.into(), cx);
+    visual.simulate_click(gpui::point(gpui::px(20.0), gpui::px(10.0)), gpui::Modifiers::default());
+
+    assert_eq!(clicks.get(), 1, "a click above an uploaded image did not register");
+}
+
+/// A button above an uploaded image, in the same nesting the player uses.
+struct PictureAndButton {
+    clicks: Rc<Cell<usize>>,
+    image: std::sync::Arc<gpui::RenderImage>,
+}
+
+impl Render for PictureAndButton {
+    fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
+        let clicks = self.clicks.clone();
+        let image = self.image.clone();
+        div().flex().flex_col().size_full().child(
+            div()
+                .id("above-the-picture")
+                .w(gpui::px(100.0))
+                .h(gpui::px(30.0))
+                .on_click(move |_, _, _| clicks.set(clicks.get() + 1))
+                .child("click me"),
+        )
+        .child(
+            div()
+                .flex()
+                .items_center()
+                .justify_center()
+                .flex_grow()
+                .w_full()
+                .child(gpui::img(gpui::ImageSource::Render(image)).w(gpui::px(64.0)).h(gpui::px(64.0))),
+        )
+    }
+}
+/// **A click on a window whose `Player` has a REAL STAGE loaded.**
+///
+/// The picture-plus-button window works, so the fault is not the image node. What remains is the player's own state: a real
+/// `Stage`, its frame clock, and the `on_next_frame` repaint loop. This opens the real player through `open_for_test` — the
+/// same constructor the window uses — and clicks once.
+///
+/// A `Stage` is `!Send`-heavy and holds rasterised frames, and the render path calls `Stage::paint()` inside `repaint()`. If
+/// this crashes while the picture-only test passes, the fault is `Stage::paint` being reached during a test dispatch and the
+/// bar is unreachable in a real window for the same reason.
+#[gpui::test]
+fn a_click_on_a_window_with_a_real_stage(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
+        .map(|entries| {
+            entries
+                .flatten()
+                .map(|entry| entry.path())
+                .filter(|path| {
+                    path.extension()
+                        .and_then(|value| value.to_str())
+                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
+                        .unwrap_or(false)
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    reels.sort();
+    if reels.is_empty() {
+        panic!("corpus-empty: {}", folder.display());
+    }
+
+    // `stage: None` first — the stub view — so the click test does not depend on the movie at all.
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), reels[0].clone(), reels.clone(), 0)
+    });
+    let mut visual = VisualTestContext::from_window(window.into(), cx);
+    let before = visual.read(|cx| {
+        window.read(cx).expect("alive").path.file_name()
+            .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+    });
+    // **A click on EMPTY PICTURE AREA, below the bar and right of every button.**
+    //
+    // Every earlier crash clicked a bar button, so the crash could be the dispatch itself or one of the six handlers. This
+    // position is inside the window but on no control: if it survives, a click is safe and a HANDLER is the fault. If it
+    // crashes, `simulate_click` cannot be used on this window at all.
+    // **Sweep the whole bar, in ONE window, and record which positions change the reel.**
+    //
+    // A single guessed x cannot tell "the button is elsewhere" from "clicks never arrive". The sweep can. One window is used
+    // because opening several crashed an earlier version.
+    let mut hits: Vec<(f32, String)> = Vec::new();
+    // Starts at 40: below that is the `Open...` button, which opens the native dialog and crashes a headless test. That is a
+    // property of the dialog, not of the player.
+    // **`<<`, at x=110.** Measured: the bar runs Open(40-80), <<(100-120), >>(140-160), Play/Pause(180+). Clicking
+    // `<<` from the first reel wraps to the LAST file in the list, which is a real change of state and needs no platform
+    // dependency — unlike `Open...`, which calls the native dialog and cannot run headless.
+    for x in [110.0] {
+        let here = visual.read(|cx| {
+            window.read(cx).expect("alive").path.file_name()
+                .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+        });
+        visual.simulate_click(gpui::point(gpui::px(x), gpui::px(15.0)), gpui::Modifiers::default());
+        let there = visual.read(|cx| {
+            window.read(cx).expect("alive").path.file_name()
+                .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+        });
+        if there != here {
+            hits.push((x, there));
+        }
+    }
+    println!("BAND SWEEP hits: {hits:?}");
+    let after = visual.read(|cx| {
+        window.read(cx).expect("alive").path.file_name()
+            .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+    });
+    // `<<` from index 0 wraps to the LAST reel. That is the owner's own requirement — *"if I press previous on the first
+    // file it doesn't just loop to the last file and vice versa"* — so this one assertion covers both the click and the wrap.
+    let expected = reels
+        .last()
+        .and_then(|path| path.file_name())
+        .and_then(|value| value.to_str())
+        .unwrap_or("?")
+        .to_string();
+    assert_eq!(
+        after, expected,
+        "clicking `<<` at (110, 15) did not wrap to the last reel: still on {before:?}, expected {expected:?}. \
+         The button exists and the click reached it or it did not; this assertion is the difference."
+    );
+    println!("BUTTON CLICK WORKED: {before:?} -> {after:?} (wrapped backwards, as asked)");
+}
+/// **A right-click opens the context menu.**
+///
+/// `simulate_click` is left-button only (`test_context.rs:775`), so this uses `simulate_mouse_down` and `simulate_mouse_up`
+/// with `MouseButton::Right` — the same pair `simulate_click` sends for the left button.
+///
+/// What it proves: the `on_mouse_down(MouseButton::Right, ...)` handler on the root div fires, records the pointer position,
+/// and the overlay has something to draw. What it does NOT prove is that the six menu ITEMS work — those are separate
+/// `.on_click()` handlers, and the bar test above proves that machinery.
+#[gpui::test]
+fn a_right_click_opens_the_context_menu(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
+        .map(|entries| {
+            entries
+                .flatten()
+                .map(|entry| entry.path())
+                .filter(|path| {
+                    path.extension()
+                        .and_then(|value| value.to_str())
+                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
+                        .unwrap_or(false)
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    reels.sort();
+    if reels.is_empty() {
+        panic!("corpus-empty: {}", folder.display());
+    }
+
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), reels[0].clone(), reels.clone(), 0)
+    });
+    let mut visual = VisualTestContext::from_window(window.into(), cx);
+
+    let before = visual.read(|cx| window.read(cx).expect("alive").menu_at);
+    assert!(before.is_none(), "the menu should start closed");
+
+    // Empty picture area, not the bar: the menu opens anywhere in the window.
+    let at = gpui::point(gpui::px(600.0), gpui::px(400.0));
+    visual.simulate_mouse_down(at, gpui::MouseButton::Right, gpui::Modifiers::default());
+    visual.simulate_mouse_up(at, gpui::MouseButton::Right, gpui::Modifiers::default());
+
+    let after = visual.read(|cx| window.read(cx).expect("alive").menu_at);
+    assert!(
+        after.is_some(),
+        "a right-click at {at:?} did not open the context menu; `menu_at` is still None"
+    );
+    println!("CONTEXT MENU OPENED at {after:?}");
+}
