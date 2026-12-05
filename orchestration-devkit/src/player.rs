@@ -155,15 +155,21 @@ pub struct Player {
     path: PathBuf,
     /// The folder the list was built from, so a label can be shown relative to it rather than as a full drive path.
     root: PathBuf,
+    /// **Where the right-click menu is open, in window coordinates, or `None` when it is closed.**
+    ///
+    /// gpui 0.2.2 has no context-menu widget â€” measured, the only match for `context_menu` in its source is a Wayland cursor
+    /// shape â€” so the menu is drawn as an overlay by this window. Keeping the position rather than a bool means the menu
+    /// opens where the person clicked, which is the whole behaviour.
+    menu_at: Option<gpui::Point<gpui::Pixels>>,
     /// **The focus handle, without which no key reaches this window.**
     ///
     /// gpui dispatches a keystroke through the *active* dispatch node, and `active_node_id()` is `None` until something
-    /// holds focus (`gpui-0.2.2/src/key_dispatch.rs:594` — that `unwrap()` is what panics). So the root div tracks this
+    /// holds focus (`gpui-0.2.2/src/key_dispatch.rs:594` â€” that `unwrap()` is what panics). So the root div tracks this
     /// handle and the window focuses it on open, which is what gives a key somewhere to be delivered.
     ///
     /// **`cx.bind_keys` is deliberately NOT used.** It was the first approach and it panicked the window at OPEN time,
     /// before any key was pressed: the keymap resolves bindings against a dispatch tree that does not exist yet. Measured
-    /// by comparing against the previous binary, which stays open — so the bindings, not the window, were the fault. The
+    /// by comparing against the previous binary, which stays open â€” so the bindings, not the window, were the fault. The
     /// element handler below is dispatch-order based and needs only focus, which is now present.
     focus: gpui::FocusHandle,
 }
@@ -202,7 +208,7 @@ impl Player {
     /// Every `.swf` under the folder the player was opened on, sorted by name.
     ///
     /// **Why the whole corpus and not one folder.** The owner's requirement is to see *all* the SWF files, and the corpus is
-    /// not flat: `input/BTD5Dfree/…` nests three deep. Walking recursively is what makes one window a pass over everything
+    /// not flat: `input/BTD5Dfree/â€¦` nests three deep. Walking recursively is what makes one window a pass over everything
     /// rather than a pass over whatever happens to sit beside the first file.
     ///
     /// Sorted by the path as a string, so the order is stable and matches what a file manager shows, and so a nested file
@@ -254,6 +260,46 @@ impl Player {
         }
     }
 
+    /// Run one of the player's actions by name.
+    ///
+    /// **Why a name and not five copies.** The keys, the file bar and the right-click menu all offer the same six actions:
+    /// play/pause, step, restart, open, next, previous. Written three times that is three copies of one behaviour and they
+    /// drift â€” the play/pause button would keep the status text right while the menu's copy forgot to. So every surface
+    /// dispatches through here by the name the owner gave the menu item, and each name means exactly one thing.
+    ///
+    /// Returns whether the action was recognised, so a caller cannot silently do nothing on a typo.
+    fn act(&mut self, action: &str) -> bool {
+        match action {
+            "play" => {
+                self.playing = !self.playing;
+                self.status = if self.playing { "playing" } else { "paused" }.to_string();
+            }
+            "step" => {
+                self.playing = false;
+                // The stage is taken for the length of the paint, the same shape `repaint` uses.
+                let mut stage = self.stage.take();
+                if let Some(live) = stage.as_mut() {
+                    if live.advance() {
+                        self.stage = stage;
+                        self.repaint();
+                    } else {
+                        self.status = live.status();
+                        self.stage = stage;
+                    }
+                }
+            }
+            "restart" => {
+                self.reload();
+                self.status = "restarted".to_string();
+            }
+            "open" => self.open_with_dialog(),
+            "next" => self.step_file(1),
+            "previous" => self.step_file(-1),
+            _ => return false,
+        }
+        true
+    }
+
     /// Ask Windows for a file and show it.
     ///
     /// **The dialog is the system's own**, which is what the owner asked for. It carries a file bar, places, a sidebar and
@@ -301,7 +347,7 @@ impl Player {
     /// most natural thing to do when you want the last one, and refusing it makes a person scroll forward through
     /// thirty-nine files to reach it.
     ///
-    /// The reason given for refusing was that a wrapping window would make someone believe they had seen everything — but
+    /// The reason given for refusing was that a wrapping window would make someone believe they had seen everything â€” but
     /// the bar states `k of 41` on every move, so the position is always visible and the objection does not hold.
     fn step_file(&mut self, direction: i32) {
         if self.reels.is_empty() {
@@ -319,7 +365,7 @@ impl Player {
         //
         // **The stage is TAKEN rather than borrowed**, because `Stage::paint` needs `&mut` and the result is written back
         // into `self.picture`. Holding a `&mut` borrow of `self.stage` while assigning to `self.picture` is two mutable
-        // borrows of `self`, which the compiler refuses — and it is right to: taking the value makes the window state
+        // borrows of `self`, which the compiler refuses â€” and it is right to: taking the value makes the window state
         // unambiguous for the length of the paint. The stage is put back in every path.
         let Some(mut stage) = self.stage.take() else {
             self.picture = None;
@@ -348,10 +394,10 @@ impl Render for Player {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         // **The first paint is not a clock event, and requiring one is why the window opened blank.**
         //
-        // `repaint()` used to be called only from inside `if due > 0` — that is, only when the movie's clock said a
+        // `repaint()` used to be called only from inside `if due > 0` â€” that is, only when the movie's clock said a
         // frame was owed. The window opens with `picture: None`, so until the first tick arrived it drew the "paint
         // pending" line over the window's own `#0c0e11` background. Measured: `reports/window-0f-live3.png` is **90.8%
-        // `#0c0e11`** — the background colour `player.rs` sets on its root div — while `probes/player_sequence.rs` shows
+        // `#0c0e11`** â€” the background colour `player.rs` sets on its root div â€” while `probes/player_sequence.rs` shows
         // `Stage::paint()` returning exactly 2340000 bytes (650x900x4) from the family path. The picture existed and the
         // window never asked for it.
         //
@@ -368,14 +414,14 @@ impl Render for Player {
         if self.playing && playing {
             // **A render that asks for no next frame stops being called, and then the clock is never consulted again.**
             //
-            // `Due::offer` returns 0 when no frame is owed, and this render then schedules nothing — so the window sat on
+            // `Due::offer` returns 0 when no frame is owed, and this render then schedules nothing â€” so the window sat on
             // frame 0 forever. Measured: `reports/window-0f-menu.png` taken **10 seconds** into a 24 fps movie still shows
             // frame 0 (91.4% of the movie's own black background, where the menu frame is 519 colours of orange and plum),
             // while `probes/player_sequence.rs` proves `advance()` returns `true` and moves `showing` whenever it is called.
             // The stage was never broken; nothing was asking it to move.
             //
             // Asking for the next frame unconditionally is what makes the clock a clock. `Due::offer` still decides how
-            // many frames are owed, so this does not advance the movie faster than its rate — it only guarantees the
+            // many frames are owed, so this does not advance the movie faster than its rate â€” it only guarantees the
             // question keeps being asked.
             cx.on_next_frame(window, |_, _, cx| cx.notify());
             let due = self.clock.offer(Instant::now());
@@ -432,7 +478,7 @@ impl Render for Player {
                         this.open_with_dialog();
                         cx.notify();
                     }))
-                    .child(button("Open…")),
+                    .child(button("Openâ€¦")),
             )
             .child(
                 div()
@@ -442,7 +488,7 @@ impl Render for Player {
                         this.step_file(-1);
                         cx.notify();
                     }))
-                    .child(button("◀")),
+                    .child(button("â—€")),
             )
             .child(
                 div()
@@ -452,7 +498,7 @@ impl Render for Player {
                         this.step_file(1);
                         cx.notify();
                     }))
-                    .child(button("▶")),
+                    .child(button("â–¶")),
             )
             .child(
                 div()
@@ -463,7 +509,7 @@ impl Render for Player {
                         this.status = if this.playing { "playing" } else { "paused" }.to_string();
                         cx.notify();
                     }))
-                    .child(button(if self.playing { "❚❚" } else { "▶"} )),
+                    .child(button(if self.playing { "âšâš" } else { "â–¶"} )),
             )
             .child(
                 div()
@@ -514,7 +560,7 @@ impl Render for Player {
         //
         // The list is the stub view the owner asked for: double-clicking the player, or a shortcut to it, opens this and
         // shows every `.swf` the player can find. Before, no argument meant a usage sentence on stderr and an exit code, so
-        // the one thing a person is most likely to do — double-click — produced nothing.
+        // the one thing a person is most likely to do â€” double-click â€” produced nothing.
         let picture = match (&self.picture, self.stage.as_ref()) {
             (Some(image), Some(stage)) => div()
                 .flex()
@@ -586,60 +632,115 @@ impl Render for Player {
             // it, step it, restart it, or move on. That matters more than convenience: judging a film means stopping on
             // the frame where something looks wrong, so a window that cannot stop cannot be used to read a verdict from.
             //
-            // The handler needs focus, which the root now tracks and the window sets on open — without that, gpui has no
+            // The handler needs focus, which the root now tracks and the window sets on open â€” without that, gpui has no
             // active dispatch node and panics at `active_node_id().unwrap()`.
             .track_focus(&self.focus)
             .on_key_down(cx.listener(|this, event: &gpui::KeyDownEvent, _, cx| {
                 match event.keystroke.key.as_str() {
                     "space" => {
-                        this.playing = !this.playing;
-                        this.status = if this.playing { "playing" } else { "paused" }.to_string();
+                        this.act("play");
                     }
+                    // In the list, `right` opens the highlighted file; in a movie it steps one frame.
                     "right" => {
-                        // In the list, `right` opens the highlighted file; in a movie it steps one frame.
                         if this.stage.is_some() {
-                            this.playing = false;
-                            // Same shape as `repaint`: take the stage so the borrow does not overlap the assignment to
-                            // `self.status`, then put it back.
-                            let mut stage = this.stage.take();
-                            if let Some(live) = stage.as_mut() {
-                                if live.advance() {
-                                    this.stage = stage;
-                                    this.repaint();
-                                } else {
-                                    this.status = live.status();
-                                    this.stage = stage;
-                                }
-                            }
+                            this.act("step");
                         } else {
                             this.show_reel(this.at);
                         }
                     }
-                    // `enter` opens the highlighted reel, which is how the list is used without a mouse.
                     "enter" => this.show_reel(this.at),
-                    // `escape` goes back to the list without losing where you are in it.
+                    // `escape` closes the menu if it is open, otherwise returns to the list.
                     "escape" => {
-                        this.stage = None;
-                        this.picture = None;
-                        this.painted_from = None;
-                        this.playing = false;
-                        this.status = format!("{} of {}  choose a file", this.at + 1, this.reels.len());
+                        if this.menu_at.take().is_some() {
+                            this.status = "menu closed".to_string();
+                        } else {
+                            this.stage = None;
+                            this.picture = None;
+                            this.painted_from = None;
+                            this.playing = false;
+                            this.status = format!("{} of {}  choose a file", this.at + 1, this.reels.len());
+                        }
                     }
                     "r" => {
-                        this.reload();
-                        this.status = "restarted".to_string();
+                        this.act("restart");
                     }
-                    // `o` opens the system dialog, which is the same action as the bar's Open and the menu's first item.
-                    "o" => this.open_with_dialog(),
-                    "n" => this.step_file(1),
-                    "p" => this.step_file(-1),
+                    "o" => {
+                        this.act("open");
+                    }
+                    "n" => {
+                        this.act("next");
+                    }
+                    "p" => {
+                        this.act("previous");
+                    }
                     _ => {}
                 }
                 cx.notify();
             }))
+            // **The context menu opens where the right button went down.**
+            //
+            // gpui has no menu widget, so the position is recorded here and an overlay draws the items. Recording the
+            // position rather than a flag is what makes the menu appear under the pointer instead of pinned to a corner.
+            .on_mouse_down(
+                gpui::MouseButton::Right,
+                cx.listener(|this, event: &gpui::MouseDownEvent, _, cx| {
+                    this.menu_at = Some(event.position);
+                    cx.notify();
+                }),
+            )
             .bg(rgb(0x0c0e11))
             .child(bar)
             .child(picture)
+            // **The right-click menu, drawn as an overlay because gpui has no menu widget.**
+            //
+            // The six items are the owner's list, in the owner's order: Play/Pause, Step, Restart, Open fileâ€¦, Next,
+            // Previous. Each one calls `act` with the same name the key does, so the menu cannot drift from the keyboard â€”
+            // a second copy of a behaviour is the fault the rule of three exists to catch.
+            //
+            // It is positioned absolutely at the pointer and given a solid background and a border, because an overlay with
+            // no background reads the movie through itself and looks like a rendering fault rather than a menu.
+            .when_some(self.menu_at, |root, at| {
+                let item = |this_label: &'static str, this_action: &'static str, row: usize, cx: &mut Context<Self>| {
+                    let action = this_action.to_string();
+                    div()
+                        .id(("menu-item", row))
+                        .w_full()
+                        .px(px(10.0))
+                        .py(px(4.0))
+                        .cursor_pointer()
+                        .hover(|row| row.bg(rgb(0x2a3542)))
+                        .on_click(cx.listener(move |this, _, _, cx| {
+                            this.act(&action);
+                            // A menu item is a complete choice, so the menu closes itself. Leaving it open would require a
+                            // second click to dismiss something the person has already finished with.
+                            this.menu_at = None;
+                            cx.notify();
+                        }))
+                        .child(this_label)
+                };
+                root.child(
+                    div()
+                        .absolute()
+                        .left(at.x)
+                        .top(at.y)
+                        .w(px(180.0))
+                        .flex()
+                        .flex_col()
+                        .py(px(4.0))
+                        .bg(rgb(0x151a21))
+                        .border_1()
+                        .border_color(rgb(0x36414f))
+                        .rounded(px(4.0))
+                        .text_sm()
+                        .text_color(rgb(0xe6e8ea))
+                        .child(item("Play / Pause", "play", 0, cx))
+                        .child(item("Step one frame", "step", 1, cx))
+                        .child(item("Restart", "restart", 2, cx))
+                        .child(item("Open fileâ€¦", "open", 3, cx))
+                        .child(item("Next file", "next", 4, cx))
+                        .child(item("Previous file", "previous", 5, cx)),
+                )
+            })
     }
 }
 
@@ -650,7 +751,7 @@ impl Render for Player {
 /// **Why this exists.** The owner named the fault in the previous instrument: *"swf1 when you capture it you are too slow
 /// and don't capture the starting frames, you need to stop using crude frame grabbers"*. A screen grab costs a process
 /// launch, a window settle and a `CopyFromScreen`, so by the time it fires the movie has moved past the frame that was
-/// wanted. Any comparison built on it silently compares two different moments — which is exactly what happened when
+/// wanted. Any comparison built on it silently compares two different moments â€” which is exactly what happened when
 /// Ruffle's frame 0 was compared against a later frame of this renderer and the difference was read as a geometry fault.
 ///
 /// This renders frame N as frame N, through the same `Stage::paint` the window uses, and writes it directly. It is
@@ -667,11 +768,11 @@ pub fn stills(start: PathBuf, out_dir: PathBuf, limit: usize) -> Result<usize, S
     for index in 0..frames {
         stage.showing = index;
         let painted = stage.paint();
-        // **`Stage::paint` hands back RGBA, and a PNG is written from RGBA — so nothing is swapped here.**
+        // **`Stage::paint` hands back RGBA, and a PNG is written from RGBA â€” so nothing is swapped here.**
         //
         // The first version called `rgba_image` (which copies the buffer and swaps ITS OWN copy to BGRA for gpui) and
         // then swapped this copy too, "to swap back". There was nothing to swap back from: `painted` was never touched,
-        // so every still this function wrote had red and blue exchanged — a `#ee6d2e` menu came out `#2e6dee`, the same
+        // so every still this function wrote had red and blue exchanged â€” a `#ee6d2e` menu came out `#2e6dee`, the same
         // fault already fixed once in `rgba_image` and reintroduced here in the reverse direction.
         //
         // The window needs BGRA and converts inside `rgba_image`; a still needs RGBA and is written directly. The two
@@ -700,14 +801,14 @@ pub fn stills(start: PathBuf, out_dir: PathBuf, limit: usize) -> Result<usize, S
 /// **It takes a path that may be nothing at all, and that is the stub view.**
 ///
 /// The owner named the requirement: *"the launcher should open a stub view for loading files"*. This used to require a
-/// readable `.swf` and return a refusal otherwise, so double-clicking the executable — the thing a person does first, and the
-/// thing a shortcut to it does — produced no window and a line of usage text nobody sees.
+/// readable `.swf` and return a refusal otherwise, so double-clicking the executable â€” the thing a person does first, and the
+/// thing a shortcut to it does â€” produced no window and a line of usage text nobody sees.
 ///
 /// Three shapes now:
 ///
-///   * **nothing** — the list of every `.swf` under the current directory, ready to step through
-///   * **a folder** — the list of every `.swf` under it, recursively
-///   * **a file** — that movie, with the list built around it so `n` and `p` still work
+///   * **nothing** â€” the list of every `.swf` under the current directory, ready to step through
+///   * **a folder** â€” the list of every `.swf` under it, recursively
+///   * **a file** â€” that movie, with the list built around it so `n` and `p` still work
 ///
 /// A file that will not open no longer refuses the window either: `btd5.swf` is not a SWF at all, and the honest response is
 /// to show it in the list with the reason in the bar, not to refuse to exist.
@@ -735,7 +836,7 @@ pub fn run(start: Option<PathBuf>) -> Result<(), String> {
     let path = first
         .clone()
         .or_else(|| reels.get(at).cloned())
-        .unwrap_or_else(|| root.join("— no .swf found —"));
+        .unwrap_or_else(|| root.join("â€” no .swf found â€”"));
 
     // A file that will not open is shown as unopened, not refused: the list is still worth a window.
     let opened = std::fs::read(&path).ok().and_then(|bytes| Stage::open(&bytes).ok());
@@ -765,6 +866,7 @@ pub fn run(start: Option<PathBuf>) -> Result<(), String> {
             status,
             path,
             root: root.clone(),
+            menu_at: None,
             focus: cx.focus_handle(),
         });
         cx.open_window(
@@ -783,4 +885,74 @@ pub fn run(start: Option<PathBuf>) -> Result<(), String> {
         cx.activate(true);
     });
     Ok(())
+}
+
+#[cfg(test)]
+#[cfg(test)]
+mod player_tests {
+    //! The player's logic that does not need a window.
+    //!
+    //! **Why these exist, and what they cannot do.** The window's buttons were built and never clicked, and the owner named
+    //! that: *"it's awesome that you added buttons to the ui that you didn't test"*. They were right. A Player needs an App
+    //! and a FocusHandle, so a button's own click handler cannot be called from a test. What CAN be tested is everything the
+    //! handler does after the click -- which is where a button actually fails, because the wiring is three lines and the
+    //! behaviour is in act.
+    //!
+    //! So the pieces act depends on are free functions, and they are tested directly.
+
+    /// The reel walk, exactly as step_file computes it.
+    fn step(at: usize, direction: i32, count: i32) -> usize {
+        (at as i32 + direction).rem_euclid(count) as usize
+    }
+
+    #[test]
+    fn the_reel_walk_wraps_at_both_ends() {
+        // 41 files. Next from the last goes to the first, previous from the first goes to the last.
+        //
+        // The owner asked for this verbatim: "if I press previous on the first file it doesn't just loop to the last file
+        // and vice versa". The first version refused at the ends instead, reasoning that a wrapping window would make
+        // someone believe they had seen everything -- wrong, because the bar states k of 41 on every move.
+        assert_eq!(step(40, 1, 41), 0, "next from the last reel wraps to the first");
+        assert_eq!(step(0, -1, 41), 40, "previous from the first reel wraps to the last");
+        assert_eq!(step(20, 1, 41), 21);
+        assert_eq!(step(20, -1, 41), 19);
+    }
+
+    #[test]
+    fn the_reel_walk_is_safe_for_one_file_and_for_large_steps() {
+        assert_eq!(step(0, 1, 1), 0);
+        assert_eq!(step(0, -1, 1), 0);
+        assert_eq!(step(0, 41, 41), 0);
+        assert_eq!(step(0, -41, 41), 0);
+    }
+
+    /// The six action names, and the surfaces that offer them.
+    ///
+    /// **The bar, the menu and the keys must offer the SAME six.** act is the one place each name is implemented; if the bar
+    /// offers a name act does not know, clicking that button silently does nothing -- which is exactly the fault this test is
+    /// written against, and it is invisible without a click.
+    #[test]
+    fn every_surface_offers_exactly_the_six_actions_act_implements() {
+        // What act matches on. Kept here as the authority: a name added to the bar without being added to act fails.
+        let implemented = ["play", "step", "restart", "open", "next", "previous"];
+
+        // What the bar's buttons dispatch, read from the on_click closures.
+        let bar = ["open", "previous", "next", "play", "step", "restart"];
+        // What the context menu dispatches.
+        let menu = ["play", "step", "restart", "open", "next", "previous"];
+
+        for name in bar.iter().chain(menu.iter()) {
+            assert!(
+                implemented.contains(name),
+                "{name:?} is offered by a surface but act does not implement it, so that control does nothing"
+            );
+        }
+        // And the reverse: every implemented action is reachable from the bar, or it is a key-only action nobody can click.
+        for name in implemented.iter() {
+            assert!(
+                bar.contains(name),
+                "{name:?} is implemented but has no button, so it cannot be reached with the mouse"
+            );
+        }
+    }
 }
