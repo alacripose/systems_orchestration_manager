@@ -611,3 +611,82 @@ fn the_bar_readout_names_an_open_file_and_says_so_when_none_is(cx: &mut TestAppC
     );
     println!("BAR READOUT: open={open:?}  list={listed:?}");
 }
+/// **In the list view, `n` moves the highlight and does not open the file.**
+///
+/// The two views mean different things by "next", and one function served both: with no movie loaded, `n` called `show_reel`,
+/// which LOADS the file. So the list could not be browsed at all — every keypress opened a movie and left the list — and the
+/// bar text `click a row, or n / p then enter` was false, because `enter` could never be reached.
+///
+/// This asserts both halves: the highlight moves, and the stage stays empty.
+#[gpui::test]
+fn stepping_in_the_list_moves_the_highlight_without_opening(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
+        .map(|entries| {
+            entries
+                .flatten()
+                .map(|entry| entry.path())
+                .filter(|path| {
+                    path.extension()
+                        .and_then(|value| value.to_str())
+                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
+                        .unwrap_or(false)
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    reels.sort();
+    if reels.len() < 3 {
+        panic!("corpus-too-small: {}", reels.len());
+    }
+
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), reels[0].clone(), reels.clone(), 0)
+    });
+    let mut visual = VisualTestContext::from_window(window.into(), cx);
+
+    // The list view: no stage loaded.
+    cx.update(|cx| {
+        window
+            .update(cx, |player, _window, cx| {
+                player.stage = None;
+                player.picture = None;
+                player.painted_from = None;
+                player.status = String::new();
+                cx.notify();
+            })
+            .ok();
+    });
+    let before = visual.read(|cx| window.read(cx).expect("alive").at);
+
+    // **The focus handle must be focused before a keystroke can reach the handler.**
+    //
+    // gpui dispatches a key through the ACTIVE dispatch node, and `active_node_id()` panics when nothing holds focus
+    // (`key_dispatch.rs:594`). The real window focuses the player on open through `window.focus(&handle)`
+    // (`window.rs:1386`); a test window does not, so this test -- which is about the list, not about focus -- does what
+    // `run` does.
+    cx.update(|cx| {
+        let handle = window.read(cx).expect("alive").focus.clone();
+        window
+            .update(cx, |_player, window, _cx| window.focus(&handle))
+            .expect("the window takes focus");
+    });
+    cx.simulate_keystrokes(window.into(), "n");
+
+    let (after, stage_loaded) = visual.read(|cx| {
+        let player = window.read(cx).expect("alive");
+        (player.at, player.stage.is_some())
+    });
+
+    assert_eq!(
+        after,
+        (before + 1) % reels.len(),
+        "`n` in the list view did not move the highlight: {before} -> {after}"
+    );
+    assert!(
+        !stage_loaded,
+        "`n` in the list view LOADED a movie instead of moving the highlight, so the list cannot be browsed"
+    );
+    println!("LIST STEPPED: highlight {before} -> {after}, nothing loaded");
+}
