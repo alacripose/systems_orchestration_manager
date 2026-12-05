@@ -1,3 +1,14 @@
+# CORRECTION: the wheel was never tested here. See 	he-wheel-is-not-wired.md.
+
+**The claim below is withdrawn in part.** 	he_file_list_has_a_scroll_handle_and_the_whole_corpus proves the player holds
+all 41 files and that a scroll handle exists. It does NOT prove the wheel moves the list -- no wheel event was ever sent when
+this was written. Adding that test found the wheel is not wired.
+
+What IS proven about reaching every file: the keyboard. 
+ / p walk all 41 reels and enter opens the highlighted one.
+
+---
+
 # The list scrolls now, so all 41 files are reachable
 
 **State:** `held`.
