@@ -796,6 +796,82 @@ pub fn stills(start: PathBuf, out_dir: PathBuf, limit: usize) -> Result<usize, S
     Ok(written)
 }
 
+/// The state a window starts in, as one function.
+///
+/// **Why this is not inline in `run`.** A test that clicks the bar's buttons has to build a `Player`, and building one
+/// inside `Application::new().run(...)` is only reachable by opening a real window on a real desktop. Pulled out, `run` and
+/// the click test construct the player from the same code, so a test cannot pass against a layout the window does not use —
+/// which is exactly the drift that let six buttons ship unclicked.
+///
+/// The focus handle is passed in rather than made here: it belongs to an `App`, and `FocusHandle` has no `Default`
+/// (`gpui-0.2.2/src/window.rs:266`), so inventing one would be a second source of truth for focus.
+fn initial_state(
+    opened: Option<Stage>,
+    reels: Vec<PathBuf>,
+    at: usize,
+    frame_rate: f32,
+    status: String,
+    path: PathBuf,
+    root: PathBuf,
+    focus: gpui::FocusHandle,
+) -> Player {
+    Player {
+        stage: opened,
+        reels,
+        at,
+        clock: Due::new(frame_rate),
+        playing: true,
+        picture: None,
+        painted_from: None,
+        status,
+        path,
+        root,
+        menu_at: None,
+        focus,
+    }
+}
+
+/// Open a real player window inside a test's `App`, returning its handle.
+///
+/// **Why this exists rather than the test building a `Player` itself.** A test that constructs its own state tests its own
+/// constructor. This routes through `initial_state`, the same function `run` calls, so a click test cannot pass against a
+/// layout the shipped window never opens with.
+///
+/// It takes the same five facts `run` derives before opening: the list root, the first reel, the list itself, and which index
+/// is showing. The focus handle comes from the test's own `App`, which is the only thing a `Player` cannot be built without.
+#[cfg(test)]
+pub fn open_for_test(
+    cx: &mut App,
+    root: PathBuf,
+    first: PathBuf,
+    reels: Vec<PathBuf>,
+    at: usize,
+) -> gpui::WindowHandle<Player> {
+    let opened = std::fs::read(&first)
+        .ok()
+        .and_then(|bytes| Stage::open(&bytes).ok());
+    let frame_rate = opened.as_ref().map(|stage| stage.frame_rate).unwrap_or(24.0);
+    // **An explicit window size, because a default `WindowOptions` gives a zero-sized window.**
+    //
+    // The first version of this used `WindowOptions::default()` and the click test failed at every position: with a 0x0
+    // client area the flex layout has nothing to lay out against, so the bar's buttons have no rect to be hit-tested in. A
+    // real window is never zero-sized, so a test that opens one is testing a window the player never opens.
+    let bounds = Bounds::new(gpui::point(gpui::px(0.0), gpui::px(0.0)), size(px(900.0), px(700.0)));
+    cx.open_window(
+        WindowOptions {
+            window_bounds: Some(WindowBounds::Windowed(bounds)),
+            ..Default::default()
+        },
+        move |_window, cx| {
+            let focus = cx.focus_handle();
+            cx.new(move |_| {
+                initial_state(opened, reels, at, frame_rate, String::new(), first, root, focus)
+            })
+        },
+    )
+    .expect("a test window opens")
+}
+
 /// Open the window.
 ///
 /// **It takes a path that may be nothing at all, and that is the stub view.**
@@ -855,20 +931,8 @@ pub fn run(start: Option<PathBuf>) -> Result<(), String> {
             size(px(width.max(480.0)), px(height.max(320.0) + 28.0)),
             cx,
         );
-        let player = cx.new(|cx| Player {
-            stage: opened,
-            reels: reels.clone(),
-            at,
-            clock: Due::new(frame_rate),
-            playing: true,
-            picture: None,
-            painted_from: None,
-            status,
-            path,
-            root: root.clone(),
-            menu_at: None,
-            focus: cx.focus_handle(),
-        });
+        let focus = cx.focus_handle();
+        let player = cx.new(move |_| initial_state(opened, reels.clone(), at, frame_rate, status, path.clone(), root.clone(), focus));
         cx.open_window(
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
@@ -956,3 +1020,7 @@ mod player_tests {
         }
     }
 }
+
+#[cfg(test)]
+#[path = "player_click_tests.rs"]
+mod player_click_tests;
