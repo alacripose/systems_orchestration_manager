@@ -70,6 +70,7 @@ pub mod sha256;
 pub mod swf;
 pub mod synthetic;
 pub mod tessellate;
+pub mod text;
 
 use geom::Rect;
 use std::path::{Path, PathBuf};
