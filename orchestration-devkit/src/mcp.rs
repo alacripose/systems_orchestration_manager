@@ -624,6 +624,19 @@ fn film(file: &str) -> Value {
         "playing": stage.playing,
         "finished": stage.finished,
         "held_itself": stage.held,
+        // **Which painter drew the frame, and how much the other one had to say.**
+        //
+        // `Stage::paint` chooses between the family raster (`testport1`'s cell rasterizer, the standards reference) and this
+        // renderer's own painter, and `painted_by` states which won. It was never reported, so a one-colour frame gave no way
+        // to tell "both painters found nothing" from "the family path had a picture and the local painter won anyway".
+        //
+        // Measured on `2bb0165d`: the family path comes back with a single colour, so the local painter is returned — and the
+        // local painter's frame is solid `#ff0000` while the movie's stated background is `#ffffff` and its own trace shows
+        // two 1200x1215 bitmap fills landing on the stage. `painted_by` plus `local_pixels` is what makes that visible instead
+        // of a bare `colours: 1`.
+        "painted_by": stage.painted_by,
+        "family_colours": stage.family_colours,
+        "local_pixels": stage.local_pixels,
         "stage": format!("{}x{}", stage.width(), stage.height()),
         "pixels": painted.len() / 4,
         "colours": colours,
