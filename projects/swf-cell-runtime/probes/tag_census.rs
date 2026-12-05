@@ -113,6 +113,11 @@ fn main() {
                 swf_cell_runtime::display::Character::Shape(_) => "PlaceObject -> shape",
                 swf_cell_runtime::display::Character::Sprite(_) => "PlaceObject -> sprite",
                 swf_cell_runtime::display::Character::Image(_) => "PlaceObject -> image",
+                // **A mask is its own row.** It draws nothing itself; it clips whatever it covers. Folding it into
+                // `shape` would inflate the shape count in exactly the frames where nothing is visible — the case this
+                // census is used to diagnose. The arm is also why this probe stopped building: `Character` gained a `Mask`
+                // variant and this match predated it. A probe is never deleted, and never left uncompilable either.
+                swf_cell_runtime::display::Character::Mask(_) => "PlaceObject -> mask",
                 swf_cell_runtime::display::Character::Unresolved(_) => "PlaceObject -> unresolved",
             };
             *census.entry(name.to_string()).or_insert(0) += 1;

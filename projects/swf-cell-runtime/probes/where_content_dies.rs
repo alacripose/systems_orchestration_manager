@@ -94,22 +94,29 @@ fn main() {
         let mut sprites = 0usize;
         let mut images = 0usize;
         let mut unresolved = 0usize;
-        let mut unresolved = 0usize;
+        let mut masks = 0usize;
+        let mut masks = 0usize;
         for placement in frame.placements.values() {
             match placement.character {
                 display::Character::Shape(_) => shapes += 1,
                 display::Character::Sprite(_) => sprites += 1,
-                // **An image is not a shape.** The previous version counted it as one, so a frame reporting 18 shapes
-                // could have been showing 18 bitmaps and the report could not tell the difference. That is the same
-                // fault as counting mentions instead of calls: the number was right and described the wrong thing.
+                // **An image is not a shape.** The previous version counted it as one, so a frame reporting 18 shapes could
+                // have been showing 18 bitmaps and the report could not tell the difference. That is the same fault as
+                // counting mentions instead of calls: the number was right and described the wrong thing.
                 display::Character::Image(_) => images += 1,
-                // A placement staged before its definition arrived. `paint` resolves it from the complete tables; this
-                // counter reports it separately so a deferred id is visible rather than silently folded into shapes.
+                // **A mask is its own kind.** It draws nothing itself; it clips whatever it covers. Counting it as a shape
+                // would inflate the shape count in exactly the frames where nothing is visible, which is the case this probe
+                // is used to diagnose — so it gets its own counter, and the refusal below names it.
+                //
+                // This arm is why the probe stopped building: `Character` gained a `Mask` variant and this match was written
+                // before it existed, so the crate failed to compile until the arm was added. A probe is never deleted, and it
+                // is never left uncompilable either — a probe that does not build is a row nobody can read.
+                display::Character::Mask(_) => masks += 1,
+                // A placement staged before its definition arrived. `paint` resolves it from the complete tables; this counter
+                // reports it separately so a deferred id is visible rather than silently folded into shapes.
+                display::Character::Mask(_) => masks += 1,
+
                 display::Character::Unresolved(_) => unresolved += 1,
-                // A placement staged before its definition was read: paint
-                // resolves it from the tables, so this probe does not guess
-                // which kind it will turn out to be.
-                display::Character::Unresolved(_) => {}
             }
         }
         let (width, height) = movie.header.rect.pixels();
