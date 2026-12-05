@@ -1,9 +1,21 @@
-# Text is read: 22 of 41 files were carrying it and drawing nothing
+# Text is read: 1279 blocks across 21 files that previously drew nothing
 
 **State:** `held`. The reader now parses `DefineText` and `DefineText2`; drawing the glyphs is the next step and is named below.
 
-    text blocks parsed:  0f7f17b0 = 39    157c7a71 = 262    2bb0165d = 5
-    text-not-played:    cleared on all three files that carry DefineText
+## The measurement, whole folder
+
+    files with text parsed:     21 of 41
+    text blocks parsed:       1279
+    files with text-unreadable: 13
+
+Per file, in blocks: `swf4` 334, `157c7a71` 262, `f04be388` 158, `af489ca8` 95, `b3f23858` 64, `5c070e95` 63, `f87bbefd` 52,
+`swf3` 49, `0f7f17b0` 39, `swf2` 37, `swf1` 35, `e9ca61e1` 32, `7793ee01` 10, `a7d6844d` 10, `d250b53d` 9, `49dce346` 8,
+`695f50aa` 7, `2bb0165d` 5, `39b85a97` 5, `ae72508f` 4, `ba06505c` 1.
+
+**An earlier version of this file said "306 blocks across three files". That was wrong**, and it was wrong for an instructive
+reason: the count was taken while the tag arms were still returning `text-not-played`, so it measured only the three files
+where I had already replaced the arms by hand. The corpus was not re-measured after the fix landed, and the number was carried
+forward as though it had been. A count taken before the change is not a count of the change.
 
 ## What was wrong
 
@@ -80,3 +92,14 @@ a false picture rather than a hole, which is the family rule's exact prohibition
     devkit-example selftest           127/127
     0f7f17b0  peak 519 colours (unchanged)
     157c7a71  peak 627 colours (unchanged)
+
+## The 13 `text-unreadable` files, and why that is a partial parse rather than a failure
+
+Both files checked in detail (`0f7f17b0`, `2bb0165d`) **parse text successfully** — 39 and 5 blocks — and *also* report one
+or more `text-unreadable`. So the refusal is per-tag, not per-file: some blocks in an otherwise-readable movie hit a body
+this reader cannot frame, and the rest are read.
+
+That is the honest shape of a partial reader: a hole at the tags it cannot frame, not a false picture at the tags it can.
+The tag arm keeps only the refusal **code** and discards `detail`, so a report cannot say which field was short — that is a
+gap in the reporting worth closing next, because `text-unreadable` without a field name is the same fault as the constant
+`text-not-played` this round removed.
