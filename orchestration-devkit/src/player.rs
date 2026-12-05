@@ -129,7 +129,20 @@ fn rgba_image(bytes: &[u8], width: u32, height: u32) -> Option<Arc<gpui::RenderI
 
 /// The window's state: one stage, one clock, one picture.
 pub struct Player {
-    stage: Stage,
+    /// The movie being shown, or `None` before one has been loaded.
+    ///
+    /// **`None` is the stub view, and it is the point.** The player used to require a file on the command line and exit with
+    /// a usage sentence otherwise, so double-clicking the executable and getting a shortcut to it both opened nothing. The
+    /// owner named that: *"the launcher should open a stub view for loading files"*. A player with no movie shows its list of
+    /// movies, which is what makes double-click do something useful.
+    stage: Option<Stage>,
+    /// Every `.swf` the list can offer, sorted. Built once when the window opens.
+    ///
+    /// Kept rather than rescanned on every render: a directory read per frame is what makes a window feel slow, and the list
+    /// only changes when the player is pointed somewhere new.
+    reels: Vec<PathBuf>,
+    /// The index in `reels` of the movie being shown, so `n` / `p` move within one list instead of re-reading the folder.
+    at: usize,
     clock: Due,
     playing: bool,
     /// The picture on screen, replaced when the stage shows a different frame.
@@ -140,6 +153,8 @@ pub struct Player {
     status: String,
     /// Where the reel started, so `r` can reload it.
     path: PathBuf,
+    /// The folder the list was built from, so a label can be shown relative to it rather than as a full drive path.
+    root: PathBuf,
     /// **The focus handle, without which no key reaches this window.**
     ///
     /// gpui dispatches a keystroke through the *active* dispatch node, and `active_node_id()` is `None` until something
@@ -164,84 +179,130 @@ impl Player {
         match std::fs::read(&self.path).ok().and_then(|bytes| Stage::open(&bytes).ok()) {
             Some(stage) => {
                 self.clock = Due::new(stage.frame_rate);
-                self.stage = stage;
+                self.stage = Some(stage);
                 self.painted_from = None;
                 self.picture = None;
                 self.playing = true;
                 self.status = String::new();
             }
             None => {
-                self.status = format!("could not reload {}", self.path.display());
+                self.status = format!("could not open {}", self.path.display());
                 self.playing = false;
+                // **A file that will not open still leaves the LIST on screen.**
+                //
+                // `btd5.swf` is not a SWF and six other files draw nothing; a player that blanked its whole view on one bad
+                // file would hide the corpus it exists to show. The stage clears, the list stays, and the bar says why.
+                self.stage = None;
+                self.painted_from = None;
+                self.picture = None;
             }
         }
     }
 
-    /// Move to the next or previous `.swf` in the folder this one came from.
+    /// Every `.swf` under the folder the player was opened on, sorted by name.
     ///
-    /// A pass over a forty-one file corpus should be one window and two keys, not forty launches. Sorted by name, so the
-    /// order stepped through is the order a file manager shows. It refuses at the ends rather than wrapping: a window that
-    /// silently jumped back to the first reel would leave a person believing they had seen everything.
-    fn step_file(&mut self, direction: i32) {
-        let Some(folder) = self.path.parent() else {
-            self.status = "no folder to step through".to_string();
-            return;
-        };
-        let mut reels: Vec<PathBuf> = std::fs::read_dir(folder)
-            .map(|entries| {
-                entries
-                    .flatten()
-                    .map(|entry| entry.path())
-                    .filter(|path| {
-                        path.extension()
-                            .and_then(|value| value.to_str())
-                            .map(|extension| extension.eq_ignore_ascii_case("swf"))
-                            .unwrap_or(false)
-                    })
-                    .collect()
-            })
-            .unwrap_or_default();
-        reels.sort();
-        if reels.is_empty() {
-            self.status = "no .swf in this folder".to_string();
-            return;
-        }
-        let next = match reels.iter().position(|reel| reel == &self.path) {
-            Some(at) => {
-                let wanted = at as i32 + direction;
-                if wanted < 0 || wanted >= reels.len() as i32 {
-                    self.status = if direction > 0 {
-                        format!("last file: {} of {}", at + 1, reels.len())
-                    } else {
-                        format!("first file: 1 of {}", reels.len())
-                    };
-                    return;
+    /// **Why the whole corpus and not one folder.** The owner's requirement is to see *all* the SWF files, and the corpus is
+    /// not flat: `input/BTD5Dfree/…` nests three deep. Walking recursively is what makes one window a pass over everything
+    /// rather than a pass over whatever happens to sit beside the first file.
+    ///
+    /// Sorted by the path as a string, so the order is stable and matches what a file manager shows, and so a nested file
+    /// appears with its folder rather than sorted away from it.
+    fn find_reels(root: &std::path::Path) -> Vec<PathBuf> {
+        fn walk(into: &std::path::Path, found: &mut Vec<PathBuf>) {
+            let Ok(entries) = std::fs::read_dir(into) else { return };
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    walk(&path, found);
+                } else if path
+                    .extension()
+                    .and_then(|value| value.to_str())
+                    .map(|extension| extension.eq_ignore_ascii_case("swf"))
+                    .unwrap_or(false)
+                {
+                    found.push(path);
                 }
-                wanted as usize
             }
-            // Not in this folder (moved or renamed): start from the first reel rather than refusing.
-            None => 0,
-        };
-        self.path = reels[next].clone();
-        self.reload();
-        self.status = format!("{} of {}", next + 1, reels.len());
+        }
+        let mut found = Vec::new();
+        walk(root, &mut found);
+        found.sort();
+        found
     }
 
+    /// Show the reel at an index in `reels`, if it exists.
+    fn show_reel(&mut self, index: usize) {
+        let Some(path) = self.reels.get(index).cloned() else {
+            self.status = format!("no file at {index}");
+            return;
+        };
+        self.at = index;
+        self.path = path;
+        self.reload();
+        let name = self
+            .path
+            .file_name()
+            .and_then(|value| value.to_str())
+            .unwrap_or("?")
+            .to_string();
+        if self.stage.is_some() {
+            self.status = format!("{name}  {} of {}", index + 1, self.reels.len());
+        } else {
+            // `reload` set a reason; keep it and say where in the list this is, so a file that will not open is still
+            // locatable rather than a bare refusal.
+            self.status = format!("{}  {} of {}", self.status, index + 1, self.reels.len());
+        }
+    }
+
+    /// Move to the next or previous `.swf` in the list.
+    ///
+    /// A pass over the corpus should be one window and two keys, not one launch per file. It refuses at the ends rather
+    /// than wrapping: a window that silently jumped back to the first reel would leave a person believing they had seen
+    /// everything when they had seen the start twice.
+    fn step_file(&mut self, direction: i32) {
+        if self.reels.is_empty() {
+            self.status = "no .swf found".to_string();
+            return;
+        }
+        let wanted = self.at as i32 + direction;
+        if wanted < 0 {
+            self.status = format!("first file: 1 of {}", self.reels.len());
+            return;
+        }
+        if wanted as usize >= self.reels.len() {
+            self.status = format!("last file: {} of {}", self.reels.len(), self.reels.len());
+            return;
+        }
+        self.show_reel(wanted as usize);
+    }
     /// Paint the stage's current frame into an image, unless it is already on screen.
     fn repaint(&mut self) {
-        let showing = self.stage.showing();
+        // With no movie loaded there is nothing to paint; the list is what the window shows.
+        //
+        // **The stage is TAKEN rather than borrowed**, because `Stage::paint` needs `&mut` and the result is written back
+        // into `self.picture`. Holding a `&mut` borrow of `self.stage` while assigning to `self.picture` is two mutable
+        // borrows of `self`, which the compiler refuses — and it is right to: taking the value makes the window state
+        // unambiguous for the length of the paint. The stage is put back in every path.
+        let Some(mut stage) = self.stage.take() else {
+            self.picture = None;
+            self.painted_from = None;
+            return;
+        };
+        let showing = stage.showing();
         if self.painted_from == Some(showing) && self.picture.is_some() {
             // The same frame is already up. Re-rasterizing it would produce the same bytes, so this is the one place a
             // live stage can legitimately skip work.
+            self.stage = Some(stage);
             return;
         }
-        let bytes = self.stage.paint();
-        self.picture = rgba_image(&bytes, self.stage.width(), self.stage.height());
+        let bytes = stage.paint();
+        self.picture = rgba_image(&bytes, stage.width(), stage.height());
         self.painted_from = Some(showing);
-        self.status = self.stage.status();
+        self.status = stage.status();
         // The window states its own frame in the launch log, so a per-file reading is the window's
         // word rather than a receipt nobody on screen wrote.
         println!("{} {}", self.path.display(), self.status);
+        self.stage = Some(stage);
     }
 }
 
@@ -265,7 +326,8 @@ impl Render for Player {
         }
         // The clock is asked, not assumed. A repaint that finds nothing due advances nothing, which is what stops the
         // window from counting frames on its own.
-        if self.playing && !self.stage.held {
+        let playing = self.stage.as_ref().map(|stage| !stage.held).unwrap_or(false);
+        if self.playing && playing {
             // **A render that asks for no next frame stops being called, and then the clock is never consulted again.**
             //
             // `Due::offer` returns 0 when no frame is owed, and this render then schedules nothing — so the window sat on
@@ -282,12 +344,14 @@ impl Render for Player {
             if due > 0 {
                 // One advance per due frame, capped, so a long pause does not run the movie away in one repaint.
                 for _ in 0..due.min(4) {
-                    if !self.stage.advance() {
+                    let Some(stage) = self.stage.as_mut() else { break };
+                    if !stage.advance() {
                         break;
                     }
+                    let status = stage.status();
                     self.repaint();
+                    self.status = status;
                 }
-                self.status = self.stage.status();
                 cx.notify();
             }
         }
@@ -299,6 +363,7 @@ impl Render for Player {
             .unwrap_or("?")
             .to_string();
 
+        let steps = self.stage.as_ref().map(|stage| stage.machine.steps).unwrap_or(0);
         let bar = div()
             .flex()
             .items_center()
@@ -308,17 +373,22 @@ impl Render for Player {
             .text_sm()
             .text_color(rgb(0xe6e8ea))
             .child(format!(
-                "{}  {}  steps {}  dropped {}",
+                "{}  {} of {}  {}  steps {}  dropped {}",
                 name,
+                self.at + 1,
+                self.reels.len().max(1),
                 if self.status.is_empty() { "staged".to_string() } else { self.status.clone() },
-                self.stage.machine.steps,
+                steps,
                 self.clock.dropped,
             ));
 
-        // The picture at the movie's own stage size, not stretched: scaling it to the window would make every
-        // measurement in a receipt disagree with what a person sees.
-        let picture = match &self.picture {
-            Some(image) => div()
+        // **The picture, or the list of movies when none is loaded.**
+        //
+        // The list is the stub view the owner asked for: double-clicking the player, or a shortcut to it, opens this and
+        // shows every `.swf` the player can find. Before, no argument meant a usage sentence on stderr and an exit code, so
+        // the one thing a person is most likely to do — double-click — produced nothing.
+        let picture = match (&self.picture, self.stage.as_ref()) {
+            (Some(image), Some(stage)) => div()
                 .flex()
                 .items_center()
                 .justify_center()
@@ -326,10 +396,48 @@ impl Render for Player {
                 .w_full()
                 .child(
                     gpui::img(ImageSource::Render(image.clone()))
-                        .w(px(self.stage.width() as f32))
-                        .h(px(self.stage.height() as f32)),
+                        .w(px(stage.width() as f32))
+                        .h(px(stage.height() as f32)),
                 ),
-            None => div()
+            // No movie loaded: the corpus list.
+            (_, None) => {
+                let mut list = div()
+                    .flex()
+                    .flex_col()
+                    .flex_grow()
+                    .w_full()
+                    .p(px(12.0))
+                    .gap(px(2.0))
+                    .bg(rgb(0x0c0e11))
+                    .text_color(rgb(0xe6e8ea))
+                    .child(
+                        div()
+                            .pb(px(8.0))
+                            .text_color(rgb(0x9aa3ad))
+                            .child(format!(
+                                "{} file(s). n / p to step through them, or press enter to open the first.",
+                                self.reels.len()
+                            )),
+                    );
+                for (index, reel) in self.reels.iter().enumerate() {
+                    let label = reel
+                        .strip_prefix(&self.root)
+                        .unwrap_or(reel)
+                        .display()
+                        .to_string();
+                    let showing = index == self.at;
+                    list = list.child(
+                        div()
+                            .px(px(6.0))
+                            .py(px(2.0))
+                            .when(showing, |row| row.bg(rgb(0x1d2530)))
+                            .child(format!("{}{}", if showing { "> " } else { "  " }, label)),
+                    );
+                }
+                list
+            }
+            // A movie is loaded but its first paint has not happened yet.
+            (None, Some(_)) => div()
                 .flex()
                 .items_center()
                 .justify_center()
@@ -360,11 +468,34 @@ impl Render for Player {
                         this.status = if this.playing { "playing" } else { "paused" }.to_string();
                     }
                     "right" => {
-                        this.playing = false;
-                        if this.stage.advance() {
-                            this.repaint();
+                        // In the list, `right` opens the highlighted file; in a movie it steps one frame.
+                        if this.stage.is_some() {
+                            this.playing = false;
+                            // Same shape as `repaint`: take the stage so the borrow does not overlap the assignment to
+                            // `self.status`, then put it back.
+                            let mut stage = this.stage.take();
+                            if let Some(live) = stage.as_mut() {
+                                if live.advance() {
+                                    this.stage = stage;
+                                    this.repaint();
+                                } else {
+                                    this.status = live.status();
+                                    this.stage = stage;
+                                }
+                            }
+                        } else {
+                            this.show_reel(this.at);
                         }
-                        this.status = this.stage.status();
+                    }
+                    // `enter` opens the highlighted reel, which is how the list is used without a mouse.
+                    "enter" => this.show_reel(this.at),
+                    // `escape` goes back to the list without losing where you are in it.
+                    "escape" => {
+                        this.stage = None;
+                        this.picture = None;
+                        this.painted_from = None;
+                        this.playing = false;
+                        this.status = format!("{} of {}  choose a file", this.at + 1, this.reels.len());
                     }
                     "r" => {
                         this.reload();
@@ -434,27 +565,76 @@ pub fn stills(start: PathBuf, out_dir: PathBuf, limit: usize) -> Result<usize, S
     Ok(written)
 }
 
-/// The stage is opened BEFORE the window, so an unreadable file reports its refusal at the terminal rather than opening
-/// a window that says nothing. A window that appears whether or not the movie loaded is the same fault as a probe that
-/// reports a pass for a file it never opened.
-pub fn run(start: PathBuf) -> Result<(), String> {
-    let bytes = std::fs::read(&start).map_err(|error| format!("{}: {error}", start.display()))?;
-    let stage = Stage::open(&bytes)?;
-    let frame_rate = stage.frame_rate;
-    let width = stage.width() as f32;
-    let height = stage.height() as f32;
-    let path = start.clone();
+/// Open the window.
+///
+/// **It takes a path that may be nothing at all, and that is the stub view.**
+///
+/// The owner named the requirement: *"the launcher should open a stub view for loading files"*. This used to require a
+/// readable `.swf` and return a refusal otherwise, so double-clicking the executable — the thing a person does first, and the
+/// thing a shortcut to it does — produced no window and a line of usage text nobody sees.
+///
+/// Three shapes now:
+///
+///   * **nothing** — the list of every `.swf` under the current directory, ready to step through
+///   * **a folder** — the list of every `.swf` under it, recursively
+///   * **a file** — that movie, with the list built around it so `n` and `p` still work
+///
+/// A file that will not open no longer refuses the window either: `btd5.swf` is not a SWF at all, and the honest response is
+/// to show it in the list with the reason in the bar, not to refuse to exist.
+pub fn run(start: Option<PathBuf>) -> Result<(), String> {
+    let here = std::env::current_dir().unwrap_or_else(|_| PathBuf::from("."));
+
+    // The root the list is built from, and the file to open first.
+    let (root, first) = match start {
+        Some(path) if path.is_dir() => (path, None),
+        Some(path) => {
+            let root = path
+                .parent()
+                .map(std::path::Path::to_path_buf)
+                .unwrap_or_else(|| here.clone());
+            (root, Some(path))
+        }
+        None => (here, None),
+    };
+
+    let reels = Player::find_reels(&root);
+    let at = first
+        .as_ref()
+        .and_then(|wanted| reels.iter().position(|reel| reel == wanted))
+        .unwrap_or(0);
+    let path = first
+        .clone()
+        .or_else(|| reels.get(at).cloned())
+        .unwrap_or_else(|| root.join("— no .swf found —"));
+
+    // A file that will not open is shown as unopened, not refused: the list is still worth a window.
+    let opened = std::fs::read(&path).ok().and_then(|bytes| Stage::open(&bytes).ok());
+    let frame_rate = opened.as_ref().map(|stage| stage.frame_rate).unwrap_or(24.0);
+    let width = opened.as_ref().map(|stage| stage.width() as f32).unwrap_or(560.0);
+    let height = opened.as_ref().map(|stage| stage.height() as f32).unwrap_or(420.0);
+    let status = if opened.is_none() {
+        format!("could not open {}  {} file(s) listed", path.display(), reels.len())
+    } else {
+        String::new()
+    };
 
     Application::new().run(move |cx: &mut App| {
-        let bounds = Bounds::centered(None, size(px(width.max(480.0)), px(height + 28.0)), cx);
+        let bounds = Bounds::centered(
+            None,
+            size(px(width.max(480.0)), px(height.max(320.0) + 28.0)),
+            cx,
+        );
         let player = cx.new(|cx| Player {
-            stage,
+            stage: opened,
+            reels: reels.clone(),
+            at,
             clock: Due::new(frame_rate),
             playing: true,
             picture: None,
             painted_from: None,
-            status: String::new(),
+            status,
             path,
+            root: root.clone(),
             focus: cx.focus_handle(),
         });
         cx.open_window(
