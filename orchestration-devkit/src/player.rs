@@ -161,6 +161,13 @@ pub struct Player {
     /// shape -- so the menu is drawn as an overlay by this window. Keeping the position rather than a bool means the menu
     /// opens where the person clicked, which is the whole behaviour.
     menu_at: Option<gpui::Point<gpui::Pixels>>,
+    /// The file list's scroll position.
+    ///
+    /// **The list did not scroll, and 41 rows do not fit.** A row is `py(2)` plus a text line, about 20px, so the corpus needs
+    /// roughly 820px of height inside a client area that is about 690 on a 1080p screen once the window cap applies. The last
+    /// files could not be reached at all -- by mouse or by keyboard -- because nothing scrolled to them. That is the owner's
+    /// *"you still haven't let me see all the swf files in the player"* stated precisely: the list held 41 and showed about 35.
+    scroll: gpui::ScrollHandle,
     /// **The focus handle, without which no key reaches this window.**
     ///
     /// gpui dispatches a keystroke through the *active* dispatch node, and `active_node_id()` is `None` until something
@@ -662,6 +669,8 @@ impl Render for Player {
         // `ObjectFit::ScaleDown` is the right fit rather than `Contain`: it shrinks a movie too big for the window and leaves
         // a smaller one at its exact native size, so the many small corpus files are not blown up and blurred. That matters
         // because this player is used to judge whether a renderer is faithful, and a rescaled picture is not the picture.
+        // `.into_any_element()` because the two arms are different types: the picture arm is a plain `Div`, and the list arm
+        // became a `Stateful<Div>` the moment it took an `.id()` so it could track a scroll handle. A match needs one type.
         let picture = match (&self.picture, self.stage.as_ref()) {
             (Some(image), Some(stage)) => div()
                 .flex()
@@ -676,16 +685,23 @@ impl Render for Player {
                         .object_fit(gpui::ObjectFit::ScaleDown)
                         .w(px(stage.width() as f32))
                         .h(px(stage.height() as f32)),
-                ),
+                )
+                .into_any_element(),
             // No movie loaded: the corpus list.
             (_, None) => {
                 let mut list = div()
+                    // A stateful element needs an id before it can track a scroll handle.
+                    .id("reel-list")
                     .flex()
                     .flex_col()
                     .flex_grow()
                     .w_full()
                     .p(px(12.0))
                     .gap(px(2.0))
+                    // **The list scrolls, because 41 rows do not fit.** A row is about 20px, so the corpus needs ~820px
+                    // inside a client area of about 690. Without these two lines the last files are unreachable by any input.
+                    .track_scroll(&self.scroll)
+                    .overflow_y_scroll()
                     .bg(rgb(0x0c0e11))
                     .text_color(rgb(0xe6e8ea))
                     .child(
@@ -729,7 +745,7 @@ impl Render for Player {
                             .child(format!("{}{}", if showing { "> " } else { "  " }, label)),
                     );
                 }
-                list
+                list.into_any_element()
             }
             // A movie is loaded but its first paint has not happened yet.
             (None, Some(_)) => div()
@@ -739,7 +755,8 @@ impl Render for Player {
                 .flex_grow()
                 .w_full()
                 .text_color(rgb(0xe6e8ea))
-                .child("paint pending"),
+                .child("paint pending")
+                .into_any_element(),
         };
 
         div()
@@ -948,6 +965,7 @@ fn initial_state(
         path,
         root,
         menu_at: None,
+        scroll: gpui::ScrollHandle::new(),
         focus,
     }
 }
