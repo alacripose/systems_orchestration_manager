@@ -157,19 +157,19 @@ pub struct Player {
     root: PathBuf,
     /// **Where the right-click menu is open, in window coordinates, or `None` when it is closed.**
     ///
-    /// gpui 0.2.2 has no context-menu widget â€” measured, the only match for `context_menu` in its source is a Wayland cursor
-    /// shape â€” so the menu is drawn as an overlay by this window. Keeping the position rather than a bool means the menu
+    /// gpui 0.2.2 has no context-menu widget -- measured, the only match for `context_menu` in its source is a Wayland cursor
+    /// shape -- so the menu is drawn as an overlay by this window. Keeping the position rather than a bool means the menu
     /// opens where the person clicked, which is the whole behaviour.
     menu_at: Option<gpui::Point<gpui::Pixels>>,
     /// **The focus handle, without which no key reaches this window.**
     ///
     /// gpui dispatches a keystroke through the *active* dispatch node, and `active_node_id()` is `None` until something
-    /// holds focus (`gpui-0.2.2/src/key_dispatch.rs:594` â€” that `unwrap()` is what panics). So the root div tracks this
+    /// holds focus (`gpui-0.2.2/src/key_dispatch.rs:594` -- that `unwrap()` is what panics). So the root div tracks this
     /// handle and the window focuses it on open, which is what gives a key somewhere to be delivered.
     ///
     /// **`cx.bind_keys` is deliberately NOT used.** It was the first approach and it panicked the window at OPEN time,
     /// before any key was pressed: the keymap resolves bindings against a dispatch tree that does not exist yet. Measured
-    /// by comparing against the previous binary, which stays open â€” so the bindings, not the window, were the fault. The
+    /// by comparing against the previous binary, which stays open -- so the bindings, not the window, were the fault. The
     /// element handler below is dispatch-order based and needs only focus, which is now present.
     focus: gpui::FocusHandle,
 }
@@ -208,7 +208,7 @@ impl Player {
     /// Every `.swf` under the folder the player was opened on, sorted by name.
     ///
     /// **Why the whole corpus and not one folder.** The owner's requirement is to see *all* the SWF files, and the corpus is
-    /// not flat: `input/BTD5Dfree/â€¦` nests three deep. Walking recursively is what makes one window a pass over everything
+    /// not flat: `input/BTD5Dfree/¦` nests three deep. Walking recursively is what makes one window a pass over everything
     /// rather than a pass over whatever happens to sit beside the first file.
     ///
     /// Sorted by the path as a string, so the order is stable and matches what a file manager shows, and so a nested file
@@ -264,7 +264,7 @@ impl Player {
     ///
     /// **Why a name and not five copies.** The keys, the file bar and the right-click menu all offer the same six actions:
     /// play/pause, step, restart, open, next, previous. Written three times that is three copies of one behaviour and they
-    /// drift â€” the play/pause button would keep the status text right while the menu's copy forgot to. So every surface
+    /// drift -- the play/pause button would keep the status text right while the menu's copy forgot to. So every surface
     /// dispatches through here by the name the owner gave the menu item, and each name means exactly one thing.
     ///
     /// Returns whether the action was recognised, so a caller cannot silently do nothing on a typo.
@@ -347,7 +347,7 @@ impl Player {
     /// most natural thing to do when you want the last one, and refusing it makes a person scroll forward through
     /// thirty-nine files to reach it.
     ///
-    /// The reason given for refusing was that a wrapping window would make someone believe they had seen everything â€” but
+    /// The reason given for refusing was that a wrapping window would make someone believe they had seen everything -- but
     /// the bar states `k of 41` on every move, so the position is always visible and the objection does not hold.
     fn step_file(&mut self, direction: i32) {
         if self.reels.is_empty() {
@@ -365,7 +365,7 @@ impl Player {
         //
         // **The stage is TAKEN rather than borrowed**, because `Stage::paint` needs `&mut` and the result is written back
         // into `self.picture`. Holding a `&mut` borrow of `self.stage` while assigning to `self.picture` is two mutable
-        // borrows of `self`, which the compiler refuses â€” and it is right to: taking the value makes the window state
+        // borrows of `self`, which the compiler refuses -- and it is right to: taking the value makes the window state
         // unambiguous for the length of the paint. The stage is put back in every path.
         let Some(mut stage) = self.stage.take() else {
             self.picture = None;
@@ -394,10 +394,10 @@ impl Render for Player {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         // **The first paint is not a clock event, and requiring one is why the window opened blank.**
         //
-        // `repaint()` used to be called only from inside `if due > 0` â€” that is, only when the movie's clock said a
+        // `repaint()` used to be called only from inside `if due > 0` -- that is, only when the movie's clock said a
         // frame was owed. The window opens with `picture: None`, so until the first tick arrived it drew the "paint
         // pending" line over the window's own `#0c0e11` background. Measured: `reports/window-0f-live3.png` is **90.8%
-        // `#0c0e11`** â€” the background colour `player.rs` sets on its root div â€” while `probes/player_sequence.rs` shows
+        // `#0c0e11`** -- the background colour `player.rs` sets on its root div -- while `probes/player_sequence.rs` shows
         // `Stage::paint()` returning exactly 2340000 bytes (650x900x4) from the family path. The picture existed and the
         // window never asked for it.
         //
@@ -414,14 +414,14 @@ impl Render for Player {
         if self.playing && playing {
             // **A render that asks for no next frame stops being called, and then the clock is never consulted again.**
             //
-            // `Due::offer` returns 0 when no frame is owed, and this render then schedules nothing â€” so the window sat on
+            // `Due::offer` returns 0 when no frame is owed, and this render then schedules nothing -- so the window sat on
             // frame 0 forever. Measured: `reports/window-0f-menu.png` taken **10 seconds** into a 24 fps movie still shows
             // frame 0 (91.4% of the movie's own black background, where the menu frame is 519 colours of orange and plum),
             // while `probes/player_sequence.rs` proves `advance()` returns `true` and moves `showing` whenever it is called.
             // The stage was never broken; nothing was asking it to move.
             //
             // Asking for the next frame unconditionally is what makes the clock a clock. `Due::offer` still decides how
-            // many frames are owed, so this does not advance the movie faster than its rate â€” it only guarantees the
+            // many frames are owed, so this does not advance the movie faster than its rate -- it only guarantees the
             // question keeps being asked.
             cx.on_next_frame(window, |_, _, cx| cx.notify());
             let due = self.clock.offer(Instant::now());
@@ -559,8 +559,17 @@ impl Render for Player {
         // **The picture, or the list of movies when none is loaded.**
         //
         // The list is the stub view the owner asked for: double-clicking the player, or a shortcut to it, opens this and
-        // shows every `.swf` the player can find. Before, no argument meant a usage sentence on stderr and an exit code, so
-        // the one thing a person is most likely to do â€” double-click â€” produced nothing.
+        // shows every `.swf` the player can find.
+        //
+        // **The picture is CLIPPED to the window and drawn at its own size.** The window is sized once, from whichever file
+        // it opened on, and `reload` never resizes it — so stepping to a movie with a different stage geometry draws a
+        // picture bigger than the window. Measured: `0a1a91b5` is 590x878 and `swf4` is 640x660, so `<<` from the first reel
+        // either overflows or under-fills depending on which way the sizes differ. gpui terminated the process with
+        // `STATUS_ACCESS_VIOLATION` on exactly that transition in the click test, and a mouse would hit the same crash.
+        //
+        // `.overflow_hidden()` is the honest fix rather than resizing the window: a player that resized itself on every step
+        // would jump around the desktop, and a picture clipped to the frame is what a person expects. The stage's true size
+        // is still in the bar, so nothing is hidden about the movie — only the pixels outside the frame are.
         let picture = match (&self.picture, self.stage.as_ref()) {
             (Some(image), Some(stage)) => div()
                 .flex()
@@ -568,6 +577,7 @@ impl Render for Player {
                 .justify_center()
                 .flex_grow()
                 .w_full()
+                .overflow_hidden()
                 .child(
                     gpui::img(ImageSource::Render(image.clone()))
                         .w(px(stage.width() as f32))
@@ -632,7 +642,7 @@ impl Render for Player {
             // it, step it, restart it, or move on. That matters more than convenience: judging a film means stopping on
             // the frame where something looks wrong, so a window that cannot stop cannot be used to read a verdict from.
             //
-            // The handler needs focus, which the root now tracks and the window sets on open â€” without that, gpui has no
+            // The handler needs focus, which the root now tracks and the window sets on open -- without that, gpui has no
             // active dispatch node and panics at `active_node_id().unwrap()`.
             .track_focus(&self.focus)
             .on_key_down(cx.listener(|this, event: &gpui::KeyDownEvent, _, cx| {
@@ -693,8 +703,8 @@ impl Render for Player {
             .child(picture)
             // **The right-click menu, drawn as an overlay because gpui has no menu widget.**
             //
-            // The six items are the owner's list, in the owner's order: Play/Pause, Step, Restart, Open fileâ€¦, Next,
-            // Previous. Each one calls `act` with the same name the key does, so the menu cannot drift from the keyboard â€”
+            // The six items are the owner's list, in the owner's order: Play/Pause, Step, Restart, Open file¦, Next,
+            // Previous. Each one calls `act` with the same name the key does, so the menu cannot drift from the keyboard --
             // a second copy of a behaviour is the fault the rule of three exists to catch.
             //
             // It is positioned absolutely at the pointer and given a solid background and a border, because an overlay with
@@ -736,7 +746,7 @@ impl Render for Player {
                         .child(item("Play / Pause", "play", 0, cx))
                         .child(item("Step one frame", "step", 1, cx))
                         .child(item("Restart", "restart", 2, cx))
-                        .child(item("Open fileâ€¦", "open", 3, cx))
+                        .child(item("Open file¦", "open", 3, cx))
                         .child(item("Next file", "next", 4, cx))
                         .child(item("Previous file", "previous", 5, cx)),
                 )
@@ -751,7 +761,7 @@ impl Render for Player {
 /// **Why this exists.** The owner named the fault in the previous instrument: *"swf1 when you capture it you are too slow
 /// and don't capture the starting frames, you need to stop using crude frame grabbers"*. A screen grab costs a process
 /// launch, a window settle and a `CopyFromScreen`, so by the time it fires the movie has moved past the frame that was
-/// wanted. Any comparison built on it silently compares two different moments â€” which is exactly what happened when
+/// wanted. Any comparison built on it silently compares two different moments -- which is exactly what happened when
 /// Ruffle's frame 0 was compared against a later frame of this renderer and the difference was read as a geometry fault.
 ///
 /// This renders frame N as frame N, through the same `Stage::paint` the window uses, and writes it directly. It is
@@ -768,11 +778,11 @@ pub fn stills(start: PathBuf, out_dir: PathBuf, limit: usize) -> Result<usize, S
     for index in 0..frames {
         stage.showing = index;
         let painted = stage.paint();
-        // **`Stage::paint` hands back RGBA, and a PNG is written from RGBA â€” so nothing is swapped here.**
+        // **`Stage::paint` hands back RGBA, and a PNG is written from RGBA -- so nothing is swapped here.**
         //
         // The first version called `rgba_image` (which copies the buffer and swaps ITS OWN copy to BGRA for gpui) and
         // then swapped this copy too, "to swap back". There was nothing to swap back from: `painted` was never touched,
-        // so every still this function wrote had red and blue exchanged â€” a `#ee6d2e` menu came out `#2e6dee`, the same
+        // so every still this function wrote had red and blue exchanged -- a `#ee6d2e` menu came out `#2e6dee`, the same
         // fault already fixed once in `rgba_image` and reintroduced here in the reverse direction.
         //
         // The window needs BGRA and converts inside `rgba_image`; a still needs RGBA and is written directly. The two
@@ -877,14 +887,14 @@ pub fn open_for_test(
 /// **It takes a path that may be nothing at all, and that is the stub view.**
 ///
 /// The owner named the requirement: *"the launcher should open a stub view for loading files"*. This used to require a
-/// readable `.swf` and return a refusal otherwise, so double-clicking the executable â€” the thing a person does first, and the
-/// thing a shortcut to it does â€” produced no window and a line of usage text nobody sees.
+/// readable `.swf` and return a refusal otherwise, so double-clicking the executable -- the thing a person does first, and the
+/// thing a shortcut to it does -- produced no window and a line of usage text nobody sees.
 ///
 /// Three shapes now:
 ///
-///   * **nothing** â€” the list of every `.swf` under the current directory, ready to step through
-///   * **a folder** â€” the list of every `.swf` under it, recursively
-///   * **a file** â€” that movie, with the list built around it so `n` and `p` still work
+///   * **nothing** -- the list of every `.swf` under the current directory, ready to step through
+///   * **a folder** -- the list of every `.swf` under it, recursively
+///   * **a file** -- that movie, with the list built around it so `n` and `p` still work
 ///
 /// A file that will not open no longer refuses the window either: `btd5.swf` is not a SWF at all, and the honest response is
 /// to show it in the list with the reason in the bar, not to refuse to exist.
@@ -912,7 +922,7 @@ pub fn run(start: Option<PathBuf>) -> Result<(), String> {
     let path = first
         .clone()
         .or_else(|| reels.get(at).cloned())
-        .unwrap_or_else(|| root.join("â€” no .swf found â€”"));
+        .unwrap_or_else(|| root.join("-- no .swf found --"));
 
     // A file that will not open is shown as unopened, not refused: the list is still worth a window.
     let opened = std::fs::read(&path).ok().and_then(|bytes| Stage::open(&bytes).ok());
@@ -1024,3 +1034,7 @@ mod player_tests {
 #[cfg(test)]
 #[path = "player_click_tests.rs"]
 mod player_click_tests;
+
+#[cfg(all(test, feature = "gpui-test-harness"))]
+#[path = "minimal_click_test.rs"]
+mod minimal_click_test;
