@@ -161,21 +161,8 @@ impl Render for PictureAndButton {
 fn a_click_on_a_window_with_a_real_stage(cx: &mut TestAppContext) {
     let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../projects/swf-cell-runtime/input");
-    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
-        .map(|entries| {
-            entries
-                .flatten()
-                .map(|entry| entry.path())
-                .filter(|path| {
-                    path.extension()
-                        .and_then(|value| value.to_str())
-                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
-                        .unwrap_or(false)
-                })
-                .collect()
-        })
-        .unwrap_or_default();
-    reels.sort();
+    // The player's OWN scan, not a copy: a non-recursive one here found 39 of the 41 files the window lists.
+    let reels = crate::player::Player::find_reels(&folder);
     if reels.is_empty() {
         panic!("corpus-empty: {}", folder.display());
     }
@@ -250,21 +237,8 @@ fn a_click_on_a_window_with_a_real_stage(cx: &mut TestAppContext) {
 fn a_right_click_opens_the_context_menu(cx: &mut TestAppContext) {
     let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../projects/swf-cell-runtime/input");
-    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
-        .map(|entries| {
-            entries
-                .flatten()
-                .map(|entry| entry.path())
-                .filter(|path| {
-                    path.extension()
-                        .and_then(|value| value.to_str())
-                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
-                        .unwrap_or(false)
-                })
-                .collect()
-        })
-        .unwrap_or_default();
-    reels.sort();
+    // The player's OWN scan, not a copy: a non-recursive one here found 39 of the 41 files the window lists.
+    let reels = crate::player::Player::find_reels(&folder);
     if reels.is_empty() {
         panic!("corpus-empty: {}", folder.display());
     }
@@ -304,21 +278,8 @@ fn a_right_click_opens_the_context_menu(cx: &mut TestAppContext) {
 fn a_click_on_a_menu_item_runs_the_action_and_closes_the_menu(cx: &mut TestAppContext) {
     let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../projects/swf-cell-runtime/input");
-    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
-        .map(|entries| {
-            entries
-                .flatten()
-                .map(|entry| entry.path())
-                .filter(|path| {
-                    path.extension()
-                        .and_then(|value| value.to_str())
-                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
-                        .unwrap_or(false)
-                })
-                .collect()
-        })
-        .unwrap_or_default();
-    reels.sort();
+    // The player's OWN scan, not a copy: a non-recursive one here found 39 of the 41 files the window lists.
+    let reels = crate::player::Player::find_reels(&folder);
     if reels.is_empty() {
         panic!("corpus-empty: {}", folder.display());
     }
@@ -407,21 +368,8 @@ fn a_click_on_a_menu_item_runs_the_action_and_closes_the_menu(cx: &mut TestAppCo
 fn clicking_a_file_list_row_loads_that_file(cx: &mut TestAppContext) {
     let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../projects/swf-cell-runtime/input");
-    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
-        .map(|entries| {
-            entries
-                .flatten()
-                .map(|entry| entry.path())
-                .filter(|path| {
-                    path.extension()
-                        .and_then(|value| value.to_str())
-                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
-                        .unwrap_or(false)
-                })
-                .collect()
-        })
-        .unwrap_or_default();
-    reels.sort();
+    // The player's OWN scan, not a copy: a non-recursive one here found 39 of the 41 files the window lists.
+    let reels = crate::player::Player::find_reels(&folder);
     if reels.len() < 3 {
         panic!("corpus-too-small: {} files", reels.len());
     }
@@ -545,21 +493,8 @@ fn a_movie_larger_than_the_window_still_renders(cx: &mut TestAppContext) {
 fn the_bar_readout_names_an_open_file_and_says_so_when_none_is(cx: &mut TestAppContext) {
     let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../projects/swf-cell-runtime/input");
-    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
-        .map(|entries| {
-            entries
-                .flatten()
-                .map(|entry| entry.path())
-                .filter(|path| {
-                    path.extension()
-                        .and_then(|value| value.to_str())
-                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
-                        .unwrap_or(false)
-                })
-                .collect()
-        })
-        .unwrap_or_default();
-    reels.sort();
+    // The player's OWN scan, not a copy: a non-recursive one here found 39 of the 41 files the window lists.
+    let reels = crate::player::Player::find_reels(&folder);
     if reels.is_empty() {
         panic!("corpus-empty: {}", folder.display());
     }
@@ -622,21 +557,8 @@ fn the_bar_readout_names_an_open_file_and_says_so_when_none_is(cx: &mut TestAppC
 fn stepping_in_the_list_moves_the_highlight_without_opening(cx: &mut TestAppContext) {
     let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../projects/swf-cell-runtime/input");
-    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
-        .map(|entries| {
-            entries
-                .flatten()
-                .map(|entry| entry.path())
-                .filter(|path| {
-                    path.extension()
-                        .and_then(|value| value.to_str())
-                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
-                        .unwrap_or(false)
-                })
-                .collect()
-        })
-        .unwrap_or_default();
-    reels.sort();
+    // The player's OWN scan, not a copy: a non-recursive one here found 39 of the 41 files the window lists.
+    let reels = crate::player::Player::find_reels(&folder);
     if reels.len() < 3 {
         panic!("corpus-too-small: {}", reels.len());
     }
