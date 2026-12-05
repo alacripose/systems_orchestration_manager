@@ -23,3 +23,12 @@ opt-level = 1
 [[bin]]
 name = "mcp-surface-probe"
 path = "../probes/mcp_surface.rs"
+
+# **The flash player, as its own executable.**
+#
+# The owner named the requirement on 2026-12-04: a family project carries a one-click entry point, and for this work that
+# entry point is the player, not a wrapper around the devkit. `devkit-example player <file>` still works for an operator;
+# this binary is what a person double-clicks or drags a movie onto.
+[[bin]]
+name = "swf-player"
+path = "src/bin/swf_player.rs"
