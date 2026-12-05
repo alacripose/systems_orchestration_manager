@@ -1,0 +1,24 @@
+{
+  "schema": "devkit.swf-game-stream/1",
+  "at": "2026-12-03T16:21:32.929Z",
+  "run": "evidence\\swf-game-runs\\message-092132",
+  "binary": {
+    "path": "target/release/devkit-example.exe",
+    "digest": "sha256:168e0c8060d94f703a1f442e7ef93a37176fd6e0b216fb7a5c84d3bb375fec24"
+  },
+  "requests": 2,
+  "responses": 2,
+  "calls": [
+    {
+      "index": 1,
+      "method": "read_file",
+      "digest": "sha256:e5e3580a9852102d8c25cf6dd3e21ead543438ac8c8b6e717a4f29ad76d3a9f6"
+    },
+    {
+      "index": 2,
+      "method": "list_dir",
+      "digest": "sha256:4f49e26b3c30ba7f0b069fced686bfdc27573bda60e92fa095c7d04167c43e85"
+    }
+  ],
+  "refusals": []
+}

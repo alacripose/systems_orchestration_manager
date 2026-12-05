@@ -1,0 +1,10 @@
+{
+  "schema": "swf-cell-runtime.frame-scan/1",
+  "file": "44b70fc2eb4144f0cb59cf31941b7502.swf",
+  "frames": 1,
+  "mostly_black_frames": 0,
+  "alpha_zero_frames": 0,
+  "rows": [
+    {"frame": 0, "painted_by": "family-path", "colours": 38, "black_percent": 6.06, "alpha_zero_percent": 4.48, "dominant": "#134b00"}
+  ]
+}

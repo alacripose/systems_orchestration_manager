@@ -1,0 +1,12 @@
+{
+  "schema": "swf-cell-runtime.six-files/1",
+  "folder": "reports\windows4",
+  "rows": [
+    {"file": "157c7a71", "width": 916, "height": 717, "colours": 1153, "row_signatures": 697, "repeated_rows": 20, "band_share": 0.00, "worst_row_repeat_percent": 1.26, "distinct_rows_fraction": 97.211},
+    {"file": "44b70fc2", "width": 736, "height": 541, "colours": 1235, "row_signatures": 533, "repeated_rows": 8, "band_share": 0.00, "worst_row_repeat_percent": 1.29, "distinct_rows_fraction": 98.521},
+    {"file": "0a91a1ee", "width": 736, "height": 547, "colours": 1087, "row_signatures": 264, "repeated_rows": 276, "band_share": 0.00, "worst_row_repeat_percent": 5.67, "distinct_rows_fraction": 48.263},
+    {"file": "7793ee01", "width": 566, "height": 467, "colours": 432, "row_signatures": 180, "repeated_rows": 285, "band_share": 0.00, "worst_row_repeat_percent": 4.07, "distinct_rows_fraction": 38.544},
+    {"file": "695f50aa", "width": 846, "height": 677, "colours": 3090, "row_signatures": 512, "repeated_rows": 162, "band_share": 0.00, "worst_row_repeat_percent": 4.73, "distinct_rows_fraction": 75.628},
+    {"file": "af489ca8", "width": 816, "height": 667, "colours": 539, "row_signatures": 227, "repeated_rows": 425, "band_share": 0.00, "worst_row_repeat_percent": 6.45, "distinct_rows_fraction": 34.033}
+  ]
+}

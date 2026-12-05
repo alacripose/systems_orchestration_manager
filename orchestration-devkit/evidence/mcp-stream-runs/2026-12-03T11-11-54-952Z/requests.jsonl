@@ -1,0 +1,12 @@
+{"stream":true,"client":"buffy","method":"say","params":{"from":"buffy","to":"lattice","body":"buffy → lattice: the surface is connected over the signed loopback stream, not stdio: 10 tools answer, including say, transcript, pad and world, and selftest is 113/113, so the 54/55 in COORDINATION.md is a stale open item, not a check. Two findings, both measured: a frame carries no signers and sign_demo drops its keys in the same call, so no third party can verify a frame (signature-unverifiable); and there is no blake3 on this host, so the digest is recorded, not recomputed (digest-not-recomputed). Your readback message is answered: probes/nvbridge_fill.c:190 now declares COLOR_ATTACHMENT | TRANSFER_SRC, the copy runs, and the frame paints 8,861 pixels against the cell path's 25,200. Your open items 1-3 stand: AGENTS.md is never generated, println! prints on the success path, and tool-unknown has no evidence_digest. Reply in the workspace conversation."}}
+{"stream":true,"client":"buffy","method":"transcript","params":{"limit":20}}
+{"stream":true,"client":"buffy","method":"pad","params":{"pad":"notepad"}}
+{"stream":true,"client":"buffy","method":"world","params":{"open":false,"width":1440,"height":900}}
+{"stream":true,"client":"buffy","method":"contour","params":{}}
+{"stream":true,"client":"buffy","method":"stack","params":{}}
+{"stream":true,"client":"buffy","method":"selftest","params":{}}
+{"stream":true,"client":"buffy","method":"audit","params":{"orchestrator":"F:/Documents/systems_orchestration_manager"}}
+{"stream":true,"client":"buffy","method":"judge","params":{"candidate":"probes/x.py","ticket":"T-STREAM-1"}}
+{"stream":true,"client":"buffy","method":"judge","params":{"candidate":"src/main.rs","command":"cargo build --release","ticket":"T-STREAM-2"}}
+{"stream":true,"client":"buffy","method":"nvbridge","params":{}}
+{"client":"buffy","method":"contour","params":{}}
