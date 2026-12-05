@@ -696,6 +696,20 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
     // callers that want the whole body of setup code; this is the form that can actually be RUN.
     let mut init_records: Vec<(Option<u16>, Vec<crate::action::Instruction>)> = Vec::new();
     let mut script_records = 0usize;
+    // **JPEG payloads refused only because their size was not in them.**
+    //
+    // An abbreviated JPEG carries a DQT, a DHT and scan data with no start-of-frame segment; the SWF specification allows it
+    // precisely because the dimensions are stated by the placing `DefineShape`. At this point in the stream that shape has not
+    // been read, so the size is genuinely unknown and `bitmap::jpeg` is right to refuse.
+    //
+    // The payload is kept here — **in a local, not a thread-local**: `open()` is one call and a thread-local would leak
+    // payloads across movies decoded on the same thread. After the tag list is complete the shapes are known, and each entry
+    // is retried against the bounding box of the shape that fills with it.
+    //
+    // Measured on `918c274d` and `dc016cc7`: both paint one colour for 60 frames. The chain is shape -> fill -> bitmap ->
+    // refused -> `images.get` misses -> nothing drawn, so recovering these two images is the whole difference between a blank
+    // frame and a picture.
+    let mut abbreviated_jpegs: BTreeMap<u16, (u16, Vec<u8>)> = BTreeMap::new();
 
     while let Some(entry) = stream.next_tag() {
         let (code, body) = entry?;
@@ -704,6 +718,13 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
         }
         match stage_tag(code, body)? {
             Tag::Unsupported(reason) => {
+                // Keep the payload for an abbreviated JPEG, so it can be retried once the shapes state a size. The code and
+                // the whole body are needed: the id is `body[0..2]` and tag 35 carries a 4-byte alpha offset that
+                // `bitmap::jpeg` reads itself.
+                if reason == "jpeg-frame-header-absent" && matches!(code, 6 | 21 | 35) && body.len() >= 2 {
+                    let id = u16::from_le_bytes([body[0], body[1]]);
+                    abbreviated_jpegs.entry(id).or_insert_with(|| (code, body.to_vec()));
+                }
                 *unsupported.entry(reason).or_insert(0) += 1;
             }
             Tag::Unknown(other) => {
@@ -777,7 +798,60 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
     movie.init_records = init_records;
     movie.script_records = script_records;
 
+    // **Retry each abbreviated JPEG now that the shapes state their sizes.**
+    //
+    // This is the second pass the parse could not do in one: `stage_tag` sees a JPEG tag before it has seen the shape that
+    // fills with it. The payloads were collected above; the sizes come from `movie.shapes`.
+    if !abbreviated_jpegs.is_empty() {
+        let recovered = recover_abbreviated_jpegs(&mut movie, &abbreviated_jpegs);
+        if recovered > 0 {
+            // The refusal was about these payloads and they now decode, so the reason must go: a report that keeps saying
+            // `jpeg-frame-header-absent` about a file that draws is the same fault as a `cannot:` line naming something it
+            // can do.
+            movie.unsupported.remove("jpeg-frame-header-absent");
+        }
+    }
+
     Ok(movie)
+}
+
+/// Decode each abbreviated JPEG against the bounding box of the shape that fills with it.
+///
+/// Returns how many images were recovered. A recovered image is a real decode of the file's own scan data — not a
+/// stand-in. The family rule forbids the stand-in (`testport1/crates/swf-import/src/bitmap.rs`): *"A body whose image is
+/// absent, unreadable, or whose pixel count disagrees with its stated size is refused by name rather than carried as a
+/// stand-in colour."*
+fn recover_abbreviated_jpegs(movie: &mut Movie, payloads: &BTreeMap<u16, (u16, Vec<u8>)>) -> usize {
+    // Which bitmap id does each fill name, and what size does the shape carrying it state?
+    //
+    // A `Shape::bounds` is in twips and a pixel is twenty of them, which is the same conversion the header applies to the
+    // stage `RECT`. A box outside 1..=8192 is not a picture size and is skipped rather than forced into a `u16`.
+    let mut stated: BTreeMap<u16, (u16, u16)> = BTreeMap::new();
+    for shape in movie.shapes.values() {
+        let width = ((shape.bounds.xmax - shape.bounds.xmin) / 20.0).round();
+        let height = ((shape.bounds.ymax - shape.bounds.ymin) / 20.0).round();
+        if !(1.0..=8192.0).contains(&width) || !(1.0..=8192.0).contains(&height) {
+            continue;
+        }
+        for style in &shape.fills {
+            if let Some((bitmap, _)) = style.fill_bitmap {
+                stated.entry(bitmap).or_insert((width as u16, height as u16));
+            }
+        }
+    }
+
+    let mut recovered = 0usize;
+    for (id, (code, body)) in payloads {
+        if movie.images.contains_key(id) {
+            continue;
+        }
+        let Some((width, height)) = stated.get(id) else { continue };
+        if let Ok(bitmap) = crate::bitmap::jpeg_with_size(*code, body, *width, *height) {
+            movie.images.insert(*id, bitmap);
+            recovered += 1;
+        }
+    }
+    recovered
 }
 
 /// Read `ExportAssets` (tag 56): a u16 count, then for each symbol a **u16 character id followed by a NUL-terminated
