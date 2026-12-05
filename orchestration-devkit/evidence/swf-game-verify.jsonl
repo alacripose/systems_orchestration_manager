@@ -1,0 +1,4 @@
+{"method":"search","params":{"pattern":"instruction\\.offset \\+= base","path":"projects/swf-cell-runtime/src/swf.rs","ticket":"SWF-GAME-8"}}
+{"method":"search","params":{"pattern":"e8e36f4f84b4a5868aefff85faacfdc7","path":"projects/swf-cell-runtime/reports/input-receipt.json","ticket":"SWF-GAME-9"}}
+{"method":"run_script","params":{"program":"F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime/target/release/swf-cell-runtime.exe","args":["play","F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/AirLoader.swf","--out","F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime/reports/loader-play","--frames","12","--report","F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime/reports/loader-play/report.json"],"ticket":"SWF-GAME-10"}}
+{"method":"read_file","params":{"path":"projects/swf-cell-runtime/reports/loader-play/report.json","ticket":"SWF-GAME-11"}}

@@ -1,0 +1,29 @@
+{
+  "schema": "devkit.swf-game-stream/1",
+  "at": "2026-12-03T16:20:17.864Z",
+  "run": "evidence\\swf-game-runs\\check-091953",
+  "binary": {
+    "path": "target/release/devkit-example.exe",
+    "digest": "sha256:168e0c8060d94f703a1f442e7ef93a37176fd6e0b216fb7a5c84d3bb375fec24"
+  },
+  "requests": 3,
+  "responses": 3,
+  "calls": [
+    {
+      "index": 1,
+      "method": "run_script",
+      "digest": "sha256:60aa58e4dc4a60961b933f256da3e11d27fe77eabc359bb44d606934c5614e4c"
+    },
+    {
+      "index": 2,
+      "method": "run_script",
+      "digest": "sha256:a16e8baa5454800304f83910ae4e61c475cdda045492895eef39cf495b466b83"
+    },
+    {
+      "index": 3,
+      "method": "search",
+      "digest": "sha256:333a79c8760a25fefe9a87dfcbb5d646a3d39152069fccefcdcdfb0d62f66c50"
+    }
+  ],
+  "refusals": []
+}

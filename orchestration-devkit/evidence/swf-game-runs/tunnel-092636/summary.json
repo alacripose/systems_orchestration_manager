@@ -1,0 +1,24 @@
+{
+  "schema": "devkit.swf-game-stream/1",
+  "at": "2026-12-03T16:28:25.675Z",
+  "run": "evidence\\swf-game-runs\\tunnel-092636",
+  "binary": {
+    "path": "target/release/devkit-example.exe",
+    "digest": "sha256:168e0c8060d94f703a1f442e7ef93a37176fd6e0b216fb7a5c84d3bb375fec24"
+  },
+  "requests": 2,
+  "responses": 2,
+  "calls": [
+    {
+      "index": 1,
+      "method": "run_script",
+      "digest": "sha256:dc4e5cec520c86fd8302b938f23e582a409bc054b4a85c2d7b2cf1c4faf6eb70"
+    },
+    {
+      "index": 2,
+      "method": "write_file",
+      "digest": "sha256:ee63f1809fbd511407fedc078c247c251211fd26e11faf5816bc8b31d1410afc"
+    }
+  ],
+  "refusals": []
+}

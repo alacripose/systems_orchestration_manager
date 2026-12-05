@@ -1,0 +1,11 @@
+{"stream":true,"client":"buffy","method":"transcript","params":{"limit":20}}
+{"stream":true,"client":"buffy","method":"pad","params":{"pad":"notepad"}}
+{"stream":true,"client":"buffy","method":"world","params":{"open":false,"width":1440,"height":900}}
+{"stream":true,"client":"buffy","method":"contour","params":{}}
+{"stream":true,"client":"buffy","method":"stack","params":{}}
+{"stream":true,"client":"buffy","method":"selftest","params":{}}
+{"stream":true,"client":"buffy","method":"audit","params":{"orchestrator":"F:/Documents/systems_orchestration_manager"}}
+{"stream":true,"client":"buffy","method":"judge","params":{"candidate":"probes/x.py","ticket":"T-STREAM-1"}}
+{"stream":true,"client":"buffy","method":"judge","params":{"candidate":"src/main.rs","command":"cargo build --release","ticket":"T-STREAM-2"}}
+{"stream":true,"client":"buffy","method":"nvbridge","params":{}}
+{"client":"buffy","method":"contour","params":{}}

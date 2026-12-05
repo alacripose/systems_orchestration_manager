@@ -1,0 +1,3 @@
+{"stream":true,"client":"buffy","method":"list_dir","params":{"path":"runlogs/checkouts/swf-cell-runtime/src","ticket":"PORT-1"}}
+{"stream":true,"client":"buffy","method":"list_dir","params":{"path":"projects/swf-cell-runtime/src","ticket":"PORT-2"}}
+{"stream":true,"client":"buffy","method":"run_script","params":{"program":"git","args":["diff","--no-index","--stat","F:/Documents/systems_orchestration_manager/runlogs/checkouts/swf-cell-runtime/src","F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime/src"],"ticket":"PORT-3"}}

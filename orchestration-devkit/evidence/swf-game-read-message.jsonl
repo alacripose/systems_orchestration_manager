@@ -1,0 +1,2 @@
+{"method":"read_file","params":{"path":"projects/swf-cell-runtime/reports/message-timeline.md","ticket":"TUNNEL-1"}}
+{"method":"list_dir","params":{"path":"projects/swf-cell-runtime/reports","ticket":"TUNNEL-2"}}
