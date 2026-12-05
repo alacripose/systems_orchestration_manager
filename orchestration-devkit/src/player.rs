@@ -181,6 +181,46 @@ impl gpui::Focusable for Player {
 }
 
 impl Player {
+    /// The bar's readout, as one function so the window and the test read the same text.
+    ///
+    /// **Why this is not inline in `render`.** The list-first window printed `?  1 of 41  ...` because the filename came from
+    /// a path that is empty when no file is named — a `?` where the whole state is "nothing chosen yet", which reads as a
+    /// failure. Extracting it means the test asserting the readout is asserting what the window draws. Built twice, the two
+    /// would drift, and a drifted copy is the fault the rule of three exists to catch.
+    fn bar_readout(&self) -> String {
+        if self.stage.is_some() {
+            let name = self
+                .path
+                .file_name()
+                .and_then(|value| value.to_str())
+                .unwrap_or("?")
+                .to_string();
+            let steps = self.stage.as_ref().map(|stage| stage.machine.steps).unwrap_or(0);
+            format!(
+                "{}  {} of {}  {}  steps {}",
+                name,
+                self.at + 1,
+                self.reels.len().max(1),
+                if self.status.is_empty() { "staged".to_string() } else { self.status.clone() },
+                steps,
+            )
+        } else {
+            // No movie: say so, and say what the window offers. Never a bare `?`.
+            //
+            // **The `status` is deliberately NOT included here, and that was a real bug.** `status` is the *movie's* status
+            // line — `frame 1 of 108 tick 0 playing` — and clearing the stage does not clear it, so the list view printed
+            // `no file open  39 listed  frame 1 of 108  tick 0  playing`: a file count and a frame counter for two different
+            // things, one of which was not even loaded. Measured from `the_bar_readout_names_an_open_file_and_says_so_when_
+            // none_is`, which caught it on the first run.
+            //
+            // What the list view should say is what it can do, not what the last movie was doing.
+            format!(
+                "no file open  {} listed  click a row, or n / p then enter",
+                self.reels.len()
+            )
+        }
+    }
+
     fn reload(&mut self) {
         match std::fs::read(&self.path).ok().and_then(|bytes| Stage::open(&bytes).ok()) {
             Some(stage) => {
@@ -579,20 +619,14 @@ impl Render for Player {
                         cx.notify();
                     }))
                     .child(button("Restart")),
-            )
-            .child(
-                div()
-                    .flex_grow()
-                    .px(px(8.0))
-                    .child(format!(
-                        "{}  {} of {}  {}  steps {}",
-                        name,
-                        self.at + 1,
-                        self.reels.len().max(1),
-                        if self.status.is_empty() { "staged".to_string() } else { self.status.clone() },
-                        steps,
-                    )),
             );
+        let readout = self.bar_readout();
+        let bar = bar.child(
+            div()
+                .flex_grow()
+                .px(px(8.0))
+                .child(readout),
+        );
 
         // **The picture, or the list of movies when none is loaded.**
         //
