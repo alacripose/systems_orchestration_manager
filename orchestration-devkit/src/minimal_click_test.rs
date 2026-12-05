@@ -394,3 +394,90 @@ fn a_click_on_a_menu_item_runs_the_action_and_closes_the_menu(cx: &mut TestAppCo
     assert!(menu_after.is_none(), "the menu stayed open after a choice was made");
     println!("MENU ITEM WORKED: {before:?} -> {after:?}, menu closed");
 }
+/// **Clicking a row in the file list loads that file.**
+///
+/// The owner asked for *"a stub view like ruffle so I can fucking select a file to load"*. The list existed and its rows were
+/// plain text with no `.id()` and no `.on_click()`, so the only way to choose a file was the keyboard — in the one view whose
+/// entire purpose is choosing a file.
+///
+/// This opens the player with **no movie**, so the list is what is on screen, and clicks a row. The window is 900x700, the
+/// header is one line and each row is `py(2)` plus a text line (~16px), so the rows start around y=40 and advance ~20px.
+/// The row is found by sweeping, for the same reason the menu row was: a number derived from styling is a guess.
+#[gpui::test]
+fn clicking_a_file_list_row_loads_that_file(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
+        .map(|entries| {
+            entries
+                .flatten()
+                .map(|entry| entry.path())
+                .filter(|path| {
+                    path.extension()
+                        .and_then(|value| value.to_str())
+                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
+                        .unwrap_or(false)
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    reels.sort();
+    if reels.len() < 3 {
+        panic!("corpus-too-small: {} files", reels.len());
+    }
+
+    // No stage: the list is the view.
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), reels[0].clone(), reels.clone(), 0)
+        // then dropped into the list view
+    });
+    let mut visual = VisualTestContext::from_window(window.into(), cx);
+    // Clearing the stage is what shows the list, and it is the state a double-click on PLAY.cmd opens in when no argument
+    // names a file. Set it directly so the test does not depend on the corpus order having a loadable first entry.
+    cx.update(|cx| {
+        window
+            .update(cx, |player, _window, cx| {
+                player.stage = None;
+                player.picture = None;
+                player.painted_from = None;
+                cx.notify();
+            })
+            .expect("the player updates");
+    });
+
+    // Sweep down the list area for a row that loads a file.
+    let mut hit: Option<(f32, String)> = None;
+    for step in 0..12 {
+        let y = 40.0 + step as f32 * 20.0;
+        let here = visual.read(|cx| {
+            window.read(cx).expect("alive").stage.is_some()
+        });
+        visual.simulate_click(gpui::point(gpui::px(200.0), gpui::px(y)), gpui::Modifiers::default());
+        let there = visual.read(|cx| {
+            window.read(cx).expect("alive").stage.is_some()
+        });
+        if !here && there {
+            let name = visual.read(|cx| {
+                window.read(cx).expect("alive").path.file_name()
+                    .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+            });
+            hit = Some((y, name));
+            break;
+        }
+        // A load flips to the picture, so put it back to test the next row.
+        cx.update(|cx| {
+            window.update(cx, |player, _window, cx| {
+                player.stage = None;
+                player.picture = None;
+                player.painted_from = None;
+                cx.notify();
+            }).ok();
+        });
+    }
+
+    let (y, name) = hit.expect(
+        "no row of the file list loaded a file when clicked. The list is text, not a picker: selecting a file needs a click \
+         on a row, which is what the owner asked for.",
+    );
+    println!("LIST ROW WORKED: y={y} loaded {name:?}");
+}
