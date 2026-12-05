@@ -397,6 +397,25 @@ impl Player {
         let count = self.reels.len() as i32;
         // `rem_euclid` so the wrap is correct in both directions and for a single-entry list.
         let next = (self.at as i32 + direction).rem_euclid(count) as usize;
+        // **In the LIST view, `n` / `p` moves the highlight; it does not open the file.**
+        //
+        // The two views mean different things by "next", and one function served both. With no movie loaded, stepping called
+        // `show_reel`, which LOADS the file -- so the list could not be browsed at all: every keypress opened a movie and
+        // left the list. That made the bar text `click a row, or n / p then enter` a lie, and it made `enter` dead code in
+        // the one view whose purpose is choosing a file.
+        if self.stage.is_none() {
+            self.at = next;
+            let name = self
+                .reels
+                .get(next)
+                .and_then(|reel| reel.file_name())
+                .and_then(|value| value.to_str())
+                .unwrap_or("?")
+                .to_string();
+            self.status = format!("{name}  {} of {}  enter to open", next + 1, self.reels.len());
+            return;
+        }
+        // With a movie open, stepping LOADS the next reel — that is what `>>` and `<<` mean in a film.
         self.show_reel(next);
     }
     /// Paint the stage's current frame into an image, unless it is already on screen.
