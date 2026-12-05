@@ -610,11 +610,28 @@ impl Render for Player {
                         .display()
                         .to_string();
                     let showing = index == self.at;
+                    // **Each row is CLICKABLE, and it was not.**
+                    //
+                    // The list is the stub view the owner asked for — *"a stub view like ruffle so I can fucking select a
+                    // file to load"* — and a list you cannot click is a list you can only read. The rows were plain text:
+                    // no `.id()`, no `.on_click()`, so choosing a file required the keyboard even in the one view whose whole
+                    // purpose is choosing a file.
+                    //
+                    // A click on a row shows that reel. That is the same `show_reel` the `n` / `p` keys call, so the two
+                    // cannot disagree about what "the selected file" means.
                     list = list.child(
                         div()
+                            .id(("reel-row", index))
+                            .w_full()
                             .px(px(6.0))
                             .py(px(2.0))
+                            .cursor_pointer()
                             .when(showing, |row| row.bg(rgb(0x1d2530)))
+                            .hover(|row| row.bg(rgb(0x232c38)))
+                            .on_click(cx.listener(move |this, _, _, cx| {
+                                this.show_reel(index);
+                                cx.notify();
+                            }))
                             .child(format!("{}{}", if showing { "> " } else { "  " }, label)),
                     );
                 }
