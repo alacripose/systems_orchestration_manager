@@ -1,0 +1,4 @@
+error: cyclic package dependency: package `devkit-example v0.1.0 (F:\Documents\systems_orchestration_manager\orchestration-devkit)` depends on itself. Cycle:
+package `devkit-example v0.1.0 (F:\Documents\systems_orchestration_manager\orchestration-devkit)`
+    ... which satisfies path dependency `devkit-example` of package `swf-cell-runtime v0.1.0 (F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime)`
+    ... which satisfies path dependency `swf-cell-runtime` (locked to 0.1.0) of package `devkit-example v0.1.0 (F:\Documents\systems_orchestration_manager\orchestration-devkit)`

@@ -1,1 +1,5 @@
-9af242676e66bcc6894bfaa3d34e3f088d32b5a0cd1ff263116549a15463cbc6 *target/release/devkit-example.exe
+168e0c8060d94f703a1f442e7ef93a37176fd6e0b216fb7a5c84d3bb375fec24 *target/release/devkit-example.exe
+# measured 2026-12-03T11:12:38.556Z from target/release/devkit-example.exe; the process that owns 127.0.0.1:8742 is
+# F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe
+# (PowerShell Get-Process -Id 22108), started 2026-12-03T04:00:53 local. The pin before this read
+# 9af242676e66... and did not match: it was stale, which no check in the tree compared.
