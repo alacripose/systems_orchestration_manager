@@ -1,25 +1,53 @@
 {
   "schema": "devkit.claims/1",
-  "updated_at": "2026-12-03T07:16:00Z",
+  "updated_at": "2026-12-03T23:20:11.982Z",
   "rule": "A writer edits only its own paths. A cross-boundary edit needs a claim here, a handoff row, and the digest before and after.",
   "claims": [
     {
       "owner": "lattice",
-      "paths": ["src/mcp.rs", "src/agents.rs", "src/main.rs", "README.md", ".mcp.json", "runlogs-mcp.txt"],
+      "paths": [
+        "src/mcp.rs",
+        "src/agents.rs",
+        "src/main.rs",
+        "README.md",
+        ".mcp.json",
+        "runlogs-mcp.txt"
+      ],
       "since": "2026-12-03T06:54:00Z",
       "note": "the MCP surface, the generated AGENTS file, and the subcommand that serves them"
     },
     {
       "owner": "buffy",
-      "paths": ["evidence/", "HANDOFF.md"],
+      "paths": [
+        "evidence/",
+        "HANDOFF.md"
+      ],
       "since": "2026-12-03T07:08:00Z",
       "note": "the audit harness, its requests and transcripts, the ledger, the two audit documents"
     },
     {
       "owner": "unclaimed",
-      "paths": ["src/contour.rs", "src/cursor.rs", "src/envelope.rs", "src/manifest.rs", "src/stack.rs", "src/surface.rs", "src/transport.rs"],
+      "paths": [
+        "src/contour.rs",
+        "src/cursor.rs",
+        "src/manifest.rs",
+        "src/stack.rs",
+        "src/surface.rs",
+        "src/transport.rs"
+      ],
       "since": "2026-12-02T21:46:33Z",
       "note": "untouched during this session"
+    },
+    {
+      "owner": "buffy",
+      "paths": [
+        "src/nvbridge.rs",
+        "src/envelope.rs",
+        "Cargo.toml",
+        "nvbridge/"
+      ],
+      "since": "2026-12-03T23:10:00Z",
+      "note": "cross-boundary, taken late and recorded as such: the nvbridge record moved into nvbridge/ so projects/swf-cell-runtime can import it; src/nvbridge.rs and src/envelope.rs re-export it and Cargo.toml adds the path. The edits landed before this row was written, which is the collision evidence/ledger.jsonl seq 54 records. Handoff row appended to evidence/handoff.jsonl."
     }
   ]
 }
