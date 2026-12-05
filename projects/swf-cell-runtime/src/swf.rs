@@ -776,8 +776,10 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
     movie.inits = inits;
     movie.init_records = init_records;
     movie.script_records = script_records;
+
     Ok(movie)
 }
+
 /// Read `ExportAssets` (tag 56): a u16 count, then for each symbol a **u16 character id followed by a NUL-terminated
 /// name**.
 ///

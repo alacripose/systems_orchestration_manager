@@ -35,21 +35,33 @@ the message, which said the JPEG "states no readable start-of-frame segment" wit
 ## The decision, and why it is not implemented here
 
 The fix belongs one layer up. `bitmap::jpeg(code, body)` receives only the tag body; the shape that places the image, and the
-bounding box that states its size, live in `display`/`raster`. Wiring a size through means changing that call chain, and a
-synthhesised SOF glued onto the payload inside `bitmap.rs` would be this file inventing a header on behalf of a caller that
-already knows the real one.
+bounding box that states its size, live in `display`/`raster`.
 
-That is the shape of change that produced the "grey wash" fault recorded in `raster.rs:284` — a fill with no bitmap drawn as
-`[0,0,0,0]` rather than being skipped. So this ticket names the fix and does not half-do it.
+**I started the fix and backed it out, and the reason matters.** Two passes were attempted in `swf.rs`:
+
+  1. A second pass after `display::build`, reading payloads back out of the tag list. It needed a `Tag::ImageRef` variant that
+     does not exist — the parse keeps decoded `Bitmap`s, not raw bodies, so the bytes are gone by then.
+  2. A thread-local collecting refused payloads from inside `stage_tag`. Wrong mechanism: `open()` has a local loop, and a
+     thread-local would leak payloads across movies in the same thread.
+
+Both were reverted. `33/33` lib tests and `127/127` devkit still hold, and the two files are still blank — **the fix is not
+half-applied in the tree.**
+
+The honest shape of the change is a third thing: `open()` must collect `(character_id, code, body)` for refused
+`jpeg-frame-header-absent` payloads into a **local** map as it walks, then after `display::build` resolve each against the
+shape bounds — exactly what pass 1 tried to do, but with the bodies captured during the walk instead of recovered afterwards.
+
+That is a real edit to the parse loop, not a line. Recorded here rather than done badly.
 
 ## What the fix is
 
-1. `bitmap::jpeg` gains a `stated_size: Option<(u16, u16)>` parameter, `None` from `swf.rs` where only the tag body is known.
-2. `raster`/`display`, which hold the placing shape's `bounds`, pass `Some((width, height))` — the shape's box in pixels.
-3. On an abbreviated payload, `bitmap::jpeg` prepends a baseline SOF0 (marker `FFC0`, the stated dimensions, three components)
-   to the payload before handing it to `zune-jpeg`. The real DQT, DHT and scan data are untouched and follow it.
-4. `jpeg-frame-header-absent` then means what it says: no SOF *and* no stated size either — a file that genuinely cannot be
-   sized.
+1. `open()` gains a local `refused_jpegs: BTreeMap<u16, (u16, &[u8])>`, filled in the `6 | 21 | 35` arm when the refusal code
+   is `jpeg-frame-header-absent`.
+2. After `display::build`, walk `movie.shapes`; for each `FillStyle` naming a bitmap in that map, take the shape's
+   `bounds` divided by 20 (twips to pixels) as the stated size.
+3. Call a new `bitmap::jpeg_with_size(code, body, width, height)` which prepends a baseline SOF0 (`FFC0`, the stated
+   dimensions, three components) to the payload and hands it to `zune-jpeg`. The real DQT, DHT and scan data follow untouched.
+4. `jpeg-frame-header-absent` then means what it says: no SOF *and* no shape stating a size either.
 
 Refusal code today is honest but incomplete. It names the symptom; this ticket names the cause and the layer.
 
