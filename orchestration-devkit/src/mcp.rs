@@ -1241,9 +1241,19 @@ pub fn serve() -> std::io::Result<()> {
         writeln!(stdout, "{response}")?;
         stdout.flush()?;
     }
-    // The session ended, so the file goes with it.
+    // The session ended, so the file goes with it — **and if it is not ours, that is said rather than swallowed.**
+    //
+    // This was `let _ = revoke(&file)`. With the ownership check now in place, `revoke` returns `agents-file-not-ours` when
+    // another session has published over this path, and a `let _ =` would make that indistinguishable from success: the
+    // session would exit believing it had cleaned up a claim it had actually left on disk. A refusal that no one reads is
+    // the same fault as a token that no one compares.
+    //
+    // It is not escalated to a process failure, because a session whose claim was superseded has done nothing wrong and an
+    // exit code would report the next session's activity as this one's error.
     if let Some(file) = live_agents.take() {
-        let _ = crate::agents::revoke(&file);
+        if let Err(refusal) = crate::agents::revoke(&file) {
+            eprintln!("note: the live AGENTS.md was not revoked ({refusal}); another session holds that path");
+        }
     }
     Ok(())
 }
