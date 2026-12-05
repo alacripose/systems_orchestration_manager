@@ -23,6 +23,8 @@
 // from THIS file's directory (`src/bin/`), so it reaches back up into `src/`.
 #[path = "../player.rs"]
 mod player;
+#[path = "../dialog.rs"]
+mod dialog;
 
 fn main() {
     // **No argument opens the list, which is what makes double-click do something.**
