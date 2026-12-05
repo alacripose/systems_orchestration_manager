@@ -214,13 +214,59 @@ impl Player {
                 .unwrap_or("?")
                 .to_string();
             let steps = self.stage.as_ref().map(|stage| stage.machine.steps).unwrap_or(0);
+            // **What this file cannot play, said in the window rather than only in a report.**
+            //
+            // Measured: four of the eight corpus files that paint one colour carry `Protect` (tag 24), one is video-only and
+            // one is AS3-only. Before this, the window showed a blank rectangle and said `playing` — so a person looking at
+            // it had no way to tell "the renderer is broken" from "this movie states it is protected". The one place that
+            // needed the answer was the window, and the window said nothing.
+            //
+            // The list is short and capped: a tag this reader cannot honor is worth naming, and a wall of them is not. The
+            // first three are enough to say what kind of file it is, and `+N` says there is more.
+            let gaps = self
+                .stage
+                .as_ref()
+                .map(|stage| {
+                    let mut reasons: Vec<String> = stage
+                        .movie
+                        .unsupported
+                        .keys()
+                        // **Not every `Unsupported` says the movie cannot play something.**
+                        //
+                        // `file-attributes-read` means the tag WAS read and states nothing this renderer acts on;
+                        // `end-tag-without-a-stream` means the tag stream ended without an End tag. Both are notes. Listing
+                        // them under `cannot:` claims a limitation that does not exist, and the bar then reads
+                        // `cannot: file-attributes-read, font-not-played, protected-no-password` — where the two real
+                        // items are buried behind one that is not one.
+                        //
+                        // This is the same fault as a refusal that names the wrong subject: a list headed "cannot" has to
+                        // contain only things it cannot do.
+                        .filter(|reason| !matches!(**reason, "file-attributes-read" | "end-tag-without-a-stream"))
+                        .map(|reason| (*reason).to_string())
+                        .collect();
+                    reasons.extend(stage.machine.refusals.iter().map(|refusal| refusal.code.to_string()));
+                    reasons
+                })
+                .unwrap_or_default();
+            let gaps = if gaps.is_empty() {
+                String::new()
+            } else {
+                let shown: Vec<String> = gaps.iter().take(3).cloned().collect();
+                let more = if gaps.len() > 3 {
+                    format!(" +{}", gaps.len() - 3)
+                } else {
+                    String::new()
+                };
+                format!("  cannot: {}{}", shown.join(", "), more)
+            };
             format!(
-                "{}  {} of {}  {}  steps {}",
+                "{}  {} of {}  {}  steps {}{}",
                 name,
                 self.at + 1,
                 self.reels.len().max(1),
                 if self.status.is_empty() { "staged".to_string() } else { self.status.clone() },
                 steps,
+                gaps,
             )
         } else {
             // No movie: say so, and say what the window offers. Never a bare `?`.
