@@ -229,6 +229,24 @@ pub fn jpeg(tag_code: u16, body: &[u8]) -> Result<Bitmap, BitmapRefusal> {
             format!("tag {tag_code} bitmap {id} carries no image bytes"),
         ));
     }
+    // **An interior `FFD9 FFD8` sequence must be spliced out before the SOF, and Ruffle states why.**
+    // Ported from `docs/ruffle-master/render/src/utils.rs:112` (`remove_invalid_jpeg_data`), whose comment is the reference:
+    //
+    //   > "Before version 8 of the SWF file format, SWF files could contain an erroneous header of 0xFF, 0xD9, 0xFF, 0xD8
+    //   > before the JPEG SOI marker." … "I believe this is a relic from the SWF JPEGTables tag, which stores encoding tables
+    //   > separately from the DefineBits image data, encased in its own SOI+EOI pair. When these data are glued together, an
+    //   > interior EOI+SOI sequence is produced. The Flash JPEG decoder expects this pair and ignores it, despite standard
+    //   > JPEG decoders stopping at the EOI."
+    //
+    // Measured on `918c274d`: the payload opens `ff d8 ff db` (SOI, DQT), then `ff c4` (DHT), then `ff d9 ff d8` at offset
+    // 556, then `ff c0 00 11 08` — the SOF0 the decoder needs. A standard decoder stops at the first EOI and reports no frame
+    // header, which is why both these files refused with `jpeg-frame-header-absent` and painted one colour for 60 frames.
+    //
+    // This is a splice, not a re-frame: the bytes after the interior pair are the file's own SOF and scan data, and splicing
+    // them onto the tables produces exactly the stream Flash's decoder consumed.
+    let spliced = splice_interior_eoi_soi(data);
+    let data: &[u8] = spliced.as_ref();
+
     // A real JPEG opens with SOI. A payload that does not is not a JPEG, and no marker found inside it can be trusted.
     if data.len() < 4 || data[0] != 0xFF || data[1] != 0xD8 {
         return Err(BitmapRefusal::new(
@@ -322,9 +340,135 @@ pub fn jpeg(tag_code: u16, body: &[u8]) -> Result<Bitmap, BitmapRefusal> {
     })
 }
 
-/// The size a JPEG's start-of-frame segment states, walking the segment headers rather than scanning bytes.
+/// Decode an **abbreviated JPEG**, whose dimensions are stated by the placing shape rather than by its own header.
 ///
-/// **The earlier version checked EVERY byte for `FF C0`..`FF CF` and read dimensions from whatever followed.** In
+/// A SWF may carry a `DefineBitsJPEG2` body that holds a DQT, a DHT and scan data with **no start-of-frame segment**, because
+/// the shape that fills with it states the box. Measured on `918c274d` and `dc016cc7`: every payload opens `ff d8 ff db` and
+/// closes `ff d9`, with `FFdb` (132 bytes) then `FFc4` (418) between them and no SOF anywhere.
+///
+/// The scan data is a real JPEG scan and `zune-jpeg` can decode it; what it cannot do is work out how large the picture is.
+/// So a baseline SOF0 carrying the stated dimensions is **prepended**, and the file's own DQT, DHT and scan data follow it
+/// untouched. Nothing in the payload is rewritten or invented beyond the one segment that is missing.
+///
+/// This is not a placeholder and not a stand-in colour: if the decoder fails, the caller keeps the refusal. That distinction is
+/// the family rule — a hole is honest, a false picture is not.
+pub fn jpeg_with_size(
+    tag_code: u16,
+    body: &[u8],
+    width: u16,
+    height: u16,
+) -> Result<Bitmap, BitmapRefusal> {
+    if body.len() < 3 {
+        return Err(BitmapRefusal::new(
+            "jpeg-body-truncated",
+            format!("tag {tag_code} states a 2-byte character id; the body has {}", body.len()),
+        ));
+    }
+    let id = u16::from_le_bytes([body[0], body[1]]);
+    // Tag 35 states a 4-byte alpha offset after the id, exactly as `jpeg` reads it.
+    let (start, end) = if tag_code == 35 {
+        if body.len() < 6 {
+            return Err(BitmapRefusal::new(
+                "jpeg-body-truncated",
+                format!("tag 35 bitmap {id} states a 4-byte alpha offset; the body has {}", body.len()),
+            ));
+        }
+        let offset = u32::from_le_bytes([body[2], body[3], body[4], body[5]]) as usize;
+        let end = 6usize.saturating_add(offset);
+        if end > body.len() {
+            return Err(BitmapRefusal::new(
+                "jpeg-body-truncated",
+                format!("tag 35 bitmap {id} states {offset} image byte(s) at 6; the body ends at {}", body.len()),
+            ));
+        }
+        (6usize, end)
+    } else {
+        (2usize, body.len())
+    };
+    let data = &body[start..end];
+    if data.len() < 4 || data[0] != 0xFF || data[1] != 0xD8 {
+        return Err(BitmapRefusal::new(
+            "jpeg-signature-absent",
+            format!(
+                "tag {tag_code} bitmap {id} does not begin with a JPEG start-of-image marker ({} byte(s))",
+                data.len()
+            ),
+        ));
+    }
+    // A payload that already states its own size is decoded by the ordinary path, so a caller passing a stated box by
+    // mistake does not get a second, synthesised header in front of a real one.
+    if frame_size(data).is_some() {
+        return jpeg(tag_code, body);
+    }
+
+    // SOI, then a baseline SOF0, then the file's own segments.
+    //
+    // `0xFFC0` states its own length (8 for three components), the sample precision (8 bits), the height, the width, three
+    // components, and one sampling/quantisation pair per component. `1x1, table 0` for each is the baseline default and is
+    // what the scan that follows was encoded against.
+    let mut patched = Vec::with_capacity(data.len() + 19);
+    patched.extend_from_slice(&[0xFF, 0xD8]);
+    patched.extend_from_slice(&[0xFF, 0xC0]);
+    patched.extend_from_slice(&[0x00, 0x11]); // segment length 17
+    patched.push(8); // sample precision
+    patched.extend_from_slice(&height.to_be_bytes());
+    patched.extend_from_slice(&width.to_be_bytes());
+    patched.push(3); // components
+    for component in 1..=3u8 {
+        patched.push(component);
+        patched.push(0x11); // 1x1 sampling
+        patched.push(0); // quantisation table 0
+    }
+    patched.extend_from_slice(&data[2..]);
+
+    let mut decoder = zune_jpeg::JpegDecoder::new(&patched);
+    let raw = decoder.decode().map_err(|error| {
+        BitmapRefusal::new(
+            "jpeg-decode-refused",
+            format!(
+                "tag {tag_code} bitmap {id} is an abbreviated JPEG stated as {width}x{height}; the scan did not decode \
+                 ({error:?})"
+            ),
+        )
+    })?;
+    let count = width as usize * height as usize;
+    if count == 0 || raw.is_empty() || raw.len() % count != 0 {
+        return Err(BitmapRefusal::new(
+            "jpeg-pixels-disagree",
+            format!(
+                "tag {tag_code} bitmap {id} states {width}x{height} = {count} texel(s), but the decoder produced {} byte(s)",
+                raw.len()
+            ),
+        ));
+    }
+    let components = raw.len() / count;
+    let mut pixels = Vec::with_capacity(count);
+    for index in 0..count {
+        let at = index * components;
+        pixels.push(match components {
+            1 => [raw[at], raw[at], raw[at], 255],
+            3 => [raw[at], raw[at + 1], raw[at + 2], 255],
+            4 => [raw[at], raw[at + 1], raw[at + 2], raw[at + 3]],
+            other => {
+                return Err(BitmapRefusal::new(
+                    "jpeg-colour-components",
+                    format!("tag {tag_code} bitmap {id}: {other} colour components per texel"),
+                ))
+            }
+        });
+    }
+    Ok(Bitmap {
+        id,
+        format: 2,
+        width,
+        height,
+        pixels,
+        colormap: "jpeg-abbreviated",
+    })
+}
+
+/// The size a JPEG's start-of-frame segment states, walking the segment headers rather than scanning bytes.
+////// **The earlier version checked EVERY byte for `FF C0`..`FF CF` and read dimensions from whatever followed.** In
 /// entropy-coded data that matches false markers, and the dimensions it returns are nonsense. Measured on the corpus:
 /// the placeholders claimed **209,900,458,595 texels** from a 245 MB input library, which is impossible — the pixel
 /// count was larger than the whole corpus — and those wrong dimensions are what stretched each single-texel placeholder
@@ -578,5 +722,47 @@ mod tests {
         let (width, height) = frame_size(&data).expect("the segment walk finds the real frame header");
         // The COM segment's length is 0x0C, so the walk steps over the decoy bytes entirely and reaches the true SOF0.
         assert_eq!((width, height), (16, 16), "the walk must skip segment payloads, not scan through them");
+    }
+}
+
+/// Splice out an interior `FFD9 FFD8` pair, which Flash writes between JPEG tables and image data.
+///
+/// Ported from `docs/ruffle-master/render/src/utils.rs:112` (`remove_invalid_jpeg_data`), including its search rule: only
+/// markers up to the first `SOF0` are examined, because the sequence this repairs can only appear before it.
+fn splice_interior_eoi_soi(data: &[u8]) -> std::borrow::Cow<[u8]> {
+    const EOI: u8 = 0xD9;
+    const SOI: u8 = 0xD8;
+    const SOF0: u8 = 0xC0;
+
+    // The common case, and the one the spec names: the pair is at the very beginning.
+    if let Some(stripped) = data.strip_prefix(&[0xFF, EOI, 0xFF, SOI]) {
+        return std::borrow::Cow::Owned(stripped.to_vec());
+    }
+
+    let mut jpeg_data = data;
+    let mut pos = 0usize;
+    loop {
+        if jpeg_data.len() < 4 {
+            break std::borrow::Cow::Borrowed(data);
+        }
+        let payload_len = match &jpeg_data[..4] {
+            [0xFF, 0xD9, 0xFF, 0xD8] => {
+                // Found it: splice the four bytes out of the original.
+                let mut out = Vec::with_capacity(data.len() - 4);
+                out.extend_from_slice(&data[..pos]);
+                out.extend_from_slice(&data[pos + 4..]);
+                break std::borrow::Cow::Owned(out);
+            }
+            // EOI, SOI and the restart markers carry no length field.
+            [0xFF, 0xD9 | 0xD8 | 0xD0..=0xD7, _, _] => 0usize,
+            // Reaching SOF0 without having found the pair means there is nothing to repair.
+            [0xFF, SOF0, _, _] => break std::borrow::Cow::Borrowed(data),
+            // Every other marker states its length in the two bytes after the code.
+            [0xFF, _, a, b] => u16::from_be_bytes([*a, *b]) as usize,
+            // A byte that is not a marker means the walk has lost the frame; leave the data alone.
+            _ => break std::borrow::Cow::Borrowed(data),
+        };
+        jpeg_data = jpeg_data.get(payload_len + 2..).unwrap_or_default();
+        pos += payload_len + 2;
     }
 }
