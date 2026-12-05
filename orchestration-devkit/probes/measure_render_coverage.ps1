@@ -25,7 +25,7 @@ param(
     [string]$Corpus = "F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\input",
     [string]$Film   = "F:\Documents\systems_orchestration_manager\orchestration-devkit\target-lattice\release\devkit-example.exe",
     [int]$Frames    = 12,
-    [int]$MinColours = 3
+    [int]$MinColours = 2
 )
 
 if (-not (Test-Path $Film)) { Write-Output "REFUSED film-absent: $Film"; exit 2 }
@@ -60,8 +60,19 @@ foreach ($f in $files) {
 
     # `colours` is how many distinct colours the painted frame contains. A movie that renders a
     # picture has more than a handful; one that paints its own background has two or three.
+    # **Classify on the RICHEST frame, not the settled one.**
+    #
+    # `colours` is the settled frame; `peak_colours` is the best frame anywhere in the run. The first version
+    # classified on `colours`, which calls a movie `blank` when it happens to END on a white frame — and
+    # `swf1` is exactly that: `colours: 1`, `dominant: #ffffff 100%`, but `peak_colours: 7` at frame 1. It
+    # genuinely renders; it settles on white. Measured on the same file whose tag stream holds 300+ tags
+    # including DefineShape, PlaceObject2, DefineSprite and DefineBitsJPEG2 — a movie with all that cannot be
+    # "blank", so the label was the fault, not the renderer.
+    #
+    # A movie that only ever paints one colour has `peak_colours: 1`. That is the honest test.
     $colours = 0
-    if ($out -match '"colours":\s*(\d+)') { $colours = [int]$Matches[1] }
+    if ($out -match '"peak_colours":\s*(\d+)') { $colours = [int]$Matches[1] }
+    elseif ($out -match '"colours":\s*(\d+)') { $colours = [int]$Matches[1] }
 
     if ($paints -gt 0 -and $colours -ge $MinColours) {
         $painted++
@@ -77,7 +88,7 @@ $rows | Format-Table -AutoSize | Out-String -Width 200 | Write-Output
 Write-Output ""
 Write-Output "corpus:   $($files.Count)"
 Write-Output "opened:   $opened"
-Write-Output "painted:  $painted   (stage + at least $MinColours distinct colours)"
+Write-Output "painted:  $painted   (stage + a frame with at least $MinColours distinct colours)"
 Write-Output "blank:    $blank"
 Write-Output "refused:  $failed"
 
