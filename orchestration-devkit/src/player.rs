@@ -1040,19 +1040,30 @@ pub fn run(start: Option<PathBuf>) -> Result<(), String> {
     };
 
     Application::new().run(move |cx: &mut App| {
-        // **The window is sized to the movie but capped to the display, and the cap is the fix.**
+        // **The window is sized to the movie but capped to the ACTUAL display.**
         //
-        // It used to be `width.max(480) x height + 28`, so a 1200x1215 movie asked for a 1200x1243 window on a 1024x768
-        // screen and the window was larger than the desktop — which is how a person ends up with a movie they cannot see and
-        // a title bar off the top of the screen. `Bounds::centered` clamps nothing.
+        // It used to be `width.max(480) x height + 28`, so a 1200x1215 movie asked for a 1200x1243 window — and on this
+        // machine the screen is **1920x1080**, not the 1024x768 the Debian target uses. `Bounds::centered` clamps nothing, so
+        // the window could exceed whatever screen it opened on.
         //
-        // The cap leaves room for the bar (30px) and the taskbar, so the picture's `ObjectFit::ScaleDown` has a window it can
-        // actually fit inside.
+        // The first cap was the constants 1000x720, which is wrong twice: it is too small on this 1920x1080 host, and it is a
+        // guess about a screen instead of a reading of one. `primary_display().bounds()` is the screen the window will
+        // actually appear on, so the cap follows the machine rather than a number written down once.
+        //
+        // 90% of the display, leaving room for the bar and the taskbar. The picture's `ObjectFit::ScaleDown` then fits
+        // inside whatever that leaves.
+        let display = cx.primary_display().map(|display| display.bounds()).unwrap_or_else(|| {
+            // No display to ask: fall back to the Debian target's size rather than to a huge guess, so the window is at
+            // least guaranteed to fit somewhere this family works.
+            Bounds::new(gpui::point(gpui::px(0.0), gpui::px(0.0)), size(px(1024.0), px(768.0)))
+        });
+        let max_w = f32::from(display.size.width) * 0.9;
+        let max_h = f32::from(display.size.height) * 0.9;
         let bounds = Bounds::centered(
             None,
             size(
-                px(width.clamp(480.0, 1000.0)),
-                px((height + 30.0).clamp(320.0, 720.0)),
+                px(width.clamp(480.0, max_w.max(480.0))),
+                px((height + 30.0).clamp(320.0, max_h.max(320.0))),
             ),
             cx,
         );
