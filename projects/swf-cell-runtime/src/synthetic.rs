@@ -103,9 +103,24 @@ impl Writer {
 
 /// A `DefineShape3` body: one solid fill and a list of loops.
 ///
-/// The cursor is kept across loops because shape records are deltas from the
-/// previous point and a `MoveTo` does not reset it. A sink that restarted at
-/// zero for each loop would put the second loop somewhere the file never says.
+/// **The cursor is tracked here only so each `MoveTo` writes the ABSOLUTE position the format states.**
+///
+/// This comment used to read *"the cursor is kept across loops because shape records are deltas from the previous point
+/// and a `MoveTo` does not reset it"*, and that was the wrong convention — the sentence described the fault in the reader
+/// rather than the format. A `StyleChange` `MoveTo` carries an absolute point:
+///
+///     ruffle/swf/src/shapes/read.rs:263-267
+///     let move_x = bits.read_sbits_twips(num_bits)?;
+///     let move_y = bits.read_sbits_twips(num_bits)?;
+///     Some(Point::new(move_x, move_y))
+///
+/// and both of Ruffle's consumers assign it rather than adding: `cursor = *move_to` in `calculate_shape_bounds`
+/// (`render/src/shape_utils.rs:76`) and `self.cursor = *move_to` in the tessellator (`:435`). Only the EDGE records carry
+/// deltas.
+///
+/// This fixture had been writing `first.x - cursor.x`, so it encoded the additive reading and went on passing while the
+/// reader accumulated — a fixture and a reader agreeing with each other and disagreeing with the format. It now writes the
+/// absolute point, which is what the file states.
 pub struct ShapeSink {
     writer: Writer,
     cursor: Point,
@@ -143,16 +158,16 @@ impl ShapeSink {
     }
 
     /// One loop: a move to the first point, then a line to each other point.
+    ///
+    /// The MOVE is written as the absolute position, because that is what the format states; the LINES are written as
+    /// deltas, because an edge record carries a delta. Those two being different is the whole distinction that the reader
+    /// got wrong for its entire life, and a fixture that writes both the same way cannot catch it.
     pub fn loop_(&mut self, fill: usize, points: &[Point]) {
         if points.is_empty() {
             return;
         }
         let first = points[0];
-        self.move_to(
-            first.x as i32 - self.cursor.x as i32,
-            first.y as i32 - self.cursor.y as i32,
-            fill,
-        );
+        self.move_to(first.x as i32, first.y as i32, fill);
         for point in &points[1..] {
             self.line_to(
                 point.x as i32 - self.cursor.x as i32,
@@ -169,7 +184,8 @@ impl ShapeSink {
         self.writer.signed(dx, 15);
         self.writer.signed(dy, 15);
         self.writer.bits(fill as u32, 1);
-        self.cursor = Point::new(self.cursor.x + dx as f32, self.cursor.y + dy as f32);
+        // The move SETS the cursor to the absolute point, exactly as Ruffle's consumers do (`cursor = *move_to`).
+        self.cursor = Point::new(dx as f32, dy as f32);
     }
 
     pub fn line_to(&mut self, dx: i32, dy: i32) {
