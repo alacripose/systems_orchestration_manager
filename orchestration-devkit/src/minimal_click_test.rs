@@ -742,3 +742,63 @@ fn enter_opens_the_highlighted_file(cx: &mut TestAppContext) {
 // window does not read (`handler wrote 230px, handle re-read 0px`). Re-adding it means restructuring the list to own its
 // scroll state the way gpui's own `List` does. The evidence is `evidence/the-wheel-is-not-wired.md`.
 #[allow(dead_code)] fn _removed_wheel_test_record() {}
+/// **The wheel moves the list, measured against the list`'`s own scroll state.**
+///
+/// The earlier version of this test asserted on `ScrollHandle::offset()`, which was the wrong subject: the handle is a
+/// reporting channel, and the paint clamp rewrote it every frame. Measured then: `handler wrote 230px, handle re-read 0px`.
+/// The player now keeps `scroll_top` itself, positive and clamped, the way gpui's own `List` does — so that is what this
+/// asserts. A test against a value the element itself owns cannot be overwritten by a paint it does not share.
+#[gpui::test]
+fn the_wheel_moves_the_file_list(cx: &mut TestAppContext) {
+    the_wheel_moves_the_file_list_inner(cx);
+}
+
+fn the_wheel_moves_the_file_list_inner(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let reels = crate::player::Player::find_reels(&folder);
+    if reels.len() < 30 {
+        panic!("corpus-too-small: {}", reels.len());
+    }
+
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), reels[0].clone(), reels.clone(), 0)
+    });
+    let mut visual = VisualTestContext::from_window(window.into(), cx);
+
+    // The list view, so the scrollable element is the one on screen.
+    cx.update(|cx| {
+        window
+            .update(cx, |player, _window, cx| {
+                player.stage = None;
+                player.picture = None;
+                player.painted_from = None;
+                cx.notify();
+            })
+            .ok();
+    });
+
+    let before = visual.read(|cx| window.read(cx).expect("alive").scroll_top);
+
+    // The pointer must be over the list: `on_scroll_wheel` fires only when the hitbox says the pointer is on it
+    // (`div.rs:318`). Sending a wheel with a stale hit test was the fault that made the click tests read "no change".
+    visual.simulate_event(gpui::MouseMoveEvent {
+        position: gpui::point(gpui::px(200.0), gpui::px(300.0)),
+        pressed_button: None,
+        modifiers: gpui::Modifiers::default(),
+    });
+    visual.simulate_event(gpui::ScrollWheelEvent {
+        position: gpui::point(gpui::px(200.0), gpui::px(300.0)),
+        delta: gpui::ScrollDelta::Lines(gpui::point(0.0, 5.0)),
+        modifiers: gpui::Modifiers::default(),
+        touch_phase: gpui::TouchPhase::Moved,
+    });
+
+    let after = visual.read(|cx| window.read(cx).expect("alive").scroll_top);
+
+    assert!(
+        after > before,
+        "scrolling down did not move the list: scroll_top went {before:?} -> {after:?}, expected it to grow."
+    );
+    println!("WHEEL MOVED THE LIST: scroll_top {before} -> {after} (positive is further down)");
+}
