@@ -101,8 +101,23 @@ fn main() {
                 std::process::exit(2);
             }
         }
-        Some("audit") => {
-            // The feature-by-feature comparison, runnable without an MCP client so a reader can see it first.
+        // **`film` without a server, for a corpus sweep.**
+        //
+        // The tool is served over the signed stream, but a sweep of every file through that stream is not measurement: the
+        // first attempt used a 60-second frame TTL and took nineteen minutes, so most requests hit an expired frame and the
+        // run reported "5 of 41 files show a picture" — an artefact of my own timeout, not a finding about the corpus.
+        // Calling the same function directly removes the TTL from the loop rather than adding a second copy of the logic.
+        Some("film") => match args.get(1) {
+            Some(path) => {
+                let answer = mcp::call("film", &serde_json::json!({ "file": path }));
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            }
+            None => {
+                eprintln!("REFUSED swf-file-absent: `film` needs a path to a .swf");
+                std::process::exit(2);
+            }
+        },
+        Some("audit") => {            // The feature-by-feature comparison, runnable without an MCP client so a reader can see it first.
             let root = args.get(1).cloned()
                 .unwrap_or_else(|| "F:/Documents/systems_orchestration_manager".into());
             let answer = mcp::call("audit", &serde_json::json!({ "orchestrator": root }));
