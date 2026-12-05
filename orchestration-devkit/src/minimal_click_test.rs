@@ -802,3 +802,37 @@ fn the_wheel_moves_the_file_list_inner(cx: &mut TestAppContext) {
     );
     println!("WHEEL MOVED THE LIST: scroll_top {before} -> {after} (positive is further down)");
 }
+/// **The window says what a movie cannot play, not just that it is blank.**
+///
+/// Measured: four of the eight corpus files that paint one colour carry `Protect` (tag 24), one is video-only and one is
+/// AS3-only. The window used to show a blank rectangle and say `playing`, so a person had no way to tell "the renderer is
+/// broken" from "this movie states it is protected".
+///
+/// This opens one of those files in the real player and asserts the bar names the reason. The file is a protected one, so the
+/// assertion is on a reason the runtime actually produces — not on a placeholder.
+#[gpui::test]
+fn the_bar_names_what_a_movie_cannot_play(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let protected = folder.join("812babff390c558f3520d3d2343cd39c.swf");
+    if !protected.is_file() {
+        panic!("reel-absent: {}", protected.display());
+    }
+
+    let reels = crate::player::Player::find_reels(&folder);
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), protected.clone(), reels, 0)
+    });
+    let visual = VisualTestContext::from_window(window.into(), cx);
+
+    let readout = visual.read(|cx| window.read(cx).expect("alive").bar_readout());
+    assert!(
+        readout.contains("cannot:"),
+        "the bar does not say what the movie cannot play: {readout:?}"
+    );
+    assert!(
+        readout.contains("protected"),
+        "the bar does not name the Protect tag for a protected movie: {readout:?}"
+    );
+    println!("BAR NAMES THE GAP: {readout:?}");
+}
