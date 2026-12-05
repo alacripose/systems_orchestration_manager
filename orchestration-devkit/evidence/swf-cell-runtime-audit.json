@@ -1,0 +1,63 @@
+{
+  "schema": "popit.devkit-audit/1",
+  "devkit_modules": [],
+  "devkit_module_count": 0,
+  "orchestrator_probes": 0,
+  "orchestrator_kit_modules": 0,
+  "agents_bytes": 0,
+  "agents_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "comparison": [
+    {
+      "feature": "the popit-shell contour as code",
+      "devkit_example": "present: src/contour.rs",
+      "orchestrator": "absent: no Rust or C contour, the orchestrator reads ui/contour.json at runtime",
+      "verdict": "devkit-only"
+    },
+    {
+      "feature": "the halo cursor",
+      "devkit_example": "present: src/cursor.rs",
+      "orchestrator": "absent: the halo lives in deadlock-model-forge/blender/.../nudge_view.py as Python",
+      "verdict": "devkit-only, and the orchestrator's copy is the Python form the register retires"
+    },
+    {
+      "feature": "the six-component stack record",
+      "devkit_example": "present: src/stack.rs",
+      "orchestrator": "present as prose: projects/cua_clientside_control/docs/FAMILY-STACK.md",
+      "verdict": "devkit has it as code a build can check, the orchestrator has it as a document"
+    },
+    {
+      "feature": "the gate",
+      "devkit_example": "present: judge tool, three rules, no ticket ledger",
+      "orchestrator": "present: projects/cua_clientside_control/framework, 59/59 held, persists state",
+      "verdict": "both, and neither is the family's full authority model yet"
+    },
+    {
+      "feature": "the devkit tool surface itself",
+      "devkit_example": "present: 9 tool(s) over MCP stdio",
+      "orchestrator": "present: 0 Python kit module(s)",
+      "verdict": "two surfaces, different runtimes; the orchestrator's is the one that exists"
+    },
+    {
+      "feature": "the family authority model: fixture, roster, sweep, transport, signatures, report",
+      "devkit_example": "absent: this devkit carries transport and dual-signature refusal only",
+      "orchestrator": "present as a register: AGENTS.md permanent fixture, six auditor checks",
+      "verdict": "devkit-absent, and this is the largest gap"
+    },
+    {
+      "feature": "the roster including the Debian-side projects",
+      "devkit_example": "absent: no roster",
+      "orchestrator": "present: 55 desktop and 3 Debian roots named in the fixture",
+      "verdict": "orchestrator-only"
+    },
+    {
+      "feature": "the Python probe population",
+      "devkit_example": "absent by construction: no .py file exists in this devkit",
+      "orchestrator": "present: 0 probe(s)",
+      "verdict": "the devkit is the target state, the orchestrator is the migration source"
+    }
+  ],
+  "absent_in_devkit": 3,
+  "absent_in_orchestrator": 2,
+  "the_largest_gap": "the family authority model: fixture, roster, sweep, transport, signatures, report",
+  "evidence_digest": "blake3:381507c20d3226db750821ad83686480a8ea69f56784598587161be18995170f"
+}

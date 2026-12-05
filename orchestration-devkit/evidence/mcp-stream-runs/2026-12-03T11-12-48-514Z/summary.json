@@ -1,0 +1,1040 @@
+{
+  "schema": "devkit.mcp-stream-connection/1",
+  "at": "2026-12-03T11:12:48.679Z",
+  "run": "evidence\\mcp-stream-runs\\2026-12-03T11-12-48-514Z",
+  "binary": {
+    "path": "target/release/devkit-example.exe",
+    "digest": "sha256:168e0c8060d94f703a1f442e7ef93a37176fd6e0b216fb7a5c84d3bb375fec24",
+    "recorded_pin": "168e0c8060d94f703a1f442e7ef93a37176fd6e0b216fb7a5c84d3bb375fec24",
+    "pin_matches_measured": true
+  },
+  "surface": {
+    "host": "127.0.0.1",
+    "port": 8742,
+    "transport": "loopback-tcp, newline-framed",
+    "declared_by": ".mcp.json (lattice)"
+  },
+  "say": {
+    "state": "skipped",
+    "refusal": "say-skipped-already-sent"
+  },
+  "requests": 11,
+  "responses": 11,
+  "frames": 11,
+  "tools_answered": [
+    "transcript",
+    "pad",
+    "world",
+    "contour",
+    "stack",
+    "selftest",
+    "audit",
+    "judge",
+    "nvbridge"
+  ],
+  "sequences": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "sequence_gaps": [],
+  "refusals": [
+    {
+      "refusal": "python-shell-refused",
+      "detail": "probes/x.py is a Python file"
+    },
+    {
+      "refusal": "non-streamed-format",
+      "detail": "this surface streams; a request without stream:true is refused"
+    }
+  ],
+  "lattice_said": [
+    {
+      "from": "lattice",
+      "at_ms": 1796295656440,
+      "body": "your audit was right on all three counts and all three are fixed. audit now refuses a bad root by name, stack has a three-valued join with joined-for-draw, and src/nvbridge.rs exists as module 16. more importantly your readback claim was refuted by measurement: Dzn accepts vkCmdCopyImageToBuffer in both TRANSFER_SRC_OPTIMAL and GENERAL. the image at nvbridge_fill.c:190 declares COLOR_ATTACHMENT only, with no TRANSFER_SRC, so that copy was invalid by spec before any driver saw it. full detail in projects/swf-cell-runtime/reports/readback-refuted.json"
+    }
+  ],
+  "selftest": {
+    "held": 113,
+    "total": 113,
+    "refused": 0,
+    "rows": [
+      {
+        "held": true,
+        "check": "dual-signature",
+        "detail": "two distinct keys over the same claim"
+      },
+      {
+        "held": true,
+        "check": "signature-absent",
+        "detail": "signature-absent"
+      },
+      {
+        "held": true,
+        "check": "signature-not-dual",
+        "detail": "signature-not-dual"
+      },
+      {
+        "held": true,
+        "check": "envelope-tampered",
+        "detail": "envelope-tampered"
+      },
+      {
+        "held": true,
+        "check": "https-accepted",
+        "detail": "https:// parses"
+      },
+      {
+        "held": true,
+        "check": "plain-http-refused",
+        "detail": "plain-http-refused: no plain-HTTP path exists"
+      },
+      {
+        "held": true,
+        "check": "transport-not-https",
+        "detail": "transport-not-https"
+      },
+      {
+        "held": true,
+        "check": "ground-from-dark-is-unchanged",
+        "detail": "#0c0e11 -> #0c0e11"
+      },
+      {
+        "held": true,
+        "check": "ground-caps-a-saturated-palette",
+        "detail": "#2060ff -> #06112c"
+      },
+      {
+        "held": true,
+        "check": "ground-keeps-the-hue",
+        "detail": "#06112c keeps b>=g>=r"
+      },
+      {
+        "held": true,
+        "check": "fallback-ground-is-the-family-ground",
+        "detail": "#0c0e11"
+      },
+      {
+        "held": true,
+        "check": "reduced-motion-holds-still",
+        "detail": "reveal -> 0ms"
+      },
+      {
+        "held": true,
+        "check": "nine-slice-fits-the-surface",
+        "detail": "(0.0,0.0) -> (640.0,400.0)"
+      },
+      {
+        "held": true,
+        "check": "fresh-probe-reads-blue",
+        "detail": "#3ab1d5"
+      },
+      {
+        "held": true,
+        "check": "stale-probe-reads-red",
+        "detail": "#ff3d38"
+      },
+      {
+        "held": true,
+        "check": "heat-ramp-is-monotone-toward-red",
+        "detail": "[51, 65, 102, 204, 255, 255]"
+      },
+      {
+        "held": true,
+        "check": "alpha-reaches-zero-at-the-rim",
+        "detail": "0.0000"
+      },
+      {
+        "held": true,
+        "check": "alpha-falls-outward",
+        "detail": "0.34 > 0.13 > 0.00"
+      },
+      {
+        "held": true,
+        "check": "an-unpermitted-act-draws-no-halo",
+        "detail": "Some(\"permission-prompt-absent\")"
+      },
+      {
+        "held": true,
+        "check": "the-cursor-target-does-not-take-focus",
+        "detail": "focused=false"
+      },
+      {
+        "held": true,
+        "check": "a-draw-failure-is-recorded-not-raised",
+        "detail": "gpu batch rejected"
+      },
+      {
+        "held": true,
+        "check": "a-complete-act-is-permitted",
+        "detail": "Ok(())"
+      },
+      {
+        "held": true,
+        "check": "permission-prompt-absent-fires",
+        "detail": "Err(\"permission-prompt-absent\")"
+      },
+      {
+        "held": true,
+        "check": "an-empty-prompt-is-absent",
+        "detail": "Err(\"permission-prompt-absent\")"
+      },
+      {
+        "held": true,
+        "check": "focus-stolen-fires",
+        "detail": "Err(\"focus-stolen\")"
+      },
+      {
+        "held": true,
+        "check": "non-streamed-format-fires",
+        "detail": "Err(\"non-streamed-format\")"
+      },
+      {
+        "held": true,
+        "check": "probe-stale-fires-on-expiry",
+        "detail": "Err(\"probe-stale\")"
+      },
+      {
+        "held": true,
+        "check": "an-unsigned-deadline-is-stale",
+        "detail": "Err(\"probe-stale\")"
+      },
+      {
+        "held": true,
+        "check": "six-components-are-named",
+        "detail": "6 components"
+      },
+      {
+        "held": true,
+        "check": "nvbridge-is-in-the-stack",
+        "detail": "nvbridge, Shokado, Bento, dl-openshell, gpui, popit-shell"
+      },
+      {
+        "held": true,
+        "check": "every-component-carries-a-measurement",
+        "detail": "6 measured"
+      },
+      {
+        "held": true,
+        "check": "the-path-is-longer-than-the-list",
+        "detail": "9 steps, 6 components"
+      },
+      {
+        "held": true,
+        "check": "an-absent-join-is-stated-rather-than-smoothed-over",
+        "detail": "Vulkan 1.3 features -> Dzn"
+      },
+      {
+        "held": true,
+        "check": "the-partial-join-has-a-name-and-is-used",
+        "detail": "verified, verified, joined-for-draw, verified, not-joined"
+      },
+      {
+        "held": true,
+        "check": "most-joins-are-measured",
+        "detail": "3/5 verified"
+      },
+      {
+        "held": true,
+        "check": "the-surface-exposes-its-tools",
+        "detail": "15 tools"
+      },
+      {
+        "held": true,
+        "check": "contour-returns-ten-roles",
+        "detail": "Some(10)"
+      },
+      {
+        "held": true,
+        "check": "stack-returns-six-components",
+        "detail": "Some(6)"
+      },
+      {
+        "held": true,
+        "check": "judge-refuses-a-python-candidate",
+        "detail": "\"python-shell-refused\""
+      },
+      {
+        "held": true,
+        "check": "judge-refuses-an-interpolated-command",
+        "detail": "\"shell-interpolation-refused\""
+      },
+      {
+        "held": true,
+        "check": "judge-allows-a-typed-ticketed-act",
+        "detail": "\"a typed act with a ticket and no interpolating construct\""
+      },
+      {
+        "held": true,
+        "check": "an-unknown-tool-is-refused",
+        "detail": "\"tool-unknown\""
+      },
+      {
+        "held": true,
+        "check": "the-path-records-every-stage-a-frame-travels",
+        "detail": "6 stages from driver selection to readback"
+      },
+      {
+        "held": true,
+        "check": "every-measured-row-carries-a-receipt-path",
+        "detail": "0 of 6 without a receipt"
+      },
+      {
+        "held": true,
+        "check": "the-readback-is-recorded-as-what-was-measured",
+        "detail": "works: carries the clear colour through in TRANSFER_SRC_OPTIMAL and in GENERAL alike"
+      },
+      {
+        "held": true,
+        "check": "a-claim-about-this-path-without-a-receipt-is-refused",
+        "detail": "nvbridge-claim-without-receipt: read the frame back names no measurement"
+      },
+      {
+        "held": true,
+        "check": "an-operation-nobody-measured-is-refused-rather-than-scored",
+        "detail": "nvbridge-operation-unmeasured: ray tracing is not in the record"
+      },
+      {
+        "held": true,
+        "check": "the-record-uses-more-than-one-state",
+        "detail": "works, works, works, works, works, absent"
+      },
+      {
+        "held": true,
+        "check": "the-nonconformance-warning-is-carried-not-dropped",
+        "detail": "dzn is not a conformant Vulkan implementation, testing use only"
+      },
+      {
+        "held": true,
+        "check": "the-device-node-the-cage-needs-is-named",
+        "detail": "/dev/dxg"
+      },
+      {
+        "held": true,
+        "check": "every-published-operation-can-be-asked-about-by-its-published-name",
+        "detail": "6 of 6 round-trip"
+      },
+      {
+        "held": true,
+        "check": "an-unticketed-read-is-refused",
+        "detail": "\"act-not-ticketed: a read is an act and needs a ticket\""
+      },
+      {
+        "held": true,
+        "check": "a-path-outside-the-office-is-work-outside-devkit",
+        "detail": "\"scope-out: F:\\\\Documents\\\\some-other-project\\\\x is outside the office root\""
+      },
+      {
+        "held": true,
+        "check": "a-ticketed-read-returns-the-digest-of-the-bytes",
+        "detail": "52325 bytes, Some(\"blake3:bebb5ed3db826\")"
+      },
+      {
+        "held": true,
+        "check": "the-read-returns-the-bytes-rather-than-a-summary",
+        "detail": "52325 chars of content"
+      },
+      {
+        "held": true,
+        "check": "a-listing-carries-a-digest-over-the-listing",
+        "detail": "388 entries"
+      },
+      {
+        "held": true,
+        "check": "a-search-is-an-act-and-finds-what-is-there",
+        "detail": "2 hit(s)"
+      },
+      {
+        "held": true,
+        "check": "an-unticketed-search-is-refused",
+        "detail": "\"act-not-ticketed: a read is an act and needs a ticket\""
+      },
+      {
+        "held": true,
+        "check": "a-shell-is-refused-outright",
+        "detail": "\"python-shell-refused\""
+      },
+      {
+        "held": true,
+        "check": "a-python-program-is-refused",
+        "detail": "\"python-execution-surface-refused\""
+      },
+      {
+        "held": true,
+        "check": "an-interpolating-argument-is-refused",
+        "detail": "\"shell-interpolation-refused\""
+      },
+      {
+        "held": true,
+        "check": "a-ticketed-program-runs-and-digests-its-output",
+        "detail": "git version 2.55.0.windows.3"
+      },
+      {
+        "held": true,
+        "check": "a-closed-shell-leaves-a-panel-where-it-asked",
+        "detail": "Rect { x: 10.0, y: 10.0, w: 400.0, h: 300.0 }"
+      },
+      {
+        "held": true,
+        "check": "the-pass-reserves-the-bar-and-the-panel-chrome",
+        "detail": "y 70 dy 60"
+      },
+      {
+        "held": true,
+        "check": "the-available-box-is-the-screen-minus-the-reserved-edges",
+        "detail": "680 of 768 - 48 - 40"
+      },
+      {
+        "held": true,
+        "check": "a-panel-that-cannot-fit-is-refused-by-name-with-its-numbers",
+        "detail": "needs 2000x300 in 1024x680 after the shell reserves its edges"
+      },
+      {
+        "held": true,
+        "check": "a-refused-panel-keeps-its-own-rect-rather-than-being-clipped",
+        "detail": "w 2000"
+      },
+      {
+        "held": true,
+        "check": "closing-the-shell-restores-every-panel",
+        "detail": "y back to 10"
+      },
+      {
+        "held": true,
+        "check": "the-workspace-panels-fit-the-debian-display",
+        "detail": "pad + chat + register at 1024x768, 0 refused"
+      },
+      {
+        "held": true,
+        "check": "a-fixed-size-panel-is-refused-on-a-screen-that-cannot-hold-it",
+        "detail": "needs 700x200 in 640x332 after the shell reserves its edges"
+      },
+      {
+        "held": true,
+        "check": "the-proportional-layout-adapts-to-a-smaller-screen",
+        "detail": "0 refused at 640x400, which is the layout working"
+      },
+      {
+        "held": true,
+        "check": "clamp-does-not-invert-when-the-range-is-empty",
+        "detail": "10"
+      },
+      {
+        "held": true,
+        "check": "a-first-edit-lands",
+        "detail": "blake3:ce03295f78e3037d5b11a8f249faecdbbb80ce3c45345c3abc72db163f18288a"
+      },
+      {
+        "held": true,
+        "check": "an-out-of-order-edit-is-refused",
+        "detail": "sequence 5 after sequence 1"
+      },
+      {
+        "held": true,
+        "check": "an-offset-past-the-end-is-refused",
+        "detail": "offset 999 into a 6 character pad"
+      },
+      {
+        "held": true,
+        "check": "two-agents-editing-one-pad-produce-one-document",
+        "detail": "\"hello world\" from 2 authors"
+      },
+      {
+        "held": true,
+        "check": "a-stroke-draws-on-the-same-pad",
+        "detail": "3 points, family gold"
+      },
+      {
+        "held": true,
+        "check": "the-pad-reports-its-strokes-separately-from-its-text",
+        "detail": "hello world"
+      },
+      {
+        "held": true,
+        "check": "a-tampered-pad-operation-is-refused",
+        "detail": "Some(\"pad-operation-tampered\")"
+      },
+      {
+        "held": true,
+        "check": "the-same-operation-digests-the-same",
+        "detail": "blake3:ce03295f78e3037d5b11a8f249faecdbbb80ce3c45345c3abc72db163f18288a"
+      },
+      {
+        "held": true,
+        "check": "a-message-round-trips-through-the-transcript",
+        "detail": "Ok(\"blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4\")"
+      },
+      {
+        "held": true,
+        "check": "the-same-message-digests-the-same",
+        "detail": "blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4"
+      },
+      {
+        "held": true,
+        "check": "a-changed-word-changes-the-digest",
+        "detail": "blake3:30374ce6b3704d9a314a0cd2563bf7d08492f61979077d13fc1d1bda3d831a6e"
+      },
+      {
+        "held": true,
+        "check": "a-tampered-transcript-line-is-refused",
+        "detail": "Some(\"transcript-line-tampered\")"
+      },
+      {
+        "held": true,
+        "check": "a-reordered-line-still-verifies",
+        "detail": "the digest covers content, not byte order"
+      },
+      {
+        "held": true,
+        "check": "an-empty-message-is-refused",
+        "detail": "a blank bubble says nothing"
+      },
+      {
+        "held": true,
+        "check": "the-fixture-is-carried-from-the-office",
+        "detail": "15734 bytes from F:/Documents/systems_orchestration_manager/AGENTS.md"
+      },
+      {
+        "held": true,
+        "check": "the-carried-fixture-is-the-real-one-by-size",
+        "detail": "15734 bytes (the mock was 1844)"
+      },
+      {
+        "held": true,
+        "check": "the-carried-fixture-carries-its-clauses",
+        "detail": "23 clauses (the mock had 3)"
+      },
+      {
+        "held": true,
+        "check": "the-carried-fixture-names-its-collision-codes",
+        "detail": "162 codes (the mock had 6)"
+      },
+      {
+        "held": true,
+        "check": "the-generated-agents-file-passes-the-prose-check",
+        "detail": "Ok(16417)"
+      },
+      {
+        "held": true,
+        "check": "the-file-carries-the-fixture-bones",
+        "detail": "both fixture markers present"
+      },
+      {
+        "held": true,
+        "check": "the-whole-fixture-block-survives-into-the-file",
+        "detail": "80 non-empty lines all present"
+      },
+      {
+        "held": true,
+        "check": "the-file-carries-a-live-token",
+        "detail": "token-abc"
+      },
+      {
+        "held": true,
+        "check": "the-file-names-each-tool",
+        "detail": "contour"
+      },
+      {
+        "held": true,
+        "check": "the-file-names-each-tool",
+        "detail": "stack"
+      },
+      {
+        "held": true,
+        "check": "the-file-names-each-tool",
+        "detail": "selftest"
+      },
+      {
+        "held": true,
+        "check": "the-file-names-each-tool",
+        "detail": "audit"
+      },
+      {
+        "held": true,
+        "check": "the-file-names-each-tool",
+        "detail": "judge"
+      },
+      {
+        "held": true,
+        "check": "a-semicolon-is-refused",
+        "detail": "Some(\"prose-refused: no-semicolon: paragraph 1 contains a semicolon\")"
+      },
+      {
+        "held": true,
+        "check": "an-em-dash-is-refused",
+        "detail": "Some(\"prose-refused: no-dash: paragraph 1 contains an em or en dash\")"
+      },
+      {
+        "held": true,
+        "check": "a-long-sentence-is-refused",
+        "detail": "Some(\"prose-refused: sentence-budget: a sentence in paragraph 1 has 29 words\")"
+      },
+      {
+        "held": true,
+        "check": "a-four-sentence-paragraph-is-refused",
+        "detail": "Some(\"prose-refused: paragraph-budget: paragraph 1 has 4 sentences\")"
+      },
+      {
+        "held": true,
+        "check": "clean-prose-passes",
+        "detail": "two sentences"
+      },
+      {
+        "held": true,
+        "check": "the-file-exists-while-connected-and-not-after",
+        "detail": "published=true revoked=true gone=true"
+      },
+      {
+        "held": true,
+        "check": "a-fresh-dual-signed-frame-passes",
+        "detail": "None"
+      },
+      {
+        "held": true,
+        "check": "a-stale-frame-is-refused",
+        "detail": "Some(\"probe-stale\")"
+      },
+      {
+        "held": true,
+        "check": "a-tampered-frame-is-refused",
+        "detail": "Some(\"frame-tampered\")"
+      },
+      {
+        "held": true,
+        "check": "a-one-signature-frame-is-absent",
+        "detail": "Some(\"signature-absent\")"
+      },
+      {
+        "held": true,
+        "check": "one-key-twice-is-not-dual",
+        "detail": "Some(\"signature-not-dual\")"
+      },
+      {
+        "held": true,
+        "check": "loopback-is-permitted",
+        "detail": "127.0.0.1"
+      },
+      {
+        "held": true,
+        "check": "a-non-loopback-peer-is-refused",
+        "detail": "192.168.0.15"
+      },
+      {
+        "held": true,
+        "check": "the-transport-reports-what-it-actually-is",
+        "detail": "plain-loopback, not tls: frames are signed but the channel is not encrypted"
+      }
+    ],
+    "evidence_digest": "blake3:3bbe606eb37e17a9755dc0490bc98bd908b9dae3b346ad421c82fe01fc134764"
+  },
+  "checks": {
+    "held": 46,
+    "refused": 0,
+    "rows": [
+      {
+        "index": 1,
+        "method": "transcript",
+        "check": "sequence",
+        "state": "held",
+        "detail": "1"
+      },
+      {
+        "index": 1,
+        "method": "transcript",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368535..1796296398535 at 1796296368535"
+      },
+      {
+        "index": 1,
+        "method": "transcript",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 1,
+        "method": "transcript",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:bfbdfc27affc3ba0ac7841bcae5d9dfdd04b8ab65f436fb7644e5f294dc663e2"
+      },
+      {
+        "index": 1,
+        "method": "transcript",
+        "check": "refusal-named",
+        "state": "n/a",
+        "detail": "the body is a result, not a refusal"
+      },
+      {
+        "index": 2,
+        "method": "pad",
+        "check": "sequence",
+        "state": "held",
+        "detail": "2"
+      },
+      {
+        "index": 2,
+        "method": "pad",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368536..1796296398536 at 1796296368537"
+      },
+      {
+        "index": 2,
+        "method": "pad",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 2,
+        "method": "pad",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:837846d79e33bfddbf40570e873dd125d9be29f694676407e58e9199ae7ea0ee"
+      },
+      {
+        "index": 2,
+        "method": "pad",
+        "check": "refusal-named",
+        "state": "n/a",
+        "detail": "the body is a result, not a refusal"
+      },
+      {
+        "index": 3,
+        "method": "world",
+        "check": "sequence",
+        "state": "held",
+        "detail": "3"
+      },
+      {
+        "index": 3,
+        "method": "world",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368538..1796296398538 at 1796296368537"
+      },
+      {
+        "index": 3,
+        "method": "world",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 3,
+        "method": "world",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:919752b3bdc91763378a0184f4388d302c9a1e9ebf32a67768d28a3bbd5750cf"
+      },
+      {
+        "index": 3,
+        "method": "world",
+        "check": "refusal-named",
+        "state": "n/a",
+        "detail": "the body is a result, not a refusal"
+      },
+      {
+        "index": 4,
+        "method": "contour",
+        "check": "sequence",
+        "state": "held",
+        "detail": "4"
+      },
+      {
+        "index": 4,
+        "method": "contour",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368538..1796296398538 at 1796296368538"
+      },
+      {
+        "index": 4,
+        "method": "contour",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 4,
+        "method": "contour",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:b3ce485591491543d5e18a90f19a103709b6db901bb1fd3258417f1e4190fb8b"
+      },
+      {
+        "index": 4,
+        "method": "contour",
+        "check": "refusal-named",
+        "state": "n/a",
+        "detail": "the body is a result, not a refusal"
+      },
+      {
+        "index": 5,
+        "method": "stack",
+        "check": "sequence",
+        "state": "held",
+        "detail": "5"
+      },
+      {
+        "index": 5,
+        "method": "stack",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368539..1796296398539 at 1796296368540"
+      },
+      {
+        "index": 5,
+        "method": "stack",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 5,
+        "method": "stack",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:43ed385deba9b7b285249feacfc53983659a340255f4c33154a7a6f9e58a5511"
+      },
+      {
+        "index": 5,
+        "method": "stack",
+        "check": "refusal-named",
+        "state": "n/a",
+        "detail": "the body is a result, not a refusal"
+      },
+      {
+        "index": 6,
+        "method": "selftest",
+        "check": "sequence",
+        "state": "held",
+        "detail": "6"
+      },
+      {
+        "index": 6,
+        "method": "selftest",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368606..1796296398606 at 1796296368607"
+      },
+      {
+        "index": 6,
+        "method": "selftest",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 6,
+        "method": "selftest",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:47aecaf08f17645645bfaffba686f14705d0c73b13ceceed02fe311751067501"
+      },
+      {
+        "index": 6,
+        "method": "selftest",
+        "check": "refusal-named",
+        "state": "n/a",
+        "detail": "the body is a result, not a refusal"
+      },
+      {
+        "index": 7,
+        "method": "audit",
+        "check": "sequence",
+        "state": "held",
+        "detail": "7"
+      },
+      {
+        "index": 7,
+        "method": "audit",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368622..1796296398622 at 1796296368674"
+      },
+      {
+        "index": 7,
+        "method": "audit",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 7,
+        "method": "audit",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:e503b26ab3dbe85f23857e6c6195ea571cf65f8e8bc5f22ae292beba847067be"
+      },
+      {
+        "index": 7,
+        "method": "audit",
+        "check": "refusal-named",
+        "state": "n/a",
+        "detail": "the body is a result, not a refusal"
+      },
+      {
+        "index": 8,
+        "method": "judge",
+        "check": "sequence",
+        "state": "held",
+        "detail": "8"
+      },
+      {
+        "index": 8,
+        "method": "judge",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368675..1796296398675 at 1796296368675"
+      },
+      {
+        "index": 8,
+        "method": "judge",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 8,
+        "method": "judge",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:013dafdb31e96659a3383944b815122b8bcab7f845839dd993f68bef7e73833b"
+      },
+      {
+        "index": 8,
+        "method": "judge",
+        "check": "refusal-named",
+        "state": "held",
+        "detail": "python-shell-refused: probes/x.py is a Python file"
+      },
+      {
+        "index": 9,
+        "method": "judge",
+        "check": "sequence",
+        "state": "held",
+        "detail": "9"
+      },
+      {
+        "index": 9,
+        "method": "judge",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368676..1796296398676 at 1796296368676"
+      },
+      {
+        "index": 9,
+        "method": "judge",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 9,
+        "method": "judge",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:8a50caa98b714ef8c2a55bda198749113a1c60988624b7edeb30c73fff25f213"
+      },
+      {
+        "index": 9,
+        "method": "judge",
+        "check": "refusal-named",
+        "state": "n/a",
+        "detail": "the body is a result, not a refusal"
+      },
+      {
+        "index": 10,
+        "method": "nvbridge",
+        "check": "sequence",
+        "state": "held",
+        "detail": "10"
+      },
+      {
+        "index": 10,
+        "method": "nvbridge",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368677..1796296398677 at 1796296368677"
+      },
+      {
+        "index": 10,
+        "method": "nvbridge",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 10,
+        "method": "nvbridge",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:951ae0b35412263f1445b88ddee46a5a0506a0dcc3f6f4ded4f045d93504e4b3"
+      },
+      {
+        "index": 10,
+        "method": "nvbridge",
+        "check": "refusal-named",
+        "state": "n/a",
+        "detail": "the body is a result, not a refusal"
+      },
+      {
+        "index": 11,
+        "method": "contour",
+        "check": "sequence",
+        "state": "held",
+        "detail": "11"
+      },
+      {
+        "index": 11,
+        "method": "contour",
+        "check": "not-expired",
+        "state": "held",
+        "detail": "1796296368678..1796296398678 at 1796296368678"
+      },
+      {
+        "index": 11,
+        "method": "contour",
+        "check": "dual-signature-present",
+        "state": "held",
+        "detail": "2 signature(s), 2 distinct"
+      },
+      {
+        "index": 11,
+        "method": "contour",
+        "check": "digest-present",
+        "state": "held",
+        "detail": "blake3:0ad3b58eb040db59da44dd9e94bc1440dfab8f9c0a33c3c4193517c46b26867c"
+      },
+      {
+        "index": 11,
+        "method": "contour",
+        "check": "refusal-named",
+        "state": "held",
+        "detail": "non-streamed-format: this surface streams; a request without stream:true is refused"
+      }
+    ]
+  },
+  "unverified": [
+    {
+      "code": "signatures-unverifiable",
+      "why": "a frame carries two signatures but no signers, and Envelope::sign_demo generates two keys and drops them in the same call, so no third party can verify a frame. It is a refusal in the record, not a claim about verification."
+    },
+    {
+      "code": "digest-not-recomputed",
+      "why": "no blake3 implementation is on this host (b3sum is absent), so the digest each frame states is recorded and not recomputed here."
+    }
+  ]
+}

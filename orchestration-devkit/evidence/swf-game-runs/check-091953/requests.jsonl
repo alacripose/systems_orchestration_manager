@@ -1,0 +1,3 @@
+{"stream":true,"client":"buffy","method":"run_script","params":{"program":"git","args":["-C","F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime","diff","--stat"],"ticket":"SWF-GAME-12"}}
+{"stream":true,"client":"buffy","method":"run_script","params":{"program":"git","args":["-C","F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime","diff","--","src/swf.rs","probes/play_input.rs"],"ticket":"SWF-GAME-13"}}
+{"stream":true,"client":"buffy","method":"search","params":{"pattern":"let base = ","path":"projects/swf-cell-runtime","ticket":"SWF-GAME-14"}}

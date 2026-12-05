@@ -1,0 +1,2 @@
+{"method":"run_script","params":{"program":"cargo","args":["build","--release","--manifest-path","F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime/Cargo.toml"],"ticket":"PLAY-1"}}
+{"method":"run_script","params":{"program":"F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime/target/release/swf-play-input.exe","args":["F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime/input","F:/Documents/systems_orchestration_manager/projects/swf-cell-runtime/reports"],"ticket":"PLAY-2"}}

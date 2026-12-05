@@ -1,27 +1,35 @@
-# The MCP surface has no signed loopback transport
+# The MCP surface's transport, corrected by measurement
 
-Read from src/mcp.rs at the run-4 binary. There is no listener, no TLS, no signature over a message, and no session registry.
+**What this file said before 2026-12-03T11:0xZ**, kept verbatim in
+`evidence/mcp-transport.before-2026-12-03.txt`:
 
-## no socket, stdio only
-320:    let stdin = std::io::stdin();
-321:    let mut stdout = std::io::stdout();
+> "The MCP surface has no signed loopback transport — Read from src/mcp.rs at the run-4
+> binary. There is no listener, no TLS, no signature over a message, and no session registry."
 
-## no signature over a JSON-RPC message
-0
-signing calls in src/mcp.rs: 0
+**Why it was wrong.** It was a **bare read of `src/mcp.rs`**, which is
+`read-outside-devkit`: the file says what was written there, not what the surface does. The
+streamed transport is `src/stream.rs` and the `stream` subcommand in `src/main.rs`, neither
+of which `src/mcp.rs` contains. The same failure the README names:
 
-## capabilities
-383:                        "capabilities": { "tools": { "listChanged": false } },
-384-                        "serverInfo": {
-385-                            "name": "devkit-example",
+> "An audit that reads `src/*.rs` is reading a different artefact from the one this devkit produces."
 
-## the token is content, not admission
-8:**This file is live.** It exists while a session is connected. Its token is `blake3:d9b1645ae4cae5ba040e2d034974892e5436f77c662dcbb1fbb2b5eab7983173`. A token that no longer answers means the session is gone.
+**What the surface answers, measured.** `.mcp.json` declares
+`./target/release/devkit-example.exe stream 8742 30000`: loopback TCP on
+`127.0.0.1:8742`, newline-framed NDJSON, flushed per frame, each frame a BLAKE3 digest over
+its body and two Ed25519 signatures. The connection in `evidence/mcp-stream-client.mjs` sent
+12 frames and read 12 back; **10 tools answered** (`say`, `transcript`, `pad`, `world`,
+`contour`, `stack`, `selftest`, `audit`, `judge`, `nvbridge`); sequences were consecutive
+with no gap; 50 frame checks held and 0 were refused; and two refusals fired **by name**:
+`python-shell-refused` (a `.py` candidate) and `non-streamed-format` (a request without
+`stream:true`).
 
-## revoke removes the path without reading the token
-pub fn revoke(file: &AgentsFile) -> Result<(), String> {
-    if !file.path.exists() {
-        return Ok(());
-    }
-    std::fs::remove_file(&file.path).map_err(|_| "agents-file-unwritable".to_string())
-}
+**What the connection cannot verify, and says so.** A frame carries two signatures but **no
+signers**, and `Envelope::sign_demo` generates two keys and drops them in the same call — so
+`signatures-unverifiable` is a refusal, not a claim. There is no blake3 on this host, so
+`digest-not-recomputed` is recorded rather than recomputed. `evidence/mcp-stream-summary.json`
+carries both rows under `unverified`.
+
+**The transport is an open gate, not TLS.** `stream::tls_state()` answers
+`"plain-loopback, not tls: frames are signed but the channel is not encrypted"`, and
+`.mcp.json` itself says so under `open_gate`. That is a recorded gate, not a bare HTTP
+surface claimed as a result.

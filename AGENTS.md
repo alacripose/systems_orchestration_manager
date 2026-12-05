@@ -479,3 +479,24 @@ second harness with a different runtime, which is why the constraint is not mere
 
 **Receipt:** `projects/cua_clientside_control/reports/framework-register.json`;
 **doc:** `projects/cua_clientside_control/docs/FRAMEWORK-REGISTER.md`.
+
+## 2026-12-04 — a version is only judged from a window the owner has seen, and the sweep is the whole folder
+
+Owner, verbatim: *"why are you only scoping to 6 targets and not the whole input folder and why did you not make visible
+desktop probes a requirement you cannot say that a version is bad if i did not see it"*. Two collisions are recorded, each in
+its own row: `six-file-scope` and `window-less-verdict`.
+
+- **The whole folder.** A sweep reads every `.swf` in `projects/swf-cell-runtime/input/` — measured 39 files on
+  2026-12-04 — and never a hand-picked subset. The receipt set is one row per file, and a report that names six is a
+  report of six, not of the corpus.
+- **The window is the instrument.** No version is called good or bad from a receipt, a probe log or a test alone. Each
+  file under judgement is launched in a visible window with `devkit-example player <file>`, one window per file, and
+  the claim cites what that window shows (`frame N of M`, `playing`, or `held (the movie stopped itself)`). A
+  verdict with no window behind it is `window-less-verdict` and is withdrawn.
+- **Why this is a rule and not a preference.** The receipts measured `painted=1/12` for swf2 and `12/12` for swf1
+  and these were reported as a regression, while no window on either file had been opened: the reading described a
+  version nobody had looked at. The 2026-12-04 launch: 39 windows and the stream surface, 40 processes, 0 launch
+  refusals, all started before any verdict was recorded.
+- **Frames are game states.** A file's frame count is the number of states its own control records advance through, not
+  a target to be forced. A difference between versions is a difference in state, and only the window says which state the
+  file is in.
