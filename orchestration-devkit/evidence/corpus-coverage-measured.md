@@ -1,3 +1,10 @@
+# SUPERSEDED by corpus-32-of-41-render.md.
+#
+# This file recorded 26 of 41. That number was itself produced by a measurement fault: the coverage
+# probe classified on the SETTLED frame instead of the RICHEST one, so a movie that ends on a white
+# frame was called blank while its earlier frames rendered fine. Re-measured with peak_colours, the
+# count is 32. The three faults found while getting there are worth reading; the headline number is not.
+
 # The corpus, measured: 26 of 41 paint a picture
 
 **State:** `held`, measured once over the whole folder with a kept probe.
