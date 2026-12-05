@@ -68,8 +68,34 @@ padding sums and was wrong about which button lived there.
 | `the_structure_matches_the_abi_the_operating_system_expects` | the `OPENFILENAMEW` layout going short again — it was 144 where Windows reads 152 |
 | `the_reel_walk_wraps_at_both_ends` | the wrap regressing |
 
-## Still not measured
+## The context menu, now measured too
 
-**The context menu.** Right-click sets `menu_at` and the overlay draws six items, but no test right-clicks. `simulate_click`
-is left-button only (`test_context.rs:775`); a right-click needs `simulate_mouse_down` with `MouseButton::Right`, which
-exists — that is the next test, not a gap in the instrument.
+    CONTEXT MENU OPENED at Some(Point { x: 600px, y: 400px })
+    MENU ITEM WORKED: "0a1a91b5..." at offset 174 -> "swf4.swf"
+
+A right-click opens the menu, and clicking `Previous file` runs the action and closes the menu. Both are asserted.
+
+**The row offset is measured, not derived.** The first version computed row 5 from `py(4)` + `5 * 24` and missed; the sweep
+found the working row at **offset 174**, which is the tenth slot, because each row is taller than the text it holds. A number
+derived from styling is not a measurement.
+
+**The sweep cannot click every row**, because `Open file...` opens the native Windows dialog and terminates a headless test.
+It sweeps rows 9, 8, 7, 6, 0, 1, 2 and skips the middle — and the day a row stops working the sweep fails with the offsets it
+tried, so the gap is visible rather than silent.
+
+## Final state of every interactive surface
+
+| surface | measured |
+|---|---|
+| file bar buttons | **yes** — `<<` wraps first→last, `>>` advances, Play/Pause changes no file (correct) |
+| `Open...` button | **no, and cannot be headless** — it calls `GetOpenFileNameW`, a modal dialog that kills the test process. It works in a real window. |
+| right-click context menu | **yes** — opens at the pointer |
+| context menu items | **yes** — `Previous file` runs and closes the menu |
+| keyboard | **yes** — posted `WM_KEYDOWN` of `N` moved the reel through the platform |
+| reel wrap at both ends | **yes**, twice: the button and the menu item both wrapped |
+
+    10/10 with `--features gpui-test-harness`
+     5/5 with the harness off
+
+The five are the ones that need no window: the wrap arithmetic, the action-name coverage, and the dialog ABI. The other five
+need a window and are gated behind the feature, because the feature is what makes `TestAppContext` exist.
