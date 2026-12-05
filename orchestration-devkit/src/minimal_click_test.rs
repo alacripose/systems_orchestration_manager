@@ -534,3 +534,80 @@ fn a_movie_larger_than_the_window_still_renders(cx: &mut TestAppContext) {
     assert!(has_picture, "the big movie produced no picture to scale");
     println!("BIG MOVIE RENDERS: {w}x{h} in a window capped at 1000x720, scaled down to fit");
 }
+/// **The bar says something true when no file is open.**
+///
+/// The list-first window printed `?  1 of 41  ...` for a window whose whole state is "nothing chosen yet", because the
+/// filename came from an empty path. A `?` reads as a failure, and the stub view's one job is to say what to do next.
+///
+/// This asserts the readout is computed from the player's actual state rather than from a path that may be empty. It calls
+/// the same expression `render` builds its text from, through a small accessor, so it cannot drift from what is on screen.
+#[gpui::test]
+fn the_bar_readout_names_an_open_file_and_says_so_when_none_is(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
+        .map(|entries| {
+            entries
+                .flatten()
+                .map(|entry| entry.path())
+                .filter(|path| {
+                    path.extension()
+                        .and_then(|value| value.to_str())
+                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
+                        .unwrap_or(false)
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    reels.sort();
+    if reels.is_empty() {
+        panic!("corpus-empty: {}", folder.display());
+    }
+
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), reels[0].clone(), reels.clone(), 0)
+    });
+    let visual = VisualTestContext::from_window(window.into(), cx);
+
+    // With a movie open, the bar names it.
+    let open = visual.read(|cx| window.read(cx).expect("alive").bar_readout());
+    let expected_name = reels[0]
+        .file_name()
+        .and_then(|value| value.to_str())
+        .unwrap_or("?")
+        .to_string();
+    assert!(
+        open.contains(&expected_name),
+        "the bar did not name the open file: {open:?} does not contain {expected_name:?}"
+    );
+    assert!(!open.contains("no file open"), "the bar claimed nothing was open while a movie was: {open:?}");
+
+    // With the stage cleared — the list view — it says so and does not print a bare `?`.
+    cx.update(|cx| {
+        window
+            .update(cx, |player, _window, cx| {
+                player.stage = None;
+                player.picture = None;
+                player.painted_from = None;
+                cx.notify();
+            })
+            .ok();
+    });
+    let listed = visual.read(|cx| window.read(cx).expect("alive").bar_readout());
+    assert!(
+        listed.contains("no file open"),
+        "the list view's bar does not say that no file is open: {listed:?}"
+    );
+    assert!(
+        !listed.starts_with('?'),
+        "the list view's bar starts with `?`, which reads as a failure rather than as emptiness: {listed:?}"
+    );
+    // **The list must not report the movie's status.** `status` is the movie's line -- `frame N of M tick T` -- and
+    // clearing the stage does not clear it. The first version printed `no file open  39 listed  frame 1 of 108  tick 0
+    // playing`, a frame counter for a movie that was no longer loaded.
+    assert!(
+        !listed.contains("frame ") && !listed.contains("tick "),
+        "the list view's bar reports the movie's frame position for a movie that is not loaded: {listed:?}"
+    );
+    println!("BAR READOUT: open={open:?}  list={listed:?}");
+}
