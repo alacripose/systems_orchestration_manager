@@ -29,6 +29,23 @@ public class Win {
 }
 "@
 
+# A stale executable is the eighth way to get a false reading. A copy to the project can silently
+# FAIL because a running player still holds the file, and the probe then measures the PREVIOUS
+# build -- which is exactly what happened once here and made a real fix look like a no-op. Print
+# both timestamps and copy only when the devkit build is genuinely newer.
+$built = Join-Path $PSScriptRoot "..\target-lattice\release\swf-player.exe"
+if (Test-Path $built) {
+    $builtTime = (Get-Item $built).LastWriteTime
+    $hereTime = (Get-Item $Player).LastWriteTime
+    Write-Output ("built: {0}   here: {1}" -f $builtTime.ToString("HH:mm:ss"), $hereTime.ToString("HH:mm:ss"))
+    if ($builtTime -gt $hereTime) {
+        Get-Process -Name "swf-player" -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+        Start-Sleep -Milliseconds 400
+        Copy-Item $built $Player -Force
+        Write-Output "copied the newer build"
+    }
+}
+
 $proc = Start-Process -FilePath $Player -ArgumentList $Movie -PassThru
 Start-Sleep -Seconds 8
 
