@@ -140,6 +140,23 @@ pub struct Player {
     status: String,
     /// Where the reel started, so `r` can reload it.
     path: PathBuf,
+    /// **The focus handle, without which no key reaches this window.**
+    ///
+    /// gpui dispatches a keystroke through the *active* dispatch node, and `active_node_id()` is `None` until something
+    /// holds focus (`gpui-0.2.2/src/key_dispatch.rs:594` — that `unwrap()` is what panics). So the root div tracks this
+    /// handle and the window focuses it on open, which is what gives a key somewhere to be delivered.
+    ///
+    /// **`cx.bind_keys` is deliberately NOT used.** It was the first approach and it panicked the window at OPEN time,
+    /// before any key was pressed: the keymap resolves bindings against a dispatch tree that does not exist yet. Measured
+    /// by comparing against the previous binary, which stays open — so the bindings, not the window, were the fault. The
+    /// element handler below is dispatch-order based and needs only focus, which is now present.
+    focus: gpui::FocusHandle,
+}
+
+impl gpui::Focusable for Player {
+    fn focus_handle(&self, _cx: &App) -> gpui::FocusHandle {
+        self.focus.clone()
+    }
 }
 
 impl Player {
@@ -158,6 +175,56 @@ impl Player {
                 self.playing = false;
             }
         }
+    }
+
+    /// Move to the next or previous `.swf` in the folder this one came from.
+    ///
+    /// A pass over a forty-one file corpus should be one window and two keys, not forty launches. Sorted by name, so the
+    /// order stepped through is the order a file manager shows. It refuses at the ends rather than wrapping: a window that
+    /// silently jumped back to the first reel would leave a person believing they had seen everything.
+    fn step_file(&mut self, direction: i32) {
+        let Some(folder) = self.path.parent() else {
+            self.status = "no folder to step through".to_string();
+            return;
+        };
+        let mut reels: Vec<PathBuf> = std::fs::read_dir(folder)
+            .map(|entries| {
+                entries
+                    .flatten()
+                    .map(|entry| entry.path())
+                    .filter(|path| {
+                        path.extension()
+                            .and_then(|value| value.to_str())
+                            .map(|extension| extension.eq_ignore_ascii_case("swf"))
+                            .unwrap_or(false)
+                    })
+                    .collect()
+            })
+            .unwrap_or_default();
+        reels.sort();
+        if reels.is_empty() {
+            self.status = "no .swf in this folder".to_string();
+            return;
+        }
+        let next = match reels.iter().position(|reel| reel == &self.path) {
+            Some(at) => {
+                let wanted = at as i32 + direction;
+                if wanted < 0 || wanted >= reels.len() as i32 {
+                    self.status = if direction > 0 {
+                        format!("last file: {} of {}", at + 1, reels.len())
+                    } else {
+                        format!("first file: 1 of {}", reels.len())
+                    };
+                    return;
+                }
+                wanted as usize
+            }
+            // Not in this folder (moved or renamed): start from the first reel rather than refusing.
+            None => 0,
+        };
+        self.path = reels[next].clone();
+        self.reload();
+        self.status = format!("{} of {}", next + 1, reels.len());
     }
 
     /// Paint the stage's current frame into an image, unless it is already on screen.
@@ -276,6 +343,39 @@ impl Render for Player {
             .flex()
             .flex_col()
             .size_full()
+            // **The controls the module header has promised since it was written, and which did not exist.**
+            //
+            // The header says `space` play or pause, `right` step one frame, `r` restart, `n` / `p` next or previous
+            // file. Measured, there was no key handler in this file at all, so a person watching a movie could not pause
+            // it, step it, restart it, or move on. That matters more than convenience: judging a film means stopping on
+            // the frame where something looks wrong, so a window that cannot stop cannot be used to read a verdict from.
+            //
+            // The handler needs focus, which the root now tracks and the window sets on open — without that, gpui has no
+            // active dispatch node and panics at `active_node_id().unwrap()`.
+            .track_focus(&self.focus)
+            .on_key_down(cx.listener(|this, event: &gpui::KeyDownEvent, _, cx| {
+                match event.keystroke.key.as_str() {
+                    "space" => {
+                        this.playing = !this.playing;
+                        this.status = if this.playing { "playing" } else { "paused" }.to_string();
+                    }
+                    "right" => {
+                        this.playing = false;
+                        if this.stage.advance() {
+                            this.repaint();
+                        }
+                        this.status = this.stage.status();
+                    }
+                    "r" => {
+                        this.reload();
+                        this.status = "restarted".to_string();
+                    }
+                    "n" => this.step_file(1),
+                    "p" => this.step_file(-1),
+                    _ => {}
+                }
+                cx.notify();
+            }))
             .bg(rgb(0x0c0e11))
             .child(bar)
             .child(picture)
@@ -347,7 +447,7 @@ pub fn run(start: PathBuf) -> Result<(), String> {
 
     Application::new().run(move |cx: &mut App| {
         let bounds = Bounds::centered(None, size(px(width.max(480.0)), px(height + 28.0)), cx);
-        let player = cx.new(|_| Player {
+        let player = cx.new(|cx| Player {
             stage,
             clock: Due::new(frame_rate),
             playing: true,
@@ -355,13 +455,19 @@ pub fn run(start: PathBuf) -> Result<(), String> {
             painted_from: None,
             status: String::new(),
             path,
+            focus: cx.focus_handle(),
         });
         cx.open_window(
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),
                 ..Default::default()
             },
-            move |_window, _cx| player,
+            move |window, cx| {
+                // **Focus the player before the window is shown, so keys have an active dispatch node.**
+                let handle = player.read(cx).focus.clone();
+                window.focus(&handle);
+                player
+            },
         )
         .expect("a window");
         cx.activate(true);
