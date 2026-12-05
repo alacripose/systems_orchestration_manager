@@ -456,7 +456,7 @@ impl Canvas {
             self.add_span(span.row, span.from, span.to);
         }
 
-        self.composite(rgba);
+        self.composite(rgba, top, bottom);
     }
 
     /// **Fill a set of loops with a gradient, sampling the stops along the gradient's own axis.**
@@ -809,9 +809,31 @@ impl Canvas {
 
     /// Blend the coverage buffer into the canvas, once per fill rather than once
     /// per sample, so overlapping samples do not darken an edge.
-    fn composite(&mut self, rgba: [u8; 4]) {
+    /// Composite the coverage into the canvas, over the rows it covers and no others.
+    ///
+    /// **It used to sweep the WHOLE canvas for every fill, and that was the framerate.**
+    ///
+    /// The loop was `for pixel in 0..self.coverage.len()`, so one fill on a 590x878 stage visited 518020 pixels even when
+    /// the fill covered forty of them. A shape with a hundred fills therefore visited fifty million pixels per frame, and a
+    /// frame took **1965 ms** where the movie's own header allows **55.6 ms** — the owner watched `0a1a91b5` and said
+    /// *"low framerate"*, and this loop is why.
+    ///
+    /// The fix is not an optimisation of the same work: `fill_loops` already computes the rows the spans occupy and
+    /// clears only those, so composite was the only place still walking the rest of the canvas. It takes that same band
+    /// now, which makes the cost proportional to the fill's own area instead of to the stage.
+    ///
+    /// A band of `(0, 0)` composites nothing, which is correct: a fill with no spans has nothing to draw. That case never
+    /// reaches here from `fill_loops` (it returns early), but the function is public within the module and a caller is
+    /// entitled to ask for nothing.
+    fn composite(&mut self, rgba: [u8; 4], top: usize, bottom: usize) {
         let alpha = f32::from(rgba[3]) / 255.0;
-        for pixel in 0..self.coverage.len() {
+        let width = self.width as usize;
+        let first = top * width;
+        let last = (bottom * width).min(self.coverage.len());
+        if first >= last {
+            return;
+        }
+        for pixel in first..last {
             let coverage = self.coverage[pixel].min(1.0);
             if coverage <= 0.0 {
                 continue;

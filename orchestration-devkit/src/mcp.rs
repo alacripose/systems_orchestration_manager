@@ -489,13 +489,26 @@ fn film(file: &str) -> Value {
     let mut ticks = 0usize;
     let mut peak = (0usize, 0usize); // (colours, frame)
     let mut sampled = 0usize;
+    // **How long one advance+paint actually takes, because "low framerate" is a number and not a mood.**
+    //
+    // The owner watched `0a1a91b5` in a window and reported *"low framerate"*. A movie declares its own rate in its
+    // header, and the window asks for one frame per due tick — so a film can only be under its declared rate if one
+    // advance+paint costs more than one frame period. Reporting that cost here turns the complaint into arithmetic: at
+    // 12 fps a frame period is 83 ms, at 24 fps it is 42 ms, and a paint that takes longer than the period is the whole
+    // cause.
+    let started = std::time::Instant::now();
+    let mut painted_during = 0usize;
+    let mut paint_total_ms = 0.0f64;
     while stage.playing && ticks < tick_budget {
         if !stage.advance() {
             break;
         }
         ticks += 1;
         if stage.showing % stride == 0 {
+            let paint_started = std::time::Instant::now();
             let probe = stage.paint();
+            paint_total_ms += paint_started.elapsed().as_secs_f64() * 1000.0;
+            painted_during += 1;
             let distinct = distinct_colours(&probe);
             sampled += 1;
             if distinct > peak.0 {
@@ -503,6 +516,20 @@ fn film(file: &str) -> Value {
             }
         }
     }
+    let elapsed_ms = started.elapsed().as_secs_f64() * 1000.0;
+    let ms_per_tick = if ticks == 0 { 0.0 } else { elapsed_ms / ticks as f64 };
+    let frame_rate = stage.frame_rate;
+    let period_ms = if frame_rate > 0.0 { 1000.0 / frame_rate } else { 0.0 };
+    // **The window paints EVERY frame, so the number that matters is the cost of one paint, not the average over ticks.**
+    //
+    // The first version of this reported `ms_per_tick` and then divided it by the sample stride to decide `fits_its_rate`,
+    // which is nonsense: the stride only affects how often THIS tool samples, while the window repaints on every advance.
+    // Measured, that produced `fits_its_rate: true` for a film costing 306 ms per tick against a 55.6 ms period — an
+    // instrument agreeing with itself while the owner watched a slideshow.
+    //
+    // So paint and advance are timed separately, and the verdict compares the PAINT cost with the frame period. A paint
+    // that costs more than one period is the framerate, and nothing else can be.
+    let paint_each_ms = if sampled == 0 { 0.0 } else { paint_total_ms / sampled as f64 };
 
     // What the settled frame contains, measured rather than described.
     let painted = stage.paint();
@@ -548,11 +575,18 @@ fn film(file: &str) -> Value {
         "peak_colours": peak.0,
         "peak_at": peak.1,
         "frames_sampled": sampled,
+        "frame_rate": (frame_rate * 100.0).round() / 100.0,
+        "period_ms": (period_ms * 10.0).round() / 10.0,
+        "ms_per_tick": (ms_per_tick * 10.0).round() / 10.0,
+        "paint_ms": (paint_each_ms * 10.0).round() / 10.0,
+        "paints": painted_during,
+        // The window repaints on EVERY advance, so one paint's cost against one frame period is the framerate question.
+        "fits_its_rate": f64::from(period_ms) <= 0.0 || paint_each_ms <= f64::from(period_ms),
         "dominant": format!("#{:02x}{:02x}{:02x}", ground[0], ground[1], ground[2]),
         "dominant_share": if painted.is_empty() { 0.0 } else {
             (100.0 * ground_count as f64 / (painted.len() / 4) as f64 * 10.0).round() / 10.0
         },
-        "detail": format!("window state: settled at frame {} of {total} ({} colour(s)); richest sampled frame {} has {} colour(s)",
+        "detail": format!("window state: settled at frame {} of {total} ({} colour(s)); richest sampled frame {} has {} colour(s); {frame_rate:.1} fps declared, {ms_per_tick:.1} ms per tick",
             stage.showing,
             colours,
             peak.1,
