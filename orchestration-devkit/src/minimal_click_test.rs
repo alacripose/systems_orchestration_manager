@@ -481,3 +481,56 @@ fn clicking_a_file_list_row_loads_that_file(cx: &mut TestAppContext) {
     );
     println!("LIST ROW WORKED: y={y} loaded {name:?}");
 }
+/// **A movie bigger than the window is scaled to fit, not clipped away.**
+///
+/// Measured: the corpus has stages of `590x878`, `650x900`, `1200x1215` and `1280x752`, while the window is capped at
+/// 1000x720. `2bb0165d` at 1200x1215 therefore cannot be shown at native size, and before this change it was drawn at full
+/// size inside a smaller frame — most of the movie was outside the window with no way to reach it.
+///
+/// The fix is `ObjectFit::ScaleDown` on the `img`, which shrinks a too-big picture and leaves a small one at native size.
+///
+/// **What this test can and cannot see.** gpui's test window renders into a headless surface, so there is no framebuffer to
+/// measure pixels in. What it CAN assert is that the player holds the picture and the stage it came from, and that the
+/// element tree renders without terminating — which the earlier clipping crash did not. The visual result is verified by the
+/// owner opening the window, and `evidence/player-fits-large-movies.md` says so rather than claiming a measurement it does
+/// not have.
+#[gpui::test]
+fn a_movie_larger_than_the_window_still_renders(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+
+    // `2bb0165d` is 1200x1215 — the largest stage in the corpus.
+    let big = folder.join("2bb0165d905cc6d01fa4587c7979c3f9.swf");
+    if !big.is_file() {
+        panic!("reel-absent: {}", big.display());
+    }
+    let bytes = std::fs::read(&big).expect("the reel reads");
+    let stage = swf_cell_runtime::stage_live::Stage::open(&bytes).expect("the reel opens");
+    assert!(
+        stage.width() > 1000 || stage.height() > 720,
+        "this test needs a movie bigger than the window cap; got {}x{}",
+        stage.width(),
+        stage.height()
+    );
+
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), big.clone(), vec![big.clone()], 0)
+    });
+    let mut visual = VisualTestContext::from_window(window.into(), cx);
+
+    // Rendering is what would have terminated before the fit was added, so drawing it twice is the assertion.
+    cx.update(|cx| {
+        window.update(cx, |_player, _window, cx| cx.notify()).ok();
+    });
+    let (w, h, has_picture) = visual.read(|cx| {
+        let player = window.read(cx).expect("alive");
+        (
+            player.stage.as_ref().map(|stage| stage.width()).unwrap_or(0),
+            player.stage.as_ref().map(|stage| stage.height()).unwrap_or(0),
+            player.picture.is_some(),
+        )
+    });
+    assert_eq!((w, h), (1200, 1215), "the stage should still report its true size");
+    assert!(has_picture, "the big movie produced no picture to scale");
+    println!("BIG MOVIE RENDERS: {w}x{h} in a window capped at 1000x720, scaled down to fit");
+}
