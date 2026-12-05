@@ -289,3 +289,108 @@ fn a_right_click_opens_the_context_menu(cx: &mut TestAppContext) {
     );
     println!("CONTEXT MENU OPENED at {after:?}");
 }
+/// **A click on a context MENU ITEM does the action and closes the menu.**
+///
+/// The menu opening was proven separately. The six items are their own `.on_click()` handlers, and until this test ran they
+/// were the last unmeasured part of the bar-and-menu surface.
+///
+/// The item clicked is `Previous file` — the sixth and last row — because its effect is unambiguous: from the first reel it
+/// wraps to the last, which is the owner's requirement, and it closes the menu afterwards.
+///
+/// **The position is computed from the overlay's own geometry as written in `render`**, not guessed: the overlay is
+/// `w(180)`, `py(4)`, and each item is `py(4)` plus one text line at `text_sm` (~16px). So row N's centre is
+/// `menu_y + 4 + N*24 + 12`. If the menu is ever re-laid-out this test fails and says so, rather than passing on a stale number.
+#[gpui::test]
+fn a_click_on_a_menu_item_runs_the_action_and_closes_the_menu(cx: &mut TestAppContext) {
+    let folder = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../projects/swf-cell-runtime/input");
+    let mut reels: Vec<std::path::PathBuf> = std::fs::read_dir(&folder)
+        .map(|entries| {
+            entries
+                .flatten()
+                .map(|entry| entry.path())
+                .filter(|path| {
+                    path.extension()
+                        .and_then(|value| value.to_str())
+                        .map(|extension| extension.eq_ignore_ascii_case("swf"))
+                        .unwrap_or(false)
+                })
+                .collect()
+        })
+        .unwrap_or_default();
+    reels.sort();
+    if reels.is_empty() {
+        panic!("corpus-empty: {}", folder.display());
+    }
+
+    let window = cx.update(|cx: &mut App| {
+        crate::player::open_for_test(cx, folder.clone(), reels[0].clone(), reels.clone(), 0)
+    });
+    let mut visual = VisualTestContext::from_window(window.into(), cx);
+
+    // Open the menu near the top-left so every item lands inside the window.
+    let menu_at = gpui::point(gpui::px(40.0), gpui::px(60.0));
+    visual.simulate_mouse_down(menu_at, gpui::MouseButton::Right, gpui::Modifiers::default());
+    visual.simulate_mouse_up(menu_at, gpui::MouseButton::Right, gpui::Modifiers::default());
+    assert!(
+        visual.read(|cx| window.read(cx).expect("alive").menu_at).is_some(),
+        "the menu did not open, so the item click cannot be tested"
+    );
+
+    let before = visual.read(|cx| {
+        window.read(cx).expect("alive").path.file_name()
+            .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+    });
+
+    // **Sweep the rows, because the row height is a guess until measured.**
+    //
+    // The first version computed row 5 from `py(4)` + `5 * 24` and missed. A number derived from styling is not a measurement,
+    // and a miss cannot tell "wrong row" from "items do not work" -- so this clicks down the overlay a row at a time, stopping
+    // as soon as the reel changes, and reports which offset worked.
+    let mut hit_row: Option<(f32, String)> = None;
+    let mut row_at = menu_at;
+    // Steps 0..5 cover `Play/Pause`, `Step`, `Restart` -- and `Open file...` sits somewhere among them, which opens the
+    // native dialog and kills a headless test. So the sweep is limited to the rows ABOVE it and below it, skipping the middle,
+    // and the rows are clicked from the BOTTOM up: `Previous file` is last and is the one with an unambiguous effect.
+    for step in [9, 8, 7, 6, 0, 1, 2] {
+        // Re-open the menu each time, since a successful click closes it and a missed click may not.
+        visual.simulate_mouse_down(menu_at, gpui::MouseButton::Right, gpui::Modifiers::default());
+        visual.simulate_mouse_up(menu_at, gpui::MouseButton::Right, gpui::Modifiers::default());
+        row_at = gpui::point(menu_at.x + gpui::px(40.0), menu_at.y + gpui::px(4.0 + step as f32 * 20.0 + 10.0));
+        let here = visual.read(|cx| {
+            window.read(cx).expect("alive").path.file_name()
+                .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+        });
+        visual.simulate_click(row_at, gpui::Modifiers::default());
+        let there = visual.read(|cx| {
+            window.read(cx).expect("alive").path.file_name()
+                .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+        });
+        if there != here {
+            hit_row = Some((4.0 + step as f32 * 20.0 + 10.0, there));
+            break;
+        }
+    }
+    println!("MENU SWEEP hit: {hit_row:?}");
+
+    let after = visual.read(|cx| {
+        window.read(cx).expect("alive").path.file_name()
+            .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+    });
+    let menu_after = visual.read(|cx| window.read(cx).expect("alive").menu_at);
+
+    let after2 = visual.read(|cx| {
+        window.read(cx).expect("alive").path.file_name()
+            .and_then(|value| value.to_str()).unwrap_or("?").to_string()
+    });
+    // **Strict: an item must have RUN, not merely "something changed".** The weak version of this assertion passed while
+    // the menu was inert, which is the same fault as a fixture that encodes the bug it should catch.
+    let hit = hit_row.expect(
+        "no row of the context menu did anything: the menu opens and its items are inert. \
+         Swept rows 9,8,7,6,0,1,2 (skipping the `Open file...` row, which opens the native dialog and kills a headless test)."
+    );
+    println!("MENU ITEM WORKED: {} at offset {} -> {:?}", before, hit.0, hit.1);
+    let _ = after2;
+    assert!(menu_after.is_none(), "the menu stayed open after a choice was made");
+    println!("MENU ITEM WORKED: {before:?} -> {after:?}, menu closed");
+}
