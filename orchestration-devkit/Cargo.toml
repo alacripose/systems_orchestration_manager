@@ -28,7 +28,7 @@ opt-level = 1
 #
 #     cargo test --release --bin swf-player --features gpui-test-harness
 [features]
-gpui-test-harness = []
+gpui-test-harness = ["gpui/test-support"]
 
 [[bin]]
 name = "mcp-surface-probe"
