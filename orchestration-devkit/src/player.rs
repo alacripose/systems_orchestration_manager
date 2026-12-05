@@ -478,7 +478,7 @@ impl Render for Player {
                         this.open_with_dialog();
                         cx.notify();
                     }))
-                    .child(button("Openâ€¦")),
+                    .child(button("Open...")),
             )
             .child(
                 div()
@@ -488,7 +488,7 @@ impl Render for Player {
                         this.step_file(-1);
                         cx.notify();
                     }))
-                    .child(button("â—€")),
+                    .child(button("<<")),
             )
             .child(
                 div()
@@ -498,7 +498,7 @@ impl Render for Player {
                         this.step_file(1);
                         cx.notify();
                     }))
-                    .child(button("â–¶")),
+                    .child(button(">>")),
             )
             .child(
                 div()
@@ -509,7 +509,7 @@ impl Render for Player {
                         this.status = if this.playing { "playing" } else { "paused" }.to_string();
                         cx.notify();
                     }))
-                    .child(button(if self.playing { "âšâš" } else { "â–¶"} )),
+                    .child(button("Play/Pause")),
             )
             .child(
                 div()
@@ -529,7 +529,7 @@ impl Render for Player {
                         }
                         cx.notify();
                     }))
-                    .child(button("step")),
+                    .child(button("Step")),
             )
             .child(
                 div()
@@ -540,7 +540,7 @@ impl Render for Player {
                         this.status = "restarted".to_string();
                         cx.notify();
                     }))
-                    .child(button("restart")),
+                    .child(button("Restart")),
             )
             .child(
                 div()
