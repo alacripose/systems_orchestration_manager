@@ -156,8 +156,12 @@ fn main() {
                 }
                 // A translate outside the stage bounds is the "off-stage" case — the content exists and the window does not
                 // cover it.
-                let x = m.tx;
-                let y = m.ty;
+                // **A matrix translate is in TWIPS; the stage is in PIXELS.** Comparing them directly reported
+                // `2 placement(s) sit outside the 1200x1215 stage` for placements at (4835, 11660) and (8968, 13719) —
+                // which divided by twenty are (241, 583) and (448, 685), both comfortably inside. Same fault family as the
+                // click probe that compared a title-bar rect against client coordinates.
+                let x = m.tx / 20.0;
+                let y = m.ty / 20.0;
                 if x < -1.0
                     || y < -1.0
                     || x > stage.width() as f32
@@ -166,9 +170,20 @@ fn main() {
                     off_stage += 1;
                 }
                 drawn += 1;
+                // **What the bitmap behind a bitmap fill actually holds.** A solid fill drawing one colour is the
+                // movie stating one colour; a decoded photo drawing one colour is a decoder that lost its detail. Those are
+                // different readings and only the average says which.
+                let bitmap_note = match placement.character {
+                    display::Character::Image(bitmap_id) => movie
+                        .images
+                        .get(&bitmap_id)
+                        .map(|b| format!("  bitmap {bitmap_id} {}x{} avg {:?} colormap {}", b.width, b.height, b.average(), b.colormap))
+                        .unwrap_or_else(|| format!("  bitmap {bitmap_id} NOT DECODED")),
+                    _ => String::new(),
+                };
                 if detail.len() < 12 {
                     detail.push(format!(
-                        "depth {depth:>3}  {kind:<10}  scale ({:.3}, {:.3})  at ({x:.0}, {y:.0})",
+                        "depth {depth:>3}  {kind:<10}  scale ({:.3}, {:.3})  at ({x:.0}, {y:.0}){bitmap_note}",
                         scale.0, scale.1
                     ));
                 }

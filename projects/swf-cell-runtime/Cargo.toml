@@ -355,3 +355,6 @@ path = "probes/first_loops.rs"
 [[bin]]
 name = "swf-blank-why"
 path = "probes/blank_why.rs"
+[[bin]]
+name = "swf-paint-buffer"
+path = "probes/paint_buffer.rs"
