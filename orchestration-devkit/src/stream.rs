@@ -41,6 +41,12 @@ pub struct Frame {
     pub body: Value,
     /// BLAKE3 over the canonical body, so a third party can check the bytes rather than trust the prose.
     pub digest: String,
+    /// **The two Ed25519 public keys the signatures are against, hex.**
+    ///
+    /// Ledger seq 53 recorded `a-frame-cannot-be-verified-by-a-third-party`: *"a streamed frame carries two signatures but
+    /// no signers"*. A verifier holding only the frame had signatures and nothing to check them with, so the signatures
+    /// were shaped like evidence and proved nothing. This field is the missing half.
+    pub signers: Vec<String>,
     /// Two distinct Ed25519 signatures over that digest.
     pub signatures: Vec<String>,
     /// When the frame was signed, and when it stops being serveable.
@@ -61,16 +67,67 @@ pub fn refuse_frame(frame: &Frame, now_ms: u64) -> Option<&'static str> {
     if recomputed != frame.digest {
         return Some("frame-tampered");
     }
-    // Two signatures, from two distinct keys.
+    // **The shape checks come before verification, and the order matters.**
+    //
+    // The first version of this verified first, so a frame with one signature returned `signature-invalid` — true but
+    // useless: the caller is told its signature is bad when the actual fault is that it sent one. A refusal is only worth
+    // its name if the name is the specific fault, so the cheap structural checks run first and the cryptographic one last.
     let present: Vec<&String> = frame.signatures.iter().filter(|sig| !sig.trim().is_empty()).collect();
-    if present.len() < 2 {
+    if present.len() < 2 || frame.signers.len() != 2 {
         return Some("signature-absent");
     }
     let mut sorted = present.clone();
     sorted.sort();
     sorted.dedup();
-    if sorted.len() < 2 {
+    let mut sorted_signers = frame.signers.clone();
+    sorted_signers.sort();
+    sorted_signers.dedup();
+    if sorted.len() < 2 || sorted_signers.len() < 2 {
         return Some("signature-not-dual");
+    }
+    // **Now the signatures are CHECKED, not counted.**
+    //
+    // Everything above this line is arithmetic on strings: how many there are, whether they differ. None of it establishes
+    // that the signatures were made by the keys that claim them over the bytes being served, so a frame carrying two random
+    // hex strings passed every check — which is the whole of ledger seq 53
+    // (`a-frame-cannot-be-verified-by-a-third-party`).
+    //
+    // **What is signed is `signed_claim`, not the digest.** The producer signs
+    // `frame\x1f{sequence}\x1f{digest}\x1f{started_ms}\x1f{expires_ms}`, which binds the frame's IDENTITY and its
+    // LIFETIME to the body — so a signature cannot be lifted from one frame onto another with a different sequence or a
+    // later deadline. Verifying against the bare digest would accept exactly that replay, so the same function builds the
+    // claim on both sides rather than a second copy of the format living here.
+    if frame.signers.len() != 2 {
+        return Some("signature-absent");
+    }
+    let mut signers = frame.signers.clone();
+    signers.sort();
+    signers.dedup();
+    if signers.len() < 2 {
+        return Some("signature-not-dual");
+    }
+    let claim = signed_claim(frame.sequence, &frame.digest, frame.started_ms, frame.expires_ms);
+    // **The envelope's `digest` is BARE hex, not the `blake3:`-prefixed form the frame carries.**
+    //
+    // `envelope::verify` recomputes `hex(blake3::hash(claim))` and compares it to `envelope.digest` directly, so a prefixed
+    // value fails on the digest before the signature is ever examined — and it fails as `envelope-tampered`, which reads as
+    // "the bytes changed" when nothing had. That is how the first version of this rejected a frame it had itself just
+    // signed, and it is why the fixture below is built through the producer rather than by hand: two hand-built copies of
+    // one format disagree, and the disagreement looks like a forgery.
+    let envelope = Envelope {
+        claim: claim.clone(),
+        digest: {
+            let mut hex = String::new();
+            for byte in blake3::hash(claim.as_bytes()).as_bytes() {
+                hex.push_str(&format!("{byte:02x}"));
+            }
+            hex
+        },
+        signers: frame.signers.clone(),
+        signatures: frame.signatures.clone(),
+    };
+    if verify(&envelope).is_err() {
+        return Some("signature-invalid");
     }
     None
 }
@@ -300,13 +357,31 @@ pub fn selftest() -> Vec<crate::envelope::CheckRow> {
     let digest = format!("blake3:{}", blake3::hash(
         serde_json::to_string(&body).unwrap_or_default().as_bytes()).to_hex());
 
+    // **The fixture is GENUINELY signed, and that is the whole point of this selftest.**
+    //
+    // It used to build its "good" frame with `signatures: vec!["aa11", "bb22"]` — two arbitrary hex strings — and require
+    // that frame to pass. So the row `a-fresh-dual-signed-frame-passes` held for a frame no key ever signed, which is the
+    // same defect ledger seq 53 names in the surface: a signature-shaped value that nobody checks.
+    //
+    // That fixture and the checker agreed with each other and disagreed with the format, exactly as the synthetic shape
+    // writer agreed with the additive `MoveTo` reader. A test whose fixture encodes the bug cannot see it.
+    //
+    // Now the fixture is produced by the same `signed_frame` the server uses, so this selftest proves the producer and the
+    // verifier agree — and a real signature is the only thing that passes.
+    let started = now;
+    let expires = now + 60_000;
+    let claim = signed_claim(1, &digest, started, expires);
+    let signers = crate::envelope::demo_signers();
+    let signatures = Envelope::sign_demo(&claim).unwrap_or_else(|_| vec![String::new(), String::new()]);
+
     let good = Frame {
         sequence: 1,
         body: body.clone(),
         digest: digest.clone(),
-        signatures: vec!["aa11".into(), "bb22".into()],
-        started_ms: now,
-        expires_ms: now + 60_000,
+        signers: signers.clone(),
+        signatures: signatures.clone(),
+        started_ms: started,
+        expires_ms: expires,
     };
     let mut rows: Vec<CheckRow> = Vec::new();
 
@@ -342,6 +417,31 @@ pub fn selftest() -> Vec<crate::envelope::CheckRow> {
         state: if refuse_frame(&one_key_twice, now) == Some("signature-not-dual") { "held" } else { "REFUSED" },
         check: "one-key-twice-is-not-dual",
         detail: format!("{:?}", refuse_frame(&one_key_twice, now)),
+    });
+
+    // **A well-formed signature that is not THIS frame's must be refused.**
+    //
+    // Every row above tests shape: how many signatures, whether they differ. None of them can see a frame carrying two
+    // plausible hex strings that no key signed — which is precisely the defect seq 53 records, and it means a checker that
+    // only counted would pass a forged frame forever.
+    //
+    // So the signature of a DIFFERENT frame is transplanted here: correctly formed, signed by the right keys, and covering
+    // the wrong claim. Only real verification refuses it.
+    let other_claim = signed_claim(1, &digest, started, expires + 1_000);
+    let other_signatures = Envelope::sign_demo(&other_claim).unwrap_or_default();
+    let replayed = Frame { signatures: other_signatures, ..good.clone() };
+    rows.push(CheckRow {
+        state: if refuse_frame(&replayed, now) == Some("signature-invalid") { "held" } else { "REFUSED" },
+        check: "a-signature-lifted-from-another-frame-is-refused",
+        detail: format!("{:?}", refuse_frame(&replayed, now)),
+    });
+
+    // And two arbitrary hex strings, which is what the old fixture used as a "good" frame, must now be refused.
+    let forged = Frame { signatures: vec!["aa11".to_string(), "bb22".to_string()], ..good.clone() };
+    rows.push(CheckRow {
+        state: if refuse_frame(&forged, now) == Some("signature-invalid") { "held" } else { "REFUSED" },
+        check: "a-signature-shaped-string-is-not-a-signature",
+        detail: format!("{:?}", refuse_frame(&forged, now)),
     });
 
     rows.push(CheckRow {
