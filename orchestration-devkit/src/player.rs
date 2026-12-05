@@ -254,26 +254,64 @@ impl Player {
         }
     }
 
-    /// Move to the next or previous `.swf` in the list.
+    /// Ask Windows for a file and show it.
     ///
-    /// A pass over the corpus should be one window and two keys, not one launch per file. It refuses at the ends rather
-    /// than wrapping: a window that silently jumped back to the first reel would leave a person believing they had seen
-    /// everything when they had seen the start twice.
+    /// **The dialog is the system's own**, which is what the owner asked for. It carries a file bar, places, a sidebar and
+    /// recent locations, none of which this project would ever match by drawing its own. `dialog::choose_swf` is the call.
+    ///
+    /// When a file is chosen the list is **rebuilt around it**, so `n` / `p` then walk that file's folder rather than the
+    /// folder the player happened to start in. That is what makes the dialog an entry point to the corpus rather than a
+    /// one-off open.
+    fn open_with_dialog(&mut self) {
+        let start_in = self.path.parent().map(std::path::Path::to_path_buf);
+        let Some(chosen) = crate::dialog::choose_swf(start_in.as_deref()) else {
+            // A cancelled dialog is not an error: the person changed their mind, and saying so is the whole report.
+            self.status = "open cancelled".to_string();
+            return;
+        };
+        let root = chosen
+            .parent()
+            .map(std::path::Path::to_path_buf)
+            .unwrap_or_else(|| self.root.clone());
+        self.reels = Self::find_reels(&root);
+        self.root = root;
+        self.at = self
+            .reels
+            .iter()
+            .position(|reel| reel == &chosen)
+            .unwrap_or(0);
+        self.path = chosen;
+        self.reload();
+        let name = self
+            .path
+            .file_stem()
+            .and_then(|value| value.to_str())
+            .unwrap_or("?")
+            .to_string();
+        self.status = format!("{name}  {} of {}", self.at + 1, self.reels.len());
+    }
+
+    /// Move to the next or previous `.swf` in the list, **wrapping at the ends**.
+    ///
+    /// A pass over the corpus should be one window and two keys, not one launch per file.
+    ///
+    /// **It wraps, and refusing was the wrong behaviour.** The first version stopped at the ends with `last file: 41 of 41`
+    /// and required the other direction to come back. The owner named what that costs: *"you made it so if I press previous
+    /// on the first file it doesn't just loop to the last file and vice versa"*. Going backwards from the first reel is the
+    /// most natural thing to do when you want the last one, and refusing it makes a person scroll forward through
+    /// thirty-nine files to reach it.
+    ///
+    /// The reason given for refusing was that a wrapping window would make someone believe they had seen everything — but
+    /// the bar states `k of 41` on every move, so the position is always visible and the objection does not hold.
     fn step_file(&mut self, direction: i32) {
         if self.reels.is_empty() {
             self.status = "no .swf found".to_string();
             return;
         }
-        let wanted = self.at as i32 + direction;
-        if wanted < 0 {
-            self.status = format!("first file: 1 of {}", self.reels.len());
-            return;
-        }
-        if wanted as usize >= self.reels.len() {
-            self.status = format!("last file: {} of {}", self.reels.len(), self.reels.len());
-            return;
-        }
-        self.show_reel(wanted as usize);
+        let count = self.reels.len() as i32;
+        // `rem_euclid` so the wrap is correct in both directions and for a single-entry list.
+        let next = (self.at as i32 + direction).rem_euclid(count) as usize;
+        self.show_reel(next);
     }
     /// Paint the stage's current frame into an image, unless it is already on screen.
     fn repaint(&mut self) {
@@ -363,24 +401,114 @@ impl Render for Player {
             .unwrap_or("?")
             .to_string();
 
+        // **The file bar, and it is CLICKABLE.** The owner named the absence: *"no mouse controls no file bar no context
+        // menu"*. Every control below is a mouse target as well as a key, because a player that only answers the keyboard is
+        // an invention, not a player.
+        let button = |label: &'static str| {
+            div()
+                .px(px(8.0))
+                .py(px(2.0))
+                .rounded(px(3.0))
+                .bg(rgb(0x1d2530))
+                .text_color(rgb(0xe6e8ea))
+                .child(label)
+        };
         let steps = self.stage.as_ref().map(|stage| stage.machine.steps).unwrap_or(0);
         let bar = div()
             .flex()
             .items_center()
+            .gap(px(6.0))
             .px_3()
-            .h(px(28.0))
+            .h(px(30.0))
             .bg(rgb(0x12151a))
             .text_sm()
             .text_color(rgb(0xe6e8ea))
-            .child(format!(
-                "{}  {} of {}  {}  steps {}  dropped {}",
-                name,
-                self.at + 1,
-                self.reels.len().max(1),
-                if self.status.is_empty() { "staged".to_string() } else { self.status.clone() },
-                steps,
-                self.clock.dropped,
-            ));
+            // File controls, first, where a file bar belongs.
+            .child(
+                div()
+                    .id("open")
+                    .cursor_pointer()
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.open_with_dialog();
+                        cx.notify();
+                    }))
+                    .child(button("Open…")),
+            )
+            .child(
+                div()
+                    .id("prev")
+                    .cursor_pointer()
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.step_file(-1);
+                        cx.notify();
+                    }))
+                    .child(button("◀")),
+            )
+            .child(
+                div()
+                    .id("next")
+                    .cursor_pointer()
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.step_file(1);
+                        cx.notify();
+                    }))
+                    .child(button("▶")),
+            )
+            .child(
+                div()
+                    .id("play")
+                    .cursor_pointer()
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.playing = !this.playing;
+                        this.status = if this.playing { "playing" } else { "paused" }.to_string();
+                        cx.notify();
+                    }))
+                    .child(button(if self.playing { "❚❚" } else { "▶"} )),
+            )
+            .child(
+                div()
+                    .id("step")
+                    .cursor_pointer()
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.playing = false;
+                        let mut stage = this.stage.take();
+                        if let Some(live) = stage.as_mut() {
+                            if live.advance() {
+                                this.stage = stage;
+                                this.repaint();
+                            } else {
+                                this.status = live.status();
+                                this.stage = stage;
+                            }
+                        }
+                        cx.notify();
+                    }))
+                    .child(button("step")),
+            )
+            .child(
+                div()
+                    .id("restart")
+                    .cursor_pointer()
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.reload();
+                        this.status = "restarted".to_string();
+                        cx.notify();
+                    }))
+                    .child(button("restart")),
+            )
+            .child(
+                div()
+                    .flex_grow()
+                    .px(px(8.0))
+                    .child(format!(
+                        "{}  {} of {}  {}  steps {}",
+                        name,
+                        self.at + 1,
+                        self.reels.len().max(1),
+                        if self.status.is_empty() { "staged".to_string() } else { self.status.clone() },
+                        steps,
+                    )),
+            );
 
         // **The picture, or the list of movies when none is loaded.**
         //
@@ -501,6 +629,8 @@ impl Render for Player {
                         this.reload();
                         this.status = "restarted".to_string();
                     }
+                    // `o` opens the system dialog, which is the same action as the bar's Open and the menu's first item.
+                    "o" => this.open_with_dialog(),
                     "n" => this.step_file(1),
                     "p" => this.step_file(-1),
                     _ => {}

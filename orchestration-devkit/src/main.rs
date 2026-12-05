@@ -8,6 +8,7 @@ mod agents;
 mod chat;
 mod contour;
 mod cursor;
+mod dialog;
 mod envelope;
 mod manifest;
 mod mcp;
