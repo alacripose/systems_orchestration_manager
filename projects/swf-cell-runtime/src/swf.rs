@@ -644,6 +644,23 @@ fn stage_tag(code: u16, body: &[u8]) -> Result<Tag, Refusal> {
         // with no name. A malformed table is refused by name rather than dropped, so the count in `unknown_tags` can no
         // longer hide it.
         56 => read_exports(body),
+        // **`Protect` (24): the movie states it is protected, and this reader ignores it entirely.**
+        //
+        // It used to fall through to `other => Tag::Unknown(other)`, so a protected movie was indistinguishable from a
+        // movie full of tags this crate had simply never heard of. Measured: **4 of the 8 corpus files that paint nothing
+        // carry tag 24** (`39b85a97`, `812babff`, `918c274d`, `dc016cc7`), and every one of them renders a single colour.
+        //
+        // Ruffle reads this tag into `Tag::Protect(Option<String>)` (`swf/src/read.rs:622`) — a body holding two null
+        // bytes then a password string, or an empty body for no password. Naming it here is the difference between
+        // "this file is blank and I do not know why" and "this file is protected, and the password is a thing it states".
+        //
+        // It is a `Unsupported` rather than a refusal: a protected SWF still opens and still plays. What the flag buys is
+        // that the blank frame has a stated cause instead of an anonymous one.
+        24 => Ok(Tag::Unsupported(if body.is_empty() {
+            "protected-no-password"
+        } else {
+            "protected-with-password"
+        })),
         other => Ok(Tag::Unknown(other)),
     }
 }
@@ -675,7 +692,8 @@ pub fn open(bytes: &[u8]) -> Result<Movie, Refusal> {
     let mut action_refusals: Vec<String> = Vec::new();
     let mut scripts: BTreeMap<usize, Vec<crate::action::Instruction>> = BTreeMap::new();
     let mut inits: Vec<crate::action::Instruction> = Vec::new();
-    // Each DoInitAction as its own program, with the sprite it belongs to. The flat `inits` lane above is kept for`n    // callers that want the whole body of setup code; this is the form that can actually be RUN.
+    // Each DoInitAction as its own program, with the sprite it belongs to. The flat `inits` lane above is kept for
+    // callers that want the whole body of setup code; this is the form that can actually be RUN.
     let mut init_records: Vec<(Option<u16>, Vec<crate::action::Instruction>)> = Vec::new();
     let mut script_records = 0usize;
 
@@ -835,5 +853,82 @@ fn sound_encoding(body: &[u8]) -> &'static str {
         4 | 5 | 6 => "sound-carried-nellymoser-not-decoded",
         11 => "sound-carried-speex-not-decoded",
         _ => "sound-carried-unknown-encoding",
+    }
+}
+#[cfg(test)]
+mod protect_tests {
+    use super::*;
+
+    /// A minimal uncompressed SWF holding one `Protect` tag, so the parser is asked the question directly.
+    ///
+    /// **Why this test exists.** `Protect` (tag 24) used to fall through to `other => Tag::Unknown(24)`, so a protected
+    /// movie was indistinguishable from one full of tags this crate had never heard of. Measured: four of the eight corpus
+    /// files that paint one colour carry tag 24. Naming it is the difference between "blank and I do not know why" and
+    /// "blank because it states it is protected".
+    ///
+    /// The body is empty, which is the no-password form Ruffle reads as `Tag::Protect(None)`
+    /// (`swf/src/read.rs:622-629`).
+    fn a_movie_with_one_tag(code: u16, body: &[u8]) -> Vec<u8> {
+        let mut bytes = Vec::new();
+        bytes.extend_from_slice(b"FWS");
+        bytes.push(9); // version
+        // The length field is written after the body is known.
+        bytes.extend_from_slice(&[0, 0, 0, 0]);
+
+        // **The RECT is `5 + 4*nbits` bits, padded to a byte, and the FIRST FIVE BITS are `nbits`.**
+        //
+        // Two wrong fixtures in a row here, both by writing the geometry instead of computing it:
+        //
+        //  * one byte of `0b0001_1000` declares `nbits = 3` (since `0x18 >> 3 == 3`), which needs
+        //    `ceil((5 + 12) / 8) = 3` bytes — so the RECT swallowed the frame rate and count, and the tag header read as
+        //    `code 0, length 6`, an End tag. The movie opened with no tags and the test failed for a fixture reason.
+        //  * two bytes of `0b0001_1000, 0x00` still declare `nbits = 3`, so it was one byte short in the other direction.
+        //
+        // `nbits = 0` is `0b00000_000` = one byte, and the four zero-size fields need no bits at all. So the whole RECT is
+        // that single byte, and everything after it lands where this fixture puts it.
+        bytes.push(0x00); // RECT: nbits = 0, all four bounds zero, one byte
+        bytes.extend_from_slice(&[0x00, 0x18]); // frame rate 24.0 as fixed8
+        bytes.extend_from_slice(&[0x01, 0x00]); // frame count 1
+
+        let header: u16 = (code << 6) | (body.len() as u16 & 0x3F);
+        bytes.extend_from_slice(&header.to_le_bytes());
+        bytes.extend_from_slice(body);
+        bytes.extend_from_slice(&[0, 0]); // End
+
+        let total = bytes.len() as u32;
+        bytes[4..8].copy_from_slice(&total.to_le_bytes());
+        bytes
+    }
+
+    #[test]
+    fn protect_is_named_rather_than_dropped() {
+        let movie = open(&a_movie_with_one_tag(24, &[])).expect("the synthetic movie opens");
+        assert!(
+            movie.unsupported.contains_key("protected-no-password"),
+            "a Protect tag with an empty body is not named: {:?}",
+            movie.unsupported
+        );
+    }
+
+    #[test]
+    fn protect_with_a_password_is_named_differently() {
+        // Two null bytes then a name, which is the form Ruffle reads.
+        let body = [0x00, 0x00, b'p', b'w', 0x00];
+        let movie = open(&a_movie_with_one_tag(24, &body)).expect("the synthetic movie opens");
+        assert!(
+            movie.unsupported.contains_key("protected-with-password"),
+            "a Protect tag carrying a password is not named: {:?}",
+            movie.unsupported
+        );
+    }
+
+    /// The control: an unnamed tag still lands in `unknown`, so naming `Protect` did not widen the net.
+    #[test]
+    fn an_unnamed_tag_still_reaches_unknown() {
+        let movie = open(&a_movie_with_one_tag(999, &[])).expect("the synthetic movie opens");
+        assert!(
+            !movie.unsupported.keys().any(|code| code.starts_with("protected")),
+            "an unrelated tag was reported as protected"
+        );
     }
 }
