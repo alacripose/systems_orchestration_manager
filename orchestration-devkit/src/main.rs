@@ -16,6 +16,7 @@ mod pad;
 mod player;
 mod stack;
 mod stream;
+mod suite;
 mod surface;
 mod transport;
 mod world;
@@ -117,6 +118,62 @@ fn main() {
                 std::process::exit(2);
             }
         },
+        // **The two devkit-level rules the owner named on 2026-12-04, reachable from the command line as well as the surface.**
+        //
+        // A rule that can only be asked over the signed stream is a rule an operator cannot check while working, and both of
+        // these are questions a person asks in passing: "does this project have a launcher" and "how many times has this
+        // pattern been seen". They call the same `mcp::call` the surface calls, so there is one implementation of each.
+        Some("launcher") => match args.get(1) {
+            Some(path) => {
+                let answer = mcp::call("launcher", &serde_json::json!({ "project": path }));
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            }
+            None => {
+                eprintln!("REFUSED project-absent: `launcher` needs a project path or a file inside one");
+                std::process::exit(2);
+            }
+        },
+        Some("note") => match args.get(1) {
+            Some(pattern) => {
+                let answer = mcp::call("note", &serde_json::json!({ "pattern": pattern }));
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            }
+            None => {
+                eprintln!("REFUSED pattern-unnamed: `note` needs the pattern to record");
+                std::process::exit(2);
+            }
+        },
+        // **`judge` from the command line, because a gate a person cannot ask is a gate they work around.**
+        //
+        // The gate has lived only on the signed surface, so an operator wanting to know whether an act is allowed had to
+        // open a stream. It takes the same three fields the surface takes — candidate, command, ticket — and calls the same
+        // `mcp::call`, so there is exactly one implementation of the refusals and no second copy to drift.
+        //
+        // Usage: `devkit-example judge --candidate <path> --ticket <id>`, both optional because a bare `judge` with no
+        // candidate and no ticket should refuse as `act-not-ticketed` rather than print nothing.
+        Some("judge") => {
+            let mut candidate = String::new();
+            let mut command = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--candidate" => candidate = rest.next().cloned().unwrap_or_default(),
+                    "--command" => command = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            let answer = mcp::call(
+                "judge",
+                &serde_json::json!({
+                    "candidate": candidate,
+                    "command": command,
+                    "ticket": ticket,
+                }),
+            );
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+        }
         Some("audit") => {            // The feature-by-feature comparison, runnable without an MCP client so a reader can see it first.
             let root = args.get(1).cloned()
                 .unwrap_or_else(|| "F:/Documents/systems_orchestration_manager".into());
