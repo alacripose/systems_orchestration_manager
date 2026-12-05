@@ -238,12 +238,65 @@ pub fn publish(
     Ok(AgentsFile { path: path.to_path_buf(), token: token.to_string(), body })
 }
 
-/// Remove the file when the session ends. A file that outlives its session is a stale claim.
+/// Remove the file when the session ends — **but only if this session is the one that wrote it**.
+///
+/// # The race this closes, and why the first version could not
+///
+/// `revoke` used to check `path.exists()` and then `remove_file` it. Two sessions share one `AGENTS.md` path, so when
+/// session A exited it deleted the file session B was still publishing under. Ledger seq 32 recorded it as
+/// `concurrent-sessions-destroy-a-live-claim`, blocking-for-two-writers, with the diagnosis in the row itself:
+/// *"revoke never reads the token, so it cannot tell its own file from another session's"*.
+///
+/// A token was already being written into the file — `publish` composes it in — but nothing ever compared it. The
+/// credential existed and was not checked, which is the same shape as a signature that is recorded but never verified.
+///
+/// # What it does now
+///
+/// The file is READ before it is removed, and removed only when its token is this session's. Three outcomes, each
+/// distinguishable:
+///
+///   * **Gone already** — nothing to do. Another session removed it, or it never existed. Not a failure.
+///   * **Ours** — remove it. This is the only path that deletes.
+///   * **Theirs** — leave it alone and say so. Removing another session's live claim is exactly the fault seq 32 names, so
+///     this returns a refusal rather than proceeding, and the caller can tell that its own claim was superseded.
+///
+/// # Why the file is not verified by digest
+///
+/// A digest would prove the bytes are the ones this session wrote, which sounds stronger and is not: session B's file
+/// would still fail the check for the same reason the token fails it, and the digest would go stale the moment the file is
+/// legitimately rewritten. The token is the identity, and identity is the question being asked.
 pub fn revoke(file: &AgentsFile) -> Result<(), String> {
-    if !file.path.exists() {
+    let Ok(body) = std::fs::read_to_string(&file.path) else {
+        // Unreadable means gone (or never there): there is no claim left to revoke, so this is not a failure. Reading
+        // rather than `exists()` also closes a window where the file is removed between the check and the delete.
         return Ok(());
+    };
+    if !owns(&body, &file.token) {
+        return Err("agents-file-not-ours".to_string());
     }
     std::fs::remove_file(&file.path).map_err(|_| "agents-file-unwritable".to_string())
+}
+
+/// Whether a published `AGENTS.md` body carries this session's token.
+///
+/// **It matches the form `compose` actually writes**, which is prose rather than a hidden marker:
+///
+///     **This file is live.** It exists while a session is connected. Its token is `<token>`.
+///
+/// The first version of this looked for an HTML-comment marker, which `compose` does not emit — so `owns` would have
+/// returned false for this session's own file and `revoke` would have left every claim on disk, turning a race that
+/// deleted too much into one that deleted nothing. Reading the producer rather than assuming its output is the whole
+/// difference, and it is the same mistake as judging a frame without the reference beside it.
+///
+/// A body with no token line at all is not ours: a file that predates the line, or a hand-written one, is not this
+/// session's claim and must not be deleted by this session's exit.
+pub fn owns(body: &str, token: &str) -> bool {
+    if token.is_empty() {
+        // An empty token matches nothing, so an empty token can never claim an arbitrary file.
+        return false;
+    }
+    let marker = format!("Its token is `{token}`");
+    body.contains(&marker)
 }
 
 /// Prove the generator passes the prose check and that the file is genuinely connection-scoped.
@@ -337,6 +390,31 @@ pub fn selftest() -> Vec<CheckRow> {
             format!("missing {} line(s), first: {}", missing.len(), missing[0])
         },
     });
+    // **The revocation race, asserted in both directions.**
+    //
+    // Ledger seq 32 recorded `concurrent-sessions-destroy-a-live-claim`: session A's exit deleted the file session B was
+    // still using, because `revoke` checked only that the file existed. The token was in the file the whole time and nothing
+    // ever compared it.
+    //
+    // A one-directional test cannot catch that. "Session A revokes its own file" passed before the fix and would pass with
+    // the bug present, because with no ownership check every file looks like its own. The rows below are therefore paired:
+    // the file this session published IS claimed, and a file published under a DIFFERENT token is NOT.
+    rows.push(CheckRow {
+        state: if owns(&body, "token-abc") { "held" } else { "REFUSED" },
+        check: "a-session-recognises-the-file-it-published",
+        detail: "the generated body carries its own token".to_string(),
+    });
+    rows.push(CheckRow {
+        state: if owns(&body, "token-other") { "REFUSED" } else { "held" },
+        check: "a-session-does-not-claim-another-sessions-file",
+        detail: "a different token does not match, so revoke leaves that claim alone".to_string(),
+    });
+    rows.push(CheckRow {
+        state: if owns(&body, "") { "REFUSED" } else { "held" },
+        check: "an-empty-token-claims-nothing",
+        detail: "an empty token matches no file, so it cannot be used to delete one".to_string(),
+    });
+
     rows.push(CheckRow {
         state: if body.contains("token-abc") { "held" } else { "REFUSED" },
         check: "the-file-carries-a-live-token",
