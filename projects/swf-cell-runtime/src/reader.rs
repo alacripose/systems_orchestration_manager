@@ -160,16 +160,21 @@ impl<'a> Bits<'a> {
         let nbits = self.read_bits(5, field)?;
         matrix.tx = self.read_signed(nbits, field)? as f32;
         matrix.ty = self.read_signed(nbits, field)? as f32;
-        // **A MATRIX ENDS BYTE-ALIGNED.**
+        // **A MATRIX ENDS BYTE-ALIGNED, and this align is correct.**
         //
-        // The legacy reader's `read_matrix` ends with `if align { bits.align(); }`, and its bitmap-fill branch
-        // passes `matrix_align` true, so a matrix inside a fill style is followed by an align to the next byte
-        // boundary. A matrix is therefore NOT a bit-contiguous field: whatever follows it starts on a fresh byte.
+        // I removed it once, reading Ruffle's `read_matrix` (`ruffle/swf/src/read.rs:727-747`) as "it does not align",
+        // because the function body ends at `Ok(m)` with no align call. That reading was wrong, and the reference says so
+        // one function away: Ruffle's matrices are read through `bits()`, which returns a `DropGuard` whose drop records
+        // *"Copy back the new (byte-aligned) reader position"* (`swf/src/read.rs`, `fn bits`). The alignment happens in
+        // the guard, not in `read_matrix`, so its absence from that body proves nothing.
         //
-        // Measured on `e8e36f4f` shape 2: without this align the fill array's walk stayed mid-byte, the line-style
-        // count came out non-zero where the legacy reader says `lines 0`, and the walk ran to `reader-end:`
-        // `line-rgb ran past bit 336` on a 42-byte record. Every one of that file's 87 shapes is a bitmap-filled
-        // rectangle, so all 87 refused and each painted a fabricated grey placeholder instead.
+        // Removing it was measured and it BROKE the reader: `the_supplied_loaders_scripts_are_lowered_and_played` failed
+        // with `reader-end: PlaceObject.name ran past bit 152`, which is a name scan running off the end of the record
+        // because the fields before it started mid-byte. 29 of 30 tests passed and one refused, and that one refusal is
+        // the whole answer: the align belongs here.
+        //
+        // Recorded rather than quietly reverted, because "the reference does not call align" was a plausible misreading of
+        // a real reference and the next session would make it again.
         self.align();
         Ok(matrix)
     }

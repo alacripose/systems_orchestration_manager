@@ -552,9 +552,24 @@ fn paint_sprite(
     // own frame list for the movie's frame, and a sprite with fewer frames
     // shows its last frame. `% len` wrapped a short sprite back to its first
     // frames, which is how a loader showed its empty frame for a whole movie.
-    // **The sprite's own frame if a lane says so**, otherwise the movie's. This is the line that decides whether a
-    // loader advances or freezes, and it was the movie's frame for every sprite.
-    let index = lanes.get(&id).copied().unwrap_or(clock);
+    // **The sprite's own frame if a lane says so — and if no lane does, its frame 0, NOT the movie's frame number.**
+    //
+    // This line used to fall back to `clock`, the movie's frame, and then clamp:
+    //
+    //     let index = lanes.get(&id).copied().unwrap_or(clock);
+    //     let frame = &sprite.frames[index.min(sprite.frames.len() - 1)];
+    //
+    // For a sprite shorter than the movie that pins it to its LAST frame from the first tick onward, because `clock`
+    // starts at 0 and the clamp only ever raises the index toward the end. A movie whose content is a dozen short sprites
+    // therefore draws every one of them in its final pose simultaneously — which is precisely what the owner described on
+    // `0a1a91b5f7d371e5326472cfbcbcdef9.swf` as *"the elements are scattered around the frame"*, and why Ruffle's
+    // character sheet and this renderer's version of it are different pictures rather than one being a degraded copy.
+    //
+    // Ruffle keeps a per-object frame clock: every `MovieClip` has its own `current_frame`, advanced by its own timeline,
+    // and a child's matrix is evaluated against ITS frame. A sprite that has no lane has not been clocked yet, so the
+    // honest reading is its first frame — the same state a freshly instantiated clip is in — not the parent's frame
+    // number, which is a different quantity that only coincidentally has the same type.
+    let index = lanes.get(&id).copied().unwrap_or(0);
     let frame = &sprite.frames[index.min(sprite.frames.len() - 1)];
     paint_frame(movie, frame, matrix, canvas, report, depth + 1, clock, lanes);
 }

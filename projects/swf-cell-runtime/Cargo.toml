@@ -336,3 +336,19 @@ path = "probes/fill_dump.rs"
 [[bin]]
 name = "swf-id-mismatch"
 path = "probes/id_mismatch.rs"
+
+[[bin]]
+name = "swf-advance-cmp"
+path = "probes/advance_cmp.rs"
+
+[[bin]]
+name = "swf-shape-bounds-cmp"
+path = "probes/shape_bounds_cmp.rs"
+
+[[bin]]
+name = "swf-shape-extent"
+path = "probes/shape_extent.rs"
+
+[[bin]]
+name = "swf-first-loops"
+path = "probes/first_loops.rs"
