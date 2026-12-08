@@ -14,6 +14,7 @@ mod manifest;
 mod mcp;
 mod nvbridge;
 mod pad;
+mod page;
 mod player;
 mod stack;
 mod stream;
@@ -286,6 +287,41 @@ fn main() {
         // Building the JSON in a shell and piping it corrupts on the first backslash, and a request file in a temp
         // directory is itself a workspace outside the office. The kit constructs the row and writes it through
         // `act::write`, so the record is an act with a digest like every other.
+        // **A page rendered from pins, so a page is generated rather than authored.**
+        //
+        // `--check` is the ownership proof the family rule asks for: a missing output is generated, an output that
+        // is not what the pins render is refused `page-not-generated`, and an output that matches is held.
+        Some("page") => {
+            let mut pins = String::new();
+            let mut out = String::new();
+            let mut check = false;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--pins" => pins = rest.next().cloned().unwrap_or_default(),
+                    "--out" => out = rest.next().cloned().unwrap_or_default(),
+                    "--check" => check = true,
+                    _ => {}
+                }
+            }
+            if pins.is_empty() || out.is_empty() {
+                eprintln!("usage: devkit-example page --pins <json> --out <html> [--check]");
+                std::process::exit(2);
+            }
+            let result = page::run(&pins, &out, check);
+            let answer = serde_json::json!({
+                "held": result.held,
+                "refusal": result.refusal,
+                "path": result.path,
+                "bytes": result.bytes,
+                "digest": result.digest,
+                "state": result.state,
+            });
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if !result.held {
+                std::process::exit(1);
+            }
+        }
         Some("record") => {
             let mut path = String::new();
             let mut ticket = String::new();
