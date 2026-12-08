@@ -1,4 +1,4 @@
-held      page page-held blake3:5661312b21b98d30a02efd1d8ebda5a7f316b8d1661b03349b3a8cf7af757795 F:\Documents\systems_orchestration_manager\projects\basement-chat\web\index.html
+held      page page-held blake3:675bbebd96ebe9de0ae65c37c5a2cc3cfdbb71796460ae06dee45b76ecbb08d1 F:\Documents\systems_orchestration_manager\projects\basement-chat\web\index.html
 held      page page-held blake3:27f96ceb690520fce73404f4f5076096f5788f5744eaa8d01a6796a2406dacec F:\Documents\systems_orchestration_manager\projects\basement-chat\web\install.html
 held      dual-signature                     two distinct keys over the same claim
 held      signature-absent                   signature-absent
@@ -32,7 +32,7 @@ held      an-audited-page-with-the-contour-is-held page-audited blake3:f4b7923b9
 held      an-audited-page-without-the-contour-is-refused page-contour-absent: the page does not link the family control sheet
 held      a-fixture-is-refused-by-its-own-name page-contour-absent.pins.json: page-contour-absent: the page does not link the family control sheet
 held      the-contour-fixtures-exist         1 fixture(s) under tests/fixtures
-held      a-family-page-on-disk-is-audited   page-audited blake3:5661312b21b98d30a02efd1d8ebda5a7f316b8d1661b03349b3a8cf7af757795 F:\Documents\systems_orchestration_manager\projects\basement-chat\web\index.html
+held      a-family-page-on-disk-is-audited   page-audited blake3:675bbebd96ebe9de0ae65c37c5a2cc3cfdbb71796460ae06dee45b76ecbb08d1 F:\Documents\systems_orchestration_manager\projects\basement-chat\web\index.html
 held      a-family-page-on-disk-is-audited   page-audited blake3:27f96ceb690520fce73404f4f5076096f5788f5744eaa8d01a6796a2406dacec F:\Documents\systems_orchestration_manager\projects\basement-chat\web\install.html
 held      every-family-page-on-disk-holds    2 page(s) audited, 0 refused
 held      a-complete-act-is-permitted        Ok(())
@@ -56,7 +56,7 @@ held      judge-refuses-a-python-candidate   "python-shell-refused"
 held      judge-refuses-an-interpolated-command "shell-interpolation-refused"
 held      judge-allows-a-typed-ticketed-act  "a typed act with a ticket and no interpolating construct"
 held      the-launcher-rule-answers-by-name  String("launcher-absent") "F:\\Documents\\systems_orchestration_manager has no .cmd/.bat/.exe/.sh at its root; a family project needs one click"
-held      the-third-instance-guard-counts-without-refusing-unrelated-work count Number(94), cleared Null
+held      the-third-instance-guard-counts-without-refusing-unrelated-work count Number(95), cleared Null
 held      an-unknown-tool-is-refused         "tool-unknown"
 held      an-unknown-tool-refusal-carries-its-evidence-digest "blake3:c481849daac5e24f7f37e2edbb28782df758038ad6a7e1fdcd7d4ab63c6b6c87"
 held      a-tool-unknown-refusal-states-how-many-tools-do-exist 19
@@ -104,14 +104,14 @@ held      the-workspace-panels-fit-the-debian-display pad + chat + register at 1
 held      a-fixed-size-panel-is-refused-on-a-screen-that-cannot-hold-it needs 700x200 in 640x332 after the shell reserves its edges
 held      the-proportional-layout-adapts-to-a-smaller-screen 0 refused at 640x400, which is the layout working
 held      clamp-does-not-invert-when-the-range-is-empty 10
-held      a-first-edit-lands                 blake3:cd7caf96f18049510abd87dd87bf942c238af7a052d7bb47fcbbe75631356ebb
+held      a-first-edit-lands                 blake3:2a81638d04b0df5fdb578b0b315ba23921d561d33e1d542af01c059926842065
 held      an-out-of-order-edit-is-refused    sequence 5 after sequence 1
 held      an-offset-past-the-end-is-refused  offset 999 into a 6 character pad
 held      two-agents-editing-one-pad-produce-one-document "hello world" from 2 authors
 held      a-stroke-draws-on-the-same-pad     3 points, family gold
 held      the-pad-reports-its-strokes-separately-from-its-text hello world
 held      a-tampered-pad-operation-is-refused Some("pad-operation-tampered")
-held      the-same-operation-digests-the-same blake3:cd7caf96f18049510abd87dd87bf942c238af7a052d7bb47fcbbe75631356ebb
+held      the-same-operation-digests-the-same blake3:2a81638d04b0df5fdb578b0b315ba23921d561d33e1d542af01c059926842065
 held      a-message-round-trips-through-the-transcript Ok("blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4")
 held      the-same-message-digests-the-same  blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4
 held      a-changed-word-changes-the-digest  blake3:30374ce6b3704d9a314a0cd2563bf7d08492f61979077d13fc1d1bda3d831a6e
@@ -149,7 +149,7 @@ held      a-signature-lifted-from-another-frame-is-refused Some("signature-inval
 held      a-signature-shaped-string-is-not-a-signature Some("signature-invalid")
 held      loopback-is-permitted              127.0.0.1
 held      a-non-loopback-peer-is-refused     192.168.0.15
-held      a-frame-verifies-from-its-own-bytes-alone b8a91b8f7da994e4394f1fe7faddfa7bb67d1b6551006df2c4887a45a81deea3 signed by 2 distinct keys
+held      a-frame-verifies-from-its-own-bytes-alone 954402d4c91a0673fe0020747eaf64f5aa198cb5b9cd351ec667071d29d6f8ee signed by 2 distinct keys
 held      a-frame-names-the-two-keys-that-signed-it 2 signer(s) in the frame
 held      a-frame-edited-after-signing-is-refused frame-tampered
 held      a-frame-without-its-signers-is-refused signature-absent
