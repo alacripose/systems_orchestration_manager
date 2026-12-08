@@ -377,6 +377,55 @@ pub fn pinned_pages() -> Vec<(bool, String)> {
     rows
 }
 
+fn walk_html(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
+    let entries = match fs::read_dir(dir) {
+        Ok(entries) => entries,
+        Err(_) => return,
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let name = entry.file_name().to_string_lossy().to_string();
+        if path.is_dir() {
+            if matches!(
+                name.as_str(),
+                ".git" | "target" | "node_modules" | ".freebuff" | ".cloud-attachments" | ".cargo"
+                    | "docs" | "tests" | "runlogs" | "logs"
+            ) {
+                continue;
+            }
+            walk_html(&path, found);
+        } else if name.ends_with(".html") {
+            found.push(path);
+        }
+    }
+}
+
+// A family page is one that links the family control sheet, and every one of those on disk is audited by the
+// same contract — whether this door rendered it or another writer did. Vendored pages that never claim the
+// control sheet are not family pages and are not counted.
+pub fn audit_pages() -> Vec<(bool, String)> {
+    let mut found: Vec<std::path::PathBuf> = Vec::new();
+    walk_html(&repo_root(), &mut found);
+    found.sort();
+    let mut rows: Vec<(bool, String)> = Vec::new();
+    for path in found {
+        let html = match fs::read_to_string(&path) {
+            Ok(html) => html,
+            Err(_) => continue,
+        };
+        if !html.contains("controls.css") {
+            continue;
+        }
+        let result = audit(path.to_string_lossy().as_ref());
+        let detail = match &result.refusal {
+            Some(code) => format!("{code} ({})", path.display()),
+            None => format!("{} {} {}", result.state, result.digest, path.display()),
+        };
+        rows.push((result.held, detail));
+    }
+    rows
+}
+
 fn repo_root() -> std::path::PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
@@ -565,6 +614,19 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
         refused_pages == 0 && total > 0,
         "every-pinned-page-in-the-repo-holds",
         format!("{total} page(s) through the door, {refused_pages} refused"),
+    ));
+
+    // Every family page on disk in this repo, rendered by this door or not.
+    let family = audit_pages();
+    let family_total = family.len();
+    let family_refused = family.iter().filter(|row| !row.0).count();
+    for (held, detail) in family {
+        rows.push((held, "a-family-page-on-disk-is-audited", detail));
+    }
+    rows.push((
+        family_refused == 0 && family_total > 0,
+        "every-family-page-on-disk-holds",
+        format!("{family_total} page(s) audited, {family_refused} refused"),
     ));
     rows
 }
