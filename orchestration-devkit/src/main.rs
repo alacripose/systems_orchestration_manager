@@ -96,6 +96,40 @@ fn utc_now_iso() -> String {
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
+        // **The verification entry point that runs where the work runs.** `build.cmd` needs MSVC and a family
+        // copy step, so on this origin the invariant would otherwise depend on someone remembering to type
+        // `selftest`. `verify` runs the door's pinned-page checks and every selftest row together and fails the
+        // whole thing on one refusal.
+        Some("verify") => {
+            let pages = page::pinned_pages();
+            let refused_pages = pages.iter().filter(|row| !row.0).count();
+            for (held, detail) in &pages {
+                println!("{:<9} page {}", if *held { "held" } else { "REFUSED" }, detail);
+            }
+            let rows = selftest_rows();
+            // The pinned pages are printed above as pages rather than twice as rows.
+            for (held, check, detail) in rows.iter().filter(|(_, check, _)| !check.contains("pinned-page")) {
+                println!(
+                    "{:<9} {:<34} {}",
+                    if *held { "held" } else { "REFUSED" },
+                    check,
+                    detail
+                );
+            }
+            let refused = rows.iter().filter(|row| !row.0).count();
+            println!(
+                "\n{} page(s), {refused_pages} refused; {}/{} selftest rows held{}",
+                pages.len(),
+                rows.len() - refused,
+                rows.len(),
+                if refused == 0 && refused_pages == 0 {
+                    String::new()
+                } else {
+                    format!(", {refused} refused")
+                }
+            );
+            std::process::exit(if refused == 0 && refused_pages == 0 { 0 } else { 1 });
+        }
         Some("selftest") => {
             let rows = selftest_rows();
 
