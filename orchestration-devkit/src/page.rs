@@ -338,32 +338,32 @@ pub fn render_with(pins: &serde_json::Value, fixture: &str) -> Result<String, St
     render_inner(pins, fixture)
 }
 
-// A page that renders is a page the door has already checked; this is the same check without inventing prose
-// for it, so the selftest rows are the door's own answer rather than a second implementation.
-fn check_in_place(pins_path: &Path) -> (bool, String) {
-    let text = match fs::read_to_string(pins_path) {
-        Ok(text) => text,
-        Err(error) => return (false, format!("pins-unreadable: {error}")),
-    };
-    let pins: serde_json::Value = match serde_json::from_str(&text) {
-        Ok(pins) => pins,
-        Err(error) => return (false, format!("pins-not-json: {error}")),
-    };
-    let rendered = match render(&pins) {
-        Ok(rendered) => rendered,
-        Err(error) => return (false, format!("REFUSED {error}")),
-    };
-    let out = pins_path.with_file_name(
-        pins_path
-            .file_name()
-            .map(|name| name.to_string_lossy().replace(".pins.json", ".html"))
-            .unwrap_or_default(),
-    );
-    match fs::read_to_string(&out) {
-        Ok(existing) if existing == rendered => (true, format!("page-held {}", out.display())),
-        Ok(_) => (false, format!("page-not-generated: {} differs", out.display())),
-        Err(_) => (true, format!("page-generated-absent {}", out.display())),
+// Every pinned page this door renders, anywhere in the repo, put through `page --check`: a page that no longer
+// matches its pins is `page-not-generated`, and a page whose surfaces the contour never shaped is refused by
+// name. One implementation, so the selftest rows and the verify entry point cannot disagree about a page.
+pub fn pinned_pages() -> Vec<(bool, String)> {
+    let mut found: Vec<std::path::PathBuf> = Vec::new();
+    walk_pins(&repo_root(), &mut found);
+    found.sort();
+    let mut rows: Vec<(bool, String)> = Vec::new();
+    for path in found {
+        let out = path.with_file_name(
+            path.file_name()
+                .map(|name| name.to_string_lossy().replace(".pins.json", ".html"))
+                .unwrap_or_default(),
+        );
+        let result = run(
+            path.to_string_lossy().as_ref(),
+            out.to_string_lossy().as_ref(),
+            true,
+        );
+        let detail = match &result.refusal {
+            Some(code) => format!("{code} ({})", out.display()),
+            None => format!("{} {} {}", result.state, result.digest, out.display()),
+        };
+        rows.push((result.held, detail));
     }
+    rows
 }
 
 fn repo_root() -> std::path::PathBuf {
@@ -506,21 +506,16 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     ));
 
     // Every pinned page the door renders, anywhere in this repo: held, or refused by name here.
-    let mut found: Vec<std::path::PathBuf> = Vec::new();
-    walk_pins(&repo_root(), &mut found);
-    found.sort();
-    let mut refused_pages = 0;
-    for path in &found {
-        let (ok, detail) = check_in_place(path);
-        if !ok {
-            refused_pages += 1;
-        }
-        rows.push((ok, "a-pinned-page-in-the-repo-holds", detail));
+    let pages = pinned_pages();
+    let total = pages.len();
+    let refused_pages = pages.iter().filter(|row| !row.0).count();
+    for (held, detail) in pages {
+        rows.push((held, "a-pinned-page-in-the-repo-holds", detail));
     }
     rows.push((
-        refused_pages == 0 && !found.is_empty(),
+        refused_pages == 0 && total > 0,
         "every-pinned-page-in-the-repo-holds",
-        format!("{} page(s) through the door, {refused_pages} refused", found.len()),
+        format!("{total} page(s) through the door, {refused_pages} refused"),
     ));
     rows
 }
