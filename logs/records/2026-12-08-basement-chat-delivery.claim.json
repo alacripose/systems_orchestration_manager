@@ -1,0 +1,42 @@
+{
+  "schema": "popit.family-delivery/1",
+  "at": "2026-12-08T06:55:37Z",
+  "ticket": "T-BASEMENT-0001",
+  "project": "projects/basement-chat",
+  "authority": "owner",
+  "owner_verbatim": "The first deliverable is the real world agent chat from earlier for me to chat with deepseek about organizing my basement",
+  "what_was_built": [
+    "A C++ Schannel TLS server that serves a phone-first PWA and proxies DeepSeek, with no plain-HTTP path in the binary.",
+    "A self-signed root certificate carrying subjectAltName IP:192.168.0.2, exported as PEM for the phone.",
+    "A single-conversation store at data/chat.jsonl, written by the server so a client cannot rewrite the transcript.",
+    "A selftest that starts a real TLS listener on loopback and drives it with a real Schannel client: 10 rows, all held."
+  ],
+  "evidence": [
+    { "path": "projects/basement-chat/server/basement_chat.cpp", "blake3": "f26b407452e93790a3c408b9de47a4711692deba418eea8673525611bed1e9bc" },
+    { "path": "projects/basement-chat/web/index.html", "blake3": "1fda0514d19d83de05f42633b4fa967c4ffb88f2a448876a739d90ee6313e89c" },
+    { "path": "projects/basement-chat/web/app.js", "blake3": "aa0abc6ce40d5af50d12fa71306ce4f8d1f52977da3e915dd3afec1ceebc95f9" },
+    { "path": "projects/basement-chat/web/styles.css", "blake3": "658cca6bce706a07dcec6b3c37c77781509401d03688b832771e8df9558481dd" },
+    { "path": "projects/basement-chat/web/manifest.webmanifest", "blake3": "d2019db71c97b052df9cf594ca76a6829fd84cd317dde7ab3f5f1cb3791fcbd8" },
+    { "path": "projects/basement-chat/web/icon.svg", "blake3": "7816d27aefc9002548dd7f018223006b4c37bb5a4b2b522e3678d67d119c6f82" },
+    { "path": "projects/basement-chat/web/sw.js", "blake3": "bd7a93bdbf3e0366e60ec0066a4ef01c288045e2f3adc16c37b9caac540bb170" },
+    { "path": "projects/basement-chat/build.cmd", "blake3": "28da9d3088a6b0696448106a8c1bca7a92bd567ba73a51fff75ce63fd5612bac" },
+    { "path": "projects/basement-chat/README.md", "blake3": "b6c1fb817412921fe1aa5b29bbbdd05d38fd251f5fda3b6e32f9a15f20b05df6" },
+    { "path": "projects/basement-chat/.gitignore", "blake3": "8999c2836f1052f8aa5fc74be30b8061a99f82108969c806c8ebc2404a62127d" },
+    { "path": "projects/basement-chat/tools/verify-cert.ps1", "blake3": "744133868addcca0cf056082c3f4e30ffef2edd201d4270c36d7a8cb0ddcfbfb" },
+    { "path": "tickets/BASEMENT-0001-basement-chat.md", "blake3": "d9008db759b9131f3692b674b8628fb7e6121fe75f84e929fb8628c8a17372e94" }
+  ],
+  "measured": [
+    "selftest 10/10 held: certificate-sha256, certificate-pem, certificate-san, tls-index, route-absent, traversal-absent, deepseek-key-absent, identity-fingerprint, text-absent, plain-http-refused.",
+    "https://192.168.0.2:8443/ answered 200 text/html; charset=utf-8, 2072 bytes.",
+    "The certificate readback is subject=CN=basement-chat, sha256 20179037d739aa5a845cb43b649fb1ef94039835a658e6d145a6896b7bf394f8, san=IP Address=192.168.0.2.",
+    "A plain HTTP request on the TLS port produced no HTTP answer.",
+    "With a throwaway key the DeepSeek API answered 401 with a request id, so the outbound TLS path and the error parse work."
+  ],
+  "limits": [
+    "No valid DeepSeek key is on the machine, so no model reply has been produced.",
+    "No phone has opened the page and no browser rendered it from this session.",
+    "Shokado is absent from this host, so no shader receipt is claimed.",
+    "The office checkout has no remote, so the ticket is a file rather than a GitHub issue."
+  ],
+  "state": "running"
+}
