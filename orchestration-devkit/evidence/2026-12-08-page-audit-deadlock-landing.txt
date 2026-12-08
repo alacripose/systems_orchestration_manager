@@ -1,0 +1,8 @@
+{
+  "held": true,
+  "refusal": null,
+  "path": "../deadlock-classic/site/index.html",
+  "bytes": 12649,
+  "digest": "blake3:a016b37e48570d56ee5ce44f3a77323b08d1083db9232409209d1c68aa3b98a9",
+  "state": "page-audited"
+}
