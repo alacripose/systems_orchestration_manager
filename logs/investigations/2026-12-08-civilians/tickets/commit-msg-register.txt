@@ -1,0 +1,14 @@
+Record the register at a pin, and separate desk state from family state
+
+The register counted 54 rows without saying when or at which bytes, and the brief
+beside it restated 30 blocked / 8 partial while the register measured 27 / 11.
+state() now reports a measured block (date plus the sha256 of this file, read at
+call time), the brief defers to it instead of restating counts, and the seven
+identity/memory rows carry a family_state axis recording what the family
+implementation actually contains - so a reader can no longer mistake this desk's
+gap for a family-wide absence.
+
+Verdicts with quoted file:line are in the office investigation record; the Java
+gaps they name are filed as CIV-2026-12-08-02 rather than claimed as done.
+
+Co-Authored-By: Codebuff <noreply@codebuff.com>

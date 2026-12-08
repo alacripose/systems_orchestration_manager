@@ -7,6 +7,8 @@ sections. The contract text as received is the owner's message of that date; sec
 | File | What it is |
 |---|---|
 | `REPORT.md` | the report in the twelve required sections (§9) |
+| `CORRECTIVE-WORK.md` | what was actually changed this pass, its verification, the filed tickets, and the Java-runtime boundary |
+| `tickets/` | the issue and PR bodies filed from this investigation, plus the receipt-redaction script |
 | `verdicts-memory-and-identity.md` | the seven verdicts (six memory planes + durable identity) against `V4` §7.1/§7.2, quoted `file:line`, plus the register counts measured at `popit-shell` `cfa81a0` with the brief-vs-register divergence |
 | `scope-expansions.jsonl` | one row per discovery, in the §3.2 field set: discovery id, parent, evidence, description, relevance, newly included subjects, actions, unresolved dependencies, status |
 | `child-contracts.jsonl` | five child contracts, each with the eight §5 fields; all marked **proposed** |
