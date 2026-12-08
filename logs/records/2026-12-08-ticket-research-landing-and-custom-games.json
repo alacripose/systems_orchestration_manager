@@ -1,0 +1,47 @@
+{
+  "schema": "family.record/1",
+  "at": "2026-12-08T07:42:00+00:00",
+  "ticket": "T-RESEARCH-0001",
+  "code": "ticket-research-landing-and-custom-games",
+  "state": "recorded",
+  "ruling": "logs/authority/2026-12-01-owner-work-becomes-a-github-ticket.jsonl",
+  "ruling_text": "when the owner names work, a real exhaustive evidence backed cua devkit ticket must appear as a GitHub ticket, before the branch and pull request",
+  "findings": [
+    {
+      "what": "landing page standards",
+      "command": "python tools/landing.py check",
+      "result": "11 standards held, register sha256:10b3d43984dc2940b283bfae4d882f9a7b3067641b8c31054345ac209a9021db, landing page is the family look rendered from its pins"
+    },
+    {
+      "what": "matchmaking stage on the landing page",
+      "command": "grep -c -i matchmaking site/index.html",
+      "result": "0 occurrences; issue 18 half one is untouched"
+    },
+    {
+      "what": "remote branches",
+      "command": "GITHUB_LIST_BRANCHES alacripose/deadlock-classic",
+      "result": "main only; local family/landing-prose-edge at 4e9b3bb is unpushed and has no PR"
+    },
+    {
+      "what": "custom games browser",
+      "command": "grep -ril \"custom games\\|games browser\" . --include=*.md --include=*.py --include=*.json",
+      "result": "no file; the surface does not exist"
+    }
+  ],
+  "tickets": [
+    {
+      "repo": "alacripose/deadlock-classic",
+      "number": 20,
+      "url": "https://github.com/alacripose/deadlock-classic/issues/20",
+      "title": "Custom games browser for the Deadlock Classic mod (secure-app lessons, C/C++/Rust devkit)"
+    }
+  ],
+  "comments": [
+    {
+      "repo": "alacripose/deadlock-classic",
+      "number": 18,
+      "content": "measured 11 standards held, 0 matchmaking occurrences, main only on the remote"
+    }
+  ],
+  "limits": "No branch or pull request was opened; the landing page half of issue 18 is still unimplemented and the custom games browser has no code."
+}
