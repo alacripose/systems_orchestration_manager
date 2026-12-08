@@ -205,12 +205,23 @@ fn head(pins: &serde_json::Value) -> String {
 // **No page is admitted without the contour.** A painted element that carries no contour is a rectangle
 // standing in for a family surface, which is the collision the owner named on 2026-12-08: the door used to
 // check only that the page came from its pins, so a page of rectangles passed every gate it had.
+// The contour runtime is either the family boot module or an inline module that loads the drawing and fills it.
+// What the door requires is that the runtime actually runs, not the filename a writer happened to choose: the
+// landing writer emits its own module, and a page that imports the engine without filling anything is still
+// refused, so this widens who may pass, never what passing means.
+fn runs_contour(html: &str) -> bool {
+    if html.contains("contour-boot.js") {
+        return true;
+    }
+    html.contains("contour.js") && html.contains("fillContours(")
+}
+
 fn contour_contract(html: &str) -> Result<(), String> {
     if !html.contains("controls.css") {
         return Err("page-contour-absent: the page does not link the family control sheet".into());
     }
-    if !html.contains("contour-boot.js") {
-        return Err("page-contour-absent: the page does not load the contour runtime".into());
+    if !runs_contour(html) {
+        return Err("page-contour-absent: the page does not run the contour runtime".into());
     }
     if !html.contains("data-contour=\"") {
         return Err("page-contour-absent: no surface carries the family contour".into());
@@ -475,6 +486,44 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
         code,
     ));
 
+    // The landing writer's shape: an inline module that loads the drawing and fills it. It is a page with the
+    // contour, so the door admits it; the same page with the fill removed is a page that only looks contoured.
+    let inline = "<html><head><link rel=\"stylesheet\" href=\"./controls.css\"></head><body>\
+                  <a class=\"popit-button surface\" data-contour=\"card\">x</a>\
+                  <script type=\"module\">import { loadContour, fillContours } from './contour.js';\
+                  await loadContour('./contour.json'); fillContours(document);</script></body></html>";
+    rows.push((
+        contour_contract(inline).is_ok(),
+        "a-page-with-an-inline-contour-runtime-is-admitted",
+        "the landing writer's shape, admitted".to_string(),
+    ));
+    let dormant = inline.replace("fillContours(document);", "void contour;").replace("fillContours", "");
+    let refused_dormant = contour_contract(&dormant).err().unwrap_or_default();
+    rows.push((
+        refused_dormant.starts_with("page-contour-absent"),
+        "a-page-that-imports-the-engine-and-never-fills-is-refused",
+        refused_dormant,
+    ));
+
+    // audit on a file: the same contract for a page another writer rendered.
+    let audited = scratch.join("audited.html");
+    let audited_bad = scratch.join("audited-bad.html");
+    let _ = fs::write(&audited, inline);
+    let _ = fs::write(&audited_bad, "<html><body><div class=\"popit-button surface\">x</div></body></html>");
+    let good = audit(audited.to_string_lossy().as_ref());
+    let bad = audit(audited_bad.to_string_lossy().as_ref());
+    rows.push((
+        good.held,
+        "an-audited-page-with-the-contour-is-held",
+        format!("{} {}", good.state, good.digest),
+    ));
+    rows.push((
+        bad.refusal.as_deref().unwrap_or("").starts_with("page-contour-absent")
+            || bad.refusal.as_deref().unwrap_or("").starts_with("page-surface-without-contour"),
+        "an-audited-page-without-the-contour-is-refused",
+        bad.refusal.unwrap_or_else(|| "held".into()),
+    ));
+
     // Kit-owned negative fixtures: a fixture is refused by the code its own filename names.
     let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
     let mut fixture_count = 0;
@@ -522,6 +571,36 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
 
 pub fn run(pins_path: &str, out_path: &str, check: bool) -> PageResult {
     run_with(pins_path, out_path, check, "")
+}
+
+// audit applies the same contract to a page another writer already rendered, so the rule covers the family's
+// pages and not only the ones this door emits. It writes nothing: it reads the file and answers held or refused.
+pub fn audit(html_path: &str) -> PageResult {
+    let mut result = PageResult {
+        held: false,
+        refusal: None,
+        path: html_path.to_string(),
+        bytes: 0,
+        digest: String::new(),
+        state: String::new(),
+    };
+    let html = match fs::read_to_string(html_path) {
+        Ok(html) => html,
+        Err(error) => {
+            result.refusal = Some(format!("page-unreadable: {html_path} ({error})"));
+            return result;
+        }
+    };
+    result.bytes = html.len();
+    result.digest = format!("blake3:{}", blake3::hash(html.as_bytes()).to_hex());
+    match contour_contract(&html) {
+        Ok(()) => {
+            result.held = true;
+            result.state = "page-audited".into();
+        }
+        Err(error) => result.refusal = Some(error),
+    }
+    result
 }
 
 pub fn run_with(pins_path: &str, out_path: &str, check: bool, fixture: &str) -> PageResult {

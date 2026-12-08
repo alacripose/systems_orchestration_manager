@@ -26,6 +26,10 @@ REFUSED   a-page-without-the-control-sheet-is-refused admitted
 REFUSED   a-surface-without-the-contour-is-refused admitted
 held      an-unknown-fixture-is-refused      page-fixture-unknown: not-a-fixture
 held      a-hand-edited-page-is-refused      page-not-generated: F:\Documents\systems_orchestration_manager\orchestration-devkit\target/selftest\tamper.html is not what F:\Documents\systems_orchestration_manager\orchestration-devkit\target/selftest\tamper.pins.json renders (blake3:f2f29f935306e411eaaae811737232ab413358676c00466ddce7fd9ee20983a9)
+held      a-page-with-an-inline-contour-runtime-is-admitted the landing writer's shape, admitted
+REFUSED   a-page-that-imports-the-engine-and-never-fills-is-refused 
+held      an-audited-page-with-the-contour-is-held page-audited blake3:f4b7923b9564b9acb03fdb5257c6e6ebd71a4a348a4a381138fe25cc0f545aa9
+REFUSED   an-audited-page-without-the-contour-is-refused held
 REFUSED   a-fixture-is-refused-by-its-own-name page-contour-absent.pins.json: admitted
 held      the-contour-fixtures-exist         1 fixture(s) under tests/fixtures
 held      a-complete-act-is-permitted        Ok(())
@@ -49,7 +53,7 @@ held      judge-refuses-a-python-candidate   "python-shell-refused"
 held      judge-refuses-an-interpolated-command "shell-interpolation-refused"
 held      judge-allows-a-typed-ticketed-act  "a typed act with a ticket and no interpolating construct"
 held      the-launcher-rule-answers-by-name  String("launcher-absent") "F:\\Documents\\systems_orchestration_manager has no .cmd/.bat/.exe/.sh at its root; a family project needs one click"
-held      the-third-instance-guard-counts-without-refusing-unrelated-work count Number(80), cleared Null
+held      the-third-instance-guard-counts-without-refusing-unrelated-work count Number(84), cleared Null
 held      an-unknown-tool-is-refused         "tool-unknown"
 held      an-unknown-tool-refusal-carries-its-evidence-digest "blake3:c481849daac5e24f7f37e2edbb28782df758038ad6a7e1fdcd7d4ab63c6b6c87"
 held      a-tool-unknown-refusal-states-how-many-tools-do-exist 19
@@ -97,14 +101,14 @@ held      the-workspace-panels-fit-the-debian-display pad + chat + register at 1
 held      a-fixed-size-panel-is-refused-on-a-screen-that-cannot-hold-it needs 700x200 in 640x332 after the shell reserves its edges
 held      the-proportional-layout-adapts-to-a-smaller-screen 0 refused at 640x400, which is the layout working
 held      clamp-does-not-invert-when-the-range-is-empty 10
-held      a-first-edit-lands                 blake3:c3ef03581cafbbb243cb0bc6f9177a41a1c0c0f8c1905e4f45672084fb81d258
+held      a-first-edit-lands                 blake3:a5ab92d1b367f9332e780d97207cf8bff5e981df157484b3091ada0fdc7ee2b6
 held      an-out-of-order-edit-is-refused    sequence 5 after sequence 1
 held      an-offset-past-the-end-is-refused  offset 999 into a 6 character pad
 held      two-agents-editing-one-pad-produce-one-document "hello world" from 2 authors
 held      a-stroke-draws-on-the-same-pad     3 points, family gold
 held      the-pad-reports-its-strokes-separately-from-its-text hello world
 held      a-tampered-pad-operation-is-refused Some("pad-operation-tampered")
-held      the-same-operation-digests-the-same blake3:c3ef03581cafbbb243cb0bc6f9177a41a1c0c0f8c1905e4f45672084fb81d258
+held      the-same-operation-digests-the-same blake3:a5ab92d1b367f9332e780d97207cf8bff5e981df157484b3091ada0fdc7ee2b6
 held      a-message-round-trips-through-the-transcript Ok("blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4")
 held      the-same-message-digests-the-same  blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4
 held      a-changed-word-changes-the-digest  blake3:30374ce6b3704d9a314a0cd2563bf7d08492f61979077d13fc1d1bda3d831a6e
@@ -142,11 +146,11 @@ held      a-signature-lifted-from-another-frame-is-refused Some("signature-inval
 held      a-signature-shaped-string-is-not-a-signature Some("signature-invalid")
 held      loopback-is-permitted              127.0.0.1
 held      a-non-loopback-peer-is-refused     192.168.0.15
-held      a-frame-verifies-from-its-own-bytes-alone 3260b3bba394a0e07394b0cfc53023231e57973b87810ccb793dce7040907654 signed by 2 distinct keys
+held      a-frame-verifies-from-its-own-bytes-alone c16847b45a064ba897bcd01096d3f8dfa3c61f9b65cc6145149ee4a8d28b9d3b signed by 2 distinct keys
 held      a-frame-names-the-two-keys-that-signed-it 2 signer(s) in the frame
 held      a-frame-edited-after-signing-is-refused frame-tampered
 held      a-frame-without-its-signers-is-refused signature-absent
 held      two-frames-in-a-session-are-both-verifiable frame 1 true, frame 2 true
 held      the-transport-reports-what-it-actually-is plain-loopback, not tls: frames are signed but the channel is not encrypted
 
-2 page(s), 0 refused; 148/151 selftest rows held, 3 refused
+2 page(s), 0 refused; 150/155 selftest rows held, 5 refused
