@@ -101,6 +101,24 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
             out
         }
         "chat-log" => "  <main id=\"log\" class=\"log\" aria-live=\"polite\"></main>".to_string(),
+        // A code surface: a path with read and save, an editor, a command with run, and the output line. It is a
+        // block so a page that needs one is still rendered from its pins rather than edited by hand afterwards.
+        "code-panel" => [
+            "  <section id=\"code\" class=\"code\" hidden aria-label=\"Code mode\">",
+            "    <div class=\"code-row\">",
+            "      <input id=\"code-path\" class=\"mono\" type=\"text\" placeholder=\"/srv/basement-chat/data/note.txt\" aria-label=\"File path\" autocomplete=\"off\" spellcheck=\"false\">",
+            "      <button id=\"code-read\" class=\"ghost popit-button surface\" data-contour=\"card\" type=\"button\">Read</button>",
+            "      <button id=\"code-save\" class=\"ghost popit-button surface\" data-contour=\"card\" type=\"button\">Save</button>",
+            "    </div>",
+            "    <textarea id=\"code-text\" class=\"mono\" rows=\"10\" spellcheck=\"false\" aria-label=\"File contents\"></textarea>",
+            "    <div class=\"code-row\">",
+            "      <input id=\"code-command\" class=\"mono\" type=\"text\" placeholder=\"hostname\" aria-label=\"Command\" autocomplete=\"off\" spellcheck=\"false\">",
+            "      <button id=\"code-run\" class=\"ghost popit-button surface\" data-contour=\"card\" type=\"button\">Run</button>",
+            "    </div>",
+            "    <pre id=\"code-out\" class=\"code-out mono\" aria-live=\"polite\"></pre>",
+            "  </section>",
+        ]
+        .join("\n"),
         "attachment" => [
             "  <div id=\"attachment\" class=\"attachment\" hidden>",
             "    <div class=\"shot surface\" data-contour=\"card\"><img id=\"attachment-img\" alt=\"The picture you attached\"></div>",
@@ -273,7 +291,16 @@ fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, Strin
         esc(&text_of(&header, "state"))
     ));
     out.push_str("    </div>\n");
+    // A header may carry one `action` or an `actions` list. Two buttons are a shape a page needs (a door plus a
+    // destructive action), and without the list an author adds the second one to the output by hand.
+    let mut header_items: Vec<serde_json::Value> = Vec::new();
+    if let Some(items) = header.get("actions").and_then(|v| v.as_array()) {
+        header_items.extend(items.iter().cloned());
+    }
     if let Some(item) = header.get("action") {
+        header_items.push(item.clone());
+    }
+    for item in &header_items {
         if text_of(item, "kind") == "button" {
             out.push_str(&format!(
                 "    <button id=\"{}\" class=\"{}\" data-contour=\"card\" type=\"button\" title=\"{}\">{}</button>\n",
@@ -293,7 +320,8 @@ fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, Strin
         // Opening a `main` for them and closing it again would emit an empty wrapper, which is markup the page
         // never needed. The wrapper exists only when there is prose to wrap.
         let special = |item: &serde_json::Value| {
-            matches!(text_of(item, "type").as_str(), "chat-log" | "attachment" | "composer" | "footer")
+            matches!(text_of(item, "type").as_str(),
+                     "chat-log" | "attachment" | "composer" | "footer" | "code-panel")
         };
         let has_prose = blocks.iter().any(|item| !special(item));
         let mut open = false;
