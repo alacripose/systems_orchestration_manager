@@ -120,7 +120,10 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
                 "                aria-label=\"{}\"></textarea>\n",
                 "    </div>\n",
                 "    <button id=\"send\" class=\"popit-button surface\" data-contour=\"card\" type=\"submit\" aria-label=\"{}\">{}</button>\n",
-                "  </form>"
+                "  </form>\n",
+                // The waiting line: the one thing that moves while a reply is in flight. It is markup the door
+                // renders, not something a page author adds by hand.
+                "  <p id=\"busy\" class=\"busy\" role=\"status\" aria-live=\"polite\" hidden><span class=\"busy-square\" aria-hidden=\"true\"></span>waiting for the model</p>"
             ),
             esc(&text_of(value, "placeholder")),
             esc(&text_of(value, "label")),
