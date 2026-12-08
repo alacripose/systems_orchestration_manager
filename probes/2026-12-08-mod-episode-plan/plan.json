@@ -1,0 +1,196 @@
+{
+  "schema": "civilian-restore.game-learning-plan/1",
+  "state": "planned-not-admitted",
+  "source": "ala-civ-bots-prototype run/stream/ledger.full.jsonl",
+  "episodes": [
+    {
+      "_id": "episode:mod-71230e95",
+      "schema": "civilian.game-episode/1",
+      "episode_id": "episode:mod-71230e95",
+      "resident_id": "agent:42c1ea43-5bd8-3633-a2a6-96b7b7097eaa",
+      "body_id": "body:minecraft-client",
+      "game": "minecraft",
+      "started_at": "2026-11-01T00:00:00Z",
+      "ended_at": "2026-11-02T00:00:00Z",
+      "observation": {
+        "source": "run/stream/ledger.full.jsonl",
+        "rows": 10,
+        "subject": "ev:11385"
+      },
+      "decisions": [
+        {
+          "question_id": "intent:1128",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11385",
+          "cell": 0,
+          "establishment": "establishment active",
+          "tick": 1556867,
+          "message_id": "decision:alacripose:e46ea710c41f978f",
+          "ledger_seq": 100135,
+          "ledger_hash": "sha256:15c9fa91861bf42a559c0277b3f06cf7f5bd376b870dcf266366ad55986e9079"
+        },
+        {
+          "question_id": "intent:1129",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11402",
+          "cell": 1,
+          "establishment": "establishment active",
+          "tick": 1557046,
+          "message_id": "decision:alacripose:e46ea710c41f978f",
+          "ledger_seq": 100290,
+          "ledger_hash": "sha256:fe2b3380a5dd0cd86f4b7c08a68a98875afe49510e28937cca061cca0620107c"
+        },
+        {
+          "question_id": "intent:1130",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11419",
+          "cell": 2,
+          "establishment": "establishment active",
+          "tick": 1557214,
+          "message_id": "decision:alacripose:d573cb593769f1af",
+          "ledger_seq": 100395,
+          "ledger_hash": "sha256:c26b11784dc2e45bb6739efafbdcb94899452455f9d60e54596664d9644372c9"
+        },
+        {
+          "question_id": "intent:1131",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11438",
+          "cell": 3,
+          "establishment": "establishment active",
+          "tick": 1557384,
+          "message_id": "decision:alacripose:d573cb593769f1af",
+          "ledger_seq": 100543,
+          "ledger_hash": "sha256:bb42e6ea1757a3e824149a2ee842cea7fe1c79f1666f8eec234ba1ded5be3ccd"
+        },
+        {
+          "question_id": "intent:1132",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11455",
+          "cell": 4,
+          "establishment": "establishment active",
+          "tick": 1557634,
+          "message_id": "decision:alacripose:d573cb593769f1af",
+          "ledger_seq": 100696,
+          "ledger_hash": "sha256:6ceaf79833090f133a491b0839a07a4d3794ac062e9179882579e0fe2c509187"
+        },
+        {
+          "question_id": "intent:1161",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11757",
+          "cell": 5,
+          "establishment": "establishment active",
+          "tick": 1558951,
+          "message_id": "decision:alacripose:d573cb593769f1af",
+          "ledger_seq": 101731,
+          "ledger_hash": "sha256:6c95c4d765b8e3202daa527a685395c011cf93ad2dc16f515b1790193f8c2094"
+        },
+        {
+          "question_id": "intent:1162",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11774",
+          "cell": 6,
+          "establishment": "establishment active",
+          "tick": 1559201,
+          "message_id": "decision:alacripose:d573cb593769f1af",
+          "ledger_seq": 101897,
+          "ledger_hash": "sha256:4acd21f17dbc3ce74cb2276b00b1a60725a88a5de1ebb1667e791922a19e07a5"
+        },
+        {
+          "question_id": "intent:1163",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11791",
+          "cell": 7,
+          "establishment": "establishment active",
+          "tick": 1559451,
+          "message_id": "decision:alacripose:d573cb593769f1af",
+          "ledger_seq": 102087,
+          "ledger_hash": "sha256:ba7c3f77f712f2c1b196e6a0d68701c29b2a0d2820f274f9503b0320ca25623c"
+        },
+        {
+          "question_id": "intent:1164",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11809",
+          "cell": 8,
+          "establishment": "establishment active",
+          "tick": 1559620,
+          "message_id": "decision:alacripose:d573cb593769f1af",
+          "ledger_seq": 102203,
+          "ledger_hash": "sha256:0de0d4df8b76f39f94189c503ab2a3148461ca47366abb6b107c3043099f824b"
+        },
+        {
+          "question_id": "intent:1173",
+          "instrument": null,
+          "verb": "gather",
+          "token": "procedural_gate PASS",
+          "verb_basis": "client:6",
+          "witness": "ev:11905",
+          "cell": 9,
+          "establishment": "establishment active",
+          "tick": 1560238,
+          "message_id": "decision:alacripose:43808f9ba2ab0aeb",
+          "ledger_seq": 102654,
+          "ledger_hash": "sha256:6c78d4983643b34e1b8cebd08ed3faad7418844eaca2540d0ead9cab7f737df4"
+        }
+      ],
+      "ticket": {
+        "id": "ticket:71230e95-3b09-4515-9e3e-6d9269cb9392",
+        "verb": "gather",
+        "purpose": "wish:wish:1119cc04:12",
+        "used_cells": 10,
+        "declared_cells": 10,
+        "closed_why": "window closed at 1562841 with 0/10"
+      },
+      "action": {
+        "verb": "gather",
+        "commitment_id": "commit:644432dd-81a4-4c9f-a4e8-c9b4244210fb"
+      },
+      "postcondition": {
+        "passed": false,
+        "read_back": "run/world/ensouled/work.json",
+        "state": "ABSENT"
+      },
+      "measurement": {
+        "decisions": 10,
+        "cells": 10
+      },
+      "learning": {
+        "skill": "gather"
+      },
+      "mongo": {
+        "database": "secure_shell",
+        "collection": "game_episodes",
+        "document_id": "episode:mod-71230e95",
+        "digest": "sha256:fb86040625a0fd1c06049dedb50fe2753298cb1f82acbeb7697333c2892b4c27"
+      },
+      "created_at": "2026-12-08T00:00:00Z",
+      "state": "planned-not-admitted"
+    }
+  ]
+}
