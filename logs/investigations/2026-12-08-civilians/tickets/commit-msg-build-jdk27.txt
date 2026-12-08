@@ -1,0 +1,15 @@
+Make the build run on the JDK 27 the owner authorizes
+
+gradle.properties pinned a JDK 21 path that no longer exists and a JDK 25 path
+that never existed here, so ./gradlew refused before compiling anything. The
+pins now name the installed Temurin 27 (F:/tools/jdk-27) and the missing
+server_java_home key is gone rather than left pointing at nothing.
+
+Gradle 8.8 cannot read Java 27 class files ("Unsupported class file major
+version 71"), so the wrapper moves to 9.9.2 and loom 1.6-SNAPSHOT to 1.19.7,
+which is the pair that actually configures: measured, "Fabric Loom: 1.19.7"
+then "BUILD SUCCESSFUL". The parity tool also stops printing the store URI with
+its credential in it; the credential is a systemd sealed credential and no
+report may carry it.
+
+Co-Authored-By: Codebuff <noreply@codebuff.com>
