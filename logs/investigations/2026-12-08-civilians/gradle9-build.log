@@ -1,0 +1,196 @@
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :compileGameplayDegrees
+[build] gameplay degrees and Openlock AXIS (report: C:\Users\ala\Documents\ala_civ_bots_prototype\build\reports\gameplay-degrees.txt)
+gameplay degrees -- design phases and compile-time source witnesses
+root: C:\Users\ala\Documents\ala_civ_bots_prototype
+design lineage:
+  base   phases 1-8   8 phase(s), 42 requirement bullet(s)
+  v2     phases 1-8   8 phase(s), 42 requirement bullet(s)
+  v4     phases 1-8   8 phase(s), 42 requirement bullet(s)
+  v5     phases 1-8   8 phase(s), 42 requirement bullet(s)
+  v9     phases 0-8   9 phase(s), 49 requirement bullet(s)
+  v9 adds Phase 0; Phases 1-8 are the gameplay degrees and are retained.
+  source: docs/persistent_city_builder_tower_defense_design_analysis*.md
+
+degree  phase                                      required  held  partial
+   0    Establish the project and release evi...        5     1        2
+        partial: Decide whether this design is a standalone game proposal, a future module for another project, or a research document only. Do not silently conflate it with Rainworld: Coalescence.
+        held: Maintain a stable project vocabulary and separate the Coalescent Nights community identity from the Minecraft project identity.
+        partial: Define save-schema versioning and world-generation migration rules before persistent world content becomes expensive to change.
+        gap: 2 requirement(s) without a source witness
+   1    Prove the defense loop                          7     1        0
+        held: One homebase.
+        gap: 6 requirement(s) without a source witness
+   2    Add maze maps and connected map graph           5     0        0
+        gap: 5 requirement(s) without a source witness
+   3    Add city production                             6     0        2
+        partial: Resource inputs and outputs with typed items, fluids, and energy carriers.
+        partial: Construction and repair with reserved supply.
+        gap: 4 requirement(s) without a source witness
+   4    Add modular homebase and buildcraft             5     0        0
+        gap: 5 requirement(s) without a source witness
+   5    Add expeditions, roguelite rewards, a...        5     0        0
+        gap: 5 requirement(s) without a source witness
+   6    Add ecology and storyteller                     5     0        0
+        gap: 5 requirement(s) without a source witness
+   7    Add automation and advanced logistics           6     0        0
+        gap: 6 requirement(s) without a source witness
+   8    Endless scale and community maps                5     0        0
+        gap: 5 requirement(s) without a source witness
+
+summary: 0/8 gameplay phases complete; 2/8 have any source witness.
+         Phase 0 boundary: 1 held, 2 partial of 5.
+         A source witness is a file+marker at build time, not a live bot run.
+
+ingest -> training -> dynamic verbs (live stores; fixture is drift reference):
+  state   PASS
+  source  live tools/proofs/ingest
+  counts  training=2934; client=1763; frames=559; verbs=1337; sources=client=2742,chat=86,wish=61,speech=38,target=7; clients=Ash=2217,Aab=297,Aaa=197,Aac=31,alacripose=5,Learner2=1,Learner3=1; taught=wander:wander=1700,harvest_tree:harvest=63
+  fixture tools/proofs/ingest state=FAIL
+  drift   FIXTURE_UNAVAILABLE
+  client  Ash motor:2c24c459-3606-4ebe-b4af-752ffddab490 -> decision:Ash:2ce12455e3a7ca5c harvest_tree:harvest (client:57, stands=True); result=SUCCESS; library=harvest
+          training run/world/ensouled/training.jsonl:703 verb_basis=client:57 accepted=True
+  chat    frame:1338928:3 "I will wander." -> wander (frame=wander, basis=lexicon:361, library_count=52)
+  wish    ticket:71230e95-3b09-4515-9e3e-6d9269cb9392 ABSENT wish=wish:1119cc04:12 -> gather_block:gather (basis=client:6, kind=client-training, expected=client:6)
+          frame frame:1556840:23 wish=wish:1119cc04:12 "get 10 stone" verb=get (operator's request, keyed by wish id); identity=True; plan_now=gather_block
+          decision decision:alacripose:e46ea710c41f978f method=gather_block:gather (client:6) cell=0 authorised=True; action="gather block" library=gather; identity=True; completion=ABSENT (closed: window closed at 1562841 with 0/10)
+  check   PASS client result path: src/main/java/dev/ensouled/body/FileMotor.java
+  check   PASS training builder: src/main/java/dev/ensouled/core/TrainingLedger.java
+  check   PASS frame ingestion: src/main/java/dev/ensouled/core/FrameLedger.java
+  check   PASS frame parser: src/main/java/dev/ensouled/core/FrameParser.java
+  check   PASS decision package: src/main/java/dev/ensouled/axis/DecisionPackage.java
+  check   PASS wish ticket: src/main/java/dev/ensouled/work/WorkLedger.java
+  check   PASS wish identity: src/main/java/dev/ensouled/core/FrameLedger.java
+  check   PASS speech gate: tools/residents/src/main.mjs
+  check   PASS dynamic library: tools/residents/src/verbs.mjs
+
+stream projection (durable ledger/training -> run/stream/projection, read-back verified):
+  state   PASS
+  store   files:run/stream/projection (no database opened by the mod)
+  rows    local ledger=419 training=2934; projected events=419 training=2934
+  detail  projection PASS (run/stream/projection/events.jsonl, run/stream/projection/training.jsonl)
+  local ledger rows     419
+  local training rows   2934
+  projected events      419
+  projected training    2934
+
+precursors (source witnesses; never phase credit):
+  survival     held     food and rest routines; not a defense or city-production degree
+  resource     held     gather and make routines; no factory, power, or transport chain
+  social       held     request/give and storage-backed supply; no trade, faction, or city service
+  settlement   held     homebase record, wishes/tickets, and one-block placement; not a built settlement
+  node client  held     the mineflayer body reads exact AXIS packages; it is a client, not a gameplay phase
+
+openlock axis (external; Openlock worktree/store, not this repository):
+  state   BLOCKED
+  detail  exit 1: Traceback (most recent call last):
+  File "C:\Users\ala\Documents\openlock\tools\axis_witness.py", line 734, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "C:\Users\ala\Documents\openlock\tools\axis_witness.py"
+  witness C:\Users\ala\Documents\openlock\tools\axis_witness.py verify --json
+openlock parity (external; optional, writes its own run):
+  state   NOT_RUN
+  detail  pass --openlock-install PATH (or -PopenlockInstall=PATH) to run the install gate
+  witness C:\Users\ala\Documents\openlock\tools\parity_check.py --install PATH --json
+
+> Task :compileJava UP-TO-DATE
+> Task :compilePingWheelExpectations UP-TO-DATE
+> Task :compileProjectLexicon UP-TO-DATE
+> Task :compileProseBaseline UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :jar UP-TO-DATE
+> Task :processIncludeJars UP-TO-DATE
+> Task :remapJar UP-TO-DATE
+> Task :sourcesJar
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources UP-TO-DATE
+> Task :testClasses UP-TO-DATE
+> Task :remapSourcesJar
+> Task :test
+> Task :assemble
+> Task :validateAccessWidener NO-SOURCE
+
+> Task :verifyStore
+projection PASS (run/stream/projection/events.jsonl, run/stream/projection/training.jsonl)
+  local ledger rows     419
+  local training rows   2934
+  projected events      419
+  projected training    2934
+
+> Task :verifyParity
+[build] parity: build, server and bot copies against this worktree
+{
+  "expected": "0.1.0+g2dbc4f10-dirty.src.b7b6f754",
+  "targets": [
+    {
+      "target": "build",
+      "directory": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\build\\libs",
+      "jars": [
+        "ensouled-0.1.0+g2dbc4f10-dirty.src.b7b6f754.jar",
+        "ensouled-0.1.0+g2dbc4f10-dirty.src.c1ed573a.jar",
+        "ensouled-0.1.0+g68ae76eb-dirty.src.a1c9b82e.jar",
+        "ensouled-0.1.0+g68ae76eb-dirty.src.d9bd0b67.jar",
+        "ensouled-0.1.0+g6148841d-dirty.src.96ca89ac.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.96ca89ac.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.ec2e766c.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.77d6d373.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.04277e5b.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.abbf49c0.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.054db78d.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.683d760b.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.a5d6b9d4.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.34453a73.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.6035b735.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.20183e03.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.ac8d4977.jar",
+        "ensouled-0.1.0+g2d04c57b-dirty.src.8ba2c0a5.jar"
+      ],
+      "expected": "0.1.0+g2dbc4f10-dirty.src.b7b6f754",
+      "state": "ok",
+      "detail": "18 builds in output; comparing the newest",
+      "installed": "0.1.0+g2dbc4f10-dirty.src.b7b6f754",
+      "jar": "ensouled-0.1.0+g2dbc4f10-dirty.src.b7b6f754.jar",
+      "sha256": "bade42a3f70efd406c61d100b2db50e59358c0288cefe5f60e53cfbf7ba6d405"
+    },
+    {
+      "target": "server",
+      "directory": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\run\\mods",
+      "jars": [
+        "ensouled-0.1.0+g2dbc4f10-dirty.src.b7b6f754.jar"
+      ],
+      "expected": "0.1.0+g2dbc4f10-dirty.src.b7b6f754",
+      "state": "ok",
+      "detail": "",
+      "installed": "0.1.0+g2dbc4f10-dirty.src.b7b6f754",
+      "jar": "ensouled-0.1.0+g2dbc4f10-dirty.src.b7b6f754.jar",
+      "sha256": "bade42a3f70efd406c61d100b2db50e59358c0288cefe5f60e53cfbf7ba6d405"
+    },
+    {
+      "target": "client",
+      "directory": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\botprofile\\mods",
+      "jars": [
+        "ensouled-0.1.0+g2dbc4f10-dirty.src.b7b6f754.jar"
+      ],
+      "expected": "0.1.0+g2dbc4f10-dirty.src.b7b6f754",
+      "state": "ok",
+      "detail": "",
+      "installed": "0.1.0+g2dbc4f10-dirty.src.b7b6f754",
+      "jar": "ensouled-0.1.0+g2dbc4f10-dirty.src.b7b6f754.jar",
+      "sha256": "bade42a3f70efd406c61d100b2db50e59358c0288cefe5f60e53cfbf7ba6d405"
+    }
+  ],
+  "ok": true
+}
+
+> Task :check
+> Task :build
+
+BUILD SUCCESSFUL in 13s
+16 actionable tasks: 6 executed, 10 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.9.2/userguide/configuration_cache_enabling.html
+build-exit:0
