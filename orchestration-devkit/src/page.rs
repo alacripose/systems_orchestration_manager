@@ -75,7 +75,7 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
         "identity" => {
             let ids = strings_of(value, "ids");
             let mut out = format!(
-                "    <article class=\"msg\">\n      <div class=\"body\"><strong>{}</strong></div>\n",
+                "    <article class=\"msg surface\" data-contour=\"card\">\n      <div class=\"body\"><strong>{}</strong></div>\n",
                 esc(&text_of(value, "heading"))
             );
             for id in ids {
@@ -103,20 +103,22 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
         "chat-log" => "  <main id=\"log\" class=\"log\" aria-live=\"polite\"></main>".to_string(),
         "attachment" => [
             "  <div id=\"attachment\" class=\"attachment\" hidden>",
-            "    <img id=\"attachment-img\" alt=\"The picture you attached\">",
-            "    <button id=\"attachment-drop\" class=\"ghost\" type=\"button\">Remove</button>",
+            "    <div class=\"shot surface\" data-contour=\"card\"><img id=\"attachment-img\" alt=\"The picture you attached\"></div>",
+            "    <button id=\"attachment-drop\" class=\"ghost popit-button surface\" data-contour=\"card\" type=\"button\">Remove</button>",
             "  </div>",
         ]
         .join("\n"),
         "composer" => format!(
             concat!(
-                "  <form id=\"composer\" class=\"composer\" autocomplete=\"off\">\n",
-                "    <label class=\"attach\" title=\"Attach a picture\" aria-label=\"Attach a picture\">\n",
+                "  <form id=\"composer\" class=\"composer surface\" data-contour=\"card\" autocomplete=\"off\">\n",
+                "    <label class=\"attach surface\" data-contour=\"card\" title=\"Attach a picture\" aria-label=\"Attach a picture\">\n",
                 "      <input id=\"file\" type=\"file\" accept=\"image/*\">\n",
                 "      <span aria-hidden=\"true\">+</span>\n",
                 "    </label>\n",
-                "    <textarea id=\"text\" rows=\"1\" placeholder=\"{}\" enterkeyhint=\"send\"\n",
-                "              aria-label=\"{}\"></textarea>\n",
+                "    <div class=\"field surface\" data-contour=\"card\">\n",
+                "      <textarea id=\"text\" rows=\"1\" placeholder=\"{}\" enterkeyhint=\"send\"\n",
+                "                aria-label=\"{}\"></textarea>\n",
+                "    </div>\n",
                 "    <button id=\"send\" class=\"popit-button surface\" data-contour=\"card\" type=\"submit\" aria-label=\"{}\">{}</button>\n",
                 "  </form>"
             ),
@@ -200,11 +202,44 @@ fn head(pins: &serde_json::Value) -> String {
     out
 }
 
+// **No page is admitted without the contour.** A painted element that carries no contour is a rectangle
+// standing in for a family surface, which is the collision the owner named on 2026-12-08: the door used to
+// check only that the page came from its pins, so a page of rectangles passed every gate it had.
+fn contour_contract(html: &str) -> Result<(), String> {
+    if !html.contains("controls.css") {
+        return Err("page-contour-absent: the page does not link the family control sheet".into());
+    }
+    if !html.contains("contour-boot.js") {
+        return Err("page-contour-absent: the page does not load the contour runtime".into());
+    }
+    if !html.contains("data-contour=\"") {
+        return Err("page-contour-absent: no surface carries the family contour".into());
+    }
+    for raw in html.split('<').skip(1) {
+        let Some(end) = raw.find('>') else { continue };
+        let tag = &raw[..end];
+        let Some(class_at) = tag.find("class=\"") else { continue };
+        let start = class_at + 7;
+        let stop = tag[start..].find('"').map(|at| start + at).unwrap_or(tag.len());
+        let class = &tag[start..stop];
+        let family = class
+            .split_whitespace()
+            .any(|name| name == "surface" || name == "popit-button");
+        if family && !tag.contains("data-contour=\"") {
+            let element = tag.split_whitespace().next().unwrap_or("");
+            return Err(format!(
+                "page-surface-without-contour: <{element} class=\"{class}\"> is a rectangle the family contour never shaped"
+            ));
+        }
+    }
+    Ok(())
+}
+
 pub fn render(pins: &serde_json::Value) -> Result<String, String> {
     let mut out = head(pins);
     let header = pins.get("header").cloned().unwrap_or(serde_json::Value::Null);
-    out.push_str("  <header class=\"bar\">\n");
-    out.push_str("    <div class=\"mark\" aria-hidden=\"true\"><span></span></div>\n");
+    out.push_str("  <header class=\"bar surface\" data-contour=\"card\">\n");
+    out.push_str("    <div class=\"mark surface\" data-contour=\"card\" aria-hidden=\"true\"></div>\n");
     out.push_str("    <div class=\"title\">\n");
     out.push_str(&format!("      <h1>{}</h1>\n", esc(&text_of(&header, "title"))));
     out.push_str(&format!(
@@ -273,6 +308,7 @@ pub fn render(pins: &serde_json::Value) -> Result<String, String> {
         }
     }
     out.push_str("</body>\n</html>\n");
+    contour_contract(&out)?;
     Ok(out)
 }
 
