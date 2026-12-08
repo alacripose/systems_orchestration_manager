@@ -106,13 +106,13 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
         "code-panel" => [
             "  <section id=\"code\" class=\"code\" hidden aria-label=\"Code mode\">",
             "    <div class=\"code-row\">",
-            "      <input id=\"code-path\" class=\"mono\" type=\"text\" placeholder=\"/srv/basement-chat/data/note.txt\" aria-label=\"File path\" autocomplete=\"off\" spellcheck=\"false\">",
+            "      <div class=\"field surface\" data-contour=\"card\"><input id=\"code-path\" class=\"mono\" type=\"text\" placeholder=\"/srv/basement-chat/data/note.txt\" aria-label=\"File path\" autocomplete=\"off\" spellcheck=\"false\"></div>",
             "      <button id=\"code-read\" class=\"ghost popit-button surface\" data-contour=\"card\" type=\"button\">Read</button>",
             "      <button id=\"code-save\" class=\"ghost popit-button surface\" data-contour=\"card\" type=\"button\">Save</button>",
             "    </div>",
-            "    <textarea id=\"code-text\" class=\"mono\" rows=\"10\" spellcheck=\"false\" aria-label=\"File contents\"></textarea>",
+            "    <div class=\"field surface\" data-contour=\"card\"><textarea id=\"code-text\" class=\"mono\" rows=\"10\" spellcheck=\"false\" aria-label=\"File contents\"></textarea></div>",
             "    <div class=\"code-row\">",
-            "      <input id=\"code-command\" class=\"mono\" type=\"text\" placeholder=\"hostname\" aria-label=\"Command\" autocomplete=\"off\" spellcheck=\"false\">",
+            "      <div class=\"field surface\" data-contour=\"card\"><input id=\"code-command\" class=\"mono\" type=\"text\" placeholder=\"hostname\" aria-label=\"Command\" autocomplete=\"off\" spellcheck=\"false\"></div>",
             "      <button id=\"code-run\" class=\"ghost popit-button surface\" data-contour=\"card\" type=\"button\">Run</button>",
             "    </div>",
             "    <pre id=\"code-out\" class=\"code-out mono\" aria-live=\"polite\"></pre>",
@@ -141,7 +141,10 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
                 "  </form>\n",
                 // The waiting line: the one thing that moves while a reply is in flight. It is markup the door
                 // renders, not something a page author adds by hand.
-                "  <p id=\"busy\" class=\"busy\" role=\"status\" aria-live=\"polite\" hidden><span class=\"busy-square\" data-contour=\"card\" aria-hidden=\"true\"></span>waiting for the model</p>"
+                // The waiting mark is the one surface that carries no contour, and on purpose: the contour
+                // material fills whatever it is attached to, so a contoured spinner paints as a solid block and
+                // stops reading as movement. It is decorative and aria-hidden, so no role is lost by its absence.
+                "  <p id=\"busy\" class=\"busy\" role=\"status\" aria-live=\"polite\" hidden><span class=\"busy-square\" data-contour-exempt=\"true\" aria-hidden=\"true\"></span>waiting for the model</p>"
             ),
             esc(&text_of(value, "placeholder")),
             esc(&text_of(value, "label")),
