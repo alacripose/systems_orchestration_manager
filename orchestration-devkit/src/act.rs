@@ -769,13 +769,21 @@ pub fn selftest() -> Vec<CheckRow> {
         detail: undeclared["refusal"].to_string(),
     });
 
-    // A declared root is refused for a ticket that does not name it, and admitted for one that does.
+    // A declared root is refused for a ticket that does not name it, and admitted for one that does. The
+    // probe has to be a root outside the office: an ordinary ticket is admitted anywhere inside the office,
+    // so a root declared here would be admitted for the wrong reason and prove nothing.
+    let office_root = OFFICE.replace('\\', "/").trim_end_matches('/').to_ascii_lowercase();
     let declared_rows = std::fs::read_to_string(PathBuf::from(OFFICE).join(SCOPE_FILE)).ok()
         .and_then(|text| serde_json::from_str::<Value>(&text).ok())
         .and_then(|value| value["projects"].as_object().and_then(|projects| {
-            projects.iter().next().map(|(name, entry)| {
-                (name.clone(), entry["root"].as_str().unwrap_or("").to_string())
-            })
+            projects.iter()
+                .find(|(_, entry)| {
+                    let root = entry["root"].as_str().unwrap_or("").replace('\\', "/").to_ascii_lowercase();
+                    !root.is_empty() && !root.starts_with(&office_root)
+                })
+                .map(|(name, entry)| {
+                    (name.clone(), entry["root"].as_str().unwrap_or("").to_string())
+                })
         }));
     if let Some((project, root)) = declared_rows {
         let probe = format!("{}/AGENTS.md", root.trim_end_matches('/'));
