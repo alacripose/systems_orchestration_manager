@@ -1,0 +1,44 @@
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :compileJava
+
+> Task :compilePingWheelExpectations
+ping_wheel_ingest: 166 entries / 110 concepts / 21 triggers -> C:\Users\ala\Documents\ala_civ_bots_prototype\tools\proofs\ping_wheel\expectations.json
+ping_wheel_ingest: 151 word(s) -> C:\Users\ala\Documents\ala_civ_bots_prototype\tools\ping_wheel_lexicon.tsv (basis=expected, conclusive=false)
+
+> Task :compileProjectLexicon
+prose_ingest_mods: 9106 word(s) from 32 mod tree(s) -> C:\Users\ala\Documents\ala_civ_bots_prototype\tools\project_lexicon.tsv
+prose_ingest_mods: provenance -> C:\Users\ala\Documents\ala_civ_bots_prototype\tools\project_lexicon.report.json
+
+> Task :compileProseBaseline
+prose_compile: merged 33091 word(s) from C:\Users\ala\Documents\ala_civ_bots_prototype\tools\mod_lexicon.tsv (25014 new)
+prose_compile: merged 9106 word(s) from C:\Users\ala\Documents\ala_civ_bots_prototype\tools\project_lexicon.tsv (27081 new)
+prose_compile: merged 20762 word(s) from C:\Users\ala\Documents\ala_civ_bots_prototype\tools\shploingus_lexicon.tsv (33988 new)
+prose_compile: merged 32450 word(s) from C:\Users\ala\Documents\ala_civ_bots_prototype\tools\shploingus_md_lexicon.tsv (49760 new)
+prose_compile: merged 151 word(s) from C:\Users\ala\Documents\ala_civ_bots_prototype\tools\ping_wheel_lexicon.tsv (49769 new)
+prose_compile: 119324 attested word(s) -> C:\Users\ala\Documents\ala_civ_bots_prototype\src\main\resources\ensouled\prose_lexicon.tsv
+prose_compile: 8 verb(s) from 121501 claim(s) -> C:\Users\ala\Documents\ala_civ_bots_prototype\src\main\resources\ensouled\prose_baseline.tsv
+prose_compile: 82541 spoken claim(s) ingested -> C:\Users\ala\Documents\ala_civ_bots_prototype\src\main\resources\ensouled\prose_claims.tsv
+prose_compile: 1337 action verb(s) induced from 121501 claim quote(s) -> C:\Users\ala\Documents\ala_civ_bots_prototype\src\main\resources\ensouled\prose_verbs.tsv
+prose_compile: 86 cue(s) over 8 shape(s) -> C:\Users\ala\Documents\ala_civ_bots_prototype\src\main\resources\ensouled\prose_cues.tsv
+
+> Task :processResources
+> Task :classes
+> Task :compileTestJava
+> Task :processTestResources
+> Task :testClasses
+> Task :test
+
+[Incubating] Problems report is available at: file:///C:/Users/ala/Documents/ala_civ_bots_prototype/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 5m 7s
+8 actionable tasks: 8 executed
+test2-exit:0
