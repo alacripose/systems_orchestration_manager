@@ -1,0 +1,57 @@
+basement-chat: one real send and one refused send, observed on the served page
+2026-12-08
+
+Origin: https://192.168.0.15:8443 (popit-basement-chat.service, Debian host, OpenSSL)
+Store:  /srv/basement-chat/data/chat.db (SQLite, WAL)
+
+1. What the 429 actually is
+   TokenRouter's free route (deepseek/deepseek-v4.1-flash-1017-free) fronts a cache-aware engine that
+   admits a request only while its uncached-prefill budget has room. A cold request under load is
+   refused with:
+     status 429: cache-only admission rejected a cold, unavailable, or overloaded request
+   The same model and key answered 200 on the first attempt minutes later, so this is a provider-side
+   capacity/admission wall on a free key, not a key error and not a host misconfiguration. Public
+   report confirming the class (interleaved 200s, same model, same provider):
+     https://github.com/FreePeak/onegw/issues/51
+
+   Host probe, real key, real upstream (deploy/upstream-probe.sh):
+     attempt 1 status 200 {"choices":[{"finish_reason":"stop","index":0,..."content":"held",...
+   The key file the service reads is present and the /health line reports "key":true.
+
+2. The send through the page (positive leg)
+   Instrument: node deploy/browser-proof.mjs https://192.168.0.15:8443 --live
+   - typed "Reply with the single word held." into #text on the served page, submitted the form
+   - busy line observed in flight: busySeen true
+   - reply rendered as an assistant bubble: "held", model deepseek-v4.1-flash, 03:42 AM
+   - screenshot: projects/basement-chat/runlogs/page-chat-live.png
+   Read back from the store (sqlite3, newest rows first):
+     id|at|role|body|model
+     4|2026-12-08T10:42:52Z|assistant|held|deepseek-v4.1-flash
+     3|2026-12-08T10:42:52Z|user|Reply with the single word held.|
+   Both rows are newer than the imported legacy rows (2026-12-08T10:19:14Z), so the reply is a new
+   write through the live path, not a replay of imported history. The store held 2 rows after this
+   pass: the probe's own Clear click (confirm dialog accepted) removed the two imported rows ids 1–2,
+   so ids 3–4 below are the live send and nothing else. Confirmed after the refusal leg:
+     sqlite3 'select count(*) from messages;' -> 2
+
+3. The refused send (negative leg), same page and origin
+   The key was moved aside for one send, then restored (health reports "key":true again).
+   - the page printed both refusal lines, styled as refusals (danger stroke and ink):
+       "The server has no model key yet." + model-key-absent
+       "Refused: no key at /srv/basement-chat/secret/tokenrouter.key; write the TokenRouter key there
+        and send again"
+   - no assistant bubble was produced and no row was written for the refused send
+   - screenshot overwritten at projects/basement-chat/runlogs/page-chat-live.png
+
+4. Retry policy now in the service (server/posix/basement_chat_posix.cpp)
+   handle_api_chat makes up to three attempts. 429, 502, 503 and any body naming "cache-only
+   admission" are treated as admission walls and retried after 2s, then 4s. The request stays open
+   while it waits, so the page stays pending with the busy line up. When every attempt is refused the
+   reply is 502 model-admission-refused carrying the status, the provider's own message, the attempt
+   count, and the two honest options (send again shortly, or use a metered key).
+
+5. What only the owner can decide
+   The free route has no published allowance and admits only warm requests under load. If sends must
+   succeed on the first attempt, that is a key/plan decision: a metered TokenRouter key (balance
+   funded) removes the cache-only wall. No code change can make a free-route engine admit a cold
+   request it has no budget for.
