@@ -1,0 +1,26 @@
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :compileJava UP-TO-DATE
+> Task :compilePingWheelExpectations UP-TO-DATE
+> Task :compileProjectLexicon UP-TO-DATE
+> Task :compileProseBaseline UP-TO-DATE
+> Task :processResources
+> Task :classes
+> Task :compileTestJava UP-TO-DATE
+> Task :processTestResources UP-TO-DATE
+> Task :testClasses UP-TO-DATE
+> Task :test
+
+[Incubating] Problems report is available at: file:///C:/Users/ala/Documents/ala_civ_bots_prototype/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.9.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 6s
+8 actionable tasks: 2 executed, 6 up-to-date
+test3-exit:0
