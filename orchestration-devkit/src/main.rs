@@ -332,25 +332,33 @@ fn main() {
             let mut out = String::new();
             let mut check = false;
             let mut fixture = String::new();
+            // `--audit` applies the same contract to a page another writer rendered, so the rule covers family
+            // pages the door did not emit.
+            let mut audit = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--pins" => pins = rest.next().cloned().unwrap_or_default(),
                     "--out" => out = rest.next().cloned().unwrap_or_default(),
                     "--check" => check = true,
+                    "--audit" => audit = rest.next().cloned().unwrap_or_default(),
                     // A named fixture renders the failure the door must refuse, so the refusal can be run
                     // against real markup instead of being trusted as a branch.
                     "--fixture" => fixture = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
-            if pins.is_empty() || out.is_empty() {
+            if (pins.is_empty() || out.is_empty()) && audit.is_empty() {
                 eprintln!(
-                    "usage: devkit-example page --pins <json> --out <html> [--check] [--fixture surface-without-contour]"
+                    "usage: devkit-example page --pins <json> --out <html> [--check] [--fixture surface-without-contour]\n       devkit-example page --audit <html>"
                 );
                 std::process::exit(2);
             }
-            let result = page::run_with(&pins, &out, check, &fixture);
+            let result = if audit.is_empty() {
+                page::run_with(&pins, &out, check, &fixture)
+            } else {
+                page::audit(&audit)
+            };
             let answer = serde_json::json!({
                 "held": result.held,
                 "refusal": result.refusal,
