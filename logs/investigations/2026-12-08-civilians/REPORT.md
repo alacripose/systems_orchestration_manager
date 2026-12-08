@@ -22,10 +22,15 @@ Every finding carries one of: **Observed** (I read or measured it), **Documented
    blocked 27, designed 2, owed 1** — measured by `grep -c` today, and identical to the 2026-11-29 probe,
    while `popit-shell` has moved to `cfa81a0`. The doctrine document citing it reports *30 blocked, 8
    partial* (`popit-shell/docs/civilians-from-openlock-brief.md:5`) — **contradicted by the register it cites**.
-3. **All six memory planes are blocked** in the register, and all six are named in the doctrine as the
-   thing that must not be stateless (`civilians-from-openlock-brief.md` §3 item 3;
-   `deadlock-model-forge/docs/openlock_thread_consolidated_brief.md:791-810`). This is the central
-   unresolved question of the investigation (§9, child CHILD-CIV-01).
+3. **The memory/identity question is now settled, and the register is wrong for four of the seven rows.**
+   Verdicts in `verdicts-memory-and-identity.md`, each against the requirement document the register cites
+   (`V4` §7.1 line 501, §7.2 line 522): durable identity **partial** (row says blocked; `AgentIdentity.java:10-17`
+   plus `MindPersistence.save/restore` and the append-only `MindJournal`), working **partial** (row too
+   strict: `Intention`/`IntentionState`), episodic **partial** (row stale on location: `Episode.java:6-15`),
+   semantic **absent** (row correct), procedural **implemented** (row wrong: `SkillDefinition.java:9-17`
+   preconditions/postconditions/failureModes), social **absent as specified** (row correct), autobiographical
+   **absent** (row correct). The register measures **Popit's surface** while its `status` column reads as a
+   family statement.
 4. **Implementation exists outside the register's view.** `ala_civ_bots_prototype` (`897dcda`, 79 dirty)
    ships 194 Java files including `core/EpisodicMemory.java`, `core/AxisReadings.java` and
    `axis/{AxisGate,AxisProof,AxisVocabulary}.java`; `laya-cua-agent` implements a typed lifecycle with
@@ -132,11 +137,11 @@ Sourced from the register (Observed, measured today) and cross-checked against s
 
 | Capability | Status | Evidence |
 |---|---|---|
-| Durable identity / AgentId | blocked | register `durable-identity`; `civilians.json` `identities: {}` |
+| Durable identity / AgentId | **partial** (register says blocked) | `verdicts-memory-and-identity.md` §1: `AgentIdentity.java:10-17`, `MindPersistence.java:23-34,121`, `MindJournal.java:22-32`, `ContinuityLedger.java:22-35`; Popit's `civilians.json:3` `identities: {}` |
 | Being record (civilian/pilot/god/mob/plant) | blocked | register `being-record`, `being-*` group |
 | Five needs, needs-first care, failure ladder | wired | register rows `five-needs`, `needs-first-care`, `failure-ladder` |
 | Work lifecycle, life steps, decision ledger, confidence gate, duration chain | wired | register `governance`/`life` rows; `civilian_features.py:313-471` |
-| Six memory planes | **all blocked** | register `memory-*` ×6 |
+| Six memory planes | **3 partial, 1 implemented, 3 absent** | `verdicts-memory-and-identity.md`: working partial · episodic partial · semantic absent · procedural implemented · social absent · autobiographical absent |
 | Per-lane memory | partial | register `per-lane-memory` |
 | Affect wheel with radius and drift | partial | register `affect-wheel` (36 paths, no radius/drift) |
 | Contracts (seven fields) | partial | `civilians-contracts.md` "base contract… not routable yet"; `contract()` at `civilian_features.py:421` |
@@ -158,8 +163,8 @@ Sourced from the register (Observed, measured today) and cross-checked against s
 
 | # | Drift | Kind | Direction |
 |---|---|---|---|
-| D1 | Register says memory planes blocked; Java has `EpisodicMemory.java` and 28 `social` mentions | Contradicted | unresolved |
-| D2 | Brief reports 30 blocked/8 partial; register measures 27/11 | Contradicted | register is the instrument; brief is stale |
+| D1 | Register says memory planes blocked; Java carries episodic, procedural and identity records | Contradicted | **resolved**: verdicts in `verdicts-memory-and-identity.md` |
+| D2 | Brief reports 30 blocked/8 partial; register measures 27/11 at `popit-shell` `cfa81a0` (register sha256 `4fd09a3f…`) | Contradicted | register is the instrument; brief is stale — counts recorded at a pin in `verdicts-memory-and-identity.md` |
 | D3 | Pins in `FAMILY-PROJECT-AUDIT.md`/`CURRENT-EVIDENCE.md` differ from checkouts | Observed | pins stale |
 | D4 | `civilian-restore` has no revision; `laya-cua-agent` no repository | Observed | unversioned record |
 | D5 | Being-store ruling (2026-11-29, `/srv/beings/civ01`) vs `being-record` blocked | Contradicted | doctrine moved, registry did not |
