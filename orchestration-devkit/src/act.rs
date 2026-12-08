@@ -41,19 +41,20 @@ use std::path::{Path, PathBuf};
 /// The office root, which is the boundary an act may not leave.
 pub const OFFICE: &str = "F:/Documents/systems_orchestration_manager";
 
-/// Refuse a path outside the office.
-///
-/// Checked lexically and before anything is opened, so a path outside the root is never touched even to test
-/// whether it exists. `work-outside-devkit` is the name the owner gave this.
-pub fn inside(path: &str) -> Result<PathBuf, String> {
-    let root = PathBuf::from(OFFICE);
-    let joined = if Path::new(path).is_absolute() {
-        PathBuf::from(path)
-    } else {
-        root.join(path)
-    };
+/// The declared scope, inside the office. A project root that is not in this file cannot be reached by any
+/// ticket, and a ticket that names a project the file does not hold is refused by name.
+pub const SCOPE_FILE: &str = "orchestration-devkit/scope/projects.json";
+
+#[derive(Clone)]
+struct Declared {
+    name: String,
+    root: PathBuf,
+}
+
+/// Lexical normalisation. `..` is resolved before any comparison, so `../../x` cannot spell its way in.
+fn normalise(path: &Path) -> PathBuf {
     let mut parts: Vec<std::ffi::OsString> = Vec::new();
-    for component in joined.components() {
+    for component in path.components() {
         match component {
             std::path::Component::ParentDir => {
                 parts.pop();
@@ -66,10 +67,184 @@ pub fn inside(path: &str) -> Result<PathBuf, String> {
     for part in parts {
         normalised.push(part);
     }
-    if !normalised.starts_with(&root) {
-        return Err(format!("scope-out: {} is outside the office root", normalised.display()));
+    normalised
+}
+
+/// The canonical path where the target exists. Windows returns a verbatim prefix; it is stripped so a
+/// resolved path compares to a declared root the way a person writes it.
+fn canonical(path: &Path) -> PathBuf {
+    match std::fs::canonicalize(path) {
+        Ok(canonical) => PathBuf::from(
+            canonical.to_string_lossy().trim_start_matches(r"\\?\").to_string(),
+        ),
+        Err(_) => path.to_path_buf(),
     }
-    Ok(normalised)
+}
+
+/// A write target may not exist yet, so the nearest existing parent is resolved and the name reattached.
+fn resolved_target(path: &Path) -> PathBuf {
+    if path.exists() {
+        return canonical(path);
+    }
+    if let (Some(parent), Some(name)) = (path.parent(), path.file_name()) {
+        let parent = canonical(parent);
+        if parent.exists() {
+            return parent.join(name);
+        }
+    }
+    path.to_path_buf()
+}
+
+/// Read the declaration once per process. A missing file means the office only, which keeps a fresh
+/// checkout working.
+///
+/// The roots are kept as written and normalised **without** canonicalisation. Canonicalising every declared
+/// root on every act made one act wait on every project: a root on a drive that is slow or asleep stalled the
+/// whole kit at no CPU cost, which is how a read of one family project looked like a hang. Only the row a path
+/// actually falls under is resolved, and only to answer whether it is a directory.
+fn declared() -> Result<&'static Vec<Declared>, String> {
+    static DECLARED: std::sync::OnceLock<Result<Vec<Declared>, String>> = std::sync::OnceLock::new();
+    DECLARED.get_or_init(load_declared).as_ref().map_err(Clone::clone)
+}
+
+fn load_declared() -> Result<Vec<Declared>, String> {
+    let file = PathBuf::from(OFFICE).join(SCOPE_FILE);
+    let text = match std::fs::read_to_string(&file) {
+        Ok(text) => text,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(error) => return Err(format!("scope-file-invalid: {SCOPE_FILE} could not be read ({error})")),
+    };
+    let value: Value = serde_json::from_str(&text)
+        .map_err(|error| format!("scope-file-invalid: {SCOPE_FILE} is not JSON ({error})"))?;
+    if value.get("schema").and_then(Value::as_str) != Some("popit.devkit-scope/1") {
+        return Err(format!("scope-file-invalid: {SCOPE_FILE} does not declare popit.devkit-scope/1"));
+    }
+    let projects = value.get("projects").and_then(Value::as_object)
+        .ok_or_else(|| format!("scope-file-invalid: {SCOPE_FILE} holds no projects object"))?;
+    let mut rows = Vec::new();
+    for (name, entry) in projects {
+        let root = entry.get("root").and_then(Value::as_str)
+            .ok_or_else(|| format!("scope-file-invalid: {name} has no root"))?;
+        rows.push(Declared {
+            name: name.clone(),
+            root: normalise(Path::new(root)),
+        });
+    }
+    Ok(rows)
+}
+
+/// True when a path names the declaration itself.
+///
+/// The declaration is owner-authored. The kit refuses to write it under an ordinary ticket, which stops
+/// an accidental widening. It is a string comparison, not a signature, so it does not stop a determined
+/// act. The limit is named here rather than implied.
+pub(crate) fn is_scope_file(path: &str) -> bool {
+    let target = resolved_target(&normalise(&if Path::new(path).is_absolute() {
+        PathBuf::from(path)
+    } else {
+        PathBuf::from(OFFICE).join(path)
+    }));
+    target == canonical(&PathBuf::from(OFFICE).join(SCOPE_FILE))
+}
+
+/// The project a ticket reaches, written `T-...@project`.
+fn project_from_ticket(ticket: &str) -> Option<String> {
+    ticket.rsplit_once('@')
+        .map(|(_, project)| project.trim().to_string())
+        .filter(|project| !project.is_empty())
+}
+
+/// Refuse a path outside the office and every declared project.
+///
+/// The order matters. A ticket naming an undeclared project is refused first, so that refusal is reachable
+/// whether or not the path is inside the office. A declared root is then admitted only for a ticket naming
+/// that project. Everything else stays `scope-out`, which is the name the owner gave this.
+pub fn inside(path: &str, ticket: &str) -> Result<PathBuf, String> {
+    let office = canonical(&PathBuf::from(OFFICE));
+    let joined = if Path::new(path).is_absolute() {
+        PathBuf::from(path)
+    } else {
+        PathBuf::from(OFFICE).join(path)
+    };
+    let normalised = resolved_target(&normalise(&joined));
+    let declared = declared()?;
+    let named = project_from_ticket(ticket);
+
+    if let Some(ref project) = named {
+        if !declared.iter().any(|row| &row.name == project) {
+            return Err(format!(
+                "project-not-declared: ticket names {project}, which {SCOPE_FILE} does not hold"
+            ));
+        }
+    }
+        if under(&normalised, &office) {
+        return Ok(normalised);
+    }
+    for row in declared {
+        if under(&normalised, &row.root) {
+            if named.as_deref() != Some(row.name.as_str()) {
+                return Err(format!(
+                    "ticket-does-not-name-the-project: {} is under {}, and the ticket names {:?}",
+                    normalised.display(),
+                    row.name,
+                    named
+                ));
+            }
+            if !row.root.is_dir() {
+                return Err(format!(
+                    "project-root-unreadable: {} for {} is not a directory",
+                    row.root.display(),
+                    row.name
+                ));
+            }
+            return Ok(normalised);
+        }
+    }
+    Err(format!(
+        "scope-out: {} is outside the office root and every declared project",
+        normalised.display()
+    ))
+}
+
+/// Whether `path` is `root` or below it, compared the way Windows compares: case-insensitively, with either
+/// separator. A boundary is a component boundary, so `F:/mods` does not admit `F:/mods-archive`.
+fn under(path: &Path, root: &Path) -> bool {
+    let clean = |value: &Path| {
+        value.to_string_lossy().replace('\\', "/").to_lowercase()
+    };
+    let path = clean(path);
+    let mut root = clean(root);
+    while root.ends_with('/') {
+        root.pop();
+    }
+    if root.is_empty() {
+        return false;
+    }
+    path == root || path.starts_with(&(root.clone() + "/"))
+}
+
+/// Whether a path is inside the installed MSVC or Windows SDK toolchain.
+fn is_toolchain_path(path: &str) -> bool {
+    let normal = path.replace('\\', "/").to_lowercase();
+    normal.starts_with("c:/program files/microsoft visual studio/")
+        || normal.starts_with("c:/program files (x86)/windows kits/")
+}
+
+/// The refusal code for a path refusal, in one place so the gate and the door cannot drift.
+pub(crate) fn refusal_code(refusal: &str) -> &'static str {
+    if refusal.starts_with("project-not-declared") {
+        "project-not-declared"
+    } else if refusal.starts_with("ticket-does-not-name-the-project") {
+        "ticket-does-not-name-the-project"
+    } else if refusal.starts_with("project-root-unreadable") {
+        "project-root-unreadable"
+    } else if refusal.starts_with("scope-file-invalid") {
+        "scope-file-invalid"
+    } else if refusal.starts_with("run-script") {
+        "run-script-arg-outside-office"
+    } else {
+        "scope-out"
+    }
 }
 
 /// The ticket gate. Every act in this module passes through it first.
@@ -90,7 +265,7 @@ pub fn read(path: &str, ticket: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
-    let target = match inside(path) {
+    let target = match inside(path, ticket) {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
@@ -123,10 +298,14 @@ pub fn write(path: &str, content: &str, ticket: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
-    let target = match inside(path) {
+    let target = match inside(path, ticket) {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
+    if is_scope_file(&target.display().to_string()) {
+        return json!({ "held": false, "refusal": "scope-declaration-immutable",
+                       "detail": "the declared scope is owner-authored; edit it with the editor and a claim row" });
+    }
     if let Some(parent) = target.parent() {
         let _ = std::fs::create_dir_all(parent);
     }
@@ -154,7 +333,7 @@ pub fn list(path: &str, ticket: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
-    let target = match inside(path) {
+    let target = match inside(path, ticket) {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
@@ -197,12 +376,21 @@ pub fn search(pattern: &str, path: &str, ticket: &str) -> Value {
     if pattern.trim().is_empty() {
         return json!({ "held": false, "refusal": "search-needs-a-pattern" });
     }
-    let target = match inside(path) {
+    let target = match inside(path, ticket) {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
     let mut hits: Vec<Value> = Vec::new();
-    collect_hits(&target, pattern, &mut hits, 0);
+    let mut visited = 0usize;
+    // The read is budgeted, not just the file: a family tree carries a dist and a runlogs that are mostly
+    // assets, and reading them all is what made a search take half a minute to answer with nothing.
+    let mut budget = 48usize * 1024 * 1024;
+    // A ceiling in time as well as bytes. A tree with a large runlogs answers in seconds or says it was cut;
+    // it never sits there at no CPU while a person waits for a prompt that already looks broken.
+    let started = std::time::Instant::now();
+    let deadline = started + std::time::Duration::from_secs(8);
+    let mut capped = false;
+    collect_hits(&target, pattern, &mut hits, 0, &mut visited, &mut budget, deadline, &mut capped);
     let digest = digest_of(
         hits.iter().map(|hit| hit.to_string()).collect::<Vec<_>>().join("\n").as_bytes(),
     );
@@ -213,13 +401,20 @@ pub fn search(pattern: &str, path: &str, ticket: &str) -> Value {
         "root": target.display().to_string(),
         "hits": hits.iter().take(200).cloned().collect::<Vec<_>>(),
         "count": hits.len(),
+        "truncated": capped,
+        "seconds": (started.elapsed().as_secs_f64() * 1000.0).round() / 1000.0,
         "digest": digest,
         "ticket": ticket,
     })
 }
 
-fn collect_hits(path: &Path, pattern: &str, out: &mut Vec<Value>, depth: usize) {
+fn collect_hits(path: &Path, pattern: &str, out: &mut Vec<Value>, depth: usize, visited: &mut usize,
+                budget: &mut usize, deadline: std::time::Instant, capped: &mut bool) {
     if depth > 6 || out.len() >= 200 {
+        return;
+    }
+    if *visited >= 20000 || *budget == 0 || std::time::Instant::now() > deadline {
+        *capped = true;
         return;
     }
     if path.is_dir() {
@@ -230,10 +425,43 @@ fn collect_hits(path: &Path, pattern: &str, out: &mut Vec<Value>, depth: usize) 
             if matches!(name, "target" | "__pycache__" | ".git" | "node_modules") {
                 continue;
             }
-            collect_hits(&child, pattern, out, depth + 1);
+            // A link is not walked: it is how a tree reaches a share that can block, or reaches itself.
+            if entry.file_type().map(|kind| kind.is_symlink()).unwrap_or(false) {
+                continue;
+            }
+            collect_hits(&child, pattern, out, depth + 1, visited, budget, deadline, capped);
         }
         return;
     }
+    *visited += 1;
+    // Only a regular file is text. A family tree carries pictures and archives by the hundred, and it also
+    // carries things that are not files at all: a FIFO under `runlogs` opens and blocks with no CPU spent, which
+    // is what made a search over a real project look like a hang. A link is not followed either, so a loop
+    // cannot be walked and a share that is asleep cannot be reached through one.
+    let Ok(meta) = std::fs::symlink_metadata(path) else { return };
+    if !meta.file_type().is_file() {
+        return;
+    }
+    if meta.len() > 2 * 1024 * 1024 {
+        return;
+    }
+    // Only text is read, and only the kinds a person would grep. A family tree carries pictures, archives,
+    // compiled assets and cloud placeholders; opening one costs a download and can stall, which is why a
+    // search that read everything answered in half a minute with nothing. A file with no extension is kept,
+    // because that is how AGENTS, Dockerfile and a family's own named files arrive.
+    const TEXT: [&str; 26] = ["rs", "py", "js", "mjs", "ts", "jsx", "tsx", "json", "jsonl", "md", "txt",
+                              "html", "htm", "css", "toml", "yml", "yaml", "cs", "c", "h", "hpp", "cpp",
+                              "ps1", "sh", "lua", "go"];
+    let extension = path.extension().and_then(|value| value.to_str()).unwrap_or("").to_lowercase();
+    if !extension.is_empty() && !TEXT.contains(&extension.as_str()) {
+        return;
+    }
+    let length = meta.len() as usize;
+    if length > *budget {
+        *capped = true;
+        return;
+    }
+    *budget -= length;
     let Ok(text) = std::fs::read_to_string(path) else { return };
     for (index, line) in text.lines().enumerate() {
         if line.contains(pattern) {
@@ -255,8 +483,11 @@ pub fn run(program: &str, args: &[String], ticket: &str) -> Value {
         return json!({ "held": false, "refusal": refusal });
     }
     let lowered = program.to_lowercase();
-    // A Python program is refused by name, not filtered.
-    if lowered.ends_with(".py") || lowered.contains("python") {
+    // A Python program is refused by name, not filtered. There is no exception and no named project door: a
+    // door that admitted one writer's modes would be a Python execution surface with fewer conditions than the
+    // register carries, which the owner refused. A snippet package is read, not run.
+    let is_python = lowered.ends_with(".py") || lowered.contains("python");
+    if is_python {
         return json!({ "held": false, "refusal": "python-execution-surface-refused",
                        "detail": format!("{program} would be an execution surface") });
     }
@@ -266,6 +497,135 @@ pub fn run(program: &str, args: &[String], ticket: &str) -> Value {
         return json!({ "held": false, "refusal": "python-shell-refused",
                        "detail": format!("{program} is a shell; this runner runs programs") });
     }
+    // A declared scope for four tools with an open program door is not a boundary, and a deny list of
+    // interpreters was still a list of guesses. The kit now runs a small read-only allowlist: an
+    // inspector can be reasoned about, while an interpreter or a launcher can carry a path inside its own
+    // text where no path check can see it. A program not on this list is refused by name.
+    let base = Path::new(program)
+        .file_name()
+        .and_then(|name| name.to_str())
+        .unwrap_or(program)
+        .to_lowercase();
+    const INSPECTORS: [&str; 6] = ["git", "git.exe", "sha256sum", "sha256sum.exe", "where", "where.exe"];
+    // The kit runs the compiler and the artifacts it produces, because a kit that can write a project but not build
+    // or test it cannot tell a working project from a plausible one. That is a wider door than an inspector, and it
+    // is named as a guardrail rather than a sandbox: a build artifact executes project code, so the path boundary
+    // stops an accidental reach, not a hostile program.
+    let is_compiler = matches!(base.as_str(), "cl" | "cl.exe");
+    let is_build_artifact = if base.ends_with(".exe") && (program.contains('/') || program.contains('\\')) {
+        match inside(program, ticket) {
+            Ok(target) => target.to_string_lossy().replace('\\', "/").contains("/build/"),
+            Err(_) => false,
+        }
+    } else {
+        false
+    };
+    if !INSPECTORS.contains(&base.as_str()) && !is_compiler && !is_build_artifact {
+        return json!({ "held": false, "refusal": "run-script-program-refused",
+                       "detail": format!("{program} is neither an inspector nor a compiler nor a build artifact under the office") });
+    }
+    // `git` is on the allowlist, but git is dual-use: the subcommand decides whether it writes. The door
+    // runs the read-only subcommands only, and skips the flags that take a value so the subcommand is the
+    // first argument that is neither a flag nor a flag value.
+    if base.starts_with("git") {
+        const READ_ONLY: [&str; 9] = ["rev-parse", "status", "log", "show", "diff", "ls-files",
+            "cat-file", "describe", "for-each-ref"];
+        let mut index = 0;
+        let mut subcommand: Option<&str> = None;
+        while index < args.len() {
+            let argument = args[index].as_str();
+            if matches!(argument, "-C" | "-c" | "--git-dir" | "--work-tree" | "--namespace" | "--exec-path") {
+                index += 2;
+                continue;
+            }
+            if argument.starts_with('-') {
+                index += 1;
+                continue;
+            }
+            subcommand = Some(argument);
+            break;
+        }
+        if let Some(subcommand) = subcommand {
+            if !READ_ONLY.contains(&subcommand) {
+                return json!({ "held": false, "refusal": "run-script-subcommand-refused",
+                               "detail": format!("git {subcommand} can write; the door runs read-only git subcommands") });
+            }
+        }
+        for argument in args {
+            if argument == "--output" || argument.starts_with("--output=") {
+                return json!({ "held": false, "refusal": "run-script-flag-refused",
+                               "detail": format!("{argument} writes a file; the door runs read-only git") });
+            }
+        }
+    }
+
+    // A relative program path is resolved against the office here, because the process that launches this kit
+    // has its own working directory and `Command` resolves the program against that, not against `current_dir`.
+    // Measured: a built artifact at `probes/build/x.exe` failed with os error 3 until this was resolved.
+    let mut resolved_program = program.to_string();
+    if (program.contains('/') || program.contains('\\')) && !is_compiler {
+        match inside(program, ticket) {
+            Ok(target) => resolved_program = target.to_string_lossy().to_string(),
+            Err(refusal) => {
+                let code = if refusal.starts_with("project-not-declared") {
+                    "project-not-declared"
+                } else {
+                    "run-script-program-outside-office"
+                };
+                return json!({ "held": false, "refusal": code, "detail": refusal });
+            }
+        }
+    }
+    for argument in args {
+        // A path can ride inside an argument. `--git-dir=F:/...` is not a path as a whole, and git
+        // resolves the value itself, so every fragment after `=` is resolved too. A drive-relative form
+        // such as `F:foo` is refused because its meaning depends on a working directory nobody set.
+        let bytes = argument.as_bytes();
+        let drive_relative = bytes.len() > 1
+            && bytes[0].is_ascii_alphabetic()
+            && bytes[1] == b':'
+            && !(bytes.len() > 2 && (bytes[2] == b'/' || bytes[2] == b'\\'));
+        if drive_relative {
+            return json!({ "held": false, "refusal": "run-script-arg-outside-office",
+                           "detail": format!("{argument} is drive-relative and resolves against a directory the kit does not set") });
+        }
+        let mut fragments: Vec<&str> = Vec::new();
+        if let Some((_, value)) = argument.split_once('=') {
+            fragments.push(value);
+        }
+        // A compiler flag can carry a path with no separator before it, such as `-I../elsewhere`.
+        for flag in ["-I", "-Fo", "-Fe", "-Fd", "-libpath:", "-LIBPATH:"] {
+            if let Some(tail) = argument.strip_prefix(flag) {
+                if !tail.is_empty() {
+                    fragments.push(tail);
+                }
+            }
+        }
+        if argument.contains('/') || argument.contains('\\')
+            || argument.starts_with('.') || Path::new(argument).is_absolute() {
+            fragments.push(argument);
+        }
+        for fragment in fragments {
+            if fragment.is_empty() {
+                continue;
+            }
+            // A compiler has its headers and import libraries in the installed toolchain, outside the office.
+            // Those two roots are named rather than every absolute path being admitted, so the exception cannot
+            // be widened by spelling a different drive.
+            if is_compiler && is_toolchain_path(fragment) {
+                continue;
+            }
+            if let Err(refusal) = inside(fragment, ticket) {
+                let code = if refusal.starts_with("project-not-declared") {
+                    "project-not-declared"
+                } else {
+                    "run-script-arg-outside-office"
+                };
+                return json!({ "held": false, "refusal": code, "detail": refusal });
+            }
+        }
+    }
+
     for arg in args {
         for marker in ["$(", "`", "${", "&&", "||"] {
             if arg.contains(marker) {
@@ -274,7 +634,18 @@ pub fn run(program: &str, args: &[String], ticket: &str) -> Value {
             }
         }
     }
-    match std::process::Command::new(program).args(args).output() {
+    let mut command = std::process::Command::new(&resolved_program);
+    command.args(args).current_dir(OFFICE)
+        .env_remove("GIT_DIR").env_remove("GIT_WORK_TREE").env_remove("GIT_INDEX_FILE")
+        .env_remove("GIT_CONFIG_GLOBAL").env_remove("GIT_CONFIG_SYSTEM")
+        .env_remove("GIT_OBJECT_DIRECTORY").env_remove("GIT_ALTERNATE_OBJECT_DIRECTORIES");
+    if is_compiler {
+        // The compiler writes its intermediates to TMP, and the system default is the drive with no room on it.
+        // The kit points the compiler at the office instead, so a build does not consume C:.
+        let temporary = format!("{OFFICE}/probes/build/tmp");
+        command.env("TMP", &temporary).env("TEMP", &temporary);
+    }
+    match command.output() {
         Ok(done) => {
             let stdout = String::from_utf8_lossy(&done.stdout).to_string();
             let stderr = String::from_utf8_lossy(&done.stderr).to_string();
@@ -285,7 +656,7 @@ pub fn run(program: &str, args: &[String], ticket: &str) -> Value {
                 "exit": done.status.code(),
                 "stdout_digest": digest_of(stdout.as_bytes()),
                 "stderr_digest": digest_of(stderr.as_bytes()),
-                "stdout": stdout.chars().take(4000).collect::<String>(),
+                "stdout": stdout.chars().take(100_000).collect::<String>(),
                 "stderr": stderr.chars().take(2000).collect::<String>(),
                 "ticket": ticket,
             })
@@ -387,5 +758,136 @@ pub fn selftest() -> Vec<CheckRow> {
         detail: ran["stdout"].as_str().unwrap_or("").trim().to_string(),
     });
 
+    // The declared scope. A ticket that names a project the file does not hold is refused by name, so the
+    // refusal is reachable and not a comment.
+    let undeclared = read("AGENTS.md", "T-1@not-a-declared-project");
+    rows.push(CheckRow {
+        state: if undeclared["refusal"].as_str()
+            .map(|refusal| refusal.starts_with("project-not-declared")).unwrap_or(false) {
+            "held" } else { "REFUSED" },
+        check: "a-ticket-naming-an-undeclared-project-is-refused",
+        detail: undeclared["refusal"].to_string(),
+    });
+
+    // A declared root is refused for a ticket that does not name it, and admitted for one that does.
+    let declared_rows = std::fs::read_to_string(PathBuf::from(OFFICE).join(SCOPE_FILE)).ok()
+        .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+        .and_then(|value| value["projects"].as_object().and_then(|projects| {
+            projects.iter().next().map(|(name, entry)| {
+                (name.clone(), entry["root"].as_str().unwrap_or("").to_string())
+            })
+        }));
+    if let Some((project, root)) = declared_rows {
+        let probe = format!("{}/AGENTS.md", root.trim_end_matches('/'));
+        let unnamed = read(&probe, "T-1");
+        rows.push(CheckRow {
+            state: if unnamed["refusal"].as_str()
+                .map(|refusal| refusal.starts_with("ticket-does-not-name-the-project")).unwrap_or(false) {
+                "held" } else { "REFUSED" },
+            check: "a-declared-root-without-its-project-in-the-ticket-is-refused",
+            detail: unnamed["refusal"].to_string(),
+        });
+        let named = read(&probe, &format!("T-1@{project}"));
+        rows.push(CheckRow {
+            state: if named["held"].as_bool() == Some(true) || named["refusal"].as_str() == Some("read-failed") {
+                "held" } else { "REFUSED" },
+            check: "a-declared-root-with-its-project-in-the-ticket-is-admitted",
+            detail: format!("{} {:?}", project, named["refusal"].as_str()),
+        });
+    }
+
+    // The declaration cannot be rewritten under an ordinary ticket, so a ticket cannot widen its own reach.
+    let widened = write(SCOPE_FILE, "{}", "T-1");
+    rows.push(CheckRow {
+        state: if widened["refusal"].as_str() == Some("scope-declaration-immutable") {
+            "held" } else { "REFUSED" },
+        check: "an-ordinary-ticket-cannot-rewrite-the-declared-scope",
+        detail: widened["refusal"].to_string(),
+    });
+
+    // A path inside an argument is resolved, and a launcher is refused, so the program door does not
+    // reach what the path acts refuse.
+    let fragment = run("git", &["--git-dir=F:/Documents/deadlock-classic/.git".to_string(),
+                                 "rev-parse".to_string(), "--short".to_string(), "HEAD".to_string()], "T-1");
+    rows.push(CheckRow {
+        state: if fragment["refusal"].as_str() == Some("run-script-arg-outside-office") {
+            "held" } else { "REFUSED" },
+        check: "a-path-inside-an-argument-is-resolved",
+        detail: fragment["refusal"].to_string(),
+    });
+    let commit = run("git", &["commit".to_string(), "--dry-run".to_string(),
+                                 "-m".to_string(), "probe".to_string()], "T-1");
+    rows.push(CheckRow {
+        state: if commit["refusal"].as_str() == Some("run-script-subcommand-refused") {
+            "held" } else { "REFUSED" },
+        check: "a-git-subcommand-that-writes-is-refused",
+        detail: commit["refusal"].to_string(),
+    });
+    let config_write = run("git", &["config".to_string(), "user.name".to_string(), "probe".to_string()], "T-1");
+    rows.push(CheckRow {
+        state: if config_write["refusal"].as_str() == Some("run-script-subcommand-refused") {
+            "held" } else { "REFUSED" },
+        check: "a-git-config-write-is-refused",
+        detail: config_write["refusal"].to_string(),
+    });
+    let branch_write = run("git", &["branch".to_string(), "probe".to_string()], "T-1");
+    rows.push(CheckRow {
+        state: if branch_write["refusal"].as_str() == Some("run-script-subcommand-refused") {
+            "held" } else { "REFUSED" },
+        check: "a-git-branch-write-is-refused",
+        detail: branch_write["refusal"].to_string(),
+    });
+    let compiler_escape = run("cl", &["-IF:/Documents/deadlock-classic".to_string()], "T-1");
+    rows.push(CheckRow {
+        state: if compiler_escape["refusal"].as_str() == Some("run-script-arg-outside-office") {
+            "held" } else { "REFUSED" },
+        check: "a-compiler-flag-outside-the-office-is-refused",
+        detail: compiler_escape["refusal"].to_string(),
+    });
+    let foreign_artifact = run("F:/Documents/not-declared/build/x.exe", &[], "T-1");
+    rows.push(CheckRow {
+        state: if foreign_artifact["refusal"].as_str() == Some("run-script-program-refused") {
+            "held" } else { "REFUSED" },
+        check: "a-build-artifact-outside-the-office-is-refused",
+        detail: foreign_artifact["refusal"].to_string(),
+    });
+    let launcher = run("npm", &["run".to_string(), "build".to_string()], "T-1");
+    rows.push(CheckRow {
+        state: if launcher["refusal"].as_str() == Some("run-script-program-refused") {
+            "held" } else { "REFUSED" },
+        check: "a-launcher-is-refused-by-the-allowlist",
+        detail: launcher["refusal"].to_string(),
+    });
+
+    // The program door: an interpreter is refused, and an argument that resolves outside is refused.
+    let interpreter = run("node", &["-e".to_string(), "1".to_string()], "T-1");
+    rows.push(CheckRow {
+        state: if interpreter["refusal"].as_str() == Some("run-script-program-refused") {
+            "held" } else { "REFUSED" },
+        check: "an-interpreter-is-refused-by-name",
+        detail: interpreter["refusal"].to_string(),
+    });
+    let escape = run("git", &["-C".to_string(), "../../Documents/deadlock-classic".to_string(),
+                                "status".to_string()], "T-1");
+    rows.push(CheckRow {
+        state: if escape["refusal"].as_str() == Some("run-script-arg-outside-office") {
+            "held" } else { "REFUSED" },
+        check: "an-argument-that-resolves-outside-is-refused",
+        detail: escape["refusal"].to_string(),
+    });
+
+    // A project's own Python writer is refused here like any other Python program: the kit has no lowered
+    // execution environment for one project, so the refusal is the same one every `.py` receives.
+    let landing_path = "F:/Documents/deadlock-classic/tools/landing.py";
+    let landing_check = run("python", &[landing_path.to_string(), "--check".to_string()],
+                            "T-CLASSIC-0001@deadlock-classic");
+    rows.push(CheckRow {
+        state: if landing_check["refusal"].as_str() == Some("python-execution-surface-refused") {
+            "held" } else { "REFUSED" },
+        check: "a-project-python-writer-is-refused-like-any-other-python-program",
+        detail: landing_check["refusal"].to_string(),
+    });
+
     rows
+
 }

@@ -66,6 +66,30 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows
 }
 
+/// UTC now, as the family records carry it. Computed here so a record does not depend on a shell date.
+fn utc_now_iso() -> String {
+    let seconds = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|elapsed| elapsed.as_secs())
+        .unwrap_or(0);
+    let days = seconds / 86_400;
+    let rest = seconds % 86_400;
+    let (hour, minute, second) = (rest / 3_600, (rest % 3_600) / 60, rest % 60);
+    let z = days as i64 + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let mut year = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    if month <= 2 {
+        year += 1;
+    }
+    format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}Z")
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
@@ -180,6 +204,402 @@ fn main() {
                 .unwrap_or_else(|| "F:/Documents/systems_orchestration_manager".into());
             let answer = mcp::call("audit", &serde_json::json!({ "orchestrator": root }));
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+        }
+        // **BLAKE3, as a command, so a project can carry the family digest without reimplementing it.**
+        //
+        // Reads a file, or stdin when the path is `-` or absent, and prints `blake3:<64 hex>`. The basement app hashes
+        // every ledger row with this, so its chain is the same digest the family records carry rather than a second
+        // hash with a familiar name.
+        Some("hash") => {
+            let bytes = match args.get(1).map(String::as_str) {
+                Some("-") | None => {
+                    use std::io::Read;
+                    let mut buffer = Vec::new();
+                    if std::io::stdin().read_to_end(&mut buffer).is_err() {
+                        eprintln!("REFUSED hash-stdin-unreadable");
+                        std::process::exit(2);
+                    }
+                    buffer
+                }
+                Some(path) => match std::fs::read(path) {
+                    Ok(bytes) => bytes,
+                    Err(_) => {
+                        eprintln!("REFUSED hash-unreadable: {path}");
+                        std::process::exit(2);
+                    }
+                },
+            };
+            println!("blake3:{}", blake3::hash(&bytes).to_hex());
+        }
+        // **Sign a release claim twice, from two distinct key files.**
+        //
+        // A key file is one 64-character hex seed. Signing lives here rather than in the app so the dual signature is
+        // the devkit's `envelope` code and not a second implementation that can drift.
+        Some("envelope") => {
+            let usage = "usage: devkit-example envelope sign <claim-file> <key-a> <key-b>";
+            if args.get(1).map(String::as_str) != Some("sign") {
+                eprintln!("{usage}");
+                std::process::exit(2);
+            }
+            let claim_path = args.get(2).cloned().unwrap_or_default();
+            let key_a_path = args.get(3).cloned().unwrap_or_default();
+            let key_b_path = args.get(4).cloned().unwrap_or_default();
+            let claim = match std::fs::read_to_string(&claim_path) {
+                Ok(text) => text,
+                Err(_) => {
+                    eprintln!("REFUSED envelope-claim-absent: {claim_path}");
+                    std::process::exit(2);
+                }
+            };
+            let parse = |path: &str| -> Result<ed25519_dalek::SigningKey, String> {
+                let text = std::fs::read_to_string(path).map_err(|_| "key-absent".to_string())?;
+                let hex = text.trim();
+                if hex.len() != 64 {
+                    return Err("key-malformed".to_string());
+                }
+                let mut seed = [0u8; 32];
+                for index in 0..32 {
+                    seed[index] = u8::from_str_radix(&hex[index * 2..index * 2 + 2], 16)
+                        .map_err(|_| "key-malformed".to_string())?;
+                }
+                Ok(ed25519_dalek::SigningKey::from_bytes(&seed))
+            };
+            let key_a = match parse(&key_a_path) {
+                Ok(key) => key,
+                Err(code) => {
+                    eprintln!("REFUSED {code}: key-a");
+                    std::process::exit(2);
+                }
+            };
+            let key_b = match parse(&key_b_path) {
+                Ok(key) => key,
+                Err(code) => {
+                    eprintln!("REFUSED {code}: key-b");
+                    std::process::exit(2);
+                }
+            };
+            let envelope = envelope::sign(&claim, &key_a, &key_b);
+            println!("{}", serde_json::to_string_pretty(&envelope).unwrap_or_default());
+        }
+        // **A collision record, written by the kit itself.**
+        //
+        // Building the JSON in a shell and piping it corrupts on the first backslash, and a request file in a temp
+        // directory is itself a workspace outside the office. The kit constructs the row and writes it through
+        // `act::write`, so the record is an act with a digest like every other.
+        Some("record") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut code = String::new();
+            let mut owner = String::new();
+            let mut details: Vec<String> = Vec::new();
+            let mut instruction = String::new();
+            let mut key_a_path = String::new();
+            let mut key_b_path = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--code" => code = rest.next().cloned().unwrap_or_default(),
+                    "--owner-verbatim" => owner = rest.next().cloned().unwrap_or_default(),
+                    "--detail" => details.push(rest.next().cloned().unwrap_or_default()),
+                    "--instruction" => instruction = rest.next().cloned().unwrap_or_default(),
+                    "--key-a" => key_a_path = rest.next().cloned().unwrap_or_default(),
+                    "--key-b" => key_b_path = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() || code.is_empty() {
+                eprintln!("usage: devkit-example record --path <jsonl> --ticket <id> --code <code> --detail <text> --instruction <text> [--owner-verbatim <text>]");
+                std::process::exit(2);
+            }
+            if key_a_path.is_empty() || key_b_path.is_empty() {
+                eprintln!("REFUSED signature-absent: a record needs two key files");
+                std::process::exit(2);
+            }
+            let mut row = serde_json::json!({
+                "schema": "popit.family-collision/1",
+                "at": utc_now_iso(),
+                "kind": "collision",
+                "code": code,
+                "authority": "owner",
+                "owner_verbatim": owner,
+                "what_the_session_did": details,
+                "the_instruction_the_fixture_repeats": instruction,
+                "state": "recorded",
+                "record": path,
+            });
+            // **The fixture requires the work record to carry two distinct Ed25519 signatures.** The claim is the
+            // row above, serialized with sorted keys, before the signature fields are added. `signed_claim_digest`
+            // is BLAKE3 over that claim, so a verifier rebuilds the row without signers, signatures and this digest.
+            if !key_a_path.is_empty() && !key_b_path.is_empty() {
+                let parse = |key_path: &str| -> Result<ed25519_dalek::SigningKey, String> {
+                    let text = std::fs::read_to_string(key_path).map_err(|_| "key-absent".to_string())?;
+                    let hex = text.trim();
+                    if hex.len() != 64 {
+                        return Err("key-malformed".to_string());
+                    }
+                    let mut seed = [0u8; 32];
+                    for index in 0..32 {
+                        seed[index] = u8::from_str_radix(&hex[index * 2..index * 2 + 2], 16)
+                            .map_err(|_| "key-malformed".to_string())?;
+                    }
+                    Ok(ed25519_dalek::SigningKey::from_bytes(&seed))
+                };
+                let key_a = parse(&key_a_path).unwrap_or_else(|code| {
+                    eprintln!("REFUSED {code}: key-a");
+                    std::process::exit(2);
+                });
+                let key_b = parse(&key_b_path).unwrap_or_else(|code| {
+                    eprintln!("REFUSED {code}: key-b");
+                    std::process::exit(2);
+                });
+                let claim = serde_json::to_string(&row).unwrap_or_default();
+                let signed = envelope::sign(&claim, &key_a, &key_b);
+                let signed_value = serde_json::to_value(&signed).unwrap_or_default();
+                row["signers"] = signed_value["signers"].clone();
+                row["signatures"] = signed_value["signatures"].clone();
+                row["signed_claim_digest"] = signed_value["digest"].clone();
+            }
+            let text = serde_json::to_string(&row).unwrap_or_default() + "\n";
+            let answer = act::write(&path, &text, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **Two release key seeds, generated by the kit and written through it.**
+        Some("keygen") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example keygen --path <key-file> --ticket <id>");
+                std::process::exit(2);
+            }
+            let resolved = if std::path::Path::new(&path).is_absolute() {
+                std::path::PathBuf::from(&path)
+            } else {
+                std::path::PathBuf::from(act::OFFICE).join(&path)
+            };
+            if resolved.exists() {
+                eprintln!("REFUSED key-file-exists: {path}");
+                std::process::exit(2);
+            }
+            let key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
+            let hex: String = key.to_bytes().iter().map(|byte| format!("{byte:02x}")).collect();
+            let answer = act::write(&path, &hex, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **Content on stdin written through the kit, so a signed envelope is not a shell redirect.**
+        Some("write") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example write --path <file> --ticket <id> < content");
+                std::process::exit(2);
+            }
+            let mut text = String::new();
+            if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
+                eprintln!("REFUSED stdin-read-failed: {error}");
+                std::process::exit(2);
+            }
+            let answer = act::write(&path, &text, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **A read from the command line, so verifying a kit write does not need a surface.**
+        Some("read") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut raw = false;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--raw" => raw = true,
+                    _ => {}
+                }
+            }
+            let answer = act::read(&path, &ticket);
+            if raw && answer["held"].as_bool() == Some(true) {
+                print!("{}", answer["content"].as_str().unwrap_or(""));
+            } else {
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            }
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **A directory listing as an act, so discovery is not a shell `ls`.**
+        Some("list") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut raw = false;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--raw" => raw = true,
+                    _ => {}
+                }
+            }
+            let answer = act::list(&path, &ticket);
+            if raw && answer["held"].as_bool() == Some(true) {
+                for entry in answer["entries"].as_array().cloned().unwrap_or_default() {
+                    let name = entry["name"].as_str().unwrap_or("");
+                    let dir = entry["dir"].as_bool().unwrap_or(false);
+                    println!("{name}{}", if dir { "/" } else { "" });
+                }
+            } else {
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            }
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **A search inside a declared project, so a family read is one act with a digest.**
+        //
+        // This arm was missing: `act::search` existed and no subcommand reached it, so `search` fell through to
+        // the interactive path and waited on stdin. A door nobody can open is the same as no door, and the kit
+        // looked like it could not read a family project when it was only unable to be asked.
+        Some("search") => {
+            let mut path = String::new();
+            let mut query = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--query" => query = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            let answer = act::search(&query, &path, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **A program run from the command line, so a compile is not driven by a request file.**
+        //
+        // The args after `--` belong to the program. Everything before it configures the act.
+        Some("run") => {
+            let mut program = String::new();
+            let mut ticket = String::new();
+            let mut capture = String::new();
+            let mut program_args: Vec<String> = Vec::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--program" => program = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--capture-to" => capture = rest.next().cloned().unwrap_or_default(),
+                    "--" => {
+                        program_args.extend(rest.cloned());
+                        break;
+                    }
+                    other => program_args.push(other.to_string()),
+                }
+            }
+            if program.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example run --program <program> --ticket <id> [--capture-to <file>] [-- args...]");
+                std::process::exit(2);
+            }
+            let answer = act::run(&program, &program_args, &ticket);
+            // A writer's evidence is its stdout, and a capture path writes it through `act::write` so the
+            // ledger is a kit write rather than a shell redirect or a Python file write. A refusing check
+            // still captures its rows, because the refusal is the evidence.
+            if !capture.is_empty() {
+                let text = answer["stdout"].as_str().unwrap_or("");
+                let written = act::write(&capture, text, &ticket);
+                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                    "held": answer["held"],
+                    "exit": answer["exit"],
+                    "refusal": answer["refusal"],
+                    "capture": capture,
+                    "bytes": written["bytes"],
+                    "digest": written["digest"],
+                })).unwrap_or_default());
+                if written["held"].as_bool() != Some(true) {
+                    std::process::exit(1);
+                }
+            } else {
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            }
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **A one-line correction through the kit, so fixing a record does not need a shell-built file.**
+        Some("replace") => {
+            let mut path = String::new();
+            let mut find = String::new();
+            let mut replacement = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--find" => find = rest.next().cloned().unwrap_or_default(),
+                    "--replace" => replacement = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || find.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example replace --path <file> --ticket <id> --find <text> --replace <text>");
+                std::process::exit(2);
+            }
+            let current = act::read(&path, &ticket);
+            if current["held"].as_bool() != Some(true) {
+                println!("{}", serde_json::to_string_pretty(&current).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let text = current["content"].as_str().unwrap_or("");
+            // A family file may be CRLF while a command carries LF. Try the exact bytes first, then the
+            // same text with the other line ending, so a correction does not depend on how the file was saved.
+            let (find, replacement) = if text.contains(&find) {
+                (find, replacement)
+            } else {
+                let crlf_find = find.replace("\r\n", "\n").replace('\n', "\r\n");
+                let crlf_replace = replacement.replace("\r\n", "\n").replace('\n', "\r\n");
+                if text.contains(&crlf_find) {
+                    (crlf_find, crlf_replace)
+                } else {
+                    eprintln!("REFUSED replace-find-absent: {find}");
+                    std::process::exit(3);
+                }
+            };
+            let updated = text.replacen(&find, &replacement, 1);
+            let answer = act::write(&path, &updated, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
         }
         Some("verify") => {
             let path = args.get(1).cloned().unwrap_or_else(|| "envelope.json".into());
