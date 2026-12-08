@@ -1,0 +1,153 @@
+held      dual-signature                     two distinct keys over the same claim
+held      signature-absent                   signature-absent
+held      signature-not-dual                 signature-not-dual
+held      envelope-tampered                  envelope-tampered
+held      https-accepted                     https:// parses
+held      plain-http-refused                 plain-http-refused: no plain-HTTP path exists
+held      transport-not-https                transport-not-https
+held      ground-from-dark-is-unchanged      #0c0e11 -> #0c0e11
+held      ground-caps-a-saturated-palette    #2060ff -> #06112c
+held      ground-keeps-the-hue               #06112c keeps b>=g>=r
+held      fallback-ground-is-the-family-ground #0c0e11
+held      reduced-motion-holds-still         reveal -> 0ms
+held      nine-slice-fits-the-surface        (0.0,0.0) -> (640.0,400.0)
+held      fresh-probe-reads-blue             #3ab1d5
+held      stale-probe-reads-red              #ff3d38
+held      heat-ramp-is-monotone-toward-red   [51, 65, 102, 204, 255, 255]
+held      alpha-reaches-zero-at-the-rim      0.0000
+held      alpha-falls-outward                0.34 > 0.13 > 0.00
+held      an-unpermitted-act-draws-no-halo   Some("permission-prompt-absent")
+held      the-cursor-target-does-not-take-focus focused=false
+held      a-draw-failure-is-recorded-not-raised gpu batch rejected
+held      a-page-with-the-contour-is-admitted 730 bytes
+REFUSED   a-page-without-the-control-sheet-is-refused admitted
+REFUSED   a-surface-without-the-contour-is-refused admitted
+held      an-unknown-fixture-is-refused      page-fixture-unknown: not-a-fixture
+REFUSED   a-hand-edited-page-is-refused      page-not-generated: F:\Documents\systems_orchestration_manager\orchestration-devkit\target/selftest\tamper.html is not what F:\Documents\systems_orchestration_manager\orchestration-devkit\target/selftest\tamper.pins.json renders (blake3:f2f29f935306e411eaaae811737232ab413358676c00466ddce7fd9ee20983a9)
+REFUSED   a-fixture-is-refused-by-its-own-name page-contour-absent.pins.json: admitted
+held      the-contour-fixtures-exist         1 fixture(s) under tests/fixtures
+held      a-pinned-page-in-the-repo-holds    page-held F:\Documents\systems_orchestration_manager\projects\basement-chat\web\index.html
+held      a-pinned-page-in-the-repo-holds    page-held F:\Documents\systems_orchestration_manager\projects\basement-chat\web\install.html
+held      every-pinned-page-in-the-repo-holds 2 page(s) through the door, 0 refused
+held      a-complete-act-is-permitted        Ok(())
+held      permission-prompt-absent-fires     Err("permission-prompt-absent")
+held      an-empty-prompt-is-absent          Err("permission-prompt-absent")
+held      focus-stolen-fires                 Err("focus-stolen")
+held      non-streamed-format-fires          Err("non-streamed-format")
+held      probe-stale-fires-on-expiry        Err("probe-stale")
+held      an-unsigned-deadline-is-stale      Err("probe-stale")
+held      six-components-are-named           6 components
+held      nvbridge-is-in-the-stack           nvbridge, Shokado, Bento, dl-openshell, gpui, popit-shell
+held      every-component-carries-a-measurement 6 measured
+held      the-path-is-longer-than-the-list   9 steps, 6 components
+held      an-absent-join-is-stated-rather-than-smoothed-over Vulkan 1.3 features -> Dzn
+held      the-partial-join-has-a-name-and-is-used verified, verified, joined-for-draw, verified, not-joined
+held      most-joins-are-measured            3/5 verified
+held      the-surface-exposes-its-tools      19 tools
+held      contour-returns-ten-roles          Some(10)
+held      stack-returns-six-components       Some(6)
+held      judge-refuses-a-python-candidate   "python-shell-refused"
+held      judge-refuses-an-interpolated-command "shell-interpolation-refused"
+held      judge-allows-a-typed-ticketed-act  "a typed act with a ticket and no interpolating construct"
+held      the-launcher-rule-answers-by-name  String("launcher-absent") "F:\\Documents\\systems_orchestration_manager has no .cmd/.bat/.exe/.sh at its root; a family project needs one click"
+held      the-third-instance-guard-counts-without-refusing-unrelated-work count Number(75), cleared Null
+held      an-unknown-tool-is-refused         "tool-unknown"
+held      an-unknown-tool-refusal-carries-its-evidence-digest "blake3:c481849daac5e24f7f37e2edbb28782df758038ad6a7e1fdcd7d4ab63c6b6c87"
+held      a-tool-unknown-refusal-states-how-many-tools-do-exist 19
+held      the-path-records-every-stage-a-frame-travels 6 stages from driver selection to readback
+held      every-measured-row-carries-a-receipt-path 0 of 6 without a receipt
+held      the-readback-is-recorded-as-what-was-measured works: carries the clear colour through in TRANSFER_SRC_OPTIMAL and in GENERAL alike
+held      a-claim-about-this-path-without-a-receipt-is-refused nvbridge-claim-without-receipt: read the frame back names no measurement
+held      an-operation-nobody-measured-is-refused-rather-than-scored nvbridge-operation-unmeasured: ray tracing is not in the record
+held      the-record-uses-more-than-one-state works, works, works, works, works, absent
+held      the-nonconformance-warning-is-carried-not-dropped dzn is not a conformant Vulkan implementation, testing use only
+held      the-device-node-the-cage-needs-is-named /dev/dxg
+held      every-published-operation-can-be-asked-about-by-its-published-name 6 of 6 round-trip
+held      an-unticketed-read-is-refused      "act-not-ticketed: a read is an act and needs a ticket"
+held      a-path-outside-the-office-is-work-outside-devkit "scope-out: F:\\Documents\\some-other-project\\x is outside the office root and every declared project"
+held      a-ticketed-read-returns-the-digest-of-the-bytes 55366 bytes, Some("blake3:44dff820594f3")
+held      the-read-returns-the-bytes-rather-than-a-summary 55366 chars of content
+held      a-listing-carries-a-digest-over-the-listing 399 entries
+held      a-search-is-an-act-and-finds-what-is-there 2 hit(s)
+held      an-unticketed-search-is-refused    "act-not-ticketed: a read is an act and needs a ticket"
+held      a-shell-is-refused-outright        "python-shell-refused"
+held      a-python-program-is-refused        "python-execution-surface-refused"
+held      an-interpolating-argument-is-refused "shell-interpolation-refused"
+held      a-ticketed-program-runs-and-digests-its-output git version 2.56.0.windows.2
+held      a-ticket-naming-an-undeclared-project-is-refused "project-not-declared: ticket names not-a-declared-project, which orchestration-devkit/scope/projects.json does not hold"
+held      a-declared-root-without-its-project-in-the-ticket-is-refused "ticket-does-not-name-the-project: F:\\agent_god_build\\AGENTS.md is under agent_god_build, and the ticket names None"
+held      a-declared-root-with-its-project-in-the-ticket-is-admitted agent_god_build None
+held      an-ordinary-ticket-cannot-rewrite-the-declared-scope "scope-declaration-immutable"
+held      a-path-inside-an-argument-is-resolved "run-script-arg-outside-office"
+held      a-git-subcommand-that-writes-is-refused "run-script-subcommand-refused"
+held      a-git-config-write-is-refused      "run-script-subcommand-refused"
+held      a-git-branch-write-is-refused      "run-script-subcommand-refused"
+held      a-compiler-flag-outside-the-office-is-refused "run-script-arg-outside-office"
+held      a-build-artifact-outside-the-office-is-refused "run-script-program-refused"
+held      a-launcher-is-refused-by-the-allowlist "run-script-program-refused"
+held      an-interpreter-is-refused-by-name  "run-script-program-refused"
+held      an-argument-that-resolves-outside-is-refused "run-script-arg-outside-office"
+held      a-project-python-writer-is-refused-like-any-other-python-program "python-execution-surface-refused"
+held      a-closed-shell-leaves-a-panel-where-it-asked Rect { x: 10.0, y: 10.0, w: 400.0, h: 300.0 }
+held      the-pass-reserves-the-bar-and-the-panel-chrome y 70 dy 60
+held      the-available-box-is-the-screen-minus-the-reserved-edges 680 of 768 - 48 - 40
+held      a-panel-that-cannot-fit-is-refused-by-name-with-its-numbers needs 2000x300 in 1024x680 after the shell reserves its edges
+held      a-refused-panel-keeps-its-own-rect-rather-than-being-clipped w 2000
+held      closing-the-shell-restores-every-panel y back to 10
+held      the-workspace-panels-fit-the-debian-display pad + chat + register at 1024x768, 0 refused
+held      a-fixed-size-panel-is-refused-on-a-screen-that-cannot-hold-it needs 700x200 in 640x332 after the shell reserves its edges
+held      the-proportional-layout-adapts-to-a-smaller-screen 0 refused at 640x400, which is the layout working
+held      clamp-does-not-invert-when-the-range-is-empty 10
+held      a-first-edit-lands                 blake3:1271aeafba0f6e7a501604e20f629f75beab4c42a811916bfcfdcfe8d900c397
+held      an-out-of-order-edit-is-refused    sequence 5 after sequence 1
+held      an-offset-past-the-end-is-refused  offset 999 into a 6 character pad
+held      two-agents-editing-one-pad-produce-one-document "hello world" from 2 authors
+held      a-stroke-draws-on-the-same-pad     3 points, family gold
+held      the-pad-reports-its-strokes-separately-from-its-text hello world
+held      a-tampered-pad-operation-is-refused Some("pad-operation-tampered")
+held      the-same-operation-digests-the-same blake3:1271aeafba0f6e7a501604e20f629f75beab4c42a811916bfcfdcfe8d900c397
+held      a-message-round-trips-through-the-transcript Ok("blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4")
+held      the-same-message-digests-the-same  blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4
+held      a-changed-word-changes-the-digest  blake3:30374ce6b3704d9a314a0cd2563bf7d08492f61979077d13fc1d1bda3d831a6e
+held      a-tampered-transcript-line-is-refused Some("transcript-line-tampered")
+held      a-reordered-line-still-verifies    the digest covers content, not byte order
+held      an-empty-message-is-refused        a blank bubble says nothing
+held      the-fixture-is-carried-from-the-office 15734 bytes from F:/Documents/systems_orchestration_manager/AGENTS.md
+held      the-carried-fixture-is-the-real-one-by-size 15734 bytes (the mock was 1844)
+held      the-carried-fixture-carries-its-clauses 23 clauses (the mock had 3)
+held      the-carried-fixture-names-its-collision-codes 162 codes (the mock had 6)
+held      the-generated-agents-file-passes-the-prose-check Ok(16417)
+held      the-file-carries-the-fixture-bones both fixture markers present
+held      the-whole-fixture-block-survives-into-the-file 80 non-empty lines all present
+held      a-session-recognises-the-file-it-published the generated body carries its own token
+held      a-session-does-not-claim-another-sessions-file a different token does not match, so revoke leaves that claim alone
+held      an-empty-token-claims-nothing      an empty token matches no file, so it cannot be used to delete one
+held      the-file-carries-a-live-token      token-abc
+held      the-file-names-each-tool           contour
+held      the-file-names-each-tool           stack
+held      the-file-names-each-tool           selftest
+held      the-file-names-each-tool           audit
+held      the-file-names-each-tool           judge
+held      a-semicolon-is-refused             Some("prose-refused: no-semicolon: paragraph 1 contains a semicolon")
+held      an-em-dash-is-refused              Some("prose-refused: no-dash: paragraph 1 contains an em or en dash")
+held      a-long-sentence-is-refused         Some("prose-refused: sentence-budget: a sentence in paragraph 1 has 29 words")
+held      a-four-sentence-paragraph-is-refused Some("prose-refused: paragraph-budget: paragraph 1 has 4 sentences")
+held      clean-prose-passes                 two sentences
+held      the-file-exists-while-connected-and-not-after published=true revoked=true gone=true
+held      a-fresh-dual-signed-frame-passes   None
+held      a-stale-frame-is-refused           Some("probe-stale")
+held      a-tampered-frame-is-refused        Some("frame-tampered")
+held      a-one-signature-frame-is-absent    Some("signature-absent")
+held      one-key-twice-is-not-dual          Some("signature-not-dual")
+held      a-signature-lifted-from-another-frame-is-refused Some("signature-invalid")
+held      a-signature-shaped-string-is-not-a-signature Some("signature-invalid")
+held      loopback-is-permitted              127.0.0.1
+held      a-non-loopback-peer-is-refused     192.168.0.15
+held      a-frame-verifies-from-its-own-bytes-alone d15bbdb5b1e455d3a606edf899210a96bef025917275a8fd5d654cf11358f88f signed by 2 distinct keys
+held      a-frame-names-the-two-keys-that-signed-it 2 signer(s) in the frame
+held      a-frame-edited-after-signing-is-refused frame-tampered
+held      a-frame-without-its-signers-is-refused signature-absent
+held      two-frames-in-a-session-are-both-verifiable frame 1 true, frame 2 true
+held      the-transport-reports-what-it-actually-is plain-loopback, not tls: frames are signed but the channel is not encrypted
+
+147/151 held, 4 refused

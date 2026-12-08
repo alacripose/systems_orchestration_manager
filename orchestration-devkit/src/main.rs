@@ -37,6 +37,8 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     }
     rows.extend(contour::selftest());
     rows.extend(cursor::selftest());
+    // The page door's contour admission rule, its fixture renderer and every pinned page in this repo.
+    rows.extend(page::selftest());
     rows.extend(manifest::selftest());
     rows.extend(stack::selftest());
     rows.extend(mcp::selftest());
@@ -295,20 +297,26 @@ fn main() {
             let mut pins = String::new();
             let mut out = String::new();
             let mut check = false;
+            let mut fixture = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--pins" => pins = rest.next().cloned().unwrap_or_default(),
                     "--out" => out = rest.next().cloned().unwrap_or_default(),
                     "--check" => check = true,
+                    // A named fixture renders the failure the door must refuse, so the refusal can be run
+                    // against real markup instead of being trusted as a branch.
+                    "--fixture" => fixture = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
             if pins.is_empty() || out.is_empty() {
-                eprintln!("usage: devkit-example page --pins <json> --out <html> [--check]");
+                eprintln!(
+                    "usage: devkit-example page --pins <json> --out <html> [--check] [--fixture surface-without-contour]"
+                );
                 std::process::exit(2);
             }
-            let result = page::run(&pins, &out, check);
+            let result = page::run_with(&pins, &out, check, &fixture);
             let answer = serde_json::json!({
                 "held": result.held,
                 "refusal": result.refusal,
