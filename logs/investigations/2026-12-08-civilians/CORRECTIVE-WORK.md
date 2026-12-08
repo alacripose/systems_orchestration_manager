@@ -16,11 +16,27 @@ was checked — nothing here is a plan.
 |---|---|---|
 | CIV-2026-12-08-02 | The five Java gaps the verdicts name: identity `origin_record`/species/lifecycle/`identity_revision`; episode participants, "what changed", outcome; semantic, social and autobiographical planes | `popit-shell` [#205](https://github.com/alacripose/popit-shell/issues/205) |
 | CIV-2026-12-08-03 | `portal-shell/tools/ui_prose.py:1381` writes raw home paths into a receipt that a sibling repo's gate rejects; `portal-shell` has no GitHub remote, so the ticket sits in the repo it breaks | `popit-shell` [#207](https://github.com/alacripose/popit-shell/issues/207) |
-| CIV-2026-12-08-04 | `ala_civ_bots_prototype/gradle.properties` pins `org.gradle.java.home` to `jdk-21.0.10.7-hotspot` and `server_java_home` to `jdk-25.0.4.7-hotspot`; neither exists on this machine | `ala_civ_bots_prototype` [#7](https://github.com/alacripose/ala_civ_bots_prototype/issues/7) |
+| CIV-2026-12-08-04 | `ala_civ_bots_prototype/gradle.properties` pinned `org.gradle.java.home` to `jdk-21.0.10.7-hotspot` and `server_java_home` to `jdk-25.0.4.7-hotspot`; neither exists on this machine | `ala_civ_bots_prototype` [#7](https://github.com/alacripose/ala_civ_bots_prototype/issues/7) — **fixed in `3a426da`** |
+| CIV-2026-12-08-05 | `MongoStreams.java:47` opens a private `ensouled_streams` database; the civilians store is the Debian game store, which has exactly one database (`secure_shell`) and admits documents only through a `game-admit` Axis ticket | `ala_civ_bots_prototype` [#8](https://github.com/alacripose/ala_civ_bots_prototype/issues/8) |
 
-## Boundary: Java runtime verification cannot run here
+## Landed after the owner supplied the JDK and corrected the store claim
 
-`./gradlew test --offline` fails before compiling:
+| Work order | Change | Verification |
+|---|---|---|
+| CIV-2026-12-08-04 | Installed the owner's own `OpenJDK27U-jdk...msi` to `F:/tools/jdk-27` (240 MB, no C: cost); `gradle.properties` now names that JDK and drops the missing `server_java_home`; wrapper Gradle 8.8 → **9.9.2**, Loom 1.6-SNAPSHOT → **1.19.7** | `./gradlew -v` → JVM 27.0.1.0.2; `./gradlew help` → `BUILD SUCCESSFUL`; `./gradlew test -x compileGameplayDegrees` → **BUILD SUCCESSFUL**, **71 tests, 0 failures, 0 errors** across 15 test classes (`build/test-results/test/*.xml`) |
+| CIV-2026-12-08-05 (part) | `mongo_parity.py` no longer prints the store URI with its credential (`redact()`), and a credential that cannot read a database now reports `store-database-absent` with the databases it did find instead of `store-unavailable` | same-sealed-credential run → `store-database-absent: … unauthorized -- visible databases: secure_shell; ensouled_streams is not among them` |
+
+Commits in `ala_civ_bots_prototype`: `3a426da` (build on JDK 27), `2dbc4f1` (name a missing database, not an unreachable store).
+
+### Correction, recorded because I got it wrong
+
+I reported the store as unreachable (`store-unavailable`, "no servers found"). The owner corrected it: **the Debian store is the civilians store.** Measured through the family carrier on 2026-12-08: `secure-shell-game-store.service` active, `mongod` active, listening on `127.0.0.1:27017`; the sealed credential (`systemd-creds decrypt --name=mongo-uri /etc/secure-shell/mongo-uri.cred -`) opens one database, `secure_shell`, holding `packages` 4,705, `game_store_status` 40,261, `game_episodes` 0, `game_lessons` 0, `game_measurements` 0. What is missing is the **mod's** database and, more importantly, the mod bypasses the store's admission path by design of `MongoStreams` — that is the defect, and it is ticket #8, not a dead fixture.
+
+## Resolved boundary: the Java build ran once the owner's JDK was installed
+
+This section is kept because the failure it recorded was real and the fix was not mine to guess: the owner
+supplied the JDK 27 MSI they had already downloaded, and the pins below were the reason the build refused it.
+`./gradlew test --offline` used to fail before compiling:
 
 ```
 Value 'C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot' given for
