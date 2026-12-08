@@ -56,7 +56,7 @@ held      judge-refuses-a-python-candidate   "python-shell-refused"
 held      judge-refuses-an-interpolated-command "shell-interpolation-refused"
 held      judge-allows-a-typed-ticketed-act  "a typed act with a ticket and no interpolating construct"
 held      the-launcher-rule-answers-by-name  String("launcher-absent") "F:\\Documents\\systems_orchestration_manager has no .cmd/.bat/.exe/.sh at its root; a family project needs one click"
-held      the-third-instance-guard-counts-without-refusing-unrelated-work count Number(95), cleared Null
+held      the-third-instance-guard-counts-without-refusing-unrelated-work count Number(96), cleared Null
 held      an-unknown-tool-is-refused         "tool-unknown"
 held      an-unknown-tool-refusal-carries-its-evidence-digest "blake3:c481849daac5e24f7f37e2edbb28782df758038ad6a7e1fdcd7d4ab63c6b6c87"
 held      a-tool-unknown-refusal-states-how-many-tools-do-exist 19
@@ -104,14 +104,14 @@ held      the-workspace-panels-fit-the-debian-display pad + chat + register at 1
 held      a-fixed-size-panel-is-refused-on-a-screen-that-cannot-hold-it needs 700x200 in 640x332 after the shell reserves its edges
 held      the-proportional-layout-adapts-to-a-smaller-screen 0 refused at 640x400, which is the layout working
 held      clamp-does-not-invert-when-the-range-is-empty 10
-held      a-first-edit-lands                 blake3:2a81638d04b0df5fdb578b0b315ba23921d561d33e1d542af01c059926842065
+held      a-first-edit-lands                 blake3:e15015b0d33c1de111150cd90215e9d6cb4442845e696134068e27e0fca1a1fb
 held      an-out-of-order-edit-is-refused    sequence 5 after sequence 1
 held      an-offset-past-the-end-is-refused  offset 999 into a 6 character pad
 held      two-agents-editing-one-pad-produce-one-document "hello world" from 2 authors
 held      a-stroke-draws-on-the-same-pad     3 points, family gold
 held      the-pad-reports-its-strokes-separately-from-its-text hello world
 held      a-tampered-pad-operation-is-refused Some("pad-operation-tampered")
-held      the-same-operation-digests-the-same blake3:2a81638d04b0df5fdb578b0b315ba23921d561d33e1d542af01c059926842065
+held      the-same-operation-digests-the-same blake3:e15015b0d33c1de111150cd90215e9d6cb4442845e696134068e27e0fca1a1fb
 held      a-message-round-trips-through-the-transcript Ok("blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4")
 held      the-same-message-digests-the-same  blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4
 held      a-changed-word-changes-the-digest  blake3:30374ce6b3704d9a314a0cd2563bf7d08492f61979077d13fc1d1bda3d831a6e
@@ -149,7 +149,7 @@ held      a-signature-lifted-from-another-frame-is-refused Some("signature-inval
 held      a-signature-shaped-string-is-not-a-signature Some("signature-invalid")
 held      loopback-is-permitted              127.0.0.1
 held      a-non-loopback-peer-is-refused     192.168.0.15
-held      a-frame-verifies-from-its-own-bytes-alone 954402d4c91a0673fe0020747eaf64f5aa198cb5b9cd351ec667071d29d6f8ee signed by 2 distinct keys
+held      a-frame-verifies-from-its-own-bytes-alone b488246aa28cf126f3db2e6c239d1da338a25565060cfab5fc64bc942ba0fb76 signed by 2 distinct keys
 held      a-frame-names-the-two-keys-that-signed-it 2 signer(s) in the frame
 held      a-frame-edited-after-signing-is-refused frame-tampered
 held      a-frame-without-its-signers-is-refused signature-absent
