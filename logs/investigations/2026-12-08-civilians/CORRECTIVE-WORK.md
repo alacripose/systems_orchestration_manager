@@ -26,7 +26,23 @@ was checked — nothing here is a plan.
 | CIV-2026-12-08-04 | Installed the owner's own `OpenJDK27U-jdk...msi` to `F:/tools/jdk-27` (240 MB, no C: cost); `gradle.properties` now names that JDK and drops the missing `server_java_home`; wrapper Gradle 8.8 → **9.9.2**, Loom 1.6-SNAPSHOT → **1.19.7** | `./gradlew -v` → JVM 27.0.1.0.2; `./gradlew help` → `BUILD SUCCESSFUL`; `./gradlew test -x compileGameplayDegrees` → **BUILD SUCCESSFUL**, **71 tests, 0 failures, 0 errors** across 15 test classes (`build/test-results/test/*.xml`) |
 | CIV-2026-12-08-05 (part) | `mongo_parity.py` no longer prints the store URI with its credential (`redact()`), and a credential that cannot read a database now reports `store-database-absent` with the databases it did find instead of `store-unavailable` | same-sealed-credential run → `store-database-absent: … unauthorized -- visible databases: secure_shell; ensouled_streams is not among them` |
 
-Commits in `ala_civ_bots_prototype`: `3a426da` (build on JDK 27), `2dbc4f1` (name a missing database, not an unreachable store).
+Commits in `ala_civ_bots_prototype`: `3a426da` (build on JDK 27), `2dbc4f1` (name a missing database, not an unreachable store); pushed to `ingest/shploingus-corpus-and-aspiration`.
+
+### How the civilians store is reached from the desktop (measured, not proposed)
+
+The store is on the Debian machine. The carrier is the family ssh path plus a port forward, and the credential is
+a **systemd sealed credential** that only the machine can decrypt:
+
+```
+wsl -d Debian -u root -- ssh -N -L 0.0.0.0:27017:127.0.0.1:27017 root@<debian>
+wsl -d Debian -u root -- ssh root@<debian> \
+  'systemd-creds decrypt --name=mongo-uri /etc/secure-shell/mongo-uri.cred -'   # -> ENSOULED_MONGO_URI
+```
+
+The URI is `mongodb://<credential>@127.0.0.1:27017/secure_shell?authSource=secure_shell`, so through the forward it
+reaches the store's own `secure_shell` database. The forward was live and verified on 2026-12-08 (`27017 open`);
+it is a session process, not a service, so a later reader re-establishes it with the two commands above rather
+than assuming it.
 
 ### Correction, recorded because I got it wrong
 
