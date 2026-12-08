@@ -235,7 +235,19 @@ fn contour_contract(html: &str) -> Result<(), String> {
     Ok(())
 }
 
-pub fn render(pins: &serde_json::Value) -> Result<String, String> {
+// A fixture is markup a broken renderer would emit, so the door is tested against the failure itself rather
+// than against a sentence describing it. Only the names listed here exist, and an unknown one is refused.
+fn surface_fixture(name: &str) -> Result<&'static str, String> {
+    match name {
+        "" => Ok(""),
+        "surface-without-contour" => {
+            Ok("  <div class=\"popit-button surface\">fixture</div>\n")
+        }
+        other => Err(format!("page-fixture-unknown: {other}")),
+    }
+}
+
+fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, String> {
     let mut out = head(pins);
     let header = pins.get("header").cloned().unwrap_or(serde_json::Value::Null);
     out.push_str("  <header class=\"bar surface\" data-contour=\"card\">\n");
@@ -308,11 +320,216 @@ pub fn render(pins: &serde_json::Value) -> Result<String, String> {
         }
     }
     out.push_str("</body>\n</html>\n");
+    if !fixture.is_empty() {
+        let injected = surface_fixture(fixture)?;
+        if let Some(at) = out.rfind("</body>") {
+            out.insert_str(at, injected);
+        }
+    }
     contour_contract(&out)?;
     Ok(out)
 }
 
+pub fn render(pins: &serde_json::Value) -> Result<String, String> {
+    render_inner(pins, "")
+}
+
+pub fn render_with(pins: &serde_json::Value, fixture: &str) -> Result<String, String> {
+    render_inner(pins, fixture)
+}
+
+// A page that renders is a page the door has already checked; this is the same check without inventing prose
+// for it, so the selftest rows are the door's own answer rather than a second implementation.
+fn check_in_place(pins_path: &Path) -> (bool, String) {
+    let text = match fs::read_to_string(pins_path) {
+        Ok(text) => text,
+        Err(error) => return (false, format!("pins-unreadable: {error}")),
+    };
+    let pins: serde_json::Value = match serde_json::from_str(&text) {
+        Ok(pins) => pins,
+        Err(error) => return (false, format!("pins-not-json: {error}")),
+    };
+    let rendered = match render(&pins) {
+        Ok(rendered) => rendered,
+        Err(error) => return (false, format!("REFUSED {error}")),
+    };
+    let out = pins_path.with_file_name(
+        pins_path
+            .file_name()
+            .map(|name| name.to_string_lossy().replace(".pins.json", ".html"))
+            .unwrap_or_default(),
+    );
+    match fs::read_to_string(&out) {
+        Ok(existing) if existing == rendered => (true, format!("page-held {}", out.display())),
+        Ok(_) => (false, format!("page-not-generated: {} differs", out.display())),
+        Err(_) => (true, format!("page-generated-absent {}", out.display())),
+    }
+}
+
+fn repo_root() -> std::path::PathBuf {
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .parent()
+        .map(Path::to_path_buf)
+        .unwrap_or_else(|| Path::new(".").to_path_buf())
+}
+
+fn walk_pins(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
+    let entries = match fs::read_dir(dir) {
+        Ok(entries) => entries,
+        Err(_) => return,
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let name = entry.file_name().to_string_lossy().to_string();
+        if path.is_dir() {
+            if matches!(
+                name.as_str(),
+                ".git" | "target" | "node_modules" | ".freebuff" | ".cloud-attachments" | ".cargo" | "tests"
+            ) {
+                continue;
+            }
+            walk_pins(&path, found);
+        } else if name.ends_with(".pins.json") {
+            found.push(path);
+        }
+    }
+}
+
+// **The contour admission rule is a kit invariant, not a habit.** These rows are the door's own refusals, the
+// renderer path that can produce each one, the ownership check, and every pinned page in the repo. A row that
+// goes red means the door would admit a page the family reference forbids, so `selftest` — the kit's own
+// verification, the same rows its MCP surface reports — is what stops authoring without the contour.
+pub fn selftest() -> Vec<(bool, &'static str, String)> {
+    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    let page = serde_json::json!({
+        "schema": "basement-chat.page/1",
+        "title": "selftest",
+        "theme": "#0c0e11",
+        "styles": ["controls.css", "styles.css"],
+        "header": { "title": "selftest", "state": "held" },
+        "blocks": [{ "type": "paragraph", "text": "a page that carries the contour" }],
+        "scripts": [{ "src": "contour-boot.js", "module": true }]
+    });
+
+    // The positive case: a page with the control sheet, the runtime and a contoured surface is admitted.
+    match render(&page) {
+        Ok(html) => {
+            let shaped = html.contains("data-contour=\"card\"") && html.contains("controls.css")
+                && html.contains("contour-boot.js");
+            rows.push((shaped, "a-page-with-the-contour-is-admitted", format!("{} bytes", html.len())));
+        }
+        Err(error) => rows.push((false, "a-page-with-the-contour-is-admitted", error)),
+    }
+
+    // page-contour-absent: the control sheet is what makes the surfaces contour surfaces.
+    let mut bare = page.clone();
+    bare["styles"] = serde_json::json!(["styles.css"]);
+    match render(&bare) {
+        Ok(_) => rows.push((false, "a-page-without-the-control-sheet-is-refused", "admitted".into())),
+        Err(error) => rows.push((
+            error.starts_with("page-contour-absent"),
+            "a-page-without-the-control-sheet-is-refused",
+            error,
+        )),
+    }
+
+    // page-surface-without-contour: the fixture renderer emits exactly the surface a regression would emit.
+    match render_with(&page, "surface-without-contour") {
+        Ok(_) => rows.push((false, "a-surface-without-the-contour-is-refused", "admitted".into())),
+        Err(error) => rows.push((
+            error.starts_with("page-surface-without-contour"),
+            "a-surface-without-the-contour-is-refused",
+            error,
+        )),
+    }
+
+    match render_with(&page, "not-a-fixture") {
+        Ok(_) => rows.push((false, "an-unknown-fixture-is-refused", "admitted".into())),
+        Err(error) => rows.push((
+            error.starts_with("page-fixture-unknown"),
+            "an-unknown-fixture-is-refused",
+            error,
+        )),
+    }
+
+    // page-not-generated: the ownership half of the door, exercised on a file rather than described.
+    let scratch = Path::new(env!("CARGO_MANIFEST_DIR")).join("target/selftest");
+    let _ = fs::create_dir_all(&scratch);
+    let pins_path = scratch.join("tamper.pins.json");
+    let out_path = scratch.join("tamper.html");
+    // The row must answer the same thing whichever run comes first: a leftover tampered page from a previous
+    // run made the first write look refused instead of generated.
+    let _ = fs::remove_file(&out_path);
+    let written = fs::write(&pins_path, serde_json::to_string(&page).unwrap_or_default()).is_ok();
+    let generated = run(pins_path.to_string_lossy().as_ref(), out_path.to_string_lossy().as_ref(), true);
+    let mut tampered = false;
+    if let Ok(mut html) = fs::read_to_string(&out_path) {
+        html.push_str("<!-- hand edit -->\n");
+        tampered = fs::write(&out_path, html).is_ok();
+    }
+    let refused = run(pins_path.to_string_lossy().as_ref(), out_path.to_string_lossy().as_ref(), true);
+    let code = refused.refusal.unwrap_or_default();
+    rows.push((
+        written && generated.held && tampered && code.starts_with("page-not-generated"),
+        "a-hand-edited-page-is-refused",
+        code,
+    ));
+
+    // Kit-owned negative fixtures: a fixture is refused by the code its own filename names.
+    let fixtures = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures");
+    let mut fixture_count = 0;
+    if let Ok(entries) = fs::read_dir(&fixtures) {
+        for entry in entries.flatten() {
+            let name = entry.file_name().to_string_lossy().to_string();
+            let Some(expected) = name.strip_suffix(".pins.json") else { continue };
+            fixture_count += 1;
+            let text = fs::read_to_string(entry.path()).unwrap_or_default();
+            let pins: serde_json::Value = match serde_json::from_str(&text) {
+                Ok(pins) => pins,
+                Err(error) => {
+                    rows.push((false, "a-fixture-is-refused-by-its-own-name", format!("{name}: not json ({error})")));
+                    continue;
+                }
+            };
+            let outcome = render(&pins).err().unwrap_or_else(|| "admitted".into());
+            rows.push((
+                outcome.starts_with(expected),
+                "a-fixture-is-refused-by-its-own-name",
+                format!("{name}: {outcome}"),
+            ));
+        }
+    }
+    rows.push((
+        fixture_count > 0,
+        "the-contour-fixtures-exist",
+        format!("{fixture_count} fixture(s) under tests/fixtures"),
+    ));
+
+    // Every pinned page the door renders, anywhere in this repo: held, or refused by name here.
+    let mut found: Vec<std::path::PathBuf> = Vec::new();
+    walk_pins(&repo_root(), &mut found);
+    found.sort();
+    let mut refused_pages = 0;
+    for path in &found {
+        let (ok, detail) = check_in_place(path);
+        if !ok {
+            refused_pages += 1;
+        }
+        rows.push((ok, "a-pinned-page-in-the-repo-holds", detail));
+    }
+    rows.push((
+        refused_pages == 0 && !found.is_empty(),
+        "every-pinned-page-in-the-repo-holds",
+        format!("{} page(s) through the door, {refused_pages} refused", found.len()),
+    ));
+    rows
+}
+
 pub fn run(pins_path: &str, out_path: &str, check: bool) -> PageResult {
+    run_with(pins_path, out_path, check, "")
+}
+
+pub fn run_with(pins_path: &str, out_path: &str, check: bool, fixture: &str) -> PageResult {
     let mut result = PageResult {
         held: false,
         refusal: None,
@@ -335,7 +552,7 @@ pub fn run(pins_path: &str, out_path: &str, check: bool) -> PageResult {
             return result;
         }
     };
-    let rendered = match render(&pins) {
+    let rendered = match render_inner(&pins, fixture) {
         Ok(text) => text,
         Err(error) => {
             result.refusal = Some(error);
