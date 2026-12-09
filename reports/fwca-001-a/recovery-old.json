@@ -1,0 +1,56 @@
+{
+  "url": "https://127.0.0.1:8443/",
+  "engine": "chromium",
+  "mode": "recovery",
+  "steps": [
+    {
+      "step": "fixture",
+      "value": {
+        "id": "t-probe-recovery",
+        "state": "running",
+        "attempts": 3,
+        "at": "2026-12-09T01:46:08.146Z"
+      }
+    },
+    {
+      "step": "binary",
+      "value": "/srv/basement-chat/probes/basement-chat-posix-before-recovery"
+    },
+    {
+      "step": "service_up",
+      "value": true
+    },
+    {
+      "step": "recovery_log",
+      "value": []
+    },
+    {
+      "step": "row",
+      "value": "running|||3"
+    },
+    {
+      "step": "closed",
+      "value": {
+        "state": "running",
+        "code": "",
+        "reason": false,
+        "attempts": 3
+      }
+    }
+  ],
+  "problems": [
+    "the orphan turn is still running",
+    "the orphan code is ",
+    "the closed row has no reason"
+  ],
+  "summary": {
+    "mode": "recovery",
+    "recovery": {
+      "state": "running",
+      "code": "",
+      "reason": false,
+      "attempts": 3
+    },
+    "service_up": true
+  }
+}

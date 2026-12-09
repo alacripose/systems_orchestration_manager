@@ -1,0 +1,25 @@
+== build Wed Dec  9 01:44:33 UTC 2026 ==
+server/posix/basement_chat_posix.cpp:1165:13: warning: 'bool deepseek_call(const std::string&, const std::string&, std::string&, int&, std::string&)' defined but not used [-Wunused-function]
+ 1165 | static bool deepseek_call(const std::string& key, const std::string& request_json,
+      |             ^~~~~~~~~~~~~
+server/posix/basement_chat_posix.cpp:124:13: warning: 'void append_file(const std::string&, const std::string&)' defined but not used [-Wunused-function]
+  124 | static void append_file(const std::string& path, const std::string& line) {
+      |             ^~~~~~~~~~~
+build_exit=0
+e3f96a67c9bf368052ea46453966b37d65a74da0b14e607c76c8bd11fa786dfe  bb.new
+== stop / install / start ==
+stop_exit=0
+cp_exit=0
+e3f96a67c9bf368052ea46453966b37d65a74da0b14e607c76c8bd11fa786dfe  basement-chat-posix
+start_exit=0
+active
+== row after restart ==
+t-968d4c0a8ae9f101b9|failed|3|turn-interrupted|the harness restarted three times while this turn was running, so it is not retried again; the words and the acts are still in the store|2026-12-09T01:44:41Z
+== recovery lines ==
+recovery: running turn t-968d4c0a8ae9f101b9 attempts=3
+recovery: turn t-968d4c0a8ae9f101b9 attempts=3 close=NOT-closed rc=5 changes=0 err=database is locked
+recovery: 0 turn(s) to re-run
+recovery: running turn t-968d4c0a8ae9f101b9 attempts=3
+recovery: turn t-968d4c0a8ae9f101b9 attempts=3 close=closed rc=101 changes=1 err=no more rows available
+recovery: 1 turn(s) to close, 0 to re-run
+== done Wed Dec  9 01:44:44 UTC 2026 ==

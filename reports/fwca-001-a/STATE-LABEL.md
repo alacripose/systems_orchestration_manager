@@ -61,10 +61,10 @@ Run: `probes/2026-12-08-ap-fb-bc-003-browser-chromium.sh probes/prompt-audio.txt
 
 With the old `turnWord`, `stale_model` and `boot_never_unknown` fail; the check does detect the failing case.
 
-## Open defect
+## The orphan is closed
 
-The orphan `t-968d4c0a8ae9f101b9` is still `running` after two service restarts. The recovery branch at
-`basement_chat_posix.cpp:2257` (`attempts >= 3` -> `failed`, `turn-interrupted`) did not close it, and the
-installed binary contains its string. This record does not alter the row by hand. The page now states the
-row's age instead of the session's state. While a newer turn is running, `/api/turn` returns that newer turn,
-so the orphan is hidden; after it ends, the page states the orphan's age.
+The orphan `t-968d4c0a8ae9f101b9` is closed at 2026-12-09T01:44:41Z by the recovery code: state `failed`,
+code `turn-interrupted`, attempts 3, with the reason. The cause was a reader lock: recovery wrote from a second
+connection while its SELECT was still open, so SQLite returned BUSY and the unchecked write did nothing. The
+write ordering is fixed, the outcome is checked and logged, and the restart-with-orphan case is a `recovery`
+mode of the same probe. See `RECOVERY.md` and `recovery-raw.txt`.
