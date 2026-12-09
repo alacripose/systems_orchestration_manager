@@ -1,9 +1,9 @@
 Live install and publication are complete for FBDH-002.
 
 - Repository: https://github.com/alacripose/basement-chat
-- Branch: https://github.com/alacripose/basement-chat/tree/fbdh-002-desk-session-collab-origin (`4ef14fa`, the project subtree of office commit `759162c`)
+- Branch: https://github.com/alacripose/basement-chat/tree/fbdh-002-desk-session-collab-origin (`2ec5b11`, the project subtree of office commit `6b021d6`)
 - Pull request: https://github.com/alacripose/basement-chat/pull/1
-- CI: run 48227746199 (pull_request) and 48227700907 (push), both `success`.
+- CI: run 48228768303 (pull_request) and 48228760526 (push), both `success`.
 
 ## Live 8443 on the Debian host
 
