@@ -3,39 +3,55 @@
     {
       "label": "first-390",
       "width": 390,
-      "header": "Account proof-gamma-2026 · owner",
+      "header": "Account proof-epsilon-2026 \u00c2\u00b7 owner",
       "machine": "machine https://basement.local:8443",
       "machineTitle": "The machine address. This is not the signed-in account.",
-      "me": "{\"username\":\"proof-gamma-2026\",\"role\":\"owner\"}"
+      "me": "{\"username\":\"proof-epsilon-2026\",\"role\":\"owner\"}"
     },
     {
       "label": "first-desktop",
       "width": 1440,
-      "header": "Account proof-gamma-2026 · owner",
+      "header": "Account proof-epsilon-2026 \u00c2\u00b7 owner",
       "machine": "machine https://basement.local:8443",
       "machineTitle": "The machine address. This is not the signed-in account.",
-      "me": "{\"username\":\"proof-gamma-2026\",\"role\":\"owner\"}"
+      "me": "{\"username\":\"proof-epsilon-2026\",\"role\":\"owner\"}"
     },
     {
       "label": "second-390",
       "width": 390,
-      "header": "Account proof-delta-long-username-2026 · owner",
+      "header": "Account proof-zeta-2026 \u00c2\u00b7 owner",
       "machine": "machine https://basement.local:8443",
       "machineTitle": "The machine address. This is not the signed-in account.",
-      "me": "{\"username\":\"proof-delta-long-username-2026\",\"role\":\"owner\"}"
+      "me": "{\"username\":\"proof-zeta-2026\",\"role\":\"owner\"}"
     },
     {
       "label": "second-desktop",
       "width": 1440,
-      "header": "Account proof-delta-long-username-2026 · owner",
+      "header": "Account proof-zeta-2026 \u00c2\u00b7 owner",
       "machine": "machine https://basement.local:8443",
       "machineTitle": "The machine address. This is not the signed-in account.",
-      "me": "{\"username\":\"proof-delta-long-username-2026\",\"role\":\"owner\"}"
+      "me": "{\"username\":\"proof-zeta-2026\",\"role\":\"owner\"}"
     }
   ],
   "afterSignout": {
     "path": "/sign-in",
-    "header": "no header"
+    "header": "no header",
+    "captures": [
+      {
+        "name": "signed-out-390.png",
+        "width": 390,
+        "path": "/sign-in",
+        "header": "no header"
+      },
+      {
+        "name": "signed-out-desktop.png",
+        "width": 1440,
+        "path": "/sign-in",
+        "header": "no header"
+      }
+    ]
   },
-  "panel": "AccountSigned in as proof-delta-long-username-2026 (owner).Machine: https://basement.local:8443Change the password for this account.Change passwordClose"
+  "panel": "AccountSigned in as proof-zeta-2026 (owner).Machine: https://basement.local:8443Change the password for this account.Change passwordClose",
+  "panelCapture": "second-panel-390.png",
+  "panelCaptureDesktop": "second-panel-desktop.png"
 }
