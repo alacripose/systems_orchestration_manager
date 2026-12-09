@@ -37,3 +37,9 @@ orchestration-devkit/*.exit
 orchestration-devkit/audit-selftest.txt
 orchestration-devkit/reports/action-receipt.json
 orchestration-devkit/workspace.*
+
+# The devkit build target is a 5 GB build output, not source; the self-test and v logs are its output.
+orchestration-devkit/target-family/
+orchestration-devkit/selftest-*.txt
+orchestration-devkit/v*.log
+orchestration-devkit/v2*.log
