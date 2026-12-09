@@ -26,7 +26,10 @@ env:
   # The gate of record, pinned by commit sha so a branch move cannot change it.
   # This is prose-fundamentals HEAD on 2026-12-09, the copy the devkit's
   # devkit/prose.py calls as <family>/prose-fundamentals/tools/family_prose_gate.py.
-  PROSE_PIN: 1d29692c3fff474da799a5f88d4655970e4f8bf4
+  # 0c31290 corrects two read-aloud faults against the 2026-12-01 authority row:
+  # the generated fixture and audit blocks are structure and are skipped, and a
+  # repeated word means a word read twice in a row, not two tokens around a slash.
+  PROSE_PIN: 0c3129030a889211b89d629a0fc7726b2fe90328
   BRANCH: fbdh-002-desk-session-collab-origin
 
 jobs:
