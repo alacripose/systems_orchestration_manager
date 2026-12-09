@@ -16,6 +16,15 @@ const soundButton = document.getElementById('sound');
 const accountButton = document.getElementById('account');
 const signoutButton = document.getElementById('signout');
 
+// The header carries the signed-in account, filled from GET /api/me (a signed request). It never shows the
+// machine's user or host: the footer names the machine separately.
+const whoLine = document.createElement('p');
+whoLine.id = 'who';
+whoLine.className = 'who';
+whoLine.hidden = true;
+document.querySelector('.title').appendChild(whoLine);
+let me = null;
+
 let busy = false;
 // The turn this page is following. While it is running, a new message is a steering instruction for this turn,
 // not a queued message and not a new turn.
@@ -368,7 +377,8 @@ async function identity() {
   const response = await fetch('/identity.json', { cache: 'no-store' });
   if (!response.ok) throw new Error('identity ' + response.status);
   const data = await readJson(response);
-  originLine.textContent = data.origin || location.host;
+  originLine.textContent = 'machine ' + (data.origin || location.host);
+  originLine.title = 'The machine address. This is not the signed-in account.';
   if (data.fingerprint_sha256) {
     printLine.textContent = data.fingerprint_sha256.slice(0, 16);
     printLine.title = 'Certificate SHA-256: ' + data.fingerprint_sha256;
@@ -716,6 +726,23 @@ clear.addEventListener('click', async function () {
   if (response.ok) { await history(); stateLine.textContent = modelName || 'ready'; }
 });
 
+// The account is the session's account, read from the server. A page loaded with no live session does not
+// guess one and does not fall back to a machine or desk name.
+async function account() {
+  try {
+    const response = await fetch('/api/me', { cache: 'no-store' });
+    if (!response.ok) { me = null; whoLine.hidden = true; return null; }
+    me = await readJson(response);
+    whoLine.textContent = 'Account ' + me.username + ' · ' + me.role;
+    whoLine.hidden = false;
+    return me;
+  } catch (error) {
+    me = null;
+    whoLine.hidden = true;
+    return null;
+  }
+}
+
 // Account controls live in the app, not on a help page: the owner changes the password and signs out here.
 function accountPanel() {
   if (document.getElementById('account-panel')) return;
@@ -724,6 +751,10 @@ function accountPanel() {
   card.dataset.contour = 'card';
   const body = el('div', 'body');
   body.appendChild(el('strong', null, 'Account'));
+  body.appendChild(el('p', null, me ? 'Signed in as ' + me.username + ' (' + me.role + ').'
+    : 'No account is signed in.'));
+  body.appendChild(el('p', 'stamp', 'Machine: ' +
+    (originLine.textContent || location.host).replace(/^machine /, '')));
   body.appendChild(el('p', null, 'Change the password for this account.'));
   const current = el('input');
   current.type = 'password';
@@ -796,6 +827,8 @@ if (signoutButton) signoutButton.addEventListener('click', async function () {
   } catch (error) {
     // The redirect below is the point: the server has already had its chance to revoke the row.
   }
+  me = null;
+  whoLine.hidden = true;
   location.assign('/sign-in');
 });
 
@@ -817,6 +850,8 @@ async function boot() {
   try {
     stateLine.textContent = 'reading identity';
     await soon(identity(), 8000, 'identity');
+    stateLine.textContent = 'reading account';
+    await soon(account(), 8000, 'account');
     stateLine.textContent = 'reading health';
     const health = await soon(fetch('/health', { cache: 'no-store' }).then(readJson), 8000, 'health');
     modelName = health.model || '';
