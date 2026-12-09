@@ -77,8 +77,163 @@
     }
   ],
   "scripts": [
+    { "src": "sign.js" },
     { "src": "app.js" },
     { "src": "contour-audit.js" },
     { "src": "contour-boot.js", "module": true }
+  ],
+  "pages": [
+    {
+      "name": "sign-in",
+      "out": "pages/sign-in.html",
+      "title": "Sign in - Basement Chat",
+      "body_class": "auth",
+      "styles": ["controls.css", "styles.css", "auth.css"],
+      "header": { "title": "Basement Chat", "state": "sign in" },
+      "blocks": [
+        {
+          "type": "form",
+          "heading": "Sign in",
+          "intro": "Sign in to the owner desk.",
+          "action": "/sign-in",
+          "submit": "Sign in",
+          "error": { "attrs": "{{error_hidden}}", "text": "{{error}}" },
+          "notice": { "attrs": "{{notice_hidden}}", "text": "{{notice}}" },
+          "fields": [
+            {
+              "name": "username",
+              "label": "Username",
+              "type": "text",
+              "autocomplete": "username",
+              "attrs": "autocapitalize=\"none\" spellcheck=\"false\" required maxlength=\"32\"",
+              "value": "{{username}}"
+            },
+            {
+              "name": "password",
+              "label": "Password",
+              "type": "password",
+              "autocomplete": "current-password",
+              "attrs": "required maxlength=\"200\""
+            }
+          ],
+          "links": [
+            { "label": "Forgot password?", "href": "/reset" },
+            { "label": "Create an account", "href": "/sign-up" }
+          ]
+        }
+      ],
+      "scripts": [
+        { "src": "sign.js" },
+        { "src": "contour-audit.js" },
+        { "src": "contour-boot.js", "module": true }
+      ]
+    },
+    {
+      "name": "sign-up",
+      "out": "pages/sign-up.html",
+      "title": "Sign up - Basement Chat",
+      "body_class": "auth",
+      "styles": ["controls.css", "styles.css", "auth.css"],
+      "header": { "title": "Basement Chat", "state": "create an account" },
+      "blocks": [
+        {
+          "type": "form",
+          "heading": "Create an account",
+          "intro": "Choose a username and a password of 10 or more characters. This form opens your account on this desk.",
+          "action": "/sign-up",
+          "submit": "Create account",
+          "error": { "attrs": "{{error_hidden}}", "text": "{{error}}" },
+          "fields": [
+            {
+              "name": "username",
+              "label": "Username",
+              "type": "text",
+              "autocomplete": "username",
+              "attrs": "autocapitalize=\"none\" spellcheck=\"false\" required maxlength=\"32\""
+            },
+            {
+              "name": "password",
+              "label": "Password (10+ characters)",
+              "type": "password",
+              "autocomplete": "new-password",
+              "attrs": "required maxlength=\"200\""
+            },
+            {
+              "name": "confirm",
+              "label": "Confirm password",
+              "type": "password",
+              "autocomplete": "new-password",
+              "attrs": "required maxlength=\"200\""
+            }
+          ],
+          "links": [
+            { "label": "Already have an account? Sign in", "href": "/sign-in" },
+            { "label": "Forgot password?", "href": "/reset" }
+          ]
+        }
+      ],
+      "scripts": [
+        { "src": "sign.js" },
+        { "src": "contour-audit.js" },
+        { "src": "contour-boot.js", "module": true }
+      ]
+    },
+    {
+      "name": "reset",
+      "out": "pages/reset.html",
+      "title": "Reset password - Basement Chat",
+      "body_class": "auth",
+      "styles": ["controls.css", "styles.css", "auth.css"],
+      "header": { "title": "Basement Chat", "state": "reset password" },
+      "blocks": [
+        {
+          "type": "form",
+          "heading": "Reset password",
+          "intro": "Set a new password with a reset token.",
+          "action": "/reset",
+          "submit": "Set new password",
+          "error": { "attrs": "{{error_hidden}}", "text": "{{error}}" },
+          "fields": [
+            {
+              "name": "username",
+              "label": "Username",
+              "type": "text",
+              "autocomplete": "username",
+              "attrs": "autocapitalize=\"none\" spellcheck=\"false\" required maxlength=\"32\"",
+              "value": "{{username}}"
+            },
+            {
+              "name": "token",
+              "label": "Reset token",
+              "type": "text",
+              "autocomplete": "one-time-code",
+              "attrs": "autocapitalize=\"none\" spellcheck=\"false\" required maxlength=\"128\""
+            },
+            {
+              "name": "password",
+              "label": "New password (10+ characters)",
+              "type": "password",
+              "autocomplete": "new-password",
+              "attrs": "required maxlength=\"200\""
+            },
+            {
+              "name": "confirm",
+              "label": "Confirm new password",
+              "type": "password",
+              "autocomplete": "new-password",
+              "attrs": "required maxlength=\"200\""
+            }
+          ],
+          "links": [
+            { "label": "Back to sign-in", "href": "/sign-in" }
+          ],
+          "hint": "The operator runs deploy/reset-token.sh <username> as root. The token prints once and works once."
+        }
+      ],
+      "scripts": [
+        { "src": "contour-audit.js" },
+        { "src": "contour-boot.js", "module": true }
+      ]
+    }
   ]
 }
