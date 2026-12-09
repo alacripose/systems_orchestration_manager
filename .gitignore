@@ -30,3 +30,10 @@ target-lattice/
 docs/ruffle-0.8.0-windows-x86_64/
 runlogs/landing-uno.txt
 runlogs/landing-all.txt
+
+# Devkit build logs, audit output and workspace transcripts are generated, not source.
+orchestration-devkit/build-*.log
+orchestration-devkit/*.exit
+orchestration-devkit/audit-selftest.txt
+orchestration-devkit/reports/action-receipt.json
+orchestration-devkit/workspace.*
