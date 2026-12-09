@@ -21,3 +21,16 @@ which is a separate identity.
 
 Two temporary accounts were signed in on the same device. The header and the `/api/me` body are recorded for
 each, at 390 and at desktop width.
+
+## Live proof after the rebuild, 2026-12-09
+
+- Server rebuilt from the same source and restarted; the binary is `8573f253b7b485…` again (the only server diff is comments), unit active.
+- `GET /api/me` bodies: `{"username":"proof-gamma-2026","role":"owner"}` and
+  `{"username":"proof-delta-long-username-2026","role":"owner"}`.
+- Header: `Account <username> · owner`. Footer: `machine https://basement.local:8443`, title
+  "The machine address. This is not the signed-in account."
+- Account panel: "Signed in as <username> (owner)." and "Machine: https://basement.local:8443".
+- Sign-out goes to `/sign-in` with no header. The second account signed in through `/sign-in` on the same browser.
+- Captures: `captures/2026-12-09-identity-live/` (`first-390`, `first-desktop`, `second-390`,
+  `second-desktop`, `second-panel-390`, `second-panel-desktop`).
+- Both proof accounts are `disabled`.

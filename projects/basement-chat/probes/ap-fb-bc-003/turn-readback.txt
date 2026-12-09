@@ -1,0 +1,22 @@
+invented_text_rows | 0
+t-probe-r2-a1 | done |  | - | 
+t-probe-r2-b1 | done |  | - | 
+t-probe-r2-c1 | done |  | - | 
+t-probe-r2-d1 | done |  | - | 
+t-r2-1796763476-a | done |  | - | 
+t-r2-1796763476-b | done |  | - | 
+t-r2-1796763476-c | done |  | - | 
+t-r2-1796763476-d | done |  | - | 
+t-d6fc6ccba711eaafca | failed | model-response-empty | - | the provider answered status 200 with an empty body and no message; no answer exists for this turn
+t-960fad06c4c1b4bbd6 | failed | model-response-empty | - | the provider answered status 200 with an empty body and no message; no answer exists for this turn
+t-0a7651cb007f25b131 | failed | model-response-empty | - | the provider answered status 200 with an empty body and no message; no answer exists for this turn
+t-6f00dc61a363a0882f | failed | model-response-empty | - | the provider answered status 200 with an empty body and no message; no answer exists for this turn
+t-62980b5d619bf61486 | done |  | - | 
+t-334dd8a0d452acccc6 | failed | model-response-empty | - | the provider answered status 200 with an empty body and no message; no answer exists for this turn
+t-89c2e113545023f5f6 | failed | model-answer-empty | - | the provider answered status 200 with no text and no tool call in all 6 round(s); nothing was stored as an answer, and the turn can be retried under the same id
+t-79747567be7e1dad9a | failed | model-response-unusable | - | the provider answered status 200 and the reply could not be read as a message; body starts: {"id":"chatcmpl-gw-82f2b0aed7f5","model":"deepseek-v4.1-flash","choices":[{"message":{"content":null,"tool_calls":[{"id":"call_510b23551c824a31a8cbb373","type":"function","function":{"name":"sh","argu
+t-687f8ed7bb7da74119b5c6e8 | done |  | - | 
+t-e54290669f52ca82854a3692 | done |  | - | 
+t-50fd97faa30be18801 | failed | model-answer-empty | - | the provider answered status 200 with no text and no tool call in all 6 round(s); nothing was stored as an answer, and the turn can be retried under the same id
+t-c7104208151b3b487c | done |  | - | 
+t-e977d71048de413e9b | failed | model-answer-empty | - | the provider answered status 200 with no text and no tool call in all 6 round(s); nothing was stored as an answer, and the turn can be retried under the same id

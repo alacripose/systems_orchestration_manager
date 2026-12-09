@@ -1,0 +1,8 @@
+Desktop browser proof: GET /api/turn/t-5182c4127472a182b5
+status 200, state done, account owner-desktop
+X-Basement-Digest: blake3:ed5defa3eb22fcfdb929ab02dc52e075d62bf04fd9e288c1847defdd9dec6b55
+X-Basement-Signature: DEyqPBPNRxCvotUDD1QVE6E9WIwHSpb5tI8cNr6LTqniGKM4QuIXwqaQg4sShM/LutUa9Fu3NzbdfkJP/y/IBg==
+X-Basement-Key: 97d8902a24442ec38eb0fb81e3cc58fa540759dd0c092f78e242d8ad9fd43874
+X-Basement-Request-Digest: blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262
+request body: empty (GET), so the request digest is the BLAKE3 of the empty string
+reply: Desktop account message received and logged here — the third side of your three-way check is in.

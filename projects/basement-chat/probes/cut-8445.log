@@ -1,0 +1,10 @@
+basement-chat (posix/openssl)
+  origin     https://127.0.0.1:8445
+  listen     127.0.0.1:8445
+  identity   sha256 2e267a547dc95945326dfd11908d8263fb0001ff1646f6d2f2a853156a9c75e5
+  identity   unavailable
+  key        present
+  store      sqlite (/srv/basement-chat/probes/data-8445/chat.db)
+  reference  the Windows binary is server/basement_chat.cpp and is not this service
+retried an unreadable 200
+rebuilt a cut 200 from 0 streamed part(s)

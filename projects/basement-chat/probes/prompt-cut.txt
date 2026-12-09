@@ -1,0 +1,1 @@
+Do not use any tool. Answer in one sentence. Begin that sentence with one state in square brackets, chosen from the list you were given, then answer: is two plus two four?

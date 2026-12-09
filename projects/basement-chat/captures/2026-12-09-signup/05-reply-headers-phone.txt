@@ -1,0 +1,8 @@
+Phone browser proof: GET /api/turn/t-222feb43a49e7ab07e
+status 200, state done, account owner-phone
+X-Basement-Digest: blake3:204115eafa03f580ebd2d29a6492c9d708f199e1d955c094f62412a7d06efd2b
+X-Basement-Signature: qYlo4d1swQUU9vdKbOrq4NzI4NhX4H6yUavV7crQrsEFEpJ4yxva+PimMa5G6DLD7PRbutV5Y/1denjHcq7YAg==
+X-Basement-Key: 97d8902a24442ec38eb0fb81e3cc58fa540759dd0c092f78e242d8ad9fd43874
+X-Basement-Request-Digest: blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262
+request body: empty (GET), so the request digest is the BLAKE3 of the empty string
+reply: Got it — this message from the new account arrived here intact, and that's your phone-side proof; nothing else changed on my side.

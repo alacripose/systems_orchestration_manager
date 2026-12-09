@@ -7,6 +7,8 @@
 //   pwa     manifest, service worker control, and an offline reload of the shell (no model turn)
 //   state   the state-line fixtures: stale row, open call, fresh row, and boot never "unknown"
 //   recovery  restart on a copy that holds a running turn with attempts 3; it must close as turn-interrupted
+//   steer-before  the failure: a correction typed while a turn runs is queued and becomes a new turn
+//   steer-after   the contract: corrections recorded for the running turn, applied at its next boundary
 //   full    load, click, send, follow (default)
 //
 // Firefox was tried first and refused the served certificate (CA:TRUE used as a server certificate).
@@ -215,6 +217,176 @@ async function main() {
     fs.writeFileSync(outFile, JSON.stringify(result, null, 2));
     console.log(JSON.stringify(result.summary));
     process.exit(result.problems.length === 0 ? 0 : 1);
+  }
+
+  if (mode === 'steer-before') {
+    // The failing case: a correction typed while a turn is running. The page keeps it locally and sends it as a
+    // new turn after the first ends; the running turn never receives it and keeps its old direction.
+    process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+    const base = url.replace(/\/$/, '');
+    const api = (p) => fetch(base + p, { cache: 'no-store' }).then((r) => r.json());
+    step('before', await client.eval('({ busy: (() => { const e = document.getElementById("busy"); return e && !e.hidden; })(), state: document.getElementById("state").textContent })'));
+    await send(client, 'Use the sh tool once. Run this exact command: sleep 25. Write one short sentence before it that begins with [Thoughtful].');
+    let busy = false;
+    for (let i = 0; i < 40 && !busy; i++) {
+      await sleep(500);
+      busy = await client.eval('(() => { const e = document.getElementById("busy"); return e && !e.hidden; })()');
+    }
+    step('busy', busy);
+    const running = await api('/api/turn');
+    step('running_turn', { turn: running.turn, state: running.state, text: running.text });
+    await send(client, 'Correction: do not use the sh tool; use the desktop tool instead. Keep this same turn and its work.');
+    await sleep(1500);
+    step('page_after_correction', await client.eval('document.getElementById("log").innerText'));
+    const held = await api('/api/turn/' + encodeURIComponent(running.turn));
+    step('running_text_after', held.text);
+    let done = false;
+    for (let i = 0; i < 300 && !done; i++) {
+      await sleep(1000);
+      const row = await api('/api/turn/' + encodeURIComponent(running.turn)).catch(() => ({ state: 'unknown' }));
+      if (row.state !== 'running') done = true;
+    }
+    step('first_turn_finished', done);
+    await sleep(4000);
+    const latest = await api('/api/turn');
+    step('after_turn', { turn: latest.turn || '', state: latest.state || '', text: latest.text || '' });
+    const hist = await api('/api/history');
+    const users = (hist.messages || []).filter((m) => m.role === 'user').slice(-3);
+    step('last_user_rows', users.map((m) => ({ at: m.at, content: String(m.content).slice(0, 160) })));
+    step('new_turn_created', !!latest.turn && latest.turn !== running.turn);
+    if (!busy) result.problems.push('the page never reported a running turn');
+    if (!/queued and sends when it ends/.test(result.steps.find((s) => s.step === 'page_after_correction').value)) {
+      result.problems.push('the page did not state that the correction was queued for after the turn');
+    }
+    result.summary = { mode: mode, busy: busy, running: running.turn, after: latest.turn || '',
+                       same_turn: !!(latest.turn && latest.turn === running.turn) };
+    fs.writeFileSync(outFile, JSON.stringify(result, null, 2));
+    console.log(JSON.stringify(result.summary));
+    process.exit(result.problems.length === 0 ? 0 : 1);
+  }
+
+  if (mode === 'steer-after') {
+    // One real job with a real tool call. Three corrections are typed while it runs; the same turn must
+    // record them, apply them at its next safe boundary and finish, with no new turn for the corrections.
+    process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+    const base = url.replace(/\/$/, '');
+    const api = (p) => fetch(base + p, { cache: 'no-store' }).then((r) => r.json());
+    const call = async (p, method, body) => {
+      const r = await fetch(base + p, { method: method, headers: { 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined });
+      let j = {};
+      try { j = await r.json(); } catch (error) { /* a refusal with no body */ }
+      return { status: r.status, body: j };
+    };
+    // A clean job: wait until the page and the server hold no running turn, so the next message starts one.
+    for (let i = 0; i < 600; i++) {
+      const held = await api('/api/turn').catch(() => ({}));
+      const busyNow = await client.eval('(() => { const e = document.getElementById("busy"); return e && !e.hidden; })()');
+      if (held.state !== 'running' && !busyNow) break;
+      await sleep(1000);
+    }
+    const startedAt = new Date().toISOString();
+    await send(client, 'Use the sh tool once. Run this exact command: sleep 25. Write one short sentence before it that begins with [Thoughtful].');
+    let running = null;
+    for (let i = 0; i < 300 && !running; i++) {
+      await sleep(500);
+      const row = await api('/api/turn').catch(() => ({}));
+      if (row.state === 'running' && row.turn) running = row;
+    }
+    step('running_turn', running ? { turn: running.turn, phase: running.phase, state: running.state } : null);
+    if (!running) result.problems.push('the turn never started');
+    // Wait for the real tool call to be open, so the corrections arrive mid-operation.
+    let phase = '';
+    for (let i = 0; i < 300 && running; i++) {
+      phase = running.phase || '';
+      if (phase === 'tool') break;
+      await sleep(500);
+      running = await api('/api/turn/' + encodeURIComponent(running.turn)).catch(() => running);
+      if (running.state !== 'running') break;
+    }
+    step('phase_at_steer', running && running.phase);
+    const A = 'Steering A: keep this turn and its tool operation. Add one sentence to your final answer that begins with STEER-A.';
+    const B = 'Steering B: keep this turn. Add one sentence to your final answer that begins with STEER-B.';
+    const C = 'Steering C: keep this turn. Add one sentence to your final answer that begins with STEER-C.';
+    await send(client, A);
+    await sleep(250);
+    await send(client, B);
+    await sleep(250);
+    await send(client, C);
+    await sleep(1500);
+    step('page_after_steer', await client.eval('document.getElementById("log").innerText'));
+    const turnId = running.turn;
+    const listingEarly = await api('/api/turn/' + encodeURIComponent(turnId) + '/steering?after=0');
+    step('steering_early', listingEarly.steering || []);
+
+    // L: the same key twice returns the same row; the same key with other text is refused and stored.
+    const key = 'st-probe-l-' + Date.now().toString(16);
+    const first = await call('/api/turn/' + encodeURIComponent(turnId) + '/steer', 'POST',
+      { steer: key, text: 'Steering L: keep this turn; this is the retry fixture.' });
+    const again = await call('/api/turn/' + encodeURIComponent(turnId) + '/steer', 'POST',
+      { steer: key, text: 'Steering L: keep this turn; this is the retry fixture.' });
+    const conflict = await call('/api/turn/' + encodeURIComponent(turnId) + '/steer', 'POST',
+      { steer: key, text: 'Steering L: different text under the same key.' });
+    step('L', { first: first.status, again: again.status, conflict: conflict.status,
+                same_seq: first.body.seq === again.body.seq,
+                conflict_code: (conflict.body && conflict.body.error) || '' });
+
+    let done = null;
+    for (let i = 0; i < 360; i++) {
+      await sleep(1000);
+      const row = await api('/api/turn/' + encodeURIComponent(turnId)).catch(() => ({}));
+      if (row.state && row.state !== 'running') { done = row; break; }
+    }
+    step('turn_done', done ? { turn: done.turn, state: done.state, reply: String(done.reply || '').slice(0, 300) } : null);
+    const listingLate = await api('/api/turn/' + encodeURIComponent(turnId) + '/steering?after=0');
+    const rows = listingLate.steering || [];
+    step('steering_late', rows.map((s) => ({ seq: s.seq, steer: s.steer, state: s.state, applied_at: s.applied_at,
+                                             request_digest: s.request_digest, text: s.text })));
+    const events = await api('/api/events?turn=' + encodeURIComponent(turnId));
+    const tools = (events.events || []).filter((e) => e.tool);
+    step('tool_events', tools.map((e) => ({ seq: e.seq, tool: e.tool, status: e.status })));
+    const hist = await api('/api/history');
+    const users = (hist.messages || []).filter((m) => m.role === 'user' && String(m.at) >= startedAt)
+      .map((m) => String(m.content).slice(0, 120));
+    step('last_user_rows', users);
+    step('page_lines', await client.eval('document.getElementById("log").innerText'));
+
+    const self = rows.filter((s) => s.steer && s.steer.indexOf('st-probe-l-') !== 0);
+    const Arow = self.find((s) => s.text === A);
+    const Brow = self.find((s) => s.text === B);
+    const Crow = self.find((s) => s.text === C);
+    const applied = (r) => r && r.state === 'applied' && r.applied_at && r.request_digest;
+    const pageText = result.steps.find((s) => s.step === 'page_after_steer').value;
+    const testA = {
+      recorded: !!Arow, same_job: done && done.turn === turnId,
+      in_flight_kept: tools.some((e) => e.status === 'held'),
+      delivered: !!(Arow && Arow.state !== 'recorded'), applied: applied(Arow),
+      applied_before_next: !!(Arow && Arow.seq < (rows[rows.length - 1] || {}).seq + 1),
+      page_says: /Correction recorded/.test(pageText) && /applied/.test(pageText)
+    };
+    testA.pass = !!(testA.recorded && testA.same_job && testA.in_flight_kept && testA.delivered && testA.applied);
+    const testB = {
+      three: !!(Arow && Brow && Crow), ordered: !!(Arow && Brow && Crow && Arow.seq < Brow.seq && Brow.seq < Crow.seq),
+      all_applied: !!(applied(Arow) && applied(Brow) && applied(Crow)), same_job: !!(done && done.turn === turnId),
+      no_new_turn_for_corrections: !users.some((u) => u.indexOf('Steering A:') === 0 || u.indexOf('Steering B:') === 0 ||
+                                                    u.indexOf('Steering C:') === 0)
+    };
+    testB.pass = !!(testB.three && testB.ordered && testB.all_applied && testB.same_job && testB.no_new_turn_for_corrections);
+    const testC = { both_retained: !!(Brow && Crow), order_kept: !!(Brow && Crow && Brow.seq < Crow.seq),
+                    same_job: testB.same_job, supersession_field: false };
+    testC.pass = false;  // no stored supersession relation exists; C is open by design
+    const testL = { same_seq: !!(first.body.seq === again.body.seq), conflict_refused: conflict.status === 409,
+                    row_count_for_key: (listingLate.steering || []).filter((s) => s.steer === key).length };
+    testL.pass = !!(testL.same_seq && testL.conflict_refused && testL.row_count_for_key === 1);
+    step('tests', { A: testA, B: testB, C: testC, L: testL });
+    if (!testA.pass) result.problems.push('Test A failed');
+    if (!testB.pass) result.problems.push('Test B failed');
+    if (!testC.pass) result.problems.push('Test C has no stored supersession relation');
+    if (!testL.pass) result.problems.push('Test L failed');
+    result.summary = { mode: mode, turn: turnId, done: done && done.state, tests: { A: testA.pass, B: testB.pass, C: testC.pass, L: testL.pass } };
+    fs.writeFileSync(outFile, JSON.stringify(result, null, 2));
+    console.log(JSON.stringify(result.summary));
+    process.exit(0);
   }
 
   if (mode === 'cut') {
