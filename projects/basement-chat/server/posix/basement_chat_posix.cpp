@@ -242,6 +242,36 @@ static bool json_field(const std::string& document, const char* key, std::string
     return read_json_string(document, at, out);
 }
 
+// An object value, returned with its braces. The bridge's origin is an object; the string reader stops at
+// the opening brace, which is why a signed collab call used to be refused as origin-absent.
+static bool json_object_field(const std::string& document, const char* key, std::string& out, size_t from = 0) {
+    size_t at = key_position(document, key, from);
+    if (at == std::string::npos) return false;
+    at = document.find(':', at);
+    if (at == std::string::npos) return false;
+    ++at;
+    while (at < document.size() && (document[at] == ' ' || document[at] == '\t' ||
+                                    document[at] == '\n' || document[at] == '\r')) ++at;
+    if (at >= document.size() || document[at] != '{') return false;
+    size_t depth = 0;
+    bool in_string = false, escape = false;
+    for (size_t i = at; i < document.size(); ++i) {
+        const char c = document[i];
+        if (in_string) {
+            if (escape) escape = false;
+            else if (c == '\\') escape = true;
+            else if (c == '"') in_string = false;
+            continue;
+        }
+        if (c == '"') { in_string = true; continue; }
+        if (c == '{') ++depth;
+        else if (c == '}') {
+            if (--depth == 0) { out = document.substr(at, i - at + 1); return true; }
+        }
+    }
+    return false;
+}
+
 // ---------------------------------------------------------------- identity
 static std::string sha256_hex(const std::string& bytes) {
     unsigned char digest[SHA256_DIGEST_LENGTH];
@@ -253,6 +283,277 @@ static std::string sha256_hex(const std::string& bytes) {
         out += digits[byte & 0x0F];
     }
     return out;
+}
+
+// ---------------------------------------------------------------- blake3
+// The family's content identity, computed here. The Windows reference asks the devkit for it; the Debian
+// host has neither the devkit nor b3sum, so the portable BLAKE3 is carried in this source and the identity
+// is a value this program measured, not a pinned file it read.
+namespace b3 {
+static const uint32_t IV[8] = {0x6A09E667, 0xBB67AE85, 0x3C6EF372, 0xA54FF53A,
+                               0x510E527F, 0x9B05688C, 0x1F83D9AB, 0x5BE0CD19};
+static const uint8_t PERM[16] = {2, 6, 3, 10, 7, 0, 4, 13, 1, 11, 12, 5, 9, 14, 15, 8};
+static inline uint32_t rotr(uint32_t x, int n) { return (x >> n) | (x << (32 - n)); }
+static inline void g(uint32_t s[16], int a, int b, int c, int d, uint32_t x, uint32_t y) {
+    s[a] = s[a] + s[b] + x; s[d] = rotr(s[d] ^ s[a], 16);
+    s[c] = s[c] + s[d];     s[b] = rotr(s[b] ^ s[c], 12);
+    s[a] = s[a] + s[b] + y; s[d] = rotr(s[d] ^ s[a], 8);
+    s[c] = s[c] + s[d];     s[b] = rotr(s[b] ^ s[c], 7);
+}
+static void compress(const uint32_t cv[8], const uint32_t block[16], uint64_t counter,
+                     uint32_t block_len, uint32_t flags, uint32_t out[16]) {
+    uint32_t s[16];
+    for (int i = 0; i < 8; ++i) s[i] = cv[i];
+    s[8] = IV[0]; s[9] = IV[1]; s[10] = IV[2]; s[11] = IV[3];
+    s[12] = static_cast<uint32_t>(counter); s[13] = static_cast<uint32_t>(counter >> 32);
+    s[14] = block_len; s[15] = flags;
+    uint32_t m[16];
+    for (int i = 0; i < 16; ++i) m[i] = block[i];
+    for (int r = 0; r < 7; ++r) {
+        g(s, 0, 4, 8, 12, m[0], m[1]);  g(s, 1, 5, 9, 13, m[2], m[3]);
+        g(s, 2, 6, 10, 14, m[4], m[5]); g(s, 3, 7, 11, 15, m[6], m[7]);
+        g(s, 0, 5, 10, 15, m[8], m[9]); g(s, 1, 6, 11, 12, m[10], m[11]);
+        g(s, 2, 7, 8, 13, m[12], m[13]); g(s, 3, 4, 9, 14, m[14], m[15]);
+        uint32_t t[16];
+        for (int i = 0; i < 16; ++i) t[i] = m[PERM[i]];
+        for (int i = 0; i < 16; ++i) m[i] = t[i];
+    }
+    for (int i = 0; i < 8; ++i) { out[i] = s[i] ^ s[i + 8]; out[i + 8] = s[i + 8] ^ cv[i]; }
+}
+struct Output {
+    uint32_t cv[8]; uint32_t block[16]; uint64_t counter; uint32_t block_len; uint32_t flags;
+    void chaining(uint32_t out[8]) const {
+        uint32_t w[16]; compress(cv, block, counter, block_len, flags, w);
+        for (int i = 0; i < 8; ++i) out[i] = w[i];
+    }
+    void root(uint8_t out[32]) const {
+        uint32_t w[16]; compress(cv, block, 0, block_len, flags | 8, w);
+        for (int i = 0; i < 8; ++i) {
+            out[i * 4] = static_cast<uint8_t>(w[i]);
+            out[i * 4 + 1] = static_cast<uint8_t>(w[i] >> 8);
+            out[i * 4 + 2] = static_cast<uint8_t>(w[i] >> 16);
+            out[i * 4 + 3] = static_cast<uint8_t>(w[i] >> 24);
+        }
+    }
+};
+static void words(const uint8_t* p, uint32_t w[16]) {
+    for (int i = 0; i < 16; ++i)
+        w[i] = static_cast<uint32_t>(p[i * 4]) | (static_cast<uint32_t>(p[i * 4 + 1]) << 8) |
+               (static_cast<uint32_t>(p[i * 4 + 2]) << 16) | (static_cast<uint32_t>(p[i * 4 + 3]) << 24);
+}
+struct Chunk {
+    uint32_t cv[8]; uint64_t counter; uint8_t block[64]; uint32_t block_len; uint32_t blocks; uint32_t flags;
+    Chunk() : counter(0), block_len(0), blocks(0), flags(0) { for (int i = 0; i < 8; ++i) cv[i] = IV[i]; }
+    uint32_t len() const { return 64 * blocks + block_len; }
+    uint32_t start() const { return blocks == 0 ? 1 : 0; }
+    void update(const uint8_t* p, size_t n) {
+        while (n) {
+            if (block_len == 64) {
+                uint32_t w[16], o[16]; words(block, w);
+                compress(cv, w, counter, 64, flags | start(), o);
+                for (int i = 0; i < 8; ++i) cv[i] = o[i];
+                ++blocks; block_len = 0;
+            }
+            const size_t take = std::min<size_t>(64 - block_len, n);
+            std::memcpy(block + block_len, p, take);
+            block_len += static_cast<uint32_t>(take); p += take; n -= take;
+        }
+    }
+    Output output() const {
+        Output o;
+        for (int i = 0; i < 8; ++i) o.cv[i] = cv[i];
+        std::memset(o.block, 0, sizeof(o.block));
+        std::memcpy(o.block, block, block_len);
+        o.counter = counter; o.block_len = block_len; o.flags = flags | start() | 2;
+        return o;
+    }
+};
+struct Hasher {
+    uint32_t key[8]; Chunk chunk; uint32_t stack[54][8]; size_t stack_len; uint32_t flags;
+    Hasher() : stack_len(0), flags(0) { for (int i = 0; i < 8; ++i) key[i] = IV[i]; }
+    void push(const uint32_t cv[8], uint64_t total) {
+        uint32_t out[8];
+        for (int i = 0; i < 8; ++i) out[i] = cv[i];
+        while (total & 1) {
+            uint32_t w[16], o[16];
+            for (int i = 0; i < 8; ++i) { w[i] = stack[stack_len - 1][i]; w[i + 8] = out[i]; }
+            compress(key, w, 0, 64, flags | 4, o);
+            for (int i = 0; i < 8; ++i) out[i] = o[i];
+            --stack_len; total >>= 1;
+        }
+        for (int i = 0; i < 8; ++i) stack[stack_len][i] = out[i];
+        ++stack_len;
+    }
+    void update(const uint8_t* p, size_t n) {
+        while (n) {
+            if (chunk.len() == 1024) {
+                uint32_t cv[8]; chunk.output().chaining(cv);
+                push(cv, chunk.counter);
+                chunk = Chunk(); ++chunk.counter;
+            }
+            const size_t take = std::min<size_t>(1024 - chunk.len(), n);
+            chunk.update(p, take); p += take; n -= take;
+        }
+    }
+    void finalize(uint8_t out[32]) {
+        Output o = chunk.output();
+        while (stack_len) {
+            uint32_t cv[8], w[16]; o.chaining(cv);
+            for (int i = 0; i < 8; ++i) { w[i] = stack[stack_len - 1][i]; w[i + 8] = cv[i]; }
+            Output parent;
+            for (int i = 0; i < 8; ++i) parent.cv[i] = key[i];
+            for (int i = 0; i < 16; ++i) parent.block[i] = w[i];
+            parent.counter = 0; parent.block_len = 64; parent.flags = flags | 4;
+            o = parent; --stack_len;
+        }
+        o.root(out);
+    }
+};
+static std::string hex(const uint8_t* p, size_t n) {
+    static const char* digits = "0123456789abcdef";
+    std::string out;
+    for (size_t i = 0; i < n; ++i) { out += digits[p[i] >> 4]; out += digits[p[i] & 15]; }
+    return out;
+}
+static std::string hash(const std::string& bytes) {
+    Hasher h; h.update(reinterpret_cast<const uint8_t*>(bytes.data()), bytes.size());
+    uint8_t out[32]; h.finalize(out);
+    return "blake3:" + hex(out, 32);
+}
+static bool selftest() {
+    return hash("") == "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262" &&
+           hash("abc") == "blake3:6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85";
+}
+}
+static std::string blake3_hex(const std::string& bytes) { return b3::hash(bytes); }
+
+// ---------------------------------------------------------------- ed25519
+static std::string base64_encode(const std::string& bytes) {
+    if (bytes.empty()) return {};
+    std::string out(4 * ((bytes.size() + 2) / 3), '\0');
+    const int n = EVP_EncodeBlock(reinterpret_cast<unsigned char*>(&out[0]),
+                                  reinterpret_cast<const unsigned char*>(bytes.data()),
+                                  static_cast<int>(bytes.size()));
+    if (n <= 0) return {};
+    out.resize(static_cast<size_t>(n));
+    return out;
+}
+static bool base64_decode(const std::string& text, std::string& out) {
+    if (text.empty() || text.size() % 4 != 0) return false;
+    out.assign(3 * (text.size() / 4), '\0');
+    const int n = EVP_DecodeBlock(reinterpret_cast<unsigned char*>(&out[0]),
+                                  reinterpret_cast<const unsigned char*>(text.data()),
+                                  static_cast<int>(text.size()));
+    if (n < 0) return false;
+    size_t pad = 0;
+    if (text[text.size() - 1] == '=') ++pad;
+    if (text.size() >= 2 && text[text.size() - 2] == '=') ++pad;
+    if (static_cast<size_t>(n) < pad) return false;
+    out.resize(static_cast<size_t>(n) - pad);
+    return true;
+}
+static EVP_PKEY* g_signing_key = nullptr;
+static EVP_PKEY* g_bridge_key = nullptr;
+static std::string g_signing_public_b64, g_signing_fingerprint, g_bridge_fingerprint;
+static EVP_PKEY* public_key_from_spki_b64(const std::string& text) {
+    std::string der;
+    if (!base64_decode(text, der)) return nullptr;
+    const unsigned char* cursor = reinterpret_cast<const unsigned char*>(der.data());
+    return d2i_PUBKEY(nullptr, &cursor, static_cast<long>(der.size()));
+}
+static std::string public_key_fingerprint(EVP_PKEY* key) {
+    if (!key) return {};
+    unsigned char* der = nullptr;
+    const int len = i2d_PUBKEY(key, &der);
+    if (len <= 0) return {};
+    std::string spki(reinterpret_cast<char*>(der), static_cast<size_t>(len));
+    OPENSSL_free(der);
+    return sha256_hex(spki);
+}
+static bool ed25519_sign(const std::string& message, std::string& signature_b64) {
+    if (!g_signing_key) return false;
+    EVP_MD_CTX* ctx = EVP_MD_CTX_new();
+    if (!ctx) return false;
+    size_t length = 0;
+    bool held = EVP_DigestSignInit(ctx, nullptr, nullptr, nullptr, g_signing_key) == 1 &&
+                EVP_DigestSign(ctx, nullptr, &length,
+                               reinterpret_cast<const unsigned char*>(message.data()), message.size()) == 1;
+    std::string signature;
+    if (held) {
+        signature.assign(length, '\0');
+        held = EVP_DigestSign(ctx, reinterpret_cast<unsigned char*>(&signature[0]), &length,
+                              reinterpret_cast<const unsigned char*>(message.data()), message.size()) == 1;
+        if (held) signature.resize(length);
+    }
+    EVP_MD_CTX_free(ctx);
+    if (!held) return false;
+    signature_b64 = base64_encode(signature);
+    return !signature_b64.empty();
+}
+static bool ed25519_verify(const std::string& message, const std::string& signature_b64, EVP_PKEY* key) {
+    if (!key) return false;
+    std::string signature;
+    if (!base64_decode(signature_b64, signature)) return false;
+    EVP_MD_CTX* ctx = EVP_MD_CTX_new();
+    if (!ctx) return false;
+    const bool held = EVP_DigestVerifyInit(ctx, nullptr, nullptr, nullptr, key) == 1 &&
+                      EVP_DigestVerify(ctx, reinterpret_cast<const unsigned char*>(signature.data()),
+                                       signature.size(),
+                                       reinterpret_cast<const unsigned char*>(message.data()),
+                                       message.size()) == 1;
+    EVP_MD_CTX_free(ctx);
+    return held;
+}
+static bool write_public_key(EVP_PKEY* key, const std::string& path, std::string& b64,
+                             std::string& fingerprint, std::string& error) {
+    FILE* file = fopen(path.c_str(), "wb");
+    if (!file) { error = "signing-public-write: " + path; return false; }
+    PEM_write_PUBKEY(file, key);
+    fclose(file);
+    chmod(path.c_str(), 0644);
+    unsigned char* der = nullptr;
+    const int length = i2d_PUBKEY(key, &der);
+    if (length <= 0) { error = "signing-public-encode"; return false; }
+    std::string spki(reinterpret_cast<char*>(der), static_cast<size_t>(length));
+    OPENSSL_free(der);
+    b64 = base64_encode(spki);
+    fingerprint = sha256_hex(spki);
+    return !b64.empty();
+}
+static bool load_or_create_key(const std::string& private_path, const std::string& public_path,
+                               EVP_PKEY*& key, std::string& b64, std::string& fingerprint,
+                               std::string& error) {
+    if (file_present(private_path)) {
+        FILE* file = fopen(private_path.c_str(), "rb");
+        key = file ? PEM_read_PrivateKey(file, nullptr, nullptr, nullptr) : nullptr;
+        if (file) fclose(file);
+        if (!key) { error = "signing-key-unreadable: " + private_path; return false; }
+    } else {
+        EVP_PKEY_CTX* context = EVP_PKEY_CTX_new_id(EVP_PKEY_ED25519, nullptr);
+        if (!context || EVP_PKEY_keygen_init(context) != 1 || EVP_PKEY_keygen(context, &key) != 1) {
+            if (context) EVP_PKEY_CTX_free(context);
+            error = "signing-keygen";
+            return false;
+        }
+        EVP_PKEY_CTX_free(context);
+        FILE* file = fopen(private_path.c_str(), "wb");
+        if (!file) { EVP_PKEY_free(key); key = nullptr; error = "signing-key-write: " + private_path; return false; }
+        PEM_write_PrivateKey(file, key, nullptr, nullptr, 0, nullptr, nullptr);
+        fclose(file);
+        chmod(private_path.c_str(), 0600);
+    }
+    return write_public_key(key, public_path, b64, fingerprint, error);
+}
+static bool load_or_create_signing_key(std::string& error) {
+    return load_or_create_key(g_data + "/basement-chat-signing-key.pem",
+                              g_data + "/basement-chat-signing-public.pem",
+                              g_signing_key, g_signing_public_b64, g_signing_fingerprint, error);
+}
+static bool load_or_create_bridge_key(std::string& error) {
+    std::string b64;
+    return load_or_create_key(g_secret + "/bridge-private-key.pem",
+                              g_secret + "/bridge-public-key.pem",
+                              g_bridge_key, b64, g_bridge_fingerprint, error);
 }
 
 // The certificate this process serves, read from the PEM the Windows side exported. Returns the DER bytes
@@ -332,7 +633,7 @@ struct Request {
     std::string method, path, query, body;
     std::map<std::string, std::string> headers;
 };
-struct Reply { int status = 200; std::string type = "application/json; charset=utf-8"; std::string body; bool no_store = true; std::string extra; };
+struct Reply { int status = 200; std::string type = "application/json; charset=utf-8"; std::string body; bool no_store = true; std::string extra; std::string request_digest; };
 
 static const char* reason_for(int status) {
     switch (status) {
@@ -1099,14 +1400,17 @@ static bool store_init() {
              " username TEXT NOT NULL UNIQUE COLLATE NOCASE, password_hash TEXT NOT NULL,"
              " role TEXT NOT NULL DEFAULT 'owner', status TEXT NOT NULL DEFAULT 'active',"
              " failed_attempts INTEGER NOT NULL DEFAULT 0, locked_until TEXT NOT NULL DEFAULT '',"
-             " created_at TEXT NOT NULL, last_login_at TEXT NOT NULL DEFAULT '');"
+             " created_at TEXT NOT NULL, last_login_at TEXT NOT NULL DEFAULT '',"
+             " signing_key TEXT NOT NULL DEFAULT '');"
              "CREATE TABLE IF NOT EXISTS reset_tokens(token_hash TEXT PRIMARY KEY, account_id INTEGER NOT NULL,"
              " created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT NOT NULL DEFAULT '');"
              "CREATE TABLE IF NOT EXISTS desk_codes(code_hash TEXT PRIMARY KEY, caller TEXT NOT NULL,"
              " created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT);"
-             "CREATE TABLE IF NOT EXISTS desk_sessions(token_hash TEXT PRIMARY KEY, caller TEXT NOT NULL,"
-             " created_at TEXT NOT NULL, last_at TEXT NOT NULL, expires_at TEXT NOT NULL, revoked_at TEXT,"
-             " account_id INTEGER NOT NULL DEFAULT 0);");
+                           "CREATE TABLE IF NOT EXISTS desk_sessions(token_hash TEXT PRIMARY KEY, caller TEXT NOT NULL,"
+              " created_at TEXT NOT NULL, last_at TEXT NOT NULL, expires_at TEXT NOT NULL, revoked_at TEXT,"
+              " account_id INTEGER NOT NULL DEFAULT 0);"
+              "DROP TABLE IF EXISTS pending_keys;"
+              "CREATE TABLE IF NOT EXISTS pending_keys(signing_key TEXT PRIMARY KEY, created_at TEXT NOT NULL);");
         // A turn now reports what it is doing, not only whether it is running (Art. 2.6). An older store keeps
         // its rows; the column is added once and stays empty for turns that already finished.
         exec(db, "ALTER TABLE turns ADD COLUMN phase TEXT");
@@ -1131,6 +1435,12 @@ static bool store_init() {
         // An older store predates the account id on a session row. Its rows keep their hash and caller, but a
         // session without an account is not a live desk session; the owner signs in again after the upgrade.
         exec(db, "ALTER TABLE desk_sessions ADD COLUMN account_id INTEGER NOT NULL DEFAULT 0");
+        // One signing key per account, stored as base64 SPKI in accounts.signing_key. The old per-session
+        // column is removed; it was a second copy of the same fact and no live route reads it.
+        exec(db, "ALTER TABLE accounts ADD COLUMN signing_key TEXT NOT NULL DEFAULT ''");
+        exec(db, "ALTER TABLE desk_sessions DROP COLUMN public_key");
+        // A nonce is spent once. The row is the replay check, not a timestamp the client can choose.
+        exec(db, "CREATE TABLE IF NOT EXISTS request_nonces(nonce TEXT PRIMARY KEY, at TEXT NOT NULL)");
     }
     sqlite3_close(db);
     return held;
@@ -1228,7 +1538,7 @@ static bool password_verify(const std::string& password, const std::string& stor
 
 struct Account {
     long long id = 0;
-    std::string username, password_hash, role, status, locked_until;
+    std::string username, password_hash, role, status, locked_until, signing_key;
     int failed_attempts = 0;
 };
 
@@ -1236,7 +1546,7 @@ static bool account_by_username(sqlite3* db, const std::string& username, Accoun
     sqlite3_stmt* q = nullptr;
     bool found = false;
     if (sqlite3_prepare_v2(db, "SELECT id, username, password_hash, role, status, failed_attempts,"
-                               " locked_until FROM accounts WHERE username = ?", -1, &q, nullptr) == SQLITE_OK) {
+                               " locked_until, signing_key FROM accounts WHERE username = ?", -1, &q, nullptr) == SQLITE_OK) {
         sqlite3_bind_text(q, 1, username.c_str(), -1, SQLITE_TRANSIENT);
         if (sqlite3_step(q) == SQLITE_ROW) {
             account.id = sqlite3_column_int64(q, 0);
@@ -1246,29 +1556,12 @@ static bool account_by_username(sqlite3* db, const std::string& username, Accoun
             account.status = column_text(q, 4);
             account.failed_attempts = sqlite3_column_int(q, 5);
             account.locked_until = column_text(q, 6);
+            account.signing_key = column_text(q, 7);
             found = true;
         }
         sqlite3_finalize(q);
     }
     return found;
-}
-
-static int account_count(sqlite3* db) {
-    sqlite3_stmt* q = nullptr;
-    int count = -1;
-    if (sqlite3_prepare_v2(db, "SELECT COUNT(*) FROM accounts", -1, &q, nullptr) == SQLITE_OK) {
-        if (sqlite3_step(q) == SQLITE_ROW) count = sqlite3_column_int(q, 0);
-        sqlite3_finalize(q);
-    }
-    return count;
-}
-
-static bool accounts_empty() {
-    sqlite3* db = db_open();
-    if (!db) return false;
-    const int count = account_count(db);
-    sqlite3_close(db);
-    return count == 0;
 }
 
 static bool username_ok(const std::string& name) {
@@ -1310,7 +1603,7 @@ static bool session_user(const Request& request, Account& account) {
     sqlite3_stmt* q = nullptr;
     bool live = false;
     if (sqlite3_prepare_v2(db, "SELECT a.id, a.username, a.password_hash, a.role, a.status,"
-                               " a.failed_attempts, a.locked_until, s.expires_at, s.revoked_at"
+                               " a.failed_attempts, a.locked_until, a.signing_key, s.expires_at, s.revoked_at"
                                " FROM desk_sessions s JOIN accounts a ON a.id = s.account_id"
                                " WHERE s.token_hash = ?", -1, &q, nullptr) == SQLITE_OK) {
         sqlite3_bind_text(q, 1, sha256_hex(token).c_str(), -1, SQLITE_TRANSIENT);
@@ -1322,8 +1615,9 @@ static bool session_user(const Request& request, Account& account) {
             account.status = column_text(q, 4);
             account.failed_attempts = sqlite3_column_int(q, 5);
             account.locked_until = column_text(q, 6);
-            const std::string expires = column_text(q, 7);
-            const std::string revoked = column_text(q, 8);
+            account.signing_key = column_text(q, 7);
+            const std::string expires = column_text(q, 8);
+            const std::string revoked = column_text(q, 9);
             live = account.status == "active" && account.role == "owner" && revoked.empty() &&
                    expires > utc_iso();
         }
@@ -1344,6 +1638,226 @@ static bool session_user(const Request& request, Account& account) {
 static bool owner_session(const Request& request) {
     Account account;
     return session_user(request, account);
+}
+
+// The account's one signing key (base64 SPKI). A session with no key can read nothing that needs a signature;
+// the account form binds the browser key at sign-up or sign-in, and the account keeps it across sessions.
+static bool session_signing_key(const Request& request, std::string& signing_key, std::string& fingerprint) {
+    const std::string token = cookie_value(request, "basement_session");
+    if (token.empty()) return false;
+    sqlite3* db = db_open();
+    if (!db) return false;
+    sqlite3_stmt* q = nullptr;
+    if (sqlite3_prepare_v2(db, "SELECT a.signing_key FROM desk_sessions s JOIN accounts a"
+                               " ON a.id = s.account_id WHERE s.token_hash=? AND"
+                               " COALESCE(s.revoked_at,'')='' AND s.expires_at>?", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, sha256_hex(token).c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(q, 2, utc_iso().c_str(), -1, SQLITE_TRANSIENT);
+        if (sqlite3_step(q) == SQLITE_ROW) signing_key = column_text(q, 0);
+        sqlite3_finalize(q);
+    }
+    sqlite3_close(db);
+    if (signing_key.empty()) return false;
+    EVP_PKEY* key = public_key_from_spki_b64(signing_key);
+    if (!key) return false;
+    fingerprint = public_key_fingerprint(key);
+    EVP_PKEY_free(key);
+    return !fingerprint.empty();
+}
+
+// One signing key per account. The key route is reachable before a session, like /sign-in and /sign-up:
+// without a session cookie it stores a pending signing_key for 15 minutes and sets a pending cookie, with no
+// session, no account and no authority. The account form that creates a session binds that key; on an account
+// that already has a key, the same key is idempotent and a different key is refused by name as
+// signing-key-already-registered. Every protected route after that still verifies the account key's signature.
+static bool session_signing_key_set(const Request& request, const std::string& signing_key, std::string& error) {
+    const std::string token = cookie_value(request, "basement_session");
+    sqlite3* db = db_open();
+    if (!db) { error = "store-unavailable"; return false; }
+    if (token.empty()) {
+        sqlite3_stmt* q = nullptr;
+        bool stored = false;
+        if (sqlite3_prepare_v2(db, "INSERT OR REPLACE INTO pending_keys(signing_key, created_at)"
+                                   " VALUES(?,?)", -1, &q, nullptr) == SQLITE_OK) {
+            sqlite3_bind_text(q, 1, signing_key.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_bind_text(q, 2, utc_iso().c_str(), -1, SQLITE_TRANSIENT);
+            stored = sqlite3_step(q) == SQLITE_DONE;
+            sqlite3_finalize(q);
+        }
+        exec(db, ("DELETE FROM pending_keys WHERE created_at < '" + utc_iso_offset(-900) + "'").c_str());
+        sqlite3_close(db);
+        if (!stored) error = "store-unavailable";
+        return stored;
+    }
+    sqlite3_stmt* q = nullptr;
+    long long account_id = 0;
+    std::string current;
+    bool found = false;
+    if (sqlite3_prepare_v2(db, "SELECT a.id, a.signing_key FROM desk_sessions s JOIN accounts a"
+                               " ON a.id = s.account_id WHERE s.token_hash=? AND"
+                               " COALESCE(s.revoked_at,'')='' AND s.expires_at>?", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, sha256_hex(token).c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(q, 2, utc_iso().c_str(), -1, SQLITE_TRANSIENT);
+        if (sqlite3_step(q) == SQLITE_ROW) {
+            account_id = sqlite3_column_int64(q, 0);
+            current = column_text(q, 1);
+            found = true;
+        }
+        sqlite3_finalize(q);
+    }
+    if (!found) { sqlite3_close(db); error = "desk-signin-required"; return false; }
+    if (!current.empty()) {
+        sqlite3_close(db);
+        if (current == signing_key) return true;
+        error = "signing-key-already-registered";
+        return false;
+    }
+    bool held = false;
+    if (sqlite3_prepare_v2(db, "UPDATE accounts SET signing_key=? WHERE id=? AND"
+                               " COALESCE(signing_key,'')=''", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, signing_key.c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_int64(q, 2, account_id);
+        held = sqlite3_step(q) == SQLITE_DONE && sqlite3_changes(db) > 0;
+        sqlite3_finalize(q);
+    }
+    sqlite3_close(db);
+    return held;
+}
+
+// The pending row is the only key a sign-in or sign-up form may bind. The cookie carries the signing key
+// itself; the row must be younger than 15 minutes. The account keeps the first key it is given.
+static std::string pending_signing_key(sqlite3* db, const std::string& key) {
+    if (key.empty()) return std::string();
+    sqlite3_stmt* q = nullptr;
+    std::string found;
+    if (sqlite3_prepare_v2(db, "SELECT signing_key FROM pending_keys WHERE signing_key=? AND created_at>?",
+                           -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, key.c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(q, 2, utc_iso_offset(-900).c_str(), -1, SQLITE_TRANSIENT);
+        if (sqlite3_step(q) == SQLITE_ROW) found = column_text(q, 0);
+        sqlite3_finalize(q);
+    }
+    return found;
+}
+
+static bool session_bind_pending_signing_key(sqlite3* db, const std::string& token,
+                                             const std::string& pending_key) {
+    const std::string signing_key = pending_signing_key(db, pending_key);
+    if (signing_key.empty()) return false;
+    sqlite3_stmt* q = nullptr;
+    long long account_id = 0;
+    std::string current;
+    bool found = false;
+    if (sqlite3_prepare_v2(db, "SELECT s.account_id, a.signing_key FROM desk_sessions s JOIN accounts a"
+                               " ON a.id = s.account_id WHERE s.token_hash=?", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, sha256_hex(token).c_str(), -1, SQLITE_TRANSIENT);
+        if (sqlite3_step(q) == SQLITE_ROW) {
+            account_id = sqlite3_column_int64(q, 0);
+            current = column_text(q, 1);
+            found = true;
+        }
+        sqlite3_finalize(q);
+    }
+    if (!found) return false;
+    bool bound = false;
+    if (current.empty()) {
+        if (sqlite3_prepare_v2(db, "UPDATE accounts SET signing_key=? WHERE id=? AND"
+                                   " COALESCE(signing_key,'')=''", -1, &q, nullptr) == SQLITE_OK) {
+            sqlite3_bind_text(q, 1, signing_key.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_bind_int64(q, 2, account_id);
+            bound = sqlite3_step(q) == SQLITE_DONE && sqlite3_changes(db) > 0;
+            sqlite3_finalize(q);
+        }
+    } else {
+        bound = current == signing_key;
+    }
+    if (bound && sqlite3_prepare_v2(db, "DELETE FROM pending_keys WHERE signing_key=?", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, signing_key.c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_step(q);
+        sqlite3_finalize(q);
+    }
+    return bound;
+}
+
+struct SignatureCheck { bool ok = true; int status = 200; std::string code, detail; };
+
+// The request is signed over method, path, query and the exact body. The BLAKE3 of the body is the content
+// identity the reply carries back; the Ed25519 signature is what the server verifies. The key is chosen by
+// the route, never by a name in the body: a session key for a session, the bridge key for /api/collab, and
+// the body key only for the one registration call that installs it.
+static SignatureCheck verify_request(const Request& request, const std::string& body_signing_key) {
+    SignatureCheck out;
+    auto header = [&](const char* name) {
+        auto found = request.headers.find(name);
+        return found == request.headers.end() ? std::string() : found->second;
+    };
+    const std::string signature = header("x-basement-signature");
+    const std::string stamp = header("x-basement-time");
+    const std::string nonce = header("x-basement-nonce");
+    const std::string key_header = header("x-basement-key");
+    const bool bridge = request.path == "/api/collab";
+    std::string signing_key = body_signing_key, key_fp;
+    EVP_PKEY* key = nullptr;
+    if (!signing_key.empty()) {
+        key = public_key_from_spki_b64(signing_key);
+        if (!key) { out.ok = false; out.status = 400; out.code = "signature-key"; out.detail = "the public key is not a valid Ed25519 SPKI"; return out; }
+        key_fp = public_key_fingerprint(key);
+    } else if (bridge) {
+        if (!g_bridge_key) { out.ok = false; out.status = 503; out.code = "bridge-key-absent"; out.detail = "no bridge public key at " + g_secret + "/bridge-public-key.pem"; return out; }
+        key = g_bridge_key;
+        key_fp = g_bridge_fingerprint;
+    } else {
+        if (!session_signing_key(request, signing_key, key_fp)) { out.ok = false; out.status = 401; out.code = "signature-required"; out.detail = "this account has no signing key; POST /api/session/key first"; return out; }
+        key = public_key_from_spki_b64(signing_key);
+        if (!key) { out.ok = false; out.status = 401; out.code = "signature-key"; out.detail = "the session key is not a valid Ed25519 SPKI"; return out; }
+    }
+    auto fail = [&](int status, const char* code, const std::string& detail) {
+        if (key && key != g_bridge_key) EVP_PKEY_free(key);
+        out.ok = false; out.status = status; out.code = code; out.detail = detail; return out;
+    };
+    if (signature.empty() || stamp.empty() || nonce.empty() || key_header.empty())
+        return fail(401, "signature-required", "send X-Basement-Signature, X-Basement-Time, X-Basement-Nonce and X-Basement-Key");
+    const long long when = atoll(stamp.c_str());
+    if (when <= 0 || llabs(static_cast<long long>(time(nullptr)) - when) > 300)
+        return fail(401, "signature-stale", "the request time is outside 300 seconds");
+    if (key_header != key_fp)
+        return fail(401, "signature-key", "X-Basement-Key does not name the key that must sign this request");
+    if (nonce.size() < 16 || nonce.size() > 128)
+        return fail(401, "signature-nonce", "the nonce must be 16 to 128 characters");
+    sqlite3* db = db_open();
+    if (!db) return fail(503, "store-unavailable", "the nonce store cannot be opened");
+    sqlite3_stmt* q = nullptr;
+    bool replay = true;
+    if (sqlite3_prepare_v2(db, "INSERT OR IGNORE INTO request_nonces(nonce, at) VALUES(?,?)", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, nonce.c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(q, 2, utc_iso().c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_step(q);
+        replay = sqlite3_changes(db) == 0;
+        sqlite3_finalize(q);
+    }
+    exec(db, ("DELETE FROM request_nonces WHERE at < '" + utc_iso_offset(-600) + "'").c_str());
+    sqlite3_close(db);
+    if (replay) return fail(401, "signature-replay", "this nonce was already used");
+    const std::string canonical = request.method + "\n" + request.path + "\n" + request.query + "\n" + request.body;
+    if (!ed25519_verify(canonical, signature, key))
+        return fail(401, bridge ? "response-unsigned" : "signature-invalid", "the Ed25519 signature does not verify over the request");
+    if (key && key != g_bridge_key) EVP_PKEY_free(key);
+    out.ok = true;
+    return out;
+}
+
+static bool sign_reply(const Reply& reply, std::string& digest, std::string& signature) {
+    digest = blake3_hex(reply.body);
+    const std::string canonical = std::to_string(reply.status) + "\n" + reply.type + "\n" + reply.body;
+    return ed25519_sign(canonical, signature);
+}
+
+static bool needs_signature(const Request& request) {
+    if (request.method == "GET" && request.path.rfind("/api/", 0) != 0) return false;
+    if (request.method == "GET" && request.path == "/api/refuse") return false;
+    if (request.method == "POST" && (request.path == "/sign-in" || request.path == "/sign-up" ||
+                                     request.path == "/reset" || request.path == "/api/signout")) return false;
+    return true;
 }
 
 static int issue_reset(const std::string& username) {
@@ -3256,6 +3770,10 @@ static std::string cookie_clear() {
     return "Set-Cookie: basement_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0\r\n";
 }
 
+static std::string pending_cookie_clear() {
+    return "Set-Cookie: basement_pending_key=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0\r\n";
+}
+
 static Reply auth_reply(const std::string& html, int status) {
     Reply reply;
     reply.status = status;
@@ -3265,98 +3783,64 @@ static Reply auth_reply(const std::string& html, int status) {
     return reply;
 }
 
-static std::string auth_head(const std::string& title) {
-    return "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
-           "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, viewport-fit=cover\">\n"
-           "<meta name=\"theme-color\" content=\"#0c0e11\">\n"
-           "<title>" + path_escape(title) + " - Basement Chat</title>\n"
-           "<link rel=\"manifest\" href=\"/manifest.webmanifest\">\n"
-           "<link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\">\n"
-           "<link rel=\"stylesheet\" href=\"/controls.css\">\n"
-           "<link rel=\"stylesheet\" href=\"/styles.css\">\n"
-           "<link rel=\"stylesheet\" href=\"/auth.css\">\n"
-           "</head>\n<body class=\"auth\">\n<main class=\"auth-card\">\n";
+// **The account pages are writer pages.** `pages/sign-in.html`, `pages/sign-up.html` and `pages/reset.html`
+// are emitted by orchestration-devkit's page door from `web/index.pins.json`, checked by
+// `page --check` and audited for the family contour. They sit in a subdirectory because the static router serves
+// flat names only: a raw template with its server slots unfilled is therefore not reachable. The server reads them
+// and fills the slots the pins name; it does not assemble markup.
+static bool web_page(const std::string& name, std::string& into) {
+    return read_file(g_web + "/pages/" + name, into);
 }
 
-static std::string auth_page(const std::string& title, const std::string& heading,
-                             const std::string& intro, const std::string& error,
-                             const std::string& note, const std::string& form,
-                             const std::string& alt) {
-    std::string page = auth_head(title);
-    page += "<div class=\"auth-mark\" aria-hidden=\"true\"></div>\n";
-    page += "<h1>" + path_escape(heading) + "</h1>\n";
-    page += "<p class=\"auth-intro\">" + path_escape(intro) + "</p>\n";
-    if (!error.empty()) page += "<p class=\"auth-error\" role=\"alert\">" + path_escape(error) + "</p>\n";
-    if (!note.empty()) page += "<p class=\"auth-note\">" + path_escape(note) + "</p>\n";
-    page += form;
-    if (!alt.empty()) page += "<div class=\"auth-alt\">" + alt + "</div>\n";
-    page += "</main>\n</body>\n</html>\n";
+static std::string replace_token(std::string text, const std::string& token, const std::string& value) {
+    if (token.empty()) return text;
+    size_t at = 0;
+    while ((at = text.find(token, at)) != std::string::npos) {
+        text.replace(at, token.size(), value);
+        at += value.size();
+    }
+    return text;
+}
+
+static std::string auth_fill(std::string page, const std::string& error, const std::string& notice,
+                             const std::string& username) {
+    // The longer token first: `{{error}}` is a prefix of `{{error_hidden}}`, and replacing it first would leave a
+    // broken attribute on the page.
+    page = replace_token(page, "{{error_hidden}}", error.empty() ? " hidden" : "");
+    page = replace_token(page, "{{error}}", path_escape(error));
+    page = replace_token(page, "{{notice_hidden}}", notice.empty() ? " hidden" : "");
+    page = replace_token(page, "{{notice}}", path_escape(notice));
+    page = replace_token(page, "{{username}}", path_escape(username));
     return page;
 }
 
-static std::string auth_form(const std::string& action, const std::string& submit, bool signup,
-                             const std::string& username) {
-    std::string form = "<form class=\"auth-form\" method=\"post\" action=\"" + action + "\">\n";
-    form += "<label for=\"username\">Username</label>\n"
-            "<input id=\"username\" name=\"username\" type=\"text\" autocomplete=\"username\""
-            " autocapitalize=\"none\" spellcheck=\"false\" required maxlength=\"32\" value=\"" +
-            path_escape(username) + "\">\n";
-    form += "<label for=\"password\">" + std::string(signup ? "Password (10+ characters)" : "Password") +
-            "</label>\n<input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"" +
-            std::string(signup ? "new-password" : "current-password") + "\" required maxlength=\"200\">\n";
-    if (signup) {
-        form += "<label for=\"confirm\">Confirm password</label>\n"
-                "<input id=\"confirm\" name=\"confirm\" type=\"password\" autocomplete=\"new-password\""
-                " required maxlength=\"200\">\n";
+static Reply auth_view(const std::string& name, int status, const std::string& error = std::string(),
+                       const std::string& notice = std::string(), const std::string& username = std::string()) {
+    std::string page;
+    if (!web_page(name, page)) {
+        Reply reply;
+        reply.status = 503;
+        reply.type = "text/plain; charset=utf-8";
+        reply.body = "page-absent: web/" + name + "\n";
+        reply.no_store = true;
+        return reply;
     }
-    form += "<button class=\"auth-submit\" type=\"submit\">" + submit + "</button>\n</form>\n";
-    return form;
+    return auth_reply(auth_fill(page, error, notice, username), status);
 }
 
 static Reply signin_page(const Request& request, const std::string& error, int status,
                          const std::string& username, const std::string& notice) {
     if (status == 200 && error.empty() && owner_session(request)) return redirect_to("/");
-    std::string alt = "<a href=\"/reset\">Forgot password?</a>";
-    if (accounts_empty()) {
-        alt = "<a href=\"/sign-up\">First run: create the owner account</a> " + alt;
-    }
-    return auth_reply(auth_page("Sign in", "Sign in", "Sign in to the owner desk.", error, notice,
-                                auth_form("/sign-in", "Sign in", false, username), alt), status);
+    return auth_view("sign-in.html", status, error, notice, username);
 }
 
 static Reply signup_page(const std::string& error, int status) {
-    if (!accounts_empty()) {
-        return auth_reply(auth_page("Sign up", "Registration is closed",
-                                    "This desk already has its owner account.", "", "", "",
-                                    "<a href=\"/sign-in\">Sign in</a>"), status);
-    }
-    return auth_reply(auth_page("Sign up", "Create the owner account",
-                                "The first account owns this desk. Use 10 or more characters for the password.",
-                                error, "", auth_form("/sign-up", "Create account", true, ""),
-                                "<a href=\"/sign-in\">Already have an account? Sign in</a>"), status);
+    // Registration is open: any person may choose a username and a password of their own and get an account.
+    return auth_view("sign-up.html", status, error);
 }
 
 static Reply reset_page(const std::string& error, int status, const std::string& username) {
-    std::string form = "<form class=\"auth-form\" method=\"post\" action=\"/reset\">\n";
-    form += "<label for=\"username\">Username</label>\n"
-            "<input id=\"username\" name=\"username\" type=\"text\" autocomplete=\"username\""
-            " autocapitalize=\"none\" spellcheck=\"false\" required maxlength=\"32\" value=\"" +
-            path_escape(username) + "\">\n";
-    form += "<label for=\"token\">Reset token</label>\n"
-            "<input id=\"token\" name=\"token\" type=\"text\" autocomplete=\"one-time-code\""
-            " autocapitalize=\"none\" spellcheck=\"false\" required maxlength=\"128\">\n";
-    form += "<label for=\"password\">New password (10+ characters)</label>\n"
-            "<input id=\"password\" name=\"password\" type=\"password\" autocomplete=\"new-password\""
-            " required maxlength=\"200\">\n";
-    form += "<label for=\"confirm\">Confirm new password</label>\n"
-            "<input id=\"confirm\" name=\"confirm\" type=\"password\" autocomplete=\"new-password\""
-            " required maxlength=\"200\">\n";
-    form += "<button class=\"auth-submit\" type=\"submit\">Set new password</button>\n</form>\n";
-    std::string alt = "<a href=\"/sign-in\">Back to sign-in</a>"
-                      "<span class=\"auth-hint\">The operator runs <code>deploy/reset-token.sh &lt;username&gt;</code>"
-                      " as root. The token prints once and works once.</span>";
-    return auth_reply(auth_page("Reset password", "Reset password",
-                                "Set a new password with a reset token.", error, "", form, alt), status);
+    return auth_view("reset.html", status, error, "", username);
 }
 
 static Reply handle_signin_form(const Request& request) {
@@ -3364,39 +3848,28 @@ static Reply handle_signin_form(const Request& request) {
     const std::string username = trim(form_field(request.body, "username"));
     const std::string password = form_field(request.body, "password");
     if (username.empty() || password.empty()) {
-        return auth_reply(auth_page("Sign in", "Sign in", "Sign in to the owner desk.",
-                                    "Enter your username and password.", "",
-                                    auth_form("/sign-in", "Sign in", false, username),
-                                    "<a href=\"/reset\">Forgot password?</a>"), 400);
+        return signin_page(request, "Enter your username and password.", 400, username, "");
     }
     sqlite3* db = db_open();
-    if (!db) return auth_reply(auth_page("Sign in", "Sign in", "Sign in to the owner desk.",
-                                        "The account store is not available.", "", "", ""), 503);
+    if (!db) return signin_page(request, "The account store is not available.", 503, username, "");
     Account account;
     if (!account_by_username(db, username, account)) {
         sqlite3_close(db);
         refuse_record("account-signin-refused", "/sign-in");
-        return auth_reply(auth_page("Sign in", "Sign in", "Sign in to the owner desk.",
-                                    "That username or password is not correct.", "",
-                                    auth_form("/sign-in", "Sign in", false, username),
-                                    "<a href=\"/reset\">Forgot password?</a>"), 401);
+        return signin_page(request, "That username or password is not correct.", 401, username, "");
     }
     if (account.status == "disabled") {
         sqlite3_close(db);
         refuse_record("account-disabled", "/sign-in");
-        return auth_reply(auth_page("Sign in", "Sign in", "Sign in to the owner desk.",
-                                    "This account is disabled. The operator can enable it.", "",
-                                    auth_form("/sign-in", "Sign in", false, username),
-                                    "<a href=\"/reset\">Forgot password?</a>"), 403);
+        return signin_page(request, "This account is disabled. The operator can enable it.", 403, username, "");
     }
     const std::string now = utc_iso();
     if (!account.locked_until.empty() && account.locked_until > now) {
         sqlite3_close(db);
         refuse_record("account-locked", "/sign-in");
-        return auth_reply(auth_page("Sign in", "Sign in", "Sign in to the owner desk.",
-                                    "This account is locked after 5 wrong passwords. Try again after 15 minutes.",
-                                    "", auth_form("/sign-in", "Sign in", false, username),
-                                    "<a href=\"/reset\">Forgot password?</a>"), 403);
+        return signin_page(request,
+                           "This account is locked after 5 wrong passwords. Try again after 15 minutes.",
+                           403, username, "");
     }
     if (!password_verify(password, account.password_hash)) {
         const int failed = account.failed_attempts + 1;
@@ -3422,9 +3895,7 @@ static Reply handle_signin_form(const Request& request) {
         const std::string detail = failed >= 5
             ? "This account is locked after 5 wrong passwords. Try again after 15 minutes."
             : "That username or password is not correct.";
-        return auth_reply(auth_page("Sign in", "Sign in", "Sign in to the owner desk.", detail, "",
-                                    auth_form("/sign-in", "Sign in", false, username),
-                                    "<a href=\"/reset\">Forgot password?</a>"), failed >= 5 ? 403 : 401);
+        return signin_page(request, detail, failed >= 5 ? 403 : 401, username, "");
     }
     sqlite3_stmt* q = nullptr;
     if (sqlite3_prepare_v2(db, "UPDATE accounts SET failed_attempts=0, locked_until='', last_login_at=?"
@@ -3435,27 +3906,28 @@ static Reply handle_signin_form(const Request& request) {
         sqlite3_step(q);
         sqlite3_finalize(q);
     }
+    const std::string pending_key = pending_signing_key(db, cookie_value(request, "basement_pending_key"));
+    if (!account.signing_key.empty() && !pending_key.empty() && pending_key != account.signing_key) {
+        sqlite3_close(db);
+        refuse_record("signing-key-already-registered", "/sign-in");
+        return signin_page(request, "This account already has a signing key. Use the browser that registered it.", 409, username, "");
+    }
     std::string token, expires;
     const bool held = session_create(db, account.id, account.username, token, expires);
+    if (held) {
+        session_bind_pending_signing_key(db, token, cookie_value(request, "basement_pending_key"));
+    }
     sqlite3_close(db);
-    if (!held) return auth_reply(auth_page("Sign in", "Sign in", "Sign in to the owner desk.",
-                                          "The session could not be stored. Try again.", "", "", ""), 503);
-    return redirect_to("/", session_cookie(token));
+    if (!held) return signin_page(request, "The session could not be stored. Try again.", 503, username, "");
+    return redirect_to("/", session_cookie(token) + pending_cookie_clear());
 }
 
 static Reply handle_signup_form(const Request& request) {
     sqlite3* db = db_open();
-    if (!db) return auth_reply(auth_page("Sign up", "Create the owner account", "The store is not available.",
-                                        "The account store is not available.", "", "", ""), 503);
+    if (!db) return auth_view("sign-up.html", 503, "The account store is not available.");
     if (sqlite3_exec(db, "BEGIN IMMEDIATE", nullptr, nullptr, nullptr) != SQLITE_OK) {
         sqlite3_close(db);
-        return auth_reply(auth_page("Sign up", "Create the owner account", "The store is not available.",
-                                    "The account store is busy. Try again.", "", "", ""), 503);
-    }
-    if (account_count(db) > 0) {
-        sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
-        sqlite3_close(db);
-        return signup_page("", 403);
+        return auth_view("sign-up.html", 503, "The account store is busy. Try again.");
     }
     const std::string username = trim(form_field(request.body, "username"));
     const std::string password = form_field(request.body, "password");
@@ -3473,8 +3945,7 @@ static Reply handle_signup_form(const Request& request) {
     if (hash.empty()) {
         sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         sqlite3_close(db);
-        return auth_reply(auth_page("Sign up", "Create the owner account", "The store is not available.",
-                                    "The password could not be hashed.", "", "", ""), 503);
+        return auth_view("sign-up.html", 503, "The password could not be hashed.");
     }
     sqlite3_stmt* q = nullptr;
     bool inserted = false;
@@ -3496,15 +3967,17 @@ static Reply handle_signup_form(const Request& request) {
     const long long account_id = sqlite3_last_insert_rowid(db);
     std::string token, expires;
     const bool held = session_create(db, account_id, username, token, expires);
+    if (held) {
+        session_bind_pending_signing_key(db, token, cookie_value(request, "basement_pending_key"));
+    }
     if (!held) {
         sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         sqlite3_close(db);
-        return auth_reply(auth_page("Sign up", "Create the owner account", "The store is not available.",
-                                    "The session could not be stored.", "", "", ""), 503);
+        return auth_view("sign-up.html", 503, "The session could not be stored.");
     }
     sqlite3_exec(db, "COMMIT", nullptr, nullptr, nullptr);
     sqlite3_close(db);
-    return redirect_to("/", session_cookie(token));
+    return redirect_to("/", session_cookie(token) + pending_cookie_clear());
 }
 
 static Reply handle_reset_form(const Request& request) {
@@ -4058,6 +4531,8 @@ static void turn_body(const std::string& turn_id) {
 
 static Reply route(const Request& request) {
     Reply reply;
+    const std::string request_digest = blake3_hex(request.body);
+    reply.request_digest = request_digest;
 
     // The account pages are the only HTML this service renders itself. They are answered before the desk gate
     // because a person with no session is exactly who needs them. A signed-in visitor to /sign-in goes home.
@@ -4073,10 +4548,59 @@ static Reply route(const Request& request) {
     if (request.method == "POST" && request.path == "/reset") return handle_reset_form(request);
     if (request.method == "POST" && request.path == "/api/signout") return handle_signout(request);
 
+    // The one route that answers before a session, exactly as /sign-in and /sign-up do. It is signed by the
+    // key it installs; with no session cookie it stores that public key as pending, sets a pending cookie and
+    // does nothing else. It cannot read desk data, create a session or raise authority: the key is bound to a
+    // session only by the account form that creates one and carries the cookie, and every protected route
+    // after that still verifies the session's signature.
+    if (request.method == "POST" && request.path == "/api/session/key") {
+        std::string signing_key;
+        json_field(request.body, "signing_key", signing_key);
+        if (signing_key.empty()) {
+            reply.status = 400;
+            reply.body = json_error("session-key-incomplete", "send {\"signing_key\":\"<base64 SPKI>\"}");
+            return reply;
+        }
+        EVP_PKEY* key = public_key_from_spki_b64(signing_key);
+        if (!key) {
+            reply.status = 400;
+            reply.body = json_error("session-key-invalid", "signing_key is not a base64 Ed25519 SPKI");
+            return reply;
+        }
+        const std::string fingerprint = public_key_fingerprint(key);
+        EVP_PKEY_free(key);
+        SignatureCheck check = verify_request(request, signing_key);
+        if (!check.ok) {
+            refuse_record(check.code, request.path);
+            reply.status = check.status;
+            reply.body = json_error(check.code.c_str(), check.detail);
+            return reply;
+        }
+        std::string error;
+        if (!session_signing_key_set(request, signing_key, error)) {
+            refuse_record(error, request.path);
+            reply.status = error == "signing-key-already-registered" ? 409 : 401;
+            reply.body = json_error(error.c_str(), error == "signing-key-already-registered"
+                ? "this account already has a signing key; one key per account"
+                : "sign in at /sign-in");
+            return reply;
+        }
+        const bool pending = cookie_value(request, "basement_session").empty();
+        if (pending) {
+            reply.extra += "Set-Cookie: basement_pending_key=" + signing_key +
+                           "; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=900\r\n";
+        }
+        reply.body = "{\"registered\":true,\"pending\":" + std::string(pending ? "true" : "false") +
+                     ",\"fingerprint\":\"" + json_escape(fingerprint) + "\"}";
+        return reply;
+    }
+
     // The owner desk gate. Only the bridge's origin-checked desk message and the page's own contour/audio reports
     // are answered without a session. Every other write, and every owner read, is 401 with the same code.
     const bool bridge_post = request.method == "POST" && request.path == "/api/collab";
-    const bool page_audit = request.path == "/api/refuse" || request.path.rfind("/api/event/", 0) == 0;
+    // Only the read of the refusal list is public. The page's own refusal and audio reports are writes and
+    // need the owner session and its signature; the old no-session bypass was a second door.
+    const bool page_audit = request.method == "GET" && request.path == "/api/refuse";
     const bool owner_read = request.path == "/api/history" || request.path == "/api/live" ||
                             request.path == "/api/events" || request.path == "/api/me" ||
                             request.path.rfind("/api/turn", 0) == 0 ||
@@ -4089,6 +4613,18 @@ static Reply route(const Request& request) {
         reply.status = 401;
         reply.body = json_error("desk-signin-required", "this surface needs an owner session; sign in at /sign-in");
         return reply;
+    }
+
+    // Every protected request carries an Ed25519 signature over method, path, query and the exact body. The
+    // key is the session's registered key, or the bridge key for /api/collab. A controller name is metadata.
+    if (needs_signature(request)) {
+        SignatureCheck check = verify_request(request, "");
+        if (!check.ok) {
+            refuse_record(check.code, request.path);
+            reply.status = check.status;
+            reply.body = json_error(check.code.c_str(), check.detail);
+            return reply;
+        }
     }
 
     if (request.method == "POST" && request.path == "/api/password") return handle_password(request);
@@ -4117,6 +4653,9 @@ static Reply route(const Request& request) {
         reply.body = std::string("{\"schema\":\"") + kIdentitySchema + "\",\"name\":\"" + kName +
                      "\",\"origin\":\"" + g_origin + "\",\"fingerprint_sha256\":\"" +
                      g_fingerprint + "\",\"blake3_der\":\"" + g_blake3 +
+                     "\",\"signing_public_key\":\"" + g_signing_public_b64 +
+                     "\",\"signing_key_fingerprint\":\"" + g_signing_fingerprint +
+                     "\",\"signing_scheme\":\"ed25519-blake3/1" +
                      "\",\"subject_alt_name\":\"" + json_escape(subject_alt_name(pem)) +
                      "\",\"certificate_file\":\"" + json_escape(g_cert_file) +
                      "\",\"certificate_route\":\"/basement-chat.cer" +
@@ -4328,14 +4867,15 @@ static Reply route(const Request& request) {
     // default answer is response-unsigned. A bridge message is recorded with speaker 'desk' and turn NULL, so the
     // model never receives it as the owner or the Civilian. No self-declared `from` is an authority.
     if (request.method == "POST" && request.path == "/api/collab") {
-        std::string from, text, origin_body, origin_controller, origin_evidence;
+        std::string from, text, origin, origin_body, origin_controller, origin_evidence;
         if (!json_field(request.body, "from", from) || !json_field(request.body, "text", text) ||
-            trim(text).empty() || !json_field(request.body, "body", origin_body) ||
-            !json_field(request.body, "controller", origin_controller) ||
-            !json_field(request.body, "evidence", origin_evidence)) {
-            refuse_record("response-unsigned", "/api/collab");
+            trim(text).empty() || !json_object_field(request.body, "origin", origin) ||
+            !json_field(origin, "body", origin_body) ||
+            !json_field(origin, "controller", origin_controller) ||
+            !json_field(origin, "evidence", origin_evidence)) {
+            refuse_record("collab-origin-absent", "/api/collab");
             reply.status = 400;
-            reply.body = json_error("response-unsigned",
+            reply.body = json_error("collab-origin-absent",
                                     "a bridge message needs origin {body, controller: bridge, evidence}; no origin, no row");
             return reply;
         }
@@ -4360,9 +4900,9 @@ static Reply route(const Request& request) {
             return reply;
         }
         if (trim(origin_evidence).empty()) {
-            refuse_record("response-unsigned", "/api/collab");
+            refuse_record("collab-origin-absent", "/api/collab");
             reply.status = 400;
-            reply.body = json_error("response-unsigned", "origin.evidence must name the ticket or receipt");
+            reply.body = json_error("collab-origin-absent", "origin.evidence must name the ticket or receipt");
             return reply;
         }
         // A Freebuff stop or continuation instruction is refused even with an origin; the evidence does not
@@ -4779,6 +5319,15 @@ static void serve_connection(int socket) {
     Request request;
     if (tls_read_request(tls, request)) {
         Reply reply = route(request);
+        std::string digest, signature;
+        if (!sign_reply(reply, digest, signature)) {
+            reply.status = 500;
+            reply.type = "application/json; charset=utf-8";
+            reply.body = json_error("signing-failed", "the reply could not be signed");
+            digest = blake3_hex(reply.body);
+            signature.clear();
+            ed25519_sign(std::to_string(reply.status) + "\n" + reply.type + "\n" + reply.body, signature);
+        }
         std::string head = "HTTP/1.1 " + std::to_string(reply.status) + " " + reason_for(reply.status) +
                            "\r\n" + "Content-Type: " + reply.type + "\r\n" +
                            "Content-Length: " + std::to_string(reply.body.size()) + "\r\n" +
@@ -4786,6 +5335,10 @@ static void serve_connection(int socket) {
                            "Strict-Transport-Security: max-age=31536000\r\n" +
                            "X-Content-Type-Options: nosniff\r\n" +
                            "Referrer-Policy: no-referrer\r\n" +
+                           "X-Basement-Digest: " + digest + "\r\n" +
+                           "X-Basement-Signature: " + signature + "\r\n" +
+                           "X-Basement-Key: " + g_signing_fingerprint + "\r\n" +
+                           "X-Basement-Request-Digest: " + reply.request_digest + "\r\n" +
                            "Content-Security-Policy: default-src 'self'; script-src 'self'; "
                            "style-src 'self'; img-src 'self' data:; connect-src 'self'; "
                            "worker-src 'self'; base-uri 'none'; form-action 'self'; "
@@ -4829,7 +5382,7 @@ static int listen_on(const std::string& host, int port, std::string& error) {
 int main(int argc, char** argv) {
     std::string host = "127.0.0.1";
     int port = 8443;
-    std::string root, reset_user;
+    std::string root, reset_user, hash_file;
     for (int i = 1; i < argc; ++i) {
         std::string argument = argv[i];
         if (argument == "--host" && i + 1 < argc) host = argv[++i];
@@ -4840,12 +5393,24 @@ int main(int argc, char** argv) {
         else if (argument == "--origin" && i + 1 < argc) g_origin = argv[++i];
         else if (argument == "--contract" && i + 1 < argc) g_contract = argv[++i];
         else if (argument == "--selftest") g_selftest = true;
+        else if (argument == "--hash" && i + 1 < argc) hash_file = argv[++i];
         else if (argument == "--issue-reset" && i + 1 < argc) reset_user = argv[++i];
         else {
             printf("usage: basement-chat-posix [--host <ipv4>] [--port <n>] "
                    "[--web <dir>] [--data <dir>] [--secret <dir>] [--origin <url>]\n");
             return 2;
         }
+    }
+    if (g_selftest) {
+        if (!b3::selftest()) { printf("refused: blake3-selftest\n"); return 1; }
+        printf("blake3-selftest=held\n");
+        return 0;
+    }
+    if (!hash_file.empty()) {
+        std::string bytes;
+        if (!read_file(hash_file, bytes)) { printf("refused: hash-file-absent %s\n", hash_file.c_str()); return 1; }
+        printf("%s\n", blake3_hex(bytes).c_str());
+        return 0;
     }
     if (!reset_user.empty()) {
         if (g_data.empty()) {
@@ -4876,11 +5441,11 @@ int main(int argc, char** argv) {
 
     std::string error, der;
     if (!load_identity(der, error)) { printf("refused: %s\n", error.c_str()); return 1; }
-    // blake3 has no OpenSSL implementation. The Windows reference asks the family kit for it; here it is
-    // the digest the kit recorded for these same DER bytes, pinned beside them, so the page still names a
-    // measured value rather than one this program computed with a different implementation.
-    std::string pinned;
-    if (read_file(g_data + "/identity.blake3", pinned)) g_blake3 = trim(pinned);
+    // The identity is computed from the DER this process serves, not read from a pinned file. The same
+    // portable BLAKE3 also names every request and reply body.
+    g_blake3 = blake3_hex(der);
+    if (!load_or_create_signing_key(error)) { printf("refused: %s\n", error.c_str()); return 1; }
+    if (!load_or_create_bridge_key(error)) { printf("refused: %s\n", error.c_str()); return 1; }
     if (!make_tls(error)) { printf("refused: %s\n", error.c_str()); return 1; }
 
     bool store_held = store_init();
@@ -4903,6 +5468,8 @@ int main(int argc, char** argv) {
     printf("  listen     %s:%d\n", host.c_str(), port);
     printf("  identity   sha256 %s\n", g_fingerprint.c_str());
     printf("  identity   %s\n", g_blake3.c_str());
+    printf("  signing    %s\n", g_signing_fingerprint.c_str());
+    printf("  bridge     %s\n", g_bridge_fingerprint.c_str());
     printf("  key        %s\n", read_key().empty() ? "absent" : "present");
     printf("  store      %s (%s)\n", store_held ? "sqlite" : "refused", db_path().c_str());
     printf("  reference  the Windows binary is server/basement_chat.cpp and is not this service\n");
