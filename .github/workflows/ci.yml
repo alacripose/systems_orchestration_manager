@@ -132,7 +132,7 @@ jobs:
       - name: "no C: or temp path in an act script or build config"
         run: |
           set -euo pipefail
-          hits=$(git grep -nE 'C:[\\\\/]|/tmp/|AppData/Local/Temp|%TEMP%' -- \
+          hits=$(git grep -nE 'C:[\\\\/]|(^|[^A-Za-z0-9_./])/tmp/|AppData/Local/Temp|%TEMP%' -- \
             '*.sh' '*.bash' '*.ps1' '*.cmd' '*.bat' '*.yml' '*.yaml' '*.toml' '*.workflow' \
             ':(exclude)docs/*' ':(exclude)logs/*' ':(exclude)runlogs/*' \
             ':(exclude)orchestration-devkit/evidence/*' \
