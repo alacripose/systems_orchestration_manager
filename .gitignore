@@ -64,7 +64,8 @@ workspace.last-frame.json
 reports/*.png
 
 # Private keys, the vendored legacy kit, and generated investigation and report output are not family source.
-keys/
+/keys/
 legacy-devkit.zip
-logs/investigations/
-reports/
+/logs/investigations/
+/reports/
+runlogs/checkouts/
