@@ -45,18 +45,18 @@ if [ -z "$CUBE" ]; then
   echo "vkcube not found; building from the Vulkan-Tools source"
   sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
       libvulkan-dev libxcb1-dev libx11-dev libxcb-icccm4-dev \
-      libxcb-keysyms1-dev libxcb-randr0-dev cmake >/tmp/vkcube-apt.log 2>&1
+      libxcb-keysyms1-dev libxcb-randr0-dev cmake >probes/build/tmp/vkcube-apt.log 2>&1
   sudo apt-get install -y -qq vulkan-tools >/dev/null 2>&1
   if [ -x /usr/bin/vkcube ]; then
     CUBE=/usr/bin/vkcube
   else
     cd /tmp || exit 2
     rm -rf Vulkan-Tools
-    git clone --depth 1 https://github.com/KhronosGroup/Vulkan-Tools.git >/tmp/vt.log 2>&1
-    cd Vulkan-Tools || { echo "clone failed"; tail -3 /tmp/vt.log; exit 2; }
-    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_CUBE=ON >/tmp/vt-cmake.log 2>&1
-    cmake --build build -j8 >/tmp/vt-build.log 2>&1
-    CUBE=$(find /tmp/Vulkan-Tools/build -name vkcube -type f 2>/dev/null | head -1)
+    git clone --depth 1 https://github.com/KhronosGroup/Vulkan-Tools.git >probes/build/tmp/vt.log 2>&1
+    cd Vulkan-Tools || { echo "clone failed"; tail -3 probes/build/tmp/vt.log; exit 2; }
+    cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_CUBE=ON >probes/build/tmp/vt-cmake.log 2>&1
+    cmake --build build -j8 >probes/build/tmp/vt-build.log 2>&1
+    CUBE=$(find probes/build/tmp/Vulkan-Tools/build -name vkcube -type f 2>/dev/null | head -1)
   fi
 fi
 echo "vkcube: ${CUBE:-ABSENT}"
@@ -66,7 +66,7 @@ echo
 echo "=== 4. run it for 8 seconds ==="
 # vkcube with --c <n> renders n frames then exits, which is a real presentation count. If the flag is
 # unsupported the timeout path is used instead, and the distinction is reported.
-LOG=/tmp/vkcube.log
+LOG=probes/build/tmp/vkcube.log
 timeout 8 "$CUBE" --c 30 >"$LOG" 2>&1
 RC=$?
 echo "exit: $RC (124 = still running at the timeout, i.e. it did not crash)"
