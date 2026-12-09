@@ -36,6 +36,12 @@ jobs:
     defaults:
       run:
         working-directory: orchestration-devkit
+    env:
+      # The GNU ld that comes with the runner ran out of memory linking the two
+      # gpui executables: the link died with exit 1 and no ld message. lld is
+      # the Rust-bundled linker's front end and holds far less state. This
+      # changes how the binary is linked, not what is built or tested.
+      RUSTFLAGS: -C link-arg=-fuse-ld=lld
     steps:
       - uses: actions/checkout@v4
 
@@ -43,7 +49,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential pkg-config libssl-dev libxkbcommon-dev \
-            libwayland-dev libvulkan-dev libasound2-dev
+            libwayland-dev libvulkan-dev libasound2-dev lld
 
       - uses: dtolnay/rust-toolchain@stable
 
