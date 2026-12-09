@@ -1,0 +1,10 @@
+{
+  "schema": "popit.deadlock-forge-bone-masks.mutation/1",
+  "ticket": "T-FORGE-BONE-MASKS-0001",
+  "probe": "probes/deadlock_forge_bone_masks.rs",
+  "what": "the central claim of the write-up, falsified: a copy where the region is widened while the comment that forbids it still stands must be refused",
+  "held": true,
+  "mutation": { "file": "blender/hero_retarget_workbench/weights.py", "replaced": ""if not region:\\n            return []"", "with": ""if not region:\\n            return [segment for segment in self.allowed_segments]"", "comment_left_standing": true },
+  "child": { "exit": 1, "refused": "REFUSED   solver-never-widens-a-region-to-the-whole-rig    blender/hero_retarget_workbench/weights.py", "receipt": "probes/scratch/mutation-receipt.json", "receipt_sha256": "72b29078b066d03b8f5f8a8d1f8669d0e2bd35b89a24acb3462bfc718c59a6b3" },
+  "copy_removed": true
+}
