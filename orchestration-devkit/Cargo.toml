@@ -34,6 +34,12 @@ gpui-test-harness = ["gpui/test-support"]
 name = "mcp-surface-probe"
 path = "../probes/mcp_surface.rs"
 
+# **The write door, called four times as an agent would call it.** The kit's own `write` is a CLI; this probe is
+# the record that the refusal holds on the surface every agent actually reaches.
+[[bin]]
+name = "mcp-write-door-probe"
+path = "../probes/mcp_write_door.rs"
+
 # **The flash player, as its own executable.**
 #
 # The owner named the requirement on 2026-12-04: a family project carries a one-click entry point, and for this work that
