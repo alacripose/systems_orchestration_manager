@@ -61,24 +61,29 @@ The row was closed by the code, not by a database write.
 
 ## The check
 
-Mode `recovery` of the existing browser probe
-(`2026-12-08-ap-fb-bc-003-browser-chromium.mjs`, same file as the `state` check). It copies
-`/srv/basement-chat/data` to `probes/recovery-<pid>`, inserts one running turn with attempts 3, starts the
-chosen binary on the copy at 127.0.0.1:8455, waits for `/health`, reads the row, and removes the copy. The live
-store is not touched.
+The restart case is part of the **`state`** check: one `state` run first restarts a copy that holds an orphan,
+then boots the page and checks the state words. It is the same probe file
+(`2026-12-08-ap-fb-bc-003-browser-chromium.mjs`), not a second instrument.
+
+The case takes the store with `sqlite3 .backup` into `probes/recovery-<pid>`, inserts one running turn with
+attempts 3 and text `probe`, starts the chosen binary on the copy at 127.0.0.1:8455, waits for `/health`, reads
+the row, and removes the child and the copy in a `finally`. The live store is not touched. It asserts the state
+is `failed`, the code is `turn-interrupted`, the reason is present, the attempt count is still 3, and the text
+and created_at are unchanged.
 
 ```
 old_exit=1
 new_exit=0
-old row: running|||3
-new row: failed|turn-interrupted|<the reason>|3
+old problems: ["the orphan turn is still running", "the orphan code is ", "the closed row has no reason"]
+installed row: failed|turn-interrupted|<the reason>|3|probe|2026-12-09T01:51:49.965Z
+installed problems: []
 ```
 
-The old binary fails the same case and the installed binary passes. Receipts: `recovery-old.json`,
-`recovery-new.json`, `recovery-check.log`.
+The old binary fails the same run and the installed binary passes. Receipts: `state-old.json`,
+`state-installed.json`, `recovery-check.log`.
 
-The state check still passes (`state-check3.json`, problems `[]`), and the page now boots with the model name
-when no turn is running.
+The page part still passes in the same run (stale row, open call, fresh row, boot never unknown), and the page
+now boots with the model name when no turn is running.
 
 ## Constraints
 
