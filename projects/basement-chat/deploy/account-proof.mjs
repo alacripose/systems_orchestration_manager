@@ -193,15 +193,22 @@ async function panel() {
     const last = rows[rows.length - 1];
     return last && last.textContent.includes('Signed in as') ? last.textContent : '';
   })()`, "account-panel");
-  // The panel is the last system row. Put its body in frame, not just its heading.
-  await cdp.evaluate(`(() => {
+  return text;
+}
+
+// Scroll after the 390 layout is set, so the reflowed panel body lands in frame above the composer.
+async function scrollPanel() {
+  const where = await cdp.evaluate(`(() => {
     const rows = [...document.querySelectorAll('.msg.system')];
     const last = rows[rows.length - 1];
     last.scrollIntoView({ block: 'center' });
-    return true;
+    const composer = document.querySelector('#composer') || document.querySelector('form');
+    const height = composer ? composer.getBoundingClientRect().height : 0;
+    window.scrollBy(0, -Math.round(height / 2));
+    return { top: Math.round(last.getBoundingClientRect().top), composer: Math.round(height) };
   })()`);
   await sleep(400);
-  return text;
+  return where;
 }
 
 async function signedOutShot(name, width, height) {
@@ -242,10 +249,12 @@ rows.push(await record("second-390", 390, 844));
 rows.push(await record("second-desktop", 1440, 900));
 const panelText = await panel();
 await shot("second-panel-390.png", 390, 844);
+const panelScroll = await scrollPanel();
+await shot("second-panel-390.png", 390, 844);
 await shot("second-panel-desktop.png", 1440, 900);
 
 const evidence = {
-  rows, afterSignout, panel: panelText,
+  rows, afterSignout, panel: panelText, panelScroll,
   panelCapture: "second-panel-390.png",
   panelCaptureDesktop: "second-panel-desktop.png",
 };
