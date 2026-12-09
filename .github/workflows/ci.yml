@@ -129,7 +129,7 @@ jobs:
       # collision to record it. The one exception below is the second one: the
       # build-family.cmd calls the installed MSVC toolchain's vcvars64, which lives on
       # C: by Microsoft's install and is not family work.
-      - name: no C: or temp path in an act script or build config
+      - name: "no C: or temp path in an act script or build config"
         run: |
           set -euo pipefail
           hits=$(git grep -nE 'C:[\\\\/]|/tmp/|AppData/Local/Temp|%TEMP%' -- \
