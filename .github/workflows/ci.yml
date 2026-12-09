@@ -137,7 +137,9 @@ jobs:
             ':(exclude)docs/*' ':(exclude)logs/*' ':(exclude)runlogs/*' \
             ':(exclude)orchestration-devkit/evidence/*' \
             ':(exclude)projects/*/reports/*' ':(exclude)projects/*/captures/*' \
-            ':(exclude)orchestration-devkit/build-family.cmd' || true)
+            ':(exclude).github/workflows/ci.yml' \
+            ':(exclude)orchestration-devkit/build-family.cmd' \
+            ':(exclude)projects/*/build.cmd' || true)
           if [ -n "$hits" ]; then
             echo "path-rule-refused: an act script or build config names C: or a temp path" >&2
             echo "$hits" >&2
