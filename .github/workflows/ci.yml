@@ -68,7 +68,9 @@ jobs:
         # killed, so the linker's own words survive either way.
         run: |
           free -m
-          /usr/bin/time -v cargo build --release > build.log 2> time.log
+          # cargo writes its diagnostics to stderr; both streams go to build.log.
+          # GNU time writes its own report to time.log with -o.
+          /usr/bin/time -v -o time.log cargo build --release > build.log 2>&1
           status=$?
           echo "build-status=$status" >> build.log
           exit $status
