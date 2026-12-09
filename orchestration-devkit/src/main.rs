@@ -106,6 +106,20 @@ fn main() {
         // `selftest`. `verify` runs the door's pinned-page checks and every selftest row together and fails the
         // whole thing on one refusal.
         Some("verify") => {
+            // A named file first. Before this, `verify` always ran the whole suite and ignored any argument, so
+            // `envelope::verify_file` sat behind this arm as unreachable code and no tree receipt could be checked.
+            if let Some(path) = args.get(1) {
+                match envelope::verify_file(path) {
+                    Ok(detail) => {
+                        println!("held      envelope  {detail}");
+                        std::process::exit(0);
+                    }
+                    Err(code) => {
+                        println!("REFUSED   envelope  {code} ({path})");
+                        std::process::exit(1);
+                    }
+                }
+            }
             let pages = page::pinned_pages();
             let refused_pages = pages.iter().filter(|row| !row.0).count();
             for (held, detail) in &pages {
@@ -542,16 +556,19 @@ fn main() {
         Some("write") => {
             let mut path = String::new();
             let mut ticket = String::new();
+            let mut proof = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--path" => path = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    // The dual-signed envelope over these exact bytes. Without it the door refuses.
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
             if path.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example write --path <file> --ticket <id> < content");
+                eprintln!("usage: devkit-example write --path <file> --ticket <id> --proof <envelope> < content");
                 std::process::exit(2);
             }
             let mut text = String::new();
@@ -559,7 +576,7 @@ fn main() {
                 eprintln!("REFUSED stdin-read-failed: {error}");
                 std::process::exit(2);
             }
-            let answer = act::write(&path, &text, &ticket);
+            let answer = act::write_with_proof(&path, &text, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
