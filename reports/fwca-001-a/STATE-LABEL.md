@@ -59,7 +59,9 @@ problems: []
 
 Run: `probes/2026-12-08-ap-fb-bc-003-browser-chromium.sh probes/prompt-audio.txt <out> state`.
 
-With the old `turnWord`, `stale_model` and `boot_never_unknown` fail; the check does detect the failing case.
+The same `state` run also restarts a data copy that holds a running turn with attempts 3 and requires it to
+close as `turn-interrupted` (see `RECOVERY.md`); both parts must leave `problems` empty. With the old
+`turnWord`, `stale_model` and `boot_never_unknown` fail; the check does detect the failing case.
 
 ## The orphan is closed
 

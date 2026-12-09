@@ -26,3 +26,10 @@ old_exit=1
 new_exit=0
 old row: running|||3
 new row: failed|turn-interrupted|the harness restarted three times while this turn was running, so it is not retried again; the words and the acts are still in the store|3
+
+== Extended state check, 01:51Z ==
+old_exit=1
+new_exit=0
+old problems: ["the orphan turn is still running", "the orphan code is ", "the closed row has no reason"]
+installed row: failed|turn-interrupted|<reason>|3|probe|2026-12-09T01:51:49.965Z
+installed problems: []
