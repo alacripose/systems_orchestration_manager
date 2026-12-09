@@ -8,3 +8,6 @@ web/controls.css
 web/contour.js
 web/contour.json
 runlogs/browser-profile/
+
+# The two-account proof browser profile is test debris, not a page.
+runlogs/browser-profile-accounts/
