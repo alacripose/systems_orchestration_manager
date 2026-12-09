@@ -20,8 +20,10 @@ use crate::action::Instruction;
 /// one frame rather than playing all of them. The legacy `Outcome` carries `tick: Option<u32>` and `playing:
 /// Option<bool>`, and those two `Option`s encode a distinction this enum got wrong:
 ///
-///     Unstated   the script said nothing about the timeline
-///     Play/Stop/Frame(n)  the script decided it
+/// ```text
+/// Unstated   the script said nothing about the timeline
+/// Play/Stop/Frame(n)  the script decided it
+/// ```
 ///
 /// A script that says nothing is not a script that says "play". The previous enum had `Play` as its default, so a
 /// loader whose frame 2 carried no timeline instruction was indistinguishable from one that explicitly resumed

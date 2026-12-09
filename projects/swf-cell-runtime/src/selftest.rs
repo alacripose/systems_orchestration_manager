@@ -409,7 +409,7 @@ pub fn rows() -> Vec<Row> {
     // --- what is read and not played --------------------------------------
     match swf::open(&synthetic::with_unsupported()) {
         Ok(movie) => {
-            let counted = movie.unsupported.get("text-not-played").copied().unwrap_or(0);
+            let counted = movie.unsupported.get("text-unreadable").copied().unwrap_or(0);
             rows.push(row(
                 counted == 1,
                 "unsupported-tag-is-counted-not-dropped",

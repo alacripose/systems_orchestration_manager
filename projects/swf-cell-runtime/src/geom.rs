@@ -110,8 +110,10 @@ impl Matrix {
     ///
     /// Measured on `695f50aa881e7e903d32300a4d5526d3.swf`, whose 162 bitmap fills all landed **off an 830x610 stage**:
     ///
-    ///     tx -3484   ty -3720   scale 9.116      (twips)
-    ///     tx  -174   ty  -186   scale 0.456      (the same fill in pixels)
+    /// ```text
+    /// tx -3484   ty -3720   scale 9.116      (twips)
+    /// tx  -174   ty  -186   scale 0.456      (the same fill in pixels)
+    /// ```
     ///
     /// Because every fill was off-canvas, each fill's scratch layer came back with zero non-transparent pixels and the
     /// shape showed only the colour beneath it — which is the horizontal banding the owner reported.
