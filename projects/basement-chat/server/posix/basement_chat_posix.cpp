@@ -4595,11 +4595,11 @@ static Reply route(const Request& request) {
         return reply;
     }
 
-    // The owner desk gate. Only the bridge's origin-checked desk message and the page's own contour/audio reports
-    // are answered without a session. Every other write, and every owner read, is 401 with the same code.
+    // The account gate. Only the bridge's origin-checked desk message and the page's own contour/audio reports
+    // are answered without a session. Every other write, and every account read, is 401 with the same code.
     const bool bridge_post = request.method == "POST" && request.path == "/api/collab";
     // Only the read of the refusal list is public. The page's own refusal and audio reports are writes and
-    // need the owner session and its signature; the old no-session bypass was a second door.
+    // need the account session and its signature; the old no-session bypass was a second door.
     const bool page_audit = request.method == "GET" && request.path == "/api/refuse";
     const bool owner_read = request.path == "/api/history" || request.path == "/api/live" ||
                             request.path == "/api/events" || request.path == "/api/me" ||

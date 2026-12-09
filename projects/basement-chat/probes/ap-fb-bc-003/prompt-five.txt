@@ -1,0 +1,7 @@
+Use your tools for exactly five calls, one call per message, and do not stop early.
+1. read_file /srv/basement-chat/evidence/absent-five-2026-12-08.txt . This path does not exist, so this call fails for real.
+2. sh with: sleep 4; date -u
+3. sh with: hostname
+4. sh with: pwd
+5. sh with: ls /srv/basement-chat | head -3
+Before each call write one short sentence that says what you will run and why. After each result write one short sentence that says what it returned. If a call fails, say so and continue. Do not finish before all five calls are done.

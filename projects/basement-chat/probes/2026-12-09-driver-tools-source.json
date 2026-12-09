@@ -1,0 +1,1 @@
+{"command": "sed -n '60,140p' /home/alacrity/popit-driver/runlogs/driver/secure_loop.py", "timeout_ms": 30000, "cwd": "/home/alacrity/popit-driver"}

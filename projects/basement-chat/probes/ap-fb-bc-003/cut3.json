@@ -1,0 +1,29 @@
+{
+  "url": "https://127.0.0.1:8445/",
+  "engine": "chromium",
+  "mode": "cut",
+  "steps": [
+    {
+      "step": "boot_state",
+      "value": "deepseek/deepseek-v4.1-flash-1017-free"
+    },
+    {
+      "step": "page_text",
+      "value": "Do not use any tool. Answer in one sentence. Begin that sentence with one state in square brackets, chosen from the list you were given, then answer: is two plus two four?\n12:05 AM\nYes: two plus two is four.\ndeepseek/deepseek-v4.1-flash-1017-free · 12:05 AM\nDo not use any tool. Answer in one sentence. Begin that sentence with one state in square brackets, chosen from the list you were given, then answer: is two plus two four?\n12:06 AM\nYes, two plus two is four.\ndeepseek/deepseek-v4.1-flash-1017-free · 12:07 AM\nDo not use any tool. Answer in one sentence. Begin that sentence with one state in square brackets, chosen from the list you were given, then answer: is two plus two four?\n12:08 AM\nYes, two plus two is four.\ndeepseek/deepseek-v4.1-flash-1017-free · 12:08 AM\nThe stream ended early; that is the text that arrived.\nstream-cut"
+    },
+    {
+      "step": "quiet_line",
+      "value": true
+    },
+    {
+      "step": "refused_line",
+      "value": false
+    }
+  ],
+  "problems": [],
+  "summary": {
+    "mode": "cut",
+    "quiet_line": true,
+    "refused_line": false
+  }
+}

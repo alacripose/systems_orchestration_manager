@@ -1,0 +1,1 @@
+{"command": "PID=$(ss -ltnp | sed -n 's/.*:8461 .*pid=\\([0-9]*\\).*/\\1/p'); echo found=$PID; [ -n \"$PID\" ] && kill $PID; sleep 1; ss -ltnp | grep ':8461' || echo test-port-free; echo ---live---; systemctl is-active popit-basement-chat; curl -s --max-time 5 -k https://127.0.0.1:8443/health | head -c 200", "timeout_ms": 60000, "cwd": "/home/alacrity/popit-driver"}

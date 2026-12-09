@@ -1,7 +1,7 @@
 {
   "name": "Basement Chat",
   "short_name": "Basement",
-  "description": "A private chat for organizing the basement, served over TLS from the owner's machine.",
+  "description": "A private chat for organizing the basement, served over TLS from this machine.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
