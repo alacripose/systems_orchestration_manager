@@ -62,3 +62,9 @@ runlogs/publish/popit-shell-*/
 workspace.transcript.jsonl
 workspace.last-frame.json
 reports/*.png
+
+# Private keys, the vendored legacy kit, and generated investigation and report output are not family source.
+keys/
+legacy-devkit.zip
+logs/investigations/
+reports/
