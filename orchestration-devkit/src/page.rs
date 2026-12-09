@@ -38,6 +38,17 @@ fn text_of(value: &serde_json::Value, key: &str) -> String {
     value.get(key).and_then(|v| v.as_str()).unwrap_or("").to_string()
 }
 
+// A raw attribute string from the pins, emitted verbatim. The server fills tokens such as a `hidden` state
+// there, so the element keeps one shape and the page writer still owns every tag.
+fn raw_attrs(value: &serde_json::Value) -> String {
+    let attrs = text_of(value, "attrs");
+    if attrs.is_empty() {
+        String::new()
+    } else {
+        format!(" {attrs}")
+    }
+}
+
 fn strings_of(value: &serde_json::Value, key: &str) -> Vec<String> {
     value
         .get(key)
@@ -182,6 +193,119 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
             "    <noscript>\n      {}\n    </noscript>",
             esc(&text_of(value, "text"))
         ),
+        // **A form page: the door emits the card, its named fields, its submit and its links.** Sign-in, sign-up
+        // and reset are pages, so they are rendered here from their pins like every other page. The server fills
+        // the `{{...}}` slots the pins name; it never assembles the page, and no form markup is authored by hand.
+        "form" => {
+            let mut out = String::from("    <section class=\"auth-card surface\" data-contour=\"card\">\n");
+            let heading = text_of(value, "heading");
+            if !heading.is_empty() {
+                // The shell header owns the page's one h1; the card title is the section heading.
+                out.push_str(&format!("      <h2>{}</h2>\n", esc(&heading)));
+            }
+            let intro = text_of(value, "intro");
+            if !intro.is_empty() {
+                out.push_str(&format!("      <p class=\"auth-intro\">{}</p>\n", esc(&intro)));
+            }
+            if let Some(slot) = value.get("error") {
+                out.push_str("      <p class=\"auth-error surface\" data-contour=\"card\" role=\"alert\"");
+                out.push_str(&raw_attrs(slot));
+                out.push_str(&format!(">{}</p>\n", esc(&text_of(slot, "text"))));
+            }
+            if let Some(slot) = value.get("notice") {
+                out.push_str("      <p class=\"auth-note surface\" data-contour=\"card\"");
+                out.push_str(&raw_attrs(slot));
+                out.push_str(&format!(">{}</p>\n", esc(&text_of(slot, "text"))));
+            }
+            let fields = value.get("fields").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+            let submit = text_of(value, "submit");
+            if !fields.is_empty() && !submit.is_empty() {
+                out.push_str(&format!(
+                    "      <form class=\"auth-form\" method=\"post\" action=\"{}\" autocomplete=\"off\">\n",
+                    esc(&text_of(value, "action"))
+                ));
+                for field in &fields {
+                    let name = text_of(field, "name");
+                    let given = text_of(field, "id");
+                    let id = if given.is_empty() { name.clone() } else { given };
+                    out.push_str(&format!(
+                        "        <label for=\"{}\">{}</label>\n",
+                        esc(&id),
+                        esc(&text_of(field, "label"))
+                    ));
+                    out.push_str("        <div class=\"field surface\" data-contour=\"card\">\n");
+                    let kind = text_of(field, "type");
+                    out.push_str(&format!(
+                        "          <input id=\"{}\" name=\"{}\" type=\"{}\"",
+                        esc(&id),
+                        esc(&name),
+                        esc(if kind.is_empty() { "text" } else { kind.as_str() })
+                    ));
+                    let autocomplete = text_of(field, "autocomplete");
+                    if !autocomplete.is_empty() {
+                        out.push_str(&format!(" autocomplete=\"{}\"", esc(&autocomplete)));
+                    }
+                    out.push_str(&raw_attrs(field));
+                    let filled = text_of(field, "value");
+                    if !filled.is_empty() {
+                        out.push_str(&format!(" value=\"{}\"", esc(&filled)));
+                    }
+                    out.push_str(">\n        </div>\n");
+                }
+                out.push_str(&format!(
+                    "        <button class=\"auth-submit popit-button surface\" data-contour=\"card\" type=\"submit\">{}</button>\n",
+                    esc(&submit)
+                ));
+                out.push_str("      </form>\n");
+            }
+            let links = value.get("links").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+            let hint = text_of(value, "hint");
+            if !links.is_empty() || !hint.is_empty() {
+                out.push_str("      <p class=\"auth-alt\">\n");
+                for link in &links {
+                    out.push_str(&format!(
+                        "        <a href=\"{}\"{}>{}</a>\n",
+                        esc(&text_of(link, "href")),
+                        raw_attrs(link),
+                        esc(&text_of(link, "label"))
+                    ));
+                }
+                if !hint.is_empty() {
+                    out.push_str(&format!("        <span class=\"auth-hint\">{}</span>\n", esc(&hint)));
+                }
+                out.push_str("      </p>\n");
+            }
+            out.push_str("    </section>");
+            out
+        }
+        // **A table block, so a generated index page does not need a hand-built row.** The owner's page must
+        // carry totals per kind, per project and per machine, and the sweep owns those numbers. A block that
+        // takes columns and rows from the pins keeps the page writer the only emitter of markup.
+        "table" => {
+            let mut out = String::new();
+            let heading = text_of(value, "heading");
+            if !heading.is_empty() {
+                out.push_str(&format!("    <h2>{}</h2>\n", esc(&heading)));
+            }
+            out.push_str("    <div class=\"scroll surface\" data-contour=\"card\">\n      <table>\n        <thead><tr>");
+            for column in strings_of(value, "columns") {
+                out.push_str(&format!("<th>{}</th>", esc(&column)));
+            }
+            out.push_str("</tr></thead>\n        <tbody>\n");
+            if let Some(rows) = value.get("rows").and_then(|v| v.as_array()) {
+                for row in rows {
+                    out.push_str("          <tr>");
+                    if let Some(cells) = row.as_array() {
+                        for cell in cells {
+                            out.push_str(&format!("<td>{}</td>", esc(cell.as_str().unwrap_or(""))));
+                        }
+                    }
+                    out.push_str("</tr>\n");
+                }
+            }
+            out.push_str("        </tbody>\n      </table>\n    </div>");
+            out
+        }
         other => return Err(format!("page-block-unknown: {other}")),
     })
 }
@@ -222,7 +346,12 @@ fn head(pins: &serde_json::Value) -> String {
     for style in strings_of(pins, "styles") {
         out.push_str(&format!("  <link rel=\"stylesheet\" href=\"./{}\">\n", esc(&style)));
     }
-    out.push_str("</head>\n<body>\n");
+    let body_class = text_of(pins, "body_class");
+    if body_class.is_empty() {
+        out.push_str("</head>\n<body>\n");
+    } else {
+        out.push_str(&format!("</head>\n<body class=\"{}\">\n", esc(&body_class)));
+    }
     out
 }
 
@@ -375,12 +504,54 @@ fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, Strin
     Ok(out)
 }
 
+// **A page set: one pins file can hold several pages.** The writer selects the named page and lays it over the
+// file's shared keys (styles, links, theme), so the chat page and the account pages are one generated family
+// rather than four files that happen to sit in the same directory.
+fn select_page(pins: &serde_json::Value, name: &str) -> Result<serde_json::Value, String> {
+    if name.is_empty() {
+        return Ok(pins.clone());
+    }
+    let entry = pins
+        .get("pages")
+        .and_then(|v| v.as_array())
+        .and_then(|rows| rows.iter().find(|row| text_of(row, "name") == name))
+        .cloned()
+        .ok_or_else(|| format!("page-name-unknown: {name}"))?;
+    // Only the shared head keys inherit. A page that omits its blocks, header or scripts is a page with no chat
+    // surface and no chat script, not one that silently renders the other page's log and composer.
+    let mut merged = serde_json::Map::new();
+    for key in ["schema", "theme", "meta", "links"] {
+        if let Some(value) = pins.get(key) {
+            merged.insert(key.to_string(), value.clone());
+        }
+    }
+    if let Some(fields) = entry.as_object() {
+        for (key, value) in fields {
+            if key != "name" && key != "out" {
+                merged.insert(key.clone(), value.clone());
+            }
+        }
+    }
+    Ok(serde_json::Value::Object(merged))
+}
+
 pub fn render(pins: &serde_json::Value) -> Result<String, String> {
     render_inner(pins, "")
 }
 
 pub fn render_with(pins: &serde_json::Value, fixture: &str) -> Result<String, String> {
     render_inner(pins, fixture)
+}
+
+/// Render one page from a pins file, so a caller with a ticket can send the bytes through `act::write`.
+/// The renderer is the same one `run_with` uses; only the write path changes.
+pub fn render_from_file(pins_path: &str, page_name: &str, fixture: &str) -> Result<String, String> {
+    let text = fs::read_to_string(pins_path)
+        .map_err(|error| format!("page-pins-unreadable: {pins_path} ({error})"))?;
+    let pins: serde_json::Value = serde_json::from_str(&text)
+        .map_err(|error| format!("page-pins-not-json: {pins_path} ({error})"))?;
+    let selected = select_page(&pins, page_name)?;
+    render_inner(&selected, fixture)
 }
 
 // Every pinned page this door renders, anywhere in the repo, put through `page --check`: a page that no longer
@@ -392,21 +563,57 @@ pub fn pinned_pages() -> Vec<(bool, String)> {
     found.sort();
     let mut rows: Vec<(bool, String)> = Vec::new();
     for path in found {
-        let out = path.with_file_name(
-            path.file_name()
-                .map(|name| name.to_string_lossy().replace(".pins.json", ".html"))
-                .unwrap_or_default(),
-        );
-        let result = run(
-            path.to_string_lossy().as_ref(),
-            out.to_string_lossy().as_ref(),
-            true,
-        );
-        let detail = match &result.refusal {
-            Some(code) => format!("{code} ({})", out.display()),
-            None => format!("{} {} {}", result.state, result.digest, out.display()),
+        let text = fs::read_to_string(&path).unwrap_or_default();
+        let pins: serde_json::Value = match serde_json::from_str(&text) {
+            Ok(pins) => pins,
+            Err(error) => {
+                rows.push((false, format!("page-pins-not-json: {} ({error})", path.display())));
+                continue;
+            }
         };
-        rows.push((result.held, detail));
+        let mut targets: Vec<(String, std::path::PathBuf)> = Vec::new();
+        // The file's own page keeps the same-name output it has always had; a page set adds one output per entry.
+        if pins.get("blocks").is_some() || pins.get("pages").is_none() {
+            let out = path.with_file_name(
+                path.file_name()
+                    .map(|name| name.to_string_lossy().replace(".pins.json", ".html"))
+                    .unwrap_or_default(),
+            );
+            targets.push((String::new(), out));
+        }
+        if let Some(pages) = pins.get("pages").and_then(|v| v.as_array()) {
+            for page in pages {
+                let name = text_of(page, "name");
+                let out = text_of(page, "out");
+                if name.is_empty() || out.is_empty() {
+                    rows.push((false, format!("page-out-absent: {} has a page with no name or out", path.display())));
+                    continue;
+                }
+                targets.push((
+                    name,
+                    path.parent().unwrap_or_else(|| Path::new(".")).join(out),
+                ));
+            }
+        }
+        for (page, out) in targets {
+            let result = run_with(
+                path.to_string_lossy().as_ref(),
+                out.to_string_lossy().as_ref(),
+                true,
+                "",
+                &page,
+            );
+            let label = if page.is_empty() {
+                out.display().to_string()
+            } else {
+                format!("{page} -> {}", out.display())
+            };
+            let detail = match &result.refusal {
+                Some(code) => format!("{code} ({label})"),
+                None => format!("{} {} {}", result.state, result.digest, label),
+            };
+            rows.push((result.held, detail));
+        }
     }
     rows
 }
@@ -423,7 +630,7 @@ fn walk_html(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
             if matches!(
                 name.as_str(),
                 ".git" | "target" | "node_modules" | ".freebuff" | ".cloud-attachments" | ".cargo"
-                    | "docs" | "tests" | "runlogs" | "logs"
+                    | "docs" | "tests" | "runlogs" | "logs" | ".publish"
             ) {
                 continue;
             }
@@ -479,6 +686,7 @@ fn walk_pins(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
             if matches!(
                 name.as_str(),
                 ".git" | "target" | "node_modules" | ".freebuff" | ".cloud-attachments" | ".cargo" | "tests"
+                    | ".publish"
             ) {
                 continue;
             }
@@ -588,6 +796,71 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
         refused_dormant,
     ));
 
+    // A form page: the door emits the card, the named fields, the submit and the server slots, in the family
+    // contour. This is the row that keeps the account pages generated instead of hand-authored.
+    let form_page = serde_json::json!({
+        "schema": "basement-chat.page/1",
+        "title": "selftest form",
+        "styles": ["controls.css", "styles.css", "auth.css"],
+        "body_class": "auth",
+        "header": { "title": "selftest", "state": "sign in" },
+        "blocks": [{
+            "type": "form",
+            "heading": "Sign in",
+            "intro": "Sign in to the desk.",
+            "action": "/sign-in",
+            "submit": "Sign in",
+            "error": { "text": "{{error}}", "attrs": "{{error_hidden}}" },
+            "notice": { "text": "{{notice}}", "attrs": "{{notice_hidden}}" },
+            "fields": [
+                { "name": "username", "label": "Username", "type": "text", "autocomplete": "username", "value": "{{username}}" },
+                { "name": "password", "label": "Password", "type": "password", "autocomplete": "current-password" }
+            ],
+            "links": [{ "label": "Forgot password?", "href": "/reset" }]
+        }],
+        "scripts": [{ "src": "contour-audit.js" }, { "src": "contour-boot.js", "module": true }]
+    });
+    match render(&form_page) {
+        Ok(html) => {
+            let emitted = html.contains("action=\"/sign-in\"")
+                && html.contains("name=\"username\"")
+                && html.contains("name=\"password\"")
+                && html.contains("type=\"submit\"")
+                && html.contains("{{error}}")
+                && html.contains("{{username}}")
+                && html.contains("class=\"auth-card surface\" data-contour=\"card\"")
+                && html.contains("<body class=\"auth\">");
+            rows.push((
+                emitted,
+                "a-form-page-is-emitted-from-its-pins",
+                format!("{} bytes", html.len()),
+            ));
+        }
+        Err(error) => rows.push((false, "a-form-page-is-emitted-from-its-pins", error)),
+    }
+
+    // One pins file can hold the page set; each named page renders alone and an unknown name is refused.
+    let mut set = form_page.clone();
+    set["pages"] = serde_json::json!([
+        { "name": "sign-in", "out": "sign-in.html", "title": "Sign in", "blocks": form_page["blocks"].clone() },
+        { "name": "sign-up", "out": "sign-up.html", "title": "Sign up", "blocks": form_page["blocks"].clone() }
+    ]);
+    let sign_in = select_page(&set, "sign-in");
+    let unknown_page = select_page(&set, "not-a-page");
+    let selected = sign_in
+        .as_ref()
+        .map(|page| text_of(page, "title") == "Sign in")
+        .unwrap_or(false);
+    rows.push((
+        selected && unknown_page.is_err(),
+        "a-named-page-in-a-pins-set-is-selected",
+        if selected {
+            "sign-in selected, an unknown page refused".to_string()
+        } else {
+            "sign-in was not selected".to_string()
+        },
+    ));
+
     // audit on a file: the same contract for a page another writer rendered.
     let audited = scratch.join("audited.html");
     let audited_bad = scratch.join("audited-bad.html");
@@ -666,7 +939,7 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
 }
 
 pub fn run(pins_path: &str, out_path: &str, check: bool) -> PageResult {
-    run_with(pins_path, out_path, check, "")
+    run_with(pins_path, out_path, check, "", "")
 }
 
 // audit applies the same contract to a page another writer already rendered, so the rule covers the family's
@@ -699,7 +972,7 @@ pub fn audit(html_path: &str) -> PageResult {
     result
 }
 
-pub fn run_with(pins_path: &str, out_path: &str, check: bool, fixture: &str) -> PageResult {
+pub fn run_with(pins_path: &str, out_path: &str, check: bool, fixture: &str, page_name: &str) -> PageResult {
     let mut result = PageResult {
         held: false,
         refusal: None,
@@ -722,7 +995,14 @@ pub fn run_with(pins_path: &str, out_path: &str, check: bool, fixture: &str) -> 
             return result;
         }
     };
-    let rendered = match render_inner(&pins, fixture) {
+    let selected = match select_page(&pins, page_name) {
+        Ok(selected) => selected,
+        Err(error) => {
+            result.refusal = Some(error);
+            return result;
+        }
+    };
+    let rendered = match render_inner(&selected, fixture) {
         Ok(text) => text,
         Err(error) => {
             result.refusal = Some(error);
@@ -749,6 +1029,10 @@ pub fn run_with(pins_path: &str, out_path: &str, check: bool, fixture: &str) -> 
                 return result;
             }
             Err(_) => {
+                // A page set may name a subdirectory, so the parent is created before the missing page is written.
+                if let Some(parent) = Path::new(out_path).parent() {
+                    let _ = fs::create_dir_all(parent);
+                }
                 if let Err(error) = fs::write(out_path, &rendered) {
                     result.refusal = Some(format!("page-write-failed: {error}"));
                     return result;

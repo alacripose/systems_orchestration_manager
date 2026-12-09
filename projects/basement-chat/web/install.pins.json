@@ -65,7 +65,7 @@
       "type": "steps",
       "heading": "Windows, on this machine",
       "items": [
-        "The server already added this certificate to your own root store at startup, so a browser here opens the chat with no warning.",
+        "This server serves the certificate but does not add it to any root store. Install it here by hand once, then reload the chat.",
         "To do it by hand elsewhere: double-click the file, Install Certificate, Current User, Place all certificates in the following store, Trusted Root Certification Authorities."
       ]
     },
