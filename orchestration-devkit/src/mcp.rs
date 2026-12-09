@@ -167,15 +167,23 @@ pub fn tools() -> Vec<Tool> {
         },
         Tool {
             name: "write_file",
-            description: "Write a file as an act: a ticket, and the digest of what was written.",
+            // **The refusal rules, written where they are enforced.** A caller reads this schema before it calls
+            // the tool, so the rules are here and not only in the source: there is no unsigned write, and the proof
+            // is a dual-signed envelope over `write|<absolute path>|<blake3 digest>|<ticket>`. Codes: `receipt-absent`
+            // (no `proof`), `envelope-absent` (a path that holds no envelope), `envelope-malformed`,
+            // `signature-invalid` (tampered), `signature-absent`, `signature-not-dual`, `envelope-tampered`,
+            // `receipt-not-this-write` (the proof is for other bytes, another path or another ticket), then the
+            // scope refusals `scope-out`, `project-not-declared`, `scope-declaration-immutable`, and `write-failed`.
+            description: "Write a file as an act: a ticket, the exact content, and a `proof` — a dual-signed Ed25519 envelope over `write|<absolute path>|<blake3:digest of content>|<ticket>`. There is no unsigned write: without a proof this is refused `receipt-absent`, and a proof for other bytes, another path or another ticket is refused `receipt-not-this-write`. On success the answer carries the digest, the receipt and the signer count.",
             input_schema: json!({
                 "type": "object",
                 "properties": {
-                    "path": { "type": "string" },
-                    "content": { "type": "string" },
-                    "ticket": { "type": "string" }
+                    "path": { "type": "string", "description": "The file to write, inside the office or a declared project." },
+                    "content": { "type": "string", "description": "The bytes to write, verbatim." },
+                    "ticket": { "type": "string", "description": "The ticket for this act, `T-...@project`." },
+                    "proof": { "type": "string", "description": "The dual-signed envelope JSON, or a path to it. Required: an unsigned write is refused." }
                 },
-                "required": ["path", "content", "ticket"]
+                "required": ["path", "content", "ticket", "proof"]
             }),
         },
         Tool {
@@ -1015,10 +1023,14 @@ pub fn call(name: &str, arguments: &Value) -> Value {
             arguments.get("path").and_then(Value::as_str).unwrap_or(""),
             arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
         ),
-        "write_file" => crate::act::write(
+        // **The door that needed the receipt.** Measured 2026-12-08, `write_file` reached `fs::write` with only a
+        // ticket, so a family tree could take 12 unsigned files. It now requires `proof`: a dual-signed envelope
+        // over this path, this ticket and the BLAKE3 of these bytes.
+        "write_file" => crate::act::write_with_proof(
             arguments.get("path").and_then(Value::as_str).unwrap_or(""),
             arguments.get("content").and_then(Value::as_str).unwrap_or(""),
             arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("proof").and_then(Value::as_str).unwrap_or(""),
         ),
         "list_dir" => crate::act::list(
             arguments.get("path").and_then(Value::as_str).unwrap_or("."),
@@ -1366,6 +1378,73 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
         noted["held"] == true && cleared["held"] == true,
         "the-third-instance-guard-counts-without-refusing-unrelated-work",
         format!("count {:?}, cleared {:?}", noted["count"], cleared["refusal"]),
+    ));
+
+    // **The write door, checked through the door itself.**
+    //
+    // Measured 2026-12-08: `write_file` reached `fs::write` with a ticket and no proof, so 12 files landed in a family
+    // tree with no receipt anywhere. These rows call the same `call("write_file", ..)` an MCP client reaches, so the
+    // refusal is proven on the surface every agent uses rather than in a lower layer that a caller could skip.
+    //
+    // Every row here is a refusal, so no row writes a file. The path is named only as the claim's subject and as the
+    // target that must not appear.
+    let door_ticket = "T-selftest-door@systems_orchestration_manager";
+    let door_target = format!("{}/runlogs/selftest-door-target.txt", crate::act::OFFICE);
+    let door_other = format!("{}/runlogs/selftest-door-other.txt", crate::act::OFFICE);
+    let door_body = "the door held\n";
+    let door_digest = format!("blake3:{}", blake3::hash(door_body.as_bytes()).to_hex());
+    let door_claim = |path: &str| format!("write|{path}|{door_digest}|{door_ticket}");
+    let door_keys = {
+        use ed25519_dalek::SigningKey;
+        use rand::rngs::OsRng;
+        let mut rng = OsRng;
+        (SigningKey::generate(&mut rng), SigningKey::generate(&mut rng))
+    };
+
+    let unsigned = call("write_file", &json!({
+        "path": door_target, "content": door_body, "ticket": door_ticket
+    }));
+    rows.push((
+        unsigned["refusal"] == "receipt-absent",
+        "the-write-door-refuses-a-write-with-no-proof",
+        unsigned["refusal"].to_string(),
+    ));
+
+    let elsewhere = crate::envelope::sign(&door_claim(&door_other), &door_keys.0, &door_keys.1);
+    let cross_path = call("write_file", &json!({
+        "path": door_target, "content": door_body, "ticket": door_ticket,
+        "proof": serde_json::to_string(&elsewhere).unwrap_or_default()
+    }));
+    rows.push((
+        cross_path["refusal"] == "receipt-not-this-write",
+        "the-write-door-refuses-another-paths-proof",
+        cross_path["refusal"].to_string(),
+    ));
+
+    // The claim and its digest are untouched; one hex digit of one signature is not, so the signature fails and the
+    // door says which check failed instead of "invalid".
+    let mut tampered = crate::envelope::sign(&door_claim(&door_target), &door_keys.0, &door_keys.1);
+    if let Some(first) = tampered.signatures.first_mut() {
+        let flipped = if first.starts_with('a') { "b" } else { "a" };
+        first.replace_range(0..1, flipped);
+    }
+    let refuted = call("write_file", &json!({
+        "path": door_target, "content": door_body, "ticket": door_ticket,
+        "proof": serde_json::to_string(&tampered).unwrap_or_default()
+    }));
+    rows.push((
+        refuted["refusal"] == "signature-invalid",
+        "the-write-door-refuses-a-tampered-proof",
+        refuted["refusal"].to_string(),
+    ));
+
+    // The path no longer exists outside `write_with_proof`. This row is the check that keeps it that way, and it
+    // states how it checks: a source scan, not a claim.
+    let kit_only = crate::act::unsigned_writer_audit();
+    rows.push((
+        kit_only.is_ok(),
+        "the-unsigned-writer-is-reachable-only-from-the-kits-emitters",
+        match &kit_only { Ok(detail) => detail.clone(), Err(refusal) => refusal.clone() },
     ));
 
     let unknown = call("nonsense", &json!({}));
