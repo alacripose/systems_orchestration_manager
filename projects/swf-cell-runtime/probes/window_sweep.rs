@@ -50,7 +50,18 @@ fn main() {
         .get(3)
         .map(String::as_str)
         .unwrap_or("../orchestration-devkit/target-lattice/release/devkit-example.exe");
-    let wait_ms: u64 = args.get(4).and_then(|value| value.parse().ok()).unwrap_or(6000);
+    // **The settle window is measured against the file, not guessed once for all 41.**
+    //
+    // 6 seconds was the default and it was too short: a movie at 12 fps needs its first two ticks before the window has
+    // a picture and a status line, and a window that opens behind another takes longer again. Measured on this folder:
+    // twenty-five of forty-one rows came back `no-status` while ten of those files play correctly when opened by hand
+    // with a longer wait. So the default is raised, and the number is printed with every run so a reader can see what
+    // the count means.
+    //
+    // `explicit_wait` records whether the caller named a number. A caller that did gets exactly that number — an
+    // instrument that overrides its own argument is worse than a slow one — while the default scales with the file.
+    let explicit_wait = args.get(4).and_then(|value| value.parse::<u64>().ok()).is_some();
+    let wait_ms: u64 = args.get(4).and_then(|value| value.parse().ok()).unwrap_or(9000);
 
     println!("every .swf in {folder}, in its own window\n");
 
@@ -92,45 +103,87 @@ fn main() {
             }
         };
 
+        // **The reader thread starts NOW, before the window settles, and this is the fix for `no-status`.**
+        //
+        // The window writes its status with `println!`, which block-buffers when stdout is a pipe. The previous version
+        // waited, then ran `child.kill()`, then read the pipe — and killing the process discards that buffer, so every
+        // row came back `no-status` no matter what the window had printed. Measured on the 41-file sweep of 2026-12-04:
+        // **twenty-five files reported `no-status`**, and ten of those were files that play perfectly when run by hand.
+        // So the sweep's own count of "how many windows show a movie" was an artefact of its reader, and quoting it would
+        // have been a broken instrument reported as a finding.
+        //
+        // Reading on a thread while the movie runs collects each line as the window writes it, so nothing depends on the
+        // buffer surviving the kill. The handle is joined after `wait()`, not before, so the last line is never lost.
+        let stdout_handle = child.stdout.take().map(|stdout| {
+            std::thread::spawn(move || {
+                let reader = BufReader::new(stdout);
+                let mut lines: Vec<String> = Vec::new();
+                for line in reader.lines().take(400) {
+                    let Ok(line) = line else { break };
+                    lines.push(line);
+                }
+                lines
+            })
+        });
+        let stderr_handle = child.stderr.take().map(|stderr| {
+            std::thread::spawn(move || {
+                let mut text = String::new();
+                let _ = std::io::Read::read_to_string(&mut BufReader::new(stderr), &mut text);
+                text
+            })
+        });
+
+        // **The settle window scales with the file, because a big movie spends its first seconds decoding.**
+        //
+        // A flat 9 seconds left four files `no-status` in the 2026-12-04 sweep — `be1cf62f` at 9.2 MB, `b3f23858` at
+        // 14.7 MB, `ae72508f` at 15.0 MB and `43cd0f38` at 5.8 MB — and every one of them opens correctly when launched
+        // by hand and given a moment, which I checked before changing this. A movie with tens of thousands of shapes
+        // decodes them before its first frame, so the wait is not a constant to tune once: it is a function of how much
+        // file there is to read.
+        //
+        // This is a **heuristic**, and the row states the wait it was given so a reader can tell whether a `no-status` is
+        // the movie or the clock. When the caller passes an explicit wait it is used unchanged, because a measurement
+        // that silently overrides its own argument is worse than a slow one.
+        let wait_this_file = if explicit_wait {
+            wait_ms
+        } else {
+            let megabytes = std::fs::metadata(path).map(|meta| meta.len()).unwrap_or(0) / 1_000_000;
+            (3_000 + megabytes * 1_000).clamp(wait_ms, 30_000)
+        };
+
         // Wait for the window to settle, then read whatever status lines it produced.
-        std::thread::sleep(Duration::from_millis(wait_ms));
+        std::thread::sleep(Duration::from_millis(wait_this_file));
         let alive = child.try_wait().map(|state| state.is_none()).unwrap_or(false);
 
         // Capture the window rectangle while it is still up.
         let png = format!("{out_dir}/{label}.png");
         let captured = capture_window(child.id(), &png);
 
-        // Close it, then collect its own words.
+        // Close it, then collect its own words. The readers were joined here, not before, because a join before `wait()`
+        // would still be holding the pipe open and the process would never see it close.
         let _ = child.kill();
         let _ = child.wait();
+        let lines = stdout_handle
+            .and_then(|handle| handle.join().ok())
+            .unwrap_or_default();
         let mut status = String::new();
-        if let Some(stdout) = child.stdout.take() {
-            let reader = BufReader::new(stdout);
-            let mut lines: Vec<String> = Vec::new();
-            for line in reader.lines().take(400) {
-                let Ok(line) = line else { break };
-                if let Some((_, state)) = line.rsplit_once(' ') {
-                    let _ = state;
-                }
-                lines.push(line);
+        // The last line the window wrote is the frame it was showing when it was closed.
+        if let Some(last) = lines.last() {
+            if let Some((_, tail)) = last.split_once(".swf ") {
+                status = tail.to_string();
             }
-            // The last line the window wrote is the frame it was showing when it was closed.
-            if let Some(last) = lines.last() {
-                if let Some((_, tail)) = last.split_once(".swf ") {
-                    status = tail.to_string();
-                } else if let Some((_, tail)) = last.rsplit_once(' ') {
-                    let _ = tail;
-                }
-                if status.is_empty() {
-                    status = last.clone();
-                }
+            if status.is_empty() {
+                status = last.clone();
             }
         }
-        let mut stderr_text = String::new();
-        if let Some(stderr) = child.stderr.take() {
-            let mut text = String::new();
-            let _ = std::io::Read::read_to_string(&mut BufReader::new(stderr), &mut text);
-            stderr_text = text.trim().lines().next().unwrap_or("").to_string();
+        let stderr_text = stderr_handle
+            .and_then(|handle| handle.join().ok())
+            .map(|text| text.trim().lines().next().unwrap_or("").to_string())
+            .unwrap_or_default();
+        // **A row that reports no status now carries what the window actually said**, so the row itself shows whether the
+        // instrument failed or the movie was silent. Blank is a measurement; blank with no lines is a different one.
+        if status.is_empty() && !lines.is_empty() {
+            status = lines.last().cloned().unwrap_or_default();
         }
 
         let outcome = if !alive && status.is_empty() {

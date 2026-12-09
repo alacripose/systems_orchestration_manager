@@ -14,11 +14,13 @@
 //!
 //! ## What a live stage does instead
 //!
-//!     load        open the file, stage its tags, decode its bitmaps and shapes
-//!     each due tick
-//!       run the action records for the current frame, including the ones inside sprites
-//!       ask the movie where the playhead goes: stop, play, or a named frame
-//!       paint exactly one frame, and only if the playhead moved
+//! ```text
+//! load        open the file, stage its tags, decode its bitmaps and shapes
+//! each due tick
+//!   run the action records for the current frame, including the ones inside sprites
+//!   ask the movie where the playhead goes: stop, play, or a named frame
+//!   paint exactly one frame, and only if the playhead moved
+//! ```
 //!
 //! The movie's script now runs between frames, so a loader that builds its game on frame 2 builds it while the window
 //! is open. A `stop` holds the picture. A `goto` shows the frame it names. Nothing is precomputed, so nothing can
