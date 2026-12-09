@@ -1,0 +1,169 @@
+{"schema":"popit.door-receipts/1","at":"2026-12-09T13:34:20Z","ticket":"T-FBDH-002","door":"devkit-example read (the act door)","rows":[{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\deploy\\account-proof.mjs",
+  "bytes": 10094,
+  "lines": 264,
+  "digest": "blake3:15ae931539c3ea3c7d6602d14647f25d1a7f67520323a4f2ae0f5d59b4e70b1f",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\server\\posix\\basement_chat_posix.cpp",
+  "bytes": 277505,
+  "lines": 5483,
+  "digest": "blake3:fa1e7c0ae0094a441b060c04fc3f7f40001fc35bc9b17112c839dd72a9c5ab4f",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\web\\app.js",
+  "bytes": 36198,
+  "lines": 879,
+  "digest": "blake3:93ae7a0d7c868db72484088a4c465c980de683d7ae14052283ca6e6c6475ad98",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\web\\index.html",
+  "bytes": 3157,
+  "lines": 56,
+  "digest": "blake3:7fe8fcf308ba704e8aa96d60ed74fec1a9f212afcd493c149f625ddbd95292db",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\web\\index.pins.json",
+  "bytes": 7615,
+  "lines": 239,
+  "digest": "blake3:7baef5ed5353cef09399ac1928ee384cd7521ba8c634d157f5e9a3c3c55f0022",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\web\\manifest.webmanifest",
+  "bytes": 385,
+  "lines": 13,
+  "digest": "blake3:52f19f71ea7e9683e9ea4a2eb3ae33b91a2119832aaff76ae0c936ffd4179e3a",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\web\\pages\\sign-in.html",
+  "bytes": 2371,
+  "lines": 54,
+  "digest": "blake3:8133694e8dbe4d02557cf6486ae46688348923eda08a4d8d19ebae932e237a1c",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\web\\pages\\sign-up.html",
+  "bytes": 2622,
+  "lines": 57,
+  "digest": "blake3:eb164ee5bfd453715a37e7586c60ef64721620f17ad04d2308fc66455c586c06",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\web\\styles.css",
+  "bytes": 12817,
+  "lines": 478,
+  "digest": "blake3:c5d99e477e72db6fc08f91cae620f73a146ca95844761e09beaa95d3ebbd0360",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\Cargo.toml",
+  "bytes": 8101,
+  "lines": 360,
+  "digest": "blake3:0eb6bd5afe335b72b64d5f017e24745eef2bcf59bd8d817443ce5367a9abb5bc",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\probes\\missing_content.rs",
+  "bytes": 6446,
+  "lines": 152,
+  "digest": "blake3:a877c2c77aedb29c5a466cb54e71a1662fe46ccf0e1874591051dac4d03ee87b",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\probes\\window_sweep.rs",
+  "bytes": 16698,
+  "lines": 380,
+  "digest": "blake3:75385957de5b04deb5ec42b3dd174673c23326db0395e3d7c641e828285d0f58",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\src\\action.rs",
+  "bytes": 24295,
+  "lines": 604,
+  "digest": "blake3:2f8b8743c18dc3eed24daffa38c194f76920edf5d07e83c419ecf8c452a74256",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\src\\display.rs",
+  "bytes": 46784,
+  "lines": 1019,
+  "digest": "blake3:d71e83e8a0937825138a4c84dca243642c789e6e27c3855295aa272ec0936a08",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\src\\geom.rs",
+  "bytes": 4585,
+  "lines": 139,
+  "digest": "blake3:0ea7be6fe2ed552d9df54c8f37188f0f75419b63fedf99e63ef1b9d654b3c44c",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\src\\player.rs",
+  "bytes": 13562,
+  "lines": 288,
+  "digest": "blake3:426bca697d604ef579d38d374648df8cafa60eadadab4f3802635fb076f25871",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\src\\script.rs",
+  "bytes": 42448,
+  "lines": 893,
+  "digest": "blake3:99343aecb0c41d86c95974f47b22cebcf59a39e3591e480ad829d6f7a1c3a1d9",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\src\\selftest.rs",
+  "bytes": 23508,
+  "lines": 604,
+  "digest": "blake3:6d5f07e03568c24e38af2a825398017a9b32f9ab73ebd9b572b95e4493d70b50",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\src\\stage_live.rs",
+  "bytes": 40766,
+  "lines": 735,
+  "digest": "blake3:749fb488291b415401f19f952e50690b2763a9e68f41a803b157d61b30894fac",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\src\\swf.rs",
+  "bytes": 51458,
+  "lines": 1055,
+  "digest": "blake3:5244fb752476627f3a4ebfed0c828987bb7c441bf8f2622a32cf02d4cf99f524",
+  "ticket": "T-FBDH-002"
+},{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\swf-cell-runtime\\src\\synthetic.rs",
+  "bytes": 19836,
+  "lines": 574,
+  "digest": "blake3:6de2ec6f3017b531fefb2d427398f55bcc8959df10a1f4a27ce1e298175225c6",
+  "ticket": "T-FBDH-002"
+}]}
