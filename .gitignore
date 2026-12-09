@@ -72,3 +72,6 @@ runlogs/checkouts/
 
 # The published devkit world carries a test private key; no key belongs in history.
 runlogs/publish/*/world/state/*.key
+
+# The compiler door writes build scratch here (see AGENTS.md 2026-12-08).
+probes/build/
