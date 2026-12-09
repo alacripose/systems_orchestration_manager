@@ -1,0 +1,1 @@
+Use the sh tool once to run `date -u`. Say one sentence before the call and one sentence after it, then stop.

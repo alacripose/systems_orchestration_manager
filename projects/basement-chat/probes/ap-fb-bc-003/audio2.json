@@ -1,0 +1,135 @@
+{
+  "url": "https://127.0.0.1:8443/",
+  "engine": "chromium",
+  "mode": "audio",
+  "steps": [
+    {
+      "step": "boot_state",
+      "value": "deepseek/deepseek-v4.1-flash-1017-free"
+    },
+    {
+      "step": "first",
+      "value": {
+        "busy": false,
+        "state": "deepseek/deepseek-v4.1-flash-1017-free",
+        "rows": 35,
+        "notice": false,
+        "trail": {
+          "chimes": [],
+          "states": [
+            {
+              "word": "generating",
+              "turn": "t-02987417555841ad83",
+              "at": "2026-12-08T23:35:25.517Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "first_chimes",
+      "value": []
+    },
+    {
+      "step": "first_states",
+      "value": [
+        {
+          "word": "generating",
+          "turn": "t-02987417555841ad83",
+          "at": "2026-12-08T23:35:25.517Z"
+        }
+      ]
+    },
+    {
+      "step": "sound_before",
+      "value": {
+        "pressed": "true",
+        "label": "Sound",
+        "stored": null
+      }
+    },
+    {
+      "step": "sound_muted",
+      "value": {
+        "pressed": "false",
+        "label": "Muted",
+        "stored": "off"
+      }
+    },
+    {
+      "step": "second",
+      "value": {
+        "busy": false,
+        "state": "deepseek/deepseek-v4.1-flash-1017-free",
+        "rows": 35,
+        "notice": false,
+        "trail": {
+          "chimes": [
+            {
+              "id": "ev-b073ab4d9a69737f",
+              "kind": "invoke",
+              "phase": "invoke",
+              "status": "off",
+              "at": "2026-12-08T23:35:48.229Z"
+            },
+            {
+              "id": "ev-b073ab4d9a69737f",
+              "kind": "done",
+              "phase": "settle",
+              "status": "off",
+              "at": "2026-12-08T23:35:48.230Z"
+            }
+          ],
+          "states": [
+            {
+              "word": "generating",
+              "turn": "t-02987417555841ad83",
+              "at": "2026-12-08T23:35:25.517Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "step": "second_chimes",
+      "value": [
+        {
+          "id": "ev-b073ab4d9a69737f",
+          "kind": "invoke",
+          "phase": "invoke",
+          "status": "off",
+          "at": "2026-12-08T23:35:48.229Z"
+        },
+        {
+          "id": "ev-b073ab4d9a69737f",
+          "kind": "done",
+          "phase": "settle",
+          "status": "off",
+          "at": "2026-12-08T23:35:48.230Z"
+        }
+      ]
+    },
+    {
+      "step": "sound_on_again",
+      "value": {
+        "pressed": "true",
+        "stored": "on"
+      }
+    },
+    {
+      "step": "tone_after_unmute",
+      "value": "played"
+    }
+  ],
+  "problems": [],
+  "summary": {
+    "mode": "audio",
+    "chimes": 0,
+    "invocations": 0,
+    "statuses": [],
+    "words": [
+      "generating"
+    ],
+    "rows": 35
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "url": "https://127.0.0.1:8443/",
+  "engine": "chromium",
+  "mode": "render",
+  "steps": [
+    {
+      "step": "boot_state",
+      "value": "generating"
+    },
+    {
+      "step": "rows_with_civilian",
+      "value": [
+        "Buffy · satisfied (Powerful 545nm)",
+        "Buffy · satisfied (Powerful 545nm)",
+        "Buffy · satisfied (Powerful 545nm)",
+        "Buffy · satisfied (Powerful 545nm)",
+        "Buffy · frustrated (Mad 645nm)",
+        "Buffy · satisfied (Powerful 545nm) · sh exit 0 :: hostname :: sha256:33b4df6340493da49dc78969c502d9ed111cc20192d248b5958bb25403a0a401"
+      ]
+    },
+    {
+      "step": "rows_with_feeling",
+      "value": []
+    }
+  ],
+  "problems": [
+    "no row carries a feeling"
+  ],
+  "summary": {
+    "mode": "render",
+    "civilian_rows": 6,
+    "feeling_rows": 0
+  }
+}

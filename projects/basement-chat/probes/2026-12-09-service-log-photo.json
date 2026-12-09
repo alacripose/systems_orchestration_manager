@@ -1,0 +1,1 @@
+{"command": "grep -n -i -e image -e photo -e vision -e moondream -e 'answer-empty' /srv/basement-chat/data/service.log | tail -30; echo ---first-lines---; head -5 /srv/basement-chat/data/service.log; echo ---all-jsonl---; grep -rl '\"image\"' /srv/basement-chat --include='*.jsonl' 2>/dev/null | head", "timeout_ms": 60000, "cwd": "/home/alacrity/popit-driver"}
