@@ -21,7 +21,7 @@
     { "kind": "dictionary-probe", "name_any": ["dictionary", "lexicon", "dict"] },
     { "kind": "axis", "path_any": ["axis"] },
     { "kind": "star", "name_any": ["star", "starmap", "stars"] },
-    { "kind": "audit-probe", "name_any": ["probe", "audit", "gate", "check"], "ext": ["rs", "py", "mjs", "js", "sh", "ps1"] },
+    { "kind": "audit-probe", "match": "all", "name_any": ["probe", "audit", "gate", "check"], "ext": ["rs", "py", "mjs", "js", "sh", "ps1"] },
     { "kind": "witness", "name_any": ["witness", "attest", "receipt"] },
     { "kind": "evidence", "name_any": ["evidence", "runlog", "authority"] },
     { "kind": "register", "name_any": ["register", "ledger", "roster", "agents", "index", "census", "manifest"] },
