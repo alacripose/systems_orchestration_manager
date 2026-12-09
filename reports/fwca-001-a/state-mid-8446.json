@@ -1,0 +1,29 @@
+{
+  "url": "https://127.0.0.1:8446/",
+  "engine": "chromium",
+  "mode": "render",
+  "steps": [
+    {
+      "step": "boot_state",
+      "value": "deepseek/deepseek-v4.1-flash-1017-free"
+    },
+    {
+      "step": "rows_with_civilian",
+      "value": [
+        "Insignificant · Thoughtful (Peaceful #3582BC) · sh exit 0 :: hostname :: sha256:33b4df6340493da49dc78969c502d9ed111cc20192d248b5958bb25403a0a401"
+      ]
+    },
+    {
+      "step": "rows_with_feeling",
+      "value": [
+        "Insignificant · Thoughtful (Peaceful #3582BC) · sh exit 0 :: hostname :: sha256:33b4df6340493da49dc78969c502d9ed111cc20192d248b5958bb25403a0a401"
+      ]
+    }
+  ],
+  "problems": [],
+  "summary": {
+    "mode": "render",
+    "civilian_rows": 1,
+    "feeling_rows": 1
+  }
+}
