@@ -293,8 +293,22 @@ pub fn read(path: &str, ticket: &str) -> Value {
     }
 }
 
-/// Write a file as an act.
-pub fn write(path: &str, content: &str, ticket: &str) -> Value {
+/// The byte path: ticket, office boundary, scope guard, then `fs::write`. No signature check.
+///
+/// Measured 2026-12-08: this was the whole door. A session wrote 12 files and 4 commits into a family tree with
+/// no receipt anywhere, because nothing between here and the disk asked for one. Every outside door uses
+/// `write_with_proof` below. This stays for the kit's own emitters (`page`, `record`, `replace`, `keygen`), whose
+/// bytes the kit builds itself and whose output the pinned-page audits read back.
+///
+/// **The rule, at the site that enforces it:** `write` takes no proof, so no agent surface may call it. An agent
+/// surface is every module that answers a request from outside this process — `mcp.rs` (the `write_file` tool) and
+/// `stream.rs` (the streamed frame handler). Those reach the disk only through `write_with_proof`. The kit's own
+/// emitters are `main.rs` and `sweep.rs`, plus this module for `write_with_proof` itself.
+///
+/// The visibility is `pub(crate)`, so nothing outside the crate can call it at all. The rest is checked, not
+/// asserted: `unsigned_writer_audit` below scans every other `src/*.rs` for a call to it, and the row
+/// `the-unsigned-writer-is-reachable-only-from-the-kits-emitters` fails the suite if one appears.
+pub(crate) fn write(path: &str, content: &str, ticket: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -326,6 +340,115 @@ pub fn write(path: &str, content: &str, ticket: &str) -> Value {
             "detail": format!("{error}"),
         }),
     }
+}
+
+/// Write a file as an act, with the family dual signature checked against the bytes before they land.
+///
+/// The caller presents an envelope signed by two distinct keys whose claim names this path, this ticket and the
+/// BLAKE3 of these exact bytes. The envelope is verified here, over the bytes about to be written, so a receipt
+/// for other bytes, another path or another ticket is refused rather than filed. Refusals: `receipt-absent`,
+/// `envelope-absent`, `envelope-malformed`, any `envelope::verify` code, `receipt-not-this-write`.
+pub fn write_with_proof(path: &str, content: &str, ticket: &str, proof: &str) -> Value {
+    if proof.trim().is_empty() {
+        return json!({
+            "held": false,
+            "refusal": "receipt-absent",
+            "detail": "a write needs --proof <envelope>: two distinct keys over these bytes",
+        });
+    }
+    let target = match inside(path, ticket) {
+        Ok(target) => target,
+        Err(refusal) => return json!({ "held": false, "refusal": refusal }),
+    };
+    let bytes = content.as_bytes();
+    let claim = claim_for(&target, bytes, ticket);
+    // Either a path to the envelope file or the envelope itself: the MCP door passes the JSON string it was
+    // handed, the command line passes a file, and both are the same envelope over the same bytes.
+    let text = if proof.trim_start().starts_with('{') {
+        proof.to_string()
+    } else {
+        match std::fs::read_to_string(proof) {
+            Ok(text) => text,
+            Err(error) => {
+                return json!({ "held": false, "refusal": "envelope-absent",
+                               "detail": format!("{proof}: {error}") })
+            }
+        }
+    };
+    let envelope: crate::envelope::Envelope = match serde_json::from_str(&text) {
+        Ok(envelope) => envelope,
+        Err(_) => return json!({ "held": false, "refusal": "envelope-malformed" }),
+    };
+    let verified = match crate::envelope::verify(&envelope) {
+        Ok(detail) => detail,
+        Err(code) => {
+            return json!({ "held": false, "refusal": code,
+                           "detail": "the envelope did not verify against its two keys" })
+        }
+    };
+    if envelope.claim != claim {
+        return json!({ "held": false, "refusal": "receipt-not-this-write",
+                       "detail": "the signed claim is not this path, ticket and digest" });
+    }
+    let mut answer = write(path, content, ticket);
+    if answer["held"].as_bool() == Some(true) {
+        answer["receipt"] = json!({
+            "proof": proof,
+            "claim": claim,
+            "verified": verified,
+            "signers": envelope.signers.len(),
+        });
+    }
+    answer
+}
+
+/// The files allowed to call the unsigned writer, each because the bytes are the kit's own.
+const KIT_EMITTERS: [&str; 3] = ["main.rs", "sweep.rs", "act.rs"];
+
+/// Check that the unsigned writer is reachable only from the kit's emitters.
+///
+/// A comment saying "agent surfaces must not call `write`" is a rule an act walks past. This is the check: it reads
+/// every `src/*.rs` other than `KIT_EMITTERS` and refuses, by name and line, if any of them calls `act::write(`, and
+/// it reports how many files it read so the next file that is added without being scanned is visible too. Refusals:
+/// `source-absent` (the sources are not beside this binary, so no check could run) and
+/// `unsigned-writer-outside-the-kit`.
+pub fn unsigned_writer_audit() -> Result<String, String> {
+    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let entries = std::fs::read_dir(&root).map_err(|error| format!("source-absent: {}: {error}", root.display()))?;
+    let mut offenders: Vec<String> = Vec::new();
+    let mut scanned = 0usize;
+    for entry in entries.flatten() {
+        let path = entry.path();
+        if path.extension().and_then(|value| value.to_str()) != Some("rs") {
+            continue;
+        }
+        let name = path.file_name().and_then(|value| value.to_str()).unwrap_or("").to_string();
+        let text = match std::fs::read_to_string(&path) {
+            Ok(text) => text,
+            Err(error) => return Err(format!("source-absent: {}: {error}", path.display())),
+        };
+        scanned += 1;
+        if KIT_EMITTERS.contains(&name.as_str()) {
+            continue;
+        }
+        for (index, line) in text.lines().enumerate() {
+            // Comments cannot call anything, and this module's own prose names the function.
+            let code = line.split("//").next().unwrap_or("");
+            if code.contains("act::write(") {
+                offenders.push(format!("{name}:{}", index + 1));
+            }
+        }
+    }
+    if offenders.is_empty() {
+        Ok(format!("{scanned} source files read, act::write reached only from main.rs, sweep.rs and act.rs"))
+    } else {
+        Err(format!("unsigned-writer-outside-the-kit: {}", offenders.join(", ")))
+    }
+}
+
+/// The exact string a receipt signs: the act, the absolute path, the BLAKE3 of the bytes, and the ticket.
+fn claim_for(target: &Path, bytes: &[u8], ticket: &str) -> String {
+    format!("write|{}|{}|{}", target.display(), digest_of(bytes), ticket)
 }
 
 /// List a directory as an act: names, sizes and a digest over the sorted listing.
