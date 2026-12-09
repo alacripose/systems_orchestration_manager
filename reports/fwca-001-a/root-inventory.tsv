@@ -1,0 +1,60 @@
+project	root	exists	head	branch	dirty	agents_digest	manifest	agents_audit	status
+systems_orchestration_manager	F:/Documents/systems_orchestration_manager	yes	492451e9d49f47fe00558efa39636d4def48545d	fix/basement-chat-user-input	276	sha256:0ba76e6bd7ba69720335738b0033b6cb869282116a341f92094f7c333210ea49		not-in-roster	root-inspected; source-not-inspected
+agent_god_build	F:/agent_god_build	yes			0	sha256:a4e8f1e2dec9c8e95449856edcdf3dafaafedf4b228088a046f6df3e91669af0		held	root-inspected; source-not-inspected
+civ_target	F:/civ_target	yes			0	sha256:68df712683c2dd97f88a97e456cf8963acc622bb623363a3678af8e6941e009e		held	root-inspected; source-not-inspected
+ala-system	F:/Documents/ala-system	yes	2e72b3405d0e235597e8b3d5aacb5793d7dde115	master	49	sha256:3d15df0502dd9138c5095a06c38e795a1b2c98f0183f64f77f28d467fba9a1b9	package.json	held	root-inspected; source-not-inspected
+alacripose-landing	F:/Documents/alacripose-landing	yes	624ef231eb0301ad37b4e1ce4c8371459b9f9980	main	2	sha256:fd6dea5155a4aaa285b1ce765ca241adf8e19babdb69aa0374ae6425d24e4316	package.json	held	root-inspected; source-not-inspected
+AWA3D	F:/Documents/AWA3D	yes	c915fbe5869bc0337d67eadcdaf9e6dafcac355c	simplify/ship-demo	9	sha256:8fc34f4061c8fd1665b0abea342e3a946276b0a45548dc8c5fa48bab700fe7a5		held	root-inspected; source-not-inspected
+brass-meridian	F:/Documents/brass-meridian	yes	9c221e3dc544d84e800aa9f713ef5aaa60a525f3	main	8	sha256:c48535f3c87037a3d0bf3913c6f1969eaf09c17150a92aec5958aae00654a49f	package.json	held	root-inspected; source-not-inspected
+bspt	F:/Documents/bspt	yes			0	sha256:19ee8eb2a935e9dc331e1a97cc9459e23d297320271298807415213fe4f3ea63		held	root-inspected; source-not-inspected
+civilian-restore	F:/Documents/civilian-restore	yes		master	106	sha256:b2cf6555e7500af05bb5c24a9780535a3dfcafdfbea68aea8f96f270af7d3937		held	root-inspected; source-not-inspected
+deadlock-classic	F:/Documents/deadlock-classic	yes	4e9b3bb64ed7e3b4b85498750745990b8906f27a	family/landing-prose-edge	23	sha256:5f85b6e4c4f44ac4f3f02969ba820d695dc75f5b55aca641549f1e7eca52ec34		held	root-inspected; source-not-inspected
+income-engine	F:/Documents/income-engine	yes			0	sha256:5b518a50b38e29c14ee18bd99ccac2ff2d7b6cc9d416b67162f9d343f008e013		held	root-inspected; source-not-inspected
+laya-cua-agent	F:/Documents/laya-cua-agent	yes			0	sha256:983320dd19326b3ea062a6acc2a22ae5bceb24de14aa6a361e90b4ae9af7a2b9	pyproject.toml	held	root-inspected; source-not-inspected
+mako-ios6	F:/Documents/mako-ios6	yes	68af4d0808a1081f49fae7e61c28215f34603f1b	master	2	sha256:f48edd693d80fbbd65b27648cdab761ae7bff699a3c095b36f98e266b66fcca5		held	root-inspected; source-not-inspected
+mc3-client13	F:/Documents/mc3-client13	yes	4c01b774594b5abb7835082e4874f4e2fa88bb89	master	7	sha256:6cb209b53dffa6730ded0704bda543f6c7660d2c91804b879804f470df5db143		held	root-inspected; source-not-inspected
+minidoc	F:/Documents/minidoc	yes			0	sha256:021a0b1ac3fc1d9890d15c0a865e4c4e8ec0c7e1660760ecbe7ea8ab5bbbe6d1		held	root-inspected; source-not-inspected
+popit-blender	F:/Documents/popit-blender	yes	5a84736d2123cc7cba4ab21a19cc1e930a83d365	main	32	sha256:1bdd88d539805b0b165f0baa6978e03f808182855668e1dc8c9c32c5e5a4aef9		held	root-inspected; source-not-inspected
+popit-shell	F:/Documents/popit-shell	yes	188a48654cf6c097eae6178e741bf56380ac97dc	family/controls-baseline	169	sha256:b2b3968d99bb2902a8dab3a8867d8c4f00d4b18ea10a886726da0315d7f2cfbf		held	root-inspected; source-not-inspected
+portal-shell	F:/Documents/portal-shell	yes	5d16b1376ed1bb5489919b814fc60c742abf7576	master	5	sha256:7b6220859300c39793d9c424873de754ed54eea4da593f2933a88895e1e60294	go.mod	held	root-inspected; source-not-inspected
+stripe	F:/Documents/stripe	yes			0	sha256:a5d3ad1777319b5b52887fb310f06a0fb646cfbca0b9cfc0d753e999dec57888	package.json	held	root-inspected; source-not-inspected
+wayfinder-hand	F:/Documents/wayfinder-hand	yes			0	sha256:11c790c77a28ce1ab598d58b9557a7ff7a78a2787f2a5227ea836d5a93b190fa	build.gradle	held	root-inspected; source-not-inspected
+Reduced_CSDK_10_F	F:/Downloaded Files/Reduced CSDK 10	yes			0	sha256:2705b0fa9bf333ec118f038548444e04133d7a925368ffb0135ac3c7630a0ea1		held	root-inspected; source-not-inspected
+goose-work	F:/goose-work	yes			0	sha256:ebb25106aaa8ca2b147ca946a39a8ef842a23c7a6a05cf43ed395f0b33bd22b3		held	root-inspected; source-not-inspected
+gpui-probe	F:/gpui-probe	yes			0	sha256:29cd8824ebe77894e680a811b54f76e7ef1b9f271ad3d39d1a8df970eb128013	Cargo.toml	held	root-inspected; source-not-inspected
+mods	F:/mods	yes			0	sha256:80e3c3e128adf2e903cdd91888e748bec4889c6e00efbbb06e2b3b5cfd30ac43		held	root-inspected; source-not-inspected
+planet-shploingus	F:/planet-shploingus	yes	115fdf743b2458fcee7bdad10062f62d2dcc2ebc	master	137	sha256:b83d10ca75f616fea6a7ae00781776606e324776c522e6c39ddc6b6e764129b4	Cargo.toml	held	root-inspected; source-not-inspected
+shploingus	F:/shploingus	yes	1f47a7adc01b4a74761103f144e5f5442d096527	main	64	sha256:a5840e0400bf22da3d2ac349e7ef9956204b61a57de3e2fe6ab412e2e9a19ace	Cargo.toml	held	root-inspected; source-not-inspected
+shploingus-game	F:/shploingus-game	yes	c5f78d6dfa6973719c5baa1405bf020724f8d74bf8c1d9ed02b01c1c3ae4628f	shploingus	71	sha256:962356dbdb0163d9f72cb283f39f2470d10da5fce9c1ce6c1406180abc1f825f	Cargo.toml	held	root-inspected; source-not-inspected
+shploingus-mod-sources	F:/shploingus-mod-sources	yes			0	sha256:82b501364259b603d96fda2d78314a5d4331eaad32a1a24fdcddb416efe3b240		held	root-inspected; source-not-inspected
+agent_god_files	C:/Users/ala/Documents/agent_god_files	yes			0	sha256:d536c23ef18ab2ba576c2ae39b2cba8d3676f700ab73b5e667faf81226abf413		held	root-inspected; source-not-inspected
+ala_civ_bots_prototype	C:/Users/ala/Documents/ala_civ_bots_prototype	yes	20b94ffeb0b8198750dcccb0805564f08eedbad3	ingest/shploingus-corpus-and-aspiration	75	sha256:9edbd144bc32476910aefea4f77bcab4da3ba85ae08901f2c25eb4c009e0a161	build.gradle	held	root-inspected; source-not-inspected
+ala_package_designer	C:/Users/ala/Documents/ala_package_designer	yes	ee136cd6a05694eccc055058e7bebae92d04257c	master	57	sha256:ba38ae9b832c7f445584966c79bfd83a422e09955302075a4b8c8f35c85e8fe5	Cargo.toml	held	root-inspected; source-not-inspected
+db-mc-indev	C:/Users/ala/Documents/db-mc-indev	yes	17b3099b7e082155b0805bfff48061a3656e898b	master	201	sha256:7bae4a6fed849472914380c2663af83c10f84edf84aeed58dc75885d975c377e		held	root-inspected; source-not-inspected
+deadlock-model-forge	C:/Users/ala/Documents/deadlock-model-forge	yes	3675b791c865d6685cadd35aab8ed993915dd018	main	39	sha256:6748c3e67923cc69e6e75821c9d6686f2f3d8ac0552d29c5aad7435929233a1c		held	root-inspected; source-not-inspected
+dl-enclave	C:/Users/ala/Documents/dl-enclave	yes	462ad767d12c020cf4101980ca549dd6adb1c340	main	4	sha256:e29fa2e22b5f3e62caa301651f067982b64f52de6d6bb405a88e2b2787947b83		held	root-inspected; source-not-inspected
+one-lane	C:/Users/ala/Documents/one-lane	yes		master	1	sha256:33394392bf07710c2e1cfc0286fd1e9a50560892617bbd49c662ba4ab980caf9		held	root-inspected; source-not-inspected
+openlock	C:/Users/ala/Documents/openlock	yes	8c818aebfc8d7a80ca3c692cca7b8521cf368114	main	3	sha256:465d971f9010a65c2fc26af930c7dc430d39d6a0af4d7b58ecb178204da5b4f7		held	root-inspected; source-not-inspected
+openlock_modern	C:/Users/ala/Documents/openlock_modern	yes			0	sha256:88a9c2b1d73162e2fbb3c2d51dc2227b06fcef576a1106cadb91d56afed4110c		held	root-inspected; source-not-inspected
+portal_shell	C:/Users/ala/Documents/portal_shell	yes			0	sha256:6c0c06715034f3f2ea908c3c296ec8d93c38ada434b5b41f4032e44a07436de5	go.mod	held	root-inspected; source-not-inspected
+secure-shell	C:/Users/ala/Documents/secure-shell	yes	6191703720de610d105c923f1613ec58464a6273	main	1	sha256:6d9504901c790e20e167a71b9d65491bed8c030ff2e3dafabc3ee252db08505f		held	root-inspected; source-not-inspected
+secure_shell_v2	C:/Users/ala/Documents/secure_shell_v2	yes	e401698344b417877bb6b905fce5104d5175d747	main	7	sha256:4740bcd1fd7b2f2e0ae809f9c88a645edc48f3ca223b264ebac8c3c19d41ef1e		held	root-inspected; source-not-inspected
+shploingus-clean	C:/Users/ala/Documents/shploingus-clean	yes	4681e1808eeaaab16359779df3724999807c9f2f	main	1	sha256:7460420458309846bebbda4c0e23d3e69e1cc5e5a63bc9e2b9a937a9e742bf76	Cargo.toml	held	root-inspected; source-not-inspected
+soul-lens	C:/Users/ala/Documents/soul-lens	yes	ca311a4fb0f522f70f20ec2f73f64a304193a124	main	24	sha256:6f3cec07d8bdaf107500bc2ea4dd1aaa82126037c0dc326699ff942f12fb6376		held	root-inspected; source-not-inspected
+testport1	C:/Users/ala/Documents/testport1	yes	d3151222e3c2c0a33d4ac625f6ebfbc73d6c421e	main	167	sha256:4db98330bd1e7caff3720fe5f292204b1f9bf2ebc82f39d736482d8d9a150800	Cargo.toml	held	root-inspected; source-not-inspected
+AWSO_BSPT-main	C:/Users/ala/Downloads/AWSO_BSPT-main	yes			0	sha256:49e95a70811b7dab3911ec978f4db64986caa07e77eef5d90fe3042ea70f726a		held	root-inspected; source-not-inspected
+Reduced_CSDK_13	C:/Users/ala/Downloads/Reduced_CSDK_13	yes			0	sha256:4340b9a1fd892889a32359c7a7000450008dcff81afbb6401c6f5ac189f65d95		held	root-inspected; source-not-inspected
+citadel_compiler	D:/Users/alacrity/Documents/citadel_compiler	yes			0	sha256:c8c7d975337649d903e3d2b184ab696080296df19e7c7b910f31e0584a779ccb		held	root-inspected; source-not-inspected
+Project8_Staging	D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging	yes			0	sha256:fcf59df3c39830fd7cf8105d99ba25fc67fffd00bdd75b234e3bf5b20dce7b76		held	root-inspected; source-not-inspected
+Reduced_CSDK_10_Staging	D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging/Reduced_CSDK_10	yes			0	sha256:030e18a6bd6fdda9df96e0cf73efe98b7bbf5e2ea4620b510651484fae6b6861		held	root-inspected; source-not-inspected
+open_deadlock_core_10_D	D:/Users/alacrity/Documents/open_deadlock_core	yes			0	sha256:0fbb0d741b4e34a002cd1f849cc993fdca47a6d746097180ec2933d08dc224da		held	root-inspected; source-not-inspected
+open_deadlock_core_11_D	D:/Users/alacrity/Documents/open_deadlock_core11	yes			0	sha256:31ff2168313cd3529ac896d0cc9d8f96f34836882c8ef44aeca333247ad26738		held	root-inspected; source-not-inspected
+Reduced_CSDK_10_D	D:/Users/alacrity/Documents/Reduced CSDK 10	yes			0	sha256:e465b3c54a609a903c02b277e861b8e6db285bb73dc3f533a748e740a8dff59e		held	root-inspected; source-not-inspected
+Reduced_CSDK_12_D	D:/Users/alacrity/Documents/Reduced_CSDK_12	yes			0	sha256:7c4b24900038baa43880e640cd5c4950c529b5ed759213886ecde9773eb79c98		held	root-inspected; source-not-inspected
+citadel_lua	D:/Users/alacrity/Downloads/citadel_lua	yes			0	sha256:3abde6b86c211924834da58c33bda66b9191e299dbd5b410611178e272a86c4a		held	root-inspected; source-not-inspected
+Community_SDK_11	D:/Users/alacrity/Downloads/Community SDK 11	yes			0	sha256:99c9851125968969106466bd85c3535b4aef15e35d58455661a825c4b8984770		held	root-inspected; source-not-inspected
+Deadlock_Compiler_Assistant	D:/Users/alacrity/Downloads/Deadlock Compiler Assistant Tool	yes			0	sha256:3e15710c3161b5f57f827792691df733c8330cab3c7add2162854361db7e0f7a		held	root-inspected; source-not-inspected
+Reduced_CSDK_12_Downloads	D:/Users/alacrity/Downloads/Reduced_CSDK_12	yes			0	sha256:97a3b86f507365d23c62d491d3c8d4f1fe567e4d54205f84206a62270906dadc		held	root-inspected; source-not-inspected
+debian-popit-shell	/home/alacrity/civilian-restore	remote						held	remote-declared; not-inspected
+debian-cua-devkit	/home/alacrity/cua-devkit	remote						held	remote-declared; not-inspected
+debian-popit-driver	/home/alacrity/popit-driver	remote						held	remote-declared; not-inspected
