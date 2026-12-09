@@ -1235,7 +1235,8 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
         "styles": ["controls.css", "world-model.css"],
         "header": {
             "title": "Civilians World Model",
-            "state": format!("index {} | {} artifacts | {} projects | remaining {}", index_digest,
+            "state": format!("index {} | file {} | {} artifacts | {} projects | remaining {}",
+                             body["digest"].as_str().unwrap_or("no-digest"), index_digest,
                              body["totals"]["artifacts"], body["totals"]["projects"], remaining),
         },
         "blocks": [
@@ -1248,7 +1249,7 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
             table("Totals by project", &["project", "machine", "artifacts", "bytes"], project_table),
             table("Findings", &["code", "path", "detail"], finding_table),
             table("Paths that could not be read", &["path", "project", "reason"], unreadable_table),
-            { "type": "fine", "text": format!("Index {} | receipt {} | parts {} | family path form", index_digest, index_receipt["digest"].as_str().unwrap_or("absent"), parts_file) },
+            { "type": "fine", "text": format!("Index {} | file {} | receipt {} | parts {} | family path form", body["digest"].as_str().unwrap_or("no-digest"), index_digest, index_receipt["digest"].as_str().unwrap_or("absent"), parts_file) },
         ],
         "scripts": [{ "src": "contour-boot.js", "module": true }],
     });
