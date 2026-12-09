@@ -1,0 +1,1 @@
+{"command": "D=/home/alacrity/popit-driver/runlogs/imgtest; head -30 $D/log.txt; echo ---port---; ss -ltnp | grep -e 8461; echo ---dir---; ls -l $D | head", "timeout_ms": 60000, "cwd": "/home/alacrity/popit-driver"}

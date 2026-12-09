@@ -1,0 +1,1 @@
+{"command": "ls -l /srv/basement-chat/probes/capture-8461.log 2>&1; echo ---log---; head -30 /srv/basement-chat/probes/capture-8461.log 2>&1; echo ---ps---; ps -eo pid,args | grep -e 8461 | grep -v grep; echo ---port---; ss -ltnp | grep 8461", "timeout_ms": 60000, "cwd": "/home/alacrity/popit-driver"}

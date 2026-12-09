@@ -1,0 +1,195 @@
+{
+  "url": "https://127.0.0.1:8443/",
+  "engine": "chromium",
+  "mode": "full",
+  "steps": [
+    {
+      "step": "boot_state",
+      "value": "deepseek/deepseek-v4.1-flash-1017-free"
+    },
+    {
+      "step": "gesture",
+      "value": "real mouse click"
+    },
+    {
+      "step": "first",
+      "value": {
+        "busy": false,
+        "state": "deepseek/deepseek-v4.1-flash-1017-free",
+        "rows": 37,
+        "notice": false,
+        "trail": {
+          "chimes": [
+            {
+              "id": "ev-0d5d9f33110451de",
+              "kind": "invoke",
+              "phase": "invoke",
+              "status": "played",
+              "at": "2026-12-08T23:29:12.108Z"
+            },
+            {
+              "id": "ev-87436e264358390b",
+              "kind": "invoke",
+              "phase": "invoke",
+              "status": "played",
+              "at": "2026-12-08T23:29:30.874Z"
+            },
+            {
+              "id": "ev-1f148a0c5675cbc1",
+              "kind": "invoke",
+              "phase": "invoke",
+              "status": "played",
+              "at": "2026-12-08T23:29:42.340Z"
+            },
+            {
+              "id": "ev-1f148a0c5675cbc1",
+              "kind": "done",
+              "phase": "settle",
+              "status": "played",
+              "at": "2026-12-08T23:29:42.341Z"
+            },
+            {
+              "id": "ev-2cf83a4b68e6b0e6",
+              "kind": "invoke",
+              "phase": "invoke",
+              "status": "played",
+              "at": "2026-12-08T23:29:48.378Z"
+            },
+            {
+              "id": "ev-2cf83a4b68e6b0e6",
+              "kind": "done",
+              "phase": "settle",
+              "status": "played",
+              "at": "2026-12-08T23:29:48.378Z"
+            }
+          ],
+          "states": [
+            {
+              "word": "generating",
+              "turn": "t-d4ce546b7362928bb8",
+              "at": "2026-12-08T23:29:05.128Z"
+            },
+            {
+              "word": "executing a tool",
+              "turn": "t-d4ce546b7362928bb8",
+              "at": "2026-12-08T23:29:12.240Z"
+            },
+            {
+              "word": "generating",
+              "turn": "t-d4ce546b7362928bb8",
+              "at": "2026-12-08T23:29:16.607Z"
+            },
+            {
+              "word": "executing a tool",
+              "turn": "t-d4ce546b7362928bb8",
+              "at": "2026-12-08T23:29:30.860Z"
+            },
+            {
+              "word": "generating",
+              "turn": "t-d4ce546b7362928bb8",
+              "at": "2026-12-08T23:29:37.284Z"
+            }
+          ],
+          "audioState": "running"
+        }
+      }
+    },
+    {
+      "step": "first_chimes",
+      "value": [
+        {
+          "id": "ev-0d5d9f33110451de",
+          "kind": "invoke",
+          "phase": "invoke",
+          "status": "played",
+          "at": "2026-12-08T23:29:12.108Z"
+        },
+        {
+          "id": "ev-87436e264358390b",
+          "kind": "invoke",
+          "phase": "invoke",
+          "status": "played",
+          "at": "2026-12-08T23:29:30.874Z"
+        },
+        {
+          "id": "ev-1f148a0c5675cbc1",
+          "kind": "invoke",
+          "phase": "invoke",
+          "status": "played",
+          "at": "2026-12-08T23:29:42.340Z"
+        },
+        {
+          "id": "ev-1f148a0c5675cbc1",
+          "kind": "done",
+          "phase": "settle",
+          "status": "played",
+          "at": "2026-12-08T23:29:42.341Z"
+        },
+        {
+          "id": "ev-2cf83a4b68e6b0e6",
+          "kind": "invoke",
+          "phase": "invoke",
+          "status": "played",
+          "at": "2026-12-08T23:29:48.378Z"
+        },
+        {
+          "id": "ev-2cf83a4b68e6b0e6",
+          "kind": "done",
+          "phase": "settle",
+          "status": "played",
+          "at": "2026-12-08T23:29:48.378Z"
+        }
+      ]
+    },
+    {
+      "step": "first_states",
+      "value": [
+        {
+          "word": "generating",
+          "turn": "t-d4ce546b7362928bb8",
+          "at": "2026-12-08T23:29:05.128Z"
+        },
+        {
+          "word": "executing a tool",
+          "turn": "t-d4ce546b7362928bb8",
+          "at": "2026-12-08T23:29:12.240Z"
+        },
+        {
+          "word": "generating",
+          "turn": "t-d4ce546b7362928bb8",
+          "at": "2026-12-08T23:29:16.607Z"
+        },
+        {
+          "word": "executing a tool",
+          "turn": "t-d4ce546b7362928bb8",
+          "at": "2026-12-08T23:29:30.860Z"
+        },
+        {
+          "word": "generating",
+          "turn": "t-d4ce546b7362928bb8",
+          "at": "2026-12-08T23:29:37.284Z"
+        }
+      ]
+    }
+  ],
+  "problems": [],
+  "summary": {
+    "mode": "full",
+    "chimes": 6,
+    "invocations": 4,
+    "statuses": [
+      "played",
+      "played",
+      "played",
+      "played"
+    ],
+    "words": [
+      "generating",
+      "executing a tool",
+      "generating",
+      "executing a tool",
+      "generating"
+    ],
+    "rows": 37
+  }
+}
