@@ -7,8 +7,8 @@
 # unsigned collab 401, signed collab 200 with four headers, replayed nonce 401.
 set -u
 ROOT=${BASEMENT_ROOT:-/srv/basement-chat}
-BIN=${BASEMENT_BIN:-/tmp/fbdh-bb}
-DATA=${BASEMENT_DATA:-/tmp/fbdh-accounts-8453}
+BIN=${BASEMENT_BIN:-probes/build/tmp/fbdh-bb}
+DATA=${BASEMENT_DATA:-probes/build/tmp/fbdh-accounts-8453}
 COOKIES=${BASEMENT_COOKIES:-$DATA/cookies.txt}
 LOG=${BASEMENT_LOG:-$DATA/service.log}
 PORT=${BASEMENT_PORT:-8453}
