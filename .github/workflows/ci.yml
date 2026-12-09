@@ -26,11 +26,11 @@ env:
   # The gate of record, pinned by commit sha so a branch move cannot change it.
   # This is prose-fundamentals HEAD on 2026-12-09, the copy the devkit's
   # devkit/prose.py calls as <family>/prose-fundamentals/tools/family_prose_gate.py.
-  # 5599929 continues 0c31290, which corrects two read-aloud faults against the
-  # 2026-12-01 authority row:
+  # ae53232 continues cb9419d, which corrects two read-aloud faults against the
+  # 2026-12-01 authority row, and adds the tracked-scope rule:
   # the generated fixture and audit blocks are structure and are skipped, and a
   # repeated word means a word read twice in a row, not two tokens around a slash.
-  PROSE_PIN: 559992923a8fec14bfefc5366c0a6e9170511122
+  PROSE_PIN: ae5323282d740a6ead31fc885a14063cf4286cc2
   BRANCH: fbdh-002-desk-session-collab-origin
 
 jobs:
@@ -63,10 +63,26 @@ jobs:
           workspaces: orchestration-devkit
 
       - name: build release
-        # -v prints the full cc invocation, so if the link fails again the log
-        # shows the linker in use and the message ld printed, not only the
-        # one-line summary rustc ends with.
-        run: cargo build --release -v
+        # The step log ended mid-link twice with no linker message. The build
+        # writes to a file, and the next step prints it even when this one is
+        # killed, so the linker's own words survive either way.
+        run: |
+          free -m
+          /usr/bin/time -v cargo build --release > build.log 2> time.log
+          status=$?
+          echo "build-status=$status" >> build.log
+          exit $status
+
+      - name: print the build log
+        if: always()
+        run: |
+          free -m
+          echo '--- last 120 lines ---'
+          tail -120 build.log || true
+          echo '--- linker and error lines ---'
+          grep -nE 'undefined reference|cannot find|collect2|error:|ld returned|No space|Killed' build.log || true
+          echo '--- time ---'
+          grep -E 'Maximum resident|Elapsed|Exit status|Command being timed' time.log || true
 
       - name: test
         run: cargo test --release
