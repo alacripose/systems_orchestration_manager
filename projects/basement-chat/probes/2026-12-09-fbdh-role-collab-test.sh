@@ -1,8 +1,10 @@
 #!/bin/sh
-# FBDH-002 account gate. It runs the real binary on a loopback TLS port with a fresh store and checks:
-# sign-up creates the owner account and session, sign-out revokes it, a wrong password is refused, the right
-# one signs in, a password change keeps only this session, a host-issued reset token works once, five wrong
-# entries lock the account, a disabled account is refused, and the collab guards are unchanged.
+# FBDH-002 account gate, under the signed contract. It runs the real binary on a loopback TLS port with a
+# fresh store and checks: sign-up opens an account and a session, sign-out revokes it, a wrong password is
+# refused, the right one signs in, a password change keeps only this session, a host-issued reset token works
+# once, five wrong entries lock the account, a disabled account is refused, and the signing gate holds for
+# both a session key and the bridge key. The chain is: unsigned read 401, signed read 200 with four headers,
+# unsigned collab 401, signed collab 200 with four headers, replayed nonce 401.
 set -u
 ROOT=${BASEMENT_ROOT:-/srv/basement-chat}
 BIN=${BASEMENT_BIN:-/tmp/fbdh-bb}
@@ -11,7 +13,7 @@ COOKIES=${BASEMENT_COOKIES:-$DATA/cookies.txt}
 LOG=${BASEMENT_LOG:-$DATA/service.log}
 PORT=${BASEMENT_PORT:-8453}
 WEB=${BASEMENT_WEB:-$ROOT/web}
-SECRET=${BASEMENT_SECRET:-$ROOT/secret}
+SECRET=${BASEMENT_SECRET:-$DATA/secret}
 CONTRACT=${BASEMENT_CONTRACT:-$ROOT/contract/civilian-contract.md}
 B=https://127.0.0.1:$PORT
 PW='gate-owner-pass-2026'
@@ -32,7 +34,7 @@ pid=''
 cleanup() { [ -n "$pid" ] && kill "$pid" 2>/dev/null || true; }
 trap cleanup EXIT INT TERM
 
-mkdir -p "$DATA"
+mkdir -p "$DATA" "$SECRET"
 # Reset the store only. The workflow creates the certificate in $BASEMENT_DATA before this probe; deleting
 # the whole directory deleted that certificate, and the server then failed with certificate-file-absent.
 rm -f "$DATA/chat.db" "$DATA/chat.db-wal" "$DATA/chat.db-shm" "$DATA/desk-code.txt" "$COOKIES"
@@ -45,6 +47,56 @@ if [ ! -f "$DATA/basement-chat-cert.pem" ]; then
       -keyout "$DATA/basement-chat-key.pem" -out "$DATA/basement-chat-cert.pem" >/dev/null 2>&1
   fi
 fi
+
+# One browser key and one bridge key. The probe signs every protected request; the key route verifies the
+# request with the key it installs, and the pending cookie it sets is bound to the session the sign-up form
+# creates. The bridge's public half is the only file the fresh server reads from the test secret.
+openssl genpkey -algorithm ed25519 -out "$DATA/browser-key.pem" >/dev/null 2>&1
+openssl pkey -in "$DATA/browser-key.pem" -pubout -outform DER -out "$DATA/browser-public.der" >/dev/null 2>&1
+BROWSER_FP=$(sha256sum "$DATA/browser-public.der" | cut -d' ' -f1)
+BROWSER_SPKI=$(base64 -w0 "$DATA/browser-public.der")
+KEYBODY="{\"signing_key\":\"$BROWSER_SPKI\"}"
+# A second key for the same account must be refused by name, not replace the first.
+openssl genpkey -algorithm ed25519 -out "$DATA/browser2-key.pem" >/dev/null 2>&1
+openssl pkey -in "$DATA/browser2-key.pem" -pubout -outform DER -out "$DATA/browser2-public.der" >/dev/null 2>&1
+SECOND_FP=$(sha256sum "$DATA/browser2-public.der" | cut -d' ' -f1)
+SECOND_SPKI=$(base64 -w0 "$DATA/browser2-public.der")
+SECOND_KEYBODY="{\"signing_key\":\"$SECOND_SPKI\"}"
+# The server loads or creates the pair at $SECRET/bridge-private-key.pem and $SECRET/bridge-public-key.pem.
+# Writing the same pair under those names (not a different public file) is what makes the fingerprint match.
+BRIDGE_KEY="$SECRET/bridge-private-key.pem"
+openssl genpkey -algorithm ed25519 -out "$BRIDGE_KEY" >/dev/null 2>&1
+openssl pkey -in "$BRIDGE_KEY" -pubout -out "$SECRET/bridge-public-key.pem" >/dev/null 2>&1
+openssl pkey -in "$BRIDGE_KEY" -pubout -outform DER -out "$DATA/bridge-public.der" >/dev/null 2>&1
+chmod 600 "$BRIDGE_KEY"
+BRIDGE_FP=$(sha256sum "$DATA/bridge-public.der" | cut -d' ' -f1)
+
+# Sign over method, path, query (empty here) and the exact body. Every protected call carries the four
+# request headers; the reply carries the four reply headers.
+signed() {
+  m=$1; p=$2; body=$3; out=$4; key=${5:-$DATA/browser-key.pem}; fp=${6:-$BROWSER_FP}
+  printf '%s\n%s\n\n%s' "$m" "$p" "$body" > "$DATA/canonical"
+  openssl pkeyutl -sign -inkey "$key" -rawin -in "$DATA/canonical" -out "$DATA/sig.bin" >/dev/null 2>&1 || return 1
+  sig=$(base64 -w0 "$DATA/sig.bin")
+  now=$(date +%s)
+  nonce=$(openssl rand -hex 16)
+  if [ -n "$body" ]; then
+    curl -sk -b "$COOKIES" -c "$COOKIES" -D "$out.h" -o "$out" -w '%{http_code}' -X "$m" \
+      -H 'Content-Type: application/json' -H "X-Basement-Signature: $sig" -H "X-Basement-Time: $now" \
+      -H "X-Basement-Nonce: $nonce" -H "X-Basement-Key: $fp" --data-binary "$body" "$B$p"
+  else
+    curl -sk -b "$COOKIES" -c "$COOKIES" -D "$out.h" -o "$out" -w '%{http_code}' -X "$m" \
+      -H "X-Basement-Signature: $sig" -H "X-Basement-Time: $now" \
+      -H "X-Basement-Nonce: $nonce" -H "X-Basement-Key: $fp" "$B$p"
+  fi
+}
+four_reply_headers() {
+  has 'X-Basement-Digest:' "$1" "$2 digest"
+  has 'X-Basement-Signature:' "$1" "$2 signature"
+  has 'X-Basement-Key:' "$1" "$2 key"
+  has 'X-Basement-Request-Digest:' "$1" "$2 request digest"
+}
+
 old=$(pgrep -f "port $PORT" | head -1 || true)
 [ -n "$old" ] && kill "$old" && sleep 1
 "$BIN" --host 127.0.0.1 --port "$PORT" --web "$WEB" --data "$DATA" --secret "$SECRET" \
@@ -57,7 +109,7 @@ if ! kill -0 "$pid" 2>/dev/null; then
   exit 1
 fi
 echo "server=$B process_pid=$pid binary_sha256=$(sha256sum "$BIN" | cut -d' ' -f1)"
-echo "store=$DATA/chat.db"
+echo "store=$DATA/chat.db browser_fp=$BROWSER_FP bridge_fp=$BRIDGE_FP"
 
 echo "== no session: the chat write is refused before any row =="
 code=$(curl -sk -o "$DATA/no-session.json" -w '%{http_code}' -X POST "$B/api/chat" \
@@ -66,12 +118,19 @@ echo "no_session_chat_http=$code"
 check "$code" 401 "no-session chat"
 has 'desk-signin-required' "$DATA/no-session.json" "no-session code"
 
-echo "== sign-up is the first account and lands in the desk =="
+echo "== the key route answers before a session and only stores a pending key =="
+code=$(signed POST /api/session/key "$KEYBODY" "$DATA/key-pending.json")
+echo "pending_key_http=$code"
+check "$code" 200 "pending key"
+has '"pending":true' "$DATA/key-pending.json" "pending flag"
+has 'basement_pending_key' "$COOKIES" "pending cookie"
+
+echo "== sign-up opens an account, signs it in and binds the pending key =="
 code=$(curl -sk -o "$DATA/signup.html" -w '%{http_code}' "$B/sign-up")
 echo "signup_get_http=$code"
 check "$code" 200 "sign-up page"
-has 'Create the owner account' "$DATA/signup.html" "sign-up form"
-code=$(curl -sk -c "$COOKIES" -D "$DATA/signup.headers" -o "$DATA/signup-post.html" -w '%{http_code}' -X POST "$B/sign-up" \
+has 'name="username"' "$DATA/signup.html" "sign-up form"
+code=$(curl -sk -b "$COOKIES" -c "$COOKIES" -D "$DATA/signup.headers" -o "$DATA/signup-post.html" -w '%{http_code}' -X POST "$B/sign-up" \
   --data-urlencode "username=owner" --data-urlencode "password=$PW" --data-urlencode "confirm=$PW")
 echo "signup_post_http=$code"
 check "$code" 303 "sign-up post"
@@ -84,17 +143,28 @@ cookie=$(awk '$6=="basement_session"{print $7}' "$COOKIES")
 plain=$(sqlite3 "$DATA/chat.db" "select count(*) from desk_sessions where token_hash='$cookie';")
 echo "cookie_value_chars=${#cookie} session_plaintext_rows=$plain"
 check "$plain" 0 "session hashed at rest"
-code=$(curl -sk -b "$COOKIES" -o /dev/null -w '%{http_code}' "$B/api/history")
+key_rows=$(sqlite3 "$DATA/chat.db" "select count(*) from accounts where signing_key<>'';")
+echo "account_signing_key_rows=$key_rows pending_rows=$(sqlite3 "$DATA/chat.db" "select count(*) from pending_keys;")"
+check "$key_rows" 1 "sign-up bound the browser key"
+code=$(signed GET /api/history "" "$DATA/signed-up-history.json")
 echo "signed_up_history_http=$code"
 check "$code" 200 "signed-up history"
+four_reply_headers "$DATA/signed-up-history.json.h" "signed-up history"
 
-echo "== a second sign-up is closed =="
+echo "== a second signing key for the same account is refused =="
+code=$(signed POST /api/session/key "$SECOND_KEYBODY" "$DATA/key-second.json" "$DATA/browser2-key.pem" "$SECOND_FP")
+echo "second_key_http=$code"
+check "$code" 409 "second signing key"
+has 'signing-key-already-registered' "$DATA/key-second.json" "second key refusal"
+echo "signing_key_refusals=$(sqlite3 "$DATA/chat.db" "select count(*) from refusals where code='signing-key-already-registered';")"
+
+echo "== a second person can register while the first account exists =="
 code=$(curl -sk -o "$DATA/signup-second.html" -w '%{http_code}' -X POST "$B/sign-up" \
   --data-urlencode "username=second" --data-urlencode "password=second-owner-pass-2026" \
   --data-urlencode "confirm=second-owner-pass-2026")
 echo "second_signup_http=$code"
-check "$code" 403 "second sign-up"
-has 'closed' "$DATA/signup-second.html" "second sign-up page"
+check "$code" 303 "second sign-up"
+check "$(sqlite3 "$DATA/chat.db" "select count(*) from accounts where username='second';")" 1 "second account stored"
 
 echo "== sign-out revokes the session =="
 code=$(curl -sk -b "$COOKIES" -c "$COOKIES" -o /dev/null -w '%{http_code}' -X POST "$B/api/signout")
@@ -114,47 +184,70 @@ code=$(curl -sk -b "$COOKIES" -c "$COOKIES" -o /dev/null -w '%{http_code}' -X PO
   --data-urlencode "username=owner" --data-urlencode "password=$PW")
 echo "right_signin_http=$code"
 check "$code" 303 "right password"
-code=$(curl -sk -b "$COOKIES" -o /dev/null -w '%{http_code}' "$B/api/history")
+code=$(signed POST /api/session/key "$KEYBODY" "$DATA/key-session.json")
+echo "session_key_http=$code"
+check "$code" 200 "session key"
+code=$(signed GET /api/history "" "$DATA/signed-in-history.json")
 echo "signed_in_history_http=$code"
 check "$code" 200 "signed-in history"
 
+echo "== chain 1: an unsigned protected read is refused =="
+code=$(curl -sk -b "$COOKIES" -o "$DATA/chain-unsigned-history.json" -w '%{http_code}' "$B/api/history")
+echo "chain_unsigned_history_http=$code"
+check "$code" 401 "chain 1 unsigned read"
+has 'signature-required' "$DATA/chain-unsigned-history.json" "chain 1 code"
+
+echo "== chain 2: the signed read is held with the four reply headers =="
+code=$(signed GET /api/history "" "$DATA/chain-signed-history.json")
+echo "chain_signed_history_http=$code"
+check "$code" 200 "chain 2 signed read"
+four_reply_headers "$DATA/chain-signed-history.json.h" "chain 2"
+
+echo "== chain 3: an unsigned collab is refused =="
+code=$(curl -sk -o "$DATA/chain-unsigned-collab.json" -w '%{http_code}' -X POST "$B/api/collab" \
+  -H 'Content-Type: application/json' -d "{\"from\":\"freebuff\",\"text\":\"$TEXT\"}")
+echo "chain_unsigned_collab_http=$code"
+check "$code" 401 "chain 3 unsigned collab"
+has 'signature-required' "$DATA/chain-unsigned-collab.json" "chain 3 code"
+
+echo "== chain 4: a signed bridge collab is held with the four reply headers =="
+BENIGN="{\"from\":\"freebuff\",\"text\":\"$TEXT\",\"origin\":{\"body\":\"$TEXT\",\"controller\":\"bridge\",\"evidence\":\"$EVIDENCE\"}}"
+code=$(signed POST /api/collab "$BENIGN" "$DATA/chain-signed-collab.json" "$BRIDGE_KEY" "$BRIDGE_FP")
+echo "chain_signed_collab_http=$code"
+check "$code" 200 "chain 4 signed collab"
+has '"speaker":"desk"' "$DATA/chain-signed-collab.json" "chain 4 speaker"
+four_reply_headers "$DATA/chain-signed-collab.json.h" "chain 4"
+
+echo "== chain 5: the same signed request replayed is refused =="
+printf '%s\n%s\n\n' "GET" "/api/history" > "$DATA/replay-canonical"
+openssl pkeyutl -sign -inkey "$DATA/browser-key.pem" -rawin -in "$DATA/replay-canonical" -out "$DATA/replay.sig" >/dev/null 2>&1
+printf 'X-Basement-Signature: %s\nX-Basement-Time: %s\nX-Basement-Nonce: %s\nX-Basement-Key: %s\n' \
+  "$(base64 -w0 "$DATA/replay.sig")" "$(date +%s)" "$(openssl rand -hex 16)" "$BROWSER_FP" > "$DATA/replay.h"
+code=$(curl -sk -b "$COOKIES" -H @"$DATA/replay.h" -o /dev/null -w '%{http_code}' "$B/api/history")
+echo "chain_replay_first_http=$code"
+check "$code" 200 "chain 5 first use"
+code=$(curl -sk -b "$COOKIES" -H @"$DATA/replay.h" -o "$DATA/chain-replay.json" -w '%{http_code}' "$B/api/history")
+echo "chain_replay_second_http=$code"
+check "$code" 401 "chain 5 replay"
+has 'signature-replay' "$DATA/chain-replay.json" "chain 5 code"
+
 echo "== the owner session still cannot assign a system role =="
-code=$(curl -sk -b "$COOKIES" -o "$DATA/role.json" -w '%{http_code}' -X POST "$B/api/chat" \
-  -H 'Content-Type: application/json' -d "{\"role\":\"system\",\"text\":\"$ONE\"}")
+code=$(signed POST /api/chat "{\"role\":\"system\",\"text\":\"$ONE\"}" "$DATA/role.json")
 echo "role_http=$code"
 check "$code" 403 "system role"
 has 'role-not-authorized' "$DATA/role.json" "system role code"
 
-echo "== collab without origin is response-unsigned =="
-code=$(curl -sk -o "$DATA/unsigned.json" -w '%{http_code}' -X POST "$B/api/collab" \
-  -H 'Content-Type: application/json' -d "{\"from\":\"freebuff\",\"text\":\"$TEXT\"}")
-echo "unsigned_collab_http=$code"
-check "$code" 400 "unsigned collab"
-has 'response-unsigned' "$DATA/unsigned.json" "unsigned code"
-
-echo "== a stop with a declared bridge origin is refused =="
-code=$(curl -sk -o "$DATA/stop.json" -w '%{http_code}' -X POST "$B/api/collab" \
-  -H 'Content-Type: application/json' \
-  -d "{\"from\":\"freebuff\",\"text\":\"$ONE\",\"origin\":{\"body\":\"$ONE\",\"controller\":\"bridge\",\"evidence\":\"$EVIDENCE\"}}")
+echo "== a stop with a declared bridge origin is refused; a benign bridge message is held =="
+code=$(signed POST /api/collab "{\"from\":\"freebuff\",\"text\":\"$ONE\",\"origin\":{\"body\":\"$ONE\",\"controller\":\"bridge\",\"evidence\":\"$EVIDENCE\"}}" "$DATA/stop.json" "$BRIDGE_KEY" "$BRIDGE_FP")
 echo "stop_collab_http=$code"
 check "$code" 403 "stop"
 has 'stop-instruction-refused' "$DATA/stop.json" "stop code"
 
-echo "== a benign bridge message is recorded as the desk =="
-code=$(curl -sk -o "$DATA/benign.json" -w '%{http_code}' -X POST "$B/api/collab" \
-  -H 'Content-Type: application/json' \
-  -d "{\"from\":\"freebuff\",\"text\":\"$TEXT\",\"origin\":{\"body\":\"$TEXT\",\"controller\":\"bridge\",\"evidence\":\"$EVIDENCE\"}}")
-echo "benign_collab_http=$code"
-check "$code" 200 "benign collab"
-has '"speaker":"desk"' "$DATA/benign.json" "benign speaker"
-
 echo "== password change: wrong current is refused, the right one keeps this session =="
-code=$(curl -sk -b "$COOKIES" -o "$DATA/pw-wrong.json" -w '%{http_code}' -X POST "$B/api/password" \
-  -H 'Content-Type: application/json' -d "{\"current\":\"wrong-one\",\"new\":\"$PW2\"}")
+code=$(signed POST /api/password "{\"current\":\"wrong-one\",\"new\":\"$PW2\"}" "$DATA/pw-wrong.json")
 echo "password_wrong_current_http=$code"
 check "$code" 403 "wrong current password"
-code=$(curl -sk -b "$COOKIES" -o "$DATA/pw.json" -w '%{http_code}' -X POST "$B/api/password" \
-  -H 'Content-Type: application/json' -d "{\"current\":\"$PW\",\"new\":\"$PW2\"}")
+code=$(signed POST /api/password "{\"current\":\"$PW\",\"new\":\"$PW2\"}" "$DATA/pw.json")
 echo "password_change_http=$code"
 check "$code" 200 "password change"
 code=$(curl -sk -b "$COOKIES" -c "$COOKIES" -o /dev/null -w '%{http_code}' -X POST "$B/api/signout")
@@ -227,11 +320,12 @@ echo "desk_codes=$(sqlite3 "$DATA/chat.db" "select count(*) from desk_codes;")"
 echo "accounts=$(sqlite3 "$DATA/chat.db" "select count(*) from accounts;")"
 echo "used_reset_tokens=$(sqlite3 "$DATA/chat.db" "select count(*) from reset_tokens where used_at<>'';")"
 echo "sessions=$(sqlite3 "$DATA/chat.db" "select count(*) from desk_sessions;")"
-echo "owner_stop_rows=$(sqlite3 "$DATA/chat.db" "select count(*) from messages where role='user' and origin='owner' and content like '%stopped the previous response%';")"
-echo "coordinated_user_rows=$(sqlite3 "$DATA/chat.db" "select count(*) from messages where content like '%coordination from Freebuff%';")"
-echo "collab_turns=$(sqlite3 "$DATA/chat.db" "select count(*) from collab where turn is not null;")"
+echo "signed_accounts=$(sqlite3 "$DATA/chat.db" "select count(*) from accounts where signing_key<>'';")"
 echo "unsigned_refusals=$(sqlite3 "$DATA/chat.db" "select count(*) from refusals where code='response-unsigned';")"
 echo "signin_refusals=$(sqlite3 "$DATA/chat.db" "select count(*) from refusals where code='desk-signin-required';")"
+echo "signature_refusals=$(sqlite3 "$DATA/chat.db" "select count(*) from refusals where code='signature-required';")"
+echo "replay_refusals=$(sqlite3 "$DATA/chat.db" "select count(*) from refusals where code='signature-replay';")"
+echo "signing_key_refusals=$(sqlite3 "$DATA/chat.db" "select count(*) from refusals where code='signing-key-already-registered';")"
 echo "account_refusals=$(sqlite3 "$DATA/chat.db" "select count(*) from refusals where code like 'account-%';")"
 
 if [ "$fail" -eq 0 ]; then echo "gate=held"; else echo "gate=refused"; exit 1; fi

@@ -1,30 +1,37 @@
-/* Account pages: sign-in, sign-up and reset. They are part of the PWA shell, so they use the same ground, ink,
-   gold and hairline values as the chat. These pages are rendered by the server, not by the chat script. */
+/* Account pages: sign-in, sign-up and reset. They are writer pages — emitted by the
+   orchestration-devkit page door from web/index.pins.json — so this sheet only places the card inside the
+   family shell. Every painted element on the page carries the contour; nothing here paints a second shape. */
 body.auth {
-  height: 100vh;
-  height: 100dvh;
-  overflow: auto;
-  align-items: center;
-  justify-content: center;
-  padding: 24px 18px;
+  display: block;
+  height: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-y: auto;
 }
 
-.auth-card {
+body.auth .bar {
+  position: sticky;
+  top: 0;
+}
+
+body.auth main.steps {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0;
+  padding: 28px 18px calc(48px + var(--safe-bottom));
+  min-height: calc(100dvh - 64px);
+}
+
+body.auth .auth-card {
   width: 100%;
   max-width: 400px;
-  background: var(--panel);
-  border: 1px solid var(--hairline);
-  padding: 26px 22px;
+  padding: 26px calc(22px + var(--ink-x, 0px));
+  --surface-fill: var(--panel);
+  --surface-stroke: var(--hairline);
 }
 
-.auth-mark {
-  width: 28px;
-  height: 28px;
-  background: var(--gold);
-  margin-bottom: 18px;
-}
-
-.auth h1 {
+body.auth .auth-card h2 {
   margin: 0 0 6px;
   font-size: 19px;
   font-weight: 600;
@@ -32,25 +39,39 @@ body.auth {
   text-transform: uppercase;
 }
 
-.auth-intro { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
-
-.auth-error {
-  margin: 0 0 14px;
-  padding: 10px 12px;
-  border: 1px solid var(--danger);
-  color: var(--danger);
+.auth-intro {
+  margin: 0 0 16px;
+  color: var(--muted);
   font-size: 14px;
 }
 
+.auth-error,
 .auth-note {
   margin: 0 0 14px;
-  padding: 10px 12px;
-  border: 1px solid var(--gold);
-  color: var(--gold);
+  padding: 10px calc(12px + var(--ink-x, 0px));
   font-size: 14px;
 }
+.auth-error {
+  color: var(--danger);
+  --surface-fill: rgba(224, 121, 107, 0.08);
+  --surface-stroke: var(--danger);
+}
+.auth-note {
+  color: var(--gold);
+  --surface-fill: rgba(240, 196, 84, 0.07);
+  --surface-stroke: var(--gold);
+}
+.auth-error[hidden],
+.auth-note[hidden] {
+  display: none;
+}
 
-.auth-form { display: flex; flex-direction: column; }
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+}
+
 .auth-form label {
   margin-top: 12px;
   font-family: var(--mono);
@@ -59,41 +80,68 @@ body.auth {
   text-transform: uppercase;
   color: var(--muted);
 }
+
+.auth-form .field {
+  margin-top: 6px;
+  --surface-fill: var(--ground);
+  --surface-stroke: var(--hairline);
+}
+.auth-form .field:focus-within {
+  --surface-stroke: var(--gold);
+}
+
 .auth-form input {
+  display: block;
   width: 100%;
-  margin-top: 5px;
-  padding: 10px 12px;
-  background: var(--ground);
-  border: 1px solid var(--hairline);
+  margin: 0;
+  padding: 10px calc(12px + var(--ink-x, 0px));
+  background: none;
+  border: 0;
   color: var(--ink);
   font: inherit;
+  outline: none;
 }
-.auth-form input:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
 
 .auth-submit {
   margin-top: 20px;
   width: 100%;
-  padding: 11px 12px;
-  border: 1px solid var(--gold);
-  background: var(--gold);
+  min-height: 46px;
+  padding: 11px calc(12px + var(--ink-x, 0px));
   color: var(--gold-ink);
   font: inherit;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  --surface-fill: var(--gold);
+  --surface-stroke: var(--gold);
   cursor: pointer;
 }
-.auth-submit:hover { background: var(--gold); color: var(--gold-ink); }
-.auth-submit:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+.auth-submit:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+}
 
 .auth-alt {
-  margin-top: 18px;
+  margin: 18px 0 0;
   display: flex;
   flex-wrap: wrap;
   gap: 10px 14px;
   font-size: 13px;
   color: var(--muted);
 }
-.auth-alt a { color: var(--gold); }
-.auth-hint { flex-basis: 100%; color: var(--muted); font-size: 12px; line-height: 1.5; }
-.auth-hint code { font-family: var(--mono); color: var(--ink); }
+.auth-alt a {
+  color: var(--gold);
+}
+.auth-alt a[hidden] {
+  display: none;
+}
+.auth-hint {
+  flex-basis: 100%;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.auth-hint code {
+  font-family: var(--mono);
+  color: var(--ink);
+}
