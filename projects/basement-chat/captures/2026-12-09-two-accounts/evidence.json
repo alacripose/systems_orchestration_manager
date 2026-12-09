@@ -1,0 +1,36 @@
+{
+  "rows": [
+    {
+      "label": "first-390",
+      "width": 390,
+      "header": "Account proof-alpha-2026 · owner",
+      "machine": "machine https://basement.local:8443",
+      "me": "{\"username\":\"proof-alpha-2026\",\"role\":\"owner\"}"
+    },
+    {
+      "label": "first-desktop",
+      "width": 1440,
+      "header": "Account proof-alpha-2026 · owner",
+      "machine": "machine https://basement.local:8443",
+      "me": "{\"username\":\"proof-alpha-2026\",\"role\":\"owner\"}"
+    },
+    {
+      "label": "second-390",
+      "width": 390,
+      "header": "Account proof-beta-2026 · owner",
+      "machine": "machine https://basement.local:8443",
+      "me": "{\"username\":\"proof-beta-2026\",\"role\":\"owner\"}"
+    },
+    {
+      "label": "second-desktop",
+      "width": 1440,
+      "header": "Account proof-beta-2026 · owner",
+      "machine": "machine https://basement.local:8443",
+      "me": "{\"username\":\"proof-beta-2026\",\"role\":\"owner\"}"
+    }
+  ],
+  "afterSignout": {
+    "header": "no header",
+    "path": "/sign-in"
+  }
+}
