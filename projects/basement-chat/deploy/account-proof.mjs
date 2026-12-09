@@ -193,7 +193,22 @@ async function panel() {
     const last = rows[rows.length - 1];
     return last && last.textContent.includes('Signed in as') ? last.textContent : '';
   })()`, "account-panel");
+  // The panel is the last system row. Put its body in frame, not just its heading.
+  await cdp.evaluate(`(() => {
+    const rows = [...document.querySelectorAll('.msg.system')];
+    const last = rows[rows.length - 1];
+    last.scrollIntoView({ block: 'center' });
+    return true;
+  })()`);
+  await sleep(400);
   return text;
+}
+
+async function signedOutShot(name, width, height) {
+  await shot(name, width, height);
+  const who = await cdp.evaluate("document.querySelector('#who') ? document.querySelector('#who').textContent : 'no header'");
+  const where = await cdp.evaluate("location.pathname");
+  return { name, width, path: where, header: who };
 }
 
 async function record(label, width, height) {
@@ -211,9 +226,12 @@ rows.push(await record("first-390", 390, 844));
 rows.push(await record("first-desktop", 1440, 900));
 
 await signOut();
+const signedOut390 = await signedOutShot("signed-out-390.png", 390, 844);
+const signedOutDesktop = await signedOutShot("signed-out-desktop.png", 1440, 900);
 const afterSignout = {
   path: await cdp.evaluate("location.pathname"),
   header: await cdp.evaluate("document.querySelector('#who') ? document.querySelector('#who').textContent : 'no header'"),
+  captures: [signedOut390, signedOutDesktop],
 };
 
 // Create the second account, sign out, and sign it in through /sign-in. That is the explicit sign-in path.
@@ -226,7 +244,11 @@ const panelText = await panel();
 await shot("second-panel-390.png", 390, 844);
 await shot("second-panel-desktop.png", 1440, 900);
 
-const evidence = { rows, afterSignout, panel: panelText };
+const evidence = {
+  rows, afterSignout, panel: panelText,
+  panelCapture: "second-panel-390.png",
+  panelCaptureDesktop: "second-panel-desktop.png",
+};
 writeFileSync(path.join(OUT, "evidence.json"), JSON.stringify(evidence, null, 2));
 console.log(JSON.stringify(evidence, null, 2));
 chrome.kill();
