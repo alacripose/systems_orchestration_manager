@@ -58,7 +58,7 @@
     {
       "type": "footer",
       "spans": [
-        { "id": "origin", "class": "mono", "title": "", "text": "origin unknown" },
+        { "id": "origin", "class": "mono", "title": "The machine address; this is not the signed-in account", "text": "machine unknown" },
         {
           "id": "print",
           "class": "mono",
@@ -94,7 +94,7 @@
         {
           "type": "form",
           "heading": "Sign in",
-          "intro": "Sign in to the owner desk.",
+          "intro": "Sign in to the account on this machine.",
           "action": "/sign-in",
           "submit": "Sign in",
           "error": { "attrs": "{{error_hidden}}", "text": "{{error}}" },
@@ -139,7 +139,7 @@
         {
           "type": "form",
           "heading": "Create an account",
-          "intro": "Choose a username and a password of 10 or more characters. This form opens your account on this desk.",
+          "intro": "Choose a username and a password of 10 or more characters. This form opens your account on this machine.",
           "action": "/sign-up",
           "submit": "Create account",
           "error": { "attrs": "{{error_hidden}}", "text": "{{error}}" },
