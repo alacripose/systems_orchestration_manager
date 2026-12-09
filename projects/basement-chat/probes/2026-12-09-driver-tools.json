@@ -1,0 +1,1 @@
+{"command": "echo ---help---; popit-call --help 2>&1 | head -40; echo ---tools---; grep -rn -i -e 'tools' -e 'screen' -e 'vision' -e 'describe' /home/alacrity/popit-driver/*.py /home/alacrity/popit-driver/runlogs/driver/*.py 2>/dev/null | cut -c1-200 | head -60; echo ---dir---; ls /home/alacrity/popit-driver", "timeout_ms": 60000, "cwd": "/home/alacrity/popit-driver"}

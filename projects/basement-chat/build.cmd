@@ -14,13 +14,19 @@ set "KIT=..\..\orchestration-devkit\target\release\devkit-example.exe"
 if exist "%KIT%" (
   "%KIT%" page --pins web\install.pins.json --out web\install.html --check || exit /b 1
   "%KIT%" page --pins web\index.pins.json --out web\index.html --check || exit /b 1
+  rem The account pages are the same writer's pages, selected by name from the page set in index.pins.json.
+  "%KIT%" page --pins web\index.pins.json --page sign-in --out web\pages\sign-in.html --check || exit /b 1
+  "%KIT%" page --pins web\index.pins.json --page sign-up --out web\pages\sign-up.html --check || exit /b 1
+  "%KIT%" page --pins web\index.pins.json --page reset --out web\pages\reset.html --check || exit /b 1
   rem The door's own verification, run here so the contour admission rule is enforced by the build rather than
   rem by whoever remembers: both refusals, the fixture renderer that produces each one, the ownership check and
   rem every pinned page in the repo. `verify` is the kit's combined entry point and a superset of `selftest`.
   "%KIT%" verify || exit /b 1
-  for %%F in (web\*.html) do (
-    if /I not "%%~nxF"=="index.html" if /I not "%%~nxF"=="install.html" (
-      echo REFUSED page-hand-authored: %%~nxF
+  rem The account pages live under web\pages so the static router (flat names only) cannot serve a raw
+  rem template with its server slots unfilled. The allowlist names each generated path exactly.
+  for %%F in (web\*.html web\pages\*.html) do (
+    if /I not "%%F"=="web\index.html" if /I not "%%F"=="web\install.html" if /I not "%%F"=="web\pages\sign-in.html" if /I not "%%F"=="web\pages\sign-up.html" if /I not "%%F"=="web\pages\reset.html" (
+      echo REFUSED page-hand-authored: %%F
       exit /b 1
     )
   )
