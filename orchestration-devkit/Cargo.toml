@@ -66,3 +66,7 @@ path = "src/bin/swf_player.rs"
 # `src/player_click_tests.rs`, and whoever fixes the harness finds the test already written.
 # [dev-dependencies]
 # gpui = { version = "0.2.2", features = ["test-support"] }
+
+# xattr 0.2.3 calls libc::ENOATTR, which linux does not have. This patch uses ENODATA on linux/android.
+[patch.crates-io]
+xattr = { path = "xattr-patch" }
