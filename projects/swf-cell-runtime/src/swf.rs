@@ -112,8 +112,10 @@ pub enum Tag {
         /// depths below it are visible. Painting it as an ordinary rectangle is how a full-stage mask turns the whole
         /// picture into one colour — which is exactly the fault the owner reported twice from the 2026-12-04 sweep:
         ///
-        ///     14-695f50aa  "horizontal bands cover the screen"
-        ///     15-7793ee01  "flickered back and forth between a real image and a mask"
+        /// ```text
+        /// 14-695f50aa  "horizontal bands cover the screen"
+        /// 15-7793ee01  "flickered back and forth between a real image and a mask"
+        /// ```
         ///
         /// The legacy importer carries this as `Placement::clip_depth`
         /// (`testport1/crates/swf-import/src/placement.rs:141`) and states why: *"a full-stage mask turns the whole
@@ -576,7 +578,14 @@ fn stage_tag(code: u16, body: &[u8]) -> Result<Tag, Refusal> {
             Ok(Tag::FrameLabel(label))
         }
         46 => Ok(Tag::Unsupported("morph-shape-not-played")),
-        48 => Ok(Tag::Unsupported("button-not-played")),
+        // **Tag 48 is `DefineFont2`, not a button.** The arm said `button-not-played`, which named a tag that is not there and
+        // hid the one that is: every `DefineFont2` in the corpus was reported as a button. `DefineButton2` is tag **34**, and
+        // it had no arm at all, falling through to `Tag::Unknown(34)`.
+        //
+        // That is the same fault as a refusal naming the wrong subject: a reason code is the only thing a report carries, so a
+        // wrong one turns a font into a control and makes the real gap ("this reader holds no glyph table") unreadable.
+        48 => Ok(Tag::Unsupported("font-glyphs-not-read")),
+        34 => Ok(Tag::Unsupported("button-not-played")),
         70 => read_place(body, false),
         69 => Ok(Tag::Unsupported("file-attributes-read")),
         // **A static text block is read, not skipped.**
@@ -890,13 +899,17 @@ fn recover_abbreviated_jpegs(movie: &mut Movie, payloads: &BTreeMap<u16, (u16, V
 /// **The field order was wrong in the first version and the bytes corrected it.** I wrote name-then-id and the refusal
 /// said so precisely:
 ///
-///     ExportAssets pair 0 (s\u{1}__Packages.MochiAd) states no character id (at byte 23)
+/// ```text
+/// ExportAssets pair 0 (s\u{1}__Packages.MochiAd) states no character id (at byte 23)
+/// ```
 ///
 /// A name of `s\x01__Packages.MochiAd` is not a name — the stray `s` and the `0x01` are an id being read as text. Dumping
 /// the payloads settled it:
 ///
-///     01 00 01 00 63 6c 69 6e 6b 00        count 1, id 1, name "clink"
-///     01 00 0a 00 70 6c 61 69 6e 31 00     count 1, id 10, name "plain1"
+/// ```text
+/// 01 00 01 00 63 6c 69 6e 6b 00        count 1, id 1, name "clink"
+/// 01 00 0a 00 70 6c 61 69 6e 31 00     count 1, id 10, name "plain1"
+/// ```
 ///
 /// So the id comes FIRST. `clink` and `plain1` are the real exported names, and reading them as characters is what would
 /// have put a symbol called `s\x01__Packages.MochiAd` into the table and then failed every `attachMovie` against it.
@@ -938,10 +951,12 @@ fn read_exports(body: &[u8]) -> Result<Tag, Refusal> {
 ///
 /// The body begins `u16 id`, then a flags byte whose **bits 4-7 are the format**. SWF's own format values:
 ///
-///     0  uncompressed native-endian PCM   4  Nellymoser 8kHz
-///     1  ADPCM                            5  Nellymoser 16kHz
-///     2  MP3                              6  Nellymoser
-///     3  uncompressed little-endian PCM   11 Speex
+/// ```text
+/// 0  uncompressed native-endian PCM   4  Nellymoser 8kHz
+/// 1  ADPCM                            5  Nellymoser 16kHz
+/// 2  MP3                              6  Nellymoser
+/// 3  uncompressed little-endian PCM   11 Speex
+/// ```
 ///
 /// **Why this returns a distinct code per encoding rather than one.** A blanket `sound-not-played` reads as "sound is
 /// out of scope". It is not: the family's legacy client decodes MP3 with symphonia, and measured on swf1 every one of

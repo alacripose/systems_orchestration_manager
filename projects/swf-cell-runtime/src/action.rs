@@ -221,14 +221,16 @@ impl std::fmt::Display for Refusal {
 /// The walk below treats every code `>= 0x80` as length-prefixed: two bytes of length, then that many bytes of payload.
 /// That is right for most high codes and wrong for these, which carry their operand inline:
 ///
-///     0x81 GotoFrame     a u16 frame number, no length field
-///     0x99 Jump          a s16 byte offset
-///     0x9D If            a s16 branch offset
-///     0x87 StoreRegister one register byte
-///     0x8A WaitForFrame one u16 frame and one byte skip count
-///     0x94 With          a u16 byte count
-///     0x9E Call          no operand at all
-///     0x01 GotoFrameLegacy a u16
+/// ```text
+/// 0x81 GotoFrame     a u16 frame number, no length field
+/// 0x99 Jump          a s16 byte offset
+/// 0x9D If            a s16 branch offset
+/// 0x87 StoreRegister one register byte
+/// 0x8A WaitForFrame one u16 frame and one byte skip count
+/// 0x94 With          a u16 byte count
+/// 0x9E Call          no operand at all
+/// 0x01 GotoFrameLegacy a u16
+/// ```
 ///
 /// Reading `0x81 02 00` as "payload of 2 bytes" happens to consume the same three bytes, but reading `0x9D 02 00` as
 /// length 2 then consuming the branch offset as payload leaves the walk one instruction boundary off, and every
