@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/alacrity/cua-devkit/tools/cua_devkit/reproduce.py", line 16, in <module>
+    from . import context, harness, setup_baseline
+  File "/home/alacrity/cua-devkit/tools/cua_devkit/harness.py", line 12, in <module>
+    from .dispatch import Dispatch
+  File "/home/alacrity/cua-devkit/tools/cua_devkit/dispatch.py", line 20, in <module>
+    from . import surface
+  File "/home/alacrity/cua-devkit/tools/cua_devkit/surface.py", line 31, in <module>
+    from blake3 import blake3
+ModuleNotFoundError: No module named 'blake3'

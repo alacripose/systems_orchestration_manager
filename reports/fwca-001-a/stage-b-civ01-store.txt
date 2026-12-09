@@ -1,0 +1,8 @@
+{
+  "stage": "b-civ01-store",
+  "state": "held",
+  "digest": "blake3:b2c7bec936cb58e5d89721add9b4afb14a33979650ba1ceb465454c08c8004ad",
+  "failed_classes": [],
+  "missing_classes": null,
+  "refusal": null
+}

@@ -1,0 +1,522 @@
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling sha2 v0.10.9
+   Compiling inout v0.1.4
+   Compiling cipher v0.4.4
+   Compiling universal-hash v0.5.1
+   Compiling opaque-debug v0.3.1
+   Compiling chacha20 v0.9.1
+   Compiling aead v0.5.2
+   Compiling poly1305 v0.8.0
+   Compiling zune-core v0.4.12
+   Compiling zune-jpeg v0.4.21
+   Compiling planet-shell-ledger v0.1.0 (C:\Users\ala\Documents\testport1\crates\planet-shell-ledger)
+   Compiling chacha20poly1305 v0.10.1
+   Compiling planet-package v0.1.0 (C:\Users\ala\Documents\testport1\crates\planet-package)
+   Compiling planet-aead v0.1.0 (C:\Users\ala\Documents\testport1\crates\planet-aead)
+   Compiling swf-cell-runtime v0.1.0 (F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime)
+   Compiling curve25519-dalek v4.1.3
+   Compiling gpui_http_client v0.2.2
+   Compiling devkit-nvbridge v0.1.0 (F:\Documents\systems_orchestration_manager\orchestration-devkit\nvbridge)
+   Compiling ed25519-dalek v2.2.0
+   Compiling swf-import v0.1.0 (C:\Users\ala\Documents\testport1\crates\swf-import)
+warning: variable does not need to be mutable
+   --> C:\Users\ala\Documents\testport1\crates\swf-import\src\emit.rs:220:13
+    |
+220 |         let mut text = format!(
+    |             ----^^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `clip_method` is never used
+    --> C:\Users\ala\Documents\testport1\crates\swf-import\src\avm1\vm.rs:1193:8
+     |
+ 332 | impl<'a> Vm<'a> {
+     | --------------- method in this implementation
+...
+1193 |     fn clip_method(&mut self, method: &str) {
+     |        ^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: method `u32` is never used
+   --> C:\Users\ala\Documents\testport1\crates\swf-import\src\shape.rs:291:8
+    |
+234 | impl<'a> Bits<'a> {
+    | ----------------- method in this implementation
+...
+291 |     fn u32(&mut self) -> Option<u32> {
+    |        ^^^
+
+warning: `swf-import` (lib) generated 3 warnings (run `cargo fix --lib -p swf-import` to apply 1 suggestion)
+warning: swf-cell-runtime@0.1.0: identity c4c9d0d55abdfa77 over 105 file(s)
+warning: unused import: `Instruction`
+  --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\player.rs:37:32
+   |
+37 | use crate::avm1::{run_at, Env, Instruction, Machine, Refusal, Value};
+   |                                ^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused doc comment
+   --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\swf.rs:725:5
+    |
+725 | /     /// Each action record this reader could not read to its end, with the byte it stopped at.
+726 | |     ///
+727 | |     /// Kept beside the movie because the file still plays: the record's remaining instructions are
+728 | |     /// what is missing, not the movie's frames.
+    | |________________________________________________^
+729 |       let mut action_refusals: Vec<String> = Vec::new();
+    |       -------------------------------------------------- rustdoc does not generate documentation for statements
+    |
+    = help: use `//` for a plain comment
+    = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+   --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\avm1\mod.rs:312:9
+    |
+312 |     let mut locals = env.clone();
+    |         ----^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `base` is never read
+   --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\avm1\mod.rs:513:40
+    |
+513 |                         let mut base = 0usize;
+    |                                        ^^^^^^ this value is reassigned later and never used
+...
+525 |                             base = positions.get(pc + 1).copied().unwrap_or(here);
+    |                             ----------------------------------------------------- `base` is overwritten here before the previous value is read
+    |
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: variable does not need to be mutable
+  --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\player.rs:85:9
+   |
+85 |     let mut unreadable_records: Vec<String> = Vec::new();
+   |         ----^^^^^^^^^^^^^^^^^^
+   |         |
+   |         help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\stage_live.rs:351:13
+    |
+351 |         let mut machine = crate::avm1::Machine::new(Box::new(host));
+    |             ----^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unreachable pattern
+   --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\swf.rs:677:14
+    |
+586 |         34 => Ok(Tag::Unsupported("button-not-played")),
+    |         -- matches all the relevant values
+...
+677 |         15 | 34 | 73 => Ok(Tag::Unsupported("sound-not-played")),
+    |              ^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: unreachable pattern
+   --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\swf.rs:604:13
+    |
+602 |             Ok(text) => Ok(Tag::Text(text)),
+    |             -------- matches all the relevant values
+603 |             Err(refusal) => Ok(Tag::Unsupported(refusal.code)),
+604 |             Ok(text) => Ok(Tag::Text(text)),
+    |             ^^^^^^^^ no value can reach this
+
+warning: unreachable pattern
+   --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\swf.rs:605:13
+    |
+603 |             Err(refusal) => Ok(Tag::Unsupported(refusal.code)),
+    |             ------------ matches all the relevant values
+604 |             Ok(text) => Ok(Tag::Text(text)),
+605 |             Err(refusal) => Ok(Tag::Unsupported(refusal.code)),
+    |             ^^^^^^^^^^^^ no value can reach this
+
+warning: hiding a lifetime that's elided elsewhere is confusing
+   --> F:\Documents\systems_orchestration_manager\projects\swf-cell-runtime\src\bitmap.rs:732:34
+    |
+732 | fn splice_interior_eoi_soi(data: &[u8]) -> std::borrow::Cow<[u8]> {
+    |                                  ^^^^^     ^^^^^^^^^^^^^^^^^^^^^^ the same lifetime is hidden here
+    |                                  |
+    |                                  the lifetime is elided here
+    |
+    = help: the same lifetime is referred to in inconsistent ways, making the signature confusing
+    = note: `#[warn(mismatched_lifetime_syntaxes)]` on by default
+help: use `'_` for type paths
+    |
+732 | fn splice_interior_eoi_soi(data: &[u8]) -> std::borrow::Cow<'_, [u8]> {
+    |                                                             +++
+
+warning: `swf-cell-runtime` (lib) generated 10 warnings (run `cargo fix --lib -p swf-cell-runtime` to apply 5 suggestions)
+   Compiling gpui v0.2.2
+   Compiling devkit-example v0.1.0 (F:\Documents\systems_orchestration_manager\orchestration-devkit)
+warning: unused import: `Path`
+  --> src\bin\..\player.rs:39:17
+   |
+39 | use std::path::{Path, PathBuf};
+   |                 ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `Measured` and `State`
+  --> src\nvbridge.rs:14:18
+   |
+14 |     check_claim, Measured, State, ADAPTER, API_VERSION, CONFORMANCE_WARNING, DEVICE_NODE, ICD, LIBRARY,
+   |                  ^^^^^^^^  ^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `Path`
+  --> src\player.rs:39:17
+   |
+39 | use std::path::{Path, PathBuf};
+   |                 ^^^^
+
+warning: unused import: `sign`
+  --> src\stream.rs:29:23
+   |
+29 | use crate::envelope::{sign, verify, Envelope};
+   |                       ^^^^
+
+warning: unused variable: `steps`
+   --> src\bin\..\player.rs:226:17
+    |
+226 |             let steps = self.stage.as_ref().map(|stage| stage.machine.steps).unwrap_or(0);
+    |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_steps`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `name`
+   --> src\bin\..\player.rs:652:13
+    |
+652 |         let name = self
+    |             ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `steps`
+   --> src\bin\..\player.rs:671:13
+    |
+671 |         let steps = self.stage.as_ref().map(|stage| stage.machine.steps).unwrap_or(0);
+    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_steps`
+
+warning: method `restart` is never used
+  --> src\bin\..\player.rs:96:12
+   |
+66 | impl Due {
+   | -------- method in this implementation
+...
+96 |     pub fn restart(&mut self) {
+   |            ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `stills` is never used
+    --> src\bin\..\player.rs:1050:8
+     |
+1050 | pub fn stills(start: PathBuf, out_dir: PathBuf, limit: usize) -> Result<usize, String> {
+     |        ^^^^^^
+
+warning: function `open_for_test` is never used
+    --> src\bin\..\player.rs:1137:8
+     |
+1137 | pub fn open_for_test(
+     |        ^^^^^^^^^^^^^
+
+warning: unused variable: `steps`
+   --> src\player.rs:226:17
+    |
+226 |             let steps = self.stage.as_ref().map(|stage| stage.machine.steps).unwrap_or(0);
+    |                 ^^^^^ help: if this is intentional, prefix it with an underscore: `_steps`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `name`
+   --> src\player.rs:652:13
+    |
+652 |         let name = self
+    |             ^^^^ help: if this is intentional, prefix it with an underscore: `_name`
+
+warning: unused variable: `steps`
+   --> src\player.rs:671:13
+    |
+671 |         let steps = self.stage.as_ref().map(|stage| stage.machine.steps).unwrap_or(0);
+    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_steps`
+
+warning: unused variable: `participant`
+   --> src\world.rs:187:13
+    |
+187 |         let participant = &mut self.participants[index];
+    |             ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_participant`
+
+warning: unreachable pattern
+   --> src\main.rs:690:9
+    |
+103 |         Some("verify") => {
+    |         -------------- matches all the relevant values
+...
+690 |         Some("verify") => {
+    |         ^^^^^^^^^^^^^^ no value can reach this
+    |
+    = note: `#[warn(unreachable_patterns)]` (part of `#[warn(unused)]`) on by default
+
+warning: associated function `from_hex` is never used
+  --> src\contour.rs:67:12
+   |
+62 | impl Rgb {
+   | -------- associated function in this implementation
+...
+67 |     pub fn from_hex(text: &str) -> Option<Self> {
+   |            ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: variants `Ios`, `Material`, and `Touchwiz` are never constructed
+   --> src\contour.rs:105:5
+    |
+103 | pub enum Frame {
+    |          ----- variants in this enum
+104 |     Popit,
+105 |     Ios,
+    |     ^^^
+106 |     Material,
+    |     ^^^^^^^^
+107 |     Touchwiz,
+    |     ^^^^^^^^
+    |
+    = note: `Frame` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: variants `Card`, `Glass`, `Tint`, `Ink`, `Accent`, and `Bare` are never constructed
+   --> src\contour.rs:135:5
+    |
+133 | pub enum Material {
+    |          -------- variants in this enum
+134 |     Paper,
+135 |     Card,
+    |     ^^^^
+136 |     Glass,
+    |     ^^^^^
+137 |     Tint,
+    |     ^^^^
+138 |     Ink,
+    |     ^^^
+139 |     Accent,
+    |     ^^^^^^
+140 |     Bare,
+    |     ^^^^
+    |
+    = note: `Material` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `wash_role` is never used
+   --> src\contour.rs:158:18
+    |
+143 | impl Material {
+    | ------------- method in this implementation
+...
+158 |     pub const fn wash_role(self) -> Option<Role> {
+    |                  ^^^^^^^^^
+
+warning: variants `Pop`, `Fold`, `Snap`, and `Sweep` are never constructed
+   --> src\contour.rs:186:5
+    |
+184 | pub enum Motion {
+    |          ------ variants in this enum
+185 |     Reveal,
+186 |     Pop,
+    |     ^^^
+187 |     Fold,
+    |     ^^^^
+188 |     Snap,
+    |     ^^^^
+189 |     Sweep,
+    |     ^^^^^
+    |
+    = note: `Motion` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: associated constant `BEZIER` is never used
+   --> src\contour.rs:203:15
+    |
+192 | impl Motion {
+    | ----------- associated constant in this implementation
+...
+203 |     pub const BEZIER: (f32, f32, f32, f32) = (0.22, 0.68, 0.28, 1.0);
+    |               ^^^^^^
+
+warning: constant `SOURCE` is never used
+   --> src\contour.rs:218:15
+    |
+218 |     pub const SOURCE: &str = "F:/Documents/portal-shell/internal/shell/outline.go, measured from the page 9 PDF";
+    |               ^^^^^^
+
+warning: constant `START` is never used
+   --> src\contour.rs:223:15
+    |
+223 |     pub const START: (f32, f32) = (461.43, 634.0);
+    |               ^^^^^
+
+warning: constant `SEGMENTS` is never used
+   --> src\contour.rs:226:15
+    |
+226 |     pub const SEGMENTS: [[f32; 6]; 8] = [
+    |               ^^^^^^^^
+
+warning: constant `WARM` is never used
+  --> src\cursor.rs:21:11
+   |
+21 | pub const WARM: Rgb = Rgb::new(1_u8.wrapping_mul(0xff), 0x85, 0x24);
+   |           ^^^^
+
+warning: constant `COOL` is never used
+  --> src\cursor.rs:23:11
+   |
+23 | pub const COOL: Rgb = Rgb::new(0x33, 0xb8, 0xff);
+   |           ^^^^
+
+warning: constant `COOL_BRIGHT` is never used
+  --> src\cursor.rs:25:11
+   |
+25 | pub const COOL_BRIGHT: Rgb = Rgb::new(0x7a, 0xeb, 0xff);
+   |           ^^^^^^^^^^^
+
+warning: constant `FIELD_SEGMENTS` is never used
+  --> src\cursor.rs:30:11
+   |
+30 | pub const FIELD_SEGMENTS: usize = 36;
+   |           ^^^^^^^^^^^^^^
+
+warning: method `colour` is never used
+   --> src\cursor.rs:116:12
+    |
+ 89 | impl Reason {
+    | ----------- method in this implementation
+...
+116 |     pub fn colour(self) -> Rgb {
+    |            ^^^^^^
+
+warning: fields `x` and `y` are never read
+   --> src\cursor.rs:129:9
+    |
+127 | pub struct Halo {
+    |            ---- fields in this struct
+128 |     /// Position in surface pixels.
+129 |     pub x: f32,
+    |         ^
+130 |     pub y: f32,
+    |         ^
+    |
+    = note: `Halo` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `colour` is never used
+   --> src\cursor.rs:144:12
+    |
+135 | impl Halo {
+    | --------- method in this implementation
+...
+144 |     pub fn colour(&self) -> Rgb {
+    |            ^^^^^^
+
+warning: method `clear` is never used
+   --> src\cursor.rs:189:12
+    |
+174 | impl Cursor {
+    | ----------- method in this implementation
+...
+189 |     pub fn clear(&mut self) {
+    |            ^^^^^
+
+warning: field `label` is never read
+  --> src\manifest.rs:48:9
+   |
+47 | pub struct Target {
+   |            ------ field in this struct
+48 |     pub label: String,
+   |         ^^^^^
+   |
+   = note: `Target` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: method `name` is never used
+  --> src\pad.rs:54:12
+   |
+53 | impl Kind {
+   | --------- method in this implementation
+54 |     pub fn name(&self) -> &'static str {
+   |            ^^^^
+
+warning: method `restart` is never used
+  --> src\player.rs:96:12
+   |
+66 | impl Due {
+   | -------- method in this implementation
+...
+96 |     pub fn restart(&mut self) {
+   |            ^^^^^^^
+
+warning: function `open_for_test` is never used
+    --> src\player.rs:1137:8
+     |
+1137 | pub fn open_for_test(
+     |        ^^^^^^^^^^^^^
+
+warning: function `fetch_with` is never used
+  --> src\transport.rs:33:8
+   |
+33 | pub fn fetch_with<F>(url: &str, client: F) -> Result<String, &'static str>
+   |        ^^^^^^^^^^
+
+warning: fields `dx` and `first` are never read
+  --> src\world.rs:78:9
+   |
+74 | pub struct Placement {
+   |            --------- fields in this struct
+...
+78 |     pub dx: f32,
+   |         ^^
+...
+81 |     pub first: bool,
+   |         ^^^^^
+   |
+   = note: `Placement` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis
+
+warning: `devkit-example` (bin "swf-player" test) generated 7 warnings (run `cargo fix --bin "swf-player" -p devkit-example --tests` to apply 4 suggestions)
+warning: `devkit-example` (bin "devkit-example" test) generated 31 warnings (run `cargo fix --bin "devkit-example" -p devkit-example --tests` to apply 7 suggestions)
+    Finished `test` profile [optimized + debuginfo] target(s) in 23m 14s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src\main.rs (target\debug\deps\devkit_example-8804b60f0297a617.exe)
+
+running 8 tests
+test dialog::tests::the_filter_is_a_double_nul_terminated_list_naming_swf ... ok
+test dialog::tests::the_structure_matches_the_abi_the_operating_system_expects ... ok
+test player::player_tests::every_surface_offers_exactly_the_six_actions_act_implements ... ok
+test suite::tests::a_pattern_name_is_lowercase_and_single_spaced ... ok
+test player::player_tests::the_reel_walk_wraps_at_both_ends ... ok
+test player::player_tests::the_reel_walk_is_safe_for_one_file_and_for_large_steps ... ok
+test suite::tests::a_missing_registry_is_empty_rather_than_an_error ... ok
+test suite::tests::the_count_is_the_last_field_so_a_pattern_may_contain_spaces ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests ..\probes\mcp_surface.rs (target\debug\deps\mcp_surface_probe-72d11f7508d69a4f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\swf_player.rs (target\debug\deps\swf_player-941dca8c5b58fada.exe)
+
+running 5 tests
+test dialog::tests::the_filter_is_a_double_nul_terminated_list_naming_swf ... ok
+test player::player_tests::the_reel_walk_is_safe_for_one_file_and_for_large_steps ... ok
+test player::player_tests::every_surface_offers_exactly_the_six_actions_act_implements ... ok
+test dialog::tests::the_structure_matches_the_abi_the_operating_system_expects ... ok
+test player::player_tests::the_reel_walk_wraps_at_both_ends ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+cargo_exit=0

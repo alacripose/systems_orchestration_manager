@@ -1,0 +1,8 @@
+{
+  "stage": "c-popit-package-and-desk",
+  "state": "held",
+  "digest": "blake3:7e757e5caa034e2c0b7dba2100b285cb37513b22bc099671fb09d73adfee4ad3",
+  "failed_classes": [],
+  "missing_classes": null,
+  "refusal": null
+}
