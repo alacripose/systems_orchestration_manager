@@ -1,0 +1,149 @@
+{
+  "root": "projects\\swf-cell-runtime",
+  "state": "refused",
+  "code": "prose-refused",
+  "prose_files": 37,
+  "prose_strings": 1589,
+  "partial": false,
+  "files": 131,
+  "copy_strings": 0,
+  "floor": 1,
+  "findings": 1121,
+  "sample": [
+    {
+      "file": "AGENTS.md",
+      "line": 3,
+      "code": "sentence-budget 27",
+      "detail": "The family rule, from code, applies here: this is a family project, so"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 6,
+      "code": "read-aloud: symbol",
+      "detail": "*"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 7,
+      "code": "read-aloud: symbol",
+      "detail": "*"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 8,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 8,
+      "code": "read-aloud: symbol",
+      "detail": "*"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 9,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "code": "no-semicolon",
+      "detail": "A renderer for code files, written to the orchestration devkit's shape"
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "code": "sentence-budget 31",
+      "detail": "A renderer for code files, written to the orchestration devkit's shape"
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "code": "sentence-budget 23",
+      "detail": "Playability first: a file opens, its display list stages, a rasterizer"
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "code": "sentence-budget 44",
+      "detail": "Its three parts are here at the size of one session's work: an code re"
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "code": "sentence-budget 32",
+      "detail": "SHA-256, zlib/DEFLATE, JSON and PNG are all in-crate, so a build eithe"
+    },
+    {
+      "file": "docs/GATES.md",
+      "line": 3,
+      "code": "sentence-budget 29",
+      "detail": "A gate that passes because nothing was asked is not a gate, so every r"
+    },
+    {
+      "file": "docs/GATES.md",
+      "line": 15,
+      "code": "sentence-budget 22",
+      "detail": "Every one is asserted in code, so a file that is not code is a named r"
+    },
+    {
+      "file": "docs/GATES.md",
+      "line": 15,
+      "code": "sentence-budget 26",
+      "detail": "The stored, fixed and dynamic DEFLATE blocks each round-trip in code, "
+    },
+    {
+      "file": "docs/GATES.md",
+      "line": 15,
+      "code": "read-aloud: symbol",
+      "detail": "*"
+    },
+    {
+      "file": "docs/GATES.md",
+      "line": 23,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "docs/GATES.md",
+      "line": 23,
+      "code": "sentence-budget 23",
+      "detail": "The cell rasterizer bins edges into 16\u00d716 cells, samples each pixel fo"
+    },
+    {
+      "file": "input/BTD5Dfree/Readme.txt",
+      "line": 1,
+      "code": "read-aloud: symbol",
+      "detail": "< >"
+    },
+    {
+      "file": "input/BTD5Dfree/Readme.txt",
+      "line": 1,
+      "code": "read-aloud: token",
+      "detail": "btd5"
+    },
+    {
+      "file": "input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/WebKit/LGPL License.txt",
+      "line": 1,
+      "code": "no-semicolon",
+      "detail": "GNU LIBRARY GENERAL PUBLIC LICENSE Version 2, June 1991 Copyright (C) "
+    },
+    {
+      "file": "input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/WebKit/LGPL License.txt",
+      "line": 1,
+      "code": "word: simply",
+      "detail": "GNU LIBRARY GENERAL PUBLIC LICENSE Version 2, June 1991 Copyright (C) "
+    },
+    {
+      "file": "input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/WebKit/LGPL License.txt",
+      "line": 1,
+      "code": "voice: you can",
+      "detail": "GNU LIBRARY GENERAL PUBLIC LICENSE Versio
