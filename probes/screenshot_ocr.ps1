@@ -8,7 +8,7 @@
 # Usage:
 #   powershell -NoProfile -File probes\screenshot_ocr.ps1                # newest 4
 #   powershell -NoProfile -File probes\screenshot_ocr.ps1 -Count 8
-#   powershell -NoProfile -File probes\screenshot_ocr.ps1 -Path "C:\...\x.png"
+#   powershell -NoProfile -File probes\screenshot_ocr.ps1 -Path "<home>\...\x.png"
 #
 # Lines are emitted in OCR reading order, one text line per output line, prefixed with the
 # source file name so a claim can cite the capture it came from.
