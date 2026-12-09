@@ -1,0 +1,193 @@
+name: family gates
+
+# The office's own CI. The devkit keeps a workflow under orchestration-devkit/.github,
+# but GitHub only runs workflows at the repository root, so this is the one that runs.
+#
+# Five jobs, each on a push to the branch and on a pull request to it:
+#   build-and-test  the devkit builds in release and its tests and selftest run
+#   prose-gate      the family gate of record at a pinned sha over the repo's prose
+#   secrets-gate    the tree and the full history for keys, tokens and private keys
+#   path-rule       no tracked act script carries a C: or temp path the register forbids
+#   write-door      a changed project source file has a door receipt
+
+on:
+  push:
+    branches:
+      - fbdh-002-desk-session-collab-origin
+  pull_request:
+    branches:
+      - fbdh-002-desk-session-collab-origin
+
+permissions:
+  contents: read
+  security-events: write
+
+env:
+  # The gate of record, pinned by commit sha so a branch move cannot change it.
+  # This is prose-fundamentals HEAD on 2026-12-09, the copy the devkit's
+  # devkit/prose.py calls as <family>/prose-fundamentals/tools/family_prose_gate.py.
+  PROSE_PIN: 1d29692c3fff474da799a5f88d4655970e4f8bf4
+  BRANCH: fbdh-002-desk-session-collab-origin
+
+jobs:
+  build-and-test:
+    name: build and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: orchestration-devkit
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: gpui system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libssl-dev libxkbcommon-dev \
+            libwayland-dev libvulkan-dev libasound2-dev
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: orchestration-devkit
+
+      - name: build release
+        run: cargo build --release
+
+      - name: test
+        run: cargo test --release
+
+      - name: selftest -- every refusal must fire
+        run: cargo run --release -- selftest
+
+  prose-gate:
+    name: prose gate (pinned)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fetch the gate of record at the pin
+        uses: actions/checkout@v4
+        with:
+          repository: alacripose/prose-fundamentals
+          ref: ${{ env.PROSE_PIN }}
+          path: .prose-fundamentals
+
+      - name: verify the pin
+        run: |
+          set -euo pipefail
+          got=$(git -C .prose-fundamentals rev-parse HEAD)
+          if [ "$got" != "$PROSE_PIN" ]; then
+            echo "prose-pin-mismatch: wanted $PROSE_PIN, got $got" >&2
+            exit 1
+          fi
+
+      - name: run the gate over the repo prose
+        run: |
+          set -euo pipefail
+          python3 .prose-fundamentals/tools/family_prose_gate.py --root . --floor 1
+
+  secrets-gate:
+    name: secrets gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: gitleaks over the tree and the full history
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: no private key material is tracked
+        run: |
+          set -euo pipefail
+          if git ls-files --error-unmatch keys/release-a.key keys/release-b.key >/dev/null 2>&1; then
+            echo "private-key-tracked: keys/release-a.key or keys/release-b.key is in the index" >&2
+            exit 1
+          fi
+          hits=$(git grep -nE -- '-----BEGIN [A-Z ]*PRIVATE KEY-----' -- . || true)
+          if [ -n "$hits" ]; then
+            echo "private-key-tracked: a PEM private key is in a tracked file" >&2
+            echo "$hits" >&2
+            exit 1
+          fi
+
+  path-rule:
+    name: path rule
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The collision row logs/authority/2026-12-08-work-in-a-temp-directory-on-c.jsonl:
+      # "No family act runs from a temp directory, and no project artifact or build
+      # output is written to C:. Two Windows-owned exceptions exist: the Schannel key
+      # container and the installed Rust toolchain cache." This job checks the act
+      # scripts and build configs, not the registers: the registers must quote the
+      # collision to record it. The one exception below is the second one: the
+      # build-family.cmd calls the installed MSVC toolchain's vcvars64, which lives on
+      # C: by Microsoft's install and is not family work.
+      - name: no C: or temp path in an act script or build config
+        run: |
+          set -euo pipefail
+          hits=$(git grep -nE 'C:[\\\\/]|/tmp/|AppData/Local/Temp|%TEMP%' -- \
+            '*.sh' '*.bash' '*.ps1' '*.cmd' '*.bat' '*.yml' '*.yaml' '*.toml' '*.workflow' \
+            ':!docs/*' ':!logs/*' ':!runlogs/*' ':!orchestration-devkit/evidence/*' \
+            ':!projects/*/reports/*' ':!projects/*/captures/*' \
+            ':!orchestration-devkit/build-family.cmd' || true)
+          if [ -n "$hits" ]; then
+            echo "path-rule-refused: an act script or build config names C: or a temp path" >&2
+            echo "$hits" >&2
+            exit 1
+          fi
+
+  write-door:
+    name: write door
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # A changed source file under projects/ must appear as an output in a door
+      # receipt under artifacts/receipts/. Files the door cannot reach are named
+      # below with their reason and covered by the prose gate instead.
+      #
+      # The door cannot reach:
+      #   orchestration-devkit/  the kit is its own instrument; the family's
+      #                          probes/office_kit_audit.py states the same exemption
+      #   probes/                the family names the editor the permitted mechanism
+      #                          for probe files, and a probe is never deleted
+      #   docs/ logs/ tickets/ AGENTS*  the owner's registers; the prose gate reads them
+      - name: changed project source has a receipt
+        run: |
+          set -euo pipefail
+          base=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          else
+            base="${{ github.event.before }}"
+          fi
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+            echo "first push: no base to diff, nothing to check"
+            exit 0
+          fi
+          changed=$(git diff --name-only "$base" HEAD -- 'projects/**' \
+            | grep -E '\.(rs|c|cpp|h|hpp|ts|js|mjs|css|html|json|toml)$' || true)
+          if [ -z "$changed" ]; then
+            echo "no changed project source"
+            exit 0
+          fi
+          missing=""
+          for file in $changed; do
+            if ! jq -e --arg p "$file" '[.. | strings | select(. == $p or endswith("/" + $p))] | length > 0' artifacts/receipts/*.json >/dev/null 2>&1; then
+              missing="$missing $file"
+            fi
+          done
+          if [ -n "$missing" ]; then
+            echo "door-receipt-absent: no artifacts/receipts/*.json output names:$missing" >&2
+            exit 1
+          fi
+          echo "every changed project source file is named in a door receipt"
