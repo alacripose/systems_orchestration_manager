@@ -18,6 +18,7 @@ mod page;
 mod player;
 mod stack;
 mod stream;
+mod sweep;
 mod suite;
 mod surface;
 mod transport;
@@ -51,6 +52,10 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     for row in world::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    // The sweep's own rules: the class data file, the sample classes it must resolve and the family path form.
+    for row in sweep::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     for row in pad::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
@@ -70,7 +75,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
 }
 
 /// UTC now, as the family records carry it. Computed here so a record does not depend on a shell date.
-fn utc_now_iso() -> String {
+pub(crate) fn utc_now_iso() -> String {
     let seconds = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|elapsed| elapsed.as_secs())
@@ -330,18 +335,24 @@ fn main() {
         Some("page") => {
             let mut pins = String::new();
             let mut out = String::new();
+            let mut page_name = String::new();
             let mut check = false;
             let mut fixture = String::new();
             // `--audit` applies the same contract to a page another writer rendered, so the rule covers family
             // pages the door did not emit.
             let mut audit = String::new();
+            // With a ticket the page bytes go through `act::write`, so the page write leaves a receipt.
+            let mut ticket = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--pins" => pins = rest.next().cloned().unwrap_or_default(),
                     "--out" => out = rest.next().cloned().unwrap_or_default(),
+                    // A named page from a pins set: `--page sign-in` selects one entry of `pages`.
+                    "--page" => page_name = rest.next().cloned().unwrap_or_default(),
                     "--check" => check = true,
                     "--audit" => audit = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     // A named fixture renders the failure the door must refuse, so the refusal can be run
                     // against real markup instead of being trusted as a branch.
                     "--fixture" => fixture = rest.next().cloned().unwrap_or_default(),
@@ -350,14 +361,54 @@ fn main() {
             }
             if (pins.is_empty() || out.is_empty()) && audit.is_empty() {
                 eprintln!(
-                    "usage: devkit-example page --pins <json> --out <html> [--check] [--fixture surface-without-contour]\n       devkit-example page --audit <html>"
+                    "usage: devkit-example page --pins <json> [--page <name>] --out <html> [--check] [--fixture surface-without-contour]\n       devkit-example page --audit <html>"
                 );
                 std::process::exit(2);
             }
-            let result = if audit.is_empty() {
-                page::run_with(&pins, &out, check, &fixture)
-            } else {
+            let result = if !audit.is_empty() {
                 page::audit(&audit)
+            } else if !ticket.is_empty() {
+                // Render through the page writer, then write the bytes through the act door. The write
+                // returns the digest, and the receipt row records it.
+                match page::render_from_file(&pins, &page_name, &fixture) {
+                    Ok(text) => {
+                        let written = act::write(&out, &text, &ticket);
+                        let held = written["held"].as_bool() == Some(true);
+                        let bytes = written["bytes"].as_u64().unwrap_or(0) as usize;
+                        let digest = written["digest"].as_str().unwrap_or("").to_string();
+                        if held {
+                            let receipt = sweep::receipt(
+                                &ticket,
+                                "page",
+                                serde_json::json!({ "pins": pins, "page": page_name }),
+                                &out,
+                                &digest,
+                                bytes,
+                            );
+                            eprintln!("receipt {}", receipt["digest"].as_str().unwrap_or("absent"));
+                        }
+                        page::PageResult {
+                            held,
+                            refusal: if held { None } else {
+                                Some(written["refusal"].as_str().unwrap_or("write-failed").to_string())
+                            },
+                            path: out.clone(),
+                            bytes,
+                            digest,
+                            state: if held { "page-written-through-the-door".into() } else { "refused".into() },
+                        }
+                    }
+                    Err(refusal) => page::PageResult {
+                        held: false,
+                        refusal: Some(refusal),
+                        path: out.clone(),
+                        bytes: 0,
+                        digest: String::new(),
+                        state: "refused".into(),
+                    },
+                }
+            } else {
+                page::run_with(&pins, &out, check, &fixture, &page_name)
             };
             let answer = serde_json::json!({
                 "held": result.held,
@@ -785,6 +836,45 @@ fn main() {
                 std::process::exit(2);
             }
         },
+        // **The world-model sweep.** It lists the declared roster and the owner's search roots, walks every
+        // project, and writes the index and its page pins through `act::write`. Each write leaves a receipt.
+        Some("sweep") => {
+            let mut roots = sweep::ROOTS_FILE.to_string();
+            let mut classes = sweep::CLASS_FILE.to_string();
+            let mut out = String::new();
+            let mut pins = String::new();
+            let mut ticket = String::new();
+            let mut resume = false;
+            let mut limit = 0usize;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--manifest" | "--roots" => roots = rest.next().cloned().unwrap_or_default(),
+                    "--classes" => classes = rest.next().cloned().unwrap_or_default(),
+                    "--out" => out = rest.next().cloned().unwrap_or_default(),
+                    "--pins" => pins = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--resume" => resume = true,
+                    "--limit" => limit = rest.next().and_then(|value| value.parse().ok()).unwrap_or(0),
+                    _ => {}
+                }
+            }
+            if out.is_empty() || pins.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example sweep --out <index.json> --pins <pins.json> --ticket <id> [--manifest <roots.json>] [--classes <kinds.json>] [--resume] [--limit <n>]");
+                std::process::exit(2);
+            }
+            let answer = sweep::run(&roots, &out, &pins, &classes, &ticket, resume, limit);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                // A refusal names the project or root that caused it, so exit 1 never ends without a cause.
+                let cause = ["project", "root", "path"]
+                    .iter()
+                    .find_map(|key| answer.get(*key).and_then(|value| value.as_str()))
+                    .unwrap_or("unknown");
+                eprintln!("REFUSED sweep: {} at {}", answer["refusal"].as_str().unwrap_or("no-refusal"), cause);
+                std::process::exit(1);
+            }
+        }
         _ => surface::run(),
     }
 }
