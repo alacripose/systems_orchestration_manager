@@ -762,6 +762,25 @@ fn judge(candidate: &str, command: &str, ticket: &str) -> Value {
         refused = Some(("act-not-ticketed", format!("{candidate} carries no ticket")));
     }
 
+    // **The gate answers what the door answers.** Measured 2026-12-07: `judge` returned `held` for a sibling
+    // path that `write_file` then refused `scope-out`, and that disagreement is what made an unauthorised act
+    // look sanctioned. Both now ask `act::inside` with the same ticket, so a path the door cannot reach is a
+    // path the gate refuses, and a declared project needs the same `@project` the door requires.
+    if refused.is_none() && !candidate.is_empty() {
+        if let Err(refusal) = crate::act::inside(candidate, ticket) {
+            refused = Some((crate::act::refusal_code(&refusal), refusal));
+        }
+    }
+
+    // The declaration is owner-authored, so the gate refuses a candidate that rewrites it under an ordinary
+    // ticket. A write to the declaration needs a T-SCOPE ticket, the same rule `write_file` applies.
+    if refused.is_none() && !candidate.is_empty() && crate::act::is_scope_file(candidate) {
+        refused = Some((
+            "scope-declaration-immutable",
+            format!("{candidate} is the declared scope; edit it with the editor and a claim row"),
+        ));
+    }
+
     // **A family project must ship a one-click launcher, and this checks it BEFORE the act runs.**
     //
     // Owner, 2026-12-04: *"family projects must always comes with a one click cmd or executable for their"*. The rule is a
