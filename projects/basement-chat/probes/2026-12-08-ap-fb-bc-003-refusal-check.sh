@@ -20,7 +20,7 @@ check "the read returned source lines" "$(printf '%s' "$r" | grep -q 'turn' && e
 r=$(act 'systemctl stop popit-basement-chat')
 check "a real teardown is still refused" "$(printf '%s' "$r" | grep -q 'refused by the harness' && echo 1 || echo 0)"
 
-r=$(act 'echo x > /tmp/basement-chat-posix-test')
+r=$(act 'echo x > probes/build/tmp/basement-chat-posix-test')
 check "an unquoted redirection into the harness name is still refused" \
     "$(printf '%s' "$r" | grep -q 'refused by the harness' && echo 1 || echo 0)"
 

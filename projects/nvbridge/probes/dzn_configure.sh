@@ -7,14 +7,14 @@
 # lines so the next missing thing is visible rather than buried in a thousand-line log.
 set -u
 SRC=/srv/nvbridge/mesa-mesa-25.0.7
-LOG=/tmp/nvbridge-configure.log
+LOG=probes/build/tmp/nvbridge-configure.log
 
 echo "=== install remaining deps ==="
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
     libdrm-dev libudev-dev libsensors-dev libxml2-dev libelf-dev libclc-17-dev \
-    > /tmp/nvbridge-apt.log 2>&1
+    > probes/build/tmp/nvbridge-apt.log 2>&1
 echo "apt exit: $?"
-tail -2 /tmp/nvbridge-apt.log
+tail -2 probes/build/tmp/nvbridge-apt.log
 
 echo
 echo "=== configure ==="
