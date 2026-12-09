@@ -26,10 +26,11 @@ env:
   # The gate of record, pinned by commit sha so a branch move cannot change it.
   # This is prose-fundamentals HEAD on 2026-12-09, the copy the devkit's
   # devkit/prose.py calls as <family>/prose-fundamentals/tools/family_prose_gate.py.
-  # 0c31290 corrects two read-aloud faults against the 2026-12-01 authority row:
+  # 5599929 continues 0c31290, which corrects two read-aloud faults against the
+  # 2026-12-01 authority row:
   # the generated fixture and audit blocks are structure and are skipped, and a
   # repeated word means a word read twice in a row, not two tokens around a slash.
-  PROSE_PIN: 0c3129030a889211b89d629a0fc7726b2fe90328
+  PROSE_PIN: 559992923a8fec14bfefc5366c0a6e9170511122
   BRANCH: fbdh-002-desk-session-collab-origin
 
 jobs:
@@ -44,7 +45,7 @@ jobs:
       # gpui executables: the link died with exit 1 and no ld message. lld is
       # the Rust-bundled linker's front end and holds far less state. This
       # changes how the binary is linked, not what is built or tested.
-      RUSTFLAGS: -C link-arg=-fuse-ld=lld
+      RUSTFLAGS: -C link-arg=-fuse-ld=lld -C link-arg=-Wl,--no-keep-memory
     steps:
       - uses: actions/checkout@v4
 
@@ -62,7 +63,10 @@ jobs:
           workspaces: orchestration-devkit
 
       - name: build release
-        run: cargo build --release
+        # -v prints the full cc invocation, so if the link fails again the log
+        # shows the linker in use and the message ld printed, not only the
+        # one-line summary rustc ends with.
+        run: cargo build --release -v
 
       - name: test
         run: cargo test --release
