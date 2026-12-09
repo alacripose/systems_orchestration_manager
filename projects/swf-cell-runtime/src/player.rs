@@ -15,13 +15,15 @@
 //!
 //! ## The loop this replaces it with
 //!
-//!     tick = 0
-//!     while the movie is playing and the step budget is not spent:
-//!         run the action record on this tick, with the movie's own objects
-//!         paint this tick
-//!         if a script moved the playhead, go there and mark the visit as script-chosen
-//!         else if the movie is playing, advance one frame
-//!         else stop: the movie has held itself
+//! ```text
+//! tick = 0
+//! while the movie is playing and the step budget is not spent:
+//!     run the action record on this tick, with the movie's own objects
+//!     paint this tick
+//!     if a script moved the playhead, go there and mark the visit as script-chosen
+//!     else if the movie is playing, advance one frame
+//!     else stop: the movie has held itself
+//! ```
 //!
 //! A movie that says `stop` on frame 2 now stops on frame 2. A loader that says `gotoAndPlay(5)` now goes to 5. The
 //! game arrives through its own code, which is what the owner means by the movie's own loader.
@@ -216,7 +218,13 @@ mod tests {
     /// them rather than the renderer counting frames.
     #[test]
     fn the_supplied_loaders_scripts_are_lowered_and_played() {
-        let bytes = std::fs::read("input/swf1.swf").expect("the loader is present");
+        // The loader is not part of this repository. The person running the
+        // test supplies it at the path the variable names.
+        let Ok(path) = std::env::var("SWF_TEST_LOADER") else {
+            println!("SWF_TEST_LOADER is not set, so the supplied-loader test did not run");
+            return;
+        };
+        let bytes = std::fs::read(&path).expect("the loader is readable");
         let movie = crate::swf::open(&bytes).expect("the loader opens");
         assert!(
             !movie.scripts.is_empty(),

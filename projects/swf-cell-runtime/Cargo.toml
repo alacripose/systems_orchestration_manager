@@ -66,7 +66,7 @@ zune-jpeg = "0.4"
 # Depending on it is what the family's *"don't write code if someone else already did it"* rule asks for, and
 # it removes a second authoritative copy of the SWF format — which is exactly how two decoders start to
 # disagree (`family-devkits-do-not-drift`).
-swf-import = { path = "C:/Users/ala/Documents/testport1/crates/swf-import" }
+swf-import = { git = "https://github.com/alacripose/swf-cell-runtime", tag = "legacy-swf-cell-runtime-final" }
 
 [profile.dev]
 opt-level = 1
