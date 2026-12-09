@@ -135,6 +135,7 @@ jobs:
           hits=$(git grep -nE 'C:[\\\\/]|(^|[^A-Za-z0-9_./])/tmp/|AppData/Local/Temp|%TEMP%' -- \
             '*.sh' '*.bash' '*.ps1' '*.cmd' '*.bat' '*.yml' '*.yaml' '*.toml' '*.workflow' \
             ':(exclude)docs/*' ':(exclude)logs/*' ':(exclude)runlogs/*' \
+            ':(exclude)runlogs/publish/*' \
             ':(exclude)orchestration-devkit/evidence/*' \
             ':(exclude)projects/*/reports/*' ':(exclude)projects/*/captures/*' \
             ':(exclude).github/workflows/ci.yml' \
