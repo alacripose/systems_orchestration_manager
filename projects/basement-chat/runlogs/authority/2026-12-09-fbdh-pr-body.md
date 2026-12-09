@@ -14,6 +14,7 @@ FBDH-002 makes the Basement Chat surface refuse an act that does not carry the o
 - Final process 1230344, start `2026-12-09T04:10:02Z`; `/proc/1230344/exe` matches the installed binary.
 - `/` 200; `/index.pins.json` 200 with sha256 `813661718d30e69f64aa6c12f6426d4c09883f01e5daaa6672c15a32ddf748a6`; served `app.js` sha256 `cb0c92c5fb0ccfdc912ad0646c7fd15cdd315d626c15500540344727332038e2` with the sign-in card.
 - No session `401 desk-signin-required`; one-time code `200` owner session; role `system` `403 role-not-authorized`; unsigned collab `400 response-unsigned`; stop `403 stop-instruction-refused`; benign collab `200 {"speaker":"desk","turn":null}`; `owner_auth_rows=0`.
+- Those five auth checks ran on process 1230122 with the same binary; the final process 1230344 was re-measured for page, pins, binary hash and the no-session 401.
 
 ## Install path
 
@@ -23,4 +24,4 @@ The signed `popit-call` driver installed the page as user `alacrity` (`cp_exit=0
 
 The workflow builds the committed source with OpenSSL and sqlite and runs the same five checks against a fresh 127.0.0.1:8453 instance.
 
-Worktree commit `759162c` on `fbdh-002-desk-session-collab-origin` in `F:/Documents/systems_orchestration_manager`; this branch is that project subtree.
+Worktree commit `6b021d6` on `fbdh-002-desk-session-collab-origin` in `F:/Documents/systems_orchestration_manager`; this branch is that project subtree.
