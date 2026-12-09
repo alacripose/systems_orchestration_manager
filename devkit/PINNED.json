@@ -1,0 +1,68 @@
+{
+  "schema": "popit.devkit-pin/1",
+  "pinned_at": "2026-12-01T22:09:35+00:00",
+  "source": "F:\\Documents\\popit-shell\\tools\\cua_devkit",
+  "modules": [
+    {
+      "name": "__init__.py",
+      "bytes": 107,
+      "digest": "blake3:71024ea760dcd1dc20db8656aa2ce88487362e8bfecf139f7f3e67d0cb5735f9"
+    },
+    {
+      "name": "context.py",
+      "bytes": 2740,
+      "digest": "blake3:578d208a875f9fd4805583a635d9971c7b57ec77171a43cba96ac6bbde194690"
+    },
+    {
+      "name": "debian.py",
+      "bytes": 15446,
+      "digest": "blake3:ecdf4925560244a9b7e31b7704554f3efcd9ec13b4bc226662c26652ac97cf37"
+    },
+    {
+      "name": "dispatch.py",
+      "bytes": 7567,
+      "digest": "blake3:aebd8ced0a375202e8deb12f2c6c6f4d5e07a5d75593e4b93cf4d586d654ba17"
+    },
+    {
+      "name": "harness.py",
+      "bytes": 3355,
+      "digest": "blake3:cc951842023851954749b62d69c66cb311b84ea8f16ea669f69b207d10281ed3"
+    },
+    {
+      "name": "ledger.py",
+      "bytes": 11052,
+      "digest": "blake3:687a69a488ed7b15f3a184efa809b2764f9e74387d195c5329be299c60131a89"
+    },
+    {
+      "name": "pin.py",
+      "bytes": 3822,
+      "digest": "blake3:6c7b2dceb5e6196dd0209a36fce294b1e290e78aa7d26e2d96c9028ea2754fde"
+    },
+    {
+      "name": "prose.py",
+      "bytes": 2427,
+      "digest": "blake3:c4221f359581a8573d0e7d5734b07bc75a0be076d872b9c1b4e2fdf8c2a48b6d"
+    },
+    {
+      "name": "reproduce.py",
+      "bytes": 16286,
+      "digest": "blake3:91ae4102b8f1e750ee454224a9bbaf250cf7716b41ccbffbc9d54bca2db68267"
+    },
+    {
+      "name": "setup_baseline.py",
+      "bytes": 1979,
+      "digest": "blake3:ca45c9eec490d8f1970bf7875a934718eb3b62c252da2f48d251b32007bba776"
+    },
+    {
+      "name": "surface.py",
+      "bytes": 6771,
+      "digest": "blake3:35cbbdec542b99f775bdc4b40f03fcef00b62ed639795cdf8a999c99d7ee3bcc"
+    },
+    {
+      "name": "toolcalls.py",
+      "bytes": 8456,
+      "digest": "blake3:34f9f9d9246ed6e3a76fcfe6d5ce47a4a092bd284572ec79ea2fbea156111cf3"
+    }
+  ],
+  "kit_digest": "blake3:6a248347c48e21127f28a7b863e6fe97c034a8664befc605990a3c19b0b802b8"
+}
