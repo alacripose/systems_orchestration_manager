@@ -134,9 +134,10 @@ jobs:
           set -euo pipefail
           hits=$(git grep -nE 'C:[\\\\/]|/tmp/|AppData/Local/Temp|%TEMP%' -- \
             '*.sh' '*.bash' '*.ps1' '*.cmd' '*.bat' '*.yml' '*.yaml' '*.toml' '*.workflow' \
-            ':!docs/*' ':!logs/*' ':!runlogs/*' ':!orchestration-devkit/evidence/*' \
-            ':!projects/*/reports/*' ':!projects/*/captures/*' \
-            ':!orchestration-devkit/build-family.cmd' || true)
+            ':(exclude)docs/*' ':(exclude)logs/*' ':(exclude)runlogs/*' \
+            ':(exclude)orchestration-devkit/evidence/*' \
+            ':(exclude)projects/*/reports/*' ':(exclude)projects/*/captures/*' \
+            ':(exclude)orchestration-devkit/build-family.cmd' || true)
           if [ -n "$hits" ]; then
             echo "path-rule-refused: an act script or build config names C: or a temp path" >&2
             echo "$hits" >&2
