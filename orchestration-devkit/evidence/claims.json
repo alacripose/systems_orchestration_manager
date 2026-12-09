@@ -1,6 +1,6 @@
 {
   "schema": "devkit.claims/1",
-  "updated_at": "2026-12-03T23:20:11.982Z",
+  "updated_at": "2026-12-07T23:58:00Z",
   "rule": "A writer edits only its own paths. A cross-boundary edit needs a claim here, a handoff row, and the digest before and after.",
   "claims": [
     {
@@ -48,6 +48,15 @@
       ],
       "since": "2026-12-03T23:10:00Z",
       "note": "cross-boundary, taken late and recorded as such: the nvbridge record moved into nvbridge/ so projects/swf-cell-runtime can import it; src/nvbridge.rs and src/envelope.rs re-export it and Cargo.toml adds the path. The edits landed before this row was written, which is the collision evidence/ledger.jsonl seq 54 records. Handoff row appended to evidence/handoff.jsonl."
+    },
+    {
+      "owner": "buffy",
+      "paths": [
+        "src/act.rs",
+        "scope/"
+      ],
+      "since": "2026-12-07T23:58:00Z",
+      "note": "the declared project scope and the run_script boundary. inside() gains the ticket, a declared root is admitted only for a ticket naming that project, and run refuses interpreters, transports and path arguments that resolve outside the office. Claimed before the edit. Design: tickets/DEVKIT-0001-declared-project-scope.md."
     }
   ]
 }
