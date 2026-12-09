@@ -109,10 +109,12 @@ impl Writer {
 /// and a `MoveTo` does not reset it"*, and that was the wrong convention — the sentence described the fault in the reader
 /// rather than the format. A `StyleChange` `MoveTo` carries an absolute point:
 ///
-///     ruffle/swf/src/shapes/read.rs:263-267
-///     let move_x = bits.read_sbits_twips(num_bits)?;
-///     let move_y = bits.read_sbits_twips(num_bits)?;
-///     Some(Point::new(move_x, move_y))
+/// ```text
+/// ruffle/swf/src/shapes/read.rs:263-267
+/// let move_x = bits.read_sbits_twips(num_bits)?;
+/// let move_y = bits.read_sbits_twips(num_bits)?;
+/// Some(Point::new(move_x, move_y))
+/// ```
 ///
 /// and both of Ruffle's consumers assign it rather than adding: `cursor = *move_to` in `calculate_shape_bounds`
 /// (`render/src/shape_utils.rs:76`) and `self.cursor = *move_to` in the tessellator (`:435`). Only the EDGE records carry

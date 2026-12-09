@@ -55,26 +55,30 @@ fn main() {
 
     println!("  this renderer's painter, per frame");
     println!(
-        "  {:>5} {:>7} {:>7} {:>7} {:>8} {:>8} {:>7} {:>6} {:>9}",
-        "frame", "placed", "painted", "loops", "unpaint", "missing", "holder", "recur", "pixels"
+        "  {:>5} {:>7} {:>7} {:>7} {:>8} {:>8} {:>7} {:>9} {:>8}",
+        "frame", "placed", "painted", "loops", "unpaint", "missing", "holder", "mask-hid", "pixels"
     );
     let mut worst: Vec<(usize, usize, usize)> = Vec::new();
+    let mut masked_total = 0usize;
     for index in 0..movie.frames.len() {
         let mut canvas = swf_cell_runtime::raster::Canvas::new(width.max(1), height.max(1), movie.background);
         let report = swf_cell_runtime::display::paint(&movie, index, &mut canvas);
+        masked_total += report.masks_hidden;
         println!(
-            "  {index:>5} {:>7} {:>7} {:>7} {:>8} {:>8} {:>7} {:>6} {:>9}",
+            "  {index:>5} {:>7} {:>7} {:>7} {:>8} {:>8} {:>7} {:>9} {:>8}",
             report.placements,
             report.shapes_painted,
             report.loops_painted,
             report.loops_unpainted,
             report.characters_missing,
             report.placeholders,
-            report.recursion_refused,
+            report.masks_hidden,
             report.pixels
         );
         worst.push((index, report.placements, report.shapes_painted));
     }
+    println!();
+    println!("  placements a mask withheld, summed over every frame: {masked_total}");
 
     // The frame that drew the least of what it placed is the one worth naming.
     let worst_frame = worst

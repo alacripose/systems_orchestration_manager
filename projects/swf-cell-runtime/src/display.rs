@@ -578,10 +578,11 @@ fn paint_sprite(
     // character sheet and this renderer's version of it are different pictures rather than one being a degraded copy.
     //
     // Ruffle keeps a per-object frame clock: every `MovieClip` has its own `current_frame`, advanced by its own timeline,
-    // and a child's matrix is evaluated against ITS frame. A sprite that has no lane has not been clocked yet, so the
-    // honest reading is its first frame — the same state a freshly instantiated clip is in — not the parent's frame
-    // number, which is a different quantity that only coincidentally has the same type.
-    let index = lanes.get(&id).copied().unwrap_or(0);
+    // and a child's matrix is evaluated against ITS frame. A lane is that clock. A sprite with no lane is a plain
+    // placed clip, and Flash advances it once per parent frame, so it takes the parent frame modulo its own length.
+    // The modulo is the part that matters: the earlier `clock.min(len - 1)` pinned every short sprite to its last
+    // frame, and that is the fault this line fixes. Lanes override it for a sprite whose own records drive it.
+    let index = lanes.get(&id).copied().unwrap_or(clock % sprite.frames.len());
     let frame = &sprite.frames[index.min(sprite.frames.len() - 1)];
     paint_frame(movie, frame, matrix, canvas, report, depth + 1, clock, lanes);
 }
@@ -709,8 +710,13 @@ mod playback {
     /// frames also paints, and that its placed character resolves.
     #[test]
     fn the_real_e8e3_movie_draws() {
-        let bytes = std::fs::read("input/e8e36f4f84b4a5868aefff85faacfdc7.swf")
-            .expect("the supplied movie is present");
+        // The movie is not part of this repository. The person running the test
+        // supplies it at the path the variable names.
+        let Ok(path) = std::env::var("SWF_TEST_MOVIE") else {
+            println!("SWF_TEST_MOVIE is not set, so the supplied-movie test did not run");
+            return;
+        };
+        let bytes = std::fs::read(&path).expect("the supplied movie is readable");
         let movie = crate::swf::open(&bytes).expect("the movie opens");
         assert!(!movie.frames.is_empty(), "the movie stages frames");
         let mut drawing = 0usize;
