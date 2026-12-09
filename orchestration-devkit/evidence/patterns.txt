@@ -1,4 +1,4 @@
 # The rule of three, as counted instances. Written by `devkit-example note`.
 # Format: <pattern> <count>. A third count refuses the act that would add the next copy.
 a colour count used to answer three different questions 2
-selftest probe pattern 5
+selftest probe pattern 122
