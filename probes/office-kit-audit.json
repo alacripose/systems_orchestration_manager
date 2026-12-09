@@ -2,11 +2,11 @@
   "schema": "popit.office-kit-audit/1",
   "ledger": {
     "path": "F:/Documents/systems_orchestration_manager/runlogs/cua-devkit/ledger.jsonl",
-    "rows": 1007,
-    "head": "blake3:0a54f1e4c2aeab66f9e9242b1891f4a25b29cbf0876ab2dfae2f54f1bf726810",
+    "rows": 1012,
+    "head": "blake3:a7d6076e724a23f1ba90d5d22045e7b0b67b729b95fb6685a3380590234545c4",
     "by_kind": {
-      "act": 467,
-      "call": 520,
+      "act": 468,
+      "call": 524,
       "collision": 18,
       "retraction": 1,
       "turn": 1
@@ -16,25 +16,25 @@
     {
       "check": "kit chain unbroken",
       "ok": true,
-      "detail": "1007 rows, head blake3:0a54f1e4c2aeab66f9e",
+      "detail": "1012 rows, head blake3:a7d6076e724a23f1ba9",
       "code": "kit-chain-broken"
     },
     {
       "check": "the office's acts are in the chain",
       "ok": true,
-      "detail": "act=467 call=520",
+      "detail": "act=468 call=524",
       "code": "office-acts-absent"
     },
     {
       "check": "every project file has a kit receipt",
       "ok": false,
-      "detail": "255 accounted, 313 unaccounted: ['projects/cua_clientside_control/docs/HALO-CURSOR.md', 'projects/cua_clientside_control/framework/.gitignore', 'projects/cua_clientside_control/framework/Cargo.lock', 'projects/cua_clientside_control/framework/gater-err.log']",
+      "detail": "256 accounted, 3247 unaccounted: ['projects/basement-chat/.gitignore', 'projects/basement-chat/agreements/AP-BC-001-acceptance.md', 'projects/basement-chat/agreements/AP-BC-001-schedule-4.md', 'projects/basement-chat/agreements/AP-BC-001-v2.0.md']",
       "code": "act-outside-kit"
     },
     {
       "check": "each project holds kit-written files",
-      "ok": true,
-      "detail": "3 project(s)",
+      "ok": false,
+      "detail": "5 project(s), no receipts: ['basement-chat', 'swf-cell-runtime']",
       "code": "project-without-kit-receipts"
     },
     {
@@ -44,10 +44,11 @@
       "code": "collision-record-lost"
     }
   ],
-  "passed": 4,
+  "passed": 3,
   "total": 5,
   "refused": [
-    "act-outside-kit"
+    "act-outside-kit",
+    "project-without-kit-receipts"
   ],
   "state": "refused",
   "probe_dir_exemption": {
@@ -55,5 +56,5 @@
     "why": "probe files are authored with the editor, which the family names as the permitted mechanism; the kit governs acts on a project, not the authorship of the instrument that performs them",
     "counts_as_bypass": false
   },
-  "digest": "blake3:74882cedb9cc317a58bfb3ee0373d5fbf2b5862eb76160fcd2e889d6a343600e"
+  "digest": "blake3:bd1521dcd81c59bf4781f3fd16ca80402cd470eaf8d42bcdb7337413aa308ac0"
 }
