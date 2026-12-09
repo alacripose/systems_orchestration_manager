@@ -52,6 +52,9 @@ struct Rule {
     name_any: Vec<String>,
     path_any: Vec<String>,
     ext: Vec<String>,
+    /// A rule that carries both a name and an extension list can require both. Without this, a probe rule
+    /// that lists `py` claims every Python file in the family, which is the fault this field corrects.
+    require_all: bool,
 }
 
 struct Classes {
@@ -98,6 +101,7 @@ fn load_classes(path: &str) -> Result<Classes, String> {
             name_any: strings(row.get("name_any")),
             path_any: strings(row.get("path_any")),
             ext: strings(row.get("ext")),
+            require_all: row.get("match").and_then(Value::as_str) == Some("all"),
         });
     }
     if rules.is_empty() {
@@ -127,9 +131,16 @@ fn classify(relative: &str, classes: &Classes) -> String {
         .unwrap_or("")
         .to_string();
     for rule in &classes.rules {
-        let hit = rule.ext.iter().any(|value| value.trim_start_matches('.') == ext)
-            || rule.name_any.iter().any(|value| words.iter().any(|word| word == value))
-            || rule.path_any.iter().any(|value| lower.contains(value));
+        let by_name = rule.name_any.iter().any(|value| words.iter().any(|word| word == value));
+        let by_ext = rule.ext.iter().any(|value| value.trim_start_matches('.') == ext);
+        let by_path = rule.path_any.iter().any(|value| lower.contains(value));
+        let hit = if rule.require_all && !rule.name_any.is_empty() && !rule.ext.is_empty() {
+            // The name and the extension must both agree. `family_project_audit.py` is a probe;
+            // `family_union.py` and `income_core.py` are code, even though they sit under `probes/`.
+            by_name && by_ext
+        } else {
+            by_name || by_ext || by_path
+        };
         if hit {
             return rule.kind.clone();
         }
@@ -313,10 +324,10 @@ fn discover(root: &Path, depth: usize, limit: usize, found: &mut Vec<PathBuf>, s
 
 /// Every wait in this module has a ceiling. A family root can be large, asleep or on a share, and a
 /// command that waits on it forever is the fault this module was rewritten for.
-const GIT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(5);
-const PROJECT_DEADLINE: std::time::Duration = std::time::Duration::from_secs(180);
+const GIT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(60);
+const PROJECT_DEADLINE: std::time::Duration = std::time::Duration::from_secs(900);
 /// The discovery budget for one search root. The last logged entry names whatever stopped it.
-const DISCOVERY_BUDGET: std::time::Duration = std::time::Duration::from_secs(45);
+const DISCOVERY_BUDGET: std::time::Duration = std::time::Duration::from_secs(180);
 const MAX_FILE_BYTES: u64 = 512 * 1024 * 1024;
 
 fn log_line(text: &str) {
@@ -744,7 +755,33 @@ type Totals = BTreeMap<String, (u64, u64)>;
 
 /// Turn the parts into the index body. Two passes: the first counts, the second copies row text. The rows
 /// of a part are copied as text, so the whole index never has to exist as parsed values at once.
-fn rollup(parts: &[Value], ticket: &str, roots_path: &str, class_path: &str, parts_file: &str,
+/// The inverse of `display_path`, for a part that already names its project by the family form.
+fn undisplay_path(text: &str) -> PathBuf {
+    for (shown, real) in [
+        ("<home>/", "C:/Users/ala/"),
+        ("<legacy-home>/", "D:/Users/alacrity/"),
+        ("<drive-F>/", "F:/"),
+    ] {
+        if let Some(rest) = text.strip_prefix(shown) {
+            return PathBuf::from(format!("{real}{rest}"));
+        }
+    }
+    PathBuf::from(text)
+}
+
+/// Reclassify a row from its relative path, so a class-file correction applies without a re-walk.
+fn reclassify(row: &mut Value, classes: &Classes) {
+    let kind = row["kind"].as_str().unwrap_or("other").to_string();
+    if kind == "symlink" {
+        return;
+    }
+    let rel = row["rel"].as_str().unwrap_or("").to_string();
+    if !rel.is_empty() {
+        row["kind"] = json!(classify(&rel, classes));
+    }
+}
+
+fn rollup(parts: &[Value], classes: &Classes, ticket: &str, roots_path: &str, class_path: &str, parts_file: &str,
           complete: bool, remaining: usize) -> Value {
     let mut project_rows: Vec<Value> = Vec::new();
     let mut by_kind: Totals = BTreeMap::new();
@@ -762,7 +799,8 @@ fn rollup(parts: &[Value], ticket: &str, roots_path: &str, class_path: &str, par
         let machine = project["machine"].as_str().unwrap_or("").to_string();
         let mut count = 0u64;
         let mut bytes = 0u64;
-        for row in part["rows"].as_array().cloned().unwrap_or_default() {
+        for mut row in part["rows"].as_array().cloned().unwrap_or_default() {
+            reclassify(&mut row, classes);
             let kind = row["kind"].as_str().unwrap_or("other").to_string();
             let row_bytes = row["bytes"].as_u64().unwrap_or(0);
             count += 1;
@@ -829,7 +867,8 @@ fn rollup(parts: &[Value], ticket: &str, roots_path: &str, class_path: &str, par
     // a second parsed copy of the whole index in memory.
     let mut rows_text = String::new();
     for part in parts {
-        for row in part["rows"].as_array().cloned().unwrap_or_default() {
+        for mut row in part["rows"].as_array().cloned().unwrap_or_default() {
+            reclassify(&mut row, classes);
             if !rows_text.is_empty() {
                 rows_text.push(',');
             }
@@ -853,7 +892,7 @@ fn rollup(parts: &[Value], ticket: &str, roots_path: &str, class_path: &str, par
 /// the index and the page pins. Every project is flushed before the next starts, so a stopped run leaves a
 /// file `--resume` can continue from.
 pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, ticket: &str,
-           resume: bool, limit: usize) -> Value {
+           resume: bool, limit: usize, redo_partial: bool) -> Value {
     if ticket.trim().is_empty() {
         return json!({ "held": false, "refusal": "act-not-ticketed: a sweep is an act and needs a ticket" });
     }
@@ -876,7 +915,7 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
     let mut projects: BTreeMap<String, Project> = BTreeMap::new();
     let mut found_by_listing: Vec<String> = Vec::new();
     let mut discovery_notes: Vec<Value> = Vec::new();
-    for (root, machine, depth) in &roots {
+    for (root, machine, depth) in roots.iter().filter(|_| !redo_partial) {
         log_line(&format!("root {} machine {machine} budget {}s", display_path(root), DISCOVERY_BUDGET.as_secs()));
         let mut found = Vec::new();
         let mut seen = BTreeSet::new();
@@ -920,7 +959,24 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
         let key = project.root.to_string_lossy().replace('\\', "/").to_lowercase();
         projects.entry(key).or_insert_with(|| project.clone());
     }
-    let mut projects: Vec<Project> = projects.into_values().collect();
+    let mut projects: Vec<Project> = if redo_partial {
+        // Only the projects whose last walk stopped. Their rows are already in the parts file.
+        parts
+            .values()
+            // One retry per project. A project that still stops after the raised deadline keeps its rows
+            // and does not block the projects behind it.
+            .filter(|part| part["project"]["state"] == "timed-out"
+                && part["project"]["attempts"].as_u64().unwrap_or(0) < 1)
+            .map(|part| Project {
+                name: part["project"]["name"].as_str().unwrap_or("project").to_string(),
+                root: undisplay_path(part["project"]["root"].as_str().unwrap_or("")),
+                machine: part["project"]["machine"].as_str().unwrap_or("windows").to_string(),
+                declared: true,
+            })
+            .collect()
+    } else {
+        projects.into_values().collect()
+    };
     projects.extend(debian.iter().cloned());
     let nested: BTreeSet<String> = projects
         .iter()
@@ -937,7 +993,8 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
             display_path(&project.root)
         };
         let key = part_key(&shown_root, &project.name);
-        if parts.contains_key(&key) {
+        // A redo run exists to walk a recorded project again, so the record is not a reason to skip it.
+        if !redo_partial && parts.contains_key(&key) {
             if project.machine != "debian" {
                 let revision = parts[&key]["project"]["revision"].as_str().unwrap_or("no-revision");
                 let part_digest = parts[&key]["digest"].as_str().unwrap_or("no-digest");
@@ -1081,6 +1138,7 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
         let count = sweep.rows.len();
         let bytes: u64 = sweep.rows.iter().filter_map(|row| row["bytes"].as_u64()).sum();
         unreadable.extend(sweep.unreadable.iter().cloned());
+        let attempts = parts.get(&key).and_then(|part| part["project"]["attempts"].as_u64()).unwrap_or(0) + 1;
         let mut part = json!({
             "schema": "popit.world-model-sweep-part/1",
             "at": crate::utc_now_iso(),
@@ -1089,6 +1147,7 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
                 "root": shown_root,
                 "machine": project.machine,
                 "state": if timed_out { "timed-out" } else { "swept" },
+                "attempts": attempts,
                 "declared": project.declared,
                 "revision": git.head,
                 "remote": git.remote,
@@ -1138,7 +1197,8 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
             parts.insert(key, notes);
         }
     }
-    let remaining = projects
+    // Remaining means two things: a project never reached, and a project whose last walk stopped.
+    let unrecorded = projects
         .iter()
         .filter(|project| {
             let shown_root = if project.machine == "debian" {
@@ -1149,6 +1209,8 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
             !parts.contains_key(&part_key(&shown_root, &project.name))
         })
         .count();
+    let partial = parts.values().filter(|part| part["project"]["state"] == "timed-out").count();
+    let remaining = unrecorded + partial;
     let complete = remaining == 0;
     if !complete {
         let listed = projects
@@ -1166,7 +1228,7 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
         log_line(&format!("remaining {}: {}", remaining, listed.join(", ")));
     }
     let all_parts: Vec<Value> = parts.into_values().collect();
-    let body = rollup(&all_parts, ticket, roots_path, class_path, &parts_file, complete, remaining);
+    let body = rollup(&all_parts, &classes, ticket, roots_path, class_path, &parts_file, complete, remaining);
     let index_text = serde_json::to_string_pretty(&body).unwrap_or_default();
     let index_digest = digest(&index_text);
     let written = act::write(out_path, &index_text, ticket);
@@ -1241,7 +1303,7 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
         },
         "blocks": [
             { "type": "paragraph", "text": format!(
-                "This page is emitted by the devkit page writer from the sweep of {}. The index carries every artifact row with its path, project, machine, git pin, size and BLAKE3 digest. The sweep reports {} artifacts in {} projects, {} paths it could not read, and {} projects still to sweep.",
+                "This page is emitted by the devkit page writer from the sweep of {}. The index carries every artifact row with its path, project, machine, git pin, size and BLAKE3 digest. The sweep reports {} artifacts in {} projects, {} paths it could not read, and {} projects still to sweep. The digests are BLAKE3 from the sweep. No Ed25519 signature was made or checked for this index.",
                 crate::utc_now_iso(), body["totals"]["artifacts"], body["totals"]["projects"],
                 body["totals"]["unreadable"], remaining) },
             table("Totals by machine", &["machine", "artifacts", "bytes"], machine_rows),
@@ -1313,6 +1375,10 @@ pub fn selftest() -> Vec<CheckRow> {
             ("artifacts/witness/witness.json", "witness"),
             ("logs/authority/row.jsonl", "evidence"),
             ("docs/x.pdf", "document"),
+            // A probe rule that lists a code extension must not claim a plain code file.
+            ("probes/family_union.py", "code"),
+            ("income-engine/income_core.py", "code"),
+            ("probes/family_project_audit.py", "audit-probe"),
         ];
         let misses: Vec<&str> = samples.iter()
             .filter(|(path, kind)| classify(path, classes) != *kind)
