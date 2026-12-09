@@ -80,7 +80,9 @@ jobs:
         run: |
           free -m
           echo '--- last 120 lines ---'
-          tail -120 build.log || true
+          wc -l build.log || true
+          awk 'length > 1000 { print "long-line", NR, length }' build.log || true
+          tail -120 build.log | cut -c1-240 || true
           echo '--- linker and error lines ---'
           grep -nE 'undefined reference|cannot find|collect2|error:|ld returned|No space|Killed' build.log || true
           echo '--- time ---'
