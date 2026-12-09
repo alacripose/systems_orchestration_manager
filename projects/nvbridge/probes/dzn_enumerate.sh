@@ -41,21 +41,21 @@ echo "=== 3. ask the loader (dzn only) ==="
 command -v vulkaninfo >/dev/null || sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq vulkan-tools >/dev/null 2>&1
 export VK_ICD_FILENAMES="$ICD"
 export VK_LOADER_DEBUG=error
-vulkaninfo --summary > /tmp/vk-summary.txt 2>/tmp/vk-err.txt
+vulkaninfo --summary > probes/build/tmp/vk-summary.txt 2>probes/build/tmp/vk-err.txt
 VKRC=$?
 echo "vulkaninfo exit: $VKRC"
 if [ $VKRC -ne 0 ]; then
-  echo "--- loader errors ---"; head -6 /tmp/vk-err.txt
+  echo "--- loader errors ---"; head -6 probes/build/tmp/vk-err.txt
 fi
-sed -n '1,40p' /tmp/vk-summary.txt
+sed -n '1,40p' probes/build/tmp/vk-summary.txt
 
 echo
 echo "=== 4. the gate: structured fields only ==="
 # A physical device is a `deviceName` line that is NOT a software rasteriser. Substring-matching the
 # raw log is what produced the false HELD, so this reads the summary's own fields.
-DEVS=$(grep -E '^\s*deviceName' /tmp/vk-summary.txt | sed 's/.*= *//' | sort -u)
-DRIVERS=$(grep -E '^\s*driverName' /tmp/vk-summary.txt | sed 's/.*= *//' | sort -u)
-DRIVERID=$(grep -E '^\s*driverID' /tmp/vk-summary.txt | sed 's/.*= *//' | sort -u)
+DEVS=$(grep -E '^\s*deviceName' probes/build/tmp/vk-summary.txt | sed 's/.*= *//' | sort -u)
+DRIVERS=$(grep -E '^\s*driverName' probes/build/tmp/vk-summary.txt | sed 's/.*= *//' | sort -u)
+DRIVERID=$(grep -E '^\s*driverID' probes/build/tmp/vk-summary.txt | sed 's/.*= *//' | sort -u)
 echo "deviceName: ${DEVS:-<none>}"
 echo "driverName: ${DRIVERS:-<none>}"
 echo "driverID:   ${DRIVERID:-<none>}"
