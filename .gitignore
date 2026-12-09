@@ -51,3 +51,14 @@ orchestration-devkit/reports/
 # The publish cargo target is a build output with paths too long for git, and g*.txt are staging lists.
 runlogs/publish/cargo-target/
 runlogs/g*.txt
+
+# Publish worktrees, staging dirs, vendored ruffle archives and generated root files are not family source.
+.publish/
+.work/
+docs/ruffle-master/
+docs/ruffle-*.zip
+runlogs/publish/nvbridge/
+runlogs/publish/popit-shell-*/
+workspace.transcript.jsonl
+workspace.last-frame.json
+reports/*.png
