@@ -386,7 +386,7 @@ async function identity() {
   return data;
 }
 
-// The chat is the owner's desk, not a public post. A browser with no live session goes to the account page;
+// The chat belongs to the account on this machine, not a public post. A browser with no live session goes to the account page;
 // it is never asked for a startup code, and no sign-in markup is built here. The session cookie is the only
 // thing this page presents, and the server checks it on every read and write.
 function goSignIn() {

@@ -1,0 +1,5 @@
+Use the sh tool for three calls, one per message:
+1. hostname
+2. date -u
+3. pwd
+Before EACH call, write one sentence whose first word in square brackets is your state for that call, and pick a different state for each of the three calls. Say one sentence after each result.

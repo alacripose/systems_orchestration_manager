@@ -1,0 +1,1 @@
+{"command": "DB=/srv/basement-chat/data/chat.db; sqlite3 -line \"$DB\" \"select id,at,role,substr(content,1,700) as content from messages where id between 744 and 775 order by id\" | head -120", "timeout_ms": 120000, "cwd": "/home/alacrity/popit-driver"}

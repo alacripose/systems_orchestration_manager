@@ -1,0 +1,1 @@
+{"command": "ls -l /srv/basement-chat/server/posix/app.js /srv/basement-chat/web/app.js; echo ---grep-posix---; grep -n -i -e cua -e vision -e image /srv/basement-chat/server/posix/app.js | cut -c1-160 | head -20; echo ---diff---; diff /srv/basement-chat/server/posix/app.js /srv/basement-chat/web/app.js | head -30", "timeout_ms": 60000, "cwd": "/home/alacrity/popit-driver"}

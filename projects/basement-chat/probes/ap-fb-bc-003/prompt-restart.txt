@@ -1,0 +1,5 @@
+Use the sh tool for three calls, one call per message, and do not stop early.
+1. sh with: sleep 6; date -u
+2. sh with: hostname
+3. sh with: pwd
+Before each call write one short sentence that says what you will run and why. After each result write one short sentence that says what it returned. Do not finish before all three calls are done.

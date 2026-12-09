@@ -16,7 +16,7 @@
     "sha256_der_hex": "2e267a547dc95945326dfd11908d8263fb0001ff1646f6d2f2a853156a9c75e5"
   },
   "install_routes": ["/install", "/basement-chat.cer", "/ca.cer", "/ca.pem"],
-  "trust": "the server adds this one certificate to the current user's root store at startup; a phone installs the same DER from /basement-chat.cer",
+  "trust": "the POSIX unit loads this certificate and serves the same DER from /basement-chat.cer; it does not install it in any root store. The Windows reference did add it to the current user's root store at startup; the POSIX port does not.",
   "measured": [
     "the kit hash of the served DER equals blake3_der above",
     "openssl x509 -inform DER prints the same SHA-256 as sha256_der_hex",
