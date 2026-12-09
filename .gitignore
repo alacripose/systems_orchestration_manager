@@ -69,3 +69,6 @@ legacy-devkit.zip
 /logs/investigations/
 /reports/
 runlogs/checkouts/
+
+# The published devkit world carries a test private key; no key belongs in history.
+runlogs/publish/*/world/state/*.key
