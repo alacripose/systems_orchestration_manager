@@ -25,3 +25,8 @@ target-lattice/
 *.spv.tmp
 
 
+
+# Vendored ruffle docs, not family source, and the landing path lists.
+docs/ruffle-0.8.0-windows-x86_64/
+runlogs/landing-uno.txt
+runlogs/landing-all.txt
