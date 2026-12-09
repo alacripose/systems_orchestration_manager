@@ -116,7 +116,7 @@ So there is no `.py` file in this repository, and no script is the entry point. 
 **snippet package**: inert code a typed act reads and evaluates under its own rules. What it forbids is an
 **execution surface**: a process that runs project logic.
 
-An agent may use Python only when all five hold, and each fails by name:
+An agent may use Python only when all five hold. Each fails by name:
 
 | requirement | refusal |
 |---|---|
