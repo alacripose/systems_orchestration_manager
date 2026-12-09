@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c0e11">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Sign in - Basement Chat</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <link rel="stylesheet" href="./controls.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./auth.css">
+</head>
+<body class="auth">
+  <header class="bar surface" data-contour="card">
+    <div class="mark surface" data-contour="card" aria-hidden="true"></div>
+    <div class="title">
+      <h1>Basement Chat</h1>
+      <p id="state" class="state">sign in</p>
+    </div>
+  </header>
+
+  <main class="steps">
+    <section class="auth-card surface" data-contour="card">
+      <h2>Sign in</h2>
+      <p class="auth-intro">Sign in to the owner desk.</p>
+      <p class="auth-error surface" data-contour="card" role="alert" {{error_hidden}}>{{error}}</p>
+      <p class="auth-note surface" data-contour="card" {{notice_hidden}}>{{notice}}</p>
+      <form class="auth-form" method="post" action="/sign-in" autocomplete="off">
+        <label for="username">Username</label>
+        <div class="field surface" data-contour="card">
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="32" value="{{username}}">
+        </div>
+        <label for="password">Password</label>
+        <div class="field surface" data-contour="card">
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="200">
+        </div>
+        <button class="auth-submit popit-button surface" data-contour="card" type="submit">Sign in</button>
+      </form>
+      <p class="auth-alt">
+        <a href="/reset">Forgot password?</a>
+        <a href="/sign-up">Create an account</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="./sign.js"></script>
+  <script src="./contour-audit.js"></script>
+  <script type="module" src="./contour-boot.js"></script>
+</body>
+</html>

@@ -450,3 +450,20 @@ button, .attach, input, textarea { touch-action: manipulation; }
 #account-panel input:focus { outline: none; }
 #account-panel button { margin: 6px 8px 0 0; }
 #account-panel .stamp { color: var(--gold); }
+
+/* The phone shell's header is two rows, never an overlap. The first row is the mark and title; the four
+   account controls wrap below it. The title and the state line may carry a long model name, and a message's
+   stamp may carry the same name, so both break inside their own box instead of pushing into the next one. */
+@media (max-width: 560px) {
+  .bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 14px 10px;
+  }
+  .mark { width: 22px; height: 22px; }
+  .title { flex: 1 1 calc(100% - 30px); }
+  .title h1 { font-size: 14px; }
+  .state { overflow-wrap: anywhere; }
+  .bar .ghost { flex: 0 0 auto; font-size: 10px; padding: 7px 9px; }
+  .stamp { overflow-wrap: anywhere; }
+}
