@@ -1,0 +1,28 @@
+{
+  "url": "https://127.0.0.1:8443/",
+  "engine": "chromium",
+  "mode": "render",
+  "steps": [
+    {
+      "step": "boot_state",
+      "value": "last turn t-968d4c0a8ae9f101b9 did not finish — no row change for 5777s — last update 11:48:02 PM"
+    },
+    {
+      "step": "rows_with_civilian",
+      "value": []
+    },
+    {
+      "step": "rows_with_feeling",
+      "value": []
+    }
+  ],
+  "problems": [
+    "no row carries the civilian name",
+    "no row carries a feeling"
+  ],
+  "summary": {
+    "mode": "render",
+    "civilian_rows": 0,
+    "feeling_rows": 0
+  }
+}
