@@ -1,0 +1,5 @@
+{
+  "schema": "popit.devkit-drift/1",
+  "refused": "devkit-pin-unreadable",
+  "detail": "F:\\Documents\\systems_orchestration_manager\\devkit\\PINNED.json"
+}

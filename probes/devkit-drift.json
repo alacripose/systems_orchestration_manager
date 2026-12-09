@@ -40,8 +40,8 @@
     },
     "pin.py": {
       "pinned": "blake3:6c7b2dceb5e6196dd0209a36fce294b1e290e78aa7d26e2d96c9028ea2754fde",
-      "present": true,
-      "matches": true
+      "present": false,
+      "matches": false
     },
     "prose.py": {
       "pinned": "blake3:c4221f359581a8573d0e7d5734b07bc75a0be076d872b9c1b4e2fdf8c2a48b6d",
@@ -70,7 +70,9 @@
     }
   },
   "drifted": [],
-  "absent": [],
+  "absent": [
+    "pin.py"
+  ],
   "unpinned": [],
   "source_drift": [],
   "checks": [
@@ -94,8 +96,8 @@
     },
     {
       "check": "no pinned module is absent",
-      "ok": true,
-      "detail": "all present",
+      "ok": false,
+      "detail": "pin.py",
       "code": "devkit-module-absent"
     },
     {
@@ -117,9 +119,11 @@
       "code": "devkit-source-drift"
     }
   ],
-  "passed": 7,
+  "passed": 6,
   "total": 7,
-  "refused": [],
-  "state": "held",
-  "digest": "blake3:366f65439fee7448a4db0a5d38749aab7ebd593f7adbf4dcaab3c37b2c54c328"
+  "refused": [
+    "devkit-module-absent"
+  ],
+  "state": "refused",
+  "digest": "blake3:994b6fb176fb1c111a7936403cbf356e9ccc7d2d5429d907beabbfbe8e867352"
 }

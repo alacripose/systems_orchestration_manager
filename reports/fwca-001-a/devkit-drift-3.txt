@@ -1,0 +1,12 @@
+  PASS  the pin carries a kit digest           blake3:6a248347c48e21127f28a7b863e6fe97c034a8664befc6059
+  PASS  the pin names modules                  12 module(s)
+  PASS  no module drifted from its pin         all match
+  FAIL  no pinned module is absent             pin.py
+  PASS  no module is unpinned                  all pinned
+  PASS  the pin's source is reachable          F:\Documents\popit-shell\tools\cua_devkit
+  PASS  the pin's source still matches the pin matches
+
+  state: refused (6/7)
+  refused: ['devkit-module-absent']
+  kit digest: blake3:6a248347c48e21127f28a7b863e6fe97c034a8664befc605990a3c19b0b802b8
+  receipt: F:\Documents\systems_orchestration_manager\probes\devkit-drift.json
