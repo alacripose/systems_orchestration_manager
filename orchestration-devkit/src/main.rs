@@ -845,6 +845,7 @@ fn main() {
             let mut pins = String::new();
             let mut ticket = String::new();
             let mut resume = false;
+            let mut redo_partial = false;
             let mut limit = 0usize;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
@@ -855,15 +856,16 @@ fn main() {
                     "--pins" => pins = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--resume" => resume = true,
+                    "--redo-partial" => redo_partial = true,
                     "--limit" => limit = rest.next().and_then(|value| value.parse().ok()).unwrap_or(0),
                     _ => {}
                 }
             }
             if out.is_empty() || pins.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example sweep --out <index.json> --pins <pins.json> --ticket <id> [--manifest <roots.json>] [--classes <kinds.json>] [--resume] [--limit <n>]");
+                eprintln!("usage: devkit-example sweep --out <index.json> --pins <pins.json> --ticket <id> [--manifest <roots.json>] [--classes <kinds.json>] [--resume] [--redo-partial] [--limit <n>]");
                 std::process::exit(2);
             }
-            let answer = sweep::run(&roots, &out, &pins, &classes, &ticket, resume, limit);
+            let answer = sweep::run(&roots, &out, &pins, &classes, &ticket, resume, limit, redo_partial);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 // A refusal names the project or root that caused it, so exit 1 never ends without a cause.
