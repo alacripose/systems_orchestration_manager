@@ -108,6 +108,15 @@ body {
   color: var(--muted);
   letter-spacing: 0.02em;
 }
+/* The signed-in account, from the session. It is a different line from the machine address in the footer. */
+.who {
+  margin: 3px 0 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
 body[data-key="present"] .state { color: var(--gold); }
 
 .ghost {
@@ -463,7 +472,7 @@ button, .attach, input, textarea { touch-action: manipulation; }
   .mark { width: 22px; height: 22px; }
   .title { flex: 1 1 calc(100% - 30px); }
   .title h1 { font-size: 14px; }
-  .state { overflow-wrap: anywhere; }
+  .state, .who { overflow-wrap: anywhere; }
   .bar .ghost { flex: 0 0 auto; font-size: 10px; padding: 7px 9px; }
   .stamp { overflow-wrap: anywhere; }
 }

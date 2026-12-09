@@ -78,3 +78,7 @@ outside this API." The project's deploy scripts are run on the host as root
 - Install: the same carrier with `install`. User root; `stop_exit=0 install_exit=0 start_exit=0`;
   the unit started process 1230122 at 04:09:16. The code-rotation restart started process 1230344
   at 04:10:02.
+
+## Identity note (2026-12-09)
+
+"owner" in this record means the signed-in account named `owner`. It is not the machine user. The machine is a different identity: the live service runs as `root`, and the signed CUA surface runs as `alacrity`. The app header now reads the account from `GET /api/me` (a signed request) and labels the machine address separately in the footer.
