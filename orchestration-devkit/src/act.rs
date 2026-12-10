@@ -587,6 +587,16 @@ fn claim_for(target: &Path, bytes: &[u8], ticket: &str) -> String {
     format!("write|{}|{}|{}", target.display(), digest_of(bytes), ticket)
 }
 
+/// The claim a caller signs for a write: the exact string `write_with_proof` compares.
+///
+/// The path is resolved first, so the claim names the file the door will write and not the
+/// spelling the caller used. A caller that cannot reach this function has to rebuild the
+/// format by hand, which is how a claim drifts from the check it is meant to satisfy.
+pub fn claim_for_write(path: &str, content: &str, ticket: &str) -> Result<String, String> {
+    let target = inside(path, ticket)?;
+    Ok(claim_for(&target, content.as_bytes(), ticket))
+}
+
 /// List a directory as an act: names, sizes and a digest over the sorted listing.
 pub fn list(path: &str, ticket: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {

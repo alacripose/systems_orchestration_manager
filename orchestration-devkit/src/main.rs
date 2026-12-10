@@ -553,6 +553,76 @@ fn main() {
             }
         }
         // **Content on stdin written through the kit, so a signed envelope is not a shell redirect.**
+        // **One signed write, from the command line.** The content arrives on stdin, the door builds the
+        // claim, signs it with both family keys, verifies it and writes. The envelope is printed with the
+        // receipt, so the digest and both signatures are on the record instead of in a session log.
+        Some("prove-write") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut key_a_path = String::new();
+            let mut key_b_path = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--key-a" => key_a_path = rest.next().cloned().unwrap_or_default(),
+                    "--key-b" => key_b_path = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() || key_a_path.is_empty() || key_b_path.is_empty() {
+                eprintln!("usage: devkit-example prove-write --path <file> --ticket <id> --key-a <seed> --key-b <seed> < content");
+                std::process::exit(2);
+            }
+            let mut text = String::new();
+            if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
+                eprintln!("REFUSED stdin-read-failed: {error}");
+                std::process::exit(2);
+            }
+            let claim = match act::claim_for_write(&path, &text, &ticket) {
+                Ok(claim) => claim,
+                Err(refusal) => {
+                    eprintln!("REFUSED {refusal}");
+                    std::process::exit(1);
+                }
+            };
+            let parse = |path: &str| -> Result<ed25519_dalek::SigningKey, String> {
+                let text = std::fs::read_to_string(path).map_err(|_| "key-absent".to_string())?;
+                let hex = text.trim();
+                if hex.len() != 64 {
+                    return Err("key-malformed".to_string());
+                }
+                let mut seed = [0u8; 32];
+                for index in 0..32 {
+                    seed[index] = u8::from_str_radix(&hex[index * 2..index * 2 + 2], 16)
+                        .map_err(|_| "key-malformed".to_string())?;
+                }
+                Ok(ed25519_dalek::SigningKey::from_bytes(&seed))
+            };
+            let key_a = match parse(&key_a_path) {
+                Ok(key) => key,
+                Err(code) => {
+                    eprintln!("REFUSED {code}: key-a");
+                    std::process::exit(2);
+                }
+            };
+            let key_b = match parse(&key_b_path) {
+                Ok(key) => key,
+                Err(code) => {
+                    eprintln!("REFUSED {code}: key-b");
+                    std::process::exit(2);
+                }
+            };
+            let envelope = envelope::sign(&claim, &key_a, &key_b);
+            let proof = serde_json::to_string(&envelope).unwrap_or_default();
+            let answer = act::write_with_proof(&path, &text, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", serde_json::to_string_pretty(&envelope).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("write") => {
             let mut path = String::new();
             let mut ticket = String::new();
@@ -714,6 +784,7 @@ fn main() {
             let mut find = String::new();
             let mut replacement = String::new();
             let mut ticket = String::new();
+            let mut proof = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -721,11 +792,13 @@ fn main() {
                     "--find" => find = rest.next().cloned().unwrap_or_default(),
                     "--replace" => replacement = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    // The dual-signed envelope over the **updated** bytes. Without it the door refuses.
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
             if path.is_empty() || find.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example replace --path <file> --ticket <id> --find <text> --replace <text>");
+                eprintln!("usage: devkit-example replace --path <file> --ticket <id> --find <text> --replace <text> --proof <envelope>");
                 std::process::exit(2);
             }
             let current = act::read(&path, &ticket);
@@ -749,7 +822,10 @@ fn main() {
                 }
             };
             let updated = text.replacen(&find, &replacement, 1);
-            let answer = act::write(&path, &updated, &act::stamp(&ticket, &path));
+            // **The proof is over the result, not the input.** A replace changes the bytes, so the
+            // claim names the updated file: `write|<abs path>|<blake3>|<ticket>`. This path called the
+            // unsigned writer, which is how a session landed 12 files with no receipt (act.rs:425).
+            let answer = act::write_with_proof(&path, &updated, &act::stamp(&ticket, &path), &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
