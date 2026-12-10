@@ -379,7 +379,26 @@ fn contour_contract(html: &str) -> Result<(), String> {
     if !runs_contour(html) {
         return Err("page-contour-absent: the page does not run the contour runtime".into());
     }
-    if !html.contains("data-contour=\"") {
+    // The refusal exists to stop a **painted** surface being emitted bare. A page whose whole
+    // body is the running game paints no container, so it has no surface to carry a contour,
+    // and refusing it would force an unasked panel onto a game screen
+    // (`civilians_game_contract.md:285`). So the check fires on a painted surface, not on the
+    // absence of any element.
+    let painted_without_contour = html
+        .split('<')
+        .skip(1)
+        .filter_map(|raw| {
+            let end = raw.find('>')?;
+            let tag = &raw[..end];
+            let class_at = tag.find("class=\"")?;
+            let start = class_at + 7;
+            let stop = tag[start..].find('"').map(|at| start + at).unwrap_or(tag.len());
+            let class = &tag[start..stop];
+            let painted = class.split_whitespace().any(|name| name == "surface");
+            Some((painted, tag.contains("data-contour=\"")))
+        })
+        .any(|(painted, contoured)| painted && !contoured);
+    if painted_without_contour {
         return Err("page-contour-absent: no surface carries the family contour".into());
     }
     for raw in html.split('<').skip(1) {
@@ -417,6 +436,14 @@ fn surface_fixture(name: &str) -> Result<&'static str, String> {
 fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, String> {
     let mut out = head(pins);
     let header = pins.get("header").cloned().unwrap_or(serde_json::Value::Null);
+    // **A page that declares no header gets no header.** The panel is painted by the family
+    // stylesheet, so emitting it with nothing inside puts an empty surface on screen. A page
+    // whose whole job is a running game declares no header, and
+    // `civilians_game_contract.md:285` allows no persistent interface the page did not need.
+    let header_title = text_of(&header, "title");
+    let header_state = text_of(&header, "state");
+    let has_header = !header_title.trim().is_empty() || !header_state.trim().is_empty();
+    if has_header {
     out.push_str("  <header class=\"bar surface\" data-contour=\"card\">\n");
     out.push_str("    <div class=\"mark surface\" data-contour=\"card\" aria-hidden=\"true\"></div>\n");
     out.push_str("    <div class=\"title\">\n");
@@ -449,6 +476,7 @@ fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, Strin
         }
     }
     out.push_str("  </header>\n\n");
+    }
 
     if let Some(blocks) = pins.get("blocks").and_then(|v| v.as_array()) {
         // A chat surface has no prose column: the log, the composer and the footer are siblings of the body.
