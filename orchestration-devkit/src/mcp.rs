@@ -1388,8 +1388,10 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     //
     // Every row here is a refusal, so no row writes a file. The path is named only as the claim's subject and as the
     // target that must not appear.
-    let door_ticket = "T-selftest-door@systems_orchestration_manager";
+    // The ticket carries the digest of the register that rules the target, read by the door in this same act. The
+    // rows below prove the door refuses without it and refuses a digest that is not the file's.
     let door_target = format!("{}/runlogs/selftest-door-target.txt", crate::act::OFFICE);
+    let door_ticket = crate::act::stamp("T-selftest-door", &door_target);
     let door_other = format!("{}/runlogs/selftest-door-other.txt", crate::act::OFFICE);
     let door_body = "the door held\n";
     let door_digest = format!("blake3:{}", blake3::hash(door_body.as_bytes()).to_hex());
@@ -1408,6 +1410,60 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
         unsigned["refusal"] == "receipt-absent",
         "the-write-door-refuses-a-write-with-no-proof",
         unsigned["refusal"].to_string(),
+    ));
+
+    // **The agents gate, on the same door.** The ticket without a digest is refused before the envelope is judged,
+    // because authority comes before proof; the ticket with a digest of other bytes is refused as stale.
+    let no_digest = call("write_file", &json!({
+        "path": door_target, "content": door_body, "ticket": "T-selftest-door"
+    }));
+    rows.push((
+        no_digest["refusal"] == "agents-not-read",
+        "the-write-door-refuses-a-ticket-with-no-agents-digest",
+        format!("{:?}", no_digest["refusal"]),
+    ));
+
+    let stale_ticket = match door_ticket.split_once("agents=") {
+        Some((head, tail)) => {
+            let mut chars: Vec<char> = tail.chars().collect();
+            let first = "blake3:".len();
+            if chars.len() > first {
+                chars[first] = if chars[first] == 'a' { 'b' } else { 'a' };
+            }
+            format!("{head}agents={}", chars.into_iter().collect::<String>())
+        }
+        None => door_ticket.clone(),
+    };
+    let stale = call("write_file", &json!({
+        "path": door_target, "content": door_body, "ticket": stale_ticket
+    }));
+    rows.push((
+        stale["refusal"] == "agents-stale",
+        "the-write-door-refuses-a-ticket-whose-agents-digest-is-not-the-files",
+        format!("{:?}", stale["refusal"]),
+    ));
+
+    // And the gate itself holds the correct ticket, naming the file and the digest it compared.
+    let gate = crate::act::agents_gate(std::path::Path::new(&door_target), &door_ticket);
+    rows.push((
+        gate.is_ok(),
+        "the-agents-gate-holds-a-ticket-carrying-the-governing-digest",
+        match &gate {
+            Ok((file, digest)) => format!("{} {digest}", file.display()),
+            Err(refusal) => refusal.clone(),
+        },
+    ));
+
+    // A tree that carries no register of its own inherits the office one, which is the row that keeps `civilians`
+    // and the project trees inside one register rather than outside every register.
+    let civilians = format!("{}/civilians", crate::act::OFFICE);
+    let inherited = crate::act::governing_agents(std::path::Path::new(&civilians));
+    rows.push((
+        inherited.as_ref().map(|file| file.ends_with("AGENTS.md")
+            && file.parent().map(|parent| parent.ends_with("systems_orchestration_manager")) == Some(true))
+            .unwrap_or(false),
+        "a-tree-with-no-register-of-its-own-inherits-the-office-register",
+        format!("{:?}", inherited.map(|file| file.display().to_string())),
     ));
 
     let elsewhere = crate::envelope::sign(&door_claim(&door_other), &door_keys.0, &door_keys.1);
