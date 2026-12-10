@@ -163,7 +163,10 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
             esc(&text_of(value, "send"))
         ),
         "footer" => {
-            let mut out = String::from("  <footer class=\"foot\">\n");
+            // The footer is painted by the family stylesheet, so it is a surface and
+            // carries the family contour; without it the page's own audit refuses the
+            // element as `surface-not-nine-slice` and strips the paint.
+            let mut out = String::from("  <footer class=\"foot surface\" data-contour=\"card\">\n");
             if let Some(spans) = value.get("spans").and_then(|v| v.as_array()) {
                 for span in spans {
                     out.push_str(&format!(
@@ -467,7 +470,12 @@ fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, Strin
                 continue;
             }
             if !open {
-                out.push_str("  <main class=\"steps\">\n");
+                // The container is painted by the family stylesheet (background and a
+                // border), so it is a surface and carries the family contour. Without it
+                // the page's own audit refuses the element as `surface-not-nine-slice`
+                // and strips the paint, which is what painted `contour refused: 2` into
+                // the header before the audit result moved to the log.
+                out.push_str("  <main class=\"steps surface\" data-contour=\"card\">\n");
                 open = true;
             }
             out.push_str(&format!("{}\n", block(item)?));
