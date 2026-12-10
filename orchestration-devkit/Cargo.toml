@@ -40,6 +40,13 @@ path = "../probes/mcp_surface.rs"
 name = "mcp-write-door-probe"
 path = "../probes/mcp_write_door.rs"
 
+# **The AGENTS.md digest gate, called three times as an agent would call it.** A ticket with no digest, a ticket with
+# a digest of other bytes, and a ticket carrying the digest the door computes for itself. This is the record that the
+# register is checked on the door rather than promised in prose.
+[[bin]]
+name = "mcp-agents-gate-probe"
+path = "../probes/mcp_agents_gate.rs"
+
 # **The flash player, as its own executable.**
 #
 # The owner named the requirement on 2026-12-04: a family project carries a one-click entry point, and for this work that

@@ -259,6 +259,132 @@ fn digest_of(bytes: &[u8]) -> String {
     format!("blake3:{}", blake3::hash(bytes).to_hex())
 }
 
+/// Whether two paths name the same directory, compared the way Windows compares: case and separator insensitive.
+fn same_path(a: &Path, b: &Path) -> bool {
+    let clean = |value: &Path| {
+        value.to_string_lossy().replace('\\', "/").trim_end_matches('/').to_lowercase()
+    };
+    clean(a) == clean(b)
+}
+
+/// The absolute target a path argument names, resolved the way `inside` resolves it.
+fn target_for(path: &str) -> PathBuf {
+    let joined = if Path::new(path).is_absolute() {
+        PathBuf::from(path)
+    } else {
+        PathBuf::from(OFFICE).join(path)
+    };
+    resolved_target(&normalise(&joined))
+}
+
+/// The AGENTS.md that rules a target path: the nearest one walking up, stopping at the root that holds it.
+///
+/// The walk stops at the office root or at the declared project root the path falls under, so no file above the
+/// office can rule an office write. When that root carries no register the office register rules, which is the
+/// case for `civilians` and for every project tree on this disk.
+pub(crate) fn governing_agents(target: &Path) -> Option<PathBuf> {
+    let office = PathBuf::from(OFFICE);
+    let mut stop = office.clone();
+    if !under(target, &office) {
+        if let Ok(rows) = declared() {
+            if let Some(row) = rows.iter().find(|row| under(target, &row.root)) {
+                stop = row.root.clone();
+            }
+        }
+    }
+    let mut dir = if target.is_dir() {
+        Some(target.to_path_buf())
+    } else {
+        target.parent().map(Path::to_path_buf)
+    };
+    while let Some(current) = dir {
+        let candidate = current.join("AGENTS.md");
+        if candidate.is_file() {
+            return Some(candidate);
+        }
+        if same_path(&current, &stop) || !under(&current, &stop) {
+            break;
+        }
+        dir = current.parent().map(Path::to_path_buf);
+    }
+    let office_register = office.join("AGENTS.md");
+    if office_register.is_file() {
+        Some(office_register)
+    } else {
+        None
+    }
+}
+
+/// The governing register and the digest of the bytes this door read from it just now.
+fn agents_register(target: &Path) -> Result<(PathBuf, String), String> {
+    let Some(governing) = governing_agents(target) else {
+        return Err(format!("agents-file-absent: no AGENTS.md governs {}", target.display()));
+    };
+    let bytes = std::fs::read(&governing)
+        .map_err(|error| format!("agents-unreadable: {}: {error}", governing.display()))?;
+    Ok((governing, digest_of(&bytes)))
+}
+
+/// The digest a ticket carries, written `agents=blake3:<hex>`.
+///
+/// The project is read from the last `@` on a ticket, so the digest sits before it.
+fn ticket_agents(ticket: &str) -> Option<String> {
+    let head = ticket.rsplit_once('@').map(|(before, _)| before).unwrap_or(ticket);
+    let start = head.find("agents=")? + "agents=".len();
+    let rest = &head[start..];
+    let end = rest.find(|character: char| character.is_whitespace()).unwrap_or(rest.len());
+    let carried = rest[..end].trim();
+    if carried.is_empty() {
+        None
+    } else {
+        Some(carried.to_string())
+    }
+}
+
+/// The gate: the ticket must carry the digest of the AGENTS.md that rules the target, read in this same act.
+///
+/// The door reads that file and hashes it here, so a ticket cannot carry a digest of a remembered copy. Refusals:
+/// `agents-file-absent`, `agents-unreadable`, `agents-not-read` (no digest on the ticket) and `agents-stale` (the
+/// ticket's digest is not the digest of the file that rules this path now).
+pub(crate) fn agents_gate(target: &Path, ticket: &str) -> Result<(PathBuf, String), String> {
+    let (governing, digest) = agents_register(target)?;
+    let Some(carried) = ticket_agents(ticket) else {
+        return Err(format!(
+            "agents-not-read: the ticket carries no agents={digest}, which {} holds now",
+            governing.display()
+        ));
+    };
+    if carried.to_lowercase() != digest.to_lowercase() {
+        return Err(format!(
+            "agents-stale: the ticket carries {carried}, {} carries {digest}",
+            governing.display()
+        ));
+    }
+    Ok((governing, digest))
+}
+
+/// The ticket with the governing digest in it, for the kit's own emitters, which build their own bytes.
+pub(crate) fn stamp(ticket: &str, path: &str) -> String {
+    if ticket_agents(ticket).is_some() {
+        return ticket.to_string();
+    }
+    let Ok((_, digest)) = agents_register(&target_for(path)) else {
+        return ticket.to_string();
+    };
+    match ticket.rsplit_once('@') {
+        Some((head, project)) => format!("{head} agents={digest}@{project}"),
+        None => format!("{ticket} agents={digest}"),
+    }
+}
+
+/// A refusal as the answer shape the door returns, with the code split from its detail.
+fn refusal_value(refusal: String) -> Value {
+    match refusal.split_once(": ") {
+        Some((code, detail)) => json!({ "held": false, "refusal": code, "detail": detail }),
+        None => json!({ "held": false, "refusal": refusal }),
+    }
+}
+
 /// Read a file as an act. Returns the digest of the bytes and the bytes themselves, because a reader that gets a
 /// count cannot check anything.
 pub fn read(path: &str, ticket: &str) -> Value {
@@ -320,6 +446,11 @@ pub(crate) fn write(path: &str, content: &str, ticket: &str) -> Value {
         return json!({ "held": false, "refusal": "scope-declaration-immutable",
                        "detail": "the declared scope is owner-authored; edit it with the editor and a claim row" });
     }
+    // The register that rules this path, read and hashed here, against the digest the ticket carries.
+    let (agents_file, agents_digest) = match agents_gate(&target, ticket) {
+        Ok(pair) => pair,
+        Err(refusal) => return refusal_value(refusal),
+    };
     if let Some(parent) = target.parent() {
         let _ = std::fs::create_dir_all(parent);
     }
@@ -332,6 +463,7 @@ pub(crate) fn write(path: &str, content: &str, ticket: &str) -> Value {
             "bytes": bytes.len(),
             "digest": digest_of(bytes),
             "ticket": ticket,
+            "agents": { "path": agents_file.display().to_string(), "digest": agents_digest },
         }),
         Err(error) => json!({
             "held": false,
@@ -349,6 +481,14 @@ pub(crate) fn write(path: &str, content: &str, ticket: &str) -> Value {
 /// for other bytes, another path or another ticket is refused rather than filed. Refusals: `receipt-absent`,
 /// `envelope-absent`, `envelope-malformed`, any `envelope::verify` code, `receipt-not-this-write`.
 pub fn write_with_proof(path: &str, content: &str, ticket: &str, proof: &str) -> Value {
+    let target = match inside(path, ticket) {
+        Ok(target) => target,
+        Err(refusal) => return json!({ "held": false, "refusal": refusal }),
+    };
+    // Authority first: a ticket that does not carry the register's digest is refused before the envelope is judged.
+    if let Err(refusal) = agents_gate(&target, ticket) {
+        return refusal_value(refusal);
+    }
     if proof.trim().is_empty() {
         return json!({
             "held": false,
@@ -356,10 +496,6 @@ pub fn write_with_proof(path: &str, content: &str, ticket: &str, proof: &str) ->
             "detail": "a write needs --proof <envelope>: two distinct keys over these bytes",
         });
     }
-    let target = match inside(path, ticket) {
-        Ok(target) => target,
-        Err(refusal) => return json!({ "held": false, "refusal": refusal }),
-    };
     let bytes = content.as_bytes();
     let claim = claim_for(&target, bytes, ticket);
     // Either a path to the envelope file or the envelope itself: the MCP door passes the JSON string it was

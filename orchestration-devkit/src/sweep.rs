@@ -676,7 +676,7 @@ pub fn receipt(ticket: &str, command: &str, detail: Value, output: &str, output_
     }
     text.push_str(&serde_json::to_string(&row).unwrap_or_default());
     text.push('\n');
-    let written = act::write(RECEIPT_FILE, &text, ticket);
+    let written = act::write(RECEIPT_FILE, &text, &act::stamp(ticket, RECEIPT_FILE));
     if written["held"].as_bool() != Some(true) {
         return json!({ "held": false, "refusal": written["refusal"], "digest": row["digest"] });
     }
@@ -1231,7 +1231,7 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
     let body = rollup(&all_parts, &classes, ticket, roots_path, class_path, &parts_file, complete, remaining);
     let index_text = serde_json::to_string_pretty(&body).unwrap_or_default();
     let index_digest = digest(&index_text);
-    let written = act::write(out_path, &index_text, ticket);
+    let written = act::write(out_path, &index_text, &act::stamp(ticket, out_path));
     if written["held"].as_bool() != Some(true) {
         log_line(&format!("error: write refused for {out_path}: {}", written["refusal"]));
         return json!({ "held": false, "refusal": written["refusal"], "path": out_path });
@@ -1317,7 +1317,7 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
     });
     let pins_text = serde_json::to_string_pretty(&pins).unwrap_or_default();
     let pins_digest = digest(&pins_text);
-    let pins_written = act::write(pins_path, &pins_text, ticket);
+    let pins_written = act::write(pins_path, &pins_text, &act::stamp(ticket, pins_path));
     if pins_written["held"].as_bool() != Some(true) {
         log_line(&format!("error: write refused for {pins_path}: {}", pins_written["refusal"]));
         return json!({
