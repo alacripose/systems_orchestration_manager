@@ -386,7 +386,7 @@ fn main() {
                 // returns the digest, and the receipt row records it.
                 match page::render_from_file(&pins, &page_name, &fixture) {
                     Ok(text) => {
-                        let written = act::write(&out, &text, &ticket);
+                        let written = act::write(&out, &text, &act::stamp(&ticket, &out));
                         let held = written["held"].as_bool() == Some(true);
                         let bytes = written["bytes"].as_u64().unwrap_or(0) as usize;
                         let digest = written["digest"].as_str().unwrap_or("").to_string();
@@ -546,7 +546,7 @@ fn main() {
             }
             let key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
             let hex: String = key.to_bytes().iter().map(|byte| format!("{byte:02x}")).collect();
-            let answer = act::write(&path, &hex, &ticket);
+            let answer = act::write(&path, &hex, &act::stamp(&ticket, &path));
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -689,7 +689,7 @@ fn main() {
             // still captures its rows, because the refusal is the evidence.
             if !capture.is_empty() {
                 let text = answer["stdout"].as_str().unwrap_or("");
-                let written = act::write(&capture, text, &ticket);
+                let written = act::write(&capture, text, &act::stamp(&ticket, &capture));
                 println!("{}", serde_json::to_string_pretty(&serde_json::json!({
                     "held": answer["held"],
                     "exit": answer["exit"],
@@ -749,7 +749,7 @@ fn main() {
                 }
             };
             let updated = text.replacen(&find, &replacement, 1);
-            let answer = act::write(&path, &updated, &ticket);
+            let answer = act::write(&path, &updated, &act::stamp(&ticket, &path));
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
