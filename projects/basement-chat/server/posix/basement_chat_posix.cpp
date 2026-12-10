@@ -1795,10 +1795,7 @@ static SignatureCheck verify_request(const Request& request, const std::string& 
     const std::string stamp = header("x-basement-time");
     const std::string nonce = header("x-basement-nonce");
     const std::string key_header = header("x-basement-key");
-    // The bridge key covers the whole collab surface, read and write: a row the bridge wrote is
-    // one it can read back. Narrowing this to the exact POST path is what left a collab row
-    // write-only (see the account gate below).
-    const bool bridge = request.path.rfind("/api/collab", 0) == 0;
+    const bool bridge = request.path == "/api/collab";
     std::string signing_key = body_signing_key, key_fp;
     EVP_PKEY* key = nullptr;
     if (!signing_key.empty()) {
@@ -4601,13 +4598,6 @@ static Reply route(const Request& request) {
     // The account gate. Only the bridge's origin-checked desk message and the page's own contour/audio reports
     // are answered without a session. Every other write, and every account read, is 401 with the same code.
     const bool bridge_post = request.method == "POST" && request.path == "/api/collab";
-    // The same bridge key that wrote a collab row can read it back. Without this the row is
-    // write-only: `owner_read` below covers `/api/collab`, and nothing mints a desk code any
-    // more (`:1398`, and `:5454` removes the file at startup), so the peer that the row is
-    // addressed to has no read path at all. Measured 2026-12-10 from the Debian host: a fresh
-    // cookie jar and a signed GET both answered 401 `desk-signin-required`. The row still keeps
-    // `turn` NULL, so a bridge message is never received as the owner's own line.
-    const bool bridge_get = request.method == "GET" && request.path.rfind("/api/collab", 0) == 0;
     // Only the read of the refusal list is public. The page's own refusal and audio reports are writes and
     // need the account session and its signature; the old no-session bypass was a second door.
     const bool page_audit = request.method == "GET" && request.path == "/api/refuse";
@@ -4618,8 +4608,7 @@ static Reply route(const Request& request) {
                             request.path.rfind("/api/plane", 0) == 0 ||
                             request.path.rfind("/api/document", 0) == 0 ||
                             request.path.rfind("/api/assignment", 0) == 0;
-    if (!bridge_post && !bridge_get && !page_audit && (request.method == "POST" || owner_read) &&
-        !owner_session(request)) {
+    if (!bridge_post && !page_audit && (request.method == "POST" || owner_read) && !owner_session(request)) {
         refuse_record("desk-signin-required", request.path);
         reply.status = 401;
         reply.body = json_error("desk-signin-required", "this surface needs an owner session; sign in at /sign-in");
