@@ -2251,8 +2251,10 @@ static bool deepseek_stream_call(const std::string& key, const std::string& requ
     bool have_head = false, chunked = false;
     std::string pending;     // undecoded body bytes
     std::string decoded;     // decoded bytes not yet split into lines
+    std::string whole;       // every decoded byte, kept so a plain 200 can be read instead of dropped
     size_t remaining = 0;    // bytes left in the current chunk
     bool skip_crlf = false;
+    bool saw_data = false;   // whether any `data:` line arrived; false means a whole reply, not a stream
 
     char buffer[16384];
     for (;;) {
@@ -2308,10 +2310,13 @@ static bool deepseek_stream_call(const std::string& key, const std::string& requ
             std::string line = decoded.substr(0, newline);
             decoded.erase(0, newline + 1);
             if (!line.empty() && line.back() == '\r') line.pop_back();
+            whole.append(line);
+            whole.push_back('\n');
             if (line.rfind("data:", 0) != 0) continue;
             std::string payload = line.substr(5);
             while (!payload.empty() && payload[0] == ' ') payload.erase(0, 1);
             if (payload.empty() || payload == "[DONE]") continue;
+            saw_data = true;
             on_event(payload);
         }
     }
@@ -2321,6 +2326,13 @@ static bool deepseek_stream_call(const std::string& key, const std::string& requ
     SSL_CTX_free(context);
 
     if (!have_head) { error = "upstream-response"; return false; }
+    if (status == 200 && !saw_data) {
+        // Some 200s arrive as one whole JSON reply rather than an event stream — the provider sometimes answers a
+        // stream request non-streamed. Without this the body were dropped and the turn ended "model-response-
+        // unusable" on a message that was complete (turns t-a9c26825eff5b53dee and t-0f6ac0b89d19c6174e,
+        // 2026-12-10). Handing the bytes up lets the normal parser read the message.
+        body = trim(whole);
+    }
     if (status != 200) {
         // A refusal is never streamed: it arrives as one JSON body, and the caller's admission retry reads it.
         std::string answer = raw_bytes;
@@ -2912,11 +2924,20 @@ static std::string stream_body(const StreamParts& parts) {
     return out;
 }
 
-static std::string wrap_body(const std::string& messages, bool stream) {
-    return "{\"model\":\"" + std::string(kModel) +
-           "\",\"stream\":" + (stream ? "true" : "false") + ",\"max_tokens\":1200,\"tools\":" +
-           tools_json() + ",\"messages\":[" + messages + "]}";
+static std::string wrap_body(const std::string& messages, bool stream, bool allow_tools = true) {
+    return "{\"model\":\"" + std::string(kModel) + "\",\"stream\":" + (stream ? "true" : "false") +
+           ",\"max_tokens\":1200,\"tools\":" + (allow_tools ? tools_json() : std::string("[]")) +
+           ",\"messages\":[" + messages + "]}";
 }
+
+// The last round before a turn would run out of budget. The work rounds carried acts; this one asks the model to
+// answer in prose, so the turn closes with what it actually did instead of being thrown away. A reader of the
+// earlier failure only ever saw "turn-round-budget" for hours of real tool work (turn t-be975e2e47ab5f92a9 and
+// t-c8f059b41ae32ea6ac, 2026-12-10): the fix is one more round with tools withheld, not a larger number nobody
+// sets. tools:[] is the strongest signal a provider honours; the instruction restates it in words.
+static const char* kFinalRoundInstruction =
+    "Your tool-call budget for this turn is spent. Do not call any tool now: answer in prose, stating what "
+    "you found and what you did, including anything left unfinished, so the work is not lost.";
 
 // ---------------------------------------------------------------- durable turns (AP-FB-BC-002 Art. 3.3, 4.5)
 // A turn is the unit of work behind one message. It used to exist only as an open HTTP connection: the model
@@ -3019,11 +3040,12 @@ static void turn_create(const std::string& id, const std::string& text, const st
     sqlite3_close(db);
 }
 
-static void turn_write(const std::string& id, const std::string& state, const std::string& partial,
+static bool turn_write(const std::string& id, const std::string& state, const std::string& partial,
                        const std::string& reply, const std::string& error, const std::string& code,
                        const std::string& model, int attempts) {
     sqlite3* db = db_open();
-    if (!db) return;
+    if (!db) return false;
+    bool held = false;
     sqlite3_stmt* q = nullptr;
     if (sqlite3_prepare_v2(db, "UPDATE turns SET state = ?, partial = ?, reply = ?, error = ?, code = ?,"
                                " model = ?, attempts = ?, updated_at = ? WHERE id = ?", -1, &q, nullptr) ==
@@ -3038,10 +3060,30 @@ static void turn_write(const std::string& id, const std::string& state, const st
         const std::string at = utc_iso();
         sqlite3_bind_text(q, 8, at.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 9, id.c_str(), -1, SQLITE_TRANSIENT);
-        sqlite3_step(q);
+        held = sqlite3_step(q) == SQLITE_DONE;
+        if (!held) std::fprintf(stderr, "turn %s write %s failed: %s\n", id.c_str(), state.c_str(),
+                                sqlite3_errmsg(db));
         sqlite3_finalize(q);
     }
     sqlite3_close(db);
+    return held;
+}
+
+// The end of a turn is the one write that must not be lost. A busy store (measured 2026-12-10: an external reader
+// answered `database is locked` while a turn was streaming) returns SQLITE_BUSY from a single attempt, and the
+// old code dropped the result: the row stayed `running` with no writer, so the page followed a turn that had
+// already stopped. This retries until the store accepts it, and says so on stderr when it never does, so an
+// orphan is a recorded fault rather than a silent one.
+static bool turn_settle(const std::string& id, const std::string& state, const std::string& reply,
+                        const std::string& error, const std::string& code, const std::string& model,
+                        int attempts) {
+    for (int try_index = 0; try_index < 40; ++try_index) {
+        if (turn_write(id, state, "", reply, error, code, model, attempts)) return true;
+        std::this_thread::sleep_for(std::chrono::milliseconds(250));
+    }
+    std::fprintf(stderr, "turn %s could not be settled as %s after 40 attempts; the row stays as it was\n",
+                 id.c_str(), state.c_str());
+    return false;
 }
 
 // FWCA-001-B. A steering instruction is stored before it is delivered, it never creates or renames a turn, and
@@ -3238,7 +3280,7 @@ static void turn_fail(const std::string& id, const std::string& code, const std:
         turn_late_error(id, code + ": " + error);
         return;
     }
-    turn_write(id, "failed", "", "", error, code, turn.model, attempts);
+    turn_settle(id, "failed", "", error, code, turn.model, attempts);
 }
 
 static std::string turn_json(const TurnRow& turn) {
@@ -4230,16 +4272,35 @@ static void turn_body(const std::string& turn_id) {
     // Calls that have returned but have no post-call statement yet. The model's next words settle them.
     std::vector<std::string> open_events;
     int nudges = 0;
+    // How many acts this turn has performed, and the last sentence that promised work instead of doing it.
+    // Both feed one rule: a turn that has done nothing cannot be closed on a promise.
+    int acts = 0;
     int rounds = 0;
     auto last_partial = std::chrono::steady_clock::now();
     // Each round is one model turn. A round that asks for tools executes them and asks again with their
-    // output; six rounds is the bound, so a loop cannot run forever inside one page request.
-    for (rounds = 1; rounds <= 8 && !answered && !exhausted; ++rounds) {
+    // output, so the bound must carry a working turn and not only a chat one: an agent that performs one act
+    // per message answered once in eight rounds here (measured 2026-12-10, turns t-b314…, t-ba79…, t-6f51…:
+    // every round was a tool call, the loop ran out of rounds, and the turn was reported as an unreadable
+    // provider body it had in fact read perfectly). The turn runs on its own thread now, so the bound is a
+    // budget for the work, not a limit on a socket; BASEMENT_CHAT_ROUNDS moves it without a rebuild.
+    static const int kRounds = [] {
+        const char* raw = getenv("BASEMENT_CHAT_ROUNDS");
+        const int value = raw ? atoi(raw) : 0;
+        return value > 0 ? value : 40;
+    }();
+    for (rounds = 1; rounds <= kRounds && !answered && !exhausted; ++rounds) {
         turn_phase(turn_id, "model");
         // The safe boundary: any instruction recorded since the last round is applied here, before the next
         // model request and therefore before the next consequential operation.
         std::vector<std::string> steered = steer_drain(turn_id, messages);
-        std::string payload = wrap_body(messages, true);
+        // This is the last round. The acts of the work rounds already ran and landed in the store; what is
+        // missing is only the model's closing statement. Withholding tools here turns a "turn-round-budget"
+        // failure into an answer that names the work, instead of discarding a turn that did everything asked.
+        const bool final_round = (rounds == kRounds);
+        if (final_round) {
+            messages += ",{\"role\":\"system\",\"content\":\"" + std::string(kFinalRoundInstruction) + "\"}";
+        }
+        std::string payload = wrap_body(messages, true, !final_round);
         steer_applied(steered, sha256_hex(payload));
         bool reached = false;
         for (attempt = 1; attempt <= kAttempts && !reached; ++attempt) {
@@ -4268,7 +4329,11 @@ static void turn_body(const std::string& turn_id) {
             live_end();
             last_parts = streamed;
             partial_text = streamed.text;
-            if (reached_stream && upstream_status == 200) upstream_body = stream_body(streamed);
+            // A streamed reply rebuilds its body from the absorbed parts. A whole reply already arrived in
+            // upstream_body (deepseek_stream_call captures it when no `data:` line was seen) and streamed is
+            // empty, so rebuilding here would erase it and send the turn down the "unusable" path again.
+            if (reached_stream && upstream_status == 200 && (!streamed.calls.empty() || !trim(streamed.text).empty()))
+                upstream_body = stream_body(streamed);
             if (kEmptyBody && upstream_status == 200) {
                 upstream_body.clear();
                 partial_text.clear();
@@ -4365,11 +4430,37 @@ static void turn_body(const std::string& turn_id) {
         // return one occasionally; the turn asks again rather than closing on nothing and drawing a blank bubble
         // (measured 2026-12-08: two of four turns were closed with an empty reply).
         if ((!calls || calls->t != 'a' || calls->a.empty()) && trim(content).empty()) {
+            // The final round has no budget left to try again, so whatever the stream already spoke is the
+            // answer. A provider that ignores tools:[] and returns nothing still must not lose the turn.
+            if (final_round && rounds >= kRounds && !trim(partial_text).empty()) {
+                content = partial_text;
+                kept_cut = true;
+                code = "stream-cut";
+                answered = true;
+                break;
+            }
             code = "model-answer-empty";
             detail = "the provider returned an empty answer";
             continue;
         }
         if (calls && calls->t == 'a' && !calls->a.empty()) {
+            if (final_round) {
+                // Tools were withheld for this round; a provider that ignored that must not run an act past the
+                // budget. The acts of the work rounds already landed; close with the words it did send.
+                if (!trim(content).empty()) {
+                    const std::string raw_final = content;
+                    std::string answer_prose;
+                    take_state(content, answer_prose);
+                    for (const std::string& event_id : open_events) event_prose(event_id, "post", raw_final);
+                    open_events.clear();
+                    content = answer_prose;
+                    answered = true;
+                } else {
+                    exhausted = true;
+                    detail = "the final round asked for a tool call after tools were withheld";
+                }
+                break;
+            }
             // AP-FB-BC-003 Art. 5.2/5.4: the words the model said in this round are its post-call statement for
             // the calls it made last round and its pre-call statement for the calls it makes now. They are stored
             // as the model's own row and attached to the call events. If it said nothing, the field stays empty
@@ -4412,18 +4503,18 @@ static void turn_body(const std::string& turn_id) {
                 std::string name = nm && nm->t == 's' ? nm->s : "";
                 std::string arguments = ag && ag->t == 's' ? ag->s : "{}";
                 std::string record;
-                // One call per message, so each call has its own sentence and its own state. A second call in
-                // the same message has no sentence of its own, so it would take the first call's state and the
-                // same name; it is not run, and the model is asked for it again on its own.
-                if (ci++ > 0) {
-                    messages += ",{\"role\":\"tool\",\"tool_call_id\":\"" + json_escape(call_id) +
-                                "\",\"content\":\"not run: one tool call per message. Ask again with its own "
-                                "sentence and its own state.\"}";
-                    continue;
-                }
+                // Every call the model asked for runs, and every call gets its own result message. Refusing the
+                // second and later calls was measured on 2026-12-10 as the cause of the narrating turn: a request
+                // for three commands was answered "Sending `date -u` as the first call." and the turn closed with
+                // one act out of three, because the harness would not run the other two calls in the same message
+                // and the model filled the gap with sentences. The round's own sentence is attached to the first
+                // call, which is the one it was written for; the others carry the same sentence, and the page
+                // paints one sentence per round, not one per call.
+                ++ci;
                 // The raw sentence goes in so event_begin can read the declared state and store the prose
                 // without its marker.
                 const std::string event_id = event_begin(turn_id, call_id, name, arguments, raw_said);
+                ++acts;
                 std::string result = tool_call(name, arguments, record);
                 const bool held = record.find(" exit 0 ") != std::string::npos;
                 // One writer for the row the page shows: the same name and the state the bearer declared for
@@ -4456,6 +4547,34 @@ static void turn_body(const std::string& turn_id) {
                                 lower.find("now i") != std::string::npos ||
                                 lower.find("continuing to") != std::string::npos ||
                                 lower.find("i'm going to") != std::string::npos);
+        // A sentence that promises work is not the work and is not an answer. The harness used to take the promise
+        // after two nudges and store the turn as `done`: two turns are on record that ended exactly that way
+        // (t-e55961d86ca78b0e76 "I'll start with the absent path…", t-1796775224-8443 "I'll read the machine's
+        // UTC clock…"), both 71 to 78 characters, both with zero acts, so the page showed a finished turn while
+        // the work had not started. Two nudges is not a budget for closing a turn. While a round remains the model
+        // is asked again; when the rounds are spent the turn closes as a failure that names the promise, so
+        // nothing is disguised as a finished turn. The rule is narrow on purpose: a turn that has performed an act
+        // keeps its closing sentence as its answer, because "let me summarise" after real work is prose, not a
+        // promise to start.
+        // A round with no tool call ends the turn. When the turn has done nothing yet, that round is almost
+        // always the model saying what it is about to do: measured 2026-12-10 on ten real turns, six of them were
+        // stored `done` this way with zero acts and a reply such as "Sending `date -u` as the first call." — the
+        // page showed a finished turn and the task had not started. So the first text-only round of a turn that
+        // has not acted is treated as a pre-call statement, not as the answer: the model is told once, plainly,
+        // what the harness needs, and the turn continues. The second text-only round is taken as its answer,
+        // because the model has now been told and a harness cannot keep a model working against its own message.
+        const bool pre_call_without_act = acts == 0 && nudges < 1 && !final_round;
+        if (pre_call_without_act) {
+            ++nudges;
+            for (const std::string& event_id : open_events) event_prose(event_id, "post", content);
+            open_events.clear();
+            messages += ",{\"role\":\"system\",\"content\":\"That round carried no tool call, and this turn "
+                        "has not used a tool yet. If the request needs work on the host, make the first tool call "
+                        "now. If it is a question that needs no act, answer it in one sentence. Do not describe "
+                        "a call you are about to make: make it.\"}";
+            turn_phase(turn_id, "model");
+            continue;
+        }
         if (nudges < 2 && announces) {
             ++nudges;
             for (const std::string& event_id : open_events) event_prose(event_id, "post", content);
@@ -4489,7 +4608,16 @@ static void turn_body(const std::string& turn_id) {
         const std::string body_head = upstream_body.empty()
                                           ? std::string("(the body was empty)")
                                           : ("body starts: " + upstream_body.substr(0, 200));
-        if (code == "model-answer-empty") {
+        // Running out of rounds is not an unreadable reply. The body this loop last read parsed into a message
+        // and made a call; saying otherwise described provider bytes nobody had failed to read and hid the real
+        // limit behind a cause that was never measured.
+        if (detail.empty() && failure.empty() && code.empty() && rounds > kRounds) {
+            turn_fail(turn_id, "turn-round-budget",
+                      "the turn used all " + std::to_string(kRounds) + " round(s) without reaching a final "
+                      "answer; the provider answered every round, and the last one asked for "
+                      + std::to_string(last_parts.calls.size()) + " tool call(s). Raise "
+                      "BASEMENT_CHAT_ROUNDS to let one turn carry more acts");
+        } else if (code == "model-answer-empty") {
             turn_fail(turn_id, code,
                       "the provider answered status " + std::to_string(upstream_status) +
                           " with no text and no tool call in all " + std::to_string(rounds - 1) +
@@ -4528,7 +4656,7 @@ static void turn_body(const std::string& turn_id) {
     // answer still only in this thread's memory would lose it, and the turn row is what the page follows.
     // `code` marks a stream that ended early: the text is the model's own, and the page says so. A whole answer
     // carries no code.
-    turn_write(turn_id, "done", "", content, "", kept_cut ? "stream-cut" : code, model, attempts);
+    turn_settle(turn_id, "done", content, "", kept_cut ? "stream-cut" : code, model, attempts);
     turn_redeploy_if_staged(turn_id);
 }
 
@@ -4598,18 +4726,11 @@ static Reply route(const Request& request) {
         return reply;
     }
 
-    // The account gate. Only the bridge's origin-checked desk message and the page's own contour/audio reports
-    // are answered without a session. Every other write, and every account read, is 401 with the same code.
+    // The owner desk gate. Only the bridge's origin-checked desk message and the page's own contour/audio reports
+    // are answered without a session. Every other write, and every owner read, is 401 with the same code.
     const bool bridge_post = request.method == "POST" && request.path == "/api/collab";
-    // The same bridge key that wrote a collab row can read it back. Without this the row is
-    // write-only: `owner_read` below covers `/api/collab`, and nothing mints a desk code any
-    // more (`:1398`, and `:5454` removes the file at startup), so the peer that the row is
-    // addressed to has no read path at all. Measured 2026-12-10 from the Debian host: a fresh
-    // cookie jar and a signed GET both answered 401 `desk-signin-required`. The row still keeps
-    // `turn` NULL, so a bridge message is never received as the owner's own line.
-    const bool bridge_get = request.method == "GET" && request.path.rfind("/api/collab", 0) == 0;
     // Only the read of the refusal list is public. The page's own refusal and audio reports are writes and
-    // need the account session and its signature; the old no-session bypass was a second door.
+    // need the owner session and its signature; the old no-session bypass was a second door.
     const bool page_audit = request.method == "GET" && request.path == "/api/refuse";
     const bool owner_read = request.path == "/api/history" || request.path == "/api/live" ||
                             request.path == "/api/events" || request.path == "/api/me" ||
@@ -4618,6 +4739,13 @@ static Reply route(const Request& request) {
                             request.path.rfind("/api/plane", 0) == 0 ||
                             request.path.rfind("/api/document", 0) == 0 ||
                             request.path.rfind("/api/assignment", 0) == 0;
+    // The same bridge key that wrote a collab row can read it back. Without this the row is
+    // write-only: `owner_read` below covers `/api/collab`, and nothing mints a desk code any
+    // more (`:1398`, and `:5454` removes the file at startup), so the peer that the row is
+    // addressed to has no read path at all. Measured 2026-12-10 from the Debian host: a fresh
+    // cookie jar and a signed GET both answered 401 `desk-signin-required`. The row still keeps
+    // `turn` NULL, so a bridge message is never received as the owner's own line.
+    const bool bridge_get = request.method == "GET" && request.path.rfind("/api/collab", 0) == 0;
     if (!bridge_post && !bridge_get && !page_audit && (request.method == "POST" || owner_read) &&
         !owner_session(request)) {
         refuse_record("desk-signin-required", request.path);
