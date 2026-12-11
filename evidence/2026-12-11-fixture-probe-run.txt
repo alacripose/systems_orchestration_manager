@@ -1,0 +1,8 @@
+office block blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2
+projects 58 current 56 stale 1 missing 1
+stale    F:/Documents/deadlock-model-forge-bridge  block blake3:21c05d5ae7ca0c2737b1f49f788c957f3e3aedf07ba76e7e99436d152486c493
+missing  C:/Users/ala/Documents/testport1  no AGENTS.md at this root
+debian   /home/alacrity/cua-devkit  the register lives on the Debian machine; this probe reads this disk only
+debian   /home/alacrity/popit-driver  the register lives on the Debian machine; this probe reads this disk only
+debian   /home/alacrity/civilian-restore  the register lives on the Debian machine; this probe reads this disk only
+receipt probes/fixture-check.json 17282 bytes
