@@ -1,0 +1,2 @@
+{"ok":true,"failure":null,"summary":{"runs":10,"endedVisibly":10,"pageMatchesStore":10,"anomalies":0,"actRows":10,"minMs":8851,"maxMs":20892},"signupStuck":null,"readyState":{"state":"deepseek/deepseek-v4.1-flash-1017-free","rows":100}}
+mode=ten rc=0 out=/srv/basement-chat/incoming/page-ten.json shots=/srv/basement-chat/incoming/page-shots
