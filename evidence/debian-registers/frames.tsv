@@ -1,0 +1,4 @@
+project	remote_path	lines	bytes	sha256	mtime
+debian-popit-shell	/home/alacrity/civilian-restore/AGENTS.md	4	167	ea339673ea15775dae744f58257600d78104ec076cc262c25b76d2d103571a03	2026-12-11 11:17:30.833937527 +0000
+debian-cua-devkit	/home/alacrity/cua-devkit/AGENTS.md	4	166	c632a6d03f9c49973cdbaf08c2fc807eac2e4e553356e539dbc32e9035bb3c12	2026-12-11 11:17:31.593947345 +0000
+debian-popit-driver	/home/alacrity/popit-driver/AGENTS.md	4	168	cf1e041b4431ee6ee2d7fb85675817ad5796d490ef13e8db21d873c66b19fbcc	2026-12-11 11:17:32.369957369 +0000
