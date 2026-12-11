@@ -1321,18 +1321,14 @@ static bool store_init() {
         exec(db, "ALTER TABLE messages ADD COLUMN agent_id TEXT");
         exec(db, "ALTER TABLE messages ADD COLUMN digest TEXT");
         // FBDH-001: a stored row has an origin. A user row is owner-origin. A row that carries the client stop
-        // line is harness-origin and is kept as history but never replayed into a model request. The text is not
-        // rewritten; only its origin is recorded.
+        // line keeps its own origin: it is not reclassified and it is not kept out of a model request. It is
+        // stored and replayed like every other utterance.
         exec(db, "ALTER TABLE messages ADD COLUMN origin TEXT");
         ensure_identity(db);
         // The legacy import runs before the origin update, so every imported row is classified too.
         import_legacy_log(db);
         exec(db, "UPDATE messages SET origin = CASE WHEN role='user' THEN 'owner' ELSE role END"
                  " WHERE origin IS NULL");
-        // A user row is never harness-origin: an owner instruction that says "do not continue" stays an
-        // owner instruction. Only a non-user row that carries the client stop wording is kept out of replay.
-        exec(db, "UPDATE messages SET origin='harness' WHERE role <> 'user' AND (content LIKE"
-                 " '%stopped the previous response%' OR content LIKE '%do not continue%')");
         // R12: the six memory planes the contract names, each its own table with its own key space, so a
         // plane can be read, written and refused by name instead of all memory being one message list.
         // Episodic carries an outcome column because the contract's own question is what happened, with
@@ -2047,9 +2043,6 @@ static void store_row(const char* role, const std::string& content,
         std::string origin = explicit_origin.empty()
                                   ? (std::string(role) == "user" ? "owner" : role)
                                   : explicit_origin;
-        if (std::string(role) != "user" &&
-            (content.find("stopped the previous response") != std::string::npos ||
-             content.find("do not continue") != std::string::npos)) origin = "harness";
         std::string digest = "sha256:" + sha256_hex(at + "|" + role + "|" + content + "|" + model + "|" +
                                                     request_id + "|" + id);
         sqlite3_bind_text(stmt, 1, at.c_str(), -1, SQLITE_TRANSIENT);
@@ -4181,16 +4174,10 @@ static void turn_body(const std::string& turn_id) {
     // The turn's own user row is carried in `text`, not read back from the history, so it is injected once.
     std::vector<std::string> rows_for_model;
     for (const std::string& row : history_rows(24)) {
-        std::string request_id, origin;
-        if (json_field(row, "origin", origin) && origin == "harness") continue;
-        // A stored collab row from before the refusal still carries the stop sentence. It is evidence, not a
-        // live instruction: the collab origin is never replayed when it carries the client stop wording.
-        if (json_field(row, "origin", origin) && origin.rfind("collab:", 0) == 0) {
-            std::string content;
-            if (json_field(row, "content", content) &&
-                (content.find("stopped the previous response") != std::string::npos ||
-                 content.find("do not continue") != std::string::npos)) continue;
-        }
+        std::string request_id;
+        // A stored row is carried into the request whatever its origin and whatever its words. A sentence the
+        // harness once classed as a stop instruction is still an utterance, and the model reads it as one. The
+        // only row left out is this turn's own message, which is injected as `text` below.
         if (json_field(row, "request_id", request_id) && request_id == turn_id) continue;
         rows_for_model.push_back(row);
     }
@@ -4513,6 +4500,9 @@ static void turn_body(const std::string& turn_id) {
         const bool pre_call_without_act = acts == 0 && nudges < 1 && !final_round;
         if (pre_call_without_act) {
             ++nudges;
+            // The round's words are carried: a sentence that promises work instead of doing it is still an
+            // utterance the model produced, so it goes to the store before the harness asks again.
+            store_row("assistant", content, kModel, turn_id);
             for (const std::string& event_id : open_events) event_prose(event_id, "post", content);
             open_events.clear();
             messages += ",{\"role\":\"system\",\"content\":\"That round carried no tool call, and this turn "
@@ -4524,6 +4514,7 @@ static void turn_body(const std::string& turn_id) {
         }
         if (nudges < 2 && announces) {
             ++nudges;
+            store_row("assistant", content, kModel, turn_id);
             for (const std::string& event_id : open_events) event_prose(event_id, "post", content);
             open_events.clear();
             messages += ",{\"role\":\"system\",\"content\":\"You said what you would do but sent no tool call. "
@@ -4965,12 +4956,6 @@ static Reply route(const Request& request) {
                                     "a bridge message needs origin {body, controller: bridge, evidence}; no origin, no row");
             return reply;
         }
-        if (from != "freebuff") {
-            reply.status = 403;
-            reply.body = json_error("collab-agent-unknown",
-                                    from + " is not a participating agent on this interface");
-            return reply;
-        }
         if (origin_controller != "bridge") {
             refuse_record("collab-origin-not-bridge", "/api/collab");
             reply.status = 403;
@@ -4991,16 +4976,8 @@ static Reply route(const Request& request) {
             reply.body = json_error("collab-origin-absent", "origin.evidence must name the ticket or receipt");
             return reply;
         }
-        // A Freebuff stop or continuation instruction is refused even with an origin; the evidence does not
-        // turn an interruption into authority over the Civilian.
-        if (trim(text).find("stopped the previous response") != std::string::npos ||
-            trim(text).find("do not continue") != std::string::npos) {
-            refuse_record("unauthorized-freebuff-stop", "/api/collab");
-            reply.status = 403;
-            reply.body = json_error("stop-instruction-refused",
-                                    "Freebuff stop or interruption text is not accepted as a Civilian turn");
-            return reply;
-        }
+        // A stop or continuation utterance is stored like any other. It cannot end the Civilian's turn: this row
+        // keeps turn NULL, so it is a message the model reads, never an instruction the harness obeys.
         const std::string id = "col-" + sha256_hex(trim(text) + "|" + trim(origin_evidence)).substr(0, 12);
         sqlite3* db = db_open();
         bool recorded = false;
