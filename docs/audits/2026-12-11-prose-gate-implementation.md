@@ -117,26 +117,41 @@ six rules, not a looser check.
 | | Output |
 |---|---|
 | before | `GATE = F:\prose-fundamentals\...`; `check("A clean sentence sits here.")` → `prose-checker-absent` |
-| after | `GATE = F:\Documents\prose-fundamentals\...`; clean → `state held`; a planted semicolon → `no-semicolon`; `rules()` → 14 |
+| after | `GATE = F:\Documents\prose-fundamentals\...`; clean → `state held`; a planted semicolon as a list and as a bare string → `no-semicolon`; `rules()` → 14 |
 
 The path is found by checkout layout (`parents[2]`, `parents[3]`) and by `PROSE_FUNDAMENTALS_GATE`.
 The plant is a `.md` document, not a `.py` the gate does not read. The work folder is
 `devkit/.prose-check`, on `F:`, and it is removed after the read.
+
+A bare string is normalized to one text. Before that, `check()` read a string as one character per
+line, so `A clean sentence; with a semicolon.` was split and the semicolon line was held. The same
+normalization is in `probes/prose_gate.gate()`. Both entry points now refuse the string form and the
+list form:
+
+```
+devkit clean             held     []
+devkit list-semicolon    refused  no-semicolon: A clean sentence; with a semicolon.
+devkit str-semicolon     refused  no-semicolon: A clean sentence; with a semicolon.
+probe  clean             held     {}
+probe  list-semicolon    refused  no-semicolon
+probe  str-semicolon     refused  no-semicolon
+probe  long              refused  sentence-budget 29
+```
 
 **`probes/prose_gate.py`**
 
 | | Output |
 |---|---|
 | before | `prose-checker-empty` for a clean sentence and for a long sentence |
-| after | clean → `held`, `strings_seen 1`; 29-word sentence → `sentence-budget 29`; `rules()` → 14 |
+| after | clean → `held`, `strings_seen 1`; a semicolon as a list and as a bare string → `no-semicolon`; 29-word sentence → `sentence-budget 29`; `rules()` → 14 |
 
 The docstring's claim that a document is gated as sentences is now true: the document is written
 as a `.md` and the scanner reads its paragraphs.
 
 **`devkit/PINNED.json`**
 
-The `prose.py` entry was `2427` bytes at `blake3:c4221f…`. The new file is `3745` bytes at
-`blake3:f7b8a36a…` (the pin's digest function is blake2b under a `blake3:` label). The absent
+The `prose.py` entry was `2427` bytes at `blake3:c4221f…`. The new file is `3802` bytes at
+`blake3:5a05ca97…` (the pin's digest function is blake2b under a `blake3:` label). The absent
 `pin.py` entry was removed. `probes/devkit_drift.py` now reports 6/7 held; the remaining refusal is
 `devkit-source-drift`, because the popit-shell working tree differs from the pin for the other
 modules. That is recorded in section 7.
