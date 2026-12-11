@@ -168,6 +168,13 @@ button, .attach, input, textarea { touch-action: manipulation; }
   --surface-fill: #1d1a10;
   --surface-stroke: #3a3315;
 }
+/* A desk line is a coordinator speaking, not the owner: it reads on the left with its own stroke, so nobody
+   mistakes a bridge message for Ala's words. */
+.msg.desk {
+  align-self: flex-start;
+  --surface-fill: #101418;
+  --surface-stroke: #2a3a46;
+}
 .msg.system {
   align-self: center;
   --surface-fill: transparent;
