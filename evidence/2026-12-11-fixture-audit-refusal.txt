@@ -1,0 +1,15 @@
+AUDIT: devkit-example run --program python -- F:/Documents/civilian-restore/probes/family_project_audit.py
+{
+  "held": false,
+  "refusal": "python-execution-surface-refused",
+  "detail": "python would be an execution surface"
+}
+
+FINAL COUNT (door hash of each register block against the office block):
+office block blake3:5a4eeda2408856c0f349776a63dd3f4eab779e96422f07439577301ce9f56031
+     56 CURRENT
+      1 MISSING
+      1 STALE
+
+STALE  F:/Documents/deadlock-model-forge-bridge
+MISSING  C:/Users/ala/Documents/testport1
