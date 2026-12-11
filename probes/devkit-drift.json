@@ -39,7 +39,7 @@
       "matches": true
     },
     "prose.py": {
-      "pinned": "blake3:f7b8a36ad909b4f879eac6bead61e3349f02814e826047d46899f2df5bd5c8a9",
+      "pinned": "blake3:5a05ca973abb2faeeff3538786b0f1273b9af9b2e8360901b5f6b44daccf7f1e",
       "present": true,
       "matches": true
     },
@@ -126,5 +126,5 @@
     "devkit-source-drift"
   ],
   "state": "refused",
-  "digest": "blake3:94237cec52df336a9462bf8f0f0bbd03e24b09d67287c7da8cb2d1334b654339"
+  "digest": "blake3:c5d1c8da9f7bf31884df9bd9025349bf3801490b4b5d6f41336fe7e7d3cd6448"
 }
