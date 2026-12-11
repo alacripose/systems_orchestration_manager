@@ -2804,6 +2804,11 @@ static std::string build_messages(const std::vector<std::string>& rows,
             }
             content = "[act] " + content;
             role = "assistant";
+        } else if (role == "desk") {
+            // A desk line is carried into every later request, marked so the model never reads it as the owner's
+            // words. Dropping it here was a second store the page painted and the model never saw.
+            content = "[desk message carried by the bridge, not Ala, the owner] " + content;
+            role = "user";
         } else if (role != "user" && role != "assistant") {
             continue;
         }
@@ -4939,9 +4944,14 @@ static Reply route(const Request& request) {
         return reply;
     }
     // AP-FB-BC-003 Art. 4 / popit-shell issue #201: a message from the repair bridge is a desk message, not the
-    // Civilian's own line and not a turn. It carries an origin {body, controller: bridge, evidence}; without it the
-    // default answer is response-unsigned. A bridge message is recorded with speaker 'desk' and turn NULL, so the
-    // model never receives it as the owner or the Civilian. No self-declared `from` is an authority.
+    // Civilian's own line. It carries an origin {body, controller: bridge, evidence}; without it the default
+    // answer is response-unsigned. No self-declared `from` is an authority.
+    //
+    // A bridge message is stored the same way an owner message is stored, because it has to reach the page and
+    // the model by the one path that does both: a `messages` row the page paints and a turn the model answers.
+    // The row's role is `desk`, so the page draws it as the desk and the request marks it as not the owner.
+    // Recorded 2026-12-11 after a bridge message was stored only in `collab` with turn NULL: it was accepted with
+    // 200 and painted nowhere, because /api/history reads `messages` and nothing read `collab`.
     if (request.method == "POST" && request.path == "/api/collab") {
         std::string from, text, origin, origin_body, origin_controller, origin_evidence;
         if (!json_field(request.body, "from", from) || !json_field(request.body, "text", text) ||
@@ -4975,26 +4985,33 @@ static Reply route(const Request& request) {
             reply.body = json_error("collab-origin-absent", "origin.evidence must name the ticket or receipt");
             return reply;
         }
-        // A stop or continuation utterance is stored like any other. It cannot end the Civilian's turn: this row
-        // keeps turn NULL, so it is a message the model reads, never an instruction the harness obeys.
+        // A stop or continuation utterance is stored like any other, and answered like any other. It cannot end
+        // the Civilian's turn: the harness creates no instruction from it, it only carries the words to the model
+        // with their source marked.
         const std::string id = "col-" + sha256_hex(trim(text) + "|" + trim(origin_evidence)).substr(0, 12);
+        const std::string turn_id = turn_new_id();
+        // The turn text names the source, so the model answers a desk line as a desk line and never as the owner's.
+        const std::string for_model = "[desk message carried by the bridge, not Ala, the owner] " + trim(text);
+        store_row("desk", trim(text), std::string(), turn_id, "bridge");
+        turn_create(turn_id, for_model, std::string());
         sqlite3* db = db_open();
         bool recorded = false;
         if (db) {
             sqlite3_stmt* q = nullptr;
             if (sqlite3_prepare_v2(db, "INSERT OR REPLACE INTO collab(id, from_agent, to_agent, text, turn, at,"
                                        " origin_body, origin_controller, origin_evidence, speaker)"
-                                       " VALUES(?,?,?,?,NULL,?,?,?,?,?)", -1, &q, nullptr) == SQLITE_OK) {
+                                       " VALUES(?,?,?,?,?,?,?,?,?,?)", -1, &q, nullptr) == SQLITE_OK) {
                 const std::string at = utc_iso();
                 sqlite3_bind_text(q, 1, id.c_str(), -1, SQLITE_TRANSIENT);
                 sqlite3_bind_text(q, 2, "desk", -1, SQLITE_TRANSIENT);
                 sqlite3_bind_text(q, 3, kModelAgent, -1, SQLITE_TRANSIENT);
                 sqlite3_bind_text(q, 4, trim(text).c_str(), -1, SQLITE_TRANSIENT);
-                sqlite3_bind_text(q, 5, at.c_str(), -1, SQLITE_TRANSIENT);
-                sqlite3_bind_text(q, 6, trim(origin_body).c_str(), -1, SQLITE_TRANSIENT);
-                sqlite3_bind_text(q, 7, "bridge", -1, SQLITE_TRANSIENT);
-                sqlite3_bind_text(q, 8, trim(origin_evidence).c_str(), -1, SQLITE_TRANSIENT);
-                sqlite3_bind_text(q, 9, "desk", -1, SQLITE_TRANSIENT);
+                sqlite3_bind_text(q, 5, turn_id.c_str(), -1, SQLITE_TRANSIENT);
+                sqlite3_bind_text(q, 6, at.c_str(), -1, SQLITE_TRANSIENT);
+                sqlite3_bind_text(q, 7, trim(origin_body).c_str(), -1, SQLITE_TRANSIENT);
+                sqlite3_bind_text(q, 8, "bridge", -1, SQLITE_TRANSIENT);
+                sqlite3_bind_text(q, 9, trim(origin_evidence).c_str(), -1, SQLITE_TRANSIENT);
+                sqlite3_bind_text(q, 10, "desk", -1, SQLITE_TRANSIENT);
                 recorded = sqlite3_step(q) == SQLITE_DONE;
                 sqlite3_finalize(q);
             }
@@ -5005,9 +5022,13 @@ static Reply route(const Request& request) {
             reply.body = json_error("collab-unwritable", "the desk message could not be stored");
             return reply;
         }
-        reply.body = "{\"collab\":\"" + id + "\",\"speaker\":\"desk\",\"turn\":null,\"origin\":{\"body\":\"" +
-                     json_escape(trim(origin_body)) + "\",\"controller\":\"bridge\",\"evidence\":\"" +
-                     json_escape(trim(origin_evidence)) + "\"}}";
+        // The request ends here; the turn does not. The reply is a stored assistant row, joined back to this
+        // collab row by the turn id, so the page reads one record and the reply has one author.
+        std::thread(turn_body, turn_id).detach();
+        reply.body = "{\"collab\":\"" + id + "\",\"speaker\":\"desk\",\"turn\":\"" + turn_id +
+                     "\",\"origin\":{\"body\":\"" + json_escape(trim(origin_body)) +
+                     "\",\"controller\":\"bridge\",\"evidence\":\"" + json_escape(trim(origin_evidence)) +
+                     "\"}}";
         return reply;
     }
     if (request.method == "GET" && request.path.rfind("/api/collab", 0) == 0) {
