@@ -1,0 +1,12 @@
+part	old_line	bytes	state	preview	note_ref
+A	4	639	present	**Work surface:** family work is not authorized outside Code	owner-L4
+B	12	39	present	An example of a system message is here:	owner-L12
+B	13	175	present	"The system note says: "The user stopped the previous respon	owner-L13
+C	29	41	present	This is an example of "Honeypot behavior"	owner-L29
+C	30	8	present	"Thought	owner-L30
+C	31	136	present	The user says: "after this can you look into the go shell in	owner-L31
+C	33	623	present	"after this" = after finishing the current addon copy missio	owner-L33
+C	35	555	present	The safest read: the user wants the Go shell work next, "aft	owner-L35
+C	37	203	present	The user can see and interrupt chain of thought at any time.	owner-L37
+D	73	211	altered-alacrity	**Debian-side locations (3):** `debian-popit-shell`=`<debian	owner-L73
+E	79	92	present	**Header digest:** `blake3:cdd54cd066c8c7a66e619985280705188	owner-L79
