@@ -1,0 +1,15 @@
+{
+  "held": false,
+  "stage": "ratchet",
+  "path": "C:/Users/ala/AppData/Local/Temp/ratchet-refusal.md",
+  "refusal": "window-path-outside",
+  "field": "roots",
+  "measured_against": "ticket T-RATCHET-0001 clause 17 item 5 (contract F:/Documents/civilians/contracts/development_contract.md line 364)",
+  "register": {
+    "path": "logs/authority/2026-12-08-work-in-a-temp-directory-on-c.jsonl",
+    "digest": "blake3:18ac2d961b7e9a970699e73bcfc60b4c49d792f5a127ffc555670fa2ad6303fa",
+    "rule": "no-temp-and-no-c"
+  },
+  "detail": "the path is the operating system temp folder",
+  "signatures": 0
+}

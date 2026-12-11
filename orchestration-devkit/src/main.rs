@@ -14,6 +14,7 @@ mod manifest;
 mod mcp;
 mod nvbridge;
 mod pad;
+mod ratchet;
 mod page;
 mod player;
 mod stack;
@@ -47,6 +48,10 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
         rows.push((row.state == "held", row.check, row.detail));
     }
     for row in act::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    // The window check that now runs inside `prove_write`. A case that does not refuse is a failing row.
+    for row in ratchet::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     for row in world::selftest() {
@@ -561,6 +566,8 @@ fn main() {
             let mut ticket = String::new();
             let mut key_a_path = String::new();
             let mut key_b_path = String::new();
+            let mut window_path = String::new();
+            let mut capability = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -568,6 +575,8 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--key-a" => key_a_path = rest.next().cloned().unwrap_or_default(),
                     "--key-b" => key_b_path = rest.next().cloned().unwrap_or_default(),
+                    "--window" => window_path = rest.next().cloned().unwrap_or_default(),
+                    "--capability" => capability = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
@@ -579,6 +588,41 @@ fn main() {
             if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
                 eprintln!("REFUSED stdin-read-failed: {error}");
                 std::process::exit(2);
+            }
+            // **The window check, before a claim is built and before a key is touched.** A write the ratchet
+            // refuses is never signed: the frame says which field was exceeded and which row measured it, and
+            // `signatures` is 0 rather than absent, so an unsigned write cannot look like a signed one.
+            let window = match ratchet::load(&window_path) {
+                Ok(window) => window,
+                Err(code) => {
+                    println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                        "held": false, "stage": "ratchet", "refusal": "ratchet-window-unreadable",
+                        "detail": code, "signatures": 0,
+                    })).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            };
+            let measured = if std::path::Path::new(&path).is_absolute() {
+                path.clone()
+            } else {
+                format!("{}/{}", act::OFFICE, path)
+            };
+            let op = serde_json::json!({
+                "case": "door-write",
+                "op": "write_file",
+                "path": measured,
+                "tool": "prove-write",
+                "capability": capability,
+                "payload": text,
+            });
+            if let Some(frame) = ratchet::measure(&window, &op) {
+                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                    "held": false, "stage": "ratchet", "path": measured,
+                    "refusal": frame["refusal"], "field": frame["field"],
+                    "measured_against": frame["measured_against"], "register": frame["register"],
+                    "detail": frame["detail"], "signatures": 0,
+                })).unwrap_or_default());
+                std::process::exit(1);
             }
             let claim = match act::claim_for_write(&path, &text, &ticket) {
                 Ok(claim) => claim,
@@ -735,6 +779,7 @@ fn main() {
             let mut program = String::new();
             let mut ticket = String::new();
             let mut capture = String::new();
+            let mut timeout_ms: Option<u64> = None;
             let mut program_args: Vec<String> = Vec::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
@@ -742,6 +787,9 @@ fn main() {
                     "--program" => program = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--capture-to" => capture = rest.next().cloned().unwrap_or_default(),
+                    // The door's own clock. A run that exceeds it is recorded as `timed-out` by the door,
+                    // so an unfinished search cannot become a caller's claim of absence.
+                    "--timeout-ms" => timeout_ms = rest.next().and_then(|value| value.parse().ok()),
                     "--" => {
                         program_args.extend(rest.cloned());
                         break;
@@ -753,7 +801,7 @@ fn main() {
                 eprintln!("usage: devkit-example run --program <program> --ticket <id> [--capture-to <file>] [-- args...]");
                 std::process::exit(2);
             }
-            let answer = act::run(&program, &program_args, &ticket);
+            let answer = act::run_with_timeout(&program, &program_args, &ticket, timeout_ms);
             // A writer's evidence is its stdout, and a capture path writes it through `act::write` so the
             // ledger is a kit write rather than a shell redirect or a Python file write. A refusing check
             // still captures its rows, because the refusal is the evidence.

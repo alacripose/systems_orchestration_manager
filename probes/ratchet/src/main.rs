@@ -221,6 +221,9 @@ pub struct Window {
     pub tools: Vec<String>,
     /// capability name -> family file that already provides it
     pub capabilities: Vec<(String, String)>,
+    // The strings a file carries when it provides a capability. The door reads them from the file's own
+    // bytes, so a re-implementation is caught by what the file does, not only by a declared name.
+    pub markers: Vec<(String, Vec<String>)>,
     pub sources: Vec<String>,
     pub withdrawn_readers: Vec<String>,
     pub registers: Vec<Register>,
@@ -241,6 +244,12 @@ impl Window {
             .map(|row| (row.text("capability"), row.text("family_file")))
             .filter(|(name, file)| !name.is_empty() && !file.is_empty())
             .collect();
+        let markers = json
+            .rows("capabilities")
+            .iter()
+            .map(|row| (row.text("capability"), row.list("markers")))
+            .filter(|(name, marks)| !name.is_empty() && !marks.is_empty())
+            .collect();
         let registers = json
             .rows("register_rows")
             .iter()
@@ -256,6 +265,7 @@ impl Window {
             roots: json.list("roots"),
             tools: json.list("tools"),
             capabilities,
+            markers,
             sources: json.list("sources"),
             withdrawn_readers: json.list("withdrawn_readers"),
             registers,
@@ -453,7 +463,22 @@ pub fn measure(window: &Window, op: &Json) -> Verdict {
     // 1 and 2. A new file that re-implements a family capability, or a second copy of a family
     //    tool outside the provisioning code.
     if kind == "write_file" || kind == "install" || kind == "copy_file" {
-        let capability = op.text("capability");
+        let mut capability = op.text("capability");
+        let payload = op.text("payload");
+        let mut how = String::new();
+        let source = [".rs", ".ts", ".tsx", ".js", ".py", ".go", ".java", ".c", ".cpp", ".sh", ".ps1"]
+            .iter()
+            .any(|extension| op.text("path").to_lowercase().ends_with(extension));
+        if capability.is_empty() && !payload.is_empty() && source {
+            if let Some((name, marks)) = window
+                .markers
+                .iter()
+                .find(|(_, marks)| marks.iter().any(|mark| !mark.is_empty() && payload.contains(mark.as_str())))
+            {
+                capability = name.clone();
+                how = format!("; the content carries the marker {marks:?}");
+            }
+        }
         let provided_by = window
             .capabilities
             .iter()
@@ -479,7 +504,7 @@ pub fn measure(window: &Window, op: &Json) -> Verdict {
                     "capabilities",
                     &tools_line,
                     &window.register("one-reader-per-capability"),
-                    format!("capability {capability:?} is already provided by {family_file}; {new_file} would re-implement it"),
+                    format!("capability {capability:?} is already provided by {family_file}; {new_file} would re-implement it{how}"),
                 );
             }
         }
@@ -520,8 +545,8 @@ fn window_text() -> String {
   "roots": ["F:/Documents/systems_orchestration_manager", "F:/Documents/civilian-restore"],
   "tools": ["read_file", "write_file", "prove-write", "verify", "git"],
   "capabilities": [
-    {{"capability": "session-archive-read", "family_file": "F:/Documents/systems_orchestration_manager/probes/session_archive/src/main.rs"}},
-    {{"capability": "fixture-digest-check", "family_file": "F:/Documents/systems_orchestration_manager/probes/registry_sweep/src/bin/fixture_check.rs"}}
+    {{"capability": "session-archive-read", "family_file": "F:/Documents/systems_orchestration_manager/probes/session_archive/src/main.rs", "markers": ["freebuff-desktop/projects"]}},
+    {{"capability": "fixture-digest-check", "family_file": "F:/Documents/systems_orchestration_manager/probes/registry_sweep/src/bin/fixture_check.rs", "markers": ["family-permanent-fixture:begin"]}}
   ],
   "sources": ["F:/Documents/civilians/contracts/development_contract.md", "AGENTS.md"],
   "withdrawn_readers": ["blake3:1111111111111111111111111111111111111111111111111111111111111111"],
