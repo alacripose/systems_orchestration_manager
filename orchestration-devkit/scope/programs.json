@@ -1,0 +1,9 @@
+{
+  "schema": "popit.devkit-programs/1",
+  "programs": [
+    {"project": "deadlock-model-forge-bridge", "name": "cargo", "path": "F:/Documents/deadlock-model-forge-bridge/build/cargo.exe", "digest": "blake3:169554e514d81be9b117e1961789fed332ff49b3a0fba3cb4a002052deec7ef8"},
+    {"project": "Reduced_CSDK_13", "name": "resourcecompiler.exe", "path": "C:/Users/ala/Downloads/Reduced_CSDK_13/game/bin/win64/resourcecompiler.exe", "digest": "blake3:b79040bf25fff4f76c288eea5d20b39d41bb95b1d4efc67fcfe4c1912ac0bea9"},
+    {"project": "deadlock-model-forge-bridge", "name": "blender.exe", "path": "C:/Program Files (x86)/Steam/steamapps/common/Blender/blender.exe", "digest": "blake3:60722297b1e04a8d01540e8b9ee0ee6618d816171346f22494e3d03a5b97049f"},
+    {"project": "deadlock-model-forge-bridge", "name": "deadlock-model-forge-bridge", "path": "F:/Documents/deadlock-model-forge-bridge/target/release/deadlock-model-forge-bridge.exe", "digest": "blake3:ed45a2876da1bd7e972f1b281b4858398e00b1eb891ac4ff3d2bbe8dd7874eb5"}
+  ]
+}
