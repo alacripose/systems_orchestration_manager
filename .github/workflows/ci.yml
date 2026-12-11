@@ -108,6 +108,18 @@ jobs:
           cargo run --release --manifest-path probes/ratchet/Cargo.toml -- window > ratchet-window.json
           diff -u probes/ratchet/window.json ratchet-window.json
 
+  fixture:
+    name: fixture (every register carries the office block)
+    runs-on: ubuntu-latest
+    # The office could not check itself: the audit is Python, and the door refuses a Python execution
+    # surface. This probe is the same first check in Rust, and it exits non-zero while any register
+    # differs, so a stale block cannot pass unnoticed.
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: every register carries the office block
+        run: cargo run --release --manifest-path probes/fixture_check/Cargo.toml -- --json probes/fixture-check.json
+
   prose-gate:
     name: prose gate (pinned)
     runs-on: ubuntu-latest

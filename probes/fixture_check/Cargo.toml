@@ -1,0 +1,15 @@
+[package]
+name = "fixture-check"
+version = "0.1.0"
+edition = "2021"
+
+# The fixture check is the same measurement the office audit makes, in Rust, so the office can check
+# itself: the audit it replaces is Python, and this office refuses a Python execution surface.
+
+[[bin]]
+name = "fixture-check"
+path = "src/main.rs"
+
+[dependencies]
+blake3 = "1"
+serde_json = "1"
