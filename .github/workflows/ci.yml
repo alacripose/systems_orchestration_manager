@@ -94,6 +94,23 @@ jobs:
       - name: selftest -- every refusal must fire
         run: cargo run --release -- selftest
 
+  ratchet:
+    name: ratchet (window refusals)
+    runs-on: ubuntu-latest
+    # A gate leg of its own, so it runs even when the gpui link fails. The gate is the window:
+    # a proposed operation outside the ticket's clause 17 items 5 to 7 is refused by name.
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: selftest -- every window refusal must fire
+        run: cargo run --release --manifest-path probes/ratchet/Cargo.toml -- selftest
+
+      - name: the shipped window is the window the binary measures
+        run: |
+          set -euo pipefail
+          cargo run --release --manifest-path probes/ratchet/Cargo.toml -- window > ratchet-window.json
+          diff -u probes/ratchet/window.json ratchet-window.json
+
   prose-gate:
     name: prose gate (pinned)
     runs-on: ubuntu-latest

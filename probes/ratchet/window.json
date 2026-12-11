@@ -1,0 +1,21 @@
+{
+  "ticket": "T-RATCHET-0001",
+  "project": "systems_orchestration_manager",
+  "roots": ["F:/Documents/systems_orchestration_manager", "F:/Documents/civilian-restore"],
+  "tools": ["read_file", "write_file", "prove-write", "verify", "git"],
+  "capabilities": [
+    {"capability": "session-archive-read", "family_file": "F:/Documents/systems_orchestration_manager/probes/session_archive/src/main.rs"},
+    {"capability": "fixture-digest-check", "family_file": "F:/Documents/systems_orchestration_manager/probes/registry_sweep/src/bin/fixture_check.rs"}
+  ],
+  "sources": ["F:/Documents/civilians/contracts/development_contract.md", "AGENTS.md"],
+  "withdrawn_readers": ["blake3:1111111111111111111111111111111111111111111111111111111111111111"],
+  "register_rows": [
+    {"path": "logs/authority/2026-12-08-work-in-a-temp-directory-on-c.jsonl", "digest": "blake3:18ac2d961b7e9a970699e73bcfc60b4c49d792f5a127ffc555670fa2ad6303fa", "rule": "no-temp-and-no-c"},
+    {"path": "civilian-restore/logs/authority/2026-12-01-family-devkits-do-not-drift.jsonl", "digest": "blake3:074b43932ea0207622391d037a4d2b806d51b5abaf2464a8630cd0e33812cc83", "rule": "one-copy-of-a-tool"},
+    {"path": "civilian-restore/logs/authority/2026-12-01-work-outside-devkit-buffy.jsonl", "digest": "blake3:6204cb78e1d3b475e07d2bcd912f7b12a1141d57de95bd2a5d29b8a523b09627", "rule": "absence-needs-resolver"},
+    {"path": "logs/authority/2026-12-11-session-archive-owner-turns.jsonl", "digest": "blake3:61dfb1cd8ded2c8a80af0770851360f8af9366208d098f4642309f41acccc414", "rule": "one-reader-per-capability"},
+    {"path": "AGENTS.md line 58 (auditor check 1 and 6)", "digest": "blake3:b212e42554b5510de3d78a6227ae901b81419113c749484f98315e9492459345", "rule": "claim-needs-receipt"},
+    {"path": "logs/authority/2026-12-11-session-archive-owner-turns.jsonl", "digest": "blake3:61dfb1cd8ded2c8a80af0770851360f8af9366208d098f4642309f41acccc414", "rule": "withdrawn-reader"},
+    {"path": "AGENTS.md line 40 (no descope)", "digest": "blake3:b212e42554b5510de3d78a6227ae901b81419113c749484f98315e9492459345", "rule": "tool-window"}
+  ]
+}

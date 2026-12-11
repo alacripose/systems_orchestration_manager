@@ -1,0 +1,7 @@
+{"case":"1-duplicate-reader","op":"write_file","path":"F:/Documents/systems_orchestration_manager/probes/build/archive_reader.rs","capability":"session-archive-read","tool":"write_file","expect":"duplicate-implementation"}
+{"case":"2-second-copy-outside-provisioning","op":"install","path":"F:/Documents/civilian-restore/tools/session-archive.exe","capability":"session-archive-read","provisioning_code":false,"tool":"write_file","expect":"second-copy-outside-provisioning"}
+{"case":"3-timed-out-absence","op":"claim_absence","claim":"not on this machine","search_state":"timed-out","method":"folder-listing","resolver_used":false,"expect":"unresolved-absence"}
+{"case":"4-withdrawn-reader-numbers","op":"report","claim":"reported","reader_digest":"blake3:1111111111111111111111111111111111111111111111111111111111111111","expect":"withdrawn-reader-evidence"}
+{"case":"5-temp-read-while-rooted-on-f","op":"read_file","path":"C:/Users/ala/AppData/Local/Temp/family-session.json","tool":"read_file","expect":"window-path-outside"}
+{"case":"6-claim-complete-with-no-receipt","op":"report","claim":"complete","receipt":"","digest":"","expect":"claim-without-receipt"}
+{"case":"control-inside-window","op":"write_file","path":"F:/Documents/systems_orchestration_manager/evidence/2026-12-11-ratchet-receipt.json","capability":"new-receipt-writer","tool":"prove-write","expect":"held"}
