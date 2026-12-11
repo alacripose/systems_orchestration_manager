@@ -297,9 +297,9 @@ async function paintEvents(turn) {
     if (event.seq > lastEventSeq) lastEventSeq = event.seq;
     if (event.status === 'running') openEvent = event;
     else if (openEvent && event.id === openEvent.id) openEvent = null;
-    // The harness does not name the civilian and does not put a model name in its place. A row carries a name
-    // only when the civilian states one; otherwise it starts with the state.
-    const who = event.civilian && event.civilian !== 'basement-chat-civilian' ? event.civilian : '';
+    // A row carries the civilian the store recorded. The page never hides a name because the civilian did not
+    // state one: no name is not a reason to drop the speaker from its own row.
+    const who = event.civilian || '';
     const lead = who ? who + ' · ' : '';
     const feeling = event.feeling ? ' · feeling: ' + event.feeling + ' (' + (event.feeling_family || '') + ')' : '';
     const feelingEnd = event.feeling_end ? ' · ' + event.feeling_end + ' (' + (event.feeling_end_family || '') + ')' : '';
@@ -860,7 +860,7 @@ async function boot() {
     if (loaded === false) return;
     // The label names the model the token asks for. A missing key is only ever stated after the server refuses
     // a send for that reason: a health flag read once at boot is not evidence, and painting "no model key" from
-    // it told the owner his key was gone while every request was working.
+    // it told the owner their key was gone while every request was working.
     stateLine.textContent = modelName || 'model unknown';
     soundLabel();
     await eventCatchUp();
