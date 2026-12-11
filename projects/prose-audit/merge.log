@@ -1,0 +1,38 @@
+scan citadel_compiler D:/Users/alacrity/Documents/citadel_compiler
+  citadel_compiler refused strings=125 findings=203
+scan Project8_Staging D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging
+  Project8_Staging refused strings=4307 findings=10141
+scan Reduced_CSDK_10_Staging D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging/Reduced_CSDK_10
+  Reduced_CSDK_10_Staging refused strings=523 findings=678
+scan open_deadlock_core_10_D D:/Users/alacrity/Documents/open_deadlock_core
+  open_deadlock_core_10_D refused strings=125 findings=203
+scan open_deadlock_core_11_D D:/Users/alacrity/Documents/open_deadlock_core11
+  open_deadlock_core_11_D refused strings=126 findings=206
+scan Reduced_CSDK_10_D D:/Users/alacrity/Documents/Reduced CSDK 10
+  Reduced_CSDK_10_D refused strings=147 findings=258
+scan Reduced_CSDK_12_D D:/Users/alacrity/Documents/Reduced_CSDK_12
+  Reduced_CSDK_12_D refused strings=19912 findings=26783
+scan citadel_lua D:/Users/alacrity/Downloads/citadel_lua
+  citadel_lua refused strings=125 findings=203
+scan Community_SDK_11 D:/Users/alacrity/Downloads/Community SDK 11
+  Community_SDK_11 refused strings=155 findings=268
+scan Deadlock_Compiler_Assistant D:/Users/alacrity/Downloads/Deadlock Compiler Assistant Tool
+  Deadlock_Compiler_Assistant refused strings=392 findings=424
+scan Reduced_CSDK_12_Downloads D:/Users/alacrity/Downloads/Reduced_CSDK_12
+  Reduced_CSDK_12_Downloads refused strings=11395 findings=14025
+citadel_compiler             refused        strings=  125 findings=  203
+Project8_Staging             refused        strings= 4307 findings=10141
+Reduced_CSDK_10_Staging      refused        strings=  523 findings=  678
+open_deadlock_core_10_D      refused        strings=  125 findings=  203
+open_deadlock_core_11_D      refused        strings=  126 findings=  206
+Reduced_CSDK_10_D            refused        strings=  147 findings=  258
+Reduced_CSDK_12_D            refused        strings=19912 findings=26783
+citadel_lua                  refused        strings=  125 findings=  203
+Community_SDK_11             refused        strings=  155 findings=  268
+Deadlock_Compiler_Assistant  refused        strings=  392 findings=  424
+Reduced_CSDK_12_Downloads    refused        strings=11395 findings=14025
+debian-popit-shell           refused   strings=  130 findings=  217 sha256_match=False
+debian-cua-devkit            refused   strings=  130 findings=  217 sha256_match=False
+debian-popit-driver          refused   strings=  130 findings=  217 sha256_match=False
+desktop=56 findings=279004 counts={'refused': 55, 'no-prose': 1}
+debian=3 refused=3
