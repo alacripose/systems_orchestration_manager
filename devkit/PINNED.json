@@ -34,14 +34,9 @@
       "digest": "blake3:687a69a488ed7b15f3a184efa809b2764f9e74387d195c5329be299c60131a89"
     },
     {
-      "name": "pin.py",
-      "bytes": 3822,
-      "digest": "blake3:6c7b2dceb5e6196dd0209a36fce294b1e290e78aa7d26e2d96c9028ea2754fde"
-    },
-    {
       "name": "prose.py",
-      "bytes": 2427,
-      "digest": "blake3:c4221f359581a8573d0e7d5734b07bc75a0be076d872b9c1b4e2fdf8c2a48b6d"
+      "bytes": 3745,
+      "digest": "blake3:f7b8a36ad909b4f879eac6bead61e3349f02814e826047d46899f2df5bd5c8a9"
     },
     {
       "name": "reproduce.py",
