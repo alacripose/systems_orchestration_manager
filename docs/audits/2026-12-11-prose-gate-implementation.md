@@ -267,10 +267,10 @@ digest and the three Debian failure rows.
 
 | Repository | Commit | Branch |
 |---|---|---|
-| `prose-fundamentals` | `aaa0d0e4fc70378b911df2b638054081850a9a4a` | `main` |
+| `prose-fundamentals` | `aaa0d0e4fc70378b911df2b638054081850a9a4a` (gate pin); `b74a0cac33bc0f4461863139cc97f008141b4f95` (sweep receipt) | `main` |
 | `deadlock-classic` | `a39e602a75103e9c48ac8cf2d286dc3ac373e618` | `main` |
-| `popit-shell` | `91dccd0514d1f9c652c01b5e06dcc6a1a9dd7da3` | `family/controls-baseline` |
-| `systems_orchestration_manager` | this commit; see `git log -1 -- docs/audits/2026-12-11-prose-gate-implementation.md` | `fbdh-002-desk-session-collab-origin` |
+| `popit-shell` | `cf91c156e79440f5644e5770e8c600d100e75fc8` (latest; `91dccd0` was the path fix) | `family/controls-baseline` |
+| `systems_orchestration_manager` | this commit (latest; `270d0c9` was the implementation commit, `b28bdbd` the string fix) | `fbdh-002-desk-session-collab-origin` |
 
 ## 9. Evidence
 
