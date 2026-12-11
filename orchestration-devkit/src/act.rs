@@ -1091,6 +1091,21 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
         .unwrap_or(program)
         .to_lowercase();
     const INSPECTORS: [&str; 6] = ["git", "git.exe", "sha256sum", "sha256sum.exe", "where", "where.exe"];
+    // A program a project declares in `orchestration-devkit/scope/programs.json` is runnable for that project only,
+    // and only while its bytes still hash to the digest the declaration names.
+    fn declared_program(program: &str, ticket: &str) -> bool {
+        let text = std::fs::read_to_string("orchestration-devkit/scope/programs.json").unwrap_or_default();
+        let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else { return false };
+        let project = ticket.split(0x40 as char).nth(1).unwrap_or("").trim().to_string();
+        let Ok(bytes) = std::fs::read(program) else { return false };
+        let digest = format!("blake3:{}", blake3::hash(&bytes).to_hex());
+        let Some(rows) = value.get("programs").and_then(|rows| rows.as_array()) else { return false };
+        rows.iter().any(|row| {
+            row.get("project").and_then(|value| value.as_str()) == Some(project.as_str())
+                && row.get("path").and_then(|value| value.as_str()) == Some(program)
+                && row.get("digest").and_then(|value| value.as_str()) == Some(digest.as_str())
+        })
+    }
     // The kit runs the compiler and the artifacts it produces, because a kit that can write a project but not build
     // or test it cannot tell a working project from a plausible one. That is a wider door than an inspector, and it
     // is named as a guardrail rather than a sandbox: a build artifact executes project code, so the path boundary
@@ -1104,7 +1119,7 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
     } else {
         false
     };
-    if !INSPECTORS.contains(&base.as_str()) && !is_compiler && !is_build_artifact {
+    if !INSPECTORS.contains(&base.as_str()) && !is_compiler && !is_build_artifact && !declared_program(program, ticket) {
         return json!({ "held": false, "refusal": "run-script-program-refused",
                        "detail": format!("{program} is neither an inspector nor a compiler nor a build artifact under the office") });
     }
@@ -1218,8 +1233,14 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
             }
         }
     }
+    // A child gets the project root of the program it is, not the office root. Measured: the bridge ran
+    // `--steps` under the office, so its relative `chain/*.py` and `reports/steps/*.json` paths resolved
+    // under the office and the Blender child wrote its facts nowhere. The root of the program is the
+    // directory its own toolchain, scripts and reports are written against.
+    let working_dir = crate::suite::project_root_of(std::path::Path::new(&resolved_program))
+        .unwrap_or_else(|| std::path::PathBuf::from(OFFICE));
     let mut command = std::process::Command::new(&resolved_program);
-    command.args(args).current_dir(OFFICE)
+    command.args(args).current_dir(&working_dir)
         .env_remove("GIT_DIR").env_remove("GIT_WORK_TREE").env_remove("GIT_INDEX_FILE")
         .env_remove("GIT_CONFIG_GLOBAL").env_remove("GIT_CONFIG_SYSTEM")
         .env_remove("GIT_OBJECT_DIRECTORY").env_remove("GIT_ALTERNATE_OBJECT_DIRECTORIES");
