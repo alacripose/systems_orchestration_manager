@@ -23,11 +23,10 @@ end += len(END)
 block = text[start:end]
 stated = DIGEST_LINE.search(block)
 payload = DIGEST_LINE.sub(PLACEHOLDER, block)
-try:
-    import blake3
-    computed = "blake3:" + blake3.blake3(payload.encode("utf-8")).hexdigest()
-except ImportError:
-    computed = "blake3-unavailable"
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from blake3_pure import blake3  # noqa: E402
+computed = "blake3:" + blake3(payload.encode("utf-8")).hexdigest()
 print("block bytes", len(block.encode("utf-8")))
 print("stated", "blake3:" + stated.group(1) if stated else None)
 print("computed", computed)
