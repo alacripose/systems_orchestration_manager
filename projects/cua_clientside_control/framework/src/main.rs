@@ -7,6 +7,8 @@ mod authorize;
 mod contour;
 mod cursor;
 mod manifest;
+mod page;
+mod source;
 mod runner;
 mod security;
 mod stack;
@@ -34,6 +36,8 @@ fn main() {
                 .chain(family::selftest())
                 .chain(runner::selftest())
                 .chain(manifest::selftest())
+                .chain(page::selftest())
+                .chain(source::selftest())
                 .chain(stack::selftest());
             rows.extend(merged.map(|row| (row.held, row.check, row.detail)));
             for (held, check, detail) in &rows {
@@ -72,12 +76,33 @@ fn main() {
             };
             let name = flag(&args, "--probe").unwrap_or_default();
             let ticket = flag(&args, "--ticket").unwrap_or_default();
-            let probe = runner::Probe { name: name.clone(), ticket, acts: Vec::new() };
-            // A run with no acts is a declaration check: it proves the probe is declared and ticketed without
-            // performing anything. That is what a session calls to learn whether it may proceed.
-            match runner.judge(&probe) {
-                Ok(()) => {
-                    println!("held {} may run under {}", name, probe.ticket);
+            let probe = match runner::load_probe(&root, &name, &ticket) {
+                Ok(probe) => probe,
+                Err(refusal) => {
+                    println!("refused {} {}", refusal.code(), refusal.detail());
+                    std::process::exit(1);
+                }
+            };
+            // A probe with no declared acts is a declaration check: it proves the probe is declared and
+            // ticketed without performing anything. A probe with acts is performed here, so a worker names a
+            // probe file and never opens a file or a browser itself.
+            if probe.acts.is_empty() {
+                match runner.judge(&probe) {
+                    Ok(()) => {
+                        println!("held {} may run under {}", name, probe.ticket);
+                        std::process::exit(0);
+                    }
+                    Err(refusal) => {
+                        println!("refused {} {}", refusal.code(), refusal.detail());
+                        std::process::exit(1);
+                    }
+                }
+            }
+            match runner.perform(&probe) {
+                Ok(rows) => {
+                    for row in &rows {
+                        println!("held {} {}\n  digest {}\n  {}", name, row.act, row.digest, row.detail);
+                    }
                     std::process::exit(0);
                 }
                 Err(refusal) => {
@@ -113,6 +138,38 @@ fn main() {
                 Ok(verdict) => {
                     println!("refused {} {}", verdict.code.unwrap_or("unknown"), verdict.detail);
                     std::process::exit(1);
+                }
+                Err(refusal) => {
+                    println!("refused {} {}", refusal.code(), refusal.detail());
+                    std::process::exit(1);
+                }
+            }
+        }
+        Some("netcheck") => {
+            // A bounded loopback connect, so a browser's debug port can be tested without the page act.
+            let port: u16 = flag(&args, "--port").unwrap_or_default().parse().unwrap_or(0);
+            let address = std::net::SocketAddr::from(([127, 0, 0, 1], port));
+            match std::net::TcpStream::connect_timeout(&address, std::time::Duration::from_secs(3)) {
+                Ok(_) => {
+                    println!("connected {port}");
+                    std::process::exit(0);
+                }
+                Err(error) => {
+                    println!("refused {port} {error}");
+                    std::process::exit(1);
+                }
+            }
+        }
+        Some("digest") => {
+            // The source act's authoring helper: read a whole file's BLAKE3 so a probe can declare it. This is a
+            // read; the write itself still goes through `probe` and the source act.
+            let root = std::path::PathBuf::from(flag(&args, "--root").unwrap_or_else(|| ".".into()));
+            let root = std::fs::canonicalize(&root).unwrap_or(root);
+            let path = flag(&args, "--path").unwrap_or_default();
+            match source::digest_at(&root, &path) {
+                Ok(digest) => {
+                    println!("{digest}");
+                    std::process::exit(0);
                 }
                 Err(refusal) => {
                     println!("refused {} {}", refusal.code(), refusal.detail());

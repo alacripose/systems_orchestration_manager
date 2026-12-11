@@ -56,6 +56,11 @@ pub enum Act {
     Write { path: PathBuf, body: String },
     /// Run a command. No shell: the program and its arguments are separate values.
     Run { program: String, args: Vec<String> },
+    /// Drive a page in a browser. The page act carries its own manifest, so the four constraints are
+    /// checked here before a browser exists.
+    Page { plan: crate::page::PageAct, gate: crate::manifest::Act },
+    /// Replace a line region of a source file, guarded by the whole-file digest the probe declared.
+    Source { plan: crate::source::SourceAct, gate: crate::manifest::Act },
 }
 
 /// A probe: the kept file that states what was attempted.
@@ -94,7 +99,14 @@ impl Runner {
         if declared.is_empty() {
             return Err(Refusal::PolicyAbsent { path: "probes/ has no probe a runner can declare".into() });
         }
-        Ok(Self { root, declared })
+        // A relative root is made absolute and lexical now, so `inside` compares two real paths. Without this,
+        // a root of `.` normalises to the empty path and every path starts with it.
+        let root = if root.is_absolute() {
+            root
+        } else {
+            std::env::current_dir().map(|cwd| cwd.join(&root)).unwrap_or(root)
+        };
+        Ok(Self { root: normalise(&root), declared })
     }
 
     /// Refuse a path outside the office root.
@@ -125,6 +137,46 @@ impl Runner {
             match act {
                 Act::Read { path } | Act::Write { path, .. } => {
                     self.inside(path)?;
+                }
+                Act::Page { plan, gate } => {
+                    // No run may open a window, a window on screen, or a pointer lock. This is checked before
+                    // the manifest and before the browser: the old A/B declaration cannot run again.
+                    crate::page::headless_only(plan)?;
+                    // The four constraints, unchanged and in order. A browser is not started until they pass.
+                    // The receipt and a local page path are still inside the office root.
+                    if let Err(code) = gate.check() {
+                        return Err(crate::page::refusal_for(code, gate.deadline));
+                    }
+                    if !plan.receipt.trim().is_empty() {
+                        self.inside(Path::new(&plan.receipt))?;
+                    }
+                    if !plan.url.starts_with("file:")
+                        && !plan.url.starts_with("http://")
+                        && !plan.url.starts_with("https://")
+                    {
+                        self.inside(Path::new(&plan.url))?;
+                    }
+                }
+                Act::Source { plan, gate } => {
+                    // A source write has no stream; the prompt, the unfocused target and the signed deadline
+                    // still apply, in the manifest's order. The path and receipt must be inside the office root.
+                    if let Err(code) = gate.check_source() {
+                        return Err(crate::source::refusal_for(code, gate.deadline));
+                    }
+                    self.inside(Path::new(&plan.path))?;
+                    if !plan.receipt.trim().is_empty() {
+                        self.inside(Path::new(&plan.receipt))?;
+                    }
+                    if matches!(
+                        Path::new(&plan.path)
+                            .extension()
+                            .and_then(|value| value.to_str())
+                            .map(str::to_ascii_lowercase)
+                            .as_deref(),
+                        Some("py" | "pyc" | "ipynb")
+                    ) {
+                        return Err(Refusal::PythonExecutionSurface { at: plan.path.clone() });
+                    }
                 }
                 Act::Run { program, args } => {
                     let lowered = program.to_lowercase();
@@ -187,6 +239,27 @@ impl Runner {
                         detail: "written and digested".into(),
                     });
                 }
+                Act::Source { plan, gate } => {
+                    let receipt = crate::source::run(&self.root, plan, gate, &probe.ticket)?;
+                    let body = serde_json::to_vec(&receipt).unwrap_or_default();
+                    measurements.push(Measurement {
+                        act: format!("source {} lines {}..={}", plan.path, plan.start_line, plan.end_line),
+                        digest: receipt.new_file_digest.clone(),
+                        bytes: receipt.bytes_written,
+                        detail: String::from_utf8_lossy(&body).to_string(),
+                    });
+                }
+                Act::Page { plan, gate } => {
+                    let receipt = crate::page::run(&self.root, plan, gate)?;
+                    let body = serde_json::to_vec(&receipt).unwrap_or_default();
+                    measurements.push(Measurement {
+                        act: format!("page {} ({})", plan.url,
+                                     if plan.headed { "headed-ab" } else { "headless" }),
+                        digest: format!("blake3:{}", blake3::hash(&body).to_hex()),
+                        bytes: body.len(),
+                        detail: String::from_utf8_lossy(&body).to_string(),
+                    });
+                }
                 Act::Run { program, args } => {
                     let done = std::process::Command::new(program)
                         .args(args)
@@ -210,6 +283,85 @@ impl Runner {
         }
         Ok(measurements)
     }
+}
+
+/// Load a kept probe file and the acts it declares.
+///
+/// A probe file is `probes/<name>.rs`. When it carries a `/* probe { ... } */` block, that block is the
+/// declaration this runner performs. When it does not, the probe is a declaration check only, which is what the
+/// earlier Rust probes do: they state intent in prose and are compiled by nothing.
+///
+/// Nothing in the file is executed. The block names acts; the runner performs them, so a worker names a probe
+/// and never opens a file or a browser itself.
+pub fn load_probe(root: &Path, name: &str, ticket_override: &str) -> Outcome<Probe> {
+    let path = root.join("probes").join(format!("{name}.rs"));
+    if !path.is_file() {
+        return Err(Refusal::NoProbeDeclared { name: name.to_string() });
+    }
+    let text = std::fs::read_to_string(&path).map_err(|_| Refusal::NoProbeDeclared {
+        name: format!("{name} (unreadable)"),
+    })?;
+    let Some(declared) = probe_block(&text) else {
+        // A declaration check: no acts, so `judge` proves the probe exists and is ticketed.
+        return Ok(Probe { name: name.to_string(), ticket: ticket_override.to_string(), acts: Vec::new() });
+    };
+    let value: serde_json::Value = serde_json::from_str(&declared).map_err(|error| Refusal::ActFailed {
+        act: format!("probe {name}: {error}"),
+    })?;
+
+    let now = now_ms();
+    let ttl = value["deadline"]["ttl_ms"].as_u64().unwrap_or(120_000);
+    let started = value["deadline"]["started_ms"].as_u64().unwrap_or(now);
+    let expires = value["deadline"]["expires_ms"].as_u64().unwrap_or(started.saturating_add(ttl));
+    let checked_at = value["deadline"]["now_ms"].as_u64().unwrap_or(now);
+    let gate = crate::manifest::Act {
+        prompt_shown: value["prompt_shown"].as_bool().unwrap_or(true),
+        prompt_text: value["prompt"].as_str().unwrap_or("").to_string(),
+        target: crate::manifest::Target {
+            label: "page".into(),
+            focused: value["focus"].as_bool().unwrap_or(false),
+        },
+        stream: crate::manifest::Stream {
+            frames: value["stream"]["frames"].as_u64().unwrap_or(2) as u32,
+            sequence: value["stream"]["sequence"].as_u64().unwrap_or(1),
+        },
+        deadline: crate::manifest::Deadline { started_ms: started, expires_ms: expires },
+        now_ms: checked_at,
+    };
+    let ticket = if ticket_override.trim().is_empty() {
+        value["ticket"].as_str().unwrap_or("").to_string()
+    } else {
+        ticket_override.to_string()
+    };
+    if value.get("source").is_some() {
+        let plan: crate::source::SourceAct = serde_json::from_value(value["source"].clone())
+            .map_err(|error| Refusal::ActFailed { act: format!("probe {name}: {error}") })?;
+        return Ok(Probe { name: name.to_string(), ticket, acts: vec![Act::Source { plan, gate }] });
+    }
+    let plan: crate::page::PageAct = serde_json::from_value(value["page"].clone())
+        .map_err(|error| Refusal::ActFailed { act: format!("probe {name}: {error}") })?;
+    Ok(Probe { name: name.to_string(), ticket, acts: vec![Act::Page { plan, gate }] })
+}
+
+/// The JSON between `/* probe` and `*/`, if the file carries one.
+fn probe_block(text: &str) -> Option<String> {
+    // The marker must start a line. A doc comment may mention `/* probe` in prose, and that mention is not a
+    // declaration; the first version matched it and tried to parse the sentence after it.
+    let marker = "/* probe";
+    let start = text
+        .match_indices(marker)
+        .find(|(index, _)| *index == 0 || text.as_bytes()[index - 1] == b'\n')?
+        .0
+        + marker.len();
+    let end = text[start..].find("*/")? + start;
+    Some(text[start..end].trim().to_string())
+}
+
+fn now_ms() -> u64 {
+    std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|value| value.as_millis() as u64)
+        .unwrap_or(0)
 }
 
 /// Normalise a path lexically: resolve `.` and `..` without touching the filesystem.
@@ -319,7 +471,53 @@ pub fn selftest() -> Vec<crate::adapt::Row> {
         format!("{:?}", runner.judge(&interpolated).err()),
     ));
 
-    // 7. a good probe actually performs, and returns a digest rather than a count
+    // 7. a source write outside the office root is refused before the file is opened
+    let source_gate = crate::manifest::Act {
+        prompt_shown: true,
+        prompt_text: "Allow the source act to replace one line?".into(),
+        target: crate::manifest::Target::unfocused(),
+        stream: crate::manifest::Stream { frames: 0, sequence: 0 },
+        deadline: crate::manifest::Deadline { started_ms: 1_000, expires_ms: 5_000 },
+        now_ms: 2_000,
+    };
+    let source_plan = |path: &str| crate::source::SourceAct {
+        path: path.into(),
+        start_line: 1,
+        end_line: 1,
+        text: "replacement".into(),
+        expect_digest: "blake3:0000".into(),
+        receipt: "reports/source-selftest.json".into(),
+    };
+    let source_outside = Probe {
+        name: "read-one".into(),
+        ticket: "T-1".into(),
+        acts: vec![Act::Source {
+            plan: source_plan("F:/Documents/other-project/x.rs"),
+            gate: source_gate.clone(),
+        }],
+    };
+    rows.push(require(
+        matches!(runner.judge(&source_outside), Err(Refusal::ScopeOut { .. })),
+        "a-source-write-outside-the-root-is-refused",
+        format!("{:?}", runner.judge(&source_outside).err()),
+    ));
+
+    // 8. a source write to a Python file is a Python execution surface
+    let source_python = Probe {
+        name: "read-one".into(),
+        ticket: "T-1".into(),
+        acts: vec![Act::Source {
+            plan: source_plan("probes/not-a-probe.py"),
+            gate: source_gate.clone(),
+        }],
+    };
+    rows.push(require(
+        matches!(runner.judge(&source_python), Err(Refusal::PythonExecutionSurface { .. })),
+        "a-source-write-to-python-is-refused",
+        format!("{:?}", runner.judge(&source_python).err()),
+    ));
+
+    // 9. a good probe actually performs, and returns a digest rather than a count
     let good = Probe {
         name: "read-one".into(),
         ticket: "T-1".into(),
@@ -337,7 +535,7 @@ pub fn selftest() -> Vec<crate::adapt::Row> {
         format!("{:?}", measured.as_ref().map(Vec::len).map_err(|refusal| refusal.code())),
     ));
 
-    // 8. the empty-declaration case, which would make the whole gate vacuous
+    // 10. the empty-declaration case, which would make the whole gate vacuous
     rows.push(require(
         matches!(Runner::start(root.clone(), BTreeSet::new()), Err(Refusal::PolicyAbsent { .. })),
         "an-empty-probe-set-is-refused",
