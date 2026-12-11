@@ -13,6 +13,7 @@ mod debian_store;
 mod desk;
 mod dialog;
 mod envelope;
+mod gate;
 mod manifest;
 mod mcp;
 mod nvbridge;
@@ -190,10 +191,10 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-const VERBS: [&str; 34] = [
+  const VERBS: [&str; 36] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "run",
-    "replace", "contour", "stack", "stills", "player", "sweep", "window", "scan",
+    "replace", "repo-check", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "remove", "desk", "remove-list", "debian-store", "debian-publish",
 ];
 
@@ -965,6 +966,63 @@ fn main() {
             }
         }
         // **A read from the command line, so verifying a kit write does not need a surface.**
+        // **A family repository may not be private.** Ala's permanent fixture forbids it, so the door reads the
+        // project's own remote and refuses by name instead of trusting a report to notice.
+        Some("repo-check") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut remote = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--remote" => remote = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            let answer = gate::repo_check(&path, &ticket, &remote);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **A family commit, carried by the door.** `run` refuses `git add` and `git commit`, which is right for
+        // a caller; this route is the authorised one, and it needs the two keys over the exact message.
+        Some("commit") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut message = String::new();
+            let mut message_file = String::new();
+            let mut name = String::from("Buffy");
+            let mut email = String::from("buffy@family");
+            let mut stage: Vec<String> = Vec::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--message" => message = rest.next().cloned().unwrap_or_default(),
+                    "--message-file" => message_file = rest.next().cloned().unwrap_or_default(),
+                    "--stage" => stage.push(rest.next().cloned().unwrap_or_default()),
+                    "--name" => name = rest.next().cloned().unwrap_or_default(),
+                    "--email" => email = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if !message_file.is_empty() {
+                // The message file is a family path, so it is read as an act too.
+                let frame = act::read(&message_file, &ticket);
+                message = frame["content"].as_str().unwrap_or("").to_string();
+            }
+            let answer = gate::commit(&path, &message, &ticket, &proof, &name, &email, &stage);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("read") => {
             let mut path = String::new();
             let mut ticket = String::new();
