@@ -1,8 +1,8 @@
 //! A signed, attested call, built the family way: one Rust binary, a gpui surface, TLS only, and the family
 //! contour and CUA halo cursor in code.
 //!
-//! Run `devkit-example selftest` to see every refusal fire. Run `devkit-example` with no arguments to open the
-//! window.
+//! Run `devkit-example selftest` to see every refusal fire. The window opens only from `devkit-example window
+//! --interactive`, and an unknown word refuses `unknown-subcommand` with exit 1 and no window.
 mod act;
 mod agents;
 mod chat;
@@ -29,6 +29,60 @@ mod world;
 ///
 /// A second collector would let `selftest` and the `selftest` tool disagree, and the disagreement would be
 /// invisible because both would look plausible.
+/// The window a write is measured against: the ticket's own clause 17 table, read as written.
+///
+/// A caller's window file is admitted only when it adds nothing the ticket does not name, so a caller
+/// cannot render a wider window and pass it. One bootstrap exists and is named: the write of
+/// `tickets/<id>.md` itself, where the window is derived from the ticket text being written, because a
+/// ticket has to come into existence before it can be read.
+fn window_gate(path: &str, content: &str, ticket: &str, capability: &str, explicit: &str, tool: &str)
+    -> Result<(), serde_json::Value> {
+    let measured = if std::path::Path::new(path).is_absolute() {
+        path.to_string()
+    } else {
+        format!("{}/{}", act::OFFICE, path.trim_start_matches('/'))
+    };
+    let id = ratchet::ticket_id(ticket);
+    let ticket_path = format!("{}/tickets/{id}.md", act::OFFICE);
+    let archive_path = format!("{}/tickets/archive/{id}.md", act::OFFICE);
+    let window = if measured == ticket_path && !std::path::Path::new(&ticket_path).exists() {
+        ratchet::window_from_ticket_text(content).map_err(|detail| serde_json::json!({
+            "held": false, "stage": "ratchet", "refusal": "ticket-window-absent",
+            "field": ticket_path, "measured_against": "contract clause 17 items 5, 6 and 7",
+            "detail": detail, "signatures": 0,
+        }))?
+    } else {
+        ratchet::window_for(ticket)?
+    };
+    let window = if explicit.is_empty() {
+        window
+    } else {
+        let file = ratchet::load(explicit).map_err(|code| serde_json::json!({
+            "held": false, "stage": "ratchet", "refusal": "ratchet-window-unreadable",
+            "detail": code, "signatures": 0,
+        }))?;
+        let extra = ratchet::widening(&file, &window);
+        if !extra.is_empty() {
+            return Err(serde_json::json!({
+                "held": false, "stage": "ratchet", "refusal": "window-wider-than-ticket",
+                "field": format!("tickets/{id}.md"),
+                "measured_against": "contract clause 17 items 5, 6 and 7",
+                "detail": format!("the window file adds {}, which ticket {id} does not name", extra.join(", ")),
+                "signatures": 0,
+            }));
+        }
+        file
+    };
+    let op = serde_json::json!({
+        "case": "door-write", "op": "write_file", "path": measured,
+        "tool": tool, "capability": capability, "payload": content,
+    });
+    match ratchet::measure(&window, &op) {
+        None => Ok(()),
+        Some(frame) => Err(frame),
+    }
+}
+
 pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
     for row in envelope::selftest() {
@@ -76,6 +130,9 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     for row in stream::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    // The window door: one source scan and three real runs of this binary. A window on the owner's desktop is a
+    // delivery fault, not a nuisance, so the check is the behaviour and not a comment.
+    rows.extend(window_door_rows());
     rows
 }
 
@@ -101,6 +158,103 @@ pub(crate) fn utc_now_iso() -> String {
         year += 1;
     }
     format!("{year:04}-{month:02}-{day:02}T{hour:02}:{minute:02}:{second:02}Z")
+}
+
+/// Every subcommand this binary answers, so a refusal can name the real ones.
+///
+/// There is no fallback that does anything. Before 2026-12-11 the last arm was `_ => surface::run()`, so
+/// `devkit-example blake3 <file>` — a word the binary does not know — painted the gpui window at 1024x768 over
+/// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
+/// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
+/// 1, and the window has one verb that also needs `--interactive`.
+const VERBS: [&str; 26] = [
+    "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
+    "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "run",
+    "replace", "contour", "stack", "stills", "player", "sweep",
+];
+
+/// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
+///
+/// `None` is the bare invocation. It refused to do nothing before (it opened the window); it refuses by name now.
+fn refuse_unknown_subcommand(word: Option<&str>) -> ! {
+    let said = match word {
+        Some(word) => format!("`{word}` is not a subcommand"),
+        None => "no subcommand was named".to_string(),
+    };
+    eprintln!("REFUSED unknown-subcommand: {said}; the subcommands are: {}", VERBS.join(", "));
+    eprintln!("  the window is `devkit-example window --interactive`, and nothing else opens it");
+    std::process::exit(1);
+}
+
+/// The window-door rows for `selftest`: one source scan and three real runs of this binary.
+///
+/// A comment saying "the window never opens" is a rule an act walks past, so each row runs the door: an unknown
+/// word, the bare invocation, and the window verb without its flag.
+fn window_door_rows() -> Vec<(bool, &'static str, String)> {
+    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let mut hits: Vec<String> = Vec::new();
+    let mut scanned = 0usize;
+    if let Ok(entries) = std::fs::read_dir(&root) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.extension().and_then(|value| value.to_str()) != Some("rs") {
+                continue;
+            }
+            let name = path.file_name().and_then(|value| value.to_str()).unwrap_or("").to_string();
+            let Ok(text) = std::fs::read_to_string(&path) else { continue };
+            scanned += 1;
+            for (index, line) in text.lines().enumerate() {
+                let code = line.split("//").next().unwrap_or("");
+                // The needle is split so this scanner does not match its own source, which is how the first run
+                // reported three hits: two of them were these two lines.
+                let needle = concat!("surface::", "run(");
+                if code.contains(needle) {
+                    hits.push(format!("{name}:{}", index + 1));
+                }
+            }
+        }
+    }
+    rows.push((
+        hits.len() == 1 && hits[0].starts_with("main.rs:"),
+        "the-window-is-reached-from-one-arm-in-one-file",
+        format!("{scanned} source files read; the call is at {}",
+                if hits.is_empty() { "nowhere".to_string() } else { hits.join(", ") }),
+    ));
+    let exe = match std::env::current_exe() {
+        Ok(exe) => exe,
+        Err(error) => {
+            rows.push((false, "an-unknown-subcommand-is-refused-by-name", format!("self-absent: {error}")));
+            return rows;
+        }
+    };
+    let child = |args: &[&str]| -> std::process::Output {
+        std::process::Command::new(&exe).args(args).output().unwrap_or_else(|error| {
+            panic!("the selftest could not run its own binary: {error}")
+        })
+    };
+    let unknown = child(&["blake3", "README.md"]);
+    let said = String::from_utf8_lossy(&unknown.stderr).to_string();
+    rows.push((
+        unknown.status.code() == Some(1) && said.contains("unknown-subcommand") && said.contains("blake3"),
+        "an-unknown-subcommand-is-refused-by-name",
+        format!("exit {:?}, stderr {}", unknown.status.code(), said.lines().next().unwrap_or("")),
+    ));
+    let bare = child(&[]);
+    let bare_said = String::from_utf8_lossy(&bare.stderr).to_string();
+    rows.push((
+        bare.status.code() == Some(1) && bare_said.contains("unknown-subcommand"),
+        "a-bare-invocation-is-refused-and-opens-nothing",
+        format!("exit {:?}, stderr {}", bare.status.code(), bare_said.lines().next().unwrap_or("")),
+    ));
+    let window = child(&["window"]);
+    let window_said = String::from_utf8_lossy(&window.stderr).to_string();
+    rows.push((
+        window.status.code() == Some(2) && window_said.contains("window-needs-interactive"),
+        "the-window-verb-refuses-without-the-interactive-flag",
+        format!("exit {:?}, stderr {}", window.status.code(), window_said.lines().next().unwrap_or("")),
+    ));
+    rows
 }
 
 fn main() {
@@ -589,33 +743,16 @@ fn main() {
                 eprintln!("REFUSED stdin-read-failed: {error}");
                 std::process::exit(2);
             }
-            // **The window check, before a claim is built and before a key is touched.** A write the ratchet
-            // refuses is never signed: the frame says which field was exceeded and which row measured it, and
-            // `signatures` is 0 rather than absent, so an unsigned write cannot look like a signed one.
-            let window = match ratchet::load(&window_path) {
-                Ok(window) => window,
-                Err(code) => {
-                    println!("{}", serde_json::to_string_pretty(&serde_json::json!({
-                        "held": false, "stage": "ratchet", "refusal": "ratchet-window-unreadable",
-                        "detail": code, "signatures": 0,
-                    })).unwrap_or_default());
-                    std::process::exit(1);
-                }
-            };
+            // **The window check, before a claim is built and before a key is touched.** The window is the
+            // ticket's own clause 17 table. A write the ratchet refuses is never signed: the frame says which
+            // field was exceeded and what measured it, and `signatures` is 0 rather than absent, so an
+            // unsigned write cannot look like a signed one.
             let measured = if std::path::Path::new(&path).is_absolute() {
                 path.clone()
             } else {
                 format!("{}/{}", act::OFFICE, path)
             };
-            let op = serde_json::json!({
-                "case": "door-write",
-                "op": "write_file",
-                "path": measured,
-                "tool": "prove-write",
-                "capability": capability,
-                "payload": text,
-            });
-            if let Some(frame) = ratchet::measure(&window, &op) {
+            if let Err(frame) = window_gate(&path, &text, &ticket, &capability, &window_path, "prove-write") {
                 println!("{}", serde_json::to_string_pretty(&serde_json::json!({
                     "held": false, "stage": "ratchet", "path": measured,
                     "refusal": frame["refusal"], "field": frame["field"],
@@ -689,6 +826,16 @@ fn main() {
             if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
                 eprintln!("REFUSED stdin-read-failed: {error}");
                 std::process::exit(2);
+            }
+            // **`write` measures its own target.** A proof for one path does not carry a window for another.
+            if let Err(frame) = window_gate(&path, &text, &ticket, "", "", "write") {
+                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                    "held": false, "stage": "ratchet", "path": path,
+                    "refusal": frame["refusal"], "field": frame["field"],
+                    "measured_against": frame["measured_against"], "register": frame["register"],
+                    "detail": frame["detail"], "signatures": 0,
+                })).unwrap_or_default());
+                std::process::exit(1);
             }
             let answer = act::write_with_proof(&path, &text, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
@@ -870,6 +1017,17 @@ fn main() {
                 }
             };
             let updated = text.replacen(&find, &replacement, 1);
+            // **`replace` measures the bytes it is about to sign, at its own path.** This was the gap: a
+            // caller could hold a proof for one file and aim a replace at another.
+            if let Err(frame) = window_gate(&path, &updated, &ticket, "", "", "replace") {
+                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                    "held": false, "stage": "ratchet", "path": path,
+                    "refusal": frame["refusal"], "field": frame["field"],
+                    "measured_against": frame["measured_against"], "register": frame["register"],
+                    "detail": frame["detail"], "signatures": 0,
+                })).unwrap_or_default());
+                std::process::exit(1);
+            }
             // **The proof is over the result, not the input.** A replace changes the bytes, so the
             // claim names the updated file: `write|<abs path>|<blake3>|<ticket>`. This path called the
             // unsigned writer, which is how a session landed 12 files with no receipt (act.rs:425).
@@ -1018,6 +1176,20 @@ fn main() {
                 std::process::exit(1);
             }
         }
-        _ => surface::run(),
+        // **The window has one verb, and that verb needs `--interactive`.**
+        //
+        // Ala, verbatim: "devkit-example's ui should never ever ever open". The fallback arm that used to sit here
+        // painted the window for any word at all. No automated path reaches this arm: `read`, `write`, `hash`,
+        // `prove-write`, `run`, `replace`, the stream and the MCP door each match their own name, and `mcp::call`
+        // has no verb that paints. A person who wants the window says so twice — the verb and the flag.
+        Some("window") => {
+            if !args.iter().any(|argument| argument == "--interactive") {
+                eprintln!("REFUSED window-needs-interactive: `window` opens the gpui surface only when the caller also passes --interactive; nothing opened");
+                std::process::exit(2);
+            }
+            surface::run()
+        }
+        // An unknown word is refused by name and never falls through to the window. The match has no `_` arm.
+        other => refuse_unknown_subcommand(other),
     }
 }
