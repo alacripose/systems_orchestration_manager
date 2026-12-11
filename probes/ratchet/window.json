@@ -4,8 +4,8 @@
   "roots": ["F:/Documents/systems_orchestration_manager", "F:/Documents/civilian-restore"],
   "tools": ["read_file", "write_file", "prove-write", "verify", "git"],
   "capabilities": [
-    {"capability": "session-archive-read", "family_file": "F:/Documents/systems_orchestration_manager/probes/session_archive/src/main.rs"},
-    {"capability": "fixture-digest-check", "family_file": "F:/Documents/systems_orchestration_manager/probes/registry_sweep/src/bin/fixture_check.rs"}
+    {"capability": "session-archive-read", "family_file": "F:/Documents/systems_orchestration_manager/probes/session_archive/src/main.rs", "markers": ["freebuff-desktop/projects"]},
+    {"capability": "fixture-digest-check", "family_file": "F:/Documents/systems_orchestration_manager/probes/registry_sweep/src/bin/fixture_check.rs", "markers": ["family-permanent-fixture:begin"]}
   ],
   "sources": ["F:/Documents/civilians/contracts/development_contract.md", "AGENTS.md"],
   "withdrawn_readers": ["blake3:1111111111111111111111111111111111111111111111111111111111111111"],

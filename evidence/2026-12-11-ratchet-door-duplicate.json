@@ -1,0 +1,15 @@
+{
+  "held": false,
+  "stage": "ratchet",
+  "path": "F:/Documents/systems_orchestration_manager/probes/build/archive_reader_door.rs",
+  "refusal": "duplicate-implementation",
+  "field": "capabilities",
+  "measured_against": "ticket T-RATCHET-0001 clause 17 item 6 (contract F:/Documents/civilians/contracts/development_contract.md line 365)",
+  "register": {
+    "path": "logs/authority/2026-12-11-session-archive-owner-turns.jsonl",
+    "digest": "blake3:61dfb1cd8ded2c8a80af0770851360f8af9366208d098f4642309f41acccc414",
+    "rule": "one-reader-per-capability"
+  },
+  "detail": "capability \"session-archive-read\" is already provided by F:/Documents/systems_orchestration_manager/probes/session_archive/src/main.rs, and the content carries the marker [\"freebuff-desktop/projects\"]",
+  "signatures": 0
+}
