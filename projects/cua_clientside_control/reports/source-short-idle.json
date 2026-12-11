@@ -1,0 +1,17 @@
+{
+  "schema": "popit.cua-source-act/1",
+  "act": "source",
+  "ticket": "CLIENTSIDE-2",
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\page_act_short.rs",
+  "start_line": 18,
+  "end_line": 18,
+  "old_file_digest": "blake3:f97fe5cde5dbc70f99b4dc5f100c0a80b162b85b2cf5387a1977971a83cfb95c",
+  "new_file_digest": "blake3:0b144e347ea56988a0b8de2ce162860b031f3c42e91d678b16ba7428e167dca9",
+  "old_region_digest": "blake3:65a423065693d17ab738c2e4f22e4695cf26ce21134001a727578c770b47227e",
+  "new_region_digest": "blake3:1c5d2ff9d22d70a7509f1725820c4118017a2c1668274b4c92f21b4bd6f48f54",
+  "text_digest": "blake3:1c5d2ff9d22d70a7509f1725820c4118017a2c1668274b4c92f21b4bd6f48f54",
+  "bytes_written": 708,
+  "lines_before": 22,
+  "lines_after": 23,
+  "elapsed_ms": 1
+}
