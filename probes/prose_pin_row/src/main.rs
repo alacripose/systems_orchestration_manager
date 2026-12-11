@@ -21,6 +21,7 @@ use std::path::Path;
 const OFFICE: &str = "F:/Documents/systems_orchestration_manager";
 const OUT: &str = "F:/Documents/systems_orchestration_manager/probes/build/prose-pin-row";
 const ROW_PATH: &str = "logs/authority/2026-12-11-prose-repo-private-invented.jsonl";
+const SPLICE_PATH: &str = "logs/authority/2026-12-11-spliced-sha-in-a-pin.jsonl";
 
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
@@ -125,6 +126,58 @@ fn row_body(removed_by: &str) -> Map<String, Value> {
     row
 }
 
+fn splice_body() -> Map<String, Value> {
+    let mut row = Map::new();
+    row.insert("schema".to_string(), json!("popit.family-collision/1"));
+    row.insert("at".to_string(), json!("2026-12-11T14:00:00Z"));
+    row.insert("kind".to_string(), json!("collision"));
+    row.insert("code".to_string(), json!("spliced-sha-in-a-pin"));
+    row.insert("authority".to_string(), json!("agent-claim"));
+    row.insert("spliced".to_string(), json!("2894c011b8fe180ca532de55f8ace4b495471651"));
+    row.insert("head_half".to_string(), json!({
+        "characters": "the first 8",
+        "value": "2894c011",
+        "from_commit": "2894c01b98abfa0489852bf8e9549a35e4e08a2d",
+        "note": "the real commit begins 2894c01b, so even the head half is one character wrong"
+    }));
+    row.insert("tail_half".to_string(), json!({
+        "characters": "the last 32",
+        "value": "b8fe180ca532de55f8ace4b495471651",
+        "from_commit": "d38f1e81b8fe180ca532de55f8ace4b495471651",
+        "note": "that commit is the parent of 2894c01b"
+    }));
+    row.insert("carried_in".to_string(), json!([
+        {"path": "deadlock-classic/.github/workflows/ci.yml", "introduced_by": "89c5233de12aa673adb1fe585b17ab63b2c742f1", "author": "Deadlock Classic <deadlock-classic@localhost>", "at": "2026-12-11T04:33:41-07:00", "removed_by": "9494a0e78b0a1e7f9f6ce8a204a2106b80a5e8d2"},
+        {"path": "deadlock-classic/.github/workflows/pages.yml", "introduced_by": "89c5233de12aa673adb1fe585b17ab63b2c742f1", "author": "Deadlock Classic <deadlock-classic@localhost>", "at": "2026-12-11T04:33:41-07:00", "removed_by": "9494a0e78b0a1e7f9f6ce8a204a2106b80a5e8d2"},
+        {"path": "deadlock-classic/.github/workflows/release.yml", "introduced_by": "89c5233de12aa673adb1fe585b17ab63b2c742f1", "author": "Deadlock Classic <deadlock-classic@localhost>", "at": "2026-12-11T04:33:41-07:00", "removed_by": "9494a0e78b0a1e7f9f6ce8a204a2106b80a5e8d2"},
+        {"path": "systems_orchestration_manager/.github/workflows/ci.yml", "introduced_by": "0a1447ccb5e8b5d84d39f40199f61c48eb39512d", "author": "alacripose <221770740+alacripose@users.noreply.github.com>", "at": "2026-12-11T04:33:02-07:00", "edited_by": "b888346b159757c9045d8bdb9a8fa62d08c7068c", "removed_by": "e6d29ba11f0337323ef8a7d5cf7d68e37aad3116"},
+        {"path": "systems_orchestration_manager/tools/prose_check.py", "introduced_by": "0a1447ccb5e8b5d84d39f40199f61c48eb39512d", "author": "alacripose <221770740+alacripose@users.noreply.github.com>", "at": "2026-12-11T04:33:02-07:00", "removed_by": "e6d29ba11f0337323ef8a7d5cf7d68e37aad3116"}
+    ]));
+    row.insert("no_checkout".to_string(), json!([
+        "github.com/alacripose/prose-fundamentals/commits/2894c011b8fe180ca532de55f8ace4b495471651 answers 422 No commit found for SHA.",
+        "github.com/alacripose/systems_orchestration_manager/commits/2894c011b8fe180ca532de55f8ace4b495471651 answers 422 No commit found for SHA.",
+        "raw.githubusercontent.com at that ref answers 404, and contents?ref= at that ref answers 404.",
+        "actions/checkout could not resolve the ref, so every job that fetched the gate failed before the gate ran."
+    ]));
+    row.insert("origin".to_string(), json!({
+        "commit": "89c5233de12aa673adb1fe585b17ab63b2c742f1",
+        "author": "Deadlock Classic <deadlock-classic@localhost>",
+        "date": "2026-12-11T04:33:41-07:00",
+        "subject": "Pin the whole-register gate 2894c01",
+        "mechanism": "the first eight characters of the parent sha were replaced and the last 32 were kept as text",
+        "quoted_diff": "-https://raw.githubusercontent.com/alacripose/prose-fundamentals/d38f1e81b8fe180ca532de55f8ace4b495471651/tools/family_prose_gate.py  +https://raw.githubusercontent.com/alacripose/prose-fundamentals/2894c011b8fe180ca532de55f8ace4b495471651/tools/family_prose_gate.py",
+        "same_mechanism_in_the_digest": "the digest on the next line changed 3baf13626bab9e9925... to 3ccba83e6bab9e9925..., so the first 8 changed and the tail 6bab9e9925 was kept from the old value",
+        "office_copy": "b888346b changed PROSE_PIN from d38f1e81b8fe180ca532de55f8ace4b495471651 to 2894c011b8fe180ca532de55f8ace4b495471651 by the same first-8 replacement"
+    }));
+    row.insert("instruction".to_string(), json!(
+        "A sha is taken whole from git, never by editing its characters. Read it from git rev-parse, \
+         from git ls-remote or from the commits API, and paste all 40 characters or none."
+    ));
+    row.insert("state".to_string(), json!("recorded"));
+    row.insert("record".to_string(), json!(SPLICE_PATH));
+    row
+}
+
 fn verify(path: &Path, key_a: &SigningKey, key_b: &SigningKey) -> bool {
     let text = fs::read_to_string(path).expect("row readable");
     let row: Map<String, Value> = serde_json::from_str(text.trim()).expect("row parses");
@@ -156,6 +209,15 @@ fn main() {
     if mode == "verify" {
         let path = std::env::args().nth(2).expect("a path to verify");
         let ok = verify(Path::new(&path), &key_a, &key_b);
+        std::process::exit(if ok { 0 } else { 1 });
+    }
+    if mode == "splice" {
+        let value = signed(splice_body(), &key_a, &key_b);
+        fs::create_dir_all(OUT).expect("output folder");
+        let path = Path::new(OUT).join("splice-row.jsonl");
+        fs::write(&path, format!("{value}\n")).expect("row written");
+        println!("row {path:?}");
+        let ok = verify(&path, &key_a, &key_b);
         std::process::exit(if ok { 0 } else { 1 });
     }
     let removed_by = std::env::args().nth(2).unwrap_or_else(|| "uncommitted".to_string());
