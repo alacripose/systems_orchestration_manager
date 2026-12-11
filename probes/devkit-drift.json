@@ -38,13 +38,8 @@
       "present": true,
       "matches": true
     },
-    "pin.py": {
-      "pinned": "blake3:6c7b2dceb5e6196dd0209a36fce294b1e290e78aa7d26e2d96c9028ea2754fde",
-      "present": false,
-      "matches": false
-    },
     "prose.py": {
-      "pinned": "blake3:c4221f359581a8573d0e7d5734b07bc75a0be076d872b9c1b4e2fdf8c2a48b6d",
+      "pinned": "blake3:f7b8a36ad909b4f879eac6bead61e3349f02814e826047d46899f2df5bd5c8a9",
       "present": true,
       "matches": true
     },
@@ -70,11 +65,17 @@
     }
   },
   "drifted": [],
-  "absent": [
-    "pin.py"
-  ],
+  "absent": [],
   "unpinned": [],
-  "source_drift": [],
+  "source_drift": [
+    "__init__.py",
+    "context.py",
+    "dispatch.py",
+    "harness.py",
+    "ledger.py",
+    "reproduce.py",
+    "setup_baseline.py"
+  ],
   "checks": [
     {
       "check": "the pin carries a kit digest",
@@ -85,7 +86,7 @@
     {
       "check": "the pin names modules",
       "ok": true,
-      "detail": "12 module(s)",
+      "detail": "11 module(s)",
       "code": "devkit-pin-unreadable"
     },
     {
@@ -96,8 +97,8 @@
     },
     {
       "check": "no pinned module is absent",
-      "ok": false,
-      "detail": "pin.py",
+      "ok": true,
+      "detail": "all present",
       "code": "devkit-module-absent"
     },
     {
@@ -114,16 +115,16 @@
     },
     {
       "check": "the pin's source still matches the pin",
-      "ok": true,
-      "detail": "matches",
+      "ok": false,
+      "detail": "__init__.py, context.py, dispatch.py, harness.py, ledger.py",
       "code": "devkit-source-drift"
     }
   ],
   "passed": 6,
   "total": 7,
   "refused": [
-    "devkit-module-absent"
+    "devkit-source-drift"
   ],
   "state": "refused",
-  "digest": "blake3:994b6fb176fb1c111a7936403cbf356e9ccc7d2d5429d907beabbfbe8e867352"
+  "digest": "blake3:94237cec52df336a9462bf8f0f0bbd03e24b09d67287c7da8cb2d1334b654339"
 }
