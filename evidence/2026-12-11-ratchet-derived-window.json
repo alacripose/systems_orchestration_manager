@@ -1,0 +1,30 @@
+{
+  "held": true,
+  "refusal": null,
+  "path": "F:\\Documents\\systems_orchestration_manager\\evidence\\2026-12-11-ratchet-derived-window.md",
+  "bytes": 32,
+  "digest": "blake3:7aa2c3bf567ceeb53c4f47e0f8163924d963137fa88b57470cc5e6b9984aa335",
+  "ticket": "RATCHET-0002 agents=blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d@systems_orchestration_manager",
+  "agents": {
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md",
+    "digest": "blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d"
+  },
+  "receipt": {
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\evidence\\\\2026-12-11-ratchet-derived-window.md|blake3:7aa2c3bf567ceeb53c4f47e0f8163924d963137fa88b57470cc5e6b9984aa335|RATCHET-0002 agents=blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d@systems_orchestration_manager\",\"digest\":\"fda888c7b9fe100a95594623b7aa1e609919a15cd3d49f272b3e40f767281850\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"4746cf8d32e33740bf5a8a3a2e8219d9edf49948df3b09041fc41267a66e899cc55057c81d85a0a93815a8d7612c7f9759bd738912ad362ca018cb23e7b6ea0c\",\"31b41043c54478fb76f78d23f6b9e1a05dc5bb24490c0a4c1c452e93ecc6c22ae4ec02bb1a387212ba3cdcd498580e0ebd385b9973c1d76ca88feb454425bb0a\"]}",
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\evidence\\2026-12-11-ratchet-derived-window.md|blake3:7aa2c3bf567ceeb53c4f47e0f8163924d963137fa88b57470cc5e6b9984aa335|RATCHET-0002 agents=blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d@systems_orchestration_manager",
+    "verified": "fda888c7b9fe100a95594623b7aa1e609919a15cd3d49f272b3e40f767281850 signed by 2 distinct keys",
+    "signers": 2
+  }
+}
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\evidence\\2026-12-11-ratchet-derived-window.md|blake3:7aa2c3bf567ceeb53c4f47e0f8163924d963137fa88b57470cc5e6b9984aa335|RATCHET-0002 agents=blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d@systems_orchestration_manager",
+  "digest": "fda888c7b9fe100a95594623b7aa1e609919a15cd3d49f272b3e40f767281850",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "4746cf8d32e33740bf5a8a3a2e8219d9edf49948df3b09041fc41267a66e899cc55057c81d85a0a93815a8d7612c7f9759bd738912ad362ca018cb23e7b6ea0c",
+    "31b41043c54478fb76f78d23f6b9e1a05dc5bb24490c0a4c1c452e93ecc6c22ae4ec02bb1a387212ba3cdcd498580e0ebd385b9973c1d76ca88feb454425bb0a"
+  ]
+}

@@ -312,6 +312,168 @@ pub fn measure(window: &Window, op: &Value) -> Option<Value> {
     None
 }
 
+/// The ticket's own id, from the stamp the door accepts: `T-… agents=…@project`.
+pub fn ticket_id(ticket: &str) -> String {
+    ticket
+        .split_whitespace()
+        .next()
+        .unwrap_or("")
+        .split('@')
+        .next()
+        .unwrap_or("")
+        .to_string()
+}
+
+fn backticked_paths(value: &str) -> Vec<String> {
+    value
+        .split('`')
+        .skip(1)
+        .step_by(2)
+        .map(str::trim)
+        .filter(|part| part.len() > 2 && (part.contains(":/") || part.contains(":\\") || part.starts_with('/')))
+        .map(|part| part.replace('\\', "/").trim_end_matches('/').to_string())
+        .collect()
+}
+
+fn backticked_words(value: &str) -> Vec<String> {
+    value
+        .split('`')
+        .skip(1)
+        .step_by(2)
+        .map(str::trim)
+        .filter(|part| !part.is_empty() && !part.contains(":/") && part.len() < 40)
+        .map(str::to_string)
+        .collect()
+}
+
+/// Read the ticket's clause 17 table as written and derive the window from it.
+///
+/// The rows are matched by what they say, not by their number: the archive tickets label item 5
+/// `Scope`, item 6 `Acceptance gate` and item 7 `Evidence`, while the contract labels them authorized
+/// roots, permitted tools and source material. Matching by number would read a gate as a tool list.
+pub fn window_from_ticket_text(text: &str) -> Result<Window, String> {
+    let id = text
+        .lines()
+        .next()
+        .and_then(|line| line.trim_start_matches('#').trim().split(':').next())
+        .unwrap_or("")
+        .trim()
+        .to_string();
+    let mut roots: Vec<String> = Vec::new();
+    let mut tools: Vec<String> = Vec::new();
+    let mut capabilities: Vec<(String, String, Vec<String>)> = Vec::new();
+    let mut sources: Vec<String> = Vec::new();
+    let mut rows = 0usize;
+    for line in text.lines() {
+        let trimmed = line.trim();
+        if !trimmed.starts_with('|') {
+            continue;
+        }
+        let cells: Vec<&str> = trimmed.trim_matches('|').split('|').map(str::trim).collect();
+        if cells.len() < 2 {
+            continue;
+        }
+        let label = cells[0].to_lowercase();
+        let value = cells[1];
+        if label.starts_with("clause 17") || label.chars().all(|c| c == '-' || c == ' ') {
+            continue;
+        }
+        rows += 1;
+        if label.contains("project") || label.contains("scope") || label.contains("authorized root")
+            || label.contains("repositor")
+        {
+            roots.extend(backticked_paths(value));
+        }
+        if label.contains("tool") {
+            let named = backticked_words(value);
+            if named.is_empty() {
+                tools.extend(
+                    value
+                        .split([',', ';'])
+                        .map(str::trim)
+                        .filter(|part| !part.is_empty() && part.len() < 24 && !part.contains(' '))
+                        .map(str::to_string),
+                );
+            } else {
+                tools.extend(named);
+            }
+        }
+        if label.contains("capabilit") {
+            capabilities.extend(backticked_words(value).into_iter().map(|name| (name, String::new(), Vec::new())));
+        }
+        if label.contains("evidence") || label.contains("source") {
+            sources.extend(backticked_paths(value));
+        }
+    }
+    roots.sort();
+    roots.dedup();
+    tools.sort();
+    tools.dedup();
+    if rows == 0 {
+        return Err(format!("ticket {id} has no clause 17 table"));
+    }
+    if roots.is_empty() {
+        return Err(format!("ticket {id}'s clause 17 table names no authorized root"));
+    }
+    Ok(Window { ticket: id, roots, tools, capabilities, withdrawn_readers: Vec::new(), registers: Vec::new() })
+}
+
+/// The window the door measures a write against: the ticket file, read as written.
+pub fn window_for(ticket: &str) -> Result<Window, Value> {
+    let id = ticket_id(ticket);
+    let root = Path::new(crate::act::OFFICE);
+    let candidates = [
+        root.join("tickets").join(format!("{id}.md")),
+        root.join("tickets/archive").join(format!("{id}.md")),
+    ];
+    for candidate in candidates {
+        if let Ok(text) = std::fs::read_to_string(&candidate) {
+            return window_from_ticket_text(&text).map_err(|detail| {
+                json!({
+                    "case": "door-write", "held": false, "stage": "ratchet",
+                    "refusal": "ticket-window-absent", "field": candidate.display().to_string(),
+                    "measured_against": "contract clause 17 items 5, 6 and 7",
+                    "detail": detail, "signatures": 0,
+                })
+            });
+        }
+    }
+    Err(json!({
+        "case": "door-write", "held": false, "stage": "ratchet",
+        "refusal": "ticket-window-absent", "field": format!("tickets/{id}.md"),
+        "measured_against": "contract clause 17 items 5, 6 and 7",
+        "detail": format!("there is no tickets/{id}.md and no tickets/archive/{id}.md, so there is no window to measure against"),
+        "signatures": 0,
+    }))
+}
+
+/// What the caller's file adds that the ticket does not name. Empty means the file is not wider.
+pub fn widening(window: &Window, ticket: &Window) -> Vec<String> {
+    let mut extra = Vec::new();
+    for root in &window.roots {
+        // A root the ticket names is admitted, and so is a directory inside one it names.
+        if !ticket.roots.iter().any(|allowed| under(root, allowed)) {
+            extra.push(format!("root {root}"));
+        }
+    }
+    for tool in &window.tools {
+        if !ticket.tools.iter().any(|allowed| allowed == tool) {
+            extra.push(format!("tool {tool}"));
+        }
+    }
+    for (name, _, _) in &window.capabilities {
+        if !ticket.capabilities.iter().any(|(allowed, _, _)| allowed == name) {
+            extra.push(format!("capability {name}"));
+        }
+    }
+    for reader in &window.withdrawn_readers {
+        if !ticket.withdrawn_readers.iter().any(|allowed| allowed == reader) {
+            extra.push(format!("withdrawn reader {reader}"));
+        }
+    }
+    extra
+}
+
 /// The door's own state for a run result, from the fields it measured itself.
 pub fn observed_state(result: &Value) -> &'static str {
     match result.get("state").and_then(Value::as_str) {
@@ -380,5 +542,51 @@ pub fn selftest() -> Vec<CheckRow> {
         check: "ratchet-cases",
         detail: format!("{refused} of {} cases refused with their named code, one control held", total),
     });
+
+    // The window now comes from a ticket file. A real ticket is read and derived; a file wider than
+    // that ticket is refused; an unknown ticket has no window at all.
+    let sample = "tickets/archive/AGENTGODFILES-OWNER-0378.md";
+    let sample_path = Path::new(crate::act::OFFICE).join(sample);
+    match std::fs::read_to_string(&sample_path).map(|text| window_from_ticket_text(&text)) {
+        Ok(Ok(derived)) => rows.push(CheckRow {
+            state: "held",
+            check: "window-from-ticket",
+            detail: format!("{} derives {} root(s) and {} tool(s) from its clause 17 table", sample, derived.roots.len(), derived.tools.len()),
+        }),
+        Ok(Err(detail)) => rows.push(CheckRow { state: "refused", check: "window-from-ticket", detail: format!("{sample}: {detail}") }),
+        Err(_) => rows.push(CheckRow { state: "refused", check: "window-from-ticket", detail: format!("{sample} unreadable") }),
+    }
+    let narrow = Window {
+        ticket: "T-SAMPLE".to_string(),
+        roots: vec!["F:/Documents/systems_orchestration_manager".to_string()],
+        tools: vec!["prove-write".to_string()],
+        capabilities: Vec::new(),
+        withdrawn_readers: Vec::new(),
+        registers: Vec::new(),
+    };
+    let wide = Window {
+        ticket: "T-SAMPLE".to_string(),
+        roots: vec!["F:/Documents/systems_orchestration_manager".to_string(), "C:/Users/ala/Documents".to_string()],
+        tools: vec!["prove-write".to_string(), "run".to_string()],
+        capabilities: Vec::new(),
+        withdrawn_readers: Vec::new(),
+        registers: Vec::new(),
+    };
+    let extra = widening(&wide, &narrow);
+    let narrowed = widening(&narrow, &wide);
+    rows.push(CheckRow {
+        state: if extra.len() == 2 && narrowed.is_empty() { "held" } else { "refused" },
+        check: "window-wider-than-ticket",
+        detail: format!("a file adding a root and a tool is {extra:?} against the ticket, and the ticket is {narrowed:?} against it"),
+    });
+    match window_for("T-NO-SUCH-TICKET-0000") {
+        Err(frame) if frame["refusal"] == "ticket-window-absent" => rows.push(CheckRow {
+            state: "held",
+            check: "ticket-window-absent",
+            detail: "an unknown ticket has no window, so nothing is measured as if it did".to_string(),
+        }),
+        Err(frame) => rows.push(CheckRow { state: "refused", check: "ticket-window-absent", detail: format!("answered {}", frame["refusal"]) }),
+        Ok(_) => rows.push(CheckRow { state: "refused", check: "ticket-window-absent", detail: "an unknown ticket produced a window".to_string() }),
+    }
     rows
 }
