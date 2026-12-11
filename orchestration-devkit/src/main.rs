@@ -167,10 +167,10 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-const VERBS: [&str; 26] = [
+const VERBS: [&str; 28] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "run",
-    "replace", "contour", "stack", "stills", "player", "sweep",
+    "replace", "contour", "stack", "stills", "player", "sweep", "window", "scan",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -188,14 +188,91 @@ fn refuse_unknown_subcommand(word: Option<&str>) -> ! {
 
 /// The window-door rows for `selftest`: one source scan and three real runs of this binary.
 ///
-/// A comment saying "the window never opens" is a rule an act walks past, so each row runs the door: an unknown
-/// word, the bare invocation, and the window verb without its flag.
-fn window_door_rows() -> Vec<(bool, &'static str, String)> {
-    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
-    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+/// The source with comments and literals removed, so a scan reads code and not the words about the code.
+///
+/// It strips line and block comments (doc comments are line comments), string literals and character
+/// literals. It is not a parser: a lifetime `'a` is kept, and `'x'` is only read as a character when the
+/// quote closes as one, so no code is swallowed between two lifetimes.
+fn code_only(text: &str) -> String {
+    let chars: Vec<char> = text.chars().collect();
+    let mut out = String::with_capacity(text.len());
+    let mut index = 0usize;
+    let at = |offset: usize| chars.get(offset).copied();
+    while index < chars.len() {
+        let here = chars[index];
+        let next = at(index + 1);
+        if here == '/' && next == Some('/') {
+            while index < chars.len() && chars[index] != '\n' {
+                out.push(' ');
+                index += 1;
+            }
+        } else if here == '/' && next == Some('*') {
+            let mut depth = 0usize;
+            while index < chars.len() {
+                if chars[index] == '/' && at(index + 1) == Some('*') {
+                    depth += 1;
+                    out.push_str("  ");
+                    index += 2;
+                } else if chars[index] == '*' && at(index + 1) == Some('/') {
+                    depth = depth.saturating_sub(1);
+                    out.push_str("  ");
+                    index += 2;
+                    if depth == 0 {
+                        break;
+                    }
+                } else {
+                    out.push(if chars[index] == '\n' { '\n' } else { ' ' });
+                    index += 1;
+                }
+            }
+        } else if here == '"' {
+            out.push(' ');
+            index += 1;
+            while index < chars.len() {
+                let inside = chars[index];
+                if inside == '\\' {
+                    out.push_str("  ");
+                    index += 2;
+                    continue;
+                }
+                if inside == '"' || inside == '\n' {
+                    out.push(if inside == '\n' { '\n' } else { ' ' });
+                    index += 1;
+                    break;
+                }
+                out.push(' ');
+                index += 1;
+            }
+        } else if here == '\'' {
+            // A character literal closes within five characters; anything else is a lifetime, kept.
+            let width = (1..6)
+                .take_while(|offset| at(index + offset).is_some() && at(index + offset) != Some('\n'))
+                .find(|offset| at(index + offset) == Some('\''))
+                .map(|offset| offset + 1);
+            match width {
+                Some(width) => {
+                    out.extend(std::iter::repeat(' ').take(width));
+                    index += width;
+                }
+                None => {
+                    out.push(here);
+                    index += 1;
+                }
+            }
+        } else {
+            out.push(here);
+            index += 1;
+        }
+    }
+    out
+}
+
+/// Every real call of `surface::run(` in the `.rs` files of one directory, in code only.
+fn scan_surface_calls(root: &std::path::Path) -> (usize, Vec<String>) {
+    let needle = concat!("surface::", "run(");
     let mut hits: Vec<String> = Vec::new();
     let mut scanned = 0usize;
-    if let Ok(entries) = std::fs::read_dir(&root) {
+    if let Ok(entries) = std::fs::read_dir(root) {
         for entry in entries.flatten() {
             let path = entry.path();
             if path.extension().and_then(|value| value.to_str()) != Some("rs") {
@@ -204,22 +281,42 @@ fn window_door_rows() -> Vec<(bool, &'static str, String)> {
             let name = path.file_name().and_then(|value| value.to_str()).unwrap_or("").to_string();
             let Ok(text) = std::fs::read_to_string(&path) else { continue };
             scanned += 1;
-            for (index, line) in text.lines().enumerate() {
-                let code = line.split("//").next().unwrap_or("");
-                // The needle is split so this scanner does not match its own source, which is how the first run
-                // reported three hits: two of them were these two lines.
-                let needle = concat!("surface::", "run(");
-                if code.contains(needle) {
+            let code = code_only(&text);
+            for (index, line) in code.lines().enumerate() {
+                if line.contains(needle) {
                     hits.push(format!("{name}:{}", index + 1));
                 }
             }
         }
     }
+    (scanned, hits)
+}
+
+/// A comment saying "the window never opens" is a rule an act walks past, so each row runs the door: an unknown
+/// word, the bare invocation, and the window verb without its flag.
+fn window_door_rows() -> Vec<(bool, &'static str, String)> {
+    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+    let (scanned, hits) = scan_surface_calls(&root);
     rows.push((
         hits.len() == 1 && hits[0].starts_with("main.rs:"),
         "the-window-is-reached-from-one-arm-in-one-file",
         format!("{scanned} source files read; the call is at {}",
                 if hits.is_empty() { "nowhere".to_string() } else { hits.join(", ") }),
+    ));
+    // Both directions of the scan, without touching the source: a needle in text is ignored, and a
+    // second call in code is counted as two.
+    let sample = concat!(
+        "// surface::", "run( in a comment\n",
+        "let note = \"surface::", "run( in a string\";\n",
+        "fn one() { surface::", "run( }\n",
+        "fn two() { surface::", "run( }\n"
+    );
+    let counted = code_only(sample).lines().filter(|line| line.contains(concat!("surface::", "run("))).count();
+    rows.push((
+        counted == 2,
+        "the-window-scan-reads-code-only",
+        format!("a comment and a string carrying the call are ignored; two calls in code count as {counted}"),
     ));
     let exe = match std::env::current_exe() {
         Ok(exe) => exe,
@@ -1173,6 +1270,25 @@ fn main() {
                     .find_map(|key| answer.get(*key).and_then(|value| value.as_str()))
                     .unwrap_or("unknown");
                 eprintln!("REFUSED sweep: {} at {}", answer["refusal"].as_str().unwrap_or("no-refusal"), cause);
+                std::process::exit(1);
+            }
+        }
+        // The scan row's own instrument, over another tree, so a second arm can be shown to fail it
+        // without editing this source: `devkit-example scan --dir <tree>`.
+        Some("scan") => {
+            let dir = args
+                .iter()
+                .position(|argument| argument == "--dir")
+                .and_then(|at| args.get(at + 1))
+                .cloned()
+                .unwrap_or_else(|| format!("{}/src", env!("CARGO_MANIFEST_DIR")));
+            let (scanned, hits) = scan_surface_calls(std::path::Path::new(&dir));
+            println!(
+                "{} source files read; the call is at {}",
+                scanned,
+                if hits.is_empty() { "nowhere".to_string() } else { hits.join(", ") }
+            );
+            if hits.len() != 1 {
                 std::process::exit(1);
             }
         }
