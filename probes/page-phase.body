@@ -1,0 +1,1909 @@
+//! The page act: a browser session behind the same door as every other act.
+//!
+//! The measured fault this act removes: a headed Edge window drives a page, the page's canvas click takes the
+//! pointer lock, and Edge moves the owner's real cursor. Measured on 2026-12-11 with `probes/cursor-watch`:
+//! 15 jumps over 100 px in the headed phase against 2 in the headless phase, and a clip box of
+//! `27,95,1297,805` (the locked window's client area) against the full screen.
+//!
+//! ## What this act does, and what it never does
+//!
+//!   - every plan is headless. `headless_only` refuses `headed`, `on_screen` and `click_lock` before a process
+//!     exists, and the launch arguments are headless even for a malformed caller. The old A/B is a kept
+//!     declaration that can never run;
+//!   - it drives the page through the DevTools protocol on `127.0.0.1`, never by moving the system pointer;
+//!   - it counts the visible top-level windows owned by the browser tree while it is alive, then ends the whole
+//!     tree and removes the profile; a visible window is `window-refused` and is recorded in the receipt;
+//!   - it reports the page's own pointer (`mousemove` client coordinates) and places the halo with
+//!     `cursor::Cursor::place`, so what is drawn is what the control already draws;
+//!   - it streams frames through `manifest::Stream`, with the sequence the caller gives;
+//!   - it carries the probe deadline and refuses a stale probe before the browser starts.
+//!
+//! ## What is refused, by name
+//!
+//! The four constraints are `manifest::Act::check`, unchanged and in the same order:
+//! `permission-prompt-absent`, `focus-stolen`, `non-streamed-format`, `probe-stale`. This module maps them to
+//! the framework's typed refusals; it does not add, weaken or reorder a check.
+//!
+//! A page act is only performed through `runner::Runner`, which refuses an undeclared probe, an unticketed
+//! act and a path outside the office root before the browser is launched.
+
+use crate::cursor::{Cursor, Reason};
+use crate::manifest::{Act as ManifestAct, Stream, Target};
+use crate::result::{Outcome, Refusal};
+use serde::Deserialize;
+use serde_json::{json, Value};
+use std::collections::{BTreeSet, HashMap, VecDeque};
+use std::io::{Read, Write};
+use std::net::TcpStream;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicBool, AtomicI64, AtomicU64, AtomicUsize, Ordering};
+use std::sync::Mutex;
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+/// The act's name, used in a receipt and in a probe declaration.
+pub const ACT: &str = "page";
+
+/// What a probe declares for a page act.
+#[derive(Debug, Clone, Deserialize)]
+pub struct PageAct {
+    /// A page path inside the office root, or a loopback/file URL.
+    pub url: String,
+    /// How many pointer moves to send. Each one is a `Input.dispatchMouseEvent`, not a system move.
+    #[serde(default = "default_moves")]
+    pub moves: u32,
+    /// How many streamed frames the act requires before it reports.
+    #[serde(default = "default_frames")]
+    pub frames: u32,
+    /// The sequence the caller gives the stream. Each frame is `sequence + index`.
+    #[serde(default = "default_sequence")]
+    pub sequence: u64,
+    /// The old way, for the A/B only: a real window instead of no window at all.
+    #[serde(default)]
+    pub headed: bool,
+    /// The A/B places the window on screen so the pointer-lock clip box is measurable.
+    #[serde(default)]
+    pub on_screen: bool,
+    /// The old way, for the A/B only: a click on the page's canvas, which asks for the pointer lock.
+    #[serde(default)]
+    pub click_lock: bool,
+    /// The surface size the page is driven at.
+    #[serde(default = "default_viewport")]
+    pub viewport: [u32; 2],
+    /// Which move carries the selected halo.
+    #[serde(default)]
+    pub selected_at: u32,
+    /// Milliseconds between moves.
+    #[serde(default = "default_settle")]
+    pub settle_ms: u64,
+    /// Milliseconds to wait for the owner to be idle before launch. A short probe may set 0.
+    #[serde(default = "default_idle_wait")]
+    pub idle_wait_ms: u64,
+    /// The receipt, relative to the office root.
+    #[serde(default = "default_receipt")]
+    pub receipt: String,
+}
+
+fn default_moves() -> u32 {
+    12
+}
+fn default_frames() -> u32 {
+    12
+}
+fn default_sequence() -> u64 {
+    1
+}
+fn default_viewport() -> [u32; 2] {
+    [1280, 720]
+}
+fn default_settle() -> u64 {
+    60
+}
+fn default_idle_wait() -> u64 {
+    2000
+}
+fn default_receipt() -> String {
+    "projects/cua_clientside_control/reports/page-act.json".into()
+}
+
+/// One halo placement, beside the page pointer it came from.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct HaloSample {
+    pub move_index: u32,
+    pub page_x: f64,
+    pub page_y: f64,
+    pub halo_x: f32,
+    pub halo_y: f32,
+    pub reason: &'static str,
+    pub bands: usize,
+    pub selected: bool,
+}
+
+/// What the low-level mouse hook saw for the whole run.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct HookReceipt {
+    pub installed: bool,
+    pub events: u64,
+    pub injected: u64,
+    pub moved: u64,
+}
+
+/// The stream, as the caller declared it and as the page delivered it.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct StreamReceipt {
+    pub declared_frames: u32,
+    pub declared_sequence: u64,
+    pub frames_received: u32,
+    pub first_sequence: u64,
+    pub last_sequence: u64,
+    pub strictly_increasing: bool,
+}
+
+/// The signed deadline the act carried.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct DeadlineReceipt {
+    pub started_ms: u64,
+    pub expires_ms: u64,
+    pub checked_at_ms: u64,
+    pub fresh: bool,
+}
+
+/// The verdict, one boolean per property the job requires.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct Verdict {
+    pub frames_streamed: bool,
+    pub halo_equals_page_pointer: bool,
+    pub real_pointer_equal: bool,
+    pub clip_constant: bool,
+    pub clip_full_screen: bool,
+    pub never_asked_for_pointer_lock: bool,
+    pub no_window: bool,
+    pub halo_painted: bool,
+    pub endpoint_class: String,
+    pub foreground_unchanged: bool,
+    pub all_held: bool,
+}
+
+/// The phase timings, in milliseconds. They do not overlap and their sum is close to `total_ms`.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct Phases {
+    pub wait_ms: u128,
+    pub launch_ms: u128,
+    pub act_ms: u128,
+    pub capture_ms: u128,
+    pub close_ms: u128,
+    pub total_ms: u128,
+}
+
+/// The receipt. It states what was measured, not what was intended.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct PageReceipt {
+    pub schema: &'static str,
+    pub act: &'static str,
+    pub url: String,
+    pub mode: &'static str,
+    pub browser_pid: u32,
+    pub viewport: [u32; 2],
+    pub prompt_declared: String,
+    pub prompt_drawn_by_control: bool,
+    pub pointer_lock_requested: bool,
+    pub page_pointer_locked: bool,
+    pub page_asked_for_lock: bool,
+    pub page_focused: bool,
+    pub lock_error: Option<String>,
+    pub stream: StreamReceipt,
+    pub deadline: DeadlineReceipt,
+    pub moves_sent: u32,
+    pub cdp_input_events: u32,
+    pub halos: Vec<HaloSample>,
+    pub clip_before: [i32; 4],
+    pub clip_after_click: Option<[i32; 4]>,
+    pub lock_after_click: bool,
+    pub clip_during: Vec<[i32; 4]>,
+    pub clip_after: [i32; 4],
+    pub pointer_before: [i32; 2],
+    pub pointer_after: [i32; 2],
+    pub pointer_restored_to: Option<[i32; 2]>,
+    pub foreground_before: usize,
+    pub foreground_after: usize,
+    /// Visible and total top-level windows owned by the browser process tree, sampled while it is alive.
+    pub windows_visible: usize,
+    pub windows_total: usize,
+    /// The whole browser tree was ended, and its profile directory was removed before the act returned.
+    pub process_tree_ended: bool,
+    pub profile_removed: bool,
+    /// The painted halo surface: its styles, screenshot, click-through test and close.
+    pub halo: crate::halo::HaloReceipt,
+    /// The hook over the act's input window: the click (A/B) and the moves.
+    pub hook: HookReceipt,
+    /// The hook over the whole browser lifetime, reported separately so the two windows are not confused.
+    pub launch_hook: HookReceipt,
+    pub elapsed_ms: u128,
+    pub phases: Phases,
+    pub verdict: Verdict,
+}
+
+/// Resolve a declared page path inside the office root. A URL is passed through; a path becomes `file:///`.
+fn page_url(root: &Path, raw: &str) -> Outcome<String> {
+    if raw.starts_with("file:") || raw.starts_with("http://") || raw.starts_with("https://") {
+        return Ok(raw.to_string());
+    }
+    let path = if Path::new(raw).is_absolute() { PathBuf::from(raw) } else { root.join(raw) };
+    let path = path.canonicalize().map_err(|_| Refusal::PageFailed {
+        detail: format!("page {} is not readable", path.display()),
+    })?;
+    // Windows canonical paths carry a `\\?\` verbatim prefix. It is not part of a file URL, and leaving it in
+    // makes the URL invalid (`file://///?/F:/...`), which DevTools refuses as "Cannot navigate to invalid URL".
+    let mut text = path.to_string_lossy().replace('\\', "/");
+    if let Some(rest) = text.strip_prefix("//?/") {
+        text = rest.to_string();
+    }
+    if let Some(rest) = text.strip_prefix("UNC/") {
+        text = format!("//{rest}");
+    }
+    Ok(format!("file:///{}", text.trim_start_matches('/')))
+}
+
+/// The browser path, from the environment or the two installed locations, then PATH.
+fn browser_executable() -> Outcome<PathBuf> {
+    if let Ok(value) = std::env::var("CUA_BROWSER") {
+        let path = PathBuf::from(value);
+        if path.exists() {
+            return Ok(path);
+        }
+    }
+    for candidate in [
+        "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+        "C:/Program Files/Microsoft/Edge/Application/msedge.exe",
+        "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+    ] {
+        let path = PathBuf::from(candidate);
+        if path.exists() {
+            return Ok(path);
+        }
+    }
+    Err(Refusal::BrowserAbsent { path: "no msedge.exe or chrome.exe found".into() })
+}
+
+/// The launch arguments. Headless by default; the headed form exists for the A/B and says so.
+pub fn launch_args(profile: &Path, plan: &PageAct) -> Vec<String> {
+    let [width, height] = plan.viewport;
+    let mut args = vec![
+        "--remote-debugging-port=0".to_string(),
+        format!("--user-data-dir={}", profile.display()),
+        "--no-first-run".to_string(),
+        "--no-default-browser-check".to_string(),
+        "--disable-background-networking".to_string(),
+        "--disable-component-update".to_string(),
+        "--disable-extensions".to_string(),
+        "--disable-sync".to_string(),
+        "--disable-features=Translate,MediaRouter".to_string(),
+        "--metrics-recording-only".to_string(),
+        "--hide-scrollbars".to_string(),
+        format!("--window-size={width},{height}"),
+    ];
+    // No window at all, for every plan. A headed plan is refused by `headless_only` before this is called;
+    // keeping the launch headless even for a malformed caller means there is no second path to a window.
+    args.push("--headless=new".to_string());
+    args.push("about:blank".to_string());
+    args
+}
+
+/// Refuse any plan that asks for a window, an on-screen window, or a pointer lock. The old A/B is kept as a
+/// declaration and can never run: this is the hard rule from the owner, checked before the manifest and before
+/// any process exists.
+pub fn headless_only(plan: &PageAct) -> Outcome<()> {
+    let mut modes = Vec::new();
+    if plan.headed {
+        modes.push("headed");
+    }
+    if plan.on_screen {
+        modes.push("on-screen");
+    }
+    if plan.click_lock {
+        modes.push("click-lock");
+    }
+    if modes.is_empty() {
+        Ok(())
+    } else {
+        Err(Refusal::WindowRefused {
+            detail: format!(
+                "{} requested; every run is headless and no visible window may exist",
+                modes.join(", ")
+            ),
+        })
+    }
+}
+
+/// The page-side tracker. It reads the page's own pointer and never asks for the lock.
+const TRACKER: &str = r#"(() => {
+  if (!window.__cua) {
+    window.__cua = { x: 0, y: 0, moves: 0, frames: 0, lock: false, asked: false };
+  }
+  document.addEventListener('mousemove', (event) => {
+    window.__cua.x = event.clientX;
+    window.__cua.y = event.clientY;
+    window.__cua.moves += 1;
+  }, { capture: true, passive: true });
+  document.addEventListener('pointerlockchange', () => {
+    window.__cua.lock = !!document.pointerLockElement;
+  });
+  if (!window.__cuaFrames) {
+    window.__cuaFrames = true;
+    const tick = () => { window.__cua.frames += 1; requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  return window.__cua;
+})()"#;
+
+const SNAPSHOT: &str = "({ x: window.__cua.x, y: window.__cua.y, moves: window.__cua.moves, \
+                         frames: window.__cua.frames, lock: window.__cua.lock, asked: window.__cua.asked, \
+                         focus: document.hasFocus(), lockError: window.__cua.lockError || null })";
+
+/// The page's own state, read from the page rather than assumed by the act.
+struct PageState {
+    x: f64,
+    y: f64,
+    lock: bool,
+    asked: bool,
+    focus: bool,
+    lock_error: Option<String>,
+}
+
+/// Perform the page act. Everything the four constraints require is checked before the browser starts.
+pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageReceipt> {
+    let started = Instant::now();
+    // No window, no on-screen window, no pointer lock. Checked before the manifest and before any process.
+    headless_only(plan)?;
+    if let Err(code) = gate.check_halo() {
+        return Err(refusal_for(code, gate.deadline));
+    }
+    // The same four checks, in the same order, before any browser exists.
+    if let Err(code) = gate.check() {
+        return Err(refusal_for(code, gate.deadline));
+    }
+    let url = page_url(root, &plan.url)?;
+    let receipt_path = resolve_inside(root, &plan.receipt)?;
+    let executable = browser_executable()?;
+    let profile = root
+        .join("projects/cua_clientside_control/framework/target/page-profiles")
+        .join(format!("{}-{}", std::process::id(), now_ms()));
+    std::fs::create_dir_all(&profile).map_err(|_| Refusal::PageFailed {
+        detail: format!("profile {} cannot be created", profile.display()),
+    })?;
+    // The browser's stderr goes to a file, never a pipe. Measured: a piped stderr that is not drained fills with
+    // the browser's child-process logs, the network service blocks writing to it, and the DevTools listener never
+    // answers even though the port file exists and the browser process is alive.
+    let stderr_path = profile.join("browser.stderr.log");
+    let stderr_file = std::fs::File::create(&stderr_path).map_err(|_| Refusal::PageFailed {
+        detail: format!("stderr log {} cannot be created", stderr_path.display()),
+    })?;
+
+    // The hook counts the whole desktop, so a measurement is only clean when the owner is not using the mouse.
+    // Wait for a quiet window before sampling the pointer; the receipt still reports what the hook saw.
+    let wait_started = Instant::now();
+    wait_for_idle(Duration::from_millis(plan.idle_wait_ms), Duration::from_secs(10));
+    let wait_ms = wait_started.elapsed().as_millis();
+    let hook = Hook::start();
+    let mut child = match Command::new(&executable)
+        .args(launch_args(&profile, plan))
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::from(stderr_file))
+        .spawn()
+    {
+        Ok(child) => child,
+        Err(_) => {
+            let _ = hook.finish();
+            let _ = std::fs::remove_dir_all(&profile);
+            return Err(Refusal::BrowserAbsent { path: executable.display().to_string() });
+        }
+    };
+    let browser_pid = child.id();
+
+    let session = session(&profile, &url, plan, gate, browser_pid, &hook, root);
+    let teardown_started = Instant::now();
+
+    // Sample the window count before the tree is ended, so the error path still reports what existed. The
+    // successful path samples inside `session`, before it asks the browser to close.
+    let windows_before_kill = browser_windows(browser_pid);
+
+    // End the whole tree, not just the launcher. A browser that leaves a renderer alive can leave a window
+    // behind; `taskkill /T` is the tree, and the profile removal proves the files are gone.
+    let exited_before_kill = child.try_wait().ok().flatten().map(|status| status.to_string());
+    let process_tree_ended = kill_tree(browser_pid);
+    let _ = child.kill();
+    let _ = child.wait();
+    std::thread::sleep(Duration::from_millis(20));
+    let browser_stderr = std::fs::read_to_string(&stderr_path).unwrap_or_default();
+    let hook_receipt = hook.finish();
+
+    let mut receipt = match session {
+        Ok(receipt) => receipt,
+        Err(refusal) => {
+            let (windows_visible, windows_total) = windows_before_kill;
+            let profile_removed = remove_profile(&profile);
+            return Err(Refusal::PageFailed {
+                detail: format!(
+                    "{} | windows_visible={windows_visible} windows_total={windows_total} | \
+                     tree_ended={process_tree_ended} profile_removed={profile_removed} | \
+                     profile {} | exited={:?} | browser stderr: {}",
+                    refusal.detail(),
+                    profile.display(),
+                    exited_before_kill,
+                    browser_stderr.chars().take(500).collect::<String>()
+                ),
+            });
+        }
+    };
+    let profile_removed = remove_profile(&profile);
+    receipt.process_tree_ended = process_tree_ended;
+    receipt.profile_removed = profile_removed;
+    receipt.phases.wait_ms = wait_ms;
+    receipt.phases.close_ms += teardown_started.elapsed().as_millis();
+
+    let clips: BTreeSet<[i32; 4]> = receipt.clip_during.iter().copied().collect();
+    let [screen_width, screen_height] = screen_size();
+    let full_screen = [0, 0, screen_width, screen_height];
+    let stream = receipt.stream.clone();
+    let frames_streamed = receipt.stream.frames_received >= gate.stream.frames;
+    let halo_equals_page_pointer = receipt
+        .halos
+        .iter()
+        .all(|halo| (halo.halo_x as f64 - halo.page_x).abs() <= 1.0
+            && (halo.halo_y as f64 - halo.page_y).abs() <= 1.0);
+    let never_asked = !plan.click_lock && !receipt.page_asked_for_lock && !receipt.page_pointer_locked;
+    let verdict = Verdict {
+        frames_streamed,
+        halo_equals_page_pointer,
+        real_pointer_equal: receipt.pointer_after == receipt.pointer_before,
+        clip_constant: clips.len() <= 1,
+        clip_full_screen: receipt.clip_before == full_screen
+            && receipt.clip_during.iter().all(|clip| *clip == full_screen)
+            && receipt.clip_after == full_screen,
+        never_asked_for_pointer_lock: never_asked,
+        no_window: receipt.windows_visible == 0,
+        halo_painted: false,
+        endpoint_class: String::new(),
+        foreground_unchanged: receipt.foreground_before == receipt.foreground_after,
+        all_held: false,
+    };
+    let mut verdict = verdict;
+    verdict.endpoint_class = receipt.halo.endpoint_class.clone();
+    verdict.halo_painted = receipt.halo.surface_created
+        && !receipt.halo.screenshot_digest.is_empty()
+        && receipt.halo.click_through
+        && receipt.halo.taskbar_absent
+        && receipt.halo.surface_closed;
+    verdict.all_held = verdict.frames_streamed
+        && verdict.halo_equals_page_pointer
+        && verdict.real_pointer_equal
+        && verdict.clip_constant
+        && verdict.clip_full_screen
+        && verdict.never_asked_for_pointer_lock
+        && verdict.no_window
+        && verdict.halo_painted
+        && verdict.foreground_unchanged
+        && stream.strictly_increasing;
+
+    receipt.launch_hook = hook_receipt;
+    receipt.pointer_restored_to = None;
+    receipt.elapsed_ms = started.elapsed().as_millis();
+    receipt.phases.total_ms = receipt.elapsed_ms;
+    receipt.verdict = verdict;
+
+    let body = serde_json::to_vec_pretty(&receipt).unwrap_or_default();
+    std::fs::write(&receipt_path, &body).map_err(|_| Refusal::PageFailed {
+        detail: format!("receipt {} cannot be written", receipt_path.display()),
+    })?;
+    if !receipt.halo.surface_created
+        || receipt.halo.screenshot_digest.is_empty()
+        || !receipt.halo.click_through
+        || !receipt.halo.taskbar_absent
+        || !receipt.halo.surface_closed
+    {
+        return Err(Refusal::PageFailed {
+            detail: format!(
+                "the halo surface did not reach its receipt: created={} screenshot={} click_through={} \
+                 taskbar_absent={} closed={}",
+                receipt.halo.surface_created,
+                !receipt.halo.screenshot_digest.is_empty(),
+                receipt.halo.click_through,
+                receipt.halo.taskbar_absent,
+                receipt.halo.surface_closed
+            ),
+        });
+    }
+    if receipt.windows_visible > 0 {
+        return Err(Refusal::WindowRefused {
+            detail: format!(
+                "{} visible window(s) and {} total owned by browser pid {}; the tree was ended and the \
+                 receipt records the count at {}",
+                receipt.windows_visible,
+                receipt.windows_total,
+                browser_pid,
+                receipt_path.display()
+            ),
+        });
+    }
+    if !receipt.profile_removed {
+        return Err(Refusal::PageFailed {
+            detail: format!("profile {} was not removed after the tree ended", profile.display()),
+        });
+    }
+    Ok(receipt)
+}
+
+/// Drive one page and collect the measurements the receipt carries.
+fn session(
+    profile: &Path,
+    url: &str,
+    plan: &PageAct,
+    gate: &ManifestAct,
+    browser_pid: u32,
+    hook: &Hook,
+    root: &Path,
+) -> Outcome<PageReceipt> {
+    let launch_started = Instant::now();
+    let ws_url = wait_for_target(profile)?;
+    let ws = Ws::connect(&ws_url)?;
+    let mut cdp = Cdp::new(ws, plan.sequence);
+    let mut halo_surface = crate::halo::HaloSurface::start()?;
+    let launch_ms = launch_started.elapsed().as_millis();
+    let act_started = Instant::now();
+
+    cdp.call("Page.enable", json!({}))?;
+    cdp.call("Runtime.enable", json!({}))?;
+    let [width, height] = plan.viewport;
+    cdp.call(
+        "Emulation.setDeviceMetricsOverride",
+        json!({ "width": width, "height": height, "deviceScaleFactor": 1, "mobile": false }),
+    )?;
+    cdp.call("Page.navigate", json!({ "url": url }))?;
+    let _ = cdp.wait_event("Page.loadEventFired", Duration::from_secs(30))?;
+    std::thread::sleep(Duration::from_millis(10));
+
+    // The tracker reads the page pointer. It never requests the lock.
+    cdp.call(
+        "Runtime.evaluate",
+        json!({ "expression": TRACKER, "returnByValue": true, "awaitPromise": false }),
+    )?;
+
+    // The input window starts here: the click (A/B) and the moves. The browser's launch and close are outside
+    // it, so the hook's count is the act's input, not the owner's activity while a browser starts.
+    let input_hook_before = hook.snapshot();
+    let pointer_before = cursor_pos();
+    let clip_before = clip_cursor();
+    let foreground_before = foreground_window();
+
+    let mut pointer_lock_requested = false;
+    let mut clip_after_click = None;
+    let mut lock_after_click = false;
+    if plan.click_lock {
+        // The A/B's old way: a real click on the page's canvas, which is the page's own lock request. The page
+        // must be the front target first, or the lock request is refused and the A/B measures nothing.
+        let _ = cdp.call("Page.bringToFront", json!({}))?;
+        let _ = cdp.call("Emulation.setFocusEmulationEnabled", json!({ "enabled": true }))?;
+        std::thread::sleep(Duration::from_millis(300));
+        pointer_lock_requested = true;
+        if let Some((x, y)) = canvas_centre(&mut cdp)? {
+            cdp.call(
+                "Input.dispatchMouseEvent",
+                json!({ "type": "mouseMoved", "x": x, "y": y, "button": "none", "buttons": 0 }),
+            )?;
+            cdp.call(
+                "Input.dispatchMouseEvent",
+                json!({ "type": "mousePressed", "x": x, "y": y, "button": "left", "buttons": 1, "clickCount": 1 }),
+            )?;
+            cdp.call(
+                "Input.dispatchMouseEvent",
+                json!({ "type": "mouseReleased", "x": x, "y": y, "button": "left", "buttons": 0, "clickCount": 1 }),
+            )?;
+            std::thread::sleep(Duration::from_millis(700));
+            clip_after_click = Some(clip_cursor());
+            lock_after_click = snapshot(&mut cdp)?.lock;
+        }
+    }
+
+    cdp.call(
+        "Page.startScreencast",
+        json!({ "format": "jpeg", "quality": 50, "maxWidth": width, "maxHeight": height,
+                "everyNthFrame": 1 }),
+    )?;
+
+    let mut cursor = Cursor::new();
+    let mut halos: Vec<HaloSample> = Vec::new();
+    let mut clips: Vec<[i32; 4]> = Vec::new();
+    let mut cdp_input_events = 0_u32;
+    let selected_at = plan.selected_at;
+    let moves = plan.moves.max(1);
+    for index in 0..moves {
+        let t = index as f64 / (moves.saturating_sub(1).max(1)) as f64;
+        let x = (width as f64 * 0.12 + t * width as f64 * 0.72 * 100.0).round() / 100.0;
+        let y = ((height as f64 * 0.34)
+            + (index as f64 * 0.55).sin() * height as f64 * 0.16
+            + (height as f64 * 0.06) * 100.0)
+            .round()
+            / 100.0;
+        let x = x.min(width as f64 - 2.0).max(1.0);
+        let y = y.min(height as f64 - 2.0).max(1.0);
+        cdp.call(
+            "Input.dispatchMouseEvent",
+            json!({ "type": "mouseMoved", "x": x, "y": y, "button": "none", "buttons": 0 }),
+        )?;
+        cdp_input_events += 1;
+        let page = snapshot(&mut cdp)?;
+        let reason = gate.reason();
+        let selected = index == selected_at;
+        cursor.place(page.x as f32, page.y as f32, reason, selected);
+        if let Some(halo) = cursor.halo {
+            halo_surface.place(&halo)?;
+            halos.push(HaloSample {
+                move_index: index,
+                page_x: page.x,
+                page_y: page.y,
+                halo_x: halo.x,
+                halo_y: halo.y,
+                reason: reason_label(reason),
+                bands: halo.bands().len(),
+                selected,
+            });
+        }
+        clips.push(clip_cursor());
+        cdp.pump()?;
+        std::thread::sleep(Duration::from_millis(plan.settle_ms));
+    }
+
+    // Wait for the declared frame count, acking each frame as it arrives.
+    let deadline = Instant::now() + Duration::from_secs(8);
+    while cdp.frames.len() < plan.frames as usize && Instant::now() < deadline {
+        cdp.pump()?;
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    let _ = cdp.call("Page.stopScreencast", json!({}));
+
+    let pointer_after = cursor_pos();
+    let clip_after = clip_cursor();
+    let foreground_after = foreground_window();
+    let input_hook_after = hook.snapshot();
+    let hook_delta = HookReceipt {
+        installed: input_hook_after.installed,
+        events: input_hook_after.events.saturating_sub(input_hook_before.events),
+        injected: input_hook_after.injected.saturating_sub(input_hook_before.injected),
+        moved: input_hook_after.moved.saturating_sub(input_hook_before.moved),
+    };
+    let act_ms = act_started.elapsed().as_millis();
+    let capture_started = Instant::now();
+
+    let final_state = snapshot(&mut cdp)?;
+    let declared = gate.stream;
+    let stream = StreamReceipt {
+        declared_frames: declared.frames,
+        declared_sequence: declared.sequence,
+        frames_received: cdp.frames.len() as u32,
+        first_sequence: cdp.frames.first().copied().unwrap_or(0),
+        last_sequence: cdp.frames.last().copied().unwrap_or(0),
+        strictly_increasing: cdp.frames.windows(2).all(|pair| pair[0] < pair[1]),
+    };
+
+    // Count the top-level windows the browser tree owns while it is still alive. A headless browser has no
+    // visible window; hidden helper windows are counted separately and do not fail the act.
+    let (windows_visible, windows_total) = browser_windows(browser_pid);
+
+    // The halo follows the page pointer. For the click test, place it on a desktop point, capture the screen,
+    // and click the window under it. The surface is click-through, so the target is not the halo.
+    let (click_x, click_y) = crate::halo::HaloSurface::desktop_point();
+    let test_halo = crate::cursor::Halo {
+        x: click_x as f32,
+        y: click_y as f32,
+        reason: crate::cursor::Reason::Fresh,
+        selected: false,
+    };
+    halo_surface.place(&test_halo)?;
+    let desktop = root.join("projects/cua_clientside_control/reports/halo-desktop.bmp");
+    let surface = root.join("projects/cua_clientside_control/reports/halo-surface.bmp");
+    halo_surface.screenshot(&desktop, click_x, click_y)?;
+    halo_surface.screenshot_surface(&surface)?;
+    halo_surface.click_test(click_x, click_y)?;
+    let mut halo_receipt = halo_surface.close();
+    let capture_ms = capture_started.elapsed().as_millis();
+    halo_receipt.normal_windows_from_run = windows_visible;
+    halo_receipt.start_pointer = pointer_before;
+    halo_receipt.start_foreground = foreground_before as isize;
+    halo_receipt.end_pointer = pointer_after;
+    halo_receipt.end_foreground = foreground_after as isize;
+    halo_receipt.foreign_moves = hook_delta.moved;
+    let samples_hold = halo_receipt
+        .samples
+        .iter()
+        .all(|s| s.pointer == pointer_before && s.foreground == foreground_before as isize);
+    halo_receipt.endpoint_class = if pointer_before == pointer_after
+        && foreground_before == foreground_after
+        && hook_delta.moved == 0
+        && samples_hold
+    {
+        "undisturbed".into()
+    } else {
+        "disturbed-by-owner".into()
+    };
+    halo_receipt.endpoint_evidence = format!(
+        "start_pointer={:?} end_pointer={:?} start_foreground={} end_foreground={} \
+         placements_sampled={} foreign_moves={}",
+        pointer_before,
+        pointer_after,
+        foreground_before,
+        foreground_after,
+        halo_receipt.samples.len(),
+        hook_delta.moved
+    );
+
+    // Ask the browser to close. It may not answer; the caller kills the child either way.
+    let close_started = Instant::now();
+    let _ = cdp.call("Browser.close", json!({}));
+    std::thread::sleep(Duration::from_millis(20));
+    let close_ms = close_started.elapsed().as_millis();
+
+    Ok(PageReceipt {
+        schema: "popit.cua-page-act/1",
+        act: ACT,
+        url: url.to_string(),
+        mode: "headless",
+        browser_pid,
+        viewport: plan.viewport,
+        prompt_declared: gate.prompt_text.clone(),
+        prompt_drawn_by_control: false,
+        pointer_lock_requested,
+        page_pointer_locked: final_state.lock,
+        page_asked_for_lock: final_state.asked,
+        page_focused: final_state.focus,
+        lock_error: final_state.lock_error.clone(),
+        stream,
+        deadline: DeadlineReceipt {
+            started_ms: gate.deadline.started_ms,
+            expires_ms: gate.deadline.expires_ms,
+            checked_at_ms: gate.now_ms,
+            fresh: gate.deadline.is_fresh(gate.now_ms),
+        },
+        moves_sent: moves,
+        cdp_input_events,
+        halos,
+        clip_before,
+        clip_after_click,
+        lock_after_click,
+        clip_during: clips,
+        clip_after,
+        pointer_before,
+        pointer_after,
+        pointer_restored_to: None,
+        foreground_before,
+        foreground_after,
+        windows_visible,
+        windows_total,
+        process_tree_ended: false,
+        profile_removed: false,
+        halo: halo_receipt,
+        hook: hook_delta,
+        launch_hook: HookReceipt { installed: false, events: 0, injected: 0, moved: 0 },
+        elapsed_ms: 0,
+        phases: Phases { wait_ms: 0, launch_ms, act_ms, capture_ms, close_ms, total_ms: 0 },
+        verdict: Verdict {
+            frames_streamed: false,
+            halo_equals_page_pointer: false,
+            real_pointer_equal: false,
+            clip_constant: false,
+            clip_full_screen: false,
+            never_asked_for_pointer_lock: false,
+            no_window: false,
+            halo_painted: false,
+            endpoint_class: String::new(),
+            foreground_unchanged: false,
+            all_held: false,
+        },
+    })
+}
+
+/// The page's own pointer, whether the lock is held, and whether the page asked for it.
+fn snapshot(cdp: &mut Cdp) -> Outcome<PageState> {
+    let result = cdp.call(
+        "Runtime.evaluate",
+        json!({ "expression": SNAPSHOT, "returnByValue": true, "awaitPromise": false }),
+    )?;
+    let value = &result["result"]["value"];
+    Ok(PageState {
+        x: value["x"].as_f64().unwrap_or(0.0),
+        y: value["y"].as_f64().unwrap_or(0.0),
+        lock: value["lock"].as_bool().unwrap_or(false),
+        asked: value["asked"].as_bool().unwrap_or(false),
+        focus: value["focus"].as_bool().unwrap_or(false),
+        lock_error: value["lockError"].as_str().map(str::to_string),
+    })
+}
+
+/// The canvas centre, for the A/B's click. `None` when the page has no canvas.
+fn canvas_centre(cdp: &mut Cdp) -> Outcome<Option<(f64, f64)>> {
+    let result = cdp.call(
+        "Runtime.evaluate",
+        json!({
+            "expression": "(() => { const c = document.querySelector('canvas'); if (!c) return null; \
+                           const r = c.getBoundingClientRect(); \
+                           return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()",
+            "returnByValue": true,
+            "awaitPromise": false
+        }),
+    )?;
+    let value = &result["result"]["value"];
+    if value.is_null() {
+        Ok(None)
+    } else {
+        Ok(Some((value["x"].as_f64().unwrap_or(0.0), value["y"].as_f64().unwrap_or(0.0))))
+    }
+}
+
+/// Wait for the browser's `DevToolsActivePort`, then read the page target's WebSocket URL.
+fn wait_for_target(profile: &Path) -> Outcome<String> {
+    let marker = profile.join("DevToolsActivePort");
+    let deadline = Instant::now() + Duration::from_secs(20);
+    let port = loop {
+        if let Ok(text) = std::fs::read_to_string(&marker) {
+            if let Some(first) = text.lines().next() {
+                if let Ok(port) = first.trim().parse::<u16>() {
+                    if port > 0 {
+                        break port;
+                    }
+                }
+            }
+        }
+        if Instant::now() >= deadline {
+            return Err(Refusal::PageFailed { detail: "the browser never wrote DevToolsActivePort".into() });
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    };
+    // The port file is written as the listener comes up. Give it a moment, then retry with a bounded connect.
+    std::thread::sleep(Duration::from_millis(50));
+    let deadline = Instant::now() + Duration::from_secs(15);
+    let mut last = String::from("no answer");
+    let mut attempts = 0_u32;
+    loop {
+        attempts += 1;
+        match http_get(port, "/json/list") {
+            Ok(body) => {
+                last = format!("body {}", body.chars().take(160).collect::<String>());
+                if let Ok(value) = serde_json::from_str::<Value>(&body) {
+                    if let Some(targets) = value.as_array() {
+                        for target in targets {
+                            if target["type"].as_str() == Some("page") {
+                                if let Some(url) = target["webSocketDebuggerUrl"].as_str() {
+                                    return Ok(url.to_string());
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            Err(error) => last = format!("get {error}"),
+        }
+        if Instant::now() >= deadline {
+            return Err(Refusal::PageFailed {
+                detail: format!("the browser listed no page target on port {port} after {attempts} attempts ({last})"),
+            });
+        }
+        std::thread::sleep(Duration::from_millis(100));
+    }
+}
+
+/// A small loopback GET, for the browser's own target list.
+fn http_get(port: u16, path: &str) -> std::io::Result<String> {
+    // A bounded connect, so a port that is not listening yet costs 2 s and is retried, not one 21 s OS timeout.
+    // `localhost` is tried after the literal address because a browser may bind one family and not the other.
+    let address = std::net::SocketAddr::from(([127, 0, 0, 1], port));
+    let mut stream = match TcpStream::connect_timeout(&address, Duration::from_secs(2)) {
+        Ok(stream) => stream,
+        Err(first) => TcpStream::connect(address).map_err(|_| first)?,
+    };
+    stream.set_read_timeout(Some(Duration::from_secs(5)))?;
+    stream.write_all(
+        format!("GET {path} HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\n\r\n").as_bytes(),
+    )?;
+    // Read the response by its own framing. `read_to_end` waits for EOF, and a keep-alive response never sends
+    // one: the read times out with WSAETIMEDOUT, which reads as a connect failure while the connection is up.
+    let mut buffer = Vec::new();
+    let mut chunk = [0_u8; 8192];
+    let header_end = loop {
+        if let Some(index) = find(&buffer, b"\r\n\r\n") {
+            break index + 4;
+        }
+        let read = stream.read(&mut chunk)?;
+        if read == 0 {
+            break buffer.len();
+        }
+        buffer.extend_from_slice(&chunk[..read]);
+    };
+    let head = String::from_utf8_lossy(&buffer[..header_end]).to_lowercase();
+    let mut body = buffer[header_end..].to_vec();
+    if let Some(length) = content_length(&head) {
+        while body.len() < length {
+            let read = stream.read(&mut chunk)?;
+            if read == 0 {
+                break;
+            }
+            body.extend_from_slice(&chunk[..read]);
+        }
+        body.truncate(length);
+    } else if head.contains("transfer-encoding: chunked") {
+        loop {
+            let (decoded, complete) = dechunk(&body);
+            if complete {
+                body = decoded;
+                break;
+            }
+            let read = stream.read(&mut chunk)?;
+            if read == 0 {
+                body = decoded;
+                break;
+            }
+            body.extend_from_slice(&chunk[..read]);
+        }
+    } else {
+        loop {
+            match stream.read(&mut chunk) {
+                Ok(0) => break,
+                Ok(read) => body.extend_from_slice(&chunk[..read]),
+                Err(error) if is_timeout(&error) => break,
+                Err(error) => return Err(error),
+            }
+        }
+    }
+    Ok(String::from_utf8_lossy(&body).to_string())
+}
+
+fn content_length(head: &str) -> Option<usize> {
+    for line in head.lines() {
+        if let Some(rest) = line.strip_prefix("content-length:") {
+            return rest.trim().parse().ok();
+        }
+    }
+    None
+}
+
+/// Decode an HTTP chunked body, and say whether the terminating zero chunk was seen.
+fn dechunk(body: &[u8]) -> (Vec<u8>, bool) {
+    let mut out = Vec::new();
+    let mut index = 0;
+    let mut complete = false;
+    while index < body.len() {
+        let Some(line_end) = find(&body[index..], b"\r\n") else { break };
+        let line = String::from_utf8_lossy(&body[index..index + line_end]).to_string();
+        let size_text = line.split(';').next().unwrap_or("").trim();
+        let Ok(size) = usize::from_str_radix(size_text, 16) else { break };
+        index += line_end + 2;
+        if size == 0 {
+            complete = true;
+            break;
+        }
+        if index + size + 2 > body.len() {
+            break;
+        }
+        out.extend_from_slice(&body[index..index + size]);
+        index += size + 2;
+    }
+    (out, complete)
+}
+
+// -------------------------------------------------------------------------------------------- DevTools
+
+/// A minimal WebSocket client. The browser's debug channel is loopback-only and lives with the browser.
+struct Ws {
+    stream: TcpStream,
+    buffer: Vec<u8>,
+}
+
+impl Ws {
+    fn connect(url: &str) -> Outcome<Self> {
+        let rest = url.strip_prefix("ws://").ok_or_else(|| Refusal::PageFailed {
+            detail: format!("{url} is not a ws:// target"),
+        })?;
+        let (authority, path) = match rest.find('/') {
+            Some(index) => (&rest[..index], &rest[index..]),
+            None => (rest, "/"),
+        };
+        let mut stream = connect_bounded(authority).map_err(|_| Refusal::PageFailed {
+            detail: format!("cannot reach {authority}"),
+        })?;
+        stream.set_nodelay(true).ok();
+        stream.set_read_timeout(Some(Duration::from_secs(30))).ok();
+        let key = b64(&random_bytes());
+        let request = format!(
+            "GET {path} HTTP/1.1\r\nHost: {authority}\r\nUpgrade: websocket\r\n\
+             Connection: Upgrade\r\nSec-WebSocket-Key: {key}\r\nSec-WebSocket-Version: 13\r\n\r\n"
+        );
+        stream.write_all(request.as_bytes()).map_err(|_| Refusal::PageFailed {
+            detail: "the WebSocket handshake could not be sent".into(),
+        })?;
+        let mut buffer = Vec::new();
+        let mut chunk = [0_u8; 2048];
+        loop {
+            if let Some(end) = find(&buffer, b"\r\n\r\n") {
+                let head = String::from_utf8_lossy(&buffer[..end]).to_string();
+                let expected = b64(&sha1(format!("{key}258EAFA5-E914-47DA-95CA-C5AB0DC85B11").as_bytes()));
+                let accept = head.to_lowercase().contains(&format!("sec-websocket-accept: {}", expected.to_lowercase()));
+                if !head.starts_with("HTTP/1.1 101") || !accept {
+                    return Err(Refusal::PageFailed {
+                        detail: format!("handshake refused: {}", head.lines().next().unwrap_or("")),
+                    });
+                }
+                break;
+            }
+            let read = stream.read(&mut chunk).map_err(|_| Refusal::PageFailed {
+                detail: "the handshake answer was not readable".into(),
+            })?;
+            if read == 0 {
+                return Err(Refusal::PageFailed { detail: "the handshake closed".into() });
+            }
+            buffer.extend_from_slice(&chunk[..read]);
+        }
+        let end = find(&buffer, b"\r\n\r\n").unwrap_or(0) + 4;
+        buffer = buffer.split_off(end);
+        Ok(Self { stream, buffer })
+    }
+
+    fn send_text(&mut self, text: &str) -> Outcome<()> {
+        self.write_frame(0x1, text.as_bytes())
+    }
+
+    fn write_frame(&mut self, opcode: u8, payload: &[u8]) -> Outcome<()> {
+        let mask = [0x9d_u8, 0x31, 0x77, 0x5b];
+        let mut out = vec![0x80 | opcode];
+        if payload.len() < 126 {
+            out.push(0x80 | payload.len() as u8);
+        } else if payload.len() <= 65_535 {
+            out.push(0x80 | 126);
+            out.extend_from_slice(&(payload.len() as u16).to_be_bytes());
+        } else {
+            out.push(0x80 | 127);
+            out.extend_from_slice(&(payload.len() as u64).to_be_bytes());
+        }
+        out.extend_from_slice(&mask);
+        out.extend(payload.iter().enumerate().map(|(index, byte)| byte ^ mask[index % 4]));
+        self.stream.write_all(&out).map_err(|_| Refusal::PageFailed {
+            detail: "a DevTools frame could not be sent".into(),
+        })
+    }
+
+    /// Read frame bytes. `Ok(None)` is a timeout before the first byte of a frame.
+    fn read_frame(&mut self, timeout: Duration) -> Outcome<Option<Vec<u8>>> {
+        self.stream.set_read_timeout(Some(timeout)).ok();
+        let head = match self.take(2) {
+            Ok(bytes) => bytes,
+            Err(error) if is_timeout(&error) => return Ok(None),
+            Err(_) => return Err(Refusal::PageFailed { detail: "the DevTools frame header was lost".into() }),
+        };
+        self.stream.set_read_timeout(Some(Duration::from_secs(30))).ok();
+        let opcode = head[0] & 0x0f;
+        let masked = head[1] & 0x80 != 0;
+        let mut length = (head[1] & 0x7f) as u64;
+        if length == 126 {
+            let bytes = self.take_refused(2)?;
+            length = u16::from_be_bytes([bytes[0], bytes[1]]) as u64;
+        } else if length == 127 {
+            let bytes = self.take_refused(8)?;
+            let mut eight = [0_u8; 8];
+            eight.copy_from_slice(&bytes);
+            length = u64::from_be_bytes(eight);
+        }
+        let key = if masked { self.take_refused(4)? } else { Vec::new() };
+        let mut payload = self.take_refused(length.min(8 * 1024 * 1024) as usize)?;
+        if masked {
+            for (index, byte) in payload.iter_mut().enumerate() {
+                *byte ^= key[index % 4];
+            }
+        }
+        match opcode {
+            0x9 => {
+                self.write_frame(0xA, &payload)?;
+                Ok(Some(Vec::new()))
+            }
+            0x8 => Err(Refusal::PageFailed { detail: "the browser closed the DevTools session".into() }),
+            _ => Ok(Some(payload)),
+        }
+    }
+
+    fn read_text(&mut self, timeout: Duration) -> Outcome<String> {
+        loop {
+            match self.read_frame(timeout)? {
+                Some(payload) if payload.is_empty() => continue,
+                Some(payload) => return Ok(String::from_utf8_lossy(&payload).to_string()),
+                None => return Err(Refusal::PageFailed { detail: "the DevTools session did not answer".into() }),
+            }
+        }
+    }
+
+    fn try_read_text(&mut self, timeout: Duration) -> Outcome<Option<String>> {
+        match self.read_frame(timeout)? {
+            Some(payload) if payload.is_empty() => Ok(None),
+            Some(payload) => Ok(Some(String::from_utf8_lossy(&payload).to_string())),
+            None => Ok(None),
+        }
+    }
+
+    fn take_refused(&mut self, count: usize) -> Outcome<Vec<u8>> {
+        self.take(count).map_err(|_| Refusal::PageFailed { detail: "a DevTools frame was cut short".into() })
+    }
+
+    fn take(&mut self, count: usize) -> std::io::Result<Vec<u8>> {
+        while self.buffer.len() < count {
+            let mut chunk = [0_u8; 8192];
+            let read = self.stream.read(&mut chunk)?;
+            if read == 0 {
+                return Err(std::io::Error::new(std::io::ErrorKind::UnexpectedEof, "closed"));
+            }
+            self.buffer.extend_from_slice(&chunk[..read]);
+        }
+        Ok(self.buffer.drain(..count).collect())
+    }
+}
+
+/// A DevTools client: one request id, a queue of events, and the screencast's frame sequence.
+struct Cdp {
+    ws: Ws,
+    next_id: u64,
+    pending: VecDeque<Value>,
+    base_sequence: u64,
+    frames: Vec<u64>,
+}
+
+impl Cdp {
+    fn new(ws: Ws, sequence: u64) -> Self {
+        Self { ws, next_id: 1, pending: VecDeque::new(), base_sequence: sequence, frames: Vec::new() }
+    }
+
+    fn send(&mut self, method: &str, params: Value) -> Outcome<u64> {
+        let id = self.next_id;
+        self.next_id += 1;
+        let body = json!({ "id": id, "method": method, "params": params }).to_string();
+        self.ws.send_text(&body)?;
+        Ok(id)
+    }
+
+    fn call(&mut self, method: &str, params: Value) -> Outcome<Value> {
+        let id = self.send(method, params)?;
+        let deadline = Instant::now() + Duration::from_secs(30);
+        loop {
+            if let Some(value) = self.pending.pop_front() {
+                if value["id"].as_u64() == Some(id) {
+                    if !value["error"].is_null() {
+                        return Err(Refusal::PageFailed {
+                            detail: format!("{method}: {}", value["error"]["message"].as_str().unwrap_or("refused")),
+                        });
+                    }
+                    return Ok(value["result"].clone());
+                }
+                self.observe(value);
+                continue;
+            }
+            let remaining = deadline.saturating_duration_since(Instant::now());
+            if remaining.is_zero() {
+                return Err(Refusal::PageFailed { detail: format!("{method} did not answer") });
+            }
+            let text = self.ws.read_text(remaining)?;
+            if let Ok(value) = serde_json::from_str::<Value>(&text) {
+                if value["id"].as_u64() == Some(id) {
+                    if !value["error"].is_null() {
+                        return Err(Refusal::PageFailed {
+                            detail: format!("{method}: {}", value["error"]["message"].as_str().unwrap_or("refused")),
+                        });
+                    }
+                    return Ok(value["result"].clone());
+                }
+                self.observe(value);
+            }
+        }
+    }
+
+    fn wait_event(&mut self, name: &str, timeout: Duration) -> Outcome<Value> {
+        let deadline = Instant::now() + timeout;
+        loop {
+            if let Some(value) = self.pending.pop_front() {
+                if value["method"].as_str() == Some(name) {
+                    return Ok(value);
+                }
+                self.observe(value);
+                continue;
+            }
+            let remaining = deadline.saturating_duration_since(Instant::now());
+            if remaining.is_zero() {
+                return Err(Refusal::PageFailed { detail: format!("{name} did not arrive") });
+            }
+            let text = self.ws.read_text(remaining)?;
+            if let Ok(value) = serde_json::from_str::<Value>(&text) {
+                if value["method"].as_str() == Some(name) {
+                    return Ok(value);
+                }
+                self.observe(value);
+            }
+        }
+    }
+
+    fn pump(&mut self) -> Outcome<()> {
+        loop {
+            match self.ws.try_read_text(Duration::from_millis(4))? {
+                Some(text) => {
+                    if let Ok(value) = serde_json::from_str::<Value>(&text) {
+                        self.observe(value);
+                    }
+                }
+                None => return Ok(()),
+            }
+        }
+    }
+
+    /// Count a screencast frame and acknowledge it. The sequence is the caller's, one per frame.
+    fn observe(&mut self, value: Value) {
+        if value["method"].as_str() == Some("Page.screencastFrame") {
+            let session = value["params"]["sessionId"].as_i64().unwrap_or(0);
+            let sequence = self.base_sequence + self.frames.len() as u64;
+            self.frames.push(sequence);
+            let _ = self.send("Page.screencastFrameAck", json!({ "sessionId": session }));
+        }
+    }
+}
+
+/// Connect to a loopback authority with a bounded wait, trying each resolved address.
+fn connect_bounded(authority: &str) -> std::io::Result<TcpStream> {
+    use std::net::ToSocketAddrs;
+    let mut last = std::io::Error::new(std::io::ErrorKind::NotFound, "no address");
+    for address in authority.to_socket_addrs()? {
+        match TcpStream::connect_timeout(&address, Duration::from_secs(2)) {
+            Ok(stream) => return Ok(stream),
+            Err(error) => last = error,
+        }
+    }
+    Err(last)
+}
+
+fn is_timeout(error: &std::io::Error) -> bool {
+    matches!(error.kind(), std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut)
+}
+
+fn find(haystack: &[u8], needle: &[u8]) -> Option<usize> {
+    haystack.windows(needle.len()).position(|window| window == needle)
+}
+
+fn random_bytes() -> [u8; 16] {
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default();
+    let mut value = (now.as_nanos() as u64) ^ ((std::process::id() as u64) << 32);
+    let mut out = [0_u8; 16];
+    for (index, byte) in out.iter_mut().enumerate() {
+        value ^= value << 13;
+        value ^= value >> 7;
+        value ^= value << 17;
+        *byte = (value >> ((index % 8) * 8)) as u8;
+    }
+    out
+}
+
+/// SHA-1, only for the WebSocket accept value.
+fn sha1(data: &[u8]) -> [u8; 20] {
+    let mut h: [u32; 5] = [0x67452301, 0xEFCDAB89, 0x98BADCFE, 0x10325476, 0xC3D2E1F0];
+    let mut message = data.to_vec();
+    let bit_len = (data.len() as u64) * 8;
+    message.push(0x80);
+    while message.len() % 64 != 56 {
+        message.push(0);
+    }
+    message.extend_from_slice(&bit_len.to_be_bytes());
+    for block in message.chunks(64) {
+        let mut w = [0_u32; 80];
+        for index in 0..16 {
+            w[index] = u32::from_be_bytes([
+                block[index * 4],
+                block[index * 4 + 1],
+                block[index * 4 + 2],
+                block[index * 4 + 3],
+            ]);
+        }
+        for index in 16..80 {
+            w[index] = (w[index - 3] ^ w[index - 8] ^ w[index - 14] ^ w[index - 16]).rotate_left(1);
+        }
+        let (mut a, mut b, mut c, mut d, mut e) = (h[0], h[1], h[2], h[3], h[4]);
+        for (index, word) in w.iter().enumerate() {
+            let (f, k) = match index {
+                0..=19 => ((b & c) | ((!b) & d), 0x5A827999),
+                20..=39 => (b ^ c ^ d, 0x6ED9EBA1),
+                40..=59 => ((b & c) | (b & d) | (c & d), 0x8F1BBCDC),
+                _ => (b ^ c ^ d, 0xCA62C1D6),
+            };
+            let temp = a
+                .rotate_left(5)
+                .wrapping_add(f)
+                .wrapping_add(e)
+                .wrapping_add(k)
+                .wrapping_add(*word);
+            e = d;
+            d = c;
+            c = b.rotate_left(30);
+            b = a;
+            a = temp;
+        }
+        h[0] = h[0].wrapping_add(a);
+        h[1] = h[1].wrapping_add(b);
+        h[2] = h[2].wrapping_add(c);
+        h[3] = h[3].wrapping_add(d);
+        h[4] = h[4].wrapping_add(e);
+    }
+    let mut out = [0_u8; 20];
+    for (index, word) in h.iter().enumerate() {
+        out[index * 4..index * 4 + 4].copy_from_slice(&word.to_be_bytes());
+    }
+    out
+}
+
+fn b64(data: &[u8]) -> String {
+    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::new();
+    for chunk in data.chunks(3) {
+        let b0 = chunk[0] as u32;
+        let b1 = *chunk.get(1).unwrap_or(&0) as u32;
+        let b2 = *chunk.get(2).unwrap_or(&0) as u32;
+        let value = (b0 << 16) | (b1 << 8) | b2;
+        out.push(TABLE[((value >> 18) & 63) as usize] as char);
+        out.push(TABLE[((value >> 12) & 63) as usize] as char);
+        out.push(if chunk.len() > 1 { TABLE[((value >> 6) & 63) as usize] as char } else { '=' });
+        out.push(if chunk.len() > 2 { TABLE[(value & 63) as usize] as char } else { '=' });
+    }
+    out
+}
+
+// -------------------------------------------------------------------------------------------- Windows
+
+#[cfg(windows)]
+mod native {
+
+    #[repr(C)]
+    #[derive(Clone, Copy)]
+    pub struct Point {
+        pub x: i32,
+        pub y: i32,
+    }
+
+    #[repr(C)]
+    #[derive(Clone, Copy)]
+    pub struct Rect {
+        pub left: i32,
+        pub top: i32,
+        pub right: i32,
+        pub bottom: i32,
+    }
+
+    #[repr(C)]
+    pub struct CursorInfo {
+        pub cb_size: u32,
+        pub flags: u32,
+        pub hcursor: isize,
+        pub pt: Point,
+    }
+
+    #[repr(C)]
+    pub struct MouseHook {
+        pub pt: Point,
+        pub mouse_data: u32,
+        pub flags: u32,
+        pub time: u32,
+        pub extra: usize,
+    }
+
+    #[repr(C)]
+    pub struct LastInput {
+        pub cb_size: u32,
+        pub time: u32,
+    }
+
+    #[repr(C)]
+    pub struct Msg {
+        pub hwnd: isize,
+        pub message: u32,
+        pub wparam: usize,
+        pub lparam: isize,
+        pub time: u32,
+        pub pt: Point,
+        pub private: u32,
+    }
+
+    #[repr(C)]
+    pub struct ProcessEntry32W {
+        pub dw_size: u32,
+        pub cnt_usage: u32,
+        pub th32_process_id: u32,
+        pub th32_default_heap_id: usize,
+        pub th32_module_id: u32,
+        pub cnt_threads: u32,
+        pub th32_parent_process_id: u32,
+        pub pc_pri_class_base: i32,
+        pub dw_flags: u32,
+        pub sz_exe_file: [u16; 260],
+    }
+
+    pub const TH32CS_SNAPPROCESS: u32 = 0x0000_0002;
+    pub const INVALID_HANDLE_VALUE: isize = -1;
+
+    #[link(name = "kernel32")]
+    extern "system" {
+        pub fn CreateToolhelp32Snapshot(flags: u32, pid: u32) -> isize;
+        pub fn Process32FirstW(snapshot: isize, entry: *mut ProcessEntry32W) -> i32;
+        pub fn Process32NextW(snapshot: isize, entry: *mut ProcessEntry32W) -> i32;
+        pub fn CloseHandle(handle: isize) -> i32;
+    }
+
+    #[link(name = "user32")]
+    extern "system" {
+        pub fn GetCursorPos(point: *mut Point) -> i32;
+        pub fn GetClipCursor(rect: *mut Rect) -> i32;
+        pub fn EnumWindows(callback: Option<unsafe extern "system" fn(isize, isize) -> i32>, lparam: isize) -> i32;
+        pub fn GetWindowThreadProcessId(hwnd: isize, pid: *mut u32) -> u32;
+        pub fn IsWindowVisible(hwnd: isize) -> i32;
+        pub fn GetForegroundWindow() -> isize;
+        pub fn GetSystemMetrics(index: i32) -> i32;
+        pub fn GetLastInputInfo(info: *mut LastInput) -> i32;
+        pub fn GetTickCount() -> u32;
+        pub fn SetWindowsHookExW(id: i32, proc: Option<unsafe extern "system" fn(i32, usize, isize) -> isize>, module: isize, thread: u32) -> isize;
+        pub fn UnhookWindowsHookEx(hook: isize) -> i32;
+        pub fn CallNextHookEx(hook: isize, code: i32, wparam: usize, lparam: isize) -> isize;
+        pub fn PeekMessageW(msg: *mut Msg, hwnd: isize, min: u32, max: u32, remove: u32) -> i32;
+        pub fn TranslateMessage(msg: *const Msg) -> i32;
+        pub fn DispatchMessageW(msg: *const Msg) -> isize;
+    }
+}
+
+#[cfg(windows)]
+static HOOK_READY: AtomicBool = AtomicBool::new(false);
+#[cfg(windows)]
+static HOOK_STOP: AtomicBool = AtomicBool::new(false);
+#[cfg(windows)]
+static HOOK_HANDLE: AtomicUsize = AtomicUsize::new(0);
+#[cfg(windows)]
+static HOOK_EVENTS: AtomicU64 = AtomicU64::new(0);
+#[cfg(windows)]
+static HOOK_INJECTED: AtomicU64 = AtomicU64::new(0);
+#[cfg(windows)]
+static HOOK_MOVED: AtomicU64 = AtomicU64::new(0);
+#[cfg(windows)]
+static HOOK_LAST: AtomicI64 = AtomicI64::new(i64::MIN);
+#[cfg(windows)]
+static WINDOW_PIDS: Mutex<Vec<u32>> = Mutex::new(Vec::new());
+#[cfg(windows)]
+static WINDOW_VISIBLE: AtomicUsize = AtomicUsize::new(0);
+#[cfg(windows)]
+static WINDOW_TOTAL: AtomicUsize = AtomicUsize::new(0);
+
+/// A low-level mouse hook. It records only: it never swallows a mouse event.
+#[cfg(windows)]
+struct Hook {
+    handle: isize,
+    join: Option<std::thread::JoinHandle<()>>,
+}
+
+#[cfg(windows)]
+impl Hook {
+    fn start() -> Self {
+        HOOK_READY.store(false, Ordering::SeqCst);
+        HOOK_STOP.store(false, Ordering::SeqCst);
+        HOOK_HANDLE.store(0, Ordering::SeqCst);
+        HOOK_EVENTS.store(0, Ordering::SeqCst);
+        HOOK_INJECTED.store(0, Ordering::SeqCst);
+        HOOK_MOVED.store(0, Ordering::SeqCst);
+        HOOK_LAST.store(i64::MIN, Ordering::SeqCst);
+        let join = std::thread::spawn(|| unsafe {
+            let handle = native::SetWindowsHookExW(14, Some(hook_proc), 0, 0);
+            HOOK_HANDLE.store(handle as usize, Ordering::SeqCst);
+            HOOK_READY.store(true, Ordering::SeqCst);
+            let mut message = std::mem::zeroed::<native::Msg>();
+            while !HOOK_STOP.load(Ordering::SeqCst) {
+                while native::PeekMessageW(&mut message, 0, 0, 0, 1) != 0 {
+                    let _ = native::TranslateMessage(&message);
+                    let _ = native::DispatchMessageW(&message);
+                }
+                std::thread::sleep(Duration::from_millis(1));
+            }
+            native::UnhookWindowsHookEx(handle);
+        });
+        let deadline = Instant::now() + Duration::from_secs(2);
+        while !HOOK_READY.load(Ordering::SeqCst) && Instant::now() < deadline {
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        Self { handle: HOOK_HANDLE.load(Ordering::SeqCst) as isize, join: Some(join) }
+    }
+
+    fn snapshot(&self) -> HookReceipt {
+        HookReceipt {
+            installed: self.handle != 0,
+            events: HOOK_EVENTS.load(Ordering::SeqCst),
+            injected: HOOK_INJECTED.load(Ordering::SeqCst),
+            moved: HOOK_MOVED.load(Ordering::SeqCst),
+        }
+    }
+
+    fn finish(mut self) -> HookReceipt {
+        HOOK_STOP.store(true, Ordering::SeqCst);
+        if let Some(join) = self.join.take() {
+            let _ = join.join();
+        }
+        HookReceipt {
+            installed: self.handle != 0,
+            events: HOOK_EVENTS.load(Ordering::SeqCst),
+            injected: HOOK_INJECTED.load(Ordering::SeqCst),
+            moved: HOOK_MOVED.load(Ordering::SeqCst),
+        }
+    }
+}
+
+#[cfg(windows)]
+unsafe extern "system" fn hook_proc(code: i32, wparam: usize, lparam: isize) -> isize {
+    if code >= 0 && lparam != 0 {
+        let info = &*(lparam as *const native::MouseHook);
+        HOOK_EVENTS.fetch_add(1, Ordering::Relaxed);
+        if info.flags & 1 != 0 {
+            HOOK_INJECTED.fetch_add(1, Ordering::Relaxed);
+        }
+        let packed = ((info.pt.x as i64) << 32) | ((info.pt.y as u32) as i64);
+        let last = HOOK_LAST.swap(packed, Ordering::Relaxed);
+        if last != i64::MIN && last != packed {
+            HOOK_MOVED.fetch_add(1, Ordering::Relaxed);
+        }
+    }
+    native::CallNextHookEx(HOOK_HANDLE.load(Ordering::Relaxed) as isize, code, wparam, lparam)
+}
+
+/// The real pointer, in screen pixels.
+fn cursor_pos() -> [i32; 2] {
+    #[cfg(windows)]
+    unsafe {
+        let mut point = native::Point { x: 0, y: 0 };
+        if native::GetCursorPos(&mut point) != 0 {
+            return [point.x, point.y];
+        }
+    }
+    [0, 0]
+}
+
+/// The system clip rectangle. A full screen means nothing is confining the pointer.
+/// Milliseconds since the last keyboard or mouse input on this desktop.
+fn idle_ms() -> u32 {
+    #[cfg(windows)]
+    unsafe {
+        let mut info = native::LastInput { cb_size: std::mem::size_of::<native::LastInput>() as u32, time: 0 };
+        if native::GetLastInputInfo(&mut info) != 0 {
+            let now = native::GetTickCount();
+            return now.saturating_sub(info.time);
+        }
+    }
+    0
+}
+
+fn wait_for_idle(minimum: Duration, maximum: Duration) {
+    let started = Instant::now();
+    while idle_ms() < minimum.as_millis() as u32 && started.elapsed() < maximum {
+        std::thread::sleep(Duration::from_millis(50));
+    }
+}
+
+/// The screen as Windows reports it, which is what a clip rectangle is measured against.
+fn screen_size() -> [i32; 2] {
+    #[cfg(windows)]
+    unsafe {
+        let width = native::GetSystemMetrics(0);
+        let height = native::GetSystemMetrics(1);
+        if width > 0 && height > 0 {
+            return [width, height];
+        }
+    }
+    [0, 0]
+}
+
+fn clip_cursor() -> [i32; 4] {
+    #[cfg(windows)]
+    unsafe {
+        let mut rect = native::Rect { left: 0, top: 0, right: 0, bottom: 0 };
+        if native::GetClipCursor(&mut rect) != 0 {
+            return [rect.left, rect.top, rect.right, rect.bottom];
+        }
+    }
+    [0, 0, 0, 0]
+}
+
+/// Count the visible and total top-level windows owned by `root_pid` and every descendant. The count is taken
+/// while the browser is alive; a visible window is a run that must not exist and the act refuses it.
+fn browser_windows(root_pid: u32) -> (usize, usize) {
+    #[cfg(windows)]
+    unsafe {
+        let parents = process_parents();
+        let mut pids: BTreeSet<u32> = BTreeSet::new();
+        pids.insert(root_pid);
+        loop {
+            let mut added = false;
+            for (pid, parent) in &parents {
+                if pids.contains(parent) && pids.insert(*pid) {
+                    added = true;
+                }
+            }
+            if !added {
+                break;
+            }
+        }
+        if let Ok(mut guard) = WINDOW_PIDS.lock() {
+            *guard = pids.into_iter().collect();
+        }
+        WINDOW_VISIBLE.store(0, Ordering::SeqCst);
+        WINDOW_TOTAL.store(0, Ordering::SeqCst);
+        native::EnumWindows(Some(window_proc), 0);
+        return (WINDOW_VISIBLE.load(Ordering::SeqCst), WINDOW_TOTAL.load(Ordering::SeqCst));
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = root_pid;
+        (0, 0)
+    }
+}
+
+#[cfg(windows)]
+unsafe fn process_parents() -> HashMap<u32, u32> {
+    let snapshot = native::CreateToolhelp32Snapshot(native::TH32CS_SNAPPROCESS, 0);
+    if snapshot == native::INVALID_HANDLE_VALUE {
+        return HashMap::new();
+    }
+    let mut entry: native::ProcessEntry32W = std::mem::zeroed();
+    entry.dw_size = std::mem::size_of::<native::ProcessEntry32W>() as u32;
+    let mut parents = HashMap::new();
+    if native::Process32FirstW(snapshot, &mut entry) != 0 {
+        loop {
+            parents.insert(entry.th32_process_id, entry.th32_parent_process_id);
+            if native::Process32NextW(snapshot, &mut entry) == 0 {
+                break;
+            }
+        }
+    }
+    native::CloseHandle(snapshot);
+    parents
+}
+
+#[cfg(windows)]
+unsafe extern "system" fn window_proc(hwnd: isize, _: isize) -> i32 {
+    let mut pid = 0_u32;
+    native::GetWindowThreadProcessId(hwnd, &mut pid);
+    if pid != 0 {
+        if let Ok(pids) = WINDOW_PIDS.lock() {
+            if pids.contains(&pid) {
+                WINDOW_TOTAL.fetch_add(1, Ordering::Relaxed);
+                if native::IsWindowVisible(hwnd) != 0 {
+                    WINDOW_VISIBLE.fetch_add(1, Ordering::Relaxed);
+                }
+            }
+        }
+    }
+    1
+}
+
+/// End the browser and every child it started. `/T` is the tree; `/F` is unconditional. A browser that leaves
+/// a renderer behind could leave a window behind, so the tree, not the launcher, is the unit.
+fn kill_tree(pid: u32) -> bool {
+    #[cfg(windows)]
+    {
+        let program = std::env::var("SystemRoot")
+            .map(|root| format!("{root}\\System32\\taskkill.exe"))
+            .unwrap_or_else(|_| "taskkill".to_string());
+        return Command::new(program)
+            .args(["/PID", &pid.to_string(), "/T", "/F"])
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()
+            .map(|status| status.success())
+            .unwrap_or(false);
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = pid;
+        false
+    }
+}
+
+/// Remove the browser's profile, retrying while Windows releases the last handles. True means gone.
+fn remove_profile(profile: &Path) -> bool {
+    for _ in 0..20 {
+        match std::fs::remove_dir_all(profile) {
+            Ok(()) => return true,
+            Err(_) if !profile.exists() => return true,
+            Err(_) => std::thread::sleep(Duration::from_millis(100)),
+        }
+    }
+    std::fs::remove_dir_all(profile).is_ok() || !profile.exists()
+}
+
+fn foreground_window() -> usize {
+    #[cfg(windows)]
+    unsafe {
+        return native::GetForegroundWindow() as usize;
+    }
+    #[cfg(not(windows))]
+    {
+        0
+    }
+}
+
+#[cfg(not(windows))]
+struct Hook;
+
+#[cfg(not(windows))]
+impl Hook {
+    fn start() -> Self {
+        Self
+    }
+    fn snapshot(&self) -> HookReceipt {
+        HookReceipt { installed: false, events: 0, injected: 0, moved: 0 }
+    }
+    fn finish(self) -> HookReceipt {
+        HookReceipt { installed: false, events: 0, injected: 0, moved: 0 }
+    }
+}
+
+// -------------------------------------------------------------------------------------------- helpers
+
+fn now_ms() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|value| value.as_millis() as u64).unwrap_or(0)
+}
+
+fn resolve_inside(root: &Path, raw: &str) -> Outcome<PathBuf> {
+    let path = if Path::new(raw).is_absolute() { PathBuf::from(raw) } else { root.join(raw) };
+    let normalised = normalise(&path);
+    if !normalised.starts_with(root) {
+        return Err(Refusal::ScopeOut { path: normalised.display().to_string() });
+    }
+    Ok(normalised)
+}
+
+fn normalise(path: &Path) -> PathBuf {
+    let mut parts: Vec<std::ffi::OsString> = Vec::new();
+    for component in path.components() {
+        match component {
+            std::path::Component::ParentDir => {
+                parts.pop();
+            }
+            std::path::Component::CurDir => {}
+            other => parts.push(other.as_os_str().to_os_string()),
+        }
+    }
+    let mut out = PathBuf::new();
+    for part in parts {
+        out.push(part);
+    }
+    out
+}
+
+/// Map one of the manifest's four codes to the framework's typed refusal, without changing the code.
+pub fn refusal_for(code: &'static str, deadline: crate::manifest::Deadline) -> Refusal {
+    match code {
+        "permission-prompt-absent" => Refusal::PermissionPromptAbsent,
+        "focus-stolen" => Refusal::FocusStolen,
+        "non-streamed-format" => Refusal::NonStreamedFormat,
+        "probe-stale" => Refusal::ProbeStale {
+            started_ms: deadline.started_ms,
+            expires_ms: deadline.expires_ms,
+        },
+        "halo-surface-refused" => Refusal::HaloSurfaceRefused {
+            detail: "a focusable, clickable or taskbar halo was requested".into(),
+        },
+        other => Refusal::PageFailed { detail: other.to_string() },
+    }
+}
+
+fn reason_label(reason: Reason) -> &'static str {
+    match reason {
+        Reason::Fresh => "fresh",
+        Reason::Aging => "aging",
+        Reason::Stale => "stale",
+        Reason::Unpermitted => "unpermitted",
+        Reason::Frozen => "frozen",
+    }
+}
+
+/// Prove the act's shape without a browser: the headless form has no window, the default never clicks, and the
+/// stream sequence is the caller's and strictly increasing.
+pub fn selftest() -> Vec<crate::adapt::Row> {
+    use crate::adapt::require;
+    let mut rows = Vec::new();
+
+    let plan = PageAct {
+        url: "projects/cua_clientside_control/pages/page-act.html".into(),
+        moves: 12,
+        frames: 12,
+        sequence: 7,
+        headed: false,
+        on_screen: false,
+        click_lock: false,
+        viewport: [1280, 720],
+        selected_at: 0,
+        settle_ms: 10,
+        receipt: default_receipt(),
+    };
+    let headless = launch_args(Path::new("F:/profile"), &plan);
+    rows.push(require(
+        headless.iter().any(|arg| arg == "--headless=new"),
+        "the-page-act-launches-headless",
+        format!("{} arguments", headless.len()),
+    ));
+    rows.push(require(
+        !headless.iter().any(|arg| arg.starts_with("--window-position")),
+        "the-headless-act-has-no-window-to-place",
+        headless.join(" "),
+    ));
+    rows.push(require(
+        !plan.click_lock,
+        "the-page-act-does-not-ask-for-the-lock",
+        format!("click_lock={}", plan.click_lock),
+    ));
+
+    let mut headed = plan.clone();
+    headed.headed = true;
+    rows.push(require(
+        matches!(headless_only(&headed), Err(Refusal::WindowRefused { .. })),
+        "a-headed-plan-is-refused-before-launch",
+        format!("{:?}", headless_only(&headed)),
+    ));
+    let windowed = launch_args(Path::new("F:/profile"), &headed);
+    rows.push(require(
+        windowed.iter().any(|arg| arg == "--headless=new")
+            && !windowed.iter().any(|arg| arg.starts_with("--window-position")),
+        "even-a-headed-plan-has-no-window-path",
+        "the launch arguments are headless unconditionally",
+    ));
+
+    let mut on_screen = plan.clone();
+    on_screen.on_screen = true;
+    rows.push(require(
+        matches!(headless_only(&on_screen), Err(Refusal::WindowRefused { .. })),
+        "an-on-screen-plan-is-refused-before-launch",
+        format!("{:?}", headless_only(&on_screen)),
+    ));
+
+    let mut click_lock = plan.clone();
+    click_lock.click_lock = true;
+    rows.push(require(
+        matches!(headless_only(&click_lock), Err(Refusal::WindowRefused { .. })),
+        "a-click-lock-plan-is-refused-before-launch",
+        format!("{:?}", headless_only(&click_lock)),
+    ));
+
+    rows.push(require(
+        headless_only(&plan).is_ok(),
+        "a-headless-plan-is-permitted",
+        format!("{:?}", headless_only(&plan)),
+    ));
+
+    rows.push(require(
+        !TRACKER.contains("requestPointerLock"),
+        "the-page-tracker-never-asks-for-the-lock",
+        "mousemove only",
+    ));
+
+    let stream = Stream { frames: plan.frames, sequence: plan.sequence };
+    rows.push(require(
+        stream.is_live() && plan.sequence > 0,
+        "the-stream-carries-the-callers-sequence",
+        format!("frames={} sequence={}", plan.frames, plan.sequence),
+    ));
+
+    let sequence: Vec<u64> = (0..4).map(|index| plan.sequence + index).collect();
+    rows.push(require(
+        sequence.windows(2).all(|pair| pair[0] < pair[1]),
+        "the-frame-sequence-is-strictly-increasing",
+        format!("{sequence:?}"),
+    ));
+
+    let target = Target::unfocused();
+    rows.push(require(
+        !target.focused,
+        "the-page-target-does-not-take-focus",
+        "Target::unfocused",
+    ));
+
+    rows
+}

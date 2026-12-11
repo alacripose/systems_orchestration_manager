@@ -76,6 +76,9 @@ pub struct PageAct {
     /// Milliseconds between moves.
     #[serde(default = "default_settle")]
     pub settle_ms: u64,
+    /// Milliseconds to wait for the owner to be idle before launch. A short probe may set 0.
+    #[serde(default = "default_idle_wait")]
+    pub idle_wait_ms: u64,
     /// The receipt, relative to the office root.
     #[serde(default = "default_receipt")]
     pub receipt: String,
@@ -95,6 +98,9 @@ fn default_viewport() -> [u32; 2] {
 }
 fn default_settle() -> u64 {
     60
+}
+fn default_idle_wait() -> u64 {
+    2000
 }
 fn default_receipt() -> String {
     "projects/cua_clientside_control/reports/page-act.json".into()
@@ -158,6 +164,17 @@ pub struct Verdict {
     pub all_held: bool,
 }
 
+/// The phase timings, in milliseconds. They do not overlap and their sum is close to `total_ms`.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct Phases {
+    pub wait_ms: u128,
+    pub launch_ms: u128,
+    pub act_ms: u128,
+    pub capture_ms: u128,
+    pub close_ms: u128,
+    pub total_ms: u128,
+}
+
 /// The receipt. It states what was measured, not what was intended.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct PageReceipt {
@@ -202,6 +219,7 @@ pub struct PageReceipt {
     /// The hook over the whole browser lifetime, reported separately so the two windows are not confused.
     pub launch_hook: HookReceipt,
     pub elapsed_ms: u128,
+    pub phases: Phases,
     pub verdict: Verdict,
 }
 
@@ -364,7 +382,9 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
 
     // The hook counts the whole desktop, so a measurement is only clean when the owner is not using the mouse.
     // Wait for a quiet window before sampling the pointer; the receipt still reports what the hook saw.
-    wait_for_idle(Duration::from_millis(2000), Duration::from_secs(10));
+    let wait_started = Instant::now();
+    wait_for_idle(Duration::from_millis(plan.idle_wait_ms), Duration::from_secs(10));
+    let wait_ms = wait_started.elapsed().as_millis();
     let hook = Hook::start();
     let mut child = match Command::new(&executable)
         .args(launch_args(&profile, plan))
@@ -383,6 +403,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let browser_pid = child.id();
 
     let session = session(&profile, &url, plan, gate, browser_pid, &hook, root);
+    let teardown_started = Instant::now();
 
     // Sample the window count before the tree is ended, so the error path still reports what existed. The
     // successful path samples inside `session`, before it asks the browser to close.
@@ -394,7 +415,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let process_tree_ended = kill_tree(browser_pid);
     let _ = child.kill();
     let _ = child.wait();
-    std::thread::sleep(Duration::from_millis(200));
+    std::thread::sleep(Duration::from_millis(20));
     let browser_stderr = std::fs::read_to_string(&stderr_path).unwrap_or_default();
     let hook_receipt = hook.finish();
 
@@ -419,6 +440,8 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let profile_removed = remove_profile(&profile);
     receipt.process_tree_ended = process_tree_ended;
     receipt.profile_removed = profile_removed;
+    receipt.phases.wait_ms = wait_ms;
+    receipt.phases.close_ms += teardown_started.elapsed().as_millis();
 
     let clips: BTreeSet<[i32; 4]> = receipt.clip_during.iter().copied().collect();
     let [screen_width, screen_height] = screen_size();
@@ -467,6 +490,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     receipt.launch_hook = hook_receipt;
     receipt.pointer_restored_to = None;
     receipt.elapsed_ms = started.elapsed().as_millis();
+    receipt.phases.total_ms = receipt.elapsed_ms;
     receipt.verdict = verdict;
 
     let body = serde_json::to_vec_pretty(&receipt).unwrap_or_default();
@@ -521,10 +545,13 @@ fn session(
     hook: &Hook,
     root: &Path,
 ) -> Outcome<PageReceipt> {
+    let launch_started = Instant::now();
     let ws_url = wait_for_target(profile)?;
     let ws = Ws::connect(&ws_url)?;
     let mut cdp = Cdp::new(ws, plan.sequence);
     let mut halo_surface = crate::halo::HaloSurface::start()?;
+    let launch_ms = launch_started.elapsed().as_millis();
+    let act_started = Instant::now();
 
     cdp.call("Page.enable", json!({}))?;
     cdp.call("Runtime.enable", json!({}))?;
@@ -535,7 +562,7 @@ fn session(
     )?;
     cdp.call("Page.navigate", json!({ "url": url }))?;
     let _ = cdp.wait_event("Page.loadEventFired", Duration::from_secs(30))?;
-    std::thread::sleep(Duration::from_millis(300));
+    std::thread::sleep(Duration::from_millis(10));
 
     // The tracker reads the page pointer. It never requests the lock.
     cdp.call(
@@ -646,6 +673,8 @@ fn session(
         injected: input_hook_after.injected.saturating_sub(input_hook_before.injected),
         moved: input_hook_after.moved.saturating_sub(input_hook_before.moved),
     };
+    let act_ms = act_started.elapsed().as_millis();
+    let capture_started = Instant::now();
 
     let final_state = snapshot(&mut cdp)?;
     let declared = gate.stream;
@@ -678,6 +707,7 @@ fn session(
     halo_surface.screenshot_surface(&surface)?;
     halo_surface.click_test(click_x, click_y)?;
     let mut halo_receipt = halo_surface.close();
+    let capture_ms = capture_started.elapsed().as_millis();
     halo_receipt.normal_windows_from_run = windows_visible;
     halo_receipt.start_pointer = pointer_before;
     halo_receipt.start_foreground = foreground_before as isize;
@@ -709,8 +739,10 @@ fn session(
     );
 
     // Ask the browser to close. It may not answer; the caller kills the child either way.
+    let close_started = Instant::now();
     let _ = cdp.call("Browser.close", json!({}));
-    std::thread::sleep(Duration::from_millis(150));
+    std::thread::sleep(Duration::from_millis(20));
+    let close_ms = close_started.elapsed().as_millis();
 
     Ok(PageReceipt {
         schema: "popit.cua-page-act/1",
@@ -754,6 +786,7 @@ fn session(
         hook: hook_delta,
         launch_hook: HookReceipt { installed: false, events: 0, injected: 0, moved: 0 },
         elapsed_ms: 0,
+        phases: Phases { wait_ms: 0, launch_ms, act_ms, capture_ms, close_ms, total_ms: 0 },
         verdict: Verdict {
             frames_streamed: false,
             halo_equals_page_pointer: false,
@@ -827,7 +860,7 @@ fn wait_for_target(profile: &Path) -> Outcome<String> {
         std::thread::sleep(Duration::from_millis(100));
     };
     // The port file is written as the listener comes up. Give it a moment, then retry with a bounded connect.
-    std::thread::sleep(Duration::from_millis(500));
+    std::thread::sleep(Duration::from_millis(50));
     let deadline = Instant::now() + Duration::from_secs(15);
     let mut last = String::from("no answer");
     let mut attempts = 0_u32;
@@ -1789,6 +1822,7 @@ pub fn selftest() -> Vec<crate::adapt::Row> {
         viewport: [1280, 720],
         selected_at: 0,
         settle_ms: 10,
+        idle_wait_ms: 2000,
         receipt: default_receipt(),
     };
     let headless = launch_args(Path::new("F:/profile"), &plan);
