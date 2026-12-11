@@ -1,0 +1,67 @@
+{
+  "schema": "popit.session-archive/1",
+  "at": "2026-12-11",
+  "tool": {
+    "family": [
+      "probes/freebuff_store_probe.py line 3: base = ~/.config/freebuff-desktop/projects",
+      "probes/buffy_transcript.py line 40: APP_DB, and line 65: copy desktop-v2.db with -wal and -shm before opening"
+    ],
+    "this_read": "probes/session_archive/src/main.rs line 45 (store root), line 112 (scratch_copy: always a fresh copy of db, -wal, -shm), line 415 (census by role, origin and steering)"
+  },
+  "stores": 20,
+  "threads": 70,
+  "messages": 3782,
+  "user_messages": 1889,
+  "typed_turns": 1435,
+  "typed_turns_with_text": 1397,
+  "program_turns": 454,
+  "first": "2026-10-06T11:00:08Z",
+  "last": "2026-12-02T22:28:17Z",
+  "owner_turn_rule": "role = user and origin is empty. origin = mission or mission-prompt is a program-sent slash command (/research, /review, /audit) and is not owner speech.",
+  "rows": {
+    "path": "logs/authority/2026-12-11-session-archive-owner-turns.jsonl",
+    "rows": 1397,
+    "bytes": 2481225,
+    "digest": "blake3:61dfb1cd8ded2c8a80af0770851360f8af9366208d098f4642309f41acccc414"
+  },
+  "recovered": {
+    "path": "logs/authority/2026-12-11-session-archive-recovered.jsonl",
+    "rows": 4,
+    "bytes": 8185,
+    "digest": "blake3:cad703f36141fd5e531a2e274f4bf505cc01f77633bf54c5c95da516b2effe6a"
+  },
+  "tickets": {
+    "folder": "tickets/archive",
+    "count": 1397,
+    "index": "evidence/2026-12-11-session-archive-tickets.json",
+    "index_digest": "blake3:2d44fb67fa4a79b6768458d6cc3a39bf8018c19448fb6c23234b3fa3b250139d",
+    "by_project": {
+      "SHPLOINGUS": 612,
+      "OPENLOCK": 481,
+      "ALACIVBOTSPROTOTYPE": 114,
+      "ALAPACKAGEDESIGNER": 57,
+      "PLANET": 53,
+      "AGENTGODFILES": 41,
+      "35302103": 28,
+      "PORTALSHELL": 10,
+      "TESTPORT1": 1
+    },
+    "refused": 0
+  },
+  "trace": {
+    "path": "evidence/2026-12-11-owner-row-trace.json",
+    "digest": "blake3:24238b70ff74a76181f7b7773af1e642337a2b6afd70cae8734cd65b4a241c27",
+    "rows_read": 61,
+    "traced": 0,
+    "untraced": 61
+  },
+  "at_risk": {
+    "statements_named_by_the_last_audit": 3,
+    "owner_speech": 1,
+    "not_owner_speech": 2
+  },
+  "door": {
+    "agents": "blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d",
+    "keys": ["keys/release-a.key", "keys/release-b.key"]
+  }
+}
