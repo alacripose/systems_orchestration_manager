@@ -180,25 +180,37 @@ pub fn inside(path: &str, ticket: &str) -> Result<PathBuf, String> {
         if under(&normalised, &office) {
         return Ok(normalised);
     }
-    for row in declared {
+    // A declared root can sit inside another declared root (`Reduced_CSDK_10_Staging` is inside
+    // `Project8_Staging`). The deepest root is the project the path belongs to; taking the first match
+    // made the inner row unreachable and refused its own register by name.
+    let mut best: Option<&Declared> = None;
+    for row in declared.iter() {
         if under(&normalised, &row.root) {
-            if named.as_deref() != Some(row.name.as_str()) {
-                return Err(format!(
-                    "ticket-does-not-name-the-project: {} is under {}, and the ticket names {:?}",
-                    normalised.display(),
-                    row.name,
-                    named
-                ));
+            let deeper = best
+                .map(|held| row.root.to_string_lossy().len() > held.root.to_string_lossy().len())
+                .unwrap_or(true);
+            if deeper {
+                best = Some(row);
             }
-            if !row.root.is_dir() {
-                return Err(format!(
-                    "project-root-unreadable: {} for {} is not a directory",
-                    row.root.display(),
-                    row.name
-                ));
-            }
-            return Ok(normalised);
         }
+    }
+    if let Some(row) = best {
+        if named.as_deref() != Some(row.name.as_str()) {
+            return Err(format!(
+                "ticket-does-not-name-the-project: {} is under {}, and the ticket names {:?}",
+                normalised.display(),
+                row.name,
+                named
+            ));
+        }
+        if !row.root.is_dir() {
+            return Err(format!(
+                "project-root-unreadable: {} for {} is not a directory",
+                row.root.display(),
+                row.name
+            ));
+        }
+        return Ok(normalised);
     }
     Err(format!(
         "scope-out: {} is outside the office root and every declared project",
