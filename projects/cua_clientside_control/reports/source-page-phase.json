@@ -1,0 +1,17 @@
+{
+  "schema": "popit.cua-source-act/1",
+  "act": "source",
+  "ticket": "CLIENTSIDE-2",
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\cua_clientside_control\\framework\\src\\page.rs",
+  "start_line": 1,
+  "end_line": 1876,
+  "old_file_digest": "blake3:55742f518cf9d913c362f7d8b378726c09e6b2706a67eaea84ffdc6bfade6329",
+  "new_file_digest": "blake3:79b6ebbd503674843fa0ffe23deecbc03d924594bddd23627cc3b3aea54617b4",
+  "old_region_digest": "blake3:fafad7a051b18fcd10eaf91af0d3482e6f1c50041573a6836054f96ddd397062",
+  "new_region_digest": "blake3:c5838574a83862a9c0334ed2fc270c3f860d828dfc60fc202996f8e1722e1c1e",
+  "text_digest": "blake3:79b6ebbd503674843fa0ffe23deecbc03d924594bddd23627cc3b3aea54617b4",
+  "bytes_written": 72609,
+  "lines_before": 1876,
+  "lines_after": 1903,
+  "elapsed_ms": 15
+}

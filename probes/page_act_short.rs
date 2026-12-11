@@ -15,7 +15,8 @@
     "sequence": 51,
     "viewport": [640, 360],
     "selected_at": 1,
-    "settle_ms": 20,
+    "settle_ms": 10,
+    "idle_wait_ms": 0,
     "receipt": "projects/cua_clientside_control/reports/page-act-short.json"
   }
 }
