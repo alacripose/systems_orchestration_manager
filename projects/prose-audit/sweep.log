@@ -1,0 +1,117 @@
+agent_god_build              refused   strings=  131 findings=  219
+civ_target                   refused   strings=  131 findings=  219
+ala-system                   refused   strings= 7787 findings= 6485
+alacripose-landing           refused   strings=  250 findings=  314
+AWA3D                        refused   strings=11242 findings=11695
+brass-meridian               refused   strings= 3781 findings= 1017
+bspt                         refused   strings=  892 findings=  534
+civilian-restore             refused   strings=27183 findings= 7340
+deadlock-classic             refused   strings= 2475 findings= 1138
+income-engine                refused   strings= 1024 findings=  823
+laya-cua-agent               refused   strings=  242 findings=  313
+mako-ios6                    refused   strings=  468 findings=  490
+mc3-client13                 refused   strings=  366 findings=  476
+minidoc                      refused   strings=  222 findings=  386
+popit-blender                refused   strings= 1526 findings= 1382
+popit-shell                  refused   strings= 2715 findings= 7706
+portal-shell                 refused   strings= 1175 findings=  894
+stripe                       refused   strings=  884 findings=  692
+wayfinder-hand               refused   strings=  359 findings=  499
+Reduced_CSDK_10_F            refused   strings= 4485 findings=11132
+goose-work                   refused   strings=  878 findings= 2169
+gpui-probe                   refused   strings=  131 findings=  218
+mods                         refused   strings=  143 findings=  230
+planet-shploingus            refused   strings=17319 findings=14696
+shploingus                   refused   strings= 1857 findings= 2750
+shploingus-game              refused   strings= 5019 findings= 4957
+shploingus-mod-sources       refused   strings= 2516 findings= 2224
+agent_god_files              refused   strings=45926 findings=42727
+ala_civ_bots_prototype       refused   strings=10040 findings=10444
+ala_package_designer         refused   strings=  166 findings=  302
+db-mc-indev                  refused   strings= 2051 findings= 4421
+deadlock-model-forge         refused   strings=14359 findings=19821
+dl-enclave                   refused   strings= 6705 findings= 4822
+one-lane                     no-prose  strings=    0 findings=    0
+openlock                     refused   strings= 3011 findings= 3150
+openlock_modern              refused   strings= 7558 findings= 7312
+portal_shell                 refused   strings= 1850 findings= 2728
+secure-shell                 refused   strings= 3478 findings= 3449
+secure_shell_v2              refused   strings= 8168 findings= 6937
+shploingus-clean             refused   strings=15196 findings= 8673
+soul-lens                    refused   strings=  542 findings=  932
+testport1                    refused   strings=   39 findings=    6
+AWSO_BSPT-main               refused   strings= 1223 findings=  840
+Reduced_CSDK_13              refused   strings=19660 findings=23333
+citadel_compiler             project-unreached strings=    0 findings=    0
+Project8_Staging             project-unreached strings=    0 findings=    0
+Reduced_CSDK_10_Staging      project-unreached strings=    0 findings=    0
+open_deadlock_core_10_D      project-unreached strings=    0 findings=    0
+open_deadlock_core_11_D      project-unreached strings=    0 findings=    0
+Reduced_CSDK_10_D            project-unreached strings=    0 findings=    0
+Reduced_CSDK_12_D            project-unreached strings=    0 findings=    0
+citadel_lua                  project-unreached strings=    0 findings=    0
+Community_SDK_11             project-unreached strings=    0 findings=    0
+Deadlock_Compiler_Assistant  project-unreached strings=    0 findings=    0
+Reduced_CSDK_12_Downloads    project-unreached strings=    0 findings=    0
+agent_god_build              refused   strings=  131 findings=  219
+civ_target                   refused   strings=  131 findings=  219
+ala-system                   refused   strings= 7787 findings= 6485
+alacripose-landing           refused   strings=  250 findings=  314
+AWA3D                        refused   strings=11242 findings=11695
+brass-meridian               refused   strings= 3781 findings= 1017
+bspt                         refused   strings=  892 findings=  534
+civilian-restore             refused   strings=27183 findings= 7340
+deadlock-classic             refused   strings= 2475 findings= 1138
+income-engine                refused   strings= 1024 findings=  823
+laya-cua-agent               refused   strings=  242 findings=  313
+mako-ios6                    refused   strings=  468 findings=  490
+mc3-client13                 refused   strings=  366 findings=  476
+minidoc                      refused   strings=  222 findings=  386
+popit-blender                refused   strings= 1526 findings= 1382
+popit-shell                  refused   strings= 2715 findings= 7706
+portal-shell                 refused   strings= 1175 findings=  894
+stripe                       refused   strings=  884 findings=  692
+wayfinder-hand               refused   strings=  359 findings=  499
+Reduced_CSDK_10_F            refused   strings= 4485 findings=11132
+goose-work                   refused   strings=  878 findings= 2169
+gpui-probe                   refused   strings=  131 findings=  218
+mods                         refused   strings=  143 findings=  230
+planet-shploingus            refused   strings=17319 findings=14696
+shploingus                   refused   strings= 1857 findings= 2750
+shploingus-game              refused   strings= 5019 findings= 4957
+shploingus-mod-sources       refused   strings= 2516 findings= 2224
+agent_god_files              refused   strings=45926 findings=42727
+ala_civ_bots_prototype       refused   strings=10040 findings=10444
+ala_package_designer         refused   strings=  166 findings=  302
+db-mc-indev                  refused   strings= 2051 findings= 4421
+deadlock-model-forge         refused   strings=14359 findings=19821
+dl-enclave                   refused   strings= 6705 findings= 4822
+one-lane                     no-prose  strings=    0 findings=    0
+openlock                     refused   strings= 3011 findings= 3150
+openlock_modern              refused   strings= 7558 findings= 7312
+portal_shell                 refused   strings= 1850 findings= 2728
+secure-shell                 refused   strings= 3478 findings= 3449
+secure_shell_v2              refused   strings= 8168 findings= 6937
+shploingus-clean             refused   strings=15196 findings= 8673
+soul-lens                    refused   strings=  542 findings=  932
+testport1                    refused   strings=   39 findings=    6
+AWSO_BSPT-main               refused   strings= 1223 findings=  840
+Reduced_CSDK_13              refused   strings=19660 findings=23333
+citadel_compiler             project-unreached strings=    0 findings=    0
+Project8_Staging             project-unreached strings=    0 findings=    0
+Reduced_CSDK_10_Staging      project-unreached strings=    0 findings=    0
+open_deadlock_core_10_D      project-unreached strings=    0 findings=    0
+open_deadlock_core_11_D      project-unreached strings=    0 findings=    0
+Reduced_CSDK_10_D            project-unreached strings=    0 findings=    0
+Reduced_CSDK_12_D            project-unreached strings=    0 findings=    0
+citadel_lua                  project-unreached strings=    0 findings=    0
+Community_SDK_11             project-unreached strings=    0 findings=    0
+Deadlock_Compiler_Assistant  project-unreached strings=    0 findings=    0
+Reduced_CSDK_12_Downloads    project-unreached strings=    0 findings=    0
+systems_orchestration_manager refused   strings= 4366 findings= 4717
+debian-popit-shell           refused   debian-register-unread popit-call absent and debian_view absent on this host
+debian-cua-devkit            refused   debian-register-unread popit-call absent and debian_view absent on this host
+debian-popit-driver          refused   debian-register-unread popit-call absent and debian_view absent on this host
+desktop=56 findings=225612 counts={'refused': 44, 'no-prose': 1, 'project-unreached': 11}
+debian=3 refused=3
+receipt=F:\Documents\prose-fundamentals\sweep.json

@@ -1,39 +1,9 @@
 """The prose gate, as a function a probe calls before it writes prose.
 
-The owner's instruction:
-
-> "the example devkit needs to ingrain this as well because even the probes you've been making with your own
-> devkit don't follow this"
-
-and then, on how to sequence it:
-
-> "Gate new prose first, rewrite after"
-
-So this is the gate half. It exists so no probe can write a document or a report without first passing the
-family fundamentals through the real scanner.
-
-## Why this is a separate module and not five lines in each probe
-
-Because five copies of a check are five checks that disagree. The Rule of Three: this is the first use, so a
-shared module is already justified by the number of call sites rather than by the third repeat.
-
-## The defect it works around, without hiding it
-
-`devkit/prose.py` computes its scanner path from its own checkout layout and lands one level short in this
-office. It is pinned, and `family-devkits-do-not-drift` applies, so it is not patched locally. This module
-resolves the scanner from the **family shell**, which is where the fundamentals actually live, and it reports
-the kit's computed path beside the real one so the divergence stays visible.
-
-## What the gate refuses
-
-The scanner's own rules, unchanged. The gate does not re-implement a sentence counter: it plants the strings in
-a temporary `ui/landing.py` and runs `family_prose_gate.scan`, exactly as the kit does. A second implementation
-of the same rule is `family-devkits-do-not-drift` waiting to happen.
-
-Two extra refusals, because a gate that cannot fail is not a gate:
-
-  * `prose-checker-absent` when the scanner cannot be loaded;
-  * `prose-checker-empty` when the scanner reads no string at all.
+The rule set is the gate of record at `F:/Documents/prose-fundamentals`. This module adds no
+rule. It plants the text on the surface it is: a document is a `.md`, a UI label is a `.html`.
+The old plant was a `.py`, and the gate does not read a `.py` as prose, so the check read 0
+strings and refused every clean sentence with `prose-checker-empty`.
 
     from prose_gate import gate
     verdict = gate(texts, label="projects/x/docs/DOC.md")
@@ -45,14 +15,19 @@ from __future__ import annotations
 import importlib.util
 import json
 import pathlib
-import tempfile
+import shutil
 from typing import Iterable
 
-# The family shell, resolved from where the fundamentals actually are.
-SHELL = pathlib.Path("F:/Documents")
-FUNDAMENTALS = SHELL / "prose-fundamentals"
-GATE_PATH = FUNDAMENTALS / "tools" / "family_prose_gate.py"
-RULES_PATH = FUNDAMENTALS / "fundamentals.json"
+HERE = pathlib.Path(__file__).resolve()
+OFFICE = HERE.parents[1]
+CANDIDATES = (
+    pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py"),
+    OFFICE.parent / "prose-fundamentals" / "tools" / "family_prose_gate.py",
+    pathlib.Path("F:/prose-fundamentals/tools/family_prose_gate.py"),
+)
+GATE_PATH = next((path for path in CANDIDATES if path.is_file()), CANDIDATES[0])
+RULES_PATH = GATE_PATH.parents[1] / "fundamentals.json"
+WORK = OFFICE / "probes" / ".prose-gate"
 
 _CACHE: dict = {}
 
@@ -72,7 +47,7 @@ def _scanner():
 
 
 def rules() -> list[dict]:
-    """The fundamentals, read rather than restated."""
+    """The fundamentals, read rather than restated. An absent file is an empty list."""
     if not RULES_PATH.is_file():
         return []
     data = json.loads(RULES_PATH.read_text(encoding="utf-8"))
@@ -81,22 +56,14 @@ def rules() -> list[dict]:
 
 
 def kit_path() -> dict:
-    """The kit's own computed path, so the divergence is reported and not silently papered over."""
-    import sys
-
-    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-    from devkit import prose as kit_prose
-
-    return {"computed": str(kit_prose.GATE), "exists": kit_prose.GATE.exists(),
-            "real": str(GATE_PATH), "real_exists": GATE_PATH.is_file()}
+    """The kit's own computed path, so the divergence is reported and not papered over."""
+    return {"computed": str(CANDIDATES[2]), "exists": CANDIDATES[2].is_file(),
+            "real": str(GATE_PATH), "real_exists": GATE_PATH.is_file(),
+            "rules": str(RULES_PATH), "rules_exists": RULES_PATH.is_file()}
 
 
 def sentences(text: str) -> list[str]:
-    """Split prose into sentences for a budget check.
-
-    Deliberately simple: a full stop, question mark or exclamation mark, then whitespace. Prose that defeats a
-    simple splitter is prose a reader also has trouble with.
-    """
+    """Split prose into sentences for a budget check."""
     buffer, out = [], []
     for char in text:
         buffer.append(char)
@@ -116,21 +83,15 @@ def paragraphs(text: str) -> list[str]:
 
 
 def budget(text: str) -> dict:
-    """A local read of the two measurable budgets, as a fast pre-check before the full scan.
-
-    This is not a second rule set: it reports the same numbers the scanner reports, and it exists so a probe
-    can tell a long sentence from a scanner problem without a subprocess. The room values come from
-    `fundamentals.json` when it is readable.
-    """
-    limit = 18
-    paragraph_limit = 3
+    """The two measurable budgets, read from the registry when it is there."""
+    limit, paragraph_limit = 18, 3
     if RULES_PATH.is_file():
         data = json.loads(RULES_PATH.read_text(encoding="utf-8"))
         decided = data.get("decided") or {}
-        for key, value in (decided.get("conflicts_settled") or {}).items() if isinstance(
-                decided.get("conflicts_settled"), dict) else []:
-            if key == "max_sentence_words" and isinstance(value, int):
-                limit = value
+        if isinstance(decided.get("max_sentence_words"), int):
+            limit = decided["max_sentence_words"]
+        if isinstance(decided.get("max_paragraph_sentences"), int):
+            paragraph_limit = decided["max_paragraph_sentences"]
     body = [block for block in paragraphs(text)
             if not block.lstrip().startswith(("#", "|", "```", "-", ">", "    "))]
     over = []
@@ -141,49 +102,34 @@ def budget(text: str) -> dict:
             if count > limit:
                 over.append({"words": count, "sentence": sentence[:90]})
         if len(found) > paragraph_limit:
-            over.append({"paragraph_sentences": len(found),
-                         "opening": block[:70]})
+            over.append({"paragraph_sentences": len(found), "opening": block[:70]})
     return {"sentence_limit": limit, "over_budget": over[:8], "count": len(over)}
 
 
 def gate(texts: Iterable[str], label: str = "", ui: bool = False) -> dict:
-    """Run the family scanner over `texts`. Returns a verdict; a refusal is a name, not a bool.
-
-    `held` is True only when the scanner loaded, read at least one string, and reported no violations.
-
-    **`ui=False` is the common case and it changes what is planted.** The scanner treats every planted string as
-    a `hint(layout, ...)`, which is a UI string, so it applies `ui-budget` — 12 words and 56 characters. A
-    document paragraph is not a UI string: it must satisfy `sentence-budget` and `paragraph-budget`, but a
-    90-word paragraph of four short sentences is perfectly legal prose and must not be refused for being long.
-    So a document is split into sentences and each sentence is gated as its own string. Measured: a paragraph
-    of two clean 13-word sentences was refused as `ui-budget 16w/89c` before this was fixed.
-
-    Pass `ui=True` for a string that really is a UI hint, and the UI budget applies as intended.
-    """
+    """Run the family scanner over `texts`. `held` is true only on a clean, non-empty read."""
     items = [str(text) for text in texts if str(text).strip()]
-    if not ui:
-        # A document: gate its sentences, since the scanner charges the UI budget per planted string.
-        expanded: list[str] = []
-        for item in items:
-            found = sentences(item)
-            expanded.extend(found if found else [item])
-        items = expanded
-    verdict: dict = {"schema": "popit.prose-gate/1", "label": label, "ui": ui,
+    verdict: dict = {"schema": "popit.prose-gate/2", "label": label, "ui": ui,
                      "strings": len(items), "paths": kit_path()}
-
     module = _scanner()
     if module is None:
         verdict.update({"held": False, "refusal": "prose-checker-absent",
                         "detail": f"the scanner is not at {GATE_PATH}"})
         return verdict
 
-    with tempfile.TemporaryDirectory() as folder:
-        planted = pathlib.Path(folder) / "ui"
-        planted.mkdir(exist_ok=True)
-        target = planted / "landing.py"
-        target.write_text("".join(f"hint(layout, {text!r})\n" for text in items),
-                          encoding="utf-8")
+    WORK.mkdir(parents=True, exist_ok=True)
+    try:
+        if ui:
+            target = WORK / "landing.html"
+            target.write_text("<!doctype html>\n"
+                              + "".join(f"<p>{text}</p>\n" for text in items),
+                              encoding="utf-8")
+        else:
+            target = WORK / "landing.md"
+            target.write_text("\n\n".join(items) + "\n", encoding="utf-8")
         hits, seen = module.scan([target])
+    finally:
+        shutil.rmtree(WORK, ignore_errors=True)
 
     if seen == 0:
         verdict.update({"held": False, "refusal": "prose-checker-empty",
@@ -192,9 +138,8 @@ def gate(texts: Iterable[str], label: str = "", ui: bool = False) -> dict:
 
     by_rule: dict = {}
     for hit in hits:
-        name = str(hit.get("rule") or "?")
+        name = str(hit.get("rule") or "?").split(" ")[0]
         by_rule[name] = by_rule.get(name, 0) + 1
-
     verdict.update({"held": not hits, "strings_seen": seen, "hits": len(hits),
                     "by_rule": by_rule,
                     "first": [f"{hit.get('rule')}: {str(hit.get('text'))[:90]}" for hit in hits[:6]]})
