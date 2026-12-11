@@ -24,21 +24,12 @@ permissions:
 
 env:
   # The gate of record, pinned by commit sha so a branch move cannot change it.
-  # `git ls-remote https://github.com/alacripose/prose-fundamentals.git` on 2026-12-11:
-  #   725f8c1ba18c7fc797c07eb842c8df91e1efaedc  HEAD
-  #   725f8c1ba18c7fc797c07eb842c8df91e1efaedc  refs/heads/main
-  # That is the newest commit in the repository, and it holds the gate this job runs.
-  # Its gate blob is the same blob as at 2894c01b, which is the newest commit that
-  # changes the file.
-  #
-  # The previous value, 2894c011b8fe180ca532de55f8ace4b495471651, was not a commit in
-  # this repository or in prose-fundamentals. Its last 32 hex characters are the tail of
-  # d38f1e81b8fe180ca532de55f8ace4b495471651, spliced onto the first 8 of 2894c01b.
-  # GitHub answered 422 for it as a commit, and 404 for it as a ref. A 404 on a public
-  # repository is a wrong owner, repository, ref or path, never visibility.
-  PROSE_PIN: 725f8c1ba18c7fc797c07eb842c8df91e1efaedc
+  # 3de8be7 carries BLAKE3 with the family: the gate imports tools/blake3_pure.py
+  # from its own checkout, so this job installs no `blake3` package.
+  PROSE_PIN: 3de8be73c521526792cc28bd4ebb726b8dbbe13e
   # sha256 over the bytes the checkout gets: the LF blob, not this Windows checkout's CRLF copy.
-  PROSE_SHA256: 8bb8eed8415891af859c8e7e8be2db06d66bd20d44674ce7b57d2c8794e05736
+  PROSE_SHA256: 626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad
+  PROSE_PURE_SHA256: 72f03abc5d2eea1ea4582f6950e407ec6a8d7a5211bb203684dad6b90a9b1f39
   BRANCH: fbdh-002-desk-session-collab-origin
 
 jobs:
@@ -148,12 +139,17 @@ jobs:
             echo "prose-pin-mismatch: wanted $PROSE_PIN, got $got" >&2
             exit 1
           fi
-          echo "$PROSE_SHA256  .prose-fundamentals/tools/family_prose_gate.py" | sha256sum -c -
+          # Normalise line endings first: a windows runner writes the checkout as CRLF.
+          for pair in "$PROSE_SHA256 tools/family_prose_gate.py" "$PROSE_PURE_SHA256 tools/blake3_pure.py"; do
+            set -- $pair
+            got=$(tr -d '\r' < ".prose-fundamentals/$2" | sha256sum | cut -d' ' -f1)
+            if [ "$got" != "$1" ]; then echo "prose-pin-mismatch: $2 wanted $1, got $got" >&2; exit 1; fi
+            echo "$2 $got"
+          done
 
       - name: run the gate over the repo prose
         run: |
           set -euo pipefail
-          python3 -m pip install --quiet blake3
           python3 .prose-fundamentals/tools/family_prose_gate.py --root . --floor 1
 
   secrets-gate:
