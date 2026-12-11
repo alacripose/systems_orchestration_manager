@@ -3,7 +3,7 @@
   "act": "page",
   "url": "file:///F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/pages/page-act.html",
   "mode": "headless",
-  "browser_pid": 2376,
+  "browser_pid": 14140,
   "viewport": [
     640,
     360
@@ -18,15 +18,15 @@
   "stream": {
     "declared_frames": 3,
     "declared_sequence": 51,
-    "frames_received": 5,
+    "frames_received": 11,
     "first_sequence": 51,
-    "last_sequence": 55,
+    "last_sequence": 61,
     "strictly_increasing": true
   },
   "deadline": {
-    "started_ms": 1796954700288,
-    "expires_ms": 1796955300288,
-    "checked_at_ms": 1796954700288,
+    "started_ms": 1796955116267,
+    "expires_ms": 1796955716267,
+    "checked_at_ms": 1796955116267,
     "fresh": true
   },
   "moves_sent": 3,
@@ -98,23 +98,23 @@
     1080
   ],
   "pointer_before": [
-    1617,
-    625
+    1303,
+    414
   ],
   "pointer_after": [
-    1617,
-    625
+    1531,
+    464
   ],
   "pointer_restored_to": null,
   "foreground_before": 18025958,
   "foreground_after": 18025958,
   "windows_visible": 0,
-  "windows_total": 9,
+  "windows_total": 19,
   "process_tree_ended": true,
   "profile_removed": true,
   "halo": {
     "surface_created": true,
-    "window_id": 725092,
+    "window_id": 3412332,
     "ex_style": 134742184,
     "ex_style_names": [
       "WS_EX_NOACTIVATE",
@@ -146,77 +146,89 @@
       {
         "index": 1,
         "pointer": [
-          1617,
-          625
+          1312,
+          420
         ],
         "foreground": 18025958
       },
       {
         "index": 2,
         "pointer": [
-          1617,
-          625
+          1347,
+          436
         ],
         "foreground": 18025958
       },
       {
         "index": 3,
         "pointer": [
-          1617,
-          625
+          1415,
+          450
         ],
         "foreground": 18025958
       },
       {
         "index": 4,
         "pointer": [
-          1617,
-          625
+          1561,
+          467
         ],
         "foreground": 18025958
       }
     ],
     "start_pointer": [
-      1617,
-      625
+      1303,
+      414
     ],
     "start_foreground": 18025958,
     "end_pointer": [
-      1617,
-      625
+      1531,
+      464
     ],
     "end_foreground": 18025958,
-    "foreign_moves": 0,
-    "endpoint_class": "undisturbed",
-    "endpoint_evidence": "start_pointer=[1617, 625] end_pointer=[1617, 625] start_foreground=18025958 end_foreground=18025958 placements_sampled=4 foreign_moves=0",
+    "foreign_moves": 18,
+    "endpoint_class": "disturbed-by-owner",
+    "endpoint_evidence": "start_pointer=[1303, 414] end_pointer=[1531, 464] start_foreground=18025958 end_foreground=18025958 placements_sampled=4 foreign_moves=18",
     "desktop_screenshot": "F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/reports/halo-desktop.bmp",
-    "desktop_screenshot_digest": "blake3:ad028bdda821101a30bc561a2d03ce83b13636a881986c036750617809a9065d",
-    "desktop_capture_flags": "SRCCOPY|CAPTUREBLT"
+    "desktop_screenshot_digest": "blake3:8d6c5102d0e7a87eba28e74cef9b2f8862177d772be6e9dfddd37741d5913617",
+    "desktop_capture_flags": "SRCCOPY|CAPTUREBLT",
+    "desktop_surface_alive": true,
+    "desktop_ex_style": 134742184,
+    "desktop_visible": true,
+    "desktop_window_id": 3412332
   },
   "hook": {
     "installed": true,
-    "events": 5,
+    "events": 18,
     "injected": 0,
-    "moved": 0
+    "moved": 18
   },
   "launch_hook": {
     "installed": true,
-    "events": 195,
+    "events": 247,
     "injected": 0,
-    "moved": 157
+    "moved": 213
   },
-  "elapsed_ms": 13788,
+  "elapsed_ms": 4194,
+  "phases": {
+    "wait_ms": 0,
+    "launch_ms": 1313,
+    "act_ms": 2078,
+    "capture_ms": 176,
+    "close_ms": 607,
+    "total_ms": 4194
+  },
   "verdict": {
     "frames_streamed": true,
     "halo_equals_page_pointer": true,
-    "real_pointer_equal": true,
+    "real_pointer_equal": false,
     "clip_constant": true,
     "clip_full_screen": true,
     "never_asked_for_pointer_lock": true,
     "no_window": true,
     "halo_painted": true,
-    "endpoint_class": "undisturbed",
+    "endpoint_class": "disturbed-by-owner",
     "foreground_unchanged": true,
-    "all_held": true
+    "all_held": false
   }
 }
