@@ -1,0 +1,27 @@
+cua-gater probe --root F:/Documents/systems_orchestration_manager --probe source_act_stale_digest --ticket CLIENTSIDE-2
+
+refused source-digest-mismatch F:\Documents\systems_orchestration_manager\projects\cua_clientside_control\pages\source-fixture.rs has blake3:2110ef7ce90b317cc0beb1e9b8a6f6e7665ddb51da0a3c2b25239de2fb411494, the probe declared blake3:a170cf6ddc5a83631d24baca0a2eb892117013f1ec7226c0038c9aa4d2667a68
+
+exit 1
+
+---
+
+cua-gater probe --root F:/Documents/systems_orchestration_manager --probe source_act_outside_root --ticket CLIENTSIDE-2
+
+refused scope-out F:\Documents\source-act-outside.rs is outside the roots this office owns
+
+exit 1
+
+---
+
+cua-gater probe --root F:/Documents/systems_orchestration_manager --probe source_act_stale_probe --ticket CLIENTSIDE-2
+
+refused probe-stale deadline 1000..2000 has passed
+
+exit 1
+
+---
+
+The fixture's digest after all three refusals is still
+blake3:2110ef7ce90b317cc0beb1e9b8a6f6e7665ddb51da0a3c2b25239de2fb411494, the accepted receipt's
+new_file_digest. None of the refused probes wrote.

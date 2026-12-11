@@ -1,0 +1,17 @@
+{
+  "schema": "popit.cua-source-act/1",
+  "act": "source",
+  "ticket": "CLIENTSIDE-2",
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\cua_clientside_control\\pages\\source-fixture.rs",
+  "start_line": 3,
+  "end_line": 3,
+  "old_file_digest": "blake3:a170cf6ddc5a83631d24baca0a2eb892117013f1ec7226c0038c9aa4d2667a68",
+  "new_file_digest": "blake3:2110ef7ce90b317cc0beb1e9b8a6f6e7665ddb51da0a3c2b25239de2fb411494",
+  "old_region_digest": "blake3:e2e6c7cb0f2d9eb7aa04bdd600b94a05c1eb362ee818ad61f5420cb4e3051108",
+  "new_region_digest": "blake3:4fa040128955bdf36f98f3f595c03d1683adfaad5800c101bc92dceec727e428",
+  "text_digest": "blake3:4fa040128955bdf36f98f3f595c03d1683adfaad5800c101bc92dceec727e428",
+  "bytes_written": 308,
+  "lines_before": 7,
+  "lines_after": 7,
+  "elapsed_ms": 10
+}
