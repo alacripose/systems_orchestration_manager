@@ -47,6 +47,10 @@ path = "../probes/mcp_write_door.rs"
 name = "mcp-agents-gate-probe"
 path = "../probes/mcp_agents_gate.rs"
 
+[[bin]]
+name = "mcp-project-write"
+path = "../probes/mcp_project_write.rs"
+
 # **The flash player, as its own executable.**
 #
 # The owner named the requirement on 2026-12-04: a family project carries a one-click entry point, and for this work that

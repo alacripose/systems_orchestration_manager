@@ -8,6 +8,9 @@ mod agents;
 mod chat;
 mod contour;
 mod cursor;
+mod debian;
+mod debian_store;
+mod desk;
 mod dialog;
 mod envelope;
 mod manifest;
@@ -104,6 +107,26 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     for row in act::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    // The three routes this door gained on 2026-12-11: a read of the Debian host, a removal, and the
+    // desk's own render readout. Each has its negative cases here, so a route that stops refusing is a
+    // failing row rather than a sentence.
+    for row in act::remove_selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    for row in debian::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    for row in desk::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    // The list-shaped removal and the typed store act, added on delegated instruction: one envelope
+    // over a named list, and a store write that is a document change rather than a shell.
+    for row in act::remove_list_selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    for row in debian_store::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     // The window check that now runs inside `prove_write`. A case that does not refuse is a failing row.
     for row in ratchet::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
@@ -167,10 +190,11 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-const VERBS: [&str; 28] = [
+const VERBS: [&str; 34] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "run",
     "replace", "contour", "stack", "stills", "player", "sweep", "window", "scan",
+    "debian-read", "remove", "desk", "remove-list", "debian-store", "debian-publish",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -1066,6 +1090,169 @@ fn main() {
             } else {
                 println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             }
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **The three routes added 2026-12-11: the machine, a removal, and the desk's readout.**
+        Some("debian-read") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example debian-read --path <absolute path on the host> --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = debian::read(&path, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("remove") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    // The dual-signed envelope over path, digest and ticket. Without it the door refuses.
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example remove --path <file> --ticket <id> --proof <envelope>");
+                std::process::exit(2);
+            }
+            let answer = act::remove_with_proof(&path, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("desk") => {
+            let mut app = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--app" => app = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if app.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example desk --app <store|settings|dialin|springboard|desk> --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = desk::state(&app, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("remove-list") => {
+            let mut list = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut claim_only = false;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--list" => list = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    // The claim as one line, not as a JSON string, so a signer cannot mistype an escape.
+                    "--claim" => claim_only = true,
+                    _ => {}
+                }
+            }
+            if list.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example remove-list --list <file of paths> --ticket <id> [--proof <envelope>] [--claim]");
+                eprintln!("  without --proof it prints the claim to sign; a wildcard and a directory are refused");
+                std::process::exit(2);
+            }
+            if claim_only {
+                match act::remove_list_claim(&list, &ticket) {
+                    // No trailing newline: the door compares the signed bytes with the claim it builds.
+                    Ok(claim) => print!("{claim}"),
+                    Err(refusal) => {
+                        eprintln!("REFUSED {refusal}");
+                        std::process::exit(1);
+                    }
+                }
+                return;
+            }
+            let answer = act::remove_list_with_proof(&list, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                if answer["refusal"].as_str() != Some("receipt-absent") {
+                    std::process::exit(1);
+                }
+            }
+        }
+        Some("debian-store") => {
+            let mut action = String::new();
+            let mut app = String::new();
+            let mut revision = 0u64;
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--act" => action = rest.next().cloned().unwrap_or_default(),
+                    "--app" => app = rest.next().cloned().unwrap_or_default(),
+                    "--revision" => revision = rest.next().and_then(|v| v.parse().ok()).unwrap_or(0),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if action.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example debian-store --act <list|install|remove|subscribe> [--app <name> --revision <n>] --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = debian_store::act(&action, &app, revision, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("debian-publish") => {
+            let mut app = String::new();
+            let mut revision = 0u64;
+            let mut identity = String::new();
+            let mut kind = String::new();
+            let mut driver = String::new();
+            let mut audit = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--app" => app = rest.next().cloned().unwrap_or_default(),
+                    "--revision" => revision = rest.next().and_then(|value| value.parse().ok()).unwrap_or(0),
+                    "--identity" => identity = rest.next().cloned().unwrap_or_default(),
+                    "--kind" => kind = rest.next().cloned().unwrap_or_default(),
+                    "--driver" => driver = rest.next().cloned().unwrap_or_default(),
+                    "--audit" => audit = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if app.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example debian-publish --app <name> --revision <n> --identity <app-name@n+blake3:hex> --kind <window|phone> --driver <name> --audit <passed|pending|refused> --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = debian_store::publish(&app, revision, &identity, &kind, &driver, &audit, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
