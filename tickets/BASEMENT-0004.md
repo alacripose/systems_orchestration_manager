@@ -11,6 +11,7 @@ Status: running. Opened from the delegated owner statement on the PWA.
 | 5. Authorized roots | `F:/Documents/systems_orchestration_manager` |
 | 6. Permitted tools | `prove-write`, `record`, `read`, `search`, `run`, `hash`, `write`, `replace` |
 | 7. Source material | `projects/basement-chat/server/posix/basement_chat_posix.cpp`, `logs/authority/2026-12-11-civilian-name-invented-by-a-subagent.jsonl` |
+| 8. AGENTS.md read | `agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a` |
 
 ## Boundary
 
