@@ -1,0 +1,15 @@
+{
+  "held": false,
+  "stage": "ratchet",
+  "path": "evidence/2026-12-11-ratchet-door-land.md",
+  "refusal": "window-path-outside",
+  "field": "roots",
+  "measured_against": "ticket RATCHET-0003 clause 17 item 5 (contract F:/Documents/civilians/contracts/development_contract.md line 364)",
+  "register": {
+    "path": "(no register row)",
+    "digest": "",
+    "rule": "no-temp-and-no-c"
+  },
+  "detail": "the path is not under any authorized root: F:/Documents/systems_orchestration_manager/ratchet-e2e",
+  "signatures": 0
+}

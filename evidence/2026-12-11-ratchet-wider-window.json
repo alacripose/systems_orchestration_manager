@@ -1,0 +1,11 @@
+{
+  "held": false,
+  "stage": "ratchet",
+  "path": "F:/Documents/systems_orchestration_manager/evidence/2026-12-11-ratchet-derived-window.md",
+  "refusal": "window-wider-than-ticket",
+  "field": "tickets/RATCHET-0002.md",
+  "measured_against": "contract clause 17 items 5, 6 and 7",
+  "register": null,
+  "detail": "the window file adds root F:/Documents/civilian-restore, tool write_file, capability session-archive-read, capability fixture-digest-check, withdrawn reader blake3:1111111111111111111111111111111111111111111111111111111111111111, which ticket RATCHET-0002 does not name",
+  "signatures": 0
+}
