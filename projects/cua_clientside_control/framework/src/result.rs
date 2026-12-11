@@ -88,6 +88,8 @@ pub enum Refusal {
 
     /// A plan asked for a window, an on-screen window, or a pointer lock. No run may ask for any of them.
     WindowRefused { detail: String },
+    /// A request would make the halo surface focusable, clickable or visible in the taskbar.
+    HaloSurfaceRefused { detail: String },
     /// A source act's whole-file digest is not the one its probe declared.
     SourceDigestMismatch { path: String, expected: String, actual: String },
     /// A source act's region is not a valid 1-based inclusive range inside the file.
@@ -134,6 +136,7 @@ impl Refusal {
             Refusal::BrowserAbsent { .. } => "browser-absent",
             Refusal::PageFailed { .. } => "page-act-failed",
             Refusal::WindowRefused { .. } => "window-refused",
+            Refusal::HaloSurfaceRefused { .. } => "halo-surface-refused",
             Refusal::SourceDigestMismatch { .. } => "source-digest-mismatch",
             Refusal::SourceRegionInvalid { .. } => "source-region-invalid",
             Refusal::SourceNotText { .. } => "source-not-text",
@@ -201,6 +204,7 @@ impl Refusal {
             Refusal::BrowserAbsent { path } => format!("no browser to launch: {path}"),
             Refusal::PageFailed { detail } => detail.clone(),
             Refusal::WindowRefused { detail } => detail.clone(),
+            Refusal::HaloSurfaceRefused { detail } => detail.clone(),
             Refusal::SourceDigestMismatch { path, expected, actual } => {
                 format!("{path} has {actual}, the probe declared {expected}")
             }
@@ -217,7 +221,7 @@ impl Refusal {
 pub type Outcome<T> = Result<T, Refusal>;
 
 /// Every refusal the framework can emit, so a test can require that each one fires.
-pub const ALL_CODES: [&str; 19] = [
+pub const ALL_CODES: [&str; 20] = [
     "python-shell-refused",
     "shell-interpolation-refused",
     "untyped-return-refused",
@@ -234,6 +238,7 @@ pub const ALL_CODES: [&str; 19] = [
     "browser-absent",
     "page-act-failed",
     "window-refused",
+    "halo-surface-refused",
     "source-digest-mismatch",
     "source-region-invalid",
     "source-not-text",
@@ -259,6 +264,7 @@ impl Refusal {
             Refusal::BrowserAbsent { path: "no browser".into() },
             Refusal::PageFailed { detail: "the page never loaded".into() },
             Refusal::WindowRefused { detail: "headed was requested".into() },
+            Refusal::HaloSurfaceRefused { detail: "a focusable halo was requested".into() },
             Refusal::SourceDigestMismatch {
                 path: "src/x.rs".into(),
                 expected: "blake3:aa".into(),
