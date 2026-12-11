@@ -1,0 +1,222 @@
+{
+  "schema": "popit.cua-page-act/1",
+  "act": "page",
+  "url": "file:///F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/pages/page-act.html",
+  "mode": "headless",
+  "browser_pid": 23176,
+  "viewport": [
+    640,
+    360
+  ],
+  "prompt_declared": "Allow a short headless page act to prove the halo endpoint survives Ala using the machine?",
+  "prompt_drawn_by_control": false,
+  "pointer_lock_requested": false,
+  "page_pointer_locked": false,
+  "page_asked_for_lock": false,
+  "page_focused": true,
+  "lock_error": null,
+  "stream": {
+    "declared_frames": 3,
+    "declared_sequence": 51,
+    "frames_received": 6,
+    "first_sequence": 51,
+    "last_sequence": 56,
+    "strictly_increasing": true
+  },
+  "deadline": {
+    "started_ms": 1796954686389,
+    "expires_ms": 1796955286389,
+    "checked_at_ms": 1796954686389,
+    "fresh": true
+  },
+  "moves_sent": 3,
+  "cdp_input_events": 3,
+  "halos": [
+    {
+      "move_index": 0,
+      "page_x": 1.0,
+      "page_y": 22.0,
+      "halo_x": 1.0,
+      "halo_y": 22.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 1,
+      "page_x": 231.0,
+      "page_y": 23.0,
+      "halo_x": 231.0,
+      "halo_y": 23.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": true
+    },
+    {
+      "move_index": 2,
+      "page_x": 461.0,
+      "page_y": 23.0,
+      "halo_x": 461.0,
+      "halo_y": 23.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    }
+  ],
+  "clip_before": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "clip_after_click": null,
+  "lock_after_click": false,
+  "clip_during": [
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ]
+  ],
+  "clip_after": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "pointer_before": [
+    1157,
+    600
+  ],
+  "pointer_after": [
+    1171,
+    550
+  ],
+  "pointer_restored_to": null,
+  "foreground_before": 18025958,
+  "foreground_after": 18025958,
+  "windows_visible": 0,
+  "windows_total": 9,
+  "process_tree_ended": true,
+  "profile_removed": true,
+  "halo": {
+    "surface_created": true,
+    "window_id": 12914524,
+    "ex_style": 134742184,
+    "ex_style_names": [
+      "WS_EX_NOACTIVATE",
+      "WS_EX_TRANSPARENT",
+      "WS_EX_LAYERED",
+      "WS_EX_TOOLWINDOW",
+      "WS_EX_TOPMOST"
+    ],
+    "taskbar_absent": true,
+    "visible": true,
+    "click_through": true,
+    "placements": 4,
+    "screenshot": "F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/reports/halo-surface.bmp",
+    "screenshot_digest": "blake3:1c0cf6e658ada0d3d7609a46f7271a6ceab8de0516ea98e0adf78b7a993e8dea",
+    "click_target_before": 132040,
+    "click_target_after": 132040,
+    "click_target_is_halo": false,
+    "click_delivered": true,
+    "click_refusal": "",
+    "click_target_class": "Shell_TrayWnd",
+    "click_target_after_class": "Shell_TrayWnd",
+    "click_point": [
+      880,
+      1040
+    ],
+    "surface_closed": true,
+    "normal_windows_from_run": 0,
+    "samples": [
+      {
+        "index": 1,
+        "pointer": [
+          1159,
+          594
+        ],
+        "foreground": 18025958
+      },
+      {
+        "index": 2,
+        "pointer": [
+          1160,
+          572
+        ],
+        "foreground": 18025958
+      },
+      {
+        "index": 3,
+        "pointer": [
+          1164,
+          562
+        ],
+        "foreground": 18025958
+      },
+      {
+        "index": 4,
+        "pointer": [
+          1182,
+          537
+        ],
+        "foreground": 18025958
+      }
+    ],
+    "start_pointer": [
+      1157,
+      600
+    ],
+    "start_foreground": 18025958,
+    "end_pointer": [
+      1171,
+      550
+    ],
+    "end_foreground": 18025958,
+    "foreign_moves": 14,
+    "endpoint_class": "disturbed-by-owner",
+    "endpoint_evidence": "start_pointer=[1157, 600] end_pointer=[1171, 550] start_foreground=18025958 end_foreground=18025958 placements_sampled=4 foreign_moves=14",
+    "desktop_screenshot": "F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/reports/halo-desktop.bmp",
+    "desktop_screenshot_digest": "blake3:e31d8cbf92d780af8f6d30acc7bc89c5e83cabcc87b2aed7f496e84b106684b5",
+    "desktop_capture_flags": "SRCCOPY|CAPTUREBLT"
+  },
+  "hook": {
+    "installed": true,
+    "events": 14,
+    "injected": 0,
+    "moved": 14
+  },
+  "launch_hook": {
+    "installed": true,
+    "events": 274,
+    "injected": 0,
+    "moved": 249
+  },
+  "elapsed_ms": 13737,
+  "verdict": {
+    "frames_streamed": true,
+    "halo_equals_page_pointer": true,
+    "real_pointer_equal": false,
+    "clip_constant": true,
+    "clip_full_screen": true,
+    "never_asked_for_pointer_lock": true,
+    "no_window": true,
+    "halo_painted": true,
+    "endpoint_class": "disturbed-by-owner",
+    "foreground_unchanged": true,
+    "all_held": false
+  }
+}
