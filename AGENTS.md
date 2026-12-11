@@ -499,3 +499,4 @@ its own row: `six-file-scope` and `window-less-verdict`.
 - **Frames are game states.** A file's frame count is the number of states its own control records advance through, not
   a target to be forced. A difference between versions is a difference in state, and only the window says which state the
   file is in.
+**Register digest:** `blake3:cb3bc4ed9b506689d06ebe6561a26fc73fcc33cf7f9c38352b23bae949de7940`
