@@ -1,0 +1,27 @@
+{
+ "schema": "popit.door-receipts/1",
+ "at": "2026-12-11T13:05:58+00:00",
+ "ticket": "BASEMENT-0002",
+ "door": "devkit.dispatch.Dispatch write_file",
+ "why": "the two rows were authored with the editor, so a second write through the door covers them and the receipt names writes that happened",
+ "rows": [
+  {
+   "held": true,
+   "refusal": null,
+   "path": "projects/basement-chat/probes/2026-12-11-name-fix/row-prose-gate-drift.json",
+   "bytes": 1210,
+   "lines": 1,
+   "sha256": "012d76c4304afe104dc71f0ae64ae6082fe8a13613ec85e64133fd60b3b9d6c2",
+   "ticket": "BASEMENT-0002"
+  },
+  {
+   "held": true,
+   "refusal": null,
+   "path": "projects/basement-chat/probes/2026-12-11-name-fix/row-utterance-drops.json",
+   "bytes": 2146,
+   "lines": 1,
+   "sha256": "f659057a90a2b45ee8123c4b306c3c9a4e19c6fa14f7e827ea637cf14dc47d19",
+   "ticket": "BASEMENT-0002"
+  }
+ ]
+}
