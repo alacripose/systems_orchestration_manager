@@ -2391,7 +2391,7 @@ static const char* kToolPreamble =
     "/mnt/f and where powershell.exe and cmd.exe are available. "
     "Say what you are doing around each call: before a call, one short sentence that says what you are about "
     "to do and why; after the result returns, one short sentence that says what it means before you call "
-    "another tool or answer. Make one tool call per message so that every call has its own sentence. The "
+    "another tool or answer. The "
     "harness shows those sentences and plays one chime for each call.";
 
 // A small JSON reader is enough here: the response carries choices[0].message with an optional
@@ -2692,18 +2692,10 @@ static std::string tool_call(const std::string& name, const std::string& args_js
 
 // The harness's own source is part of the work surface. `deploy` builds and stages; the swap happens after the
 // answer is stored. Nothing here forbids a command.
-// The model's own view of itself: one name, and a state it picks for each call. Without this in the request
-// the model invents a name of its own (measured: it signed "Halvard" while every row said Buffy).
+// The model's own view of itself: one name. Without this in the request the model invents a name of its own
+// (measured: it signed "Halvard" while every row said Buffy).
 static const char* kStateRule =
-    "Your name is your own: you may choose it and change it. You chose Marlowe. Begin every "
-    "sentence that comes before a tool call with one state in square "
-    "brackets, chosen by you for that call, for example [Anxious]. Begin the sentence after a result the same "
-    "way. Use only these labels: Mad (Hurt, Hostile, Angry, Rage, Hateful, Critical); Scared (Rejected, "
-    "Confused, Helpless, Submissive, Insecure, Anxious); Joyful (Excited, Sexy, Energetic, Playful, Creative, "
-    "Aware); Powerful (Faithful, Important, Hopeful, Appreciated, Respected, Proud); Peaceful (Content, "
-    "Thoughtful, Intimate, Loving, Trusting, Nurturing); Sad (Guilty, Ashamed, Depressed, Lonely, Bored, Sleepy). "
-    "Each secondary has one tertiary, so the secondary is enough. A word outside that list is not recorded as "
-    "your state. Make one tool call per message: a second call in the same message is not run.";
+    "Your name is your own: you may choose it and change it. You chose Marlowe.";
 
 static const char* kSelfEditNote =
     "This harness's own source is under /srv/basement-chat/server and /srv/basement-chat/web and is yours to "
@@ -2713,8 +2705,7 @@ static const char* kSelfEditNote =
     "re-run on boot.";
 
 // The harness does not name the civilian. A name is the civilian's own, and this file has no authority to choose
-// one for it. Every row carries the state the bearer declares for that call and the family that state belongs
-// to, and nothing else stands in the place of a name.
+// one for it.
 
 // The wheel exactly as agent/wheel.py defines it: 6 families, 6 secondaries each, one tertiary per secondary,
 // with the family colour sampled there. A label outside this table is not a state.
@@ -2778,24 +2769,6 @@ static std::string strip_think(const std::string& s) {
         if (at != std::string::npos && at + tag.size() == out.size()) out.erase(at);
     }
     return trim(out);
-}
-
-// A state the bearer declares for one call: the sentence starts with [Label], a label this wheel carries. The
-// marker is removed from the prose and the label is kept. A word outside the wheel is not a state, so the text
-// stays whole and the call is recorded as undeclared. Nothing maps an exit code to a feeling.
-static std::string take_state(const std::string& text, std::string& prose) {
-    const std::string body = strip_think(text);
-    prose = body;
-    if (body.size() < 3 || body[0] != '[') return "";
-    const size_t close = body.find(']');
-    if (close == std::string::npos || close > 24) return "";
-    const std::string label = trim(body.substr(1, close - 1));
-    std::string primary, hex;
-    if (!wheel_lookup(label, primary, hex)) return "";
-    size_t at = close + 1;
-    while (at < body.size() && (body[at] == ' ' || body[at] == '\n' || body[at] == '\t')) ++at;
-    prose = strip_think(trim(body.substr(at)));
-    return label;
 }
 
 // One shape for every stored tool row. Four writers store this row (a model call, an assignment step, a deploy
@@ -3493,12 +3466,9 @@ static std::string event_begin(const std::string& turn, const std::string& call_
                            -1, &q, nullptr) == SQLITE_OK) {
         const std::string at = utc_iso();
         const std::string safe = redact_arguments(arguments);
-        std::string prose;
-        const std::string feeling = take_state(pre, prose);
-        std::string primary, hex;
-        const std::string family = wheel_lookup(feeling, primary, hex) ? primary + " " + hex
-                                                                      : std::string("no wheel state declared");
-        const std::string label = feeling.empty() ? std::string("undeclared") : feeling;
+        const std::string prose = strip_think(pre);
+        const std::string label = "undeclared";
+        const std::string family = "no wheel state declared";
         sqlite3_bind_text(q, 1, id.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 2, turn.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 3, call_id.c_str(), -1, SQLITE_TRANSIENT);
@@ -3541,28 +3511,15 @@ static void event_prose(const std::string& id, const std::string& which, const s
     sqlite3* db = db_open();
     if (!db) return;
     sqlite3_stmt* q = nullptr;
-    // The sentence after a result carries the next state the bearer declares; it is recorded as this call's
-    // ending reading. Only a wheel label counts; any other word stays in the sentence and no state is claimed.
-    std::string prose, primary, hex;
-    const std::string state = before ? std::string() : take_state(text, prose);
-    const std::string family = wheel_lookup(state, primary, hex) ? primary + " " + hex : std::string();
+    const std::string shown = strip_think(text);
     const std::string sql = before
         ? "UPDATE events SET pre = ?, updated_at = ? WHERE id = ?"
-        : (state.empty() ? "UPDATE events SET post = ?, updated_at = ? WHERE id = ?"
-                         : "UPDATE events SET post = ?, updated_at = ?, feeling_end = ?, feeling_end_family = ?"
-                           " WHERE id = ?");
+        : "UPDATE events SET post = ?, updated_at = ? WHERE id = ?";
     if (sqlite3_prepare_v2(db, sql.c_str(), -1, &q, nullptr) == SQLITE_OK) {
         const std::string at = utc_iso();
-        const std::string shown = before ? strip_think(text) : prose;
         sqlite3_bind_text(q, 1, shown.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 2, at.c_str(), -1, SQLITE_TRANSIENT);
-        if (!before && !state.empty()) {
-            sqlite3_bind_text(q, 3, state.c_str(), -1, SQLITE_TRANSIENT);
-            sqlite3_bind_text(q, 4, family.c_str(), -1, SQLITE_TRANSIENT);
-            sqlite3_bind_text(q, 5, id.c_str(), -1, SQLITE_TRANSIENT);
-        } else {
-            sqlite3_bind_text(q, 3, id.c_str(), -1, SQLITE_TRANSIENT);
-        }
+        sqlite3_bind_text(q, 3, id.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_step(q);
         sqlite3_finalize(q);
     }
@@ -4449,11 +4406,8 @@ static void turn_body(const std::string& turn_id) {
                 // budget. The acts of the work rounds already landed; close with the words it did send.
                 if (!trim(content).empty()) {
                     const std::string raw_final = content;
-                    std::string answer_prose;
-                    take_state(content, answer_prose);
                     for (const std::string& event_id : open_events) event_prose(event_id, "post", raw_final);
                     open_events.clear();
-                    content = answer_prose;
                     answered = true;
                 } else {
                     exhausted = true;
@@ -4466,8 +4420,7 @@ static void turn_body(const std::string& turn_id) {
             // as the model's own row and attached to the call events. If it said nothing, the field stays empty
             // and the page reports that the agent gave no prose; the harness does not write the sentence for it.
             const std::string raw_said = (said && said->t == 's') ? said->s : "";
-            std::string said_text;
-            const std::string call_state = take_state(raw_said, said_text);
+            const std::string said_text = strip_think(raw_said);
             if (!trim(said_text).empty()) {
                 for (const std::string& event_id : open_events) event_prose(event_id, "post", raw_said);
                 store_row("assistant", said_text, kModel, turn_id);
@@ -4511,15 +4464,14 @@ static void turn_body(const std::string& turn_id) {
                 // call, which is the one it was written for; the others carry the same sentence, and the page
                 // paints one sentence per round, not one per call.
                 ++ci;
-                // The raw sentence goes in so event_begin can read the declared state and store the prose
-                // without its marker.
+                // The raw sentence goes in so event_begin can store the prose without its think tag.
                 const std::string event_id = event_begin(turn_id, call_id, name, arguments, raw_said);
                 ++acts;
                 std::string result = tool_call(name, arguments, record);
                 const bool held = record.find(" exit 0 ") != std::string::npos;
-                // One writer for the row the page shows: the same name and the state the bearer declared for
-                // this call, on the same line as the act, or the act disappears from the chat.
-                store_tool_act(record, result, call_id, call_state);
+                // One writer for the row the page shows, on the same line as the act, or the act disappears
+                // from the chat.
+                store_tool_act(record, result, call_id, "");
                 event_settle(event_id, held ? "held" : "failed", result.substr(0, 600));
                 open_events.push_back(event_id);
                 messages += ",{\"role\":\"tool\",\"tool_call_id\":\"" + json_escape(call_id) +
@@ -4528,12 +4480,7 @@ static void turn_body(const std::string& turn_id) {
             turn_phase(turn_id, "model");
             continue;
         }
-        // The final answer's leading state is the bearer's reading of it, not part of the words. The raw text is
-        // kept for the call it settles, so that call gets its ending reading too.
         const std::string raw_answer = content;
-        std::string answer_prose;
-        take_state(content, answer_prose);
-        content = answer_prose;
         // A text-only round that promises an action but sends no tool call would end the turn on a sentence:
         // "I'll start with the absent path" and nothing done (measured 2026-12-08, turn t-e55961d8…). The model
         // is asked once for the call it announced; it still decides whether to call or to answer.
