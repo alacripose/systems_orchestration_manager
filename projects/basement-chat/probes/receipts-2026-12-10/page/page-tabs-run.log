@@ -1,0 +1,2 @@
+{"ok":true,"failure":null,"summary":null,"signupStuck":null,"readyState":{"state":"deepseek/deepseek-v4.1-flash-1017-free","rows":100}}
+mode=tabs rc=0 out=/srv/basement-chat/incoming/page-tabs.json shots=/srv/basement-chat/incoming/page-shots
