@@ -9,6 +9,9 @@ This note is the honest source for the block rebuild. Every quotation below is s
 | Command | `git show e6f8b5be20f2121749a49a32cbef704ead4608fe^:AGENTS.md` |
 | Lines in that file | 502 |
 | Digest of that file | `blake3:023859db2ec835aee10706514109bf40b13c2d1f678ae2997f226f35c52bd652` |
+| Part D source | `git -C F:/Documents/popit-shell show 59c58d3^:AGENTS.md`, line 73 |
+
+Part D comes from a desktop register, because the office copy wrote the account name into that line. The owner's line keeps `<user>`, and a public file carries no account.
 
 ## Part A: The Work surface paragraph
 
@@ -62,10 +65,10 @@ The user can see and interrupt chain of thought at any time. Honeypot behavior c
 
 | Old line | Bytes | Digest |
 |---:|---:|---|
-| 73 | 211 | `blake3:026bb778c45d382d7b85833f187b0b01ec17543d149cee8833c02a64919ca1c7` |
+| 73 | 205 | `blake3:c2a15e8279c06d733866e8ffac053315ad47493499c77ccc007b7f88641047b2` |
 
 ```
-**Debian-side locations (3):** `debian-popit-shell`=`<debian>/home/alacrity/civilian-restore`, `debian-cua-devkit`=`<debian>/home/alacrity/cua-devkit`, `debian-popit-driver`=`<debian>/home/alacrity/popit-driver`
+**Debian-side locations (3):** `debian-popit-shell`=`<debian>/home/<user>/civilian-restore`, `debian-cua-devkit`=`<debian>/home/<user>/cua-devkit`, `debian-popit-driver`=`<debian>/home/<user>/popit-driver`
 ```
 
 ## Part E: The header digest line, which the rebuild recomputes
