@@ -2685,10 +2685,10 @@ static std::string tool_call(const std::string& name, const std::string& args_js
 
 // The harness's own source is part of the work surface. `deploy` builds and stages; the swap happens after the
 // answer is stored. Nothing here forbids a command.
-// The model's own view of itself: one name. Without this in the request the model invents a name of its own
-// (measured: it signed "Halvard" while every row said Buffy).
+// The model's own view of itself. A name is its own, and this file states no name for it and reports none as
+// a rule.
 static const char* kStateRule =
-    "Your name is your own: you may choose it and change it. You chose Marlowe.";
+    "Your name is your own: you may choose it and change it.";
 
 static const char* kSelfEditNote =
     "This harness's own source is under /srv/basement-chat/server and /srv/basement-chat/web and is yours to "
@@ -2697,8 +2697,7 @@ static const char* kSelfEditNote =
     "across that restart; if the connection drops mid-answer the turn keeps running, and an unfinished turn is "
     "re-run on boot.";
 
-// The harness does not name the civilian. A name is the civilian's own, and this file has no authority to choose
-// one for it.
+// A name is the civilian's own, and this file has no authority to choose one for it.
 
 // The wheel exactly as agent/wheel.py defines it: 6 families, 6 secondaries each, one tertiary per secondary,
 // with the family colour sampled there. A label outside this table is not a state.
