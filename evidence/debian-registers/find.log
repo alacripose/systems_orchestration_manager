@@ -1,0 +1,26 @@
+2026-11-30 10:55 19504 /home/alacrity/Documents/income-engine/AGENTS.md
+---
+/home/alacrity/cua-devkit:
+total 28
+drwxr-xr-x  6 alacrity alacrity 4096 Nov 30 10:55 .
+drwx------ 31 alacrity alacrity 4096 Dec  9 04:50 ..
+drwx------  2 alacrity alacrity 4096 Nov 30 10:20 .freebuff
+drwxr-xr-x  5 alacrity alacrity 4096 Nov 30 10:15 .venv
+-rw-r--r--  1 alacrity alacrity  166 Dec 11 11:17 AGENTS.md
+drwxr-xr-x  3 alacrity alacrity 4096 Nov 30 10:16 runlogs
+drwxr-xr-x  3 alacrity alacrity 4096 Dec  1 06:26 tools
+
+/home/alacrity/popit-driver:
+total 64
+drwxr-xr-x  7 alacrity alacrity  4096 Nov 30 11:06 .
+drwx------ 31 alacrity alacrity  4096 Dec  9 04:50 ..
+drwx------  2 alacrity alacrity  4096 Nov 30 10:26 .freebuff
+drwxr-xr-x  5 alacrity alacrity  4096 Nov 30 10:22 .venv
+-rw-r--r--  1 alacrity alacrity   168 Dec 11 11:17 AGENTS.md
+drwxr-xr-x  3 alacrity alacrity  4096 Nov 30 11:06 C:
+drwxr-xr-x  2 alacrity alacrity  4096 Nov 30 10:22 __pycache__
+-rwxr-xr-x  1 root     root       116 Nov 30 10:24 call.sh
+-rwxrwxrwx  1 alacrity alacrity 22840 Nov 30 09:21 envelope.py
+-rwxrwxrwx  1 alacrity alacrity   859 Nov 30 09:21 posix_port.py
+drwxr-xr-x 11 alacrity alacrity  4096 Dec  9 04:52 runlogs
+---
