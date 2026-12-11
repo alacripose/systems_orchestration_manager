@@ -10,6 +10,12 @@ if [ -z "$evidence" ]; then
 else
   prose=$(printf '%s\n' "$staged" | grep -E '\.(md|txt|html?)$' || true)
   if [ -n "$prose" ]; then
-    python tools/prose_check.py --paths $prose
+    # The list goes through a file, one path per line, never through the argument list. Measured: a
+    # staged name split into two arguments, and this shell converted one of them, so the gate received
+    # `bGVnYWN5LWRldmtpdA==` welded to a Windows path and raised OSError 22.
+    list="$(git rev-parse --git-dir)/prose-list.$$"
+    printf '%s\n' "$prose" > "$list"
+    MSYS2_ARG_CONV_EXCL='*' python tools/prose_check.py --paths-file "$list"
+    rm -f "$list"
   fi
 fi
