@@ -27,6 +27,14 @@ pub const WS_EX_APPWINDOW: u32 = 0x0004_0000;
 pub const EX_STYLE: u32 =
     WS_EX_NOACTIVATE | WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST;
 
+/// One sample at a placement: where the real pointer and foreground were.
+#[derive(Debug, Clone, Serialize)]
+pub struct PlacementSample {
+    pub index: u32,
+    pub pointer: [i32; 2],
+    pub foreground: isize,
+}
+
 /// What the surface measured. The receipt is evidence, not a claim about focus.
 #[derive(Debug, Clone, Serialize)]
 pub struct HaloReceipt {
@@ -45,8 +53,22 @@ pub struct HaloReceipt {
     pub click_target_is_halo: bool,
     pub click_delivered: bool,
     pub click_refusal: String,
+    pub click_target_class: String,
+    pub click_target_after_class: String,
+    pub click_point: [i32; 2],
     pub surface_closed: bool,
     pub normal_windows_from_run: usize,
+    pub samples: Vec<PlacementSample>,
+    pub start_pointer: [i32; 2],
+    pub start_foreground: isize,
+    pub end_pointer: [i32; 2],
+    pub end_foreground: isize,
+    pub foreign_moves: u64,
+    pub endpoint_class: String,
+    pub endpoint_evidence: String,
+    pub desktop_screenshot: String,
+    pub desktop_screenshot_digest: String,
+    pub desktop_capture_flags: String,
 }
 
 impl HaloReceipt {
@@ -67,8 +89,22 @@ impl HaloReceipt {
             click_target_is_halo: false,
             click_delivered: false,
             click_refusal: String::new(),
+            click_target_class: String::new(),
+            click_target_after_class: String::new(),
+            click_point: [0, 0],
             surface_closed: false,
             normal_windows_from_run: 0,
+            samples: Vec::new(),
+            start_pointer: [0, 0],
+            start_foreground: 0,
+            end_pointer: [0, 0],
+            end_foreground: 0,
+            foreign_moves: 0,
+            endpoint_class: String::new(),
+            endpoint_evidence: String::new(),
+            desktop_screenshot: String::new(),
+            desktop_screenshot_digest: String::new(),
+            desktop_capture_flags: String::new(),
         }
     }
 }
@@ -237,6 +273,13 @@ impl HaloSurface {
             native::ShowWindow(self.hwnd, native::SW_SHOWNOACTIVATE);
             self.receipt.placements += 1;
             self.receipt.visible = native::IsWindowVisible(self.hwnd) != 0;
+            let mut at = native::HaloPoint { x: 0, y: 0 };
+            native::GetCursorPos(&mut at);
+            self.receipt.samples.push(PlacementSample {
+                index: self.receipt.placements,
+                pointer: [at.x, at.y],
+                foreground: native::GetForegroundWindow(),
+            });
             let target = native::WindowFromPoint(native::HaloPoint {
                 x: halo.x as i32,
                 y: halo.y as i32,
@@ -252,12 +295,26 @@ impl HaloSurface {
         }
     }
 
-    /// Find a desktop point. A click test on the desktop cannot activate an application.
+    /// Find an exposed point: a taskbar area first, then a gap where the root window is the target.
     pub fn desktop_point() -> (i32, i32) {
         #[cfg(windows)]
         unsafe {
             let width = native::GetSystemMetrics(0);
             let height = native::GetSystemMetrics(1);
+            // The taskbar is exposed even when a maximized application covers the desktop.
+            let mut y = height - 40;
+            while y > height - 64 {
+                let mut x = 120;
+                while x < width - 120 {
+                    let hwnd = native::WindowFromPoint(native::HaloPoint { x, y });
+                    if hwnd != 0 && is_taskbar(hwnd) {
+                        return (x, y);
+                    }
+                    x += 40;
+                }
+                y -= 4;
+            }
+            // A gap where the root window is the target.
             let mut y = 40;
             while y < height - 40 {
                 let mut x = 40;
@@ -266,9 +323,9 @@ impl HaloSurface {
                     if hwnd != 0 && is_desktop(hwnd) {
                         return (x, y);
                     }
-                    x += 80;
+                    x += 40;
                 }
-                y += 80;
+                y += 40;
             }
         }
         (20, 20)
@@ -356,8 +413,10 @@ impl HaloSurface {
             std::fs::write(path, &file).map_err(|_| Refusal::PageFailed {
                 detail: format!("the screenshot {} was not written", path.display()),
             })?;
-            self.receipt.screenshot = path.display().to_string();
-            self.receipt.screenshot_digest = format!("blake3:{}", blake3::hash(&file).to_hex());
+            self.receipt.desktop_screenshot = path.display().to_string();
+            self.receipt.desktop_screenshot_digest = format!("blake3:{}", blake3::hash(&file).to_hex());
+            self.receipt.desktop_capture_flags = "SRCCOPY|CAPTUREBLT".into();
+            self.receipt.click_point = [x, y];
             Ok(())
         }
         #[cfg(not(windows))]
@@ -429,12 +488,25 @@ impl HaloSurface {
             if target == 0 {
                 return Err(Refusal::PageFailed { detail: "the click test has no target".into() });
             }
+            self.receipt.click_target_class = class_name(target);
+            // A click on an application would change the owner's state. Only a desktop or taskbar target is
+            // exposed enough for the click test.
+            if !is_desktop(target) && !is_taskbar(target) {
+                self.receipt.click_target_before = target;
+                self.receipt.click_target_after = target;
+                self.receipt.click_target_is_halo = target == self.hwnd;
+                self.receipt.click_delivered = false;
+                self.receipt.click_through = !self.receipt.click_target_is_halo;
+                self.receipt.click_refusal = "no-exposed-point".into();
+                return Ok(());
+            }
             let lparam = (((y as isize) & 0xffff) << 16) | ((x as isize) & 0xffff);
             let down = native::PostMessageW(target, native::WM_LBUTTONDOWN, 1, lparam);
             let up = native::PostMessageW(target, native::WM_LBUTTONUP, 0, lparam);
             let after = native::WindowFromPoint(native::HaloPoint { x, y });
             self.receipt.click_target_before = target;
             self.receipt.click_target_after = after;
+            self.receipt.click_target_after_class = class_name(after);
             self.receipt.click_target_is_halo = target == self.hwnd || after == self.hwnd;
             self.receipt.click_delivered = down != 0 && up != 0;
             self.receipt.click_through = !self.receipt.click_target_is_halo && target == after;
@@ -531,6 +603,11 @@ fn class_name(hwnd: isize) -> String {
 #[cfg(windows)]
 fn is_desktop(hwnd: isize) -> bool {
     matches!(class_name(hwnd).as_str(), "Progman" | "WorkerW")
+}
+
+#[cfg(windows)]
+fn is_taskbar(hwnd: isize) -> bool {
+    matches!(class_name(hwnd).as_str(), "Shell_TrayWnd" | "MSTaskListWClass" | "TrayNotifyWnd")
 }
 
 #[cfg(windows)]
@@ -690,6 +767,8 @@ mod native {
         ) -> i32;
         pub fn GetWindowLongW(hwnd: isize, index: i32) -> i32;
         pub fn WindowFromPoint(point: HaloPoint) -> isize;
+        pub fn GetCursorPos(point: *mut HaloPoint) -> i32;
+        pub fn GetForegroundWindow() -> isize;
         pub fn GetClassNameW(hwnd: isize, buffer: *mut u16, length: i32) -> i32;
         pub fn PostMessageW(hwnd: isize, message: u32, wparam: usize, lparam: isize) -> i32;
         pub fn GetSystemMetrics(index: i32) -> i32;
