@@ -17,7 +17,8 @@ import sys
 
 sys.path.insert(0, "F:/Documents/popit-shell")
 sys.path.insert(0, "F:/Documents/prose-fundamentals/tools")
-import debian_view
+import debian_view  # noqa: E402
+from blake3_pure import blake3  # noqa: E402
 
 GATE = pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py")
 spec = importlib.util.spec_from_file_location("family_prose_gate", GATE)
@@ -55,8 +56,7 @@ def re_roll(text: str) -> tuple[str, str, str]:
     block = text[start:end]
     stated = DIGEST_LINE.search(block)
     payload = DIGEST_LINE.sub(PLACEHOLDER, block)
-    import blake3
-    computed = "blake3:" + blake3.blake3(payload.encode("utf-8")).hexdigest()
+    computed = "blake3:" + blake3(payload.encode("utf-8")).hexdigest()
     old = "blake3:" + stated.group(1) if stated else "none"
     if old != computed:
         block = DIGEST_LINE.sub(f"**Header digest:** `{computed}`", block, count=1)
