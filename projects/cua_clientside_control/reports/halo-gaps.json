@@ -1,0 +1,49 @@
+{
+  "schema": "popit.cua-halo-gaps/1",
+  "ticket": "CLIENTSIDE-2",
+  "endpoint": {
+    "attempts": 5,
+    "classes": [
+      "disturbed-by-owner",
+      "disturbed-by-owner",
+      "disturbed-by-owner",
+      "disturbed-by-owner",
+      "undisturbed"
+    ],
+    "kept": "projects/cua_clientside_control/reports/page-act-short-undisturbed.json",
+    "class": "undisturbed",
+    "start_pointer": [1617, 625],
+    "end_pointer": [1617, 625],
+    "start_foreground": 18025958,
+    "end_foreground": 18025958,
+    "placements_sampled": 4,
+    "foreign_moves": 0,
+    "input_hook_moved": 0,
+    "input_hook_injected": 0,
+    "launch_hook_moved": 157,
+    "launch_hook_injected": 0
+  },
+  "desktop": {
+    "path": "projects/cua_clientside_control/reports/halo-desktop.bmp",
+    "digest": "blake3:ad028bdda821101a30bc561a2d03ce83b13636a881986c036750617809a9065d",
+    "flags": "SRCCOPY|CAPTUREBLT",
+    "halo_visible": false,
+    "note": "The screen capture was taken with both flags at the taskbar point 880,1040. The halo is not visible in it; the surface capture is the honest proof of the painting."
+  },
+  "surface": {
+    "path": "projects/cua_clientside_control/reports/halo-surface.bmp",
+    "digest": "blake3:1c0cf6e658ada0d3d7609a46f7271a6ceab8de0516ea98e0adf78b7a993e8dea",
+    "halo_visible": true
+  },
+  "click": {
+    "point": [880, 1040],
+    "target_before": 132040,
+    "target_after": 132040,
+    "class": "Shell_TrayWnd",
+    "class_after": "Shell_TrayWnd",
+    "target_is_halo": false,
+    "delivered": true,
+    "through": true
+  },
+  "selftest": "115/115"
+}
