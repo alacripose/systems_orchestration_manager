@@ -1,0 +1,29 @@
+old_line	occurrences	text
+141	1	## 2026-11-18 — colour pairs and the fork patch: what trips you
+143	1	- **The theme RNA has no `tui`.** `bpy.context.preferences.themes[0]` exposes
+144	1	  `user_interface`, `view_3d`, `space_view3d`, `properties`, … and each struct
+145	1	  carries the colour arrays directly. `themes[0].tui.panel_back` raises
+146	1	  `AttributeError`; use `themes[0].user_interface.panel_back`. The C++ struct is
+147	1	  still `theme->tui.panel_back`; the RNA layer flattens it.
+148	1	- **Theme colours are bytes, but RNA reads floats and Blender rounds half away
+149	1	  from zero** while Python's `round` halves to even. A pair probe that compares
+150	1	  read-back bytes must allow ±1, or `#19`-ending channels fail spuriously.
+151	1	- **A pair restore keeps the session's first values.** `apply_pair` records a
+152	1	  slot only once, so applying 37 pairs and restoring once returns the user's
+153	1	  original theme, not pair 36. Do not clear the backup on every apply.
+154	1	- **`lib/windows_x64` has `update = none` in `.gitmodules`.** A plain
+155	1	  `git submodule update --init` prints "Skipping submodule" and the build then
+156	1	  dies with "Python not found in external libraries". Force it with
+157	1	  `git -c submodule."lib/windows_x64".update=checkout submodule update --init lib/windows_x64`,
+158	1	  then `git -C lib/windows_x64 lfs pull` for the binaries.
+159	1	- **A killed shallow clone leaves `.git/index.lock` and an empty index**, so
+160	1	  `git status` reports every tracked file as a staged deletion while the files
+161	1	  are actually on disk. `rm .git/index.lock && git reset -q` rebuilds the index
+162	1	  without touching the worktree; then re-check that the patch survived.
+163	1	- **Never let the submodule pointer into the fork patch.** `git diff HEAD` in
+164	1	  the checkout includes `lib/windows_x64` because the submodule is initialised
+165	1	  at a different commit. Regenerate the patch with the five file paths named
+166	1	  explicitly (see `tools/apply_fork_patch.py` and `README.md`).
+167	1	- **`git diff` on the Blender checkout is slow on `F:`** (tens of thousands of
+168	1	  files, spinning disk). Give it minutes, or restrict the paths; a 60 s timeout
+169	1	  looks like a hang.
