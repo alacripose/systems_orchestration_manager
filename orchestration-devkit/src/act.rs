@@ -748,6 +748,13 @@ fn collect_hits(path: &Path, pattern: &str, out: &mut Vec<Value>, depth: usize, 
 
 /// Run a program as an act. No shell, no Python, no interpolating argument.
 pub fn run(program: &str, args: &[String], ticket: &str) -> Value {
+    run_with_timeout(program, args, ticket, None)
+}
+
+/// The run, with the door's own clock. When the limit is passed the child is killed and the answer says
+/// `state: timed-out`. That state is measured here, never taken from the caller, so an unfinished search
+/// cannot be reported as an absence.
+pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms: Option<u64>) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -914,12 +921,45 @@ pub fn run(program: &str, args: &[String], ticket: &str) -> Value {
         let temporary = format!("{OFFICE}/probes/build/tmp");
         command.env("TMP", &temporary).env("TEMP", &temporary);
     }
-    match command.output() {
+    let started = std::time::Instant::now();
+    let outcome = match timeout_ms {
+        None => command.output().map_err(|error| format!("{program}: {error}")),
+        Some(limit) => {
+            command.stdout(std::process::Stdio::piped()).stderr(std::process::Stdio::piped());
+            match command.spawn() {
+                Ok(mut child) => {
+                    let deadline = std::time::Instant::now() + std::time::Duration::from_millis(limit);
+                    loop {
+                        match child.try_wait() {
+                            Ok(Some(_)) => break child.wait_with_output().map_err(|error| error.to_string()),
+                            Ok(None) if std::time::Instant::now() >= deadline => {
+                                let _ = child.kill();
+                                let _ = child.wait();
+                                return json!({
+                                    "held": false,
+                                    "state": "timed-out",
+                                    "refusal": "run-timed-out",
+                                    "detail": format!("{program} ran past {limit}ms and was stopped by the door"),
+                                    "milliseconds": started.elapsed().as_millis() as u64,
+                                    "ticket": ticket,
+                                });
+                            }
+                            Ok(None) => std::thread::sleep(std::time::Duration::from_millis(20)),
+                            Err(error) => { let _ = child.kill(); break Err(error.to_string()); }
+                        }
+                    }
+                }
+                Err(error) => Err(format!("{program}: {error}")),
+            }
+        }
+    };
+    match outcome {
         Ok(done) => {
             let stdout = String::from_utf8_lossy(&done.stdout).to_string();
             let stderr = String::from_utf8_lossy(&done.stderr).to_string();
             json!({
                 "held": done.status.success(),
+                "state": if done.status.success() { "completed" } else { "failed" },
                 "refusal": if done.status.success() { Value::Null }
                            else { json!("run-failed") },
                 "exit": done.status.code(),
@@ -930,8 +970,8 @@ pub fn run(program: &str, args: &[String], ticket: &str) -> Value {
                 "ticket": ticket,
             })
         }
-        Err(error) => json!({ "held": false, "refusal": "run-failed",
-                              "detail": format!("{program}: {error}") }),
+        Err(error) => json!({ "held": false, "state": "failed", "refusal": "run-failed",
+                              "detail": format!("{error}") }),
     }
 }
 
