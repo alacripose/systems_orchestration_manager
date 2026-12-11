@@ -1,39 +1,43 @@
 {
-  "schema": "popit.cua-halo-gaps/1",
+  "schema": "popit.cua-halo-gaps/2",
   "ticket": "CLIENTSIDE-2",
   "endpoint": {
-    "attempts": 5,
-    "classes": [
-      "disturbed-by-owner",
-      "disturbed-by-owner",
-      "disturbed-by-owner",
-      "disturbed-by-owner",
-      "undisturbed"
-    ],
-    "kept": "projects/cua_clientside_control/reports/page-act-short-undisturbed.json",
-    "class": "undisturbed",
-    "start_pointer": [1617, 625],
-    "end_pointer": [1617, 625],
-    "start_foreground": 18025958,
-    "end_foreground": 18025958,
-    "placements_sampled": 4,
-    "foreign_moves": 0,
-    "input_hook_moved": 0,
-    "input_hook_injected": 0,
-    "launch_hook_moved": 157,
-    "launch_hook_injected": 0
+    "accepted_clean_run": "projects/cua_clientside_control/reports/page-act-short-undisturbed.json",
+    "accepted_commit": "89ea2b3",
+    "phase_run": "projects/cua_clientside_control/reports/page-act-short.json",
+    "phase_run_class": "disturbed-by-owner",
+    "phase_run_pointer_before": [1303, 414],
+    "phase_run_pointer_after": [1531, 464],
+    "phase_run_foreign_moves": 18,
+    "note": "The new phase run was disturbed by Ala; the accepted clean endpoint is the prior run. The capture and phase numbers do not depend on the endpoint class."
   },
-  "desktop": {
+  "capture": {
     "path": "projects/cua_clientside_control/reports/halo-desktop.bmp",
-    "digest": "blake3:ad028bdda821101a30bc561a2d03ce83b13636a881986c036750617809a9065d",
+    "digest": "blake3:8d6c5102d0e7a87eba28e74cef9b2f8862177d772be6e9dfddd37741d5913617",
     "flags": "SRCCOPY|CAPTUREBLT",
+    "surface_alive": true,
+    "desktop_ex_style": 134742184,
+    "desktop_visible": true,
+    "desktop_window_id": 3412332,
     "halo_visible": false,
-    "note": "The screen capture was taken with both flags at the taskbar point 880,1040. The halo is not visible in it; the surface capture is the honest proof of the painting."
+    "verdict": "layered-window-absent-from-desktop-capture",
+    "note": "The capture ran while the surface was alive and placed. The style word is the capture-time word. The layered halo is not in the desktop pixels; the surface capture is the honest proof."
   },
   "surface": {
     "path": "projects/cua_clientside_control/reports/halo-surface.bmp",
     "digest": "blake3:1c0cf6e658ada0d3d7609a46f7271a6ceab8de0516ea98e0adf78b7a993e8dea",
     "halo_visible": true
+  },
+  "phases_ms": {
+    "wait": 0,
+    "launch": 1313,
+    "act": 2078,
+    "capture": 176,
+    "close": 607,
+    "total": 4194,
+    "target": 3000,
+    "met": false,
+    "limiting": "launch 1313 + act 2078 = 3391. No single phase exceeds 3000; the browser start and the page load plus 3 streamed frames are the floor."
   },
   "click": {
     "point": [880, 1040],

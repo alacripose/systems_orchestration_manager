@@ -69,6 +69,10 @@ pub struct HaloReceipt {
     pub desktop_screenshot: String,
     pub desktop_screenshot_digest: String,
     pub desktop_capture_flags: String,
+    pub desktop_surface_alive: bool,
+    pub desktop_ex_style: u32,
+    pub desktop_visible: bool,
+    pub desktop_window_id: isize,
 }
 
 impl HaloReceipt {
@@ -105,6 +109,10 @@ impl HaloReceipt {
             desktop_screenshot: String::new(),
             desktop_screenshot_digest: String::new(),
             desktop_capture_flags: String::new(),
+            desktop_surface_alive: false,
+            desktop_ex_style: 0,
+            desktop_visible: false,
+            desktop_window_id: 0,
         }
     }
 }
@@ -337,6 +345,12 @@ impl HaloSurface {
         unsafe {
             let width = 280;
             let height = 280;
+            self.receipt.desktop_surface_alive =
+                !self.closed && native::IsWindow(self.hwnd) != 0;
+            self.receipt.desktop_ex_style =
+                native::GetWindowLongW(self.hwnd, native::GWL_EXSTYLE) as u32;
+            self.receipt.desktop_visible = native::IsWindowVisible(self.hwnd) != 0;
+            self.receipt.desktop_window_id = self.hwnd;
             let screen_width = native::GetSystemMetrics(0);
             let screen_height = native::GetSystemMetrics(1);
             let left = (x - width / 2).clamp(0, (screen_width - width).max(0));
@@ -772,6 +786,7 @@ mod native {
         pub fn GetClassNameW(hwnd: isize, buffer: *mut u16, length: i32) -> i32;
         pub fn PostMessageW(hwnd: isize, message: u32, wparam: usize, lparam: isize) -> i32;
         pub fn GetSystemMetrics(index: i32) -> i32;
+        pub fn IsWindow(hwnd: isize) -> i32;
         pub fn IsWindowVisible(hwnd: isize) -> i32;
         pub fn GetDC(hwnd: isize) -> isize;
         pub fn ReleaseDC(hwnd: isize, dc: isize) -> i32;
