@@ -1,11 +1,12 @@
 """Carry the two name-fix rows through the kit's write door and record their receipt.
 
 The write-door job wants every changed file under `projects/` named by a receipt under
-`artifacts/receipts/`. The two rows were written with the editor, so no door call covered them and
-the job refused with `door-receipt-absent`. This probe writes each file again with its own text
-through `Dispatch.call("write_file", ...)`, then writes the receipt through the same door. The text
-does not change. The door writes the platform's line endings, so every digest below is measured from
-the bytes on disk after the write, never from the string before it.
+`artifacts/receipts/`. The rows in this probe folder were written with the editor, so no door call
+covered them and the job refused with `door-receipt-absent`, one row at a time. This probe covers
+every `.json` row in that folder: it writes each one again with its own text through
+`Dispatch.call("write_file", ...)`, then writes the receipt through the same door. The text does not
+change. The door writes the platform's line endings, so every digest below is measured from the
+bytes on disk after the write, never from the string before it.
 """
 from __future__ import annotations
 
@@ -20,10 +21,8 @@ sys.path.insert(0, str(ROOT))
 
 from devkit.dispatch import Dispatch  # noqa: E402
 
-FILES = (
-    "projects/basement-chat/probes/2026-12-11-name-fix/row-prose-gate-drift.json",
-    "projects/basement-chat/probes/2026-12-11-name-fix/row-utterance-drops.json",
-)
+FOLDER = ROOT / "projects" / "basement-chat" / "probes" / "2026-12-11-name-fix"
+FILES = tuple(sorted(path.relative_to(ROOT).as_posix() for path in FOLDER.glob("*.json")))
 RECEIPT = "artifacts/receipts/2026-12-11-name-fix.json"
 TICKET = "BASEMENT-0002"
 

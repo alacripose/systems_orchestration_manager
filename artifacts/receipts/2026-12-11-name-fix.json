@@ -1,10 +1,37 @@
 {
  "schema": "popit.door-receipts/1",
- "at": "2026-12-11T13:05:58+00:00",
+ "at": "2026-12-11T13:10:25+00:00",
  "ticket": "BASEMENT-0002",
  "door": "devkit.dispatch.Dispatch write_file",
  "why": "the two rows were authored with the editor, so a second write through the door covers them and the receipt names writes that happened",
  "rows": [
+  {
+   "held": true,
+   "refusal": null,
+   "path": "projects/basement-chat/probes/2026-12-11-name-fix/row-civilian-name-denial.json",
+   "bytes": 2519,
+   "lines": 1,
+   "sha256": "74b32d5c22b57bee2b49d730dc6f28944e3f76bbbb90dc2aaf5bdc33ce361046",
+   "ticket": "BASEMENT-0002"
+  },
+  {
+   "held": true,
+   "refusal": null,
+   "path": "projects/basement-chat/probes/2026-12-11-name-fix/row-feeling.json",
+   "bytes": 1552,
+   "lines": 1,
+   "sha256": "893933962f8c175a1476e200ec226897e392e322d9e32bf18cb4c647f1ce22ac",
+   "ticket": "BASEMENT-0002"
+  },
+  {
+   "held": true,
+   "refusal": null,
+   "path": "projects/basement-chat/probes/2026-12-11-name-fix/row-one-call.json",
+   "bytes": 1356,
+   "lines": 1,
+   "sha256": "e071e8bec4100113d3ee3db3bbf0238a4415d4e69f5b8f39560eb9b7efed3719",
+   "ticket": "BASEMENT-0002"
+  },
   {
    "held": true,
    "refusal": null,
