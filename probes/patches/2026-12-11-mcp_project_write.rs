@@ -1,7 +1,7 @@
 //! usage: mcp-project-write <address> <target> <payload-file> <out-dir> <key-a> <key-b> <agents-file> <ticket-base>
 
 use ed25519_dalek::{Signer, SigningKey};
-use serde_json::json;
+use serde_json::{json, Value};
 use std::fs;
 use std::io::{BufRead, BufReader, Write};
 use std::net::TcpStream;
@@ -21,16 +21,6 @@ fn escape(text: &str) -> String {
         }
     }
     out
-}
-
-fn body_of(frame: &str) -> String {
-    let start = match frame.find("\"body\":") {
-        Some(index) => index + "\"body\":".len(),
-        None => return frame.to_string(),
-    };
-    let rest = &frame[start..];
-    let end = rest.find(",\"signers\":").unwrap_or(rest.len());
-    rest[..end].trim().to_string()
 }
 
 fn hex(bytes: &[u8]) -> String {
@@ -184,10 +174,19 @@ fn main() {
     let path = format!("{out_dir}/frame.json");
     fs::write(&path, format!("{frame}\n")).ok();
 
-    let reply_body = body_of(&frame);
+    let value: Value = serde_json::from_str(&frame).unwrap_or(Value::Null);
+    let reply_body = value
+        .get("body")
+        .map(Value::to_string)
+        .unwrap_or_else(|| frame.clone());
     println!("  reply:  {reply_body}");
 
-    if frame.contains("\"held\":true") {
+    let held = value
+        .get("body")
+        .and_then(|body| body.get("held"))
+        .and_then(Value::as_bool)
+        .unwrap_or(false);
+    if held {
         println!("held");
     } else {
         println!("refused: {reply_body}");
