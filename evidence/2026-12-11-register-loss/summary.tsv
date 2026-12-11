@@ -1,0 +1,57 @@
+project	root	baseline	old_lines	now_lines	missing_lines	missing_in_block	missing_after_block	status
+agent_god_build	F:/agent_god_build	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+civ_target	F:/civ_target	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+ala-system	F:/Documents/ala-system	parent-of-167df83	381	589	0	0	0	clean
+alacripose-landing	F:/Documents/alacripose-landing	parent-of-78194a7	177	166	10	10	0	clean
+AWA3D	F:/Documents/AWA3D	parent-of-db74168	159	322	0	0	0	clean
+brass-meridian	F:/Documents/brass-meridian	HEAD-792c67a	291	280	11	11	0	dirty-worktree
+bspt	F:/Documents/bspt	pre-injection-block-80-lines	80	227	10	10	0	no-git-history
+civilian-restore	F:/Documents/civilian-restore	HEAD-d02fda8	620	620	0	0	0	clean
+civilians	F:/Documents/civilians	parent-of-3041028	-	86	-	-	-	baseline-unreadable
+deadlock-classic	F:/Documents/deadlock-classic	HEAD-afb3f3c	239	228	10	10	0	dirty-worktree
+deadlock-model-forge-bridge	F:/Documents/deadlock-model-forge-bridge	HEAD-3e4f7b5	266	266	0	0	0	clean
+income-engine	F:/Documents/income-engine	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+laya-cua-agent	F:/Documents/laya-cua-agent	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+mako-ios6	F:/Documents/mako-ios6	parent-of-44f0ed8	56	219	0	0	0	clean
+mc3-client13	F:/Documents/mc3-client13	parent-of-590b364	133	296	0	0	0	clean
+minidoc	F:/Documents/minidoc	pre-injection-block-80-lines	80	225	10	10	0	no-git-history
+popit-blender	F:/Documents/popit-blender	parent-of-c04fa7a	169	350	28	0	28	clean
+popit-shell	F:/Documents/popit-shell	parent-of-59c58d3	178	167	11	11	0	clean
+portal-shell	F:/Documents/portal-shell	HEAD-5d16b13	194	402	0	0	0	staged-change
+stripe	F:/Documents/stripe	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+wayfinder-hand	F:/Documents/wayfinder-hand	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+Reduced_CSDK_10_F	F:/Downloaded Files/Reduced CSDK 10	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+goose-work	F:/goose-work	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+gpui-probe	F:/gpui-probe	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+mods	F:/mods	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+planet-shploingus	F:/planet-shploingus	parent-of-2b678fd	67	230	0	0	0	clean
+shploingus	F:/shploingus	parent-of-b6a304d	40	221	0	0	0	clean
+shploingus-game	F:/shploingus-game	parent-of-0c5684c	40	221	0	0	0	clean
+shploingus-mod-sources	F:/shploingus-mod-sources	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+agent_god_files	C:/Users/ala/Documents/agent_god_files	pre-injection-block-80-lines	80	371	10	10	0	no-git-history
+ala_civ_bots_prototype	C:/Users/ala/Documents/ala_civ_bots_prototype	parent-of-33629d9	290	279	25	25	0	clean
+ala_package_designer	C:/Users/ala/Documents/ala_package_designer	parent-of-54ca2d4	40	240	0	0	0	clean
+db-mc-indev	C:/Users/ala/Documents/db-mc-indev	parent-of-aaa2174	387	589	0	0	0	clean
+deadlock-model-forge	C:/Users/ala/Documents/deadlock-model-forge	HEAD-0b2c5d8	328	317	11	11	0	staged-change
+dl-enclave	C:/Users/ala/Documents/dl-enclave	parent-of-9c79459	134	336	0	0	0	clean
+one-lane	C:/Users/ala/Documents/one-lane	parent-of-76c5468	-	166	-	-	-	baseline-unreadable
+openlock	C:/Users/ala/Documents/openlock	HEAD-d9d9539	341	330	11	11	0	staged-change
+openlock_modern	C:/Users/ala/Documents/openlock_modern	pre-injection-block-80-lines	80	960	10	10	0	no-git-history
+portal_shell	C:/Users/ala/Documents/portal_shell	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+secure-shell	C:/Users/ala/Documents/secure-shell	HEAD-b9a0bfb	527	516	11	11	0	staged-change
+secure_shell_v2	C:/Users/ala/Documents/secure_shell_v2	HEAD-eadc6d7	573	562	11	11	0	staged-change
+shploingus-clean	C:/Users/ala/Documents/shploingus-clean	parent-of-93be93d	83	153	0	0	0	clean
+soul-lens	C:/Users/ala/Documents/soul-lens	parent-of-b454761	286	275	10	10	0	clean
+AWSO_BSPT-main	C:/Users/ala/Downloads/AWSO_BSPT-main	pre-injection-block-80-lines	80	222	10	10	0	no-git-history
+Reduced_CSDK_13	C:/Users/ala/Downloads/Reduced_CSDK_13	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+citadel_compiler	D:/Users/alacrity/Documents/citadel_compiler	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+Project8_Staging	D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+Reduced_CSDK_10_Staging	D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging/Reduced_CSDK_10	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+open_deadlock_core_10_D	D:/Users/alacrity/Documents/open_deadlock_core	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+open_deadlock_core_11_D	D:/Users/alacrity/Documents/open_deadlock_core11	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+Reduced_CSDK_10_D	D:/Users/alacrity/Documents/Reduced CSDK 10	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+Reduced_CSDK_12_D	D:/Users/alacrity/Documents/Reduced_CSDK_12	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+citadel_lua	D:/Users/alacrity/Downloads/citadel_lua	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+Community_SDK_11	D:/Users/alacrity/Downloads/Community SDK 11	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+Deadlock_Compiler_Assistant	D:/Users/alacrity/Downloads/Deadlock Compiler Assistant Tool	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
+Reduced_CSDK_12_Downloads	D:/Users/alacrity/Downloads/Reduced_CSDK_12	pre-injection-block-80-lines	80	166	10	10	0	no-git-history
