@@ -1,7 +1,7 @@
 {
   "schema": "popit.devkit-scope/1",
   "declared_at": "2026-12-08T08:45:00Z",
-  "note": "Derived from civilian-restore/docs/FAMILY-PROJECT-AUDIT.md (digest blake3:a5bfccd60184), all 55 desktop rows, expanded with the audit probe's own mapping: <home>=C:/Users/ala, <legacy-home>=D:/Users/alacrity, <drive-F>=F:/. A ticket reaches one root by carrying its project after @, as in T-CLASSIC-0001@deadlock-classic. Owner instruction 2026-12-08: the family is never scoped out of its own projects; every roster row is declared, and the Debian-side three are named in debian_projects because they are reached over the family carrier, not as local paths.",
+  "note": "Derived from civilian-restore/docs/FAMILY-PROJECT-AUDIT.md (digest blake3:a8e345d547a932231187a914da6aeb217a3c5a43b8f1f639b71e837bc609a688 after civilian-restore commit d02fda8, which added deadlock-model-forge-bridge at row digest blake3:2dab78eae168), all 56 desktop rows, expanded with the audit probe's own mapping: <home>=C:/Users/ala, <legacy-home>=D:/Users/alacrity, <drive-F>=F:/. A ticket reaches one root by carrying its project after @, as in T-CLASSIC-0001@deadlock-classic. Owner instruction 2026-12-08: the family is never scoped out of its own projects; every roster row is declared, and the Debian-side three are named in debian_projects because they are reached over the family carrier, not as local paths.",
   "projects": {
     "systems_orchestration_manager": { "root": "F:/Documents/systems_orchestration_manager" },
     "agent_god_build": { "root": "F:/agent_god_build" },
@@ -12,7 +12,9 @@
     "brass-meridian": { "root": "F:/Documents/brass-meridian" },
     "bspt": { "root": "F:/Documents/bspt" },
     "civilian-restore": { "root": "F:/Documents/civilian-restore" },
+    "civilians": { "root": "F:/Documents/civilians" },
     "deadlock-classic": { "root": "F:/Documents/deadlock-classic" },
+    "deadlock-model-forge-bridge": { "root": "F:/Documents/deadlock-model-forge-bridge" },
     "income-engine": { "root": "F:/Documents/income-engine" },
     "laya-cua-agent": { "root": "F:/Documents/laya-cua-agent" },
     "mako-ios6": { "root": "F:/Documents/mako-ios6" },

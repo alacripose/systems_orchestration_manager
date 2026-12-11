@@ -222,6 +222,87 @@ pub fn tools() -> Vec<Tool> {
             }),
         },
         Tool {
+            name: "debian_read",
+            description: "Read one file on the physical Debian machine as an act: a ticket, the host from popit-shell/runlogs/toast/debian-host.txt, the family key, and the BLAKE3 digest of the bytes that came back. Refusals: `debian-act-not-ticketed`, `debian-path-refused` (a relative path or one carrying a shell word), `debian-host-absent`, `debian-host-unreadable`, `debian-transport-failed`, `debian-read-failed`.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "path": { "type": "string", "description": "An absolute path on that machine." },
+                    "ticket": { "type": "string" }
+                },
+                "required": ["path", "ticket"]
+            }),
+        },
+        Tool {
+            name: "remove_file",
+            description: "Remove one file as an act: a ticket, one path, and a `proof` — a dual-signed Ed25519 envelope over `remove|<absolute path>|<blake3:digest of the bytes removed>|<ticket>`. One path per act: a wildcard is refused `remove-wildcard-refused` and a directory is refused `remove-tree-refused`. Other codes: `act-not-ticketed`, `remove-absent`, `receipt-absent`, `envelope-absent`, `envelope-malformed`, `receipt-not-this-delete`, `scope-declaration-immutable`, `remove-failed`.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "path": { "type": "string", "description": "The file to remove, inside the office or a declared project." },
+                    "ticket": { "type": "string" },
+                    "proof": { "type": "string", "description": "The dual-signed envelope JSON, or a path to it. Required." }
+                },
+                "required": ["path", "ticket", "proof"]
+            }),
+        },
+        Tool {
+            name: "remove_list",
+            description: "Remove an explicit list of files as one act: a file of paths, one per line, and a dual-signed envelope over `remove-list|<blake3 of the list>|<path>=<digest>;…|<ticket>`. No wildcard and no directory walk: a pattern line or a directory line is refused `remove-list-path-refused`, and a list with an absent path removes nothing (`remove-list-missing`) so the act is all or nothing. Without `proof` the answer is `receipt-absent` with the claim to sign. Other codes: `remove-list-unreadable`, `remove-list-empty`, `act-not-ticketed`, the envelope codes, `receipt-not-this-list`, `remove-list-partial`.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "list": { "type": "string", "description": "A file holding one path per line; `#` starts a comment." },
+                    "ticket": { "type": "string" },
+                    "proof": { "type": "string", "description": "The dual-signed envelope JSON or its path. Empty asks for the claim." }
+                },
+                "required": ["list", "ticket"]
+            }),
+        },
+        Tool {
+            name: "debian_store",
+            description: "The Debian store as a typed act: `list`, `install`, `remove` or `subscribe` one app at its published revision. It reads `/srv/popit-shell/docs/app-store.json` and `apps.json` on that machine, changes the one field the action names, writes it back through `tee` and reads it again, so the answer carries the digest before and after. Refusals: `debian-act-not-ticketed`, `debian-store-act-refused`, `debian-store-app-refused`, `debian-store-revision-refused`, `debian-store-absent`, `debian-store-unreadable`, `debian-write-failed`, `debian-store-digest-mismatch`.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "action": { "type": "string", "enum": ["list", "install", "remove", "subscribe"] },
+                    "app": { "type": "string", "description": "A lowercase app name, for example `store`." },
+                    "revision": { "type": "integer", "minimum": 1 },
+                    "ticket": { "type": "string" }
+                },
+                "required": ["action", "ticket"]
+            }),
+        },
+        Tool {
+            name: "debian_publish",
+            description: "Publish one app on the Debian store: add or replace its row in `/srv/popit-shell/docs/app-store.json`, with the digest before and after as the receipt. The identity must name the app at the revision being published. Refusals: `debian-act-not-ticketed`, `debian-store-app-refused`, `debian-store-revision-refused`, `debian-store-kind-refused`, `debian-store-audit-refused`, `debian-store-identity-refused`, `debian-write-failed`, `debian-store-digest-mismatch`.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "app": { "type": "string" },
+                    "revision": { "type": "integer", "minimum": 1 },
+                    "identity": { "type": "string", "description": "`app-<name>@<revision>+blake3:<64 hex>`." },
+                    "kind": { "type": "string", "enum": ["window", "phone"] },
+                    "driver": { "type": "string" },
+                    "audit": { "type": "string", "enum": ["passed", "pending", "refused"] },
+                    "ticket": { "type": "string" }
+                },
+                "required": ["app", "revision", "identity", "kind", "audit", "ticket"]
+            }),
+        },
+        Tool {
+            name: "desk_state",
+            description: "The desk's own render readout for one app: the shell loads that app's window in its measurement view and this reads `windowState` back — mode, name, identity, panel, toast height and surface. Headless; it never opens the desk's window. Refusals: `desk-act-not-ticketed`, `desk-app-refused`, `desk-not-answering`, `desk-state-absent`, `desk-state-unreadable`.",
+            input_schema: json!({
+                "type": "object",
+                "properties": {
+                    "app": { "type": "string", "enum": ["dialin", "settings", "store", "springboard", "desk"] },
+                    "ticket": { "type": "string" }
+                },
+                "required": ["app", "ticket"]
+            }),
+        },
+        Tool {
             name: "nvbridge",
             description: "The Vulkan-on-D3D12 path: the adapter, each stage a frame travels, what was measured at each, and the receipt it came from. Refuses a claim about the path that names no measurement.",
             input_schema: json!({
@@ -1047,6 +1128,39 @@ pub fn call(name: &str, arguments: &Value) -> Value {
                 .map(|rows| rows.iter().filter_map(|row| row.as_str().map(str::to_string))
                     .collect::<Vec<String>>())
                 .unwrap_or_default(),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "debian_read" => crate::debian::read(
+            arguments.get("path").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "remove_file" => crate::act::remove_with_proof(
+            arguments.get("path").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("proof").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "remove_list" => crate::act::remove_list_with_proof(
+            arguments.get("list").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("proof").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "debian_store" => crate::debian_store::act(
+            arguments.get("action").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("app").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("revision").and_then(Value::as_u64).unwrap_or(0),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "debian_publish" => crate::debian_store::publish(
+            arguments.get("app").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("revision").and_then(Value::as_u64).unwrap_or(0),
+            arguments.get("identity").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("kind").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("driver").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("audit").and_then(Value::as_str).unwrap_or(""),
+            arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
+        ),
+        "desk_state" => crate::desk::state(
+            arguments.get("app").and_then(Value::as_str).unwrap_or(""),
             arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
         ),
         "nvbridge" => {
