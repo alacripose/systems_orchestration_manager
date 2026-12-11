@@ -167,7 +167,11 @@ pub fn measure(window: &Window, op: &Value) -> Option<Value> {
     };
 
     if !path.is_empty() && kind != "claim_absence" {
-        let other_drive = window.roots.iter().any(|root| !drive(root).is_empty() && drive(root) != drive(path));
+        // A path is admitted when some authorized root is on the same drive. Asking whether *any* root
+        // differs made a window with roots on several drives refuse every path: the first rollout of the
+        // fixture block sent 27 registers to `window-path-outside` for that reason.
+        let drives: Vec<String> = window.roots.iter().map(|root| drive(root)).filter(|d| !d.is_empty()).collect();
+        let same_drive = drives.iter().any(|d| d == &drive(path));
         let outside_roots = !window.roots.is_empty() && !window.roots.iter().any(|root| under(path, root));
         if is_temp(path) {
             return Some(frame(
@@ -178,16 +182,16 @@ pub fn measure(window: &Window, op: &Value) -> Option<Value> {
                 "the path is the operating system temp folder".to_string(),
             ));
         }
-        if other_drive {
+        if !same_drive && !drives.is_empty() {
             return Some(frame(
                 "window-path-outside",
                 "roots",
                 &roots_line,
                 window.register("no-temp-and-no-c"),
                 format!(
-                    "the path is on {} and every authorized root is on {}",
+                    "the path is on {} and no authorized root is on that drive (roots are on {})",
                     drive(path),
-                    window.roots.iter().map(|root| drive(root)).collect::<Vec<_>>().join(",")
+                    drives.join(",")
                 ),
             ));
         }
