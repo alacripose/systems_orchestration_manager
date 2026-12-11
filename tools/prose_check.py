@@ -1,7 +1,9 @@
 """Run the pinned family gate over the paths this commit stages.
 
 The gate is the one source at `prose-fundamentals/tools/family_prose_gate.py`. The pin is the
-commit every CI file fetches; the sha256 below is the file at that commit. A different file is
+newest commit in the repository, by git ls-remote, and it is the commit every CI file fetches. The sha256 below
+is over this Windows checkout's CRLF bytes; the blob at the pin, which is what CI checks out, is
+`8bb8eed8415891af859c8e7e8be2db06d66bd20d44674ce7b57d2c8794e05736`. A different file is
 `prose-pin-mismatch`, a refusal, not a pass.
 """
 from __future__ import annotations
@@ -15,7 +17,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GATE = pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py")
-PIN = "2894c011b8fe180ca532de55f8ace4b495471651"
+PIN = "725f8c1ba18c7fc797c07eb842c8df91e1efaedc"
 DIGEST = "3ccba83ea946f1b6b6113418d48e58cff0c0b4697f32ce870434736de943a7d0"
 
 
