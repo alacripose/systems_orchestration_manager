@@ -75,6 +75,26 @@ pub enum Refusal {
     /// An act that could not be performed, named so the caller knows which one.
     ActFailed { act: String },
 
+    /// A page act with no permission prompt. CLIENTSIDE-1, unchanged.
+    PermissionPromptAbsent,
+    /// A page act whose target takes focus. CLIENTSIDE-2, unchanged.
+    FocusStolen,
+    /// A page act offering a single still frame. CLIENTSIDE-3, unchanged.
+    NonStreamedFormat,
+    /// No browser executable, so the page act cannot start.
+    BrowserAbsent { path: String },
+    /// The page act failed for a reason the receipt names.
+    PageFailed { detail: String },
+
+    /// A plan asked for a window, an on-screen window, or a pointer lock. No run may ask for any of them.
+    WindowRefused { detail: String },
+    /// A source act's whole-file digest is not the one its probe declared.
+    SourceDigestMismatch { path: String, expected: String, actual: String },
+    /// A source act's region is not a valid 1-based inclusive range inside the file.
+    SourceRegionInvalid { path: String, start: usize, end: usize, lines: usize },
+    /// A source act's file is not UTF-8 text, so a line region cannot be named.
+    SourceNotText { path: String },
+
 }
 
 impl Refusal {
@@ -108,6 +128,15 @@ impl Refusal {
             Refusal::AuditorInstructionOmitted { .. } => "auditor-instruction-omitted",
             Refusal::NoProbeDeclared { .. } => "no-probe-declared",
             Refusal::ActFailed { .. } => "act-failed",
+            Refusal::PermissionPromptAbsent => "permission-prompt-absent",
+            Refusal::FocusStolen => "focus-stolen",
+            Refusal::NonStreamedFormat => "non-streamed-format",
+            Refusal::BrowserAbsent { .. } => "browser-absent",
+            Refusal::PageFailed { .. } => "page-act-failed",
+            Refusal::WindowRefused { .. } => "window-refused",
+            Refusal::SourceDigestMismatch { .. } => "source-digest-mismatch",
+            Refusal::SourceRegionInvalid { .. } => "source-region-invalid",
+            Refusal::SourceNotText { .. } => "source-not-text",
 
         }
     }
@@ -160,6 +189,25 @@ impl Refusal {
                 format!("{name} has no kept probe file under probes/; a raw tool call is refused")
             }
             Refusal::ActFailed { act } => format!("{act} could not be performed"),
+            Refusal::PermissionPromptAbsent => {
+                "the act carries no permission prompt for the owner".to_string()
+            }
+            Refusal::FocusStolen => {
+                "the target takes focus; this control only drives an unfocused surface".to_string()
+            }
+            Refusal::NonStreamedFormat => {
+                "a single still frame is not a stream, so it cannot be shown".to_string()
+            }
+            Refusal::BrowserAbsent { path } => format!("no browser to launch: {path}"),
+            Refusal::PageFailed { detail } => detail.clone(),
+            Refusal::WindowRefused { detail } => detail.clone(),
+            Refusal::SourceDigestMismatch { path, expected, actual } => {
+                format!("{path} has {actual}, the probe declared {expected}")
+            }
+            Refusal::SourceRegionInvalid { path, start, end, lines } => {
+                format!("{path} has {lines} line(s); {start}..{end} is not a 1-based inclusive region")
+            }
+            Refusal::SourceNotText { path } => format!("{path} is not UTF-8 text"),
 
         }
     }
@@ -169,7 +217,7 @@ impl Refusal {
 pub type Outcome<T> = Result<T, Refusal>;
 
 /// Every refusal the framework can emit, so a test can require that each one fires.
-pub const ALL_CODES: [&str; 10] = [
+pub const ALL_CODES: [&str; 19] = [
     "python-shell-refused",
     "shell-interpolation-refused",
     "untyped-return-refused",
@@ -180,6 +228,15 @@ pub const ALL_CODES: [&str; 10] = [
     "probe-stale",
     "probe-unsigned",
     "transport-refused",
+    "permission-prompt-absent",
+    "focus-stolen",
+    "non-streamed-format",
+    "browser-absent",
+    "page-act-failed",
+    "window-refused",
+    "source-digest-mismatch",
+    "source-region-invalid",
+    "source-not-text",
 ];
 
 impl Refusal {
@@ -196,6 +253,19 @@ impl Refusal {
             Refusal::ProbeStale { started_ms: 1, expires_ms: 2 },
             Refusal::ProbeUnsigned,
             Refusal::TransportRefused { code: "tls-absent".into() },
+            Refusal::PermissionPromptAbsent,
+            Refusal::FocusStolen,
+            Refusal::NonStreamedFormat,
+            Refusal::BrowserAbsent { path: "no browser".into() },
+            Refusal::PageFailed { detail: "the page never loaded".into() },
+            Refusal::WindowRefused { detail: "headed was requested".into() },
+            Refusal::SourceDigestMismatch {
+                path: "src/x.rs".into(),
+                expected: "blake3:aa".into(),
+                actual: "blake3:bb".into(),
+            },
+            Refusal::SourceRegionInvalid { path: "src/x.rs".into(), start: 4, end: 2, lines: 3 },
+            Refusal::SourceNotText { path: "src/x.bin".into() },
         ]
     }
 }

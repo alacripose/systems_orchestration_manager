@@ -1,0 +1,8 @@
+cua-gater probe --root F:/Documents/systems_orchestration_manager --probe page_ab --ticket CLIENTSIDE-2
+
+refused window-refused headed, on-screen, click-lock requested; every run is headless and no visible window may exist
+
+exit 1
+
+No browser process was started. The historical receipt reports/page-ab.json is unchanged; this probe now exists
+only so the old A/B can never be run again.
