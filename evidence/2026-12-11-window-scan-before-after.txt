@@ -1,0 +1,14 @@
+BEFORE (evidence/2026-12-11-ratchet-selftest-198.txt):
+REFUSED   the-window-is-reached-from-one-arm-in-one-file 24 source files read; surface::run( at main.rs:209, main.rs:218, main.rs:1187
+
+AFTER (devkit-example scan, this build):
+24 source files read; the call is at main.rs:1306
+exit=0
+
+AFTER (selftest rows):
+held      the-window-is-reached-from-one-arm-in-one-file 24 source files read; the call is at main.rs:1306
+held      the-window-scan-reads-code-only    a comment and a string carrying the call are ignored; two calls in code count as 2
+
+SECOND ARM IN A SCRATCH COPY (probes/build/scratch-src):
+24 source files read; the call is at main.rs:1306, main.rs:1314
+exit=1
