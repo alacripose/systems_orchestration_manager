@@ -83,19 +83,26 @@ pub struct Act {
 }
 
 impl Act {
-    /// Check every constraint in order. The first refusal wins.
-    pub fn check(&self) -> Result<(), &'static str> {
+    /// Check the constraints a source write carries. A source write produces no frames, so the stream constraint
+    /// does not apply; the prompt, the unfocused target and the signed deadline still do, in the same order.
+    pub fn check_source(&self) -> Result<(), &'static str> {
         if !self.prompt_shown || self.prompt_text.trim().is_empty() {
             return Err("permission-prompt-absent");
         }
         if self.target.focused {
             return Err("focus-stolen");
         }
-        if !self.stream.is_live() {
-            return Err("non-streamed-format");
-        }
         if !self.deadline.is_signed() || !self.deadline.is_fresh(self.now_ms) {
             return Err("probe-stale");
+        }
+        Ok(())
+    }
+
+    /// Check every constraint in order. The first refusal wins.
+    pub fn check(&self) -> Result<(), &'static str> {
+        self.check_source()?;
+        if !self.stream.is_live() {
+            return Err("non-streamed-format");
         }
         Ok(())
     }
@@ -182,6 +189,21 @@ pub fn selftest() -> Vec<crate::adapt::Row> {
         unsigned.check() == Err("probe-stale"),
         "an-unsigned-deadline-is-stale",
         format!("{:?}", unsigned.check()),
+    ));
+
+    // A source write carries no stream, so the stream constraint is not applied to it. The deadline is.
+    let mut source = good.clone();
+    source.stream = Stream { frames: 0, sequence: 0 };
+    rows.push(require(
+        source.check_source().is_ok(),
+        "a-source-write-needs-no-stream",
+        format!("{:?}", source.check_source()),
+    ));
+    source.now_ms = 9_000;
+    rows.push(require(
+        source.check_source() == Err("probe-stale"),
+        "a-source-write-still-refuses-a-stale-probe",
+        format!("{:?}", source.check_source()),
     ));
 
     rows

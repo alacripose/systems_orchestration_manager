@@ -1,0 +1,223 @@
+{
+  "schema": "popit.cua-page-act/1",
+  "act": "page",
+  "url": "file:///F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/pages/page-act.html",
+  "mode": "headed-ab",
+  "browser_pid": 3368,
+  "viewport": [
+    640,
+    360
+  ],
+  "prompt_declared": "Allow the A/B to drive the page the old way, headed with a click, and move the pointer for a few seconds?",
+  "prompt_drawn_by_control": false,
+  "pointer_lock_requested": true,
+  "page_pointer_locked": true,
+  "page_asked_for_lock": true,
+  "page_focused": true,
+  "lock_error": null,
+  "stream": {
+    "declared_frames": 8,
+    "declared_sequence": 80,
+    "frames_received": 49,
+    "first_sequence": 80,
+    "last_sequence": 128,
+    "strictly_increasing": true
+  },
+  "deadline": {
+    "started_ms": 1796951691916,
+    "expires_ms": 1796952291916,
+    "checked_at_ms": 1796951691916,
+    "fresh": true
+  },
+  "moves_sent": 8,
+  "cdp_input_events": 8,
+  "halos": [
+    {
+      "move_index": 0,
+      "page_x": 320.0,
+      "page_y": 180.0,
+      "halo_x": 320.0,
+      "halo_y": 180.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 1,
+      "page_x": 320.0,
+      "page_y": 180.0,
+      "halo_x": 320.0,
+      "halo_y": 180.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 2,
+      "page_x": 320.0,
+      "page_y": 180.0,
+      "halo_x": 320.0,
+      "halo_y": 180.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 3,
+      "page_x": 320.0,
+      "page_y": 180.0,
+      "halo_x": 320.0,
+      "halo_y": 180.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": true
+    },
+    {
+      "move_index": 4,
+      "page_x": 320.0,
+      "page_y": 180.0,
+      "halo_x": 320.0,
+      "halo_y": 180.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 5,
+      "page_x": 320.0,
+      "page_y": 180.0,
+      "halo_x": 320.0,
+      "halo_y": 180.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 6,
+      "page_x": 320.0,
+      "page_y": 180.0,
+      "halo_x": 320.0,
+      "halo_y": 180.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 7,
+      "page_x": 320.0,
+      "page_y": 180.0,
+      "halo_x": 320.0,
+      "halo_y": 180.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    }
+  ],
+  "clip_before": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "clip_after_click": [
+    57,
+    125,
+    687,
+    475
+  ],
+  "lock_after_click": true,
+  "clip_during": [
+    [
+      57,
+      125,
+      687,
+      475
+    ],
+    [
+      57,
+      125,
+      687,
+      475
+    ],
+    [
+      57,
+      125,
+      687,
+      475
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ]
+  ],
+  "clip_after": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "pointer_before": [
+    771,
+    517
+  ],
+  "pointer_after": [
+    1065,
+    267
+  ],
+  "pointer_restored_to": [
+    771,
+    517
+  ],
+  "foreground_before": 333170,
+  "foreground_after": 3085764,
+  "hook": {
+    "installed": true,
+    "events": 215,
+    "injected": 0,
+    "moved": 211
+  },
+  "launch_hook": {
+    "installed": true,
+    "events": 363,
+    "injected": 0,
+    "moved": 342
+  },
+  "elapsed_ms": 16614,
+  "verdict": {
+    "frames_streamed": true,
+    "halo_equals_page_pointer": true,
+    "real_pointer_equal": false,
+    "clip_constant": false,
+    "clip_full_screen": false,
+    "never_asked_for_pointer_lock": false,
+    "no_window": false,
+    "foreground_unchanged": false,
+    "all_held": false
+  }
+}
