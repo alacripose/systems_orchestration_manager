@@ -1,0 +1,25 @@
+agent_god_build              refused   strings=  125 findings=  203
+civ_target                   refused   strings=  125 findings=  203
+ala-system                   refused   strings= 7781 findings= 6469
+alacripose-landing           refused   strings=  244 findings=  298
+AWA3D                        refused   strings=11236 findings=11679
+brass-meridian               refused   strings= 3775 findings= 1001
+bspt                         refused   strings=  886 findings=  518
+civilian-restore             refused   strings=27114 findings= 7408
+deadlock-classic             refused   strings= 2469 findings=  894
+income-engine                refused   strings= 1018 findings=  807
+laya-cua-agent               refused   strings=  236 findings=  297
+mako-ios6                    refused   strings=  462 findings=  474
+mc3-client13                 refused   strings=  360 findings=  460
+minidoc                      refused   strings=  216 findings=  370
+popit-blender                refused   strings= 1520 findings= 1366
+popit-shell                  refused   strings= 2709 findings= 7690
+portal-shell                 refused   strings= 1169 findings=  878
+stripe                       refused   strings=  878 findings=  676
+wayfinder-hand               refused   strings=  353 findings=  483
+Reduced_CSDK_10_F            refused   strings= 4479 findings=11116
+goose-work                   refused   strings=  872 findings= 2153
+gpui-probe                   refused   strings=  125 findings=  202
+mods                         refused   strings=  137 findings=  214
+planet-shploingus            refused   strings=17313 findings=14680
+shploingus                   refused   strings= 1851 findings= 2734
