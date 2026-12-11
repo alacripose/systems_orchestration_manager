@@ -1,0 +1,41 @@
+AGENTS.md:2: no-dash: em or en dash
+AGENTS.md:4: no-dash: em or en dash
+AGENTS.md:4: sentence-budget 20: Freebuff Chat mode renders no Projects sidebar and no session workspac
+AGENTS.md:4: sentence-budget 48: An act carried by anything other than the attested CUA driver — the ki
+AGENTS.md:4: paragraph-budget 4: Work surface: family work is not authorized outside Code mode or witho
+AGENTS.md:4: number-unsourced: 2026
+DECISIONS.md:5: no-dash: em or en dash
+DECISIONS.md:7: passive-voice: are supposed
+DECISIONS.md:7: sentence-budget 38: Source: owner, 2026-11-29, verbatim: "the bots are supposed to have th
+DECISIONS.md:7: sentence-budget 21: this is so we can have persistent civilian heroes that the player can 
+DECISIONS.md:7: number-unsourced: 2026
+DECISIONS.md:13: word: harness: Consequence: code defaults to the Debian host and refuses code. The pl
+README.md:3: number-unsourced: 2024
+README.md:5: number-unsourced: 2024
+README.md:7: passive-voice: is installed
+README.md:7: passive-voice: been captured
+README.md:7: paragraph-budget 4: Status: tooling and a local 2024 hero and ability data VPK with its ow
+README.md:7: number-unsourced: 2024
+requirements.txt:1: read-aloud: symbol: = >
+docs/BOTS.md:6: sentence-budget 19: A player can return to a resident that has already played, and that re
+docs/BOTS.md:17: passive-voice: is refused
+docs/BOTS.md:23: sentence-budget 21: Its identity is a BLAKE3 digest over the signed fields, and the player
+docs/BOTS.md:43: passive-voice: is refused
+docs/BOTS.md:43: passive-voice: is refused
+docs/BOTS.md:43: passive-voice: is refused
+docs/CSDK13.md:33: paragraph-budget 4: The release addon is a VPK built by the Source2Viewer CLI. The command
+docs/CSDK13.md:61: passive-voice: was found
+docs/CSDK13.md:67: passive-voice: was installed
+docs/CSDK13.md:67: passive-voice: been captured
+docs/CSDK13.md:67: passive-voice: was measured
+docs/CSDK13.md:67: paragraph-budget 6: CSDK13 build 6836 compiled two VData sources to code files. The 4,956,
+docs/DATA.md:3: paragraph-budget 4: The catalog holds the May 2024 sandbox as facts. It is a JSON file at 
+docs/DATA.md:3: number-unsourced: 2024
+docs/DATA.md:22: paragraph-budget 4: Stats are numbers. Ids are lowercase slugs. The checker refuses duplic
+docs/DATA.md:28: passive-voice: is copied
+docs/DATA.md:50: sentence-budget 22: The owner requires the live game's zipline ability for NPCs and troope
+docs/DATA.md:50: paragraph-budget 16: The data command merges numeric 2024 values into a current VData templ
+docs/PAYLOAD.md:26: passive-voice: are refused
+docs/PAYLOAD.md:38: number-unsourced: 256
+docs/PAYLOAD.md:51: paragraph-budget 4: Staging writes to code. Compile reads supported sources there and writ
+prose files=23 strings=2475 findings=1138 state=refused

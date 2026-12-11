@@ -1,0 +1,229 @@
+strings 751 findings 228 Counter({'evidence-missing': 149, 'passive-voice': 45, 'number-unsourced': 25, 'no-meta': 9})
+3 evidence-missing The owner asked for an audit of how the siphon bullets server side plugin works.
+4 evidence-missing The owner then asked that the audit be readable, through the family prose system
+5 no-meta This document
+5 evidence-missing This document has three parts.
+6 no-meta Part A is
+6 evidence-missing Part A is the audit in plain words.
+7 no-meta Part B is
+7 evidence-missing Part B is the evidence row that every sentence in Part A points at.
+8 no-meta Part C is
+8 evidence-missing Part C is the technical audit, kept from the first pass.
+9 no-meta Part C is
+9 passive-voice is extended
+9 evidence-missing Part C is extended with three host reads.
+10 passive-voice is dropped
+10 evidence-missing Nothing from the first pass is dropped.
+14 no-meta How to read
+14 no-meta this part
+17 evidence-missing The tag names one row in Part B.
+18 evidence-missing A row carries its kind, its site and its quote.
+19 evidence-missing The kinds are owner decision, legal requirement, technical recommendation, open 
+21 evidence-missing A plain sentence with no row would be an opinion without a place to check it.
+47 evidence-missing Take two pawns at 1000 maximum health.
+47 number-unsourced Take two pawns at 1000 maximum health.
+53 evidence-missing The permanent half changes that result.
+60 passive-voice is left
+78 passive-voice is made
+80 passive-voice is measured
+82 passive-voice are measured
+83 passive-voice are measured
+84 passive-voice are measured
+85 passive-voice are measured
+86 passive-voice was played
+87 passive-voice is described
+116 passive-voice is read
+122 passive-voice is refused
+123 passive-voice are keyed
+125 passive-voice is resolved
+137 passive-voice is unmeasured
+138 no-meta this document
+141 no-meta this document
+142 passive-voice are carried
+148 passive-voice is made
+155 evidence-missing Both files arrived in commit `90e14a6` on 2026-11-29.
+155 number-unsourced Both files arrived in commit `90e14a6` on 2026-11-29.
+156 evidence-missing No solution file, build script, test, hook, tool or document in this repository 
+157 evidence-missing The project file targets `net10.0`.
+157 number-unsourced The project file targets `net10.0`.
+158 evidence-missing It references two host assemblies through a build property with no default.
+159 evidence-missing A clone that does not pass it cannot resolve either reference.
+163 evidence-missing The repository holds one half only.
+164 evidence-missing The server half is `SiphonPlugin.cs`, running inside the Deadworks managed host.
+165 evidence-missing Every hook it overrides is a server hook.
+166 evidence-missing There is no client half in this repository.
+167 evidence-missing The client surface is the game's own item definition.
+168 evidence-missing It sits in the local 2024 reference at `artifacts/reference/2024/scripts/abiliti
+168 number-unsourced It sits in the local 2024 reference at `artifacts/reference/2024/scripts/abiliti
+169 evidence-missing The item key is `upgrade_siphon_bullets`, at line 133311.
+169 number-unsourced The item key is `upgrade_siphon_bullets`, at line 133311.
+170 evidence-missing It is a tier 4 weapon item with passive activation.
+170 number-unsourced It is a tier 4 weapon item with passive activation.
+171 passive-voice is untracked
+171 passive-voice is ignored
+171 evidence-missing The reference file is untracked, because `artifacts/` is ignored.
+172 evidence-missing The boundary sits between the networked schema fields and the engine VData.
+173 evidence-missing The plugin writes schema fields and refuses one engine modifier by name.
+174 evidence-missing Everything else about the item stays the engine's.
+178 evidence-missing The last four lines are these.
+187 evidence-missing The file has no closing brace after that line.
+188 evidence-missing The file has no trailing newline.
+189 evidence-missing The build reports four errors at `(239,29)`.
+189 number-unsourced The build reports four errors at `(239,29)`.
+190 evidence-missing The codes are `CS1026`, `CS1733`, `CS1002` and `CS1513`.
+191 evidence-missing Those four are the parser reporting one unfinished expression and an unclosed fi
+193 evidence-missing What is absent from the 239 lines:
+193 number-unsourced What is absent from the 239 lines:
+202 evidence-missing What the file would need to compile:
+204 evidence-missing The pattern expression on line 239 closed with its type and a body.
+204 number-unsourced The pattern expression on line 239 closed with its type and a body.
+206 evidence-missing A `SiphonItem` member that returns something the two call sites can pass on.
+207 evidence-missing A `SetItemStacks` member that writes the stack count.
+210 evidence-missing The two unused constants at lines 10 and 11 name the item.
+210 number-unsourced The two unused constants at lines 10 and 11 name the item.
+211 evidence-missing The unused alias at line 4 names the item schema `CCitadel_WeaponUpgrade_SiphonB
+211 number-unsourced The unused alias at line 4 names the item schema `CCitadel_WeaponUpgrade_SiphonB
+212 evidence-missing That pairing suggests `SiphonItem` looked the item up by name on the pawn.
+213 evidence-missing That is a reading of intent, not a fact from the file.
+215 evidence-missing Whether the cut is a paste truncation or a deliberate stop:
+225 evidence-missing The reading is agent interpretation.
+226 evidence-missing No author statement exists in the window.
+230 evidence-missing The player's shot is not in this repository.
+231 evidence-missing The engine resolves the bullet and applies its damage on the server.
+232 evidence-missing The engine then calls the hook below.
+233 evidence-missing The trace starts at that call.
+244 passive-voice is keyed
+248 passive-voice is written
+249 passive-voice is scheduled
+252 evidence-missing The plugin never changes the damage.
+253 evidence-missing It returns `HookResult.Continue` on every path, including the siphon path at lin
+253 number-unsourced It returns `HookResult.Continue` on every path, including the siphon path at lin
+254 evidence-missing Its effect is a maximum health move after the damage event.
+255 passive-voice are networked
+255 evidence-missing Both fields it writes are networked schema fields of `CBaseEntity`.
+256 evidence-missing The host record marks both `m_iHealth` and `m_iMaxHealth` as networked.
+260 evidence-missing There is no lifesteal computation.
+261 evidence-missing The plugin does not read the damage amount and does not read the item's values.
+262 evidence-missing The steal is a flat constant of 40 per proc.
+262 number-unsourced The steal is a flat constant of 40 per proc.
+266 passive-voice are unused
+266 evidence-missing The 2024 item's own numbers sit beside that constant and are unused:
+266 number-unsourced The 2024 item's own numbers sit beside that constant and are unused:
+270 passive-voice is used
+274 passive-voice is used
+276 evidence-missing The constant named `StealPerHit` has the value of the item's `HealthSteal`.
+277 evidence-missing It does not have the value of the item's own `StealPerHit`.
+278 evidence-missing That is a naming mismatch, recorded here as a fact about the text.
+282 evidence-missing On a kill, for the killer and the victim only:
+291 evidence-missing The 40 taken from the attacker goes nowhere.
+291 number-unsourced The 40 taken from the attacker goes nowhere.
+292 evidence-missing The victim keeps the 40 it lost.
+292 number-unsourced The victim keeps the 40 it lost.
+293 evidence-missing The attacker gets 40 back as a permanent stack.
+293 number-unsourced The attacker gets 40 back as a permanent stack.
+294 evidence-missing So the steal becomes permanent at the moment of the kill.
+296 evidence-missing On a death, for every link the dead player was holding:
+305 evidence-missing A death returns every temporary stack its owner was holding.
+306 evidence-missing It also costs two permanent stacks.
+307 evidence-missing `OnPlayerRespawned` at 160 resets `AppliedPermanent` and clears the links.
+307 number-unsourced `OnPlayerRespawned` at 160 resets `AppliedPermanent` and clears the links.
+308 evidence-missing It then re-applies the permanent amount to the new pawn.
+310 passive-voice is blocked
+312 evidence-missing The plugin refuses any modifier whose VData name contains `siphon_bullets_watche
+313 passive-voice being applied
+313 evidence-missing The host documents `Stop` as blocking the modifier from being applied.
+314 evidence-missing The plugin therefore keeps its own accounting instead of the engine's.
+315 evidence-missing The item's other modifiers are not refused.
+328 passive-voice is read
+332 evidence-missing `Api.xml` here means the host record on the server.
+333 evidence-missing It is 28,933 lines with sha256 `67cbfce1...a473`.
+333 number-unsourced It is 28,933 lines with sha256 `67cbfce1...a473`.
+334 evidence-missing The record in `artifacts/backup` is the older `v0.6.2` file.
+334 number-unsourced The record in `artifacts/backup` is the older `v0.6.2` file.
+335 evidence-missing A member absent from a record is not proof of absence from the assembly.
+336 evidence-missing The project's own documents name none of these.
+337 evidence-missing `docs/STATUS.md`, `README.md`, `AGENTS.md`, `docs/PAYLOAD.md` and `docs/CSDK13.m
+338 evidence-missing `git log --all -i --grep=siphon` returns nothing.
+342 evidence-missing Every hook in the table is a server-side override in a server host.
+343 evidence-missing No code in this repository runs on a client.
+344 evidence-missing The plugin reads no client message, no usercmd and no client-supplied number.
+345 evidence-missing The security-relevant part is identity.
+346 evidence-missing The plugin identifies a player by controller slot.
+347 evidence-missing It never clears that slot's state.
+348 evidence-missing The base class offers `OnClientDisconnect`.
+349 passive-voice is documented
+349 evidence-missing That hook is documented as keeping a player's controller and hero for a reconnec
+350 evidence-missing The plugin overrides neither disconnect hook.
+351 evidence-missing The consequence is visible in the code that runs later.
+352 evidence-missing `PawnBySlot` resolves a slot to whichever pawn holds it at that moment.
+353 evidence-missing The expiry timer carries a slot number, not an entity handle.
+354 evidence-missing A player who leaves and does not return frees the slot for someone else.
+355 evidence-missing A new player in a used slot inherits `Permanent` and any live `Links`.
+356 evidence-missing This is the trust finding.
+357 evidence-missing The plugin trusts the slot to mean one person for the whole session.
+358 evidence-missing The host gives no such guarantee across a real removal.
+359 evidence-missing The plugin asks for no identity.
+365 passive-voice are compiled
+376 passive-voice are networked
+377 passive-voice is removed
+379 passive-voice is keyed
+380 passive-voice is scheduled
+384 evidence-missing The disconnect and kill rows are the ones to act on.
+385 evidence-missing A handler on `OnClientDisconnect` would drop `states[slot]`.
+386 evidence-missing That handler would also return the slot's stolen health.
+387 evidence-missing A `Timer.Once` on the kill path would close the kill row.
+391 passive-voice were read
+391 evidence-missing Three hosts were read: two Windows installs and the Debian machine.
+399 evidence-missing The Debian read used the family devkit.
+400 evidence-missing The acts were `task-1407`, `task-1409` and `task-1411`.
+400 number-unsourced The acts were `task-1407`, `task-1409` and `task-1411`.
+401 passive-voice were executed
+401 evidence-missing All three acts were executed, each with TLS.
+402 evidence-missing The ledger rows are under `runlogs/cua-devkit/ledger.jsonl`.
+403 evidence-missing Both hosts carry the same host API record.
+410 evidence-missing The item schema the plugin writes is present in that record.
+411 evidence-missing It sits at `DeadworksManaged.Game.xml:87862`, with `m_iStacks` at `:87865`.
+411 number-unsourced It sits at `DeadworksManaged.Game.xml:87862`, with `m_iStacks` at `:87865`.
+412 evidence-missing `SetItemStacks` and `AsSchema` do not appear in `DeadworksManaged.Api.xml`.
+413 passive-voice is undocumented
+413 evidence-missing That says the call is undocumented.
+414 evidence-missing It does not say the member is absent.
+416 passive-voice be established
+418 evidence-missing Whether a complete copy of this plugin exists anywhere.
+418 evidence-missing The three plugin folders read here hold no siphon build.
+418 evidence-missing What would establish it: a wider file search on both hosts, by digest.
+420 passive-voice is written
+420 evidence-missing Whether the surviving text compiles once the missing tail is written.
+420 evidence-missing The build stops at the four syntax errors.
+420 evidence-missing What would establish it: a complete file and one build.
+422 evidence-missing What the engine does with `modifier_siphon_bullets_watcher` in this build.
+423 passive-voice are networked
+423 passive-voice was observed
+423 evidence-missing Whether the health movement lands on the client HUD.
+423 evidence-missing The fields are networked by the record.
+423 evidence-missing No client was observed.
+425 evidence-missing What `Timer.Once` does across a disconnect.
+425 evidence-missing The record says only that the callback runs once after the delay.
+425 evidence-missing The host keeps the hero, so the timer has a pawn to write to.
+427 passive-voice is intended
+427 evidence-missing Whether the kill path leak is intended.
+427 evidence-missing The code returns one stack and leaves the rest held.
+427 evidence-missing No author statement exists.
+430 passive-voice was measured
+449 evidence-missing The plugin is real enough to read and trace.
+450 evidence-missing It is not real enough to run.
+451 evidence-missing The text states a clear design: 40 maximum health per proc.
+451 number-unsourced The text states a clear design: 40 maximum health per proc.
+452 evidence-missing The other values are one proc per second and a 12 second return.
+452 number-unsourced The other values are one proc per second and a 12 second return.
+453 evidence-missing One permanent stack comes from each kill, and two are lost on each death.
+454 evidence-missing The cap is 99.
+454 number-unsourced The cap is 99.
+455 evidence-missing The two calls that would make it act have no body.
+456 evidence-missing The next act is a ticket, not an edit.
+457 evidence-missing The ticket carries four decisions.
+458 evidence-missing The first is whether the file gets its missing tail.
+459 evidence-missing The second is whether the state key becomes an identity.
+460 evidence-missing The third is whether a disconnect hook returns stolen health.
+461 evidence-missing The fourth is whether a kill schedules the rest of its link's timer.
+462 evidence-missing Each decision needs its own run.
