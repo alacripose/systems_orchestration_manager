@@ -1,0 +1,440 @@
+{
+  "counts": {
+    "current": 56,
+    "debian_not_reached": 3,
+    "missing": 1,
+    "projects": 58,
+    "stale": 1
+  },
+  "debian": [
+    {
+      "detail": "the register lives on the Debian machine; this probe reads this disk only",
+      "path": "/home/alacrity/cua-devkit",
+      "project": "debian-cua-devkit",
+      "state": "not-reached-from-this-host"
+    },
+    {
+      "detail": "the register lives on the Debian machine; this probe reads this disk only",
+      "path": "/home/alacrity/popit-driver",
+      "project": "debian-popit-driver",
+      "state": "not-reached-from-this-host"
+    },
+    {
+      "detail": "the register lives on the Debian machine; this probe reads this disk only",
+      "path": "/home/alacrity/civilian-restore",
+      "project": "debian-popit-shell",
+      "state": "not-reached-from-this-host"
+    }
+  ],
+  "office": "F:/Documents/systems_orchestration_manager",
+  "office_block": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+  "rows": [
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "AWA3D",
+      "register": "F:/Documents/AWA3D\\AGENTS.md",
+      "root": "F:/Documents/AWA3D",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "AWSO_BSPT-main",
+      "register": "C:/Users/ala/Downloads/AWSO_BSPT-main\\AGENTS.md",
+      "root": "C:/Users/ala/Downloads/AWSO_BSPT-main",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "Community_SDK_11",
+      "register": "D:/Users/alacrity/Downloads/Community SDK 11\\AGENTS.md",
+      "root": "D:/Users/alacrity/Downloads/Community SDK 11",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "Deadlock_Compiler_Assistant",
+      "register": "D:/Users/alacrity/Downloads/Deadlock Compiler Assistant Tool\\AGENTS.md",
+      "root": "D:/Users/alacrity/Downloads/Deadlock Compiler Assistant Tool",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "Project8_Staging",
+      "register": "D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging\\AGENTS.md",
+      "root": "D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "Reduced_CSDK_10_D",
+      "register": "D:/Users/alacrity/Documents/Reduced CSDK 10\\AGENTS.md",
+      "root": "D:/Users/alacrity/Documents/Reduced CSDK 10",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "Reduced_CSDK_10_F",
+      "register": "F:/Downloaded Files/Reduced CSDK 10\\AGENTS.md",
+      "root": "F:/Downloaded Files/Reduced CSDK 10",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "Reduced_CSDK_10_Staging",
+      "register": "D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging/Reduced_CSDK_10\\AGENTS.md",
+      "root": "D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging/Reduced_CSDK_10",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "Reduced_CSDK_12_D",
+      "register": "D:/Users/alacrity/Documents/Reduced_CSDK_12\\AGENTS.md",
+      "root": "D:/Users/alacrity/Documents/Reduced_CSDK_12",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "Reduced_CSDK_12_Downloads",
+      "register": "D:/Users/alacrity/Downloads/Reduced_CSDK_12\\AGENTS.md",
+      "root": "D:/Users/alacrity/Downloads/Reduced_CSDK_12",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "Reduced_CSDK_13",
+      "register": "C:/Users/ala/Downloads/Reduced_CSDK_13\\AGENTS.md",
+      "root": "C:/Users/ala/Downloads/Reduced_CSDK_13",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "agent_god_build",
+      "register": "F:/agent_god_build\\AGENTS.md",
+      "root": "F:/agent_god_build",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "agent_god_files",
+      "register": "C:/Users/ala/Documents/agent_god_files\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/agent_god_files",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "ala-system",
+      "register": "F:/Documents/ala-system\\AGENTS.md",
+      "root": "F:/Documents/ala-system",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "ala_civ_bots_prototype",
+      "register": "C:/Users/ala/Documents/ala_civ_bots_prototype\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/ala_civ_bots_prototype",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "ala_package_designer",
+      "register": "C:/Users/ala/Documents/ala_package_designer\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/ala_package_designer",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "alacripose-landing",
+      "register": "F:/Documents/alacripose-landing\\AGENTS.md",
+      "root": "F:/Documents/alacripose-landing",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "brass-meridian",
+      "register": "F:/Documents/brass-meridian\\AGENTS.md",
+      "root": "F:/Documents/brass-meridian",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "bspt",
+      "register": "F:/Documents/bspt\\AGENTS.md",
+      "root": "F:/Documents/bspt",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "citadel_compiler",
+      "register": "D:/Users/alacrity/Documents/citadel_compiler\\AGENTS.md",
+      "root": "D:/Users/alacrity/Documents/citadel_compiler",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "citadel_lua",
+      "register": "D:/Users/alacrity/Downloads/citadel_lua\\AGENTS.md",
+      "root": "D:/Users/alacrity/Downloads/citadel_lua",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "civ_target",
+      "register": "F:/civ_target\\AGENTS.md",
+      "root": "F:/civ_target",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "civilian-restore",
+      "register": "F:/Documents/civilian-restore\\AGENTS.md",
+      "root": "F:/Documents/civilian-restore",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "civilians",
+      "register": "F:/Documents/civilians\\AGENTS.md",
+      "root": "F:/Documents/civilians",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "db-mc-indev",
+      "register": "C:/Users/ala/Documents/db-mc-indev\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/db-mc-indev",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "deadlock-classic",
+      "register": "F:/Documents/deadlock-classic\\AGENTS.md",
+      "root": "F:/Documents/deadlock-classic",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "deadlock-model-forge",
+      "register": "C:/Users/ala/Documents/deadlock-model-forge\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/deadlock-model-forge",
+      "state": "current"
+    },
+    {
+      "detail": "block blake3:21c05d5ae7ca0c2737b1f49f788c957f3e3aedf07ba76e7e99436d152486c493",
+      "project": "deadlock-model-forge-bridge",
+      "register": "F:/Documents/deadlock-model-forge-bridge\\AGENTS.md",
+      "root": "F:/Documents/deadlock-model-forge-bridge",
+      "state": "stale"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "dl-enclave",
+      "register": "C:/Users/ala/Documents/dl-enclave\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/dl-enclave",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "goose-work",
+      "register": "F:/goose-work\\AGENTS.md",
+      "root": "F:/goose-work",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "gpui-probe",
+      "register": "F:/gpui-probe\\AGENTS.md",
+      "root": "F:/gpui-probe",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "income-engine",
+      "register": "F:/Documents/income-engine\\AGENTS.md",
+      "root": "F:/Documents/income-engine",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "laya-cua-agent",
+      "register": "F:/Documents/laya-cua-agent\\AGENTS.md",
+      "root": "F:/Documents/laya-cua-agent",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "mako-ios6",
+      "register": "F:/Documents/mako-ios6\\AGENTS.md",
+      "root": "F:/Documents/mako-ios6",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "mc3-client13",
+      "register": "F:/Documents/mc3-client13\\AGENTS.md",
+      "root": "F:/Documents/mc3-client13",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "minidoc",
+      "register": "F:/Documents/minidoc\\AGENTS.md",
+      "root": "F:/Documents/minidoc",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "mods",
+      "register": "F:/mods\\AGENTS.md",
+      "root": "F:/mods",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "one-lane",
+      "register": "C:/Users/ala/Documents/one-lane\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/one-lane",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "open_deadlock_core_10_D",
+      "register": "D:/Users/alacrity/Documents/open_deadlock_core\\AGENTS.md",
+      "root": "D:/Users/alacrity/Documents/open_deadlock_core",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "open_deadlock_core_11_D",
+      "register": "D:/Users/alacrity/Documents/open_deadlock_core11\\AGENTS.md",
+      "root": "D:/Users/alacrity/Documents/open_deadlock_core11",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "openlock",
+      "register": "C:/Users/ala/Documents/openlock\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/openlock",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "openlock_modern",
+      "register": "C:/Users/ala/Documents/openlock_modern\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/openlock_modern",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "planet-shploingus",
+      "register": "F:/planet-shploingus\\AGENTS.md",
+      "root": "F:/planet-shploingus",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "popit-blender",
+      "register": "F:/Documents/popit-blender\\AGENTS.md",
+      "root": "F:/Documents/popit-blender",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "popit-shell",
+      "register": "F:/Documents/popit-shell\\AGENTS.md",
+      "root": "F:/Documents/popit-shell",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "portal-shell",
+      "register": "F:/Documents/portal-shell\\AGENTS.md",
+      "root": "F:/Documents/portal-shell",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "portal_shell",
+      "register": "C:/Users/ala/Documents/portal_shell\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/portal_shell",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "secure-shell",
+      "register": "C:/Users/ala/Documents/secure-shell\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/secure-shell",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "secure_shell_v2",
+      "register": "C:/Users/ala/Documents/secure_shell_v2\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/secure_shell_v2",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "shploingus",
+      "register": "F:/shploingus\\AGENTS.md",
+      "root": "F:/shploingus",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "shploingus-clean",
+      "register": "C:/Users/ala/Documents/shploingus-clean\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/shploingus-clean",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "shploingus-game",
+      "register": "F:/shploingus-game\\AGENTS.md",
+      "root": "F:/shploingus-game",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "shploingus-mod-sources",
+      "register": "F:/shploingus-mod-sources\\AGENTS.md",
+      "root": "F:/shploingus-mod-sources",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "soul-lens",
+      "register": "C:/Users/ala/Documents/soul-lens\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/soul-lens",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "stripe",
+      "register": "F:/Documents/stripe\\AGENTS.md",
+      "root": "F:/Documents/stripe",
+      "state": "current"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "systems_orchestration_manager",
+      "register": "F:/Documents/systems_orchestration_manager\\AGENTS.md",
+      "root": "F:/Documents/systems_orchestration_manager",
+      "state": "current"
+    },
+    {
+      "detail": "no AGENTS.md at this root",
+      "project": "testport1",
+      "register": "C:/Users/ala/Documents/testport1\\AGENTS.md",
+      "root": "C:/Users/ala/Documents/testport1",
+      "state": "missing"
+    },
+    {
+      "detail": "blake3:832c7655d870ac495ac26a57f686ce6279e8276ced7f9cc070b1121b99ffadd2",
+      "project": "wayfinder-hand",
+      "register": "F:/Documents/wayfinder-hand\\AGENTS.md",
+      "root": "F:/Documents/wayfinder-hand",
+      "state": "current"
+    }
+  ],
+  "schema": "systems_orchestration_manager.fixture-check/1"
+}
