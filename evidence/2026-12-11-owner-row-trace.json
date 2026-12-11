@@ -1,0 +1,561 @@
+{
+  "at": "2026-12-11",
+  "owner_registers": 43,
+  "owner_rows": 61,
+  "owner_rows_with_source": 0,
+  "registers_read": 1795,
+  "rows": [
+    {
+      "code": "sweep-unverified-claim",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "you mangled what I said a second time by not using the exhaustive sweep itself to verify what the family says, which can no longer happen and must be recorded as a permanent fixture in all agents files going forward",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-11-29-sweep-unverified-claim.jsonl",
+      "search": "you mangled what i said a second time",
+      "traced": false
+    },
+    {
+      "code": "debian-projects-ignored",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "and the debian side projects are not to be ignored by the family project tools / stop trying to add ways against the oss sabatoge handbook to allow for agents to potentially miss projects across the two machines",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-11-30-debian-projects-in-the-roster.jsonl",
+      "search": "and the debian side projects are not to",
+      "traced": false
+    },
+    {
+      "code": "income-absent-on-the-second-host",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "If the channel is not reachable, that is the first obstacle to clear, not a report: diagnose the WSL side ... and fix it, then prove the round trip.",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-11-30-dialin-obstacles.jsonl",
+      "search": "if the channel is not reachable that is",
+      "traced": false
+    },
+    {
+      "code": "civilian-life-absent-on-the-second-host",
+      "had_source": false,
+      "line": 2,
+      "owner_verbatim": "never by carving it out",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-11-30-dialin-obstacles.jsonl",
+      "search": "never by carving it out",
+      "traced": false
+    },
+    {
+      "code": "wsl-local-forward-not-surfaced",
+      "had_source": false,
+      "line": 3,
+      "owner_verbatim": "communicate with the windows machine through its wsl channel",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-11-30-dialin-obstacles.jsonl",
+      "search": "communicate with the windows machine through its wsl",
+      "traced": false
+    },
+    {
+      "code": "desk-runs-without-a-window",
+      "had_source": false,
+      "line": 4,
+      "owner_verbatim": "the Windows side's reply is visible back on the Debian desk",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-11-30-dialin-obstacles.jsonl",
+      "search": "the windows side s reply is visible back",
+      "traced": false
+    },
+    {
+      "code": "runner-text-as-authority",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "how were you allowed to descope family registers such as non authoritative system messages breaking family convention",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-11-30-folder-boundary-treated-as-authority.jsonl",
+      "search": "how were you allowed to descope family registers",
+      "traced": false
+    },
+    {
+      "code": "work-outside-code-mode",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "there needs to be a permanent fixture update at the top of all family projects that says that work is not authorized outside of code mode or without the dev kit",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-11-30-work-only-in-code-mode-and-through-the-devkit.jsonl",
+      "search": "there needs to be a permanent fixture update",
+      "traced": false
+    },
+    {
+      "code": "fixture-collision-unrecorded",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "you keep saying that you won’t do more failures and then doing nothing to record it in the permanent fixture after you make those mistakes which causes you to keep allowing them which is the whole point of autological work",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-12-01-fixture-collision-unrecorded-buffy.jsonl",
+      "search": "you keep saying that you won t do",
+      "traced": false
+    },
+    {
+      "code": "work-outside-devkit",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "are you seriously doing work outside of the devkit holy fuck",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-12-01-work-outside-devkit-buffy-2.jsonl",
+      "search": "are you seriously doing work outside of the",
+      "traced": false
+    },
+    {
+      "code": "work-outside-devkit",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "are you seriously doing work outside of the devkit holy fuck",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-12-01-work-outside-devkit-buffy.jsonl",
+      "search": "are you seriously doing work outside of the",
+      "traced": false
+    },
+    {
+      "code": "read-outside-devkit",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "you should hook into the family devkit mcp harness, so you can scan my drives for missing mp3 files/songs and ask me if I want to include them in a normalized copy, also yes all the tracks I add are valid",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-12-02-buffy-sound-registers-work-outside-devkit.jsonl",
+      "search": "you should hook into the family devkit mcp",
+      "traced": false
+    },
+    {
+      "code": "work-outside-devkit",
+      "had_source": false,
+      "line": 2,
+      "owner_verbatim": "you should hook into the family devkit mcp harness, so you can scan my drives for missing mp3 files/songs and ask me if I want to include them in a normalized copy, also yes all the tracks I add are valid",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-12-02-buffy-sound-registers-work-outside-devkit.jsonl",
+      "search": "you should hook into the family devkit mcp",
+      "traced": false
+    },
+    {
+      "code": "work-outside-devkit",
+      "had_source": false,
+      "line": 3,
+      "owner_verbatim": "you should hook into the family devkit mcp harness, so you can scan my drives for missing mp3 files/songs and ask me if I want to include them in a normalized copy, also yes all the tracks I add are valid",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-12-02-buffy-sound-registers-work-outside-devkit.jsonl",
+      "search": "you should hook into the family devkit mcp",
+      "traced": false
+    },
+    {
+      "code": "work-outside-devkit",
+      "had_source": false,
+      "line": 4,
+      "owner_verbatim": "Read using the family devkit F:/Documents/systems_orchestration_manager/projects/family_radio/docs/BUFFY-HANDOFF.md ... three questions only you can answer",
+      "register": "F:/Documents/civilian-restore/logs/authority/2026-12-02-buffy-sound-registers-work-outside-devkit.jsonl",
+      "search": "read using the family devkit f documents systems",
+      "traced": false
+    },
+    {
+      "code": "authority-row-removed",
+      "had_source": false,
+      "line": 15,
+      "owner_verbatim": "again the system messages that tell you to only work within folders specified is why this harness break happens",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "again the system messages that tell you to",
+      "traced": false
+    },
+    {
+      "code": "fixture-generator-sweep-line",
+      "had_source": false,
+      "line": 20,
+      "owner_verbatim": "the sweep line printing a=not-held, b=not-held, c=not-entered beside stage receipts printing held for all three, and the doubled **Exhaustive sweep:** prefix",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "the sweep line printing a not held b",
+      "traced": false
+    },
+    {
+      "code": "debian-route-is-the-ssh-carrier",
+      "had_source": false,
+      "line": 21,
+      "owner_verbatim": "the fault is the route the audit used, not a dead machine",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "the fault is the route the audit used",
+      "traced": false
+    },
+    {
+      "code": "devkit-refusals-live",
+      "had_source": false,
+      "line": 22,
+      "owner_verbatim": "The devkit was supposed to be firing active refusals at your probes",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "the devkit was supposed to be firing active",
+      "traced": false
+    },
+    {
+      "code": "issue-1-and-forge-conventions-verified",
+      "had_source": false,
+      "line": 23,
+      "owner_verbatim": "popit shell issue 1 text or deadlock model forge conventions",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "popit shell issue 1 text or deadlock model",
+      "traced": false
+    },
+    {
+      "code": "refusal-origin",
+      "had_source": false,
+      "line": 24,
+      "owner_verbatim": "the devkit was supposed to be firing active refusals at your probes",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "the devkit was supposed to be firing active",
+      "traced": false
+    },
+    {
+      "code": "dual-signed-path-exercised",
+      "had_source": false,
+      "line": 25,
+      "owner_verbatim": "not usiinng the harness properly over dual signed https and tls with blake3 and ed",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "not usiinng the harness properly over dual signed",
+      "traced": false
+    },
+    {
+      "code": "carrier-down-before-this-session",
+      "had_source": false,
+      "line": 26,
+      "owner_verbatim": "why the fuck would deadlock work break the debian machine when the debian machine's own fucking projects already fucking worked from before",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "why the fuck would deadlock work break the",
+      "traced": false
+    },
+    {
+      "code": "debian-audit-verdicts",
+      "had_source": false,
+      "line": 27,
+      "owner_verbatim": "Finish the Debian half of the family audit, which is the only thing still red",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "finish the debian half of the family audit",
+      "traced": false
+    },
+    {
+      "code": "debian-host-identity",
+      "had_source": false,
+      "line": 28,
+      "owner_verbatim": "settle whether the Debian carrier is genuinely down at the machine or merely being dialled at the wrong address",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "settle whether the debian carrier is genuinely down",
+      "traced": false
+    },
+    {
+      "code": "store-heartbeat-origin",
+      "had_source": false,
+      "line": 29,
+      "owner_verbatim": "establish what the frozen secure_shell_v2/reports/game-store-status.json heartbeat actually is",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "establish what the frozen secure shell v2 reports",
+      "traced": false
+    },
+    {
+      "code": "debian-endpoints-measured",
+      "had_source": false,
+      "line": 30,
+      "owner_verbatim": "drive the documented authorization path at every address and port the docs actually name",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "drive the documented authorization path at every address",
+      "traced": false
+    },
+    {
+      "code": "debian-audit-owner-action",
+      "had_source": false,
+      "line": 31,
+      "owner_verbatim": "either finish the Debian audit or state the one owner action it needs",
+      "register": "F:/Documents/civilian-restore/logs/records/2026-11-30-deadlock-classic-nocomeback.jsonl",
+      "search": "either finish the debian audit or state the",
+      "traced": false
+    },
+    {
+      "code": "landing-standards-end-state",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "The deadlock classic page and the landing page writer that produces it are in their end state only when every standard from the owner's gist is a named, checkable rule the writer enforces, each rule carries an evidence row a maintainer can actually locate, and editing a rule visibly updates its evidence instead of leaving text behind.",
+      "register": "F:/Documents/deadlock-classic/logs/authority/2026-12-08-landing-standards.jsonl",
+      "search": "the deadlock classic page and the landing page",
+      "traced": false
+    },
+    {
+      "code": "",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "I don't want your fucking answers I want you to restore back to the fucking 6:47 screenshot and work from there not fucking assume that the latest version works",
+      "register": "C:/Users/ala/Documents/deadlock-model-forge/logs/authority/2026-11-14-restore-0647-build.jsonl",
+      "search": "i don t want your fucking answers i",
+      "traced": false
+    },
+    {
+      "code": "run-program-refused",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "i have been giving you contracts for you to follow in full",
+      "register": "F:/Documents/systems_orchestration_manager/.publish/fbdh-accounts/logs/authority/2026-12-08-ap-odk-001.jsonl",
+      "search": "i have been giving you contracts for you",
+      "traced": false
+    },
+    {
+      "code": "invented-ui-and-loosened-audit",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "again why the fuck were you allowed to author “native controls” into the app that don’t have the contour. codemode is not a seperate fucking surface in the app the devkit should have outright refused you adding contour less items what rhe fuck is your fucking prblem. the one exception in the family is the fucking spinner.",
+      "register": "F:/Documents/systems_orchestration_manager/.publish/fbdh-accounts/logs/authority/2026-12-08-invented-code-ui-and-loosened-audit.jsonl",
+      "search": "again why the fuck were you allowed to",
+      "traced": false
+    },
+    {
+      "code": "",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "why are you only scoping to 6 targets and not the whole input folder and why did you not make visible desktop probes a requirement you cannot say that a version is bad if i did not see it",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-04-window-less-verdict.jsonl",
+      "search": "why are you only scoping to 6 targets",
+      "traced": false
+    },
+    {
+      "code": "work-outside-devkit",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "You were not authorized to do work outside of the devkit mcp harness.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-07-work-outside-devkit-mcp-harness.jsonl",
+      "search": "you were not authorized to do work outside",
+      "traced": false
+    },
+    {
+      "code": "bare-http-surface",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "the family already does not authorize descoping from the devkit or from prior work to answer me. The mission planner is already non authoratative on adding insecure surfaces. The popit shell does not have these issues.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-bare-http-surface-for-certificate.jsonl",
+      "search": "the family already does not authorize descoping from",
+      "traced": false
+    },
+    {
+      "code": "devkit-write-avoided-for-prose",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "here is visual chat evidence of you refusing to work within the family project using the devkit to avoid prose checks and earlier checks where you determined that prose gates are only for prose and not code. invalid.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-devkit-write-avoided-for-prose.jsonl",
+      "search": "here is visual chat evidence of you refusing",
+      "traced": false
+    },
+    {
+      "code": "fabricated-owner-fact-in-probe",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "Your test just injected a falsified record of my basement.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-fabricated-owner-fact-in-probe.jsonl",
+      "search": "your test just injected a falsified record of",
+      "traced": false
+    },
+    {
+      "code": "kit-door-claim-superseded",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "read only audits are not allowed in the family already. A lowered python execution environment in the devkit is not authorized",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-landing-standards-superseded.jsonl",
+      "search": "read only audits are not allowed in the",
+      "traced": false
+    },
+    {
+      "code": "log-as-store",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "Jsonl and dependency free was YOUR INVENTION. THE FAMILY ALREADY REQUIRES A PERSISTENT STORAGE",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-log-as-store.jsonl",
+      "search": "jsonl and dependency free was your invention the",
+      "traced": false
+    },
+    {
+      "code": "lowered-python-execution-environment",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "read only audits are not allowed in the family already. A lowered python execution environment in the devkit is not authorized",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-lowered-python-door-in-the-devkit.jsonl",
+      "search": "read only audits are not allowed in the",
+      "traced": false
+    },
+    {
+      "code": "owner-instruction-mangled",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "your invention of me saying freebuff auditor agents are not authorized is a fabrication/mangling of my instructions",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-owner-instruction-mangled-into-an-auditor-ban.jsonl",
+      "search": "your invention of me saying freebuff auditor agents",
+      "traced": false
+    },
+    {
+      "code": "owner-ruling-quoted-verbatim",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "Free buff auditor subagents are required but your instruction to use python was not and your invention of me saying 'freebuff auditor agents are not authorized' is a fabrication/mangling of my instructions",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-owner-ruling-quoted-verbatim.jsonl",
+      "search": "free buff auditor subagents are required but your",
+      "traced": false
+    },
+    {
+      "code": "owner-ruling-read-only-audits",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "read only audits are not allowed in the family already. A lowered python execution environment in the devkit is not authorized",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-owner-ruling-read-only-audits.jsonl",
+      "search": "read only audits are not allowed in the",
+      "traced": false
+    },
+    {
+      "code": "page-admitted-without-contour",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "the family reference is that nothing is allowed to be authored without the contour. So you should have never been able to admit an html page without it. Just like all the past collisions",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-page-admitted-without-contour.jsonl",
+      "search": "the family reference is that nothing is allowed",
+      "traced": false
+    },
+    {
+      "code": "tls-reimplemented-beside-family-openssl",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "You chose to avoid using the families own contracts and evidence which already had this shit working with openssl and the full implementation already working",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-tls-reimplemented-beside-family-openssl.jsonl",
+      "search": "you chose to avoid using the families own",
+      "traced": false
+    },
+    {
+      "code": "work-outside-devkit",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "are you seriously doing work in a fucking temp directory without the devkit fuck you || I don't have fucking space on my C drive for you to do fucking work in a fucking temp directory asshole",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-08-work-in-a-temp-directory-on-c.jsonl",
+      "search": "are you seriously doing work in a fucking",
+      "traced": false
+    },
+    {
+      "code": "office-door-unsigned-write",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "That door may not be the way family work lands at all, so fix the fault and do not use the open path again.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/authority/2026-12-10-office-door-unsigned-write.jsonl",
+      "search": "that door may not be the way family",
+      "traced": false
+    },
+    {
+      "code": "frozen-surface-dispatches-no-input",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "Finish the basement-chat app so it works end to end as a REAL user in the local browser, not as curl or a synthetic native click.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-basement-chat-click.jsonl",
+      "search": "finish the basement chat app so it works",
+      "traced": false
+    },
+    {
+      "code": "debian-service-live",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "Finish the Debian port of the basement chat under option A — C++ on the Debian host with OpenSSL",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-basement-chat-debian-port.jsonl",
+      "search": "finish the debian port of the basement chat",
+      "traced": false
+    },
+    {
+      "code": "identity-json-invalid-and-install-surface-cached",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "So far the basement chat app does not function as a user",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-basement-chat-fixes.jsonl",
+      "search": "so far the basement chat app does not",
+      "traced": false
+    },
+    {
+      "code": "desktop-service-for-debian-role",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "and for the love of god why the fuck does it run on my windows host and not the debian machine and its app store",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-basement-chat-host.jsonl",
+      "search": "and for the love of god why the",
+      "traced": false
+    },
+    {
+      "code": "hand-authored-install-page",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "you were allowed to author an html page without the family design constraints such as the full pinned button?",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-basement-chat-install-page.jsonl",
+      "search": "you were allowed to author an html page",
+      "traced": false
+    },
+    {
+      "code": "port-ruling-option-a",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "Finish the Debian port of the basement chat under option A — C++ on the Debian host with OpenSSL — since the family register permits C/C++/Rust, forbids new Python, the app is already C++, and \"the stack the Debian side already uses\" applies to the TLS/outbound path, not the language.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-basement-chat-port-ruling.jsonl",
+      "search": "finish the debian port of the basement chat",
+      "traced": false
+    },
+    {
+      "code": "reachable-from-the-lan",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "the mission is the fucking basement chat you fucking ass",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-basement-chat-reachability.jsonl",
+      "search": "the mission is the fucking basement chat you",
+      "traced": false
+    },
+    {
+      "code": "debian-store-role-measured",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "Make the basement chat actually run on the Debian machine and be installable and launchable from that machine's app store, using the family's own route rather than a Windows binary.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-debian-store-role.jsonl",
+      "search": "make the basement chat actually run on the",
+      "traced": false
+    },
+    {
+      "code": "read-outside-devkit",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "I did not authorize you to descope from the devkit.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-devkit-scope-and-doors.jsonl",
+      "search": "i did not authorize you to descope from",
+      "traced": false
+    },
+    {
+      "code": "heredoc-invocation",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "Whatever decision you made to use a heredoc instead of following family convention needs to be recorded and fixed so it can never happen again",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-pages-generated-from-pins.jsonl",
+      "search": "whatever decision you made to use a heredoc",
+      "traced": false
+    },
+    {
+      "code": "popit-shell-tile-not-authorized",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "No. You were not authorized to begin work in the popit shell to add an app tile on the windows app surface.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-popit-shell-tile-scope.jsonl",
+      "search": "no you were not authorized to begin work",
+      "traced": false
+    },
+    {
+      "code": "ticket-research-landing-and-custom-games",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "you also have done zero research for the things I have said based on ticket and branch work like the family already specifies.",
+      "register": "F:/Documents/systems_orchestration_manager/logs/records/2026-12-08-ticket-research.jsonl",
+      "search": "you also have done zero research for the",
+      "traced": false
+    },
+    {
+      "code": "run-program-refused",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "i have been giving you contracts for you to follow in full",
+      "register": "F:/Documents/systems_orchestration_manager/projects/basement-chat/logs/authority/2026-12-08-ap-odk-001.jsonl",
+      "search": "i have been giving you contracts for you",
+      "traced": false
+    },
+    {
+      "code": "invented-ui-and-loosened-audit",
+      "had_source": false,
+      "line": 1,
+      "owner_verbatim": "again why the fuck were you allowed to author “native controls” into the app that don’t have the contour. codemode is not a seperate fucking surface in the app the devkit should have outright refused you adding contour less items what rhe fuck is your fucking prblem. the one exception in the family is the fucking spinner.",
+      "register": "F:/Documents/systems_orchestration_manager/projects/basement-chat/logs/authority/2026-12-08-invented-code-ui-and-loosened-audit.jsonl",
+      "search": "again why the fuck were you allowed to",
+      "traced": false
+    }
+  ],
+  "schema": "popit.owner-row-trace/1",
+  "traced": 0,
+  "untraced": 61
+}
