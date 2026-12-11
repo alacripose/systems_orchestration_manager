@@ -2695,7 +2695,7 @@ static std::string tool_call(const std::string& name, const std::string& args_js
 // The model's own view of itself: one name, and a state it picks for each call. Without this in the request
 // the model invents a name of its own (measured: it signed "Halvard" while every row said Buffy).
 static const char* kStateRule =
-    "This harness does not choose a name, does not change one, and does not record one from you. Begin every "
+    "Your name is your own: you may choose it and change it. You chose Marlowe. Begin every "
     "sentence that comes before a tool call with one state in square "
     "brackets, chosen by you for that call, for example [Anxious]. Begin the sentence after a result the same "
     "way. Use only these labels: Mad (Hurt, Hostile, Angry, Rage, Hateful, Critical); Scared (Rejected, "
