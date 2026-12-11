@@ -1127,8 +1127,10 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
     // runs the read-only subcommands only, and skips the flags that take a value so the subcommand is the
     // first argument that is neither a flag nor a flag value.
     if base.starts_with("git") {
-        const READ_ONLY: [&str; 9] = ["rev-parse", "status", "log", "show", "diff", "ls-files",
-            "cat-file", "describe", "for-each-ref"];
+        // `ls-remote` is here because it only reads: it asks a remote for its refs and writes nothing, local or
+        // remote. `repo-check` needs it to prove that a family repository answers without credentials.
+        const READ_ONLY: [&str; 10] = ["rev-parse", "status", "log", "show", "diff", "ls-files",
+            "cat-file", "describe", "for-each-ref", "ls-remote"];
         let mut index = 0;
         let mut subcommand: Option<&str> = None;
         while index < args.len() {
