@@ -9,7 +9,8 @@ B=${B:-https://127.0.0.1:8443}
 SECRET=${SECRET:-/srv/basement-chat/secret}
 K="$SECRET/bridge-private-key.pem"
 FP=$(openssl pkey -in "$K" -pubout -outform DER 2>/dev/null | sha256sum | cut -d' ' -f1)
-WORK=${WORK:-/tmp/collab-marlowe}
+# A named work folder on the host, not a temp path: path-rule refuses /tmp in an act script.
+WORK=${WORK:-$HOME/collab-marlowe}
 mkdir -p "$WORK"
 
 signed() {

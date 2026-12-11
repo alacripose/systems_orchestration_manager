@@ -14,15 +14,15 @@ sys.path.insert(0, str(ROOT))
 
 from devkit.dispatch import Dispatch  # noqa: E402
 
-ROW = "logs/authority/2026-12-11-prose-repo-private-invented.jsonl"
 SOURCE = ROOT / "probes" / "build" / "prose-pin-row" / "row.jsonl"
 
 
 def main() -> int:
-    content = SOURCE.read_text(encoding="utf-8")
+    source = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else SOURCE
+    content = source.read_text(encoding="utf-8")
     row = json.loads(content.strip())
     door = Dispatch(ROOT)
-    answer = door.call("write_file", {"path": ROW, "content": content})
+    answer = door.call("write_file", {"path": row["record"], "content": content})
     print(json.dumps({"write": answer, "code": row["code"],
                       "signed_claim_digest": row["signed_claim_digest"],
                       "signers": row["signers"]}, indent=1))
