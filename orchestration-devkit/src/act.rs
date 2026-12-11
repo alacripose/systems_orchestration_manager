@@ -550,6 +550,302 @@ pub fn write_with_proof(path: &str, content: &str, ticket: &str, proof: &str) ->
     answer
 }
 
+/// The claim a caller signs for a removal: the exact string `remove_with_proof` compares.
+///
+/// The digest is the BLAKE3 of the bytes about to be removed, so a receipt for another file, other
+/// bytes or another ticket is refused rather than filed. A removal that leaves no record is the
+/// deletion-shaped version of an unsigned write.
+pub fn claim_for_remove(path: &str, digest: &str, ticket: &str) -> String {
+    format!("remove|{path}|{digest}|{ticket}")
+}
+
+/// The claim for removing the file at `path`, read through the door's own boundary first.
+pub fn claim_for_delete(path: &str, ticket: &str) -> Result<String, String> {
+    let target = inside(path, ticket)?;
+    let bytes = std::fs::read(&target).map_err(|error| format!("remove-absent: {error}"))?;
+    Ok(claim_for_remove(&target.display().to_string(), &digest_of(&bytes), ticket))
+}
+
+/// Remove one file as an act, with the ticket and a dual-signed envelope over what is removed.
+///
+/// Refusals, each by name: `act-not-ticketed`, the scope codes from `inside`, `remove-wildcard-refused`,
+/// `remove-tree-refused`, `scope-declaration-immutable`, `remove-absent`, `receipt-absent`, every
+/// `envelope::verify` code, `receipt-not-this-delete`, `remove-failed`.
+///
+/// One path per act. There is no wildcard and no tree: a directory has to be named file by file, so
+/// no single act can take a subtree nobody listed.
+pub fn remove_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return refusal_value(refusal);
+    }
+    if path.contains('*') || path.contains('?') {
+        return json!({ "held": false, "refusal": "remove-wildcard-refused",
+                       "detail": format!("{path} names a pattern; a removal names one path") });
+    }
+    let target = match inside(path, ticket) {
+        Ok(target) => target,
+        Err(refusal) => return refusal_value(refusal),
+    };
+    if target.is_dir() {
+        return json!({ "held": false, "refusal": "remove-tree-refused",
+                       "path": target.display().to_string(),
+                       "detail": "a directory is a tree; its files are named one act each" });
+    }
+    if is_scope_file(&target.display().to_string()) {
+        return json!({ "held": false, "refusal": "scope-declaration-immutable",
+                       "detail": "the declared scope is owner-authored; it is not removed by an act" });
+    }
+    let bytes = match std::fs::read(&target) {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            return json!({ "held": false, "refusal": "remove-absent",
+                           "path": target.display().to_string(), "detail": format!("{error}") })
+        }
+    };
+    let digest = digest_of(&bytes);
+    let claim = claim_for_remove(&target.display().to_string(), &digest, ticket);
+    if proof.trim().is_empty() {
+        return json!({ "held": false, "refusal": "receipt-absent",
+                       "detail": "a removal needs --proof <envelope>: two distinct keys over path, digest and ticket" });
+    }
+    let text = if proof.trim_start().starts_with('{') {
+        proof.to_string()
+    } else {
+        match std::fs::read_to_string(proof) {
+            Ok(text) => text,
+            Err(error) => {
+                return json!({ "held": false, "refusal": "envelope-absent",
+                               "detail": format!("{proof}: {error}") })
+            }
+        }
+    };
+    let envelope: crate::envelope::Envelope = match serde_json::from_str(&text) {
+        Ok(envelope) => envelope,
+        Err(_) => return json!({ "held": false, "refusal": "envelope-malformed" }),
+    };
+    let verified = match crate::envelope::verify(&envelope) {
+        Ok(detail) => detail,
+        Err(code) => {
+            return json!({ "held": false, "refusal": code,
+                           "detail": "the envelope did not verify against its two keys" })
+        }
+    };
+    if envelope.claim != claim {
+        return json!({ "held": false, "refusal": "receipt-not-this-delete",
+                       "detail": "the signed claim is not this path, this digest and this ticket" });
+    }
+    match std::fs::remove_file(&target) {
+        Ok(()) => json!({
+            "held": true,
+            "refusal": Value::Null,
+            "path": target.display().to_string(),
+            "bytes": bytes.len(),
+            "digest": digest,
+            "ticket": ticket,
+            "receipt": { "claim": claim, "verified": verified, "signers": envelope.signers.len() },
+        }),
+        Err(error) => json!({ "held": false, "refusal": "remove-failed",
+                              "path": target.display().to_string(), "detail": format!("{error}") }),
+    }
+}
+
+/// Prove each removal refusal fires. A check that cannot fail is not a check.
+pub fn remove_selftest() -> Vec<crate::envelope::CheckRow> {
+    let row = |state: &'static str, check: &'static str, detail: String| crate::envelope::CheckRow {
+        state, check, detail,
+    };
+    let mut rows = Vec::new();
+    let unticketed = remove_with_proof("README.md", "", "");
+    rows.push(match unticketed["refusal"].as_str() {
+        Some("act-not-ticketed") => row("held", "remove-needs-a-ticket", "refused act-not-ticketed".into()),
+        other => row("refused", "remove-needs-a-ticket", format!("answered {:?}", other)),
+    });
+    let wildcard = remove_with_proof("probes/*.md", "T-SELFTEST@systems_orchestration_manager", "");
+    rows.push(match wildcard["refusal"].as_str() {
+        Some("remove-wildcard-refused") => {
+            row("held", "remove-wildcard-refused", "a pattern is refused by name".into())
+        }
+        other => row("refused", "remove-wildcard-refused", format!("answered {:?}", other)),
+    });
+    let tree = remove_with_proof("orchestration-devkit/src", "T-SELFTEST@systems_orchestration_manager", "");
+    rows.push(match tree["refusal"].as_str() {
+        Some("remove-tree-refused") => {
+            row("held", "remove-tree-refused", "a directory is refused by name".into())
+        }
+        other => row("refused", "remove-tree-refused", format!("answered {:?}", other)),
+    });
+    let scope = remove_with_proof("orchestration-devkit/scope/projects.json",
+                                 "T-SELFTEST@systems_orchestration_manager", "");
+    rows.push(match scope["refusal"].as_str() {
+        Some("scope-declaration-immutable") => row("held", "remove-scope-immutable",
+                                                   "the declared scope is not removable".into()),
+        other => row("refused", "remove-scope-immutable", format!("answered {:?}", other)),
+    });
+    let missing = remove_with_proof("orchestration-devkit/does-not-exist.md",
+                                   "T-SELFTEST@systems_orchestration_manager", "");
+    rows.push(match missing["refusal"].as_str() {
+        Some("remove-absent") => row("held", "remove-absent", "a missing file is refused by name".into()),
+        other => row("refused", "remove-absent", format!("answered {:?}", other)),
+    });
+    rows
+}
+
+/// One named path's digest, as a removal list carries it.
+pub struct ListedPath {
+    pub path: String,
+    pub digest: String,
+    pub bytes: usize,
+}
+
+/// The claim a caller signs for a list-shaped removal: every named path with its own digest.
+pub fn claim_for_remove_list(list_digest: &str, entries: &[ListedPath], ticket: &str) -> String {
+    let mut named: Vec<String> = entries
+        .iter()
+        .map(|entry| format!("{}={}", entry.path, entry.digest))
+        .collect();
+    named.sort();
+    format!("remove-list|{list_digest}|{}|{ticket}", named.join(";"))
+}
+
+/// Read one removal list: one path per line, `#` comments, nothing else. A line that names a
+/// pattern, a directory or a path outside the ticket's scope is refused before any file is read.
+pub fn list_paths(list: &str, ticket: &str) -> Result<(String, Vec<ListedPath>), String> {
+    let text = std::fs::read_to_string(list)
+        .map_err(|error| format!("remove-list-unreadable: {list}: {error}"))?;
+    let mut entries = Vec::new();
+    for (number, line) in text.lines().enumerate() {
+        let trimmed = line.trim();
+        if trimmed.is_empty() || trimmed.starts_with('#') {
+            continue;
+        }
+        if trimmed.contains('*') || trimmed.contains('?') {
+            return Err(format!("remove-list-path-refused: line {} names a pattern", number + 1));
+        }
+        let target = inside(trimmed, ticket)
+            .map_err(|refusal| format!("remove-list-path-refused: line {} {refusal}", number + 1))?;
+        if target.is_dir() {
+            return Err(format!("remove-list-path-refused: line {} names a directory", number + 1));
+        }
+        if is_scope_file(&target.display().to_string()) {
+            return Err(format!("remove-list-path-refused: line {} names the declared scope",
+                                number + 1));
+        }
+        let bytes = std::fs::read(&target)
+            .map_err(|_| format!("remove-list-missing: line {} names {} which is absent",
+                                 number + 1, target.display()))?;
+        entries.push(ListedPath {
+            path: target.display().to_string(),
+            digest: digest_of(&bytes),
+            bytes: bytes.len(),
+        });
+    }
+    if entries.is_empty() {
+        return Err("remove-list-empty: no path was named".to_string());
+    }
+    Ok((digest_of(text.as_bytes()), entries))
+}
+
+/// Remove an explicit list of files as one act, with one envelope over every path and its digest.
+///
+/// All or nothing: every path is checked before the first file goes, so a list with one absent path
+/// removes nothing and says which line failed. Refusals: `remove-list-unreadable`,
+/// `remove-list-path-refused`, `remove-list-missing`, `remove-list-empty`, `act-not-ticketed`,
+/// `receipt-absent` (which also returns the claim to sign), the `envelope::verify` codes,
+/// `receipt-not-this-list`, `remove-list-partial`.
+/// The claim for one list, unescaped, so a signer takes the exact bytes the door will compare.
+pub fn remove_list_claim(list: &str, ticket: &str) -> Result<String, String> {
+    ticketed(ticket)?;
+    let (list_digest, entries) = list_paths(list, ticket)?;
+    Ok(claim_for_remove_list(&list_digest, &entries, ticket))
+}
+
+pub fn remove_list_with_proof(list: &str, ticket: &str, proof: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return refusal_value(refusal);
+    }
+    let (list_digest, entries) = match list_paths(list, ticket) {
+        Ok(pair) => pair,
+        Err(refusal) => return refusal_value(refusal),
+    };
+    let claim = claim_for_remove_list(&list_digest, &entries, ticket);
+    let counted = entries.len();
+    if proof.trim().is_empty() {
+        return json!({ "held": false, "refusal": "receipt-absent",
+                       "detail": "sign this claim with two distinct keys and pass it as --proof",
+                       "claim": claim, "paths": counted });
+    }
+    let text = if proof.trim_start().starts_with('{') {
+        proof.to_string()
+    } else {
+        match std::fs::read_to_string(proof) {
+            Ok(text) => text,
+            Err(error) => {
+                return json!({ "held": false, "refusal": "envelope-absent",
+                               "detail": format!("{proof}: {error}") })
+            }
+        }
+    };
+    let envelope: crate::envelope::Envelope = match serde_json::from_str(&text) {
+        Ok(envelope) => envelope,
+        Err(_) => return json!({ "held": false, "refusal": "envelope-malformed" }),
+    };
+    let verified = match crate::envelope::verify(&envelope) {
+        Ok(detail) => detail,
+        Err(code) => {
+            return json!({ "held": false, "refusal": code,
+                           "detail": "the envelope did not verify against its two keys" })
+        }
+    };
+    if envelope.claim != claim {
+        return json!({ "held": false, "refusal": "receipt-not-this-list",
+                       "detail": "the signed claim is not this list, these digests and this ticket" });
+    }
+    let mut removed = Vec::new();
+    for entry in &entries {
+        match std::fs::remove_file(&entry.path) {
+            Ok(()) => removed.push(json!({ "path": entry.path, "digest": entry.digest,
+                                           "bytes": entry.bytes })),
+            Err(error) => {
+                return json!({ "held": false, "refusal": "remove-list-partial",
+                               "detail": format!("{}: {error}", entry.path),
+                               "removed": removed, "of": counted });
+            }
+        }
+    }
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "list": list,
+        "list_digest": list_digest,
+        "removed": removed,
+        "count": counted,
+        "ticket": ticket,
+        "receipt": { "claim": claim, "verified": verified, "signers": envelope.signers.len() },
+    })
+}
+
+/// Prove the list-shaped removal refusals fire.
+pub fn remove_list_selftest() -> Vec<crate::envelope::CheckRow> {
+    let row = |state: &'static str, check: &'static str, detail: String| crate::envelope::CheckRow {
+        state, check, detail,
+    };
+    let mut rows = Vec::new();
+    let absent = remove_list_with_proof("F:/Documents/systems_orchestration_manager/no-such-list.txt",
+                                        "T-SELFTEST@systems_orchestration_manager", "");
+    rows.push(match absent["refusal"].as_str() {
+        Some("remove-list-unreadable") => row("held", "remove-list-unreadable",
+                                              "a missing list is refused by name".into()),
+        other => row("refused", "remove-list-unreadable", format!("answered {other:?}")),
+    });
+    let unticketed = remove_list_with_proof("probes/list.txt", "", "");
+    rows.push(match unticketed["refusal"].as_str() {
+        Some("act-not-ticketed") => row("held", "remove-list-needs-a-ticket",
+                                        "refused act-not-ticketed".into()),
+        other => row("refused", "remove-list-needs-a-ticket", format!("answered {other:?}")),
+    });
+    rows
+}
+
 /// The files allowed to call the unsigned writer, each because the bytes are the kit's own.
 const KIT_EMITTERS: [&str; 3] = ["main.rs", "sweep.rs", "act.rs"];
 
