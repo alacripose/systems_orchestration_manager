@@ -153,6 +153,7 @@ pub struct Verdict {
     pub never_asked_for_pointer_lock: bool,
     pub no_window: bool,
     pub halo_painted: bool,
+    pub endpoint_class: String,
     pub foreground_unchanged: bool,
     pub all_held: bool,
 }
@@ -441,10 +442,12 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
         never_asked_for_pointer_lock: never_asked,
         no_window: receipt.windows_visible == 0,
         halo_painted: false,
+        endpoint_class: String::new(),
         foreground_unchanged: receipt.foreground_before == receipt.foreground_after,
         all_held: false,
     };
     let mut verdict = verdict;
+    verdict.endpoint_class = receipt.halo.endpoint_class.clone();
     verdict.halo_painted = receipt.halo.surface_created
         && !receipt.halo.screenshot_digest.is_empty()
         && receipt.halo.click_through
@@ -669,11 +672,41 @@ fn session(
         selected: false,
     };
     halo_surface.place(&test_halo)?;
-    let screenshot = root.join("projects/cua_clientside_control/reports/halo-surface.bmp");
-    halo_surface.screenshot_surface(&screenshot)?;
+    let desktop = root.join("projects/cua_clientside_control/reports/halo-desktop.bmp");
+    let surface = root.join("projects/cua_clientside_control/reports/halo-surface.bmp");
+    halo_surface.screenshot(&desktop, click_x, click_y)?;
+    halo_surface.screenshot_surface(&surface)?;
     halo_surface.click_test(click_x, click_y)?;
     let mut halo_receipt = halo_surface.close();
     halo_receipt.normal_windows_from_run = windows_visible;
+    halo_receipt.start_pointer = pointer_before;
+    halo_receipt.start_foreground = foreground_before as isize;
+    halo_receipt.end_pointer = pointer_after;
+    halo_receipt.end_foreground = foreground_after as isize;
+    halo_receipt.foreign_moves = hook_delta.moved;
+    let samples_hold = halo_receipt
+        .samples
+        .iter()
+        .all(|s| s.pointer == pointer_before && s.foreground == foreground_before as isize);
+    halo_receipt.endpoint_class = if pointer_before == pointer_after
+        && foreground_before == foreground_after
+        && hook_delta.moved == 0
+        && samples_hold
+    {
+        "undisturbed".into()
+    } else {
+        "disturbed-by-owner".into()
+    };
+    halo_receipt.endpoint_evidence = format!(
+        "start_pointer={:?} end_pointer={:?} start_foreground={} end_foreground={} \
+         placements_sampled={} foreign_moves={}",
+        pointer_before,
+        pointer_after,
+        foreground_before,
+        foreground_after,
+        halo_receipt.samples.len(),
+        hook_delta.moved
+    );
 
     // Ask the browser to close. It may not answer; the caller kills the child either way.
     let _ = cdp.call("Browser.close", json!({}));
@@ -730,6 +763,7 @@ fn session(
             never_asked_for_pointer_lock: false,
             no_window: false,
             halo_painted: false,
+            endpoint_class: String::new(),
             foreground_unchanged: false,
             all_held: false,
         },
