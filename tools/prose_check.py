@@ -15,8 +15,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GATE = pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py")
-PIN = "d38f1e81b8fe180ca532de55f8ace4b495471651"
-DIGEST = "3baf13626bab9e9925fa696782cf90b631ee97bf98bb8a5735880afe4a0b2dd9"
+PIN = "2894c011b8fe180ca532de55f8ace4b495471651"
+DIGEST = "3ccba83ea946f1b6b6113418d48e58cff0c0b4697f32ce870434736de943a7d0"
 
 
 def main(argv=None) -> int:
