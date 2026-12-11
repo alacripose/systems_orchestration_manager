@@ -24,10 +24,11 @@ permissions:
 
 env:
   # The gate of record, pinned by commit sha so a branch move cannot change it.
-  # This is the one gate of record. aaa0d0e carries the six rules the 2026-12-11 audit
-  # found absent, the registry at fundamentals.json, and the paragraph, table, quote and
-  # fixture fixes. Every project pins this commit and checks the file digest.
-  PROSE_PIN: aaa0d0e4fc70378b911df2b638054081850a9a4a
+  # This is the one gate of record. d38f1e8 carries the fixture owner-canon and
+  # generated-audit-structure correction, the registry at fundamentals.json, and the
+  # paragraph, table, quote and fixture fixes. Every project pins this commit and
+  # checks the file digest.
+  PROSE_PIN: d38f1e81b8fe180ca532de55f8ace4b495471651
   BRANCH: fbdh-002-desk-session-collab-origin
 
 jobs:
