@@ -108,17 +108,12 @@ jobs:
           cargo run --release --manifest-path probes/ratchet/Cargo.toml -- window > ratchet-window.json
           diff -u probes/ratchet/window.json ratchet-window.json
 
-  fixture:
-    name: fixture (every register carries the office block)
-    runs-on: ubuntu-latest
-    # The office could not check itself: the audit is Python, and the door refuses a Python execution
-    # surface. This probe is the same first check in Rust, and it exits non-zero while any register
-    # differs, so a stale block cannot pass unnoticed.
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: every register carries the office block
-        run: cargo run --release --manifest-path probes/fixture_check/Cargo.toml -- --json probes/fixture-check.json
+  # The fixture check has no job here on purpose. It reads the family drives (F:, C:, D:), and a hosted
+  # runner has none of them, so a job on that runner would fail with `office-register-unreadable` for a
+  # reason that has nothing to do with a register. It runs on the office host instead:
+  #   cargo run --release --manifest-path probes/fixture_check/Cargo.toml -- --json probes/fixture-check.json
+  # and it exits 1 while any register differs. To put it in this gate, the runner must be self-hosted
+  # with the family drives mounted; that is a change to the runner, not to this file.
 
   prose-gate:
     name: prose gate (pinned)
