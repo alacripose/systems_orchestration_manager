@@ -24,6 +24,9 @@ DIGEST = "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921"
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--paths", nargs="*", default=[])
+    # A path with a space must survive the shell. The hook writes one path per line to a
+    # file and names it here, so no name is split or converted between index and gate.
+    parser.add_argument("--paths-file", default=None)
     args = parser.parse_args(argv)
     if not GATE.is_file():
         print("prose-checker-absent: the pinned gate is not on disk")
@@ -35,10 +38,22 @@ def main(argv=None) -> int:
     spec = importlib.util.spec_from_file_location("family_prose_gate", GATE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    paths = [pathlib.Path(item) for item in args.paths]
-    hits, seen = module.scan(paths)
+    names = list(args.paths)
+    if args.paths_file:
+        text = pathlib.Path(args.paths_file).read_text(encoding="utf-8", errors="replace")
+        names += [line for line in text.splitlines() if line.strip()]
+    present, unreadable = [], []
+    for name in names:
+        candidate = pathlib.Path(name)
+        if candidate.is_file() or candidate.is_symlink() or candidate.exists():
+            present.append(candidate)
+        else:
+            # A staged name that is not on disk is reported, never handed to the gate: a path
+            # the gate cannot open raised OSError 22 and stopped the commit with a traceback.
+            unreadable.append(name)
+    hits, seen = module.scan(present)
     report = {"pin": PIN, "gate": str(GATE), "sha256": digest,
-              "prose_files": len(paths), "prose_strings": seen,
+              "prose_files": len(present), "prose_strings": seen, "unreadable": unreadable,
               "findings": len(hits), "state": "pass" if not hits else "refused",
               "sample": hits[:20]}
     print(json.dumps(report, indent=2))

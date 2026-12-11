@@ -1,0 +1,9 @@
+{
+  "schema": "family.door-program-policy-rows/1",
+  "probe": "evidence/2026-12-11-door-allowlist-probe/probe.rs",
+  "decided_by": "orchestration-devkit/src/act.rs:1107",
+  "rows": [
+    {"project": "deadlock-model-forge-bridge", "program": "cargo", "path": "C:/Users/ala/.cargo/bin/cargo.exe", "bytes": 12721664, "digest": "blake3:169554e514d81be9b117e1961789fed332ff49b3a0fba3cb4a002052deec7ef8", "allowed": false, "refusal": "run-script-program-refused", "detail": "cargo is neither an inspector nor a compiler nor a build artifact under the office", "declared_at": "src/steps_run.rs:157,353,419,565,627 src/tools.rs:316 Command::new"},
+    {"project": "deadlock-model-forge-bridge", "program": "resourcecompiler.exe", "path": "C:/Users/ala/Downloads/Reduced_CSDK_13/game/bin/win64/resourcecompiler.exe", "bytes": 165528, "digest": "blake3:b79040bf25fff4f76c288eea5d20b39d41bb95b1d4efc67fcfe4c1912ac0bea9", "allowed": false, "refusal": "run-script-program-refused", "detail": "C:/Users/ala/Downloads/Reduced_CSDK_13/game/bin/win64/resourcecompiler.exe is neither an inspector nor a compiler nor a build artifact under the office", "declared_at": "chain/stage_compile.py ROOT via forge/paths.py detect"}
+  ]
+}
