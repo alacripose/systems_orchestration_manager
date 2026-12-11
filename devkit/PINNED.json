@@ -35,8 +35,8 @@
     },
     {
       "name": "prose.py",
-      "bytes": 3745,
-      "digest": "blake3:f7b8a36ad909b4f879eac6bead61e3349f02814e826047d46899f2df5bd5c8a9"
+      "bytes": 3802,
+      "digest": "blake3:5a05ca973abb2faeeff3538786b0f1273b9af9b2e8360901b5f6b44daccf7f1e"
     },
     {
       "name": "reproduce.py",

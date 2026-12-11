@@ -108,6 +108,8 @@ def budget(text: str) -> dict:
 
 def gate(texts: Iterable[str], label: str = "", ui: bool = False) -> dict:
     """Run the family scanner over `texts`. `held` is true only on a clean, non-empty read."""
+    if isinstance(texts, str):
+        texts = [texts]
     items = [str(text) for text in texts if str(text).strip()]
     verdict: dict = {"schema": "popit.prose-gate/2", "label": label, "ui": ui,
                      "strings": len(items), "paths": kit_path()}
