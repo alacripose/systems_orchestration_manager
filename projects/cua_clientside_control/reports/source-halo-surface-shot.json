@@ -1,0 +1,17 @@
+{
+  "schema": "popit.cua-source-act/1",
+  "act": "source",
+  "ticket": "CLIENTSIDE-2",
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\cua_clientside_control\\framework\\src\\halo.rs",
+  "start_line": 1,
+  "end_line": 691,
+  "old_file_digest": "blake3:15ed533ad0fca8d5419b07420400e07b4b1ed12ee18a47adb947014f0c6e795d",
+  "new_file_digest": "blake3:a42180fe62ff7db86632de529aa36f8ef7e2cc2ecc28e40e122c99b6dbb0def7",
+  "old_region_digest": "blake3:c9a244067e6050809993c045186906eb145fdc087f12d507584f238dcefc2db0",
+  "new_region_digest": "blake3:c8bdcde5a7e4fec26f9d5f1476eac5b258f28fb9e63e7c84d58e484a8a15ee70",
+  "text_digest": "blake3:a42180fe62ff7db86632de529aa36f8ef7e2cc2ecc28e40e122c99b6dbb0def7",
+  "bytes_written": 28852,
+  "lines_before": 691,
+  "lines_after": 758,
+  "elapsed_ms": 14
+}

@@ -6,6 +6,7 @@ mod adapt;
 mod authorize;
 mod contour;
 mod cursor;
+mod halo;
 mod manifest;
 mod page;
 mod source;
@@ -32,6 +33,7 @@ fn main() {
                 .into_iter()
                 .chain(contour::selftest())
                 .chain(cursor::selftest())
+                .chain(halo::selftest())
                 .chain(security::selftest())
                 .chain(family::selftest())
                 .chain(runner::selftest())
