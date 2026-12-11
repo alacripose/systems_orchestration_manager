@@ -142,6 +142,9 @@ impl Runner {
                     // No run may open a window, a window on screen, or a pointer lock. This is checked before
                     // the manifest and before the browser: the old A/B declaration cannot run again.
                     crate::page::headless_only(plan)?;
+                    if let Err(code) = gate.check_halo() {
+                        return Err(crate::page::refusal_for(code, gate.deadline));
+                    }
                     // The four constraints, unchanged and in order. A browser is not started until they pass.
                     // The receipt and a local page path are still inside the office root.
                     if let Err(code) = gate.check() {
@@ -327,12 +330,31 @@ pub fn load_probe(root: &Path, name: &str, ticket_override: &str) -> Outcome<Pro
         },
         deadline: crate::manifest::Deadline { started_ms: started, expires_ms: expires },
         now_ms: checked_at,
+        halo: crate::manifest::Halo {
+            focusable: value["halo"]["focusable"].as_bool().unwrap_or(false),
+            clickable: value["halo"]["clickable"].as_bool().unwrap_or(false),
+            taskbar: value["halo"]["taskbar"].as_bool().unwrap_or(false),
+        },
     };
     let ticket = if ticket_override.trim().is_empty() {
         value["ticket"].as_str().unwrap_or("").to_string()
     } else {
         ticket_override.to_string()
     };
+    if let Some(write) = value.get("write") {
+        let path = write["path"].as_str().ok_or_else(|| Refusal::ActFailed {
+            act: format!("probe {name}: write has no path"),
+        })?;
+        let body = if let Some(file) = write["body_file"].as_str() {
+            let body_path = root.join(file);
+            std::fs::read_to_string(&body_path).map_err(|_| Refusal::ActFailed {
+                act: format!("probe {name}: body_file {} is unreadable", body_path.display()),
+            })?
+        } else {
+            write["body"].as_str().unwrap_or("").to_string()
+        };
+        return Ok(Probe { name: name.to_string(), ticket, acts: vec![Act::Write { path: PathBuf::from(path), body }] });
+    }
     if value.get("source").is_some() {
         let plan: crate::source::SourceAct = serde_json::from_value(value["source"].clone())
             .map_err(|error| Refusal::ActFailed { act: format!("probe {name}: {error}") })?;
@@ -479,12 +501,14 @@ pub fn selftest() -> Vec<crate::adapt::Row> {
         stream: crate::manifest::Stream { frames: 0, sequence: 0 },
         deadline: crate::manifest::Deadline { started_ms: 1_000, expires_ms: 5_000 },
         now_ms: 2_000,
+        halo: crate::manifest::Halo::default(),
     };
     let source_plan = |path: &str| crate::source::SourceAct {
         path: path.into(),
         start_line: 1,
         end_line: 1,
         text: "replacement".into(),
+        text_file: String::new(),
         expect_digest: "blake3:0000".into(),
         receipt: "reports/source-selftest.json".into(),
     };

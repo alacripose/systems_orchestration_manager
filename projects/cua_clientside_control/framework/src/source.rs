@@ -39,6 +39,9 @@ pub struct SourceAct {
     /// The replacement text. Empty deletes the region.
     #[serde(default)]
     pub text: String,
+    /// Replacement text read from this file, inside the root. When set, it wins over `text`.
+    #[serde(default)]
+    pub text_file: String,
     /// The whole-file digest the probe read before it declared this write. Required.
     pub expect_digest: String,
     /// The receipt, relative to the office root.
@@ -209,6 +212,14 @@ pub fn run(
     let content = String::from_utf8(bytes).map_err(|_| Refusal::SourceNotText {
         path: path.display().to_string(),
     })?;
+    let replacement_text = if plan.text_file.trim().is_empty() {
+        plan.text.clone()
+    } else {
+        let text_path = resolve_inside(root, &plan.text_file)?;
+        std::fs::read_to_string(&text_path).map_err(|_| Refusal::ActFailed {
+            act: format!("read text {}", text_path.display()),
+        })?
+    };
     let lines_before = content.lines().count();
     let old_region = region_text(&content, plan.start_line, plan.end_line).ok_or_else(|| {
         Refusal::SourceRegionInvalid {
@@ -218,7 +229,7 @@ pub fn run(
             lines: lines_before,
         }
     })?;
-    let updated = replace_region(&content, plan.start_line, plan.end_line, &plan.text)
+    let updated = replace_region(&content, plan.start_line, plan.end_line, &replacement_text)
         .ok_or_else(|| Refusal::SourceRegionInvalid {
             path: path.display().to_string(),
             start: plan.start_line,
@@ -240,13 +251,13 @@ pub fn run(
             actual: new_digest,
         });
     }
-    let lines_after = updated.lines().count();
-    let replacement_lines = plan.text.lines().count();
+    let replacement_lines = replacement_text.lines().count();
     let new_region = if replacement_lines == 0 {
         String::new()
     } else {
         region_text(&updated, plan.start_line, plan.start_line + replacement_lines - 1).unwrap_or_default()
     };
+    let lines_after = updated.lines().count();
     let receipt = SourceReceipt {
         schema: "popit.cua-source-act/1",
         act: ACT,
@@ -258,7 +269,7 @@ pub fn run(
         new_file_digest: new_digest,
         old_region_digest: digest(old_region.as_bytes()),
         new_region_digest: digest(new_region.as_bytes()),
-        text_digest: digest(plan.text.as_bytes()),
+        text_digest: digest(replacement_text.as_bytes()),
         bytes_written: updated.len(),
         lines_before,
         lines_after,

@@ -1,0 +1,117 @@
+held      every-refusal-has-a-distinct-code          20 codes for 20 variants
+held      all-codes-are-reachable                    20 declared, 20 produced
+held      every-refusal-explains-itself              20 details
+held      a-success-carries-a-value                  Ok(7) is not a problems list
+held      gater-starts                               policy loaded
+held      a-python-shell-is-refused                  Ok(Verdict { allowed: false, code: Some("python-shell-refused"), detai
+held      python-in-the-path-is-refused              Ok(Verdict { allowed: false, code: Some("python-in-the-path-refused"),
+held      an-unticketed-act-is-refused               Err(NotTicketed { act: "act/tls.json" })
+held      an-interpolated-command-is-refused         Ok(Verdict { allowed: false, code: Some("shell-interpolation-refused")
+held      a-plain-command-is-allowed                 Ok(Verdict { allowed: true, code: None, detail: "no interpolating cons
+held      a-typed-act-with-a-ticket-is-allowed       Ok(Verdict { allowed: true, code: None, detail: "a typed act with a ti
+held      a-fully-covered-snippet-is-allowed         Ok("snippet package")
+held      axis-ticket-absent-fires                   Err(AxisTicketAbsent)
+held      an-unverified-ticket-is-refused            Err(AxisTicketUnsigned { id: "AX-1" })
+held      a-partial-ticket-names-what-is-missing     Err(CivilianStackUncovered { missing: ["beta", "gamma"] })
+held      the-star-union-is-required-beyond-the-ladders Err(StarUnionUncovered { covered: 0, required: 3 })
+held      python-is-never-an-execution-surface       Err(PythonExecutionSurface { at: "probes/run.py" })
+held      the-union-is-additive                      4 rows, 4 projects
+held      five-star-and-six-star-both-survive-the-union {5: 1, 6: 1}
+held      ground-from-dark-is-unchanged              #0c0e11 -> #0c0e11
+held      ground-caps-a-saturated-palette            #2060ff -> #06112c
+held      ground-keeps-the-hue                       #06112c keeps b>=g>=r
+held      fallback-ground-is-the-family-ground       #0c0e11
+held      reduced-motion-holds-still                 reveal -> 0ms
+held      nine-slice-fits-the-surface                (0.0,0.0) -> (640.0,400.0)
+held      fresh-probe-reads-blue                     #3ab1d5
+held      stale-probe-reads-red                      #ff3d38
+held      heat-ramp-is-monotone-toward-red           [51, 65, 102, 204, 255, 255]
+held      alpha-reaches-zero-at-the-rim              0.0000
+held      alpha-falls-outward                        0.34 > 0.13 > 0.00
+held      an-unpermitted-act-draws-no-halo           Some("permission-prompt-absent")
+held      the-cursor-target-does-not-take-focus      focused=false
+held      a-draw-failure-is-recorded-not-raised      gpu batch rejected
+held      the-halo-surface-is-noactivate-transparent-and-layered 0x080800a8
+held      the-halo-surface-is-a-tool-window          0x080800a8
+held      the-halo-surface-names-all-five-styles     WS_EX_NOACTIVATE | WS_EX_TRANSPARENT | WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_TOPMOST
+held      the-halo-surface-is-absent-from-the-taskbar toolwindow=true
+held      the-halo-surface-is-a-square-with-a-centre 256
+held      a-ticketed-dual-signed-read-is-allowed     Ok(())
+held      an-unticketed-read-is-refused              Err(NotTicketed { act: "read projects/x/reports/r.json" })
+held      an-unsigned-read-is-refused                Err(SignatureAbsent { have: 0 })
+held      a-read-without-a-digest-is-refused         Err(UntypedReturn { call: "read projects/x/reports/r.json without a digest" })
+held      one-key-used-twice-is-not-dual             Err(SignatureNotDual { signer: "lattice" })
+held      one-signature-is-absent-not-a-weaker-pass  Err(SignatureAbsent { have: 1 })
+held      a-signature-over-no-content-is-refused     Err(SignatureUnbound)
+held      https-is-permitted                         https://...
+held      bare-http-to-a-host-is-refused             http://alacripose.example
+held      loopback-http-is-permitted                 a local port is not a family surface
+held      an-owned-path-is-in-scope                  projects/x/a.json
+held      a-path-outside-the-owned-roots-is-a-scope-out F:/Documents/other-project
+held      the-star-union-travels-with-the-security-model 5 stars, 1 projects
+held      the-fixture-digest-check-passes            blake3:c607
+held      a-wrong-fixture-digest-is-refused          Some(FixtureDigestMismatch { recorded: "blake3:other", expected: "blake3:c607" })
+held      a-roster-with-debian-passes                55 projects
+held      a-desktop-only-roster-is-debian-projects-ignored Some(DebianProjectsIgnored)
+held      a-sweep-covering-the-roster-passes         55 projects, 3/3 held
+held      a-sweep-missing-projects-is-refused        40 of 55
+held      tls-and-loopback-surfaces-pass             https + loopback
+held      a-bare-http-surface-is-refused             http://alacripose.example
+held      two-distinct-signers-pass                  lattice + buffy
+held      one-signature-is-absent                    1 signature
+held      a-ticketed-dual-signed-read-passes         1 read
+held      an-unticketed-read-is-refused              no ticket
+held      a-six-check-audit-is-complete              Ok(6)
+held      a-five-check-audit-is-auditor-instruction-omitted Some(AuditorInstructionOmitted { missing: ["report"] })
+held      a-pass-with-no-path-is-refused             the fixture requires a path and a digest
+held      an-empty-roster-is-refused                 an empty roster passes every coverage check
+held      an-unticketed-read-is-refused              Some(NotTicketed { act: "read-one" })
+held      an-undeclared-probe-is-refused             Some(NoProbeDeclared { name: "not-a-probe" })
+held      a-path-outside-the-root-is-work-outside-devkit Some(ScopeOut { path: "F:\\Documents\\other-project\\x" })
+held      a-python-program-is-refused                Some(PythonExecutionSurface { at: "probes/build.py" })
+held      a-shell-is-refused-outright                Some(PythonShell)
+held      an-interpolating-argument-is-refused       Some(ShellInterpolation { detail: "$(stat f) contains \"$(\"" })
+held      a-source-write-outside-the-root-is-refused Some(ScopeOut { path: "F:\\Documents\\other-project\\x.rs" })
+held      a-source-write-to-python-is-refused        Some(PythonExecutionSurface { at: "probes/not-a-probe.py" })
+held      a-declared-ticketed-probe-performs-and-digests Ok(2)
+held      an-empty-probe-set-is-refused              an empty set refuses every act for the wrong reason
+held      a-complete-act-is-permitted                Ok(())
+held      permission-prompt-absent-fires             Err("permission-prompt-absent")
+held      an-empty-prompt-is-absent                  Err("permission-prompt-absent")
+held      focus-stolen-fires                         Err("focus-stolen")
+held      non-streamed-format-fires                  Err("non-streamed-format")
+held      probe-stale-fires-on-expiry                Err("probe-stale")
+held      an-unsigned-deadline-is-stale              Err("probe-stale")
+held      a-focusable-halo-is-refused                Err("halo-surface-refused")
+held      a-clickable-halo-is-refused                Err("halo-surface-refused")
+held      a-taskbar-halo-is-refused                  Err("halo-surface-refused")
+held      a-source-write-needs-no-stream             Ok(())
+held      a-source-write-still-refuses-a-stale-probe Err("probe-stale")
+held      the-page-act-launches-headless             14 arguments
+held      the-headless-act-has-no-window-to-place    --remote-debugging-port=0 --user-data-dir=F:/profile --no-first-run --no-default-browser-check --disable-background-networking --disable-component-update --disable-extensions --disable-sync --disable-features=Translate,MediaRouter --metrics-recording-only --hide-scrollbars --window-size=1280,720 --headless=new about:blank
+held      the-page-act-does-not-ask-for-the-lock     click_lock=false
+held      a-headed-plan-is-refused-before-launch     Err(WindowRefused { detail: "headed requested; every run is headless and no visible window may exist" })
+held      even-a-headed-plan-has-no-window-path      the launch arguments are headless unconditionally
+held      an-on-screen-plan-is-refused-before-launch Err(WindowRefused { detail: "on-screen requested; every run is headless and no visible window may exist" })
+held      a-click-lock-plan-is-refused-before-launch Err(WindowRefused { detail: "click-lock requested; every run is headless and no visible window may exist" })
+held      a-headless-plan-is-permitted               Ok(())
+held      the-page-tracker-never-asks-for-the-lock   mousemove only
+held      the-stream-carries-the-callers-sequence    frames=12 sequence=7
+held      the-frame-sequence-is-strictly-increasing  [7, 8, 9, 10]
+held      the-page-target-does-not-take-focus        Target::unfocused
+held      a-region-replaces-only-its-own-lines       Some("a\nB\nc\n")
+held      a-crlf-file-keeps-crlf                     Some("x\r\n")
+held      a-reversed-region-is-refused               start 3, end 2
+held      a-region-past-the-file-is-refused          line 4 of 2
+held      the-old-region-is-digestible               Some("b\nc")
+held      the-digest-may-be-declared-with-or-without-its-prefix blake3:AA and AA both match blake3:aa
+held      an-empty-or-different-digest-is-refused    the guard is not vacuous
+held      a-python-target-is-a-python-surface        py/pyc/ipynb, not rs
+held      six-components-are-named                   6 components
+held      nvbridge-is-in-the-stack                   nvbridge, Shokado, Bento, dl-openshell, gpui, popit-shell
+held      every-component-carries-a-measurement      6 measured
+held      the-path-is-longer-than-the-list           9 steps, 6 components
+held      the-unjoined-stage-is-stated               Shokado SPIR-V -> nvbridge renderer
+held      most-joins-are-measured                    3/4 verified
+
+115/115 held
