@@ -152,6 +152,7 @@ pub struct Verdict {
     pub clip_full_screen: bool,
     pub never_asked_for_pointer_lock: bool,
     pub no_window: bool,
+    pub halo_painted: bool,
     pub foreground_unchanged: bool,
     pub all_held: bool,
 }
@@ -193,6 +194,8 @@ pub struct PageReceipt {
     /// The whole browser tree was ended, and its profile directory was removed before the act returned.
     pub process_tree_ended: bool,
     pub profile_removed: bool,
+    /// The painted halo surface: its styles, screenshot, click-through test and close.
+    pub halo: crate::halo::HaloReceipt,
     /// The hook over the act's input window: the click (A/B) and the moves.
     pub hook: HookReceipt,
     /// The hook over the whole browser lifetime, reported separately so the two windows are not confused.
@@ -334,6 +337,9 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let started = Instant::now();
     // No window, no on-screen window, no pointer lock. Checked before the manifest and before any process.
     headless_only(plan)?;
+    if let Err(code) = gate.check_halo() {
+        return Err(refusal_for(code, gate.deadline));
+    }
     // The same four checks, in the same order, before any browser exists.
     if let Err(code) = gate.check() {
         return Err(refusal_for(code, gate.deadline));
@@ -375,7 +381,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     };
     let browser_pid = child.id();
 
-    let session = session(&profile, &url, plan, gate, browser_pid, &hook);
+    let session = session(&profile, &url, plan, gate, browser_pid, &hook, root);
 
     // Sample the window count before the tree is ended, so the error path still reports what existed. The
     // successful path samples inside `session`, before it asks the browser to close.
@@ -434,10 +440,16 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
             && receipt.clip_after == full_screen,
         never_asked_for_pointer_lock: never_asked,
         no_window: receipt.windows_visible == 0,
+        halo_painted: false,
         foreground_unchanged: receipt.foreground_before == receipt.foreground_after,
         all_held: false,
     };
     let mut verdict = verdict;
+    verdict.halo_painted = receipt.halo.surface_created
+        && !receipt.halo.screenshot_digest.is_empty()
+        && receipt.halo.click_through
+        && receipt.halo.taskbar_absent
+        && receipt.halo.surface_closed;
     verdict.all_held = verdict.frames_streamed
         && verdict.halo_equals_page_pointer
         && verdict.real_pointer_equal
@@ -445,6 +457,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
         && verdict.clip_full_screen
         && verdict.never_asked_for_pointer_lock
         && verdict.no_window
+        && verdict.halo_painted
         && verdict.foreground_unchanged
         && stream.strictly_increasing;
 
@@ -457,6 +470,24 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     std::fs::write(&receipt_path, &body).map_err(|_| Refusal::PageFailed {
         detail: format!("receipt {} cannot be written", receipt_path.display()),
     })?;
+    if !receipt.halo.surface_created
+        || receipt.halo.screenshot_digest.is_empty()
+        || !receipt.halo.click_through
+        || !receipt.halo.taskbar_absent
+        || !receipt.halo.surface_closed
+    {
+        return Err(Refusal::PageFailed {
+            detail: format!(
+                "the halo surface did not reach its receipt: created={} screenshot={} click_through={} \
+                 taskbar_absent={} closed={}",
+                receipt.halo.surface_created,
+                !receipt.halo.screenshot_digest.is_empty(),
+                receipt.halo.click_through,
+                receipt.halo.taskbar_absent,
+                receipt.halo.surface_closed
+            ),
+        });
+    }
     if receipt.windows_visible > 0 {
         return Err(Refusal::WindowRefused {
             detail: format!(
@@ -485,10 +516,12 @@ fn session(
     gate: &ManifestAct,
     browser_pid: u32,
     hook: &Hook,
+    root: &Path,
 ) -> Outcome<PageReceipt> {
     let ws_url = wait_for_target(profile)?;
     let ws = Ws::connect(&ws_url)?;
     let mut cdp = Cdp::new(ws, plan.sequence);
+    let mut halo_surface = crate::halo::HaloSurface::start()?;
 
     cdp.call("Page.enable", json!({}))?;
     cdp.call("Runtime.enable", json!({}))?;
@@ -575,6 +608,7 @@ fn session(
         let selected = index == selected_at;
         cursor.place(page.x as f32, page.y as f32, reason, selected);
         if let Some(halo) = cursor.halo {
+            halo_surface.place(&halo)?;
             halos.push(HaloSample {
                 move_index: index,
                 page_x: page.x,
@@ -625,6 +659,22 @@ fn session(
     // visible window; hidden helper windows are counted separately and do not fail the act.
     let (windows_visible, windows_total) = browser_windows(browser_pid);
 
+    // The halo follows the page pointer. For the click test, place it on a desktop point, capture the screen,
+    // and click the window under it. The surface is click-through, so the target is not the halo.
+    let (click_x, click_y) = crate::halo::HaloSurface::desktop_point();
+    let test_halo = crate::cursor::Halo {
+        x: click_x as f32,
+        y: click_y as f32,
+        reason: crate::cursor::Reason::Fresh,
+        selected: false,
+    };
+    halo_surface.place(&test_halo)?;
+    let screenshot = root.join("projects/cua_clientside_control/reports/halo-surface.bmp");
+    halo_surface.screenshot_surface(&screenshot)?;
+    halo_surface.click_test(click_x, click_y)?;
+    let mut halo_receipt = halo_surface.close();
+    halo_receipt.normal_windows_from_run = windows_visible;
+
     // Ask the browser to close. It may not answer; the caller kills the child either way.
     let _ = cdp.call("Browser.close", json!({}));
     std::thread::sleep(Duration::from_millis(150));
@@ -667,6 +717,7 @@ fn session(
         windows_total,
         process_tree_ended: false,
         profile_removed: false,
+        halo: halo_receipt,
         hook: hook_delta,
         launch_hook: HookReceipt { installed: false, events: 0, injected: 0, moved: 0 },
         elapsed_ms: 0,
@@ -678,6 +729,7 @@ fn session(
             clip_full_screen: false,
             never_asked_for_pointer_lock: false,
             no_window: false,
+            halo_painted: false,
             foreground_unchanged: false,
             all_held: false,
         },
@@ -1668,6 +1720,9 @@ pub fn refusal_for(code: &'static str, deadline: crate::manifest::Deadline) -> R
         "probe-stale" => Refusal::ProbeStale {
             started_ms: deadline.started_ms,
             expires_ms: deadline.expires_ms,
+        },
+        "halo-surface-refused" => Refusal::HaloSurfaceRefused {
+            detail: "a focusable, clickable or taskbar halo was requested".into(),
         },
         other => Refusal::PageFailed { detail: other.to_string() },
     }
