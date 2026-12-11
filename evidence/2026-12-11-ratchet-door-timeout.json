@@ -1,0 +1,8 @@
+{
+  "held": false,
+  "state": "timed-out",
+  "refusal": "run-timed-out",
+  "detail": "git ran past 5ms and was stopped by the door",
+  "milliseconds": 27,
+  "ticket": "T-WINDOW-DOOR6 agents=blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d@systems_orchestration_manager"
+}
