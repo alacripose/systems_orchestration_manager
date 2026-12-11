@@ -58,6 +58,36 @@ impl Target {
     }
 }
 
+/// The halo surface's requested behaviour. Every field must be false: the surface may not take focus, may not
+/// receive a click, and may not appear in the taskbar.
+#[derive(Debug, Clone, Copy)]
+pub struct Halo {
+    pub focusable: bool,
+    pub clickable: bool,
+    pub taskbar: bool,
+}
+
+impl Default for Halo {
+    fn default() -> Self {
+        Self { focusable: false, clickable: false, taskbar: false }
+    }
+}
+
+impl Halo {
+    /// The first forbidden property, or none. The surface's fixed styles are the other half of the refusal.
+    pub fn requested(&self) -> Option<&'static str> {
+        if self.focusable {
+            Some("focusable")
+        } else if self.clickable {
+            Some("clickable")
+        } else if self.taskbar {
+            Some("taskbar")
+        } else {
+            None
+        }
+    }
+}
+
 /// A stream of frames. A single still frame is not a stream, so it cannot be shown.
 #[derive(Debug, Clone, Copy)]
 pub struct Stream {
@@ -80,6 +110,7 @@ pub struct Act {
     pub stream: Stream,
     pub deadline: Deadline,
     pub now_ms: u64,
+    pub halo: Halo,
 }
 
 impl Act {
@@ -103,6 +134,15 @@ impl Act {
         self.check_source()?;
         if !self.stream.is_live() {
             return Err("non-streamed-format");
+        }
+        Ok(())
+    }
+
+    /// A halo request that would make the surface focusable, clickable or taskbar-visible is refused. The page
+    /// act's fixed styles cannot satisfy such a request, so it is refused before a surface exists.
+    pub fn check_halo(&self) -> Result<(), &'static str> {
+        if self.halo.requested().is_some() {
+            return Err("halo-surface-refused");
         }
         Ok(())
     }
@@ -136,6 +176,7 @@ pub fn selftest() -> Vec<crate::adapt::Row> {
         stream: Stream { frames: 12, sequence: 4 },
         deadline: Deadline { started_ms: 1_000, expires_ms: 5_000 },
         now_ms: 2_000,
+        halo: Halo::default(),
     };
     let mut rows = vec![require(
         good.check().is_ok(),
@@ -189,6 +230,29 @@ pub fn selftest() -> Vec<crate::adapt::Row> {
         unsigned.check() == Err("probe-stale"),
         "an-unsigned-deadline-is-stale",
         format!("{:?}", unsigned.check()),
+    ));
+
+    // A halo request may not make the surface focusable, clickable or taskbar-visible.
+    let mut halo = good.clone();
+    halo.halo.focusable = true;
+    rows.push(require(
+        halo.check_halo() == Err("halo-surface-refused"),
+        "a-focusable-halo-is-refused",
+        format!("{:?}", halo.check_halo()),
+    ));
+    let mut clickable = good.clone();
+    clickable.halo.clickable = true;
+    rows.push(require(
+        clickable.check_halo() == Err("halo-surface-refused"),
+        "a-clickable-halo-is-refused",
+        format!("{:?}", clickable.check_halo()),
+    ));
+    let mut taskbar = good.clone();
+    taskbar.halo.taskbar = true;
+    rows.push(require(
+        taskbar.check_halo() == Err("halo-surface-refused"),
+        "a-taskbar-halo-is-refused",
+        format!("{:?}", taskbar.check_halo()),
     ));
 
     // A source write carries no stream, so the stream constraint is not applied to it. The deadline is.
