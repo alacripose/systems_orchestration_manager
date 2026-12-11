@@ -1,0 +1,257 @@
+{
+  "root": "F:\\Documents\\deadlock-classic",
+  "state": "refused",
+  "code": "prose-refused",
+  "prose_files": 23,
+  "prose_strings": 2475,
+  "partial": true,
+  "files": 118,
+  "copy_strings": 159,
+  "floor": 1,
+  "findings": 1138,
+  "sample": [
+    {
+      "file": "AGENTS.md",
+      "line": 2,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 4,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 4,
+      "code": "sentence-budget 20",
+      "detail": "Freebuff Chat mode renders no Projects sidebar and no session workspac"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 4,
+      "code": "sentence-budget 48",
+      "detail": "An act carried by anything other than the attested CUA driver \u2014 the ki"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 4,
+      "code": "paragraph-budget 4",
+      "detail": "Work surface: family work is not authorized outside Code mode or witho"
+    },
+    {
+      "file": "AGENTS.md",
+      "line": 4,
+      "code": "number-unsourced",
+      "detail": "2026"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 5,
+      "code": "no-dash",
+      "detail": "em or en dash"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 7,
+      "code": "passive-voice",
+      "detail": "are supposed"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 7,
+      "code": "sentence-budget 38",
+      "detail": "Source: owner, 2026-11-29, verbatim: \"the bots are supposed to have th"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 7,
+      "code": "sentence-budget 21",
+      "detail": "this is so we can have persistent civilian heroes that the player can "
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 7,
+      "code": "number-unsourced",
+      "detail": "2026"
+    },
+    {
+      "file": "DECISIONS.md",
+      "line": 13,
+      "code": "word: harness",
+      "detail": "Consequence: code defaults to the Debian host and refuses code. The pl"
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "code": "number-unsourced",
+      "detail": "2024"
+    },
+    {
+      "file": "README.md",
+      "line": 5,
+      "code": "number-unsourced",
+      "detail": "2024"
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "code": "passive-voice",
+      "detail": "is installed"
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "code": "passive-voice",
+      "detail": "been captured"
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "code": "paragraph-budget 4",
+      "detail": "Status: tooling and a local 2024 hero and ability data VPK with its ow"
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "code": "number-unsourced",
+      "detail": "2024"
+    },
+    {
+      "file": "requirements.txt",
+      "line": 1,
+      "code": "read-aloud: symbol",
+      "detail": "= >"
+    },
+    {
+      "file": "docs/BOTS.md",
+      "line": 6,
+      "code": "sentence-budget 19",
+      "detail": "A player can return to a resident that has already played, and that re"
+    },
+    {
+      "file": "docs/BOTS.md",
+      "line": 17,
+      "code": "passive-voice",
+      "detail": "is refused"
+    },
+    {
+      "file": "docs/BOTS.md",
+      "line": 23,
+      "code": "sentence-budget 21",
+      "detail": "Its identity is a BLAKE3 digest over the signed fields, and the player"
+    },
+    {
+      "file": "docs/BOTS.md",
+      "line": 43,
+      "code": "passive-voice",
+      "detail": "is refused"
+    },
+    {
+      "file": "docs/BOTS.md",
+      "line": 43,
+      "code": "passive-voice",
+      "detail": "is refused"
+    },
+    {
+      "file": "docs/BOTS.md",
+      "line": 43,
+      "code": "passive-voice",
+      "detail": "is refused"
+    },
+    {
+      "file": "docs/CSDK13.md",
+      "line": 33,
+      "code": "paragraph-budget 4",
+      "detail": "The release addon is a VPK built by the Source2Viewer CLI. The command"
+    },
+    {
+      "file": "docs/CSDK13.md",
+      "line": 61,
+      "code": "passive-voice",
+      "detail": "was found"
+    },
+    {
+      "file": "docs/CSDK13.md",
+      "line": 67,
+      "code": "passive-voice",
+      "detail": "was installed"
+    },
+    {
+      "file": "docs/CSDK13.md",
+      "line": 67,
+      "code": "passive-voice",
+      "detail": "been captured"
+    },
+    {
+      "file": "docs/CSDK13.md",
+      "line": 67,
+      "code": "passive-voice",
+      "detail": "was measured"
+    },
+    {
+      "file": "docs/CSDK13.md",
+      "line": 67,
+      "code": "paragraph-budget 6",
+      "detail": "CSDK13 build 6836 compiled two VData sources to code files. The 4,956,"
+    },
+    {
+      "file": "docs/DATA.md",
+      "line": 3,
+      "code": "paragraph-budget 4",
+      "detail": "The catalog holds the May 2024 sandbox as facts. It is a JSON file at "
+    },
+    {
+      "file": "docs/DATA.md",
+      "line": 3,
+      "code": "number-unsourced",
+      "detail": "2024"
+    },
+    {
+      "file": "docs/DATA.md",
+      "line": 22,
+      "code": "paragraph-budget 4",
+      "detail": "Stats are numbers. Ids are lowercase slugs. The checker refuses duplic"
+    },
+    {
+      "file": "docs/DATA.md",
+      "line": 28,
+      "code": "passive-voice",
+      "detail": "is copied"
+    },
+    {
+      "file": "docs/DATA.md",
+      "line": 50,
+      "code": "sentence-budget 22",
+      "detail": "The owner requires the live game's zipline ability for NPCs and troope"
+    },
+    {
+      "file": "docs/DATA.md",
+      "line": 50,
+      "code": "paragraph-budget 16",
+      "detail": "The data command merges numeric 2024 values into a current VData templ"
+    },
+    {
+      "file": "docs/PAYLOAD.md",
+      "line": 26,
+      "code": "passive-voice",
+      "detail": "are refused"
+    },
+    {
+      "file": "docs/PAYLOAD.md",
+      "line": 38,
+      "code": "number-unsourced",
+      "detail": "256"
+    },
+    {
+      "file": "docs/PAYLOAD.md",
+      "line": 51,
+      "code": "paragraph-budget 4",
+      "detail": "Staging writes to code. Compile reads supported sources there and writ"
+    }
+  ],
+  "capped": false,
+  "skipped_large": 1,
+  "gate": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py"
+}

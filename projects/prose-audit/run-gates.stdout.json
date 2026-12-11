@@ -1,0 +1,451 @@
+{
+  "schema": "prose-audit/1",
+  "files": {
+    "fundamentals_gate": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+    "vendored_gate": "F:\\Documents\\deadlock-classic\\tools\\cua_devkit\\family_prose_gate.py",
+    "siphon_audit": "F:\\Documents\\deadlock-classic\\docs\\probes\\2026-12-11-siphon-bullets-audit.md"
+  },
+  "gate_identity": {
+    "fundamentals_sentence_limit": 18,
+    "fundamentals_paragraph_limit": 3,
+    "fundamentals_ui_words": 12,
+    "fundamentals_ui_chars": 56,
+    "classic_gate_has_paragraph_limit": false,
+    "classic_gate_has_ui_budget": false,
+    "classic_check_has_ui_budget": false,
+    "fundamentals_banned_count": 56,
+    "classic_gate_banned_count": 22,
+    "classic_check_banned_count": 64,
+    "harness_banned_in_fundamentals": true,
+    "harness_banned_in_classic_gate": false,
+    "harness_banned_in_classic_check": true,
+    "no_meta_rule_in_code": false,
+    "passive_rule_in_code": false,
+    "evidence_rule_in_code": true,
+    "term_rule_in_code": true
+  },
+  "siphon_under_fundamentals_gate": {
+    "strings_read": 757,
+    "findings": 0,
+    "by_rule": {},
+    "sample": []
+  },
+  "siphon_naive_longest_sentences": [
+    {
+      "words": 26,
+      "sentence": "What the server owns and what is left to the client - The server owns the damage event, the stack table and both health "
+    },
+    {
+      "words": 25,
+      "sentence": "- The 2024 item's own numbers sit beside that constant and are unused: - The constant named code has the value of the it"
+    },
+    {
+      "words": 24,
+      "sentence": "Part B: evidence rows Part C: the technical audit What the plugin is made of - Both files arrived in commit code on 2026"
+    },
+    {
+      "words": 23,
+      "sentence": "Part A: the audit in plain words How to read this part - Every sentence ends with a row tag such as code."
+    },
+    {
+      "words": 23,
+      "sentence": "The permanent half - On a kill, for the killer and the victim only: - The 40 taken from the attacker goes nowhere."
+    },
+    {
+      "words": 23,
+      "sentence": "- On a death, for every link the dead player was holding: - A death returns every temporary stack its owner was holding."
+    },
+    {
+      "words": 22,
+      "sentence": "2026-12-11 Siphon bullets server plugin audit - The owner asked for an audit of how the siphon bullets server side plugi"
+    },
+    {
+      "words": 20,
+      "sentence": "What the plugin is - The plugin is one C Sharp file and one project file, both in code code."
+    }
+  ],
+  "siphon_under_project_gates": {
+    "classic_tools_prose_gate": {
+      "findings": 6,
+      "sample": [
+        {
+          "line": 25,
+          "rule": "read-aloud: punctuation .S",
+          "text": "- The plugin is one C Sharp file and one project file, both in `native/DeadlockClassic.Sip"
+        },
+        {
+          "line": 253,
+          "rule": "read-aloud: punctuation .C",
+          "text": "- It returns `HookResult.Continue` on every path, including the siphon path at line 105."
+        },
+        {
+          "line": 387,
+          "rule": "read-aloud: punctuation .O",
+          "text": "- A `Timer.Once` on the kill path would close the kill row."
+        },
+        {
+          "line": 411,
+          "rule": "read-aloud: punctuation .G",
+          "text": "- It sits at `DeadworksManaged.Game.xml:87862`, with `m_iStacks` at `:87865`."
+        },
+        {
+          "line": 412,
+          "rule": "read-aloud: punctuation .A",
+          "text": "- `SetItemStacks` and `AsSchema` do not appear in `DeadworksManaged.Api.xml`."
+        },
+        {
+          "line": 425,
+          "rule": "read-aloud: punctuation .O",
+          "text": "5. What `Timer.Once` does across a disconnect. The record says only that the callback runs"
+        }
+      ]
+    },
+    "classic_tools_prose_check": {
+      "findings": 0,
+      "sample": []
+    },
+    "classic_tools_prose_check_declared_targets": [
+      "README.md",
+      "AGENTS.md",
+      "docs/BOTS.md",
+      "docs/CSDK13.md",
+      "docs/DATA.md",
+      "docs/PAYLOAD.md",
+      "docs/STATUS.md",
+      "site/index.html"
+    ],
+    "classic_tools_prose_gate_declared_targets": [
+      "README.md",
+      "AGENTS.md",
+      "docs/BOTS.md",
+      "docs/CSDK13.md",
+      "docs/DATA.md",
+      "docs/PAYLOAD.md",
+      "docs/STATUS.md",
+      "site/index.html"
+    ],
+    "siphon_in_prose_check_targets": false,
+    "siphon_in_prose_gate_targets": false
+  },
+  "planted": {
+    "long_sentence": {
+      "text": "The plugin moves a large amount of maximum health from the victim to the attacker every time a bullet lands and it never reads the damage amount at all.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [
+        "sentence-budget 29"
+      ],
+      "fundamentals_check_text": [
+        "sentence-budget 29"
+      ],
+      "classic_prose_gate": [
+        "sentence 29 words"
+      ],
+      "classic_prose_check": [
+        "sentence-budget 29"
+      ]
+    },
+    "passive_voice": {
+      "text": "The file was truncated by the paste. The health is moved by the server. The stack is cleared by the timer.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "unexplained_term": {
+      "text": "The frobnicator moves health. A zorbax holds the link.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "claim_no_evidence": {
+      "text": "The plugin steals 40 health on every hit and the server owns it.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "invented_number": {
+      "text": "It steals 4017 health and returns it after 93 seconds.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "semicolon": {
+      "text": "The server owns the event; the client owns nothing.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [
+        "no-semicolon"
+      ],
+      "fundamentals_check_text": [
+        "no-semicolon"
+      ],
+      "classic_prose_gate": [
+        "semicolon"
+      ],
+      "classic_prose_check": [
+        "semicolon"
+      ]
+    },
+    "em_dash": {
+      "text": "The server owns the event \u2014 the client owns nothing.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [
+        "no-dash"
+      ],
+      "fundamentals_check_text": [
+        "no-dash"
+      ],
+      "classic_prose_gate": [
+        "dash"
+      ],
+      "classic_prose_check": [
+        "em-dash"
+      ]
+    },
+    "banned_word": {
+      "text": "This is a seamless and robust plugin.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [
+        "word: robust",
+        "word: seamless"
+      ],
+      "fundamentals_check_text": [
+        "word: robust",
+        "word: seamless"
+      ],
+      "classic_prose_gate": [
+        "word: seamless",
+        "word: robust"
+      ],
+      "classic_prose_check": [
+        "word: robust",
+        "word: seamless"
+      ]
+    },
+    "four_sentence_paragraph": {
+      "text": "One. Two. Three. Four.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [
+        "paragraph-budget 4"
+      ],
+      "fundamentals_check_text": [
+        "paragraph-budget 4"
+      ],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "interpolation": {
+      "text": "The value ${health} is written to the schema.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [],
+      "classic_prose_gate": [
+        "read-aloud: symbol {",
+        "read-aloud: symbol }"
+      ],
+      "classic_prose_check": [
+        "read-aloud: symbol",
+        "read-aloud: symbol"
+      ]
+    },
+    "term_definition_absent": {
+      "text": "Siphon means the transfer of maximum health.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "meta_scaffolding": {
+      "text": "This document has three parts. This section explains how to read it. Part B is the table of evidence rows.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "ui_long_label": {
+      "text": "This label carries fourteen words which is over the twelve word budget for a drawn surface",
+      "strings_read": 1,
+      "fundamentals_scan_file": [
+        "ui-budget 16w/90c"
+      ],
+      "fundamentals_check_text": [
+        "ui-budget 16w/90c"
+      ],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "ui_token": {
+      "text": "CSDK13 opens the panel.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [
+        "read-aloud: token"
+      ],
+      "fundamentals_check_text": [
+        "read-aloud: token"
+      ],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "repeated_word": {
+      "text": "The the plugin moves health.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [
+        "read-aloud: repeated-word"
+      ],
+      "fundamentals_check_text": [
+        "read-aloud: repeated-word"
+      ],
+      "classic_prose_gate": [
+        "read-aloud: repeated-word the"
+      ],
+      "classic_prose_check": [
+        "read-aloud: repeated-word"
+      ]
+    },
+    "unbalanced_bracket": {
+      "text": "The plugin (moves health.",
+      "strings_read": 1,
+      "fundamentals_scan_file": [
+        "read-aloud: unbalanced"
+      ],
+      "fundamentals_check_text": [
+        "read-aloud: unbalanced"
+      ],
+      "classic_prose_gate": [
+        "read-aloud: unbalanced ()"
+      ],
+      "classic_prose_check": [
+        "read-aloud: unbalanced"
+      ]
+    },
+    "wrapped_long_sentence": {
+      "text": "- The plugin moves forty maximum health from the victim to the attacker on every bullet\n  and it never reads the damage amount at all, which is a long sentence.",
+      "strings_read": 2,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [
+        "sentence-budget 30",
+        "read-aloud: spacing"
+      ],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "bad_table_row": {
+      "text": "| E9 | observed evidence | The plugin moves forty maximum health from the victim to the attacker on every bullet and it never reads the amount; which is a long claim |",
+      "strings_read": 3,
+      "fundamentals_scan_file": [
+        "no-semicolon",
+        "sentence-budget 26"
+      ],
+      "fundamentals_check_text": [
+        "no-semicolon",
+        "sentence-budget 33",
+        "read-aloud: symbol"
+      ],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    },
+    "bad_blockquote": {
+      "text": "> This quoted line carries a semicolon; and it says the plugin is seamless and robust.",
+      "strings_read": 0,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [
+        "no-semicolon",
+        "word: robust",
+        "word: seamless",
+        "read-aloud: symbol"
+      ],
+      "classic_prose_gate": [
+        "semicolon",
+        "word: seamless",
+        "word: robust"
+      ],
+      "classic_prose_check": [
+        "semicolon",
+        "word: robust",
+        "word: seamless"
+      ]
+    },
+    "bad_fixture_block": {
+      "text": "**family-permanent-fixture:begin**\n\nThis line carries a semicolon; and it says the plugin is seamless and robust and very powerful.\n\n**family-permanent-fixture:end**",
+      "strings_read": 0,
+      "fundamentals_scan_file": [],
+      "fundamentals_check_text": [
+        "no-semicolon",
+        "word: powerful",
+        "word: robust",
+        "word: seamless",
+        "word: very",
+        "read-aloud: symbol"
+      ],
+      "classic_prose_gate": [],
+      "classic_prose_check": []
+    }
+  },
+  "devkit_seam": {
+    "computed_gate": "F:\\prose-fundamentals\\tools\\family_prose_gate.py",
+    "computed_exists": false,
+    "planted_suffix": ".py",
+    "check_clean_sentence": {
+      "schema": "popit.cua-devkit-prose/1",
+      "visible": 1,
+      "problems": [
+        "prose-checker-absent: the fundamentals gate is not on disk"
+      ],
+      "seal": "8d6e2d41b93e5af468458f0c3d7d78ca8bb51556aba25a693d183ed7ed430f46",
+      "state": "refused"
+    },
+    "check_planted_semicolon": {
+      "schema": "popit.cua-devkit-prose/1",
+      "visible": 1,
+      "problems": [
+        "prose-checker-absent: the fundamentals gate is not on disk"
+      ],
+      "seal": "40150dbaadcaa8f5444fce0f80fb7a625e91717e57c2b0257c283648ea777ec6",
+      "state": "refused"
+    }
+  },
+  "office_prose_gate_module": {
+    "scanner": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+    "rules_file": "F:\\Documents\\prose-fundamentals\\fundamentals.json",
+    "rules_file_exists": false,
+    "rules_read": 0,
+    "gate_clean": {
+      "schema": "popit.prose-gate/1",
+      "label": "clean",
+      "ui": false,
+      "strings": 1,
+      "paths": {
+        "computed": "F:\\prose-fundamentals\\tools\\family_prose_gate.py",
+        "exists": false,
+        "real": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+        "real_exists": true
+      },
+      "held": false,
+      "refusal": "prose-checker-empty",
+      "detail": "no string was read, so a clean result would mean nothing"
+    },
+    "gate_long": {
+      "schema": "popit.prose-gate/1",
+      "label": "long",
+      "ui": false,
+      "strings": 1,
+      "paths": {
+        "computed": "F:\\prose-fundamentals\\tools\\family_prose_gate.py",
+        "exists": false,
+        "real": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+        "real_exists": true
+      },
+      "held": false,
+      "refusal": "prose-checker-empty",
+      "detail": "no string was read, so a clean result would mean nothing"
+    }
+  }
+}
