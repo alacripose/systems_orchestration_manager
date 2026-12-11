@@ -1,0 +1,9 @@
+[package]
+name = "prose-pin-row"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+blake3 = "1"
+serde_json = "1"
+ed25519-dalek = "2"
