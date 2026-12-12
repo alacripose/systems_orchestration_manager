@@ -3,9 +3,9 @@
 //! ## The premise this replaces
 //!
 //! `act.rs` said the Debian verbs were not ported because "the physical Debian machine is unreachable
-//! from a session with no key (`m0/id_ed25519` is absent and `192.168.0.15` answers as `wsl`)". Measured
+//! from a session with no key (`m0/id_ed25519` is absent and the host answers as `wsl`)". Measured
 //! on 2026-12-11, that is false on both counts: the key is at `/root/m0/id_ed25519` inside the Debian
-//! WSL distro, and `ssh -i /root/m0/id_ed25519 root@192.168.0.15` answers `cua-driver`, Linux
+//! WSL distro, and `ssh -i /root/m0/id_ed25519 root@<debian-host>` answers `cua-driver`, Linux
 //! 6.12.115+deb13.1. The absence was of a transport in this process, not of a machine.
 //!
 //! ## The route
