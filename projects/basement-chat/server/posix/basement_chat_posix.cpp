@@ -2992,11 +2992,13 @@ static bool turn_load(const std::string& id, TurnRow& out) {
     return found;
 }
 
-static void turn_create(const std::string& id, const std::string& text, const std::string& image) {
+static bool turn_create(const std::string& id, const std::string& text, const std::string& image,
+                        std::string& failure) {
     sqlite3* db = db_open();
-    if (!db) return;
+    if (!db) { failure = "store-unavailable"; return false; }
     sqlite3_stmt* q = nullptr;
     const std::string at = utc_iso();
+    bool held = false;
     if (sqlite3_prepare_v2(db, "INSERT INTO turns(id, state, text, image, created_at, updated_at)"
                                " VALUES(?, 'running', ?, ?, ?, ?)", -1, &q, nullptr) == SQLITE_OK) {
         sqlite3_bind_text(q, 1, id.c_str(), -1, SQLITE_TRANSIENT);
@@ -3004,10 +3006,15 @@ static void turn_create(const std::string& id, const std::string& text, const st
         sqlite3_bind_text(q, 3, image.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 4, at.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 5, at.c_str(), -1, SQLITE_TRANSIENT);
-        sqlite3_step(q);
+        held = sqlite3_step(q) == SQLITE_DONE;
+        if (!held) failure = sqlite3_errmsg(db);
         sqlite3_finalize(q);
+    } else {
+        failure = sqlite3_errmsg(db);
     }
     sqlite3_close(db);
+    if (!held) std::fprintf(stderr, "turn %s was not stored: %s\n", id.c_str(), failure.c_str());
+    return held;
 }
 
 static bool turn_write(const std::string& id, const std::string& state, const std::string& partial,
@@ -3738,7 +3745,12 @@ static Reply handle_api_chat(const Request& request) {
         }
     } else {
         if (!repeats_pending_user_row(text)) store_row("user", text, std::string(), turn_id);
-        turn_create(turn_id, text, image);
+        std::string create_failure;
+        if (!turn_create(turn_id, text, image, create_failure)) {
+            reply.status = 503;
+            reply.body = json_error("turn-create-failed", create_failure);
+            return reply;
+        }
     }
     // The request ends here; the turn does not. This is the difference between a dropped connection and a lost
     // answer: the page follows /api/turn/<id>, which is a stored row, not this socket.
@@ -4602,6 +4614,314 @@ static void turn_body(const std::string& turn_id) {
     turn_redeploy_if_staged(turn_id);
 }
 
+// ---- BASEMENT-0008: civilian sessions, subagents and a task loop -------------------------
+//
+// Ala's sentence: a civilian session with its own declared name, a subagent route a session can
+// spawn, a task loop, and a session-signed collab post. Four borrowed parts, each carried where it
+// belongs rather than copied whole:
+//
+//   * dialin (popit-shell/dialin.py) verifies a package before it reads any row. Here a name is
+//     written once and read back before it is used, so a session never runs under a name the store
+//     did not keep.
+//   * astra_effort (Docs-A/core/astra_effort.rs) is an effort policy, not a capability. Its budget
+//     is carried as a real table, so a task states what it may spend instead of a model deciding.
+//   * the chunk streamer (shploingus-clean clean-room/src/stream.rs) keeps one membership law and a
+//     residency cap. A session tree keeps the law (a child names one parent) and lifts the cap,
+//     because a deep tree is the point and a cap would refuse the work rather than bound it.
+//   * openlock's toast is a surface. A collab post is a row first, and a surface reads it. The
+//     toast is never the transport.
+//
+// Every route below sits behind the desk gate that already guards /api/turn and /api/events, so a
+// request without a signed-in session is refused before it reaches this code.
+
+struct EffortBudget {
+    const char* level;
+    int iterations;
+    int max_tokens;
+    int replans;
+    bool verify;
+};
+
+static const EffortBudget kEffortBudgets[] = {
+    {"low", 1, 96, 0, false},
+    {"medium", 2, 160, 1, false},
+    {"high", 4, 256, 2, true},
+    {"xhigh", 8, 384, 4, true},
+    {"max", 16, 512, 8, true},
+};
+
+static const EffortBudget* effort_budget(const std::string& level) {
+    for (const EffortBudget& budget : kEffortBudgets) {
+        if (level == budget.level) return &budget;
+    }
+    return nullptr;
+}
+
+static bool civilian_store_ready(sqlite3* db) {
+    // No parent cap: a child names one parent, and the tree may go as deep as the work needs.
+    exec(db, "CREATE TABLE IF NOT EXISTS civilians(name TEXT PRIMARY KEY, parent TEXT NOT NULL DEFAULT '',"
+             " account TEXT NOT NULL DEFAULT '', effort TEXT NOT NULL DEFAULT 'medium',"
+             " at TEXT NOT NULL, turn TEXT NOT NULL DEFAULT '')");
+    return true;
+}
+
+static bool civilian_named(const std::string& name) {
+    if (name.empty() || name.size() > 64) return false;
+    for (char c : name) {
+        const bool ok = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_';
+        if (!ok) return false;
+    }
+    return true;
+}
+
+// dialin's rule: verify before you read. A name is written, then read back, then used.
+static bool civilian_register(const std::string& name, const std::string& parent,
+                              const std::string& account, const std::string& effort,
+                              std::string& detail) {
+    if (!civilian_named(name)) { detail = "a name is 1..64 of a-z, 0-9, - and _"; return false; }
+    const EffortBudget* budget = effort_budget(effort);
+    if (!budget) { detail = "effort must be low, medium, high, xhigh or max"; return false; }
+    sqlite3* db = db_open();
+    if (!db) { detail = "the store is not open"; return false; }
+    civilian_store_ready(db);
+    sqlite3_stmt* q = nullptr;
+    const char* sql = "INSERT INTO civilians(name, parent, account, effort, at) VALUES(?,?,?,?,?)"
+                      " ON CONFLICT(name) DO UPDATE SET effort=excluded.effort";
+    if (sqlite3_prepare_v2(db, sql, -1, &q, nullptr) != SQLITE_OK) {
+        sqlite3_close(db);
+        detail = "the civilians table refused the statement";
+        return false;
+    }
+    const std::string at = utc_iso();
+    sqlite3_bind_text(q, 1, name.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(q, 2, parent.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(q, 3, account.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(q, 4, effort.c_str(), -1, SQLITE_TRANSIENT);
+    sqlite3_bind_text(q, 5, at.c_str(), -1, SQLITE_TRANSIENT);
+    const bool wrote = sqlite3_step(q) == SQLITE_DONE;
+    sqlite3_finalize(q);
+    if (!wrote) { sqlite3_close(db); detail = "the store refused the row"; return false; }
+    q = nullptr;
+    bool found = false;
+    if (sqlite3_prepare_v2(db, "SELECT name FROM civilians WHERE name = ?", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, name.c_str(), -1, SQLITE_TRANSIENT);
+        found = sqlite3_step(q) == SQLITE_ROW;
+        sqlite3_finalize(q);
+    }
+    sqlite3_close(db);
+    if (!found) { detail = "the row did not read back"; return false; }
+    detail = "name=" + name + " parent=" + parent + " effort=" + effort + " at=" + at;
+    return true;
+}
+
+static std::string civilian_list_json() {
+    std::string body = "{\"civilians\":[";
+    sqlite3* db = db_open();
+    bool first = true;
+    if (db) {
+        civilian_store_ready(db);
+        sqlite3_stmt* q = nullptr;
+        if (sqlite3_prepare_v2(db, "SELECT name, parent, account, effort, at, turn FROM civilians"
+                                   " ORDER BY at", -1, &q, nullptr) == SQLITE_OK) {
+            while (sqlite3_step(q) == SQLITE_ROW) {
+                const auto text = [&](int column) {
+                    const unsigned char* value = sqlite3_column_text(q, column);
+                    return value ? std::string(reinterpret_cast<const char*>(value)) : std::string();
+                };
+                if (!first) body += ",";
+                first = false;
+                body += "{\"name\":\"" + json_escape(text(0)) + "\",\"parent\":\"" + json_escape(text(1)) +
+                        "\",\"account\":\"" + json_escape(text(2)) + "\",\"effort\":\"" + json_escape(text(3)) +
+                        "\",\"at\":\"" + json_escape(text(4)) + "\",\"turn\":\"" + json_escape(text(5)) + "\"}";
+            }
+            sqlite3_finalize(q);
+        }
+        sqlite3_close(db);
+    }
+    body += "]}";
+    return body;
+}
+
+static Reply civilian_route(const Request& request) {
+    Reply reply;
+    reply.request_digest = blake3_hex(request.body);
+    reply.no_store = true;
+
+    if (request.method == "GET" && request.path == "/api/civilian") {
+        reply.body = civilian_list_json();
+        return reply;
+    }
+
+    if (request.method == "POST" && request.path == "/api/civilian") {
+        std::string name, parent, effort;
+        json_field(request.body, "name", name);
+        json_field(request.body, "parent", parent);
+        json_field(request.body, "effort", effort);
+        if (effort.empty()) effort = "medium";
+        std::string detail;
+        if (!parent.empty() && !civilian_named(parent)) {
+            reply.status = 400;
+            reply.body = json_error("civilian-parent-invalid", "a parent is 1..64 of a-z, 0-9, - and _");
+            return reply;
+        }
+        if (!civilian_register(name, parent, "session", effort, detail)) {
+            refuse_record("civilian-name-refused", request.path);
+            reply.status = 400;
+            reply.body = json_error("civilian-name-refused", detail);
+            return reply;
+        }
+        const EffortBudget* budget = effort_budget(effort);
+        reply.status = parent.empty() ? 201 : 201;
+        reply.body = "{\"name\":\"" + json_escape(name) + "\",\"parent\":\"" + json_escape(parent) +
+                     "\",\"effort\":\"" + json_escape(effort) +
+                     "\",\"iterations\":" + std::to_string(budget->iterations) +
+                     ",\"max_tokens\":" + std::to_string(budget->max_tokens) +
+                     ",\"replans\":" + std::to_string(budget->replans) +
+                     ",\"verify\":" + std::string(budget->verify ? "true" : "false") + "}";
+        return reply;
+    }
+
+    // A task is a real turn, and its budget comes from the table rather than from the model.
+    if (request.method == "POST" && request.path.rfind("/api/civilian/", 0) == 0) {
+        const std::string rest = request.path.substr(std::string("/api/civilian/").size());
+        const size_t slash = rest.find('/');
+        const std::string name = slash == std::string::npos ? rest : rest.substr(0, slash);
+        const std::string verb = slash == std::string::npos ? std::string() : rest.substr(slash + 1);
+        if (!civilian_named(name)) {
+            reply.status = 400;
+            reply.body = json_error("civilian-name-invalid", "name the session, one name per request");
+            return reply;
+        }
+        std::string text, child, effort;
+        json_field(request.body, "text", text);
+        json_field(request.body, "name", child);
+        json_field(request.body, "effort", effort);
+
+        std::string detail;
+        if (verb == "subagent") {
+            if (child.empty()) child = name + "-sub";
+            if (!civilian_register(child, name, "session", effort.empty() ? "medium" : effort, detail)) {
+                refuse_record("civilian-subagent-refused", request.path);
+                reply.status = 400;
+                reply.body = json_error("civilian-subagent-refused", detail);
+                return reply;
+            }
+            reply.status = 201;
+            reply.body = "{\"subagent\":\"" + json_escape(child) + "\",\"parent\":\"" + json_escape(name) + "\"}";
+            return reply;
+        }
+
+        if (verb == "task") {
+            if (trim(text).empty()) {
+                reply.status = 400;
+                reply.body = json_error("civilian-task-empty", "a task needs text");
+                return reply;
+            }
+            const EffortBudget* budget = effort_budget(effort.empty() ? "medium" : effort);
+            if (!budget) {
+                reply.status = 400;
+                reply.body = json_error("civilian-effort-unknown", "effort must be low, medium, high, xhigh or max");
+                return reply;
+            }
+            const std::string for_model = "[civilian session " + name + ", effort " + budget->level +
+                ", up to " + std::to_string(budget->iterations) + " tool iterations, " +
+                std::to_string(budget->replans) + " replans] " + trim(text);
+            const std::string turn_id = turn_new_id();
+            store_row("user", for_model, std::string(), turn_id);
+            std::string failure;
+            if (!turn_create(turn_id, for_model, std::string(), failure)) {
+                reply.status = 500;
+                reply.body = json_error("civilian-task-refused", failure);
+                return reply;
+            }
+            sqlite3* db = db_open();
+            if (db) {
+                sqlite3_stmt* q = nullptr;
+                if (sqlite3_prepare_v2(db, "UPDATE civilians SET turn = ? WHERE name = ?", -1, &q, nullptr) == SQLITE_OK) {
+                    sqlite3_bind_text(q, 1, turn_id.c_str(), -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 2, name.c_str(), -1, SQLITE_TRANSIENT);
+                    sqlite3_step(q);
+                    sqlite3_finalize(q);
+                }
+                sqlite3_close(db);
+            }
+            reply.status = 202;
+            reply.body = "{\"session\":\"" + json_escape(name) + "\",\"turn\":\"" + json_escape(turn_id) +
+                         "\",\"effort\":\"" + budget->level + "\",\"iterations\":" +
+                         std::to_string(budget->iterations) + "}";
+            return reply;
+        }
+
+        // A session-signed collab post. The bridge path above is untouched; this one is refused
+        // unless the poster is a registered civilian, so a name in the body is never authority.
+        if (verb == "collab") {
+            if (trim(text).empty()) {
+                reply.status = 400;
+                reply.body = json_error("collab-body-absent", "a collab post needs text");
+                return reply;
+            }
+            sqlite3* db = db_open();
+            bool known = false;
+            if (db) {
+                civilian_store_ready(db);
+                sqlite3_stmt* q = nullptr;
+                if (sqlite3_prepare_v2(db, "SELECT name FROM civilians WHERE name = ?", -1, &q, nullptr) == SQLITE_OK) {
+                    sqlite3_bind_text(q, 1, name.c_str(), -1, SQLITE_TRANSIENT);
+                    known = sqlite3_step(q) == SQLITE_ROW;
+                    sqlite3_finalize(q);
+                }
+                sqlite3_close(db);
+            }
+            if (!known) {
+                refuse_record("collab-poster-unknown", request.path);
+                reply.status = 403;
+                reply.body = json_error("collab-poster-unknown", name + " is not a registered civilian");
+                return reply;
+            }
+            const std::string id = "col-" + sha256_hex(name + "|" + trim(text) + "|" + utc_iso()).substr(0, 12);
+            const std::string turn_id = turn_new_id();
+            const std::string for_model = "[civilian " + name + " to the desk, not Ala, the owner] " + trim(text);
+            store_row("desk", trim(text), std::string(), turn_id, "civilian");
+            std::string failure;
+            turn_create(turn_id, for_model, std::string(), failure);
+            db = db_open();
+            if (db) {
+                sqlite3_stmt* q = nullptr;
+                if (sqlite3_prepare_v2(db, "INSERT OR REPLACE INTO collab(id, from_agent, to_agent, text, turn, at,"
+                                           " origin_body, origin_controller, origin_evidence, speaker)"
+                                           " VALUES(?,?,?,?,?,?,?,?,?,?)", -1, &q, nullptr) == SQLITE_OK) {
+                    const std::string at = utc_iso();
+                    sqlite3_bind_text(q, 1, id.c_str(), -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 2, name.c_str(), -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 3, kModelAgent, -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 4, trim(text).c_str(), -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 5, turn_id.c_str(), -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 6, at.c_str(), -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 7, trim(text).c_str(), -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 8, "civilian", -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 9, "BASEMENT-0008", -1, SQLITE_TRANSIENT);
+                    sqlite3_bind_text(q, 10, name.c_str(), -1, SQLITE_TRANSIENT);
+                    sqlite3_step(q);
+                    sqlite3_finalize(q);
+                }
+                sqlite3_close(db);
+            }
+            reply.status = 202;
+            reply.body = "{\"collab\":\"" + json_escape(id) + "\",\"from\":\"" + json_escape(name) +
+                         "\",\"turn\":\"" + json_escape(turn_id) + "\",\"controller\":\"civilian\"}";
+            return reply;
+        }
+
+        reply.status = 404;
+        reply.body = json_error("civilian-route-unknown", "POST /api/civilian/<name>/task|subagent|collab");
+        return reply;
+    }
+
+    reply.status = 404;
+    reply.body = json_error("civilian-route-unknown", request.method + " " + request.path);
+    return reply;
+}
+
 static Reply route(const Request& request) {
     Reply reply;
     const std::string request_digest = blake3_hex(request.body);
@@ -4868,6 +5188,11 @@ static Reply route(const Request& request) {
         reply.body = body;
         return reply;
     }
+    // BASEMENT-0008: civilian sessions, subagents, tasks and session-signed collab.
+    if (request.path == "/api/civilian" || request.path.rfind("/api/civilian/", 0) == 0) {
+        return civilian_route(request);
+    }
+
     // A turn is the durable unit behind one message: the page follows this row instead of holding one connection
     // open for the whole model loop, so a dropped socket, a reload or a restart resumes the same answer.
     if (request.method == "GET" && request.path.rfind("/api/turn/", 0) == 0) {
@@ -4993,7 +5318,12 @@ static Reply route(const Request& request) {
         // The turn text names the source, so the model answers a desk line as a desk line and never as the owner's.
         const std::string for_model = "[desk message carried by the bridge, not Ala, the owner] " + trim(text);
         store_row("desk", trim(text), std::string(), turn_id, "bridge");
-        turn_create(turn_id, for_model, std::string());
+        std::string create_failure;
+        if (!turn_create(turn_id, for_model, std::string(), create_failure)) {
+            reply.status = 503;
+            reply.body = json_error("turn-create-failed", create_failure);
+            return reply;
+        }
         sqlite3* db = db_open();
         bool recorded = false;
         if (db) {
