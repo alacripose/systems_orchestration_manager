@@ -112,18 +112,6 @@ pub fn scope_file() -> PathBuf {
     trunk
 }
 
-/// The office root as a path, so no caller spells it twice.
-///
-/// `DEVKIT_ROOT` wins when it holds a value, because a civilian rides a worktree under `lives/<name>/tree` and
-/// every act then lands in that tree rather than in the trunk. Nine modules call this and none of them defined
-/// it, which is why the release build stopped with `cannot find function office`.
-pub fn office() -> String {
-    match std::env::var("DEVKIT_ROOT") {
-        Ok(root) if !root.trim().is_empty() => root,
-        _ => OFFICE.to_string(),
-    }
-}
-
 /// The declared scope, inside the office. A project root that is not in this file cannot be reached by any
 /// ticket, and a ticket that names a project the file does not hold is refused by name.
 pub const SCOPE_FILE: &str = "orchestration-devkit/scope/projects.json";
