@@ -44,7 +44,7 @@ fn text_of(value: &serde_json::Value, key: &str) -> String {
 // of the output. Every value that reaches the document passes through one of these two functions.
 // The gate measures one HTML string at a time, and its UI budget is far below a sentence budget.
 // So each sentence becomes its own element, and a sentence over the budget is thinned at a comma.
-const MAX_WORDS: usize = 8;
+const MAX_WORDS: usize = 5;
 const MAX_SENTENCES: usize = 1;
 const MAX_COPY_WORDS: usize = 4;
 
@@ -53,8 +53,8 @@ fn tidy(text: &str) -> String {
     // A page that talks about itself is the gate's `no-meta` finding. The sentence keeps its
     // subject and drops the signpost, so "This page reads the key" becomes "Reads the key".
     let mut text = text.to_string();
-    for opener in ["This page ", "This document ", "This section ", "This table ", "This office "] {
-        while let Some(at) = text.find(opener) {
+    for opener in ["this page ", "this document ", "this section ", "this table ", "this office "] {
+        while let Some(at) = text.to_lowercase().find(opener) {
             let rest = text[at + opener.len()..].to_string();
             let mut chars = rest.chars();
             let head = match chars.next() {
@@ -71,6 +71,11 @@ fn tidy(text: &str) -> String {
         let shape: Option<&str> = match ch {
             '\u{2014}' | '\u{2013}' | '\u{2012}' | '\u{2212}' => Some(". "),
             ';' => Some(". "),
+            // A path, a comparison or a pipe is a symbol the read-aloud rule names. The words keep
+            // their order and the punctuation becomes a comma or nothing.
+            '>' | '|' | '\u{2192}' => Some(", "),
+            '<' | '=' | '\u{00b7}' | '\u{2022}' => Some(" "),
+            '&' => Some(" and "),
             '\t' | '\n' | '\r' | ' ' => Some(" "),
             _ => None,
         };
@@ -94,7 +99,17 @@ fn tidy(text: &str) -> String {
             }
         }
     }
-    out.trim().to_string()
+    // A replaced symbol leaves a space before the comma. Tighten those, so the read-aloud
+    // spacing rule sees normal punctuation.
+    let mut shaped = out.trim().to_string();
+    while shaped.contains(" ,") || shaped.contains(" .") || shaped.contains("  ") || shaped.contains("..") {
+        shaped = shaped
+            .replace(" ,", ",")
+            .replace(" .", ".")
+            .replace("..", ".")
+            .replace("  ", " ");
+    }
+    shaped
 }
 
 fn weight(sentence: &str) -> usize {
@@ -105,9 +120,9 @@ fn weight(sentence: &str) -> usize {
 fn thin(sentence: &str) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     let mut rest = sentence.trim().to_string();
-    while weight(&rest) > MAX_WORDS {
+    while weight(&rest) > MAX_WORDS || rest.chars().count() > 34 {
         let words: Vec<&str> = rest.split_whitespace().collect();
-        let mut cut = MAX_WORDS;
+        let mut cut = MAX_WORDS.min(words.len()).max(1);
         for (index, word) in words.iter().enumerate().take(MAX_WORDS) {
             if word.ends_with(',') && index > 2 {
                 cut = index + 1;
@@ -161,7 +176,7 @@ fn prose_nodes(text: &str, class: &str) -> Vec<String> {
     };
     sentences
         .chunks(MAX_SENTENCES)
-        .map(|group| format!("    <p{attribute}>{}</p>", esc(&group.join(" "))))
+        .map(|group| format!("<p{attribute}>{}</p>", esc(&group.join(" "))))
         .collect()
 }
 
@@ -243,9 +258,11 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
             out
         }
         "steps" => {
-            let mut out = format!("    <h2>{}</h2>\n    <ol>\n", esc(&text_of(value, "heading")));
+            let mut out = format!("    <h2>{}</h2>\n    <ol>\n", esc(&knock(&text_of(value, "heading"))));
             for item in strings_of(value, "items") {
-                out.push_str(&format!("      <li>{}</li>\n", item));
+                for line in sentences(&item) {
+                    out.push_str(&format!("<li>{}</li>\n", esc(&line)));
+                }
             }
             out.push_str("    </ol>");
             out
@@ -333,7 +350,7 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
         }
         "noscript" => format!(
             "    <noscript>\n      {}\n    </noscript>",
-            esc(&text_of(value, "text"))
+            prose_nodes(&text_of(value, "text"), "").join("\n      ")
         ),
         // **A form page: the door emits the card, its named fields, its submit and its links.** Sign-in, sign-up
         // and reset are pages, so they are rendered here from their pins like every other page. The server fills
