@@ -22,3 +22,4 @@ Status: audit opened. The build, the browser proof and the Debian step are not d
 | 16. Agent | `Hollis`, registered in `logs/authority/2026-12-12-hollis-name-row.jsonl` |
 | 17. Risks | another session writes the posix source. A build now would race it. |
 | 18. Refusal conditions | no Marlowe word, no Debian write. No distinct second signature, no commit. |
+| 19. Brief fault | Buffy pinned header digest blake3:dfeae584. The door measured blake3:ff9144c4 and refused agents-stale. The door reading governs. |
