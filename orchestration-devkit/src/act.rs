@@ -1719,7 +1719,12 @@ pub fn selftest() -> Vec<CheckRow> {
         // `read-failed` that the path bug produced.
         let named = read(&probe, &format!("T-1@{project}"));
         let admitted = named["held"].as_bool() == Some(true);
-        let absent_here = named["refusal"].as_str() == Some("project-root-unreadable");
+        // The refusal carries its detail after the code, so the test is a prefix: an equality test read
+        // `project-root-unreadable: F:/Documents/AWA3D ... is not a directory` as a different code and
+        // failed the row on every runner whose Windows roots are not directories.
+        let absent_here = named["refusal"].as_str()
+            .map(|refusal| refusal.starts_with("project-root-unreadable"))
+            .unwrap_or(false);
         rows.push(CheckRow {
             state: if admitted || absent_here { "held" } else { "REFUSED" },
             check: "a-declared-root-with-its-project-in-the-ticket-is-admitted",
