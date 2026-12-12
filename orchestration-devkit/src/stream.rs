@@ -55,6 +55,18 @@ pub struct Frame {
 }
 
 /// The refusal a frame gets, if any.
+/// A diagnostic line that never stops the desk. Measured 2026-12-12: a desk started with no writable
+/// stderr panicked on its first diagnostic line and left nothing anywhere, which read as a silent death.
+/// Here a line that cannot be written is dropped, and the listeners keep running.
+// rebuild-proof 2026-12-12: this line makes a rebuilt door differ in bytes, while a desk already
+// running keeps its own bytes and its own listeners.
+macro_rules! say {
+    ($($rest:tt)*) => {{
+        use std::io::Write as _;
+        let _ = writeln!(std::io::stderr(), $($rest)*);
+    }};
+}
+
 pub fn refuse_frame(frame: &Frame, now_ms: u64) -> Option<&'static str> {
     // Staleness first: a stale frame is refused before its signature is even examined, because a valid signature
     // over a dead deadline still describes a state that no longer holds.
@@ -164,10 +176,15 @@ pub fn tls_state() -> &'static str {
 /// failed-read-reports-success pattern inside the surface that exists to prevent it, so the banner now states
 /// what is actually true and `tls_state()` reports the same thing to a caller.
 pub fn serve(port: u16, ttl_ms: u64) -> Result<(), String> {
+    // The desk names the bytes it is running, once, so a rebuild beside it is a reading and not a mystery.
+    match std::env::current_exe().map(std::fs::read) {
+        Ok(Ok(bytes)) => say!("desk-door blake3:{}", blake3::hash(&bytes).to_hex()),
+        other => say!("desk-door-unreadable {other:?}"),
+    }
     let listener = TcpListener::bind(("127.0.0.1", port))
         .map_err(|error| format!("loopback-bind-failed: {error}"))?;
     let bound = listener.local_addr().map_err(|error| error.to_string())?;
-    eprintln!(
+    say!(
         "streaming surface on 127.0.0.1:{} ({}; signed frames; ttl {ttl_ms}ms)",
         bound.port(),
         tls_state()
@@ -183,7 +200,7 @@ pub fn serve(port: u16, ttl_ms: u64) -> Result<(), String> {
         std::thread::spawn(move || {
             std::thread::sleep(std::time::Duration::from_millis(lifetime));
             if !heard.load(std::sync::atomic::Ordering::SeqCst) {
-                eprintln!("stream-idle: no peer connected inside {lifetime}ms; the desk is waiting and says so");
+                say!("stream-idle: no peer connected inside {lifetime}ms; the desk is waiting and says so");
             }
         });
     }
@@ -193,7 +210,7 @@ pub fn serve(port: u16, ttl_ms: u64) -> Result<(), String> {
     if let Some((tls_addr, tls_port, cert, key, ca)) = crate::tls::tls_material() {
         std::thread::spawn(move || {
             if let Err(code) = crate::tls::serve_tls(&tls_addr, tls_port, ttl_ms, &cert, &key, &ca) {
-                eprintln!("tls-ingress-refused {code}");
+                say!("tls-ingress-refused {code}");
             }
         });
     }
@@ -207,7 +224,7 @@ pub fn serve(port: u16, ttl_ms: u64) -> Result<(), String> {
         // The peer is checked BEFORE anything is read. A non-loopback peer is refused by name.
         let peer = stream.peer_addr().map(|address| address.to_string()).unwrap_or_default();
         if let Err(refusal) = permit_peer(&peer) {
-            eprintln!("refused {refusal} {peer}");
+            say!("refused {refusal} {peer}");
             continue;
         }
         // One peer is one thread.
