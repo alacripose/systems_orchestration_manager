@@ -14,9 +14,13 @@ on:
   push:
     branches:
       - fbdh-002-desk-session-collab-origin
+      # main is the branch the work merged into on 2026-12-12. A pull request onto it ran no
+      # job at all while it was absent here, which reads as "no checks reported", not as a pass.
+      - main
   pull_request:
     branches:
       - fbdh-002-desk-session-collab-origin
+      - main
 
 permissions:
   contents: read
