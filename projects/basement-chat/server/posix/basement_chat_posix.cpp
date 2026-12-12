@@ -1394,7 +1394,7 @@ static bool store_init() {
              // The old desk_codes table is kept so an older store's rows stay evidence, but nothing mints a code.
              "CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY AUTOINCREMENT,"
              " username TEXT NOT NULL UNIQUE COLLATE NOCASE, password_hash TEXT NOT NULL,"
-             " role TEXT NOT NULL DEFAULT 'owner', status TEXT NOT NULL DEFAULT 'active',"
+             " role TEXT NOT NULL DEFAULT 'civilian', status TEXT NOT NULL DEFAULT 'active',"
              " failed_attempts INTEGER NOT NULL DEFAULT 0, locked_until TEXT NOT NULL DEFAULT '',"
              " created_at TEXT NOT NULL, last_login_at TEXT NOT NULL DEFAULT '',"
              " signing_key TEXT NOT NULL DEFAULT '');"
@@ -1614,7 +1614,7 @@ static bool session_user(const Request& request, Account& account) {
             account.signing_key = column_text(q, 7);
             const std::string expires = column_text(q, 8);
             const std::string revoked = column_text(q, 9);
-            live = account.status == "active" && account.role == "owner" && revoked.empty() &&
+            live = account.status == "active" && (account.role == "owner" || account.role == "civilian") && revoked.empty() &&
                    expires > utc_iso();
         }
         sqlite3_finalize(q);
@@ -3962,7 +3962,7 @@ static Reply handle_signup_form(const Request& request) {
     bool inserted = false;
     if (sqlite3_prepare_v2(db, "INSERT INTO accounts(username, password_hash, role, status, failed_attempts,"
                                " locked_until, created_at, last_login_at)"
-                               " VALUES(?,?,'owner','active',0,'',?,'')", -1, &q, nullptr) == SQLITE_OK) {
+                               " VALUES(?,?,(SELECT CASE WHEN COUNT(*)=0 THEN 'owner' ELSE 'civilian' END FROM accounts),'active',0,'',?,'')", -1, &q, nullptr) == SQLITE_OK) {
         const std::string at = utc_iso();
         sqlite3_bind_text(q, 1, username.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 2, hash.c_str(), -1, SQLITE_TRANSIENT);
