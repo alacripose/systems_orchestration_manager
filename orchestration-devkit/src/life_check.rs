@@ -28,8 +28,8 @@ pub fn check(name: &str) -> Value {
         Ok(r) => r,
         Err(_) => return refused("life-absent", "the life record is not a JSON row"),
     };
-    // One door, one binary. Judged first, from the record alone: the selftest builds a record with a
-    // stale digest and needs no tree or branch to see it fire.
+    // One door, one binary. This is judged first, from the record alone, before any tree or branch is
+    // read: the selftest builds a record with a stale digest and needs no other fixture to see it fire.
     let door_now = digest_of(&super::open_life::office_door());
     let door_recorded = row["door_digest"].as_str().unwrap_or("absent").to_string();
     if door_recorded != "absent" && door_now != "absent" && door_recorded != door_now {
