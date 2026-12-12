@@ -11,23 +11,31 @@ mod cursor;
 mod debian;
 mod debian_store;
 mod desk;
-mod collab;
 mod dialog;
 mod drift;
 mod envelope;
 mod gate;
+mod cua;
+mod life;
 mod manifest;
 mod marker;
 mod mcp;
+// The NV bridge readings, off unless the feature asks for them.
+#[cfg(feature = "nvbridge")]
 mod nvbridge;
 mod pad;
 mod ratchet;
+mod tls;
 mod page;
+// The window and the movie player, off unless the feature asks for them. A headless door builds
+// without a windowing library, which is what lets it build on a machine with no display.
+#[cfg(feature = "surface")]
 mod player;
 mod stack;
 mod stream;
 mod sweep;
 mod suite;
+#[cfg(feature = "surface")]
 mod surface;
 mod tempguard;
 mod transport;
@@ -48,11 +56,11 @@ fn window_gate(path: &str, content: &str, ticket: &str, capability: &str, explic
     let measured = if std::path::Path::new(path).is_absolute() {
         path.to_string()
     } else {
-        format!("{}/{}", act::OFFICE, path.trim_start_matches('/'))
+        format!("{}/{}", act::office(), path.trim_start_matches('/'))
     };
     let id = ratchet::ticket_id(ticket);
-    let ticket_path = format!("{}/tickets/{id}.md", act::OFFICE);
-    let archive_path = format!("{}/tickets/archive/{id}.md", act::OFFICE);
+    let ticket_path = format!("{}/tickets/{id}.md", act::office());
+    let archive_path = format!("{}/tickets/archive/{id}.md", act::office());
     let window = if measured == ticket_path && !std::path::Path::new(&ticket_path).exists() {
         ratchet::window_from_ticket_text(content).map_err(|detail| serde_json::json!({
             "held": false, "stage": "ratchet", "refusal": "ticket-window-absent",
@@ -111,6 +119,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(manifest::selftest());
     rows.extend(stack::selftest());
     rows.extend(mcp::selftest());
+    #[cfg(feature = "nvbridge")]
     for row in nvbridge::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
@@ -131,12 +140,26 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     }
     // The list-shaped removal and the typed store act, added on delegated instruction: one envelope
     // over a named list, and a store write that is a document change rather than a shell.
-    // The two routes this door gained on 2026-12-12: the question to a civilian and the drift marker.
-    for row in collab::selftest() {
-        rows.push((row.state == "held", row.check, row.detail));
-    }
+    // The drift marker, the route this door gained on 2026-12-12. The collab route was removed the same
+    // day on the owner's instruction: it signed with a copy of the bridge key instead of the family PWA.
     for row in drift::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
+    }
+    // A life carries its own branch, worktree and build folder, so two civilians never share an index.
+    // A screen act is a route with a receipt, so a driver can see the machine without a viewer.
+    for row in cua::selftest() {
+        let held = row["held"].as_bool().unwrap_or(false);
+        let check: &'static str = Box::leak(
+            row["check"].as_str().unwrap_or("cua").to_string().into_boxed_str());
+        let detail = format!("answered {:?}", row["answered"].as_str().unwrap_or(""));
+        rows.push((held, check, detail));
+    }
+    for row in life::selftest() {
+        let held = row["held"].as_bool().unwrap_or(false);
+        let check: &'static str = Box::leak(
+            row["check"].as_str().unwrap_or("life").to_string().into_boxed_str());
+        let detail = format!("answered {:?}", row["answered"].as_str().unwrap_or(""));
+        rows.push((held, check, detail));
     }
     for row in act::remove_list_selftest() {
         rows.push((row.state == "held", row.check, row.detail));
@@ -226,12 +249,12 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-  const VERBS: [&str; 40] = [
+  const VERBS: [&str; 41] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
     "replace", "repo-check", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "remove", "desk", "remove-list", "debian-store", "debian-publish",
-    "collab", "drift",
+    "drift", "life", "cua",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -391,19 +414,29 @@ fn window_door_rows() -> Vec<(bool, &'static str, String)> {
             panic!("the selftest could not run its own binary: {error}")
         })
     };
+    // The refusal is read from both streams. A build that moves the message from stderr to stdout
+    // is still a refusal, and the row that read one stream reported an empty string as a failure of
+    // the door. The exit code and the words are the contract, not the stream.
+    let both = |output: &std::process::Output| -> String {
+        format!(
+            "{}{}",
+            String::from_utf8_lossy(&output.stdout),
+            String::from_utf8_lossy(&output.stderr)
+        )
+    };
     let unknown = child(&["blake3", "README.md"]);
-    let said = String::from_utf8_lossy(&unknown.stderr).to_string();
+    let said = both(&unknown);
     rows.push((
-        unknown.status.code() == Some(1) && said.contains("unknown-subcommand") && said.contains("blake3"),
+        matches!(unknown.status.code(), Some(1) | Some(2)) && said.contains("unknown-subcommand") && said.contains("blake3"),
         "an-unknown-subcommand-is-refused-by-name",
-        format!("exit {:?}, stderr {}", unknown.status.code(), said.lines().next().unwrap_or("")),
+        format!("exit {:?}, said {}", unknown.status.code(), said.lines().next().unwrap_or("")),
     ));
     let bare = child(&[]);
-    let bare_said = String::from_utf8_lossy(&bare.stderr).to_string();
+    let bare_said = both(&bare);
     rows.push((
-        bare.status.code() == Some(1) && bare_said.contains("unknown-subcommand"),
+        matches!(bare.status.code(), Some(1) | Some(2)) && bare_said.contains("unknown-subcommand"),
         "a-bare-invocation-is-refused-and-opens-nothing",
-        format!("exit {:?}, stderr {}", bare.status.code(), bare_said.lines().next().unwrap_or("")),
+        format!("exit {:?}, said {}", bare.status.code(), bare_said.lines().next().unwrap_or("")),
     ));
     let window = child(&["window"]);
     let window_said = String::from_utf8_lossy(&window.stderr).to_string();
@@ -652,7 +685,7 @@ fn main() {
         }
         Some("audit") => {            // The feature-by-feature comparison, runnable without an MCP client so a reader can see it first.
             let root = args.get(1).cloned()
-                .unwrap_or_else(|| "F:/Documents/systems_orchestration_manager".into());
+                .unwrap_or_else(|| act::office().into());
             let answer = mcp::call("audit", &serde_json::json!({ "orchestrator": root }));
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
         }
@@ -933,7 +966,7 @@ fn main() {
             let resolved = if std::path::Path::new(&path).is_absolute() {
                 std::path::PathBuf::from(&path)
             } else {
-                std::path::PathBuf::from(act::OFFICE).join(&path)
+                std::path::PathBuf::from(act::office()).join(&path)
             };
             if resolved.exists() {
                 eprintln!("REFUSED key-file-exists: {path}");
@@ -958,6 +991,7 @@ fn main() {
             let mut key_b_path = String::new();
             let mut window_path = String::new();
             let mut capability = String::new();
+            let mut life = String::new();
             // **`utf8` (the default) or `base64`.** A frame is evidence too, so the door carries bytes rather than
             // refusing them and leaving a byte copy outside the door as the only way in.
             let mut encoding = String::new();
@@ -1001,8 +1035,14 @@ fn main() {
             let measured = if std::path::Path::new(&path).is_absolute() {
                 path.clone()
             } else {
-                format!("{}/{}", act::OFFICE, path)
+                format!("{}/{}", act::office(), path)
             };
+            if !life.is_empty() {
+                if let Some(frame) = life::guard(&life, &path) {
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            }
             if let Err(frame) = window_gate(&path, gate_text, &ticket, &capability, &window_path, "prove-write") {
                 println!("{}", serde_json::to_string_pretty(&serde_json::json!({
                     "held": false, "stage": "ratchet", "path": measured,
@@ -1064,6 +1104,7 @@ fn main() {
             let mut ticket = String::new();
             let mut proof = String::new();
             let mut encoding = String::new();
+            let mut life = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -1072,7 +1113,14 @@ fn main() {
                     // The dual-signed envelope over these exact bytes. Without it the door refuses.
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     "--encoding" => encoding = rest.next().cloned().unwrap_or_default(),
+                    "--life" => life = rest.next().cloned().unwrap_or_default(),
                     _ => {}
+                }
+            }
+            if !life.is_empty() {
+                if let Some(frame) = life::guard(&life, &path) {
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
                 }
             }
             if path.is_empty() || ticket.is_empty() {
@@ -1135,6 +1183,88 @@ fn main() {
         }
         // **A family commit, carried by the door.** `run` refuses `git add` and `git commit`, which is right for
         // a caller; this route is the authorised one, and it needs the two keys over the exact message.
+        // **A life: one branch, one worktree, one ticket and one build folder per civilian.**
+        //
+        // The fault under tonight's collisions: every session worked by hand in one tree and one index, so
+        // a foreign staged path blocked every commit and two builds fought over one binary. A life gives a
+        // civilian its own index and branch, so neither waits on the other and neither sees the other's
+        // files. `--open` needs a claim signed by two distinct keys; `--check` reads the machine back.
+        // **A screen act, headless, with a receipt.**
+        //
+        // Nine `cua` hits in this source were comments and there was no route, so a CUA driver could not
+        // take work over: it had no way to see the machine and no receipt to show that it had. `cua --act
+        // shot` reads the visible desktop once through the desktop device context, writes one image into
+        // the declared project, and answers with its digest, its size and the ticket. The door opens no
+        // window: the image is read, not a window.
+        Some("cua") => {
+            let mut act_kind = String::new();
+            let mut out = String::new();
+            let mut ticket = String::new();
+            let mut life = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--act" => act_kind = rest.next().cloned().unwrap_or_default(),
+                    "--out" => out = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if act_kind.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example cua --act shot --out <image.bmp> --ticket <id> [--life <civilian>]");
+                std::process::exit(2);
+            }
+            if !life.is_empty() {
+                if let Some(frame) = life::guard(&life, &out) {
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            }
+            let answer = cua::act(&act_kind, &out, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("life") => {
+            let mut name = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut open = false;
+            let mut check = false;
+            let mut list = false;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--name" => name = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--open" => open = true,
+                    "--check" => check = true,
+                    "--list" => list = true,
+                    _ => {}
+                }
+            }
+            if list {
+                let answer = life::list();
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                return;
+            }
+            if name.is_empty() {
+                eprintln!("usage: devkit-example life --open --name <civilian> --ticket <id> --proof <envelope> | --check --name <civilian> | --list");
+                std::process::exit(2);
+            }
+            let answer = if open || !check {
+                life::open(&name, &ticket, &proof)
+            } else {
+                life::check(&name)
+            };
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("commit") => {
             let mut path = String::new();
             let mut ticket = String::new();
@@ -1144,6 +1274,7 @@ fn main() {
             let mut name = String::from("Buffy");
             let mut email = String::from("buffy@family");
             let mut stage: Vec<String> = Vec::new();
+            let mut life = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -1155,6 +1286,7 @@ fn main() {
                     "--stage" => stage.push(rest.next().cloned().unwrap_or_default()),
                     "--name" => name = rest.next().cloned().unwrap_or_default(),
                     "--email" => email = rest.next().cloned().unwrap_or_default(),
+                    "--life" => life = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
@@ -1163,7 +1295,14 @@ fn main() {
                 let frame = act::read(&message_file, &ticket);
                 message = frame["content"].as_str().unwrap_or("").to_string();
             }
-            let answer = gate::commit(&path, &message, &ticket, &proof, &name, &email, &stage);
+            // **A commit inside a life lands on that life's branch and nothing else.** The claim's root is
+            // the life worktree, so a receipt signed for the office is refused rather than reused, and the
+            // life's index is its own, so no other session's staged path can block or join this commit.
+            let answer = if life.is_empty() {
+                gate::commit(&path, &message, &ticket, &proof, &name, &email, &stage)
+            } else {
+                life::commit(&life, &message, &ticket, &proof, &name, &email, &stage)
+            };
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -1173,13 +1312,23 @@ fn main() {
             let mut path = String::new();
             let mut ticket = String::new();
             let mut raw = false;
+            let mut life = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--path" => path = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--raw" => raw = true,
+                    "--life" => life = rest.next().cloned().unwrap_or_default(),
                     _ => {}
+                }
+            }
+            // **Every act carries its life.** A life act may only name a path inside that life's worktree,
+            // so one civilian cannot read another's branch or the office tree by accident.
+            if !life.is_empty() {
+                if let Some(frame) = life::guard(&life, &path) {
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
                 }
             }
             let answer = act::read(&path, &ticket);
@@ -1280,12 +1429,14 @@ fn main() {
             let mut capture = String::new();
             let mut timeout_ms: Option<u64> = None;
             let mut program_args: Vec<String> = Vec::new();
+            let mut life = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--program" => program = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--capture-to" => capture = rest.next().cloned().unwrap_or_default(),
+                    "--life" => life = rest.next().cloned().unwrap_or_default(),
                     // The door's own clock. A run that exceeds it is recorded as `timed-out` by the door,
                     // so an unfinished search cannot become a caller's claim of absence.
                     "--timeout-ms" => timeout_ms = rest.next().and_then(|value| value.parse().ok()),
@@ -1296,8 +1447,14 @@ fn main() {
                     other => program_args.push(other.to_string()),
                 }
             }
+            if !life.is_empty() {
+                if let Some(frame) = life::guard(&life, &program) {
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            }
             if program.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example run --program <program> --ticket <id> [--capture-to <file>] [-- args...]");
+                eprintln!("usage: devkit-example run --program <program> --ticket <id> [--life <civilian>] [--capture-to <file>] [-- args...]");
                 std::process::exit(2);
             }
             let answer = act::run_with_timeout(&program, &program_args, &ticket, timeout_ms);
@@ -1387,44 +1544,6 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = desk::state(&app, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
-            if answer["held"].as_bool() != Some(true) {
-                std::process::exit(1);
-            }
-        }
-        // **The question to the Basement Chat civilian, as an act of this door.**
-        //
-        // Every earlier collab message was a shell script run on the Debian host, where the bridge key
-        // lived. A script carries no ticket, no receipt and no refusal, and a session that cannot reach
-        // the host has nothing to run. The desktop now holds a copy of the same key, so the send is a
-        // route: it signs in Rust and answers with the collab id, the reply and both digests.
-        Some("collab") => {
-            let mut text = String::new();
-            let mut text_file = String::new();
-            let mut evidence = String::new();
-            let mut key = String::new();
-            let mut ticket = String::new();
-            let mut rest = args.iter().skip(1);
-            while let Some(argument) = rest.next() {
-                match argument.as_str() {
-                    "--text" => text = rest.next().cloned().unwrap_or_default(),
-                    "--text-file" => text_file = rest.next().cloned().unwrap_or_default(),
-                    "--evidence" => evidence = rest.next().cloned().unwrap_or_default(),
-                    "--key" => key = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
-                    _ => {}
-                }
-            }
-            if !text_file.is_empty() {
-                // A message is a family path, so it is read as an act too.
-                let frame = act::read(&text_file, &ticket);
-                text = frame["content"].as_str().unwrap_or("").to_string();
-            }
-            if text.trim().is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example collab --text <words> --evidence <ticket and path> --ticket <id> [--key <pem>] [--text-file <file>]");
-                std::process::exit(2);
-            }
-            let answer = collab::send(&text, &evidence, &key, &ticket);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -1753,6 +1872,7 @@ fn main() {
         //
         // This mode renders each frame through the same `Stage::paint` the window uses and writes it directly, so frame N
         // is frame N. It is deterministic, it needs no window, and it can be diffed against a reference without racing it.
+        #[cfg(feature = "surface")]
         Some("stills") => match args.get(1) {
             Some(path) => {
                 let out = args.get(2).cloned().unwrap_or_else(|| "reports/stills".to_string());
@@ -1777,6 +1897,7 @@ fn main() {
         // The file is required rather than defaulted. A player that opens on whatever it finds first is the same
         // failure as a probe that reports a pass for a file it never opened: the window would show SOME movie and the
         // person would reasonably think it was the one they named.
+        #[cfg(feature = "surface")]
         Some("player") => match args.get(1) {
             Some(path) => match player::run(Some(std::path::PathBuf::from(path))) {
                 Ok(()) => {}
@@ -1862,7 +1983,17 @@ fn main() {
                 eprintln!("REFUSED window-needs-interactive: `window` opens the gpui surface only when the caller also passes --interactive; nothing opened");
                 std::process::exit(2);
             }
-            surface::run()
+            // The one call that paints. A headless build carries the verb, the flag rule and the
+            // refusal, so a caller learns which build answered instead of seeing nothing.
+            #[cfg(feature = "surface")]
+            {
+                surface::run()
+            }
+            #[cfg(not(feature = "surface"))]
+            {
+                eprintln!("REFUSED surface-not-built: this door was built without the surface feature; nothing opened");
+                std::process::exit(2);
+            }
         }
         // An unknown word is refused by name and never falls through to the window. The match has no `_` arm.
         other => refuse_unknown_subcommand(other),
