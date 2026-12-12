@@ -25,3 +25,4 @@ Status: audit opened. The build, the browser proof and the Debian step are not d
 | 19. Brief fault | Buffy pinned header digest blake3:dfeae584. The door measured blake3:ff9144c4 and refused agents-stale. The door reading governs. |
 | 20. The ask to Marlowe and Ala | Marlowe issues a signing key that the live server trusts. Marlowe names what Hollis may do on that machine and when. The live certificate names the old address, so Marlowe reissues it. |
 | 21. Proof state | The built posix binary serves verified TLS on loopback and answers held true. The two session browser proof is not run. |
+| 22. Evidence lives in the project | A temp folder never stores evidence. The sign-in frame lives in the project captures folder. Ala closed the temp folder, and the door names every path there as out of scope. |
