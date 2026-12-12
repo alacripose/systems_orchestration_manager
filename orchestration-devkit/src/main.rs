@@ -101,40 +101,71 @@ fn window_gate(path: &str, content: &str, ticket: &str, capability: &str, explic
 
 pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    // `SELFTEST_UNTIL=<group>` returns before that group and `selftest-group <name>` goes to
+    // stderr before it runs, so one build localises a blocking group and a killed run still says
+    // which group it was inside. stderr is unbuffered; the row table only prints at the end.
+    let cutoff = std::env::var("SELFTEST_UNTIL").unwrap_or_default();
+    let cutoff_hit = |group: &str| !cutoff.is_empty() && cutoff == group;
+    eprintln!("selftest-group envelope");
+    if cutoff_hit("envelope") { return rows; }
     for row in envelope::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group transport");
+    if cutoff_hit("transport") { return rows; }
     for row in transport::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group contour");
+    if cutoff_hit("contour") { return rows; }
     rows.extend(contour::selftest());
+    eprintln!("selftest-group cursor");
+    if cutoff_hit("cursor") { return rows; }
     rows.extend(cursor::selftest());
     // The temp guard: every root it must refuse, the two places it must admit, and the message
     // that names the rule.
+    eprintln!("selftest-group tempguard");
+    if cutoff_hit("tempguard") { return rows; }
     for (held, detail) in tempguard::selftest_rows() {
         rows.push((held, "temp-guard", detail));
     }
     // The page door's contour admission rule, its fixture renderer and every pinned page in this repo.
+    eprintln!("selftest-group page");
+    if cutoff_hit("page") { return rows; }
     rows.extend(page::selftest());
+    eprintln!("selftest-group manifest");
+    if cutoff_hit("manifest") { return rows; }
     rows.extend(manifest::selftest());
+    eprintln!("selftest-group stack");
+    if cutoff_hit("stack") { return rows; }
     rows.extend(stack::selftest());
+    eprintln!("selftest-group mcp");
+    if cutoff_hit("mcp") { return rows; }
     rows.extend(mcp::selftest());
     #[cfg(feature = "nvbridge")]
     for row in nvbridge::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group act");
+    if cutoff_hit("act") { return rows; }
     for row in act::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // The three routes this door gained on 2026-12-11: a read of the Debian host, a removal, and the
     // desk's own render readout. Each has its negative cases here, so a route that stops refusing is a
     // failing row rather than a sentence.
+    eprintln!("selftest-group act-remove");
+    if cutoff_hit("act-remove") { return rows; }
     for row in act::remove_selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group debian");
+    if cutoff_hit("debian") { return rows; }
     for row in debian::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group desk");
+    if cutoff_hit("desk") { return rows; }
     for row in desk::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
@@ -142,11 +173,15 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // over a named list, and a store write that is a document change rather than a shell.
     // The drift marker, the route this door gained on 2026-12-12. The collab route was removed the same
     // day on the owner's instruction: it signed with a copy of the bridge key instead of the family PWA.
+    eprintln!("selftest-group drift");
+    if cutoff_hit("drift") { return rows; }
     for row in drift::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // A life carries its own branch, worktree and build folder, so two civilians never share an index.
     // A screen act is a route with a receipt, so a driver can see the machine without a viewer.
+    eprintln!("selftest-group cua");
+    if cutoff_hit("cua") { return rows; }
     for row in cua::selftest() {
         let held = row["held"].as_bool().unwrap_or(false);
         let check: &'static str = Box::leak(
@@ -154,6 +189,8 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
         let detail = format!("answered {:?}", row["answered"].as_str().unwrap_or(""));
         rows.push((held, check, detail));
     }
+    eprintln!("selftest-group life");
+    if cutoff_hit("life") { return rows; }
     for row in life::selftest() {
         let held = row["held"].as_bool().unwrap_or(false);
         let check: &'static str = Box::leak(
@@ -161,35 +198,53 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
         let detail = format!("answered {:?}", row["answered"].as_str().unwrap_or(""));
         rows.push((held, check, detail));
     }
+    eprintln!("selftest-group act-remove-list");
+    if cutoff_hit("act-remove-list") { return rows; }
     for row in act::remove_list_selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group debian-store");
+    if cutoff_hit("debian-store") { return rows; }
     for row in debian_store::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // The window check that now runs inside `prove_write`. A case that does not refuse is a failing row.
+    eprintln!("selftest-group ratchet");
+    if cutoff_hit("ratchet") { return rows; }
     for row in ratchet::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group world");
+    if cutoff_hit("world") { return rows; }
     for row in world::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // The sweep's own rules: the class data file, the sample classes it must resolve and the family path form.
+    eprintln!("selftest-group sweep");
+    if cutoff_hit("sweep") { return rows; }
     for row in sweep::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group pad");
+    if cutoff_hit("pad") { return rows; }
     for row in pad::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group chat");
+    if cutoff_hit("chat") { return rows; }
     for row in chat::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group agents");
+    if cutoff_hit("agents") { return rows; }
     for row in agents::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // The streaming surface's refusals. This was missing here and in the orchestration copy, so seven refusals
     // ran nowhere while the total still looked clean at 55/55. Found while bringing this session's changes into
     // the copy; the defect was in the source of truth, not only in what was copied from it.
+    eprintln!("selftest-group stream");
+    if cutoff_hit("stream") { return rows; }
     for row in stream::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
@@ -578,7 +633,17 @@ fn main() {
             std::process::exit(if refused == 0 && refused_pages == 0 { 0 } else { 1 });
         }
         Some("selftest") => {
-            let rows = selftest_rows();
+            // `--only <text>` narrows the run to rows whose check name contains it, so a hang is
+            // bisected in seconds instead of argued about. `SELFTEST_UNTIL=<group>` narrows it
+            // before the groups run, which a row filter cannot do.
+            let only = match (args.get(1).map(String::as_str), args.get(2)) {
+                (Some("--only"), Some(text)) => text.as_str(),
+                _ => "",
+            };
+            let rows: Vec<(bool, &'static str, String)> = selftest_rows()
+                .into_iter()
+                .filter(|(_, check, _)| only.is_empty() || check.contains(only))
+                .collect();
 
             for (held, check, detail) in &rows {
                 println!(
@@ -1236,6 +1301,7 @@ fn main() {
             let mut list = false;
             let mut size = false;
             let mut self_test = false;
+            let mut inside_flag = false;
             let mut path = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
@@ -1249,12 +1315,21 @@ fn main() {
                     "--list" => list = true,
                     "--size" => size = true,
                     "--selftest" => self_test = true,
+                    "--inside" => inside_flag = true,
                     _ => {}
                 }
             }
             if self_test {
                 for row in life::selftest() {
                     println!("{}", serde_json::to_string(&row).unwrap_or_default());
+                }
+                return;
+            }
+            if inside_flag {
+                let answer = life::inside(&path);
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                if answer["held"].as_bool() != Some(true) {
+                    std::process::exit(1);
                 }
                 return;
             }
