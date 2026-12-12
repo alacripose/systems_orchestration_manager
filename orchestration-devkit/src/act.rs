@@ -27,7 +27,7 @@
 //! ## What is not ported, and why that is a decision rather than an omission
 //!
 //! `debian_probe`, `debian_transport` and `debian_run` are not here. The physical Debian machine is unreachable
-//! from a session with no key (`m0/id_ed25519` is absent and `192.168.0.15` answers as `wsl`), so a port would be a
+//! from a session with no key (`m0/id_ed25519` is absent and the host answers as `wsl`), so a port would be a
 //! transport to nothing. `landing_publish`, `store_refresh`, `civilian_learn`, `kit_autology`,
 //! `family_bring_forward` and `ledger_chain` are project-specific and belong to the project that owns them, not to
 //! every devkit. `done` is a terminator for a turn-based harness and the streaming surface has no turn to end.
@@ -167,6 +167,12 @@ pub fn inside(path: &str, ticket: &str) -> Result<PathBuf, String> {
         PathBuf::from(OFFICE).join(path)
     };
     let normalised = resolved_target(&normalise(&joined));
+    // A temp folder is not a workspace. The guard sits here, inside the one function every act
+    // calls before it opens a file, so no act can be added later that walks past it.
+    if crate::tempguard::root_matched(&normalised.to_string_lossy()).is_some() {
+        return Err(format!("{}: {}", crate::tempguard::REFUSAL,
+                            crate::tempguard::message(&normalised.to_string_lossy())));
+    }
     let declared = declared()?;
     let named = project_from_ticket(ticket);
 
@@ -244,7 +250,9 @@ fn is_toolchain_path(path: &str) -> bool {
 
 /// The refusal code for a path refusal, in one place so the gate and the door cannot drift.
 pub(crate) fn refusal_code(refusal: &str) -> &'static str {
-    if refusal.starts_with("project-not-declared") {
+    if refusal.starts_with(crate::tempguard::REFUSAL) {
+        crate::tempguard::REFUSAL
+    } else if refusal.starts_with("project-not-declared") {
         "project-not-declared"
     } else if refusal.starts_with("ticket-does-not-name-the-project") {
         "ticket-does-not-name-the-project"
@@ -447,6 +455,15 @@ pub fn read(path: &str, ticket: &str) -> Value {
 /// asserted: `unsigned_writer_audit` below scans every other `src/*.rs` for a call to it, and the row
 /// `the-unsigned-writer-is-reachable-only-from-the-kits-emitters` fails the suite if one appears.
 pub(crate) fn write(path: &str, content: &str, ticket: &str) -> Value {
+    write_bytes(path, content.as_bytes(), ticket)
+}
+
+/// The same write, over bytes rather than text.
+///
+/// A frame, an image or any other artifact that is not UTF-8 is evidence like any other, so the door carries it
+/// without a byte copy outside the door. `write` is this function with `content.as_bytes()`, so one writer serves
+/// both and the two cannot drift.
+pub(crate) fn write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -466,7 +483,6 @@ pub(crate) fn write(path: &str, content: &str, ticket: &str) -> Value {
     if let Some(parent) = target.parent() {
         let _ = std::fs::create_dir_all(parent);
     }
-    let bytes = content.as_bytes();
     match std::fs::write(&target, bytes) {
         Ok(()) => json!({
             "held": true,
@@ -493,6 +509,18 @@ pub(crate) fn write(path: &str, content: &str, ticket: &str) -> Value {
 /// for other bytes, another path or another ticket is refused rather than filed. Refusals: `receipt-absent`,
 /// `envelope-absent`, `envelope-malformed`, any `envelope::verify` code, `receipt-not-this-write`.
 pub fn write_with_proof(path: &str, content: &str, ticket: &str, proof: &str) -> Value {
+    write_bytes_with_proof(path, content.as_bytes(), ticket, proof)
+}
+
+/// The claim a caller signs for a write of any bytes, so a binary write and a text write sign the same shape.
+pub fn claim_for_write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Result<String, String> {
+    let target = inside(path, ticket)?;
+    Ok(claim_for(&target, bytes, ticket))
+}
+
+/// `write_with_proof` over bytes. The proof is over these exact bytes, so a receipt for other bytes is refused;
+/// this is the arm a PNG reaches, and it keeps every refusal the text arm has.
+pub fn write_bytes_with_proof(path: &str, bytes: &[u8], ticket: &str, proof: &str) -> Value {
     let target = match inside(path, ticket) {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
@@ -508,7 +536,6 @@ pub fn write_with_proof(path: &str, content: &str, ticket: &str, proof: &str) ->
             "detail": "a write needs --proof <envelope>: two distinct keys over these bytes",
         });
     }
-    let bytes = content.as_bytes();
     let claim = claim_for(&target, bytes, ticket);
     // Either a path to the envelope file or the envelope itself: the MCP door passes the JSON string it was
     // handed, the command line passes a file, and both are the same envelope over the same bytes.
@@ -538,7 +565,7 @@ pub fn write_with_proof(path: &str, content: &str, ticket: &str, proof: &str) ->
         return json!({ "held": false, "refusal": "receipt-not-this-write",
                        "detail": "the signed claim is not this path, ticket and digest" });
     }
-    let mut answer = write(path, content, ticket);
+    let mut answer = write_bytes(path, bytes, ticket);
     if answer["held"].as_bool() == Some(true) {
         answer["receipt"] = json!({
             "proof": proof,

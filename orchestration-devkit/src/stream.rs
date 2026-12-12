@@ -450,9 +450,11 @@ pub fn selftest() -> Vec<crate::envelope::CheckRow> {
         detail: "127.0.0.1".to_string(),
     });
     rows.push(CheckRow {
-        state: if permit_peer("192.168.0.15:5000").is_err() { "held" } else { "REFUSED" },
+        // 203.0.113.0/24 is TEST-NET-3, reserved for documentation, so the check names a non-loopback peer
+        // without publishing a host address. The branch is the same: a peer off loopback is refused.
+        state: if permit_peer("203.0.113.9:5000").is_err() { "held" } else { "REFUSED" },
         check: "a-non-loopback-peer-is-refused",
-        detail: "192.168.0.15".to_string(),
+        detail: "203.0.113.9".to_string(),
     });
 
     // A frame must be verifiable by a third party holding ONLY the frame. This is the check the surface lacked,
