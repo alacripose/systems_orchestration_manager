@@ -278,6 +278,40 @@ pub fn commit(
     }
     let staged = run_git(&root, &["diff", "--cached", "--name-only"], name, email);
     let staged_count = staged.1.lines().filter(|line| !line.trim().is_empty()).count();
+    // **A commit carries only the paths its caller names.** One tree and one index serve several session chats, so an
+    // index that still holds another session's staged paths would sweep them into this commit and hand the prose hook
+    // their files. When the caller names paths, every staged path must be one of them; otherwise the commit refuses
+    // and names the extras, so the other session commits its own work instead of this one carrying it.
+    if !stage.is_empty() {
+        let named: Vec<String> = stage.iter().map(|entry| entry.replace('\\', "/")).collect();
+        let mut foreign: Vec<String> = Vec::new();
+        for line in staged.1.lines() {
+            let path = line.trim().replace('\\', "/");
+            if path.is_empty() {
+                continue;
+            }
+            let listed = named.iter().any(|entry| {
+                entry == &path || path.ends_with(&format!("/{entry}")) || entry.ends_with(&format!("/{path}"))
+            });
+            if !listed {
+                foreign.push(path);
+            }
+        }
+        if !foreign.is_empty() {
+            foreign.sort();
+            return json!({
+                "held": false,
+                "code": "foreign-paths-staged",
+                "refusal": "foreign-paths-staged",
+                "detail": "the index holds staged paths this commit did not name; the session that staged them commits them",
+                "extra": foreign,
+                "named": named,
+                "staged": staged_count,
+                "head": run_git(&root, &["rev-parse", "HEAD"], name, email).1.trim(),
+                "root": root_text,
+            });
+        }
+    }
     if staged_count == 0 {
         return json!({ "held": false, "code": "commit-nothing-staged", "refusal": "commit-nothing-staged",
                        "detail": "git add staged no change, so there is nothing to commit", "root": root_text });
