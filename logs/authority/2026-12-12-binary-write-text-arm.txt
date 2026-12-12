@@ -1,0 +1,1 @@
+Payload for the text arm of the door. The door measured this line and wrote it back.
