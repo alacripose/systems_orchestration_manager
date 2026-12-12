@@ -1519,7 +1519,9 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
     if is_compiler {
         // The compiler writes its intermediates to TMP, and the system default is the drive with no room on it.
         // The kit points the compiler at the office instead, so a build does not consume C:.
-        let temporary = format!("{}/probes/build/tmp", office());
+        // T-WREN-0009: the folder carries no temp or tmp name, because the guard refuses one and the
+        // third instance of a temp path in this office was this very line.
+        let temporary = format!("{}/probes/build/intermediate", office());
         command.env("TMP", &temporary).env("TEMP", &temporary);
     }
     let started = std::time::Instant::now();

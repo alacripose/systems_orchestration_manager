@@ -39,6 +39,29 @@ pub fn path_allowed(path: &str) -> bool {
         && path.chars().all(|ch| ch.is_ascii_alphanumeric() || "/._@+-~".contains(ch))
 }
 
+/// The roots a shell rewrites a POSIX path into. Git Bash turns an argument that starts with a slash
+/// into a Windows path under its own installation, so `/etc/os-release` arrives as
+/// `C:/Users/.../resources/git/etc/os-release`. The door carries the argument as written: it finds the
+/// installation root and keeps the tail, so the path the carrier sends is the path that was typed.
+/// The variable that stops the rewrite before the door sees it is `MSYS2_ARG_CONV_EXCL`.
+pub const SHELL_ROOTS: [&str; 3] = ["/resources/git/", "/program files/git/", "/git/"];
+
+/// The path as written, recovered from a shell rewrite. A path that is already POSIX is returned as is.
+pub fn posix_path(text: &str) -> String {
+    let normal = text.replace('\\', "/");
+    if normal.starts_with('/') {
+        return normal;
+    }
+    let lower = normal.to_lowercase();
+    for root in SHELL_ROOTS {
+        if let Some(at) = lower.find(root) {
+            // Keep the root's own trailing slash, so the tail starts with a slash.
+            return normal[at + root.len() - 1..].to_string();
+        }
+    }
+    normal
+}
+
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
 }
@@ -78,9 +101,10 @@ pub fn read_with(host_file: &str, path: &str, ticket: &str) -> Value {
     if ticket.trim().is_empty() {
         return refusal("debian-act-not-ticketed", "a read on the machine is an act and needs a ticket");
     }
-    if !path_allowed(path) {
+    let path = posix_path(path);
+    if !path_allowed(&path) {
         return refusal("debian-path-refused",
-                       format!("{path} is not an absolute path this carrier may carry"));
+                       format!("{path} is not an absolute path this carrier may carry; a POSIX path is carried as written, and MSYS2_ARG_CONV_EXCL=* stops Git Bash rewriting it before the door sees it"));
     }
     let host = match std::fs::read_to_string(host_file) {
         Ok(text) => text.trim().to_string(),
@@ -142,9 +166,10 @@ pub fn write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Result<(), Value> 
     if ticket.trim().is_empty() {
         return Err(refusal("debian-act-not-ticketed", "a write on the machine is an act and needs a ticket"));
     }
-    if !path_allowed(path) {
+    let path = posix_path(path);
+    if !path_allowed(&path) {
         return Err(refusal("debian-path-refused",
-                           format!("{path} is not an absolute path this carrier may carry")));
+                           format!("{path} is not an absolute path this carrier may carry; a POSIX path is carried as written, and MSYS2_ARG_CONV_EXCL=* stops Git Bash rewriting it before the door sees it")));
     }
     let host = match std::fs::read_to_string(HOST_FILE) {
         Ok(text) => text.trim().to_string(),
@@ -160,7 +185,7 @@ pub fn write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Result<(), Value> 
         "-i".to_string(), KEY.to_string(),
         format!("root@{host}"),
         "/usr/bin/tee".to_string(),
-        path.to_string(),
+        path.clone(),
     ];
     use std::io::Write;
     let mut child = match Command::new("wsl.exe")
@@ -192,6 +217,14 @@ pub fn write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Result<(), Value> 
 pub fn selftest() -> Vec<CheckRow> {
     let row = |state: &'static str, check: &'static str, detail: String| CheckRow { state, check, detail };
     let mut rows = Vec::new();
+    // A path the shell rewrote is carried as written, so a POSIX path on a Debian call is not refused.
+    let rewritten = posix_path("C:/Users/ala/AppData/Local/Programs/@codebufffreebuff-desktop/resources/git/etc/os-release");
+    rows.push(match rewritten.as_str() {
+        "/etc/os-release" => row("held", "a-posix-path-rewritten-by-the-shell-is-carried-as-written",
+                                 "recovered /etc/os-release".into()),
+        other => row("refused", "a-posix-path-rewritten-by-the-shell-is-carried-as-written",
+                     format!("answered {other:?}")),
+    });
     let unticketed = read_with(HOST_FILE, "/srv/popit-shell/apps.json", "");
     rows.push(match unticketed["refusal"].as_str() {
         Some("debian-act-not-ticketed") => {
