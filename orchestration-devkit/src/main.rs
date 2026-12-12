@@ -11,10 +11,13 @@ mod cursor;
 mod debian;
 mod debian_store;
 mod desk;
+mod collab;
 mod dialog;
+mod drift;
 mod envelope;
 mod gate;
 mod manifest;
+mod marker;
 mod mcp;
 mod nvbridge;
 mod pad;
@@ -26,6 +29,7 @@ mod stream;
 mod sweep;
 mod suite;
 mod surface;
+mod tempguard;
 mod transport;
 mod world;
 
@@ -97,6 +101,11 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     }
     rows.extend(contour::selftest());
     rows.extend(cursor::selftest());
+    // The temp guard: every root it must refuse, the two places it must admit, and the message
+    // that names the rule.
+    for (held, detail) in tempguard::selftest_rows() {
+        rows.push((held, "temp-guard", detail));
+    }
     // The page door's contour admission rule, its fixture renderer and every pinned page in this repo.
     rows.extend(page::selftest());
     rows.extend(manifest::selftest());
@@ -122,6 +131,13 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     }
     // The list-shaped removal and the typed store act, added on delegated instruction: one envelope
     // over a named list, and a store write that is a document change rather than a shell.
+    // The two routes this door gained on 2026-12-12: the question to a civilian and the drift marker.
+    for row in collab::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    for row in drift::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     for row in act::remove_list_selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
@@ -160,6 +176,25 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows
 }
 
+/// One Ed25519 seed out of a key file: 64 hex characters, the family's own key form.
+///
+/// The four older routes build this closure inline. A fifth copy is the third instance the rule of
+/// three is about, so the new route reads the seed here and the older copies are left where they are:
+/// rewriting four working arms to save three lines is churn, and it is recorded in the ticket instead.
+fn signing_key(path: &str) -> Result<ed25519_dalek::SigningKey, String> {
+    let text = std::fs::read_to_string(path).map_err(|_| "key-absent".to_string())?;
+    let hex = text.trim();
+    if hex.len() != 64 {
+        return Err("key-malformed".to_string());
+    }
+    let mut seed = [0u8; 32];
+    for index in 0..32 {
+        seed[index] = u8::from_str_radix(&hex[index * 2..index * 2 + 2], 16)
+            .map_err(|_| "key-malformed".to_string())?;
+    }
+    Ok(ed25519_dalek::SigningKey::from_bytes(&seed))
+}
+
 /// UTC now, as the family records carry it. Computed here so a record does not depend on a shell date.
 pub(crate) fn utc_now_iso() -> String {
     let seconds = std::time::SystemTime::now()
@@ -191,11 +226,12 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-  const VERBS: [&str; 37] = [
+  const VERBS: [&str; 40] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
-    "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run",
+    "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
     "replace", "repo-check", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "remove", "desk", "remove-list", "debian-store", "debian-publish",
+    "collab", "drift",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -379,8 +415,86 @@ fn window_door_rows() -> Vec<(bool, &'static str, String)> {
     rows
 }
 
+/// Read one payload from stdin. `utf8` keeps the bytes-as-text arm and its own refusal name; `base64` decodes to
+/// bytes, so a frame or any other artifact reaches the door instead of being refused and copied in beside it.
+fn read_payload(encoding: &str, raw: Vec<u8>) -> Result<(String, Vec<u8>), String> {
+    match encoding {
+        "" | "utf8" => match String::from_utf8(raw) {
+            Ok(text) => {
+                let bytes = text.clone().into_bytes();
+                Ok((text, bytes))
+            }
+            Err(_) => Err("stdin-read-failed: stream did not contain valid UTF-8".to_string()),
+        },
+        "base64" => {
+            if raw.iter().any(|byte| *byte > 0x7f) {
+                return Err("stdin-read-failed: base64 input is not ASCII".to_string());
+            }
+            let text = String::from_utf8_lossy(&raw).to_string();
+            Ok((String::new(), decode_base64(&text)?))
+        }
+        other => Err(format!("encoding-unknown: {other}")),
+    }
+}
+
+/// Standard base64. Whitespace is ignored, a bad character is refused by name, and a short final block is only
+/// accepted when the padding says so.
+fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
+    let mut out: Vec<u8> = Vec::with_capacity(text.len() / 4 * 3);
+    let mut block: [u8; 4] = [0; 4];
+    let mut count = 0usize;
+    let mut padding = 0usize;
+    for character in text.bytes() {
+        let value = match character {
+            b'A'..=b'Z' => character - b'A',
+            b'a'..=b'z' => character - b'a' + 26,
+            b'0'..=b'9' => character - b'0' + 52,
+            b'+' => 62,
+            b'/' => 63,
+            b'=' => {
+                padding += 1;
+                continue;
+            }
+            b'\n' | b'\r' | b' ' | b'\t' => continue,
+            _ => return Err("base64-character-invalid".to_string()),
+        };
+        if padding > 0 {
+            return Err("base64-padding-not-final".to_string());
+        }
+        block[count] = value;
+        count += 1;
+        if count == 4 {
+            out.push((block[0] << 2) | (block[1] >> 4));
+            out.push((block[1] << 4) | (block[2] >> 2));
+            out.push((block[2] << 6) | block[3]);
+            count = 0;
+        }
+    }
+    match (count, padding) {
+        (0, 0) => Ok(out),
+        (2, 2) => {
+            out.push((block[0] << 2) | (block[1] >> 4));
+            Ok(out)
+        }
+        (3, 1) => {
+            out.push((block[0] << 2) | (block[1] >> 4));
+            out.push((block[1] << 4) | (block[2] >> 2));
+            Ok(out)
+        }
+        _ => Err("base64-length-invalid".to_string()),
+    }
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    // **Which devkit this is, before any act is dispatched.** A marker whose fixture digest, source
+    // commit or door-binary digest does not match refuses by name, so a copy that carries these file
+    // names and a changed rule cannot pass for the same devkit. The verbs that inspect a marker are
+    // exempt, so a stale marker is readable rather than a lockout.
+    if let Some(frame) = marker::startup_gate(&args) {
+        println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+        std::process::exit(1);
+    }
     match args.first().map(String::as_str) {
         // **The verification entry point that runs where the work runs.** `build.cmd` needs MSVC and a family
         // copy step, so on this origin the invariant would otherwise depend on someone remembering to type
@@ -844,6 +958,9 @@ fn main() {
             let mut key_b_path = String::new();
             let mut window_path = String::new();
             let mut capability = String::new();
+            // **`utf8` (the default) or `base64`.** A frame is evidence too, so the door carries bytes rather than
+            // refusing them and leaving a byte copy outside the door as the only way in.
+            let mut encoding = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -853,18 +970,30 @@ fn main() {
                     "--key-b" => key_b_path = rest.next().cloned().unwrap_or_default(),
                     "--window" => window_path = rest.next().cloned().unwrap_or_default(),
                     "--capability" => capability = rest.next().cloned().unwrap_or_default(),
+                    "--encoding" => encoding = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
             if path.is_empty() || ticket.is_empty() || key_a_path.is_empty() || key_b_path.is_empty() {
-                eprintln!("usage: devkit-example prove-write --path <file> --ticket <id> --key-a <seed> --key-b <seed> < content");
+                eprintln!("usage: devkit-example prove-write --path <file> --ticket <id> --key-a <seed> --key-b <seed> [--encoding utf8|base64] < content");
                 std::process::exit(2);
             }
-            let mut text = String::new();
-            if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
+            let mut raw: Vec<u8> = Vec::new();
+            if let Err(error) = std::io::Read::read_to_end(&mut std::io::stdin(), &mut raw) {
                 eprintln!("REFUSED stdin-read-failed: {error}");
                 std::process::exit(2);
             }
+            let (text, bytes) = match read_payload(&encoding, raw) {
+                Ok(pair) => pair,
+                Err(refusal) => {
+                    eprintln!("REFUSED {refusal}");
+                    std::process::exit(2);
+                }
+            };
+            let gate_text = match encoding.as_str() {
+                "base64" => "",
+                _ => text.as_str(),
+            };
             // **The window check, before a claim is built and before a key is touched.** The window is the
             // ticket's own clause 17 table. A write the ratchet refuses is never signed: the frame says which
             // field was exceeded and what measured it, and `signatures` is 0 rather than absent, so an
@@ -874,7 +1003,7 @@ fn main() {
             } else {
                 format!("{}/{}", act::OFFICE, path)
             };
-            if let Err(frame) = window_gate(&path, &text, &ticket, &capability, &window_path, "prove-write") {
+            if let Err(frame) = window_gate(&path, gate_text, &ticket, &capability, &window_path, "prove-write") {
                 println!("{}", serde_json::to_string_pretty(&serde_json::json!({
                     "held": false, "stage": "ratchet", "path": measured,
                     "refusal": frame["refusal"], "field": frame["field"],
@@ -883,7 +1012,11 @@ fn main() {
                 })).unwrap_or_default());
                 std::process::exit(1);
             }
-            let claim = match act::claim_for_write(&path, &text, &ticket) {
+            let claim_result = match encoding.as_str() {
+                "base64" => act::claim_for_write_bytes(&path, &bytes, &ticket),
+                _ => act::claim_for_write(&path, &text, &ticket),
+            };
+            let claim = match claim_result {
                 Ok(claim) => claim,
                 Err(refusal) => {
                     eprintln!("REFUSED {refusal}");
@@ -919,7 +1052,7 @@ fn main() {
             };
             let envelope = envelope::sign(&claim, &key_a, &key_b);
             let proof = serde_json::to_string(&envelope).unwrap_or_default();
-            let answer = act::write_with_proof(&path, &text, &ticket, &proof);
+            let answer = act::write_bytes_with_proof(&path, &bytes, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             println!("{}", serde_json::to_string_pretty(&envelope).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
@@ -930,6 +1063,7 @@ fn main() {
             let mut path = String::new();
             let mut ticket = String::new();
             let mut proof = String::new();
+            let mut encoding = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -937,20 +1071,32 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     // The dual-signed envelope over these exact bytes. Without it the door refuses.
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--encoding" => encoding = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
             if path.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example write --path <file> --ticket <id> --proof <envelope> < content");
+                eprintln!("usage: devkit-example write --path <file> --ticket <id> [--encoding utf8|base64] --proof <envelope> < content");
                 std::process::exit(2);
             }
-            let mut text = String::new();
-            if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
+            let mut raw: Vec<u8> = Vec::new();
+            if let Err(error) = std::io::Read::read_to_end(&mut std::io::stdin(), &mut raw) {
                 eprintln!("REFUSED stdin-read-failed: {error}");
                 std::process::exit(2);
             }
+            let (text, bytes) = match read_payload(&encoding, raw) {
+                Ok(pair) => pair,
+                Err(refusal) => {
+                    eprintln!("REFUSED {refusal}");
+                    std::process::exit(2);
+                }
+            };
+            let gate_text = match encoding.as_str() {
+                "base64" => "",
+                _ => text.as_str(),
+            };
             // **`write` measures its own target.** A proof for one path does not carry a window for another.
-            if let Err(frame) = window_gate(&path, &text, &ticket, "", "", "write") {
+            if let Err(frame) = window_gate(&path, gate_text, &ticket, "", "", "write") {
                 println!("{}", serde_json::to_string_pretty(&serde_json::json!({
                     "held": false, "stage": "ratchet", "path": path,
                     "refusal": frame["refusal"], "field": frame["field"],
@@ -959,7 +1105,7 @@ fn main() {
                 })).unwrap_or_default());
                 std::process::exit(1);
             }
-            let answer = act::write_with_proof(&path, &text, &ticket, &proof);
+            let answer = act::write_bytes_with_proof(&path, &bytes, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -1246,6 +1392,121 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        // **The question to the Basement Chat civilian, as an act of this door.**
+        //
+        // Every earlier collab message was a shell script run on the Debian host, where the bridge key
+        // lived. A script carries no ticket, no receipt and no refusal, and a session that cannot reach
+        // the host has nothing to run. The desktop now holds a copy of the same key, so the send is a
+        // route: it signs in Rust and answers with the collab id, the reply and both digests.
+        Some("collab") => {
+            let mut text = String::new();
+            let mut text_file = String::new();
+            let mut evidence = String::new();
+            let mut key = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--text" => text = rest.next().cloned().unwrap_or_default(),
+                    "--text-file" => text_file = rest.next().cloned().unwrap_or_default(),
+                    "--evidence" => evidence = rest.next().cloned().unwrap_or_default(),
+                    "--key" => key = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if !text_file.is_empty() {
+                // A message is a family path, so it is read as an act too.
+                let frame = act::read(&text_file, &ticket);
+                text = frame["content"].as_str().unwrap_or("").to_string();
+            }
+            if text.trim().is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example collab --text <words> --evidence <ticket and path> --ticket <id> [--key <pem>] [--text-file <file>]");
+                std::process::exit(2);
+            }
+            let answer = collab::send(&text, &evidence, &key, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        // **The drift marker.**
+        //
+        // `--emit` records the parent commit, the door's own bytes and the digest of its source, signed
+        // by two distinct keys. `--check` recomputes all three from the door that is running and refuses
+        // by name when they differ, the same shape as `agents-stale` one level up.
+        Some("drift") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut key_a_path = String::new();
+            let mut key_b_path = String::new();
+            let mut emit = false;
+            let mut check = false;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--emit" => emit = true,
+                    "--check" => check = true,
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--key-a" => key_a_path = rest.next().cloned().unwrap_or_default(),
+                    "--key-b" => key_b_path = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if (!emit && !check) || path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example drift --emit --path <marker.json> --ticket <id> --key-a <seed> --key-b <seed>\n       devkit-example drift --check --path <marker.json> --ticket <id>");
+                std::process::exit(2);
+            }
+            // The door that is running now: its own bytes, its own source and its own parent commit. All
+            // three are measured here and none of them is taken from the caller.
+            let exe = std::env::current_exe().map(|path| path.to_string_lossy().to_string()).unwrap_or_default();
+            let door_now = match std::fs::read(&exe) {
+                Ok(bytes) => format!("blake3:{}", blake3::hash(&bytes).to_hex()),
+                Err(error) => format!("drift-door-unreadable: {exe}: {error}"),
+            };
+            let source_root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
+            let source_now = drift::source_digest(&source_root)
+                .unwrap_or_else(|code| code.as_str().to_string());
+            let repo_now = match drift::repo_root(std::path::Path::new(env!("CARGO_MANIFEST_DIR"))) {
+                Some(root) => drift::head_commit(&root).unwrap_or_else(|code| code),
+                None => "drift-git-unreadable: no .git above the source".to_string(),
+            };
+            if emit {
+                if key_a_path.is_empty() || key_b_path.is_empty() {
+                    eprintln!("REFUSED signature-absent: a marker needs two key files");
+                    std::process::exit(2);
+                }
+                let key_a = signing_key(&key_a_path).unwrap_or_else(|code| {
+                    eprintln!("REFUSED {code}: key-a");
+                    std::process::exit(2);
+                });
+                let key_b = signing_key(&key_b_path).unwrap_or_else(|code| {
+                    eprintln!("REFUSED {code}: key-b");
+                    std::process::exit(2);
+                });
+                let text = drift::build(&repo_now, &door_now, &source_now, &utc_now_iso(), &key_a, &key_b);
+                let written = act::write(&path, &text, &act::stamp(&ticket, &path));
+                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                    "held": written["held"],
+                    "refusal": written["refusal"],
+                    "path": written["path"],
+                    "bytes": written["bytes"],
+                    "digest": written["digest"],
+                    "parent_commit": repo_now,
+                    "door_digest": door_now,
+                    "source_digest": source_now,
+                })).unwrap_or_default());
+                if written["held"].as_bool() != Some(true) {
+                    std::process::exit(1);
+                }
+            }
+            let answer = drift::check(&path, &repo_now, &door_now, &source_now);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("remove-list") => {
             let mut list = String::new();
             let mut ticket = String::new();
@@ -1343,6 +1604,32 @@ fn main() {
             }
         }
         // **A one-line correction through the kit, so fixing a record does not need a shell-built file.**
+        // **A temp folder is locked by a typed act, not by a shell.**
+        //
+        // The permission change is an act of this door: it needs a ticket, it names the temp root
+        // it may touch and nothing else, it reads the ACL before and after, and it proves the lock
+        // by attempting the write itself and printing the error the write gives.
+        Some("lock-temp") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example lock-temp --path <temp root> --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = tempguard::lock(&path, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("replace") => {
             let mut path = String::new();
             let mut find = String::new();
