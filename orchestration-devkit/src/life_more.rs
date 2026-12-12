@@ -31,6 +31,24 @@ pub fn guard(name: &str, path: &str) -> Option<Value> {
     None
 }
 
+/// A build or output path never lives inside a life: a life is a sparse checkout of a branch, so a build
+/// that grows in it is a life over its own limit. One refusal, named here, for every caller.
+pub fn inside(path: &str) -> Value {
+    let candidate = if path.contains(":") { PathBuf::from(path) } else { Path::new(ROOT).join(path) };
+    let text = text_of(&candidate);
+    if let Ok(entries) = std::fs::read_dir(lives_root()) {
+        for entry in entries.flatten() {
+            let root = text_of(&entry.path());
+            if text == root || text.starts_with(&format!("{root}/")) {
+                let name = entry.file_name().to_string_lossy().to_string();
+                return refused("life-path-inside",
+                               &format!("{text} is inside life {name}; a build or output path belongs outside every life"));
+            }
+        }
+    }
+    json!({ "held": true, "refusal": Value::Null, "path": text, "state": "outside-every-life" })
+}
+
 /// A commit that lands on this life branch only, over a signed claim whose root is the life worktree.
 pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str, email: &str, stage: &[String]) -> Value {
     if !valid_name(name) {
@@ -104,6 +122,17 @@ pub fn selftest() -> Vec<Value> {
         "answered": stale_answer["refusal"], "detail": stale_answer["detail"] }));
     rows.push(json!({ "held": LIFE_PATHS_JOINED.contains("!/tickets/archive/"), "check": "the-sparse-set-excludes-the-archive", "answered": LIFE_PATHS_JOINED }));
     rows.push(json!({ "held": LIFE_PATHS_JOINED.contains("/tickets/") && !LIFE_PATHS_JOINED.contains(",tickets,"), "check": "every-sparse-pattern-is-anchored", "answered": LIFE_PATHS_JOINED }));
+    // A build path inside a life is refused by name, from the lives root alone, so no caller needs a
+    // copy of the rule; a build path outside every life is admitted with the same reading.
+    let probe = lives_root().join("probe-inside");
+    let _ = std::fs::create_dir_all(probe.join("tree"));
+    let inside_answer = inside(&text_of(&probe.join("tree/target")));
+    let outside_answer = inside("orchestration-devkit/target");
+    let _ = std::fs::remove_dir_all(&probe);
+    rows.push(json!({ "held": inside_answer["refusal"] == "life-path-inside",
+        "check": "a-build-path-inside-a-life-is-refused", "answered": inside_answer["refusal"] }));
+    rows.push(json!({ "held": outside_answer["held"] == true,
+        "check": "a-build-path-outside-every-life-is-admitted", "answered": outside_answer["state"] }));
     rows
 }
 
