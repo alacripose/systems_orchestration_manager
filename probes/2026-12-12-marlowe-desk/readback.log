@@ -1,0 +1,10 @@
+file:///F:/Documents/systems_orchestration_manager/probes/2026-12-12-marlowe-desk/readback.mjs:25
+    const timer = setTimeout(() => { socket.destroy(); reject(new Error(`${method}-timeout`)); }, 20_000);
+                                                              ^
+
+Error: transcript-timeout
+    at Timeout._onTimeout (file:///F:/Documents/systems_orchestration_manager/probes/2026-12-12-marlowe-desk/readback.mjs:25:63)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+
+Node.js v22.23.2
