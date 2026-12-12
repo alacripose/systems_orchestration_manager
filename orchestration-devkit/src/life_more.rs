@@ -120,7 +120,9 @@ pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str
         }
     }
     let dir = tree(name);
-    let mut add_args: Vec<&str> = vec!["add"];
+    // A path the ticket names is staged even when the sparse set leaves it off the disk: the ticket is
+    // the authority for what this commit carries, and a sparse rule is not a refusal.
+    let mut add_args: Vec<&str> = vec!["add", "--sparse"];
     if stage.is_empty() { add_args.push("-A"); } else {
         add_args.push("--");
         add_args.extend(stage.iter().map(String::as_str));
