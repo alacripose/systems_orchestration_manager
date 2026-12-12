@@ -145,10 +145,12 @@ function liveDrop() {
 
 function setBusy(value) {
   busy = value;
-  send.disabled = value;
-  input.disabled = value;
-  send.textContent = value ? 'Thinking' : 'Send';
+  // A running turn still takes a steering instruction, so the compose field and this control stay usable.
+  send.disabled = false;
+  input.disabled = false;
+  send.textContent = value ? 'Steer' : 'Send';
   send.setAttribute('aria-busy', value ? 'true' : 'false');
+  send.setAttribute('aria-label', value ? 'Send a steer to this turn' : 'Message');
   const line = document.getElementById('busy');
   if (line) line.hidden = !value;
   // The waiting line takes height from the log (both are flex items in a fixed-height shell), so showing it
