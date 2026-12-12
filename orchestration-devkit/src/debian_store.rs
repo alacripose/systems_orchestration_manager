@@ -71,6 +71,17 @@ pub fn act(action: &str, app: &str, revision: u64, ticket: &str) -> Value {
     if !matches!(action, "list" | "install" | "remove" | "subscribe") {
         return refusal("debian-store-act-refused", format!("{action} is not a store action"));
     }
+    // The name and the revision are checked before the carrier opens, because a store on the machine
+    // cannot make a bad name good. Read first and a malformed name answered `debian-host-absent`
+    // wherever the host file was absent, which hid the refusal this door owes by name.
+    if action != "list" {
+        if !app_allowed(app) {
+            return refusal("debian-store-app-refused", format!("{app:?} is not an app name"));
+        }
+        if revision == 0 {
+            return refusal("debian-store-revision-refused", "a store act names a positive revision");
+        }
+    }
     let public = debian::read(STORE, ticket);
     if public["held"].as_bool() != Some(true) {
         return public;
@@ -90,12 +101,6 @@ pub fn act(action: &str, app: &str, revision: u64, ticket: &str) -> Value {
         return json!({ "held": true, "refusal": Value::Null, "action": "list",
                        "store": STORE, "store_digest": store_digest, "apps": rows,
                        "count": rows.len(), "ticket": ticket });
-    }
-    if !app_allowed(app) {
-        return refusal("debian-store-app-refused", format!("{app:?} is not an app name"));
-    }
-    if revision == 0 {
-        return refusal("debian-store-revision-refused", "a store act names a positive revision");
     }
     let published = (store["apps"].as_array().cloned().unwrap_or_default())
         .into_iter()

@@ -621,17 +621,54 @@ pub fn selftest() -> Vec<CheckRow> {
 
     // The window now comes from a ticket file. A real ticket is read and derived; a file wider than
     // that ticket is refused; an unknown ticket has no window at all.
-    let sample = "tickets/archive/AGENTGODFILES-OWNER-0378.md";
-    let sample_path = Path::new(crate::act::office()).join(sample);
-    match std::fs::read_to_string(&sample_path).map(|text| window_from_ticket_text(&text)) {
-        Ok(Ok(derived)) => rows.push(CheckRow {
-            state: "held",
-            check: "window-from-ticket",
-            detail: format!("{} derives {} root(s) and {} tool(s) from its clause 17 table", sample, derived.roots.len(), derived.tools.len()),
-        }),
-        Ok(Err(detail)) => rows.push(CheckRow { state: "refused", check: "window-from-ticket", detail: format!("{sample}: {detail}") }),
-        Err(_) => rows.push(CheckRow { state: "refused", check: "window-from-ticket", detail: format!("{sample} unreadable") }),
+    // A life checkout is sparse and does not carry `tickets/archive/`, so a row pinned to one archive
+    // file answered `unreadable` in every life while the office read it fine. The row now reads the
+    // archive sample when it is there, and otherwise the first ticket the tree does carry, and it names
+    // the file it used. A ticket that reads but has no clause 17 table is still a refusal, with its own
+    // detail, so the row cannot pass on a file that proves nothing.
+    let office = Path::new(crate::act::office());
+    let mut candidates: Vec<PathBuf> = vec![office.join("tickets/archive/AGENTGODFILES-OWNER-0378.md")];
+    if let Ok(entries) = std::fs::read_dir(office.join("tickets")) {
+        let mut named: Vec<PathBuf> = entries
+            .flatten()
+            .map(|entry| entry.path())
+            .filter(|path| path.extension().and_then(|ext| ext.to_str()) == Some("md"))
+            .collect();
+        named.sort();
+        candidates.extend(named);
     }
+    let mut derived_row: Option<CheckRow> = None;
+    let mut first_fault: Option<String> = None;
+    for candidate in &candidates {
+        let Ok(text) = std::fs::read_to_string(candidate) else { continue };
+        match window_from_ticket_text(&text) {
+            Ok(derived) => {
+                derived_row = Some(CheckRow {
+                    state: "held",
+                    check: "window-from-ticket",
+                    detail: format!(
+                        "{} derives {} root(s) and {} tool(s) from its clause 17 table",
+                        candidate.strip_prefix(office).unwrap_or(candidate).display(),
+                        derived.roots.len(),
+                        derived.tools.len()
+                    ),
+                });
+                break;
+            }
+            Err(detail) => {
+                if first_fault.is_none() {
+                    first_fault = Some(format!("{}: {detail}", candidate.display()));
+                }
+            }
+        }
+    }
+    rows.push(derived_row.unwrap_or_else(|| CheckRow {
+        state: "refused",
+        check: "window-from-ticket",
+        detail: first_fault.unwrap_or_else(|| {
+            format!("no ticket under {} could be read, so no clause 17 table was derived", office.join("tickets").display())
+        }),
+    }));
     let narrow = Window {
         ticket: "T-SAMPLE".to_string(),
         roots: vec!["F:/Documents/systems_orchestration_manager".to_string()],

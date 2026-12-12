@@ -159,8 +159,17 @@ pub fn act(kind: &str, out: &str, ticket: &str) -> Value {
     if out.trim().is_empty() {
         return refused("cua-out-absent", "a screen act writes one image; name it with --out");
     }
-    if !Path::new(out).is_absolute() && !out.starts_with("F:/") {
-        return refused("cua-out-absent", "the image path must be inside the declared project");
+    // An image belongs to a declared project. "Absolute" is not the same test: on Windows `/cua.bmp`
+    // is absolute, rooted on whichever drive the process sits on, so a path with no project in it was
+    // admitted and the act reported `cua-screen-failed` from the grab instead of refusing the path.
+    // The path is measured against the office root here, and the absolute test stays as well.
+    let solve = |text: &str| text.replace('\\', "/").trim_end_matches('/').to_lowercase();
+    let office_text = solve(crate::act::office());
+    let out_text = solve(out);
+    let inside_office = office_text.contains(':')
+        && (out_text == office_text || out_text.starts_with(&format!("{office_text}/")));
+    if !Path::new(out).is_absolute() || !inside_office {
+        return refused("cua-out-absent", format!("{out} is not inside the declared project {office_text}"));
     }
     let started = std::time::Instant::now();
     let (width, height, pixels) = match grab() {

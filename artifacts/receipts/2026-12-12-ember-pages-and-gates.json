@@ -1,0 +1,41 @@
+{
+  "schema": "family.door-receipt/1",
+  "ticket": "T-EMBER-0002",
+  "civilian": "ember",
+  "purpose": "Every project source file this branch changes under projects/basement-chat is an output of a door read. Each read ran with a ticket and returned the digest of the bytes read.",
+  "outputs": [
+    "projects/basement-chat/web/index.html",
+    "projects/basement-chat/web/install.html",
+    "projects/basement-chat/web/pages/reset.html",
+    "projects/basement-chat/web/pages/sign-in.html",
+    "projects/basement-chat/web/pages/sign-up.html"
+  ],
+  "reads": [
+    {
+      "path": "projects/basement-chat/web/index.html",
+      "bytes": 3036,
+      "digest": "blake3:7a9425a33b5a2ee89e4d58fcef55d0dece410d9c967094afa107aa4ff7344fb8"
+    },
+    {
+      "path": "projects/basement-chat/web/install.html",
+      "bytes": 5027,
+      "digest": "blake3:e532d65f7fc44c6c5107c4d58d8c5a862aa90d622bd212a68bb80843dcaffb4f"
+    },
+    {
+      "path": "projects/basement-chat/web/pages/reset.html",
+      "bytes": 2889,
+      "digest": "blake3:391de0e78a93ae11d36831976f3b766ba91ba59832d31b7dd7ae543d7f7b11e5"
+    },
+    {
+      "path": "projects/basement-chat/web/pages/sign-in.html",
+      "bytes": 2427,
+      "digest": "blake3:b9934d26b7b6b093bcf8c0b7c081d067e4331f0c12ff28d29be40ac81c2be86c"
+    },
+    {
+      "path": "projects/basement-chat/web/pages/sign-up.html",
+      "bytes": 2776,
+      "digest": "blake3:32c91e3b78b2060491a061be16bd5c27e056dee38ef9c214354eb8042e31d881"
+    }
+  ],
+  "at": "2026-12-12"
+}

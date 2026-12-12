@@ -1583,12 +1583,15 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     ));
 
     // A tree that carries no register of its own inherits the office one, which is the row that keeps `civilians`
-    // and the project trees inside one register rather than outside every register.
-    let civilians = format!("{}/civilians", crate::act::office());
-    let inherited = crate::act::governing_agents(std::path::Path::new(&civilians));
+    // and the project trees inside one register rather than outside every register. The folder probed is
+    // `artifacts`, which every office root carries and none of them gives a register, and the register found must
+    // be an ancestor of it: a life checkout has a different office root from the trunk, so the ancestor rule is
+    // what the row proves, not one hard-coded folder name.
+    let unregistered = format!("{}/artifacts", crate::act::office());
+    let inherited = crate::act::governing_agents(std::path::Path::new(&unregistered));
     rows.push((
         inherited.as_ref().map(|file| file.ends_with("AGENTS.md")
-            && file.parent().map(|parent| parent.ends_with("systems_orchestration_manager")) == Some(true))
+            && file.parent().map(|parent| std::path::Path::new(&unregistered).starts_with(parent)) == Some(true))
             .unwrap_or(false),
         "a-tree-with-no-register-of-its-own-inherits-the-office-register",
         format!("{:?}", inherited.map(|file| file.display().to_string())),

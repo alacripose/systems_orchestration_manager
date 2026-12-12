@@ -32,7 +32,11 @@ pub fn check(name: &str) -> Value {
     // read: the selftest builds a record with a stale digest and needs no other fixture to see it fire.
     let door_now = digest_of(&super::open_life::office_door());
     let door_recorded = row["door_digest"].as_str().unwrap_or("absent").to_string();
-    if door_recorded != "absent" && door_now != "absent" && door_recorded != door_now {
+    // A recorded digest that cannot be checked is not a match. The first form also required the
+    // office binary to be readable, so on a machine without it the row fell through to the branch
+    // check and answered `life-branch-mismatch`: the stale record was refused, but by the wrong name,
+    // and the one-door rule was never measured. An absent binary is stated as `absent`.
+    if door_recorded != "absent" && door_recorded != door_now {
         return refused("life-door-mismatch", &format!("the life recorded {door_recorded}, the office binary is {door_now}; the life must re-open on the one door"));
     }
     let runs_office_door = door_recorded == door_now && door_now != "absent";

@@ -231,7 +231,7 @@ fn load_declared() -> Result<Vec<Declared>, String> {
 /// an accidental widening. It is a string comparison, not a signature, so it does not stop a determined
 /// act. The limit is named here rather than implied.
 pub(crate) fn is_scope_file(path: &str) -> bool {
-    let target = resolved_target(&normalise(&if Path::new(path).is_absolute() {
+    let target = resolved_target(&normalise(&if absolute_anywhere(path) {
         PathBuf::from(path)
     } else {
         PathBuf::from(office()).join(path)
@@ -259,9 +259,26 @@ fn language_register(path: &Path) -> bool {
     path.to_string_lossy().replace('\\', "/").eq_ignore_ascii_case(LANGUAGE_FILE)
 }
 
+/// Whether a path is absolute as written, on either host this kit runs on.
+///
+/// The declared roots are Windows paths, and the gate runs on a Linux runner as well as on this
+/// desktop. On Linux `Path::new("F:/Documents/AWA3D")` is **not** absolute, so the old test joined it
+/// to the office and the path became an office path: the row that proves a declared root is refused
+/// answered `read-failed`, and three rows that prove an argument outside the office is refused
+/// answered `run-failed`, because the argument was admitted and the program then failed instead. A
+/// drive letter and a separator is an absolute path wherever the kit runs, so it is one here.
+fn absolute_anywhere(path: &str) -> bool {
+    let bytes = path.as_bytes();
+    let drive = bytes.len() > 2
+        && bytes[0].is_ascii_alphabetic()
+        && bytes[1] == b':'
+        && (bytes[2] == b'/' || bytes[2] == b'\\');
+    drive || Path::new(path).is_absolute()
+}
+
 pub fn inside(path: &str, ticket: &str) -> Result<PathBuf, String> {
     let office = canonical(Path::new(office()));
-    let joined = if Path::new(path).is_absolute() {
+    let joined = if absolute_anywhere(path) {
         PathBuf::from(path)
     } else {
         office.join(path)
@@ -394,7 +411,7 @@ fn same_path(a: &Path, b: &Path) -> bool {
 
 /// The absolute target a path argument names, resolved the way `inside` resolves it.
 fn target_for(path: &str) -> PathBuf {
-    let joined = if Path::new(path).is_absolute() {
+    let joined = if absolute_anywhere(path) {
         PathBuf::from(path)
     } else {
         PathBuf::from(office()).join(path)
@@ -1572,7 +1589,12 @@ pub fn selftest() -> Vec<CheckRow> {
     });
 
     // A path outside the office is refused before it is opened.
-    let outside = read("../some-other-project/x", "T-1");
+    // The probe is an absolute path on a root that holds no declared project, because a relative escape
+    // depends on how deep the office root sits: one level up from a life checkout is `lives/<name>`, which is
+    // itself a declared root and answers the ticket rule instead of the scope rule. `Z:` on Windows and `/` on
+    // a POSIX host are outside the office and outside every declaration on both.
+    let outside_probe = if cfg!(windows) { "Z:/some-other-project/x" } else { "/some-other-project/x" };
+    let outside = read(outside_probe, "T-1");
     rows.push(CheckRow {
         state: if outside["refusal"].as_str().map(|r| r.starts_with("scope-out")).unwrap_or(false) {
             "held" } else { "REFUSED" },
@@ -1688,14 +1710,34 @@ pub fn selftest() -> Vec<CheckRow> {
             check: "a-declared-root-without-its-project-in-the-ticket-is-refused",
             detail: unnamed["refusal"].to_string(),
         });
+        // The same path, now named by the ticket. On this desktop the root is a directory and the read
+        // is admitted. On a Linux runner no Windows root is a directory, so the door answers
+        // `project-root-unreadable`, which is the correct answer for a root that is not there: the row
+        // holds on that code too and says which host state it measured, rather than passing on a
+        // `read-failed` that the path bug produced.
         let named = read(&probe, &format!("T-1@{project}"));
+        let admitted = named["held"].as_bool() == Some(true);
+        let absent_here = named["refusal"].as_str() == Some("project-root-unreadable");
         rows.push(CheckRow {
-            state: if named["held"].as_bool() == Some(true) || named["refusal"].as_str() == Some("read-failed") {
-                "held" } else { "REFUSED" },
+            state: if admitted || absent_here { "held" } else { "REFUSED" },
             check: "a-declared-root-with-its-project-in-the-ticket-is-admitted",
-            detail: format!("{} {:?}", project, named["refusal"].as_str()),
+            detail: format!("{} {:?} {}", project, named["refusal"].as_str(),
+                            if admitted { "read" } else { "root-absent-on-this-host" }),
         });
     }
+
+    // A drive letter is absolute on every host this kit runs on. On a Linux runner `Path::is_absolute`
+    // says no, and the path was joined to the office, so a family path read as an office path. This row
+    // is the one that fails on that host under the old test and holds under this one: a drive-letter
+    // path that no declared root holds is `scope-out`, never an office path.
+    let drive_letter = read("Z:/nowhere/AGENTS.md", "T-1");
+    rows.push(CheckRow {
+        state: if drive_letter["refusal"].as_str()
+            .map(|refusal| refusal.starts_with("scope-out")).unwrap_or(false) {
+            "held" } else { "REFUSED" },
+        check: "a-drive-letter-path-is-not-an-office-path",
+        detail: drive_letter["refusal"].to_string(),
+    });
 
     // The declaration cannot be rewritten under an ordinary ticket, so a ticket cannot widen its own reach.
     let widened = write(SCOPE_FILE, "{}", "T-1");
