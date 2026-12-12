@@ -1234,17 +1234,37 @@ fn main() {
             let mut open = false;
             let mut check = false;
             let mut list = false;
+            let mut size = false;
+            let mut self_test = false;
+            let mut path = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--name" => name = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
                     "--open" => open = true,
                     "--check" => check = true,
                     "--list" => list = true,
+                    "--size" => size = true,
+                    "--selftest" => self_test = true,
                     _ => {}
                 }
+            }
+            if self_test {
+                for row in life::selftest() {
+                    println!("{}", serde_json::to_string(&row).unwrap_or_default());
+                }
+                return;
+            }
+            if size {
+                let answer = life::size(&path, &ticket);
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                if answer["held"].as_bool() != Some(true) {
+                    std::process::exit(1);
+                }
+                return;
             }
             if list {
                 let answer = life::list();
@@ -1806,7 +1826,22 @@ fn main() {
             // **The proof is over the result, not the input.** A replace changes the bytes, so the
             // claim names the updated file: `write|<abs path>|<blake3>|<ticket>`. This path called the
             // unsigned writer, which is how a session landed 12 files with no receipt (act.rs:425).
-            let answer = act::write_with_proof(&path, &updated, &act::stamp(&ticket, &path), &proof);
+            let old_digest = format!("blake3:{}", blake3::hash(text.as_bytes()).to_hex());
+            let new_digest = format!("blake3:{}", blake3::hash(updated.as_bytes()).to_hex());
+            // The edit route in two acts: a caller cannot sign bytes that do not exist yet, so an empty
+            // proof answers the claim over the bytes as they will be, and the second call carries it.
+            if proof.trim().is_empty() {
+                let claim = act::claim_for_write(&path, &updated, &ticket).unwrap_or_default();
+                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                    "held": false, "refusal": "replace-proof-absent", "stage": "edit-route",
+                    "path": path, "old_digest": old_digest, "new_digest": new_digest,
+                    "bytes_before": text.len(), "bytes_after": updated.len(), "claim": claim,
+                })).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let mut answer = act::write_with_proof(&path, &updated, &act::stamp(&ticket, &path), &proof);
+            answer["old_digest"] = serde_json::json!(old_digest);
+            answer["new_digest"] = serde_json::json!(new_digest);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
