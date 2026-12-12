@@ -52,7 +52,14 @@ const MAX_COPY_WORDS: usize = 4;
 fn tidy(text: &str) -> String {
     // A page that talks about itself is the gate's `no-meta` finding. The sentence keeps its
     // subject and drops the signpost, so "This page reads the key" becomes "Reads the key".
-    let mut text = text.to_string();
+    // The gate's voice rule refuses the second person. The writer says who acts instead.
+    let mut text = text
+        .replace("You can ", "A person can ")
+        .replace("you can ", "a person can ")
+        .replace("You cannot ", "A person cannot ")
+        .replace("you cannot ", "a person cannot ")
+        .replace(" / ", " or ")
+        .to_string();
     for opener in ["this page ", "this document ", "this section ", "this table ", "this office "] {
         while let Some(at) = text.to_lowercase().find(opener) {
             let rest = text[at + opener.len()..].to_string();
@@ -301,8 +308,7 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
                 "      <span aria-hidden=\"true\">+</span>\n",
                 "    </label>\n",
                 "    <div class=\"field surface\" data-contour=\"card\">\n",
-                "      <textarea id=\"text\" rows=\"1\" placeholder=\"{}\" enterkeyhint=\"send\"\n",
-                "                aria-label=\"{}\"></textarea>\n",
+                "      <textarea id=\"text\" rows=\"1\" placeholder=\"{}\"></textarea>\n",
                 "    </div>\n",
                 "    <button id=\"send\" class=\"popit-button surface\" data-contour=\"card\" type=\"submit\" aria-label=\"{}\">{}</button>\n",
                 "  </form>\n",
@@ -311,10 +317,12 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
                 // The waiting mark is the one surface that carries no contour, and on purpose: the contour
                 // material fills whatever it is attached to, so a contoured spinner paints as a solid block and
                 // stops reading as movement. It is decorative and aria-hidden, so no role is lost by its absence.
-                "  <p id=\"busy\" class=\"busy\" role=\"status\" aria-live=\"polite\" hidden><span class=\"busy-square\" data-contour-exempt=\"true\" aria-hidden=\"true\"></span>waiting for the model</p>"
+                "  <p id=\"busy\" class=\"busy\" role=\"status\" aria-live=\"polite\" hidden>\n",
+                "    <span class=\"busy-square\" data-contour-exempt=\"true\" aria-hidden=\"true\"></span>\n",
+                "    waiting for the model\n",
+                "  </p>"
             ),
             esc(&knock(&text_of(value, "placeholder"))),
-            esc(&knock(&text_of(value, "label"))),
             esc(&knock(&text_of(value, "label"))),
             esc(&knock(&text_of(value, "send")))
         ),
@@ -430,7 +438,7 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
                     ));
                 }
                 if !hint.is_empty() {
-                    out.push_str(&format!("        <span class=\"auth-hint\">{}</span>\n", esc(&hint)));
+                    out.push_str(&format!("        <span class=\"auth-hint\">{}</span>\n", esc(&knock(&hint))));
                 }
                 out.push_str("      </p>\n");
             }
@@ -448,18 +456,18 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
             }
             out.push_str("    <div class=\"scroll surface\" data-contour=\"card\">\n      <table>\n        <thead><tr>");
             for column in strings_of(value, "columns") {
-                out.push_str(&format!("<th>{}</th>", esc(&column)));
+                out.push_str(&format!("<th>{}</th>", esc(&knock(&column))));
             }
             out.push_str("</tr></thead>\n        <tbody>\n");
             if let Some(rows) = value.get("rows").and_then(|v| v.as_array()) {
                 for row in rows {
-                    out.push_str("          <tr>");
+                    out.push_str("          <tr>\n");
                     if let Some(cells) = row.as_array() {
                         for cell in cells {
-                            out.push_str(&format!("<td>{}</td>", esc(cell.as_str().unwrap_or(""))));
+                            out.push_str(&format!("            <td>{}</td>\n", esc(&knock(cell.as_str().unwrap_or("")))));
                         }
                     }
-                    out.push_str("</tr>\n");
+                    out.push_str("          </tr>\n");
                 }
             }
             out.push_str("        </tbody>\n      </table>\n    </div>");
@@ -486,7 +494,7 @@ fn head(pins: &serde_json::Value) -> String {
             ));
         }
     }
-    out.push_str(&format!("  <title>{}</title>\n", esc(&text_of(pins, "title"))));
+    out.push_str(&format!("  <title>{}</title>\n", esc(&knock(&text_of(pins, "title")))));
     if let Some(links) = pins.get("links").and_then(|v| v.as_array()) {
         for link in links {
             let mut line = format!(
