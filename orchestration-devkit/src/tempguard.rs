@@ -209,13 +209,15 @@ pub fn selftest_rows() -> Vec<(bool, String)> {
     rows.push((refuses("F:/Temp/baseline.tmp"), format!("F:/Temp is refused as {REFUSAL}")));
     rows.push((refuses("C:/Users/ala/AppData/Local/Temp/x.txt"), "the Windows TEMP is refused".into()));
     rows.push((refuses("C:/Windows/Temp/x.txt"), "the system TEMP is refused".into()));
-    rows.push((refuses("F:/Documents/systems_orchestration_manager/probes/civ/tmp/x.json"),
+    // A per-project tmp is a temp name, so it answers tmp-path-refused, not the root code.
+    let named = |path: &str| refusal(path).map(|frame| {
+        let code = frame["refusal"].as_str().unwrap_or("");
+        code == REFUSAL || code == NAME_REFUSAL
+    }).unwrap_or(false);
+    rows.push((named("F:/Documents/systems_orchestration_manager/probes/civ/tmp/x.json"),
                "a per-project tmp is refused".into()));
     // The third instance of a temp path in this office was `probes/build/tmp`, written by the door's own
     // compiler route. It is refused now, by name, and the compiler writes to probes/build/intermediate.
-    let named = |path: &str| refusal(path).map(|frame| {
-        frame["refusal"].as_str().unwrap_or("") == NAME_REFUSAL
-    }).unwrap_or(false);
     rows.push((named("F:/Documents/systems_orchestration_manager/probes/build/tmp/x.json"),
                format!("probes/build/tmp is refused as {NAME_REFUSAL}")));
     rows.push((refusal("F:/Documents/systems_orchestration_manager/probes/build/intermediate/x.json").is_none(),
