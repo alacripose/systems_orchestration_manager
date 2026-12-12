@@ -31,6 +31,10 @@ pub const REGISTER: &str = "logs/authority/2026-12-08-work-in-a-temp-directory-o
 /// The refusal name, in one place, so the acts and the ratchet cannot drift.
 pub const REFUSAL: &str = "temp-path-refused";
 
+/// A path that carries `tmp` or `temp` by name is refused under its own code, so a reader can tell a
+/// temp root from a temp name without reading the path twice.
+pub const NAME_REFUSAL: &str = "tmp-path-refused";
+
 /// A root a family process must never write into, and why it is a temp root.
 pub const ROOTS: [(&str, &str); 4] = [
     ("f:/temp", "the user's TEMP is redirected here by HKCU\\Environment"),
@@ -39,10 +43,11 @@ pub const ROOTS: [(&str, &str); 4] = [
     ("/tmp", "the WSL carrier's /tmp"),
 ];
 
-/// A place the family may use, named rather than inferred.
+/// A place the family may use, named rather than inferred. A `target` directory is a build output and
+/// stays admitted. `probes/build/tmp` is **not** here any more: a path with `tmp` in it is the breach
+/// the fixture names, wherever it sits, including inside this office.
 fn sanctioned(text: &str) -> bool {
-    text.starts_with("f:/documents/systems_orchestration_manager/probes/build/tmp")
-        || text.contains("/target/")
+    text.contains("/target/")
         || text.ends_with("/target")
 }
 
@@ -95,15 +100,16 @@ pub fn message(path: &str) -> String {
 /// The refusal an act returns, or `None` when the path is not a temp path.
 pub fn refusal(path: &str) -> Option<Value> {
     let root = root_matched(path)?;
+    let named = matches!(root, "tmp" | ".tmp" | "temp" | "tmpdir");
     Some(json!({
         "held": false,
-        "refusal": REFUSAL,
+        "refusal": if named { NAME_REFUSAL } else { REFUSAL },
         "path": path,
         "temp_root": root,
         "register": REGISTER,
         "rule": "no-temp-and-no-c",
         "detail": message(path),
-        "write_instead": "the declared project that owns the work, for example F:/Documents/systems_orchestration_manager/probes/build/tmp for scratch",
+        "write_instead": "the declared project that owns the work; the compiler door uses probes/build/intermediate, which carries no temp or tmp name",
     }))
 }
 
@@ -203,10 +209,19 @@ pub fn selftest_rows() -> Vec<(bool, String)> {
     rows.push((refuses("F:/Temp/baseline.tmp"), format!("F:/Temp is refused as {REFUSAL}")));
     rows.push((refuses("C:/Users/ala/AppData/Local/Temp/x.txt"), "the Windows TEMP is refused".into()));
     rows.push((refuses("C:/Windows/Temp/x.txt"), "the system TEMP is refused".into()));
-    rows.push((refuses("F:/Documents/systems_orchestration_manager/probes/civ/tmp/x.json"),
+    // A per-project tmp is a temp name, so it answers tmp-path-refused, not the root code.
+    let named = |path: &str| refusal(path).map(|frame| {
+        let code = frame["refusal"].as_str().unwrap_or("");
+        code == REFUSAL || code == NAME_REFUSAL
+    }).unwrap_or(false);
+    rows.push((named("F:/Documents/systems_orchestration_manager/probes/civ/tmp/x.json"),
                "a per-project tmp is refused".into()));
-    rows.push((refusal("F:/Documents/systems_orchestration_manager/probes/build/tmp/x.json").is_none(),
-               "probes/build/tmp, the sanctioned scratch, is admitted".into()));
+    // The third instance of a temp path in this office was `probes/build/tmp`, written by the door's own
+    // compiler route. It is refused now, by name, and the compiler writes to probes/build/intermediate.
+    rows.push((named("F:/Documents/systems_orchestration_manager/probes/build/tmp/x.json"),
+               format!("probes/build/tmp is refused as {NAME_REFUSAL}")));
+    rows.push((refusal("F:/Documents/systems_orchestration_manager/probes/build/intermediate/x.json").is_none(),
+               "probes/build/intermediate, the compiler scratch, is admitted".into()));
     rows.push((refusal("F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/x.dll").is_none(),
                "a target directory is admitted".into()));
     rows.push((refusal("F:/Documents/systems_orchestration_manager/probes/temp-lock/report.json").is_none(),
