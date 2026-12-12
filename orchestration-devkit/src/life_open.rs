@@ -11,6 +11,15 @@ fn digest_of(p: &Path) -> String {
 pub fn office_door() -> PathBuf {
     Path::new(ROOT).join("orchestration-devkit/target/release/devkit-example.exe")
 }
+/// What a compile needs and the sparse set does not carry. Empty means the life can build the door.
+pub fn sparse_gaps(root: &Path) -> Vec<&'static str> {
+    super::BUILD_INPUTS
+        .iter()
+        .copied()
+        .filter(|relative| !root.join(relative).exists())
+        .collect()
+}
+
 fn count_files(dir: &Path) -> usize {
     let mut n = 0; let mut s = vec![dir.to_path_buf()];
     while let Some(p) = s.pop() {
@@ -59,6 +68,9 @@ pub fn open(name: &str, ticket: &str, proof: &str) -> Value {
     let t = Instant::now();
     let mut sparse: Vec<&str> = vec!["sparse-checkout", "set", "--no-cone", "--"];
     sparse.extend(LIFE_PATHS.iter().copied());
+    // Every crate the manifest points at, so a build input is declared once, in Cargo.toml.
+    let crates = crate::life::path_dependencies();
+    sparse.extend(crates.iter().map(String::as_str));
     let (sx, _, se) = git(&tree(name), &sparse);
     if sx != Some(0) {
         return refused("life-worktree-failed", &format!("sparse-checkout: {}", se.lines().rev().take(2).collect::<Vec<_>>().join(" ")));
@@ -66,7 +78,19 @@ pub fn open(name: &str, ticket: &str, proof: &str) -> Value {
     let sparse_ms = t.elapsed().as_millis() as u64;
     // update-ref plus read-tree -mu writes the sparse paths once, without stat-ing the whole 4579 entry index.
     let t = Instant::now();
-    let head_commit = git(&tree(name), &["rev-parse", "HEAD"]).1.trim().to_string();
+    // A lane starts from the trunk, never from whatever branch the office happens to have checked out:
+    // the trunk is what the lane merges into, and the checked-out branch may not carry the modules its
+    // own main.rs calls. The trunk is `main` on the source, then the source's default branch.
+    let trunk = ["refs/heads/main", "refs/remotes/origin/main"]
+        .iter()
+        .find_map(|reference| {
+            let (exit, out, _) = git(Path::new(ROOT), &["rev-parse", "--verify", reference]);
+            if exit == Some(0) { Some(out.trim().to_string()) } else { None }
+        });
+    let head_commit = match trunk {
+        Some(sha) => sha,
+        None => git(&tree(name), &["rev-parse", "HEAD"]).1.trim().to_string(),
+    };
     let ref_name = format!("refs/heads/{branch_name}");
     let _ = git(&tree(name), &["update-ref", ref_name.as_str(), head_commit.as_str()]);
     let (hx, _, he) = git(&tree(name), &["symbolic-ref", "HEAD", ref_name.as_str()]);
@@ -75,6 +99,19 @@ pub fn open(name: &str, ticket: &str, proof: &str) -> Value {
         return refused("life-worktree-failed", &format!("read-tree: {}", ue.lines().rev().take(2).collect::<Vec<_>>().join(" ")));
     }
     let checkout_ms = t.elapsed().as_millis() as u64;
+    // **A life whose sparse set cannot build the door is refused here, by name, before any work.**
+    // The third civilian to meet this fault found it at compile time; this is the one rule instead.
+    let gaps = sparse_gaps(&tree(name));
+    if !gaps.is_empty() {
+        let _ = clear_half_open(name);
+        return refused(
+            "life-sparse-cannot-build",
+            &format!(
+                "the sparse set leaves {} out, so this life cannot build the door; add the path to LIFE_PATHS",
+                gaps.join(", ")
+            ),
+        );
+    }
     // The office AGENTS.md is a working file the office index hides, so the clone gets the committed blob.
     let t = Instant::now();
     let office_fixture = Path::new(ROOT).join("AGENTS.md");
