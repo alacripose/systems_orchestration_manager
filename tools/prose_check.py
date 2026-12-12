@@ -12,11 +12,19 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import pathlib
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-GATE = pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py")
+# The gate is found from this file, so the same bytes run on the desktop and on the
+# Debian transport, where an F:/ literal is not a path.
+GATE_CANDIDATES = (
+    pathlib.Path(os.environ["PROSE_FUNDAMENTALS_GATE"]) if os.environ.get("PROSE_FUNDAMENTALS_GATE") else None,
+    ROOT.parent / "prose-fundamentals" / "tools" / "family_prose_gate.py",
+    pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py"),
+)
+GATE = next((p for p in GATE_CANDIDATES if p is not None and p.is_file()), GATE_CANDIDATES[1])
 PIN = "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
 DIGEST = "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921"
 

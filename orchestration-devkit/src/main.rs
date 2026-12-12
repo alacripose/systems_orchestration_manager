@@ -191,9 +191,9 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-  const VERBS: [&str; 36] = [
+  const VERBS: [&str; 37] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
-    "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "run",
+    "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run",
     "replace", "repo-check", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "remove", "desk", "remove-list", "debian-store", "debian-publish",
 ];
@@ -1101,6 +1101,33 @@ fn main() {
         // **A program run from the command line, so a compile is not driven by a request file.**
         //
         // The args after `--` belong to the program. Everything before it configures the act.
+        // **A kept family tool, run as an act.** Ticket-scoped, inside a declared root, behind a dual-signed
+        // envelope over the tool's own bytes, with the interpreter, exit code and both streams in the receipt.
+        Some("script") => {
+            let mut file = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut program_args: Vec<String> = Vec::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--file" => file = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--" => { program_args.extend(rest.cloned()); break; }
+                    other => program_args.push(other.to_string()),
+                }
+            }
+            if file.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example script --file <tool.py> --ticket <id> --proof <envelope> [-- args...]");
+                std::process::exit(2);
+            }
+            let answer = act::script(&file, &program_args, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("run") => {
             let mut program = String::new();
             let mut ticket = String::new();
