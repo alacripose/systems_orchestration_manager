@@ -1,30 +1,32 @@
-# T-TAMSIN-0001: publish the devkit source with a drift marker
+# Publish the devkit source with a drift marker
 
-## 1. Ticket ID and project
+## One: identity
 
-T-TAMSIN-0001. Project `systems_orchestration_manager`.
+Ticket T-TAMSIN-0001 lives at `tickets/T-TAMSIN-0001.md`. Project `systems_orchestration_manager`.
 
-## 2. Owner instruction or originating decision
+## Two: owner instruction
 
-Ala, verbatim: "Oh that's right we'd need your devkit and the windows door so your subagents can also talk to you".
+Ala, verbatim: `"Oh that's right we'd need your devkit and the windows door so your subagents can also talk to you"`.
 
-Buffy carried it as three parts. A public snapshot Buffy can clone. A drift marker. A check that refuses on a mismatch.
+Buffy carried it as three parts. A public snapshot Buffy can clone.
 
-## 3. Governing contract clause
+A drift marker. A check that refuses on a mismatch.
 
-`development_contract.md` rev 1.0, `blake3:2997933a83240246928cad917362b2704ff517ff1ac9fe6d2eec9dbd43a75060`.
+## Three: governing clause
 
-Clauses: line 190 (devkit only), line 207 (outside the chain is unauthorized), line 382 (no silent narrowing), line 397 (decompose, do not drop), line 885 (authority and evidence).
+`development_contract.md`, rev 1.0, `blake3:2997933a83240246928cad917362b2704ff517ff1ac9fe6d2eec9dbd43a75060`.
 
-## 4. Exact objective
+Section nine makes the devkit the only path. Section eleven makes a read an act. Section seventeen lists the ticket fields.
 
-Publish the devkit source as a public repository under `alacripose`. Make the devkit read a marker at startup. Refuse by name when the marker does not match the fixture, the source commit or the door binary.
+## Four: objective
 
-## 5. Authorized repositories, roots, tools, capabilities and sources
+Publish the devkit source as a public repository under `alacripose`. Make the door read a marker at startup. Refuse by name on a mismatch.
 
-The window this ticket grants, row by row. The door reads this table as the ticket's own clause 17 items 5, 6 and 7.
+## Five: window
 
-| Clause 17 | Value |
+The door reads this table as the ticket's section seventeen items five, six and seven.
+
+| Item | Value |
 |---|---|
 | Item 5 authorized roots | `F:/Documents/systems_orchestration_manager`, `F:/Documents/civilian-restore` |
 | Item 6 permitted tools | `read_file`, `write_file`, `prove-write`, `verify`, `git`, `cargo`, `gh` |
@@ -32,68 +34,70 @@ The window this ticket grants, row by row. The door reads this table as the tick
 | Capability: session archive reader | `session-archive-read` |
 | Capability: fixture digest check | `fixture-digest-check` |
 
-## 6. Exact objective, in steps
+## Six: steps
 
-One. Add `src/marker.rs` and one gate call in `src/main.rs`.
+One. Add `src/marker.rs`. Add one gate call in `src/main.rs`.
 
-Two. Build the door and record its digest.
+Two. Build the door. Record its digest.
 
-Three. Write `devkit-marker.json` with the source commit, the fixture digest and the binary digest.
+Three. Emit `devkit-marker.json` with the parent commit, the fixture digest and the door digest.
 
-Four. Publish the source as `alacripose/orchestration-devkit`, public.
+Four. Publish the source as `alacripose/orchestration-devkit`.
 
-Five. Run one act under the matching marker and one under a tampered marker.
+Five. Run one act under the matching marker. Run one act under a stale marker.
 
-## 7. Relevant source material
+## Seven: sources
 
 `orchestration-devkit/src`, `scope/projects.json`, `Cargo.toml`, `Cargo.lock`, `README.md`, `LICENSE`, and the office `AGENTS.md` as the fixture.
 
-## 8. Dependencies
+## Eight: dependencies
 
-GitHub account `alacripose`, authenticated. The two Ed25519 seeds in `keys/`. A release build of the door.
+The account `alacripose` answers. Two Ed25519 seeds sit in `keys/`. A release build of the door works.
 
-## 9. Expected changes
+## Nine: changes
 
-One new module. One gate call. One marker file. One snapshot repository with a publish-scope record.
+One new module. One gate call.
 
-## 10. Acceptance criteria
+One marker file. One snapshot repository.
 
-The repository is public and holds the devkit source. Its default branch is named and its commit is quoted.
+## Ten: acceptance
 
-The marker carries the source commit, the fixture digest and the door binary digest.
+The repository is public and holds the devkit source.
 
-A matching marker runs an act. A mismatched marker refuses by name. Both runs are quoted.
+The marker carries the parent commit, the fixture digest and the door digest.
 
-Every file left out of the snapshot is named with its reason.
+A matching marker lets an act run. A stale marker refuses by name. The report quotes both runs.
 
-## 11. Tests and probes
+Every excluded path carries its reason.
 
-`cargo build --release` succeeds. One act runs under a matching marker. One act refuses under a tampered marker, pointed at with `DEVKIT_MARKER`.
+## Eleven: tests
 
-## 12. Evidence requirements
+`cargo build --release` succeeds. An act runs under the matching marker. An act refuses under the stale marker.
 
-The command and its output for each run. The digest of the fixture, the binary and the marker. The repository URL, the branch, the commit id and the file count.
+## Twelve: evidence
 
-## 13. External side effects
+Each command and its output. The digests. The repository URL, the branch, the commit and the file count.
 
-A new public GitHub repository. Public copies of the devkit source and the fixture. The office repository is pushed.
+## Thirteen: side effects
 
-## 14. Required human approvals
+A new public GitHub repository. Public copies of the devkit source and the fixture. The office repository gets a push.
 
-Ala names the publication in the carried instruction. No other approval is recorded.
+## Fourteen: approvals
 
-## 15. Delegation permissions
+Ala named the publication. No other approval exists.
 
-Subagents may be used in this window. The door gate and the marker are not delegated.
+## Fifteen: delegation
 
-## 16. Known risks and unresolved matters
+Subagents may work in this window. The gate and the marker stay with this agent.
 
-The snapshot cannot build alone. `Cargo.toml` reaches three sibling paths for bins and two path dependencies.
+## Sixteen: risks
 
-The fixture holds owner rulings. Publishing it is the carried instruction, not a new decision.
+The snapshot cannot build alone. `Cargo.toml` reaches three sibling bins and two path dependencies.
 
-## 17. Completion and refusal conditions
+The fixture holds owner rulings. Ala's carried instruction covers publication.
 
-Complete when the repository, the marker and both runs are quoted.
+## Seventeen: completion
 
-Refuse when the build fails, when a run cannot be shown, or when a file is left out without a reason.
+Complete when the repository, the marker and both runs appear in the report.
+
+Refuse on three things. A failed build. A run that shows nothing.
