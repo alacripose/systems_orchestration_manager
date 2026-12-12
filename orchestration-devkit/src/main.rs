@@ -10,6 +10,7 @@ mod contour;
 mod cursor;
 mod debian;
 mod debian_store;
+mod debian_run;
 mod desk;
 mod dialog;
 mod drift;
@@ -25,6 +26,7 @@ mod mcp;
 mod nvbridge;
 mod pad;
 mod ratchet;
+mod tree_remove;
 mod tls;
 mod page;
 // The window and the movie player, off unless the feature asks for them. A headless door builds
@@ -101,9 +103,8 @@ fn window_gate(path: &str, content: &str, ticket: &str, capability: &str, explic
 
 pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
-    // `SELFTEST_UNTIL=<group>` returns before that group and `selftest-group <name>` goes to
-    // stderr before it runs, so one build localises a blocking group and a killed run still says
-    // which group it was inside. stderr is unbuffered; the row table only prints at the end.
+    // `SELFTEST_UNTIL=<group>` returns before that group, so one build localises a blocking
+    // group by bisection instead of one rebuild per guess.
     let cutoff = std::env::var("SELFTEST_UNTIL").unwrap_or_default();
     let cutoff_hit = |group: &str| !cutoff.is_empty() && cutoff == group;
     eprintln!("selftest-group envelope");
@@ -304,11 +305,11 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-  const VERBS: [&str; 41] = [
+  const VERBS: [&str; 43] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
     "replace", "repo-check", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
-    "debian-read", "remove", "desk", "remove-list", "debian-store", "debian-publish",
+    "debian-read", "debian-run", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
     "drift", "life", "cua",
 ];
 
@@ -634,8 +635,7 @@ fn main() {
         }
         Some("selftest") => {
             // `--only <text>` narrows the run to rows whose check name contains it, so a hang is
-            // bisected in seconds instead of argued about. `SELFTEST_UNTIL=<group>` narrows it
-            // before the groups run, which a row filter cannot do.
+            // bisected in seconds instead of argued about.
             let only = match (args.get(1).map(String::as_str), args.get(2)) {
                 (Some("--only"), Some(text)) => text.as_str(),
                 _ => "",
@@ -839,6 +839,35 @@ fn main() {
         //
         // `--check` is the ownership proof the family rule asks for: a missing output is generated, an output that
         // is not what the pins render is refused `page-not-generated`, and an output that matches is held.
+        Some("language") => {
+            // The family language register, read by name and answered without its text: a civilian proves
+            // it read the file by the digest and the size, and the prose stays in the file.
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                if argument == "--ticket" {
+                    ticket = rest.next().cloned().unwrap_or_default();
+                }
+            }
+            let answer = act::read(act::LANGUAGE_FILE, &ticket);
+            let out = match answer["refusal"].as_str() {
+                Some(refusal) => serde_json::json!({
+                    "held": false, "refusal": refusal, "detail": answer["detail"]
+                }),
+                None => serde_json::json!({
+                    "held": true,
+                    "refusal": serde_json::Value::Null,
+                    "path": act::LANGUAGE_FILE,
+                    "bytes": answer["bytes"],
+                    "digest": answer["digest"],
+                    "state": "language-register-read",
+                }),
+            };
+            println!("{}", serde_json::to_string_pretty(&out).unwrap_or_default());
+            if out["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("page") => {
             let mut pins = String::new();
             let mut out = String::new();
@@ -1578,6 +1607,31 @@ fn main() {
             }
         }
         // **The three routes added 2026-12-11: the machine, a removal, and the desk's readout.**
+        Some("debian-run") => {
+            let mut program = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut words: Vec<String> = Vec::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--program" => program = rest.next().cloned().unwrap_or_default(),
+                    "--arg" => words.push(rest.next().cloned().unwrap_or_default()),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if program.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example debian-run --program <path on the host> [--arg <word>]... --ticket <id> --proof <envelope>");
+                std::process::exit(2);
+            }
+            let answer = debian_run::run(&program, &words, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("debian-read") => {
             let mut path = String::new();
             let mut ticket = String::new();
@@ -1594,6 +1648,29 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = debian::read(&path, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("remove-tree") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() || proof.is_empty() {
+                eprintln!("usage: devkit-example remove-tree --path <tree> --ticket <id> --proof <envelope>");
+                std::process::exit(2);
+            }
+            let answer = tree_remove::remove_tree_with_proof(&path, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);

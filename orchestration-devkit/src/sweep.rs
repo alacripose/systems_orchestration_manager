@@ -65,8 +65,20 @@ struct Classes {
     rules: Vec<Rule>,
 }
 
+/// A file the sweep declares, resolved in the tree the door runs in.
+///
+/// The constant is written from the office root, so it carries the `orchestration-devkit/` trunk. A
+/// clone keeps the kit at its own root, so the trunk is dropped when this tree has no such directory.
 fn office_file(relative: &str) -> PathBuf {
-    PathBuf::from(act::OFFICE).join(relative)
+    let root = PathBuf::from(act::office());
+    let trunk = root.join(relative);
+    if trunk.exists() {
+        return trunk;
+    }
+    match relative.strip_prefix("orchestration-devkit/") {
+        Some(bare) => root.join(bare),
+        None => trunk,
+    }
 }
 
 fn strings(value: Option<&Value>) -> Vec<String> {
@@ -325,7 +337,9 @@ fn discover(root: &Path, depth: usize, limit: usize, found: &mut Vec<PathBuf>, s
 /// Every wait in this module has a ceiling. A family root can be large, asleep or on a share, and a
 /// command that waits on it forever is the fault this module was rewritten for.
 const GIT_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(60);
-const PROJECT_DEADLINE: std::time::Duration = std::time::Duration::from_secs(900);
+// A project walk has no time ceiling. A big SDK takes as long as it takes, and a truncated walk would make
+// the totals lie. `--redo-partial` keeps the retry path for a project that still stops.
+const PROJECT_DEADLINE: std::time::Duration = std::time::Duration::from_secs(365 * 24 * 60 * 60);
 /// The discovery budget for one search root. The last logged entry names whatever stopped it.
 const DISCOVERY_BUDGET: std::time::Duration = std::time::Duration::from_secs(180);
 const MAX_FILE_BYTES: u64 = 512 * 1024 * 1024;
@@ -438,8 +452,20 @@ fn git_info(root: &Path) -> GitInfo {
 }
 
 fn blake3_of(path: &Path) -> Result<(u64, String), String> {
-    let bytes = std::fs::read(path).map_err(|error| format!("read-failed: {error}"))?;
-    Ok((bytes.len() as u64, format!("blake3:{}", blake3::hash(&bytes).to_hex())))
+    // A cloud placeholder can block in the kernel with no error. The read runs on its own thread with a
+    // ceiling, so a blocked file is named as unreadable instead of stalling the whole walk.
+    let (sender, receiver) = std::sync::mpsc::channel();
+    let owned = path.to_path_buf();
+    std::thread::spawn(move || {
+        let answer = std::fs::read(&owned)
+            .map(|bytes| (bytes.len() as u64, format!("blake3:{}", blake3::hash(&bytes).to_hex())))
+            .map_err(|error| format!("read-failed: {error}"));
+        let _ = sender.send(answer);
+    });
+    match receiver.recv_timeout(std::time::Duration::from_secs(120)) {
+        Ok(answer) => answer,
+        Err(_) => Err("read-timeout: the file did not answer in 120s; it is named, not hashed".to_string()),
+    }
 }
 
 struct Sweep<'a> {
@@ -453,6 +479,7 @@ struct Sweep<'a> {
     excluded_ext: BTreeMap<String, u64>,
     deadline: std::time::Instant,
     timed_out: bool,
+    seen_files: u64,
 }
 
 impl<'a> Sweep<'a> {
@@ -518,6 +545,21 @@ impl<'a> Sweep<'a> {
                 }));
                 continue;
             }
+            // A reparse point is a junction or a cloud placeholder. Following one leaves the project tree
+            // and can block on a share, so it is named and not entered.
+            #[cfg(windows)]
+            {
+                use std::os::windows::fs::MetadataExt;
+                if meta.file_attributes() & 0x400 != 0 {
+                    self.unreadable.push(json!({
+                        "path": display_path(&child),
+                        "project": self.project.name,
+                        "machine": self.project.machine,
+                        "reason": "reparse-point: junction or cloud placeholder is named, not entered",
+                    }));
+                    continue;
+                }
+            }
             if meta.is_dir() {
                 let name = child.file_name().and_then(|value| value.to_str()).unwrap_or("");
                 let lower = name.to_lowercase();
@@ -551,6 +593,16 @@ impl<'a> Sweep<'a> {
     }
 
     fn file(&mut self, path: &Path, meta: &std::fs::Metadata) {
+        self.seen_files += 1;
+        if self.seen_files % 500 == 0 {
+            log_line(&format!(
+                "progress {} files {} rows {} at {}",
+                self.project.name,
+                self.seen_files,
+                self.rows.len(),
+                display_path(path)
+            ));
+        }
         let name = path.file_name().and_then(|value| value.to_str()).unwrap_or("").to_lowercase();
         let ext = path
             .extension()
@@ -915,46 +967,20 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
     let mut projects: BTreeMap<String, Project> = BTreeMap::new();
     let mut found_by_listing: Vec<String> = Vec::new();
     let mut discovery_notes: Vec<Value> = Vec::new();
-    for (root, machine, depth) in roots.iter().filter(|_| !redo_partial) {
-        log_line(&format!("root {} machine {machine} budget {}s", display_path(root), DISCOVERY_BUDGET.as_secs()));
-        let mut found = Vec::new();
-        let mut seen = BTreeSet::new();
-        let complete = if root.is_dir() {
-            discover(root, 0, *depth, &mut found, &mut seen, std::time::Instant::now() + DISCOVERY_BUDGET)
-        } else {
-            true
-        };
-        if !complete {
-            let note = format!("discovery-timeout: root {} stopped after {}s; last line names the entry",
-                               display_path(root), DISCOVERY_BUDGET.as_secs());
-            log_line(&note);
-            discovery_notes.push(json!({
-                "path": display_path(root),
-                "project": Value::Null,
-                "machine": machine,
-                "reason": note,
-            }));
-        }
-        let mut already = 0usize;
-        for path in &found {
-            let key = path.to_string_lossy().replace('\\', "/").to_lowercase();
-            let name = path.file_name().and_then(|value| value.to_str()).unwrap_or("project").to_string();
-            found_by_listing.push(display_path(path));
-            if parts.contains_key(&part_key(&display_path(path), &name)) {
-                already += 1;
-            }
-            projects.entry(key).or_insert(Project {
-                name,
-                root: path.clone(),
-                machine: machine.clone(),
-                declared: false,
-            });
-        }
+    // **The declared roster is the walk list.** A root that no roster row names is not a family project,
+    // so a sweep never spends its time inside a downloads folder hoping to find one. Every declared root
+    // streams its own row as it ends, so a long walk shows where it is.
+    if !redo_partial {
         log_line(&format!(
-            "root {} end: {} projects found, {} already recorded, {} remaining",
-            display_path(root), found.len(), already, found.len().saturating_sub(already)
+            "roster {} declared project roots; undeclared roots are not scanned",
+            declared.len() + forced.len()
         ));
+        for project in forced.iter().chain(declared.iter()) {
+            log_line(&format!("root {} machine {} declared", display_path(&project.root), project.machine));
+        }
     }
+    // The roots file stays a required input: it is read and checked, and its rows no longer drive a walk.
+    drop(roots);
     for project in forced.iter().chain(declared.iter()) {
         let key = project.root.to_string_lossy().replace('\\', "/").to_lowercase();
         projects.entry(key).or_insert_with(|| project.clone());
@@ -1124,6 +1150,7 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
             excluded_ext: BTreeMap::new(),
             deadline: std::time::Instant::now() + PROJECT_DEADLINE,
             timed_out: false,
+            seen_files: 0,
         };
         sweep.walk(&project.root, 0);
         let timed_out = sweep.timed_out;
@@ -1172,6 +1199,15 @@ pub fn run(roots_path: &str, out_path: &str, pins_path: &str, class_path: &str, 
         }
         parts.insert(key, part);
         done_this_run += 1;
+        let written = &parts[&part_key(&shown_root, &project.name)];
+        log_line(&format!(
+            "row {} {} artifacts {} bytes {} state {}",
+            project.name,
+            shown_root,
+            written["project"]["artifacts"].as_u64().unwrap_or(0),
+            written["project"]["bytes"].as_u64().unwrap_or(0),
+            written["project"]["state"].as_str().unwrap_or("swept")
+        ));
     }
 
     // Discovery notes and any project the run has not reached are counted, not hidden.
