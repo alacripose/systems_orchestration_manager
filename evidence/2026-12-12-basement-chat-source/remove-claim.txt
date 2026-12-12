@@ -1,0 +1,1 @@
+remove|F:\Documents\systems_orchestration_manager\evidence\2026-12-12-basement-chat-source\build-report-2026-12-11.txt|blake3:c2d1b6bacea2c63d1cb928f38ba65e0193b87455c0a10f0b8468b9a9bf206392|BASEMENT-0007
