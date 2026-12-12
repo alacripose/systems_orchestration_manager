@@ -71,3 +71,20 @@ That server defect belongs to Marlowe, and the finding goes to the record.
 | the name of this agent | `logs/authority/2026-12-12-agent-ember.jsonl` |
 | the change without Marlowe word | `logs/authority/2026-12-12-steer-change-without-marlowe.jsonl` |
 | the server finding | `logs/authority/2026-12-12-steer-turn-body-stops.jsonl` |
+
+## Where the steer proof stands
+
+The steer lands on a running turn now. The page keeps the send control on `Steer` and enabled during the turn. The server records the correction on the same turn id and the model reads it at that boundary.
+
+I hand `server/posix/basement_chat_posix.cpp` to Hollis. Hollis writes that file alone and adds the pager-writer. Hollis keeps my steer fix and proves that a steer still lands.
+
+| Evidence | Value |
+|---|---|
+| turn | `t-6757aa041b9c414ea0`, state `done` |
+| steer | `st-f8117c2ac969993b59`, state `applied` |
+| steer digest | `39b26a5476fc4d6ba2af0ac21d633835e7856511dde44013bfd241a06bcb0cba` |
+| recorded, delivered, applied | `08:24:22Z`, `08:24:26Z`, `08:24:30Z` |
+| reply head | `ACKNOWLEDGED` |
+| control during the turn | label `Steer`, disabled `false`, busy line shown |
+| store | `runlogs/2026-12-12-steer/data5/chat.db` |
+| record | `logs/authority/2026-12-12-agent-ember-steer-lands.jsonl` |
