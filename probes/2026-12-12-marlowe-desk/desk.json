@@ -1,0 +1,42 @@
+{
+  "schema": "ember.desk-repost/1",
+  "at": "2026-12-12T09:23:32.899Z",
+  "surface": "127.0.0.1:8742",
+  "silent_peer": {
+    "stayed_open_ms": 30017,
+    "release": {
+      "body": {
+        "detail": "the peer sent no frame inside one lifetime, so the desk released it",
+        "held": false,
+        "refusal": "peer-silent"
+      },
+      "digest": "blake3:d3cdc0333df393a2151cdc3d8c81fc0567f8959ec080df23d7b9a538b3e0155a",
+      "expires_ms": 1797067442898,
+      "sequence": 1,
+      "signatures": [
+        "2a3018ac1c85b10c3a6e50afdd7e4157efc30aec0749820f759df6ab89b939d988a01699bc583ccf8e78677cd96d9f5e60bcbccfbabfeda1ea479cb8f9d08402",
+        "05d2f4002da975d9f45418074ef276fd829f287ebaedbce341e5dc11cbd35e253544e2bc7e7ef9eba8e9227a76cf6acb7561eb476e12632f8996c3079570dc04"
+      ],
+      "signers": [
+        "b8ae3f6c67505da9ae64b9d274a69ea6fb900a3d7890c0422c3184778cad9388",
+        "c3a62a13bb793176f266750261138dfda425c9a77a614ddf7b899efe34ad366c"
+      ],
+      "started_ms": 1797067412898
+    }
+  },
+  "poster": {
+    "wait_ms": 4,
+    "say": {
+      "at_ms": 1797067382885,
+      "bytes": 699,
+      "detail": "ember to marlowe",
+      "digest": "blake3:65ce6a2c8d9ab3a21365f5afbfb3f79b60a7c4da9e20c12f9beb7404b1de9b71",
+      "held": true,
+      "refusal": null
+    }
+  },
+  "delivery_row": null,
+  "transcript_file_digest": null,
+  "transcript_total_lines": null,
+  "tampered": []
+}
