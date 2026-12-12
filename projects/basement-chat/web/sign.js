@@ -6,6 +6,7 @@
   var rawFetch = window.fetch.bind(window);
   var STORE = 'basement.signing.pkcs8';
   var pair = null;
+  var registered = false;
   var spkiB64 = '';
   var fingerprint = '';
 
@@ -78,9 +79,17 @@
       location.assign('/sign-in');
       return;
     }
-    if (!response.ok) pair = null;
+    registered = response.ok;
+    if (!registered) pair = null;
   }
-  var registration = ready().catch(function () { pair = null; });
+  var registration = ready().catch(function () { pair = null; registered = false; });
+  function ensureRegistered() { return registered ? Promise.resolve(true) : ready().catch(function () { return false; }); }
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (registered || !form || form.tagName !== 'FORM' || !form.querySelector('input[type=password]')) return;
+    event.preventDefault();
+    registration.then(function () { form.submit(); });
+  }, true);
 
   window.fetch = async function (input, init) {
     var request = new Request(input, init);
@@ -92,12 +101,22 @@
     await registration;
     if (!pair) return rawFetch(request);
     var body = (request.method === 'GET' || request.method === 'HEAD') ? '' : await request.clone().text();
+    var again = request.clone();
     var canonical = request.method + '\n' + url.pathname + '\n' + url.search.replace(/^\?/, '') + '\n' + body;
     var headers = new Headers(request.headers);
     headers.set('X-Basement-Signature', await sign(canonical));
     headers.set('X-Basement-Time', String(Math.floor(Date.now() / 1000)));
     headers.set('X-Basement-Nonce', nonce());
     headers.set('X-Basement-Key', fingerprint);
-    return rawFetch(new Request(request, { headers: headers }));
+    var answered = await rawFetch(new Request(request, { headers: headers }));
+    if (answered.status !== 401) return answered;
+    await ensureRegistered();
+    if (!pair) return answered;
+    var retryHeaders = new Headers(again.headers);
+    retryHeaders.set('X-Basement-Signature', await sign(canonical));
+    retryHeaders.set('X-Basement-Time', String(Math.floor(Date.now() / 1000)));
+    retryHeaders.set('X-Basement-Nonce', nonce());
+    retryHeaders.set('X-Basement-Key', fingerprint);
+    return rawFetch(new Request(again, { headers: retryHeaders }));
   };
 })();
