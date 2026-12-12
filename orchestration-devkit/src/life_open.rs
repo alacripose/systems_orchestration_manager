@@ -7,6 +7,10 @@ use super::LIFE_PATHS;
 fn digest_of(p: &Path) -> String {
     match std::fs::read(p) { Ok(b) => format!("blake3:{}", blake3::hash(&b).to_hex()), Err(_) => "absent".into() }
 }
+/// The office binary is the one door. A life runs it and never a copy of it.
+pub fn office_door() -> PathBuf {
+    Path::new(ROOT).join("orchestration-devkit/target/release/devkit-example.exe")
+}
 fn count_files(dir: &Path) -> usize {
     let mut n = 0; let mut s = vec![dir.to_path_buf()];
     while let Some(p) = s.pop() {
@@ -28,6 +32,11 @@ pub fn open(name: &str, ticket: &str, proof: &str) -> Value {
     }
     if record(name).exists() {
         return refused("life-already-open", &format!("{} already holds a record", record(name).display()));
+    }
+    // One door, one binary: a life that built its own copy is the pattern this ticket refactors away.
+    let private = build(name).join("devkit-example.exe");
+    if private.exists() {
+        return refused("life-private-build", &format!("{} is a private copy of the office binary; a life runs {} instead", text_of(&private), text_of(&office_door())));
     }
     let claim = claim_for_life(name, ticket);
     let verified = match envelope_over(&claim, proof) { Ok(v) => v, Err(f) => return f };
@@ -67,15 +76,17 @@ pub fn open(name: &str, ticket: &str, proof: &str) -> Value {
     }
     let checkout_ms = t.elapsed().as_millis() as u64;
     // The office AGENTS.md is a working file the office index hides, so the clone gets the committed blob.
-    // A life carries the office fixture itself and records both digests, or the ratchet refuses every write.
     let t = Instant::now();
     let office_fixture = Path::new(ROOT).join("AGENTS.md");
     let life_fixture = tree(name).join("AGENTS.md");
     let fixture_copied = std::fs::copy(&office_fixture, &life_fixture).is_ok();
     let fixture_ms = t.elapsed().as_millis() as u64;
     let open_ms = clone_ms + sparse_ms + checkout_ms + fixture_ms;
-    if let Err(e) = std::fs::create_dir_all(build(name)) {
-        return refused("life-worktree-failed", &format!("{}", e));
+    // A life holds no binary. It holds the digest of the one door it runs.
+    let door_digest = digest_of(&office_door());
+    let mut door_text = false;
+    if std::fs::create_dir_all(build(name)).is_ok() {
+        door_text = std::fs::write(build(name).join("door-digest.txt"), format!("{door_digest}\n")).is_ok();
     }
     let head = git(&tree(name), &["rev-parse", "HEAD"]).1.trim().to_string();
     let index_total = git(&tree(name), &["ls-files"]).1.lines().filter(|l| !l.trim().is_empty()).count();
@@ -89,6 +100,8 @@ pub fn open(name: &str, ticket: &str, proof: &str) -> Value {
         "fixture_ms": fixture_ms, "fixture_digest": digest_of(&life_fixture),
         "office_fixture_digest": digest_of(&office_fixture),
         "fixture_copied": fixture_copied, "resumed": resumed,
+        "door_digest": door_digest, "door_digest_written": door_text,
+        "runs_office_door": true,
         "state": if resumed.is_empty() { "open" } else { "resumed" },
         "claim": claim, "verified": verified,
     });

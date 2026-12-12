@@ -1,9 +1,20 @@
-//! Check a life against its record, its branch and the office fixture.
+//! Check a life against its record, its branch, the office fixture and the one door.
 use serde_json::{json, Value};
 use std::path::Path;
 use super::parts::*;
 fn digest_of(p: &Path) -> String {
     match std::fs::read(p) { Ok(b) => format!("blake3:{}", blake3::hash(&b).to_hex()), Err(_) => "absent".into() }
+}
+/// The recursive size of a directory: one act answers what a disk question used to need by hand.
+fn dir_bytes(dir: &Path) -> u64 {
+    let mut total = 0u64; let mut stack = vec![dir.to_path_buf()];
+    while let Some(p) = stack.pop() {
+        if let Ok(es) = std::fs::read_dir(&p) { for e in es.flatten() {
+            let m = match e.metadata() { Ok(m) => m, Err(_) => continue };
+            if m.is_dir() { stack.push(e.path()) } else { total += m.len() }
+        }}
+    }
+    total
 }
 pub fn check(name: &str) -> Value {
     if !valid_name(name) {
@@ -25,8 +36,16 @@ pub fn check(name: &str) -> Value {
     if current != expected {
         return refused("life-branch-mismatch", &format!("the worktree is on {current}, not on {expected}"));
     }
+    // One door, one binary: a life proves the digest of what it runs, or it names the mismatch.
+    let door_now = digest_of(&super::open_life::office_door());
+    let door_recorded = row["door_digest"].as_str().unwrap_or("absent").to_string();
+    let runs_office_door = door_recorded == door_now && door_now != "absent";
+    if door_recorded != "absent" && door_now != "absent" && door_recorded != door_now {
+        return refused("life-door-mismatch", &format!("the life recorded {door_recorded}, the office binary is {door_now}; the life must re-open on the one door"));
+    }
     let head = git(&tree(name), &["rev-parse", "HEAD"]).1.trim().to_string();
     let staged = git(&tree(name), &["diff", "--cached", "--name-only"]).1;
+    let life_bytes = dir_bytes(&lives_root().join(name));
     json!({ "held": true, "refusal": Value::Null, "civilian": row["civilian"],
         "branch": expected, "worktree": tree(name).to_string_lossy().to_string(),
         "build": build(name).to_string_lossy().to_string(), "ticket": row["ticket"],
@@ -34,5 +53,9 @@ pub fn check(name: &str) -> Value {
         "state": row["state"], "open_ms": row["open_ms"], "clone_ms": row["clone_ms"],
         "sparse_ms": row["sparse_ms"], "checkout_ms": row["checkout_ms"],
         "sparse_files": row["sparse_files"], "index_total": row["index_total"],
+        "door_digest": door_now, "door_recorded": door_recorded,
+        "runs_office_door": runs_office_door,
+        "private_binary": build(name).join("devkit-example.exe").exists(),
+        "life_bytes": life_bytes, "under_10mb": life_bytes < 10_485_760,
         "fixture_matches": digest_of(&tree(name).join("AGENTS.md")) == digest_of(&Path::new(ROOT).join("AGENTS.md")) })
 }
