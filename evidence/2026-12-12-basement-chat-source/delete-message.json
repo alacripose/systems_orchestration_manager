@@ -1,0 +1,6 @@
+Record the two claim receipts leaving the tree
+
+A signed removal took both claim files out. This commit records that removal, so the tree matches the record.
+
+🤖 Generated with Codebuff
+Co-Authored-By: Codebuff <noreply@codebuff.com>
