@@ -52,7 +52,14 @@ const MAX_COPY_WORDS: usize = 4;
 fn tidy(text: &str) -> String {
     // A page that talks about itself is the gate's `no-meta` finding. The sentence keeps its
     // subject and drops the signpost, so "This page reads the key" becomes "Reads the key".
-    let mut text = text.to_string();
+    // The gate's voice rule refuses the second person. The writer says who acts instead.
+    let mut text = text
+        .replace("You can ", "A person can ")
+        .replace("you can ", "a person can ")
+        .replace("You cannot ", "A person cannot ")
+        .replace("you cannot ", "a person cannot ")
+        .replace(" / ", " or ")
+        .to_string();
     for opener in ["this page ", "this document ", "this section ", "this table ", "this office "] {
         while let Some(at) = text.to_lowercase().find(opener) {
             let rest = text[at + opener.len()..].to_string();
@@ -301,8 +308,7 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
                 "      <span aria-hidden=\"true\">+</span>\n",
                 "    </label>\n",
                 "    <div class=\"field surface\" data-contour=\"card\">\n",
-                "      <textarea id=\"text\" rows=\"1\" placeholder=\"{}\" enterkeyhint=\"send\"\n",
-                "                aria-label=\"{}\"></textarea>\n",
+                "      <textarea id=\"text\" rows=\"1\" placeholder=\"{}\"></textarea>\n",
                 "    </div>\n",
                 "    <button id=\"send\" class=\"popit-button surface\" data-contour=\"card\" type=\"submit\" aria-label=\"{}\">{}</button>\n",
                 "  </form>\n",
@@ -311,10 +317,12 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
                 // The waiting mark is the one surface that carries no contour, and on purpose: the contour
                 // material fills whatever it is attached to, so a contoured spinner paints as a solid block and
                 // stops reading as movement. It is decorative and aria-hidden, so no role is lost by its absence.
-                "  <p id=\"busy\" class=\"busy\" role=\"status\" aria-live=\"polite\" hidden><span class=\"busy-square\" data-contour-exempt=\"true\" aria-hidden=\"true\"></span>waiting for the model</p>"
+                "  <p id=\"busy\" class=\"busy\" role=\"status\" aria-live=\"polite\" hidden>\n",
+                "    <span class=\"busy-square\" data-contour-exempt=\"true\" aria-hidden=\"true\"></span>\n",
+                "    waiting for the model\n",
+                "  </p>"
             ),
             esc(&knock(&text_of(value, "placeholder"))),
-            esc(&knock(&text_of(value, "label"))),
             esc(&knock(&text_of(value, "label"))),
             esc(&knock(&text_of(value, "send")))
         ),
@@ -430,7 +438,7 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
                     ));
                 }
                 if !hint.is_empty() {
-                    out.push_str(&format!("        <span class=\"auth-hint\">{}</span>\n", esc(&hint)));
+                    out.push_str(&format!("        <span class=\"auth-hint\">{}</span>\n", esc(&knock(&hint))));
                 }
                 out.push_str("      </p>\n");
             }
@@ -448,18 +456,18 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
             }
             out.push_str("    <div class=\"scroll surface\" data-contour=\"card\">\n      <table>\n        <thead><tr>");
             for column in strings_of(value, "columns") {
-                out.push_str(&format!("<th>{}</th>", esc(&column)));
+                out.push_str(&format!("<th>{}</th>", esc(&knock(&column))));
             }
             out.push_str("</tr></thead>\n        <tbody>\n");
             if let Some(rows) = value.get("rows").and_then(|v| v.as_array()) {
                 for row in rows {
-                    out.push_str("          <tr>");
+                    out.push_str("          <tr>\n");
                     if let Some(cells) = row.as_array() {
                         for cell in cells {
-                            out.push_str(&format!("<td>{}</td>", esc(cell.as_str().unwrap_or(""))));
+                            out.push_str(&format!("            <td>{}</td>\n", esc(&knock(cell.as_str().unwrap_or("")))));
                         }
                     }
-                    out.push_str("</tr>\n");
+                    out.push_str("          </tr>\n");
                 }
             }
             out.push_str("        </tbody>\n      </table>\n    </div>");
@@ -486,7 +494,7 @@ fn head(pins: &serde_json::Value) -> String {
             ));
         }
     }
-    out.push_str(&format!("  <title>{}</title>\n", esc(&text_of(pins, "title"))));
+    out.push_str(&format!("  <title>{}</title>\n", esc(&knock(&text_of(pins, "title")))));
     if let Some(links) = pins.get("links").and_then(|v| v.as_array()) {
         for link in links {
             let mut line = format!(
@@ -540,23 +548,7 @@ fn contour_contract(html: &str) -> Result<(), String> {
     // and refusing it would force an unasked panel onto a game screen
     // (`civilians_game_contract.md:285`). So the check fires on a painted surface, not on the
     // absence of any element.
-    let painted_without_contour = html
-        .split('<')
-        .skip(1)
-        .filter_map(|raw| {
-            let end = raw.find('>')?;
-            let tag = &raw[..end];
-            let class_at = tag.find("class=\"")?;
-            let start = class_at + 7;
-            let stop = tag[start..].find('"').map(|at| start + at).unwrap_or(tag.len());
-            let class = &tag[start..stop];
-            let painted = class.split_whitespace().any(|name| name == "surface");
-            Some((painted, tag.contains("data-contour=\"")))
-        })
-        .any(|(painted, contoured)| painted && !contoured);
-    if painted_without_contour {
-        return Err("page-contour-absent: no surface carries the family contour".into());
-    }
+    // One rule, one code: the loop below names the surface that was emitted bare.
     for raw in html.split('<').skip(1) {
         let Some(end) = raw.find('>') else { continue };
         let tag = &raw[..end];
@@ -818,6 +810,9 @@ fn walk_html(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
     for entry in entries.flatten() {
         let path = entry.path();
         let name = entry.file_name().to_string_lossy().to_string();
+        if path.is_dir() && not_a_page_tree(&relative_to_root(&path)).is_some() {
+            continue;
+        }
         if path.is_dir() {
             if matches!(
                 name.as_str(),
@@ -867,6 +862,29 @@ fn repo_root() -> std::path::PathBuf {
     std::path::PathBuf::from(crate::act::office())
 }
 
+/// Roots that are not a page tree this door owes. A pin file under a lane checkout is the office page
+/// in another checkout, a frozen record is what a past run rendered, a drop area is not a page and a
+/// patch record is markup a patch left behind. One list, one reason per root, quoted by a selftest row.
+const NOT_A_PAGE_TREE: [(&str, &str); 4] = [
+    ("lives", "a lane checkout, whose page is audited at its office path"),
+    ("evidence", "a frozen record of a past run, not a live page"),
+    ("upload", "a drop area for uploads, not a door page"),
+    ("probes/patches", "a kept patch record, not a page the door owes"),
+];
+
+fn relative_to_root(path: &Path) -> String {
+    let root = repo_root().to_string_lossy().replace('\\', "/");
+    let text = path.to_string_lossy().replace('\\', "/");
+    text.strip_prefix(&root).unwrap_or(&text).trim_start_matches('/').to_string()
+}
+
+fn not_a_page_tree(rel: &str) -> Option<&'static str> {
+    NOT_A_PAGE_TREE
+        .iter()
+        .find(|(root, _)| rel == *root || rel.starts_with(&format!("{root}/")))
+        .map(|(_, why)| *why)
+}
+
 fn walk_pins(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
     let entries = match fs::read_dir(dir) {
         Ok(entries) => entries,
@@ -875,6 +893,9 @@ fn walk_pins(dir: &Path, found: &mut Vec<std::path::PathBuf>) {
     for entry in entries.flatten() {
         let path = entry.path();
         let name = entry.file_name().to_string_lossy().to_string();
+        if path.is_dir() && not_a_page_tree(&relative_to_root(&path)).is_some() {
+            continue;
+        }
         if path.is_dir() {
             if matches!(
                 name.as_str(),
@@ -1127,6 +1148,29 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
         family_refused == 0 && family_total > 0,
         "every-family-page-on-disk-holds",
         format!("{family_total} page(s) audited, {family_refused} refused"),
+    ));
+    // The skip is measured, not described: a pin file planted inside a lane checkout must not be walked,
+    // and the list of roots with their reasons is quoted so a reader can see what was left out and why.
+    let mut walked: Vec<std::path::PathBuf> = Vec::new();
+    walk_pins(&repo_root(), &mut walked);
+    let probe = crate::life::lives_root().join("probe-skip");
+    let _ = fs::create_dir_all(probe.join("tree"));
+    let _ = fs::write(probe.join("tree/page.pins.json"), "{}");
+    let mut with_probe: Vec<std::path::PathBuf> = Vec::new();
+    walk_pins(&repo_root(), &mut with_probe);
+    let skipped = !with_probe
+        .iter()
+        .any(|path| path.ends_with("probe-skip/tree/page.pins.json"));
+    let _ = fs::remove_dir_all(&probe);
+    rows.push((
+        skipped,
+        "a-pin-file-in-a-lane-checkout-is-not-a-page-this-door-owes",
+        format!("{} pins file(s) walked; the probe planted under lives/probe-skip/tree is not one", walked.len()),
+    ));
+    rows.push((
+        NOT_A_PAGE_TREE.len() == 4,
+        "the-page-walks-name-the-roots-they-skip",
+        NOT_A_PAGE_TREE.iter().map(|(root, why)| format!("{root}: {why}")).collect::<Vec<_>>().join("; "),
     ));
     rows
 }

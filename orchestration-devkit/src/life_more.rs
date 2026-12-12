@@ -99,6 +99,8 @@ pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str
 /// Prove each refusal fires. A check that cannot fail is not a check.
 pub fn selftest() -> Vec<Value> {
     let mut rows: Vec<Value> = Vec::new();
+    // Derived from the set the door opens with: one list, so a row cannot pass on a stale copy.
+    let life_paths_joined = crate::life::LIFE_PATHS.join(",");
     let bad = crate::life::open("Bad Name", "T-1@systems_orchestration_manager", "");
     rows.push(json!({ "held": bad["refusal"] == "life-name-invalid", "check": "life-refuses-a-name-that-is-not-plain", "answered": bad["refusal"] }));
     let unticketed = crate::life::open("probe-life", "", "");
@@ -107,8 +109,8 @@ pub fn selftest() -> Vec<Value> {
     rows.push(json!({ "held": unsigned["refusal"] == "life-receipt-absent", "check": "life-needs-two-keys", "answered": unsigned["refusal"] }));
     let absent = crate::life::check("no-such-life");
     rows.push(json!({ "held": absent["refusal"] == "life-absent", "check": "a-life-that-is-not-open-is-absent", "answered": absent["refusal"] }));
-    // A stale door digest is refused by name, with both digests, from the record alone: no tree, no
-    // branch, no hand write. This row is what makes the one-door rule real for every life.
+    // A stale door digest is refused by name, with both digests, from the record alone: no tree, no branch,
+    // no hand write. This is the row that makes the one-door rule real for every life the door ever opens.
     let probe_dir = lives_root().join("probe-mismatch");
     let _ = std::fs::create_dir_all(probe_dir.join("tree"));
     let stale = format!("{}\n", json!({ "civilian": "probe-mismatch", "branch": "life/probe-mismatch",
@@ -120,8 +122,8 @@ pub fn selftest() -> Vec<Value> {
     rows.push(json!({ "held": stale_answer["refusal"] == "life-door-mismatch",
         "check": "a-life-with-a-stale-door-digest-is-refused",
         "answered": stale_answer["refusal"], "detail": stale_answer["detail"] }));
-    rows.push(json!({ "held": LIFE_PATHS_JOINED.contains("!/tickets/archive/"), "check": "the-sparse-set-excludes-the-archive", "answered": LIFE_PATHS_JOINED }));
-    rows.push(json!({ "held": LIFE_PATHS_JOINED.contains("/tickets/") && !LIFE_PATHS_JOINED.contains(",tickets,"), "check": "every-sparse-pattern-is-anchored", "answered": LIFE_PATHS_JOINED }));
+    rows.push(json!({ "held": life_paths_joined.contains("!/tickets/archive/"), "check": "the-sparse-set-excludes-the-archive", "answered": life_paths_joined }));
+    rows.push(json!({ "held": life_paths_joined.contains("/tickets/") && !life_paths_joined.contains(",tickets,"), "check": "every-sparse-pattern-is-anchored", "answered": life_paths_joined }));
     // A build path inside a life is refused by name, from the lives root alone, so no caller needs a
     // copy of the rule; a build path outside every life is admitted with the same reading.
     let probe = lives_root().join("probe-inside");
@@ -133,7 +135,18 @@ pub fn selftest() -> Vec<Value> {
         "check": "a-build-path-inside-a-life-is-refused", "answered": inside_answer["refusal"] }));
     rows.push(json!({ "held": outside_answer["held"] == true,
         "check": "a-build-path-outside-every-life-is-admitted", "answered": outside_answer["state"] }));
+    // A life that cannot build the door is refused before work, not at compile time by the civilian.
+    rows.push(json!({ "held": life_paths_joined.contains("/orchestration-devkit/xattr-patch/")
+        && life_paths_joined.contains("/orchestration-devkit/Cargo.lock")
+        && life_paths_joined.contains("/orchestration-devkit/scope/"),
+        "check": "the-sparse-set-carries-the-build-inputs", "answered": life_paths_joined }));
+    let bare = lives_root().join("probe-sparse").join("tree");
+    let _ = std::fs::create_dir_all(&bare);
+    let gaps = crate::life::sparse_gaps(&bare);
+    let _ = std::fs::remove_dir_all(lives_root().join("probe-sparse"));
+    rows.push(json!({ "held": gaps.len() == 3,
+        "check": "a-sparse-set-that-cannot-build-is-named",
+        "answered": gaps.join(", "), "refusal": "life-sparse-cannot-build" }));
     rows
 }
 
-pub const LIFE_PATHS_JOINED: &str = "/AGENTS.md,/orchestration-devkit/src/,/orchestration-devkit/Cargo.toml,/orchestration-devkit/build-family.cmd,/tickets/,!/tickets/archive/,/logs/authority/";
