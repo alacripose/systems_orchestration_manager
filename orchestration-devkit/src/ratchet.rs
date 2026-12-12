@@ -622,7 +622,7 @@ pub fn selftest() -> Vec<CheckRow> {
     // The window now comes from a ticket file. A real ticket is read and derived; a file wider than
     // that ticket is refused; an unknown ticket has no window at all.
     let sample = "tickets/archive/AGENTGODFILES-OWNER-0378.md";
-    let sample_path = Path::new(crate::act::office()).join(sample);
+    let sample_path = Path::new(&crate::act::office()).join(sample);
     match std::fs::read_to_string(&sample_path).map(|text| window_from_ticket_text(&text)) {
         Ok(Ok(derived)) => rows.push(CheckRow {
             state: "held",
