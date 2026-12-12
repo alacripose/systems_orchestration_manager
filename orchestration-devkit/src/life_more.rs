@@ -176,6 +176,18 @@ pub fn selftest() -> Vec<Value> {
     rows.push(json!({ "held": gaps.len() == 3,
         "check": "a-sparse-set-that-cannot-build-is-named",
         "answered": gaps.join(", "), "refusal": "life-sparse-cannot-build" }));
+    // A carrier is a second identity with a row behind it. Named without that row, or with a row that
+    // does not name the writer, the commit refuses by name and records nothing.
+    let no_row = commit("orla-office", "probe", "T-1@systems_orchestration_manager", "", "Nell",
+        "nell@family", &[], "Orla", "orla@family", "");
+    rows.push(json!({ "held": no_row["refusal"] == "carrier-without-author-row",
+        "check": "a-carrier-without-the-authors-row-is-refused", "answered": no_row["refusal"] }));
+    let wrong_row = commit("orla-office", "probe", "T-1@systems_orchestration_manager", "", "Nobody",
+        "nobody@family", &[], "Orla", "orla@family",
+        "logs/authority/2026-12-12-orla-carrier-field-proof.md");
+    rows.push(json!({ "held": wrong_row["refusal"] == "carrier-without-author-row",
+        "check": "a-carrier-whose-row-does-not-name-the-writer-is-refused",
+        "answered": wrong_row["refusal"] }));
     rows
 }
 
