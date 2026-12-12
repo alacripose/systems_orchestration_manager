@@ -1,0 +1,21 @@
+{
+  "schema": "wren.desk.page/1",
+  "title": "Wren desk",
+  "theme": "#0c0e11",
+  "styles": ["controls.css", "styles.css"],
+  "header": {
+    "title": "Wren desk",
+    "state": "ready",
+    "actions": [
+      { "kind": "button", "id": "refresh", "class": "ghost popit-button surface", "title": "Refresh", "label": "Refresh" }
+    ]
+  },
+  "blocks": [
+    { "type": "heading", "text": "The family desk" },
+    { "type": "paragraph", "text": "The desk shows the work of the office. The door writes each line, so the page keeps its own shape. A reader sees the count and the cause." }
+  ],
+  "scripts": [
+    { "src": "contour-audit.js" },
+    { "src": "contour-boot.js", "module": true }
+  ]
+}
