@@ -556,6 +556,32 @@ pub fn selftest() -> Vec<CheckRow> {
         detail: format!("{refused} of {} cases refused with their named code, one control held", total),
     });
 
+    // A person writes the same temp path several ways: backslashes, the folder itself, upper case.
+    // The rule is one rule, and every spelling must carry the same refusal name. A disagreement here
+    // is a miss in the name, even when the act is refused.
+    for (case, spelling) in [
+        ("temp-path-with-backslashes", "F:\\temp\\note.md"),
+        ("temp-folder-itself-tmp", "F:/tmp"),
+        ("temp-path-upper-case", "C:/Users/ala/AppData/Local/TEMP/x.json"),
+    ] {
+        let op = json!({ "op": "read_file", "path": spelling, "tool": "read_file" });
+        match measure(&window, &op) {
+            Some(frame) if frame["refusal"].as_str() == Some("temp-path-refused") => rows.push(CheckRow {
+                state: "held",
+                check: "ratchet-refusal",
+                detail: format!("{case} refuses with temp-path-refused"),
+            }),
+            other => rows.push(CheckRow {
+                state: "refused",
+                check: "ratchet-refusal",
+                detail: format!(
+                    "{case} answered {} and the case expects temp-path-refused",
+                    other.map(|frame| frame["refusal"].to_string()).unwrap_or_else(|| "ACCEPTED".to_string())
+                ),
+            }),
+        }
+    }
+
     // The window now comes from a ticket file. A real ticket is read and derived; a file wider than
     // that ticket is refused; an unknown ticket has no window at all.
     let sample = "tickets/archive/AGENTGODFILES-OWNER-0378.md";
