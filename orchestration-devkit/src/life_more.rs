@@ -89,6 +89,19 @@ pub fn selftest() -> Vec<Value> {
     rows.push(json!({ "held": unsigned["refusal"] == "life-receipt-absent", "check": "life-needs-two-keys", "answered": unsigned["refusal"] }));
     let absent = crate::life::check("no-such-life");
     rows.push(json!({ "held": absent["refusal"] == "life-absent", "check": "a-life-that-is-not-open-is-absent", "answered": absent["refusal"] }));
+    // A stale door digest is refused by name, with both digests, from the record alone: no tree, no
+    // branch, no hand write. This row is what makes the one-door rule real for every life.
+    let probe_dir = lives_root().join("probe-mismatch");
+    let _ = std::fs::create_dir_all(probe_dir.join("tree"));
+    let stale = format!("{}\n", json!({ "civilian": "probe-mismatch", "branch": "life/probe-mismatch",
+        "ticket": "T-1@systems_orchestration_manager", "state": "open",
+        "door_digest": "blake3:0000000000000000000000000000000000000000000000000000000000000000" }));
+    let _ = std::fs::write(record("probe-mismatch"), &stale);
+    let stale_answer = crate::life::check("probe-mismatch");
+    let _ = std::fs::remove_dir_all(&probe_dir);
+    rows.push(json!({ "held": stale_answer["refusal"] == "life-door-mismatch",
+        "check": "a-life-with-a-stale-door-digest-is-refused",
+        "answered": stale_answer["refusal"], "detail": stale_answer["detail"] }));
     rows.push(json!({ "held": LIFE_PATHS_JOINED.contains("!/tickets/archive/"), "check": "the-sparse-set-excludes-the-archive", "answered": LIFE_PATHS_JOINED }));
     rows.push(json!({ "held": LIFE_PATHS_JOINED.contains("/tickets/") && !LIFE_PATHS_JOINED.contains(",tickets,"), "check": "every-sparse-pattern-is-anchored", "answered": LIFE_PATHS_JOINED }));
     rows
