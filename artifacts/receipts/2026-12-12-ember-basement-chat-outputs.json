@@ -1,0 +1,95 @@
+{
+  "schema": "family.door-receipt/1",
+  "ticket": "T-EMBER-0002",
+  "civilian": "ember",
+  "purpose": "Every project source file this branch changes under projects/basement-chat is an output of a door read, so the write door can name it. The reads ran with a ticket and returned the digest of the bytes read.",
+  "outputs": [
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\handoff\\steer-2026-12-12\\app.js",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\handoff\\steer-2026-12-12\\sign.js",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-civilians\\collab.mjs",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-civilians\\frame.mjs",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-civilians\\patch-role.mjs",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-civilians\\signup.mjs",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\look.mjs",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\shot.mjs",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\step1-send.mjs",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\step2-steer.mjs",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\step3-after.mjs",
+    "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\web\\sign.js"
+  ],
+  "reads": [
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\handoff\\steer-2026-12-12\\app.js",
+      "bytes": 36327,
+      "digest": "blake3:bfd7163ecdcb0a699fdc93195133cee2993305c1dfb778e66cd9e343696eaaca",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\handoff\\steer-2026-12-12\\sign.js",
+      "bytes": 5411,
+      "digest": "blake3:5720621584c20a33701aa444a83550c9081416bb9ed6bd074f42108b1781ee6e",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-civilians\\collab.mjs",
+      "bytes": 1839,
+      "digest": "blake3:f89fb2d0538883e09b850baf908e09a2430288d85f7269f1d2c58fb69d8e4cfb",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-civilians\\frame.mjs",
+      "bytes": 2006,
+      "digest": "blake3:39bbb9425c281fe8085f58cb8d7cf99416f8dff993108f4694938b0d9ec13552",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-civilians\\patch-role.mjs",
+      "bytes": 1615,
+      "digest": "blake3:040cd5da6ff79080506ee345378729a5545dd1ebcad3426c14cc270c62e719c4",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-civilians\\signup.mjs",
+      "bytes": 2992,
+      "digest": "blake3:53bd76c56626863058131bbb8176764ad0458db74628b8b1b926717a461cb6ca",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\look.mjs",
+      "bytes": 1082,
+      "digest": "blake3:41b7917a4ec60c952c214e2a8a7afa0e52221e39ed76fec1554ac2cd21cda32e",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\shot.mjs",
+      "bytes": 1159,
+      "digest": "blake3:9c29e7aee98c46f7b1501c6e1a0efe0a8e5a49f88c8f1ce6ad261fd905765334",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\step1-send.mjs",
+      "bytes": 3480,
+      "digest": "blake3:9cee6bf644e7f35222595182beeae2274a722eeb75663cedf28eabc3ba89b7a3",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\step2-steer.mjs",
+      "bytes": 3984,
+      "digest": "blake3:2cdb0c5d2d6fbc9e6ac9bd0533fd82581d5e283f74c8f636e6d9f92fbf42ea97",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\probes\\2026-12-12-steer\\step3-after.mjs",
+      "bytes": 3447,
+      "digest": "blake3:4b4e957bb19d1c8daf3e9f9473e73fb90682f6a3568e3a22ee72b816adff07d0",
+      "refusal": null
+    },
+    {
+      "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\web\\sign.js",
+      "bytes": 5411,
+      "digest": "blake3:5720621584c20a33701aa444a83550c9081416bb9ed6bd074f42108b1781ee6e",
+      "refusal": null
+    }
+  ],
+  "at": "2026-12-12"
+}
