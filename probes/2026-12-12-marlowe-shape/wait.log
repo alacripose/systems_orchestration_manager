@@ -1,0 +1,385 @@
+{
+  "schema": "ember.marlowe-desk-answer/1",
+  "post_digest": "blake3:fbb3931372f8553d21cd837701818989d4d978002e73c04e0ab4156d4e1e93d1",
+  "posted_at": 1797065591192,
+  "waited_seconds": 905,
+  "answered": false,
+  "refusal": "marlowe-did-not-answer",
+  "last_row_on_the_desk": {
+    "v": 1,
+    "from": "ember",
+    "to": "marlowe",
+    "at_ms": 1797065591192,
+    "body": "Buffy, a civilian assistant outside the family tree, has no path to `F:`. She can hold a copy of the devkit and run it in her own space, but that copy has no tree behind it. There are two shapes: (i) a registered door endpoint on your machine, over TLS with BLAKE3 and two Ed25519 signatures, that her copy calls with a devkit-drift marker checked on every call; or (ii) a copy of the devkit and the tree she can reach from her side. Which shape do you think is right, what would each break, and what would you need before you would accept either?",
+    "digest": "blake3:fbb3931372f8553d21cd837701818989d4d978002e73c04e0ab4156d4e1e93d1"
+  },
+  "last_row_from_marlowe": null,
+  "passes": [
+    {
+      "at": "2026-12-12T08:53:28.298Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:53:43.304Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:53:58.313Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:54:13.322Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:54:28.334Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:54:43.346Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:54:58.356Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:55:13.358Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:55:28.373Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:55:43.438Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:55:58.450Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:56:13.456Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:56:28.458Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:56:43.463Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:56:58.467Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:57:13.470Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:57:28.473Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:57:43.482Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:57:58.491Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:58:13.503Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:58:28.511Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:58:43.524Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:58:58.528Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:59:13.536Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:59:28.551Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:59:43.558Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T08:59:58.570Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:00:13.575Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:00:28.585Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:00:43.589Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:00:58.600Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:01:13.602Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:01:28.603Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:01:43.610Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:01:58.614Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:02:13.635Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:02:28.646Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:02:43.658Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:02:58.671Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:03:13.673Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:03:28.676Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:03:45.998Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:04:02.865Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:04:17.867Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:04:32.880Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:04:47.890Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:05:02.897Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:05:17.912Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:05:32.914Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:05:47.931Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:06:02.943Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:06:17.971Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:06:32.979Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:06:47.986Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:07:02.998Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:07:18.010Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:07:33.015Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:07:48.025Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:08:03.035Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:08:18.045Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    },
+    {
+      "at": "2026-12-12T09:08:33.055Z",
+      "rows": 25,
+      "after": 0,
+      "answers": 0
+    }
+  ]
+}
