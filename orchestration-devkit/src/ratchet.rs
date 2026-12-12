@@ -471,7 +471,8 @@ pub fn window_from_ticket_text(text: &str) -> Result<Window, String> {
 /// The window the door measures a write against: the ticket file, read as written.
 pub fn window_for(ticket: &str) -> Result<Window, Value> {
     let id = ticket_id(ticket);
-    let root = Path::new(&crate::act::office());
+    let root_text = crate::act::office();
+    let root = Path::new(&root_text);
     let candidates = [
         root.join("tickets").join(format!("{id}.md")),
         root.join("tickets/archive").join(format!("{id}.md")),
