@@ -468,6 +468,38 @@ fn blake3_of(path: &Path) -> Result<(u64, String), String> {
     }
 }
 
+/// A directory listing with a ceiling, for the same reason the file read has one: a syscall on one
+/// path can block with no error, and a walk that waits forever reports nothing.
+fn read_dir_bounded(path: &Path) -> Result<Vec<PathBuf>, String> {
+    let (sender, receiver) = std::sync::mpsc::channel();
+    let owned = path.to_path_buf();
+    std::thread::spawn(move || {
+        let answer = std::fs::read_dir(&owned)
+            .map(|entries| entries.flatten().map(|entry| entry.path()).collect::<Vec<PathBuf>>())
+            .map_err(|error| format!("directory-unreadable: {error}"));
+        let _ = sender.send(answer);
+    });
+    match receiver.recv_timeout(std::time::Duration::from_secs(120)) {
+        Ok(answer) => answer,
+        Err(_) => Err("directory-stalled: the listing did not answer in 120s; it is named, not entered".to_string()),
+    }
+}
+
+/// One path's own metadata, with the same ceiling. A cloud placeholder or a locked entry can block here.
+fn meta_bounded(path: &Path) -> Result<std::fs::Metadata, String> {
+    let (sender, receiver) = std::sync::mpsc::channel();
+    let owned = path.to_path_buf();
+    std::thread::spawn(move || {
+        let answer = std::fs::symlink_metadata(&owned)
+            .map_err(|error| format!("metadata-failed: {error}"));
+        let _ = sender.send(answer);
+    });
+    match receiver.recv_timeout(std::time::Duration::from_secs(120)) {
+        Ok(answer) => answer,
+        Err(_) => Err("metadata-stalled: the entry did not answer in 120s; it is named, not read".to_string()),
+    }
+}
+
 struct Sweep<'a> {
     project: &'a Project,
     nested: &'a BTreeSet<String>,
@@ -494,33 +526,32 @@ impl<'a> Sweep<'a> {
         if depth > 64 {
             return;
         }
-        let entries = match std::fs::read_dir(path) {
-            Ok(entries) => entries,
-            Err(error) => {
+        let mut children = match read_dir_bounded(path) {
+            Ok(children) => children,
+            Err(reason) => {
                 self.unreadable.push(json!({
                     "path": display_path(path),
                     "project": self.project.name,
                     "machine": self.project.machine,
-                    "reason": format!("directory-unreadable: {error}"),
+                    "reason": reason,
                 }));
                 return;
             }
         };
-        let mut children: Vec<PathBuf> = entries.flatten().map(|entry| entry.path()).collect();
         children.sort();
         for child in children {
             if std::time::Instant::now() >= self.deadline {
                 self.timed_out = true;
                 return;
             }
-            let meta = match std::fs::symlink_metadata(&child) {
+            let meta = match meta_bounded(&child) {
                 Ok(meta) => meta,
-                Err(error) => {
+                Err(reason) => {
                     self.unreadable.push(json!({
                         "path": display_path(&child),
                         "project": self.project.name,
                         "machine": self.project.machine,
-                        "reason": format!("metadata-failed: {error}"),
+                        "reason": reason,
                     }));
                     continue;
                 }
