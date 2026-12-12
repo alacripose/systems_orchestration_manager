@@ -1,0 +1,12 @@
+{
+  "claim": "remove-list|blake3:36b244cf07d37b2a5c33d7495b57b6869472788275e5ac30903ee9f969f88449|F:\\Documents\\systems_orchestration_manager\\evidence\\2026-12-12-basement-chat-source\\commit-claim.txt=blake3:0a76a86feb7e512c6ad4979df465ccd2d5c040d44a63daa788024acf1c5af180;F:\\Documents\\systems_orchestration_manager\\evidence\\2026-12-12-basement-chat-source\\remove-claim.txt=blake3:b447aeee0be72ec5325fbb409ca94315b9095ad6ba8c1675364a38f5d3b7384c|BASEMENT-0007",
+  "digest": "fc50c1d9335e0a7f0122fc536c0b03d3470b7144809437996e14a1c3e34c1ce8",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "0d9791275fcfdb68d5d7dfc8e587729ff3e6a13954dd47d7994b9486c84bfc01cba1e845610c7a9618c32fe4d6e46b7f9e478ef1db251b30057adff46360bb01",
+    "c6253c1009b5615c4590faa8c93407d26de90b151d9da86f34f5144baf3631592e4c43dc18855f1917a8d0ed56d3af42665dea4a52dd9a0ec5512e93e483f10d"
+  ]
+}

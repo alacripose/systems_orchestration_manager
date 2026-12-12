@@ -1,0 +1,98 @@
+{
+  "schema": "popit.source-probe/1",
+  "ticket": "BASEMENT-0007",
+  "at": "2026-12-12",
+  "agent": "Perrin",
+  "instrument": "devkit-example search --path <root> --query turn_new_id --ticket BASEMENT-0007@<project>",
+  "note": "truncated true means the door stopped at its own 8 second and 200 hit ceiling, so a zero on such a row is not an absence, it is a cut probe",
+  "roots": [
+    {"project": "agent_god_build", "root": "F:/agent_god_build", "hits": 0, "truncated": true}
+,    {"project": "civ_target", "root": "F:/civ_target", "hits": 0, "truncated": true}
+,    {"project": "ala-system", "root": "F:/Documents/ala-system", "hits": 0, "truncated": true}
+,    {"project": "alacripose-landing", "root": "F:/Documents/alacripose-landing", "hits": 0, "truncated": false}
+,    {"project": "AWA3D", "root": "F:/Documents/AWA3D", "hits": 0, "truncated": true}
+,    {"project": "brass-meridian", "root": "F:/Documents/brass-meridian", "hits": 0, "truncated": false}
+,    {"project": "bspt", "root": "F:/Documents/bspt", "hits": 0, "truncated": false}
+,    {"project": "civilian-restore", "root": "F:/Documents/civilian-restore", "hits": 0, "truncated": false}
+,    {"project": "civilians", "root": "F:/Documents/civilians", "hits": 0, "truncated": true}
+,    {"project": "deadlock-classic", "root": "F:/Documents/deadlock-classic", "hits": 0, "truncated": false}
+,    {"project": "deadlock-model-forge-bridge", "root": "F:/Documents/deadlock-model-forge-bridge", "hits": 0, "truncated": false}
+,    {"project": "income-engine", "root": "F:/Documents/income-engine", "hits": 0, "truncated": false}
+,    {"project": "laya-cua-agent", "root": "F:/Documents/laya-cua-agent", "hits": 0, "truncated": false}
+,    {"project": "mako-ios6", "root": "F:/Documents/mako-ios6", "hits": 0, "truncated": true}
+,    {"project": "mc3-client13", "root": "F:/Documents/mc3-client13", "hits": 0, "truncated": false}
+,    {"project": "minidoc", "root": "F:/Documents/minidoc", "hits": 0, "truncated": false}
+,    {"project": "popit-blender", "root": "F:/Documents/popit-blender", "hits": 0, "truncated": true}
+,    {"project": "popit-shell", "root": "F:/Documents/popit-shell", "hits": 0, "truncated": true}
+,    {"project": "portal-shell", "root": "F:/Documents/portal-shell", "hits": 0, "truncated": true}
+,    {"project": "stripe", "root": "F:/Documents/stripe", "hits": 0, "truncated": false}
+,    {"project": "wayfinder-hand", "root": "F:/Documents/wayfinder-hand", "hits": 0, "truncated": false}
+,    {"project": "goose-work", "root": "F:/goose-work", "hits": 0, "truncated": true}
+,    {"project": "gpui-probe", "root": "F:/gpui-probe", "hits": 0, "truncated": false}
+,    {"project": "mods", "root": "F:/mods", "hits": 0, "truncated": true}
+,    {"project": "planet-shploingus", "root": "F:/planet-shploingus", "hits": 0, "truncated": true}
+,    {"project": "shploingus", "root": "F:/shploingus", "hits": 0, "truncated": true}
+,    {"project": "shploingus-game", "root": "F:/shploingus-game", "hits": 0, "truncated": true}
+,    {"project": "shploingus-mod-sources", "root": "F:/shploingus-mod-sources", "hits": 0, "truncated": true}
+,    {"project": "Reduced_CSDK_10_F", "root": "F:/Downloaded Files/Reduced CSDK 10", "hits": 0, "truncated": true}
+,    {"project": "agent_god_files", "root": "C:/Users/ala/Documents/agent_god_files", "hits": 0, "truncated": true}
+,    {"project": "ala_civ_bots_prototype", "root": "C:/Users/ala/Documents/ala_civ_bots_prototype", "hits": 0, "truncated": false}
+,    {"project": "ala_package_designer", "root": "C:/Users/ala/Documents/ala_package_designer", "hits": 0, "truncated": true}
+,    {"project": "db-mc-indev", "root": "C:/Users/ala/Documents/db-mc-indev", "hits": 0, "truncated": false}
+,    {"project": "deadlock-model-forge", "root": "C:/Users/ala/Documents/deadlock-model-forge", "hits": 0, "truncated": true}
+,    {"project": "dl-enclave", "root": "C:/Users/ala/Documents/dl-enclave", "hits": 0, "truncated": false}
+,    {"project": "one-lane", "root": "C:/Users/ala/Documents/one-lane", "hits": 0, "truncated": false}
+,    {"project": "openlock", "root": "C:/Users/ala/Documents/openlock", "hits": 0, "truncated": false}
+,    {"project": "openlock_modern", "root": "C:/Users/ala/Documents/openlock_modern", "hits": 0, "truncated": false}
+,    {"project": "portal_shell", "root": "C:/Users/ala/Documents/portal_shell", "hits": 0, "truncated": true}
+,    {"project": "secure-shell", "root": "C:/Users/ala/Documents/secure-shell", "hits": 0, "truncated": false}
+,    {"project": "secure_shell_v2", "root": "C:/Users/ala/Documents/secure_shell_v2", "hits": 0, "truncated": false}
+,    {"project": "shploingus-clean", "root": "C:/Users/ala/Documents/shploingus-clean", "hits": 0, "truncated": true}
+,    {"project": "soul-lens", "root": "C:/Users/ala/Documents/soul-lens", "hits": 0, "truncated": true}
+,    {"project": "testport1", "root": "C:/Users/ala/Documents/testport1", "hits": 0, "truncated": false}
+,    {"project": "AWSO_BSPT-main", "root": "C:/Users/ala/Downloads/AWSO_BSPT-main", "hits": 0, "truncated": false}
+,    {"project": "Reduced_CSDK_13", "root": "C:/Users/ala/Downloads/Reduced_CSDK_13", "hits": 0, "truncated": true}
+,    {"project": "citadel_compiler", "root": "D:/Users/alacrity/Documents/citadel_compiler", "hits": 0, "truncated": false}
+,    {"project": "citadel_lua", "root": "D:/Users/alacrity/Downloads/citadel_lua", "hits": 0, "truncated": false}
+,    {"project": "Reduced_CSDK_12_D", "root": "D:/Users/alacrity/Documents/Reduced_CSDK_12", "hits": 0, "truncated": true}
+,    {"project": "Project8_Staging", "root": "D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging", "hits": 0, "truncated": true}
+,    {"project": "Reduced_CSDK_10_Staging", "root": "D:/Users/alacrity/Documents/Documents/deadlockpreview/Project8Staging/Reduced_CSDK_10", "hits": 0, "truncated": true}
+,    {"project": "open_deadlock_core_10_D", "root": "D:/Users/alacrity/Documents/open_deadlock_core", "hits": 0, "truncated": false}
+,    {"project": "open_deadlock_core_11_D", "root": "D:/Users/alacrity/Documents/open_deadlock_core11", "hits": 0, "truncated": false}
+,    {"project": "Reduced_CSDK_10_D", "root": "D:/Users/alacrity/Documents/Reduced CSDK 10", "hits": 0, "truncated": false}
+,    {"project": "Reduced_CSDK_12_Downloads", "root": "D:/Users/alacrity/Downloads/Reduced_CSDK_12", "hits": 0, "truncated": true}
+,    {"project": "Community_SDK_11", "root": "D:/Users/alacrity/Downloads/Community SDK 11", "hits": 0, "truncated": false}
+,    {"project": "Deadlock_Compiler_Assistant", "root": "D:/Users/alacrity/Downloads/Deadlock Compiler Assistant Tool", "hits": 0, "truncated": false}
+  ],
+  "office": {
+    "root": "F:/Documents/systems_orchestration_manager",
+    "whole_root": {"hits": 2, "truncated": true, "note": "the two hits are the .publish copy, found before the other subdirectories were searched"},
+    "subdirectories": [
+      {"dir": "runlogs", "hits": 0, "truncated": true},
+      {"dir": "artifacts", "hits": 0, "truncated": false},
+      {"dir": "TEMP=TMPDIR=F", "hits": 0, "truncated": false},
+      {"dir": "docs", "hits": 0, "truncated": true},
+      {"dir": "probes", "hits": 4, "truncated": true, "paths": ["probes/2026-12-11-name-fix/before.cpp", "probes/2026-12-11-name-fix/after.cpp"]},
+      {"dir": "tools", "hits": 0, "truncated": false},
+      {"dir": "projects", "hits": 10, "truncated": false, "paths": ["projects/basement-chat/server/posix/basement_chat_posix.cpp", "projects/basement-chat/probes/2026-12-10-live-basement_chat_posix.cpp", "projects/basement-chat/probes/2026-12-11-collab-paint/live-cpp-2876dcbe.cpp", "projects/basement-chat/probes/2026-12-11-collab-paint/tree-c73fac0.cpp"]},
+      {"dir": ".publish", "hits": 2, "truncated": false, "paths": [".publish/fbdh-accounts/server/posix/basement_chat_posix.cpp"]},
+      {"dir": "evidence", "hits": 21, "truncated": false, "paths": ["evidence/2026-12-11-pwa-harness-audit/tree/server/posix/basement_chat_posix.cpp", "evidence/2026-12-11-pwa-harness-audit/inventory/patch-stream.txt"]},
+      {"dir": "tickets", "hits": 0, "truncated": true},
+      {"dir": "upload", "hits": 0, "truncated": false},
+      {"dir": "reports", "hits": 0, "truncated": false},
+      {"dir": "logs", "hits": 0, "truncated": false}
+    ]
+  },
+  "git_history": {
+    "follow": {"command": "git -C F:/Documents/systems_orchestration_manager log --all --follow --oneline -n 40 -- *basement_chat_posix*", "exit": 0, "commits": 40, "newest": "ff3d019 Store a bridge line where the page paints it", "note": "the history names 40 commits in this repository; no other family repository carries the file"},
+    "pickaxe": {"command": "git -C F:/Documents/systems_orchestration_manager log --all --oneline -n 40 -S turn_new_id -- projects/basement-chat/server/posix/basement_chat_posix.cpp", "exit": 0, "commits": ["ff3d019", "e6f8b5b", "aa40e0b", "90ad045"]},
+    "tracked_names": {"command": "git ls-files -- *basement_chat_posix*", "exit": 0, "paths": ["projects/basement-chat/probes/2026-12-10-live-basement_chat_posix.cpp", "projects/basement-chat/server/posix/basement_chat_posix.cpp"]}
+  },
+  "refusals": [
+    {"probe": "where /R . basement_chat_posix*", "refusal": "run-script-arg-outside-office", "detail": "scope-out: F:/R is outside the office root and every declared project, because the door reads /R as a drive-absolute path"},
+    {"probe": "search --path F:/Temp", "refusal": "scope-out", "detail": "F:/Temp is not the office and not a declared root, so the door cannot list it, and the probe did not read it"},
+    {"probe": "search outside a declared root on C: or D:", "refusal": "scope-out", "detail": "only the project roots in orchestration-devkit/scope/projects.json are reachable, so the rest of C: and D: was not enumerated"} ,
+    {"probe": "read /srv/basement-chat/basement-chat-posix on Debian", "refusal": "not attempted", "detail": "the door reaches Debian through the root key at /root/m0/id_ed25519, and the instruction forbids that path, so the binary strings were not read here"} 
+  ],
+  "conclusion": {"copies_found": 8, "absence_claimed": false, "note": "eight copies were found, so no absence is claimed, and the cut rows are named rather than summed as zero"}
+}
