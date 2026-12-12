@@ -17,9 +17,12 @@ The route runs the file with `python3` inside Debian, headless, with no window.
 
 ## Window
 
-- root: `F:/Documents/systems_orchestration_manager`
-- tools: `devkit-example`, `write`, `python3`
-- capability: `script`
+| Clause 17 | Value |
+| --- | --- |
+| Project | `F:/Documents/systems_orchestration_manager` |
+| Tools | `devkit-example`, `write`, `python3` |
+| Capabilities | `script` |
+| Evidence | `logs/authority/` |
 
 ## Evidence
 

@@ -53,7 +53,7 @@
       "project": "systems_orchestration_manager",
       "name": "build-family",
       "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd",
-      "digest": "blake3:fb887c8dead2028e1d093f7b79fdc32b92d7322cfa3b79bc3c404a86e852876c"
+      "digest": "blake3:5d0443cc4c51e44a31904bbf459a6c883459b458f26848d4fc74f6302cbd73bc"
     }
   ]
 }
