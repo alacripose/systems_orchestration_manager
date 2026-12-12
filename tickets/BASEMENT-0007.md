@@ -1,58 +1,72 @@
-# BASEMENT-0007: the patched basement chat source, retrieved for Marlowe
+# BASEMENT-0007: the steer control stays usable while a turn runs
 
-Status: done. Perrin carried this ticket.
+Status: changed, built, and handed over. The browser steer proof is incomplete.
 
 | Clause 17 item | Value |
 |---|---|
-| 1. Ticket ID and project | `BASEMENT-0007`, the office project basement-chat |
-| 2. Owner instruction | the delegated owner statement. Marlowe needs the patched source the running binary came from. That source no longer sits on disk. |
-| 3. Governing clause | contract clauses `18`, `45` and `46`, against rev 1.0 of the contract, `67,520` bytes, blake3:2997933a83240246928cad917362b2704ff517ff1ac9fe6d2eec9dbd43a75060 |
-| 4. Exact objective | find every copy of `basement_chat_posix.cpp`. Name the copy the binary came from. Put each copy in the repository as evidence, and record the probe here. |
-| 5. Authorized roots | `F:/Documents/systems_orchestration_manager`, `F:/Documents/civilians` |
-| 6. Permitted tools | `read`, `list`, `search`, `run`, `hash`, `envelope`, `record`, `write`, `prove-write`, `repo-check`, `commit` |
-| 7. Source material | `projects/basement-chat/server/posix/basement_chat_posix.cpp`, `F:/Documents/civilians/contracts/development_contract.md` |
+| 1. Ticket ID and project | `BASEMENT-0007`, `projects/basement-chat` |
+| 2. Owner instruction | the two owner lines sit in the record row named below |
+| 3. Governing clause | contract clauses 18 and 45 |
+| 4. Exact objective | keep the existing compose field and send control usable during a turn |
+| 5. Authorized roots | `F:/Documents/systems_orchestration_manager` |
+| 6. Permitted tools | `prove-write`, `write`, `replace`, `read`, `list`, `search`, `record`, `commit`, `run`, `hash` |
+| 7. Source material | `projects/basement-chat/web/app.js`, `projects/basement-chat/server/posix/basement_chat_posix.cpp` |
 | 8. AGENTS.md read | `agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a` |
 
-## Boundary
+## The disable
 
-This ticket retrieves and compares. It changes no source, no binary and no Debian file. No agent signs for Ala, and no act runs as root.
+The page greyed the composer out when a turn started.
+`setBusy(true)` set both controls disabled and renamed the button Thinking.
 
-## Result
+The steer path already lived in `sendText`.
+It posts to the turn steer route while `busy` is true.
 
-I found the copies in the table. The build report is the last row.
+## The change
 
-| Copy | Bytes | blake3 |
+The send control stays enabled, and the compose field stays enabled.
+The label reads Steer during a turn.
+One comment line states why.
+
+No new control, no second field, no restyle, no page prose.
+The server program needs no change.
+
+## What the browser showed
+
+Microsoft Edge drove the local address over the devtools protocol.
+During a running turn the page read label Steer, send disabled false, input disabled false.
+The console carried no errors.
+
+| Frame | Bytes | BLAKE3 |
 |---|---|---|
-| `projects/basement-chat/probes/2026-12-11-collab-paint/live-cpp-2876dcbe.cpp` | `293,001` | `blake3:7f28dca9` |
-| `projects/basement-chat/server/posix/basement_chat_posix.cpp` | `284,340` | `blake3:6909db6e` |
-| `projects/basement-chat/probes/2026-12-11-collab-paint/tree-c73fac0.cpp` | `282,737` | `blake3:5f6dbc57` |
-| `.publish/fbdh-accounts/server/posix/basement_chat_posix.cpp` | `249,740` | `blake3:0dde6925` |
-| `projects/basement-chat/probes/2026-12-10-live-basement_chat_posix.cpp` | `287,101` | `blake3:d517999e` |
-| `evidence/2026-12-11-pwa-harness-audit/tree/server/posix/basement_chat_posix.cpp` | `287,101` | `blake3:d517999e` |
-| `probes/2026-12-11-name-fix/before.cpp` | `288,026` | `blake3:ccfd26bd` |
-| `probes/2026-12-11-name-fix/after.cpp` | `288,009` | `blake3:dcd84215` |
+| `projects/basement-chat/captures/2026-12-12-steer/00-ready.png` | 11793 | `blake3:06bdedef63b943a2b61fc3519e10d478a9a7a4db6d0f3ab7b80d38166f070f52` |
+| `projects/basement-chat/captures/2026-12-12-steer/01-thinking-control-enabled.png` | 19882 | `blake3:c0e9e3e1119241468412bf87bc01703d2d89a646b6941d90c8b9854204029299` |
+| `projects/basement-chat/captures/2026-12-12-steer/02-steer-typed.png` | 30586 | `blake3:d52f61d1c3996d6ceee38a3a2061c94b92954a4d395c61989cda941137c4a4b3` |
 
-Row one is the build copy. It holds the collab hunks. Its row in `comparison.md` names the insert, the marker and the turn bind.
+## What is not proven
 
-## Pull path for Marlowe
+The page refused the steer with the signing key answer.
+That run made its account before the browser registered its key.
+Every signed request from that account met the same refusal.
 
-The delivered file is `built-source-live-2876dcbe.cpp` in the evidence directory. `copies.json` holds its full path.
+A later attempt stopped when the local server left the port.
+Mid turn delivery stays unproven in a browser.
 
-Every other copy sits beside it. Their bytes and digests are in `copies.json`.
+## Hand over
 
-## What changes
+Marlowe owns the Debian host and this app.
+I could not reach Marlowe, because the collab key lives under root there.
+Nothing on that machine changed, and no service restarted.
 
-| File | Change |
+| Item | Path | Bytes | BLAKE3 |
+|---|---|---|---|
+| changed page | `projects/basement-chat/web/app.js` | 36327 | `blake3:bfd7163ecdcb0a699fdc93195133cee2993305c1dfb778e66cd9e343696eaaca` |
+| copy for Marlowe | `projects/basement-chat/handoff/steer-2026-12-12/app.js` | 36327 | `blake3:bfd7163ecdcb0a699fdc93195133cee2993305c1dfb778e66cd9e343696eaaca` |
+| built server | `projects/basement-chat/handoff/steer-2026-12-12/basement-chat-posix` | 469128 | `blake3:9c1f0fc39668774abb86005530ad4642b5f4cabebdf99a088b3cd96ed6bac977` |
+
+## The record
+
+| Item | Path |
 |---|---|
-| `evidence/2026-12-12-basement-chat-source/` | the copies, the probe, the comparison and the build report |
-| `logs/authority/2026-12-12-basement-chat-source-retrieval.jsonl` | four rows, dual signed |
-| `docs/audits/2026-12-12-basement-chat-source.md` | the report |
+| collision row | `logs/authority/2026-12-12-steer-change-without-marlowe.jsonl` |
 
-## Evidence
-
-| Check | Where |
-|---|---|
-| every searched root with its command and output | `evidence/2026-12-12-basement-chat-source/probe.json` |
-| each copy with path, bytes and digest | `evidence/2026-12-12-basement-chat-source/copies.json` |
-| the insert, the marker and the build record | `evidence/2026-12-12-basement-chat-source/comparison.md` |
-| the running binary strings | not read here. Root on Debian is a Marlowe act. |
+It carries the owner authorisation and the two signatures.
