@@ -2,6 +2,9 @@
 name = "devkit-example"
 version = "0.1.0"
 edition = "2021"
+# Two binaries live here (the door and the flash player), so `cargo run -- selftest` had no default to run
+# and the gate stopped with "could not determine which binary to run". The door is the default.
+default-run = "devkit-example"
 description = "A signed, attested call with a gpui surface: the family devkit convention in one repository."
 license = "MIT"
 
