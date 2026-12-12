@@ -1,0 +1,1 @@
+commit|F:\Documents\systems_orchestration_manager\lives\ember\tree|blake3:df37108c8c625c7c212db9ecc292069c7dfcb9dfe88eea03719aac1b55d84ea1|T-EMBER-0001 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager
