@@ -305,11 +305,11 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-  const VERBS: [&str; 43] = [
+      const VERBS: [&str; 44] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
     "replace", "repo-check", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
-    "debian-read", "debian-run", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
+    "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
     "drift", "life", "cua",
 ];
 
@@ -1672,6 +1672,47 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = debian::read(&path, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("debian-write") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut encoding = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--encoding" => encoding = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example debian-write --path <absolute path on the host> --ticket <id> [--proof <envelope>] [--encoding base64] < bytes");
+                std::process::exit(2);
+            }
+            let mut text = String::new();
+            if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
+                eprintln!("{{\"held\":false,\"refusal\":\"stdin-unreadable\",\"detail\":\"{error}\"}}");
+                std::process::exit(1);
+            }
+            let bytes = if encoding == "base64" {
+                match decode_base64(&text) {
+                    Ok(bytes) => bytes,
+                    Err(code) => {
+                        eprintln!("{{\"held\":false,\"refusal\":\"{code}\"}}");
+                        std::process::exit(1);
+                    }
+                }
+            } else {
+                text.into_bytes()
+            };
+            let answer = debian::write_with_proof(&path, &bytes, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
