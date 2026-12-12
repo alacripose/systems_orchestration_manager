@@ -114,7 +114,7 @@ pub fn window_path(explicit: &str) -> PathBuf {
     if !explicit.is_empty() {
         return Path::new(explicit).to_path_buf();
     }
-    Path::new(crate::act::office()).join(WINDOW_FILE)
+    Path::new(&crate::act::office()).join(WINDOW_FILE)
 }
 
 pub fn load(explicit: &str) -> Result<Window, String> {
@@ -471,7 +471,7 @@ pub fn window_from_ticket_text(text: &str) -> Result<Window, String> {
 /// The window the door measures a write against: the ticket file, read as written.
 pub fn window_for(ticket: &str) -> Result<Window, Value> {
     let id = ticket_id(ticket);
-    let root = Path::new(crate::act::office());
+    let root = Path::new(&crate::act::office());
     let candidates = [
         root.join("tickets").join(format!("{id}.md")),
         root.join("tickets/archive").join(format!("{id}.md")),
@@ -549,7 +549,7 @@ pub fn selftest() -> Vec<CheckRow> {
         check: "ratchet-window",
         detail: format!("{} roots, {} tools, {} register rows, ticket {}", window.roots.len(), window.tools.len(), window.registers.len(), window.ticket),
     });
-    let cases_path = Path::new(crate::act::office()).join(CASES_FILE);
+    let cases_path = Path::new(&crate::act::office()).join(CASES_FILE);
     let Ok(body) = std::fs::read_to_string(&cases_path) else {
         rows.push(CheckRow { state: "refused", check: "ratchet-cases", detail: format!("{} unreadable", cases_path.display()) });
         return rows;
