@@ -50,7 +50,25 @@ pub fn inside(path: &str) -> Value {
 }
 
 /// A commit that lands on this life branch only, over a signed claim whose root is the life worktree.
-pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str, email: &str, stage: &[String]) -> Value {
+pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str, email: &str, stage: &[String],
+              carrier: &str, carrier_email: &str, author_row: &str) -> Value {
+    // **A carrier is a second identity, and it needs the row that names the author.** Without that row a
+    // commit would record a carrier with nobody carried, which is a false record wearing two names.
+    if !carrier.trim().is_empty() {
+        if author_row.trim().is_empty() {
+            return refused("carrier-without-author-row",
+                "a carrier needs --author-row naming the row that names the author");
+        }
+        let row_text = std::fs::read_to_string(Path::new(ROOT).join(author_row))
+            .or_else(|_| std::fs::read_to_string(author_row));
+        match row_text {
+            Ok(text) if text.contains(author) => {}
+            Ok(_) => return refused("carrier-without-author-row",
+                &format!("{author_row} does not name {author}")),
+            Err(error) => return refused("carrier-without-author-row",
+                &format!("{author_row}: {error}")),
+        }
+    }
     if !valid_name(name) {
         return refused("life-name-invalid", "a life name is lower case letters, digits and single hyphens");
     }
@@ -85,7 +103,16 @@ pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str
     }
     let who = format!("user.name={author}");
     let mail = format!("user.email={email}");
-    let (commit_exit, _, commit_err) = git(&dir, &["-c", who.as_str(), "-c", mail.as_str(), "commit", "-m", message]);
+    // Two identities when a carrier is named: the author line is the writer, the committer line is the
+    // carrier. One identity when it is not, so a commit that carries nothing keeps its old shape.
+    let (commit_exit, _, commit_err) = if carrier.trim().is_empty() {
+        git(&dir, &["-c", who.as_str(), "-c", mail.as_str(), "commit", "-m", message])
+    } else {
+        let author_flag = format!("{author} <{email}>");
+        let cwho = format!("user.name={carrier}");
+        let cmail = format!("user.email={carrier_email}");
+        git(&dir, &["-c", cwho.as_str(), "-c", cmail.as_str(), "commit", "--author", author_flag.as_str(), "-m", message])
+    };
     if commit_exit != Some(0) {
         return refused("git-commit-failed", &commit_err.lines().rev().take(2).collect::<Vec<_>>().join(" "));
     }
@@ -93,7 +120,9 @@ pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str
     let current = git(&dir, &["branch", "--show-current"]).1.trim().to_string();
     json!({ "held": true, "refusal": Value::Null, "commit": head, "branch": current,
         "civilian": name, "worktree": dir.to_string_lossy().to_string(), "ticket": ticket,
-        "message_digest": digest, "claim": claim, "staged": staged_count })
+        "message_digest": digest, "claim": claim, "staged": staged_count,
+        "author": author, "author_email": email, "carrier": carrier, "carrier_email": carrier_email,
+        "author_row": author_row })
 }
 
 /// Prove each refusal fires. A check that cannot fail is not a check.
