@@ -173,11 +173,37 @@ pub fn serve(port: u16, ttl_ms: u64) -> Result<(), String> {
         tls_state()
     );
 
+    // **A desk that hears nothing must say so by name.** Measured 2026-12-12: a caller started the surface
+    // and could not tell a calm server from a hung one, and a clone's selftest waited with no row. After
+    // one lifetime with no peer the desk says it once, so the wait is a named state and not a silence.
+    let heard = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+    {
+        let heard = heard.clone();
+        let lifetime = ttl_ms.max(1);
+        std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_millis(lifetime));
+            if !heard.load(std::sync::atomic::Ordering::SeqCst) {
+                eprintln!("stream-idle: no peer connected inside {lifetime}ms; the desk is waiting and says so");
+            }
+        });
+    }
+    // **The second way in, on the same desk.** The plain listener below keeps its loopback path. This one
+    // asks for a family certificate and refuses a peer without one by name, so the Debian machine reaches
+    // this desk and nothing else does.
+    if let Some((tls_addr, tls_port, cert, key, ca)) = crate::tls::tls_material() {
+        std::thread::spawn(move || {
+            if let Err(code) = crate::tls::serve_tls(&tls_addr, tls_port, ttl_ms, &cert, &key, &ca) {
+                eprintln!("tls-ingress-refused {code}");
+            }
+        });
+    }
+
     for incoming in listener.incoming() {
         let stream = match incoming {
             Ok(stream) => stream,
             Err(_) => continue,
         };
+        heard.store(true, std::sync::atomic::Ordering::SeqCst);
         // The peer is checked BEFORE anything is read. A non-loopback peer is refused by name.
         let peer = stream.peer_addr().map(|address| address.to_string()).unwrap_or_default();
         if let Err(refusal) = permit_peer(&peer) {
@@ -280,7 +306,7 @@ pub fn signed_claim(sequence: u64, digest: &str, started_ms: u64, expires_ms: u6
     format!("frame\x1f{sequence}\x1f{digest}\x1f{started_ms}\x1f{expires_ms}")
 }
 
-fn signed_frame(sequence: u64, body: Value, ttl_ms: u64) -> String {
+pub fn signed_frame(sequence: u64, body: Value, ttl_ms: u64) -> String {
     let digest = format!("blake3:{}", blake3::hash(
         serde_json::to_string(&body).unwrap_or_default().as_bytes()).to_hex());
     let started = now_ms();
