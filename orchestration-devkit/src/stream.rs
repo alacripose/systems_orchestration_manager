@@ -184,20 +184,50 @@ pub fn serve(port: u16, ttl_ms: u64) -> Result<(), String> {
             eprintln!("refused {refusal} {peer}");
             continue;
         }
-        let _ = handle(stream, ttl_ms);
+        // One peer is one thread.
+        //
+        // Measured 2026-12-12: a client at 127.0.0.1:65482 left the process table while its socket stayed
+        // ESTABLISHED, so `handle` sat in `reader.lines()` and this desk answered no frame for hours. One
+        // silent peer must not own the workspace, so each peer is served on its own thread.
+        std::thread::spawn(move || {
+            let _ = handle(stream, ttl_ms);
+        });
     }
     Ok(())
 }
 
 /// One client session: read frames, refuse the bad ones, answer with a signed frame each time.
+///
+/// A peer that sends nothing for one frame lifetime is released by name (`peer-silent`) rather than waited
+/// on forever, because a socket whose owner is gone never delivers a line.
 fn handle(mut stream: TcpStream, ttl_ms: u64) -> Result<(), String> {
     use std::io::{BufRead, BufReader};
     let reader_stream = stream.try_clone().map_err(|error| error.to_string())?;
+    let _ = reader_stream.set_read_timeout(Some(std::time::Duration::from_millis(ttl_ms)));
     let reader = BufReader::new(reader_stream);
     let mut sequence = 0u64;
 
     for line in reader.lines() {
-        let Ok(line) = line else { break };
+        let line = match line {
+            Ok(line) => line,
+            Err(error) => {
+                let code = if matches!(
+                    error.kind(),
+                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::TimedOut
+                ) {
+                    "peer-silent"
+                } else {
+                    "peer-read-failed"
+                };
+                let refusal = signed_frame(sequence + 1, json!({
+                    "held": false, "refusal": code,
+                    "detail": "the peer sent no frame inside one lifetime, so the desk released it",
+                }), ttl_ms);
+                stream.write_all(format!("{refusal}\n").as_bytes()).ok();
+                stream.flush().ok();
+                break;
+            }
+        };
         let trimmed = line.trim();
         if trimmed.is_empty() {
             continue;

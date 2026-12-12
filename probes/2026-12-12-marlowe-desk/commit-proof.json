@@ -1,0 +1,12 @@
+{
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager|blake3:1ebab07120ff6fec9164bdd9d9b3c1d957cbe352fc21bccfc60ca42216dbfd96|T-EMBER-0001 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "digest": "a308a2a0e47257e5dbb81aca230aa6fe33217a7557b3dcfc88be2223397ec85c",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "1d5a612361145d30b90f86c8a3e65aa21d2506cb866655fecdecf449a9a60d94dc457f8c69fa1f72bab8a381202b4f6398cf285d78ff499d214db401b827ac05",
+    "107fd4bfac18f65b6a761c14f1a6a5414635b671447ca89663cce637cbe04dec576ff49267b76bc0a82c0293b78f5de3f71d6b8fb382a584bc074390627c9408"
+  ]
+}
