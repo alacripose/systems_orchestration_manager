@@ -1,0 +1,12 @@
+{
+  "claim": "remove|F:\\Documents\\systems_orchestration_manager\\evidence\\2026-12-12-basement-chat-source\\build-report-2026-12-11.txt|blake3:c2d1b6bacea2c63d1cb928f38ba65e0193b87455c0a10f0b8468b9a9bf206392|BASEMENT-0007",
+  "digest": "b447aeee0be72ec5325fbb409ca94315b9095ad6ba8c1675364a38f5d3b7384c",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "e1244e03f683da9f6ee86d32e9d4a9434c18b5b680f892784d4e2f04f74bc35e08a45b47c267c00cf742ddbbfd332ad07eaeab175e68f95f1fdea6b18a31fb0e",
+    "77579570a0a0e7cfc827f9fa5402675ca9854b4eabda7f3b1481e90e952a256161b1ec8e4d37f6a05cdeafa30845eb1d65b13a3f8c3025b0acb6da483e44a40e"
+  ]
+}
