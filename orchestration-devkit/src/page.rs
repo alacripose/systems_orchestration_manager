@@ -1153,7 +1153,11 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     // and the list of roots with their reasons is quoted so a reader can see what was left out and why.
     let mut walked: Vec<std::path::PathBuf> = Vec::new();
     walk_pins(&repo_root(), &mut walked);
-    let probe = crate::life::lives_root().join("probe-skip");
+    // The probe is planted inside the tree this walk reads, under its own `lives/` root. It used to be planted
+    // under the office's hard-coded `F:` lives root, so in a clone or on a runner the file landed outside the
+    // walked tree and the row measured nothing: the skip rule was never exercised, and the row's answer came
+    // from a path the walk could not reach. A row about this walk plants its probe in this walk's root.
+    let probe = repo_root().join("lives").join("probe-skip");
     let _ = fs::create_dir_all(probe.join("tree"));
     let _ = fs::write(probe.join("tree/page.pins.json"), "{}");
     let mut with_probe: Vec<std::path::PathBuf> = Vec::new();

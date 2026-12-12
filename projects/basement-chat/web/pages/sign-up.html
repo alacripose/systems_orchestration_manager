@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0c0e11">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Sign up - Basement Chat</title>
+  <title>Sign up - Basement</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon.svg">
@@ -23,10 +23,14 @@
     </div>
   </header>
 
-  <main class="steps">
+  <main class="steps surface" data-contour="card">
     <section class="auth-card surface" data-contour="card">
       <h2>Create an account</h2>
-      <p class="auth-intro">Choose a username and a password of 10 or more characters. This form opens your account on this machine.</p>
+      <p class="auth-intro">Choose a username and a.</p>
+      <p class="auth-intro">password of 10 or more.</p>
+      <p class="auth-intro">characters.</p>
+      <p class="auth-intro">This form opens your account.</p>
+      <p class="auth-intro">on this machine.</p>
       <p class="auth-error surface" data-contour="card" role="alert" {{error_hidden}}>{{error}}</p>
       <form class="auth-form" method="post" action="/sign-up" autocomplete="off">
         <label for="username">Username</label>

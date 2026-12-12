@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0c0e11">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>Reset password - Basement Chat</title>
+  <title>Reset password - Basement</title>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icon.svg">
@@ -23,10 +23,11 @@
     </div>
   </header>
 
-  <main class="steps">
+  <main class="steps surface" data-contour="card">
     <section class="auth-card surface" data-contour="card">
       <h2>Reset password</h2>
-      <p class="auth-intro">Set a new password with a reset token.</p>
+      <p class="auth-intro">Set a new password with.</p>
+      <p class="auth-intro">a reset token.</p>
       <p class="auth-error surface" data-contour="card" role="alert" {{error_hidden}}>{{error}}</p>
       <form class="auth-form" method="post" action="/reset" autocomplete="off">
         <label for="username">Username</label>
@@ -49,7 +50,7 @@
       </form>
       <p class="auth-alt">
         <a href="/sign-in">Back to sign-in</a>
-        <span class="auth-hint">The operator runs deploy/reset-token.sh &lt;username&gt; as root. The token prints once and works once.</span>
+        <span class="auth-hint">The operator runs deploy/reset-token.sh</span>
       </p>
     </section>
   </main>
