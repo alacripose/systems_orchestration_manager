@@ -1,0 +1,3 @@
+T-EMBER-0001: the desk takes a second way in, over TLS with a family certificate.
+
+The desk keeps one surface, 8742, and adds an encrypted way in beside it. WebPkiClientVerifier refuses a peer with no family certificate at the handshake. serve_frames carries signed frames over the TLS stream, and a loopback peer keeps the plain path. This commit also adds the door routes the turn needed: a signed command carrier to the Debian host and a removal that takes one named tree, which cleared the empty scratch path.
