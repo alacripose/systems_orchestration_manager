@@ -538,6 +538,14 @@ fn audit(orchestrator: &Path) -> Value {
 /// When a window genuinely cannot open (no display, no gpui surface) the refusal is reported as `window_refused` rather
 /// than being reported as a clean reading, because a state measured without a window is what `window-less-verdict`
 /// forbids.
+#[cfg(not(feature = "swf"))]
+fn film(_file: &str) -> Value {
+    // A headless build carries the verb and the refusal, so a caller learns which build answered.
+    json!({ "held": false, "refusal": "swf-feature-not-built",
+            "detail": "this door was built without the swf feature, so no stage opens" })
+}
+
+#[cfg(feature = "swf")]
 fn film(file: &str) -> Value {
     if file.trim().is_empty() {
         return json!({ "held": false, "refusal": "file-absent",
@@ -1037,7 +1045,7 @@ pub fn call(name: &str, arguments: &Value) -> Value {
         }
         "audit" => {
             let root = arguments.get("orchestrator").and_then(Value::as_str)
-                .unwrap_or("F:/Documents/systems_orchestration_manager");
+                .unwrap_or_else(|| crate::act::office());
             audit(Path::new(root))
         }
         "judge" => {
@@ -1166,6 +1174,12 @@ pub fn call(name: &str, arguments: &Value) -> Value {
         "nvbridge" => {
             // A query about one operation is an act of the same kind: without a receipt it is refused rather than
             // answered, which is the point of the module and the reason it exists.
+            #[cfg(not(feature = "nvbridge"))]
+            {
+                json!({ "held": false, "refusal": "nvbridge-feature-not-built",
+                        "detail": "this door was built without the nvbridge feature" })
+            }
+            #[cfg(feature = "nvbridge")]
             match arguments.get("operation").and_then(Value::as_str) {
                 Some(operation) => {
                     let receipt = arguments.get("receipt").and_then(Value::as_str).unwrap_or("");
@@ -1504,9 +1518,9 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     // target that must not appear.
     // The ticket carries the digest of the register that rules the target, read by the door in this same act. The
     // rows below prove the door refuses without it and refuses a digest that is not the file's.
-    let door_target = format!("{}/runlogs/selftest-door-target.txt", crate::act::OFFICE);
+    let door_target = format!("{}/runlogs/selftest-door-target.txt", crate::act::office());
     let door_ticket = crate::act::stamp("T-selftest-door", &door_target);
-    let door_other = format!("{}/runlogs/selftest-door-other.txt", crate::act::OFFICE);
+    let door_other = format!("{}/runlogs/selftest-door-other.txt", crate::act::office());
     let door_body = "the door held\n";
     let door_digest = format!("blake3:{}", blake3::hash(door_body.as_bytes()).to_hex());
     let door_claim = |path: &str| format!("write|{path}|{door_digest}|{door_ticket}");
@@ -1570,11 +1584,15 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
 
     // A tree that carries no register of its own inherits the office one, which is the row that keeps `civilians`
     // and the project trees inside one register rather than outside every register.
-    let civilians = format!("{}/civilians", crate::act::OFFICE);
-    let inherited = crate::act::governing_agents(std::path::Path::new(&civilians));
+    // The probe directory is one every tree has, and the register it inherits is the one at the root of
+    // this tree — whichever tree runs the row. Before this the row named the office directory and the office
+    // parent, so a clone with its own register reported the inheritance broken.
+    let loose = format!("{}/src", crate::act::office());
+    let inherited = crate::act::governing_agents(std::path::Path::new(&loose));
+    let office_root = std::path::PathBuf::from(crate::act::office());
     rows.push((
         inherited.as_ref().map(|file| file.ends_with("AGENTS.md")
-            && file.parent().map(|parent| parent.ends_with("systems_orchestration_manager")) == Some(true))
+            && file.parent().map(|parent| office_root.starts_with(parent)).unwrap_or(false))
             .unwrap_or(false),
         "a-tree-with-no-register-of-its-own-inherits-the-office-register",
         format!("{:?}", inherited.map(|file| file.display().to_string())),

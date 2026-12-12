@@ -10,6 +10,7 @@ mod contour;
 mod cursor;
 mod debian;
 mod debian_store;
+mod debian_run;
 mod desk;
 mod dialog;
 mod drift;
@@ -25,6 +26,7 @@ mod mcp;
 mod nvbridge;
 mod pad;
 mod ratchet;
+mod tree_remove;
 mod tls;
 mod page;
 // The window and the movie player, off unless the feature asks for them. A headless door builds
@@ -101,40 +103,57 @@ fn window_gate(path: &str, content: &str, ticket: &str, capability: &str, explic
 
 pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    // `SELFTEST_UNTIL=<group>` returns before that group, so one build localises a blocking
+    // group by bisection instead of one rebuild per guess.
+    let cutoff = std::env::var("SELFTEST_UNTIL").unwrap_or_default();
+    let cutoff_hit = |group: &str| !cutoff.is_empty() && cutoff == group;
+    if cutoff_hit("envelope") { return rows; }
     for row in envelope::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("transport") { return rows; }
     for row in transport::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("contour") { return rows; }
     rows.extend(contour::selftest());
+    if cutoff_hit("cursor") { return rows; }
     rows.extend(cursor::selftest());
     // The temp guard: every root it must refuse, the two places it must admit, and the message
     // that names the rule.
+    if cutoff_hit("tempguard") { return rows; }
     for (held, detail) in tempguard::selftest_rows() {
         rows.push((held, "temp-guard", detail));
     }
     // The page door's contour admission rule, its fixture renderer and every pinned page in this repo.
+    if cutoff_hit("page") { return rows; }
     rows.extend(page::selftest());
+    if cutoff_hit("manifest") { return rows; }
     rows.extend(manifest::selftest());
+    if cutoff_hit("stack") { return rows; }
     rows.extend(stack::selftest());
+    if cutoff_hit("mcp") { return rows; }
     rows.extend(mcp::selftest());
     #[cfg(feature = "nvbridge")]
     for row in nvbridge::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("act") { return rows; }
     for row in act::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // The three routes this door gained on 2026-12-11: a read of the Debian host, a removal, and the
     // desk's own render readout. Each has its negative cases here, so a route that stops refusing is a
     // failing row rather than a sentence.
+    if cutoff_hit("act-remove") { return rows; }
     for row in act::remove_selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("debian") { return rows; }
     for row in debian::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("desk") { return rows; }
     for row in desk::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
@@ -142,11 +161,13 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // over a named list, and a store write that is a document change rather than a shell.
     // The drift marker, the route this door gained on 2026-12-12. The collab route was removed the same
     // day on the owner's instruction: it signed with a copy of the bridge key instead of the family PWA.
+    if cutoff_hit("drift") { return rows; }
     for row in drift::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // A life carries its own branch, worktree and build folder, so two civilians never share an index.
     // A screen act is a route with a receipt, so a driver can see the machine without a viewer.
+    if cutoff_hit("cua") { return rows; }
     for row in cua::selftest() {
         let held = row["held"].as_bool().unwrap_or(false);
         let check: &'static str = Box::leak(
@@ -154,6 +175,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
         let detail = format!("answered {:?}", row["answered"].as_str().unwrap_or(""));
         rows.push((held, check, detail));
     }
+    if cutoff_hit("life") { return rows; }
     for row in life::selftest() {
         let held = row["held"].as_bool().unwrap_or(false);
         let check: &'static str = Box::leak(
@@ -161,35 +183,44 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
         let detail = format!("answered {:?}", row["answered"].as_str().unwrap_or(""));
         rows.push((held, check, detail));
     }
+    if cutoff_hit("act-remove-list") { return rows; }
     for row in act::remove_list_selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("debian-store") { return rows; }
     for row in debian_store::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // The window check that now runs inside `prove_write`. A case that does not refuse is a failing row.
+    if cutoff_hit("ratchet") { return rows; }
     for row in ratchet::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("world") { return rows; }
     for row in world::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // The sweep's own rules: the class data file, the sample classes it must resolve and the family path form.
+    if cutoff_hit("sweep") { return rows; }
     for row in sweep::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("pad") { return rows; }
     for row in pad::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("chat") { return rows; }
     for row in chat::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    if cutoff_hit("agents") { return rows; }
     for row in agents::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
     // The streaming surface's refusals. This was missing here and in the orchestration copy, so seven refusals
     // ran nowhere while the total still looked clean at 55/55. Found while bringing this session's changes into
     // the copy; the defect was in the source of truth, not only in what was copied from it.
+    if cutoff_hit("stream") { return rows; }
     for row in stream::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
@@ -249,11 +280,11 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-  const VERBS: [&str; 41] = [
+  const VERBS: [&str; 43] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
     "replace", "repo-check", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
-    "debian-read", "remove", "desk", "remove-list", "debian-store", "debian-publish",
+    "debian-read", "debian-run", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
     "drift", "life", "cua",
 ];
 
@@ -524,7 +555,24 @@ fn main() {
     // commit or door-binary digest does not match refuses by name, so a copy that carries these file
     // names and a changed rule cannot pass for the same devkit. The verbs that inspect a marker are
     // exempt, so a stale marker is readable rather than a lockout.
+    // **An unknown word is not an act.** The marker gate refuses a stale door before any act is dispatched.
+    // A word this binary does not answer is not an act, so its refusal is `unknown-subcommand` and it comes
+    // before the gate. Otherwise a stale marker renames the refusal and the unknown word goes unmeasured.
+    match args.first().map(String::as_str) {
+        Some(word) if !VERBS.contains(&word) => refuse_unknown_subcommand(Some(word)),
+        None => refuse_unknown_subcommand(None),
+        _ => {}
+    }
+
     if let Some(frame) = marker::startup_gate(&args) {
+        // **A refusal says REFUSED in its own word, whatever else it carries.** The JSON frame stays, so a
+        // caller keeps the code and its evidence. The first line is the word, so a reader and a selftest
+        // row see the same refusal the other routes print, and a gate that fires first cannot hide it.
+        eprintln!(
+            "REFUSED {}: {}",
+            frame["refusal"].as_str().unwrap_or("refusal-absent"),
+            frame["detail"].as_str().unwrap_or("")
+        );
         println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
         std::process::exit(1);
     }
@@ -578,7 +626,16 @@ fn main() {
             std::process::exit(if refused == 0 && refused_pages == 0 { 0 } else { 1 });
         }
         Some("selftest") => {
-            let rows = selftest_rows();
+            // `--only <text>` narrows the run to rows whose check name contains it, so a hang is
+            // bisected in seconds instead of argued about.
+            let only = match (args.get(1).map(String::as_str), args.get(2)) {
+                (Some("--only"), Some(text)) => text.as_str(),
+                _ => "",
+            };
+            let rows: Vec<(bool, &'static str, String)> = selftest_rows()
+                .into_iter()
+                .filter(|(_, check, _)| only.is_empty() || check.contains(only))
+                .collect();
 
             for (held, check, detail) in &rows {
                 println!(
@@ -1234,17 +1291,37 @@ fn main() {
             let mut open = false;
             let mut check = false;
             let mut list = false;
+            let mut size = false;
+            let mut self_test = false;
+            let mut path = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--name" => name = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
                     "--open" => open = true,
                     "--check" => check = true,
                     "--list" => list = true,
+                    "--size" => size = true,
+                    "--selftest" => self_test = true,
                     _ => {}
                 }
+            }
+            if self_test {
+                for row in life::selftest() {
+                    println!("{}", serde_json::to_string(&row).unwrap_or_default());
+                }
+                return;
+            }
+            if size {
+                let answer = life::size(&path, &ticket);
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                if answer["held"].as_bool() != Some(true) {
+                    std::process::exit(1);
+                }
+                return;
             }
             if list {
                 let answer = life::list();
@@ -1483,6 +1560,31 @@ fn main() {
             }
         }
         // **The three routes added 2026-12-11: the machine, a removal, and the desk's readout.**
+        Some("debian-run") => {
+            let mut program = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut words: Vec<String> = Vec::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--program" => program = rest.next().cloned().unwrap_or_default(),
+                    "--arg" => words.push(rest.next().cloned().unwrap_or_default()),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if program.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example debian-run --program <path on the host> [--arg <word>]... --ticket <id> --proof <envelope>");
+                std::process::exit(2);
+            }
+            let answer = debian_run::run(&program, &words, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("debian-read") => {
             let mut path = String::new();
             let mut ticket = String::new();
@@ -1499,6 +1601,29 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = debian::read(&path, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("remove-tree") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() || proof.is_empty() {
+                eprintln!("usage: devkit-example remove-tree --path <tree> --ticket <id> --proof <envelope>");
+                std::process::exit(2);
+            }
+            let answer = tree_remove::remove_tree_with_proof(&path, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -1806,7 +1931,22 @@ fn main() {
             // **The proof is over the result, not the input.** A replace changes the bytes, so the
             // claim names the updated file: `write|<abs path>|<blake3>|<ticket>`. This path called the
             // unsigned writer, which is how a session landed 12 files with no receipt (act.rs:425).
-            let answer = act::write_with_proof(&path, &updated, &act::stamp(&ticket, &path), &proof);
+            let old_digest = format!("blake3:{}", blake3::hash(text.as_bytes()).to_hex());
+            let new_digest = format!("blake3:{}", blake3::hash(updated.as_bytes()).to_hex());
+            // The edit route in two acts: a caller cannot sign bytes that do not exist yet, so an empty
+            // proof answers the claim over the bytes as they will be, and the second call carries it.
+            if proof.trim().is_empty() {
+                let claim = act::claim_for_write(&path, &updated, &ticket).unwrap_or_default();
+                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                    "held": false, "refusal": "replace-proof-absent", "stage": "edit-route",
+                    "path": path, "old_digest": old_digest, "new_digest": new_digest,
+                    "bytes_before": text.len(), "bytes_after": updated.len(), "claim": claim,
+                })).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let mut answer = act::write_with_proof(&path, &updated, &act::stamp(&ticket, &path), &proof);
+            answer["old_digest"] = serde_json::json!(old_digest);
+            answer["new_digest"] = serde_json::json!(new_digest);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
