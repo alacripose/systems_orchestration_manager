@@ -5,7 +5,7 @@ if errorlevel 1 (
   echo vcvars-failed
   exit /b 1
 )
-set CARGO_TARGET_DIR=F:\Documents\systems_orchestration_manager\orchestration-devkit\target-family
+set CARGO_TARGET_DIR=F:\Documents\systems_orchestration_manager\orchestration-devkit\target
 cd /d F:\Documents\systems_orchestration_manager\orchestration-devkit
-cargo build --release --bin devkit-example > target-family\build.log 2>&1
-echo exit=%ERRORLEVEL% >> target-family\build.log
+cargo build --release --bin devkit-example > target\build.log 2>&1
+echo exit=%ERRORLEVEL% >> target\build.log
