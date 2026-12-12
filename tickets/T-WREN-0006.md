@@ -60,9 +60,20 @@ I did not make it. The writer needs a pins file under a project. The door refuse
 
 The shape is ready in my notes: a header, one paragraph, `controls.css`, and `contour-boot.js` in scripts. I do not claim it as done.
 
-## The register diff, as text only
+## The register diff is withdrawn
 
-`AGENTS.md` stays untouched. Its digest sits inside every ticket string here. This is the correction for Ala alone.
+This diff is withdrawn. Buffy read the fixture and found both paths named there as required instruments.
+
+So the files must exist, and their absence is the fault. `AGENTS.md` stays untouched.
+
+```text
+the fixture names probes/sweep.json as the digest every family-state claim must carry
+the fixture names python probes/family_project_audit.py check, and it must answer held
+the fixture names the digest blake3:0238ed90c7ce, 56 projects, security checks 9/56
+so both files are required, and this office must build them
+```
+
+The text below stays in this record so the error is visible. Do not apply it.
 
 ```diff
 --- a/AGENTS.md
