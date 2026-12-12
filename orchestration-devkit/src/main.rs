@@ -1416,6 +1416,9 @@ fn main() {
             let mut email = String::from("buffy@family");
             let mut stage: Vec<String> = Vec::new();
             let mut life = String::new();
+            let mut carrier = String::new();
+            let mut carrier_email = String::new();
+            let mut author_row = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -1428,6 +1431,9 @@ fn main() {
                     "--name" => name = rest.next().cloned().unwrap_or_default(),
                     "--email" => email = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--carrier" => carrier = rest.next().cloned().unwrap_or_default(),
+                    "--carrier-email" => carrier_email = rest.next().cloned().unwrap_or_default(),
+                    "--author-row" => author_row = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
@@ -1442,7 +1448,8 @@ fn main() {
             let answer = if life.is_empty() {
                 gate::commit(&path, &message, &ticket, &proof, &name, &email, &stage)
             } else {
-                life::commit(&life, &message, &ticket, &proof, &name, &email, &stage)
+                life::commit(&life, &message, &ticket, &proof, &name, &email, &stage,
+                             &carrier, &carrier_email, &author_row)
             };
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
