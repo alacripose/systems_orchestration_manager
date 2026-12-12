@@ -258,7 +258,11 @@ jobs:
           fi
           missing=""
           for file in $changed; do
-            if ! jq -e --arg p "$file" '[.. | strings | select(. == $p or endswith("/" + $p))] | length > 0' artifacts/receipts/*.json >/dev/null 2>&1; then
+            # `-s` and `any`, because `jq -e` sets its exit status from the LAST value the filter prints.
+            # With several receipts the plain form printed one verdict per file, so a receipt that named
+            # the file was overruled by whichever receipt sorted after it. That made the check report every
+            # changed file as missing even when a receipt named it.
+            if ! jq -s -e --arg p "$file" 'any(.. | strings; . == $p or endswith("/" + $p))' artifacts/receipts/*.json >/dev/null 2>&1; then
               missing="$missing $file"
             fi
           done
