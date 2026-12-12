@@ -49,6 +49,39 @@ pub fn inside(path: &str) -> Value {
     json!({ "held": true, "refusal": Value::Null, "path": text, "state": "outside-every-life" })
 }
 
+/// The register both lane refusals are written to, so a reader can find the evidence by name.
+pub const LEDGER: &str = "logs/authority/2026-12-12-lane-index-and-commit.jsonl";
+
+/// A life commit may not carry a deletion of a tracked path the ticket does not name.
+pub const DELETES_REFUSAL: &str = "commit-deletes-outside-ticket";
+
+/// A lane whose index lost a tracked path was opened wrong, and no commit may paper over that.
+pub const INDEX_REFUSAL: &str = "life-index-not-whole";
+
+/// The deletions in a `git diff --cached --name-status` reading that the ticket does not name.
+///
+/// A deletion is a change to a tracked path, and a life commit carries only what the ticket names. A
+/// named folder admits every path under it, so a ticket that names `tickets/` may replace the archive.
+pub fn deletions_outside_ticket(name_status: &str, stage: &[String]) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for line in name_status.lines() {
+        let mut parts = line.split('\t');
+        let kind = parts.next().unwrap_or("");
+        let path = parts.next().unwrap_or("");
+        if path.is_empty() || !kind.starts_with('D') {
+            continue;
+        }
+        let named = stage.iter().any(|entry| {
+            let entry = entry.trim_end_matches('/');
+            entry == path || path.starts_with(&format!("{entry}/"))
+        });
+        if !named {
+            out.push(path.to_string());
+        }
+    }
+    out
+}
+
 /// A commit that lands on this life branch only, over a signed claim whose root is the life worktree.
 pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str, email: &str, stage: &[String],
               carrier: &str, carrier_email: &str, author_row: &str) -> Value {
@@ -101,17 +134,34 @@ pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str
     if staged_count == 0 {
         return refused("life-nothing-staged", "git add staged no change, so there is nothing to commit");
     }
+    // **A commit carries only what the ticket stages.** A path the ticket does not name that would land
+    // as a deletion is refused by name, and unstaged again, so the lane is left as the act found it.
+    let name_status = git(&dir, &["diff", "--cached", "--name-status"]).1;
+    let deletions = deletions_outside_ticket(&name_status, stage);
+    if !deletions.is_empty() {
+        for path in &deletions {
+            let _ = git(&dir, &["restore", "--staged", "--", path.as_str()]);
+        }
+        return json!({ "held": false, "code": DELETES_REFUSAL, "refusal": DELETES_REFUSAL,
+            "register": LEDGER, "deletes": deletions, "named_by_ticket": stage,
+            "detail": format!("{} tracked paths would land as deletions the ticket does not name: {}",
+                deletions.len(), deletions.iter().take(5).cloned().collect::<Vec<_>>().join(", ")) });
+    }
     let who = format!("user.name={author}");
     let mail = format!("user.email={email}");
     // Two identities when a carrier is named: the author line is the writer, the committer line is the
     // carrier. One identity when it is not, so a commit that carries nothing keeps its old shape.
     let (commit_exit, _, commit_err) = if carrier.trim().is_empty() {
-        git(&dir, &["-c", who.as_str(), "-c", mail.as_str(), "commit", "-m", message])
+        let mut args: Vec<&str> = vec!["-c", who.as_str(), "-c", mail.as_str(), "commit", "-m", message];
+        if !stage.is_empty() { args.push("--"); args.extend(stage.iter().map(String::as_str)); }
+        git(&dir, &args)
     } else {
         let author_flag = format!("{author} <{email}>");
         let cwho = format!("user.name={carrier}");
         let cmail = format!("user.email={carrier_email}");
-        git(&dir, &["-c", cwho.as_str(), "-c", cmail.as_str(), "commit", "--author", author_flag.as_str(), "-m", message])
+        let mut args: Vec<&str> = vec!["-c", cwho.as_str(), "-c", cmail.as_str(), "commit", "--author", author_flag.as_str(), "-m", message];
+        if !stage.is_empty() { args.push("--"); args.extend(stage.iter().map(String::as_str)); }
+        git(&dir, &args)
     };
     if commit_exit != Some(0) {
         return refused("git-commit-failed", &commit_err.lines().rev().take(2).collect::<Vec<_>>().join(" "));
@@ -173,6 +223,17 @@ pub fn selftest() -> Vec<Value> {
     let _ = std::fs::create_dir_all(&bare);
     let gaps = crate::life::sparse_gaps(&bare);
     let _ = std::fs::remove_dir_all(lives_root().join("probe-sparse"));
+    // A deletion the ticket does not name is refused; a deletion inside a folder it names is admitted.
+    let sample = "D\torchestration-devkit/src/life.rs\nM\ttickets/T-RUAN-0007.md";
+    let unnamed: Vec<String> = vec!["tickets/T-RUAN-0007.md".to_string()];
+    let caught = deletions_outside_ticket(sample, &unnamed);
+    rows.push(json!({ "held": caught.len() == 1 && caught[0] == "orchestration-devkit/src/life.rs",
+        "check": "a-life-commit-refuses-a-deletion-the-ticket-does-not-name",
+        "answered": caught.join(","), "refusal": DELETES_REFUSAL, "register": LEDGER }));
+    let named_dir: Vec<String> = vec!["orchestration-devkit/src/".to_string()];
+    rows.push(json!({ "held": deletions_outside_ticket(sample, &named_dir).is_empty(),
+        "check": "a-deletion-inside-a-folder-the-ticket-names-is-admitted",
+        "answered": deletions_outside_ticket(sample, &named_dir).join(",") }));
     rows.push(json!({ "held": gaps.len() == 3,
         "check": "a-sparse-set-that-cannot-build-is-named",
         "answered": gaps.join(", "), "refusal": "life-sparse-cannot-build" }));
