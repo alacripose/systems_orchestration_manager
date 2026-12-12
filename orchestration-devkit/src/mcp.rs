@@ -1171,9 +1171,6 @@ pub fn call(name: &str, arguments: &Value) -> Value {
             arguments.get("app").and_then(Value::as_str).unwrap_or(""),
             arguments.get("ticket").and_then(Value::as_str).unwrap_or(""),
         ),
-        // The nvbridge crate is optional, so the arm that names it asks for the feature.
-        // Without this the default build stopped at `cannot find nvbridge in the crate root`.
-        #[cfg(feature = "nvbridge")]
         "nvbridge" => {
             // A query about one operation is an act of the same kind: without a receipt it is refused rather than
             // answered, which is the point of the module and the reason it exists.
@@ -1196,9 +1193,6 @@ pub fn call(name: &str, arguments: &Value) -> Value {
                 None => crate::nvbridge::report(),
             }
         }
-        #[cfg(not(feature = "nvbridge"))]
-        "nvbridge" => json!({ "held": false, "refusal": "nvbridge-feature-off",
-            "detail": "this build carries no nvbridge crate; build with --features nvbridge" }),
         "world" => {
             // The panorama layout pass, computed from the real screen size and the real insets. The panels are the
             // workspace's own three: the pad, the conversation, the register.

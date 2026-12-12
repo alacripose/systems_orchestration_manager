@@ -65,7 +65,7 @@ pub fn remove_tree_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
     let office = crate::act::office();
     let target = PathBuf::from(path);
     let target_text = tidy(&target);
-    let office_text = tidy(Path::new(&office));
+    let office_text = tidy(Path::new(office));
     if target_text == office_text {
         return refusal("remove-tree-refused", "the office is not a tree an act takes back");
     }
@@ -107,13 +107,13 @@ pub fn remove_tree_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
         return refusal("receipt-not-this-tree", "the signed claim is not this path and ticket");
     }
     let before = std::time::Instant::now();
-    prune_worktrees(&office);
+    prune_worktrees(office);
     let files = clear_read_only(&target);
     if std::fs::remove_dir_all(&target).is_err() {
         let _ = clear_read_only(&target);
         let _ = std::fs::remove_dir_all(&target);
     }
-    prune_worktrees(&office);
+    prune_worktrees(office);
     if target.exists() {
         return json!({ "held": false, "refusal": "remove-failed",
             "path": target_text, "files_named": files, "still_there": true });
