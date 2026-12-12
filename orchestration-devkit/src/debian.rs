@@ -67,7 +67,7 @@ fn hex(bytes: &[u8]) -> String {
 }
 
 /// A base64 decoder, so the carrier can hand back any bytes without a crate for it.
-fn decode_base64(text: &str) -> Option<Vec<u8>> {
+pub(crate) fn decode_base64(text: &str) -> Option<Vec<u8>> {
     let mut out = Vec::new();
     let mut buffer: u32 = 0;
     let mut bits = 0u32;
@@ -213,7 +213,82 @@ pub fn write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Result<(), Value> 
     }
 }
 
-/// Prove every carrier refusal fires, including the ones that need no machine.
+/// The claim a caller signs for a write on the machine: the host, the POSIX path, the digest of the bytes
+/// and their count, so a proof for other bytes or another path is refused rather than reused.
+pub fn claim_for_write(host: &str, path: &str, digest: &str, bytes: usize, ticket: &str) -> String {
+    format!("debian-write|{host}|{path}|{digest}|{bytes}|{ticket}")
+}
+
+/// Write bytes to the machine behind a dual-signed envelope, and report the digest before and after.
+///
+/// The carrier had a read arm and a run arm, and no write arm, so placing a file on the machine had no door
+/// and every attempt was a raw shell act. This is that arm: it signs the exact bytes, writes through `tee`
+/// with no shell, and reads the file back so the answer names the digest that is now on the machine. A
+/// mismatch between the bytes written and the bytes read back is refused as `debian-write-digest-mismatch`.
+pub fn write_with_proof(path: &str, bytes: &[u8], ticket: &str, proof: &str) -> Value {
+    if ticket.trim().is_empty() {
+        return refusal("debian-act-not-ticketed", "a write on the machine is an act and needs a ticket");
+    }
+    let path = posix_path(path);
+    if !path_allowed(&path) {
+        return refusal("debian-path-refused",
+                       format!("{path} is not an absolute path this carrier may carry"));
+    }
+    let host = match std::fs::read_to_string(HOST_FILE) {
+        Ok(text) => text.trim().to_string(),
+        Err(error) => return refusal("debian-host-absent", format!("{HOST_FILE}: {error}")),
+    };
+    if host.is_empty() || !host.chars().all(|ch| ch.is_ascii_digit() || ch == '.') {
+        return refusal("debian-host-unreadable", format!("{HOST_FILE} holds {host:?}"));
+    }
+    let digest = format!("blake3:{}", hex(blake3::hash(bytes).as_bytes()));
+    let claim = claim_for_write(&host, &path, &digest, bytes.len(), ticket);
+    if proof.trim().is_empty() {
+        return json!({ "held": false, "refusal": "receipt-absent", "claim": claim,
+                       "detail": "a write on the machine needs --proof: two distinct keys over host, path, digest, bytes and ticket" });
+    }
+    let text = if proof.trim_start().starts_with('{') {
+        proof.to_string()
+    } else {
+        match std::fs::read_to_string(proof) {
+            Ok(text) => text,
+            Err(error) => return refusal("envelope-absent", format!("{proof}: {error}")),
+        }
+    };
+    let envelope: crate::envelope::Envelope = match serde_json::from_str(&text) {
+        Ok(envelope) => envelope,
+        Err(_) => return refusal("envelope-malformed", "the proof is not an envelope"),
+    };
+    if let Err(code) = crate::envelope::verify(&envelope) {
+        return refusal(code, "the envelope did not verify against its two keys");
+    }
+    if envelope.claim != claim {
+        return refusal("receipt-not-this-write",
+                       "the signed claim is not this host, this path, these bytes and this ticket");
+    }
+    let before_answer = read_with(HOST_FILE, &path, ticket);
+    let before = if before_answer["held"].as_bool() == Some(true) {
+        before_answer["digest"].as_str().unwrap_or("absent").to_string()
+    } else {
+        "absent".to_string()
+    };
+    if let Err(problem) = write_bytes(&path, bytes, ticket) {
+        return problem;
+    }
+    let after_answer = read_with(HOST_FILE, &path, ticket);
+    if after_answer["held"].as_bool() != Some(true) {
+        return refusal("debian-write-readback-failed", after_answer["detail"].as_str().unwrap_or("the file could not be read back"));
+    }
+    let after = after_answer["digest"].as_str().unwrap_or("absent").to_string();
+    if after != digest {
+        return json!({ "held": false, "refusal": "debian-write-digest-mismatch", "path": path,
+                       "written": digest, "read_back": after, "host": host });
+    }
+    json!({ "held": true, "refusal": Value::Null, "host": host, "path": path,
+            "bytes": bytes.len(), "digest": digest, "before": before, "after": after, "ticket": ticket })
+}
+
+/// Probe every carrier refusal fires, including the ones that need no machine.
 pub fn selftest() -> Vec<CheckRow> {
     let row = |state: &'static str, check: &'static str, detail: String| CheckRow { state, check, detail };
     let mut rows = Vec::new();
