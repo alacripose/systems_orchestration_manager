@@ -559,6 +559,118 @@ pub fn claim_for_remove(path: &str, digest: &str, ticket: &str) -> String {
     format!("remove|{path}|{digest}|{ticket}")
 }
 
+/// The claim a caller signs before a family tool runs: the exact string script compares.
+///
+/// A script is an act, so it carries a ticket and the same path rule a read has. The digest is over the
+/// tool's own bytes, so a receipt for another file, other bytes or another ticket is refused rather than filed.
+pub fn claim_for_script(path: &str, digest: &str, ticket: &str) -> String {
+    format!("script|{path}|{digest}|{ticket}")
+}
+
+/// A family tool runs as an act: ticket-scoped, inside a declared root, behind a dual-signed envelope over
+/// its own bytes, with the interpreter, the exit code and both streams in the receipt.
+///
+/// The bare-program route refuses Python by name, and that stays. This route exists for one shape: a kept
+/// tool in a declared project, run headless by the interpreter those tools are written in. The interpreter is
+/// reached through WSL because this host has no working python, and a run that does not answer is a refusal,
+/// never a caller's claim of absence.
+pub fn script(file: &str, args: &[String], ticket: &str, proof: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return json!({ "held": false, "refusal": refusal });
+    }
+    let target = match inside(file, ticket) {
+        Ok(target) => target,
+        Err(refusal) => return json!({ "held": false, "refusal": refusal }),
+    };
+    let is_python = target.extension().and_then(|value| value.to_str())
+        .map(|value| value.eq_ignore_ascii_case("py")).unwrap_or(false);
+    if !is_python {
+        return json!({ "held": false, "refusal": "script-not-a-python-file",
+                       "detail": format!("{} is not a .py family tool", target.display()) });
+    }
+    let bytes = match std::fs::read(&target) {
+        Ok(bytes) => bytes,
+        Err(error) => return json!({ "held": false, "refusal": "script-absent",
+                                     "detail": format!("{error}") }),
+    };
+    let digest = digest_of(&bytes);
+    let named = target.display().to_string();
+    let claim = claim_for_script(&named, &digest, ticket);
+    if proof.trim().is_empty() {
+        return json!({ "held": false, "refusal": "receipt-absent", "claim": claim,
+                       "detail": "a script needs --proof <envelope>: two distinct keys over this tool's bytes" });
+    }
+    let text = if proof.trim_start().starts_with('{') {
+        proof.to_string()
+    } else {
+        match std::fs::read_to_string(proof) {
+            Ok(text) => text,
+            Err(error) => return json!({ "held": false, "refusal": "envelope-absent",
+                                         "detail": format!("{proof}: {error}") }),
+        }
+    };
+    let envelope: crate::envelope::Envelope = match serde_json::from_str(&text) {
+        Ok(envelope) => envelope,
+        Err(_) => return json!({ "held": false, "refusal": "envelope-malformed" }),
+    };
+    let verified = match crate::envelope::verify(&envelope) {
+        Ok(detail) => detail,
+        Err(code) => return json!({ "held": false, "refusal": code,
+                       "detail": "the envelope did not verify against its two keys" }),
+    };
+    if envelope.claim != claim {
+        return json!({ "held": false, "refusal": "receipt-not-this-script",
+                       "detail": "the signed claim is not this path, ticket and digest" });
+    }
+    // WSL is the transport, and the path is translated rather than copied: the tool runs on its own bytes in
+    // its own project.
+    let mounted = wsl_mount(&named);
+    let started = std::time::Instant::now();
+    let output = std::process::Command::new("wsl.exe")
+        .arg("-d").arg("Debian").arg("-e").arg("python3").arg(&mounted)
+        .args(args)
+        .output();
+    let seconds = (started.elapsed().as_secs_f64() * 1000.0).round() / 1000.0;
+    let (state, exit, stdout, stderr) = match output {
+        Ok(answer) => (
+            if answer.status.success() { "completed" } else { "failed" },
+            answer.status.code().unwrap_or(-1),
+            String::from_utf8_lossy(&answer.stdout).to_string(),
+            String::from_utf8_lossy(&answer.stderr).to_string(),
+        ),
+        Err(error) => ("failed", -1, String::new(), format!("wsl-run-failed: {error}")),
+    };
+    let held = state == "completed";
+    json!({
+        "held": held,
+        "state": state,
+        "refusal": if held { Value::Null } else { json!("script-failed") },
+        "exit": exit,
+        "seconds": seconds,
+        "stdout": stdout,
+        "stderr": stderr,
+        "stdout_digest": digest_of(stdout.as_bytes()),
+        "stderr_digest": digest_of(stderr.as_bytes()),
+        "script": named,
+        "script_digest": digest,
+        "interpreter": "wsl.exe -d Debian -e python3",
+        "ticket": ticket,
+        "receipt": { "proof": text, "claim": claim, "verified": verified,
+                     "signers": envelope.signers.len() },
+    })
+}
+
+/// The WSL path for a Windows path: F:/x is /mnt/f/x. Only the drive letter is translated.
+fn wsl_mount(path: &str) -> String {
+    let cleaned = path.replace('\\', "/");
+    let bytes: Vec<char> = cleaned.chars().collect();
+    if bytes.len() > 2 && bytes[1] == ':' && bytes[2] == '/' {
+        format!("/mnt/{}{}", bytes[0].to_ascii_lowercase(), &cleaned[2..])
+    } else {
+        cleaned
+    }
+}
+
 /// The claim for removing the file at `path`, read through the door's own boundary first.
 pub fn claim_for_delete(path: &str, ticket: &str) -> Result<String, String> {
     let target = inside(path, ticket)?;
