@@ -1,14 +1,18 @@
 //! One life per civilian: a branch, a worktree, a ticket, a build folder and a record.
-//! T-RUAN-0002: the sparse set is anchored at the office root so it checks out 152 files instead of 651,
-//! excludes tickets/archive, the clone reads the local office path so git hardlinks, and a half-open life
-//! is cleared by force_remove and named instead of being left as an orphan.
+//! T-RUAN-0002: the sparse set is anchored at the office root so it checks out 154 files instead of 651,
+//! excludes tickets/archive, the clone reads the local office path so git hardlinks, the tree is written by
+//! read-tree rather than a full checkout, a half-open life is cleared by force_remove and named, and a life
+//! carries the office fixture so the ratchet reads the same AGENTS.md the office does.
 #[path = "life_parts.rs"]
 pub mod parts;
 #[path = "life_open.rs"]
 pub mod open_life;
+#[path = "life_check.rs"]
+pub mod check_life;
 #[path = "life_more.rs"]
 pub mod more;
 
+pub use check_life::*;
 pub use more::*;
 pub use open_life::*;
 pub use parts::*;
