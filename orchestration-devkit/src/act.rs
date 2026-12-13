@@ -521,7 +521,20 @@ fn refusal_value(refusal: String) -> Value {
 
 /// Read a file as an act. Returns the digest of the bytes and the bytes themselves, because a reader that gets a
 /// count cannot check anything.
+///
+/// The most this returns. A file longer than the limit is refused by name rather than shortened.
+pub const READ_LIMIT_BYTES: usize = 1_000_000;
+
+/// The read the door calls. It is this one limit, and a file over it is a refusal.
 pub fn read(path: &str, ticket: &str) -> Value {
+    read_bounded(path, ticket, READ_LIMIT_BYTES)
+}
+
+/// The same read with the limit named, so a test can make the refusal fire on a small file.
+///
+/// A read either returns the whole file or refuses with `read-too-large` and both sizes. Measured 2026-12-13: a
+/// shortened body was handed back as if it were whole, and a write of it cut forty five lines from a source file.
+pub fn read_bounded(path: &str, ticket: &str, limit: usize) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -529,6 +542,19 @@ pub fn read(path: &str, ticket: &str) -> Value {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
+    if let Ok(meta) = std::fs::metadata(&target) {
+        if meta.len() > limit as u64 {
+            return json!({
+                "held": false,
+                "refusal": "read-too-large",
+                "path": target.display().to_string(),
+                "bytes": meta.len(),
+                "limit": limit,
+                "detail": format!("the file holds {} bytes and this read returns at most {} bytes, so no body is returned",
+                                  meta.len(), limit),
+            });
+        }
+    }
     match std::fs::read(&target) {
         Ok(bytes) => {
             let text = String::from_utf8_lossy(&bytes).to_string();
@@ -1551,7 +1577,14 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
                 "exit": done.status.code(),
                 "stdout_digest": digest_of(stdout.as_bytes()),
                 "stderr_digest": digest_of(stderr.as_bytes()),
+                // A clip is named, never silent: the digest covers the whole stream and these fields say how
+                // much of it came back. Measured 2026-12-13: a clipped git show wrote a shortened file, and only
+                // a later diff caught it.
+                "stdout_bytes": stdout.len(),
+                "stdout_complete": stdout.chars().count() <= 100_000,
                 "stdout": stdout.chars().take(100_000).collect::<String>(),
+                "stderr_bytes": stderr.len(),
+                "stderr_complete": stderr.chars().count() <= 2000,
                 "stderr": stderr.chars().take(2000).collect::<String>(),
                 "ticket": ticket,
             })
@@ -1597,6 +1630,27 @@ pub fn selftest() -> Vec<CheckRow> {
         state: if real["content"].as_str().map(str::len).unwrap_or(0) > 1000 { "held" } else { "REFUSED" },
         check: "the-read-returns-the-bytes-rather-than-a-summary",
         detail: format!("{} chars of content", real["content"].as_str().map(str::len).unwrap_or(0)),
+    });
+
+    // A read that cannot hold the whole file refuses by name and carries both sizes. Measured 2026-12-13: a
+    // shortened body came back as if it were whole and a write of it cut forty five lines from a source file.
+    let cut = read_bounded("AGENTS.md", "T-1", 100);
+    rows.push(CheckRow {
+        state: if cut["refusal"].as_str() == Some("read-too-large")
+            && cut["bytes"].as_u64().unwrap_or(0) > 100
+            && cut["limit"].as_u64() == Some(100)
+            && cut.get("content").is_none() { "held" } else { "REFUSED" },
+        check: "a-read-that-cannot-hold-the-file-refuses-by-name",
+        detail: format!("{} bytes held against a limit of {}, and no body", cut["bytes"], cut["limit"]),
+    });
+
+    // The same file under a limit it fits is returned whole, so the refusal is a limit and not a habit.
+    let whole = read_bounded("AGENTS.md", "T-1", 4_000_000);
+    rows.push(CheckRow {
+        state: if whole["held"].as_bool() == Some(true)
+            && whole["content"].as_str().map(str::len).unwrap_or(0) > 1000 { "held" } else { "REFUSED" },
+        check: "a-read-that-can-hold-the-file-returns-it-whole",
+        detail: format!("{} bytes under the limit", whole["bytes"]),
     });
 
     // A listing carries a digest over the listing itself.
