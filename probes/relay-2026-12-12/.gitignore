@@ -1,0 +1,6 @@
+# Binaries, host key and staged copies stay out of git.
+bin/
+*.zip
+logs/
+*.stage
+*.stage2
