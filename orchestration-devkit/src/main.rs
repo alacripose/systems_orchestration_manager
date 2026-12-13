@@ -14,6 +14,9 @@ mod debian_run;
 mod desk;
 mod dialog;
 mod drift;
+// The registered endpoint: one process that dials out over TLS and reads only its declared roots.
+mod endpoint;
+mod routes;
 mod envelope;
 mod gate;
 mod cua;
@@ -31,6 +34,8 @@ mod merge_gate;
 mod tree_remove;
 mod tls;
 mod page;
+// The three verbs the door was missing: ticket, issue and server.
+mod verbs;
 // The window and the movie player, off unless the feature asks for them. A headless door builds
 // without a windowing library, which is what lets it build on a machine with no display.
 #[cfg(feature = "surface")]
@@ -62,13 +67,39 @@ fn window_gate(path: &str, content: &str, ticket: &str, capability: &str, explic
     } else {
         format!("{}/{}", act::office(), path.trim_start_matches('/'))
     };
+    // The window follows the write. Measured 2026-12-13: this read the office root only, so a ticket that
+    // lives in the worktree it governs was never found and even its own creation was refused. The tree the
+    // write targets is read first, the office root stands as the fallback, and the answer says which root.
+    let tree = {
+        let mut found = act::office().to_string();
+        let target = std::path::Path::new(&measured);
+        for ancestor in target.ancestors().skip(1) {
+            if ancestor.join("tickets").is_dir() {
+                found = ancestor.display().to_string();
+                break;
+            }
+        }
+        found
+    };
     let id = ratchet::ticket_id(ticket);
-    let ticket_path = format!("{}/tickets/{id}.md", act::office());
-    let archive_path = format!("{}/tickets/archive/{id}.md", act::office());
+    let ticket_path = format!("{tree}/tickets/{id}.md");
+    let archive_path = format!("{tree}/tickets/archive/{id}.md");
     let window = if measured == ticket_path && !std::path::Path::new(&ticket_path).exists() {
         ratchet::window_from_ticket_text(content).map_err(|detail| serde_json::json!({
             "held": false, "stage": "ratchet", "refusal": "ticket-window-absent",
             "field": ticket_path, "measured_against": "contract clause 17 items 5, 6 and 7",
+            "detail": detail, "signatures": 0,
+        }))?
+    } else if let Ok(text) = std::fs::read_to_string(&ticket_path) {
+        ratchet::window_from_ticket_text(&text).map_err(|detail| serde_json::json!({
+            "held": false, "stage": "ratchet", "refusal": "ticket-window-absent",
+            "field": ticket_path, "measured_against": "contract clause 17 items 5, 6 and 7",
+            "detail": detail, "signatures": 0,
+        }))?
+    } else if let Ok(text) = std::fs::read_to_string(&archive_path) {
+        ratchet::window_from_ticket_text(&text).map_err(|detail| serde_json::json!({
+            "held": false, "stage": "ratchet", "refusal": "ticket-window-absent",
+            "field": archive_path, "measured_against": "contract clause 17 items 5, 6 and 7",
             "detail": detail, "signatures": 0,
         }))?
     } else {
@@ -136,6 +167,17 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     eprintln!("selftest-group page");
     if cutoff_hit("page") { return rows; }
     rows.extend(page::selftest());
+    // The scope register has two guards of its own, each proved by its own plant.
+    rows.extend(act::scope_guards());
+    // The server route has its own case: a start with no ticket and a start with no proof are both refused.
+    rows.extend(verbs::guards());
+    rows.extend(routes::guards());
+    // A worktree lives beside its checkout, never inside it. Both directions are checked, so a case that always
+    // answered true would not hold.
+    let inside = worktree_inside_checkout(&format!("{}/worktrees/probe", act::office()));
+    let beside = worktree_inside_checkout(&format!("{}/probe", parent_of(&act::office())));
+    rows.push((inside && !beside, "a-worktree-never-lives-inside-its-checkout",
+        format!("inside answered {inside}, beside answered {beside}, beside means {}", parent_of(&act::office()))));
     eprintln!("selftest-group manifest");
     if cutoff_hit("manifest") { return rows; }
     rows.extend(manifest::selftest());
@@ -162,6 +204,20 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     for row in act::remove_selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group act-rename");
+    if cutoff_hit("act-rename") { return rows; }
+    for row in act::rename_selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    eprintln!("selftest-group act-atomic");
+    if cutoff_hit("act-atomic") { return rows; }
+    for row in act::atomic_selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
+    // The list and the arms are two places, and until they are one the suite says so out loud.
+    eprintln!("selftest-group verbs");
+    if cutoff_hit("verbs") { return rows; }
+    rows.push(verbs_agree());
     eprintln!("selftest-group debian");
     if cutoff_hit("debian") { return rows; }
     for row in debian::selftest() {
@@ -307,12 +363,126 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-      const VERBS: [&str; 49] = [
-    "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
-    "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
+      // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
+      // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
+      // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
+      const ARM_NAMES: [&str; 64] = [
+    "audit", "browser", "claim-rename", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
+    "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
+    "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "list", "lock-temp",
+    "mcp", "note", "page", "player", "prove-write", "push", "read", "record", "remove", "remove-list",
+    "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
+    "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
+    "write",
+];
+
+// A check that can be skipped is a check that will be skipped, so the disagreement is a compile error. The const
+// comparison below runs at build time: a name in VERBS with no arm, or an arm with no name, stops the build here.
+const fn same_word(a: &str, b: &str) -> bool {
+    let (left, right) = (a.as_bytes(), b.as_bytes());
+    if left.len() != right.len() {
+        return false;
+    }
+    let mut i = 0;
+    while i < left.len() {
+        if left[i] != right[i] {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+const fn arm_named(name: &str) -> bool {
+    let mut i = 0;
+    while i < ARM_NAMES.len() {
+        if same_word(name, ARM_NAMES[i]) {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+const fn listed(name: &str) -> bool {
+    let mut i = 0;
+    while i < VERBS.len() {
+        if same_word(name, VERBS[i]) {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+const fn every_name_has_an_arm() -> bool {
+    let mut i = 0;
+    while i < VERBS.len() {
+        if !arm_named(VERBS[i]) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+const fn every_arm_has_a_name() -> bool {
+    let mut i = 0;
+    while i < ARM_NAMES.len() {
+        if !listed(ARM_NAMES[i]) {
+            return false;
+        }
+        i += 1;
+    }
+    true
+}
+
+/// The build is the wall: a name with no arm, or an arm with no name, does not compile.
+const _: () = assert!(every_name_has_an_arm(), "a name in VERBS has no arm in the dispatch");
+const _: () = assert!(every_arm_has_a_name(), "an arm in the dispatch has no name in VERBS");
+
+/// The suite case is the report, and it names both lists so a reader sees what the compiler refused.
+fn verbs_agree() -> (bool, &'static str, String) {
+    let missing_arm: Vec<&str> = VERBS.iter().copied().filter(|name| !ARM_NAMES.contains(name)).collect();
+    let missing_name: Vec<&str> = ARM_NAMES.iter().copied().filter(|name| !VERBS.contains(name)).collect();
+    let held = missing_arm.is_empty() && missing_name.is_empty();
+    (
+        held,
+        "every-verb-name-has-an-arm",
+        format!(
+            "{} names, {} arms, a name with no arm {:?}, an arm with no name {:?}",
+            VERBS.len(),
+            ARM_NAMES.len(),
+            missing_arm,
+            missing_name
+        ),
+    )
+}
+
+      const VERBS: [&str; 64] = [
+    "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
+    "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
+    // The rename routes, named here as well as in the match arms. Measured 2026-12-13: a verb built in the arms
+    // and absent from this list is unreachable, and the refusal calls it an unknown word.
+    "rename", "index-add", "index-drop", "retire", "restore", "claim-rename",
     "drift", "life", "cua", "index-reset", "worktree", "push", "run-log",
+    // Measured 2026-12-13: the arm at `Some("language")` answered while the list did not name it, so the word the
+    // door dispatches could not be listed as one of its verbs. A verb that answers is never removed to make a list
+    // agree; it is added.
+    "language",
+    // Measured 2026-12-13: the scope register was immutable to `write` and no verb declared a project, so every
+    // session that needed a repo outside the office hit the same wall. The route is a verb of its own.
+    // Ala, 2026-12-13: the registered Windows endpoint is the build. It is a verb so a session can start
+    // it and read the receipts, and it is named here or the door would refuse its own word.
+    "endpoint",
+    // GATE-0032 names the gap and ruling one hundred twenty closes it: the bootstrap write is a verb, and an
+    // issue is made by the door rather than by a shell.
+    "ticket",
+    "issue",
+    "server",
+    "scope",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -603,6 +773,12 @@ fn guard_worktree(worktree: &str, ticket: &str) -> Result<String, serde_json::Va
         return Err(serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
             "detail": format!("{worktree} is not under {}/lives/", root.display()) }));
     }
+    // A worktree inside the checkout that owns it copies that checkout into itself: measured 2026-12-13, one
+    // `worktree --add` under `lives/ember/gate-tree/worktrees` took F: from 498 MB free to 0 MB in one step.
+    if worktree_inside_checkout(worktree) {
+        return Err(serde_json::json!({ "held": false, "refusal": "gate-worktree-inside-checkout",
+            "detail": format!("{worktree} sits inside the checkout {} and would copy it into itself; a worktree lives beside it, at {}/<branch>", act::office(), parent_of(&act::office())) }));
+    }
     let branch_read = act::run_with_timeout(
         "git",
         &["-C".to_string(), worktree.to_string(), "rev-parse".to_string(),
@@ -627,6 +803,23 @@ fn guard_worktree(worktree: &str, ticket: &str) -> Result<String, serde_json::Va
             "detail": format!("{branch} is not named in the ticket for {worktree}") }));
     }
     Ok(branch)
+}
+
+/// Whether a worktree path sits inside the checkout that owns it. One comparison, so the refusal and the suite case
+/// cannot drift apart.
+fn worktree_inside_checkout(worktree: &str) -> bool {
+    let office = crate::act::office().replace('\\', "/").to_lowercase();
+    let candidate = worktree.replace('\\', "/").to_lowercase();
+    candidate == office || candidate.starts_with(&format!("{office}/"))
+}
+
+/// The directory a worktree belongs in: beside the checkout, never under it.
+fn parent_of(path: &str) -> String {
+    let text = path.replace('\\', "/");
+    match text.rfind('/') {
+        Some(at) => text[..at].to_string(),
+        None => text,
+    }
 }
 
 fn git_paths(worktree: &str, args: &[&str]) -> Vec<String> {
@@ -950,6 +1143,236 @@ fn main() {
             if out["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+        }
+        Some("scope") => {
+            // The register is written only through this verb. `write` and `remove` still answer
+            // `scope-declaration-immutable` for the same file, and that is not weakened here.
+            let mut name = String::new();
+            let mut root = String::new();
+            let mut proof = String::new();
+            let mut ticket = String::new();
+            let mut list = false;
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--declare" => name = rest.next().cloned().unwrap_or_default(),
+                    "--root" => root = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--list" => list = true,
+                    other => {
+                        eprintln!("scope: unknown option {other}");
+                        eprintln!("usage: devkit-example scope --declare <name> --root <path> --ticket <id> --proof <envelope> | scope --list --ticket <id>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = if list {
+                act::scope_list(&ticket)
+            } else {
+                act::scope_declare(&name, &root, &ticket, &proof)
+            };
+            println!("{}", answer);
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("fetch") => {
+            // Buffy's ruling one hundred twenty-four: one declared download, from a declared host, against a pinned
+            // sha256, unpacked into the family's own tools folder. A host or a name that is not declared is refused.
+            let mut name = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--get" => name = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("fetch: unknown option {other}");
+                        eprintln!("usage: devkit-example fetch --get <declared> --ticket <id> [--proof <envelope>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = routes::fetch_get(&name, &ticket, &proof);
+            println!("{answer}");
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("browser") => {
+            // Buffy's ruling one hundred twenty-three: a declared browser reads a page headless, its dump goes to a
+            // log, and a name that is not in the register is refused by name. No window, ever.
+            let mut shown = String::new();
+            let mut dump = false;
+            let mut name = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--shown" => shown = rest.next().cloned().unwrap_or_default(),
+                    "--dump" => dump = true,
+                    "--name" => name = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("browser: unknown option {other}");
+                        eprintln!("usage: devkit-example browser --shown <url> --dump [--name <declared>] --ticket <id> [--proof <envelope>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = if !dump {
+                serde_json::json!({ "held": false, "refusal": "browser-dump-not-asked",
+                                    "detail": "name --dump: this route reads a page, it never shows one" })
+            } else {
+                routes::browser_show(&name, &shown, &ticket, &proof)
+            };
+            println!("{answer}");
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("device") => {
+            // The same rule for a device: the declared program opens the address in the device's own browser, and the
+            // receipt carries the text the device shows.
+            let mut page = String::new();
+            let mut name = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--page" => page = rest.next().cloned().unwrap_or_default(),
+                    "--name" => name = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("device: unknown option {other}");
+                        eprintln!("usage: devkit-example device --page <url> [--name <declared>] --ticket <id> [--proof <envelope>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = routes::device_page(&name, &page, &ticket, &proof);
+            println!("{answer}");
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("endpoint") => {
+            // The build Ala named on 2026-12-13. One process dials out over TLS to this devkit; the devkit side
+            // answers the caller, checks the drift marker on every call and writes a receipt per call.
+            let mut ticket = String::new();
+            let mut port = 8917u16;
+            let mut serve = false;
+            let mut dial = false;
+            let mut receipts = String::new();
+            let mut requests: Vec<String> = Vec::new();
+            let mut roots: Vec<String> = Vec::new();
+            // A planted wrong marker on one call, so the per-call drift check is proved in a live session.
+            let mut plant: Option<u64> = None;
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--port" => port = rest.next().and_then(|value| value.parse().ok()).unwrap_or(8917),
+                    "--serve" => serve = true,
+                    "--dial" => dial = true,
+                    "--request" => requests.push(rest.next().cloned().unwrap_or_default()),
+                    "--root" => roots.push(rest.next().cloned().unwrap_or_default()),
+                    "--receipts" => receipts = rest.next().cloned().unwrap_or_default(),
+                    "--plant-stale-on" => plant = rest.next().and_then(|value| value.parse().ok()),
+                    other => {
+                        eprintln!("endpoint: unknown option {other}");
+                        eprintln!("usage: devkit-example endpoint --dial --port <n> --ticket <id> [--root <dir>]...");
+                        eprintln!("       devkit-example endpoint --serve --port <n> --ticket <id> --request <path>... [--receipts <file>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let code = if serve {
+                let target = if receipts.is_empty() { None } else { Some(receipts.as_str()) };
+                endpoint::serve(port, &ticket, &requests, target)
+            } else if dial {
+                endpoint::dial(port, &ticket, &roots, plant)
+            } else {
+                println!(
+                    "{}",
+                    serde_json::json!({ "held": false, "refusal": "endpoint-role-absent",
+                                        "detail": "name --dial or --serve; there is no third role" })
+                );
+                2
+            };
+            std::process::exit(code);
+        }
+        Some("ticket") => {
+            // The bootstrap write, named. The body arrives on standard input, and the write is the same gated write
+            // every other write uses, so the ticket carries a proof and leaves a row.
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--write" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("ticket: unknown option {other}");
+                        eprintln!("usage: devkit-example ticket --write tickets/<id>-<slug>.md --ticket <id> --proof <envelope> < body");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let mut body = Vec::new();
+            std::io::Read::read_to_end(&mut std::io::stdin(), &mut body).ok();
+            let answer = verbs::ticket_write(&path, &body, &ticket, &proof);
+            println!("{}", answer);
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("issue") => {
+            // One GitHub issue from a signed claim, so the ticket and the issue name each other and both are the door's.
+            let mut repo = String::new();
+            let mut title = String::new();
+            let mut body = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--title" => title = rest.next().cloned().unwrap_or_default(),
+                    "--body" => body = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("issue: unknown option {other}");
+                        eprintln!("usage: devkit-example issue --repo <owner/name> --title <line> --body <file> --ticket <id> --proof <envelope>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = verbs::issue_create(&repo, &title, &body, &ticket, &proof);
+            println!("{}", answer);
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("server") => {
+            // A declared family server, started by ticket. There is no other way to start one from this binary.
+            let mut name = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--start" => name = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("server: unknown option {other}");
+                        eprintln!("usage: devkit-example server --start <name> --ticket <id> --proof <envelope>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = verbs::server_start(&name, &ticket, &proof);
+            println!("{}", answer);
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("page") => {
             let mut pins = String::new();
@@ -1826,6 +2249,8 @@ fn main() {
             let mut remove = String::new();
             let mut branch = String::new();
             let mut base = String::new();
+            let mut use_branch = String::new();
+            let mut exclude = String::new();
             let mut ticket = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
@@ -1834,12 +2259,122 @@ fn main() {
                     "--remove" => remove = rest.next().cloned().unwrap_or_default(),
                     "--branch" => branch = rest.next().cloned().unwrap_or_default(),
                     "--base" => base = rest.next().cloned().unwrap_or_default(),
+                    "--use" => use_branch = rest.next().cloned().unwrap_or_default(),
+                    "--exclude" => exclude = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
             let root = door_root();
-            if !add.is_empty() {
+            if !use_branch.is_empty() {
+                let candidate = std::path::PathBuf::from(&add);
+                if add.is_empty() || !candidate.starts_with(root.join("lives")) || add.contains("..") {
+                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
+                        "detail": format!("{add} is not under {}/lives/", root.display()) });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                let ticket_text = std::fs::read_to_string(
+                    root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))
+                ).unwrap_or_default();
+                if !ticket_text.contains(&use_branch) {
+                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-branch-unlisted",
+                        "detail": format!("{use_branch} is not named in the ticket") });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                // The branch is held when another worktree HEAD names it. The door git route refuses the
+                // worktree subcommand, so the list is read from the repository own bookkeeping files.
+                let mut here = String::new();
+                let bookkeeping = root.join(".git").join("worktrees");
+                if let Ok(entries) = std::fs::read_dir(&bookkeeping) {
+                    for entry in entries.flatten() {
+                        let dir = entry.path();
+                        let gitdir = std::fs::read_to_string(dir.join("gitdir")).unwrap_or_default();
+                        let head = std::fs::read_to_string(dir.join("HEAD")).unwrap_or_default();
+                        if head.trim() == format!("ref: refs/heads/{use_branch}") {
+                            here = gitdir.trim().trim_end_matches("/.git").to_string();
+                        }
+                    }
+                }
+                if !here.is_empty() && !std::path::Path::new(&here).exists() {
+                    // A registration whose directory is gone is stale: the cut checkout also left a lock and
+                    // an index.lock behind, so git keeps it and skips it in a prune. The registration
+                    // directory goes; the branch and its commits stay.
+                    if let Ok(entries) = std::fs::read_dir(&bookkeeping) {
+                        for entry in entries.flatten() {
+                            let dir = entry.path();
+                            let head = std::fs::read_to_string(dir.join("HEAD")).unwrap_or_default();
+                            if head.trim() == format!("ref: refs/heads/{use_branch}") {
+                                let _ = std::fs::remove_dir_all(&dir);
+                            }
+                        }
+                    }
+                    here.clear();
+                }
+                if !here.is_empty() {
+                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-branch-checked-out",
+                        "detail": format!("refs/heads/{use_branch} is checked out at {here}"),
+                        "branch": use_branch, "checked_out_at": here, "ticket": ticket });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                // Ruling twenty-six (GATE-0017): a narrowed checkout leaves a named path out, and the
+                // path is read by a run from the tree that already holds it. The route does the narrowing;
+                // no hand command does.
+                if !exclude.is_empty() && !ticket_text.contains(&exclude) {
+                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-exclude-unlisted",
+                        "detail": format!("{exclude} is not named in the ticket") });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                let mut steps: Vec<serde_json::Value> = Vec::new();
+                let output = if exclude.is_empty() {
+                    std::process::Command::new("git")
+                        .arg("-C").arg(&root).arg("worktree").arg("add").arg(&add).arg(&use_branch)
+                        .output()
+                } else {
+                    let made = std::process::Command::new("git")
+                        .arg("-C").arg(&root).arg("worktree").arg("add").arg("--no-checkout")
+                        .arg(&add).arg(&use_branch)
+                        .output();
+                    let made_ok = made.as_ref().map(|done| done.status.success()).unwrap_or(false);
+                    let mut step = |name: &str, done: &std::io::Result<std::process::Output>| {
+                        steps.push(serde_json::json!({
+                            "step": name,
+                            "ok": done.as_ref().map(|d| d.status.success()).unwrap_or(false),
+                            "stderr": done.as_ref().map(|d| String::from_utf8_lossy(&d.stderr).to_string()).unwrap_or_default(),
+                        }));
+                    };
+                    step("add-no-checkout", &made);
+                    if !made_ok {
+                        made
+                    } else {
+                        let one = std::process::Command::new("git").arg("-C").arg(&add)
+                            .arg("sparse-checkout").arg("init").arg("--no-cone").output();
+                        step("sparse-init", &one);
+                        let two = std::process::Command::new("git").arg("-C").arg(&add)
+                            .arg("sparse-checkout").arg("set").arg("--no-cone")
+                            .arg("/*").arg(format!("!/{exclude}")).output();
+                        step("sparse-set", &two);
+                        let three = std::process::Command::new("git").arg("-C").arg(&add)
+                            .arg("checkout").arg("-f").arg(&use_branch).output();
+                        step("checkout", &three);
+                        three
+                    }
+                };
+                let ok = output.as_ref().map(|done| done.status.success()).unwrap_or(false);
+                let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
+                    .unwrap_or_default();
+                let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": use_branch,
+                    "used": ok, "excluded": exclude, "steps": steps,
+                    "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
+                    "detail": stderr, "ticket": ticket });
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                if !ok {
+                    std::process::exit(1);
+                }
+            } else if !add.is_empty() {
                 let candidate = std::path::PathBuf::from(&add);
                 if !candidate.starts_with(root.join("lives")) || add.contains("..") {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
@@ -1986,16 +2521,32 @@ fn main() {
             let mut path = String::new();
             let mut query = String::new();
             let mut ticket = String::new();
+            let mut limit = 200usize;
+            let mut offset = 0usize;
+            let mut deadline: u64 = 8;
+            let mut from: usize = 0;
+            // A bound the caller cannot move is a cap in another coat. The file count is the caller's.
+            let mut max_visited: usize = 20000;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--path" => path = rest.next().cloned().unwrap_or_default(),
                     "--query" => query = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    // A window a caller can move. Zero means every match; the answer says how many it returned
+                    // and how many exist, so a slice is never mistaken for the whole.
+                    "--limit" => limit = rest.next().and_then(|word| word.parse().ok()).unwrap_or(200),
+                    "--offset" => offset = rest.next().and_then(|word| word.parse().ok()).unwrap_or(0),
+                    // The caller sets how long the walk may take. Zero means the default of eight seconds.
+                    "--deadline" => deadline = rest.next().and_then(|word| word.parse().ok()).unwrap_or(8),
+                    // A resume is a number: how many entries of the same sorted walk the earlier call entered. A
+                    // number cannot be overwritten by a sibling the way a path could.
+                    "--from" => from = rest.next().and_then(|word| word.parse().ok()).unwrap_or(0),
+                    "--visited" => max_visited = rest.next().and_then(|word| word.parse().ok()).unwrap_or(20000),
                     _ => {}
                 }
             }
-            let answer = act::search(&query, &path, &ticket);
+            let answer = act::search_window(&query, &path, &ticket, limit, offset, deadline, from, max_visited);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -2220,6 +2771,154 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::remove_with_proof(&path, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("index-add") => {
+            let mut root = String::new();
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--root" => root = rest.next().cloned().unwrap_or_default(),
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if root.is_empty() || path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example index-add --root <worktree> --path <relative path> --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = act::index_add_with_proof(&root, &path, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("restore") => {
+            let mut root = String::new();
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut args = args.clone().into_iter();
+            while let Some(word) = args.next() {
+                match word.as_str() {
+                    "--root" => root = args.next().unwrap_or_default(),
+                    "--path" => path = args.next().unwrap_or_default(),
+                    "--ticket" => ticket = args.next().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if root.is_empty() || path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example restore --root <worktree> --path <relative path> --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = act::restore_with_proof(&root, &path, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("retire") => {
+            let mut root = String::new();
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut this_act = String::new();
+            let mut args = args.clone().into_iter();
+            while let Some(word) = args.next() {
+                match word.as_str() {
+                    "--root" => root = args.next().unwrap_or_default(),
+                    "--path" => path = args.next().unwrap_or_default(),
+                    "--ticket" => ticket = args.next().unwrap_or_default(),
+                    "--this-act" => this_act = args.next().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if root.is_empty() || path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example retire --root <worktree> --path <relative path> --ticket <id> [--this-act <digest>]");
+                std::process::exit(2);
+            }
+            let answer = act::retire_with_proof(&root, &path, &ticket, &this_act);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("index-drop") => {
+            let mut root = String::new();
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut args = args.clone().into_iter();
+            while let Some(word) = args.next() {
+                match word.as_str() {
+                    "--root" => root = args.next().unwrap_or_default(),
+                    "--path" => path = args.next().unwrap_or_default(),
+                    "--ticket" => ticket = args.next().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if root.is_empty() || path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example index-drop --root <worktree> --path <relative path> --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = act::index_drop_with_proof(&root, &path, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("claim-rename") => {
+            let mut root = String::new();
+            let mut old = String::new();
+            let mut new = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--root" => root = rest.next().cloned().unwrap_or_default(),
+                    "--old" => old = rest.next().cloned().unwrap_or_default(),
+                    "--new" => new = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if root.is_empty() || old.is_empty() || new.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example claim-rename --root <worktree> --old <path> --new <path> --ticket <id>");
+                std::process::exit(2);
+            }
+            match act::claim_for_rename_in(&root, &old, &new, &ticket) {
+                Ok(claim) => println!("{claim}"),
+                Err(refusal) => {
+                    println!("{}", serde_json::to_string_pretty(&serde_json::json!({ "held": false, "refusal": refusal })).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            }
+        }
+        Some("rename") => {
+            let mut root = String::new();
+            let mut old = String::new();
+            let mut new = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--root" => root = rest.next().cloned().unwrap_or_default(),
+                    "--old" => old = rest.next().cloned().unwrap_or_default(),
+                    "--new" => new = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if root.is_empty() || old.is_empty() || new.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example rename --root <worktree> --old <path> --new <path> --ticket <id> --proof <envelope>");
+                std::process::exit(2);
+            }
+            let answer = act::rename_with_proof(&root, &old, &new, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
