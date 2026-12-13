@@ -1730,7 +1730,8 @@ pub fn selftest() -> Vec<CheckRow> {
             // admitted, and a root this host does not keep then refuses by name instead of passing
             // silently, which is the same judgement one step later.
             state: if named["held"].as_bool() == Some(true)
-                || matches!(named["refusal"].as_str(), Some("read-failed") | Some("project-root-unreadable")) {
+                || named["refusal"].as_str().map(|code| code.starts_with("read-failed")
+                    || code.starts_with("project-root-unreadable")).unwrap_or(false) {
                 "held" } else { "REFUSED" },
             check: "a-declared-root-with-its-project-in-the-ticket-is-admitted",
             detail: format!("{} {:?}", project, named["refusal"].as_str()),
