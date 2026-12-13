@@ -191,7 +191,7 @@ jobs:
           ./gitleaks git . --log-opts=--all --redact --exit-code 1 --report-format json --report-path probes/gitleaks-report.json || status=$?
           if [ -f probes/gitleaks-report.json ]; then
             echo "the report holds these rows, one per commit and path:"
-            jq -r ".[] | \"\(.Commit) \(.File) \(.RuleID)\"" probes/gitleaks-report.json | nl -ba
+            jq -r ".[] | \"\(.Commit) \(.File):\(.StartLine) \(.RuleID)\"" probes/gitleaks-report.json | sort -u | nl -ba
           fi
           exit $status
 
