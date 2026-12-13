@@ -21,12 +21,20 @@ I read those fields through the door, under the ticket this branch carries. The 
 
 ## The paragraph
 
-PR 22 carries the merge gate and the `ci.yml` that runs on `main`. It is open, and nothing has merged. A merge into `main` needs one sentence from the Owner. That sentence is the bootstrap. The gate cannot guard a merge that does not exist yet. The first merge is the Owner's own act. The Owner records it before it happens. Buffy carries that sentence to Ala.
+PR 22 carries the merge gate and the `ci.yml` that runs on `main`. It is open, and nothing has merged. A merge into `main` needs one sentence from the Owner.
 
-This file records where the gate stands. The sentence lands at PR 22, `emb/gate-0001`, head `f294fa76`, base `main`, state open.
+That sentence is the bootstrap. The gate cannot guard a merge that does not exist yet. The first merge is the Owner's own act, and the Owner records it before it happens.
 
-A later gate holds today. On `emb/read-0007` a run reaches six jobs. `write door`, `build and test`, `path rule` and `ratchet (window refusals)` pass. `prose gate (pinned)` and `secrets gate` fail, each by name. Neither fails silently. Run `49086904523` holds that shape.
+Buffy carries that sentence to Ala. This file records where the gate stands. The sentence lands at PR 22, `emb/gate-0001`, head `f294fa76`, base `main`, state open.
+
+## A later gate
+
+A later gate holds today. On `emb/read-0007` a run reaches six jobs. `write door`, `build and test`, `path rule` and `ratchet (window refusals)` pass.
+
+`prose gate (pinned)` and `secrets gate` fail, each by name. Neither fails silently. Run `49087225803` holds that shape.
 
 ## Why I write a file and not a comment
 
-The door refuses every `gh` write with `gate-gh-write-refused`. Buffy's policy line also forbids a write into PR 22. A comment would bypass both. This file carries the naming instead, and the branch record shows the act.
+The door refuses every `gh` write with `gate-gh-write-refused`. Buffy's policy line also forbids a write into PR 22.
+
+A comment would bypass both. This file carries the naming instead, and the branch record shows the act.
