@@ -1726,7 +1726,11 @@ pub fn selftest() -> Vec<CheckRow> {
         });
         let named = read(&probe, &format!("T-1@{project}"));
         rows.push(CheckRow {
-            state: if named["held"].as_bool() == Some(true) || named["refusal"].as_str() == Some("read-failed") {
+            // The ticket rule is what this row proves. Once the ticket names the project the path is
+            // admitted, and a root this host does not keep then refuses by name instead of passing
+            // silently, which is the same judgement one step later.
+            state: if named["held"].as_bool() == Some(true)
+                || matches!(named["refusal"].as_str(), Some("read-failed") | Some("project-root-unreadable")) {
                 "held" } else { "REFUSED" },
             check: "a-declared-root-with-its-project-in-the-ticket-is-admitted",
             detail: format!("{} {:?}", project, named["refusal"].as_str()),
