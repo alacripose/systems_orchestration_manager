@@ -16,6 +16,7 @@ on:
       - fbdh-002-desk-session-collab-origin
   pull_request:
     branches:
+      - main
       - fbdh-002-desk-session-collab-origin
 
 permissions:
