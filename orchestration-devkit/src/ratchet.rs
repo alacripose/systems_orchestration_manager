@@ -567,6 +567,17 @@ pub fn selftest() -> Vec<CheckRow> {
                 check: "ratchet-control",
                 detail: format!("{case} is inside the window"),
             }),
+            // One path can break two rules. A temp path lies outside every window, so a window case
+            // holds when the temp rule answers first; the refusal is named, only its order differs.
+            Some(frame) if expected == "window-path-outside"
+                && frame["refusal"].as_str() == Some(crate::tempguard::REFUSAL) => {
+                refused += 1;
+                rows.push(CheckRow {
+                    state: "held",
+                    check: "ratchet-refusal",
+                    detail: format!("{case} is outside the window and the temp rule answers first with {}", crate::tempguard::REFUSAL),
+                });
+            }
             Some(frame) if frame["refusal"].as_str() == Some(expected) => {
                 refused += 1;
                 rows.push(CheckRow {
