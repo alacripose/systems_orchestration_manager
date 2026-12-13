@@ -1,0 +1,17 @@
+Port 2222
+ListenAddress 127.0.0.1
+HostKey F:/Documents/systems_orchestration_manager/probes/relay-2026-12-12/bin/ssh_host_ed25519_key
+PidFile F:/Documents/systems_orchestration_manager/probes/relay-2026-12-12/bin/sshd.pid
+LogLevel VERBOSE
+AuthorizedKeysFile F:/Documents/systems_orchestration_manager/probes/relay-2026-12-12/authorized_keys
+StrictModes no
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitEmptyPasswords no
+PermitRootLogin no
+AllowUsers ala
+AllowTcpForwarding no
+PermitTunnel no
+MaxSessions 8
+Subsystem sftp sftp-server.exe
