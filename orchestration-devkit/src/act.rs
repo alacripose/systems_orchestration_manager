@@ -261,7 +261,9 @@ fn language_register(path: &Path) -> bool {
 
 pub fn inside(path: &str, ticket: &str) -> Result<PathBuf, String> {
     let office = canonical(Path::new(office()));
-    let joined = if Path::new(path).is_absolute() {
+    // A drive-lettered spelling is absolute on every host. A host without that drive still reads it as
+    // foreign, so it is never joined to the office and never admitted as a relative path.
+    let joined = if Path::new(path).is_absolute() || drive_spelled(path) {
         PathBuf::from(path)
     } else {
         office.join(path)
@@ -327,6 +329,15 @@ pub fn inside(path: &str, ticket: &str) -> Result<PathBuf, String> {
         "scope-out: {} is outside the office root and every declared project",
         normalised.display()
     ))
+}
+
+/// Whether a spelling names a drive with a separator, such as `F:/`.
+///
+/// The host may have no such drive. The spelling is still a path, and the rules that judge a path read
+/// it as one on every host, so a fixture cannot pass because the drive is missing.
+fn drive_spelled(path: &str) -> bool {
+    let bytes = path.as_bytes();
+    bytes.len() > 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' && (bytes[2] == b'/' || bytes[2] == b'\\')
 }
 
 /// Whether `path` is `root` or below it, compared the way Windows compares: case-insensitively, with either

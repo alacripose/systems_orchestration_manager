@@ -1153,7 +1153,8 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     // and the list of roots with their reasons is quoted so a reader can see what was left out and why.
     let mut walked: Vec<std::path::PathBuf> = Vec::new();
     walk_pins(&repo_root(), &mut walked);
-    let probe = crate::life::lives_root().join("probe-skip");
+    // The probe is planted under the door's own root, where the skip list names the lane checkout.
+    let probe = repo_root().join("lives").join("probe-skip");
     let _ = fs::create_dir_all(probe.join("tree"));
     let _ = fs::write(probe.join("tree/page.pins.json"), "{}");
     let mut with_probe: Vec<std::path::PathBuf> = Vec::new();
