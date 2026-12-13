@@ -15,7 +15,9 @@ This file names PR 22 from the branch. The door refuses a `gh` write, and I quot
 | Title, second half | ci.yml runs on main |
 | Read ticket | the ticket this branch carries |
 
-GitHub shows that title unchanged. The two rows split it at its punctuation, so this file carries no semicolon. I read those fields through the door, under the ticket this branch carries. The path is `gh api repos/alacripose/systems_orchestration_manager/pulls/22`.
+GitHub shows that title unchanged. The two rows split it at its punctuation, so this file carries no semicolon.
+
+I read those fields through the door, under the ticket this branch carries. The path is `gh api repos/alacripose/systems_orchestration_manager/pulls/22`.
 
 ## The paragraph
 
