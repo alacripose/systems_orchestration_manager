@@ -93,7 +93,7 @@ jobs:
         run: cargo test --release
 
       - name: selftest -- every refusal must fire
-        run: cargo run --release -- selftest
+        run: cargo run --release --bin devkit-example -- selftest
 
   ratchet:
     name: ratchet (window refusals)
