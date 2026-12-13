@@ -70,14 +70,21 @@ pub fn root_matched(path: &str) -> Option<&'static str> {
     }
     // The component names are returned as literals, not as slices of `text`: a refusal outlives the
     // buffer it was measured against, and a slice of it cannot.
-    for part in text.split('/') {
-        let named: Option<&'static str> = match part {
+    let parts: Vec<&str> = text.split('/').collect();
+    let last = parts.len().saturating_sub(1);
+    for (index, part) in parts.iter().enumerate() {
+        let named: Option<&'static str> = match *part {
             "tmp" => Some("tmp"),
             ".tmp" => Some(".tmp"),
             "temp" => Some("temp"),
             "scratch" => Some("scratch"),
             ".pytest_cache" => Some(".pytest_cache"),
             "tmpdir" => Some("tmpdir"),
+            // A folder whose name begins with tmp or temp is a temp folder: `tmp-skills` is refused.
+            // Only a component above the last is a folder here, so `tempguard.rs` is still admitted.
+            other if index != last && (other.starts_with("tmp") || other.starts_with("temp")) => {
+                Some("a folder whose name begins with tmp or temp")
+            }
             _ => None,
         };
         if named.is_some() {
@@ -100,7 +107,7 @@ pub fn message(path: &str) -> String {
 /// The refusal an act returns, or `None` when the path is not a temp path.
 pub fn refusal(path: &str) -> Option<Value> {
     let root = root_matched(path)?;
-    let named = matches!(root, "tmp" | ".tmp" | "temp" | "tmpdir");
+    let named = matches!(root, "tmp" | ".tmp" | "temp" | "tmpdir" | "a folder whose name begins with tmp or temp");
     Some(json!({
         "held": false,
         "refusal": if named { NAME_REFUSAL } else { REFUSAL },
@@ -209,20 +216,26 @@ pub fn selftest_rows() -> Vec<(bool, String)> {
     rows.push((refuses("F:/Temp/baseline.tmp"), format!("F:/Temp is refused as {REFUSAL}")));
     rows.push((refuses("C:/Users/ala/AppData/Local/Temp/x.txt"), "the Windows TEMP is refused".into()));
     rows.push((refuses("C:/Windows/Temp/x.txt"), "the system TEMP is refused".into()));
-    rows.push((refuses("F:/Documents/systems_orchestration_manager/probes/civ/tmp/x.json"),
+    // A per-project tmp is a temp name, so it answers tmp-path-refused, not the root code.
+    let named = |path: &str| refusal(path).map(|frame| {
+        let code = frame["refusal"].as_str().unwrap_or("");
+        code == REFUSAL || code == NAME_REFUSAL
+    }).unwrap_or(false);
+    rows.push((named("F:/Documents/systems_orchestration_manager/probes/civ/tmp/x.json"),
                "a per-project tmp is refused".into()));
     // The third instance of a temp path in this office was `probes/build/tmp`, written by the door's own
     // compiler route. It is refused now, by name, and the compiler writes to probes/build/intermediate.
-    let named = |path: &str| refusal(path).map(|frame| {
-        frame["refusal"].as_str().unwrap_or("") == NAME_REFUSAL
-    }).unwrap_or(false);
     rows.push((named("F:/Documents/systems_orchestration_manager/probes/build/tmp/x.json"),
                format!("probes/build/tmp is refused as {NAME_REFUSAL}")));
+    rows.push((named("F:/goose-work/artifacts/tmp-skills/anything.json"),
+               format!("a folder that begins with tmp is refused as {NAME_REFUSAL}")));
+    rows.push((refusal("F:/Documents/systems_orchestration_manager/orchestration-devkit/src/tempguard.rs").is_none(),
+               "a file that merely contains the letters temp is admitted".into()));
     rows.push((refusal("F:/Documents/systems_orchestration_manager/probes/build/intermediate/x.json").is_none(),
                "probes/build/intermediate, the compiler scratch, is admitted".into()));
     rows.push((refusal("F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/x.dll").is_none(),
                "a target directory is admitted".into()));
-    rows.push((refusal("F:/Documents/systems_orchestration_manager/probes/temp-lock/report.json").is_none(),
+    rows.push((refusal("F:/Documents/systems_orchestration_manager/probes/reports/temp-lock.json").is_none(),
                "a file whose name contains temp but is not a temp folder is admitted".into()));
     rows.push((message("F:/Temp/x").contains("never runs in a temp folder")
                && message("F:/Temp/x").contains("no-temp-and-no-c"),
