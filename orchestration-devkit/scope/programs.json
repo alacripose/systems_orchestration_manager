@@ -54,6 +54,13 @@
       "name": "build-family",
       "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd",
       "digest": "blake3:5d0443cc4c51e44a31904bbf459a6c883459b458f26848d4fc74f6302cbd73bc"
+    },
+    {
+      "project": "systems_orchestration_manager",
+      "name": "gh",
+      "path": "C:/Program Files/GitHub CLI/gh.exe",
+      "digest": "blake3:3b335189804fb4a5685d872746e7ff0995f080120ddb12f580d11882251748dd",
+      "purpose": "reads the pull request the gate judges"
     }
   ]
 }
