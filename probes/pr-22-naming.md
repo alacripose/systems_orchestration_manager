@@ -25,7 +25,7 @@ PR 22 carries the merge gate and the `ci.yml` that runs on `main`. It is open, a
 
 That sentence is the bootstrap. The gate cannot guard a merge that does not exist yet. The first merge is the Owner's own act, and the Owner records it before it happens.
 
-Buffy carries that sentence to Ala. This file records where the gate stands. The sentence lands at PR 22, on the branch and head the table above names, base `main`, state open.
+Buffy carries that sentence to Ala. This file records where the gate stands. The sentence lands at PR 22, on the branch and head the table above names.
 
 ## A later gate
 
