@@ -307,12 +307,12 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-      const VERBS: [&str; 45] = [
+      const VERBS: [&str; 47] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
-    "drift", "life", "cua",
+    "drift", "life", "cua", "index-reset", "worktree",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -574,6 +574,70 @@ fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
         }
         _ => Err("base64-length-invalid".to_string()),
     }
+}
+
+// The office root above `lives/`: the executable sits at lives/<life>/<tree>/target/release, so the
+// ancestor named lives names the root. A build outside a life falls back to the manifest's parent.
+fn door_root() -> std::path::PathBuf {
+    if let Ok(exe) = std::env::current_exe() {
+        for ancestor in exe.ancestors() {
+            if ancestor.file_name().map(|name| name == "lives").unwrap_or(false) {
+                if let Some(parent) = ancestor.parent() {
+                    return parent.to_path_buf();
+                }
+                break;
+            }
+        }
+    }
+    let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    manifest.parent().map(|parent| parent.to_path_buf()).unwrap_or(manifest)
+}
+
+fn guard_worktree(worktree: &str, ticket: &str) -> Result<String, serde_json::Value> {
+    let root = door_root();
+    let candidate = std::path::PathBuf::from(worktree);
+    let inside_lives = candidate.starts_with(root.join("lives"))
+        && !worktree.contains("..")
+        && candidate.is_absolute();
+    if !inside_lives {
+        return Err(serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
+            "detail": format!("{worktree} is not under {}/lives/", root.display()) }));
+    }
+    let branch_read = act::run_with_timeout(
+        "git",
+        &["-C".to_string(), worktree.to_string(), "rev-parse".to_string(),
+          "--abbrev-ref".to_string(), "HEAD".to_string()],
+        ticket,
+        Some(60_000),
+    );
+    let branch = branch_read["stdout"].as_str().unwrap_or("").trim().to_string();
+    if branch.is_empty() || branch == "HEAD" {
+        return Err(serde_json::json!({ "held": false, "refusal": "gate-worktree-detached-refused",
+            "detail": format!("{worktree} is not on a branch") }));
+    }
+    if branch == "main" || branch == "master" {
+        return Err(serde_json::json!({ "held": false, "refusal": "gate-push-to-main-refused",
+            "detail": format!("{branch} is never committed or reset by an agent") }));
+    }
+    let ticket_text = std::fs::read_to_string(
+        root.join("tickets").join(format!("{}.md", ratchet::ticket_id(ticket)))
+    ).unwrap_or_default();
+    if !ticket_text.contains(&branch) {
+        return Err(serde_json::json!({ "held": false, "refusal": "gate-worktree-branch-unlisted",
+            "detail": format!("{branch} is not named in the ticket for {worktree}") }));
+    }
+    Ok(branch)
+}
+
+fn git_paths(worktree: &str, args: &[&str]) -> Vec<String> {
+    let mut full: Vec<&str> = vec!["-C", worktree];
+    full.extend(args.iter().copied());
+    let output = match std::process::Command::new("git").args(&full).output() {
+        Ok(output) => output,
+        Err(_) => return Vec::new(),
+    };
+    String::from_utf8_lossy(&output.stdout)
+        .lines().map(|line| line.trim().to_string()).filter(|line| !line.is_empty()).collect()
 }
 
 fn main() {
@@ -1314,6 +1378,7 @@ fn main() {
             let mut ticket = String::new();
             let mut repo = String::from("alacripose/systems_orchestration_manager");
             let mut dry = false;
+            let mut bootstrap: Option<String> = None;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -1321,14 +1386,15 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--repo" => repo = rest.next().cloned().unwrap_or_default(),
                     "--dry" => dry = true,
+                    "--bootstrap-only" => bootstrap = rest.next().cloned(),
                     _ => {}
                 }
             }
             if pr == 0 || ticket.is_empty() {
-                eprintln!("usage: devkit-example gate --pr <number> --ticket <id> [--repo owner/name] [--dry]");
+                eprintln!("usage: devkit-example gate --pr <number> --ticket <id> [--repo owner/name] [--dry] [--bootstrap-only <row>]");
                 std::process::exit(2);
             }
-            let answer = merge_gate::run(pr, &ticket, &repo, dry);
+            let answer = merge_gate::run(pr, &ticket, &repo, dry, bootstrap.as_deref());
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -1443,6 +1509,7 @@ fn main() {
             let mut email = String::from("buffy@family");
             let mut stage: Vec<String> = Vec::new();
             let mut life = String::new();
+            let mut worktree = String::new();
             let mut carrier = String::new();
             let mut carrier_email = String::new();
             let mut author_row = String::new();
@@ -1458,6 +1525,7 @@ fn main() {
                     "--name" => name = rest.next().cloned().unwrap_or_default(),
                     "--email" => email = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--worktree" => worktree = rest.next().cloned().unwrap_or_default(),
                     "--carrier" => carrier = rest.next().cloned().unwrap_or_default(),
                     "--carrier-email" => carrier_email = rest.next().cloned().unwrap_or_default(),
                     "--author-row" => author_row = rest.next().cloned().unwrap_or_default(),
@@ -1472,7 +1540,54 @@ fn main() {
             // **A commit inside a life lands on that life's branch and nothing else.** The claim's root is
             // the life worktree, so a receipt signed for the office is refused rather than reused, and the
             // life's index is its own, so no other session's staged path can block or join this commit.
-            let answer = if life.is_empty() {
+            // Ruling twelve (GATE-0008): a commit may name a worktree instead of a life. It is admitted only
+            // when the path sits under this office's lives/ tree, the branch there is named in the ticket, and
+            // the branch is not main. Everything else refuses by name.
+            if !worktree.is_empty() {
+                let root = door_root();
+                let candidate = std::path::PathBuf::from(&worktree);
+                let inside_lives = candidate.starts_with(root.join("lives"))
+                    && !worktree.contains("..")
+                    && candidate.is_absolute();
+                if !inside_lives {
+                    let answer = serde_json::json!({ "held": false, "refusal": "gate-worktree-commit-path-refused",
+                        "detail": format!("{worktree} is not under lives/ in this office") });
+                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                let branch_read = act::run_with_timeout(
+                    "git",
+                    &["-C".to_string(), worktree.clone(), "rev-parse".to_string(),
+                      "--abbrev-ref".to_string(), "HEAD".to_string()],
+                    &ticket,
+                    Some(60_000),
+                );
+                let branch = branch_read["stdout"].as_str().unwrap_or("").trim().to_string();
+                if branch.is_empty() || branch == "HEAD" {
+                    let answer = serde_json::json!({ "held": false, "refusal": "gate-worktree-commit-detached-refused",
+                        "detail": format!("{worktree} is not on a branch") });
+                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                if branch == "main" || branch == "master" {
+                    let answer = serde_json::json!({ "held": false, "refusal": "gate-worktree-commit-main-refused",
+                        "detail": format!("{branch} is never committed by an agent") });
+                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                let ticket_text = std::fs::read_to_string(
+                    root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))
+                ).unwrap_or_default();
+                if !ticket_text.contains(&branch) {
+                    let answer = serde_json::json!({ "held": false, "refusal": "gate-worktree-commit-branch-unlisted",
+                        "detail": format!("{branch} is not named in the ticket for {worktree}") });
+                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            }
+            let answer = if !worktree.is_empty() {
+                gate::commit(&worktree, &message, &ticket, &proof, &name, &email, &stage)
+            } else if life.is_empty() {
                 gate::commit(&path, &message, &ticket, &proof, &name, &email, &stage)
             } else {
                 life::commit(&life, &message, &ticket, &proof, &name, &email, &stage,
@@ -1481,6 +1596,158 @@ fn main() {
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
+            }
+        }
+        Some("index-reset") => {
+            let mut worktree = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--worktree" => worktree = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if worktree.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example index-reset --worktree <path> --ticket <id>");
+                std::process::exit(2);
+            }
+            let branch = match guard_worktree(&worktree, &ticket) {
+                Ok(branch) => branch,
+                Err(frame) => {
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            };
+            // A staged path that no head tracks would lose its index entry while the file stayed,
+            // so the door refuses and names it. Nothing is deleted by any branch of this route.
+            let added = git_paths(&worktree, &["diff", "--cached", "--name-only", "--diff-filter=A"]);
+            if !added.is_empty() {
+                let frame = serde_json::json!({ "held": false, "refusal": "index-reset-untracked-staged",
+                    "detail": format!("{} staged path(s) no head tracks", added.len()),
+                    "paths": added, "worktree": worktree, "ticket": ticket });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let dropped = git_paths(&worktree, &["diff", "--cached", "--name-only"]);
+            let reset = std::process::Command::new("git")
+                .arg("-C").arg(&worktree).arg("reset").arg("--quiet")
+                .output();
+            let output = match reset {
+                Ok(output) => output,
+                Err(error) => {
+                    let frame = serde_json::json!({ "held": false, "refusal": "index-reset-failed",
+                        "detail": format!("{error}") });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            };
+            if !output.status.success() {
+                let frame = serde_json::json!({ "held": false, "refusal": "index-reset-failed",
+                    "detail": String::from_utf8_lossy(&output.stderr).to_string() });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let kept = git_paths(&worktree, &["status", "--porcelain"]);
+            let answer = serde_json::json!({ "held": true, "worktree": worktree, "branch": branch,
+                "dropped": dropped, "dropped_count": dropped.len(),
+                "kept": kept, "kept_count": kept.len(), "ticket": ticket });
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+        }
+        Some("worktree") => {
+            let mut add = String::new();
+            let mut remove = String::new();
+            let mut branch = String::new();
+            let mut base = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--add" => add = rest.next().cloned().unwrap_or_default(),
+                    "--remove" => remove = rest.next().cloned().unwrap_or_default(),
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--base" => base = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            let root = door_root();
+            if !add.is_empty() {
+                let candidate = std::path::PathBuf::from(&add);
+                if !candidate.starts_with(root.join("lives")) || add.contains("..") {
+                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
+                        "detail": format!("{add} is not under {}/lives/", root.display()) });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                if branch.is_empty() || base.is_empty() {
+                    eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> --ticket <id>");
+                    std::process::exit(2);
+                }
+                // Ruling fourteen: a worktree may stand on main so the refusal can be proved there.
+                let mut command = std::process::Command::new("git");
+                command.arg("-C").arg(&root).arg("worktree").arg("add");
+                if branch == "main" {
+                    command.arg(&add).arg(&base);
+                } else {
+                    command.arg("-b").arg(&branch).arg(&add).arg(&base);
+                }
+                let output = command.output();
+                let ok = output.as_ref().map(|done| done.status.success()).unwrap_or(false);
+                let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
+                    .unwrap_or_default();
+                let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": branch,
+                    "base": base, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
+                    "detail": stderr, "ticket": ticket });
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                if !ok {
+                    std::process::exit(1);
+                }
+            } else if !remove.is_empty() {
+                let candidate = std::path::PathBuf::from(&remove);
+                if !candidate.starts_with(root.join("lives")) || remove.contains("..") {
+                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
+                        "detail": format!("{remove} is not under {}/lives/", root.display()) });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                let branch_read = act::run_with_timeout(
+                    "git",
+                    &["-C".to_string(), remove.clone(), "rev-parse".to_string(),
+                      "--abbrev-ref".to_string(), "HEAD".to_string()],
+                    &ticket,
+                    Some(60_000),
+                );
+                let found = branch_read["stdout"].as_str().unwrap_or("").trim().to_string();
+                let ticket_text = std::fs::read_to_string(
+                    root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))
+                ).unwrap_or_default();
+                if !found.is_empty() && found != "HEAD" && !ticket_text.contains(&found) {
+                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-branch-unlisted",
+                        "detail": format!("{found} is not named in the ticket") });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                let output = std::process::Command::new("git")
+                    .arg("-C").arg(&root)
+                    .arg("worktree").arg("remove").arg("-f").arg("-f").arg(&remove)
+                    .output();
+                let ok = output.as_ref().map(|done| done.status.success()).unwrap_or(false);
+                let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
+                    .unwrap_or_default();
+                let gone = !std::path::Path::new(&remove).exists();
+                let answer = serde_json::json!({ "held": ok && gone, "worktree": remove,
+                    "removed": gone, "branch": found,
+                    "refusal": if ok && gone { serde_json::Value::Null } else { serde_json::json!("worktree-remove-failed") },
+                    "detail": stderr, "ticket": ticket });
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                if !(ok && gone) {
+                    std::process::exit(1);
+                }
+            } else {
+                eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> --ticket <id> | --remove <path> --ticket <id>");
+                std::process::exit(2);
             }
         }
         Some("read") => {
