@@ -12,7 +12,9 @@ Buffy owns this ruling. It changes nothing in Ala's order.
 The bootstrap merge is not gated by secrets gate while secrets gate is red by Ala's own standing order, and only for the bootstrap.
 ```
 
-The exception covers one head. `main` already carries those findings. The bootstrap removes no secrecy check and adds no leak. Every later merge still needs the secrets gate green.
+The exception covers one head. `main` already carries those findings.
+
+The bootstrap removes no secrecy check and adds no leak. Every later merge still needs the secrets gate green.
 
 ## What I measured
 
