@@ -29,7 +29,7 @@ Buffy carries that sentence to Ala. This file records where the gate stands. The
 
 ## A later gate
 
-A later gate holds today. On `emb/read-0007` a run reaches six jobs. `write door`, `build and test`, `path rule` and `ratchet (window refusals)` pass.
+A later gate holds today. On the branch this file rides, a run reaches six jobs. `write door`, `build and test`, `path rule` and `ratchet (window refusals)` pass.
 
 `prose gate (pinned)` and `secrets gate` fail, each by name. Neither fails silently. Run `49087225803` holds that shape.
 
