@@ -15,15 +15,15 @@ This file names PR 22 from the branch. The door refuses a `gh` write, and I quot
 | Title, second half | ci.yml runs on main |
 | Read ticket | the ticket this branch carries |
 
-GitHub shows that title unchanged. The two rows split it at its punctuation, so this file carries no semicolon. I read those fields through the door, under the ticket this branch carries, from `gh api repos/alacripose/systems_orchestration_manager/pulls/22`.
+GitHub shows that title unchanged. The two rows split it at its punctuation, so this file carries no semicolon. I read those fields through the door, under the ticket this branch carries. The path is `gh api repos/alacripose/systems_orchestration_manager/pulls/22`.
 
 ## The paragraph
 
-PR 22 carries the merge gate and the `ci.yml` that runs on `main`. It is open, and nothing has merged. A merge into `main` needs one sentence from the Owner. That sentence is the bootstrap. The gate cannot guard a merge that does not exist yet, so the first merge is the Owner's own act. The Owner records it before it happens. Buffy carries that sentence to Ala.
+PR 22 carries the merge gate and the `ci.yml` that runs on `main`. It is open, and nothing has merged. A merge into `main` needs one sentence from the Owner. That sentence is the bootstrap. The gate cannot guard a merge that does not exist yet. The first merge is the Owner's own act. The Owner records it before it happens. Buffy carries that sentence to Ala.
 
 This file records where the gate stands. The sentence lands at PR 22, `emb/gate-0001`, head `f294fa76`, base `main`, state open.
 
-A later gate holds today. On `emb/read-0007` a run reaches six jobs. `write door`, `build and test`, `path rule` and `ratchet (window refusals)` pass. `prose gate (pinned)` and `secrets gate` fail, each by name. Neither fails silently. Run `49086420119` holds that shape.
+A later gate holds today. On `emb/read-0007` a run reaches six jobs. `write door`, `build and test`, `path rule` and `ratchet (window refusals)` pass. `prose gate (pinned)` and `secrets gate` fail, each by name. Neither fails silently. Run `49086904523` holds that shape.
 
 ## Why I write a file and not a comment
 
