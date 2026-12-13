@@ -14,6 +14,7 @@ This file names PR 22 from the branch. The door refuses a `gh` write, and I quot
 | Title, first half | GATE-0001: a merge gate in the door |
 | Title, second half | ci.yml runs on main |
 | Read ticket | the ticket this branch carries |
+| Run | `49087880883` |
 
 GitHub shows that title unchanged. The two rows split it at its punctuation, so this file carries no semicolon.
 
@@ -31,7 +32,7 @@ Buffy carries that sentence to Ala. This file records where the gate stands. The
 
 A later gate holds today. On the branch this file rides, a run reaches six jobs. `write door`, `build and test`, `path rule` and `ratchet (window refusals)` pass.
 
-`prose gate (pinned)` and `secrets gate` fail, each by name. Neither fails silently. Run `49087225803` holds that shape.
+`prose gate (pinned)` and `secrets gate` fail, each by name. Neither fails silently. The run the table names holds that shape.
 
 ## Why I write a file and not a comment
 
