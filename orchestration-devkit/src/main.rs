@@ -43,6 +43,8 @@ mod player;
 mod stack;
 mod stream;
 mod sweep;
+// The two verbs the door was missing (GATE-0040): a read of a named remote, and a merge that never touches main.
+mod sync;
 mod suite;
 #[cfg(feature = "surface")]
 mod surface;
@@ -172,6 +174,8 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
     rows.extend(routes::guards());
+    // GATE-0040: the two verbs the door was missing, each refusal proved by calling the verb.
+    rows.extend(sync::guards());
     // A worktree lives beside its checkout, never inside it. Both directions are checked, so a case that always
     // answered true would not hold.
     let inside = worktree_inside_checkout(&format!("{}/worktrees/probe", act::office()));
@@ -366,11 +370,11 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 64] = [
+      const ARM_NAMES: [&str; 65] = [
     "audit", "browser", "claim-rename", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "list", "lock-temp",
-    "mcp", "note", "page", "player", "prove-write", "push", "read", "record", "remove", "remove-list",
+    "mcp", "merge", "note", "page", "player", "prove-write", "push", "read", "record", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
     "write",
@@ -459,7 +463,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 64] = [
+      const VERBS: [&str; 65] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -468,6 +472,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
     "rename", "index-add", "index-drop", "retire", "restore", "claim-rename",
     "drift", "life", "cua", "index-reset", "worktree", "push", "run-log",
+    // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
+    "merge",
     // Measured 2026-12-13: the arm at `Some("language")` answered while the list did not name it, so the word the
     // door dispatches could not be listed as one of its verbs. A verb that answers is never removed to make a list
     // agree; it is added.
@@ -1181,12 +1187,17 @@ fn main() {
             let mut name = String::new();
             let mut ticket = String::new();
             let mut proof = String::new();
+            // GATE-0040: the other fetch this door was missing is a read of a named remote.
+            let mut remote = String::new();
+            let mut reference = String::from("main");
             let mut rest = args.iter().skip(1);
             while let Some(word) = rest.next() {
                 match word.as_str() {
                     "--get" => name = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--remote" => remote = rest.next().cloned().unwrap_or_default(),
+                    "--ref" => reference = rest.next().cloned().unwrap_or_default(),
                     other => {
                         eprintln!("fetch: unknown option {other}");
                         eprintln!("usage: devkit-example fetch --get <declared> --ticket <id> [--proof <envelope>]");
@@ -1194,7 +1205,11 @@ fn main() {
                     }
                 }
             }
-            let answer = routes::fetch_get(&name, &ticket, &proof);
+            let answer = if !remote.is_empty() {
+                sync::fetch_remote(&remote, &reference, &ticket, &proof)
+            } else {
+                routes::fetch_get(&name, &ticket, &proof)
+            };
             println!("{answer}");
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
@@ -2111,6 +2126,33 @@ fn main() {
                 "digest": format!("blake3:{}", blake3::hash(body.as_bytes()).to_hex()),
                 "cut": serde_json::Value::Null, "ticket": ticket });
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+        }
+        Some("merge") => {
+            // GATE-0040: the branch could not be closed because the door had no merge. A target that is not a
+            // branch, a merge that would touch main, and a conflict each refuse by name.
+            let mut branch = String::new();
+            let mut from = String::new();
+            let mut worktree = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--from" => from = rest.next().cloned().unwrap_or_default(),
+                    "--worktree" => worktree = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("merge: unknown option {other}");
+                        eprintln!("usage: devkit-example merge --branch <branch> --from <ref> --worktree <path> --ticket <id> --proof <envelope>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = sync::merge_branch(&branch, &from, &worktree, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("push") => {
             let mut branch = String::new();
