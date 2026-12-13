@@ -27,7 +27,7 @@ What the contract says:
 - Line 1055: "Repairing failures within the authorized scope." is work that "do not require separate Owner approval for every individual operation when the ticket explicitly grants the relevant capability".
 - Clause 51, lines 1063 to 1075, does not list editing a draft for prose budgets.
 
-So: correcting the two drafts is allowed inside the ticket, and no Owner approval is required for it. It is not done in this commit. It is the next act, and this line is the record that it is owed.
+So: correcting the two drafts is allowed inside the ticket, and no Owner approval is required for it. That act is done: ticket PROSE-0003 carries the rewrite, and the pinned gate reports pass with zero findings on both files.
 
 ## Three. The repository's visibility
 
