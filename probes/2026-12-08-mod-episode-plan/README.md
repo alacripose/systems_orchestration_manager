@@ -1,23 +1,19 @@
-# 2026-12-08 — the mod's real admission attempt over the family forward
+# The mod's real admission attempt over the family forward
 
-Kept probe. `plan_probe.py` builds the plan from the mod's own rows; `plan.json` is that plan;
-`refusal.json` is the store's own answer, captured from `/opt/secure-shell-game/impl/game/admission.py`
-on the Debian host. No credential value is in any file here: the URI was decrypted on the host,
-piped as base64 through `ssh` into a local process's stdin, and never written or printed.
+Kept probe. One script builds the plan from the mod's own rows, and that plan sits beside it.
 
-## 1. Transport, re-measured (the previous pass measured the wrong socket)
+The store's own answer sits there too. No credential value sits in any file here. The host decrypted the URI, piped it as base64 through `ssh`, and never wrote or printed it.
 
-The earlier `Authentication failed (code 18)` came from a `pymongo` connection opened **inside** the
-Debian host. The family forward is a different path and it is up:
+## Transport, re-measured
+
+The earlier authentication failure came from a client opened inside the Debian host. The family forward is a different path, and it is up:
 
 ```
 Windows  127.0.0.1:27017  LISTENING  pid 376          (netstat -ano)
 WSL      ssh -L 0.0.0.0:27017 → 127.0.0.1:27017  pid 9367  (ss -lntp)
 ```
 
-Connected through that forward with `pymongo 4.19.0` on the desktop, credential decrypted on the
-host with `systemd-creds decrypt --name=mongo-uri /etc/secure-shell/mongo-uri.cred -` and base64'd
-through the ssh pipe. It authenticated:
+The desktop client connected through that forward, with the pinned driver version. The credential came from the host's own sealed store, and the pipe carried it as base64. It authenticated:
 
 ```
 uri_len 124
@@ -25,19 +21,19 @@ dbs ['secure_shell']
 before: {'episodes': 0, 'lessons': 0, 'measurements': 0, 'packages': 4705, 'status': 40263}
 ```
 
-The worker reaches the host the same way the forward does: `worker.py` reads the sealed credential
-(`LoadCredentialEncrypted=mongo-uri`) and calls `impl.packages.mongo_store.client(uri)`, which is the
-same `MongoClient(uri)` shape. The difference was the socket, not the credential.
+The worker reaches the host the same way the forward does. It reads the sealed credential and calls the same client shape. The difference was the socket, not the credential.
 
-## 2. The real end-to-end attempt, and what the store answered
+## The end-to-end attempt, and the store's answer
 
-`plan_probe.py` writes one `civilian-restore.game-learning-plan/1` whose episode carries the mod's
-ten real `civilian.decision/1` packages for `ticket:71230e95-…` (token, verb, verb_basis, witness,
-code, proof, cell, establishment, ledger seq/hash), that ticket's own `used_cells`/`declared_cells`,
-and an observation naming the ledger. Nothing is invented; no instrument label is written.
+The plan script writes one game learning plan. Its episode carries the mod's own decision packages for a single ticket.
 
-Fed to the store's own `admission.rows_of` (the function `worker.process_plan` calls first), the
-document is refused:
+Each package holds a token, its verb and basis, a witness, code, proof, a cell and an establishment. The ledger sequence and hash sit beside them.
+
+So do that ticket's used cells and declared cells, and an observation that names the ledger.
+
+Nothing comes from me, and no instrument label goes on the row.
+
+The store's own admission function reads that document first, and it refuses it:
 
 ```
 problems: ['laya-absent', 'von-or-classifier-absent']
@@ -45,45 +41,38 @@ rows_of: {"refusal": "game-document-invalid", "subject": "episode:mod-71230e95",
           "reason": "laya-absent,von-or-classifier-absent", "state": "refused"}
 ```
 
-Counts immediately after the attempt, same transport:
+Counts straight after the attempt, on the same transport:
 
 ```
 after:  {'episodes': 0, 'lessons': 0, 'measurements': 0, 'packages': 4705, 'status': 40263}
 ```
 
-`game_episodes` delta is **0**, because the document is refused before any Axis ticket is requested:
-`process_plan` calls `rows_of` before `axis_admit`, so there is no receipt to check and nothing to
-write. No fixture, no second database and no local substitute was introduced to change that.
+The episode count did not move. The store refuses the document before it asks for any Axis ticket. So there is no receipt to check, and nothing to write.
 
-## 3. The clause that blocks it, and why it cannot be earned by the mod today
+I added no fixture, no second database and no local substitute to change that.
 
-- `impl/game/admission.py:152-156` — a `game_episodes` document is refused unless the instruments set
-  contains `laya` **and** one of `von`/`classifier`.
-- `civilian-restore/probes/game_learning_audit.py:293-297` — the same rule on the export side.
-- `shploingus-clean/clean-room/src/von.rs:1149-1160` — the second instrument refuses the question a
-  mod row can be asked: `Question::Noul` returns `RefusalKind::NotEstablished` with the instrument's own
-  reason, *"this instrument is calibrated for the stage question and for nothing else: a `noul`
-  question has no known-answer set in this tree … the uncalibrated question is refused by name"*;
-  `Question::Score` (line 1162) is a `NoReading`; `Question::Choice` is only answered between the five
-  stage options it was calibrated on (`proposed`, `designed`, `verified-internal`,
-  `applied-internal`, `approved`), which a Minecraft gather is not.
-- `shploingus-clean/clean-room/src/laya.rs:1-20` — the seam's four fail-closed rules, including *"an
-  uncalibrated run writes nothing"* and *"an answer whose calibration does not beat the majority class
-  is not handed out at all"*.
-- `civilian-restore/docs/GAME-LEARNING-MEASUREMENT.md:64` — the family's own statement: *"The schema
-  requires both a Laya record and a second instrument record. The current `laya-cua-agent` path has
-  only Laya. A schema valid episode therefore does not exist yet."* Line 147 names `von-absent` in the
-  refusal table.
+## The clause that blocks it
 
-So `instrument` is an identity, not a tag: it names which instrument produced the decision, and the
-only honest way to fill it for the mod's rows is to have laya and von actually read them. laya is the
-seam the family's instruments implement; von answers a five-stage choice over its own calibration
-corpus and refuses every other question by name. Stamping `"von"` on a Minecraft gather would put a
-false claim behind a real Axis receipt, and the family's own measurement document already says no
-schema-valid episode exists.
+- The admission module refuses a game episode on one condition. The instrument set must hold `laya`, and one of `von` or `classifier` beside it.
+- The export side carries the same rule, in the family's own audit probe.
+- The second instrument refuses the question a mod row can ask. A stage question returns the instrument own refusal, because the instrument suits the stage question and nothing else.
 
-## 4. What this does not claim
+- A score question returns no reading, and the instrument refuses an uncalibrated question by name. A choice question gets an answer only among the five stage options it knows. A Minecraft gather is none of them.
+- The seam carries four fail-closed rules. An uncalibrated run writes nothing. An answer whose calibration does not beat the majority class is not handed out at all.
+- The family's own measurement document says it plainly. The schema asks for a Laya record and a second instrument record. The current agent path has only Laya.
 
-This probe does not claim an admission happened. It claims: the forward authenticates, the store is
-readable, the mod's real rows are refused by the store's own validator with the instrument clause
-named, and the store is unchanged by the attempt (0 → 0).
+- So a schema valid episode does not exist yet, and the document refusal table names the missing instrument.
+
+So the instrument field is an identity, not a tag. It names which instrument produced the decision.
+
+The only honest way to fill it for the mod's rows is to have both instruments read them. One instrument is the seam the family implements. The other answers five stage choices over its own corpus, and it refuses every other question by name.
+
+Stamping its name on a Minecraft gather would put a false claim behind a real Axis receipt.
+
+## The limits of this record
+
+This probe does not claim that an admission happened. It claims four things.
+
+The forward authenticates, and the store is readable. The store's own validator refuses the mod's real rows, and it names the instrument clause.
+
+The attempt left the store as it was.

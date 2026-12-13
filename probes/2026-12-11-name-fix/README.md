@@ -16,7 +16,7 @@ The old line denied a name. The new line says the name is the agent's own, and t
 
 ## The door
 
-Every family write ran through `devkit-example prove-write` or `record`, with the ticket `BASEMENT-0002`.
+Every family write ran through the door, with `prove-write` or `record`, and the ticket named it.
 
 | Write | Bytes | Digest |
 |---|---|---|
@@ -27,7 +27,13 @@ Every family write ran through `devkit-example prove-write` or `record`, with th
 
 ## The rebuild
 
-The built binary was stale (2026-12-09) against `src/main.rs` (2026-12-11). An unknown subcommand opened the window and hung. `cargo build --release` with `CARGO_TARGET_DIR=target-family` finished in 9m07s, exit 0.
+The built binary was older than its source. An unknown subcommand opened the window and hung.
+
+```
+built 2026-12-09
+src/main.rs changed 2026-12-11
+cargo build --release, CARGO_TARGET_DIR=target-family, 9m07s, exit 0
+```
 
 ## The limit
 
