@@ -307,12 +307,12 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-      const VERBS: [&str; 47] = [
+      const VERBS: [&str; 49] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
-    "drift", "life", "cua", "index-reset", "worktree",
+    "drift", "life", "cua", "index-reset", "worktree", "push", "run-log",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -1595,6 +1595,172 @@ fn main() {
             };
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("run-log") => {
+            let mut run = String::new();
+            let mut job = String::new();
+            let mut to = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--run" => run = rest.next().cloned().unwrap_or_default(),
+                    "--job" => job = rest.next().cloned().unwrap_or_default(),
+                    "--to" => to = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if run.is_empty() || job.is_empty() || to.is_empty() {
+                eprintln!("usage: devkit-example run-log --run <id> --job <name> --to logs/runs/<file> --ticket <id>");
+                std::process::exit(2);
+            }
+            let root = door_root();
+            let target = std::path::PathBuf::from(&to);
+            let target = if target.is_absolute() { target } else { root.join(&to) };
+            if !target.starts_with(root.join("logs").join("runs")) || to.contains("..") {
+                let frame = serde_json::json!({ "held": false, "refusal": "run-log-path-refused",
+                    "detail": format!("{to} is not under {}/logs/runs/", root.display()) });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let listed = std::process::Command::new("gh")
+                .arg("run").arg("view").arg(&run)
+                .arg("--json").arg("jobs")
+                .output();
+            let jobs_text = match listed {
+                Ok(done) => String::from_utf8_lossy(&done.stdout).to_string(),
+                Err(error) => {
+                    let frame = serde_json::json!({ "held": false, "refusal": "run-log-run-unreadable",
+                        "detail": format!("{error}") });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            };
+            let parsed: serde_json::Value = serde_json::from_str(&jobs_text).unwrap_or(serde_json::Value::Null);
+            let wanted = job.to_lowercase();
+            let mut job_id = String::new();
+            let mut job_name = String::new();
+            if let Some(rows) = parsed.get("jobs").and_then(|rows| rows.as_array()) {
+                for row in rows {
+                    let name = row.get("name").and_then(|value| value.as_str()).unwrap_or("").to_string();
+                    if name.to_lowercase() == wanted || name.to_lowercase().contains(&wanted) {
+                        job_id = row.get("databaseId").map(|value| value.to_string().trim_matches('"').to_string()).unwrap_or_default();
+                        job_name = name;
+                        break;
+                    }
+                }
+            }
+            if job_id.is_empty() {
+                let frame = serde_json::json!({ "held": false, "refusal": "run-log-job-absent",
+                    "detail": format!("run {run} names no job like {job}") });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let read = std::process::Command::new("gh")
+                .arg("run").arg("view").arg(&run).arg("--job").arg(&job_id).arg("--log")
+                .output();
+            let (ok, body) = match read {
+                Ok(done) => (done.status.success(), String::from_utf8_lossy(&done.stdout).to_string()),
+                Err(error) => (false, format!("{error}")),
+            };
+            if !ok {
+                let frame = serde_json::json!({ "held": false, "refusal": "run-log-unreadable",
+                    "detail": body.chars().take(400).collect::<String>() });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            if let Some(parent) = target.parent() {
+                let _ = std::fs::create_dir_all(parent);
+            }
+            let written = std::fs::write(&target, body.as_bytes());
+            if let Err(error) = written {
+                let frame = serde_json::json!({ "held": false, "refusal": "run-log-write-refused",
+                    "detail": format!("{error}") });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let answer = serde_json::json!({ "held": true, "run": run, "job": job_name, "job_id": job_id,
+                "path": target.to_string_lossy().to_string(), "bytes": body.len(),
+                "lines": body.lines().count(),
+                "digest": format!("blake3:{}", blake3::hash(body.as_bytes()).to_hex()),
+                "cut": serde_json::Value::Null, "ticket": ticket });
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+        }
+        Some("push") => {
+            let mut branch = String::new();
+            let mut remote = String::from("origin");
+            let mut ticket = String::new();
+            let mut forced = false;
+            let mut tag = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--remote" => remote = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--force" | "--force-with-lease" | "-f" => forced = true,
+                    "--tag" => tag = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if branch.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example push --branch <name> --ticket <id> [--remote origin]");
+                std::process::exit(2);
+            }
+            if forced {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-force-refused",
+                    "detail": format!("{branch} may not be forced; the door pushes a fast-forward only") });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            if !tag.is_empty() {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-tag-refused",
+                    "detail": format!("{tag} is a tag; the door pushes branches only") });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            if branch == "main" || branch == "master" {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-to-main-refused",
+                    "detail": format!("{branch} is never pushed by an agent; the gate merges it") });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let root = door_root();
+            let ticket_text = std::fs::read_to_string(
+                root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))
+            ).unwrap_or_default();
+            if !ticket_text.contains(&branch) {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-branch-unlisted",
+                    "detail": format!("{branch} is not named in the ticket for this push") });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let refspec = format!("{branch}:{branch}");
+            let output = std::process::Command::new("git")
+                .arg("-C").arg(&root)
+                .arg("push").arg(&remote).arg(&refspec)
+                .output();
+            let (ok, stdout, stderr) = match output {
+                Ok(done) => (done.status.success(),
+                             String::from_utf8_lossy(&done.stdout).to_string(),
+                             String::from_utf8_lossy(&done.stderr).to_string()),
+                Err(error) => (false, String::new(), format!("{error}")),
+            };
+            let head = std::process::Command::new("git")
+                .arg("-C").arg(&root).arg("rev-parse").arg(&branch).output().ok()
+                .and_then(|done| String::from_utf8(done.stdout).ok())
+                .map(|text| text.trim().to_string()).unwrap_or_default();
+            let answer = serde_json::json!({ "held": ok, "branch": branch, "remote": remote,
+                "refspec": refspec, "head": head,
+                "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("push-failed") },
+                "stdout": stdout, "stderr": stderr,
+                "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
+                "ticket": ticket });
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if !ok {
                 std::process::exit(1);
             }
         }
