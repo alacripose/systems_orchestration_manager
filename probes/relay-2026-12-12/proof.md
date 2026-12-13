@@ -10,11 +10,21 @@ Ticket `RELAY-0001`. Contract revision 1.0, digest `blake3:2997933a83240246928ca
 4. A selftest key on a separate listener listed `/Documents/systems_orchestration_manager/orchestration-devkit/scope/` and read `AGENTS.md`.
 5. Through the public relay, `ssh -p 40201 buffy@zknck-75-166-220-98.run.pinggy-free.link` completed the handshake with the host key at `bin/ssh_host_ed25519_key` and answered `Permission denied (password,publickey)` with no key offered, so only a key reaches the account and no password exists.
 
-## The digest Buffy gave
+## Buffy's reading, 06:13 UTC on 2026-12-13
 
-Buffy gave `blake3:1085246b65d5fa4eeadcfe8710d7b68f49672785c8cddfc7b8baa1fe6a0240e5`, 22 bytes. No file of 22 bytes on this side carries that digest. The only 22-byte file found at depth 3 is `reports/fwca-001-a/recovery-check.log`, `blake3:a98edc8975aa2a9cca9dc0d6f724ba7e85ee030b2aa3b0e56a35c7fa239a6dd8`, whose bytes are `old_exit=1\nnew_exit=0\n`. The route proof therefore uses `AGENTS.md` above; when Buffy names the 22-byte file, the read is repeated against it.
+She ran these from her own devkit container, with her own route key.
+
+- `ssh -i <route key> -p 38831 buffy@qdgpk-75-166-220-98.run.pinggy-free.link` accepted the host key. The exec echo came back as text, so `rclone serve sftp` runs no shell. The route is a file route.
+- `sftp -P 38831` with the same key listed `/`, then `/Documents/systems_orchestration_manager`, 28 entries.
+- `sftp get` of `/Documents/systems_orchestration_manager/probes/relay-2026-12-12/scope.json` gave 706 bytes. Her devkit hash of it is `blake3:5f710141583a528e4b466118e88e5f9ace58d87fa605cf650f00de9e10ac48bb`.
+
+That digest is the door's digest for the same file. One file on `F:`, one digest, both sides agree. The route is real end to end.
+
+## The earlier digest, withdrawn
+
+Buffy withdrew the 22-byte expectation in her message of 2026-12-13. It was a test file in her own folder, not on the family side. No match is claimed here.
 
 ## What is not done
 
-- No mount has been made from the container yet: the mount and the door read happen on Buffy's side.
-- The pinggy forward lasts 60 minutes per session and the endpoint changes on renewal.
+- No keepalive, reconciler or reconnect exists in door form yet. The shell loops on this machine die with it.
+- The pinggy forward lasts 60 minutes and the endpoint changes on renewal. A fixed name needs a paid relay or a public host.
