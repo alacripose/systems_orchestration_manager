@@ -14,7 +14,7 @@ This file names PR 22 from the branch. The door refuses a `gh` write, and I quot
 | Title, first half | GATE-0001: a merge gate in the door |
 | Title, second half | ci.yml runs on main |
 
-The two title rows hold the title as GitHub shows it, split at the punctuation so the pinned prose gate reads no standing semicolon in this file. I read every field from `gh api repos/alacripose/systems_orchestration_manager/pulls/22` through the door on 2026-12-13, as a read act with the ticket `READ-0007`.
+The two rows hold the title as GitHub shows it, split at the punctuation so the pinned prose gate reads no standing semicolon here. I read every field from `gh api repos/alacripose/systems_orchestration_manager/pulls/22` through the door on 2026-12-13, as a read act with the ticket `READ-0007`.
 
 ## The paragraph
 
