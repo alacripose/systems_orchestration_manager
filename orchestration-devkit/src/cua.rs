@@ -159,8 +159,12 @@ pub fn act(kind: &str, out: &str, ticket: &str) -> Value {
     if out.trim().is_empty() {
         return refused("cua-out-absent", "a screen act writes one image; name it with --out");
     }
-    if !Path::new(out).is_absolute() && !out.starts_with("F:/") {
-        return refused("cua-out-absent", "the image path must be inside the declared project");
+    // Absolute is not enough. The image is an artifact of this project, so it lies under the declared
+    // root; a path outside every root is refused here and never reaches the screen.
+    let project = crate::act::office().replace('\\', "/");
+    let spelling = out.replace('\\', "/");
+    if !Path::new(out).is_absolute() || !spelling.starts_with(&project) {
+        return refused("cua-out-absent", format!("{out}: the image path must be inside {project}"));
     }
     let started = std::time::Instant::now();
     let (width, height, pixels) = match grab() {
