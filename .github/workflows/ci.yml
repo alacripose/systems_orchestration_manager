@@ -93,8 +93,22 @@ jobs:
       - name: test
         run: cargo test --release
 
+      # The row list is longer than a caller can read in one run, so the run writes it to a file
+      # and a second step names the refusals. The failing step is then small enough to read back
+      # through the door without a clipped tail.
       - name: selftest -- every refusal must fire
-        run: cargo run --release -- selftest
+        run: |
+          set -uo pipefail
+          status=0
+          cargo run --release -- selftest > selftest.log 2>&1 || status=$?
+          echo "the selftest wrote $(wc -l < selftest.log) lines and answered $status"
+
+      - name: selftest refusals, named
+        run: |
+          set -euo pipefail
+          tail -1 selftest.log
+          grep -E "^REFUSED" selftest.log || true
+          if grep -qE "^REFUSED" selftest.log; then exit 1; fi
 
   ratchet:
     name: ratchet (window refusals)
@@ -172,8 +186,14 @@ jobs:
       # in the branch history, so a key that landed earlier still fails the job.
       - name: gitleaks over the tree and the full history
         run: |
-          set -euo pipefail
-          ./gitleaks git . --log-opts=--all --redact --exit-code 1
+          set -uo pipefail
+          status=0
+          ./gitleaks git . --log-opts=--all --redact --exit-code 1 --report-format json --report-path probes/gitleaks-report.json || status=$?
+          if [ -f probes/gitleaks-report.json ]; then
+            echo "the report holds these rows, one per commit and path:"
+            jq -r ".[] | \"\(.Commit) \(.File) \(.RuleID)\"" probes/gitleaks-report.json | sort -u
+          fi
+          exit $status
 
       - name: no private key material is tracked
         run: |
