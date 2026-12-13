@@ -1,14 +1,17 @@
 {
   "schema": "family.relay.endpoint/1",
-  "measured": "2026-12-12T23:05Z",
+  "measured": "2026-12-13T05:20Z",
   "admitted_key": "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOHidhWAuSetgP9cgainfAptvgZRlZ60+TgmbAyxH417 buffy-devkit-route-2026-12-12",
   "key_fingerprint_sha256": "SHA256:YQckHn9Hl8aXmtZnHFXA2cLxP9xrUTgZ6bACykmDHQM",
   "hosts": [
-    {"root": "/f", "windows": "F:/", "host": "zknck-75-166-220-98.run.pinggy-free.link", "port": 40201, "user": "buffy"},
-    {"root": "/c", "windows": "C:/", "host": "pmuwq-75-166-220-98.run.pinggy-free.link", "port": 43073, "user": "buffy"}
+    {"root": "/f", "windows": "F:/", "host": "qdgpk-75-166-220-98.run.pinggy-free.link", "port": 38831, "user": "buffy", "role": "live, renewed by a keepalive loop"},
+    {"root": "/f", "windows": "F:/", "host": "zknck-75-166-220-98.run.pinggy-free.link", "port": 40201, "user": "buffy", "role": "first session, same listener"},
+    {"root": "/c", "windows": "C:/", "host": "beuxl-75-166-220-98.run.pinggy-free.link", "port": 40883, "user": "buffy", "role": "live, renewed by a keepalive loop"},
+    {"root": "/c", "windows": "C:/", "host": "pmuwq-75-166-220-98.run.pinggy-free.link", "port": 43073, "user": "buffy", "role": "first session, same listener"}
   ],
-  "server": "rclone 1.76.1 serve sftp, loopback 127.0.0.1:2299 (F:) and :2300 (C:)",
-  "auth": "public key only, no password set, no tcp forwarding, no tunnels",
-  "relay": "pinggy tcp forward, 60 minutes per session, renewed by start-relay.ps1 which rewrites this file",
+  "server": "rclone 1.76.1 serve sftp, loopback 127.0.0.1:2299 (F:) and :2300 (C:), no LAN listener",
+  "auth": "public key only, no password set",
+  "relay": "pinggy raw TCP, 60 minutes per session; a keepalive loop reconnects and appends the new tcp:// line to logs/pinggy-f-keep.log and logs/pinggy-c-keep.log",
+  "measured_through_the_relay": "ssh handshake completes with host key bin/ssh_host_ed25519_key and answers Permission denied (password,publickey) with no key offered",
   "door": {"devkit_root": "/f/Documents/systems_orchestration_manager", "marker": "orchestration-devkit/devkit-marker.json"}
 }
