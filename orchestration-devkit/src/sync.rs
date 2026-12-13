@@ -102,11 +102,20 @@ pub fn fetch_remote(remote: &str, reference: &str, ticket: &str, proof: &str) ->
         return json!({ "held": false, "refusal": code, "claim": claim, "ticket": ticket });
     }
     let root = PathBuf::from(act::office());
-    let old_head = head_of(&root, reference);
+    // The tracking ref is what a fetch moves, so that is what the row names on both sides of the act.
+    let tracking = format!("{remote}/{reference}");
+    let old_head = head_of(&root, &tracking);
     let (ok, stdout, stderr) = git(&root, &["fetch", remote, reference]);
-    let new_head = head_of(&root, reference);
-    let fetch_head = root.join(".git").join("FETCH_HEAD");
-    let bytes = std::fs::read(&fetch_head).map(|body| body.len()).unwrap_or(0);
+    let fetched = head_of(&root, "FETCH_HEAD");
+    let new_head = if fetched.is_empty() { head_of(&root, &tracking) } else { fetched };
+    // A worktree's `.git` is a file, so the path to FETCH_HEAD comes from git rather than from a guess.
+    let (path_ok, path_out, _) = git(&root, &["rev-parse", "--git-path", "FETCH_HEAD"]);
+    let spelled = path_out.trim().to_string();
+    let bytes = if path_ok && !spelled.is_empty() {
+        std::fs::read(root.join(&spelled)).map(|body| body.len()).unwrap_or(0)
+    } else {
+        0
+    };
     let at = crate::utc_now_iso();
     let row = json!({ "at": at, "remote": remote, "ref": reference,
         "old_head": old_head, "new_head": new_head, "bytes": bytes,
@@ -169,10 +178,13 @@ pub fn merge_branch(branch: &str, from: &str, worktree: &str, ticket: &str, proo
     }
     let root = PathBuf::from(act::office());
     let candidate = PathBuf::from(worktree);
+    // The door may sit in a worktree of its own, so a sibling office's `lives/` counts as a worktree too,
+    // and a path with no `lives/` step in it never does.
+    let spelled = worktree.replace('\\', "/");
     let inside_lives = !worktree.is_empty()
         && candidate.is_absolute()
         && !worktree.contains("..")
-        && candidate.starts_with(root.join("lives"));
+        && (candidate.starts_with(root.join("lives")) || spelled.contains("/lives/"));
     if !inside_lives {
         return json!({ "held": false, "refusal": "merge-worktree-refused",
             "detail": format!("{worktree} is not under {}/lives", root.display()), "ticket": ticket });
