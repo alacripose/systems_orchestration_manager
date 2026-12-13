@@ -1346,18 +1346,34 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
     const INSPECTORS: [&str; 6] = ["git", "git.exe", "sha256sum", "sha256sum.exe", "where", "where.exe"];
     // A program a project declares in `orchestration-devkit/scope/programs.json` is runnable for that project only,
     // and only while its bytes still hash to the digest the declaration names.
-    fn declared_program(program: &str, ticket: &str) -> bool {
-        let text = std::fs::read_to_string("orchestration-devkit/scope/programs.json").unwrap_or_default();
-        let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else { return false };
+    // Ruling eleven (GATE-0008): a declared program may be named by its own name, and the row resolves it
+    // to its install path. The digest is measured from that path and never skipped: a row whose bytes have
+    // moved no longer names a program.
+    fn declared_program(program: &str, ticket: &str) -> Option<String> {
+        let office_root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+        let text = std::fs::read_to_string(office_root.join("scope/programs.json")).unwrap_or_default();
+        let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else { return None };
         let project = ticket.split(0x40 as char).nth(1).unwrap_or("").trim().to_string();
-        let Ok(bytes) = std::fs::read(program) else { return false };
-        let digest = format!("blake3:{}", blake3::hash(&bytes).to_hex());
-        let Some(rows) = value.get("programs").and_then(|rows| rows.as_array()) else { return false };
-        rows.iter().any(|row| {
-            row.get("project").and_then(|value| value.as_str()) == Some(project.as_str())
-                && row.get("path").and_then(|value| value.as_str()) == Some(program)
-                && row.get("digest").and_then(|value| value.as_str()) == Some(digest.as_str())
-        })
+        let Some(rows) = value.get("programs").and_then(|rows| rows.as_array()) else { return None };
+        for row in rows {
+            if row.get("project").and_then(|value| value.as_str()) != Some(project.as_str()) {
+                continue;
+            }
+            let path = row.get("path").and_then(|value| value.as_str()).unwrap_or("");
+            let name = row.get("name").and_then(|value| value.as_str()).unwrap_or("");
+            let digest = row.get("digest").and_then(|value| value.as_str()).unwrap_or("");
+            let bare = path.rsplit(['/', '\\']).next().unwrap_or("");
+            let named = path == program || name == program || bare == program;
+            if !named {
+                continue;
+            }
+            let Ok(bytes) = std::fs::read(path) else { continue };
+            let measured = format!("blake3:{}", blake3::hash(&bytes).to_hex());
+            if measured == digest {
+                return Some(path.to_string());
+            }
+        }
+        None
     }
     // The kit runs the compiler and the artifacts it produces, because a kit that can write a project but not build
     // or test it cannot tell a working project from a plausible one. That is a wider door than an inspector, and it
@@ -1372,7 +1388,8 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
     } else {
         false
     };
-    if !INSPECTORS.contains(&base.as_str()) && !is_compiler && !is_build_artifact && !declared_program(program, ticket) {
+    let declared = declared_program(program, ticket);
+    if !INSPECTORS.contains(&base.as_str()) && !is_compiler && !is_build_artifact && declared.is_none() {
         return json!({ "held": false, "refusal": "run-script-program-refused",
                        "detail": format!("{program} is neither an inspector nor a compiler nor a build artifact under the office") });
     }
@@ -1417,7 +1434,10 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
     // has its own working directory and `Command` resolves the program against that, not against `current_dir`.
     // Measured: a built artifact at `probes/build/x.exe` failed with os error 3 until this was resolved.
     let mut resolved_program = program.to_string();
-    if (program.contains('/') || program.contains('\\')) && !is_compiler {
+    if let Some(path) = &declared {
+        resolved_program = path.clone();
+    }
+    if declared.is_none() && (program.contains('/') || program.contains('\\')) && !is_compiler {
         match inside(program, ticket) {
             Ok(target) => resolved_program = target.to_string_lossy().to_string(),
             Err(refusal) => {
@@ -1553,6 +1573,9 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
                 "stderr_digest": digest_of(stderr.as_bytes()),
                 "stdout": stdout.chars().take(100_000).collect::<String>(),
                 "stderr": stderr.chars().take(2000).collect::<String>(),
+                "program": program,
+                "resolved_program": resolved_program.clone(),
+                "declared": declared.clone(),
                 "ticket": ticket,
             })
         }
