@@ -26,6 +26,8 @@ mod mcp;
 mod nvbridge;
 mod pad;
 mod ratchet;
+// The merge gate: the family checks, the prose pin and the ticket, before any merge.
+mod merge_gate;
 mod tree_remove;
 mod tls;
 mod page;
@@ -305,10 +307,10 @@ pub(crate) fn utc_now_iso() -> String {
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
-      const VERBS: [&str; 44] = [
+      const VERBS: [&str; 45] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash",
     "envelope", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
-    "replace", "repo-check", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
+    "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
     "drift", "life", "cua",
 ];
@@ -1307,6 +1309,31 @@ fn main() {
         // shot` reads the visible desktop once through the desktop device context, writes one image into
         // the declared project, and answers with its digest, its size and the ticket. The door opens no
         // window: the image is read, not a window.
+        Some("gate") => {
+            let mut pr: u32 = 0;
+            let mut ticket = String::new();
+            let mut repo = String::from("alacripose/systems_orchestration_manager");
+            let mut dry = false;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--pr" => pr = rest.next().and_then(|value| value.parse().ok()).unwrap_or(0),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--dry" => dry = true,
+                    _ => {}
+                }
+            }
+            if pr == 0 || ticket.is_empty() {
+                eprintln!("usage: devkit-example gate --pr <number> --ticket <id> [--repo owner/name] [--dry]");
+                std::process::exit(2);
+            }
+            let answer = merge_gate::run(pr, &ticket, &repo, dry);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("cua") => {
             let mut act_kind = String::new();
             let mut out = String::new();
