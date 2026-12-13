@@ -1421,10 +1421,9 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
         .and_then(|name| name.to_str())
         .unwrap_or(program)
         .to_lowercase();
-    const INSPECTORS: [&str; 6] = ["git", "git.exe", "sha256sum", "sha256sum.exe", "where", "where.exe"];
-    // The owner added gh as a reader of GitHub state, and the compiler refuses a second list under the
-    // same name, so the longer list carries its own name.
-    const INSPECTORS_GH: [&str; 8] = ["git", "git.exe", "sha256sum", "sha256sum.exe", "where", "where.exe", "gh", "gh.exe"];
+    // The owner policy line: gh reads GitHub state and writes nothing, and no merge passes through it.
+    // One list, because two lists of one authority drift apart, and the third copy forces the refactor.
+    const INSPECTORS: [&str; 8] = ["git", "git.exe", "sha256sum", "sha256sum.exe", "where", "where.exe", "gh", "gh.exe"];
     // A program a project declares in `orchestration-devkit/scope/programs.json` is runnable for that project only,
     // and only while its bytes still hash to the digest the declaration names.
     fn declared_program(program: &str, ticket: &str) -> bool {
@@ -1457,7 +1456,7 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
     // line below is the one line of this file that changes, because a second list of the same name is
     // refused by the compiler.
 
-    if !INSPECTORS_GH.contains(&base.as_str()) && !is_compiler && !is_build_artifact && !declared_program(program, ticket) {
+    if !INSPECTORS.contains(&base.as_str()) && !is_compiler && !is_build_artifact && !declared_program(program, ticket) {
         return json!({ "held": false, "refusal": "run-script-program-refused",
                        "detail": format!("{program} is neither an inspector nor a compiler nor a build artifact under the office") });
     }
