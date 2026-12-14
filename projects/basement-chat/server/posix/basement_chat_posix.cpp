@@ -4027,14 +4027,6 @@ static Reply handle_api_chat(const Request& request) {
         }
     }
     if (!photos.empty()) image = photos.front().uri;
-    std::string key = read_key();
-    if (key.empty()) {
-        reply.status = 503;
-        reply.body = json_error("model-key-absent",
-                                std::string("no key at ") + key_path() +
-                                    "; write the TokenRouter key there and send again");
-        return reply;
-    }
     if (!store_init()) {
         reply.status = 503;
         reply.body = json_error("store-unavailable",
@@ -4060,6 +4052,17 @@ static Reply handle_api_chat(const Request& request) {
         if (!repeats_pending_user_row(text)) store_row("user", text, std::string(), turn_id);
         photos_store(turn_id, photos);
         turn_create(turn_id, text, image);
+    }
+    // The model key is read after the words and the photos are stored, so a photo reaches the record whether or
+    // not a model is configured. Without a key the turn is settled as failed by name, and the reply says which
+    // turn holds the photos.
+    if (read_key().empty()) {
+        const std::string detail = std::string("no key at ") + key_path() +
+                                   "; the words and the photos are stored under turn " + turn_id;
+        turn_fail(turn_id, "model-key-absent", detail);
+        reply.status = 503;
+        reply.body = json_error("model-key-absent", detail);
+        return reply;
     }
     // The request ends here; the turn does not. This is the difference between a dropped connection and a lost
     // answer: the page follows /api/turn/<id>, which is a stored row, not this socket.
