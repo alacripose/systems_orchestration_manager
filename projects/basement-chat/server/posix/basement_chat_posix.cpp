@@ -1416,6 +1416,12 @@ static bool store_init() {
              "CREATE TABLE IF NOT EXISTS steering(id TEXT PRIMARY KEY, turn TEXT NOT NULL, at TEXT NOT NULL,"
              " text TEXT NOT NULL, digest TEXT NOT NULL, state TEXT NOT NULL, delivered_at TEXT, applied_at TEXT,"
              " request_digest TEXT, note TEXT);"
+             // GATE-0043: one row per photo that arrived, with the name the phone gave the file, that same
+             // name as the corpus name, the BLAKE3 of the photo's bytes and the turn or steer it came in.
+             // The phone's name and Marlowe's record read the same word, and the digest sits beside it.
+             "CREATE TABLE IF NOT EXISTS corpus_photos(seq INTEGER NOT NULL, turn TEXT NOT NULL,"
+             " name TEXT NOT NULL, corpus_name TEXT NOT NULL, digest TEXT NOT NULL, bytes INTEGER NOT NULL,"
+             " uri TEXT NOT NULL, at TEXT NOT NULL);"
              // Accounts and sessions. A password is stored only as a scrypt hash. The session cookie's token is
              // stored only as a SHA-256 hash. A reset token is printed once by the operator and stored as a hash.
              // The old desk_codes table is kept so an older store's rows stay evidence, but nothing mints a code.
@@ -2872,7 +2878,7 @@ static void store_tool_act(const std::string& record, const std::string& output,
 
 static std::string build_messages(const std::vector<std::string>& rows,
                                   const std::string& text,
-                                  const std::string& image) {
+                                  const std::vector<std::string>& images) {
     std::string out;
     bool first = true;
     if (!g_contract_text.empty()) {
@@ -2910,12 +2916,14 @@ static std::string build_messages(const std::vector<std::string>& rows,
         used += content.size();
         out += ",{\"role\":\"" + role + "\",\"content\":\"" + json_escape(content) + "\"}";
     }
-    if (image.empty()) {
+    if (images.empty()) {
         out += ",{\"role\":\"user\",\"content\":\"" + json_escape(text) + "\"}";
     } else {
-        out += ",{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"" +
-               json_escape(text) + "\"},{\"type\":\"image_url\",\"image_url\":{\"url\":\"" +
-               image + "\"}}]}";
+        out += ",{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"" + json_escape(text) + "\"}";
+        for (const std::string& uri : images) {
+            out += ",{\"type\":\"image_url\",\"image_url\":{\"url\":\"" + uri + "\"}}";
+        }
+        out += "]}";
     }
     return out;
 }
@@ -3248,6 +3256,25 @@ static std::vector<std::string> steer_drain(const std::string& turn, std::string
                         " from the commissioning user, received " + json_escape(at) +
                         ". It revises the remaining work and does not cancel this turn. Apply it before the next "
                         "consequential operation. The instruction follows: " + json_escape(text) + "\"}";
+            // The photo that arrived with this instruction goes with it, so the model reads the instruction
+            // and the photo as one act.
+            {
+                std::string parts;
+                sqlite3_stmt* pq = nullptr;
+                if (sqlite3_prepare_v2(db, "SELECT uri FROM corpus_photos WHERE turn = ? ORDER BY seq", -1, &pq,
+                                       nullptr) == SQLITE_OK) {
+                    sqlite3_bind_text(pq, 1, id.c_str(), -1, SQLITE_TRANSIENT);
+                    while (sqlite3_step(pq) == SQLITE_ROW) {
+                        if (!parts.empty()) parts += ",";
+                        parts += "{\"type\":\"image_url\",\"image_url\":{\"url\":\"" + column_text(pq, 0) + "\"}}";
+                    }
+                    sqlite3_finalize(pq);
+                }
+                if (!parts.empty()) {
+                    messages += ",{\"role\":\"user\",\"content\":[{\"type\":\"text\",\"text\":\"The photo that "
+                                "arrived with steering instruction " + json_escape(id) + "\"}," + parts + "]}";
+                }
+            }
             ids.push_back(id);
         }
         sqlite3_finalize(q);
@@ -3764,6 +3791,180 @@ static constexpr size_t kBodyCeilingBytes = 4u * 1024u * 1024u;
 // phone reads `body-too-large` instead of watching a connection close with no answer.
 enum class ReadOutcome { ok, body_too_large, malformed };
 
+// One photo of the corpus as the phone sends it: the name it gave the file, the digest of that photo's bytes,
+// and the bytes themselves. The corpus name is that same name, exactly. This harness mints no name of its
+// own, no prefix and no sequence number, so the phone and Marlowe's record read the same word.
+struct Photo {
+    std::string name, digest, uri;
+};
+
+// A data:image/ URI of one photo. The same rule judges the single `image` field and every item of `images`,
+// so one ceiling cannot differ between two readers.
+static bool image_uri_ok(const std::string& uri) {
+    if (uri.rfind("data:image/", 0) != 0 || uri.size() > kBodyCeilingBytes) return false;
+    for (size_t i = 0; i < uri.size(); ++i) {
+        const char c = uri[i];
+        if (!(isalnum(static_cast<unsigned char>(c)) || c == ':' || c == '/' || c == ';' || c == ',' ||
+              c == '+' || c == '=' || c == '-' || c == '_')) return false;
+    }
+    return uri.find(',') != std::string::npos;
+}
+
+static std::string image_uri_bytes(const std::string& uri) {
+    const size_t comma = uri.find(',');
+    return comma == std::string::npos ? std::string() : uri.substr(comma + 1);
+}
+
+// A list value read as its own text. json_field reads a string; `images` is an array, so the array is lifted
+// whole and each {…} object inside it is handed to json_field.
+static std::string json_raw_array(const std::string& document, const char* key) {
+    const std::string needle = std::string("\"") + key + "\"";
+    const size_t k = document.find(needle);
+    if (k == std::string::npos) return {};
+    size_t i = document.find(':', k + needle.size());
+    if (i == std::string::npos) return {};
+    ++i;
+    while (i < document.size() && isspace(static_cast<unsigned char>(document[i]))) ++i;
+    if (i >= document.size() || document[i] != '[') return {};
+    const size_t start = i;
+    int depth = 0;
+    bool in_string = false;
+    for (; i < document.size(); ++i) {
+        const char c = document[i];
+        if (in_string) {
+            if (c == '\\') {
+                ++i;
+                continue;
+            }
+            if (c == '"') in_string = false;
+            continue;
+        }
+        if (c == '"') {
+            in_string = true;
+        } else if (c == '[') {
+            ++depth;
+        } else if (c == ']') {
+            --depth;
+            if (depth == 0) return document.substr(start, i - start + 1);
+        }
+    }
+    return {};
+}
+
+// Reads the `images` list. The whole list is judged before anything is stored, so one bad item takes nothing
+// from the request. A photo with no name is `image-name-absent`; a photo whose bytes do not match the digest
+// the phone sent beside it is `image-digest-mismatch`.
+static bool photos_parse(const std::string& body, std::vector<Photo>& out, std::string& refusal) {
+    const std::string list = json_raw_array(body, "images");
+    if (list.empty()) return true;
+    size_t i = 0;
+    while (i < list.size()) {
+        const size_t open = list.find('{', i);
+        if (open == std::string::npos) break;
+        size_t j = open;
+        int depth = 0;
+        bool in_string = false;
+        size_t close = std::string::npos;
+        for (; j < list.size(); ++j) {
+            const char c = list[j];
+            if (in_string) {
+                if (c == '\\') {
+                    ++j;
+                    continue;
+                }
+                if (c == '"') in_string = false;
+                continue;
+            }
+            if (c == '"') {
+                in_string = true;
+            } else if (c == '{') {
+                ++depth;
+            } else if (c == '}') {
+                --depth;
+                if (depth == 0) {
+                    close = j;
+                    break;
+                }
+            }
+        }
+        if (close == std::string::npos) {
+            refusal = "image-invalid";
+            return false;
+        }
+        const std::string object = list.substr(open, close - open + 1);
+        Photo p;
+        std::string given, b64;
+        json_field(object, "name", p.name);
+        json_field(object, "blake3", given);
+        json_field(object, "b64", b64);
+        p.name = trim(p.name);
+        if (p.name.empty()) {
+            refusal = "image-name-absent";
+            return false;
+        }
+        p.uri = trim(b64);
+        if (p.uri.rfind("data:image/", 0) != 0) p.uri = "data:image/jpeg;base64," + p.uri;
+        std::string bytes;
+        if (!image_uri_ok(p.uri) || !base64_decode(image_uri_bytes(p.uri), bytes)) {
+            refusal = "image-invalid";
+            return false;
+        }
+        p.digest = blake3_hex(bytes);
+        if (!given.empty() && given != p.digest && "blake3:" + given != p.digest) {
+            refusal = "image-digest-mismatch";
+            return false;
+        }
+        out.push_back(p);
+        i = close + 1;
+    }
+    return true;
+}
+
+// One record row per photo: its name, its corpus name, its digest, its byte count and the turn it came in.
+static void photos_store(const std::string& turn, const std::vector<Photo>& photos) {
+    if (photos.empty()) return;
+    sqlite3* db = db_open();
+    if (!db) return;
+    sqlite3_stmt* q = nullptr;
+    if (sqlite3_prepare_v2(db, "INSERT INTO corpus_photos(seq, turn, name, corpus_name, digest, bytes, uri, at)"
+                               " VALUES(?,?,?,?,?,?,?,?)", -1, &q, nullptr) == SQLITE_OK) {
+        const std::string at = utc_iso();
+        int seq = 0;
+        for (const Photo& p : photos) {
+            ++seq;
+            sqlite3_bind_int(q, 1, seq);
+            sqlite3_bind_text(q, 2, turn.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_bind_text(q, 3, p.name.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_bind_text(q, 4, p.name.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_bind_text(q, 5, p.digest.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_bind_int64(q, 6, static_cast<sqlite3_int64>(image_uri_bytes(p.uri).size()));
+            sqlite3_bind_text(q, 7, p.uri.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_bind_text(q, 8, at.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_step(q);
+            sqlite3_reset(q);
+        }
+        sqlite3_finalize(q);
+    }
+    sqlite3_close(db);
+}
+
+// The photos a turn or steer carries, in the order they arrived. Read back from the store rather than held in a
+// variable, so a retry of the same turn carries the same photos.
+static std::vector<std::string> photos_uris(const std::string& turn) {
+    std::vector<std::string> uris;
+    sqlite3* db = db_open();
+    if (!db) return uris;
+    sqlite3_stmt* q = nullptr;
+    if (sqlite3_prepare_v2(db, "SELECT uri FROM corpus_photos WHERE turn = ? ORDER BY seq", -1, &q, nullptr) ==
+        SQLITE_OK) {
+        sqlite3_bind_text(q, 1, turn.c_str(), -1, SQLITE_TRANSIENT);
+        while (sqlite3_step(q) == SQLITE_ROW) uris.push_back(column_text(q, 0));
+        sqlite3_finalize(q);
+    }
+    sqlite3_close(db);
+    return uris;
+}
+
 static Reply handle_api_chat(const Request& request) {
     Reply reply;
     g_chats.fetch_add(1);
@@ -3805,23 +4006,27 @@ static Reply handle_api_chat(const Request& request) {
     }
     std::string image;
     json_field(request.body, "image", image);
-    if (!image.empty()) {
-        // The same 4 MB register the request reader holds. One number, two readers.
-        bool ok = image.rfind("data:image/", 0) == 0 && image.size() <= kBodyCeilingBytes;
-        for (size_t i = 0; ok && i < image.size(); ++i) {
-            char c = image[i];
-            if (!(isalnum(static_cast<unsigned char>(c)) || c == ':' || c == '/' || c == ';' || c == ',' ||
-                  c == '+' || c == '=' || c == '-' || c == '_')) ok = false;
-        }
-        if (ok && image.find(',') == std::string::npos) ok = false;
-        if (!ok) {
+    if (!image.empty() && !image_uri_ok(image)) {
+        reply.status = 400;
+        reply.body = json_error("image-invalid",
+                                std::string("an image must be a data:image/ URI of ") +
+                                    std::to_string(kBodyCeilingBytes) + " bytes or fewer");
+        return reply;
+    }
+    // Several photos in one request. The list is judged whole before anything is stored, so a refused item
+    // takes nothing from the request.
+    std::vector<Photo> photos;
+    {
+        std::string refusal;
+        if (!photos_parse(request.body, photos, refusal)) {
             reply.status = 400;
-            reply.body = json_error("image-invalid",
-                                    std::string("an image must be a data:image/ URI of ") +
-                                        std::to_string(kBodyCeilingBytes) + " bytes or fewer");
+            reply.body = json_error(refusal.c_str(), refusal == "image-name-absent"
+                                                  ? "every photo carries the name the phone gave the file"
+                                                  : "an item of images is not a photo this harness accepts");
             return reply;
         }
     }
+    if (!photos.empty()) image = photos.front().uri;
     std::string key = read_key();
     if (key.empty()) {
         reply.status = 503;
@@ -3853,6 +4058,7 @@ static Reply handle_api_chat(const Request& request) {
         }
     } else {
         if (!repeats_pending_user_row(text)) store_row("user", text, std::string(), turn_id);
+        photos_store(turn_id, photos);
         turn_create(turn_id, text, image);
     }
     // The request ends here; the turn does not. This is the difference between a dropped connection and a lost
@@ -4306,7 +4512,7 @@ static void turn_body(const std::string& turn_id) {
         if (json_field(row, "request_id", request_id) && request_id == turn_id) continue;
         rows_for_model.push_back(row);
     }
-    std::string messages = build_messages(rows_for_model, text, image);
+    std::string messages = build_messages(rows_for_model, text, photos_uris(turn_id));
     // Test-only: a probe can read exactly what the model was sent, to show that the civilian decoration in a
     // stored tool row is not folded back into its history. The served unit never sets the variable.
     if (getenv("BASEMENT_CHAT_DUMP")) {
@@ -4895,6 +5101,18 @@ static Reply route(const Request& request) {
         json_field(request.body, "steer", steer_id);
         json_field(request.body, "text", text);
         text = trim(text);
+        // A steer carries a photo the same way a turn does: the same list, the same names, the same refusals.
+        std::vector<Photo> photos;
+        {
+            std::string refusal;
+            if (!photos_parse(request.body, photos, refusal)) {
+                reply.status = 400;
+                reply.body = json_error(refusal.c_str(), refusal == "image-name-absent"
+                                                      ? "every photo carries the name the phone gave the file"
+                                                      : "an item of images is not a photo this harness accepts");
+                return reply;
+            }
+        }
         if (!turn_id_ok(steer_id)) {
             reply.status = 400;
             reply.body = json_error("steer-key-invalid", "send {\"steer\":\"st-<id>\",\"text\":\"…\"}");
@@ -4941,6 +5159,7 @@ static Reply route(const Request& request) {
             reply.body = json_error("steer-store-failed", "the instruction could not be stored");
             return reply;
         }
+        photos_store(steer_id, photos);
         SteerRow row;
         steer_load(steer_id, row);
         reply.body = steer_ack(row, false);
@@ -5438,6 +5657,31 @@ static Reply route(const Request& request) {
             return reply;
         }
         reply.body = "{\"plane\":\"" + json_escape(plane) + "\",\"rows\":" + plane_read(plane, 50) + "}";
+        return reply;
+    }
+    // GATE-0043: the photos that arrived, as the record holds them. One row per photo with its name, its corpus
+    // name, its digest, its byte count and the turn it came in, so the record is readable without opening SQLite.
+    if (request.method == "GET" && request.path == "/api/corpus") {
+        std::string rows;
+        sqlite3* db = db_open();
+        if (db) {
+            sqlite3_stmt* q = nullptr;
+            if (sqlite3_prepare_v2(db, "SELECT seq, turn, name, corpus_name, digest, bytes, at FROM corpus_photos"
+                                       " ORDER BY rowid DESC LIMIT 50", -1, &q, nullptr) == SQLITE_OK) {
+                while (sqlite3_step(q) == SQLITE_ROW) {
+                    if (!rows.empty()) rows += ",";
+                    rows += "{\"seq\":" + std::to_string(sqlite3_column_int(q, 0)) + ",\"turn\":\"" +
+                            json_escape(column_text(q, 1)) + "\",\"name\":\"" + json_escape(column_text(q, 2)) +
+                            "\",\"corpus_name\":\"" + json_escape(column_text(q, 3)) + "\",\"blake3\":\"" +
+                            json_escape(column_text(q, 4)) + "\",\"bytes\":" +
+                            std::to_string(sqlite3_column_int64(q, 5)) + ",\"at\":\"" +
+                            json_escape(column_text(q, 6)) + "\"}";
+                }
+                sqlite3_finalize(q);
+            }
+            sqlite3_close(db);
+        }
+        reply.body = "{\"held\":true,\"photos\":[" + rows + "]}";
         return reply;
     }
     if (request.method == "POST" && request.path == "/api/chat") return handle_api_chat(request);

@@ -10,13 +10,11 @@ name: family gates
 #   path-rule       no tracked act script carries a C: or temp path the register forbids
 #   write-door      a changed project source file has a door receipt
 
+# Every pull request runs the gates, whatever branch it comes from or targets. The old trigger named one
+# branch, so a pull request against main started no job at all and there was nothing to merge on.
 on:
   push:
-    branches:
-      - fbdh-002-desk-session-collab-origin
   pull_request:
-    branches:
-      - fbdh-002-desk-session-collab-origin
 
 permissions:
   contents: read
