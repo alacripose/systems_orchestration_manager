@@ -16,15 +16,6 @@ const soundButton = document.getElementById('sound');
 const accountButton = document.getElementById('account');
 const signoutButton = document.getElementById('signout');
 
-// The header carries the signed-in account, filled from GET /api/me (a signed request). It never shows the
-// machine's user or host: the footer names the machine separately.
-const whoLine = document.createElement('p');
-whoLine.id = 'who';
-whoLine.className = 'who';
-whoLine.hidden = true;
-document.querySelector('.title').appendChild(whoLine);
-let me = null;
-
 let busy = false;
 // The turn this page is following. While it is running, a new message is a steering instruction for this turn,
 // not a queued message and not a new turn.
@@ -42,6 +33,7 @@ const auditTrail = { chimes: [], states: [] };
 window.__basement = auditTrail;
 let modelName = '';
 let pendingImage = '';
+let pendingImages = [];
 const painted = new Set();
 
 // A tool row is the harness acting, not something the model said: it is drawn as one monospace line with
@@ -145,12 +137,10 @@ function liveDrop() {
 
 function setBusy(value) {
   busy = value;
-  // A running turn still takes a steering instruction, so the compose field and this control stay usable.
-  send.disabled = false;
-  input.disabled = false;
-  send.textContent = value ? 'Steer' : 'Send';
+  send.disabled = value;
+  input.disabled = value;
+  send.textContent = value ? 'Thinking' : 'Send';
   send.setAttribute('aria-busy', value ? 'true' : 'false');
-  send.setAttribute('aria-label', value ? 'Send a steer to this turn' : 'Message');
   const line = document.getElementById('busy');
   if (line) line.hidden = !value;
   // The waiting line takes height from the log (both are flex items in a fixed-height shell), so showing it
@@ -299,9 +289,9 @@ async function paintEvents(turn) {
     if (event.seq > lastEventSeq) lastEventSeq = event.seq;
     if (event.status === 'running') openEvent = event;
     else if (openEvent && event.id === openEvent.id) openEvent = null;
-    // A row carries the civilian the store recorded. The page never hides a name because the civilian did not
-    // state one: no name is not a reason to drop the speaker from its own row.
-    const who = event.civilian || '';
+    // The harness does not name the civilian and does not put a model name in its place. A row carries a name
+    // only when the civilian states one; otherwise it starts with the state.
+    const who = event.civilian && event.civilian !== 'basement-chat-civilian' ? event.civilian : '';
     const lead = who ? who + ' · ' : '';
     const feeling = event.feeling ? ' · feeling: ' + event.feeling + ' (' + (event.feeling_family || '') + ')' : '';
     const feelingEnd = event.feeling_end ? ' · ' + event.feeling_end + ' (' + (event.feeling_end_family || '') + ')' : '';
@@ -350,6 +340,12 @@ async function readJson(response) {
   try { return JSON.parse(text); } catch (error) { return { detail: text.slice(0, 400) }; }
 }
 
+// The one number, copied from the server register: a request body over 4 MB is refused with its byte
+// count. The picture is shrunk here until it fits, so the phone sends a body the server accepts. The file
+// the person chose is only read: the original never leaves the phone.
+const BODY_CEILING = 4 * 1024 * 1024;
+const PICTURE_BUDGET = BODY_CEILING - 64 * 1024;
+
 function downscale(file) {
   return new Promise(function (resolve, reject) {
     const reader = new FileReader();
@@ -358,16 +354,26 @@ function downscale(file) {
       const img = new Image();
       img.onerror = function () { reject(new Error('could not decode the picture')); };
       img.onload = function () {
-        // The model route answers a small picture in seconds and a 300 KB one in minutes, and
-        // sometimes with nothing at all. 1024 px at 0.75 stays legible for labels and keeps the
-        // whole request near 350 KB, which is the band the 2026-12-08 13:27 turn answered from.
-        const limit = 1024;
-        const scale = Math.min(1, limit / Math.max(img.width, img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width * scale);
-        canvas.height = Math.round(img.height * scale);
-        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', 0.75));
+        // 1024 px at 0.75 stays legible for labels and keeps a phone photo near 350 KB. A photo that still
+        // does not fit drops the quality first and then the pixels, until the data URI fits the budget.
+        let limit = 1024;
+        for (let attempt = 0; attempt < 9; attempt += 1) {
+          const scale = Math.min(1, limit / Math.max(img.width, img.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const quality = attempt < 3 ? 0.75 : Math.max(0.35, 0.75 - 0.08 * (attempt - 2));
+          const data = canvas.toDataURL('image/jpeg', quality);
+          if (data.length <= PICTURE_BUDGET) {
+            systemLine(file.name + ' went at ' + canvas.width + 'x' + canvas.height + ' and ' + data.length +
+              ' bytes, from ' + file.size + ' bytes on the phone.', 'picture-shrunk', 'quiet');
+            resolve(data);
+            return;
+          }
+          limit = Math.round(limit * 0.75);
+        }
+        reject(new Error('it stays over ' + PICTURE_BUDGET + ' bytes after shrinking'));
       };
       img.src = String(reader.result);
     };
@@ -379,8 +385,7 @@ async function identity() {
   const response = await fetch('/identity.json', { cache: 'no-store' });
   if (!response.ok) throw new Error('identity ' + response.status);
   const data = await readJson(response);
-  originLine.textContent = 'machine ' + (data.origin || location.host);
-  originLine.title = 'The machine address. This is not the signed-in account.';
+  originLine.textContent = data.origin || location.host;
   if (data.fingerprint_sha256) {
     printLine.textContent = data.fingerprint_sha256.slice(0, 16);
     printLine.title = 'Certificate SHA-256: ' + data.fingerprint_sha256;
@@ -388,7 +393,7 @@ async function identity() {
   return data;
 }
 
-// The chat belongs to the account on this machine, not a public post. A browser with no live session goes to the account page;
+// The chat is the owner's desk, not a public post. A browser with no live session goes to the account page;
 // it is never asked for a startup code, and no sign-in markup is built here. The session cookie is the only
 // thing this page presents, and the server checks it on every read and write.
 function goSignIn() {
@@ -492,11 +497,14 @@ async function submitTurn(body) {
       if (!response.ok) {
         const refused = new Error(data.detail || data.error || ('chat ' + response.status));
         refused.code = data.error;
+        // A body over the ceiling will not shrink by being sent again, so the byte count is shown at once.
+        refused.final = response.status === 413;
         throw refused;
       }
       return data;
     } catch (error) {
       lastError = error;
+      if (error.final) throw error;
       // A dropped response does not mean a dropped turn: the words may be stored and the model already working.
       // Ask the server whether it holds the turn before anything is sent again.
       const held = await turnRow(body.turn).catch(function () { return 'unknown'; });
@@ -562,7 +570,9 @@ async function sendText(text) {
       const response = await fetch('/api/turn/' + encodeURIComponent(target) + '/steer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ steer: id, text: clean })
+        // A steer carries a picture now, so a correction mid-turn can show rather than tell.
+        body: JSON.stringify(pendingImage ? { steer: id, text: clean, image: pendingImage }
+                                        : { steer: id, text: clean })
       });
       const data = await readJson(response);
       if (!response.ok) throw new Error(data.error || data.code || ('steer ' + response.status));
@@ -699,12 +709,19 @@ input.addEventListener('input', function () {
 });
 
 fileInput.addEventListener('change', async function () {
-  const chosen = fileInput.files && fileInput.files[0];
-  if (!chosen) return;
+  // Several photos in one act. Each one is shrunk on this phone and the originals stay here. The preview
+  // shows the first; the count is stated so a phone that selected four is not silently sending one.
+  const chosen = Array.prototype.slice.call(fileInput.files || []);
+  if (!chosen.length) return;
   try {
-    pendingImage = await downscale(chosen);
+    pendingImages = [];
+    for (const file of chosen) pendingImages.push(await downscale(file));
+    pendingImage = pendingImages[0] || '';
     attachmentImg.src = pendingImage;
     attachment.hidden = false;
+    if (pendingImages.length > 1) {
+      systemLine(pendingImages.length + ' pictures are attached.', 'pictures-attached', 'quiet');
+    }
     input.focus();
   } catch (error) {
     systemLine('The picture could not be attached: ' + error.message);
@@ -728,23 +745,6 @@ clear.addEventListener('click', async function () {
   if (response.ok) { await history(); stateLine.textContent = modelName || 'ready'; }
 });
 
-// The account is the session's account, read from the server. A page loaded with no live session does not
-// guess one and does not fall back to a machine or desk name.
-async function account() {
-  try {
-    const response = await fetch('/api/me', { cache: 'no-store' });
-    if (!response.ok) { me = null; whoLine.hidden = true; return null; }
-    me = await readJson(response);
-    whoLine.textContent = 'Account ' + me.username + ' · ' + me.role;
-    whoLine.hidden = false;
-    return me;
-  } catch (error) {
-    me = null;
-    whoLine.hidden = true;
-    return null;
-  }
-}
-
 // Account controls live in the app, not on a help page: the owner changes the password and signs out here.
 function accountPanel() {
   if (document.getElementById('account-panel')) return;
@@ -753,10 +753,6 @@ function accountPanel() {
   card.dataset.contour = 'card';
   const body = el('div', 'body');
   body.appendChild(el('strong', null, 'Account'));
-  body.appendChild(el('p', null, me ? 'Signed in as ' + me.username + ' (' + me.role + ').'
-    : 'No account is signed in.'));
-  body.appendChild(el('p', 'stamp', 'Machine: ' +
-    (originLine.textContent || location.host).replace(/^machine /, '')));
   body.appendChild(el('p', null, 'Change the password for this account.'));
   const current = el('input');
   current.type = 'password';
@@ -829,8 +825,6 @@ if (signoutButton) signoutButton.addEventListener('click', async function () {
   } catch (error) {
     // The redirect below is the point: the server has already had its chance to revoke the row.
   }
-  me = null;
-  whoLine.hidden = true;
   location.assign('/sign-in');
 });
 
@@ -852,8 +846,6 @@ async function boot() {
   try {
     stateLine.textContent = 'reading identity';
     await soon(identity(), 8000, 'identity');
-    stateLine.textContent = 'reading account';
-    await soon(account(), 8000, 'account');
     stateLine.textContent = 'reading health';
     const health = await soon(fetch('/health', { cache: 'no-store' }).then(readJson), 8000, 'health');
     modelName = health.model || '';
@@ -862,7 +854,7 @@ async function boot() {
     if (loaded === false) return;
     // The label names the model the token asks for. A missing key is only ever stated after the server refuses
     // a send for that reason: a health flag read once at boot is not evidence, and painting "no model key" from
-    // it told the owner their key was gone while every request was working.
+    // it told the owner his key was gone while every request was working.
     stateLine.textContent = modelName || 'model unknown';
     soundLabel();
     await eventCatchUp();

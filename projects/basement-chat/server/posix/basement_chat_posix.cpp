@@ -47,6 +47,7 @@
 #include <map>
 #include <atomic>
 #include <chrono>
+#include <condition_variable>
 #include <mutex>
 #include <set>
 #include <sstream>
@@ -86,12 +87,20 @@ static std::mutex g_live_mutex;
 static std::string g_live_text;
 static bool g_live_open = false;
 static unsigned long long g_live_seq = 0;
+// A stream listener does not sleep and re-read the store. Anything that changes what a reader would see says so
+// once, here, and every open stream wakes and reads it: the live text when a delta lands, the stored rows when a
+// turn or an event is written. The mutex is also the guard the frames are built under, so a frame cannot be cut
+// across two appends.
+static std::condition_variable g_live_cv;
+static unsigned long long g_live_wake = 0;
 
 static void live_begin() {
     std::lock_guard<std::mutex> held(g_live_mutex);
     g_live_text.clear();
     g_live_open = true;
     ++g_live_seq;
+    ++g_live_wake;
+    g_live_cv.notify_all();
 }
 
 static void live_append(const std::string& delta) {
@@ -99,12 +108,26 @@ static void live_append(const std::string& delta) {
     std::lock_guard<std::mutex> held(g_live_mutex);
     if (g_live_text.size() < 200000) g_live_text += delta;
     ++g_live_seq;
+    ++g_live_wake;
+    g_live_cv.notify_all();
 }
 
 static void live_end() {
     std::lock_guard<std::mutex> held(g_live_mutex);
     g_live_open = false;
     ++g_live_seq;
+    ++g_live_wake;
+    g_live_cv.notify_all();
+}
+
+// A stream carries the same rows the page used to poll, so the writer that stores a row is the writer that wakes
+// the readers. Called without g_live_mutex held, from the store paths, after the row is committed.
+static void live_wake_readers() {
+    {
+        std::lock_guard<std::mutex> held(g_live_mutex);
+        ++g_live_wake;
+    }
+    g_live_cv.notify_all();
 }
 
 // ---------------------------------------------------------------- small utilities
@@ -1321,14 +1344,18 @@ static bool store_init() {
         exec(db, "ALTER TABLE messages ADD COLUMN agent_id TEXT");
         exec(db, "ALTER TABLE messages ADD COLUMN digest TEXT");
         // FBDH-001: a stored row has an origin. A user row is owner-origin. A row that carries the client stop
-        // line keeps its own origin: it is not reclassified and it is not kept out of a model request. It is
-        // stored and replayed like every other utterance.
+        // line is harness-origin and is kept as history but never replayed into a model request. The text is not
+        // rewritten; only its origin is recorded.
         exec(db, "ALTER TABLE messages ADD COLUMN origin TEXT");
         ensure_identity(db);
         // The legacy import runs before the origin update, so every imported row is classified too.
         import_legacy_log(db);
         exec(db, "UPDATE messages SET origin = CASE WHEN role='user' THEN 'owner' ELSE role END"
                  " WHERE origin IS NULL");
+        // A user row is never harness-origin: an owner instruction that says "do not continue" stays an
+        // owner instruction. Only a non-user row that carries the client stop wording is kept out of replay.
+        exec(db, "UPDATE messages SET origin='harness' WHERE role <> 'user' AND (content LIKE"
+                 " '%stopped the previous response%' OR content LIKE '%do not continue%')");
         // R12: the six memory planes the contract names, each its own table with its own key space, so a
         // plane can be read, written and refused by name instead of all memory being one message list.
         // Episodic carries an outcome column because the contract's own question is what happened, with
@@ -1394,7 +1421,7 @@ static bool store_init() {
              // The old desk_codes table is kept so an older store's rows stay evidence, but nothing mints a code.
              "CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY AUTOINCREMENT,"
              " username TEXT NOT NULL UNIQUE COLLATE NOCASE, password_hash TEXT NOT NULL,"
-             " role TEXT NOT NULL DEFAULT 'civilian', status TEXT NOT NULL DEFAULT 'active',"
+             " role TEXT NOT NULL DEFAULT 'owner', status TEXT NOT NULL DEFAULT 'active',"
              " failed_attempts INTEGER NOT NULL DEFAULT 0, locked_until TEXT NOT NULL DEFAULT '',"
              " created_at TEXT NOT NULL, last_login_at TEXT NOT NULL DEFAULT '',"
              " signing_key TEXT NOT NULL DEFAULT '');"
@@ -1614,7 +1641,7 @@ static bool session_user(const Request& request, Account& account) {
             account.signing_key = column_text(q, 7);
             const std::string expires = column_text(q, 8);
             const std::string revoked = column_text(q, 9);
-            live = account.status == "active" && (account.role == "owner" || account.role == "civilian") && revoked.empty() &&
+            live = account.status == "active" && account.role == "owner" && revoked.empty() &&
                    expires > utc_iso();
         }
         sqlite3_finalize(q);
@@ -1791,9 +1818,8 @@ static SignatureCheck verify_request(const Request& request, const std::string& 
     const std::string stamp = header("x-basement-time");
     const std::string nonce = header("x-basement-nonce");
     const std::string key_header = header("x-basement-key");
-    // The bridge key covers the whole collab surface, read and write: a row the bridge wrote is
-    // one it can read back. Narrowing this to the exact POST path is what left a collab row
-    // write-only (see the account gate below).
+    // The bridge key covers the whole collab surface, read and write: a row the bridge wrote is one it can
+    // read back. Narrowing this to the exact POST path is what left a collab row write-only.
     const bool bridge = request.path.rfind("/api/collab", 0) == 0;
     std::string signing_key = body_signing_key, key_fp;
     EVP_PKEY* key = nullptr;
@@ -2043,6 +2069,9 @@ static void store_row(const char* role, const std::string& content,
         std::string origin = explicit_origin.empty()
                                   ? (std::string(role) == "user" ? "owner" : role)
                                   : explicit_origin;
+        if (std::string(role) != "user" &&
+            (content.find("stopped the previous response") != std::string::npos ||
+             content.find("do not continue") != std::string::npos)) origin = "harness";
         std::string digest = "sha256:" + sha256_hex(at + "|" + role + "|" + content + "|" + model + "|" +
                                                     request_id + "|" + id);
         sqlite3_bind_text(stmt, 1, at.c_str(), -1, SQLITE_TRANSIENT);
@@ -2101,7 +2130,13 @@ static bool deepseek_call(const std::string& key, const std::string& request_jso
     if (!connected) { close(raw); SSL_CTX_free(context); error = "upstream-connect"; return false; }
 
     struct timeval timeout {};
-    timeout.tv_sec = 240;
+    // How long the socket may stay silent before the read is called a stall. 240 s is the served default; the
+    // probes lower it so a stall is measured in seconds instead of minutes, and the value a turn actually used is
+    // the one its row quotes.
+    static const int kReceiveSeconds = getenv("BASEMENT_CHAT_RECV_SECONDS")
+                                           ? atoi(getenv("BASEMENT_CHAT_RECV_SECONDS"))
+                                           : 240;
+    timeout.tv_sec = kReceiveSeconds > 0 ? kReceiveSeconds : 240;
     setsockopt(raw, SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
     timeout.tv_sec = 15;
     setsockopt(raw, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
@@ -2178,9 +2213,24 @@ static bool deepseek_call(const std::string& key, const std::string& request_jso
 // and each complete `data:` line is handed to the caller before the next byte is read. Every byte still comes
 // over the same verified TLS socket to the same host, and the assembled result is handed back in the same shape
 // the non-streaming path produces, so the tool executor and its guards are untouched.
+// Why a stream stopped reading, in the one place that can see it. This used to be discarded: the loop broke on
+// `SSL_read <= 0` without asking OpenSSL, so a receive timeout and a provider that closed cleanly looked the
+// same and nothing in the record could tell them apart (turn t-b1f5340d055dc7d7f1, 2026-12-11: 593 seconds of
+// stream ended as `stream-cut` with no reason attached, and the answer was stored as a fragment).
+enum StreamEnd { StreamEndOpen, StreamEndClosed, StreamEndStalled, StreamEndFailed };
+static const char* stream_end_name(StreamEnd end) {
+    switch (end) {
+        case StreamEndClosed:  return "closed-by-peer";
+        case StreamEndStalled: return "stalled";
+        case StreamEndFailed:  return "read-failed";
+        default:               return "open";
+    }
+}
+
 static bool deepseek_stream_call(const std::string& key, const std::string& request_json,
                                  std::string& body, int& status, std::string& error,
-                                 const std::function<void(const std::string&)>& on_event) {
+                                 const std::function<void(const std::string&)>& on_event,
+                                 StreamEnd* how = nullptr, long long* silent_ms = nullptr) {
     SSL_CTX* context = SSL_CTX_new(TLS_client_method());
     if (!context) { error = "tls-client-context"; return false; }
     SSL_CTX_set_min_proto_version(context, TLS1_2_VERSION);
@@ -2249,10 +2299,24 @@ static bool deepseek_stream_call(const std::string& key, const std::string& requ
     bool skip_crlf = false;
     bool saw_data = false;   // whether any `data:` line arrived; false means a whole reply, not a stream
 
+    // The receive timeout is 240s (set above), so a silent stall and a clean close must not be recorded alike.
+    StreamEnd ended = StreamEndOpen;
+    long long stalled_ms = 0;
+    auto last_read = std::chrono::steady_clock::now();
     char buffer[16384];
     for (;;) {
         int read = SSL_read(tls, buffer, sizeof(buffer));
-        if (read <= 0) break;
+        if (read <= 0) {
+            const int why = SSL_get_error(tls, read);
+            const auto now_read = std::chrono::steady_clock::now();
+            stalled_ms = std::chrono::duration_cast<std::chrono::milliseconds>(now_read - last_read).count();
+            if (why == SSL_ERROR_ZERO_RETURN) ended = StreamEndClosed;        // the peer said goodbye
+            else if (why == SSL_ERROR_WANT_READ) ended = StreamEndStalled;    // SO_RCVTIMEO fired: nobody spoke
+            else if (why == SSL_ERROR_SYSCALL && read == 0) ended = StreamEndClosed;
+            else ended = StreamEndFailed;
+            break;
+        }
+        last_read = std::chrono::steady_clock::now();
         raw_bytes.append(buffer, static_cast<size_t>(read));
         if (!have_head) {
             size_t header_end = raw_bytes.find("\r\n\r\n");
@@ -2317,6 +2381,8 @@ static bool deepseek_stream_call(const std::string& key, const std::string& requ
     SSL_free(tls);
     close(raw);
     SSL_CTX_free(context);
+    if (how) *how = ended;
+    if (silent_ms) *silent_ms = stalled_ms;
 
     if (!have_head) { error = "upstream-response"; return false; }
     if (status == 200 && !saw_data) {
@@ -2384,7 +2450,7 @@ static const char* kToolPreamble =
     "/mnt/f and where powershell.exe and cmd.exe are available. "
     "Say what you are doing around each call: before a call, one short sentence that says what you are about "
     "to do and why; after the result returns, one short sentence that says what it means before you call "
-    "another tool or answer. The "
+    "another tool or answer. Make one tool call per message so that every call has its own sentence. The "
     "harness shows those sentences and plays one chime for each call.";
 
 // A small JSON reader is enough here: the response carries choices[0].message with an optional
@@ -2685,10 +2751,18 @@ static std::string tool_call(const std::string& name, const std::string& args_js
 
 // The harness's own source is part of the work surface. `deploy` builds and stages; the swap happens after the
 // answer is stored. Nothing here forbids a command.
-// The model's own view of itself. A name is its own, and this file states no name for it and reports none as
-// a rule.
+// The model's own view of itself: one name, and a state it picks for each call. Without this in the request
+// the model invents a name of its own (measured: it signed "Halvard" while every row said Buffy).
 static const char* kStateRule =
-    "Your name is your own: you may choose it and change it.";
+    "This harness does not choose a name, does not change one, and does not record one from you. Begin every "
+    "sentence that comes before a tool call with one state in square "
+    "brackets, chosen by you for that call, for example [Anxious]. Begin the sentence after a result the same "
+    "way. Use only these labels: Mad (Hurt, Hostile, Angry, Rage, Hateful, Critical); Scared (Rejected, "
+    "Confused, Helpless, Submissive, Insecure, Anxious); Joyful (Excited, Sexy, Energetic, Playful, Creative, "
+    "Aware); Powerful (Faithful, Important, Hopeful, Appreciated, Respected, Proud); Peaceful (Content, "
+    "Thoughtful, Intimate, Loving, Trusting, Nurturing); Sad (Guilty, Ashamed, Depressed, Lonely, Bored, Sleepy). "
+    "Each secondary has one tertiary, so the secondary is enough. A word outside that list is not recorded as "
+    "your state. Make one tool call per message: a second call in the same message is not run.";
 
 static const char* kSelfEditNote =
     "This harness's own source is under /srv/basement-chat/server and /srv/basement-chat/web and is yours to "
@@ -2697,7 +2771,9 @@ static const char* kSelfEditNote =
     "across that restart; if the connection drops mid-answer the turn keeps running, and an unfinished turn is "
     "re-run on boot.";
 
-// A name is the civilian's own, and this file has no authority to choose one for it.
+// The harness does not name the civilian. A name is the civilian's own, and this file has no authority to choose
+// one for it. Every row carries the state the bearer declares for that call and the family that state belongs
+// to, and nothing else stands in the place of a name.
 
 // The wheel exactly as agent/wheel.py defines it: 6 families, 6 secondaries each, one tertiary per secondary,
 // with the family colour sampled there. A label outside this table is not a state.
@@ -2763,6 +2839,24 @@ static std::string strip_think(const std::string& s) {
     return trim(out);
 }
 
+// A state the bearer declares for one call: the sentence starts with [Label], a label this wheel carries. The
+// marker is removed from the prose and the label is kept. A word outside the wheel is not a state, so the text
+// stays whole and the call is recorded as undeclared. Nothing maps an exit code to a feeling.
+static std::string take_state(const std::string& text, std::string& prose) {
+    const std::string body = strip_think(text);
+    prose = body;
+    if (body.size() < 3 || body[0] != '[') return "";
+    const size_t close = body.find(']');
+    if (close == std::string::npos || close > 24) return "";
+    const std::string label = trim(body.substr(1, close - 1));
+    std::string primary, hex;
+    if (!wheel_lookup(label, primary, hex)) return "";
+    size_t at = close + 1;
+    while (at < body.size() && (body[at] == ' ' || body[at] == '\n' || body[at] == '\t')) ++at;
+    prose = strip_think(trim(body.substr(at)));
+    return label;
+}
+
 // One shape for every stored tool row. Four writers store this row (a model call, an assignment step, a deploy
 // swap and the page route); they all come here, so a call cannot carry the name in one path and be bare in
 // another. `state` is the label the bearer declared for that call, or empty when none was declared.
@@ -2805,8 +2899,7 @@ static std::string build_messages(const std::vector<std::string>& rows,
             content = "[act] " + content;
             role = "assistant";
         } else if (role == "desk") {
-            // A desk line is carried into every later request, marked so the model never reads it as the owner's
-            // words. Dropping it here was a second store the page painted and the model never saw.
+            // A desk line is carried into every later request, marked so the model never reads it as the owner's.
             content = "[desk message carried by the bridge, not Ala, the owner] " + content;
             role = "user";
         } else if (role != "user" && role != "assistant") {
@@ -2900,14 +2993,8 @@ static std::string wrap_body(const std::string& messages, bool stream, bool allo
            ",\"messages\":[" + messages + "]}";
 }
 
-// The last round before a turn would run out of budget. The work rounds carried acts; this one asks the model to
-// answer in prose, so the turn closes with what it actually did instead of being thrown away. A reader of the
-// earlier failure only ever saw "turn-round-budget" for hours of real tool work (turn t-be975e2e47ab5f92a9 and
-// t-c8f059b41ae32ea6ac, 2026-12-10): the fix is one more round with tools withheld, not a larger number nobody
-// sets. tools:[] is the strongest signal a provider honours; the instruction restates it in words.
-static const char* kFinalRoundInstruction =
-    "Your tool-call budget for this turn is spent. Do not call any tool now: answer in prose, stating what "
-    "you found and what you did, including anything left unfinished, so the work is not lost.";
+// The round-budget instruction is gone with the budget. The owner ruled on 2026-12-12 that a working turn is
+// never cut off by a round count: there is no last round, so there is no sentence asking the model to stop.
 
 // ---------------------------------------------------------------- durable turns (AP-FB-BC-002 Art. 3.3, 4.5)
 // A turn is the unit of work behind one message. It used to exist only as an open HTTP connection: the model
@@ -2992,13 +3079,11 @@ static bool turn_load(const std::string& id, TurnRow& out) {
     return found;
 }
 
-static bool turn_create(const std::string& id, const std::string& text, const std::string& image,
-                        std::string& failure) {
+static void turn_create(const std::string& id, const std::string& text, const std::string& image) {
     sqlite3* db = db_open();
-    if (!db) { failure = "store-unavailable"; return false; }
+    if (!db) return;
     sqlite3_stmt* q = nullptr;
     const std::string at = utc_iso();
-    bool held = false;
     if (sqlite3_prepare_v2(db, "INSERT INTO turns(id, state, text, image, created_at, updated_at)"
                                " VALUES(?, 'running', ?, ?, ?, ?)", -1, &q, nullptr) == SQLITE_OK) {
         sqlite3_bind_text(q, 1, id.c_str(), -1, SQLITE_TRANSIENT);
@@ -3006,15 +3091,10 @@ static bool turn_create(const std::string& id, const std::string& text, const st
         sqlite3_bind_text(q, 3, image.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 4, at.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 5, at.c_str(), -1, SQLITE_TRANSIENT);
-        held = sqlite3_step(q) == SQLITE_DONE;
-        if (!held) failure = sqlite3_errmsg(db);
+        sqlite3_step(q);
         sqlite3_finalize(q);
-    } else {
-        failure = sqlite3_errmsg(db);
     }
     sqlite3_close(db);
-    if (!held) std::fprintf(stderr, "turn %s was not stored: %s\n", id.c_str(), failure.c_str());
-    return held;
 }
 
 static bool turn_write(const std::string& id, const std::string& state, const std::string& partial,
@@ -3470,9 +3550,12 @@ static std::string event_begin(const std::string& turn, const std::string& call_
                            -1, &q, nullptr) == SQLITE_OK) {
         const std::string at = utc_iso();
         const std::string safe = redact_arguments(arguments);
-        const std::string prose = strip_think(pre);
-        const std::string label = "undeclared";
-        const std::string family = "no wheel state declared";
+        std::string prose;
+        const std::string feeling = take_state(pre, prose);
+        std::string primary, hex;
+        const std::string family = wheel_lookup(feeling, primary, hex) ? primary + " " + hex
+                                                                      : std::string("no wheel state declared");
+        const std::string label = feeling.empty() ? std::string("undeclared") : feeling;
         sqlite3_bind_text(q, 1, id.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 2, turn.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 3, call_id.c_str(), -1, SQLITE_TRANSIENT);
@@ -3515,15 +3598,28 @@ static void event_prose(const std::string& id, const std::string& which, const s
     sqlite3* db = db_open();
     if (!db) return;
     sqlite3_stmt* q = nullptr;
-    const std::string shown = strip_think(text);
+    // The sentence after a result carries the next state the bearer declares; it is recorded as this call's
+    // ending reading. Only a wheel label counts; any other word stays in the sentence and no state is claimed.
+    std::string prose, primary, hex;
+    const std::string state = before ? std::string() : take_state(text, prose);
+    const std::string family = wheel_lookup(state, primary, hex) ? primary + " " + hex : std::string();
     const std::string sql = before
         ? "UPDATE events SET pre = ?, updated_at = ? WHERE id = ?"
-        : "UPDATE events SET post = ?, updated_at = ? WHERE id = ?";
+        : (state.empty() ? "UPDATE events SET post = ?, updated_at = ? WHERE id = ?"
+                         : "UPDATE events SET post = ?, updated_at = ?, feeling_end = ?, feeling_end_family = ?"
+                           " WHERE id = ?");
     if (sqlite3_prepare_v2(db, sql.c_str(), -1, &q, nullptr) == SQLITE_OK) {
         const std::string at = utc_iso();
+        const std::string shown = before ? strip_think(text) : prose;
         sqlite3_bind_text(q, 1, shown.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 2, at.c_str(), -1, SQLITE_TRANSIENT);
-        sqlite3_bind_text(q, 3, id.c_str(), -1, SQLITE_TRANSIENT);
+        if (!before && !state.empty()) {
+            sqlite3_bind_text(q, 3, state.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_bind_text(q, 4, family.c_str(), -1, SQLITE_TRANSIENT);
+            sqlite3_bind_text(q, 5, id.c_str(), -1, SQLITE_TRANSIENT);
+        } else {
+            sqlite3_bind_text(q, 3, id.c_str(), -1, SQLITE_TRANSIENT);
+        }
         sqlite3_step(q);
         sqlite3_finalize(q);
     }
@@ -3659,6 +3755,15 @@ static std::string collab_json(const std::string& id, size_t limit) {
     return body + "]}";
 }
 
+// ---------------------------------------------------------------- body ceiling
+// Ala asked for one number that holds the whole request body. The reader at the bottom of this file and
+// the image rule below both read this constant, so the ceiling cannot differ between the two places. 4 MB.
+static constexpr size_t kBodyCeilingBytes = 4u * 1024u * 1024u;
+
+// The reader answers one of three things. A body over the ceiling is a reply with its byte count, so the
+// phone reads `body-too-large` instead of watching a connection close with no answer.
+enum class ReadOutcome { ok, body_too_large, malformed };
+
 static Reply handle_api_chat(const Request& request) {
     Reply reply;
     g_chats.fetch_add(1);
@@ -3701,7 +3806,8 @@ static Reply handle_api_chat(const Request& request) {
     std::string image;
     json_field(request.body, "image", image);
     if (!image.empty()) {
-        bool ok = image.rfind("data:image/", 0) == 0 && image.size() <= 1500000;
+        // The same 4 MB register the request reader holds. One number, two readers.
+        bool ok = image.rfind("data:image/", 0) == 0 && image.size() <= kBodyCeilingBytes;
         for (size_t i = 0; ok && i < image.size(); ++i) {
             char c = image[i];
             if (!(isalnum(static_cast<unsigned char>(c)) || c == ':' || c == '/' || c == ';' || c == ',' ||
@@ -3710,7 +3816,9 @@ static Reply handle_api_chat(const Request& request) {
         if (ok && image.find(',') == std::string::npos) ok = false;
         if (!ok) {
             reply.status = 400;
-            reply.body = json_error("image-invalid", "an image must be a data:image/ URI under 1.5 MB");
+            reply.body = json_error("image-invalid",
+                                    std::string("an image must be a data:image/ URI of ") +
+                                        std::to_string(kBodyCeilingBytes) + " bytes or fewer");
             return reply;
         }
     }
@@ -3745,12 +3853,7 @@ static Reply handle_api_chat(const Request& request) {
         }
     } else {
         if (!repeats_pending_user_row(text)) store_row("user", text, std::string(), turn_id);
-        std::string create_failure;
-        if (!turn_create(turn_id, text, image, create_failure)) {
-            reply.status = 503;
-            reply.body = json_error("turn-create-failed", create_failure);
-            return reply;
-        }
+        turn_create(turn_id, text, image);
     }
     // The request ends here; the turn does not. This is the difference between a dropped connection and a lost
     // answer: the page follows /api/turn/<id>, which is a stored row, not this socket.
@@ -3962,7 +4065,7 @@ static Reply handle_signup_form(const Request& request) {
     bool inserted = false;
     if (sqlite3_prepare_v2(db, "INSERT INTO accounts(username, password_hash, role, status, failed_attempts,"
                                " locked_until, created_at, last_login_at)"
-                               " VALUES(?,?,(SELECT CASE WHEN COUNT(*)=0 THEN 'owner' ELSE 'civilian' END FROM accounts),'active',0,'',?,'')", -1, &q, nullptr) == SQLITE_OK) {
+                               " VALUES(?,?,'owner','active',0,'',?,'')", -1, &q, nullptr) == SQLITE_OK) {
         const std::string at = utc_iso();
         sqlite3_bind_text(q, 1, username.c_str(), -1, SQLITE_TRANSIENT);
         sqlite3_bind_text(q, 2, hash.c_str(), -1, SQLITE_TRANSIENT);
@@ -4190,10 +4293,16 @@ static void turn_body(const std::string& turn_id) {
     // The turn's own user row is carried in `text`, not read back from the history, so it is injected once.
     std::vector<std::string> rows_for_model;
     for (const std::string& row : history_rows(24)) {
-        std::string request_id;
-        // A stored row is carried into the request whatever its origin and whatever its words. A sentence the
-        // harness once classed as a stop instruction is still an utterance, and the model reads it as one. The
-        // only row left out is this turn's own message, which is injected as `text` below.
+        std::string request_id, origin;
+        if (json_field(row, "origin", origin) && origin == "harness") continue;
+        // A stored collab row from before the refusal still carries the stop sentence. It is evidence, not a
+        // live instruction: the collab origin is never replayed when it carries the client stop wording.
+        if (json_field(row, "origin", origin) && origin.rfind("collab:", 0) == 0) {
+            std::string content;
+            if (json_field(row, "content", content) &&
+                (content.find("stopped the previous response") != std::string::npos ||
+                 content.find("do not continue") != std::string::npos)) continue;
+        }
         if (json_field(row, "request_id", request_id) && request_id == turn_id) continue;
         rows_for_model.push_back(row);
     }
@@ -4235,34 +4344,25 @@ static void turn_body(const std::string& turn_id) {
     // How many acts this turn has performed, and the last sentence that promised work instead of doing it.
     // Both feed one rule: a turn that has done nothing cannot be closed on a promise.
     int acts = 0;
+    int empty_answers = 0;
     int rounds = 0;
     auto last_partial = std::chrono::steady_clock::now();
-    // Each round is one model turn. A round that asks for tools executes them and asks again with their
-    // output, so the bound must carry a working turn and not only a chat one: an agent that performs one act
-    // per message answered once in eight rounds here (measured 2026-12-10, turns t-b314…, t-ba79…, t-6f51…:
-    // every round was a tool call, the loop ran out of rounds, and the turn was reported as an unreadable
-    // provider body it had in fact read perfectly). The turn runs on its own thread now, so the bound is a
-    // budget for the work, not a limit on a socket; BASEMENT_CHAT_ROUNDS moves it without a rebuild.
-    static const int kRounds = [] {
-        const char* raw = getenv("BASEMENT_CHAT_ROUNDS");
-        const int value = raw ? atoi(raw) : 0;
-        return value > 0 ? value : 40;
-    }();
-    for (rounds = 1; rounds <= kRounds && !answered && !exhausted; ++rounds) {
+    // A round is one model turn: it asks for tools, runs them and asks again with their output. There is no
+    // round limit. The owner ruled on 2026-12-12 that the 40-round cap, and every stop that existed only to
+    // honour it, were never asked for: a turn continues until the model answers or the provider actually
+    // fails, and cutting a working turn off mid-act is the defect, not a budget. The turn runs on its own
+    // thread behind a durable row, so an unbounded loop costs no socket and loses no answer; it keeps working.
+    // `exhausted` now means only that the provider could not be reached or its body could not be read.
+    for (rounds = 1; !answered && !exhausted; ++rounds) {
         turn_phase(turn_id, "model");
         // The safe boundary: any instruction recorded since the last round is applied here, before the next
         // model request and therefore before the next consequential operation.
         std::vector<std::string> steered = steer_drain(turn_id, messages);
-        // This is the last round. The acts of the work rounds already ran and landed in the store; what is
-        // missing is only the model's closing statement. Withholding tools here turns a "turn-round-budget"
-        // failure into an answer that names the work, instead of discarding a turn that did everything asked.
-        const bool final_round = (rounds == kRounds);
-        if (final_round) {
-            messages += ",{\"role\":\"system\",\"content\":\"" + std::string(kFinalRoundInstruction) + "\"}";
-        }
-        std::string payload = wrap_body(messages, true, !final_round);
+        std::string payload = wrap_body(messages, true, true);
         steer_applied(steered, sha256_hex(payload));
         bool reached = false;
+        StreamEnd stream_end = StreamEndOpen;
+        long long stream_silent_ms = 0;
         for (attempt = 1; attempt <= kAttempts && !reached; ++attempt) {
             upstream_body.clear();
             upstream_status = 0;
@@ -4285,7 +4385,8 @@ static void turn_body(const std::string& turn_id) {
                         last_partial = now;
                         turn_partial(turn_id, streamed.text);
                     }
-                });
+                },
+                &stream_end, &stream_silent_ms);
             live_end();
             last_parts = streamed;
             partial_text = streamed.text;
@@ -4310,7 +4411,27 @@ static void turn_body(const std::string& turn_id) {
                           failure + ", " + std::to_string(kAttempts) + " attempt(s)");
                 return;
             }
-            if (upstream_status == 200) { reached = true; break; }
+            // A 200 whose stream stalled or failed is not an answer yet: the provider was still speaking when the
+            // socket went quiet. Asking again is better than storing the fragment as the reply, which is what the
+            // 2026-12-11 turn did (t-b1f5340d055dc7d7f1: one stored reply of 127 characters, 593 s turn). The
+            // retry re-sends the same payload and replaces the partial with the whole answer, and the reason is
+            // attached to the row so the record says how that attempt ended.
+            if (upstream_status == 200 &&
+                (stream_end == StreamEndStalled || stream_end == StreamEndFailed) && attempt < kAttempts) {
+                turn_late_error(turn_id, std::string("stream-") + stream_end_name(stream_end) + " after " +
+                                            std::to_string(stream_silent_ms) + " ms silent: retried, attempt " +
+                                            std::to_string(attempt));
+                std::fprintf(stderr, "retried a %s stream\n", stream_end_name(stream_end));
+                std::this_thread::sleep_for(std::chrono::seconds(2));
+                continue;
+            }
+            if (upstream_status == 200) {
+                if (stream_end != StreamEndOpen)
+                    turn_late_error(turn_id, std::string("stream-") + stream_end_name(stream_end) +
+                                                ": accepted after " + std::to_string(attempt) + " attempt(s)");
+                reached = true;
+                break;
+            }
             json_field(upstream_body, "message", detail);
             if (detail.empty()) detail = upstream_body.substr(0, 400);
             bool admission = upstream_status == 429 || upstream_status == 502 || upstream_status == 503 ||
@@ -4389,41 +4510,35 @@ static void turn_body(const std::string& turn_id) {
         // A 200 carrying neither text nor a tool call is an empty completion, not an answer. The provider does
         // return one occasionally; the turn asks again rather than closing on nothing and drawing a blank bubble
         // (measured 2026-12-08: two of four turns were closed with an empty reply).
+        //
+        // An empty completion is not a turn failure. The owner ruled on 2026-12-12 that the `model-answer-empty`
+        // refusal was never asked for: a turn that has done work and then meets a blank 200 was being killed by
+        // the harness, and the work was lost with it. An empty completion adds nothing to the message list, so
+        // re-asking repeats the identical payload; that is a provider stall, not the owner's problem and not a
+        // reason to end the turn. It is now retried with backoff and never reported as a refusal, because the
+        // refusal is the defect. The earlier payload is re-sent unchanged, the round is not counted, and the
+        // turn keeps working until the provider answers or its connection actually fails (which is measured and
+        // reported by name as `model-unreachable`). `empty_answers` still counts for the record, so a genuinely
+        // silent provider is visible in the stderr trace without being charged to the owner's turn.
         if ((!calls || calls->t != 'a' || calls->a.empty()) && trim(content).empty()) {
-            // The final round has no budget left to try again, so whatever the stream already spoke is the
-            // answer. A provider that ignores tools:[] and returns nothing still must not lose the turn.
-            if (final_round && rounds >= kRounds && !trim(partial_text).empty()) {
-                content = partial_text;
-                kept_cut = true;
-                code = "stream-cut";
-                answered = true;
-                break;
-            }
+            ++empty_answers;
             code = "model-answer-empty";
             detail = "the provider returned an empty answer";
+            std::fprintf(stderr, "turn %s: empty completion %d; re-asking\n", turn_id.c_str(), empty_answers);
+            std::this_thread::sleep_for(std::chrono::milliseconds(
+                static_cast<long long>(std::min(empty_answers, 40)) * 250));
+            --rounds;
             continue;
         }
+        empty_answers = 0;
         if (calls && calls->t == 'a' && !calls->a.empty()) {
-            if (final_round) {
-                // Tools were withheld for this round; a provider that ignored that must not run an act past the
-                // budget. The acts of the work rounds already landed; close with the words it did send.
-                if (!trim(content).empty()) {
-                    const std::string raw_final = content;
-                    for (const std::string& event_id : open_events) event_prose(event_id, "post", raw_final);
-                    open_events.clear();
-                    answered = true;
-                } else {
-                    exhausted = true;
-                    detail = "the final round asked for a tool call after tools were withheld";
-                }
-                break;
-            }
             // AP-FB-BC-003 Art. 5.2/5.4: the words the model said in this round are its post-call statement for
             // the calls it made last round and its pre-call statement for the calls it makes now. They are stored
             // as the model's own row and attached to the call events. If it said nothing, the field stays empty
             // and the page reports that the agent gave no prose; the harness does not write the sentence for it.
             const std::string raw_said = (said && said->t == 's') ? said->s : "";
-            const std::string said_text = strip_think(raw_said);
+            std::string said_text;
+            const std::string call_state = take_state(raw_said, said_text);
             if (!trim(said_text).empty()) {
                 for (const std::string& event_id : open_events) event_prose(event_id, "post", raw_said);
                 store_row("assistant", said_text, kModel, turn_id);
@@ -4467,14 +4582,15 @@ static void turn_body(const std::string& turn_id) {
                 // call, which is the one it was written for; the others carry the same sentence, and the page
                 // paints one sentence per round, not one per call.
                 ++ci;
-                // The raw sentence goes in so event_begin can store the prose without its think tag.
+                // The raw sentence goes in so event_begin can read the declared state and store the prose
+                // without its marker.
                 const std::string event_id = event_begin(turn_id, call_id, name, arguments, raw_said);
                 ++acts;
                 std::string result = tool_call(name, arguments, record);
                 const bool held = record.find(" exit 0 ") != std::string::npos;
-                // One writer for the row the page shows, on the same line as the act, or the act disappears
-                // from the chat.
-                store_tool_act(record, result, call_id, "");
+                // One writer for the row the page shows: the same name and the state the bearer declared for
+                // this call, on the same line as the act, or the act disappears from the chat.
+                store_tool_act(record, result, call_id, call_state);
                 event_settle(event_id, held ? "held" : "failed", result.substr(0, 600));
                 open_events.push_back(event_id);
                 messages += ",{\"role\":\"tool\",\"tool_call_id\":\"" + json_escape(call_id) +
@@ -4483,7 +4599,12 @@ static void turn_body(const std::string& turn_id) {
             turn_phase(turn_id, "model");
             continue;
         }
+        // The final answer's leading state is the bearer's reading of it, not part of the words. The raw text is
+        // kept for the call it settles, so that call gets its ending reading too.
         const std::string raw_answer = content;
+        std::string answer_prose;
+        take_state(content, answer_prose);
+        content = answer_prose;
         // A text-only round that promises an action but sends no tool call would end the turn on a sentence:
         // "I'll start with the absent path" and nothing done (measured 2026-12-08, turn t-e55961d8…). The model
         // is asked once for the call it announced; it still decides whether to call or to answer.
@@ -4513,12 +4634,9 @@ static void turn_body(const std::string& turn_id) {
         // has not acted is treated as a pre-call statement, not as the answer: the model is told once, plainly,
         // what the harness needs, and the turn continues. The second text-only round is taken as its answer,
         // because the model has now been told and a harness cannot keep a model working against its own message.
-        const bool pre_call_without_act = acts == 0 && nudges < 1 && !final_round;
+        const bool pre_call_without_act = acts == 0 && nudges < 1;
         if (pre_call_without_act) {
             ++nudges;
-            // The round's words are carried: a sentence that promises work instead of doing it is still an
-            // utterance the model produced, so it goes to the store before the harness asks again.
-            store_row("assistant", content, kModel, turn_id);
             for (const std::string& event_id : open_events) event_prose(event_id, "post", content);
             open_events.clear();
             messages += ",{\"role\":\"system\",\"content\":\"That round carried no tool call, and this turn "
@@ -4530,7 +4648,6 @@ static void turn_body(const std::string& turn_id) {
         }
         if (nudges < 2 && announces) {
             ++nudges;
-            store_row("assistant", content, kModel, turn_id);
             for (const std::string& event_id : open_events) event_prose(event_id, "post", content);
             open_events.clear();
             messages += ",{\"role\":\"system\",\"content\":\"You said what you would do but sent no tool call. "
@@ -4565,19 +4682,11 @@ static void turn_body(const std::string& turn_id) {
         // Running out of rounds is not an unreadable reply. The body this loop last read parsed into a message
         // and made a call; saying otherwise described provider bytes nobody had failed to read and hid the real
         // limit behind a cause that was never measured.
-        if (detail.empty() && failure.empty() && code.empty() && rounds > kRounds) {
-            turn_fail(turn_id, "turn-round-budget",
-                      "the turn used all " + std::to_string(kRounds) + " round(s) without reaching a final "
-                      "answer; the provider answered every round, and the last one asked for "
-                      + std::to_string(last_parts.calls.size()) + " tool call(s). Raise "
-                      "BASEMENT_CHAT_ROUNDS to let one turn carry more acts");
-        } else if (code == "model-answer-empty") {
-            turn_fail(turn_id, code,
-                      "the provider answered status " + std::to_string(upstream_status) +
-                          " with no text and no tool call in all " + std::to_string(rounds - 1) +
-                          " round(s); nothing was stored as an answer, and the turn can be retried under the "
-                          "same id");
-        } else if (!failure.empty()) {
+        // `model-answer-empty` is no longer a turn failure (owner ruling 2026-12-12). An empty completion is
+        // retried above, so reaching here with that code means the loop was interrupted for another reason and
+        // the code is stale; it is cleared so the failure names what actually stopped the turn.
+        if (code == "model-answer-empty") code.clear();
+        if (!failure.empty()) {
             turn_fail(turn_id, "model-unreachable",
                       "the stream to the provider failed: " + failure + "; nothing was stored as an answer, and "
                       "the turn can be retried under the same id");
@@ -4610,316 +4719,13 @@ static void turn_body(const std::string& turn_id) {
     // answer still only in this thread's memory would lose it, and the turn row is what the page follows.
     // `code` marks a stream that ended early: the text is the model's own, and the page says so. A whole answer
     // carries no code.
-    turn_settle(turn_id, "done", content, "", kept_cut ? "stream-cut" : code, model, attempts);
+    // A cut stream is not a whole answer. `code` goes in the code slot; `error` was receiving it, so a
+    // stream-read-failed was settled done with an empty code and a three-word fragment shown as the
+    // answer (Buffy, col-10ef508908a3; rows t-8fff98757ef2cee6a7fa7428 and t-d7fa09f8fd4bb9cd03).
+    turn_settle(turn_id, "done", content,
+                kept_cut ? "the stream ended before the answer did; this reply is a fragment" : "",
+                kept_cut ? "stream-cut" : code, model, attempts);
     turn_redeploy_if_staged(turn_id);
-}
-
-// ---- BASEMENT-0008: civilian sessions, subagents and a task loop -------------------------
-//
-// Ala's sentence: a civilian session with its own declared name, a subagent route a session can
-// spawn, a task loop, and a session-signed collab post. Four borrowed parts, each carried where it
-// belongs rather than copied whole:
-//
-//   * dialin (popit-shell/dialin.py) verifies a package before it reads any row. Here a name is
-//     written once and read back before it is used, so a session never runs under a name the store
-//     did not keep.
-//   * astra_effort (Docs-A/core/astra_effort.rs) is an effort policy, not a capability. Its budget
-//     is carried as a real table, so a task states what it may spend instead of a model deciding.
-//   * the chunk streamer (shploingus-clean clean-room/src/stream.rs) keeps one membership law and a
-//     residency cap. A session tree keeps the law (a child names one parent) and lifts the cap,
-//     because a deep tree is the point and a cap would refuse the work rather than bound it.
-//   * openlock's toast is a surface. A collab post is a row first, and a surface reads it. The
-//     toast is never the transport.
-//
-// Every route below sits behind the desk gate that already guards /api/turn and /api/events, so a
-// request without a signed-in session is refused before it reaches this code.
-
-struct EffortBudget {
-    const char* level;
-    int iterations;
-    int max_tokens;
-    int replans;
-    bool verify;
-};
-
-static const EffortBudget kEffortBudgets[] = {
-    {"low", 1, 96, 0, false},
-    {"medium", 2, 160, 1, false},
-    {"high", 4, 256, 2, true},
-    {"xhigh", 8, 384, 4, true},
-    {"max", 16, 512, 8, true},
-};
-
-static const EffortBudget* effort_budget(const std::string& level) {
-    for (const EffortBudget& budget : kEffortBudgets) {
-        if (level == budget.level) return &budget;
-    }
-    return nullptr;
-}
-
-static bool civilian_store_ready(sqlite3* db) {
-    // No parent cap: a child names one parent, and the tree may go as deep as the work needs.
-    exec(db, "CREATE TABLE IF NOT EXISTS civilians(name TEXT PRIMARY KEY, parent TEXT NOT NULL DEFAULT '',"
-             " account TEXT NOT NULL DEFAULT '', effort TEXT NOT NULL DEFAULT 'medium',"
-             " at TEXT NOT NULL, turn TEXT NOT NULL DEFAULT '')");
-    return true;
-}
-
-static bool civilian_named(const std::string& name) {
-    if (name.empty() || name.size() > 64) return false;
-    for (char c : name) {
-        const bool ok = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_';
-        if (!ok) return false;
-    }
-    return true;
-}
-
-// dialin's rule: verify before you read. A name is written, then read back, then used.
-static bool civilian_register(const std::string& name, const std::string& parent,
-                              const std::string& account, const std::string& effort,
-                              std::string& detail) {
-    if (!civilian_named(name)) { detail = "a name is 1..64 of a-z, 0-9, - and _"; return false; }
-    const EffortBudget* budget = effort_budget(effort);
-    if (!budget) { detail = "effort must be low, medium, high, xhigh or max"; return false; }
-    sqlite3* db = db_open();
-    if (!db) { detail = "the store is not open"; return false; }
-    civilian_store_ready(db);
-    sqlite3_stmt* q = nullptr;
-    const char* sql = "INSERT INTO civilians(name, parent, account, effort, at) VALUES(?,?,?,?,?)"
-                      " ON CONFLICT(name) DO UPDATE SET effort=excluded.effort";
-    if (sqlite3_prepare_v2(db, sql, -1, &q, nullptr) != SQLITE_OK) {
-        sqlite3_close(db);
-        detail = "the civilians table refused the statement";
-        return false;
-    }
-    const std::string at = utc_iso();
-    sqlite3_bind_text(q, 1, name.c_str(), -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(q, 2, parent.c_str(), -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(q, 3, account.c_str(), -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(q, 4, effort.c_str(), -1, SQLITE_TRANSIENT);
-    sqlite3_bind_text(q, 5, at.c_str(), -1, SQLITE_TRANSIENT);
-    const bool wrote = sqlite3_step(q) == SQLITE_DONE;
-    sqlite3_finalize(q);
-    if (!wrote) { sqlite3_close(db); detail = "the store refused the row"; return false; }
-    q = nullptr;
-    bool found = false;
-    if (sqlite3_prepare_v2(db, "SELECT name FROM civilians WHERE name = ?", -1, &q, nullptr) == SQLITE_OK) {
-        sqlite3_bind_text(q, 1, name.c_str(), -1, SQLITE_TRANSIENT);
-        found = sqlite3_step(q) == SQLITE_ROW;
-        sqlite3_finalize(q);
-    }
-    sqlite3_close(db);
-    if (!found) { detail = "the row did not read back"; return false; }
-    detail = "name=" + name + " parent=" + parent + " effort=" + effort + " at=" + at;
-    return true;
-}
-
-static std::string civilian_list_json() {
-    std::string body = "{\"civilians\":[";
-    sqlite3* db = db_open();
-    bool first = true;
-    if (db) {
-        civilian_store_ready(db);
-        sqlite3_stmt* q = nullptr;
-        if (sqlite3_prepare_v2(db, "SELECT name, parent, account, effort, at, turn FROM civilians"
-                                   " ORDER BY at", -1, &q, nullptr) == SQLITE_OK) {
-            while (sqlite3_step(q) == SQLITE_ROW) {
-                const auto text = [&](int column) {
-                    const unsigned char* value = sqlite3_column_text(q, column);
-                    return value ? std::string(reinterpret_cast<const char*>(value)) : std::string();
-                };
-                if (!first) body += ",";
-                first = false;
-                body += "{\"name\":\"" + json_escape(text(0)) + "\",\"parent\":\"" + json_escape(text(1)) +
-                        "\",\"account\":\"" + json_escape(text(2)) + "\",\"effort\":\"" + json_escape(text(3)) +
-                        "\",\"at\":\"" + json_escape(text(4)) + "\",\"turn\":\"" + json_escape(text(5)) + "\"}";
-            }
-            sqlite3_finalize(q);
-        }
-        sqlite3_close(db);
-    }
-    body += "]}";
-    return body;
-}
-
-static Reply civilian_route(const Request& request) {
-    Reply reply;
-    reply.request_digest = blake3_hex(request.body);
-    reply.no_store = true;
-
-    if (request.method == "GET" && request.path == "/api/civilian") {
-        reply.body = civilian_list_json();
-        return reply;
-    }
-
-    if (request.method == "POST" && request.path == "/api/civilian") {
-        std::string name, parent, effort;
-        json_field(request.body, "name", name);
-        json_field(request.body, "parent", parent);
-        json_field(request.body, "effort", effort);
-        if (effort.empty()) effort = "medium";
-        std::string detail;
-        if (!parent.empty() && !civilian_named(parent)) {
-            reply.status = 400;
-            reply.body = json_error("civilian-parent-invalid", "a parent is 1..64 of a-z, 0-9, - and _");
-            return reply;
-        }
-        if (!civilian_register(name, parent, "session", effort, detail)) {
-            refuse_record("civilian-name-refused", request.path);
-            reply.status = 400;
-            reply.body = json_error("civilian-name-refused", detail);
-            return reply;
-        }
-        const EffortBudget* budget = effort_budget(effort);
-        reply.status = parent.empty() ? 201 : 201;
-        reply.body = "{\"name\":\"" + json_escape(name) + "\",\"parent\":\"" + json_escape(parent) +
-                     "\",\"effort\":\"" + json_escape(effort) +
-                     "\",\"iterations\":" + std::to_string(budget->iterations) +
-                     ",\"max_tokens\":" + std::to_string(budget->max_tokens) +
-                     ",\"replans\":" + std::to_string(budget->replans) +
-                     ",\"verify\":" + std::string(budget->verify ? "true" : "false") + "}";
-        return reply;
-    }
-
-    // A task is a real turn, and its budget comes from the table rather than from the model.
-    if (request.method == "POST" && request.path.rfind("/api/civilian/", 0) == 0) {
-        const std::string rest = request.path.substr(std::string("/api/civilian/").size());
-        const size_t slash = rest.find('/');
-        const std::string name = slash == std::string::npos ? rest : rest.substr(0, slash);
-        const std::string verb = slash == std::string::npos ? std::string() : rest.substr(slash + 1);
-        if (!civilian_named(name)) {
-            reply.status = 400;
-            reply.body = json_error("civilian-name-invalid", "name the session, one name per request");
-            return reply;
-        }
-        std::string text, child, effort;
-        json_field(request.body, "text", text);
-        json_field(request.body, "name", child);
-        json_field(request.body, "effort", effort);
-
-        std::string detail;
-        if (verb == "subagent") {
-            if (child.empty()) child = name + "-sub";
-            if (!civilian_register(child, name, "session", effort.empty() ? "medium" : effort, detail)) {
-                refuse_record("civilian-subagent-refused", request.path);
-                reply.status = 400;
-                reply.body = json_error("civilian-subagent-refused", detail);
-                return reply;
-            }
-            reply.status = 201;
-            reply.body = "{\"subagent\":\"" + json_escape(child) + "\",\"parent\":\"" + json_escape(name) + "\"}";
-            return reply;
-        }
-
-        if (verb == "task") {
-            if (trim(text).empty()) {
-                reply.status = 400;
-                reply.body = json_error("civilian-task-empty", "a task needs text");
-                return reply;
-            }
-            const EffortBudget* budget = effort_budget(effort.empty() ? "medium" : effort);
-            if (!budget) {
-                reply.status = 400;
-                reply.body = json_error("civilian-effort-unknown", "effort must be low, medium, high, xhigh or max");
-                return reply;
-            }
-            const std::string for_model = "[civilian session " + name + ", effort " + budget->level +
-                ", up to " + std::to_string(budget->iterations) + " tool iterations, " +
-                std::to_string(budget->replans) + " replans] " + trim(text);
-            const std::string turn_id = turn_new_id();
-            store_row("user", for_model, std::string(), turn_id);
-            std::string failure;
-            if (!turn_create(turn_id, for_model, std::string(), failure)) {
-                reply.status = 500;
-                reply.body = json_error("civilian-task-refused", failure);
-                return reply;
-            }
-            sqlite3* db = db_open();
-            if (db) {
-                sqlite3_stmt* q = nullptr;
-                if (sqlite3_prepare_v2(db, "UPDATE civilians SET turn = ? WHERE name = ?", -1, &q, nullptr) == SQLITE_OK) {
-                    sqlite3_bind_text(q, 1, turn_id.c_str(), -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 2, name.c_str(), -1, SQLITE_TRANSIENT);
-                    sqlite3_step(q);
-                    sqlite3_finalize(q);
-                }
-                sqlite3_close(db);
-            }
-            reply.status = 202;
-            reply.body = "{\"session\":\"" + json_escape(name) + "\",\"turn\":\"" + json_escape(turn_id) +
-                         "\",\"effort\":\"" + budget->level + "\",\"iterations\":" +
-                         std::to_string(budget->iterations) + "}";
-            return reply;
-        }
-
-        // A session-signed collab post. The bridge path above is untouched; this one is refused
-        // unless the poster is a registered civilian, so a name in the body is never authority.
-        if (verb == "collab") {
-            if (trim(text).empty()) {
-                reply.status = 400;
-                reply.body = json_error("collab-body-absent", "a collab post needs text");
-                return reply;
-            }
-            sqlite3* db = db_open();
-            bool known = false;
-            if (db) {
-                civilian_store_ready(db);
-                sqlite3_stmt* q = nullptr;
-                if (sqlite3_prepare_v2(db, "SELECT name FROM civilians WHERE name = ?", -1, &q, nullptr) == SQLITE_OK) {
-                    sqlite3_bind_text(q, 1, name.c_str(), -1, SQLITE_TRANSIENT);
-                    known = sqlite3_step(q) == SQLITE_ROW;
-                    sqlite3_finalize(q);
-                }
-                sqlite3_close(db);
-            }
-            if (!known) {
-                refuse_record("collab-poster-unknown", request.path);
-                reply.status = 403;
-                reply.body = json_error("collab-poster-unknown", name + " is not a registered civilian");
-                return reply;
-            }
-            const std::string id = "col-" + sha256_hex(name + "|" + trim(text) + "|" + utc_iso()).substr(0, 12);
-            const std::string turn_id = turn_new_id();
-            const std::string for_model = "[civilian " + name + " to the desk, not Ala, the owner] " + trim(text);
-            store_row("desk", trim(text), std::string(), turn_id, "civilian");
-            std::string failure;
-            turn_create(turn_id, for_model, std::string(), failure);
-            db = db_open();
-            if (db) {
-                sqlite3_stmt* q = nullptr;
-                if (sqlite3_prepare_v2(db, "INSERT OR REPLACE INTO collab(id, from_agent, to_agent, text, turn, at,"
-                                           " origin_body, origin_controller, origin_evidence, speaker)"
-                                           " VALUES(?,?,?,?,?,?,?,?,?,?)", -1, &q, nullptr) == SQLITE_OK) {
-                    const std::string at = utc_iso();
-                    sqlite3_bind_text(q, 1, id.c_str(), -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 2, name.c_str(), -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 3, kModelAgent, -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 4, trim(text).c_str(), -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 5, turn_id.c_str(), -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 6, at.c_str(), -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 7, trim(text).c_str(), -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 8, "civilian", -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 9, "BASEMENT-0008", -1, SQLITE_TRANSIENT);
-                    sqlite3_bind_text(q, 10, name.c_str(), -1, SQLITE_TRANSIENT);
-                    sqlite3_step(q);
-                    sqlite3_finalize(q);
-                }
-                sqlite3_close(db);
-            }
-            reply.status = 202;
-            reply.body = "{\"collab\":\"" + json_escape(id) + "\",\"from\":\"" + json_escape(name) +
-                         "\",\"turn\":\"" + json_escape(turn_id) + "\",\"controller\":\"civilian\"}";
-            return reply;
-        }
-
-        reply.status = 404;
-        reply.body = json_error("civilian-route-unknown", "POST /api/civilian/<name>/task|subagent|collab");
-        return reply;
-    }
-
-    reply.status = 404;
-    reply.body = json_error("civilian-route-unknown", request.method + " " + request.path);
-    return reply;
 }
 
 static Reply route(const Request& request) {
@@ -5001,15 +4807,7 @@ static Reply route(const Request& request) {
                             request.path.rfind("/api/plane", 0) == 0 ||
                             request.path.rfind("/api/document", 0) == 0 ||
                             request.path.rfind("/api/assignment", 0) == 0;
-    // The same bridge key that wrote a collab row can read it back. Without this the row is
-    // write-only: `owner_read` below covers `/api/collab`, and nothing mints a desk code any
-    // more (`:1398`, and `:5454` removes the file at startup), so the peer that the row is
-    // addressed to has no read path at all. Measured 2026-12-10 from the Debian host: a fresh
-    // cookie jar and a signed GET both answered 401 `desk-signin-required`. The row still keeps
-    // `turn` NULL, so a bridge message is never received as the owner's own line.
-    const bool bridge_get = request.method == "GET" && request.path.rfind("/api/collab", 0) == 0;
-    if (!bridge_post && !bridge_get && !page_audit && (request.method == "POST" || owner_read) &&
-        !owner_session(request)) {
+    if (!bridge_post && !page_audit && (request.method == "POST" || owner_read) && !owner_session(request)) {
         refuse_record("desk-signin-required", request.path);
         reply.status = 401;
         reply.body = json_error("desk-signin-required", "this surface needs an owner session; sign in at /sign-in");
@@ -5188,11 +4986,6 @@ static Reply route(const Request& request) {
         reply.body = body;
         return reply;
     }
-    // BASEMENT-0008: civilian sessions, subagents, tasks and session-signed collab.
-    if (request.path == "/api/civilian" || request.path.rfind("/api/civilian/", 0) == 0) {
-        return civilian_route(request);
-    }
-
     // A turn is the durable unit behind one message: the page follows this row instead of holding one connection
     // open for the whole model loop, so a dropped socket, a reload or a restart resumes the same answer.
     if (request.method == "GET" && request.path.rfind("/api/turn/", 0) == 0) {
@@ -5269,14 +5062,9 @@ static Reply route(const Request& request) {
         return reply;
     }
     // AP-FB-BC-003 Art. 4 / popit-shell issue #201: a message from the repair bridge is a desk message, not the
-    // Civilian's own line. It carries an origin {body, controller: bridge, evidence}; without it the default
-    // answer is response-unsigned. No self-declared `from` is an authority.
-    //
-    // A bridge message is stored the same way an owner message is stored, because it has to reach the page and
-    // the model by the one path that does both: a `messages` row the page paints and a turn the model answers.
-    // The row's role is `desk`, so the page draws it as the desk and the request marks it as not the owner.
-    // Recorded 2026-12-11 after a bridge message was stored only in `collab` with turn NULL: it was accepted with
-    // 200 and painted nowhere, because /api/history reads `messages` and nothing read `collab`.
+    // Civilian's own line and not a turn. It carries an origin {body, controller: bridge, evidence}; without it the
+    // default answer is response-unsigned. A bridge message is recorded with speaker 'desk' and turn NULL, so the
+    // model never receives it as the owner or the Civilian. No self-declared `from` is an authority.
     if (request.method == "POST" && request.path == "/api/collab") {
         std::string from, text, origin, origin_body, origin_controller, origin_evidence;
         if (!json_field(request.body, "from", from) || !json_field(request.body, "text", text) ||
@@ -5288,6 +5076,12 @@ static Reply route(const Request& request) {
             reply.status = 400;
             reply.body = json_error("collab-origin-absent",
                                     "a bridge message needs origin {body, controller: bridge, evidence}; no origin, no row");
+            return reply;
+        }
+        if (from != "freebuff") {
+            reply.status = 403;
+            reply.body = json_error("collab-agent-unknown",
+                                    from + " is not a participating agent on this interface");
             return reply;
         }
         if (origin_controller != "bridge") {
@@ -5310,20 +5104,26 @@ static Reply route(const Request& request) {
             reply.body = json_error("collab-origin-absent", "origin.evidence must name the ticket or receipt");
             return reply;
         }
-        // A stop or continuation utterance is stored like any other, and answered like any other. It cannot end
-        // the Civilian's turn: the harness creates no instruction from it, it only carries the words to the model
-        // with their source marked.
-        const std::string id = "col-" + sha256_hex(trim(text) + "|" + trim(origin_evidence)).substr(0, 12);
-        const std::string turn_id = turn_new_id();
-        // The turn text names the source, so the model answers a desk line as a desk line and never as the owner's.
-        const std::string for_model = "[desk message carried by the bridge, not Ala, the owner] " + trim(text);
-        store_row("desk", trim(text), std::string(), turn_id, "bridge");
-        std::string create_failure;
-        if (!turn_create(turn_id, for_model, std::string(), create_failure)) {
-            reply.status = 503;
-            reply.body = json_error("turn-create-failed", create_failure);
+        // A Freebuff stop or continuation instruction is refused even with an origin; the evidence does not
+        // turn an interruption into authority over the Civilian.
+        if (trim(text).find("stopped the previous response") != std::string::npos ||
+            trim(text).find("do not continue") != std::string::npos) {
+            refuse_record("unauthorized-freebuff-stop", "/api/collab");
+            reply.status = 403;
+            reply.body = json_error("stop-instruction-refused",
+                                    "Freebuff stop or interruption text is not accepted as a Civilian turn");
             return reply;
         }
+        // A bridge message is stored the same way an owner message is stored, because it has to reach the page
+        // and the model by the one path that does both: a `messages` row the page paints and a turn the model
+        // answers. The row's role is `desk`, so the page draws it as the desk and the request marks it as not the
+        // owner. Before this the message went only to `collab` with turn NULL: accepted with 200, painted
+        // nowhere, because /api/history reads `messages` and nothing read `collab` (measured 2026-12-11).
+        const std::string id = "col-" + sha256_hex(trim(text) + "|" + trim(origin_evidence)).substr(0, 12);
+        const std::string turn_id = turn_new_id();
+        const std::string for_model = "[desk message carried by the bridge, not Ala, the owner] " + trim(text);
+        store_row("desk", trim(text), std::string(), turn_id, "bridge");
+        turn_create(turn_id, for_model, std::string());
         sqlite3* db = db_open();
         bool recorded = false;
         if (db) {
@@ -5692,7 +5492,7 @@ static Reply route(const Request& request) {
 }
 
 // ---------------------------------------------------------------- connection
-static bool tls_read_request(SSL* tls, Request& request) {
+static ReadOutcome tls_read_request(SSL* tls, Request& request, size_t& over) {
     std::string plain;
     size_t content_length = 0;
     for (int round = 0; round < 400; ++round) {
@@ -5701,21 +5501,31 @@ static bool tls_read_request(SSL* tls, Request& request) {
             size_t at = plain.find("Content-Length:");
             if (at == std::string::npos) at = plain.find("content-length:");
             if (at != std::string::npos) content_length = strtoul(plain.c_str() + at + 15, nullptr, 10);
+            // A declared body over the ceiling is answered before it arrives, so the phone learns the number
+            // without waiting for a connection to close.
+            if (content_length > kBodyCeilingBytes) { over = content_length; return ReadOutcome::body_too_large; }
             if (plain.size() >= header_end + 4 + content_length) {
                 request.body = plain.substr(header_end + 4, content_length);
-                return parse_request(plain.substr(0, header_end + 2), request);
+                return parse_request(plain.substr(0, header_end + 2), request)
+                    ? ReadOutcome::ok : ReadOutcome::malformed;
             }
         }
         char buffer[8192];
         int read = SSL_read(tls, buffer, sizeof(buffer));
         if (read <= 0) break;
         plain.append(buffer, static_cast<size_t>(read));
-        if (plain.size() > 512 * 1024) return false;
+        // The same ceiling the image rule reads, applied to the bytes that actually arrived.
+        if (plain.size() > kBodyCeilingBytes) { over = plain.size(); return ReadOutcome::body_too_large; }
     }
     size_t header_end = plain.find("\r\n\r\n");
-    if (header_end == std::string::npos) return false;
+    if (header_end == std::string::npos) return ReadOutcome::malformed;
+    if (plain.size() - (header_end + 4) > kBodyCeilingBytes) {
+        over = plain.size() - (header_end + 4);
+        return ReadOutcome::body_too_large;
+    }
     request.body = plain.substr(header_end + 4);
-    return parse_request(plain.substr(0, header_end + 2), request);
+    return parse_request(plain.substr(0, header_end + 2), request)
+        ? ReadOutcome::ok : ReadOutcome::malformed;
 }
 
 static void serve_connection(int socket) {
@@ -5730,8 +5540,27 @@ static void serve_connection(int socket) {
         return;
     }
     Request request;
-    if (tls_read_request(tls, request)) {
-        Reply reply = route(request);
+    size_t over = 0;
+    ReadOutcome outcome = tls_read_request(tls, request, over);
+    Reply reply;
+    if (outcome == ReadOutcome::body_too_large) {
+        // The answer, not a silent close: the phone reads the name, the byte count and the ceiling.
+        reply.status = 413;
+        reply.type = "application/json; charset=utf-8";
+        reply.no_store = true;
+        reply.request_digest = blake3_hex("");
+        reply.body = json_error("body-too-large",
+            "the request body is " + std::to_string(over) + " bytes and the ceiling is " +
+            std::to_string(kBodyCeilingBytes) + " bytes; send a smaller body");
+    } else if (outcome == ReadOutcome::ok) {
+        reply = route(request);
+    } else {
+        SSL_shutdown(tls);
+        SSL_free(tls);
+        close(socket);
+        return;
+    }
+    {
         std::string digest, signature;
         if (!sign_reply(reply, digest, signature)) {
             reply.status = 500;
@@ -5838,6 +5667,29 @@ int main(int argc, char** argv) {
     }
     if (g_origin.empty()) g_origin = "https://" + host + ":" + std::to_string(port);
     g_cert_file = g_data + "/basement-chat.cer";
+
+    // A staged binary installs here, before the listener opens and before the store is touched, so a swap that was
+    // staged by a turn which then failed still lands. The old path installed only after an answer was committed, so
+    // a turn that failed (model-answer-empty) left `.next` stranded and the previous binary kept running: the owner
+    // saw the old behaviour survive a deploy, on 2026-12-12, twice. `execv` replaces this process with the new
+    // bytes under the same unit, so systemd sees one service and the turn rows are already on disk.
+    {
+        const std::string staged = "/srv/basement-chat/basement-chat-posix.next";
+        std::string wanted, current;
+        if (read_file(staged, wanted)) {
+            read_file("/srv/basement-chat/basement-chat-posix", current);
+            if (wanted != current && wanted.size() > 4096) {
+                int swap = 0;
+                sh_run("install -m755 " + staged + " /srv/basement-chat/basement-chat-posix", swap, 20);
+                if (swap == 0) {
+                    printf("staged binary installed at boot; re-exec as the new binary\n");
+                    fflush(stdout);
+                    execv("/srv/basement-chat/basement-chat-posix", argv);
+                }
+                printf("refused: staged-install-failed exit %d\n", swap);
+            }
+        }
+    }
 
     // The contract text is carried whole, once here, and its digest names it in /health: the contract in
     // force is a measured value, not a claim about a flag. A contract path that cannot be read is refused

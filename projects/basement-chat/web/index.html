@@ -22,7 +22,7 @@
     </div>
     <button id="account" class="ghost popit-button surface" data-contour="card" type="button" title="Account and password">Account</button>
     <button id="signout" class="ghost popit-button surface" data-contour="card" type="button" title="Sign out">Sign out</button>
-    <button id="sound" class="ghost popit-button surface" data-contour="card" type="button" title="One chime for every">Sound</button>
+    <button id="sound" class="ghost popit-button surface" data-contour="card" type="button" title="One chime for every tool call">Sound</button>
     <button id="clear" class="ghost popit-button surface" data-contour="card" type="button" title="Clear the conversation">Clear</button>
   </header>
 
@@ -33,24 +33,20 @@
   </div>
   <form id="composer" class="composer surface" data-contour="card" autocomplete="off">
     <label class="attach surface" data-contour="card" title="Attach a picture" aria-label="Attach a picture">
-      <input id="file" type="file" accept="image/*">
+      <input id="file" type="file" accept="image/*" multiple>
       <span aria-hidden="true">+</span>
     </label>
     <div class="field surface" data-contour="card">
-      <textarea id="text" rows="1" placeholder="Message"></textarea>
+      <textarea id="text" placeholder="Message" aria-label="Message"></textarea>
     </div>
     <button id="send" class="popit-button surface" data-contour="card" type="submit" aria-label="Message">Send</button>
   </form>
-  <p id="busy" class="busy" role="status" aria-live="polite" hidden>
-    <span class="busy-square" data-contour-exempt="true" aria-hidden="true"></span>
-    waiting for the model
-  </p>
-  <footer class="foot surface" data-contour="card">
-    <span id="origin" class="mono" title="The machine address. this">machine unknown</span>
-    <span id="print" class="mono" title="Certificate SHA-256"></span>
-    <a class="mono" href="/install" title="Install this certificate on">certificate</a>
+  <p id="busy" class="busy" role="status" aria-live="polite" hidden><span class="busy-square" data-contour-exempt="true" aria-hidden="true"></span>waiting for the model</p>
+  <footer class="foot">
+    <span id="origin" class="mono" title="">origin unknown</span>
+    <span id="print" class="mono" title="Certificate SHA-256, compare with the server banner"></span>
+    <a class="mono" href="/install" title="Install the certificate here">certificate</a>
   </footer>
-  <script src="./sign.js"></script>
   <script src="./app.js"></script>
   <script src="./contour-audit.js"></script>
   <script type="module" src="./contour-boot.js"></script>

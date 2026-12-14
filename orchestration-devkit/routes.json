@@ -1,0 +1,6 @@
+{
+  "schema": "popit.devkit-routes/1",
+  "remotes": ["origin"],
+  "note": "The office checkout declares the one remote its fetch route reads, and no program yet. A program is added here when the office needs one, and a name that is not in this list is refused by name instead of by a shell.",
+  "routes": []
+}
