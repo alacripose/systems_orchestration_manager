@@ -24,11 +24,11 @@ permissions:
 
 env:
   # The gate of record, pinned by commit sha so a branch move cannot change it.
-  # 3de8be7 carries BLAKE3 with the family: the gate imports tools/blake3_pure.py
+  # 3dc3ae0 carries BLAKE3 with the family: the gate imports tools/blake3_pure.py
   # from its own checkout, so this job installs no `blake3` package.
-  PROSE_PIN: 3de8be73c521526792cc28bd4ebb726b8dbbe13e
+  PROSE_PIN: 3dc3ae0b5bb1da5a71da1271f092dbda640a4cd4
   # sha256 over the bytes the checkout gets: the LF blob, not this Windows checkout's CRLF copy.
-  PROSE_SHA256: 626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad
+  PROSE_SHA256: 414fe0bb28a2b6e20f720eb56c86b7503ff50ab20f43e1299bf3976b7436aac4
   PROSE_PURE_SHA256: 72f03abc5d2eea1ea4582f6950e407ec6a8d7a5211bb203684dad6b90a9b1f39
   BRANCH: fbdh-002-desk-session-collab-origin
 

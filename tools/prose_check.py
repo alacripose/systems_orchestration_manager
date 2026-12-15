@@ -3,7 +3,7 @@
 The gate is the one source at `prose-fundamentals/tools/family_prose_gate.py`. The pin is the
 newest commit in the repository, by git ls-remote, and it is the commit every CI file fetches. The sha256 below
 is over this Windows checkout's CRLF bytes; the blob at the pin, which is what CI checks out, is
-`626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad`. A different file is
+`414fe0bb28a2b6e20f720eb56c86b7503ff50ab20f43e1299bf3976b7436aac4`. A different file is
 `prose-pin-mismatch`, a refusal, not a pass.
 """
 from __future__ import annotations
@@ -25,8 +25,8 @@ GATE_CANDIDATES = (
     pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py"),
 )
 GATE = next((p for p in GATE_CANDIDATES if p is not None and p.is_file()), GATE_CANDIDATES[1])
-PIN = "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
-DIGEST = "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921"
+PIN = "3dc3ae0b5bb1da5a71da1271f092dbda640a4cd4"
+DIGEST = "a65a39434d3f9d7b99e01d42c3e36333817ce898fec1bd91a2592f8226ed4d58"
 
 
 def main(argv=None) -> int:
