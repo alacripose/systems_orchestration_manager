@@ -774,6 +774,10 @@ fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
 // The office root above `lives/`: the executable sits at lives/<life>/<tree>/target/release, so the
 // ancestor named lives names the root. A build outside a life falls back to the manifest's parent.
 fn door_root() -> std::path::PathBuf {
+    let office = std::path::PathBuf::from(crate::act::office());
+    if !office.as_os_str().is_empty() {
+        return office;
+    }
     if let Ok(exe) = std::env::current_exe() {
         for ancestor in exe.ancestors() {
             if ancestor.file_name().map(|name| name == "lives").unwrap_or(false) {
