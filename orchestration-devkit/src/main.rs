@@ -2079,6 +2079,7 @@ fn main() {
             let mut name = String::from("Buffy");
             let mut email = String::from("buffy@family");
             let mut stage: Vec<String> = Vec::new();
+            let mut branch = String::new();
             let mut life = String::new();
             let mut worktree = String::new();
             let mut carrier = String::new();
@@ -2093,6 +2094,7 @@ fn main() {
                     "--message" => message = rest.next().cloned().unwrap_or_default(),
                     "--message-file" => message_file = rest.next().cloned().unwrap_or_default(),
                     "--stage" => stage.push(rest.next().cloned().unwrap_or_default()),
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
                     "--name" => name = rest.next().cloned().unwrap_or_default(),
                     "--email" => email = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
@@ -2101,6 +2103,22 @@ fn main() {
                     "--carrier-email" => carrier_email = rest.next().cloned().unwrap_or_default(),
                     "--author-row" => author_row = rest.next().cloned().unwrap_or_default(),
                     _ => {}
+                }
+            }
+            if !branch.is_empty() && !path.is_empty() {
+                let ticket_text = std::fs::read_to_string(door_root().join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))).unwrap_or_default();
+                if !ticket_text.contains(&branch) {
+                    let answer = serde_json::json!({ "held": false, "refusal": "commit-branch-unlisted", "detail": format!("{branch} is not named in the ticket for this commit") });
+                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                let checkout = std::process::Command::new("git").arg("-C").arg(&path).arg("checkout").arg("-b").arg(&branch).output();
+                let ok = checkout.as_ref().map(|done| done.status.success()).unwrap_or(false);
+                if !ok {
+                    let detail = checkout.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string()).unwrap_or_default();
+                    let answer = serde_json::json!({ "held": false, "refusal": "commit-branch-failed", "detail": detail });
+                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    std::process::exit(1);
                 }
             }
             if !message_file.is_empty() {
@@ -2293,6 +2311,7 @@ fn main() {
             let mut ticket = String::new();
             let mut forced = false;
             let mut tag = String::new();
+            let mut path = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -2301,6 +2320,7 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--force" | "--force-with-lease" | "-f" => forced = true,
                     "--tag" => tag = rest.next().cloned().unwrap_or_default(),
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
@@ -2327,6 +2347,7 @@ fn main() {
                 std::process::exit(1);
             }
             let root = door_root();
+            let repo = if path.is_empty() { root.clone() } else { std::path::PathBuf::from(&path) };
             let ticket_text = std::fs::read_to_string(
                 root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))
             ).unwrap_or_default();
@@ -2338,7 +2359,7 @@ fn main() {
             }
             let refspec = format!("{branch}:{branch}");
             let output = std::process::Command::new("git")
-                .arg("-C").arg(&root)
+                .arg("-C").arg(&repo)
                 .arg("push").arg(&remote).arg(&refspec)
                 .output();
             let (ok, stdout, stderr) = match output {
@@ -2348,7 +2369,7 @@ fn main() {
                 Err(error) => (false, String::new(), format!("{error}")),
             };
             let head = std::process::Command::new("git")
-                .arg("-C").arg(&root).arg("rev-parse").arg(&branch).output().ok()
+                .arg("-C").arg(&repo).arg("rev-parse").arg(&branch).output().ok()
                 .and_then(|done| String::from_utf8(done.stdout).ok())
                 .map(|text| text.trim().to_string()).unwrap_or_default();
             let answer = serde_json::json!({ "held": ok, "branch": branch, "remote": remote,
