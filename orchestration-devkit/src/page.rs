@@ -456,7 +456,7 @@ fn block(value: &serde_json::Value) -> Result<String, String> {
             }
             out.push_str("    <div class=\"scroll surface\" data-contour=\"card\">\n      <table>\n        <thead><tr>");
             for column in strings_of(value, "columns") {
-                out.push_str(&format!("<th>{}</th>", esc(&knock(&column))));
+                out.push_str(&format!("<th>{}</th>\n", esc(&knock(&column))));
             }
             out.push_str("</tr></thead>\n        <tbody>\n");
             if let Some(rows) = value.get("rows").and_then(|v| v.as_array()) {
