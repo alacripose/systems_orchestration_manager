@@ -1,0 +1,34 @@
+{
+  "schema": "popit.family-roster/1",
+  "note": "The family roster names each declared civilian row and the TLS lifestream address. Both routes read the name and address here, never from a command line flag. The plain 8742 listener is not TLS and is never used.",
+  "members": [
+    {
+      "key": "verity",
+      "name": "Verity",
+      "row": "logs/authority/2026-12-13-verity-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "tamsin",
+      "name": "Tamsin",
+      "row": "logs/authority/2026-12-12-tamsin-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "quill",
+      "name": "Quill",
+      "row": "logs/authority/2026-12-15-quill-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "juniper",
+      "name": "Juniper",
+      "row": "logs/authority/2026-12-15-juniper-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    }
+  ]
+}
