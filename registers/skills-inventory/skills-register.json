@@ -2451,163 +2451,289 @@
     {
       "path": "C:/Users/ala/.agents/skills",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.agents\\skills is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.agents\\skills is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-not-a-repo"
     },
     {
       "path": "C:/Users/ala/.agents",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.agents is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.agents is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/.claude/skills",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.claude\\skills is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.claude\\skills is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-root-absent"
     },
     {
       "path": "C:/Users/ala/.claude",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.claude is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.claude is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/.claude/plugins",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.claude\\plugins is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.claude\\plugins is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/.codex/skills",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.codex\\skills is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.codex\\skills is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-not-a-repo"
     },
     {
       "path": "C:/Users/ala/.codex",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.codex is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.codex is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/.gemini",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.gemini is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.gemini is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-not-a-repo"
     },
     {
       "path": "C:/Users/ala/.hermes",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.hermes is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.hermes is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/.hermes/skills",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.hermes\\skills is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.hermes\\skills is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-root-absent"
     },
     {
       "path": "C:/Users/ala/.vscode/extensions",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.vscode\\extensions is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.vscode\\extensions is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-not-a-repo"
     },
     {
       "path": "C:/Users/ala/.cursor/extensions",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.cursor\\extensions is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.cursor\\extensions is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-root-absent"
     },
     {
       "path": "C:/Users/ala/.agents/plugins",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.agents\\plugins is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.agents\\plugins is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-root-absent"
     },
     {
       "path": "C:/Users/ala/.agents/extensions",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\.agents\\extensions is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\.agents\\extensions is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-root-absent"
     },
     {
       "path": "C:/Users/ala/AppData/Roaming",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Roaming is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Roaming is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/AppData/Local",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/AppData/Local/hermes",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local\\hermes is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local\\hermes is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/AppData/Local/hermes/skills",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local\\hermes\\skills is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local\\hermes\\skills is outside the office root and every declared project",
+      "scope_status": "still-refused",
+      "scope_declare_refusal": "scope-root-absent"
     },
     {
       "path": "C:/Users/ala/AppData/Local/Programs",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local\\Programs is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local\\Programs is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/Documents",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\Documents is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\Documents is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/ProgramData",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\ProgramData is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\ProgramData is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Users/ala/AppData/Local/Programs/@codebufffreebuff-desktop",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local\\Programs\\@codebufffreebuff-desktop is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Users\\ala\\AppData\\Local\\Programs\\@codebufffreebuff-desktop is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Program Files",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Program Files is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Program Files is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Program Files (x86)",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Program Files (x86) is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Program Files (x86) is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Windows",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Windows is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Windows is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Windows/System32",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Windows\\System32 is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Windows\\System32 is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/Windows/System32/config/systemprofile",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\Windows\\System32\\config\\systemprofile is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\Windows\\System32\\config\\systemprofile is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "C:/",
       "refusal": "scope-out",
-      "exact_output": "scope-out: C:\\ is outside the office root and every declared project"
+      "exact_output": "scope-out: C:\\ is outside the office root and every declared project",
+      "scope_status": "still-refused"
     },
     {
       "path": "F:/Documents",
       "refusal": "scope-out",
-      "exact_output": "scope-out: F:\\Documents is outside the office root and every declared project"
+      "exact_output": "scope-out: F:\\Documents is outside the office root and every declared project",
+      "scope_status": "still-refused"
     }
   ],
   "notes": [
     "Global user skill folder C:/Users/ala/.agents/skills is outside door scope and was not read. This is the main unsearched skill library. The declared scope needs a route that declares this folder (see what_i_need_from_you).",
     "No entry was written from memory or guess. Every name, path, digest, bytes and description above came from a door read of the named file in this ticket run.",
     "Rule of Three: no refactor or deduplication was done; no third instance of a pattern was created.",
-    "No temp or tmp path was used."
+    "No temp or tmp path was used.",
+    "T-TAMSIN-0004 scope declaration attempt (2026-12-15): 10 requested skill locations tested through door scope --declare. 4 folders exist and were refused scope-not-a-repo (no .git directory): C:/Users/ala/.agents/skills, C:/Users/ala/.codex/skills, C:/Users/ala/.gemini, C:/Users/ala/.vscode/extensions. 6 folders do not exist and were refused scope-root-absent: C:/Users/ala/.claude/skills, C:/Users/ala/.hermes/skills, C:/Users/ala/.agents/plugins, C:/Users/ala/.agents/extensions, C:/Users/ala/.cursor/extensions, C:/Users/ala/AppData/Local/hermes/skills. No row was added. The door also refuses direct writes to orchestration-devkit/scope/projects.json with scope-declaration-immutable. The 4 existing folders remain unsearched and still answer scope-out; a door route that declares non-repo folders is needed.",
+    "The earlier scope-out refusal rows are kept, not deleted. No earlier refusal was admitted in this run."
+  ],
+  "scope_rows_added": [],
+  "scope_declaration_attempts": [
+    {
+      "name": "ala-agents-skills",
+      "requested_root": "C:/Users/ala/.agents/skills",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\.agents\\skills is outside the office root and every declared project",
+      "declare_refusal": "scope-not-a-repo",
+      "declare_detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder",
+      "row_added": false
+    },
+    {
+      "name": "ala-claude-skills",
+      "requested_root": "C:/Users/ala/.claude/skills",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\.claude\\skills is outside the office root and every declared project",
+      "declare_refusal": "scope-root-absent",
+      "declare_detail": null,
+      "row_added": false
+    },
+    {
+      "name": "ala-codex-skills",
+      "requested_root": "C:/Users/ala/.codex/skills",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\.codex\\skills is outside the office root and every declared project",
+      "declare_refusal": "scope-not-a-repo",
+      "declare_detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder",
+      "row_added": false
+    },
+    {
+      "name": "ala-hermes-skills",
+      "requested_root": "C:/Users/ala/.hermes/skills",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\.hermes\\skills is outside the office root and every declared project",
+      "declare_refusal": "scope-root-absent",
+      "declare_detail": null,
+      "row_added": false
+    },
+    {
+      "name": "ala-gemini",
+      "requested_root": "C:/Users/ala/.gemini",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\.gemini is outside the office root and every declared project",
+      "declare_refusal": "scope-not-a-repo",
+      "declare_detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder",
+      "row_added": false
+    },
+    {
+      "name": "ala-agents-plugins",
+      "requested_root": "C:/Users/ala/.agents/plugins",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\.agents\\plugins is outside the office root and every declared project",
+      "declare_refusal": "scope-root-absent",
+      "declare_detail": null,
+      "row_added": false
+    },
+    {
+      "name": "ala-agents-extensions",
+      "requested_root": "C:/Users/ala/.agents/extensions",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\.agents\\extensions is outside the office root and every declared project",
+      "declare_refusal": "scope-root-absent",
+      "declare_detail": null,
+      "row_added": false
+    },
+    {
+      "name": "ala-vscode-extensions",
+      "requested_root": "C:/Users/ala/.vscode/extensions",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\.vscode\\extensions is outside the office root and every declared project",
+      "declare_refusal": "scope-not-a-repo",
+      "declare_detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder",
+      "row_added": false
+    },
+    {
+      "name": "ala-cursor-extensions",
+      "requested_root": "C:/Users/ala/.cursor/extensions",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\.cursor\\extensions is outside the office root and every declared project",
+      "declare_refusal": "scope-root-absent",
+      "declare_detail": null,
+      "row_added": false
+    },
+    {
+      "name": "ala-hermes-appdata-skills",
+      "requested_root": "C:/Users/ala/AppData/Local/hermes/skills",
+      "list_before_declare": "scope-out: C:\\Users\\ala\\AppData\\Local\\hermes\\skills is outside the office root and every declared project",
+      "declare_refusal": "scope-root-absent",
+      "declare_detail": null,
+      "row_added": false
+    }
   ]
 }
