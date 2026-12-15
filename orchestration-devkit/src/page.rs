@@ -581,6 +581,29 @@ fn surface_fixture(name: &str) -> Result<&'static str, String> {
     }
 }
 
+/// The family-wide two-machine rule, carried by every page this writer renders.
+fn two_machine_notice() -> String {
+    let sentences = [
+        "The courts use two machines.",
+        "The Windows machine runs Freebuff Desktop.",
+        "The Windows machine is primary.",
+        "The Debian machine is the secondary.",
+        "A civilian like Marlowe moves the halo mouse.",
+        "Marlowe opens Freebuff on the Debian machine.",
+        "Marlowe reads every turn in full.",
+        "Extreme cases can use a family device like Mako.",
+        "Mako reads the chain of thought in the Android app.",
+        "The desktop app hid its chain of thought.",
+    ];
+    let mut out = String::from("  <section class=\"notice surface\" data-contour=\"card\">\n");
+    out.push_str("    <h2>Two machine rule</h2>\n");
+    for sentence in sentences {
+        out.push_str(&format!("<p>{}</p>\n", esc(sentence)));
+    }
+    out.push_str("  </section>\n\n");
+    out
+}
+
 fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, String> {
     let mut out = head(pins);
     let header = pins.get("header").cloned().unwrap_or(serde_json::Value::Null);
@@ -625,6 +648,7 @@ fn render_inner(pins: &serde_json::Value, fixture: &str) -> Result<String, Strin
     }
     out.push_str("  </header>\n\n");
     }
+    out.push_str(&two_machine_notice());
 
     if let Some(blocks) = pins.get("blocks").and_then(|v| v.as_array()) {
         // A chat surface has no prose column: the log, the composer and the footer are siblings of the body.
