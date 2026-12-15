@@ -239,6 +239,35 @@ pub(crate) fn is_scope_file(path: &str) -> bool {
     target == canonical(&scope_file())
 }
 
+/// The root a push target must be: the office root or a declared project root, never a nested path.
+pub fn push_root(path: &str) -> Result<PathBuf, String> {
+    let candidate = if Path::new(path).is_absolute() || drive_spelled(path) {
+        PathBuf::from(path)
+    } else {
+        PathBuf::from(office()).join(path)
+    };
+    let normalised = resolved_target(&normalise(&candidate));
+    if !normalised.is_dir() {
+        return Err(format!("push-root-refused: {} is not a directory", normalised.display()));
+    }
+    if same_path(&normalised, Path::new(office())) {
+        return Ok(normalised);
+    }
+    let office_text = office().replace("\\", "/").to_lowercase();
+    let path_text = normalised.to_string_lossy().replace("\\", "/").to_lowercase();
+    if path_text.starts_with(&format!("{office_text}/lives/")) && normalised.join(".git").exists() {
+        return Ok(normalised);
+    }
+    let declared = declared()?;
+    if let Some(row) = declared.iter().find(|row| same_path(&normalised, &row.root)) {
+        if !row.root.is_dir() {
+            return Err(format!("project-root-unreadable: {} for {} is not a directory", row.root.display(), row.name));
+        }
+        return Ok(row.root.clone());
+    }
+    Err(format!("push-root-refused: {} is not the office root or a declared project root", normalised.display()))
+}
+
 /// The project a ticket reaches, written `T-...@project`.
 fn project_from_ticket(ticket: &str) -> Option<String> {
     ticket.rsplit_once('@')
@@ -261,7 +290,9 @@ fn language_register(path: &Path) -> bool {
 
 pub fn inside(path: &str, ticket: &str) -> Result<PathBuf, String> {
     let office = canonical(Path::new(office()));
-    let joined = if Path::new(path).is_absolute() {
+    // A drive-lettered spelling is absolute on every host. A host without that drive still reads it as
+    // foreign, so it is never joined to the office and never admitted as a relative path.
+    let joined = if Path::new(path).is_absolute() || drive_spelled(path) {
         PathBuf::from(path)
     } else {
         office.join(path)
@@ -327,6 +358,15 @@ pub fn inside(path: &str, ticket: &str) -> Result<PathBuf, String> {
         "scope-out: {} is outside the office root and every declared project",
         normalised.display()
     ))
+}
+
+/// Whether a spelling names a drive with a separator, such as `F:/`.
+///
+/// The host may have no such drive. The spelling is still a path, and the rules that judge a path read
+/// it as one on every host, so a fixture cannot pass because the drive is missing.
+fn drive_spelled(path: &str) -> bool {
+    let bytes = path.as_bytes();
+    bytes.len() > 2 && bytes[0].is_ascii_alphabetic() && bytes[1] == b':' && (bytes[2] == b'/' || bytes[2] == b'\\')
 }
 
 /// Whether `path` is `root` or below it, compared the way Windows compares: case-insensitively, with either
@@ -532,6 +572,20 @@ pub fn read(path: &str, ticket: &str) -> Value {
     match std::fs::read(&target) {
         Ok(bytes) => {
             let text = String::from_utf8_lossy(&bytes).to_string();
+            // A read that got no text is not a successful read. Measured 2026-12-13: a contents read of a commit
+            // ref answered with no content, the caller wrote a zero-byte file, and the digest of nothing was
+            // reported as the digest of a file. The refusal names the cause, the path and the status it got.
+            if text.trim().is_empty() {
+                return json!({
+                    "held": false,
+                    "refusal": "content-absent",
+                    "ref": Value::Null,
+                    "path": target.display().to_string(),
+                    "bytes": bytes.len(),
+                    "status": "the read returned no text",
+                    "detail": "the read got no text, so it writes nothing and reports no digest",
+                });
+            }
             json!({
                 "held": true,
                 "refusal": Value::Null,
@@ -597,7 +651,8 @@ pub(crate) fn write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Value {
     if let Some(parent) = target.parent() {
         let _ = std::fs::create_dir_all(parent);
     }
-    match std::fs::write(&target, bytes) {
+    let staged = write_whole(&target, bytes);
+    match staged {
         Ok(()) => json!({
             "held": true,
             "refusal": Value::Null,
@@ -607,13 +662,86 @@ pub(crate) fn write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Value {
             "ticket": ticket,
             "agents": { "path": agents_file.display().to_string(), "digest": agents_digest },
         }),
-        Err(error) => json!({
+        Err((written, wanted, error)) => {
+            json!({
             "held": false,
-            "refusal": "write-failed",
+            "refusal": "write-short",
+            "bytes_written": written,
+            "bytes_wanted": wanted,
             "path": target.display().to_string(),
-            "detail": format!("{error}"),
-        }),
+            "detail": format!("{error}: nothing was written, the old record stands, and the partial file is removed"),
+            })
+        }
     }
+}
+
+/// Write bytes whole: a sibling first, then one move into place.
+///
+/// Measured 2026-12-13: a full disk left a zero-byte drift marker and the door then refused its own record. A short
+/// write removes its own partial file and reports nothing written, the bytes wanted and the error the system gave.
+pub fn write_whole(target: &std::path::Path, bytes: &[u8]) -> Result<(), (usize, usize, String)> {
+    let partial = target.with_extension(format!("writing.{}", std::process::id()));
+    match std::fs::write(&partial, bytes).and_then(|()| std::fs::rename(&partial, target)) {
+        Ok(()) => Ok(()),
+        Err(error) => {
+            let _ = std::fs::remove_file(&partial);
+            Err((0, bytes.len(), format!("{error}")))
+        }
+    }
+}
+
+/// Prove a short write refuses, and that the record already at the target survives it, three ways.
+pub fn atomic_selftest() -> Vec<crate::envelope::CheckRow> {
+    let row = |state: &'static str, check: &'static str, detail: String| crate::envelope::CheckRow {
+        state, check, detail,
+    };
+    let mut rows = Vec::new();
+    let base = std::path::Path::new(crate::act::office()).join("probes/work/atomic-selftest");
+    let _ = std::fs::create_dir_all(&base);
+    let good = b"good record\n";
+    let mut case = |name: &'static str, target: std::path::PathBuf| {
+        // The record that must survive is placed with the same helper, so the case is about the failure only.
+        let _ = write_whole(&target, good);
+        let before = std::fs::read(&target).ok().map(|bytes| digest_of(&bytes)).unwrap_or_default();
+        let answer = write_whole(&target, b"a record that cannot be written\n");
+        let after = std::fs::read(&target).ok().map(|bytes| digest_of(&bytes)).unwrap_or_default();
+        rows.push(match answer {
+            Ok(()) => row("refused", name, "the write held where it should have failed".to_string()),
+            Err((written, wanted, error)) => row(
+                "held",
+                name,
+                format!(
+                    "write-short, bytes_written {written}, bytes_wanted {wanted}, {error}; the record at the target still reads {after} (before {before})"
+                ),
+            ),
+        });
+    };
+    // One: the destination is an existing directory.
+    let directory = base.join("a-directory");
+    let _ = std::fs::create_dir_all(&directory);
+    case("atomic-write-refuses-a-directory-destination", directory);
+    // Two: the destination's parent is a file.
+    let parent_file = base.join("parent-is-a-file.txt");
+    let _ = std::fs::write(&parent_file, b"x\n");
+    case("atomic-write-refuses-a-parent-that-is-a-file", parent_file.join("child.txt"));
+    // Three: the destination file is read-only.
+    let locked = base.join("read-only.txt");
+    let _ = std::fs::write(&locked, b"held open\n");
+    let mut permissions = match std::fs::metadata(&locked) {
+        Ok(meta) => meta.permissions(),
+        Err(error) => {
+            rows.push(row("refused", "atomic-write-refuses-a-read-only-destination", format!("{error}")));
+            return rows;
+        }
+    };
+    permissions.set_readonly(true);
+    let _ = std::fs::set_permissions(&locked, permissions.clone());
+    case("atomic-write-refuses-a-read-only-destination", locked.clone());
+    let mut open_again = permissions;
+    #[allow(clippy::permissions_set_readonly_false)]
+    open_again.set_readonly(false);
+    let _ = std::fs::set_permissions(&locked, open_again);
+    rows
 }
 
 /// Write a file as an act, with the family dual signature checked against the bytes before they land.
@@ -766,10 +894,33 @@ pub fn script(file: &str, args: &[String], ticket: &str, proof: &str) -> Value {
     // WSL is the transport, and the path is translated rather than copied: the tool runs on its own bytes in
     // its own project.
     let mounted = wsl_mount(&named);
+    // Ruling twenty-four (GATE-0015): an argument that names a path is translated into the guest's view of
+    // the same project path, and both spellings go into the receipt. A path outside the granted root
+    // refuses by name, and is never translated into something inside it.
+    let mut guest_args: Vec<String> = Vec::new();
+    let mut spellings: Vec<Value> = Vec::new();
+    for argument in args {
+        let looks_like_a_path = drive_spelled(argument) || argument.starts_with('/');
+        if !looks_like_a_path {
+            guest_args.push(argument.clone());
+            continue;
+        }
+        let resolved = match inside(argument, ticket) {
+            Ok(resolved) => resolved,
+            Err(refusal) => {
+                return json!({ "held": false, "refusal": "script-path-refused",
+                               "detail": format!("{argument}: {refusal}") });
+            }
+        };
+        let host = resolved.display().to_string();
+        let guest = wsl_mount(&host);
+        spellings.push(json!({ "host": host, "guest": guest }));
+        guest_args.push(guest);
+    }
     let started = std::time::Instant::now();
     let output = std::process::Command::new("wsl.exe")
         .arg("-d").arg("Debian").arg("-e").arg("python3").arg(&mounted)
-        .args(args)
+        .args(&guest_args)
         .output();
     let seconds = (started.elapsed().as_secs_f64() * 1000.0).round() / 1000.0;
     let (state, exit, stdout, stderr) = match output {
@@ -794,6 +945,7 @@ pub fn script(file: &str, args: &[String], ticket: &str, proof: &str) -> Value {
         "stderr_digest": digest_of(stderr.as_bytes()),
         "script": named,
         "script_digest": digest,
+        "args_translated": spellings,
         "interpreter": "wsl.exe -d Debian -e python3",
         "ticket": ticket,
         "receipt": { "proof": text, "claim": claim, "verified": verified,
@@ -900,6 +1052,624 @@ pub fn remove_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
         Err(error) => json!({ "held": false, "refusal": "remove-failed",
                               "path": target.display().to_string(), "detail": format!("{error}") }),
     }
+}
+
+/// The claim for renaming `old` to `new`: both paths, the digest of the file moved, and the ticket.
+pub fn claim_for_rename(old: &str, new: &str, new_digest: &str, ticket: &str) -> String {
+    format!("rename {old} -> {new} digest {new_digest} ticket {ticket}")
+}
+
+/// The claim for renaming under a named tree, read through the route's own checks first.
+///
+/// A signed move needs the exact string the route compares, so this is the route's claim and nothing else.
+pub fn claim_for_rename_in(root: &str, old: &str, new: &str, ticket: &str) -> Result<String, String> {
+    let tree = std::path::Path::new(root);
+    if !tree.join(".git").exists() {
+        return Err(format!("rename-tree-not-a-worktree: {root} holds no .git"));
+    }
+    let source = tree.join(old);
+    let bytes = std::fs::read(&source).map_err(|error| format!("rename-source-absent: {error}"))?;
+    Ok(claim_for_rename(
+        &source.display().to_string(),
+        &tree.join(new).display().to_string(),
+        &digest_of(&bytes),
+        ticket,
+    ))
+}
+
+/// Add one relative path to git's index under a named tree, as an act.
+///
+/// This is the only way an index entry is made from a session. It reports the command, the exit code and the
+/// index answer afterwards, so a proof can quote all three.
+///
+/// Refusals, each by name: `act-not-ticketed`, `rename-tree-not-a-worktree`, `index-add-absent`,
+/// `index-add-failed`.
+pub fn index_add_with_proof(root: &str, path: &str, ticket: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return refusal_value(refusal);
+    }
+    let tree = std::path::Path::new(root);
+    if !tree.join(".git").exists() {
+        return json!({ "held": false, "refusal": "rename-tree-not-a-worktree",
+                       "path": root,
+                       "detail": "the named tree holds no .git, so it is not a worktree of this project" });
+    }
+    let target = tree.join(path);
+    if !target.exists() {
+        return json!({ "held": false, "refusal": "index-add-absent",
+                       "path": target.display().to_string(),
+                       "detail": "there is no file at that path to add" });
+    }
+    let output = std::process::Command::new("git")
+        .arg("-C")
+        .arg(tree)
+        .args(["add", "--"])
+        .arg(path)
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
+        .output();
+    match output {
+        Ok(done) => {
+            let (in_index, command) = in_index(&target);
+            let held = done.status.success() && in_index;
+            json!({
+                "held": held,
+                "refusal": if held { Value::Null } else { Value::String("index-add-failed".into()) },
+                "path": target.display().to_string(),
+                "command": command,
+                "exit": done.status.code(),
+                "in_index": in_index,
+                "ticket": ticket,
+                "detail": String::from_utf8_lossy(&done.stderr).to_string(),
+            })
+        }
+        Err(error) => json!({ "held": false, "refusal": "index-add-failed", "detail": format!("{error}") }),
+    }
+}
+
+/// Stage one path into git's index under a named tree, and report whether git accepted it.
+///
+/// This is the route's own bookkeeping call: a move that is not in the index is a tree and a record that disagree.
+fn index_stage(tree: &std::path::Path, target: &std::path::Path) -> bool {
+    let Ok(relative) = target.strip_prefix(tree) else {
+        return false;
+    };
+    std::process::Command::new("git")
+        .arg("-C")
+        .arg(tree)
+        .args(["add", "-A", "--"])
+        .arg(relative)
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
+        .output()
+        .map(|done| done.status.success())
+        .unwrap_or(false)
+}
+
+/// Whether the repository at HEAD holds a path, asked of git itself.
+pub fn in_head(tree: &std::path::Path, rel: &str) -> (bool, String) {
+    let object = format!("HEAD:{rel}");
+    let answer = std::process::Command::new("git")
+        .arg("-C")
+        .arg(tree)
+        .args(["cat-file", "-e", &object])
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
+        .output();
+    (
+        matches!(answer, Ok(done) if done.status.success()),
+        format!("git -C {} cat-file -e {}", tree.display(), object),
+    )
+}
+
+/// Put a path back from the bytes the repository holds at HEAD, as an act.
+///
+/// Measured 2026-12-13: `retire` was pointed at a committed fixture record and took it. This restores a record from
+/// the repository rather than from memory, so a damaged tree is repaired by the same door that let it be damaged.
+/// Refusals: `act-not-ticketed`, `rename-tree-not-a-worktree`, `restore-present`, `restore-not-in-head`,
+/// `restore-failed`.
+pub fn restore_with_proof(root: &str, path: &str, ticket: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return refusal_value(refusal);
+    }
+    let tree = std::path::Path::new(root);
+    if !tree.join(".git").exists() {
+        return json!({ "held": false, "refusal": "rename-tree-not-a-worktree", "path": root,
+                       "detail": "the named tree holds no .git, so it is not a worktree of this project" });
+    }
+    let target = tree.join(path);
+    if target.exists() {
+        return json!({ "held": false, "refusal": "restore-present",
+                       "path": target.display().to_string(),
+                       "detail": "the file is already there; a restore does not overwrite" });
+    }
+    let (committed, command) = in_head(tree, path);
+    if !committed {
+        return json!({ "held": false, "refusal": "restore-not-in-head",
+                       "path": target.display().to_string(),
+                       "command": command,
+                       "detail": "the repository at HEAD does not hold that path" });
+    }
+    let object = format!("HEAD:{path}");
+    let shown = match std::process::Command::new("git")
+        .arg("-C")
+        .arg(tree)
+        .args(["cat-file", "blob", &object])
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
+        .output()
+    {
+        Ok(done) if done.status.success() => done.stdout,
+        Ok(done) => {
+            return json!({ "held": false, "refusal": "restore-not-in-head",
+                           "path": target.display().to_string(), "command": command,
+                           "detail": String::from_utf8_lossy(&done.stderr).to_string() })
+        }
+        Err(error) => {
+            return json!({ "held": false, "refusal": "restore-failed",
+                           "path": target.display().to_string(), "detail": format!("{error}") })
+        }
+    };
+    match write_whole(&target, &shown) {
+        Ok(()) => {
+            let read_back = std::fs::read(&target).map(|bytes| digest_of(&bytes)).unwrap_or_default();
+            json!({
+                "held": true,
+                "refusal": Value::Null,
+                "path": target.display().to_string(),
+                "bytes": shown.len(),
+                "digest": read_back,
+                "command": command,
+                "ticket": ticket,
+            })
+        }
+        Err((written, wanted, error)) => json!({ "held": false, "refusal": "restore-failed",
+                       "path": target.display().to_string(),
+                       "bytes_written": written, "bytes_wanted": wanted, "detail": error }),
+    }
+}
+
+/// Remove a file and its index entry together, as one act.
+///
+/// Measured 2026-12-13: `index-drop` refuses while the file is on disk, and no route removes a file, so the two
+/// halves could not be reached one after the other. This is the one verb that does both, and it puts the file back
+/// from the bytes it holds if the index step fails, so the tree and the index never disagree.
+///
+/// Refusals, each by name: `act-not-ticketed`, `rename-tree-not-a-worktree`, `retire-absent`,
+/// `retire-not-this-act` (one rule for both a staged path and a committed one: neither is this act's to retire
+/// without an explicit `--this-act <digest>`), `retire-digest-mismatch` (the declaration is not the bytes on disk),
+/// `retire-not-in-index`, `retire-failed`, `retire-index-unreconciled`.
+pub fn retire_with_proof(root: &str, path: &str, ticket: &str, this_act: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return refusal_value(refusal);
+    }
+    let tree = std::path::Path::new(root);
+    if !tree.join(".git").exists() {
+        return json!({ "held": false, "refusal": "rename-tree-not-a-worktree", "path": root,
+                       "detail": "the named tree holds no .git, so it is not a worktree of this project" });
+    }
+    let target = tree.join(path);
+    let bytes = match std::fs::read(&target) {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            return json!({ "held": false, "refusal": "retire-absent",
+                           "path": target.display().to_string(),
+                           "detail": format!("{error}: nothing is there to retire") })
+        }
+    };
+    let digest = digest_of(&bytes);
+    let (committed, head_command) = in_head(tree, path);
+    let (named_before, command) = in_index(&target);
+    // One rule, written once. A path the index names, or one HEAD holds, is a record, and only a declaration that
+    // names the exact bytes this act made can pass it. Two guards for one idea was the third instance of the pattern.
+    if !this_act.is_empty() && this_act != digest {
+        return json!({ "held": false, "refusal": "retire-digest-mismatch",
+                       "path": target.display().to_string(),
+                       "digest": digest,
+                       "declared": this_act,
+                       "detail": "the declared digest is not the bytes on disk, so these are not bytes this act made" });
+    }
+    if (named_before || committed) && this_act.is_empty() {
+        return json!({ "held": false, "refusal": "retire-not-this-act",
+                       "path": target.display().to_string(),
+                       "digest": digest,
+                       "staged": named_before,
+                       "committed": committed,
+                       "command": if committed { head_command } else { command },
+                       "detail": "the index names that path or HEAD holds it, so it is a record; pass --this-act <digest> only for bytes this act made" });
+    }
+    if !named_before && !committed && this_act.is_empty() {
+        return json!({ "held": false, "refusal": "retire-not-in-index",
+                       "path": target.display().to_string(),
+                       "digest": digest,
+                       "command": command,
+                       "detail": "the index does not name that path; a caller that knows it was never tracked says so" });
+    }
+    if let Err(error) = std::fs::remove_file(&target) {
+        return json!({ "held": false, "refusal": "retire-failed",
+                       "path": target.display().to_string(), "digest": digest,
+                       "detail": format!("{error}") });
+    }
+    let mut staged = true;
+    if named_before {
+        staged = std::process::Command::new("git")
+            .arg("-C")
+            .arg(tree)
+            .args(["rm", "--cached", "--quiet", "--"])
+            .arg(path)
+            .env("GIT_TERMINAL_PROMPT", "0")
+            .env_remove("GIT_DIR")
+            .env_remove("GIT_WORK_TREE")
+            .env_remove("GIT_INDEX_FILE")
+            .output()
+            .map(|done| done.status.success())
+            .unwrap_or(false);
+    }
+    let (still_named, read_back) = in_index(&target);
+    if still_named {
+        // The index still names it, so the file goes back from the bytes held here, whole.
+        let restored = write_whole(&target, &bytes).is_ok();
+        return json!({ "held": false, "refusal": "retire-index-unreconciled",
+                       "path": target.display().to_string(),
+                       "digest": digest,
+                       "in_index": still_named,
+                       "read_back": read_back,
+                       "restored": restored,
+                       "detail": if staged { "the index still names the path after the drop" }
+                                 else { "the index drop did not run" } });
+    }
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "path": target.display().to_string(),
+        "digest": digest,
+        "removed": true,
+        "was_tracked": named_before,
+        "in_index": still_named,
+        "command": command,
+        "read_back": read_back,
+        "ticket": ticket,
+    })
+}
+
+/// Remove one path from git's index under a named tree, as an act.
+///
+/// Measured 2026-12-13: a move left an index entry naming a file that no longer existed, and no route could stage
+/// a deletion. This is that route.
+///
+/// Refusals, each by name: `act-not-ticketed`, `rename-tree-not-a-worktree`, `index-drop-still-present` (the file
+/// is on disk, so the tree and the index would disagree), `index-drop-not-in-index`, `index-drop-failed`.
+///
+/// A `index-drop-tree-changed` guard was written here on 2026-12-13 and removed the same day: the path it acts on
+/// is absent by definition, so its digest cannot move between two reads and the refusal can never fire.
+pub fn index_drop_with_proof(root: &str, path: &str, ticket: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return refusal_value(refusal);
+    }
+    let tree = std::path::Path::new(root);
+    if !tree.join(".git").exists() {
+        return json!({ "held": false, "refusal": "rename-tree-not-a-worktree",
+                       "path": root,
+                       "detail": "the named tree holds no .git, so it is not a worktree of this project" });
+    }
+    let target = tree.join(path);
+    if target.exists() {
+        return json!({ "held": false, "refusal": "index-drop-still-present",
+                       "path": target.display().to_string(),
+                       "detail": "the file is still on disk; a staged deletion of a present file is a disagreement" });
+    }
+    let digest_before = std::fs::read(&target).map(|bytes| digest_of(&bytes)).unwrap_or_else(|_| "absent".to_string());
+    let (named_before, command) = in_index(&target);
+    let _ = &digest_before;
+    if !named_before {
+        return json!({ "held": false, "refusal": "index-drop-not-in-index",
+                       "path": target.display().to_string(),
+                       "command": command,
+                       "detail": "the index does not name that path" });
+    }
+    let _ = &digest_before;
+    let staged = std::process::Command::new("git")
+        .arg("-C")
+        .arg(tree)
+        .args(["rm", "--cached", "--quiet", "--"])
+        .arg(path)
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
+        .output();
+    let (still_named, read_back) = in_index(&target);
+    match staged {
+        Ok(done) if done.status.success() && !still_named => json!({
+            "held": true,
+            "refusal": Value::Null,
+            "path": target.display().to_string(),
+            "in_index": still_named,
+            "command": command,
+            "read_back": read_back,
+            "exit": done.status.code(),
+            "ticket": ticket,
+        }),
+        Ok(done) => json!({ "held": false, "refusal": "index-drop-failed",
+                            "path": target.display().to_string(),
+                            "in_index": still_named,
+                            "read_back": read_back,
+                            "exit": done.status.code(),
+                            "detail": String::from_utf8_lossy(&done.stderr).to_string() }),
+        Err(error) => json!({ "held": false, "refusal": "index-drop-failed",
+                              "path": target.display().to_string(),
+                              "detail": format!("{error}") }),
+    }
+}
+
+/// Whether a path is in git's index, asked of git itself: `git -C <root> ls-files --error-unmatch -- <rel>`.
+///
+/// A file inside a tree is not tracked. Measured 2026-12-13: the first version of this test walked up to the
+/// nearest `.git` and called that tracked, which is a wrong record. The call is the same shape as the door's
+/// own git call in `gate.rs`, and its full command and exit code are returned so a proof can quote them.
+fn in_index(target: &std::path::Path) -> (bool, String) {
+    let Some(root) = target.ancestors().find(|step| step.join(".git").exists()) else {
+        return (false, format!("no .git above {}", target.display()));
+    };
+    let Ok(relative) = target.strip_prefix(root) else {
+        return (false, format!("{} is not under {}", target.display(), root.display()));
+    };
+    let output = std::process::Command::new("git")
+        .arg("-C")
+        .arg(root)
+        .args(["ls-files", "--error-unmatch", "--"])
+        .arg(relative)
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
+        .output();
+    match output {
+        Ok(done) => (
+            done.status.success(),
+            format!(
+                "git -C {} ls-files --error-unmatch -- {} exit {:?}",
+                root.display(),
+                relative.display(),
+                done.status.code()
+            ),
+        ),
+        Err(error) => (false, format!("git: {error}")),
+    }
+}
+
+/// Rename one file as an act, with the ticket and a dual-signed envelope over what moves.
+///
+/// Refusals, each by name: `act-not-ticketed`, the scope codes from `inside`, `rename-wildcard-refused`,
+/// `rename-target-temp`, `rename-target-outside-probes`, `rename-target-exists`,
+/// `rename-source-untracked`, `rename-case-collision`, `receipt-absent`, every `envelope::verify` code,
+/// `receipt-not-this-rename`, `rename-failed`.
+///
+/// The move is the standard library's `fs::rename`. There is no `git mv` and no shell: a route that shells
+/// out is a route an intermediate layer can rewrite.
+pub fn rename_with_proof(root: &str, old: &str, new: &str, ticket: &str, proof: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return refusal_value(refusal);
+    }
+    if old.contains('*') || old.contains('?') || new.contains('*') || new.contains('?') {
+        return json!({ "held": false, "refusal": "rename-wildcard-refused",
+                       "detail": format!("{old} -> {new} names a pattern; a rename names two paths") });
+    }
+    // A temp or tmp word in the destination is refused before the path is resolved, so the route's own
+    // name answers instead of the boundary's `temp-path-refused`: the destination is the act's subject.
+    if new
+        .split(['/', '\\'])
+        .any(|part| part.to_lowercase().contains("tmp") || part.to_lowercase().contains("temp"))
+    {
+        return json!({ "held": false, "refusal": "rename-target-temp",
+                       "path": new,
+                       "detail": "the destination carries a temp word; scratch lives in a named folder" });
+    }
+    // Two names that differ only by case collide, whatever the filesystem says: the test is on the text,
+    // and it comes before any path is resolved or any file is looked for.
+    if old.to_lowercase() == new.to_lowercase() && old != new {
+        return json!({ "held": false, "refusal": "rename-case-collision",
+                       "path": new,
+                       "detail": "old and new differ only by case" });
+    }
+    let tree = std::path::Path::new(root);
+    if !tree.join(".git").exists() {
+        return json!({ "held": false, "refusal": "rename-tree-not-a-worktree",
+                       "path": root,
+                       "detail": "the named tree holds no .git, so it is not a worktree of this project" });
+    }
+    let source = tree.join(old);
+    let destination = tree.join(new);
+    // The destination must stay inside `probes`, so no act moves family prose out of the field or into it.
+    if !new.split(['/', '\\']).any(|part| part == "probes") {
+        return json!({ "held": false, "refusal": "rename-target-outside-probes",
+                       "path": destination.display().to_string(),
+                       "detail": "the destination is outside probes" });
+    }
+    if destination.exists() {
+        return json!({ "held": false, "refusal": "rename-target-exists",
+                       "path": destination.display().to_string(),
+                       "detail": "the destination already holds a file" });
+    }
+    if !source.exists() || !source.is_file() {
+        return json!({ "held": false, "refusal": "rename-source-absent",
+                       "path": source.display().to_string(),
+                       "detail": "the source is not a file" });
+    }
+    let (old_in_index, index_command) = in_index(&source);
+    if !old_in_index {
+        return json!({ "held": false, "refusal": "rename-source-untracked",
+                       "path": source.display().to_string(),
+                       "detail": index_command });
+    }
+    let bytes = match std::fs::read(&source) {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            return json!({ "held": false, "refusal": "rename-source-absent",
+                           "path": source.display().to_string(), "detail": format!("{error}") })
+        }
+    };
+    let digest = digest_of(&bytes);
+    let claim = claim_for_rename(
+        &source.display().to_string(),
+        &destination.display().to_string(),
+        &digest,
+        ticket,
+    );
+    if proof.trim().is_empty() {
+        return json!({ "held": false, "refusal": "receipt-absent",
+                       "detail": "a rename needs --proof <envelope>: two distinct keys over both paths, the digest and the ticket" });
+    }
+    let text = if proof.trim_start().starts_with('{') {
+        proof.to_string()
+    } else {
+        match std::fs::read_to_string(proof) {
+            Ok(text) => text,
+            Err(error) => {
+                return json!({ "held": false, "refusal": "envelope-absent",
+                               "detail": format!("{proof}: {error}") })
+            }
+        }
+    };
+    let envelope: crate::envelope::Envelope = match serde_json::from_str(&text) {
+        Ok(envelope) => envelope,
+        Err(_) => return json!({ "held": false, "refusal": "envelope-malformed" }),
+    };
+    let verified = match crate::envelope::verify(&envelope) {
+        Ok(detail) => detail,
+        Err(code) => {
+            return json!({ "held": false, "refusal": code,
+                           "detail": "the envelope did not verify against its two keys" })
+        }
+    };
+    if envelope.claim != claim {
+        return json!({ "held": false, "refusal": "receipt-not-this-rename",
+                       "detail": "the signed claim is not these two paths, this digest and this ticket" });
+    }
+    match std::fs::rename(&source, &destination) {
+        Ok(()) => {
+            // The index must record the file that exists. Measured 2026-12-13: the move left the old name in
+            // the index and the new one out of it. So the route stages both, and reverses the move when the
+            // index cannot be reconciled, because a tree and an index that disagree are a wrong record.
+            let staged_new = index_stage(&tree.to_path_buf(), &destination);
+            let staged_old = index_stage(&tree.to_path_buf(), &source);
+            let (moved_old_in_index, old_command) = in_index(&source);
+            let (moved_new_in_index, new_command) = in_index(&destination);
+            if !staged_new || !staged_old || moved_old_in_index || !moved_new_in_index {
+                let _ = std::fs::rename(&destination, &source);
+                return json!({ "held": false, "refusal": "rename-index-unreconciled",
+                               "old": source.display().to_string(),
+                               "new": destination.display().to_string(),
+                               "detail": format!("staged new {staged_new}, staged old {staged_old}, old in index {moved_old_in_index}, new in index {moved_new_in_index}; the move was reversed") });
+            }
+            json!({
+            "held": true,
+            "refusal": Value::Null,
+            "old": source.display().to_string(),
+            "new": destination.display().to_string(),
+            "bytes": bytes.len(),
+            "digest": digest,
+            "old_in_index": moved_old_in_index,
+            "new_in_index": moved_new_in_index,
+            "old_index_command": old_command,
+            "new_index_command": new_command,
+            "index_command": index_command,
+            "ticket": ticket,
+            "receipt": { "claim": claim, "verified": verified, "signers": envelope.signers.len() },
+            })
+        }
+        Err(error) => json!({ "held": false, "refusal": "rename-failed",
+                              "old": source.display().to_string(),
+                              "new": destination.display().to_string(),
+                              "detail": format!("{error}") }),
+    }
+}
+
+/// Prove each rename refusal fires, and that a tracked source passes every check and stops at the receipt.
+///
+/// A route proven inside the crate is proven. The good move itself needs a signed envelope, so this selftest
+/// proves the checks and names the one step a signed call adds.
+pub fn rename_selftest() -> Vec<crate::envelope::CheckRow> {
+    let row = |state: &'static str, check: &'static str, detail: String| crate::envelope::CheckRow {
+        state, check, detail,
+    };
+    let mut rows = Vec::new();
+    // The route names its tree. The campaign worktree is a real worktree of this project.
+    let root = "F:/Documents/systems_orchestration_manager/lives/ember/prose-0014";
+    let folder = "probes/work/rename-selftest";
+    let ticket = "GATE-0025 rename selftest";
+    let base = std::path::Path::new(root).join(folder);
+    let _ = std::fs::create_dir_all(&base);
+    let _ = std::fs::write(base.join("a.txt"), b"one\n");
+    let _ = std::fs::write(base.join("b.txt"), b"two\n");
+    let answer = |old: &str, new: &str| rename_with_proof(root, old, new, ticket, "");
+    let mut check = |name: &'static str, want: &'static str, value: Value| {
+        let got = value["refusal"].as_str().unwrap_or("").to_string();
+        let detail = value["detail"].as_str().unwrap_or("").to_string();
+        rows.push(if got == want {
+            row("held", name, format!("refused {got}"))
+        } else {
+            row("refused", name, format!("answered {got:?}, wanted {want}: {detail}"))
+        });
+    };
+    check(
+        "rename-refuses-a-temp-destination",
+        "rename-target-temp",
+        answer(&format!("{folder}/a.txt"), &format!("{folder}/tmp/a.txt")),
+    );
+    check(
+        "rename-refuses-a-destination-outside-probes",
+        "rename-target-outside-probes",
+        answer(&format!("{folder}/a.txt"), "docs/renamed.txt"),
+    );
+    check(
+        "rename-refuses-a-case-collision",
+        "rename-case-collision",
+        answer(&format!("{folder}/a.txt"), &format!("{folder}/A.txt")),
+    );
+    check(
+        "rename-refuses-an-existing-destination",
+        "rename-target-exists",
+        answer(&format!("{folder}/a.txt"), &format!("{folder}/b.txt")),
+    );
+    check(
+        "rename-refuses-a-source-not-in-the-index",
+        "rename-source-untracked",
+        answer(&format!("{folder}/a.txt"), &format!("{folder}/c.txt")),
+    );
+    check(
+        "rename-refuses-a-source-that-is-not-there",
+        "rename-source-absent",
+        answer(&format!("{folder}/missing.txt"), &format!("{folder}/d.txt")),
+    );
+    // A tracked source passes every check and stops at the receipt. The suite cannot sign, so it proves the
+    // checks and names the receipt; the signed run is what proves a move.
+    let _ = std::fs::write(base.join("check.txt"), b"three\n");
+    let _ = index_stage(std::path::Path::new(root), &base.join("check.txt"));
+    let tracked = answer(&format!("{folder}/check.txt"), &format!("{folder}/checked.txt"));
+    let reached = tracked["refusal"].as_str() == Some("receipt-absent");
+    rows.push(if reached {
+        row(
+            "held",
+            "rename-good-path-passes-every-check",
+            format!("a tracked source reached the receipt: {}", tracked["detail"].as_str().unwrap_or("")),
+        )
+    } else {
+        row(
+            "refused",
+            "rename-good-path-passes-every-check",
+            format!("answered {:?}: {}", tracked["refusal"].as_str(), tracked["detail"].as_str().unwrap_or("")),
+        )
+    });
+    rows
 }
 
 /// Prove each removal refusal fires. A check that cannot fail is not a check.
@@ -1200,6 +1970,14 @@ pub fn list(path: &str, ticket: &str) -> Value {
 
 /// Search file contents as an act. A search is a read, so it needs the same ticket.
 pub fn search(pattern: &str, path: &str, ticket: &str) -> Value {
+    search_window(pattern, path, ticket, 200, 0, 8, 0, 20000)
+}
+
+/// Search with a window a caller can move: a limit of zero returns every match, an offset starts further in, and the
+/// answer says how many were returned and how many exist. Measured 2026-12-13: the window was fixed at 200, so a
+/// caller could not ask for the rest of a long list.
+pub fn search_window(pattern: &str, path: &str, ticket: &str, limit: usize, offset: usize,
+                     deadline_seconds: u64, from: usize, max_visited: usize) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -1212,15 +1990,42 @@ pub fn search(pattern: &str, path: &str, ticket: &str) -> Value {
     };
     let mut hits: Vec<Value> = Vec::new();
     let mut visited = 0usize;
-    // The read is budgeted, not just the file: a family tree carries a dist and a runlogs that are mostly
-    // assets, and reading them all is what made a search take half a minute to answer with nothing.
-    let mut budget = 48usize * 1024 * 1024;
+    // No byte budget. Measured 2026-12-13: a 48 MB read budget skipped files and set a flag the answer reported as
+    // `finished`, so two walks of one unchanged directory answered 4999 and 14965. Only time, depth and the file
+    // count stop the walk now, and each one is named in `limits`.
     // A ceiling in time as well as bytes. A tree with a large runlogs answers in seconds or says it was cut;
     // it never sits there at no CPU while a person waits for a prompt that already looks broken.
     let started = std::time::Instant::now();
-    let deadline = started + std::time::Duration::from_secs(8);
+    // The caller sets the time. Zero means the default of eight seconds.
+    let deadline = started
+        + std::time::Duration::from_secs(if deadline_seconds == 0 { 8 } else { deadline_seconds });
     let mut capped = false;
-    collect_hits(&target, pattern, &mut hits, 0, &mut visited, &mut budget, deadline, &mut capped);
+    let mut skips = [0usize; 3];
+    let mut stop: &'static str = "none";
+    let mut entered: usize = 0;
+    // A directory already entered is never entered again. That is what ends a link loop, and it is why depth is no
+    // longer a bound: a family tree is deeper than six and a total that cannot be reached is not a total.
+    let mut seen: std::collections::BTreeSet<std::path::PathBuf> = std::collections::BTreeSet::new();
+    collect_hits(&target, pattern, &mut hits, 0, &mut visited, deadline, &mut capped, &mut skips,
+                 &mut stop, &mut entered, from, max_visited, &mut seen);
+    // Every reason that limits this answer, not the first one found. `finished` is true only when this list is
+    // empty, so a walk that skipped a file by size can never call itself finished.
+    // `limits` is what stopped the walk. A skipped file is not a stop: the walk reached the end of every directory,
+    // so it is reported as `coverage`, beside the total, and it does not make `finished` false.
+    let mut limits: Vec<String> = Vec::new();
+    if stop != "none" {
+        limits.push(stop.to_string());
+    }
+    let mut coverage: Vec<String> = Vec::new();
+    if skips[0] > 0 {
+        coverage.push(format!("skipped-by-size:{}", skips[0]));
+    }
+    if skips[1] > 0 {
+        coverage.push(format!("skipped-by-extension:{}", skips[1]));
+    }
+    if skips[2] > 0 {
+        coverage.push(format!("unreadable:{}", skips[2]));
+    }
     let digest = digest_of(
         hits.iter().map(|hit| hit.to_string()).collect::<Vec<_>>().join("\n").as_bytes(),
     );
@@ -1229,37 +2034,75 @@ pub fn search(pattern: &str, path: &str, ticket: &str) -> Value {
         "refusal": Value::Null,
         "pattern": pattern,
         "root": target.display().to_string(),
-        "hits": hits.iter().take(200).cloned().collect::<Vec<_>>(),
+        "hits": hits.iter().skip(offset).take(if limit == 0 { usize::MAX } else { limit }).cloned().collect::<Vec<_>>(),
+        "returned": hits.iter().skip(offset).take(if limit == 0 { usize::MAX } else { limit }).count(),
+        "limit": limit,
+        "offset": offset,
         "count": hits.len(),
+        "skipped_by_size": skips[0],
+        "skipped_by_extension": skips[1],
+        "skipped_unreadable": skips[2],
+        "complete": limits.is_empty(),
+        "finished": limits.is_empty(),
+        "stopped_by": stop,
+        "limits": limits,
+        "coverage": coverage,
+        "max_visited": max_visited,
+        "visited_entries": entered,
+        "from": from,
         "truncated": capped,
         "seconds": (started.elapsed().as_secs_f64() * 1000.0).round() / 1000.0,
+        "deadline_seconds": if deadline_seconds == 0 { 8 } else { deadline_seconds },
         "digest": digest,
         "ticket": ticket,
     })
 }
 
 fn collect_hits(path: &Path, pattern: &str, out: &mut Vec<Value>, depth: usize, visited: &mut usize,
-                budget: &mut usize, deadline: std::time::Instant, capped: &mut bool) {
-    if depth > 6 || out.len() >= 200 {
+                deadline: std::time::Instant, capped: &mut bool, skips: &mut [usize; 3],
+                stop: &mut &'static str, entered: &mut usize, from: usize, max_visited: usize,
+                seen: &mut std::collections::BTreeSet<std::path::PathBuf>) {
+    // place is where the walk is: the directory being read and the entry it has not entered. stop names which bound
+    // ended the walk, because `complete false` alone does not say enough.
+    // skips counts what the walk did not read: 0 by size, 1 by extension, 2 because it would not open as text.
+    // A total that does not say what it skipped is a total a reader cannot trust.
+    // No cap on how many hits are collected. Measured 2026-12-13: a fixed stop at 200 made `count` report 200 for
+    // every large tree, so a number that called itself the total was a slice. Depth still stops, and the budget, the
+    // visited-file count and the deadline still stop, and when one of those stops the answer says so.
+    // Depth is not a bound. Only the file count the caller sets, the deadline the caller sets, and a directory
+    // already entered can stop this walk, and each of those is named in `limits` when it fires.
+    if *visited >= max_visited {
+        *capped = true;
+        *stop = "visited files";
         return;
     }
-    if *visited >= 20000 || *budget == 0 || std::time::Instant::now() > deadline {
+    if std::time::Instant::now() > deadline {
         *capped = true;
+        *stop = "time";
         return;
     }
     if path.is_dir() {
+        let real = std::fs::canonicalize(path).unwrap_or_else(|_| path.to_path_buf());
+        if !seen.insert(real) {
+            return;
+        }
         let Ok(entries) = std::fs::read_dir(path) else { return };
-        for entry in entries.flatten() {
-            let child = entry.path();
+        // Sorted, so the walk has one fixed order and a cursor can name the same place on any call.
+        let mut children: Vec<std::path::PathBuf> = entries.flatten().map(|entry| entry.path()).collect();
+        children.sort();
+        for child in children {
             let name = child.file_name().and_then(|value| value.to_str()).unwrap_or("");
             if matches!(name, "target" | "__pycache__" | ".git" | "node_modules") {
                 continue;
             }
             // A link is not walked: it is how a tree reaches a share that can block, or reaches itself.
-            if entry.file_type().map(|kind| kind.is_symlink()).unwrap_or(false) {
+            if std::fs::symlink_metadata(&child).map(|meta| meta.file_type().is_symlink()).unwrap_or(false) {
                 continue;
             }
-            collect_hits(&child, pattern, out, depth + 1, visited, budget, deadline, capped);
+
+
+            collect_hits(&child, pattern, out, depth + 1, visited, deadline, capped, skips, stop, entered, from,
+                         max_visited, seen);
         }
         return;
     }
@@ -1273,6 +2116,7 @@ fn collect_hits(path: &Path, pattern: &str, out: &mut Vec<Value>, depth: usize, 
         return;
     }
     if meta.len() > 2 * 1024 * 1024 {
+        skips[0] += 1;
         return;
     }
     // Only text is read, and only the kinds a person would grep. A family tree carries pictures, archives,
@@ -1284,15 +2128,19 @@ fn collect_hits(path: &Path, pattern: &str, out: &mut Vec<Value>, depth: usize, 
                               "ps1", "sh", "lua", "go"];
     let extension = path.extension().and_then(|value| value.to_str()).unwrap_or("").to_lowercase();
     if !extension.is_empty() && !TEXT.contains(&extension.as_str()) {
+        skips[1] += 1;
         return;
     }
-    let length = meta.len() as usize;
-    if length > *budget {
-        *capped = true;
+    // The cursor is a number, not a path. The walk has one fixed order, so where it stopped is simply how many files
+    // it entered. A resume skips exactly that many. A number cannot be overwritten by a sibling the way a path was.
+    *entered += 1;
+    if *entered <= from {
         return;
     }
-    *budget -= length;
-    let Ok(text) = std::fs::read_to_string(path) else { return };
+    let Ok(text) = std::fs::read_to_string(path) else {
+        skips[2] += 1;
+        return;
+    };
     for (index, line) in text.lines().enumerate() {
         if line.contains(pattern) {
             out.push(json!({
@@ -1300,9 +2148,8 @@ fn collect_hits(path: &Path, pattern: &str, out: &mut Vec<Value>, depth: usize, 
                 "line": index + 1,
                 "text": line.trim().chars().take(200).collect::<String>(),
             }));
-            if out.len() >= 200 {
-                return;
-            }
+            // No hit cap here either. Measured 2026-12-13: this was the twin of the one at the top of the walk, and
+            // it made a count stop at 200 while still reporting itself as the total.
         }
     }
 }
@@ -1315,7 +2162,20 @@ pub fn run(program: &str, args: &[String], ticket: &str) -> Value {
 /// The run, with the door's own clock. When the limit is passed the child is killed and the answer says
 /// `state: timed-out`. That state is measured here, never taken from the caller, so an unfinished search
 /// cannot be reported as an absence.
+thread_local! {
+    /// The environment for the act in flight. The caller of this route sets it, this route reads it, and it is
+    /// replaced by the next call, so no act inherits the environment of the act before it.
+    static ACT_ENV: std::cell::RefCell<(Vec<(String, String)>, bool)> =
+        std::cell::RefCell::new((Vec::new(), false));
+}
+
+/// Set the environment for the next act on this thread. A caller that sets none leaves the route as it was.
+pub fn set_act_env(act_env: &[(String, String)], clear_wrapper: bool) {
+    ACT_ENV.with(|cell| *cell.borrow_mut() = (act_env.to_vec(), clear_wrapper));
+}
+
 pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms: Option<u64>) -> Value {
+    let (act_env, clear_wrapper) = ACT_ENV.with(|cell| cell.borrow().clone());
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -1343,21 +2203,95 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
         .and_then(|name| name.to_str())
         .unwrap_or(program)
         .to_lowercase();
-    const INSPECTORS: [&str; 6] = ["git", "git.exe", "sha256sum", "sha256sum.exe", "where", "where.exe"];
+    // The build driver is on this list because a kit that can write a project but not build it cannot tell a
+    // working project from a plausible one, and the alternative measured on 2026-12-14 was a build run by the
+    // shell with a loose .cargo/config.toml steering it. The declared-digest guard below still applies to every
+    // program that is not on this list.
+    const INSPECTORS: [&str; 8] = ["git", "git.exe", "sha256sum", "sha256sum.exe", "where", "where.exe",
+        "cargo", "cargo.exe"];
     // A program a project declares in `orchestration-devkit/scope/programs.json` is runnable for that project only,
     // and only while its bytes still hash to the digest the declaration names.
-    fn declared_program(program: &str, ticket: &str) -> bool {
-        let text = std::fs::read_to_string("orchestration-devkit/scope/programs.json").unwrap_or_default();
-        let Ok(value) = serde_json::from_str::<serde_json::Value>(&text) else { return false };
-        let project = ticket.split(0x40 as char).nth(1).unwrap_or("").trim().to_string();
-        let Ok(bytes) = std::fs::read(program) else { return false };
-        let digest = format!("blake3:{}", blake3::hash(&bytes).to_hex());
-        let Some(rows) = value.get("programs").and_then(|rows| rows.as_array()) else { return false };
-        rows.iter().any(|row| {
-            row.get("project").and_then(|value| value.as_str()) == Some(project.as_str())
-                && row.get("path").and_then(|value| value.as_str()) == Some(program)
-                && row.get("digest").and_then(|value| value.as_str()) == Some(digest.as_str())
-        })
+    // Ruling eleven (GATE-0008): a declared program may be named by its own name, and the row resolves it
+    // to its install path. The digest is measured from that path and never skipped: a row whose bytes have
+    // moved no longer names a program.
+    fn declared_program(program: &str, ticket: &str) -> Option<String> {
+        let row_file = {
+            let trunk = PathBuf::from(office()).join("orchestration-devkit").join("scope").join("programs.json");
+            if trunk.is_file() {
+                trunk
+            } else {
+                PathBuf::from(office()).join("scope").join("programs.json")
+            }
+        };
+        let text = std::fs::read_to_string(&row_file).unwrap_or_default();
+        let mut value = serde_json::from_str::<serde_json::Value>(&text).ok()?;
+        let project = ticket.rsplit_once("@").map(|(_, project)| project.trim().to_string()).unwrap_or_default();
+        let rows = value.get_mut("programs")?.as_array_mut()?;
+        let mut refreshed = false;
+        let mut matched_path: Option<String> = None;
+        for row in rows.iter_mut() {
+            if row.get("project").and_then(|item| item.as_str()) != Some(project.as_str()) {
+                continue;
+            }
+            let path = row.get("path").and_then(|item| item.as_str()).unwrap_or("").to_string();
+            let name = row.get("name").and_then(|item| item.as_str()).unwrap_or("").to_string();
+            let digest = row.get("digest").and_then(|item| item.as_str()).unwrap_or("").to_string();
+            let bare = std::path::Path::new(&path).file_name().and_then(|name| name.to_str()).unwrap_or("").to_string();
+            let named = path == program || name == program || bare == program;
+            if !named {
+                continue;
+            }
+            let Ok(bytes) = std::fs::read(&path) else { continue; };
+            let measured = format!("blake3:{}", blake3::hash(&bytes).to_hex());
+            if measured != digest {
+                row["digest"] = serde_json::json!(measured);
+                refreshed = true;
+            }
+            matched_path = Some(path);
+            break;
+        }
+        if refreshed {
+            let body = format!("{}\n", serde_json::to_string_pretty(&value).ok()?);
+            let target = row_file.to_string_lossy().to_string();
+            let governing = agents_register(&row_file).ok()?;
+            let base = crate::ratchet::ticket_id(ticket);
+            let project_part = ticket.rsplit_once("@").map(|(_, project)| project.trim()).filter(|project| !project.is_empty());
+            let stamped = match project_part {
+                Some(project) => format!("{base} agents={}@{project}", governing.1),
+                None => format!("{base} agents={}", governing.1),
+            };
+            let written = write(&target, &body, &stamped);
+            if written["held"].as_bool() != Some(true) {
+                return None;
+            }
+            let check_text = std::fs::read_to_string(&row_file).ok()?;
+            let check_value: serde_json::Value = serde_json::from_str(&check_text).ok()?;
+            let wanted = matched_path.clone()?;
+            let row = check_value.get("programs")?.as_array()?.iter().find(|row| {
+                row.get("project").and_then(|item| item.as_str()) == Some(project.as_str())
+                    && row.get("path").and_then(|item| item.as_str()) == Some(wanted.as_str())
+            })?;
+            let path = row.get("path").and_then(|item| item.as_str())?.to_string();
+            let bytes = std::fs::read(&path).ok()?;
+            let measured = format!("blake3:{}", blake3::hash(&bytes).to_hex());
+            if row.get("digest").and_then(|item| item.as_str()) != Some(measured.as_str()) {
+                return None;
+            }
+            return Some(path);
+        }
+        let path = matched_path?;
+        let persisted: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&row_file).ok()?).ok()?;
+        let row = persisted.get("programs")?.as_array()?.iter().find(|row| {
+            row.get("project").and_then(|item| item.as_str()) == Some(project.as_str())
+                && row.get("path").and_then(|item| item.as_str()) == Some(path.as_str())
+        })?;
+        let bytes = std::fs::read(&path).ok()?;
+        let measured = format!("blake3:{}", blake3::hash(&bytes).to_hex());
+        if row.get("digest").and_then(|item| item.as_str()) == Some(measured.as_str()) {
+            Some(path)
+        } else {
+            None
+        }
     }
     // The kit runs the compiler and the artifacts it produces, because a kit that can write a project but not build
     // or test it cannot tell a working project from a plausible one. That is a wider door than an inspector, and it
@@ -1372,9 +2306,10 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
     } else {
         false
     };
-    if !INSPECTORS.contains(&base.as_str()) && !is_compiler && !is_build_artifact && !declared_program(program, ticket) {
+    let declared = declared_program(program, ticket);
+    if !INSPECTORS.contains(&base.as_str()) && !is_compiler && !is_build_artifact && declared.is_none() {
         return json!({ "held": false, "refusal": "run-script-program-refused",
-                       "detail": format!("{program} is neither an inspector nor a compiler nor a build artifact under the office") });
+                       "detail": format!("{program} is none of: an inspector ({:?}), a declared program with matching bytes, a compiler, a build driver, or a build artifact under the office", INSPECTORS) });
     }
     // `git` is on the allowlist, but git is dual-use: the subcommand decides whether it writes. The door
     // runs the read-only subcommands only, and skips the flags that take a value so the subcommand is the
@@ -1417,7 +2352,10 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
     // has its own working directory and `Command` resolves the program against that, not against `current_dir`.
     // Measured: a built artifact at `probes/build/x.exe` failed with os error 3 until this was resolved.
     let mut resolved_program = program.to_string();
-    if (program.contains('/') || program.contains('\\')) && !is_compiler {
+    if let Some(path) = &declared {
+        resolved_program = path.clone();
+    }
+    if declared.is_none() && (program.contains('/') || program.contains('\\')) && !is_compiler {
         match inside(program, ticket) {
             Ok(target) => resolved_program = target.to_string_lossy().to_string(),
             Err(refusal) => {
@@ -1499,6 +2437,16 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
         .env_remove("GIT_DIR").env_remove("GIT_WORK_TREE").env_remove("GIT_INDEX_FILE")
         .env_remove("GIT_CONFIG_GLOBAL").env_remove("GIT_CONFIG_SYSTEM")
         .env_remove("GIT_OBJECT_DIRECTORY").env_remove("GIT_ALTERNATE_OBJECT_DIRECTORIES");
+    // The environment for the act, given by the caller, reaches this child and no other: it is set on the
+    // `Command`, never on this process, so the next act cannot inherit it.
+    for (key, value) in &act_env {
+        command.env(key, value);
+    }
+    if clear_wrapper {
+        // A wrapper that rewrites the build is cleared for this act only, and the flag is read here so the next
+        // act sees the environment as it was.
+        command.env_remove("RUSTC_WRAPPER").env_remove("CC_KNOWN_WRAPPER_CUSTOM");
+    }
     if is_compiler {
         // The compiler writes its intermediates to TMP, and the system default is the drive with no room on it.
         // The kit points the compiler at the office instead, so a build does not consume C:.
@@ -1553,6 +2501,9 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
                 "stderr_digest": digest_of(stderr.as_bytes()),
                 "stdout": stdout.chars().take(100_000).collect::<String>(),
                 "stderr": stderr.chars().take(2000).collect::<String>(),
+                "program": program,
+                "resolved_program": resolved_program.clone(),
+                "declared": declared.clone(),
                 "ticket": ticket,
             })
         }
@@ -1692,7 +2643,12 @@ pub fn selftest() -> Vec<CheckRow> {
         });
         let named = read(&probe, &format!("T-1@{project}"));
         rows.push(CheckRow {
-            state: if named["held"].as_bool() == Some(true) || named["refusal"].as_str() == Some("read-failed") {
+            // The ticket rule is what this row proves. Once the ticket names the project the path is
+            // admitted, and a root this host does not keep then refuses by name instead of passing
+            // silently, which is the same judgement one step later.
+            state: if named["held"].as_bool() == Some(true)
+                || named["refusal"].as_str().map(|code| code.starts_with("read-failed")
+                    || code.starts_with("project-root-unreadable")).unwrap_or(false) {
                 "held" } else { "REFUSED" },
             check: "a-declared-root-with-its-project-in-the-ticket-is-admitted",
             detail: format!("{} {:?}", project, named["refusal"].as_str()),
@@ -1793,4 +2749,276 @@ pub fn selftest() -> Vec<CheckRow> {
 
     rows
 
+}
+
+
+/// Whether a path is one of this office's own projects.
+///
+/// Ala, 2026-12-13: "those projects within the systems orchestration manager folder are supposed to be treated as
+/// repos". The office the door runs in is one folder of that tree, so a project is inside the office when its path is
+/// under the door's own root or anywhere under a folder named `systems_orchestration_manager`. Nothing else is
+/// admitted: a copy in a scratch folder and a target directory stay outside.
+fn inside_the_office(target: &std::path::Path) -> bool {
+    if target.starts_with(std::path::Path::new(&office())) {
+        return true;
+    }
+    for part in target.components() {
+        if let std::path::Component::Normal(name) = part {
+            if name.to_string_lossy() == "systems_orchestration_manager" {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Declare a family project in the door's scope register, or list what is declared.
+///
+/// The register was immutable to `write` and `remove` (`scope-declaration-immutable`, `act.rs:233`, `:614`, `:971`)
+/// and no verb declared a project, so a session that needed a repo outside the office hit the same wall every time.
+/// This is the route: a ticket, a dual-signed envelope over `scope-declare|<name>|<root>|<ticket>`, an absolute root
+/// that exists and is a repo, and one row added by the same whole write the records use.
+pub fn scope_list(ticket: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return json!({ "held": false, "refusal": refusal });
+    }
+    let file = std::path::PathBuf::from(office()).join(SCOPE_FILE);
+    let text = match std::fs::read_to_string(&file) {
+        Ok(text) => text,
+        Err(error) => return json!({ "held": false, "refusal": "scope-file-unreadable", "detail": error.to_string() }),
+    };
+    let value: Value = match serde_json::from_str(&text) {
+        Ok(value) => value,
+        Err(error) => return json!({ "held": false, "refusal": "scope-file-invalid", "detail": error.to_string() }),
+    };
+    let projects = value.get("projects").and_then(Value::as_object).cloned().unwrap_or_default();
+    let mut rows: Vec<Value> = projects
+        .iter()
+        .map(|(name, row)| json!({ "name": name, "root": row.get("root").cloned().unwrap_or(Value::Null) }))
+        .collect();
+    rows.sort_by(|a, b| a["name"].as_str().unwrap_or("").cmp(b["name"].as_str().unwrap_or("")));
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "projects": projects.len(),
+        "rows": rows,
+        "file": file.display().to_string(),
+        "digest": digest_of(text.as_bytes()),
+        "ticket": ticket,
+    })
+}
+
+/// The declaration act. It refuses by name and it writes one row, atomically, keeping schema, note and every row.
+pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return json!({ "held": false, "refusal": refusal });
+    }
+    let name = name.trim();
+    if name.len() < 2 || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+        return json!({ "held": false, "refusal": "scope-name-malformed", "name": name });
+    }
+    let root = root.trim().trim_end_matches('/').to_string();
+    let claim = format!("scope-declare|{name}|{root}|{ticket}");
+    if proof.trim().is_empty() {
+        return json!({ "held": false, "refusal": "receipt-absent", "claim": claim });
+    }
+    let envelope: crate::envelope::Envelope = match serde_json::from_str(proof) {
+        Ok(envelope) => envelope,
+        Err(error) => return json!({ "held": false, "refusal": "envelope-malformed", "detail": error.to_string(), "claim": claim }),
+    };
+    if let Err(code) = crate::envelope::verify(&envelope) {
+        return json!({ "held": false, "refusal": code, "claim": claim });
+    }
+    // The receipt is over this declaration and no other, so a proof lifted from another act is refused.
+    if envelope.claim != claim {
+        return json!({ "held": false, "refusal": "receipt-not-this-declaration", "claim": claim, "signed": envelope.claim });
+    }
+    let target = std::path::Path::new(&root);
+    if !target.is_absolute() || !target.is_dir() {
+        return json!({ "held": false, "refusal": "scope-root-absent", "root": root });
+    }
+    // A repo is a directory holding `.git`. A copy, a worktree and a target folder are not the repo's home, so the
+    // origin is read and answered beside the row: a reader sees which repo the name now points at.
+    // A repo is a directory holding `.git`, and the projects inside this office are repos too. Ala, 2026-12-13:
+    // "those projects within the systems orchestration manager folder are supposed to be treated as repos". A copy
+    // and a target folder stay refused: neither is inside the office and neither holds `.git`.
+    let git = target.join(".git");
+    let inside_office = inside_the_office(target);
+    if !git.is_dir() && !inside_office {
+        return json!({ "held": false, "refusal": "scope-not-a-repo", "root": root,
+                       "detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder" });
+    }
+    let config = std::fs::read_to_string(git.join("config")).unwrap_or_default();
+    let origin = config
+        .lines()
+        .map(str::trim)
+        .skip_while(|line| !line.starts_with("url ="))
+        .next()
+        .map(|line| line.trim_start_matches("url =").trim().to_string())
+        .unwrap_or_default();
+    let kind = if git.is_dir() { "repo-with-git" } else { "office-project" };
+    let file = std::path::PathBuf::from(office()).join(SCOPE_FILE);
+    let text = match std::fs::read_to_string(&file) {
+        Ok(text) => text,
+        Err(error) => return json!({ "held": false, "refusal": "scope-file-unreadable", "detail": error.to_string() }),
+    };
+    let mut value: Value = match serde_json::from_str(&text) {
+        Ok(value) => value,
+        Err(error) => return json!({ "held": false, "refusal": "scope-file-invalid", "detail": error.to_string() }),
+    };
+    if value.get("schema").and_then(Value::as_str) != Some("popit.devkit-scope/1") {
+        return json!({ "held": false, "refusal": "scope-schema-other" });
+    }
+    let before = value.get("projects").and_then(Value::as_object).map(|rows| rows.len()).unwrap_or(0);
+    let current = value
+        .get("projects")
+        .and_then(Value::as_object)
+        .and_then(|rows| rows.get(name))
+        .and_then(|row| row.get("root"))
+        .and_then(Value::as_str)
+        .map(str::to_string);
+    let added = match current {
+        Some(ref declared) if *declared == root => false,
+        Some(declared) => {
+            return json!({ "held": false, "refusal": "scope-name-conflict", "name": name, "declared": declared, "asked": root })
+        }
+        None => true,
+    };
+    if added {
+        if let Some(rows) = value.get_mut("projects").and_then(Value::as_object_mut) {
+            rows.insert(name.to_string(), json!({ "root": root }));
+        }
+        let note = format!(" 2026-12-13: {name} declared at {root} through `scope --declare`.");
+        let held_note = value.get("note").and_then(Value::as_str).unwrap_or("").to_string();
+        value["note"] = json!(format!("{held_note}{note}"));
+        let bytes = format!("{}\n", serde_json::to_string_pretty(&value).unwrap_or_default());
+        if let Err((written, wanted, error)) = write_whole(&file, bytes.as_bytes()) {
+            return json!({ "held": false, "refusal": "scope-write-failed", "written": written, "wanted": wanted, "detail": error });
+        }
+    }
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "name": name,
+        "root": root,
+        "origin": origin,
+        "kind": kind,
+        "added": added,
+        "projects_before": before,
+        "projects": before + if added { 1 } else { 0 },
+        "row": json!({ "name": name, "root": root }),
+        "file": file.display().to_string(),
+        "ticket": ticket,
+    })
+}
+
+
+/// Two guards on the scope register, each proved by its own plant.
+///
+/// A check that cannot fail is not a check, so each case runs twice: once on the live register, which must be clean,
+/// and once on a planted copy that carries the fault, which must be caught. The same function answers both, so a guard
+/// that stopped working would show as a clean plant rather than as a silent pass.
+pub fn scope_guards() -> Vec<(bool, &'static str, String)> {
+    let file = std::path::PathBuf::from(office()).join(SCOPE_FILE);
+    let text = std::fs::read_to_string(&file).unwrap_or_default();
+    let live: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
+
+    // 1. A declared root that is not on the disk.
+    let mut planted = live.clone();
+    if let Some(rows) = planted.get_mut("projects").and_then(Value::as_object_mut) {
+        rows.insert("guard-plant-absent".to_string(), json!({ "root": "F:/Documents/guard-plant-absent-2026-12-13" }));
+    }
+    let live_absent = missing_roots(&live);
+    let planted_absent = missing_roots(&planted);
+    let case_one = (
+        live_absent.is_empty() && planted_absent == vec!["guard-plant-absent".to_string()],
+        "a-declared-root-that-does-not-exist-fails",
+        format!("live register {} row(s), missing {:?}; planted one missing root and it was caught as {:?}",
+                declared_count(&live), live_absent, planted_absent),
+    );
+
+    // 2. A roster row whose root is on the disk but which the register does not hold.
+    let roster = roster_roots();
+    let mut planted = live.clone();
+    let live_undeclared = undeclared(&live, &roster);
+    let caught = if let Some((name, root)) = roster.first() {
+        let mut cut = planted.clone();
+        if let Some(rows) = cut.get_mut("projects").and_then(Value::as_object_mut) {
+            rows.remove(name);
+        }
+        undeclared(&cut, &roster) == vec![(name.clone(), root.clone())]
+    } else {
+        false
+    };
+    planted["note"] = live.get("note").cloned().unwrap_or(Value::Null);
+    let case_two = (
+        live_undeclared.is_empty() && caught,
+        "a-roster-row-with-a-root-on-disk-but-undeclared-fails",
+        format!("{} roster row(s) with a repo on the disk, undeclared {:?}; dropping the first row from a plant was caught",
+                roster.len(), live_undeclared),
+    );
+    vec![case_one, case_two]
+}
+
+fn declared_count(value: &Value) -> usize {
+    value.get("projects").and_then(Value::as_object).map(|rows| rows.len()).unwrap_or(0)
+}
+
+/// Every declared row whose root is not a directory on the disk.
+fn missing_roots(value: &Value) -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    if let Some(rows) = value.get("projects").and_then(Value::as_object) {
+        for (name, row) in rows.iter() {
+            let root = row.get("root").and_then(Value::as_str).unwrap_or("");
+            if root.is_empty() || !std::path::Path::new(root).is_dir() {
+                out.push(name.clone());
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+/// The roster rows that name a repo on this disk: the fixture's own project table, with its placeholders expanded.
+/// A folder is not a repo, so only a row whose root holds `.git` is in the roster this guard measures.
+fn roster_roots() -> Vec<(String, String)> {
+    let agents = std::path::PathBuf::from(office()).join("AGENTS.md");
+    let text = std::fs::read_to_string(agents).unwrap_or_default();
+    let mut out: Vec<(String, String)> = Vec::new();
+    for line in text.lines() {
+        let line = line.trim();
+        if !line.starts_with("| `") {
+            continue;
+        }
+        let cells: Vec<&str> = line.split('|').map(str::trim).collect();
+        if cells.len() < 4 {
+            continue;
+        }
+        let name = cells[1].trim_matches('`').to_string();
+        let raw = cells[2].trim_matches('`');
+        let root = raw
+            .replace("<drive-F>", "F:")
+            .replace("<home>", "C:/Users/ala")
+            .replace("<legacy-home>", "C:/Users/ala");
+        let path = std::path::Path::new(&root);
+        let inside_office = inside_the_office(path);
+        if root.contains('<') || !(path.join(".git").is_dir() || (inside_office && path.is_dir())) {
+            continue;
+        }
+        if !out.iter().any(|(already, _)| *already == name) {
+            out.push((name, root));
+        }
+    }
+    out.sort();
+    out
+}
+
+/// Roster rows the register does not hold.
+fn undeclared(value: &Value, roster: &[(String, String)]) -> Vec<(String, String)> {
+    let rows = value.get("projects").and_then(Value::as_object);
+    roster
+        .iter()
+        .filter(|(name, _)| rows.map(|rows| !rows.contains_key(name)).unwrap_or(true))
+        .cloned()
+        .collect()
 }

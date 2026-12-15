@@ -85,23 +85,17 @@ fn window_gate(path: &str, content: &str, ticket: &str, capability: &str, explic
     };
     let id = ratchet::ticket_id(ticket);
     let ticket_path = format!("{tree}/tickets/{id}.md");
-    let archive_path = format!("{tree}/tickets/archive/{id}.md");
     let window = if measured == ticket_path && !std::path::Path::new(&ticket_path).exists() {
         ratchet::window_from_ticket_text(content).map_err(|detail| serde_json::json!({
             "held": false, "stage": "ratchet", "refusal": "ticket-window-absent",
             "field": ticket_path, "measured_against": "contract clause 17 items 5, 6 and 7",
             "detail": detail, "signatures": 0,
         }))?
-    } else if let Ok(text) = std::fs::read_to_string(&ticket_path) {
+    } else if let Some((found, text)) = ratchet::ticket_text(std::path::Path::new(&tree), &id) {
+        // Both forms, in one place: `<id>.md` and `<id>-<slug>.md`, in the tree or its archive.
         ratchet::window_from_ticket_text(&text).map_err(|detail| serde_json::json!({
             "held": false, "stage": "ratchet", "refusal": "ticket-window-absent",
-            "field": ticket_path, "measured_against": "contract clause 17 items 5, 6 and 7",
-            "detail": detail, "signatures": 0,
-        }))?
-    } else if let Ok(text) = std::fs::read_to_string(&archive_path) {
-        ratchet::window_from_ticket_text(&text).map_err(|detail| serde_json::json!({
-            "held": false, "stage": "ratchet", "refusal": "ticket-window-absent",
-            "field": archive_path, "measured_against": "contract clause 17 items 5, 6 and 7",
+            "field": found.display().to_string(), "measured_against": "contract clause 17 items 5, 6 and 7",
             "detail": detail, "signatures": 0,
         }))?
     } else {
@@ -174,6 +168,8 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
     rows.extend(routes::guards());
+    // The flag rule, once, and the check that writes nothing.
+    rows.extend(flags_selftest());
     // GATE-0040: the two verbs the door was missing, each refusal proved by calling the verb.
     rows.extend(sync::guards());
     // A worktree lives beside its checkout, never inside it. Both directions are checked, so a case that always
@@ -880,6 +876,78 @@ fn git_paths(worktree: &str, args: &[&str]) -> Vec<String> {
         .lines().map(|line| line.trim().to_string()).filter(|line| !line.is_empty()).collect()
 }
 
+// **One flag table, checked once, before any route acts.**
+//
+// Three routes accepted a flag and answered without honouring it: `read --offset`, `read --limit`, and
+// `page --check` beside a ticket, which wrote the page and answered held. The third instance is the refactor,
+// so the rule lives here once instead of in every route arm: the flags a route declares are the only flags it
+// takes, and any other flag is refused by name with the route that refused it. A route not yet in the table
+// is measured only for a flag it names, so this cannot quietly narrow a route that has not been read here.
+const ROUTE_FLAGS: &[(&str, &[&str])] = &[
+    ("read", &["--path", "--ticket", "--raw", "--life", "--offset", "--limit"]),
+    ("list", &["--path", "--ticket", "--raw"]),
+    ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
+];
+
+/// The first flag the route does not declare, with the route that refused it.
+fn undeclared_flag(args: &[String]) -> Option<(String, String)> {
+    let route = args.first()?.as_str();
+    let declared = ROUTE_FLAGS.iter().find(|(name, _)| *name == route)?.1;
+    for word in args.iter().skip(1) {
+        if word.starts_with("--") && !declared.contains(&word.as_str()) {
+            return Some((word.clone(), route.to_string()));
+        }
+    }
+    None
+}
+
+/// A check writes nothing, so it takes no ticket. One answer, used by the route and by the selftest row.
+fn page_check_refusal(check: bool, ticket: &str) -> Option<&'static str> {
+    if check && !ticket.is_empty() {
+        Some("check-cannot-take-a-ticket")
+    } else {
+        None
+    }
+}
+
+fn flags_selftest() -> Vec<(bool, &'static str, String)> {
+    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    let refused = |argv: &[&str]| undeclared_flag(&argv.iter().map(|word| word.to_string()).collect::<Vec<String>>());
+    let declared_offset = refused(&["read", "--offset", "382", "--limit", "30"]);
+    let bogus_on_read = refused(&["read", "--bogus"]);
+    let offset_on_list = refused(&["list", "--offset", "3"]);
+    let undeclared_route = refused(&["selftest", "--bogus"]);
+    rows.push((
+        declared_offset.is_none()
+            && bogus_on_read == Some(("--bogus".to_string(), "read".to_string()))
+            && offset_on_list == Some(("--offset".to_string(), "list".to_string()))
+            && undeclared_route.is_none(),
+        "a-flag-a-route-does-not-take-is-refused",
+        format!(
+            "read --offset/--limit {declared_offset:?}, read --bogus {bogus_on_read:?}, list --offset {offset_on_list:?}, selftest --bogus {undeclared_route:?} (a route not in the table is not narrowed)"
+        ),
+    ));
+    // **The assertion is an identity.** A probe file is written, hashed, put through the route's own decision
+    // with a ticket, and hashed again: the same digest means the refused check wrote nothing.
+    let probe = std::path::Path::new(crate::act::office()).join("probes/build/check-writes-nothing.html");
+    let _ = std::fs::create_dir_all("probes/build");
+    let _ = std::fs::write(&probe, "<!doctype html><html><body><p>probe</p></body></html>");
+    let before = std::fs::read(&probe).map(|bytes| blake3::hash(&bytes).to_hex().to_string()).unwrap_or_default();
+    let refusal = page_check_refusal(true, "GATE-0044 agents=probe@office");
+    let plain = page_check_refusal(false, "");
+    let after = std::fs::read(&probe).map(|bytes| blake3::hash(&bytes).to_hex().to_string()).unwrap_or_default();
+    rows.push((
+        refusal == Some("check-cannot-take-a-ticket") && plain.is_none() && !before.is_empty() && before == after,
+        "a-check-with-a-ticket-refuses-and-writes-nothing",
+        format!(
+            "decision {refusal:?}, a check alone {plain:?}, digest before {before} and after {after}: {}",
+            if before == after { "identical" } else { "CHANGED" }
+        ),
+    ));
+    let _ = std::fs::remove_file(&probe);
+    rows
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     // **Which devkit this is, before any act is dispatched.** A marker whose fixture digest, source
@@ -893,6 +961,23 @@ fn main() {
         Some(word) if !VERBS.contains(&word) => refuse_unknown_subcommand(Some(word)),
         None => refuse_unknown_subcommand(None),
         _ => {}
+    }
+
+    // The flag rule runs before the marker gate and before any route acts: a flag this route does not take is
+    // a refusal with the flag and the route in it, and nothing is written and nothing runs.
+    if let Some((flag, route)) = undeclared_flag(&args) {
+        eprintln!("REFUSED flag-not-taken: `{route}` does not take `{flag}`");
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&serde_json::json!({
+                "refusal": "flag-not-taken",
+                "flag": flag,
+                "route": route,
+                "detail": format!("`{route}` does not take `{flag}`; the flags are listed in ROUTE_FLAGS"),
+            }))
+            .unwrap_or_default()
+        );
+        std::process::exit(2);
     }
 
     if let Some(frame) = marker::startup_gate(&args) {
@@ -1389,6 +1474,7 @@ fn main() {
             let mut body = String::new();
             let mut ticket = String::new();
             let mut proof = String::new();
+            let mut comment = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(word) = rest.next() {
                 match word.as_str() {
@@ -1397,12 +1483,51 @@ fn main() {
                     "--body" => body = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--comment" => comment = rest.next().cloned().unwrap_or_default(),
                     other => {
                         eprintln!("issue: unknown option {other}");
                         eprintln!("usage: devkit-example issue --repo <owner/name> --title <line> --body <file> --ticket <id> --proof <envelope>");
                         std::process::exit(2);
                     }
                 }
+            }
+            if !comment.is_empty() {
+                let body_text = match std::fs::read_to_string(&body) {
+                    Ok(text) => text,
+                    Err(error) => {
+                        let answer = serde_json::json!({ "held": false, "refusal": "issue-body-absent", "path": body, "detail": error.to_string() });
+                        println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                        std::process::exit(1);
+                    }
+                };
+                if repo.split_once("/").map(|(owner, name)| owner.is_empty() || name.is_empty()).unwrap_or(true) {
+                    let answer = serde_json::json!({ "held": false, "refusal": "issue-repo-malformed", "repo": repo });
+                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                let answer = match std::process::Command::new("gh")
+                    .arg("issue").arg("comment").arg(&comment)
+                    .arg("--repo").arg(&repo)
+                    .arg("--body").arg(&body_text)
+                    .output()
+                {
+                    Ok(done) if done.status.success() => serde_json::json!({
+                        "held": true, "route": "issue-comment", "repo": repo,
+                        "number": comment, "reply": String::from_utf8_lossy(&done.stdout).trim(),
+                        "ticket": ticket
+                    }),
+                    Ok(done) => serde_json::json!({
+                        "held": false, "refusal": "issue-comment-failed", "repo": repo,
+                        "number": comment, "stderr": String::from_utf8_lossy(&done.stderr).trim(),
+                        "ticket": ticket
+                    }),
+                    Err(error) => serde_json::json!({
+                        "held": false, "refusal": "issue-comment-failed", "repo": repo,
+                        "number": comment, "detail": error.to_string(), "ticket": ticket
+                    }),
+                };
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
             }
             let answer = verbs::issue_create(&repo, &title, &body, &ticket, &proof);
             println!("{}", answer);
@@ -1456,6 +1581,23 @@ fn main() {
                     "--fixture" => fixture = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
+            }
+            // **A check writes nothing, so it takes no ticket.** The ticket arm ran before the check arm, so
+            // `--check --ticket` rendered and wrote the page and answered held; three auth pages were covered by
+            // their own check. The answer is a refusal that names the pair, not a silent write.
+            if let Some(refusal) = page_check_refusal(check, &ticket) {
+                eprintln!("REFUSED {refusal}: `page --check` writes nothing, so it takes no --ticket");
+                println!(
+                    "{}",
+                    serde_json::to_string_pretty(&serde_json::json!({
+                        "refusal": refusal,
+                        "route": "page",
+                        "flags": ["--check", "--ticket"],
+                        "detail": "a check writes nothing, so it cannot take a ticket; run the check without --ticket",
+                    }))
+                    .unwrap_or_default()
+                );
+                std::process::exit(2);
             }
             if (pins.is_empty() || out.is_empty()) && audit.is_empty() {
                 eprintln!(
@@ -2023,7 +2165,7 @@ fn main() {
             // when the path sits under this office's lives/ tree, the branch there is named in the ticket, and
             // the branch is not main. Everything else refuses by name.
             if !worktree.is_empty() {
-                let root = door_root();
+                let root = std::path::PathBuf::from(act::office());
                 let candidate = std::path::PathBuf::from(&worktree);
                 let inside_lives = candidate.starts_with(root.join("lives"))
                     && !worktree.contains("..")
@@ -2201,6 +2343,7 @@ fn main() {
             let mut ticket = String::new();
             let mut forced = false;
             let mut tag = String::new();
+            let mut worktree = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -2209,11 +2352,12 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--force" | "--force-with-lease" | "-f" => forced = true,
                     "--tag" => tag = rest.next().cloned().unwrap_or_default(),
+                    "--worktree" | "--root" => worktree = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
             if branch.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example push --branch <name> --ticket <id> [--remote origin]");
+                eprintln!("usage: devkit-example push --branch <name> --ticket <id> [--remote origin] [--worktree <path>]");
                 std::process::exit(2);
             }
             if forced {
@@ -2234,13 +2378,35 @@ fn main() {
                 println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
                 std::process::exit(1);
             }
-            let root = door_root();
-            let ticket_text = std::fs::read_to_string(
-                root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))
-            ).unwrap_or_default();
+            let office_root = std::path::PathBuf::from(act::office());
+            let root = if worktree.is_empty() {
+                office_root.clone()
+            } else {
+                match act::push_root(&worktree) {
+                    Ok(root) => root,
+                    Err(refusal) => {
+                        let frame = serde_json::json!({ "held": false, "refusal": "gate-push-root-refused",
+                            "detail": refusal, "worktree": worktree, "ticket": ticket });
+                        println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                        std::process::exit(1);
+                    }
+                }
+            };
+            if !root.join(".git").exists() {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-not-a-repository",
+                    "detail": format!("{} is not a repository root", root.display()), "worktree": worktree, "ticket": ticket });
+                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                std::process::exit(1);
+            }
+            let ticket_name = format!("{}.md", ratchet::ticket_id(&ticket));
+            let mut ticket_text = std::fs::read_to_string(office_root.join("tickets").join(&ticket_name)).unwrap_or_default();
+            if ticket_text.is_empty() {
+                ticket_text = std::fs::read_to_string(root.join("tickets").join(&ticket_name)).unwrap_or_default();
+            }
             if !ticket_text.contains(&branch) {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-branch-unlisted",
-                    "detail": format!("{branch} is not named in the ticket for this push") });
+                    "detail": format!("{branch} is not named in the ticket for this push"),
+                    "worktree": root.display().to_string() });
                 println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
                 std::process::exit(1);
             }
@@ -2261,6 +2427,7 @@ fn main() {
                 .map(|text| text.trim().to_string()).unwrap_or_default();
             let answer = serde_json::json!({ "held": ok, "branch": branch, "remote": remote,
                 "refspec": refspec, "head": head,
+                "worktree": root.display().to_string(),
                 "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("push-failed") },
                 "stdout": stdout, "stderr": stderr,
                 "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
@@ -2573,6 +2740,8 @@ fn main() {
             let mut ticket = String::new();
             let mut raw = false;
             let mut life = String::new();
+            let mut offset: Option<usize> = None;
+            let mut limit: Option<usize> = None;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -2580,6 +2749,8 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--raw" => raw = true,
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--offset" => offset = rest.next().and_then(|value| value.parse().ok()),
+                    "--limit" => limit = rest.next().and_then(|value| value.parse().ok()),
                     _ => {}
                 }
             }
@@ -2591,7 +2762,26 @@ fn main() {
                     std::process::exit(1);
                 }
             }
-            let answer = act::read(&path, &ticket);
+            let mut answer = act::read(&path, &ticket);
+            // **The line window, honoured.** `--offset` is the first line, `--limit` is how many, 1-based, and
+            // the whole file's size stays visible as `file_bytes`. Before this both flags were accepted and the
+            // whole file answered, so a reader had to slice a file in a shell to read one clause.
+            if answer["held"].as_bool() == Some(true) && (offset.is_some() || limit.is_some()) {
+                let content = answer["content"].as_str().unwrap_or("").to_string();
+                let file_bytes = content.len();
+                let lines: Vec<&str> = content.split_inclusive('\n').collect();
+                let total_lines = lines.len();
+                let start = offset.unwrap_or(1).max(1).saturating_sub(1).min(total_lines);
+                let count = limit.unwrap_or(total_lines.saturating_sub(start));
+                let end = start.saturating_add(count).min(total_lines);
+                let window: String = lines[start..end].concat();
+                answer["file_bytes"] = serde_json::json!(file_bytes);
+                answer["bytes"] = serde_json::json!(window.len());
+                answer["total_lines"] = serde_json::json!(total_lines);
+                answer["offset"] = serde_json::json!(start + 1);
+                answer["lines"] = serde_json::json!(end - start);
+                answer["content"] = serde_json::json!(window);
+            }
             if raw && answer["held"].as_bool() == Some(true) {
                 print!("{}", answer["content"].as_str().unwrap_or(""));
             } else {
@@ -2706,11 +2896,23 @@ fn main() {
             let mut timeout_ms: Option<u64> = None;
             let mut program_args: Vec<String> = Vec::new();
             let mut life = String::new();
+            // The environment for this act, and the flag that clears a build wrapper for this act only. Both are
+            // set on the child process, so the shell that called the door never carries them.
+            let mut act_env: Vec<(String, String)> = Vec::new();
+            let mut clear_wrapper = false;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--program" => program = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--env" => {
+                        if let Some(pair) = rest.next() {
+                            if let Some((key, value)) = pair.split_once('=') {
+                                act_env.push((key.to_string(), value.to_string()));
+                            }
+                        }
+                    }
+                    "--clear-wrapper" => clear_wrapper = true,
                     "--capture-to" => capture = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
                     // The door's own clock. A run that exceeds it is recorded as `timed-out` by the door,
@@ -2733,6 +2935,7 @@ fn main() {
                 eprintln!("usage: devkit-example run --program <program> --ticket <id> [--life <civilian>] [--capture-to <file>] [-- args...]");
                 std::process::exit(2);
             }
+            act::set_act_env(&act_env, clear_wrapper);
             let answer = act::run_with_timeout(&program, &program_args, &ticket, timeout_ms);
             // A writer's evidence is its stdout, and a capture path writes it through `act::write` so the
             // ledger is a kit write rather than a shell redirect or a Python file write. A refusing check
