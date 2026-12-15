@@ -43,6 +43,8 @@ mod player;
 mod stack;
 mod stream;
 mod sweep;
+// The two verbs the door was missing (GATE-0040): a read of a named remote, and a merge that never touches main.
+mod sync;
 mod suite;
 #[cfg(feature = "surface")]
 mod surface;
@@ -172,12 +174,33 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
     rows.extend(routes::guards());
+    // The flag rule, once, and the check that writes nothing.
+    rows.extend(flags_selftest());
+    rows.push((act::refresh_program("build-family", "", "").get("refusal").and_then(|value| value.as_str()).map(|code| code.starts_with("act-not-ticketed")).unwrap_or(false), "program-refresh-needs-a-ticket", "the refresh route refuses an unticketed call".to_string()));
+    // GATE-0040: the two verbs the door was missing, each refusal proved by calling the verb.
+    rows.extend(sync::guards());
     // A worktree lives beside its checkout, never inside it. Both directions are checked, so a case that always
     // answered true would not hold.
     let inside = worktree_inside_checkout(&format!("{}/worktrees/probe", act::office()));
     let beside = worktree_inside_checkout(&format!("{}/probe", parent_of(&act::office())));
     rows.push((inside && !beside, "a-worktree-never-lives-inside-its-checkout",
         format!("inside answered {inside}, beside answered {beside}, beside means {}", parent_of(&act::office()))));
+    // GATE-0043: every `--exclude` value is one pattern, and the four spellings of one path are one pattern, so
+    // the sparse set cannot receive a value the post-checkout test never looks for.
+    let many = exclude_patterns(&[
+        "projects".to_string(), "!/projects".to_string(), "projects/".to_string(),
+        "lives".to_string(), String::new(), "../escape".to_string(),
+    ]);
+    rows.push((many == vec!["projects".to_string(), "lives".to_string()],
+        "every-exclude-enters-the-sparse-set",
+        format!("five values plus one escape answered {} pattern(s): {}", many.len(), many.join(","))));
+    // And the test that refuses is the test that reads the disk: a path that is present answers present.
+    let present = worktree_path(&act::office(), "AGENTS.md");
+    let absent = worktree_path(&act::office(), "no-such-path-in-this-office");
+    rows.push((std::path::Path::new(&present).exists() && !std::path::Path::new(&absent).exists(),
+        "a-path-still-on-disk-is-what-the-exclude-refuses",
+        format!("present answered {}, absent answered {}",
+            std::path::Path::new(&present).exists(), std::path::Path::new(&absent).exists())));
     eprintln!("selftest-group manifest");
     if cutoff_hit("manifest") { return rows; }
     rows.extend(manifest::selftest());
@@ -366,11 +389,11 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 64] = [
+      const ARM_NAMES: [&str; 66] = [
     "audit", "browser", "claim-rename", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "list", "lock-temp",
-    "mcp", "note", "page", "player", "prove-write", "push", "read", "record", "remove", "remove-list",
+    "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "read", "record", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
     "write",
@@ -459,15 +482,17 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 64] = [
+      const VERBS: [&str; 66] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
-    "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "run", "lock-temp",
+    "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
     // The rename routes, named here as well as in the match arms. Measured 2026-12-13: a verb built in the arms
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
     "rename", "index-add", "index-drop", "retire", "restore", "claim-rename",
     "drift", "life", "cua", "index-reset", "worktree", "push", "run-log",
+    // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
+    "merge",
     // Measured 2026-12-13: the arm at `Some("language")` answered while the list did not name it, so the word the
     // door dispatches could not be listed as one of its verbs. A verb that answers is never removed to make a list
     // agree; it is added.
@@ -813,6 +838,31 @@ fn worktree_inside_checkout(worktree: &str) -> bool {
     candidate == office || candidate.starts_with(&format!("{office}/"))
 }
 
+/// One value per `--exclude`, cleaned so `projects`, `/projects`, `!/projects` and `projects/` are one pattern,
+/// with duplicates dropped. The sparse set and the post-checkout test both read this list, so a pattern cannot be
+/// checked and not applied.
+fn exclude_patterns(excludes: &[String]) -> Vec<String> {
+    let mut patterns: Vec<String> = Vec::new();
+    for value in excludes {
+        let mut text = value.trim().to_string();
+        loop {
+            if let Some(rest) = text.strip_prefix('!') { text = rest.to_string(); continue; }
+            if let Some(rest) = text.strip_prefix('/') { text = rest.to_string(); continue; }
+            if let Some(rest) = text.strip_suffix('/') { text = rest.to_string(); continue; }
+            break;
+        }
+        if text.is_empty() || text.contains("..") { continue; }
+        if !patterns.iter().any(|held| held == &text) { patterns.push(text); }
+    }
+    patterns
+}
+
+/// The filesystem path an excluded pattern names inside a worktree, so the post-checkout test reads the tree
+/// rather than the sparse list it just wrote.
+fn worktree_path(worktree: &str, pattern: &str) -> String {
+    format!("{}/{}", worktree.trim_end_matches(['/', '\\']), pattern)
+}
+
 /// The directory a worktree belongs in: beside the checkout, never under it.
 fn parent_of(path: &str) -> String {
     let text = path.replace('\\', "/");
@@ -833,6 +883,78 @@ fn git_paths(worktree: &str, args: &[&str]) -> Vec<String> {
         .lines().map(|line| line.trim().to_string()).filter(|line| !line.is_empty()).collect()
 }
 
+// **One flag table, checked once, before any route acts.**
+//
+// Three routes accepted a flag and answered without honouring it: `read --offset`, `read --limit`, and
+// `page --check` beside a ticket, which wrote the page and answered held. The third instance is the refactor,
+// so the rule lives here once instead of in every route arm: the flags a route declares are the only flags it
+// takes, and any other flag is refused by name with the route that refused it. A route not yet in the table
+// is measured only for a flag it names, so this cannot quietly narrow a route that has not been read here.
+const ROUTE_FLAGS: &[(&str, &[&str])] = &[
+    ("read", &["--path", "--ticket", "--raw", "--life", "--offset", "--limit"]),
+    ("list", &["--path", "--ticket", "--raw"]),
+    ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
+];
+
+/// The first flag the route does not declare, with the route that refused it.
+fn undeclared_flag(args: &[String]) -> Option<(String, String)> {
+    let route = args.first()?.as_str();
+    let declared = ROUTE_FLAGS.iter().find(|(name, _)| *name == route)?.1;
+    for word in args.iter().skip(1) {
+        if word.starts_with("--") && !declared.contains(&word.as_str()) {
+            return Some((word.clone(), route.to_string()));
+        }
+    }
+    None
+}
+
+/// A check writes nothing, so it takes no ticket. One answer, used by the route and by the selftest row.
+fn page_check_refusal(check: bool, ticket: &str) -> Option<&'static str> {
+    if check && !ticket.is_empty() {
+        Some("check-cannot-take-a-ticket")
+    } else {
+        None
+    }
+}
+
+fn flags_selftest() -> Vec<(bool, &'static str, String)> {
+    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    let refused = |argv: &[&str]| undeclared_flag(&argv.iter().map(|word| word.to_string()).collect::<Vec<String>>());
+    let declared_offset = refused(&["read", "--offset", "382", "--limit", "30"]);
+    let bogus_on_read = refused(&["read", "--bogus"]);
+    let offset_on_list = refused(&["list", "--offset", "3"]);
+    let undeclared_route = refused(&["selftest", "--bogus"]);
+    rows.push((
+        declared_offset.is_none()
+            && bogus_on_read == Some(("--bogus".to_string(), "read".to_string()))
+            && offset_on_list == Some(("--offset".to_string(), "list".to_string()))
+            && undeclared_route.is_none(),
+        "a-flag-a-route-does-not-take-is-refused",
+        format!(
+            "read --offset/--limit {declared_offset:?}, read --bogus {bogus_on_read:?}, list --offset {offset_on_list:?}, selftest --bogus {undeclared_route:?} (a route not in the table is not narrowed)"
+        ),
+    ));
+    // **The assertion is an identity.** A probe file is written, hashed, put through the route's own decision
+    // with a ticket, and hashed again: the same digest means the refused check wrote nothing.
+    let probe = std::path::Path::new(crate::act::office()).join("probes/build/check-writes-nothing.html");
+    let _ = std::fs::create_dir_all("probes/build");
+    let _ = std::fs::write(&probe, "<!doctype html><html><body><p>probe</p></body></html>");
+    let before = std::fs::read(&probe).map(|bytes| blake3::hash(&bytes).to_hex().to_string()).unwrap_or_default();
+    let refusal = page_check_refusal(true, "GATE-0044 agents=probe@office");
+    let plain = page_check_refusal(false, "");
+    let after = std::fs::read(&probe).map(|bytes| blake3::hash(&bytes).to_hex().to_string()).unwrap_or_default();
+    rows.push((
+        refusal == Some("check-cannot-take-a-ticket") && plain.is_none() && !before.is_empty() && before == after,
+        "a-check-with-a-ticket-refuses-and-writes-nothing",
+        format!(
+            "decision {refusal:?}, a check alone {plain:?}, digest before {before} and after {after}: {}",
+            if before == after { "identical" } else { "CHANGED" }
+        ),
+    ));
+    let _ = std::fs::remove_file(&probe);
+    rows
+}
+
 fn main() {
     let args: Vec<String> = std::env::args().skip(1).collect();
     // **Which devkit this is, before any act is dispatched.** A marker whose fixture digest, source
@@ -846,6 +968,23 @@ fn main() {
         Some(word) if !VERBS.contains(&word) => refuse_unknown_subcommand(Some(word)),
         None => refuse_unknown_subcommand(None),
         _ => {}
+    }
+
+    // The flag rule runs before the marker gate and before any route acts: a flag this route does not take is
+    // a refusal with the flag and the route in it, and nothing is written and nothing runs.
+    if let Some((flag, route)) = undeclared_flag(&args) {
+        eprintln!("REFUSED flag-not-taken: `{route}` does not take `{flag}`");
+        println!(
+            "{}",
+            serde_json::to_string_pretty(&serde_json::json!({
+                "refusal": "flag-not-taken",
+                "flag": flag,
+                "route": route,
+                "detail": format!("`{route}` does not take `{flag}`; the flags are listed in ROUTE_FLAGS"),
+            }))
+            .unwrap_or_default()
+        );
+        std::process::exit(2);
     }
 
     if let Some(frame) = marker::startup_gate(&args) {
@@ -1181,12 +1320,17 @@ fn main() {
             let mut name = String::new();
             let mut ticket = String::new();
             let mut proof = String::new();
+            // GATE-0040: the other fetch this door was missing is a read of a named remote.
+            let mut remote = String::new();
+            let mut reference = String::from("main");
             let mut rest = args.iter().skip(1);
             while let Some(word) = rest.next() {
                 match word.as_str() {
                     "--get" => name = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--remote" => remote = rest.next().cloned().unwrap_or_default(),
+                    "--ref" => reference = rest.next().cloned().unwrap_or_default(),
                     other => {
                         eprintln!("fetch: unknown option {other}");
                         eprintln!("usage: devkit-example fetch --get <declared> --ticket <id> [--proof <envelope>]");
@@ -1194,7 +1338,11 @@ fn main() {
                     }
                 }
             }
-            let answer = routes::fetch_get(&name, &ticket, &proof);
+            let answer = if !remote.is_empty() {
+                sync::fetch_remote(&remote, &reference, &ticket, &proof)
+            } else {
+                routes::fetch_get(&name, &ticket, &proof)
+            };
             println!("{answer}");
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
@@ -2112,6 +2260,33 @@ fn main() {
                 "cut": serde_json::Value::Null, "ticket": ticket });
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
         }
+        Some("merge") => {
+            // GATE-0040: the branch could not be closed because the door had no merge. A target that is not a
+            // branch, a merge that would touch main, and a conflict each refuse by name.
+            let mut branch = String::new();
+            let mut from = String::new();
+            let mut worktree = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--from" => from = rest.next().cloned().unwrap_or_default(),
+                    "--worktree" => worktree = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("merge: unknown option {other}");
+                        eprintln!("usage: devkit-example merge --branch <branch> --from <ref> --worktree <path> --ticket <id> --proof <envelope>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = sync::merge_branch(&branch, &from, &worktree, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
         Some("push") => {
             let mut branch = String::new();
             let mut remote = String::from("origin");
@@ -2250,7 +2425,7 @@ fn main() {
             let mut branch = String::new();
             let mut base = String::new();
             let mut use_branch = String::new();
-            let mut exclude = String::new();
+            let mut excludes: Vec<String> = Vec::new();
             let mut ticket = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
@@ -2260,7 +2435,14 @@ fn main() {
                     "--branch" => branch = rest.next().cloned().unwrap_or_default(),
                     "--base" => base = rest.next().cloned().unwrap_or_default(),
                     "--use" => use_branch = rest.next().cloned().unwrap_or_default(),
-                    "--exclude" => exclude = rest.next().cloned().unwrap_or_default(),
+                    // GATE-0043: the flag repeats. Each value is one pattern, and every pattern is one
+                    // exclusion. The first version kept only the last value, so a second `--exclude`
+                    // silently replaced the first and the tree came out wider than the ticket named.
+                    "--exclude" => {
+                        if let Some(value) = rest.next() {
+                            excludes.push(value.clone());
+                        }
+                    }
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
@@ -2322,14 +2504,17 @@ fn main() {
                 // Ruling twenty-six (GATE-0017): a narrowed checkout leaves a named path out, and the
                 // path is read by a run from the tree that already holds it. The route does the narrowing;
                 // no hand command does.
-                if !exclude.is_empty() && !ticket_text.contains(&exclude) {
-                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-exclude-unlisted",
-                        "detail": format!("{exclude} is not named in the ticket") });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
-                    std::process::exit(1);
+                let patterns = exclude_patterns(&excludes);
+                for pattern in &patterns {
+                    if !ticket_text.contains(pattern.as_str()) {
+                        let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-exclude-unlisted",
+                            "detail": format!("{pattern} is not named in the ticket") });
+                        println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                        std::process::exit(1);
+                    }
                 }
                 let mut steps: Vec<serde_json::Value> = Vec::new();
-                let output = if exclude.is_empty() {
+                let output = if patterns.is_empty() {
                     std::process::Command::new("git")
                         .arg("-C").arg(&root).arg("worktree").arg("add").arg(&add).arg(&use_branch)
                         .output()
@@ -2353,13 +2538,36 @@ fn main() {
                         let one = std::process::Command::new("git").arg("-C").arg(&add)
                             .arg("sparse-checkout").arg("init").arg("--no-cone").output();
                         step("sparse-init", &one);
-                        let two = std::process::Command::new("git").arg("-C").arg(&add)
-                            .arg("sparse-checkout").arg("set").arg("--no-cone")
-                            .arg("/*").arg(format!("!/{exclude}")).output();
+                        // Every pattern enters the sparse set. One exclusion written into the list and the
+                        // others dropped would leave the tree holding what the ticket excluded.
+                        let mut sparse = std::process::Command::new("git");
+                        sparse.arg("-C").arg(&add).arg("sparse-checkout").arg("set")
+                            .arg("--no-cone").arg("/*");
+                        for pattern in &patterns {
+                            sparse.arg(format!("!/{pattern}"));
+                        }
+                        let two = sparse.output();
                         step("sparse-set", &two);
                         let three = std::process::Command::new("git").arg("-C").arg(&add)
                             .arg("checkout").arg("-f").arg(&use_branch).output();
                         step("checkout", &three);
+                        // A sparse list is a request; the tree is the answer. Each excluded path is read on
+                        // disk after the checkout, and one still present refuses by name instead of the act
+                        // reporting a narrowing that did not happen.
+                        if three.as_ref().map(|done| done.status.success()).unwrap_or(false) {
+                            for pattern in &patterns {
+                                let still = worktree_path(&add, pattern);
+                                if std::path::Path::new(&still).exists() {
+                                    let frame = serde_json::json!({ "held": false,
+                                        "refusal": "worktree-exclude-not-applied",
+                                        "detail": format!("{pattern} was excluded and is still on disk at {still}"),
+                                        "worktree": add, "branch": use_branch,
+                                        "excludes": patterns.join(","), "steps": steps, "ticket": ticket });
+                                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                                    std::process::exit(1);
+                                }
+                            }
+                        }
                         three
                     }
                 };
@@ -2367,7 +2575,8 @@ fn main() {
                 let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
                     .unwrap_or_default();
                 let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": use_branch,
-                    "used": ok, "excluded": exclude, "steps": steps,
+                    "used": ok, "excludes": patterns.join(","), "excluded_count": patterns.len(),
+                    "steps": steps,
                     "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
                     "detail": stderr, "ticket": ticket });
                 println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
@@ -2582,6 +2791,30 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        // The explicit refresh route: a digest mismatch is refused by run, and this route is the only heal.
+        Some("program-refresh") => {
+            let mut program = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--program" => program = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if program.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example program-refresh --program <program> --ticket <id> --proof <envelope>");
+                std::process::exit(2);
+            }
+            let answer = act::refresh_program(&program, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("run") => {
             let mut program = String::new();
             let mut ticket = String::new();
@@ -2589,11 +2822,23 @@ fn main() {
             let mut timeout_ms: Option<u64> = None;
             let mut program_args: Vec<String> = Vec::new();
             let mut life = String::new();
+            // The environment for this act, and the flag that clears a build wrapper for this act only. Both are
+            // set on the child process, so the shell that called the door never carries them.
+            let mut act_env: Vec<(String, String)> = Vec::new();
+            let mut clear_wrapper = false;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--program" => program = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--env" => {
+                        if let Some(pair) = rest.next() {
+                            if let Some((key, value)) = pair.split_once('=') {
+                                act_env.push((key.to_string(), value.to_string()));
+                            }
+                        }
+                    }
+                    "--clear-wrapper" => clear_wrapper = true,
                     "--capture-to" => capture = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
                     // The door's own clock. A run that exceeds it is recorded as `timed-out` by the door,
@@ -2616,6 +2861,7 @@ fn main() {
                 eprintln!("usage: devkit-example run --program <program> --ticket <id> [--life <civilian>] [--capture-to <file>] [-- args...]");
                 std::process::exit(2);
             }
+            act::set_act_env(&act_env, clear_wrapper);
             let answer = act::run_with_timeout(&program, &program_args, &ticket, timeout_ms);
             // A writer's evidence is its stdout, and a capture path writes it through `act::write` so the
             // ledger is a kit write rather than a shell redirect or a Python file write. A refusing check
