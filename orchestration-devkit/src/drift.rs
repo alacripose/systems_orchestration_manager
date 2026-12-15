@@ -62,6 +62,17 @@ pub fn repo_root(start: &Path) -> Option<PathBuf> {
 /// ref is packed, `packed-refs` is read, because that is where a cloned or a fetched branch lives and
 /// a marker that answered "unknown" for a normal checkout would be a marker nobody could check.
 pub fn head_commit(repo: &Path) -> Result<String, String> {
+    // Ask git itself first: a linked worktree gitfile can be relative or stale, and a marker that
+    // cannot state its parent is not a drift gate. The file reads below remain the fallback.
+    if let Ok(output) = std::process::Command::new("git")
+        .arg("-C").arg(repo).args(["rev-parse", "HEAD"])
+        .env("GIT_TERMINAL_PROMPT", "0").output()
+    {
+        if output.status.success() {
+            let sha = String::from_utf8_lossy(&output.stdout).trim().to_string();
+            if sha.len() >= 40 { return Ok(sha); }
+        }
+    }
     // A linked worktree keeps `.git` as a file that names its git directory, and that directory names
     // the common one in `commondir`. Both are read here, because a door built inside a worktree has to
     // measure its own head like any other door.
