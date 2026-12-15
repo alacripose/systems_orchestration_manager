@@ -1,0 +1,17 @@
+{
+  "schema": "family.door-receipt/1",
+  "ticket": "T-EMBER-0003",
+  "civilian": "ember",
+  "purpose": "Write-door receipt for projects/basement-chat/web/install.html. The page bytes were read through the door and the receipt was written through the door.",
+  "outputs": [
+    "projects/basement-chat/web/install.html"
+  ],
+  "reads": [
+    {
+      "path": "projects/basement-chat/web/install.html",
+      "bytes": 5763,
+      "digest": "blake3:6078a1759e4c226780e1fc08b03cbccf19aa0d95da70c6e2dded603906a80ccc"
+    }
+  ],
+  "at": "2026-12-15"
+}
