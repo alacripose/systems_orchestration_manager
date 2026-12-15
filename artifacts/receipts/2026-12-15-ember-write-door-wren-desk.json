@@ -1,0 +1,17 @@
+{
+  "schema": "family.door-receipt/1",
+  "ticket": "T-EMBER-0003",
+  "civilian": "ember",
+  "purpose": "Write-door receipt for projects/wren-desk/web/index.html. The page bytes were read through the door and the receipt was written through the door.",
+  "outputs": [
+    "projects/wren-desk/web/index.html"
+  ],
+  "reads": [
+    {
+      "path": "projects/wren-desk/web/index.html",
+      "bytes": 1737,
+      "digest": "blake3:a990d7c124906c1b2760c4988695f42620513773a760e05fc9e0c0c2085e583e"
+    }
+  ],
+  "at": "2026-12-15"
+}
