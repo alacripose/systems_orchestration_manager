@@ -30,7 +30,19 @@ pub fn check(name: &str) -> Value {
     };
     // One door, one binary. This is judged first, from the record alone, before any tree or branch is
     // read: the selftest builds a record with a stale digest and needs no other fixture to see it fire.
-    let door_now = digest_of(&super::open_life::office_door());
+    // The door's own bytes are the answering binary. When the recorded office path holds no file, the
+    // digest of the running image is what this door is, so a stale record is still judged by name.
+    let door_now = {
+        let recorded = digest_of(&super::open_life::office_door());
+        if recorded != "absent" {
+            recorded
+        } else {
+            match std::env::current_exe() {
+                Ok(image) => digest_of(&image),
+                Err(_) => "absent".to_string(),
+            }
+        }
+    };
     let door_recorded = row["door_digest"].as_str().unwrap_or("absent").to_string();
     if door_recorded != "absent" && door_now != "absent" && door_recorded != door_now {
         return refused("life-door-mismatch", &format!("the life recorded {door_recorded}, the office binary is {door_now}; the life must re-open on the one door"));
