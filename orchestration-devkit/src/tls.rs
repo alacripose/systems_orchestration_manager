@@ -7,7 +7,7 @@
 use serde_json::{json, Value};
 use std::net::TcpListener;
 
-fn load_certs(path: &str) -> Result<Vec<rustls::pki_types::CertificateDer<'static>>, String> {
+pub(crate) fn load_certs(path: &str) -> Result<Vec<rustls::pki_types::CertificateDer<'static>>, String> {
     let bytes = std::fs::read(path).map_err(|error| format!("cert-unreadable: {path}: {error}"))?;
     let mut reader = std::io::BufReader::new(std::io::Cursor::new(bytes));
     let certs: Vec<_> = rustls_pemfile::certs(&mut reader).filter_map(Result::ok).collect();
@@ -17,7 +17,7 @@ fn load_certs(path: &str) -> Result<Vec<rustls::pki_types::CertificateDer<'stati
     Ok(certs)
 }
 
-fn load_key(path: &str) -> Result<rustls::pki_types::PrivateKeyDer<'static>, String> {
+pub(crate) fn load_key(path: &str) -> Result<rustls::pki_types::PrivateKeyDer<'static>, String> {
     let bytes = std::fs::read(path).map_err(|error| format!("key-unreadable: {path}: {error}"))?;
     let mut reader = std::io::BufReader::new(std::io::Cursor::new(bytes));
     rustls_pemfile::private_key(&mut reader)
