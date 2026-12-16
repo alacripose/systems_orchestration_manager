@@ -73,12 +73,38 @@ uses the Rust devkit door and records its response. Do not route around a refusa
 
 4. Check free space and confirm the backup paths below are usable. Do not use a temp or tmp path.
 
+## Mount row attempt, 2026-12-16 (Buffy instruction)
+
+Ala's words, verbatim (2026-12-15): "Yes"; "add an s&box game mount". Buffy instructed one
+mount row through door `prove-write` into installed
+`C:/Program Files (x86)/Steam/steamapps/common/sbox/config/mounts.json`, scoped to
+`C:/Program Files (x86)/Steam/steamapps/common/sbox` and nothing wider.
+
+- Door `read` before, ticket `T-MAREN-0002@systems_orchestration_manager`: exit 1.
+  ```json
+  {
+    "held": false,
+    "refusal": "scope-out: C:\\Program Files (x86)\\Steam\\steamapps\\common\\sbox\\config\\mounts.json is outside the office root and every declared project"
+  }
+  ```
+- Door `prove-write` attempt on the same path, ticket `T-MAREN-0002@systems_orchestration_manager`:
+  exit 1, stderr:
+  ```text
+  REFUSED scope-out: C:\Program Files (x86)\Steam\steamapps\common\sbox\config\mounts.json is outside the office root and every declared project
+  ```
+
+The door refused because the file is outside the office root and every declared project. No file
+was read, so no before digest exists; no write happened, so no after digest exists. The attempt
+stopped there; nothing was reached around, and no after read was attempted against the refusal.
+The installed mount entry therefore remains unwritten, and checks 2, 4 and 5 cannot hold until Ala,
+collaborator, or an authority arrangement authorises a door-admitted path for it.
+
 ## Rollback step and holder
 
-**Holder: Ala (Owner).** Ala holds the stop decision, closes and starts `devkit-example.exe`, and
-orders any rollback. Maren prepares and records the commands and the hashes, and stops on any
-mismatch; Maren does not execute a rollback or restart without Ala's direction. The rebuilt binary
-authorises the forward swap at swap time; rollback belongs to Ala.
+**Ala, collaborator, holds rollback.** Ala holds the stop decision, closes and starts
+`devkit-example.exe`, and orders any rollback. Maren prepares and records the commands and the
+hashes, and stops on any mismatch; Maren does not execute a rollback or restart without Ala's
+direction. The rebuilt binary authorises the forward swap at swap time; rollback belongs to Ala.
 
 Backup paths (created before the office binary is touched):
 
@@ -193,8 +219,9 @@ Use the rebuilt office door binary at
 Set `$door` to that path in PowerShell. Every run uses ticket
 `T-MAREN-0001@shploingus-clean`, because `shploingus-clean` owns the two rows.
 Before checks 2, 4 and 5, the installed `config/mounts.json` must contain this entry (from
-`sbox-mount/README.md`); the installed file is outside the office root, so Ala holds that edit and
-Maren does not write outside the roots through a side route:
+`sbox-mount/README.md`). The door refused the mount-row write on 2026-12-16 as `scope-out` (see
+"Mount row attempt" above), so the entry is not written; Ala, collaborator, holds that outside-root
+edit and Maren does not write outside the roots through a side route:
 
     {
       "shploingus": {
