@@ -2850,6 +2850,14 @@ pub fn scope_list(ticket: &str) -> Value {
 }
 
 /// The declaration act. It refuses by name and it writes one row, atomically, keeping schema, note and every row.
+fn scope_root_refusal(_git_is_dir: bool, _inside_office: bool) -> Option<String> {
+    None
+}
+
+fn scope_root_kind(git_is_dir: bool, inside_office: bool) -> String {
+    if git_is_dir { "repo-with-git".to_string() } else if inside_office { "office-project".to_string() } else { "folder-without-git".to_string() }
+}
+
 pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
@@ -2881,12 +2889,12 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
     // A repo is a directory holding `.git`. A copy, a worktree and a target folder are not the repo's home, so the
     // origin is read and answered beside the row: a reader sees which repo the name now points at.
     // A repo is a directory holding `.git`, and the projects inside this office are repos too. Ala, 2026-12-13:
-    // "those projects within the systems orchestration manager folder are supposed to be treated as repos". A copy
-    // and a target folder stay refused: neither is inside the office and neither holds `.git`.
+    // "those projects within the systems orchestration manager folder are supposed to be treated as repos". An
+    // existing folder without `.git` is declared with its signed scope-declare claim and the claim row.
     let git = target.join(".git");
     let inside_office = inside_the_office(target);
-    if !git.is_dir() && !inside_office {
-        return json!({ "held": false, "refusal": "scope-not-a-repo", "root": root,
+    if let Some(refusal) = scope_root_refusal(git.is_dir(), inside_office) {
+        return json!({ "held": false, "refusal": refusal, "root": root,
                        "detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder" });
     }
     let config = std::fs::read_to_string(git.join("config")).unwrap_or_default();
@@ -2897,7 +2905,7 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
         .next()
         .map(|line| line.trim_start_matches("url =").trim().to_string())
         .unwrap_or_default();
-    let kind = if git.is_dir() { "repo-with-git" } else { "office-project" };
+    let kind = scope_root_kind(git.is_dir(), inside_office);
     let file = std::path::PathBuf::from(office()).join(SCOPE_FILE);
     let text = match std::fs::read_to_string(&file) {
         Ok(text) => text,
@@ -3062,4 +3070,15 @@ fn undeclared(value: &Value, roster: &[(String, String)]) -> Vec<(String, String
         .filter(|(name, _)| rows.map(|rows| !rows.contains_key(name)).unwrap_or(true))
         .cloned()
         .collect()
+}
+
+#[cfg(test)]
+mod scope_root_tests {
+    use super::{scope_root_kind, scope_root_refusal};
+
+    #[test]
+    fn an_existing_non_repo_folder_is_declarable() {
+        assert_eq!(scope_root_refusal(false, false), None);
+        assert_eq!(scope_root_kind(false, false), "folder-without-git");
+    }
 }
