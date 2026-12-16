@@ -2867,19 +2867,22 @@ fn main() {
             let mut program = String::new();
             let mut ticket = String::new();
             let mut proof = String::new();
+            let mut worktree_programs = false;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--program" => program = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--worktree-programs" => worktree_programs = true,
                     _ => {}
                 }
             }
             if program.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example program-refresh --program <program> --ticket <id> --proof <envelope>");
+                eprintln!("usage: devkit-example program-refresh --program <program> --ticket <id> --proof <envelope> [--worktree-programs]");
                 std::process::exit(2);
             }
+            act::set_program_table_worktree(worktree_programs);
             let answer = act::refresh_program(&program, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
@@ -2893,6 +2896,7 @@ fn main() {
             let mut timeout_ms: Option<u64> = None;
             let mut program_args: Vec<String> = Vec::new();
             let mut life = String::new();
+            let mut worktree_programs = false;
             // The environment for this act, and the flag that clears a build wrapper for this act only. Both are
             // set on the child process, so the shell that called the door never carries them.
             let mut act_env: Vec<(String, String)> = Vec::new();
@@ -2910,6 +2914,7 @@ fn main() {
                         }
                     }
                     "--clear-wrapper" => clear_wrapper = true,
+                    "--worktree-programs" => worktree_programs = true,
                     "--capture-to" => capture = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
                     // The door's own clock. A run that exceeds it is recorded as `timed-out` by the door,
@@ -2929,9 +2934,10 @@ fn main() {
                 }
             }
             if program.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example run --program <program> --ticket <id> [--life <civilian>] [--capture-to <file>] [-- args...]");
+                eprintln!("usage: devkit-example run --program <program> --ticket <id> [--life <civilian>] [--capture-to <file>] [--worktree-programs] [-- args...]");
                 std::process::exit(2);
             }
+            act::set_program_table_worktree(worktree_programs);
             act::set_act_env(&act_env, clear_wrapper);
             let answer = act::run_with_timeout(&program, &program_args, &ticket, timeout_ms);
             // A writer's evidence is its stdout, and a capture path writes it through `act::write` so the
