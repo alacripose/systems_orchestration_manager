@@ -14,10 +14,11 @@ else
     # staged name split into two arguments, and this shell converted one of them, so the gate received
     # `bGVnYWN5LWRldmtpdA==` welded to a Windows path and raised OSError 22.
     list="$(git rev-parse --git-dir)/prose-list.$$"
+    script="$(MSYS2_ARG_CONV_EXCL='*' wsl.exe wslpath -u "$(git rev-parse --show-toplevel)/tools/prose_check.py" | tr -d '')"
     printf '%s\n' "$prose" > "$list"
     # The host's `python` is the Windows Store stub: it cannot execute on this machine.
     # The check runs in Debian on the transport, with the list presented as a WSL path.
-    MSYS2_ARG_CONV_EXCL='*' wsl.exe -d Debian -e python3 /mnt/f/Documents/systems_orchestration_manager/tools/prose_check.py --paths-file "$(MSYS2_ARG_CONV_EXCL='*' wsl.exe wslpath -u "$list" | tr -d '')"
+    MSYS2_ARG_CONV_EXCL='*' wsl.exe -d Debian -e python3 "$script" --paths-file "$(MSYS2_ARG_CONV_EXCL='*' wsl.exe wslpath -u "$list" | tr -d '')"
     rm -f "$list"
   fi
 fi
