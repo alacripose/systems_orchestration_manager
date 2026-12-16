@@ -2220,8 +2220,31 @@ pub fn set_act_env(act_env: &[(String, String)], clear_wrapper: bool) {
     ACT_ENV.with(|cell| *cell.borrow_mut() = (act_env.to_vec(), clear_wrapper));
 }
 
+thread_local! {
+    /// Whether this invocation reads a worktree's own program table instead of the office register.
+    static PROGRAM_TABLE_WORKTREE: std::cell::Cell<bool> = std::cell::Cell::new(false);
+}
+
+/// Let a worktree build read its own tree's program table for this invocation only.
+pub fn set_program_table_worktree(on: bool) {
+    PROGRAM_TABLE_WORKTREE.with(|cell| cell.set(on));
+}
+
+fn program_table_worktree() -> bool {
+    PROGRAM_TABLE_WORKTREE.with(|cell| cell.get())
+}
+
+/// The office register by default; a worktree build reads its own table only when the flag says so.
+fn program_row_file_for(office_root: &Path, manifest_dir: &Path, worktree_programs: bool) -> PathBuf {
+    if worktree_programs {
+        manifest_dir.join("scope").join("programs.json")
+    } else {
+        office_root.join("orchestration-devkit").join("scope").join("programs.json")
+    }
+}
+
 fn program_row_file() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("scope").join("programs.json")
+    program_row_file_for(Path::new(office()), Path::new(env!("CARGO_MANIFEST_DIR")), program_table_worktree())
 }
 
 fn program_project(ticket: &str) -> String {
@@ -3080,5 +3103,35 @@ mod scope_root_tests {
     fn an_existing_non_repo_folder_is_declarable() {
         assert_eq!(scope_root_refusal(false, false), None);
         assert_eq!(scope_root_kind(false, false), "folder-without-git");
+    }
+}
+
+#[cfg(test)]
+mod program_table_tests {
+    use super::{program_row_file, program_row_file_for};
+    use std::path::{Path, PathBuf};
+
+    #[test]
+    fn default_program_table_is_the_office_register() {
+        std::env::set_var("DEVKIT_ROOT", "F:/maren-planned-office");
+        let expected = PathBuf::from("F:/maren-planned-office")
+            .join("orchestration-devkit")
+            .join("scope")
+            .join("programs.json");
+        assert_eq!(program_row_file(), expected);
+    }
+
+    #[test]
+    fn worktree_flag_reads_the_build_tree_only_when_set() {
+        let office_root = Path::new("F:/maren-planned-office");
+        let manifest_dir = Path::new("F:/maren-planned-office/lives/another-tree/orchestration-devkit");
+        assert_eq!(
+            program_row_file_for(office_root, manifest_dir, false),
+            office_root.join("orchestration-devkit").join("scope").join("programs.json")
+        );
+        assert_eq!(
+            program_row_file_for(office_root, manifest_dir, true),
+            manifest_dir.join("scope").join("programs.json")
+        );
     }
 }
