@@ -1,5 +1,6 @@
 {
   "schema": "popit.devkit-routes/1",
+  "remotes": ["origin"],
   "note": "A program is started by `devkit-example browser --shown <url> --dump` or `devkit-example device --page <url>` only if it is declared here. A name that is not in this list is `browser-program-undeclared` or `device-program-undeclared`, and no shell stands in for the door.",
   "routes": [
     {
