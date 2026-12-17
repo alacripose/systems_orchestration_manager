@@ -1,49 +1,61 @@
-Owner instruction, 2026-12-01: a civilian's line must not be answerable in that civilian's name by anything other than that civilian. Today it is.
+Owner instruction, December 1: only that civilian can answer a line in that civilian name. Today other processes can.
 
 ## Measured defect
 
-`toast.py` line 1012 answers an open call through the shared mind bridge:
+| Location | Role |
+|---|---|
+| `toast.py` line 1012 | Answers an open call through the shared mind bridge |
+| `toast.py` line 1032 | Writes the answer into the call queue under the call agent name |
+
+The open-call path answers through the shared mind bridge:
 
 ```python
 row = self.mind.ask(text, persona=persona,
                     identity=str(call.get("agent_id") or call["agent"]))
 ```
 
-and then line 1032 writes the answer into the call queue under the call's own agent name:
+The next block writes the answer into the call queue under the agent name from the call:
 
 ```python
 self.calls.queue_response(call["id"], call["agent"], "agent", answer)
 ```
 
-`self.mind` is the shared desk mind, not the civilian. Nothing in the queued row records which process produced it. Consequence, observed live on `call-1796157838-76` (agent `Lattice`):
+`self.mind` is the shared desk mind, not the civilian. Nothing in the queued row records which process produced it. The live call ran on the Lattice line:
+
+| Call | Agent |
+|---|---|
+| `call-1796157838-76` | `Lattice` |
 
 - `response-1` "Hello! I'm here. How can I help?"
 - `response-2` "I'm a Debian system, so I don't have access to Windows CMD windows. You might need to check your Windows machine directly."
 
-Both were written as `speaker: "Lattice"`. Neither came from Lattice. The second is additionally false: Lattice runs on the Windows machine and was watching that exact desktop. The owner read it as his own systems orchestrator claiming it was Debian.
+Both rows carry `speaker: "Lattice"`, yet neither came from Lattice. The second row is also false, because Lattice runs on Windows and watched that desktop. The owner read it as his systems orchestrator claiming Debian.
 
 ## Why this is a collision and not a cosmetic bug
 
-The family's own auditor rules say a work record carries a content identity and two distinct signatures, and that one signature is `signature-absent`. A queued response carrying `speaker: "Lattice"` and no evidence of origin is the same defect: it is an unsigned claim of authorship, and it is worse than a missing answer because it is indistinguishable from a real one.
+The family auditor rules require a work record to carry a content identity and two distinct signatures. One signature is `signature-absent`, and a queued response with `speaker: "Lattice"` and no origin evidence repeats that defect. Such an unsigned claim of authorship is worse than a missing answer, because it mimics a real answer.
 
-It also breaks the call ledger's own premise. `calls.py` records `civilian`, `agent`, `proof` and `evidence` per call. If the queue can be filled by any process under any name, then `proof` proves nothing.
+It also breaks the premise of the call ledger. `calls.py` records `civilian`, `agent`, `proof` and `evidence` per call. If any process can fill the queue under any name, then `proof` proves nothing.
 
 ## Required change
 
 1. A response queued on a civilian's line carries an `origin` field: `{"body": "<civilian-id>", "controller": "self|bridge|human", "evidence": "<path|digest|empty>"}`.
-2. A response whose `origin.controller` is `bridge` may not be written under the civilian's own name. It is either refused, or recorded as the desk speaking with `speaker: "desk"`. The current behaviour, where a bridge answer appears as the civilian, is refused by name: `response-unsigned`.
-3. The desk's own bridge path keeps working for lines that are not a civilian's own body. Buffy's line may still be answered by the bridge, because the bridge is Buffy.
+2. A response with `origin.controller` set to `bridge` may not carry the name of that civilian. The door either refuses it or records the desk speaking with `speaker: "desk"`. The current behaviour, where a bridge answer appears as the civilian, gets the name `response-unsigned`.
+3. The desk bridge path keeps working for lines that are not the civilian body. The bridge may still answer the line of Buffy, because the bridge is Buffy.
 4. `calls.queue_response` refuses an unsigned response unless the caller passes `origin=` explicitly. Default is refusal, not unknown.
 
 ## Acceptance
 
 - A call on Lattice's line with a bridge answer attempted records `response-unsigned` and the queue stays empty.
-- A body answer from `probes/lattice_answer.py` is accepted and carries `origin.body == "lattice"`.
-- `calls.py` gains a test that a queue row without `origin` cannot be written.
-- The two existing unsigned rows on `call-1796157838-76` remain in place as evidence, not deleted. A probe record at `data/probes/2026-12-01-response-unsigned.md` names them.
+- The system accepts a body answer from `probes/lattice_answer.py`, which carries `origin.body == "lattice"`.
+- `calls.py` gains a test that refuses a queue row without `origin`.
+| Record | Detail |
+|---|---|
+| Existing rows | The two unsigned rows on `call-1796157838-76` remain in place as evidence, not deleted. |
+| Probe record | `data/probes/2026-12-01-response-unsigned.md` names both rows. |
 
 ## Out of scope
 
 - No change to the phone audio path.
-- No change to how a line is opened, closed, or witnessed.
+- No change to how a line opens, closes, or gets a witness.
 - Not a claim that the bridge is wrong. It is a claim that the bridge may not speak as a civilian it is not.

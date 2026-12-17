@@ -1,7 +1,6 @@
 # RATCHET-0002: the window comes from the ticket, not from a file
 
-Status: running. Opened 2026-12-11 by the runner, on the delegator's instruction that the door derive
-its window from the ticket it is handed rather than from a file the caller renders.
+Status: running. Opened by the runner on December 11. The delegator asked the door to derive its window from the ticket, not a caller file.
 
 | Clause 17 item | Value |
 |---|---|
@@ -15,6 +14,4 @@ its window from the ticket it is handed rather than from a file the caller rende
 
 ## What this ticket authorizes
 
-A write whose path is under the office root, with a proof, for the tools named above. It authorizes no
-root outside the office. A window file that adds another root, a tool or a capability is not this
-ticket's window and is refused by name.
+A write under the office root needs a proof and one of the tools named above. It authorizes no root outside the office. The door refuses by name any window file that adds another root, tool or capability.

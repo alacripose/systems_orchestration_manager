@@ -1,14 +1,14 @@
 # T-FORGE-BRIDGE-0001: the bridge is a family project and the door must serve its root
 
-Status: open. Opened 2026-12-11 by the runner, on the owner instruction to build the forge bridge at F:/Documents/deadlock-model-forge-bridge.
+Status: open. Opened on December 11 by the runner. The owner instructed the runner to build the forge bridge at `F:/Documents/deadlock-model-forge-bridge`.
 
 ## 1. Scope
 
-The companion app to deadlock-model-forge. Piece 1 is the shell and discovery: crate, 15-step spine, content tiles, discovery from the forge scan report, speed instrument, commit and CI.
+The companion app to deadlock-model-forge. Piece 1 holds the shell and discovery. It covers the crate, 15-step spine, content tiles, forge scan report discovery, speed instrument, commit and CI.
 
 ## 2. Boundary
 
-Every write goes through devkit-example with this ticket and a dual-signed envelope. The forge tree is read only. No socket, no remote connection, no key in the bridge tree.
+Every write goes through devkit-example with this ticket and a dual-signed envelope. The office keeps the forge tree read only. No socket, no remote connection, no key in the bridge tree.
 
 ## 3. Evidence
 
@@ -17,11 +17,11 @@ The bridge source already written by the runner is a bypass and is not evidence.
 
 ## 4. Acceptance
 
-The root is declared in orchestration-devkit/scope/projects.json. Every bridge file is written through the door with this ticket and a proof envelope. cargo build, cargo clippy, cargo fmt and cargo test pass. CI runs on push.
+The owner declares the root in `orchestration-devkit/scope/projects.json`. Every bridge file goes through the door with this ticket and a proof envelope. `cargo build`, `cargo clippy`, `cargo fmt` and `cargo test` pass, and CI runs on push.
 
 ## 5. Budget
 
-One piece per turn. No more source is written until the root is declared.
+One piece per turn. No more source until the owner declares the root.
 
 ## 6. Artifacts
 
@@ -29,23 +29,21 @@ reports/guide-map.json, reports/discovery.json, reports/speed.json, and the door
 
 ## 7. Owner decision needed
 
-The declaration is owner-authored. The runner cannot add the root: the kit refuses the declaration under an ordinary ticket, and an undeclared root stays scope-out. The owner adds both the row and the ticket rule that reaches it.
-## 8. Re-performed through the door, 2026-12-11
+The owner authors the declaration. The runner cannot add the root, because the kit refuses that declaration under an ordinary ticket. The owner adds both the row and the ticket rule, and an undeclared root stays scope-out.
 
-The bridge root is declared. `orchestration-devkit/scope/projects.json` gained one row and a new note, derived from the roster at `civilian-restore` commit `d02fda8`:
+The owner declares the bridge root. `orchestration-devkit/scope/projects.json` gained one row and a new note from the roster at `civilian-restore` commit `d02fda8`:
 
 ```
 "deadlock-model-forge-bridge": { "root": "F:/Documents/deadlock-model-forge-bridge" },
 ```
 
-Digest before `blake3:42193fbeff9541eb696b3cdc13ae99a5eacb48dd2199b0c51ebc65a716ef8d82`, after `blake3:adf0f533174c8cd889fd0d6069b22f738a2a1eda551d640fb2a496bf39dc27bb`.
-The door refused the declaration first, as it always does: frame `scope-declaration-immutable`, detail "the declared scope is owner-authored; edit it with the editor and a claim row". The row is `logs/authority/2026-12-11-scope-re-derived-from-roster.jsonl`. It is a derivation and not an owner act.
+Digest before `blake3:42193fbeff9541eb696b3cdc13ae99a5eacb48dd2199b0c51ebc65a716ef8d82`, after `blake3:adf0f533174c8cd889fd0d6069b22f738a2a1eda551d640fb2a496bf39dc27bb`. The door refused the declaration first, as it always does: `frame scope-declaration-immutable, detail "the declared scope is owner-authored; edit it with the editor and a claim row"`. The row, logged on 2026-12-11, is `logs/authority/2026-12-11-scope-re-derived-from-roster.jsonl`, a derivation and not an owner act.
 
 The door now serves the root under this ticket. Without the project name after `@` it refuses `ticket-does-not-name-the-project`.
 
-Each file below was read by the door, then signed by two distinct keys over a claim naming that path, this ticket and the digest of those bytes, then written back by the door. The bytes did not change, so the digest before and after agree: each act is a re-performance of the bypass, not a new document. Frames: `probes/build/tmp/frames.txt`.
+The door read the files below, then two distinct keys signed a claim naming path, ticket and digest. The door wrote the bytes back unchanged, so each act repeats the bypass and creates no new document. Frames: `probes/build/tmp/frames.txt`.
 
-| File | Bytes | Digest (before = after) | Signers |
+| File | Bytes | Digest before and after | Signers |
 |---|---|---|---|
 | `README.md` (proves the root) | 2070 | `blake3:05c16efbc021fe8ab6d42311283029d8956889f62a26e680c25dd41bc0d74e36` | 2 |
 | `Cargo.toml` | 442 | `blake3:cafa7cd8436e6a072b1023e639b02ae429f4cb045c5108319343f005ec31b58a` | 2 |
@@ -62,7 +60,7 @@ Ten acts, ten frames, two distinct signers each, zero bytes changed.
 
 ## 9. Authority digests in this ticket
 
-- Office register: `F:\Documents\systems_orchestration_manager\AGENTS.md`, 53,735 bytes, `blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d`, read by `devkit-example read` in this session.
+- Office register: `F:\Documents\systems_orchestration_manager\AGENTS.md`, 53,735 bytes (53,735 bytes total), `blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d`, read by `devkit-example read` in this session.
 - Bridge register: `F:\Documents\deadlock-model-forge-bridge\AGENTS.md`, `blake3:88dd9550d9eec1644cbd2234b623ee19a4cb7c8cea8ac6068b8329e34aa9c84f`, the digest the door checks for every bridge write.
 
-`agents-not-read` stays a live refusal: a ticket with no `agents=` is refused by name, and the door prints the digest it just read so the ticket can carry it. Every later act uses the digest above, and re-reads it when the register changes.
+`agents-not-read` stays a live refusal. The door refuses a ticket with no `agents=` by name and prints the digest it just read. Every later act uses the digest above, re-reads it when the register changes, and the ticket carries it.

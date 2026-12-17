@@ -1,6 +1,6 @@
 # FIXTURE-0003: the civilians register
 
-Status: running. Opened 2026-12-11 so the contracts tree carries a project register of its own.
+Status: running. Opened on December 11. The contracts tree carries a project register of its own.
 
 | Clause 17 item | Value |
 |---|---|
