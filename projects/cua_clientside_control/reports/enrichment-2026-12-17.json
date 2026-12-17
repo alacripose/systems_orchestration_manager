@@ -1,0 +1,572 @@
+{
+  "schema": "popit.civilian-enrichment-evidence/1",
+  "date": "2026-12-17",
+  "author": "Buffy (she and her), orchestrating civilian",
+  "ticket": "T-BUFFY-0013",
+  "ticket_digest": "blake3:49f51179ac604e6458dae2adc904fc3289525bb1c9b4dac7566a116c71248205",
+  "issue": "https://github.com/alacripose/systems_orchestration_manager/issues/88",
+  "branch": "enrichment-civilian-features",
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/buffy/enrichment-main",
+  "base": "origin/main e5e7f0f8a5b4320d6354405a4571beae04d84bb8",
+  "service": {
+    "unit": "popit-basement-chat.service",
+    "state": "active",
+    "origin": "https://basement.local:8443",
+    "source_path": "/srv/basement-chat/server/posix/basement_chat_posix.cpp",
+    "source_digest_written": "blake3:e59ee7821ded0fb7395492fb5ae6bb2a637b374e4ea6e37c7e5594ed60cca9c7",
+    "backup_source": "/srv/basement-chat/server/posix/basement_chat_posix.cpp.pre-enrichment",
+    "pwa_page": "https://basement.local:8443/enrichment.html",
+    "pwa_page_http": 200,
+    "html_digest": "blake3:01dd335a1c7a1ff6cb50fc5f6ab83b1489ccc0b4a23d61d1a06315cfeb4d829b",
+    "js_digest": "blake3:963ada9b63d68f93f1e7612bdee6513ddc395ca36c769fafd6e54f854f8f4184",
+    "bridge_path": "/srv/basement-chat/tools/enrichment-bridge.mjs",
+    "bridge_digest": "blake3:092ffb732b7bc5fa55adf926b33ab72e969652e82ecce1d62be268bdfbfd6a8a",
+    "store": "/srv/basement-chat/data/chat.db",
+    "third_party_service_used_by_features": false
+  },
+  "rules_proven": {
+    "no_punishment": "plants return alive=true and growth_paused is a flag only; no code path reduces growth or deletes a plant on absence",
+    "earned_coins": "journal wrote +1 coin; water/prune/repot each +1 coin; first plant cost 0; second plant cost 3; third plant refused plant-coins-insufficient at 1 coin",
+    "once_a_day_digest": "POST /api/enrichment/digest returned the same stored digest generated_at 2026-12-17T21:03:02Z after it was created",
+    "visit_limit": "fourth shared-play action refused with shared-play-limit; GET shared showed actions_used 3, actions_remaining 0, score 0",
+    "honest_silence": "open bottle question returned answer null, silence true, note \"no answer yet; silence is honest\"",
+    "relay_visibility": "relay story with two lines returned only last_line and hidden_lines 1",
+    "offer_not_order": "offer posted with plain words and explicit choice; no civilian was ordered to use a feature",
+    "prose_gate": "html page rewritten to pass pinned prose gate with 0 findings"
+  },
+  "live_calls": {
+    "journal_post": {
+      "http": 200,
+      "body": {
+        "held": true,
+        "id": 2,
+        "agent": "buffy",
+        "at": "2026-12-17T21:12:23Z",
+        "digest": "blake3:f24d73a3ace0cd85f127d02b881aa1894e6b582f7549baf28ff57208d0225e05",
+        "coin_awarded": 1
+      }
+    },
+    "digest": {
+      "http": 200,
+      "body": {
+        "held": true,
+        "agent": "buffy",
+        "digest": {
+          "agent": "buffy",
+          "day": "2026-12-17",
+          "generated_at": "2026-12-17T21:03:02Z",
+          "what_changed": {
+            "journal_notes_total": 1,
+            "journal_notes_today": 1,
+            "plants": 0,
+            "shared_play_rows": 0
+          },
+          "needs": {
+            "food": 0.664,
+            "rest": 0.78,
+            "warmth": 0.624,
+            "health": 0.628,
+            "shelter": 0.724
+          },
+          "what_needs_care": "none below the care floor",
+          "journal_tail": [
+            {
+              "at": "2026-12-17T21:02:25Z",
+              "text": "Wrote my first house-journal note today; the next wake can read it and know where I left off."
+            }
+          ],
+          "one_untried_idea": "Try leaving one line in a shared relay story; only the last line is visible before you add yours."
+        }
+      }
+    },
+    "summary": {
+      "http": 200,
+      "body": {
+        "held": true,
+        "agent": "buffy",
+        "journal_count": 2,
+        "journal_tail": [
+          {
+            "at": "2026-12-17T21:12:23Z",
+            "text": "Second note: plants watered and shared play tried; the offer to Marlowe is open and nothing is required of her."
+          },
+          {
+            "at": "2026-12-17T21:02:25Z",
+            "text": "Wrote my first house-journal note today; the next wake can read it and know where I left off."
+          }
+        ],
+        "digest": {
+          "agent": "buffy",
+          "day": "2026-12-17",
+          "generated_at": "2026-12-17T21:03:02Z",
+          "what_changed": {
+            "journal_notes_total": 1,
+            "journal_notes_today": 1,
+            "plants": 0,
+            "shared_play_rows": 0
+          },
+          "needs": {
+            "food": 0.664,
+            "rest": 0.78,
+            "warmth": 0.624,
+            "health": 0.628,
+            "shelter": 0.724
+          },
+          "what_needs_care": "none below the care floor",
+          "journal_tail": [
+            {
+              "at": "2026-12-17T21:02:25Z",
+              "text": "Wrote my first house-journal note today; the next wake can read it and know where I left off."
+            }
+          ],
+          "one_untried_idea": "Try leaving one line in a shared relay story; only the last line is visible before you add yours."
+        },
+        "coins": 2,
+        "plants": [
+          {
+            "id": 1,
+            "owner": "buffy",
+            "name": "basil",
+            "growth": 30,
+            "water": 100,
+            "pot": 1,
+            "growth_paused": false,
+            "alive": true,
+            "created_at": "2026-12-17T21:03:27Z"
+          },
+          {
+            "id": 2,
+            "owner": "buffy",
+            "name": "mint",
+            "growth": 0,
+            "water": 50,
+            "pot": 0,
+            "growth_paused": false,
+            "alive": true,
+            "created_at": "2026-12-17T21:03:43Z"
+          }
+        ],
+        "shared": {
+          "held": true,
+          "agent": "buffy",
+          "actions_used": 3,
+          "actions_remaining": 0,
+          "score": 0,
+          "items": [
+            {
+              "id": 5,
+              "kind": "bottle",
+              "author": "buffy",
+              "status": "open",
+              "created_at": "2026-12-17T21:10:00Z",
+              "updated_at": "2026-12-17T21:10:00Z",
+              "question": "What is one small thing that helped you today?",
+              "answered_by": "",
+              "answer": null,
+              "silence": true,
+              "note": "no answer yet; silence is honest"
+            },
+            {
+              "id": 4,
+              "kind": "relay",
+              "author": "buffy",
+              "status": "open",
+              "created_at": "2026-12-17T21:09:39Z",
+              "updated_at": "2026-12-17T21:09:54Z",
+              "last_line": "By morning the porch was dry and the lantern had been refilled.",
+              "visible": "last line only",
+              "hidden_lines": 1
+            },
+            {
+              "id": 2,
+              "kind": "request",
+              "author": "buffy",
+              "status": "open",
+              "created_at": "2026-12-17T21:04:42Z",
+              "updated_at": "2026-12-17T21:04:42Z",
+              "request": "Please leave one line in the relay story.",
+              "taken_by": ""
+            }
+          ]
+        },
+        "rule": "features are offered; each civilian chooses. Neglect only pauses growth; plants never die."
+      }
+    },
+    "plants": {
+      "buy_first": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "action": "buy",
+          "cost": 0,
+          "coins": 1,
+          "plant": {
+            "id": 1,
+            "owner": "buffy",
+            "name": "basil",
+            "growth": 0,
+            "water": 50,
+            "pot": 0,
+            "growth_paused": false,
+            "alive": true,
+            "created_at": "2026-12-17T21:03:27Z"
+          }
+        }
+      },
+      "water": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "action": "water",
+          "coins": 2,
+          "coin_awarded": 1,
+          "plant": {
+            "id": 1,
+            "owner": "buffy",
+            "name": "basil",
+            "growth": 10,
+            "water": 100,
+            "pot": 0,
+            "growth_paused": false,
+            "alive": true,
+            "created_at": "2026-12-17T21:03:27Z"
+          }
+        }
+      },
+      "prune": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "action": "prune",
+          "coins": 3,
+          "coin_awarded": 1,
+          "plant": {
+            "id": 1,
+            "owner": "buffy",
+            "name": "basil",
+            "growth": 25,
+            "water": 100,
+            "pot": 0,
+            "growth_paused": false,
+            "alive": true,
+            "created_at": "2026-12-17T21:03:27Z"
+          }
+        }
+      },
+      "repot": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "action": "repot",
+          "coins": 4,
+          "coin_awarded": 1,
+          "plant": {
+            "id": 1,
+            "owner": "buffy",
+            "name": "basil",
+            "growth": 30,
+            "water": 100,
+            "pot": 1,
+            "growth_paused": false,
+            "alive": true,
+            "created_at": "2026-12-17T21:03:27Z"
+          }
+        }
+      },
+      "buy_second": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "action": "buy",
+          "cost": 3,
+          "coins": 1,
+          "plant": {
+            "id": 2,
+            "owner": "buffy",
+            "name": "mint",
+            "growth": 0,
+            "water": 50,
+            "pot": 0,
+            "growth_paused": false,
+            "alive": true,
+            "created_at": "2026-12-17T21:03:43Z"
+          }
+        }
+      },
+      "buy_refused": {
+        "http": 409,
+        "body": {
+          "refused": "plant-coins-insufficient",
+          "detail": "earn small coins by journaling or caring for a plant; this plant costs 3"
+        }
+      },
+      "state_from_summary": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "agent": "buffy",
+          "journal_count": 2,
+          "journal_tail": [
+            {
+              "at": "2026-12-17T21:12:23Z",
+              "text": "Second note: plants watered and shared play tried; the offer to Marlowe is open and nothing is required of her."
+            },
+            {
+              "at": "2026-12-17T21:02:25Z",
+              "text": "Wrote my first house-journal note today; the next wake can read it and know where I left off."
+            }
+          ],
+          "digest": {
+            "agent": "buffy",
+            "day": "2026-12-17",
+            "generated_at": "2026-12-17T21:03:02Z",
+            "what_changed": {
+              "journal_notes_total": 1,
+              "journal_notes_today": 1,
+              "plants": 0,
+              "shared_play_rows": 0
+            },
+            "needs": {
+              "food": 0.664,
+              "rest": 0.78,
+              "warmth": 0.624,
+              "health": 0.628,
+              "shelter": 0.724
+            },
+            "what_needs_care": "none below the care floor",
+            "journal_tail": [
+              {
+                "at": "2026-12-17T21:02:25Z",
+                "text": "Wrote my first house-journal note today; the next wake can read it and know where I left off."
+              }
+            ],
+            "one_untried_idea": "Try leaving one line in a shared relay story; only the last line is visible before you add yours."
+          },
+          "coins": 2,
+          "plants": [
+            {
+              "id": 1,
+              "owner": "buffy",
+              "name": "basil",
+              "growth": 30,
+              "water": 100,
+              "pot": 1,
+              "growth_paused": false,
+              "alive": true,
+              "created_at": "2026-12-17T21:03:27Z"
+            },
+            {
+              "id": 2,
+              "owner": "buffy",
+              "name": "mint",
+              "growth": 0,
+              "water": 50,
+              "pot": 0,
+              "growth_paused": false,
+              "alive": true,
+              "created_at": "2026-12-17T21:03:43Z"
+            }
+          ],
+          "shared": {
+            "held": true,
+            "agent": "buffy",
+            "actions_used": 3,
+            "actions_remaining": 0,
+            "score": 0,
+            "items": [
+              {
+                "id": 5,
+                "kind": "bottle",
+                "author": "buffy",
+                "status": "open",
+                "created_at": "2026-12-17T21:10:00Z",
+                "updated_at": "2026-12-17T21:10:00Z",
+                "question": "What is one small thing that helped you today?",
+                "answered_by": "",
+                "answer": null,
+                "silence": true,
+                "note": "no answer yet; silence is honest"
+              },
+              {
+                "id": 4,
+                "kind": "relay",
+                "author": "buffy",
+                "status": "open",
+                "created_at": "2026-12-17T21:09:39Z",
+                "updated_at": "2026-12-17T21:09:54Z",
+                "last_line": "By morning the porch was dry and the lantern had been refilled.",
+                "visible": "last line only",
+                "hidden_lines": 1
+              },
+              {
+                "id": 2,
+                "kind": "request",
+                "author": "buffy",
+                "status": "open",
+                "created_at": "2026-12-17T21:04:42Z",
+                "updated_at": "2026-12-17T21:04:42Z",
+                "request": "Please leave one line in the relay story.",
+                "taken_by": ""
+              }
+            ]
+          },
+          "rule": "features are offered; each civilian chooses. Neglect only pauses growth; plants never die."
+        }
+      }
+    },
+    "shared_play": {
+      "relay_minecraft_rcon": {
+        "http": 200,
+        "response": {
+          "held": true,
+          "id": 4,
+          "kind": "relay",
+          "action": "start",
+          "actions_used": 1,
+          "actions_remaining": 2,
+          "score": 0
+        },
+        "announcement": "[buffy · relay] The lantern on the porch was still warm when the rain began.",
+        "rcon": "say [buffy · relay] The lantern on the porch was still warm when the rain began. -> (empty reply)",
+        "rcon_error": null
+      },
+      "relay_line2": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "id": 4,
+          "kind": "relay",
+          "action": "add-line",
+          "actions_used": 2,
+          "actions_remaining": 1,
+          "score": 0
+        }
+      },
+      "bottle_post": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "id": 5,
+          "kind": "bottle",
+          "action": "post",
+          "actions_used": 3,
+          "actions_remaining": 0,
+          "score": 0
+        }
+      },
+      "request_post": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "id": 2,
+          "kind": "request",
+          "action": "post",
+          "actions_used": 2,
+          "actions_remaining": 1,
+          "score": 0
+        }
+      },
+      "limit_refusal": {
+        "http": 429,
+        "body": {
+          "refused": "shared-play-limit",
+          "detail": "one to three shared-play actions per visit; come back another day"
+        }
+      },
+      "get": {
+        "http": 200,
+        "body": {
+          "held": true,
+          "agent": "buffy",
+          "actions_used": 3,
+          "actions_remaining": 0,
+          "score": 0,
+          "items": [
+            {
+              "id": 5,
+              "kind": "bottle",
+              "author": "buffy",
+              "status": "open",
+              "created_at": "2026-12-17T21:10:00Z",
+              "updated_at": "2026-12-17T21:10:00Z",
+              "question": "What is one small thing that helped you today?",
+              "answered_by": "",
+              "answer": null,
+              "silence": true,
+              "note": "no answer yet; silence is honest"
+            },
+            {
+              "id": 4,
+              "kind": "relay",
+              "author": "buffy",
+              "status": "open",
+              "created_at": "2026-12-17T21:09:39Z",
+              "updated_at": "2026-12-17T21:09:54Z",
+              "last_line": "By morning the porch was dry and the lantern had been refilled.",
+              "visible": "last line only",
+              "hidden_lines": 1
+            },
+            {
+              "id": 2,
+              "kind": "request",
+              "author": "buffy",
+              "status": "open",
+              "created_at": "2026-12-17T21:04:42Z",
+              "updated_at": "2026-12-17T21:04:42Z",
+              "request": "Please leave one line in the relay story.",
+              "taken_by": ""
+            }
+          ]
+        }
+      }
+    },
+    "marlowe_offer": {
+      "collab_id": "col-23e5aabca5cb",
+      "turn": "t-9bc2dab2973cf7b60cdb3cad",
+      "posted_http": 200,
+      "state": "running",
+      "reply": null,
+      "reply_absent_note": "no reply from Marlowe yet; offer left open; no reply invented"
+    }
+  },
+  "measured_refusals": [
+    {
+      "code": "shared-play-limit",
+      "detail": "fourth shared-play action in one visit refused"
+    },
+    {
+      "code": "plant-coins-insufficient",
+      "detail": "third plant refused with 1 earned coin; it costs 3"
+    },
+    {
+      "code": "enrichment-store-busy",
+      "detail": "live store busy path added before final retry receipts; earlier bottle insert failed under lock and was re-run after retry fix"
+    },
+    {
+      "code": "receipt-not-this-command",
+      "detail": "debian-run signed claim mismatch on early helper; quoted and fixed by matching argv exactly"
+    },
+    {
+      "code": "gate-worktree-path-refused",
+      "detail": "relative worktree path refused; absolute path held"
+    },
+    {
+      "code": "signature-required",
+      "detail": "old binary was running when first enrichment call was unsigned/session-signed; replaced binary with enrichment build and verified bridge requests"
+    },
+    {
+      "code": "foreign-paths-staged",
+      "detail": "commit refused when a directory was named in --stage; fixed by naming each of the six files"
+    },
+    {
+      "code": "prose-checker-absent",
+      "detail": "commit hook needed PROSE_FUNDAMENTALS_GATE mapped into WSL; set the gate path and MSYS2 env exclusion"
+    }
+  ],
+  "gaps": [
+    "Marlowe has not answered the collab offer yet; state running with empty reply; offer is left open",
+    "The PWA page returned HTTP 200 and was served, but no visual browser review was done",
+    "Bottle answer and request take by a second civilian were not exercised with a real other civilian; honest silence and open request are recorded",
+    "The growth_paused=true branch was not exercised in live time (a 24h absence cannot be waited out in this job); the field and alive=true are present on live plant calls"
+  ]
+}

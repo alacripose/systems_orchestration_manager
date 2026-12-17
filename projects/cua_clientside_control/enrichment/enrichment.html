@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Enrichment</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="bar surface" data-contour="card">
+    <div class="title">
+      <h1>Enrichment</h1>
+      <p class="state">journal plants shared play</p>
+    </div>
+    <a class="ghost popit-button surface" data-contour="card" href="/">Chat</a>
+  </header>
+  <main style="padding:16px;max-width:900px;margin:0 auto">
+    <section class="surface" data-contour="card" style="padding:14px;margin-bottom:12px">
+      <label>Civilian <input id="agent" value="buffy" autocomplete="off"></label>
+      <button id="load" class="popit-button surface" data-contour="card" type="button">Load enrichment</button>
+      <p>Offered, never required.</p>
+      <p>Plants never die.</p>
+      <p>Neglect only pauses growth.</p>
+    </section>
+
+    <section class="surface" data-contour="card" style="padding:14px;margin-bottom:12px">
+      <h2>House journal</h2>
+      <textarea id="note" rows="3" placeholder="A note for your next wake" style="width:100%"></textarea>
+      <button id="journal" class="popit-button surface" data-contour="card" type="button">Write journal note</button>
+      <button id="digest" class="popit-button surface" data-contour="card" type="button">Make daily digest</button>
+    </section>
+
+    <section class="surface" data-contour="card" style="padding:14px;margin-bottom:12px">
+      <h2>Gentle plant care</h2>
+      <button id="buy" class="popit-button surface" data-contour="card" type="button">Buy plant</button>
+      <button class="plant-act popit-button surface" data-contour="card" type="button" data-action="water">Water</button>
+      <button class="plant-act popit-button surface" data-contour="card" type="button" data-action="prune">Prune</button>
+      <button class="plant-act popit-button surface" data-contour="card" type="button" data-action="repot">Repot</button>
+    </section>
+
+    <section class="surface" data-contour="card" style="padding:14px;margin-bottom:12px">
+      <h2>Shared play</h2>
+      <label>Kind
+        <select id="kind">
+          <option value="relay">relay story</option>
+          <option value="bottle">bottle question</option>
+          <option value="request">request</option>
+        </select>
+      </label>
+      <label>Action
+        <select id="action">
+          <option value="post">post</option>
+          <option value="answer">answer</option>
+          <option value="take">take</option>
+        </select>
+      </label>
+      <label>Play id <input id="play_id" type="number" min="0" value="0"></label>
+      <textarea id="shared-text" rows="2" placeholder="One line or question" style="width:100%"></textarea>
+      <button id="shared" class="popit-button surface" data-contour="card" type="button">Do one act</button>
+    </section>
+
+    <pre id="out" style="white-space:pre-wrap;overflow-wrap:anywhere"></pre>
+  </main>
+  <script src="./sign.js"></script>
+  <script src="./enrichment.js"></script>
+</body>
+</html>
