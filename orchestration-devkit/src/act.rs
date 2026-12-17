@@ -731,6 +731,13 @@ pub(crate) fn write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Value {
 /// Measured 2026-12-13: a full disk left a zero-byte drift marker and the door then refused its own record. A short
 /// write removes its own partial file and reports nothing written, the bytes wanted and the error the system gave.
 pub fn write_whole(target: &std::path::Path, bytes: &[u8]) -> Result<(), (usize, usize, String)> {
+    // A read-only destination is refused before the sibling partial is created. Unix would
+    // otherwise replace a read-only file through a writable directory and hide the refusal.
+    if let Ok(meta) = std::fs::metadata(target) {
+        if meta.permissions().readonly() {
+            return Err((0, bytes.len(), "the destination is read-only".to_string()));
+        }
+    }
     let partial = target.with_extension(format!("writing.{}", std::process::id()));
     match std::fs::write(&partial, bytes).and_then(|()| std::fs::rename(&partial, target)) {
         Ok(()) => Ok(()),
@@ -3078,39 +3085,60 @@ pub fn scope_guards() -> Vec<(bool, &'static str, String)> {
     let text = std::fs::read_to_string(&file).unwrap_or_default();
     let live: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
 
+    // Fixtures live under probes/work: the existing root is a directory on every host, and the
+    // planted root is its child that truly does not exist, so the guard is proved without the
+    // host drives the live register names.
+    let fixture_dir = std::path::PathBuf::from(office()).join("probes/work/scope-selftest-present");
+    let _ = std::fs::create_dir_all(&fixture_dir);
+    let present = fixture_dir.display().to_string();
+    let absent = fixture_dir.join("declared-root-that-does-not-exist").display().to_string();
+
     // 1. A declared root that is not on the disk.
+    let clean_fixture = json!({ "projects": { "fixture-present": { "root": present.clone() } } });
     let mut planted = live.clone();
     if let Some(rows) = planted.get_mut("projects").and_then(Value::as_object_mut) {
         rows.insert("guard-plant-absent".to_string(), json!({ "root": "F:/Documents/guard-plant-absent-2026-12-13" }));
     }
     let live_absent = missing_roots(&live);
+    let mut expected_planted = live_absent.clone();
+    expected_planted.push("guard-plant-absent".to_string());
+    expected_planted.sort();
     let planted_absent = missing_roots(&planted);
+    let fixture_check = json!({ "projects": {
+        "fixture-present": { "root": present.clone() },
+        "fixture-absent": { "root": absent }
+    }});
+    let caught_absent = missing_roots(&clean_fixture).is_empty()
+        && missing_roots(&fixture_check) == vec!["fixture-absent".to_string()]
+        && planted_absent == expected_planted;
     let case_one = (
-        live_absent.is_empty() && planted_absent == vec!["guard-plant-absent".to_string()],
+        caught_absent,
         "a-declared-root-that-does-not-exist-fails",
-        format!("live register {} row(s), missing {:?}; planted one missing root and it was caught as {:?}",
-                declared_count(&live), live_absent, planted_absent),
+        format!("live register {} row(s), missing {:?}; fixture with one absent root caught {:?}; planted live copy caught {:?}",
+                declared_count(&live), live_absent, missing_roots(&fixture_check), planted_absent),
     );
 
     // 2. A roster row whose root is on the disk but which the register does not hold.
     let roster = roster_roots();
-    let mut planted = live.clone();
     let live_undeclared = undeclared(&live, &roster);
-    let caught = if let Some((name, root)) = roster.first() {
-        let mut cut = planted.clone();
-        if let Some(rows) = cut.get_mut("projects").and_then(Value::as_object_mut) {
-            rows.remove(name);
-        }
-        undeclared(&cut, &roster) == vec![(name.clone(), root.clone())]
-    } else {
-        false
-    };
-    planted["note"] = live.get("note").cloned().unwrap_or(Value::Null);
+    let fixture_agents = format!("| Project | Root | Revision | Code |
+|---|---|---|---|
+| `fixture-roster-repo` | `{present}` | `none` | none |
+");
+    let fixture_roster = roster_roots_from(&fixture_agents);
+    let fixture_register = json!({ "projects": { "fixture-roster-repo": { "root": present.clone() } } });
+    let fixture_clean = undeclared(&fixture_register, &fixture_roster).is_empty()
+        && fixture_roster == vec![("fixture-roster-repo".to_string(), present.clone())];
+    let mut cut = fixture_register.clone();
+    if let Some(rows) = cut.get_mut("projects").and_then(Value::as_object_mut) {
+        rows.remove("fixture-roster-repo");
+    }
+    let fixture_caught = undeclared(&cut, &fixture_roster) == fixture_roster;
     let case_two = (
-        live_undeclared.is_empty() && caught,
+        live_undeclared.is_empty() && fixture_clean && fixture_caught,
         "a-roster-row-with-a-root-on-disk-but-undeclared-fails",
-        format!("{} roster row(s) with a repo on the disk, undeclared {:?}; dropping the first row from a plant was caught",
-                roster.len(), live_undeclared),
+        format!("{} live roster row(s) with a repo on the disk, undeclared {:?}; fixture roster {:?}, dropping its row caught {:?}",
+                roster.len(), live_undeclared, fixture_roster, undeclared(&cut, &fixture_roster)),
     );
     vec![case_one, case_two]
 }
@@ -3139,6 +3167,11 @@ fn missing_roots(value: &Value) -> Vec<String> {
 fn roster_roots() -> Vec<(String, String)> {
     let agents = std::path::PathBuf::from(office()).join("AGENTS.md");
     let text = std::fs::read_to_string(agents).unwrap_or_default();
+    roster_roots_from(&text)
+}
+
+/// Roster rows from one AGENTS.md table text, so the guard can prove the same parser with a fixture.
+fn roster_roots_from(text: &str) -> Vec<(String, String)> {
     let mut out: Vec<(String, String)> = Vec::new();
     for line in text.lines() {
         let line = line.trim();

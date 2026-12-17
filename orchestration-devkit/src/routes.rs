@@ -139,6 +139,19 @@ fn run_program(program: &str, args: &[String]) -> std::io::Result<std::process::
         .output()
 }
 
+/// The declared browser checks that do not depend on the proof: headless true and a program file.
+fn browser_row_program(name: &str, row: &Value) -> Result<String, Value> {
+    if row.get("headless").and_then(Value::as_bool) != Some(true) {
+        return Err(json!({ "held": false, "refusal": "browser-not-headless", "name": name,
+                       "detail": "a declared browser must carry headless true: no window stands in for this route" }));
+    }
+    let program = row.get("program").and_then(Value::as_str).unwrap_or("").to_string();
+    if !std::path::Path::new(&program).is_file() {
+        return Err(json!({ "held": false, "refusal": "browser-program-absent", "name": name, "program": program }));
+    }
+    Ok(program)
+}
+
 /// `browser --shown <url> --dump` under a declared name: headless, its dump to a log, its text in the receipt.
 pub fn browser_show(name: &str, url: &str, ticket: &str, proof: &str) -> Value {
     // A call with no name reads through the first declared browser: the register decides, not the caller.
@@ -157,14 +170,10 @@ pub fn browser_show(name: &str, url: &str, ticket: &str, proof: &str) -> Value {
         _ => return json!({ "held": false, "refusal": "browser-program-undeclared", "name": name,
                             "declared": names("browser"), "route": "orchestration-devkit/routes.json" }),
     };
-    if row.get("headless").and_then(Value::as_bool) != Some(true) {
-        return json!({ "held": false, "refusal": "browser-not-headless", "name": name,
-                       "detail": "a declared browser must carry headless true: no window stands in for this route" });
-    }
-    let program = row.get("program").and_then(Value::as_str).unwrap_or("").to_string();
-    if !std::path::Path::new(&program).is_file() {
-        return json!({ "held": false, "refusal": "browser-program-absent", "name": name, "program": program });
-    }
+    let program = match browser_row_program(name, &row) {
+        Ok(program) => program,
+        Err(refusal) => return refusal,
+    };
     let mut args: Vec<String> = Vec::new();
     if let Some(rows) = row.get("args").and_then(Value::as_array) {
         for item in rows {
@@ -389,28 +398,39 @@ pub fn guards() -> Vec<(bool, &'static str, String)> {
     let device_no_ticket = device_page("no-such-device", "https://basement.local:8443/", "", "");
     let device_no_proof = device_page("no-such-device", "https://basement.local:8443/", "GATE-0000 x@y", "");
 
-    let mut browser_absent: Vec<String> = Vec::new();
+    let mut browser_absent_on_host: Vec<String> = Vec::new();
     let mut not_headless: Vec<String> = Vec::new();
+    let mut browser_unexpected: Vec<String> = Vec::new();
     for name in names("browser") {
         if let Some(row) = registered(&name) {
-            let program = row.get("program").and_then(Value::as_str).unwrap_or("");
-            if !std::path::Path::new(program).is_file() {
-                browser_absent.push(name.clone());
-            }
-            if row.get("headless").and_then(Value::as_bool) != Some(true) {
-                not_headless.push(name.clone());
+            if let Err(refusal) = browser_row_program(&name, &row) {
+                match refusal.get("refusal").and_then(Value::as_str).unwrap_or("") {
+                    "browser-program-absent" => browser_absent_on_host.push(name.clone()),
+                    "browser-not-headless" => not_headless.push(name.clone()),
+                    code => browser_unexpected.push(format!("{name}: {code}")),
+                }
             }
         }
     }
+    let fixture_dir = office_path("probes/work/routes-selftest");
+    let _ = std::fs::create_dir_all(&fixture_dir);
+    let missing_program = fixture_dir.join(format!("missing-browser-program-{}", std::process::id()));
+    let missing_text = missing_program.display().to_string();
+    let fixture_row = json!({ "kind": "browser", "headless": true, "program": missing_text.clone() });
+    let fixture_refusal = browser_row_program("fixture-browser", &fixture_row).err()
+        .and_then(|refusal| refusal.get("refusal").and_then(Value::as_str).map(str::to_string));
+    let fixture_proves_absent = !std::path::Path::new(&missing_text).is_file()
+        && fixture_refusal.as_deref() == Some("browser-program-absent");
     let browser = (
         browser_no_ticket.get("refusal").and_then(Value::as_str).map(|code| code.starts_with("act-not-ticketed")).unwrap_or(false)
             && browser_no_proof.get("refusal").and_then(Value::as_str) == Some("receipt-absent")
             && registered("no-such-browser").is_none()
-            && browser_absent.is_empty()
-            && not_headless.is_empty(),
+            && not_headless.is_empty()
+            && browser_unexpected.is_empty()
+            && fixture_proves_absent,
         "a-browser-runs-only-through-the-door",
-        format!("no ticket answered {:?}, no proof answered {:?}, {} declared browser(s), absent {:?}, windowed {:?}",
-                browser_no_ticket.get("refusal"), browser_no_proof.get("refusal"), names("browser").len(), browser_absent, not_headless),
+        format!("no ticket answered {:?}, no proof answered {:?}, {} declared browser(s), absent on this host {:?}, windowed {:?}, unexpected {:?}, absent-program refusal proved {}",
+                browser_no_ticket.get("refusal"), browser_no_proof.get("refusal"), names("browser").len(), browser_absent_on_host, not_headless, browser_unexpected, fixture_proves_absent),
     );
 
     let mut device_absent: Vec<String> = Vec::new();
