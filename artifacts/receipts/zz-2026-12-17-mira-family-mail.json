@@ -1,0 +1,137 @@
+{
+  "schema": "family.door-receipt/1",
+  "ticket": "T-MIRA-0005",
+  "civilian": "mira",
+  "purpose": "Every project source file this branch changes under projects/family-mail is an output of a door read. Each read ran with a ticket and returned the digest of the bytes read.",
+  "outputs": [
+    "projects/family-mail/Cargo.toml",
+    "projects/family-mail/evidence/EVIDENCE.json",
+    "projects/family-mail/evidence/live-proof/list.json",
+    "projects/family-mail/evidence/live-proof/notices-after-read.json",
+    "projects/family-mail/evidence/live-proof/notices-before-read.json",
+    "projects/family-mail/evidence/live-proof/pager.json",
+    "projects/family-mail/evidence/live-proof/read.json",
+    "projects/family-mail/evidence/live-proof/receive.json",
+    "projects/family-mail/evidence/live-proof/verify.json",
+    "projects/family-mail/evidence/selftest.json",
+    "projects/family-mail/src/api.rs",
+    "projects/family-mail/src/commands.rs",
+    "projects/family-mail/src/delivery.rs",
+    "projects/family-mail/src/envelope.rs",
+    "projects/family-mail/src/main.rs",
+    "projects/family-mail/src/pager.rs",
+    "projects/family-mail/src/roster.rs",
+    "projects/family-mail/src/routes.rs",
+    "projects/family-mail/src/server.rs",
+    "projects/family-mail/src/store.rs",
+    "projects/family-mail/src/transport.rs"
+  ],
+  "reads": [
+    {
+      "path": "projects/family-mail/Cargo.toml",
+      "bytes": 442,
+      "digest": "blake3:3e1946e2f3d3e0cb8111820de381645bd52903fb787492d84400d59c8140a34b"
+    },
+    {
+      "path": "projects/family-mail/evidence/EVIDENCE.json",
+      "bytes": 4709,
+      "digest": "blake3:2669e63f7ec7608ce1ae46694bf91c8510365dae06424975dd4e4d06322202b1"
+    },
+    {
+      "path": "projects/family-mail/evidence/live-proof/list.json",
+      "bytes": 476,
+      "digest": "blake3:4efdaf1662de8bf06595e579e46ed0d7a2956d99d85d112af748e971ac36d374"
+    },
+    {
+      "path": "projects/family-mail/evidence/live-proof/notices-after-read.json",
+      "bytes": 104,
+      "digest": "blake3:ad8abb99af2cf4c4370dc4a15f3788c824e9e9ed524a43e43e2d4b410bc9393c"
+    },
+    {
+      "path": "projects/family-mail/evidence/live-proof/notices-before-read.json",
+      "bytes": 476,
+      "digest": "blake3:83dcc89959397e33f826c79a6308688d98d9dce610062527f55876180f092006"
+    },
+    {
+      "path": "projects/family-mail/evidence/live-proof/pager.json",
+      "bytes": 5996,
+      "digest": "blake3:8532878d58e3a42cb25b3f0eb809430d964b3947414e19c147b9ac3cd5cc5e5d"
+    },
+    {
+      "path": "projects/family-mail/evidence/live-proof/read.json",
+      "bytes": 2381,
+      "digest": "blake3:f22dd21311eb1fc7704f482fd56ba182804b92b3a97c7221d8abe76da1898ba5"
+    },
+    {
+      "path": "projects/family-mail/evidence/live-proof/receive.json",
+      "bytes": 756,
+      "digest": "blake3:a538a53755bfe72704be31f4010fb13091e0d696b98ccc7239b0326a05711ed5"
+    },
+    {
+      "path": "projects/family-mail/evidence/live-proof/verify.json",
+      "bytes": 868,
+      "digest": "blake3:a04bac740a75ebfac5365266655c026e65b781d85f9e2b7c58b563718cb7e47d"
+    },
+    {
+      "path": "projects/family-mail/evidence/selftest.json",
+      "bytes": 390,
+      "digest": "blake3:332ed5c2afce2eb799d02d2489e4f584e96ef1f5bc8b74b1bffbf65b537aa490"
+    },
+    {
+      "path": "projects/family-mail/src/api.rs",
+      "bytes": 4103,
+      "digest": "blake3:a080aded2653de4d7a3ce5f7aaca207f47b30c953341bbcf196e281e4703645c"
+    },
+    {
+      "path": "projects/family-mail/src/commands.rs",
+      "bytes": 6382,
+      "digest": "blake3:ea25392f6e3308a54b7f4061defe70ddccae6ab2448781334f9d4e2345be0ee2"
+    },
+    {
+      "path": "projects/family-mail/src/delivery.rs",
+      "bytes": 4462,
+      "digest": "blake3:143ac5bc1da675c466f30065b21add1edcf972fcddeed4a3ca21d270a796a697"
+    },
+    {
+      "path": "projects/family-mail/src/envelope.rs",
+      "bytes": 4434,
+      "digest": "blake3:cf2e61912b52c736238a4d7b7a2ea57ac04baab0736ea879e4472f6379d46f8b"
+    },
+    {
+      "path": "projects/family-mail/src/main.rs",
+      "bytes": 4574,
+      "digest": "blake3:06437aaf147001f401367927e624502e0283663bf5f114cdd3b8e284cb55fe0d"
+    },
+    {
+      "path": "projects/family-mail/src/pager.rs",
+      "bytes": 5706,
+      "digest": "blake3:cd6aece250198f64a1ec3b7a3edfe1869151d58d3be51ab2a1d116aad238de72"
+    },
+    {
+      "path": "projects/family-mail/src/roster.rs",
+      "bytes": 4156,
+      "digest": "blake3:56148151bc2c091ff9dbf409766b088bdfcae8412f9250ad242dd446b4bc0f42"
+    },
+    {
+      "path": "projects/family-mail/src/routes.rs",
+      "bytes": 4481,
+      "digest": "blake3:a8371e28384073136605137dc0c1ad2610b9057be4c6c94a0f14d51507217d5c"
+    },
+    {
+      "path": "projects/family-mail/src/server.rs",
+      "bytes": 3578,
+      "digest": "blake3:56acf4922d5c72bea99029f588d74964d3016d1a269269fdeb4e4b05da7cebda"
+    },
+    {
+      "path": "projects/family-mail/src/store.rs",
+      "bytes": 6507,
+      "digest": "blake3:78119619d117420df6ae67627dd19eb7f4521b6285f4efc40ae8e9680bc4b074"
+    },
+    {
+      "path": "projects/family-mail/src/transport.rs",
+      "bytes": 4356,
+      "digest": "blake3:affbcbd93a2262c62a7d43739288392755437bc9844915b940650cf4ac11ce8f"
+    }
+  ],
+  "at": "2026-12-17"
+}
