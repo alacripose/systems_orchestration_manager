@@ -6,7 +6,7 @@
 //! back. This route names the tree in a signed claim, keeps it inside the office, and lists every file
 //! it removes. No wildcard reaches it.
 use serde_json::{json, Value};
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 fn refusal(code: &str, detail: impl Into<String>) -> Value {
     json!({ "held": false, "refusal": code, "detail": detail.into() })
@@ -63,15 +63,17 @@ pub fn remove_tree_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
         return refusal("remove-wildcard-refused", format!("{path} names a pattern"));
     }
     let office = crate::act::office();
-    let target = PathBuf::from(path);
+    let (scope_name, target) = match crate::act::removal_scope(path, ticket) {
+        Ok(found) => found,
+        Err(error) => {
+            let (code, detail) = match error.split_once(':') {
+                Some((code, detail)) if !code.contains(char::from(32u8)) => (code.trim(), detail.trim()),
+                _ => ("remove-tree-refused", error.as_str()),
+            };
+            return refusal(code, detail);
+        }
+    };
     let target_text = tidy(&target);
-    let office_text = tidy(Path::new(office));
-    if target_text == office_text {
-        return refusal("remove-tree-refused", "the office is not a tree an act takes back");
-    }
-    if !target_text.starts_with(&format!("{office_text}/")) {
-        return refusal("scope-out", format!("{target_text} is outside {office_text}"));
-    }
     let meta = match std::fs::metadata(&target) {
         Ok(meta) => meta,
         Err(error) => return refusal("remove-absent", format!("{target_text}: {error}")),
@@ -82,6 +84,7 @@ pub fn remove_tree_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
     if target_text.ends_with("/.git") || target_text.ends_with("/scope") {
         return refusal("remove-tree-refused", format!("{target_text} is repository or scope material"));
     }
+    let empty_before = std::fs::read_dir(&target).map(|mut entries| entries.next().is_none()).unwrap_or(false);
     let claim = claim_for_tree(&target_text, ticket);
     if proof.trim().is_empty() {
         return json!({ "held": false, "refusal": "receipt-absent", "claim": claim,
@@ -107,13 +110,17 @@ pub fn remove_tree_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
         return refusal("receipt-not-this-tree", "the signed claim is not this path and ticket");
     }
     let before = std::time::Instant::now();
-    prune_worktrees(office);
+    if scope_name == "office" {
+        prune_worktrees(office);
+    }
     let files = clear_read_only(&target);
     if std::fs::remove_dir_all(&target).is_err() {
         let _ = clear_read_only(&target);
         let _ = std::fs::remove_dir_all(&target);
     }
-    prune_worktrees(office);
+    if scope_name == "office" {
+        prune_worktrees(office);
+    }
     if target.exists() {
         return json!({ "held": false, "refusal": "remove-failed",
             "path": target_text, "files_named": files, "still_there": true });
@@ -121,8 +128,25 @@ pub fn remove_tree_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
     let mut listing = files.clone();
     listing.sort();
     let digest = format!("blake3:{}", blake3::hash(listing.join("\n").as_bytes()).to_hex());
-    json!({ "held": true, "refusal": Value::Null, "path": target_text,
+    json!({ "held": true, "refusal": Value::Null, "path": target_text, "scope": scope_name,
+        "empty": empty_before, "mode": if empty_before { "empty" } else { "recorded" },
         "files": files.len(), "files_named": files, "listing_digest": digest,
         "millis": before.elapsed().as_millis() as u64, "claim": claim,
         "verified": verified, "ticket": ticket })
+}
+
+pub fn guards() -> Vec<(bool, &'static str, String)> {
+    let ticket = "T-GUARD-0001 agents=blake3:0000@systems_orchestration_manager";
+    let wildcard = remove_tree_with_proof("F:/none/*", ticket, "");
+    let unticketed = remove_tree_with_proof("F:/none", "", "");
+    let claim = claim_for_tree("F:/none", ticket);
+    let wanted = format!("remove-tree|F:/none|{ticket}");
+    vec![
+        (wildcard["refusal"].as_str() == Some("remove-wildcard-refused"), "remove-tree-refuses-wildcards",
+            format!("wildcard refused as {:?}", wildcard["refusal"])),
+        (unticketed["refusal"].as_str() == Some("act-not-ticketed"), "remove-tree-needs-a-ticket",
+            format!("unticketed refused as {:?}", unticketed["refusal"])),
+        (claim == wanted, "remove-tree-claim-names-path-and-ticket",
+            format!("claim {claim}")),
+    ]
 }
