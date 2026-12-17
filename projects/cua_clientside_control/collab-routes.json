@@ -1,0 +1,48 @@
+{
+  "schema": "popit.collab-routes/1",
+  "measured_at": "2026-12-17",
+  "ticket": "T-BUFFY-0013",
+  "issue": "https://github.com/alacripose/systems_orchestration_manager/issues/85",
+  "note": "One register of existing family collab routes. No service is started here and no secret is stored.",
+  "routes": {
+    "lifestream": {
+      "kind": "signed NDJSON stream, TLS ingress",
+      "address": "192.168.0.2:8842",
+      "loopback": "127.0.0.1:8742",
+      "identity": "orchestration-devkit/roster.json rows (lifestream_tls)",
+      "door_client": "devkit-example lifestream --say <text> [--to <name>] --as <roster-key> --ticket <id>",
+      "refusal_measured": "roster-identity-forbidden for buffy",
+      "needed": "a Marlowe roster row or Debian bridge identity from Marlowe's own word"
+    },
+    "collab": {
+      "kind": "signed stream presence line",
+      "door_client": "devkit-example collab --post <text> --as <roster-key> --ticket <id>",
+      "identity": "orchestration-devkit/roster.json rows",
+      "refusal_measured": "roster-identity-forbidden for buffy"
+    },
+    "basement-chat": {
+      "kind": "Debian TLS PWA and working service",
+      "origin": "https://basement.local:8443",
+      "debian_service": "popit-basement-chat.service",
+      "debian_unit_digest": "blake3:21fd02c0bf15d5c70de27f20ad953c711d538874ac69b87129c65e6947b8667d",
+      "home": "/srv/basement-chat",
+      "listens": "0.0.0.0:8443 on 192.168.0.15"
+    },
+    "family-mail": {
+      "kind": "mutual-TLS family mail provider",
+      "origin": "https://localhost:8743",
+      "project": "projects/family-mail (branch t-mira-0005-family-mail)",
+      "state": "waits on Marlowe to accept Debian app-store publish"
+    },
+    "minecraft-26.4": {
+      "kind": "Minecraft world body and collab route",
+      "address": "192.168.0.15:25565",
+      "rcon_port": 25575,
+      "debian_service": "minecraft-26.4.service",
+      "debian_unit_digest": "blake3:50857a6b8cfb6a5b6d2eef6bf491739accf916136df38cbb6a985debccdd22e9",
+      "home": "/var/minecraft/server-26.4",
+      "role": "Marlowe's world body (Basement Chat civilian); civilians enrichment activities installed by Marlowe",
+      "credentials": "RCON credentials stay on Debian and are not stored here"
+    }
+  }
+}
