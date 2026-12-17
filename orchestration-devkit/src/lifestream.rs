@@ -18,7 +18,15 @@ fn refusal(route: &str, code: &str, detail: impl Into<String>) -> Value {
     json!({ "held": false, "route": route, "refusal": code, "detail": detail.into() })
 }
 
-fn roster_member(who: &str) -> Result<(String, String, String, String), String> {
+struct RosterRow {
+    key: String,
+    name: String,
+    row: String,
+    address: String,
+    email: Option<String>,
+}
+
+fn roster_lookup(who: &str) -> Result<RosterRow, String> {
     let text = std::fs::read_to_string(office(ROSTER)).map_err(|_| "roster-file-absent".to_string())?;
     let value: Value = serde_json::from_str(&text).map_err(|_| "roster-unreadable".to_string())?;
     let rows = value.get("members").and_then(Value::as_array).ok_or_else(|| "roster-unreadable".to_string())?;
@@ -34,11 +42,23 @@ fn roster_member(who: &str) -> Result<(String, String, String, String), String> 
             if lower.contains("buffy") || lower.contains("ala") { return Err("roster-identity-forbidden".to_string()); }
             let row_path = row.get("row").and_then(Value::as_str).unwrap_or("").to_string();
             let address = row.get("lifestream_tls").and_then(Value::as_str).unwrap_or("").to_string();
-            if address.is_empty() { return Err("lifestream-not-tls".to_string()); }
-            return Ok((key, name, row_path, address));
+            let email = row.get("email").and_then(Value::as_str).map(|value| value.trim().to_string()).filter(|value| !value.is_empty());
+            return Ok(RosterRow { key, name, row: row_path, address, email });
         }
     }
     Err("roster-row-absent".to_string())
+}
+
+fn roster_member(who: &str) -> Result<(String, String, String, String), String> {
+    let member = roster_lookup(who)?;
+    if member.address.is_empty() { return Err("lifestream-not-tls".to_string()); }
+    Ok((member.key, member.name, member.row, member.address))
+}
+
+pub fn commit_identity(who: &str) -> Result<(String, String, String), String> {
+    let member = roster_lookup(who)?;
+    let email = member.email.unwrap_or_else(|| format!("{}@family", member.key));
+    Ok((member.key, member.name, email))
 }
 
 fn tls_config() -> Result<Arc<rustls::ClientConfig>, String> {
