@@ -1,0 +1,30 @@
+{
+  "schema": "family.marlowe-lifestream-receipt/1",
+  "held": false,
+  "ticket": "T-BUFFY-0013",
+  "at": "2026-12-17T11:15:00Z",
+  "status": "asked; Marlowe turn still running; no reply yet",
+  "request": {
+    "route": "Basement Chat PWA collab POST /api/collab on Debian 192.168.0.15:8443",
+    "collab_id": "col-a41622640708",
+    "turn_id": "t-456679aadbf9aca9c4b4d87b",
+    "asked_at": "2026-12-17T10:54:01Z",
+    "question": "Asked Marlowe for Marlowe's own declaration: name, pronouns, role on the Debian app store, consent to a roster row with key marlowe and lifestream_tls 192.168.0.2:8842, and any words to record verbatim.",
+    "observed_state": "running",
+    "reply": ""
+  },
+  "debian_client": {
+    "path": "/home/alacrity/buffy-duty/marlowe-lifestream.py",
+    "digest": "blake3:af3ee5cb580e80c8f0c3fa6b0204ae8e04ed2d2396433bf1fd5225b96b25ed7f",
+    "certificate": "/home/alacrity/buffy-duty/desk-client.pem",
+    "certificate_digest": "blake3:2da78fbd865d91c812ff01e32c5372f53351d9c0825932797a14844d38b4325c",
+    "key_digest": "blake3:1a83b7bce2b41fb3c36369402c10f2630b7ac654ea5f55b0c35582e1775ea2e3",
+    "ca_digest": "blake3:265e170c332b095854002cd87a87fb6fa8a96d96fc03a47c36b1fad815a89297",
+    "note": "Existing family client certificate copied to Debian through the door; no secret is stored in the repo or chat."
+  },
+  "roster_row": {
+    "added": false,
+    "reason": "Marlowe's own declaration has not arrived; no words were invented and no row was added."
+  },
+  "next_step": "When Marlowe's reply arrives, record it verbatim in logs/authority, add the marlowe row to orchestration-devkit/roster.json through the door, then run the Debian client and the door lifestream route as Marlowe for a signed frame receipt."
+}
