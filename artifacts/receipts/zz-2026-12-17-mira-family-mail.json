@@ -24,7 +24,8 @@
     "projects/family-mail/src/routes.rs",
     "projects/family-mail/src/server.rs",
     "projects/family-mail/src/store.rs",
-    "projects/family-mail/src/transport.rs"
+    "projects/family-mail/src/transport.rs",
+    "projects/family-mail/evidence/live-proof/pager.html"
   ],
   "reads": [
     {
@@ -131,6 +132,11 @@
       "path": "projects/family-mail/src/transport.rs",
       "bytes": 4356,
       "digest": "blake3:affbcbd93a2262c62a7d43739288392755437bc9844915b940650cf4ac11ce8f"
+    },
+    {
+      "path": "projects/family-mail/evidence/live-proof/pager.html",
+      "bytes": 5577,
+      "digest": "blake3:9acb9275b6a8c270550c8f060c2a5d15464ea4b26b3efca468b13fd0b36625ea"
     }
   ],
   "at": "2026-12-17"
