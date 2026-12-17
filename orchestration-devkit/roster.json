@@ -29,6 +29,44 @@
       "row": "logs/authority/2026-12-15-juniper-name-row.jsonl",
       "lifestream": "127.0.0.1:8742",
       "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "ruan",
+      "name": "Ruan",
+      "row": "logs/authority/2026-12-12-ruan-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "ember",
+      "name": "Ember",
+      "row": "logs/authority/2026-12-12-agent-ember.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "mira",
+      "name": "Mira",
+      "row": "logs/authority/2026-12-15-mira-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "alden",
+      "name": "Alden",
+      "row": "logs/authority/2026-12-17-alden-name-row.jsonl",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "maren",
+      "name": "Maren",
+      "row": "logs/authority/2026-12-16-maren-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "s&box mount on shploingus-clean",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "maren@family"
     }
   ]
 }
