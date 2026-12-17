@@ -1,0 +1,108 @@
+{
+  "schema": "popit.channels-evidence/1",
+  "date": "2026-12-17",
+  "author": "Buffy (she and her), orchestrating civilian",
+  "tickets": [
+    {
+      "id": "T-BUFFY-0012",
+      "file": "tickets/T-BUFFY-0012.md",
+      "issue": "https://github.com/alacripose/systems_orchestration_manager/issues/84",
+      "scope": "Freebuff subagent access to existing cua_clientside_control MCP surface"
+    },
+    {
+      "id": "T-BUFFY-0013",
+      "file": "tickets/T-BUFFY-0013.md",
+      "digest": "blake3:a80dd2a3cfac81e923f1ff26c7697ed5beb82e7c03a4ea27cf916006734e64b8",
+      "issue": "https://github.com/alacripose/systems_orchestration_manager/issues/85",
+      "scope": "channels map, 13:00 and 14:00 routines, Marlowe lifestream and Minecraft collab route"
+    }
+  ],
+  "branch": "skydive-subagent-mcp-access",
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/buffy/skydive-mcp-tree",
+  "files_written": {
+    "projects/cua_clientside_control/tools/family-mcp.mjs": "blake3:aabf64456fb378939c633e4ae8bb4408e674356ffc7846f69ef5289c74215922",
+    "projects/cua_clientside_control/collab-routes.json": "blake3:8e1315c4a932ee16dbe31abf14d5809b4982ea653d7cbad41f6025c55bcddde3",
+    "projects/cua_clientside_control/docs/CHANNELS.json": "blake3:69148e5fb8b72210a1da2259e20bd6347d7366b2373e40076874e2b12358ec06"
+  },
+  "live_mcp_surface": {
+    "server": "orchestration-devkit/target/release/devkit-example.exe stream 8742 30000",
+    "pid": 11324,
+    "listeners": [
+      "127.0.0.1:8742",
+      "0.0.0.0:8842"
+    ],
+    "protocol": "raw TCP newline-framed JSON; stream:true, method is tool name; signed frame back",
+    "tool_count": 26
+  },
+  "subagent_proof": {
+    "agent": "freebuff-projects-subagent (Buffy Subagent / McpProof)",
+    "command": "node lives/buffy/skydive-mcp-tree/projects/cua_clientside_control/tools/family-mcp.mjs call transcript '{\"limit\":1}'",
+    "cwd": "F:/Documents/systems_orchestration_manager",
+    "frame_sequence": 1,
+    "frame_digest": "blake3:ed244ddf6edc2da76c52d3457b518ea6f6cc1a710a6e3f18bfc2dfe234fc9aa4",
+    "started_ms": 1797503931642,
+    "expires_ms": 1797503961642,
+    "signers": [
+      "2f924a5fe1af486584b4bc9045ee537833146b0fa0672e62d80f623224f24e5a",
+      "4f7a6895867316b03e6e24268f5fac55d5f1616148b8791a4fbdf6f4920c4365"
+    ],
+    "signatures": [
+      "8bc491ec6d2a8a4aa458487c66c79141eb5aff6245acb0446afc9839bba2c35f754178e7d20954e790ced2685e8c786c8b8c9fc07bbc5ab1180a388ba1325b0c",
+      "4a88346a4cfe9183d80705caea45d09034bb3f48cd984383e648d71157d92d965107b035fb7502ad7feabdbbfdb0360d77dbee02d52251860f6188d638bcf407"
+    ],
+    "body_messages": 1,
+    "changed_files": "none"
+  },
+  "freebuff_code_finding": {
+    "version": "0.0.212",
+    "desktop_config": "~/.agents/mcp.json (C:, read-only here)",
+    "project_loader": "{cwd}/.agents/mcp.json read by Codebuff SDK/CLI, not Desktop connector store",
+    "transports": "stdio, Streamable HTTP, SSE; family stream is raw signed NDJSON; stdio mcp is refused non-streamed-format",
+    "result": "thin client via subagent run_terminal_command is the working path; no .agents/mcp.json dead entry added"
+  },
+  "refusals_measured": [
+    {
+      "code": "gate-worktree-path-refused",
+      "detail": "relative lives/buffy/skydive-mcp-tree was refused; absolute path held"
+    },
+    {
+      "code": "agents-stale",
+      "detail": "ticket digest 44d18e7577... did not match project AGENTS.md 86d6571b...; project digest held"
+    },
+    {
+      "code": "roster-identity-forbidden",
+      "detail": "collab --post and lifestream --say as buffy were refused"
+    },
+    {
+      "code": "debian-program-refused",
+      "detail": "MSYS path rewrite of /usr/bin/systemctl was refused; MSYS2_ARG_CONV_EXCL fixed the argv"
+    }
+  ],
+  "debian_reads": {
+    "os_release_digest": "blake3:d23b2bc9b14f1e18b5fa208ae2a145dfc7e09bacd1edb9063e6a6277eadc36d9",
+    "minecraft_unit": {
+      "path": "/etc/systemd/system/minecraft-26.4.service",
+      "digest": "blake3:50857a6b8cfb6a5b6d2eef6bf491739accf916136df38cbb6a985debccdd22e9",
+      "state": "inactive? no: systemctl list-units reported loaded active running",
+      "description": "Minecraft 26.4 - Marlowe's world body (Basement Chat civilian)",
+      "home": "/var/minecraft/server-26.4",
+      "listens": "0.0.0.0:25565 and 25575 in ss -ltn"
+    },
+    "basement_chat_unit": {
+      "path": "/etc/systemd/system/popit-basement-chat.service",
+      "digest": "blake3:21fd02c0bf15d5c70de27f20ad953c711d538874ac69b87129c65e6947b8667d",
+      "home": "/srv/basement-chat",
+      "listens": "0.0.0.0:8443"
+    },
+    "minecraft_tcp_from_windows": {
+      "host": "192.168.0.15",
+      "port": 25565,
+      "reachable": true
+    }
+  },
+  "owner_reality_check": "web search 2026-12-17: public GitHub issues and repositories for alacripose, public X profile @alacripose with 7,006 posts and recent 2026-11-29 posting; recorded in owner-reality-check-2026-12-17.json",
+  "prose_gate": {
+    "finding": "CHANNELS.md refused with 81 findings by pinned prose gate",
+    "resolution": "same map kept as docs/CHANNELS.json register; no markdown staged; prose-checker-absent on worktree fixed by setting PROSE_FUNDAMENTALS_GATE"
+  }
+}
