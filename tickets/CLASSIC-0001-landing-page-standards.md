@@ -1,17 +1,14 @@
 # CLASSIC-0001: the landing page writer carries page standards
 
-Status: open. Owner work, named 2026-12-07. Not started through an authorised door.
+Status: open. Owner work, named on December 7. Not started through an authorised door.
 
 Project: `deadlock-classic`. Writer: `tools/landing.py`. Page: `site/index.html`.
 
 ## Why this exists
 
-The writer already refuses bad copy. It checks the pins, the family prose register, the machine
-reading, the asset digests and the sweep. What it does not check is the **page**. Those are the
-shapes that turn generated HTML into the thing the owner's gist calls UI slop. So the page passes
-every gate it has and still ships six of the nine smells.
+The writer refuses bad copy and checks pins, prose register, reading, digests and sweep, but not the page. Those page shapes turn generated HTML into what the gist calls UI slop. So the page passes every gate and still ships six of the nine smells.
 
-Measured 2026-12-07, before any change, with `python tools/landing.py check`:
+Measured on December 7, before any change, with `python tools/landing.py check`:
 
 ```
 landing page is the family look rendered from its pins
@@ -32,10 +29,7 @@ That contrast is the ticket. A green gate and a slopped page in the same run.
 
 ## The standard, as a register the writer reads
 
-New file `site/landing-standards.json`, schema `deadlock-classic.landing-standards/1`. One rule
-per machine check. A rule names itself, the standard in one sentence, the check, and the refusal
-code. Editing that file is how a rule is updated. `check` refuses while the recorded page is
-older than the register.
+New file `site/landing-standards.json` carries schema `deadlock-classic.landing-standards/1`. Each machine check owns a rule, and the rule names the standard, check and refusal code. Editing the file updates a rule, and `check` refuses while the recorded page is older than the register.
 
 | id | standard | refusal |
 |---|---|---|
@@ -55,8 +49,14 @@ older than the register.
    and once as its `h2`. The status, download and FAQ sections carry a label above a heading that
    already says it.
 2. Remove the card index. `01` to `04` is furniture, not order a reader needs.
-3. Delete the machine section. `cua-driver answered, and the Axis returned 200`, `TLS is on` and
-   `176 unit tests cover the tool suite` are the development stack leaking into a player's page.
+3. Delete the machine section. Its development-stack strings leak into a player page.
+
+| Removed string |
+|---|
+| `cua-driver answered, and the Axis returned 200` |
+| `TLS is on` |
+| `176 unit tests cover the tool suite` |
+
 4. The sweep stays. It becomes the hidden `data-sweep-digest` and `data-sweep-row` only, which is
    where `S9` checks it.
 5. State cells become plain words. Only `partial`, `missing`, `expired` and `refused` get the
@@ -72,20 +72,13 @@ older than the register.
 
 ## The check that makes attribution real
 
-`S8` renders the page a second time with a sentinel in every copy value. Every visible string must
-then contain a sentinel, or match a string the pins supplied. A literal fails the rule and the
-refusal names its line. Without this, a rule can be updated and the page can keep the old words.
+`S8` renders the page again with a sentinel in every copy value. Every visible string must then contain a sentinel or match a pin. A literal fails the rule and names its line, so a rule update cannot leave old words.
 
 ## The rebuild path
 
-The writer needs a `--rebuild` mode. It regenerates the page from the recorded machine reading,
-because the machine probe is not always reachable. It must refuse unless the recorded gate held.
-It must also record `reading.source = recorded`, so nobody mistakes it for a fresh probe.
+The writer needs a `--rebuild` mode that rebuilds the page from the recorded machine reading. It must refuse unless the recorded gate held, because the machine probe is not always reachable. It also records `reading.source = recorded`, so a reader cannot mistake the page for a fresh probe.
 
-The draft on disk has a defect here. `rebuild()` calls `write(reading)`, and `write()` refuses a
-reading whose `state` is not `held`. The recorded reading has no `state` key, so the draft refuses
-with `landing-machine-absent: []`. The fix is to check the stored gate and set the state from it,
-not to invent it.
+The draft has a defect: `rebuild()` calls `write(reading)`, which refuses a reading without `state` set to `held`. The recorded reading has no `state` key, so the draft refuses with `landing-machine-absent: []`. The fix checks the stored gate and sets the state from it rather than inventing one.
 
 ## Acceptance
 
@@ -93,15 +86,16 @@ not to invent it.
 - `python tools/landing.py check` prints the held count and the register digest.
 - Editing one rule in `site/landing-standards.json` makes `check` refuse `landing-standards-stale`
   until the page is rebuilt.
-- `python -m unittest discover -q` includes a test per rule. It fails when the rule is removed or
-  the violating markup is planted. The repo has no landing test today.
+- `python -m unittest discover -q` includes a test per rule. It fails when a rule is missing or when the markup contains a violation. The repo has no landing test today.
 - `python tools/prose_check.py` reports no finding for `site/index.html`.
 - The page is still generated. No hand edit.
 
 ## The draft that exists, and its standing
 
-A draft of all of this is on disk in the checkout. It was written outside the harness on
-2026-12-07 and is therefore unrun. Its three files are named with digests in
-`docs/2026-12-07-work-outside-devkit-reconciliation.md`. It fails its own gate because its rebuild
-path has the defect above. Adopt it through an authorised act and fix that defect, or discard it.
-Do not treat it as a result.
+A draft of all of this sits on disk in the checkout. The author wrote it outside the door on December 7, so it remains unrun. Its rebuild path has the defect above, so the draft fails its own gate.
+
+| Record | Path |
+|---|---|
+| Draft digests | `docs/2026-12-07-work-outside-devkit-reconciliation.md` |
+
+Adopt the draft through an authorised act and fix that defect, or discard it. Do not treat the draft as a result.
