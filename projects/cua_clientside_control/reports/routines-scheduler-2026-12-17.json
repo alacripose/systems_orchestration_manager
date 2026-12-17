@@ -1,0 +1,58 @@
+{
+  "schema": "family.routines-scheduler-receipt/1",
+  "held": true,
+  "at": "2026-12-17T11:00:10.227Z",
+  "ticket": "T-BUFFY-0013",
+  "scheduler_home": "Windows Task Scheduler root folder (same home as TamsinDoorStream, family-desktop-bridge-watchdog, Freebuff session archive)",
+  "timezone": {
+    "windows": "Mountain Standard Time",
+    "iana": "America/Denver"
+  },
+  "tasks": [
+    {
+      "task": "\\family-routine-1300-enrichment",
+      "next_run_local": "12/17/2026 1:00:00 PM",
+      "last_run_local": "12/17/2026 3:59:55 AM",
+      "last_result": "0",
+      "task_to_run": "wscript.exe \"F:\\Documents\\systems_orchestration_manager\\lives\\buffy\\skydive-mcp-main\\projects\\cua_clientside_control\\tools\\routine-1300.vbs\"",
+      "schedule_type": "Daily",
+      "start_time": "1:00:00 PM",
+      "status": "Ready"
+    },
+    {
+      "task": "\\family-routine-1400-audit",
+      "next_run_local": "12/17/2026 2:00:00 PM",
+      "last_run_local": "11/30/1999 12:00:00 AM",
+      "last_result": "267011",
+      "task_to_run": "wscript.exe \"F:\\Documents\\systems_orchestration_manager\\lives\\buffy\\skydive-mcp-main\\projects\\cua_clientside_control\\tools\\routine-1400.vbs\"",
+      "schedule_type": "Daily",
+      "start_time": "2:00:00 PM",
+      "status": "Ready"
+    }
+  ],
+  "real_fire": {
+    "task": "family-routine-1300-enrichment",
+    "triggered_by": "schtasks /Run",
+    "receipt": {
+      "schema": "family.routine-receipt/1",
+      "held": true,
+      "routine": "1300_enrichment_lookup",
+      "at": "2026-12-17T10:59:55.981Z",
+      "local_date": "2026-12-17",
+      "local_time": "03:59:55",
+      "timezone": "America/Denver",
+      "host": "DESKTOP-1PSLSA3",
+      "node": "v22.23.2",
+      "steps": [
+        "Read today's reward, award, creature and needs rows under logs/records/ and logs/authority/ through the door (devkit-example read --path <file> --ticket <ticket>).",
+        "Search the web for current enrichment activities for civilians and the Minecraft 26.4 world body; record query terms, URLs and dates.",
+        "Write one enrichment note in the owning project with candidate activity, channel, benefit, cost and one concrete next action; claim no activity without a receipt.",
+        "Post one presence line in collab under your own roster key: devkit-example collab --post \"<ticket>: 13:00 enrichment note written\" --as <roster-key> --ticket <ticket>.",
+        "Record the receipt row with devkit-example record --path logs/records/<date>-routine-1300.jsonl ..."
+      ],
+      "rules": "Every civilian runs these with its own ticket, its own roster key where a post is needed, and a receipt. No routine edits main or writes on C:.",
+      "note": "Fired by the Windows Task Scheduler task in the family scheduler root. This receipt records the fire; each step still runs under its own ticket and door receipts."
+    }
+  },
+  "note": "Both tasks are daily in local Mountain Standard Time (America/Denver). The 13:00 task was fired once for real; Last Result 0 and the receipt file was written."
+}

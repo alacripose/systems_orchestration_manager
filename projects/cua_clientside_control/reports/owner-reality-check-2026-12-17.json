@@ -1,0 +1,44 @@
+{
+  "schema": "popit.owner-reality-check/1",
+  "date": "2026-12-17",
+  "ticket": "T-BUFFY-0013",
+  "issue": "https://github.com/alacripose/systems_orchestration_manager/issues/85",
+  "owner": "alacripose",
+  "method": "web search for the owner profile, GitHub repositories and recent public postings and media",
+  "observations": [
+    {
+      "url": "https://github.com/alacripose/popit-shell/issues/1",
+      "title": "Refusal-first family MCP development kit and signed Developer Kit desk app",
+      "published": "2026-11-27",
+      "note": "Public family issue for the MCP development kit; confirms the development kit is a real public family project."
+    },
+    {
+      "url": "https://github.com/alacripose/popit-shell/issues/184",
+      "title": "Owner witness for every dial-in civilian, with the permanent fixture in scope",
+      "published": "2026-12-01",
+      "note": "Public issue names the dial-in roster of non-human civilians and civilian voice features."
+    },
+    {
+      "url": "https://github.com/alacripose/swf-cell-runtime",
+      "title": "alacripose/swf-cell-runtime public repository",
+      "note": "Public repository with AGENTS.md, tickets, reports and Windows directory."
+    },
+    {
+      "url": "https://github.com/alacripose/deadlock-classic",
+      "title": "alacripose/deadlock-classic public repository",
+      "note": "Public repository and v0.1.0 release; MIT license."
+    },
+    {
+      "url": "https://x.com/alacripose",
+      "title": "Ala on X (@alacripose)",
+      "note": "Public profile: 7,006 posts; describes Deadlock modder and panda fairy creature."
+    },
+    {
+      "url": "https://x.com/alacripose/status/2127123650570838033",
+      "title": "Ala on X, 2026-11-29",
+      "published": "2026-11-29",
+      "note": "Recent public posting about agent development."
+    }
+  ],
+  "limits": "Search excerpts only; no private account data and no login-gated pages were read. This satisfies the owner reality check as a public search and fingerprint of public presence, not as a claim about private state."
+}

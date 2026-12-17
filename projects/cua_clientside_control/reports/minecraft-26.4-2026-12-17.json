@@ -1,0 +1,28 @@
+{
+  "schema": "family.minecraft-route-receipt/1",
+  "held": true,
+  "at": "2026-12-17T10:58:34.355Z",
+  "host": "192.168.0.15",
+  "port": 25565,
+  "protocol_used": 765,
+  "latency_ms": 59,
+  "version": {
+    "name": "26.4",
+    "protocol": 778
+  },
+  "players": {
+    "max": 20,
+    "online": 1,
+    "sample": [
+      {
+        "id": "42c1ea43-5bd8-3633-a2a6-96b7b7097eaa",
+        "name": "alacripose"
+      }
+    ]
+  },
+  "description": "§fBasement Chat §7- Marlowe's world body (26.4)",
+  "description_sha256": "6dba93b8049647988d9650c874b067a67a74f654bdd61362dd05b908381204da",
+  "raw_sha256": "d267a5842b70d2697343bbddc06d99101519f634ae481528ab2b0d57375e3858",
+  "rcon_used": false,
+  "note": "Server List Ping only. RCON credentials stay on Debian and are not read by this client."
+}
