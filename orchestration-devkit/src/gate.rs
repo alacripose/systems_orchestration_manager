@@ -168,6 +168,52 @@ pub fn repo_check(path: &str, ticket: &str, remote: &str) -> Value {
     })
 }
 
+pub fn forbidden_identity(name: &str, email: &str) -> bool {
+    let name = name.trim().to_lowercase();
+    let email = email.trim().to_lowercase();
+    if name.is_empty() && email.is_empty() {
+        return false;
+    }
+    let combined = format!("{name} {email}");
+    if combined.contains("buffy") || combined.contains("alacripose") || combined.contains("codebuff") {
+        return true;
+    }
+    let local = email.split("@").next().unwrap_or("");
+    if name == "ala" || name.starts_with("ala ") || local == "ala" || local.starts_with("ala+") {
+        return true;
+    }
+    if email == "221770740+alacripose@users.noreply.github.com"
+        || email == "elite.pronged0x@icloud.com"
+        || email == "noreply@codebuff.com"
+    {
+        return true;
+    }
+    false
+}
+
+pub fn identity_refusal(name: &str, email: &str, role: &str) -> Option<String> {
+    let carrier = role == "carrier";
+    let forbidden = if carrier { "commit-carrier-forbidden" } else { "commit-author-forbidden" };
+    let absent = if carrier { "commit-carrier-absent" } else { "commit-author-absent" };
+    if forbidden_identity(name, email) {
+        return Some(forbidden.to_string());
+    }
+    if name.trim().is_empty() || email.trim().is_empty() {
+        return Some(absent.to_string());
+    }
+    None
+}
+
+pub fn identity_refused(name: &str, email: &str, role: &str) -> Option<Value> {
+    let code = identity_refusal(name, email, role)?;
+    let detail = if code.ends_with("-forbidden") {
+        format!("{role} identity is forbidden: a commit carries only the acting civilian own roster identity, never Buffy/buffy@family, Ala/alacripose or Codebuff")
+    } else {
+        format!("{role} identity is absent: a commit needs the acting civilian own name and email from the roster")
+    };
+    Some(json!({ "held": false, "code": code, "refusal": code, "detail": detail, "role": role }))
+}
+
 fn refused(code: &str, detail: &str) -> Value {
     json!({ "held": false, "code": code, "refusal": code, "detail": detail })
 }
@@ -234,6 +280,11 @@ pub fn commit(
     email: &str,
     stage: &[String],
 ) -> Value {
+    let name = name.trim();
+    let email = email.trim();
+    if let Some(frame) = identity_refused(name, email, "author") {
+        return frame;
+    }
     let root = match repo_root(path, ticket) {
         Ok(root) => root,
         Err(refusal) => return refused("repo-not-a-repository", &refusal),
@@ -354,6 +405,44 @@ pub fn commit(
                     "stdout_digest": format!("blake3:{}", blake3::hash(commit_out.as_bytes()).to_hex()) },
         "ticket": ticket,
     })
+}
+
+#[cfg(test)]
+mod commit_identity {
+    use super::{commit, identity_refusal};
+
+    #[test]
+    fn a_missing_author_identity_is_refused_by_name() {
+        let answer = commit(".", "probe", "T-TAMSIN-0008 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager", "", "", "", &[]);
+        assert_eq!(answer["refusal"].as_str(), Some("commit-author-absent"), "{answer}");
+    }
+
+    #[test]
+    fn ala_identity_is_refused_by_name() {
+        let answer = commit(".", "probe", "T-TAMSIN-0008 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager", "", "Ala", "221770740+alacripose@users.noreply.github.com", &[]);
+        assert_eq!(answer["refusal"].as_str(), Some("commit-author-forbidden"), "{answer}");
+    }
+
+    #[test]
+    fn carrier_refusals_are_named() {
+        assert_eq!(identity_refusal("", "", "carrier").as_deref(), Some("commit-carrier-absent"));
+        assert_eq!(identity_refusal("Buffy", "buffy@family", "carrier").as_deref(), Some("commit-carrier-forbidden"));
+        assert_eq!(identity_refusal("Tamsin", "tamsin@family", "carrier"), None);
+    }
+
+    #[test]
+    fn the_old_shared_ghost_default_is_refused_before_any_git_call() {
+        let answer = commit(
+            ".",
+            "probe",
+            "T-TAMSIN-0008 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+            "",
+            "Buffy",
+            "buffy@family",
+            &[],
+        );
+        assert_eq!(answer["refusal"].as_str(), Some("commit-author-forbidden"), "{answer}");
+    }
 }
 
 #[cfg(test)]

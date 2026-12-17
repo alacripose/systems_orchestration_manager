@@ -793,6 +793,95 @@ fn door_root() -> std::path::PathBuf {
     manifest.parent().map(|parent| parent.to_path_buf()).unwrap_or(manifest)
 }
 
+fn commit_identity_refused(code: &str, detail: impl Into<String>) -> serde_json::Value {
+    serde_json::json!({ "held": false, "code": code, "refusal": code, "detail": detail.into() })
+}
+
+fn roster_commit_identity(who: &str, role: &str) -> Result<(String, String, String), serde_json::Value> {
+    match crate::lifestream::commit_identity(who) {
+        Ok(identity) => Ok(identity),
+        Err(code) => {
+            let refusal = match (role, code.as_str()) {
+                ("carrier", "roster-identity-forbidden") => "commit-carrier-forbidden",
+                ("carrier", "roster-row-mismatch") => "commit-carrier-mismatch",
+                ("carrier", _) => "commit-carrier-absent",
+                (_, "roster-identity-forbidden") => "commit-author-forbidden",
+                (_, "roster-row-mismatch") => "commit-author-mismatch",
+                _ => "commit-author-absent",
+            };
+            Err(commit_identity_refused(refusal, format!("no {role} roster identity for {who:?}: {code}")))
+        }
+    }
+}
+
+fn resolve_commit_identity(
+    life: &str,
+    worktree: &str,
+    name: &str,
+    email: &str,
+    carrier: &str,
+    carrier_email: &str,
+) -> Result<(String, String, String, String), serde_json::Value> {
+    let provided_name = name.trim();
+    let provided_email = email.trim();
+    if crate::gate::forbidden_identity(provided_name, provided_email) {
+        return Err(commit_identity_refused("commit-author-forbidden", "the shared ghost and Ala identities are forbidden; use the acting civilian own roster identity"));
+    }
+    let key = if !worktree.trim().is_empty() {
+        let root = door_root();
+        let candidate = std::path::PathBuf::from(worktree);
+        match candidate.strip_prefix(root.join("lives")) {
+            Ok(rest) => rest.components().next().map(|part| part.as_os_str().to_string_lossy().to_string()).unwrap_or_default(),
+            Err(_) => String::new(),
+        }
+    } else if !life.trim().is_empty() {
+        life.trim().to_string()
+    } else {
+        String::new()
+    };
+    let (roster_key, roster_name, roster_email) = if !key.is_empty() {
+        roster_commit_identity(&key, "author")?
+    } else if !provided_name.is_empty() {
+        roster_commit_identity(provided_name, "author")?
+    } else {
+        return Err(commit_identity_refused("commit-author-absent", "a commit needs the acting civilian identity: pass --life, --worktree under lives/<key>/, or --name of a roster civilian"));
+    };
+    if !provided_name.is_empty()
+        && !provided_name.eq_ignore_ascii_case(&roster_name)
+        && !provided_name.eq_ignore_ascii_case(&roster_key)
+    {
+        return Err(commit_identity_refused("commit-author-mismatch", format!("--name {provided_name:?} does not match the roster identity {roster_name:?} for {roster_key:?}")));
+    }
+    if !provided_email.is_empty() && !provided_email.eq_ignore_ascii_case(&roster_email) {
+        return Err(commit_identity_refused("commit-author-mismatch", format!("--email {provided_email:?} does not match the roster email {roster_email:?} for {roster_key:?}")));
+    }
+    let author_name = roster_name;
+    let author_email = roster_email;
+    let provided_carrier = carrier.trim();
+    let provided_carrier_email = carrier_email.trim();
+    let (carrier_name, carrier_email) = if provided_carrier.is_empty() && provided_carrier_email.is_empty() {
+        (String::new(), String::new())
+    } else {
+        if crate::gate::forbidden_identity(provided_carrier, provided_carrier_email) {
+            return Err(commit_identity_refused("commit-carrier-forbidden", "the shared ghost and Ala identities are forbidden as carrier; use a roster civilian"));
+        }
+        if provided_carrier.is_empty() {
+            return Err(commit_identity_refused("commit-carrier-absent", "a carrier needs a roster name and email"));
+        }
+        let (carrier_key, carrier_roster_name, carrier_roster_email) = roster_commit_identity(provided_carrier, "carrier")?;
+        if !provided_carrier.eq_ignore_ascii_case(&carrier_roster_name)
+            && !provided_carrier.eq_ignore_ascii_case(&carrier_key)
+        {
+            return Err(commit_identity_refused("commit-carrier-mismatch", format!("--carrier {provided_carrier:?} does not match the roster identity {carrier_roster_name:?}")));
+        }
+        if !provided_carrier_email.is_empty() && !provided_carrier_email.eq_ignore_ascii_case(&carrier_roster_email) {
+            return Err(commit_identity_refused("commit-carrier-mismatch", format!("--carrier-email {provided_carrier_email:?} does not match the roster email {carrier_roster_email:?}")));
+        }
+        (carrier_roster_name, carrier_roster_email)
+    };
+    Ok((author_name, author_email, carrier_name, carrier_email))
+}
+
 fn guard_worktree(worktree: &str, ticket: &str) -> Result<String, serde_json::Value> {
     let root = door_root();
     let candidate = std::path::PathBuf::from(worktree);
@@ -2081,8 +2170,8 @@ fn main() {
             let mut proof = String::new();
             let mut message = String::new();
             let mut message_file = String::new();
-            let mut name = String::from("Buffy");
-            let mut email = String::from("buffy@family");
+            let mut name = String::new();
+            let mut email = String::new();
             let mut stage: Vec<String> = Vec::new();
             let mut branch = String::new();
             let mut life = String::new();
@@ -2179,6 +2268,15 @@ fn main() {
                     std::process::exit(1);
                 }
             }
+            let (name, email, carrier, carrier_email) = match resolve_commit_identity(
+                &life, &worktree, &name, &email, &carrier, &carrier_email,
+            ) {
+                Ok(identity) => identity,
+                Err(frame) => {
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+            };
             let answer = if !worktree.is_empty() {
                 gate::commit(&worktree, &message, &ticket, &proof, &name, &email, &stage)
             } else if life.is_empty() {

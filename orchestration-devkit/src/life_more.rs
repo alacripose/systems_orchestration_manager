@@ -85,6 +85,18 @@ pub fn deletions_outside_ticket(name_status: &str, stage: &[String]) -> Vec<Stri
 /// A commit that lands on this life branch only, over a signed claim whose root is the life worktree.
 pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str, email: &str, stage: &[String],
               carrier: &str, carrier_email: &str, author_row: &str) -> Value {
+    let author = author.trim();
+    let email = email.trim();
+    if let Some(frame) = crate::gate::identity_refused(author, email, "author") {
+        return frame;
+    }
+    let carrier = carrier.trim();
+    let carrier_email = carrier_email.trim();
+    if !carrier.is_empty() || !carrier_email.is_empty() {
+        if let Some(frame) = crate::gate::identity_refused(carrier, carrier_email, "carrier") {
+            return frame;
+        }
+    }
     // **A carrier is a second identity, and it needs the row that names the author.** Without that row a
     // commit would record a carrier with nobody carried, which is a false record wearing two names.
     if !carrier.trim().is_empty() {
