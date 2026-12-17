@@ -32,6 +32,7 @@ mod pad;
 mod ratchet;
 // The merge gate: the family checks, the prose pin and the ticket, before any merge.
 mod merge_gate;
+mod office_checkout;
 mod tree_remove;
 mod tls;
 mod page;
@@ -202,6 +203,10 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
         "a-path-still-on-disk-is-what-the-exclude-refuses",
         format!("present answered {}, absent answered {}",
             std::path::Path::new(&present).exists(), std::path::Path::new(&absent).exists())));
+    eprintln!("selftest-group office-checkout");
+    if cutoff_hit("office-checkout") { return rows; }
+    rows.extend(office_checkout::guards());
+    rows.extend(tree_remove::guards());
     eprintln!("selftest-group manifest");
     if cutoff_hit("manifest") { return rows; }
     rows.extend(manifest::selftest());
@@ -390,7 +395,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 68] = [
+      const ARM_NAMES: [&str; 69] = [
     "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
@@ -398,6 +403,7 @@ pub(crate) fn utc_now_iso() -> String {
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
     "write",
+    "office-checkout",
 ];
 
 // A check that can be skipped is a check that will be skipped, so the disagreement is a compile error. The const
@@ -483,7 +489,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 68] = [
+      const VERBS: [&str; 69] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -509,6 +515,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "issue",
     "server",
     "scope",
+    "office-checkout",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -1296,6 +1303,7 @@ fn main() {
             let mut proof = String::new();
             let mut ticket = String::new();
             let mut list = false;
+            let mut allow_remove = false;
             let mut rest = args.iter().skip(1);
             while let Some(word) = rest.next() {
                 match word.as_str() {
@@ -1304,9 +1312,10 @@ fn main() {
                     "--root" => root = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     "--list" => list = true,
+                    "--allow-remove" => allow_remove = true,
                     other => {
                         eprintln!("scope: unknown option {other}");
-                        eprintln!("usage: devkit-example scope --declare <name> --root <path> --ticket <id> --proof <envelope> | scope --list --ticket <id>");
+                        eprintln!("usage: devkit-example scope --declare <name> --root <path> [--allow-remove] --ticket <id> --proof <envelope> | scope --list --ticket <id>");
                         std::process::exit(2);
                     }
                 }
@@ -1314,10 +1323,37 @@ fn main() {
             let answer = if list {
                 act::scope_list(&ticket)
             } else {
-                act::scope_declare(&name, &root, &ticket, &proof)
+                act::scope_declare(&name, &root, &ticket, &proof, allow_remove)
             };
             println!("{}", answer);
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("office-checkout") => {
+            let mut to = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--to" => to = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("office-checkout: unknown option {other}");
+                        eprintln!("usage: devkit-example office-checkout --to main --ticket <id> [--proof <envelope>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            if to.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example office-checkout --to main --ticket <id> [--proof <envelope>]");
+                std::process::exit(2);
+            }
+            let answer = office_checkout::checkout_with_proof(&to, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
         }
         Some("fetch") => {
             // Buffy's ruling one hundred twenty-four: one declared download, from a declared host, against a pinned

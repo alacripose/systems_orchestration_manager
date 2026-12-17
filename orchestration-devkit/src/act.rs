@@ -120,6 +120,7 @@ pub const SCOPE_FILE: &str = "orchestration-devkit/scope/projects.json";
 struct Declared {
     name: String,
     root: PathBuf,
+    remove: bool,
 }
 
 /// Lexical normalisation. `..` is resolved before any comparison, so `../../x` cannot spell its way in.
@@ -192,6 +193,7 @@ fn office_row() -> Declared {
     Declared {
         name,
         root: normalise(&root),
+        remove: false,
     }
 }
 
@@ -216,6 +218,7 @@ fn load_declared() -> Result<Vec<Declared>, String> {
         rows.push(Declared {
             name: name.clone(),
             root: normalise(Path::new(root)),
+            remove: entry.get("remove").and_then(Value::as_bool).unwrap_or(false),
         });
     }
     let own = office_row();
@@ -329,6 +332,83 @@ pub fn inside(path: &str, ticket: &str) -> Result<PathBuf, String> {
         "scope-out: {} is outside the office root and every declared project",
         normalised.display()
     ))
+}
+
+/// Resolve a remove-tree target to the office or a removal-allowed declared scope.
+///
+/// The office keeps its existing allowance. Outside the office a target resolves to the deepest
+/// declared row; the ticket must name that row and the row must carry an explicit `remove: true`.
+/// The scope root itself is never a tree the route takes back.
+pub fn removal_scope(path: &str, ticket: &str) -> Result<(String, PathBuf), String> {
+    let office_root = canonical(Path::new(office()));
+    let joined = if Path::new(path).is_absolute() || drive_spelled(path) {
+        PathBuf::from(path)
+    } else {
+        PathBuf::from(office()).join(path)
+    };
+    let normalised = resolved_target(&normalise(&joined));
+    if crate::tempguard::root_matched(&normalised.to_string_lossy()).is_some() {
+        return Err(format!("{}: {}", crate::tempguard::REFUSAL,
+            crate::tempguard::message(&normalised.to_string_lossy())));
+    }
+    let declared_rows = declared()?;
+    let named = project_from_ticket(ticket);
+    if let Some(ref project) = named {
+        if !declared_rows.iter().any(|row| &row.name == project) {
+            return Err(format!(
+                "project-not-declared: ticket names {project}, which {SCOPE_FILE} does not hold"
+            ));
+        }
+    }
+    if same_path(&normalised, &office_root) {
+        return Err("remove-tree-refused: the office is not a tree an act takes back".to_string());
+    }
+    if under(&normalised, &office_root) || under(&normalised, &normalise(Path::new(office()))) {
+        return Ok(("office".to_string(), normalised));
+    }
+    let mut best: Option<&Declared> = None;
+    for row in declared_rows.iter() {
+        if under(&normalised, &row.root) {
+            let deeper = best
+                .map(|held| row.root.to_string_lossy().len() > held.root.to_string_lossy().len())
+                .unwrap_or(true);
+            if deeper {
+                best = Some(row);
+            }
+        }
+    }
+    if let Some(row) = best {
+        if named.as_deref() != Some(row.name.as_str()) {
+            return Err(format!(
+                "ticket-does-not-name-the-project: {} is under {}, and the ticket names {:?}",
+                normalised.display(),
+                row.name,
+                named
+            ));
+        }
+        if !row.remove {
+            return Err(format!(
+                "scope-removal-not-allowed: {} is under {}, which {SCOPE_FILE} does not declare for removal",
+                normalised.display(),
+                row.name
+            ));
+        }
+        if same_path(&row.root, &normalised) {
+            return Err(format!(
+                "remove-tree-refused: {} is a declared scope root, not a tree inside it",
+                normalised.display()
+            ));
+        }
+        if !row.root.is_dir() {
+            return Err(format!(
+                "project-root-unreadable: {} for {} is not a directory",
+                row.root.display(),
+                row.name
+            ));
+        }
+        return Ok((row.name.clone(), normalised));
+    }
+    Err(format!("scope-out: {} is outside {}", normalised.display(), tidy(&office_root)))
 }
 
 /// Whether a spelling names a drive with a separator, such as `F:/`.
@@ -2835,7 +2915,8 @@ pub fn scope_list(ticket: &str) -> Value {
     let projects = value.get("projects").and_then(Value::as_object).cloned().unwrap_or_default();
     let mut rows: Vec<Value> = projects
         .iter()
-        .map(|(name, row)| json!({ "name": name, "root": row.get("root").cloned().unwrap_or(Value::Null) }))
+        .map(|(name, row)| json!({ "name": name, "root": row.get("root").cloned().unwrap_or(Value::Null),
+            "remove": row.get("remove").and_then(Value::as_bool).unwrap_or(false) }))
         .collect();
     rows.sort_by(|a, b| a["name"].as_str().unwrap_or("").cmp(b["name"].as_str().unwrap_or("")));
     json!({
@@ -2850,7 +2931,7 @@ pub fn scope_list(ticket: &str) -> Value {
 }
 
 /// The declaration act. It refuses by name and it writes one row, atomically, keeping schema, note and every row.
-pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value {
+pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str, allow_remove: bool) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -2859,7 +2940,7 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
         return json!({ "held": false, "refusal": "scope-name-malformed", "name": name });
     }
     let root = root.trim().trim_end_matches('/').to_string();
-    let claim = format!("scope-declare|{name}|{root}|{ticket}");
+    let claim = if allow_remove { format!("scope-declare-remove|{name}|{root}|{ticket}") } else { format!("scope-declare|{name}|{root}|{ticket}") };
     if proof.trim().is_empty() {
         return json!({ "held": false, "refusal": "receipt-absent", "claim": claim });
     }
@@ -2885,9 +2966,26 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
     // and a target folder stay refused: neither is inside the office and neither holds `.git`.
     let git = target.join(".git");
     let inside_office = inside_the_office(target);
+    let office_norm = normalise(Path::new(office()));
+    let target_norm = normalise(target);
+    let inside_declared = allow_remove && !inside_office && match declared() {
+        Ok(rows) => rows.iter().any(|row| {
+            !same_path(&row.root, &office_norm)
+                && !same_path(&row.root, &target_norm)
+                && under(&target_norm, &row.root)
+        }),
+        Err(_) => false,
+    };
     if !git.is_dir() && !inside_office {
-        return json!({ "held": false, "refusal": "scope-not-a-repo", "root": root,
-                       "detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder" });
+        if allow_remove {
+            if !inside_declared {
+                return json!({ "held": false, "refusal": "scope-removal-root-not-narrowed", "root": root,
+                    "detail": "an outside-office removal scope must be a narrower directory inside an already declared scope" });
+            }
+        } else {
+            return json!({ "held": false, "refusal": "scope-not-a-repo", "root": root,
+                           "detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder" });
+        }
     }
     let config = std::fs::read_to_string(git.join("config")).unwrap_or_default();
     let origin = config
@@ -2897,7 +2995,7 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
         .next()
         .map(|line| line.trim_start_matches("url =").trim().to_string())
         .unwrap_or_default();
-    let kind = if git.is_dir() { "repo-with-git" } else { "office-project" };
+    let kind = if git.is_dir() { "repo-with-git" } else if inside_office { "office-project" } else { "declared-removal-subscope" };
     let file = std::path::PathBuf::from(office()).join(SCOPE_FILE);
     let text = match std::fs::read_to_string(&file) {
         Ok(text) => text,
@@ -2911,15 +3009,22 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
         return json!({ "held": false, "refusal": "scope-schema-other" });
     }
     let before = value.get("projects").and_then(Value::as_object).map(|rows| rows.len()).unwrap_or(0);
-    let current = value
+    let current_row = value
         .get("projects")
         .and_then(Value::as_object)
         .and_then(|rows| rows.get(name))
-        .and_then(|row| row.get("root"))
-        .and_then(Value::as_str)
-        .map(str::to_string);
+        .cloned();
+    let current = current_row.as_ref().and_then(|row| row.get("root")).and_then(Value::as_str).map(str::to_string);
+    let current_remove = current_row.as_ref().and_then(|row| row.get("remove")).and_then(Value::as_bool).unwrap_or(false);
     let added = match current {
-        Some(ref declared) if *declared == root => false,
+        Some(ref declared) if *declared == root => {
+            if current_remove != allow_remove {
+                return json!({ "held": false, "refusal": "scope-removal-flag-conflict", "name": name,
+                    "declared": declared, "declared_remove": current_remove, "asked_remove": allow_remove,
+                    "detail": "an existing scope row is not changed by re-declaration; declare a separate narrower removal scope" });
+            }
+            false
+        }
         Some(declared) => {
             return json!({ "held": false, "refusal": "scope-name-conflict", "name": name, "declared": declared, "asked": root })
         }
@@ -2927,9 +3032,17 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
     };
     if added {
         if let Some(rows) = value.get_mut("projects").and_then(Value::as_object_mut) {
-            rows.insert(name.to_string(), json!({ "root": root }));
+            if allow_remove {
+                rows.insert(name.to_string(), json!({ "root": root, "remove": true }));
+            } else {
+                rows.insert(name.to_string(), json!({ "root": root }));
+            }
         }
-        let note = format!(" 2026-12-13: {name} declared at {root} through `scope --declare`.");
+        let note = if allow_remove {
+            format!(" 2026-12-17: {name} declared at {root} through `scope --declare --allow-remove`.")
+        } else {
+            format!(" 2026-12-13: {name} declared at {root} through `scope --declare`.")
+        };
         let held_note = value.get("note").and_then(Value::as_str).unwrap_or("").to_string();
         value["note"] = json!(format!("{held_note}{note}"));
         let bytes = format!("{}\n", serde_json::to_string_pretty(&value).unwrap_or_default());
@@ -2944,10 +3057,11 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
         "root": root,
         "origin": origin,
         "kind": kind,
+        "remove": allow_remove,
         "added": added,
         "projects_before": before,
         "projects": before + if added { 1 } else { 0 },
-        "row": json!({ "name": name, "root": root }),
+        "row": if allow_remove { json!({ "name": name, "root": root, "remove": true }) } else { json!({ "name": name, "root": root }) },
         "file": file.display().to_string(),
         "ticket": ticket,
     })
