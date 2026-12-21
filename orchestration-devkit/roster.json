@@ -69,6 +69,32 @@
       "email": "maren@family"
     },
     {
+      "key": "clover",
+      "name": "Clover",
+      "row": "logs/authority/2026-12-19-clover-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "orchestrating civilian",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "clover@family"
+    },
+    {
+      "key": "juno",
+      "name": "Juno",
+      "row": "logs/authority/2026-12-21-juno-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
+      "key": "perrin",
+      "name": "Perrin",
+      "row": "logs/authority/2026-12-21-perrin-name-row.jsonl",
+      "pronouns": "they and them",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
+    },
+    {
       "key": "sable",
       "name": "Sable",
       "row": "logs/authority/2026-12-21-sable-name-row.jsonl",
