@@ -67,6 +67,14 @@
       "lifestream": "127.0.0.1:8742",
       "lifestream_tls": "192.168.0.2:8842",
       "email": "maren@family"
+    },
+    {
+      "key": "sable",
+      "name": "Sable",
+      "row": "logs/authority/2026-12-21-sable-name-row.jsonl",
+      "pronouns": "she and her",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842"
     }
   ]
 }
