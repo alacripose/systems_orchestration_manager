@@ -26,6 +26,18 @@ Sable carries this row ticket. Sable is not Ala. Buffy relays this work.
 | Fidelity | `verbatim` for the issue and thread fields. `normalized` for the row summary. |
 | GitHub issue | Existing open issue `alacripose/civilian-restore#1` covers this row. This ticket records the missing door ticket without a duplicate issue. |
 
+## Open-work row
+
+| Item | Value |
+|---|---|
+| Source | `legacy-sweep/open-work.md`, held by Buffy, 16 lines |
+| Fidelity | `verbatim` for the copied row |
+| Earlier thread id | `e41589db-34eb-4f54-99a4-89c8472d7037` kept from the first record as correction retention |
+
+```text
+| civilians world model (civilian-restore) | 4 partial projects (shploingus, shploingus-game, shploingus-mod-sources, agent_god_files). Page not re-rendered after later sweeps; page --check/audit not run. CI prose gate red (1411 findings, first AGENTS.md line 2 no-dash); owner decision on exclude vs rewrite, gate left failing. No Ed25519 signature on the index, BLAKE3 only. 3 Debian rows unreached (debian-transport-absent). F: at 1.98 GB, cleanup undecided. | c0fdc0c6, b0ba84fb, 9365b038 | none | none |
+```
+
 ## Five: ticket fields (contract clause 17)
 
 | Clause 17 item | Value |

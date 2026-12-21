@@ -24,6 +24,18 @@ Sable carries this row ticket. Sable is not Ala. Buffy relays this work.
 | Fidelity | `verbatim` for the thread and issue fields. `normalized` for the row summary. |
 | GitHub issue | Opened from this ticket in `alacripose/systems_orchestration_manager`. |
 
+## Open-work row
+
+| Item | Value |
+|---|---|
+| Source | `legacy-sweep/open-work.md`, held by Buffy, 16 lines |
+| Fidelity | `verbatim` for the copied row |
+| Earlier thread id | `9b847c42-5bf6-4c81-9181-74dcac1d2353` kept from the first record as correction retention |
+
+```text
+| CUA / cua_clientside_control (som) | Page act short run misses 3000 ms target (floor 3391 ms: launch 1313 + act 2078). Layered halo still absent from desktop capture even with surface alive and CAPTUREBLT; surface capture is the only proof. Family CUA driver cannot yet replace Edge/DevTools: needs headless launch with a windows-visible-0 receipt, a screencast frame sequence, a page-pointer read, and a visible-window refusal. Permission prompt not drawn by control. Click-through proved only on the taskbar. | 15273dfd, 67ea7c0c, 1c3228f9 | none | none |
+```
+
 ## Five: ticket fields (contract clause 17)
 
 | Clause 17 item | Value |
