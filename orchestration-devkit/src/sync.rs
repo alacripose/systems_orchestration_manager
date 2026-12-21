@@ -74,6 +74,30 @@ fn git(root: &PathBuf, words: &[&str]) -> (bool, String, String) {
     }
 }
 
+fn git_as(root: &PathBuf, words: &[&str], name: &str, email: &str) -> (bool, String, String) {
+    let output = Command::new("git")
+        .arg("-C")
+        .arg(root)
+        .args(words)
+        .env("GIT_AUTHOR_NAME", name)
+        .env("GIT_AUTHOR_EMAIL", email)
+        .env("GIT_COMMITTER_NAME", name)
+        .env("GIT_COMMITTER_EMAIL", email)
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR")
+        .env_remove("GIT_WORK_TREE")
+        .env_remove("GIT_INDEX_FILE")
+        .output();
+    match output {
+        Ok(done) => (
+            done.status.success(),
+            String::from_utf8_lossy(&done.stdout).to_string(),
+            String::from_utf8_lossy(&done.stderr).to_string(),
+        ),
+        Err(error) => (false, String::new(), format!("{error}")),
+    }
+}
+
 fn head_of(root: &PathBuf, reference: &str) -> String {
     let (ok, stdout, _) = git(root, &["rev-parse", "--verify", reference]);
     if ok {
@@ -151,11 +175,12 @@ fn classify_merge_failure(stderr: &str) -> &'static str {
     }
 }
 
-/// `devkit-example merge --branch <branch> --from <ref> --worktree <path> --ticket <id> --proof <envelope>`.
+/// `devkit-example merge --branch <branch> --from <ref> --worktree <path> --ticket <id> --proof <envelope> --name <name> --email <address>`.
 ///
 /// The target must be a branch, and it is never `main`. A conflict aborts the merge and refuses
-/// `merge-blocked-by-conflict`, so a half-merged tree is not left behind.
-pub fn merge_branch(branch: &str, from: &str, worktree: &str, ticket: &str, proof: &str) -> Value {
+/// `merge-blocked-by-conflict`, so a half-merged tree is not left behind. The caller's name and
+/// address are required and set both author and committer on the merge commit.
+pub fn merge_branch(branch: &str, from: &str, worktree: &str, ticket: &str, proof: &str, name: &str, email: &str) -> Value {
     if branch.is_empty() || branch == "HEAD" || branch == "-" {
         return json!({ "held": false, "refusal": "merge-target-not-a-branch",
             "detail": format!("`{branch}` is not a branch name"), "ticket": ticket });
@@ -172,6 +197,13 @@ pub fn merge_branch(branch: &str, from: &str, worktree: &str, ticket: &str, proo
         return json!({ "held": false, "refusal": "merge-target-not-a-branch",
             "detail": format!("{from} is the branch itself"), "ticket": ticket });
     }
+    let (author_name, author_email) = match crate::gate::resolve_identity("", name, email, "") {
+        Ok(pair) => pair,
+        Err(mut refusal) => {
+            refusal["ticket"] = json!(ticket);
+            return refusal;
+        }
+    };
     let claim = format!("merge|{worktree}|{from}|{branch}|{ticket}");
     if let Err(code) = proof_over(&claim, proof) {
         return json!({ "held": false, "refusal": code, "claim": claim, "ticket": ticket });
@@ -201,7 +233,7 @@ pub fn merge_branch(branch: &str, from: &str, worktree: &str, ticket: &str, proo
     }
     let old_head = head_of(&candidate, "HEAD");
     let message = format!("Merge {from} into {branch} ({ticket})");
-    let (ok, stdout, stderr) = git(&candidate, &["merge", "--no-ff", from, "-m", &message]);
+    let (ok, stdout, stderr) = git_as(&candidate, &["merge", "--no-ff", from, "-m", &message], &author_name, &author_email);
     if !ok {
         let code = classify_merge_failure(&stderr);
         if code == "merge-blocked-by-conflict" {
@@ -213,8 +245,9 @@ pub fn merge_branch(branch: &str, from: &str, worktree: &str, ticket: &str, proo
     }
     let new_head = head_of(&candidate, "HEAD");
     json!({ "held": true, "branch": branch, "from": from, "worktree": worktree,
-        "old_head": old_head, "new_head": new_head, "refusal": Value::Null,
-        "stdout": stdout, "stderr": stderr, "ticket": ticket })
+        "old_head": old_head, "new_head": new_head,
+        "author_name": author_name, "author_email": author_email,
+        "refusal": Value::Null, "stdout": stdout, "stderr": stderr, "ticket": ticket })
 }
 
 /// The suite cases for the two verbs. Each refusal is proved by calling the verb, not by a note.
@@ -237,14 +270,14 @@ pub fn guards() -> Vec<(bool, &'static str, String)> {
         format!("origin said {}", code_of(&no_proof)),
     ));
 
-    let head = merge_branch("HEAD", "origin/main", "", ticket, "");
+    let head = merge_branch("HEAD", "origin/main", "", ticket, "", "", "");
     rows.push((
         code_of(&head) == "merge-target-not-a-branch",
         "a-merge-target-that-is-not-a-branch-is-refused",
         format!("HEAD said {}", code_of(&head)),
     ));
 
-    let main = merge_branch("main", "origin/main", "", ticket, "");
+    let main = merge_branch("main", "origin/main", "", ticket, "", "", "");
     rows.push((
         code_of(&main) == "merge-would-touch-main",
         "a-merge-into-main-is-refused",
@@ -263,6 +296,34 @@ pub fn guards() -> Vec<(bool, &'static str, String)> {
         none == "merge-failed",
         "a-merge-that-fails-for-another-reason-is-named",
         format!("a plain failure said {none}"),
+    ));
+
+    let no_author = merge_branch("ruan/branch", "origin/main", "C:/office/lives/ruan/wt", ticket, "", "", "");
+    rows.push((
+        code_of(&no_author) == "commit-author-absent",
+        "a-merge-without-a-caller-identity-is-refused",
+        format!("no identity said {}", code_of(&no_author)),
+    ));
+
+    let no_email = merge_branch("ruan/branch", "origin/main", "C:/office/lives/ruan/wt", ticket, "", "Ruan", "");
+    rows.push((
+        code_of(&no_email) == "commit-author-absent",
+        "a-merge-without-a-caller-address-is-refused",
+        format!("no address said {}", code_of(&no_email)),
+    ));
+
+    let forbidden = merge_branch("ruan/branch", "origin/main", "C:/office/lives/ruan/wt", ticket, "", "Buffy", "buffy@family");
+    rows.push((
+        code_of(&forbidden) == "commit-author-forbidden",
+        "a-merge-for-buffy-is-refused",
+        format!("Buffy said {}", code_of(&forbidden)),
+    ));
+
+    let named = merge_branch("ruan/branch", "origin/main", "C:/office/lives/ruan/wt", ticket, "", "Ruan", "ruan@family");
+    rows.push((
+        code_of(&named) == "receipt-absent",
+        "a-merge-with-a-caller-identity-still-needs-its-proof",
+        format!("named Ruan said {}", code_of(&named)),
     ));
 
     rows
