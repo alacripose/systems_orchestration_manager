@@ -1,4 +1,4 @@
-# T-RUAN-0015: office working-tree changes branch and PR
+# T-RUAN-0015: office working-tree dispatch-arm selftest
 
 ## One: identity
 
@@ -44,23 +44,24 @@ NIST SP 800-218 SSDF practice: PO.5, PW.4, PW.7, RV.1
 ## Four: scope
 
 - Branch `ruan/office-working-tree` cuts from `origin/main`.
-- The branch carries the selftest row `every-listed-subcommand-has-a-dispatch-arm` in `main.rs`.
-- The branch adds the three D declarations to `scope/projects.json`.
-- The branch updates the office marker for the new source and parent.
+- The branch carries the selftest row `every-listed-subcommand-has-a-dispatch-arm` in `orchestration-devkit/src/main.rs`.
+- The branch keeps its ticket and three probe evidence files.
+- The branch drops the three `office-main-proof` declarations from `orchestration-devkit/scope/projects.json`.
+- The branch drops the `orchestration-devkit/devkit-marker.json` change because the marker moves on every build.
 - The commit author is `Ruan <ruan@family>`.
-- I push the branch and open a pull request for Buffy review.
+- I push the branch and keep the pull request open for Buffy review.
 - I do not merge and I do not touch `main`.
 
 ## Five: window
 
 - Project: `systems_orchestration_manager`
 - Worktree: `lives/ruan/office-working-tree`
-- Files: `orchestration-devkit/src/main.rs`, `orchestration-devkit/scope/projects.json`, `orchestration-devkit/devkit-marker.json`
-- Evidence: `probes/T-RUAN-0015/` and `tickets/T-RUAN-0015.md`
+- Files: the selftest row in `orchestration-devkit/src/main.rs` and this ticket
+- Evidence: `probes/T-RUAN-0015-gate-report.json`, `probes/T-RUAN-0015-installed-binary.json`, and `probes/T-RUAN-0015-stream-frames.json`
 - Tools: read, search, record, hash, commit, push, drift, run
 
 ## Six: acceptance
 
-- The branch carries only the named office changes on current main.
+- The branch carries only the selftest row, its ticket, and its probe evidence.
 - The commit passes the plain environment hook and runs as Ruan.
 - The branch pushes and the pull request stays open for review.
