@@ -1344,6 +1344,7 @@ fn main() {
             let mut list = false;
             let mut retire = false;
             let mut repoint = false;
+            let mut settled = false;
             let mut rest = args.iter().skip(1);
             while let Some(word) = rest.next() {
                 match word.as_str() {
@@ -1356,14 +1357,20 @@ fn main() {
                     "--reason" => reason = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     "--list" => list = true,
+                    "--settled" => settled = true,
                     other => {
                         eprintln!("scope: unknown option {other}");
-                        eprintln!("usage: devkit-example scope --declare <name> --root <path> --ticket <id> --proof <envelope> | scope --retire <name> --reason <text> --ticket <id> --proof <envelope> | scope --repoint <name> --root <live-root> --reason <text> --ticket <id> --proof <envelope> | scope --list --ticket <id>");
+                        eprintln!("usage: devkit-example scope --declare <name> --root <path> --ticket <id> --proof <envelope> | scope --retire <name> --reason <text> --ticket <id> --proof <envelope> | scope --repoint <name> --root <live-root> --reason <text> --ticket <id> --proof <envelope> | scope --list --ticket <id> | scope --settled --ticket <id>");
                         std::process::exit(2);
                     }
                 }
             }
-            let answer = if list {
+            let answer = if settled && (list || retire || repoint || !name.is_empty() || !root.is_empty() || !reason.is_empty() || !proof.is_empty()) {
+                serde_json::json!({ "held": false, "refusal": "scope-option-conflict",
+                    "detail": "--settled runs alone with --ticket" })
+            } else if settled {
+                act::scope_settled_report(&ticket)
+            } else if list {
                 act::scope_list(&ticket)
             } else if retire && repoint {
                 serde_json::json!({ "held": false, "refusal": "scope-option-conflict",
