@@ -1,0 +1,13 @@
+{
+  "ticket": "T-SABLE-0007",
+  "main_commit": "bc862e9186c08aab608ddbb78cf83d0732b66714",
+  "main_short": "bc862e91",
+  "door_call_rev_parse": "git rev-parse bc862e91",
+  "door_call_tree": "git show bc862e91:logs/authority",
+  "entries_listed": 105,
+  "files_scanned": 109,
+  "old_row_digests_checked": 196,
+  "same_name_hits": 0,
+  "same_digest_hits": 0,
+  "answer": "none"
+}
