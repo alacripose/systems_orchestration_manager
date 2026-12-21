@@ -11,8 +11,8 @@
     "table": "turns",
     "merge_rule": "live row wins for an id in live; newest pre-purge backup supplies ids missing from live"
   },
-  "pull_count": 3,
-  "last_pull_at": "2026-12-21T11:49:48.703Z",
+  "pull_count": 4,
+  "last_pull_at": "2026-12-21T12:14:00.721Z",
   "counts": {
     "turn_lines": 356,
     "unique_turn_ids": 356,
@@ -428,15 +428,15 @@
   ],
   "last_pull": {
     "schema": "marlowe-watch.pull/1",
-    "pull": 3,
-    "at": "2026-12-21T11:49:48.703Z",
+    "pull": 4,
+    "at": "2026-12-21T12:14:00.721Z",
     "command": "node lives/ruan/marlowe-watch/probes/marlowe-watch/pull.mjs",
     "source_db": {
       "live": {
         "path": "/srv/basement-chat/data/chat.db",
-        "blake3": "blake3:a2f0f40eb77c65d1d74ac068c37d140f56172d5d8c444ee6e72d508287628232",
-        "bytes": 44662784,
-        "modified": "2026-12-21 04:44:51.995935990 -0700"
+        "blake3": "blake3:567b29f76fd0b76a81e1885d5d77d19c4cdbc3c13af2fd7232ef93125d0f4c5a",
+        "bytes": 44679168,
+        "modified": "2026-12-21 05:13:01.503302196 -0700"
       },
       "backup": {
         "path": "/srv/basement-chat/data/backups/chat.db.before-probe-purge-20261217T210620Z",
