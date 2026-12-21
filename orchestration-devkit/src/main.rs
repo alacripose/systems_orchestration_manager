@@ -172,6 +172,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(page::selftest());
     // The scope register has two guards of its own, each proved by its own plant.
     rows.extend(act::scope_guards());
+    rows.extend(act::agents_mark_guards());
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
     rows.extend(routes::guards());
@@ -390,8 +391,8 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 68] = [
-    "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
+      const ARM_NAMES: [&str; 69] = [
+    "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "read", "record", "remove", "remove-list",
@@ -483,7 +484,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 68] = [
+      const VERBS: [&str; 69] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -509,6 +510,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "issue",
     "server",
     "scope",
+    "agents-mark",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -923,6 +925,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("read", &["--path", "--ticket", "--raw", "--life", "--offset", "--limit"]),
     ("list", &["--path", "--ticket", "--raw"]),
     ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
+    ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -1382,6 +1385,31 @@ fn main() {
             } else {
                 act::scope_declare(&name, &root, &ticket, &proof)
             };
+            println!("{}", answer);
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("agents-mark") => {
+            let mut root = String::new();
+            let mut date = String::new();
+            let mut reason = String::new();
+            let mut pointer = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--root" => root = rest.next().cloned().unwrap_or_default(),
+                    "--date" => date = rest.next().cloned().unwrap_or_default(),
+                    "--reason" => reason = rest.next().cloned().unwrap_or_default(),
+                    "--pointer" => pointer = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("agents-mark: unknown option {other}");
+                        eprintln!("usage: devkit-example agents-mark --root <name> --date <date> --reason <text> --pointer <text> --ticket <id>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = act::agents_mark(&root, &date, &reason, &pointer, &ticket);
             println!("{}", answer);
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
