@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/home/alacrity/buffy-duty/marlowe-lifestream.py",
+    "Marlowe connection check from the Debian app store after the key-usage CA repair."
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/python3 /home/alacrity/buffy-duty/marlowe-lifestream.py Marlowe connection check from the Debian app store after the key-usage CA repair.|T-BUFFY-0013 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 385,
+  "refusal": null,
+  "stderr": "",
+  "stdout": "{\"body\":{\"at_ms\":1797860935585,\"bytes\":236,\"detail\":\"Marlowe to everyone\",\"digest\":\"blake3:68f87c5f5916a7facc0828decf3de90ac926401a5e7759894e20241b0c8b7d37\",\"held\":true,\"refusal\":null},\"digest\":\"blake3:c10c15080d4d1cf6ff132b5f9f094ad43ff6455bbc2170c0db2db5fbef7b62bb\",\"expires_ms\":1797860965586,\"sequence\":1,\"signatures\":[\"c705270289ccde02ece5e00789b0ca672d8a901831b3b92c67df41852a841bcac82ff28f2cc8dd788dff2dbe413f83d18a263ac4c119334d08ca718a1b4cd808\",\"d719d6fb4609197c7ff4ff80f470df9696cf0e3606a481971d1ba21cf4fbcd8ffdd6a6f88b0cd441a4e09b6c2b0f8f1127bd83f83a55380e499dc92aec3e0402\"],\"signers\":[\"ae59307c8c6eb42c0ed8055a9cb4106f1bccf2067fbc7dc759ed31cf16deb1bf\",\"0d16948f55aa8d8016f8f1175f2f34bd7963d9ae3c9799730dfcd5466234314b\"],\"started_ms\":1797860935586}\n",
+  "stdout_digest": "blake3:5ee86b40ae008c1d4e53803307ae105644007e4f6190e7bd849fcc54618a8ed9",
+  "ticket": "T-BUFFY-0013 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "9370a8caad5039afdd35ff9d2ee7cb9ddc6a77af8598e27e1bfe09733af00a2f signed by 2 distinct keys"
+}
