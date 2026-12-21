@@ -173,6 +173,8 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // The scope register has two guards of its own, each proved by its own plant.
     rows.extend(act::scope_guards());
     rows.extend(act::agents_mark_guards());
+    rows.extend(act::status_guards());
+    rows.extend(act::register_digest_guards());
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
     rows.extend(routes::guards());
@@ -391,7 +393,8 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 69] = [
+      const ARM_NAMES: [&str; 71] = [
+    "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
@@ -484,7 +487,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 69] = [
+      const VERBS: [&str; 71] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -511,6 +514,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "server",
     "scope",
     "agents-mark",
+    "register-digest",
+    "status",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -926,6 +931,8 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("list", &["--path", "--ticket", "--raw"]),
     ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
     ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
+    ("status", &["--path", "--ticket", "--page", "--page-size"]),
+    ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -2887,6 +2894,135 @@ fn main() {
             }
         }
         // **A directory listing as an act, so discovery is not a shell `ls`.**
+        Some("status") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut page: usize = 1;
+            let mut page_size: usize = act::STATUS_PAGE_SIZE;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--page" => page = rest.next().and_then(|word| word.parse().ok()).unwrap_or(0),
+                    "--page-size" => page_size = rest.next().and_then(|word| word.parse().ok()).unwrap_or(0),
+                    other => {
+                        eprintln!("status: unknown option {other}");
+                        eprintln!("usage: devkit-example status --path <repo> --ticket <id> [--page <n>] [--page-size <n>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = act::status_read(&path, &ticket, page, page_size);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("register-digest") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut check = false;
+            let mut key_a_path = String::new();
+            let mut key_b_path = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--check" => check = true,
+                    "--key-a" => key_a_path = rest.next().cloned().unwrap_or_default(),
+                    "--key-b" => key_b_path = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("register-digest: unknown option {other}");
+                        eprintln!("usage: devkit-example register-digest --path <file> --ticket <id> [--check | --key-a <seed> --key-b <seed>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            if path.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example register-digest --path <file> --ticket <id> [--check | --key-a <seed> --key-b <seed>]");
+                std::process::exit(2);
+            }
+            if check {
+                let answer = act::register_digest_check(&path, &ticket);
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                if answer["held"].as_bool() != Some(true) {
+                    std::process::exit(1);
+                }
+            } else {
+                if key_a_path.is_empty() || key_b_path.is_empty() {
+                    eprintln!("usage: devkit-example register-digest --path <file> --ticket <id> --key-a <seed> --key-b <seed>");
+                    std::process::exit(2);
+                }
+                let current = act::read(&path, &ticket);
+                if current["held"].as_bool() != Some(true) {
+                    println!("{}", serde_json::to_string_pretty(&current).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                let text = current["content"].as_str().unwrap_or("");
+                let (updated, old_digest, new_digest, changed) = match act::register_digest_candidate(text) {
+                    Ok(parts) => parts,
+                    Err(code) => {
+                        let (refusal, detail) = code.split_once(": ").unwrap_or((code.as_str(), ""));
+                        println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                            "held": false, "refusal": refusal, "detail": detail,
+                            "path": current["path"], "ticket": ticket,
+                        })).unwrap_or_default());
+                        std::process::exit(1);
+                    }
+                };
+                if !changed {
+                    println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                        "held": true, "refusal": null, "check": "register-digest-check",
+                        "path": current["path"], "old_digest": old_digest, "new_digest": new_digest,
+                        "changed": false, "bytes": current["bytes"], "ticket": ticket,
+                    })).unwrap_or_default());
+                } else {
+                    if let Err(frame) = window_gate(&path, &updated, &ticket, "", "", "write") {
+                        println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                            "held": false, "stage": "ratchet", "path": path,
+                            "refusal": frame["refusal"], "field": frame["field"],
+                            "measured_against": frame["measured_against"], "register": frame["register"],
+                            "detail": frame["detail"], "signatures": 0,
+                        })).unwrap_or_default());
+                        std::process::exit(1);
+                    }
+                    let claim = match act::claim_for_write(&path, &updated, &ticket) {
+                        Ok(claim) => claim,
+                        Err(code) => {
+                            eprintln!("REFUSED {code}");
+                            std::process::exit(1);
+                        }
+                    };
+                    let key_a = match signing_key(&key_a_path) {
+                        Ok(key) => key,
+                        Err(code) => {
+                            eprintln!("REFUSED {code}: key-a");
+                            std::process::exit(2);
+                        }
+                    };
+                    let key_b = match signing_key(&key_b_path) {
+                        Ok(key) => key,
+                        Err(code) => {
+                            eprintln!("REFUSED {code}: key-b");
+                            std::process::exit(2);
+                        }
+                    };
+                    let envelope = envelope::sign(&claim, &key_a, &key_b);
+                    let proof = serde_json::to_string(&envelope).unwrap_or_default();
+                    let mut answer = act::write_with_proof(&path, &updated, &ticket, &proof);
+                    answer["old_digest"] = serde_json::json!(old_digest);
+                    answer["new_digest"] = serde_json::json!(new_digest);
+                    answer["changed"] = serde_json::json!(true);
+                    answer["check"] = serde_json::json!("register-digest-write");
+                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    if answer["held"].as_bool() != Some(true) {
+                        std::process::exit(1);
+                    }
+                }
+            }
+        }
         Some("list") => {
             let mut path = String::new();
             let mut ticket = String::new();

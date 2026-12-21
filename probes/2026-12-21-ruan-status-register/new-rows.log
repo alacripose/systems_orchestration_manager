@@ -1,0 +1,7 @@
+held      status-route-refuses-a-page-size-above-the-bound refusal String("status-limit-exceeded"), requested 20001, limit 20000
+held      status-route-refuses-a-page-outside-the-range refusal String("status-page-outside"), detail String("page 0 is outside the page range; pages start at 1")
+held      status-route-pages-a-long-list-whole raw 103500 bytes, entries 1500, pages 4, first page truncated true, paged set equals direct set true
+held      register-digest-check-refuses-a-stale-pin pin changed after blake3:5ce02cca2ca7c12dc16aace40a4b5ec1726056507ae28cd5f2014cae7196b6d2; stated String("blake3:5ce02cca2ca7c12dc16aace40a4b5ec1726056507ae28cd5f2014cae7196b6d2"), computed String("blake3:4f9abdc6f810f02c90f5b1b68d24ce846d6a541dd4e4ec8f36cb8e08f6981c3e"), refusal String("register-digest-mismatch")
+held      register-digest-writes-the-line-from-the-live-file old blake3:5ce02cca2ca7c12dc16aace40a4b5ec1726056507ae28cd5f2014cae7196b6d2, new blake3:4f9abdc6f810f02c90f5b1b68d24ce846d6a541dd4e4ec8f36cb8e08f6981c3e, check held true
+held      register-digest-check-refuses-a-missing-line refusal String("register-digest-mismatch")
+337/341 held, 4 refused
