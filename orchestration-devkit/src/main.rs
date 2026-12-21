@@ -2360,6 +2360,8 @@ fn main() {
             let mut worktree = String::new();
             let mut ticket = String::new();
             let mut proof = String::new();
+            let mut name = String::new();
+            let mut email = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(word) = rest.next() {
                 match word.as_str() {
@@ -2368,14 +2370,16 @@ fn main() {
                     "--worktree" => worktree = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--name" => name = rest.next().cloned().unwrap_or_default(),
+                    "--email" => email = rest.next().cloned().unwrap_or_default(),
                     other => {
                         eprintln!("merge: unknown option {other}");
-                        eprintln!("usage: devkit-example merge --branch <branch> --from <ref> --worktree <path> --ticket <id> --proof <envelope>");
+                        eprintln!("usage: devkit-example merge --branch <branch> --from <ref> --worktree <path> --ticket <id> --proof <envelope> --name <name> --email <address>");
                         std::process::exit(2);
                     }
                 }
             }
-            let answer = sync::merge_branch(&branch, &from, &worktree, &ticket, &proof);
+            let answer = sync::merge_branch(&branch, &from, &worktree, &ticket, &proof, &name, &email);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
