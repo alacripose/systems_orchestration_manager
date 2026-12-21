@@ -28,6 +28,18 @@ Sable carries this row ticket. Sable is not Ala. Buffy relays this work.
 | Fidelity | `verbatim` for the thread and source fields. `normalized` for the row summary. |
 | GitHub issue | Opened from this ticket in `alacripose/basement-chat`. |
 
+## Open-work row
+
+| Item | Value |
+|---|---|
+| Source | `legacy-sweep/open-work.md`, held by Buffy, 16 lines |
+| Fidelity | `verbatim` for the copied row |
+| Earlier thread id | `37518f04-d4e2-4b04-8922-3dd102dd1f64` kept from the first record as correction retention |
+
+```text
+| Basement Chat (som) | Image routing repaired for hosted model via downscale 1024/q0.75; served page edited with sed, not door. Could not send a turn on 8443 (owner password). Original manga image bytes deleted with row. User must reload page. CUA/local vision path (moondream pulled 04:08) has no caller; open question whether an earlier photo turn was served by local vision. | 304e28ae, 3451E078 | none | none |
+```
+
 ## Five: ticket fields (contract clause 17)
 
 | Clause 17 item | Value |

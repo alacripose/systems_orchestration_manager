@@ -72,5 +72,11 @@ Each open legacy row now carries a door ticket. Four rows carry a new GitHub iss
 | Thread records | `probes/2026-12-15-ruan-doc-audit/office-threads.txt` |
 | Deep thread records | `probes/2026-12-15-ruan-doc-audit/office-db-deep.txt` |
 | Civilians framing source | `probes/2026-12-15-ruan-doc-audit/doc-artifact-rev5.md` |
+| Open-work register | `legacy-sweep/open-work.md`, held by Buffy, 16 lines |
+| Open-work fidelity | `verbatim` for each copied row |
+| Earlier rows | Earlier thread records and the Ruan audit remain in the record as correction retention. |
+| Sixth item | The Skydive job sent to the cua chat. |
 
-The named register path `legacy-sweep/open-work.md` was absent from the office checkout and from Debian reads. These rows come from the office thread records and the Ruan audit.
+Buffy holds the register `legacy-sweep/open-work.md` in her own store, in 16 lines. It does not live in the office tree. The five open-work rows carry the fidelity mark `verbatim`.
+
+The earlier thread records and the Ruan audit remain in the record as correction retention. The file also holds a sixth item: the Skydive job sent to the cua chat.
