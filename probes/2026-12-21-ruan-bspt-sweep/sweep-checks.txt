@@ -1,0 +1,21 @@
+T-RUAN-0027 bspt sweep and shared helper checks
+
+bspt AGENTS.md before: 32503 bytes blake3:3e25ff4be1de1766526e5d14a273b9db8f55e9aff50b3c2d502591eeac1da0f7
+bspt AGENTS.md after: 32875 bytes blake3:d77c9b658cc9fda880d9e49cd68f6c5308e41228618133952cabcb70f7de022d
+bspt register digest before: blake3:058759fae4fc5978e462ed4bfc4ef48170befce723bd55f2cbc6dc99405315ad
+bspt register digest after: blake3:aac86fc36e060895e58a73c721db6f177bc87b741772a65db28f763e42789c8e
+bspt register recompute from payload: blake3:aac86fc36e060895e58a73c721db6f177bc87b741772a65db28f763e42789c8e
+bspt line count after: 301
+bspt line 118 old fixture row: `AWSO_BSPT-main`=`<home>/Downloads/AWSO_BSPT-main`
+bspt line 140 retired mark: **Retired mark (2026-12-21):** `AWSO_BSPT-main` is retired. Reason: the downloaded snapshot is gone and no live root covers it. Pointer: T-RUAN-0025, with the fixture row above readable.
+bspt line 269 old audit row: | `AWSO_BSPT-main` | `<home>/Downloads/AWSO_BSPT-main` | `none` | py:9, js:1, sh:1 | 0 | none | ed25519, gpg, sha-256, sha256 | yes |
+bspt line 300 retired mark: **Retired mark (2026-12-21):** `AWSO_BSPT-main` is retired. Reason: the downloaded snapshot is gone and no live root covers it. Pointer: T-RUAN-0025, with the audit row above readable.
+bspt line 301 register digest: **Register digest:** `blake3:aac86fc36e060895e58a73c721db6f177bc87b741772a65db28f763e42789c8e`
+
+Search AWSO_BSPT-main in F:/Documents/bspt/AGENTS.md: held true count 4 complete true lines 118,140,269,300
+Search AWSO_BSPT-main in worktree AGENTS.md: held true count 4 complete true lines 118,140,467,498
+Scope settled report on live register: held true settled 2
+AWSO_BSPT-main: retired, receipt blake3:aa70d14b5333950525a5ba2cab26acec5288d4037e07fdb36973aaf0e1b5b247
+deadlock-tech-transcripts: retired, receipt blake3:2c9264dae151c53a6ae8d7c2cbdc612ae2af8be9e04a4f4fb73d2302e8b0a6bb
+bspt directory after: AGENTS.md 32875 bytes, artifacts, docs, prose-baseline.json 221 bytes
+Office and worktree AGENTS.md digest unchanged: blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059
