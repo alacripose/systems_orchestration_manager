@@ -1,0 +1,18 @@
+{
+  "ticket": "T-RUAN-0024",
+  "ticket_path": "tickets/T-RUAN-0024.md",
+  "ticket_digest": "blake3:757a2d4c1c7495e89deeb4225da0e6a819fc06406dca9e008e02b27cd61f7fad",
+  "gate": "F:/Documents/prose-fundamentals/tools/family_prose_gate.py",
+  "gate_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "gate_script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "gate_root": "probes/2026-12-21-ruan-contour-probes/gate",
+  "gate_root_note": "holds a byte-identical copy of tickets/T-RUAN-0024.md and pr-body.md with the same ticket digest",
+  "writer_dry_run_changed": false,
+  "writer_dry_run_pr_body_changed": false,
+  "state": "pass",
+  "floor": 1,
+  "findings": 0,
+  "capped": false,
+  "stdout_digest": "blake3:a7fa8839d64b52432987b67a175149aaec7dd1ae4ae4c11f5218790765d18664"
+}
