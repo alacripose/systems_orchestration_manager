@@ -1,0 +1,2 @@
+group=collision rows=98 head=blake3:51f7f793f1c85a677f47f3500db43649fcca8f7ecf0bc5fd0a1e694ec7bc9655 first_break=none head_check=mismatch(row-count chain=98 stored=97)
+group=breach rows=98 head=blake3:ce04530093611e41c83d18b7588afc30daf9a7a38d4f225a8a13189d66c5e8c0 first_break=none head_check=mismatch(head-digest computed=blake3:ce04530093611e41c83d18b7588afc30daf9a7a38d4f225a8a13189d66c5e8c0 stored=blake3:ce04530093611e41c83d18b7588afc30daf9a7a38d4f225a8a13189d66c5e8c1)
