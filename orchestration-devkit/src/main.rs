@@ -699,6 +699,30 @@ fn window_door_rows() -> Vec<(bool, &'static str, String)> {
         "the-window-verb-refuses-without-the-interactive-flag",
         format!("exit {:?}, stderr {}", window.status.code(), window_said.lines().next().unwrap_or("")),
     ));
+    // Every name in the list must have its own dispatch arm in this file. This is the row that would
+    // have caught `language` on 2026-12-13: the arm was in the source and the shipped binary refused the
+    // word, because a cargo build had been failing at manifest load and nobody compared binary to source.
+    // A static scan, not a run: executing the verbs blocks on those that read stdin.
+    // The source compiled into this binary, so the scan does not depend on the working directory the
+    // door happens to be run from. `code_only` is wrong here: it blanks string literals, and the arm
+    // marker IS a literal (`Some("verify")`), so the raw text is what this row reads.
+    let code = include_str!("main.rs");
+    let mut undispatched: Vec<&str> = Vec::new();
+    for verb in VERBS.iter() {
+        let marker = format!("Some(\"{verb}\")");
+        if !code.contains(&marker) {
+            undispatched.push(verb);
+        }
+    }
+    rows.push((
+        undispatched.is_empty(),
+        "every-listed-subcommand-has-a-dispatch-arm",
+        if undispatched.is_empty() {
+            format!("{} listed verbs all carry a Some(\"..\") arm in this source", VERBS.len())
+        } else {
+            format!("listed but no dispatch arm: {}", undispatched.join(", "))
+        },
+    ));
     rows
 }
 
