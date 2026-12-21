@@ -1,0 +1,9 @@
+{
+  "ticket": "T-SABLE-0007",
+  "rows": [
+    {"kind": "collision", "path": "logs/authority/2026-12-21-sable-collision-098-temp-sable-gate.jsonl", "file_digest": "blake3:a9747b6c4c442c3dcd7a2d1fc0f5e3f867b6fb9dc1fb8604eb2c3bc29b350800", "signed_claim_digest": "2d122827f832a74aefe1dec2d8d2d6e0ce84714aede1dad6f17f391b072fc40a"},
+    {"kind": "breach", "path": "logs/authority/2026-12-21-sable-breach-098-temp-sable-gate.jsonl", "file_digest": "blake3:9b8406808f8cb9c253e2491e991a4101b5e86c4de51bb12e36d27a72f17bc9a7", "signed_claim_digest": "15b0fd66ccf043b6b8b7242228ef450740f3c938ca8c68caaf12f479e728e826"},
+    {"kind": "collision", "path": "logs/authority/2026-12-21-sable-collision-099-office-probe-local-writes.jsonl", "file_digest": "blake3:1420261b0da60d3ab983b4fb35eca2029fe998da349a22866e29976dad221f18", "signed_claim_digest": "1117e9af48d9245f3599e4b743e50e88a05883e1cfeb13df1a68d4286e18096e"},
+    {"kind": "breach", "path": "logs/authority/2026-12-21-sable-breach-099-office-probe-local-writes.jsonl", "file_digest": "blake3:73a20e20a1f53b22333501d049b6ecf850278180e1ab80a1ce472fd844abbaae", "signed_claim_digest": "9cb486f367f0e2ddf39fbb8069fab1e63aedc983d7e0dc3066b2b0e71d270a8f"}
+  ]
+}

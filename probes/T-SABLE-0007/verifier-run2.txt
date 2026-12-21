@@ -1,2 +1,4 @@
-group=collision rows=98 head=blake3:51f7f793f1c85a677f47f3500db43649fcca8f7ecf0bc5fd0a1e694ec7bc9655 first_break=none head_check=match
-group=breach rows=98 head=blake3:ce04530093611e41c83d18b7588afc30daf9a7a38d4f225a8a13189d66c5e8c0 first_break=none head_check=match
+group=collision pass=row_integrity rows=100 first_mismatch=none
+group=collision pass=chain rows=100 head=blake3:197d1700aad663ec094938703307db3311a336d293b419cd3b7fb00206ab8553 first_break=none head_check=match
+group=breach pass=row_integrity rows=100 first_mismatch=none
+group=breach pass=chain rows=100 head=blake3:6054f0085434f2194c8a763b82297130399d92e2bcb89ffe8c211df0923bd155 first_break=none head_check=match
