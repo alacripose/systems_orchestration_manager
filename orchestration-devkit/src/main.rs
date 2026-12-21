@@ -1340,24 +1340,38 @@ fn main() {
             let mut root = String::new();
             let mut proof = String::new();
             let mut ticket = String::new();
+            let mut reason = String::new();
             let mut list = false;
+            let mut retire = false;
+            let mut repoint = false;
             let mut rest = args.iter().skip(1);
             while let Some(word) = rest.next() {
                 match word.as_str() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--declare" => name = rest.next().cloned().unwrap_or_default(),
+                    "--retire" => { retire = true; name = rest.next().cloned().unwrap_or_default(); }
+                    "--repoint" => { repoint = true; name = rest.next().cloned().unwrap_or_default(); }
                     "--root" => root = rest.next().cloned().unwrap_or_default(),
+                    "--live-root" => root = rest.next().cloned().unwrap_or_default(),
+                    "--reason" => reason = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     "--list" => list = true,
                     other => {
                         eprintln!("scope: unknown option {other}");
-                        eprintln!("usage: devkit-example scope --declare <name> --root <path> --ticket <id> --proof <envelope> | scope --list --ticket <id>");
+                        eprintln!("usage: devkit-example scope --declare <name> --root <path> --ticket <id> --proof <envelope> | scope --retire <name> --reason <text> --ticket <id> --proof <envelope> | scope --repoint <name> --root <live-root> --reason <text> --ticket <id> --proof <envelope> | scope --list --ticket <id>");
                         std::process::exit(2);
                     }
                 }
             }
             let answer = if list {
                 act::scope_list(&ticket)
+            } else if retire && repoint {
+                serde_json::json!({ "held": false, "refusal": "scope-option-conflict",
+                    "detail": "name one outcome: --retire or --repoint" })
+            } else if retire {
+                act::scope_settle(&name, "retire", "", &reason, &ticket, &proof)
+            } else if repoint {
+                act::scope_settle(&name, "repoint", &root, &reason, &ticket, &proof)
             } else {
                 act::scope_declare(&name, &root, &ticket, &proof)
             };
