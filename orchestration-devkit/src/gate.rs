@@ -172,6 +172,180 @@ fn refused(code: &str, detail: &str) -> Value {
     json!({ "held": false, "code": code, "refusal": code, "detail": detail })
 }
 
+/// The family roster: the authority for a civilian's commit identity.
+pub const ROSTER: &str = "orchestration-devkit/roster.json";
+
+fn author_row_email(key: &str, email: &str) -> String {
+    let email = email.trim();
+    if email.is_empty() {
+        format!("{key}@family")
+    } else {
+        email.to_string()
+    }
+}
+
+fn forbidden_identity(name: &str, email: &str) -> Option<(&'static str, String)> {
+    let lower_name = name.trim().to_lowercase();
+    let lower_email = email.trim().to_lowercase();
+    let ghost = lower_name == "buffy" || lower_name == "ala"
+        || lower_email.starts_with("buffy@") || lower_email.starts_with("ala@");
+    if ghost {
+        return Some(("commit-author-forbidden",
+            format!("{name} <{email}> is a forbidden identity; name the committing civilian")));
+    }
+    None
+}
+
+/// One author row: `{"key":"<slug>","name":"<Name>","email":"<optional>"}`.
+/// A missing email comes from the row's own key as `<key>@family`.
+fn parse_author_row(value: &Value, source: &str) -> Result<(String, String, String), String> {
+    let key = value.get("key").and_then(Value::as_str).unwrap_or("").trim().to_lowercase();
+    let name = value.get("name").and_then(Value::as_str).unwrap_or("").trim().to_string();
+    if key.is_empty() || name.is_empty() {
+        return Err(format!("{source} is not an author row with key and name"));
+    }
+    if !key.chars().all(|ch| ch.is_ascii_lowercase() || ch.is_ascii_digit() || ch == '-') {
+        return Err(format!("{source} has an invalid key {key}"));
+    }
+    let email = author_row_email(&key, value.get("email").and_then(Value::as_str).unwrap_or(""));
+    if !email.contains('@') || email.contains('<') || email.contains('>')
+        || email.chars().any(char::is_whitespace) {
+        return Err(format!("{source} has an invalid email {email}"));
+    }
+    Ok((key, name, email))
+}
+
+fn roster_row(civilian: &str) -> Result<Option<(String, String, String)>, String> {
+    let wanted = civilian.trim().to_lowercase();
+    if wanted.is_empty() {
+        return Ok(None);
+    }
+    let path = Path::new(crate::act::office()).join(ROSTER);
+    let text = std::fs::read_to_string(&path)
+        .map_err(|error| format!("{}: {error}", path.display()))?;
+    let value: Value = serde_json::from_str(&text)
+        .map_err(|error| format!("{}: {error}", path.display()))?;
+    let rows = value.get("members").and_then(Value::as_array)
+        .ok_or_else(|| format!("{}: no members array", path.display()))?;
+    for row in rows {
+        let key = row.get("key").and_then(Value::as_str).unwrap_or("").trim();
+        let name = row.get("name").and_then(Value::as_str).unwrap_or("").trim();
+        if key.eq_ignore_ascii_case(&wanted) || name.eq_ignore_ascii_case(&wanted) {
+            return parse_author_row(row, &format!("roster row for {wanted}")).map(Some);
+        }
+    }
+    Ok(None)
+}
+
+fn resolve_author_row(source: &str) -> Result<(String, String, String), String> {
+    let trimmed = source.trim();
+    if trimmed.is_empty() {
+        return Err("author row is empty".to_string());
+    }
+    if trimmed.starts_with('{') {
+        let value: Value = serde_json::from_str(trimmed)
+            .map_err(|error| format!("inline author row: {error}"))?;
+        return parse_author_row(&value, "inline author row");
+    }
+    if let Ok(Some(row)) = roster_row(trimmed) {
+        return Ok(row);
+    }
+    let path = if Path::new(trimmed).is_absolute() {
+        PathBuf::from(trimmed)
+    } else {
+        Path::new(crate::act::office()).join(trimmed)
+    };
+    let text = std::fs::read_to_string(&path)
+        .map_err(|error| format!("{}: {error}", path.display()))?;
+    let content = text.trim();
+    if content.starts_with('{') {
+        let value: Value = serde_json::from_str(content)
+            .map_err(|error| format!("{}: {error}", path.display()))?;
+        return parse_author_row(&value, trimmed);
+    }
+    for line in content.lines() {
+        let line = line.trim();
+        if line.is_empty() {
+            continue;
+        }
+        let value: Value = serde_json::from_str(line)
+            .map_err(|error| format!("{}: {error}", path.display()))?;
+        return parse_author_row(&value, trimmed);
+    }
+    Err(format!("{}: author row is empty", path.display()))
+}
+
+/// Resolve the commit identity. The author row is authority. With no row, both flags must be explicit.
+/// Refusal names: `commit-author-row-unreadable`, `commit-author-row-mismatch`,
+/// `commit-author-absent`, `commit-author-forbidden`.
+pub fn resolve_identity(civilian: &str, name: &str, email: &str, author_row: &str)
+    -> Result<(String, String), Value> {
+    let name = name.trim();
+    let email = email.trim();
+    let explicit = !name.is_empty() || !email.is_empty();
+    let row = if !author_row.trim().is_empty() {
+        match resolve_author_row(author_row) {
+            Ok(row) => Some(row),
+            Err(detail) => return Err(refused("commit-author-row-unreadable", &detail)),
+        }
+    } else if !civilian.trim().is_empty() {
+        match roster_row(civilian) {
+            Ok(row) => row,
+            Err(detail) => return Err(refused("commit-author-row-unreadable", &detail)),
+        }
+    } else {
+        None
+    };
+    let (author, mail) = match row {
+        Some((key, row_name, row_email)) => {
+            if !civilian.trim().is_empty()
+                && !key.eq_ignore_ascii_case(civilian.trim())
+                && !row_name.eq_ignore_ascii_case(civilian.trim()) {
+                return Err(refused("commit-author-row-mismatch",
+                    &format!("author row names {row_name} <{row_email}>, not the committing civilian {civilian}")));
+            }
+            if explicit {
+                let name_ok = name.is_empty() || name.eq_ignore_ascii_case(&row_name);
+                let email_ok = email.is_empty() || email.eq_ignore_ascii_case(&row_email);
+                if !name_ok || !email_ok {
+                    return Err(refused("commit-author-row-mismatch",
+                        &format!("author row names {row_name} <{row_email}>, but --name/--email give {name} <{email}>")));
+                }
+            }
+            (row_name, row_email)
+        }
+        None => {
+            if name.is_empty() || email.is_empty() {
+                let missing = match (name.is_empty(), email.is_empty()) {
+                    (true, true) => "no --name and no --email",
+                    (true, false) => "no --name",
+                    (_ , true) => "no --email",
+                    (false, false) => "no identity",
+                };
+                return Err(refused("commit-author-absent",
+                    &format!("{missing}, and no author row names the committing civilian; a commit author is never guessed")));
+            }
+            (name.to_string(), email.to_string())
+        }
+    };
+    if let Some((code, detail)) = forbidden_identity(&author, &mail) {
+        return Err(refused(code, &detail));
+    }
+    Ok((author, mail))
+}
+
+fn civilian_from_path(root: &Path) -> String {
+    let root_text = root.to_string_lossy().replace('\\', "/");
+    let office = crate::act::office().replace('\\', "/");
+    let prefix = format!("{}/lives/", office.trim_end_matches('/'));
+    if let Some(rest) = root_text.strip_prefix(&prefix) {
+        if let Some(first) = rest.split('/').next() {
+            return first.to_string();
+        }
+    }
+    String::new()
+}
+
 /// The claim a commit signs: the exact string `commit` compares.
 pub fn claim_for_commit(root: &str, message_digest: &str, ticket: &str) -> String {
     format!("commit|{root}|{message_digest}|{ticket}")
@@ -233,10 +407,16 @@ pub fn commit(
     name: &str,
     email: &str,
     stage: &[String],
+    author_row: &str,
 ) -> Value {
     let root = match repo_root(path, ticket) {
         Ok(root) => root,
         Err(refusal) => return refused("repo-not-a-repository", &refusal),
+    };
+    let civilian = civilian_from_path(&root);
+    let (author, mail) = match resolve_identity(&civilian, name, email, author_row) {
+        Ok(pair) => pair,
+        Err(frame) => return frame,
     };
     if message.trim().is_empty() {
         return refused("commit-message-absent", "a commit needs a message");
@@ -293,13 +473,13 @@ pub fn commit(
         add_args.push("--");
         add_args.extend(stage.iter().map(String::as_str));
     }
-    let (add_exit, add_out, add_err) = run_git(&root, &add_args, name, email);
+    let (add_exit, add_out, add_err) = run_git(&root, &add_args, &author, &mail);
     if add_exit != Some(0) {
         return json!({ "held": false, "code": "git-add-failed", "refusal": "git-add-failed",
                        "detail": add_err.lines().rev().take(2).collect::<Vec<_>>().join(" "),
                        "exit": add_exit, "stdout": add_out, "stderr": add_err });
     }
-    let staged = run_git(&root, &["diff", "--cached", "--name-only"], name, email);
+    let staged = run_git(&root, &["diff", "--cached", "--name-only"], &author, &mail);
     let staged_count = staged.1.lines().filter(|line| !line.trim().is_empty()).count();
     // **A commit carries only the paths its caller names.** One tree and one index serve several session chats, so an
     // index that still holds another session's staged paths would sweep them into this commit and hand the prose hook
@@ -317,7 +497,7 @@ pub fn commit(
                 "extra": foreign,
                 "named": named,
                 "staged": staged_count,
-                "head": run_git(&root, &["rev-parse", "HEAD"], name, email).1.trim(),
+                "head": run_git(&root, &["rev-parse", "HEAD"], &author, &mail).1.trim(),
                 "root": root_text,
             });
         }
@@ -327,14 +507,14 @@ pub fn commit(
                        "detail": "git add staged no change, so there is nothing to commit", "root": root_text });
     }
     let (commit_exit, commit_out, commit_err) =
-        run_git(&root, &["commit", "-m", message], name, email);
+        run_git(&root, &["commit", "-m", message], &author, &mail);
     if commit_exit != Some(0) {
         return json!({ "held": false, "code": "git-commit-failed", "refusal": "git-commit-failed",
                        "detail": commit_err.lines().rev().take(3).collect::<Vec<_>>().join(" "),
                        "exit": commit_exit, "stdout": commit_out, "stderr": commit_err,
                        "staged": staged_count, "root": root_text });
     }
-    let head = run_git(&root, &["rev-parse", "HEAD"], name, email)
+    let head = run_git(&root, &["rev-parse", "HEAD"], &author, &mail)
         .1
         .trim()
         .to_string();
@@ -347,6 +527,9 @@ pub fn commit(
         "head": head,
         "message_digest": digest,
         "claim": claim,
+        "author": author,
+        "author_email": mail,
+        "author_row": author_row,
         "verified": verified,
         "signers": envelope.signers.len(),
         "add": { "exit": add_exit, "stderr_digest": format!("blake3:{}", blake3::hash(add_err.as_bytes()).to_hex()) },

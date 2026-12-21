@@ -111,6 +111,10 @@ pub fn commit(name: &str, message: &str, ticket: &str, proof: &str, author: &str
     if message.trim().is_empty() {
         return refused("life-message-absent", "a commit needs a message");
     }
+    let (author, email) = match crate::gate::resolve_identity(name, author, email, author_row) {
+        Ok(pair) => pair,
+        Err(frame) => return frame,
+    };
     let digest = format!("blake3:{}", blake3::hash(message.as_bytes()).to_hex());
     let claim = claim_for_life_commit(name, &digest, ticket);
     if let Err(frame) = envelope_over(&claim, proof) { return frame; }
@@ -251,6 +255,34 @@ pub fn selftest() -> Vec<Value> {
     rows.push(json!({ "held": wrong_row["refusal"] == "carrier-without-author-row",
         "check": "a-carrier-whose-row-does-not-name-the-writer-is-refused",
         "answered": wrong_row["refusal"] }));
+    // Commit identity: no silent default. An absent identity and a row that names another civilian refuse by name.
+    let absent_identity = crate::gate::resolve_identity("", "", "", "");
+    let absent_code = absent_identity.as_ref().err()
+        .and_then(|frame| frame["refusal"].as_str()).unwrap_or("").to_string();
+    rows.push(json!({ "held": absent_code == "commit-author-absent",
+        "check": "commit-identity-refuses-absent-flags-without-author-row",
+        "answered": absent_code }));
+    let row_identity = crate::gate::resolve_identity("ruan", "", "", "");
+    let resolved = match row_identity {
+        Ok((author, mail)) => format!("{author} <{mail}>"),
+        Err(_) => String::new(),
+    };
+    rows.push(json!({ "held": resolved == "Ruan <ruan@family>",
+        "check": "commit-identity-uses-the-roster-row-naming-the-civilian",
+        "answered": resolved }));
+    let wrong_civilian = crate::gate::resolve_identity("ruan", "", "",
+        "{\"key\":\"maren\",\"name\":\"Maren\",\"email\":\"maren@family\"}");
+    let wrong_code = wrong_civilian.as_ref().err()
+        .and_then(|frame| frame["refusal"].as_str()).unwrap_or("").to_string();
+    rows.push(json!({ "held": wrong_code == "commit-author-row-mismatch",
+        "check": "commit-identity-refuses-an-author-row-that-names-another-civilian",
+        "answered": wrong_code }));
+    let forbidden = crate::gate::resolve_identity("", "Buffy", "buffy@family", "");
+    let forbidden_code = forbidden.as_ref().err()
+        .and_then(|frame| frame["refusal"].as_str()).unwrap_or("").to_string();
+    rows.push(json!({ "held": forbidden_code == "commit-author-forbidden",
+        "check": "commit-identity-refuses-a-forbidden-ghost-identity",
+        "answered": forbidden_code }));
     rows
 }
 
