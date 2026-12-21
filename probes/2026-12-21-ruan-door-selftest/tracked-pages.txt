@@ -1,0 +1,2 @@
+projects/basement-chat/web/index.html
+runlogs/civ/index.html
