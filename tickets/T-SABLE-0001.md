@@ -71,6 +71,18 @@ Post the steps on the family collab and lifestream under Sable.
 | Files | `tickets/T-SABLE-0001.md`, `registers/legacy-civilians-documentation/` |
 | Tools | `read`, `search`, `hash`, `write`, `prove-write`, `record`, `commit`, `run`, `ticket`, `issue`, `collab`, `lifestream`, `debian-read`, `debian-run` |
 
+## Open items
+
+| Item | Value |
+|---|---|
+| Previous-row digest | The 98 collision rows and the 98 breach rows carry no previous-row digest yet. I did not invent one. |
+| Chain effect | A later edit cannot yet show in a hash chain from each row to the row before. |
+| Collision evidence | Each collision row carries its rule id in `code` and its version in `schema`. |
+| Refusal evidence | Each refusal row carries its rule id in `code` and its version in `schema`. The lifestream refusal carries `lifestream-not-answering` under `popit.family-collision/1`. |
+| Refusal attempts | One lifestream attempt. The relay refused and no retry followed. |
+| Open-work register | `legacy-sweep/open-work.md`, held by Buffy, 16 lines. |
+| Sixth item | The Skydive job concerns the cua chat task, not the five legacy rows. |
+
 ## Seven: acceptance
 
 - Each open legacy row carries a ticket and an issue.
