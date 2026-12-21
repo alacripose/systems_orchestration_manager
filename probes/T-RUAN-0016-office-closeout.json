@@ -1,0 +1,99 @@
+{
+  "ticket": "T-RUAN-0016",
+  "project": "systems_orchestration_manager",
+  "branch": "ruan/office-door-merged",
+  "worktree": "lives/ruan/office-door-merged",
+  "base_commit": "de91b6233394763d778ceca5e90d9e4f483beb84",
+  "build": {
+    "door_program": "build-family",
+    "door_run_held": true,
+    "door_run_exit": 0,
+    "manifest": "F:/Documents/systems_orchestration_manager/lives/ruan/office-door-merged/orchestration-devkit/Cargo.toml",
+    "target_dir": "F:/Documents/systems_orchestration_manager/lives/ruan/build/target",
+    "built_binary": "lives/ruan/build/target/release/devkit-example.exe",
+    "built_binary_digest": "blake3:a90af0b027b63b07a8596354948ef7373e159ad3ed01ee882379db0b30ce5bd4"
+  },
+  "install": {
+    "installed_binary": "orchestration-devkit/target/release/devkit-example.exe",
+    "installed_binary_digest": "blake3:a90af0b027b63b07a8596354948ef7373e159ad3ed01ee882379db0b30ce5bd4",
+    "door_write": "prove-write",
+    "door_write_held": true,
+    "door_write_bytes": 6716928,
+    "door_write_claim": "write|F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\target\\release\\devkit-example.exe|blake3:a90af0b027b63b07a8596354948ef7373e159ad3ed01ee882379db0b30ce5bd4|T-RUAN-0013 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+    "door_write_verified": "d1b857830598cf65a8f6c2b55537cd98352a739ec9fa92bd40ee5a4c6196f238 signed by 2 distinct keys",
+    "installed_bare_exit": 1,
+    "subcommand_count": 68,
+    "subcommands": ["verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device", "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp", "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan", "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish", "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream", "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "merge", "language", "endpoint", "ticket", "issue", "server", "scope"]
+  },
+  "marker": {
+    "path": "lives/ruan/build/devkit-marker-office-working.json",
+    "digest": "blake3:e94043f178b1e50a3717871026f8d0c29ea65419252f49a81585499157b93f45",
+    "bytes": 816,
+    "parent_commit": "de91b6233394763d778ceca5e90d9e4f483beb84",
+    "door_digest": "blake3:a90af0b027b63b07a8596354948ef7373e159ad3ed01ee882379db0b30ce5bd4",
+    "source_digest": "blake3:d558c453f94b0a366b0ec6e49c5a7512a7c464f4d57c03fd82ff9cb0dba232d5",
+    "emitted_at": "2026-12-21T05:38:56Z",
+    "signers": 2,
+    "drift_check_held": true,
+    "drift_check_detail": "the parent commit, the door bytes and the source all match the marker"
+  },
+  "selftest": {
+    "door_binary": "orchestration-devkit/target/release/devkit-example.exe",
+    "wall_clock_limit_seconds": 90,
+    "stdin": "/dev/null",
+    "exit_code": 1,
+    "stopped": false,
+    "blocked_rows": [],
+    "held_count": 303,
+    "total_count": 318,
+    "refused_count": 15,
+    "groups_seen": 28,
+    "target_row": {
+      "state": "held",
+      "name": "every-listed-subcommand-has-a-dispatch-arm",
+      "text": "68 listed verbs all carry a Some(\"..\") arm in this source"
+    },
+    "refused_by_check": {
+      "a-pinned-page-in-the-repo-holds": 9,
+      "every-pinned-page-in-the-repo-holds": 1,
+      "a-family-page-on-disk-is-audited": 3,
+      "every-family-page-on-disk-holds": 1,
+      "a-declared-root-that-does-not-exist-fails": 1
+    },
+    "side_effect_restored": "Selftest incremented orchestration-devkit/evidence/patterns.txt from 122 to 123. I restored that file to HEAD in the worktree and the office root."
+  },
+  "missing_routes_coverage": {
+    "found_missing_today": ["push", "issue", "lifestream", "collab", "debian-write"],
+    "earlier_source_gap": "language",
+    "dispatch_arm_row_covers_all_listed": true,
+    "runtime_rows_for_each_missing_route": false,
+    "note": "The new row statically checks every listed verb against the compiled source. It does not execute push, issue, lifestream, collab, or language. Selftest has direct refusal rows for debian-write."
+  },
+  "branch_cleanup": {
+    "deleted_branch": "ruan/main-checkout-hook-proof",
+    "deleted_head": "dcf42167d5269ee46b5503ceabfd72404817ff94",
+    "deleted_verify_absent": true,
+    "office_root_branch": "fbdh-002-desk-session-collab-origin",
+    "office_root_head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+    "office_root_staged_count": 10,
+    "office_root_staged_paths": [
+      "probes/relay-2026-12-12/.gitignore",
+      "probes/relay-2026-12-12/README.md",
+      "probes/relay-2026-12-12/authorized_keys",
+      "probes/relay-2026-12-12/endpoint.json",
+      "probes/relay-2026-12-12/install-sshd.ps1",
+      "probes/relay-2026-12-12/proof.md",
+      "probes/relay-2026-12-12/scope.json",
+      "probes/relay-2026-12-12/sshd_config",
+      "probes/relay-2026-12-12/start-relay.ps1",
+      "tickets/RELAY-0001.md"
+    ]
+  },
+  "ticket_gate": {
+    "ticket_digest": "blake3:a316755e9d4a9d14b9ed00a198cf57843580b81ed122f0d13e57650fd6c449c1",
+    "writer_changed": false,
+    "gate_state": "pass",
+    "gate_findings": 0,
+    "gate_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
+  }
+}
