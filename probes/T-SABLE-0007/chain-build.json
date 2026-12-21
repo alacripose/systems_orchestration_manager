@@ -1,0 +1,35 @@
+{
+  "ticket": "T-SABLE-0007",
+  "order": "(at, id) ascending",
+  "genesis": "blake3:0000000000000000000000000000000000000000000000000000000000000000",
+  "separator": "LF byte 0x0A",
+  "formula": "digest = blake3(prev_digest + \"\n\" + canonical_row_text)",
+  "files": {
+    "2026-12-21-sable-collision-prev-digest-chain.jsonl": {
+      "bytes": 25730,
+      "lines": 98
+    },
+    "2026-12-21-sable-collision-prev-digest-chain-head.json": {
+      "bytes": 520,
+      "lines": 11
+    },
+    "2026-12-21-sable-breach-prev-digest-chain.jsonl": {
+      "bytes": 25436,
+      "lines": 98
+    },
+    "2026-12-21-sable-breach-prev-digest-chain-head.json": {
+      "bytes": 514,
+      "lines": 11
+    }
+  },
+  "groups": {
+    "collision": {
+      "rows": 98,
+      "head": "blake3:51f7f793f1c85a677f47f3500db43649fcca8f7ecf0bc5fd0a1e694ec7bc9655"
+    },
+    "breach": {
+      "rows": 98,
+      "head": "blake3:ce04530093611e41c83d18b7588afc30daf9a7a38d4f225a8a13189d66c5e8c0"
+    }
+  }
+}

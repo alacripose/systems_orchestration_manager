@@ -1,0 +1,11 @@
+{
+  "chain_file": "logs/authority/2026-12-21-sable-breach-prev-digest-chain.jsonl",
+  "digest_formula": "digest = blake3(prev_digest + \"\n\" + canonical_row_text)",
+  "genesis": "blake3:0000000000000000000000000000000000000000000000000000000000000000",
+  "group": "breach",
+  "head_digest": "blake3:ce04530093611e41c83d18b7588afc30daf9a7a38d4f225a8a13189d66c5e8c0",
+  "order": "(at, id) ascending",
+  "row_count": 98,
+  "schema": "popit.family-collision-prev-digest-chain-head/1",
+  "separator": "LF byte 0x0A"
+}

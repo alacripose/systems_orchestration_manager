@@ -1,0 +1,11 @@
+{
+  "chain_file": "logs/authority/2026-12-21-sable-collision-prev-digest-chain.jsonl",
+  "digest_formula": "digest = blake3(prev_digest + \"\n\" + canonical_row_text)",
+  "genesis": "blake3:0000000000000000000000000000000000000000000000000000000000000000",
+  "group": "collision",
+  "head_digest": "blake3:51f7f793f1c85a677f47f3500db43649fcca8f7ecf0bc5fd0a1e694ec7bc9655",
+  "order": "(at, id) ascending",
+  "row_count": 98,
+  "schema": "popit.family-collision-prev-digest-chain-head/1",
+  "separator": "LF byte 0x0A"
+}
