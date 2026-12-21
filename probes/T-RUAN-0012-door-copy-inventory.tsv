@@ -1,0 +1,105 @@
+finding	digest	path	note
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/buffy/enrichment-main/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/buffy/enrichment-main/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/buffy/phone-repair/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/buffy/phone-repair/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/buffy/routines-app/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/buffy/routines-app/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/buffy/skydive-mcp-main/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/buffy/skydive-mcp-main/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:4458eeedb7b2a6fca76156186f85d6b72615c026e8867f9f35bb043120e2f458	lives/buffy/skydive-mcp-tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/buffy/skydive-mcp-tree/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/buffy/t-prose-0005/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/buffy/t-prose-0005/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:fdc43e0b6326f49420d091f300ddddfd058cd448d6773bd671fa4740856994b9	lives/buffy/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:86423ac68b93e0cea2ceabda1b153198ea8a577f7298b2b8e55010b66e5210a1	lives/ember/build/two-machine-target/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:af93932cddd54e7b56924a14f97f8845a275a7dc74566b495521c0938e6223e3	lives/ember/build/two-machine-target/release/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:fa788ac1ac24ef1ac78a7e787b646ea2e7a4e34a648ba8296c97ef037d1b1d67	lives/ember/gate-0043/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/ember/gate-0043/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:4f7192043881da8491c617cb32cded45eaff6d8f1109be57fa0fb1e0a284acbd	lives/ember/gate-tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:31306659b29564347be221943e60f2ee2a192f49cbeb1bb84f68e1b6961dd22a	lives/ember/gate-tree/orchestration-devkit/target/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:31306659b29564347be221943e60f2ee2a192f49cbeb1bb84f68e1b6961dd22a	lives/ember/gate-tree/orchestration-devkit/target/release/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/ember/gate-tree/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:43f8a3d756069d3a72d0c1eca0ae82a45ef78ccb3e7a6d00e1caf44c7d77b445	lives/ember/gate-tree/target/branch39/release/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/ember/pr60/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:0d1731b24d8dd2ad2ef5c9c976783589479f3898053274681730f88a77d7641b	lives/ember/prose-0014/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/ember/prose-0014/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/ember/prose-fix/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:ba77e78f820ba5e26320ea7c0416ca171218eb744b0d75f67424b13826413a83	lives/ember/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:2a3fb26e4d7bbe66b583ae6a3116bc0441fa0bc9a6fdbead3264c704a9ce69bf	lives/ember/tree/orchestration-devkit/target/release/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/ember/two-machine-receipts/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:55c8b991e391185f5373aaf4652f89dc68cc59ba0eca0b8c81fa86f1ceedf876	lives/ember/two-machine/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:8ef76721c4bf53bd9fa88bc0994ccfa52caf73d03ae44547e6e5d5bc30b04115	lives/ember/two-machine/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:92ddfd40d63b07e45f6e780ab8e980fa15e9e942b4d08f77297fd1012f761f65	lives/maren-office-program-table/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/maren-office-program-table/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:a6c4997ea84b83de786a5689cf57f276ed4e42d5a8419e4b30bd879e7a9c8478	lives/nell/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:0d1731b24d8dd2ad2ef5c9c976783589479f3898053274681730f88a77d7641b	lives/orla-office/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/orla/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:0d1731b24d8dd2ad2ef5c9c976783589479f3898053274681730f88a77d7641b	lives/quill/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/rook/hypergrill-1-2/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:0d1731b24d8dd2ad2ef5c9c976783589479f3898053274681730f88a77d7641b	lives/ruan-contract-6/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-1/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-10/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-11/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-12/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-2/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-3/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-4/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-5/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-6/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-7/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-8/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-fast-9/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-kill-1/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-kill-2/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-open-a/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-open-b/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-open-c/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-q-1/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-q-2/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-q-3/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-t-1/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-t-2/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-t-3/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-u-1/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-u-2/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:9fd8fcd696e9a91e608c36051b11682ddececf45f11f51e58f668658f3826096	lives/ruan-u-3/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:0d1731b24d8dd2ad2ef5c9c976783589479f3898053274681730f88a77d7641b	lives/ruan/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:0d1731b24d8dd2ad2ef5c9c976783589479f3898053274681730f88a77d7641b	lives/t-popit-0010/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:08f7dbeda22dfedf6acd3daa6f1bb2774bdd5026756626253f4731290a9c7dd7	lives/tamsin/build-ci-baseline/release/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:a8319d406a198ab6624aa30ac51b1f348fe649b501785f33269575b2dab43f37	lives/tamsin/build/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:db4e5f7b7c2bb37a6914bb985b4060709e1584c2e704c8c4f91c5ca43c8681af	lives/tamsin/build/release/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/tamsin/ci-baseline-tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:4458eeedb7b2a6fca76156186f85d6b72615c026e8867f9f35bb043120e2f458	lives/tamsin/door-gaps-tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/tamsin/door-gaps-tree/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:3ea7ca70ed81e71f89c7dd608796ad654f2dc0234588f2c236f1d2b058af7e8c	lives/tamsin/door-routes-tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/tamsin/door-routes-tree/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/tamsin/hook-pin-tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:da118e8d4a120ba721f551a29c72be4a7ca97ff9b80baa25fd5d9dcd77dab066	lives/tamsin/identity-proof-tree/orchestration-devkit/src/main.rs	source copy without the default
+clean	blake3:b3637ca8eefbcd6b93e629c636efa506e0cf79e38e843f1a99a4f8fa142f5441	lives/tamsin/identity-tree/orchestration-devkit/src/main.rs	source copy without the default
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/tamsin/roster-tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/tamsin/skill-scope-tree/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/tamsin/skills-tree/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+default	blake3:a6c4997ea84b83de786a5689cf57f276ed4e42d5a8419e4b30bd879e7a9c8478	lives/tamsin/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:6265d4425958439349e999c2a0f39cbdf596a88ce80af52d6766d3d81bfebf2e	lives/verity/door-routes-tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+clean	blake3:34a9e4b210a1a4cdc94bc1ebb6ff8b9a8a98863891284b175f06c5111ad35484	lives/verity/door-routes-tree/runlogs/publish/devkit-example/src/main.rs	source copy without the default
+clean	blake3:2167267a48d7a3e281e9a8c4b0460be05177f561d440b1d49cee0cf6941e5883	lives/verity/tree/orchestration-devkit/src/main.rs	source copy without the default
+default	blake3:1a3a4a44e3d03cc442e3024ba12e557cf0433543d6f1fa9487740d71edaf4bf1	lives/wren/build/release/devkit-example.exe	compiled door copy carries default identity bytes (buffy@ present)
+default	blake3:0d1731b24d8dd2ad2ef5c9c976783589479f3898053274681730f88a77d7641b	lives/wren/tree/orchestration-devkit/src/main.rs	source copy carries the Buffy default
+default	blake3:fe3b347188890b5a0a968afbca72cd1397172832f7d3805281cf6c0c031a74a6	orchestration-devkit/src/main.rs	left alone: office working source; running lives use office door
+default	blake3:c9aabefc0e050fc1a4757d4013df87ac644706c9afa61bf04591c358f38e5669	orchestration-devkit/target/release/devkit-example.exe	left alone: office door binary; running lives use office door
+default	blake3:dfdaf7fa4480ce321a1b43adf05eee915027ed5ddf6c587527b5d9a1ab31d91f	lives/tamsin/identity-reads/main.rs	left alone: outside orchestration-devkit pattern; carries Buffy default
+default	sha256:594e229e26ad7f27eb40d06679f6363feb73b11a549049265fb93a795f5b3179	D:/office-main-proof/orchestration-devkit/src/main.rs	installed mount source copy; left alone
+default	sha256:ab7d3dcbc66d4df061795ed54b5577d19d6d83da5c92099ea213a796489821a7	D:/office-main-proof2/orchestration-devkit/src/main.rs	installed mount source copy; left alone
+default	sha256:cec94524e09768d1da1914845dfa2579c7df10f206d2818813472193013e66a6	D:/office-main-proof3/orchestration-devkit/src/main.rs	installed mount source copy; left alone
+default	sha256:2e3fe2f2dfe4d01eca33e882f0e797637adf328d1d7ca52270f4a0ef714e235b	D:/office-main-target/release/devkit-example.exe	installed mount binary; left alone
+default	sha256:770a2cc964be782242ebc24ed802fe8f7e1894c85ec01519fc04e5e40a0c66be	D:/office-main-target2/release/devkit-example.exe	installed mount binary; left alone
+default	sha256:7da0fc2d88dbec96fb70d74be1deff31d2f2481e6c36ed2dbcccb8185e7f7461	D:/office-main-target3/release/devkit-example.exe	installed mount binary; left alone
+default	sha256:b2ef677031f7a3cc2a1c58f2e0a9a4133b7172dbc5c701ee022d08fa5d5dbc4a	D:/orla-life-target/release/devkit-example.exe	installed mount binary; left alone
+default	sha256:409efd091c85cd7f798a0b05b3f512f54474530f44ed95712a37fc70a031e383	D:/systems_orchestration_manager/office-main-target/devkit-example.exe	installed mount binary; left alone
+default	sha256:409efd091c85cd7f798a0b05b3f512f54474530f44ed95712a37fc70a031e383	D:/systems_orchestration_manager/office-main-target/release/devkit-example.exe	installed mount binary; left alone
+default	sha256:b5db10850da60e7ce7c295c386d521220a52339a49f6398d15935203c5e1ede6	D:/systems_orchestration_manager/ruan-life-tree/release/devkit-example.exe	installed mount binary; left alone
+clean	blake3:c6853b103dc4df50c4c4fb64a48559a944b060d6380a336bee7666bb1b138964	lives/ruan/door-commit-identity/orchestration-devkit/src/main.rs	changed copy on branch ruan/door-commit-identity
+clean	blake3:ad0aeb398711d4ad2545afe3cd2f8b13a178763bb846a25bab16210a83396119	lives/ruan/door-commit-identity/orchestration-devkit/src/gate.rs	changed copy on branch ruan/door-commit-identity
+clean	blake3:0f9e85e0a6565643cddf4b6214c404cfec0fe3e186964a534ea9e96de7a97532	lives/ruan/door-commit-identity/orchestration-devkit/src/life_more.rs	changed copy on branch ruan/door-commit-identity
+clean	blake3:98f4bdb11eb352dd9f3994facb1cdb47a5d410011b10c61f4b5c32985e6856ee	.scratch/ruan-commit-identity/target/release/devkit-example.exe	built branch binary with refusal guard test literal; not live office door

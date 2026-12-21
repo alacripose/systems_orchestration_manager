@@ -2081,8 +2081,8 @@ fn main() {
             let mut proof = String::new();
             let mut message = String::new();
             let mut message_file = String::new();
-            let mut name = String::from("Buffy");
-            let mut email = String::from("buffy@family");
+            let mut name = String::new();
+            let mut email = String::new();
             let mut stage: Vec<String> = Vec::new();
             let mut branch = String::new();
             let mut life = String::new();
@@ -2180,9 +2180,9 @@ fn main() {
                 }
             }
             let answer = if !worktree.is_empty() {
-                gate::commit(&worktree, &message, &ticket, &proof, &name, &email, &stage)
+                gate::commit(&worktree, &message, &ticket, &proof, &name, &email, &stage, &author_row)
             } else if life.is_empty() {
-                gate::commit(&path, &message, &ticket, &proof, &name, &email, &stage)
+                gate::commit(&path, &message, &ticket, &proof, &name, &email, &stage, &author_row)
             } else {
                 life::commit(&life, &message, &ticket, &proof, &name, &email, &stage,
                              &carrier, &carrier_email, &author_row)
