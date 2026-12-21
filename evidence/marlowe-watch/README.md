@@ -194,11 +194,15 @@ The listener alone does not complete the route. Debian still gets a TCP timeout 
 Debian probe: curl exit 28, Connection timed out after 3002 milliseconds
 ```
 
-Windows holds two enabled inbound Block rules for the installed program on Private and Public profiles:
+Windows held two enabled inbound Block rules for the installed program on Private and Public profiles.
 
-```text
-F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe
-```
+Ala ruled that those Block rules were never requested, and Ruan removed them on that ruling.
+
+The removal stands.
+
+A person who wants the Block rules back must ask Ala first.
+
+The record is at `probes/marlowe-watch/firewall-block-rules-record.md`.
 
 The narrow allow rule script is ready at:
 
@@ -217,9 +221,7 @@ profile     Private
 action      Allow
 ```
 
-Both Block rules stay as they are.
-
-The exact revert command beside the change is:
+The exact revert command for the allow rule change is:
 
 ```text
 Remove-NetFirewallRule -Name ruan-desk-stream-tcp-8842-from-debian
