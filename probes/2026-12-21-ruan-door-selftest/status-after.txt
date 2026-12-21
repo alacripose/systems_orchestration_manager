@@ -1,0 +1,1317 @@
+ M .github/workflows/ci.yml
+ M evidence/2026-12-11-register-loss/AWSO_BSPT-main.missing.tsv
+ M evidence/2026-12-11-register-loss/Community_SDK_11.missing.tsv
+ M evidence/2026-12-11-register-loss/Deadlock_Compiler_Assistant.missing.tsv
+ M evidence/2026-12-11-register-loss/Project8_Staging.missing.tsv
+ M evidence/2026-12-11-register-loss/Reduced_CSDK_10_D.missing.tsv
+ M evidence/2026-12-11-register-loss/Reduced_CSDK_10_F.missing.tsv
+ M evidence/2026-12-11-register-loss/Reduced_CSDK_10_Staging.missing.tsv
+ M evidence/2026-12-11-register-loss/Reduced_CSDK_12_D.missing.tsv
+ M evidence/2026-12-11-register-loss/Reduced_CSDK_12_Downloads.missing.tsv
+ M evidence/2026-12-11-register-loss/Reduced_CSDK_13.missing.tsv
+ M evidence/2026-12-11-register-loss/agent_god_build.missing.tsv
+ M evidence/2026-12-11-register-loss/agent_god_files.missing.tsv
+ M evidence/2026-12-11-register-loss/ala_civ_bots_prototype.missing.tsv
+ M evidence/2026-12-11-register-loss/alacripose-landing.missing.tsv
+ M evidence/2026-12-11-register-loss/brass-meridian.missing.tsv
+ M evidence/2026-12-11-register-loss/bspt.missing.tsv
+ M evidence/2026-12-11-register-loss/citadel_compiler.missing.tsv
+ M evidence/2026-12-11-register-loss/citadel_lua.missing.tsv
+ M evidence/2026-12-11-register-loss/civ_target.missing.tsv
+ M evidence/2026-12-11-register-loss/deadlock-classic.missing.tsv
+ M evidence/2026-12-11-register-loss/deadlock-model-forge.missing.tsv
+ M evidence/2026-12-11-register-loss/goose-work.missing.tsv
+ M evidence/2026-12-11-register-loss/gpui-probe.missing.tsv
+ M evidence/2026-12-11-register-loss/income-engine.missing.tsv
+ M evidence/2026-12-11-register-loss/laya-cua-agent.missing.tsv
+ M evidence/2026-12-11-register-loss/minidoc.missing.tsv
+ M evidence/2026-12-11-register-loss/mods.missing.tsv
+ M evidence/2026-12-11-register-loss/open_deadlock_core_10_D.missing.tsv
+ M evidence/2026-12-11-register-loss/open_deadlock_core_11_D.missing.tsv
+ M evidence/2026-12-11-register-loss/openlock.missing.tsv
+ M evidence/2026-12-11-register-loss/openlock_modern.missing.tsv
+ M evidence/2026-12-11-register-loss/popit-blender.missing.tsv
+ M evidence/2026-12-11-register-loss/popit-shell.missing.tsv
+ M evidence/2026-12-11-register-loss/portal_shell.missing.tsv
+ M evidence/2026-12-11-register-loss/secure-shell.missing.tsv
+ M evidence/2026-12-11-register-loss/secure_shell_v2.missing.tsv
+ M evidence/2026-12-11-register-loss/shploingus-mod-sources.missing.tsv
+ M evidence/2026-12-11-register-loss/soul-lens.missing.tsv
+ M evidence/2026-12-11-register-loss/stripe.missing.tsv
+ M evidence/2026-12-11-register-loss/summary.tsv
+ M evidence/2026-12-11-register-loss/wayfinder-hand.missing.tsv
+ M gater-state.json
+ D legacy-devkit/PINNED.json
+ D legacy-devkit/README.md
+ D legacy-devkit/__init__.py
+ D legacy-devkit/context.py
+ D legacy-devkit/debian.py
+ D legacy-devkit/dispatch.py
+ D legacy-devkit/fixtures/envelope-log.txt
+ D legacy-devkit/fixtures/inline-probe.txt
+ D legacy-devkit/fixtures/leaked-json.txt
+ D legacy-devkit/fixtures/malformed-json.txt
+ D legacy-devkit/fixtures/reasoning-bleed.txt
+ D legacy-devkit/harness.py
+ D legacy-devkit/ledger.py
+ D legacy-devkit/pin.py
+ D legacy-devkit/prose.py
+ D legacy-devkit/reproduce.py
+ D legacy-devkit/setup_baseline.py
+ D legacy-devkit/surface.py
+ D legacy-devkit/toolcalls.py
+ M orchestration-devkit/.cargo/config.toml
+ M orchestration-devkit/Cargo.lock
+ M orchestration-devkit/Cargo.toml
+ M orchestration-devkit/README.md
+ M orchestration-devkit/build-family.cmd
+ M orchestration-devkit/devkit-marker.json
+ M orchestration-devkit/evidence/act-receipts.jsonl
+ M orchestration-devkit/runlogs/stream-8742.log
+ M orchestration-devkit/scope/programs.json
+ M orchestration-devkit/scope/projects.json
+ M orchestration-devkit/src/act.rs
+ D orchestration-devkit/src/collab.rs
+ M orchestration-devkit/src/debian.rs
+ M orchestration-devkit/src/gate.rs
+ M orchestration-devkit/src/life.rs
+ M orchestration-devkit/src/life_more.rs
+ M orchestration-devkit/src/life_open.rs
+ M orchestration-devkit/src/main.rs
+ M orchestration-devkit/src/marker.rs
+ M orchestration-devkit/src/mcp.rs
+ M orchestration-devkit/src/page.rs
+ M orchestration-devkit/src/stream.rs
+ M orchestration-devkit/workspace.transcript.jsonl
+ M probes/2026-12-11-owner-source.py
+ M probes/2026-12-12-marlowe-desk/commit.out
+ M probes/2026-12-12-marlowe-desk/proof.json
+ M probes/patches/2026-12-11-probe-nolock.mjs
+ M probes/ratchet/cases.jsonl
+A  probes/relay-2026-12-12/.gitignore
+A  probes/relay-2026-12-12/README.md
+AM probes/relay-2026-12-12/authorized_keys
+AM probes/relay-2026-12-12/endpoint.json
+A  probes/relay-2026-12-12/install-sshd.ps1
+A  probes/relay-2026-12-12/proof.md
+A  probes/relay-2026-12-12/scope.json
+A  probes/relay-2026-12-12/sshd_config
+A  probes/relay-2026-12-12/start-relay.ps1
+ M projects/basement-chat/handoff/steer-2026-12-12/basement-chat-posix
+ M projects/basement-chat/probes/2026-12-10-harness-drop.md
+ M projects/basement-chat/probes/2026-12-12-steer/step1-send.mjs
+ M projects/basement-chat/server/posix/basement_chat_posix.cpp
+ M projects/basement-chat/web/index.html
+ M projects/basement-chat/web/install.html
+ M projects/basement-chat/web/pages/reset.html
+ M projects/basement-chat/web/pages/sign-in.html
+ M projects/basement-chat/web/pages/sign-up.html
+ M projects/cua_clientside_control/docs/SHOKADO.md
+ M projects/cua_clientside_control/reports/message-for-buffy.md
+ M projects/prose-audit/gate_count.py
+ M projects/swf-cell-runtime/reports/message-from-lattice.md
+ M projects/wren-desk/web/index.html
+ M runlogs/civ/index.html
+ M runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/attack_chain_edit.py
+ D runlogs/publish/_pr202_scratch/attack_chain_integrity.py
+ D runlogs/publish/_pr202_scratch/attack_crash_window.py
+ D runlogs/publish/_pr202_scratch/attack_e2e.py
+ D runlogs/publish/_pr202_scratch/attack_forge_attestation.py
+ D runlogs/publish/_pr202_scratch/attack_harness_closed.py
+ D runlogs/publish/_pr202_scratch/attack_head.py
+ D runlogs/publish/_pr202_scratch/attack_ledger_record.py
+ D runlogs/publish/_pr202_scratch/attack_lock_and_pos.py
+ D runlogs/publish/_pr202_scratch/attack_lock_coverage.py
+ D runlogs/publish/_pr202_scratch/attack_lockfile_position.py
+ D runlogs/publish/_pr202_scratch/attack_mutating_gaps.py
+ D runlogs/publish/_pr202_scratch/attack_stale_test_vacuous.py
+ D runlogs/publish/_pr202_scratch/attack_test_is_vacuous.py
+ D runlogs/publish/_pr202_scratch/attack_test_revert_lock.py
+ D runlogs/publish/_pr202_scratch/attack_torn_large.py
+ D runlogs/publish/_pr202_scratch/attack_torn_reader.py
+ D runlogs/publish/_pr202_scratch/attack_which_lock.py
+ D runlogs/publish/_pr202_scratch/chain3/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/chain3/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_PROCESSLOCK.py
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t0/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t1/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t2/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t3/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t4/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t5/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t6/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t7/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t8/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov__PROCESS_LOCK/t9/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both.py
+ D runlogs/publish/_pr202_scratch/cov_both/t0/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t0/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_both/t1/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t1/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_both/t2/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t2/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_both/t3/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t3/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_both/t4/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t4/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_both/t5/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t5/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_both/t6/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t6/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_both/t7/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t7/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_both/t8/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t8/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_both/t9/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_both/t9/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file.py
+ D runlogs/publish/_pr202_scratch/cov_file/t0/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t0/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file/t1/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t1/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file/t2/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t2/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file/t3/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t3/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file/t4/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t4/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file/t5/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t5/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file/t6/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t6/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file/t7/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t7/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file/t8/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t8/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/cov_file/t9/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/cov_file/t9/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/crash/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/crash/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/e2e_repo/probe.py
+ D runlogs/publish/_pr202_scratch/e2e_repo/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/e2e_repo/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/e2e_root/artifacts/probe.py
+ D runlogs/publish/_pr202_scratch/e2e_root/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/e2e_root/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/gutted/__init__.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/README.md
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/__init__.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/context.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/debian.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/dispatch.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/fixtures/envelope-log.txt
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/fixtures/inline-probe.txt
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/fixtures/leaked-json.txt
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/fixtures/malformed-json.txt
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/fixtures/reasoning-bleed.txt
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/harness.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/ledger.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/reproduce.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/setup_baseline.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/surface.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/test_interlock.py
+ D runlogs/publish/_pr202_scratch/gutted/cua_devkit/toolcalls.py
+ D runlogs/publish/_pr202_scratch/headtest/repair/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/headtest/repair/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/headtest/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/headtest/thr/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/headtest/thr/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/ledger_unfixed.py
+ D runlogs/publish/_pr202_scratch/lockfile_0/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/lockfile_0_3/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/lockfile_0_3/runlogs/cua-devkit/stamp.txt
+ D runlogs/publish/_pr202_scratch/lockfile_0_6/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/lockfile_0_6/runlogs/cua-devkit/stamp.txt
+ D runlogs/publish/_pr202_scratch/lockfile_10_3/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/lockfile_10_3/runlogs/cua-devkit/stamp.txt
+ D runlogs/publish/_pr202_scratch/lockfile_5000_3/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/lockfile_5000_3/runlogs/cua-devkit/stamp.txt
+ D runlogs/publish/_pr202_scratch/locklife/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/locklife/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/lockpos_10_byte/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/lockpos_5000_byte/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/lockpos_empty/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/lrtest/a.txt
+ D runlogs/publish/_pr202_scratch/lrtest/cfg.json
+ D runlogs/publish/_pr202_scratch/lrtest/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/lrtest/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/proc_race.py
+ D runlogs/publish/_pr202_scratch/rv_FIX_0/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_0/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_1/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_1/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_10/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_10/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_11/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_11/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_12/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_12/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_13/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_13/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_14/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_14/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_15/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_15/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_16/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_16/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_17/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_17/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_18/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_18/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_19/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_19/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_2/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_2/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_20/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_20/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_21/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_21/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_22/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_22/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_23/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_23/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_24/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_24/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_25/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_25/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_26/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_26/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_27/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_27/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_28/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_28/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_29/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_29/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_3/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_3/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_30/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_30/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_31/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_31/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_32/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_32/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_33/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_33/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_34/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_34/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_35/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_35/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_36/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_36/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_37/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_37/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_38/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_38/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_39/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_39/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_4/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_4/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_5/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_5/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_6/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_6/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_7/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_7/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_8/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_8/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_FIX_9/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_FIX_9/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/rv_UNF_0/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_1/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_10/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_11/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_12/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_13/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_14/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_15/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_16/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_17/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_18/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_19/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_2/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_20/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_21/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_22/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_23/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_24/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_25/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_26/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_27/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_28/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_29/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_3/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_30/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_31/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_32/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_33/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_34/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_35/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_36/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_37/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_38/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_39/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_4/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_5/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_6/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_7/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_8/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/rv_UNF_9/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/t.lock
+ D runlogs/publish/_pr202_scratch/tear_200000/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/tear_200000/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/tear_4000000/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/tear_4000000/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/tear_600/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/tear_600/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/tout/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_0/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_0/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_1/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_1/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_10/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_10/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_11/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_11/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_12/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_12/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_13/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_13/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_14/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_14/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_15/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_15/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_16/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_16/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_17/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_17/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_18/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_18/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_19/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_19/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_2/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_2/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_20/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_20/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_21/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_21/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_22/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_22/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_23/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_23/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_24/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_24/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_25/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_25/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_26/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_26/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_27/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_27/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_28/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_28/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_29/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_29/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_3/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_3/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_4/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_4/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_5/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_5/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_6/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_6/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_7/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_7/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_8/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_8/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/trial_FIXED_9/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/trial_FIXED_9/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vA_0/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_1/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_10/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_11/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_12/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_13/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_14/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_15/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_16/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_17/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_18/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_19/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_2/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_20/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_21/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_22/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_23/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_24/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_3/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_4/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_5/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_6/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_7/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_8/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vA_9/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_0/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_0/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_1/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_1/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_10/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_10/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_11/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_11/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_12/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_12/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_13/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_13/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_14/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_14/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_15/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_15/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_16/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_16/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_17/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_17/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_18/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_18/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_19/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_19/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_2/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_2/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_20/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_20/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_21/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_21/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_22/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_22/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_23/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_23/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_24/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_24/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_3/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_3/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_4/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_4/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_5/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_5/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_6/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_6/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_7/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_7/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_8/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_8/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/vB_9/runlogs/cua-devkit/ledger.jsonl
+ D runlogs/publish/_pr202_scratch/vB_9/runlogs/cua-devkit/ledger.jsonl.lock
+ D runlogs/publish/_pr202_scratch/variant_A.py
+ D runlogs/publish/_pr202_scratch/variant_B.py
+ D runlogs/publish/_pr202_scratch/why_reproduce_fails.py
+ D runlogs/publish/devkit-example/.cargo/config.toml
+ D runlogs/publish/devkit-example/.github/workflows/ci.yml
+ D runlogs/publish/devkit-example/.gitignore
+ D runlogs/publish/devkit-example/.mcp.json
+ D runlogs/publish/devkit-example/Cargo.toml
+ D runlogs/publish/devkit-example/HANDOFF.md
+ D runlogs/publish/devkit-example/LICENSE
+ D runlogs/publish/devkit-example/README.md
+ D runlogs/publish/devkit-example/evidence/AGENTS-generated.md
+ D runlogs/publish/devkit-example/evidence/COORDINATION.md
+ D runlogs/publish/devkit-example/evidence/README.md
+ D runlogs/publish/devkit-example/evidence/agents-a.md
+ D runlogs/publish/devkit-example/evidence/agents-after-a-exit.txt
+ D runlogs/publish/devkit-example/evidence/agents-after.txt
+ D runlogs/publish/devkit-example/evidence/agents-b-live.md
+ D runlogs/publish/devkit-example/evidence/agents-before-a-exit.txt
+ D runlogs/publish/devkit-example/evidence/agents-final.txt
+ D runlogs/publish/devkit-example/evidence/agents-lifecycle.txt
+ D runlogs/publish/devkit-example/evidence/archived/audit.json
+ D runlogs/publish/devkit-example/evidence/archived/binary-run2.sha256
+ D runlogs/publish/devkit-example/evidence/archived/binary-run3.sha256
+ D runlogs/publish/devkit-example/evidence/archived/build-run2.log
+ D runlogs/publish/devkit-example/evidence/archived/build-run3.log
+ D runlogs/publish/devkit-example/evidence/archived/build.log
+ D runlogs/publish/devkit-example/evidence/archived/contour.txt
+ D runlogs/publish/devkit-example/evidence/archived/mcp-checks-run1.txt
+ D runlogs/publish/devkit-example/evidence/archived/mcp-stderr-run1.txt
+ D runlogs/publish/devkit-example/evidence/archived/mcp-stderr-run2.txt
+ D runlogs/publish/devkit-example/evidence/archived/mcp-stderr-run3.txt
+ D runlogs/publish/devkit-example/evidence/archived/mcp-summary-run1.json
+ D runlogs/publish/devkit-example/evidence/archived/mcp-summary-run2.json
+ D runlogs/publish/devkit-example/evidence/archived/mcp-summary-run3.json
+ D runlogs/publish/devkit-example/evidence/archived/mcp-transcript-run1.jsonl
+ D runlogs/publish/devkit-example/evidence/archived/mcp-transcript-run2.jsonl
+ D runlogs/publish/devkit-example/evidence/archived/mcp-transcript-run3.jsonl
+ D runlogs/publish/devkit-example/evidence/archived/selftest-run1.txt
+ D runlogs/publish/devkit-example/evidence/archived/selftest-run3.txt
+ D runlogs/publish/devkit-example/evidence/archived/source-digests-run3.txt
+ D runlogs/publish/devkit-example/evidence/archived/source-digests.txt
+ D runlogs/publish/devkit-example/evidence/archived/stack.txt
+ D runlogs/publish/devkit-example/evidence/archived/tree-run2.txt
+ D runlogs/publish/devkit-example/evidence/archived/tree-run3.txt
+ D runlogs/publish/devkit-example/evidence/audit.exit
+ D runlogs/publish/devkit-example/evidence/audit.json
+ D runlogs/publish/devkit-example/evidence/binary.sha256
+ D runlogs/publish/devkit-example/evidence/build-ledger.mjs
+ D runlogs/publish/devkit-example/evidence/build-summary.mjs
+ D runlogs/publish/devkit-example/evidence/build.exit
+ D runlogs/publish/devkit-example/evidence/build.log
+ D runlogs/publish/devkit-example/evidence/claims.json
+ D runlogs/publish/devkit-example/evidence/commit.txt
+ D runlogs/publish/devkit-example/evidence/contour.exit
+ D runlogs/publish/devkit-example/evidence/contour.txt
+ D runlogs/publish/devkit-example/evidence/generated-at.txt
+ D runlogs/publish/devkit-example/evidence/git-status.txt
+ D runlogs/publish/devkit-example/evidence/handoff.jsonl
+ D runlogs/publish/devkit-example/evidence/http-refusal-scope.txt
+ D runlogs/publish/devkit-example/evidence/kit-cua-contract.txt
+ D runlogs/publish/devkit-example/evidence/ledger-head.txt
+ D runlogs/publish/devkit-example/evidence/ledger.jsonl
+ D runlogs/publish/devkit-example/evidence/mcp-requests-init.jsonl
+ D runlogs/publish/devkit-example/evidence/mcp-requests.jsonl
+ D runlogs/publish/devkit-example/evidence/mcp-run.exit
+ D runlogs/publish/devkit-example/evidence/mcp-stderr.txt
+ D runlogs/publish/devkit-example/evidence/mcp-summary.json
+ D runlogs/publish/devkit-example/evidence/mcp-transcript.jsonl
+ D runlogs/publish/devkit-example/evidence/mcp-transport.txt
+ D runlogs/publish/devkit-example/evidence/mcp-two-sessions.txt
+ D runlogs/publish/devkit-example/evidence/nvbridge-claims.txt
+ D runlogs/publish/devkit-example/evidence/nvbridge-digests.txt
+ D runlogs/publish/devkit-example/evidence/nvbridge-in-devkit.txt
+ D runlogs/publish/devkit-example/evidence/selftest.exit
+ D runlogs/publish/devkit-example/evidence/selftest.txt
+ D runlogs/publish/devkit-example/evidence/session-a.err
+ D runlogs/publish/devkit-example/evidence/session-a.exit
+ D runlogs/publish/devkit-example/evidence/session-a.jsonl
+ D runlogs/publish/devkit-example/evidence/session-b.err
+ D runlogs/publish/devkit-example/evidence/session-b.exit
+ D runlogs/publish/devkit-example/evidence/session-b.jsonl
+ D runlogs/publish/devkit-example/evidence/source-digests.txt
+ D runlogs/publish/devkit-example/evidence/stack.exit
+ D runlogs/publish/devkit-example/evidence/stack.txt
+ D runlogs/publish/devkit-example/evidence/stray.txt
+ D runlogs/publish/devkit-example/evidence/summarize.mjs
+ D runlogs/publish/devkit-example/evidence/summary.json
+ D runlogs/publish/devkit-example/evidence/token-a.txt
+ D runlogs/publish/devkit-example/evidence/token-b.txt
+ D runlogs/publish/devkit-example/evidence/tree.txt
+ D runlogs/publish/devkit-example/evidence/verify-ledger.mjs
+ D runlogs/publish/devkit-example/evidence/world-cua-act.txt
+ D runlogs/publish/devkit-example/evidence/world-http-surface.txt
+ D runlogs/publish/devkit-example/evidence/world-policy-selftest.txt
+ D runlogs/publish/devkit-example/evidence/world-refusals.txt
+ D runlogs/publish/devkit-example/evidence/world-stream-idle.txt
+ D runlogs/publish/devkit-example/evidence/world-tls.txt
+ D runlogs/publish/devkit-example/runlogs-init.txt
+ D runlogs/publish/devkit-example/runlogs-mcp.txt
+ D runlogs/publish/devkit-example/src/act.rs
+ D runlogs/publish/devkit-example/src/agents.rs
+ D runlogs/publish/devkit-example/src/chat.rs
+ D runlogs/publish/devkit-example/src/contour.rs
+ D runlogs/publish/devkit-example/src/cursor.rs
+ D runlogs/publish/devkit-example/src/envelope.rs
+ D runlogs/publish/devkit-example/src/main.rs
+ D runlogs/publish/devkit-example/src/manifest.rs
+ D runlogs/publish/devkit-example/src/mcp.rs
+ D runlogs/publish/devkit-example/src/nvbridge.rs
+ D runlogs/publish/devkit-example/src/pad.rs
+ D runlogs/publish/devkit-example/src/stack.rs
+ D runlogs/publish/devkit-example/src/stream.rs
+ D runlogs/publish/devkit-example/src/surface.rs
+ D runlogs/publish/devkit-example/src/transport.rs
+ D runlogs/publish/devkit-example/src/world.rs
+ D runlogs/publish/devkit-example/workspace.last-frame.json
+ D runlogs/publish/devkit-example/world-window.png
+ D runlogs/publish/devkit-example/world/PATH-NOT-TAKEN.md
+ D runlogs/publish/devkit-example/world/README.md
+ D runlogs/publish/devkit-example/world/bun.lock
+ D runlogs/publish/devkit-example/world/node_modules/@noble/ed25519/LICENSE
+ D runlogs/publish/devkit-example/world/node_modules/@noble/ed25519/README.md
+ D runlogs/publish/devkit-example/world/node_modules/@noble/ed25519/index.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/ed25519/index.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/ed25519/index.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/ed25519/package.json
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/LICENSE
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/README.md
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/_blake.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/_blake.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/_md.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/_md.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/_u64.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/_u64.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/argon2.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/argon2.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/blake1.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/blake1.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/blake2.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/blake2.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/blake3.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/blake3.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/eskdf.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/eskdf.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/hkdf.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/hkdf.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/hmac.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/hmac.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/index.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/index.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/legacy.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/legacy.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/package.json
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/pbkdf2.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/pbkdf2.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/scrypt.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/scrypt.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/sha2.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/sha2.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/sha3-addons.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/sha3-addons.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/sha3.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/sha3.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/_blake.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/_md.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/_u64.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/argon2.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/blake1.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/blake2.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/blake3.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/eskdf.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/hkdf.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/hmac.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/index.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/legacy.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/pbkdf2.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/scrypt.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/sha2.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/sha3-addons.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/sha3.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/utils.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/src/webcrypto.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/utils.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/utils.js
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/webcrypto.d.ts
+ D runlogs/publish/devkit-example/world/node_modules/@noble/hashes/webcrypto.js
+ D runlogs/publish/devkit-example/world/package.json
+ D runlogs/publish/devkit-example/world/public/app.bundle.js
+ D runlogs/publish/devkit-example/world/public/app.js
+ D runlogs/publish/devkit-example/world/public/index.html
+ D runlogs/publish/devkit-example/world/public/style.css
+ D runlogs/publish/devkit-example/world/screenshot-cua-2.png
+ D runlogs/publish/devkit-example/world/screenshot-cua-3.png
+ D runlogs/publish/devkit-example/world/screenshot-room.png
+ D runlogs/publish/devkit-example/world/server.log
+ D runlogs/publish/devkit-example/world/server.mjs
+ D runlogs/publish/devkit-example/world/state/chat.jsonl
+ D runlogs/publish/devkit-example/world/state/cua-check.mjs
+ D runlogs/publish/devkit-example/world/state/dev.crt
+ D runlogs/publish/devkit-example/world/state/probe.out
+ D runlogs/publish/devkit-example/world/state/world.json
+A  tickets/RELAY-0001.md
+ M tickets/VOICE-0002-response-unsigned.md
+?? .gate.json
+?? .ref.json
+?? .scratch/act-admit.json
+?? .scratch/act-fix.json
+?? .scratch/act-fix2.json
+?? .scratch/act-rows.json
+?? .scratch/act-write.json
+?? .scratch/act-write2.json
+?? .scratch/act-write3.json
+?? .scratch/act-write4.json
+?? .scratch/bind-run.out
+?? .scratch/bind-run2.out
+?? .scratch/buffy-sbox-mount/desktop-before.bmp
+?? .scratch/buffy-sbox-mount/desktop-before2.bmp
+?? .scratch/buildlife.json
+?? .scratch/buildlife2.json
+?? .scratch/c.txt
+?? .scratch/cargo-build.out
+?? .scratch/claim-ls.txt
+?? .scratch/commit-claim.txt
+?? .scratch/commit-env.json
+?? .scratch/commit2-claim.txt
+?? .scratch/commit2-env.json
+?? .scratch/commit3-claim.txt
+?? .scratch/commit3-env.json
+?? .scratch/decide.out
+?? .scratch/door-main.json
+?? .scratch/dropped-pbr-variables.json
+?? .scratch/e.json
+?? .scratch/env-ls.json
+?? .scratch/issue6-comment.md
+?? .scratch/life-claim.txt
+?? .scratch/life-env.json
+?? .scratch/life-table.json
+?? .scratch/life-table2.json
+?? .scratch/main1.json
+?? .scratch/main2.json
+?? .scratch/main3.json
+?? .scratch/main4.json
+?? .scratch/main5.json
+?? .scratch/main6.json
+?? .scratch/make_materials.mjs
+?? .scratch/mira-family-mail-backup/Cargo.lock
+?? .scratch/mira-family-mail-backup/Cargo.toml
+?? .scratch/mira-family-mail-backup/README.md
+?? .scratch/mira-family-mail-backup/src/api.rs
+?? .scratch/mira-family-mail-backup/src/commands.rs
+?? .scratch/mira-family-mail-backup/src/delivery.rs
+?? .scratch/mira-family-mail-backup/src/envelope.rs
+?? .scratch/mira-family-mail-backup/src/main.rs
+?? .scratch/mira-family-mail-backup/src/pager.rs
+?? .scratch/mira-family-mail-backup/src/roster.rs
+?? .scratch/mira-family-mail-backup/src/routes.rs
+?? .scratch/mira-family-mail-backup/src/server.rs
+?? .scratch/mira-family-mail-backup/src/store.rs
+?? .scratch/mira-family-mail-backup/src/transport.rs
+?? .scratch/mira-family-mail-issue-claim.txt
+?? .scratch/mira-family-mail-issue.md
+?? .scratch/patch_bind.mjs
+?? .scratch/porter_bind_new.py
+?? .scratch/pr-body.md
+?? .scratch/rm-claim.txt
+?? .scratch/rm-env.json
+?? .scratch/rm2.json
+?? .scratch/rm2.txt
+?? .scratch/rm3.json
+?? .scratch/rm3.txt
+?? .scratch/ruan-door-copies-digests.tsv
+?? .scratch/ruan-door-copies-list.txt
+?? .scratch/t3-envelope.txt
+?? .scratch/t3-err.txt
+?? .scratch/t3-issue-claim.txt
+?? .scratch/ticket2.json
+?? .scratch/ticket3.json
+?? README.md
+?? artifacts/receipts/2026-12-12-ember-pages-and-gates.json
+?? bGVnYWN5LWRldmtpdA==/PINNED.json
+?? bGVnYWN5LWRldmtpdA==/README.md
+?? bGVnYWN5LWRldmtpdA==/__init__.py
+?? bGVnYWN5LWRldmtpdA==/context.py
+?? bGVnYWN5LWRldmtpdA==/debian.py
+?? bGVnYWN5LWRldmtpdA==/dispatch.py
+?? bGVnYWN5LWRldmtpdA==/fixtures/envelope-log.txt
+?? bGVnYWN5LWRldmtpdA==/fixtures/inline-probe.txt
+?? bGVnYWN5LWRldmtpdA==/fixtures/leaked-json.txt
+?? bGVnYWN5LWRldmtpdA==/fixtures/malformed-json.txt
+?? bGVnYWN5LWRldmtpdA==/fixtures/reasoning-bleed.txt
+?? bGVnYWN5LWRldmtpdA==/harness.py
+?? bGVnYWN5LWRldmtpdA==/ledger.py
+?? bGVnYWN5LWRldmtpdA==/pin.py
+?? bGVnYWN5LWRldmtpdA==/prose.py
+?? bGVnYWN5LWRldmtpdA==/reproduce.py
+?? bGVnYWN5LWRldmtpdA==/setup_baseline.py
+?? bGVnYWN5LWRldmtpdA==/surface.py
+?? bGVnYWN5LWRldmtpdA==/toolcalls.py
+?? build/cargo.exe
+?? build/family-mail.exe
+?? build/family-mail.pdb
+?? build/firewall-block-event-log-v2.exe
+?? build/firewall-block-event-log-v2.pdb
+?? build/firewall-block-event-log.exe
+?? build/firewall-block-event-log.pdb
+?? build/gitleaks-base.json
+?? build/gitleaks-base.log
+?? build/gitleaks-ours.json
+?? build/gitleaks.exe
+?? build/prev-digest-chain-verify.exe
+?? build/prev-digest-chain-verify.pdb
+?? build/rustc.exe
+?? build/tamsin-identity-door/devkit-example.exe
+?? build/tamsin-identity-door/release/.cargo-artifact-lock
+?? build/tamsin-identity-door/release/.cargo-build-lock
+?? build/tamsin-identity-door/release/.cargo-lock
+?? build/tamsin-identity-door/release/.fingerprint/arrayvec-78c6aa443f2ebd6d/dep-lib-arrayvec
+?? build/tamsin-identity-door/release/.fingerprint/arrayvec-78c6aa443f2ebd6d/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/arrayvec-78c6aa443f2ebd6d/lib-arrayvec
+?? build/tamsin-identity-door/release/.fingerprint/arrayvec-78c6aa443f2ebd6d/lib-arrayvec.json
+?? build/tamsin-identity-door/release/.fingerprint/blake3-1332ac9bd616c958/dep-lib-blake3
+?? build/tamsin-identity-door/release/.fingerprint/blake3-1332ac9bd616c958/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/blake3-1332ac9bd616c958/lib-blake3
+?? build/tamsin-identity-door/release/.fingerprint/blake3-1332ac9bd616c958/lib-blake3.json
+?? build/tamsin-identity-door/release/.fingerprint/blake3-7a7af62be3ea3884/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/blake3-7a7af62be3ea3884/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/blake3-7a7af62be3ea3884/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/blake3-7a7af62be3ea3884/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/blake3-e10376c6ecf5ac02/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/blake3-e10376c6ecf5ac02/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/block-buffer-5842cba2465c3ecd/dep-lib-block_buffer
+?? build/tamsin-identity-door/release/.fingerprint/block-buffer-5842cba2465c3ecd/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/block-buffer-5842cba2465c3ecd/lib-block_buffer
+?? build/tamsin-identity-door/release/.fingerprint/block-buffer-5842cba2465c3ecd/lib-block_buffer.json
+?? build/tamsin-identity-door/release/.fingerprint/cc-a212cae932827ab0/dep-lib-cc
+?? build/tamsin-identity-door/release/.fingerprint/cc-a212cae932827ab0/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/cc-a212cae932827ab0/lib-cc
+?? build/tamsin-identity-door/release/.fingerprint/cc-a212cae932827ab0/lib-cc.json
+?? build/tamsin-identity-door/release/.fingerprint/cfg-if-b551a52ef8b9cdba/dep-lib-cfg_if
+?? build/tamsin-identity-door/release/.fingerprint/cfg-if-b551a52ef8b9cdba/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/cfg-if-b551a52ef8b9cdba/lib-cfg_if
+?? build/tamsin-identity-door/release/.fingerprint/cfg-if-b551a52ef8b9cdba/lib-cfg_if.json
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-02b5c93bc74b157a/dep-lib-constant_time_eq
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-02b5c93bc74b157a/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-02b5c93bc74b157a/lib-constant_time_eq
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-02b5c93bc74b157a/lib-constant_time_eq.json
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-2bcd3eee7c651048/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-2bcd3eee7c651048/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-2bcd3eee7c651048/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-2bcd3eee7c651048/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-fead700209458fef/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/constant_time_eq-fead700209458fef/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/cpufeatures-a0af5a101f10fe41/dep-lib-cpufeatures
+?? build/tamsin-identity-door/release/.fingerprint/cpufeatures-a0af5a101f10fe41/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/cpufeatures-a0af5a101f10fe41/lib-cpufeatures
+?? build/tamsin-identity-door/release/.fingerprint/cpufeatures-a0af5a101f10fe41/lib-cpufeatures.json
+?? build/tamsin-identity-door/release/.fingerprint/cpufeatures-db0fa9e3cad147bd/dep-lib-cpufeatures
+?? build/tamsin-identity-door/release/.fingerprint/cpufeatures-db0fa9e3cad147bd/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/cpufeatures-db0fa9e3cad147bd/lib-cpufeatures
+?? build/tamsin-identity-door/release/.fingerprint/cpufeatures-db0fa9e3cad147bd/lib-cpufeatures.json
+?? build/tamsin-identity-door/release/.fingerprint/crypto-common-a0dd78001ce2995c/dep-lib-crypto_common
+?? build/tamsin-identity-door/release/.fingerprint/crypto-common-a0dd78001ce2995c/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/crypto-common-a0dd78001ce2995c/lib-crypto_common
+?? build/tamsin-identity-door/release/.fingerprint/crypto-common-a0dd78001ce2995c/lib-crypto_common.json
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-248ddcbc5bbaf9ef/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-248ddcbc5bbaf9ef/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-aeecb7450bbbdc59/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-aeecb7450bbbdc59/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-aeecb7450bbbdc59/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-aeecb7450bbbdc59/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-cb9bfa684feebad1/dep-lib-curve25519_dalek
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-cb9bfa684feebad1/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-cb9bfa684feebad1/lib-curve25519_dalek
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-cb9bfa684feebad1/lib-curve25519_dalek.json
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-derive-ef9aba777541dea7/dep-lib-curve25519_dalek_derive
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-derive-ef9aba777541dea7/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-derive-ef9aba777541dea7/lib-curve25519_dalek_derive
+?? build/tamsin-identity-door/release/.fingerprint/curve25519-dalek-derive-ef9aba777541dea7/lib-curve25519_dalek_derive.json
+?? build/tamsin-identity-door/release/.fingerprint/devkit-example-c0abcea6147fd307/bin-devkit-example
+?? build/tamsin-identity-door/release/.fingerprint/devkit-example-c0abcea6147fd307/bin-devkit-example.json
+?? build/tamsin-identity-door/release/.fingerprint/devkit-example-c0abcea6147fd307/dep-bin-devkit-example
+?? build/tamsin-identity-door/release/.fingerprint/devkit-example-c0abcea6147fd307/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/devkit-example-c0abcea6147fd307/output-bin-devkit-example
+?? build/tamsin-identity-door/release/.fingerprint/digest-5ad10918374bed40/dep-lib-digest
+?? build/tamsin-identity-door/release/.fingerprint/digest-5ad10918374bed40/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/digest-5ad10918374bed40/lib-digest
+?? build/tamsin-identity-door/release/.fingerprint/digest-5ad10918374bed40/lib-digest.json
+?? build/tamsin-identity-door/release/.fingerprint/ed25519-0d0db7c0e6d95c89/dep-lib-ed25519
+?? build/tamsin-identity-door/release/.fingerprint/ed25519-0d0db7c0e6d95c89/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/ed25519-0d0db7c0e6d95c89/lib-ed25519
+?? build/tamsin-identity-door/release/.fingerprint/ed25519-0d0db7c0e6d95c89/lib-ed25519.json
+?? build/tamsin-identity-door/release/.fingerprint/ed25519-dalek-781f8e896191b04b/dep-lib-ed25519_dalek
+?? build/tamsin-identity-door/release/.fingerprint/ed25519-dalek-781f8e896191b04b/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/ed25519-dalek-781f8e896191b04b/lib-ed25519_dalek
+?? build/tamsin-identity-door/release/.fingerprint/ed25519-dalek-781f8e896191b04b/lib-ed25519_dalek.json
+?? build/tamsin-identity-door/release/.fingerprint/find-msvc-tools-84afc7b331960416/dep-lib-find_msvc_tools
+?? build/tamsin-identity-door/release/.fingerprint/find-msvc-tools-84afc7b331960416/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/find-msvc-tools-84afc7b331960416/lib-find_msvc_tools
+?? build/tamsin-identity-door/release/.fingerprint/find-msvc-tools-84afc7b331960416/lib-find_msvc_tools.json
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-383a747ef68cb48f/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-383a747ef68cb48f/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-85ecbfa4ac02465b/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-85ecbfa4ac02465b/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-85ecbfa4ac02465b/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-85ecbfa4ac02465b/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-bfcafc19d9b95bd5/dep-lib-generic_array
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-bfcafc19d9b95bd5/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-bfcafc19d9b95bd5/lib-generic_array
+?? build/tamsin-identity-door/release/.fingerprint/generic-array-bfcafc19d9b95bd5/lib-generic_array.json
+?? build/tamsin-identity-door/release/.fingerprint/getrandom-0166425238b32194/dep-lib-getrandom
+?? build/tamsin-identity-door/release/.fingerprint/getrandom-0166425238b32194/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/getrandom-0166425238b32194/lib-getrandom
+?? build/tamsin-identity-door/release/.fingerprint/getrandom-0166425238b32194/lib-getrandom.json
+?? build/tamsin-identity-door/release/.fingerprint/itoa-d5e65d7dd49f97ab/dep-lib-itoa
+?? build/tamsin-identity-door/release/.fingerprint/itoa-d5e65d7dd49f97ab/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/itoa-d5e65d7dd49f97ab/lib-itoa
+?? build/tamsin-identity-door/release/.fingerprint/itoa-d5e65d7dd49f97ab/lib-itoa.json
+?? build/tamsin-identity-door/release/.fingerprint/log-e896af10e0677f84/dep-lib-log
+?? build/tamsin-identity-door/release/.fingerprint/log-e896af10e0677f84/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/log-e896af10e0677f84/lib-log
+?? build/tamsin-identity-door/release/.fingerprint/log-e896af10e0677f84/lib-log.json
+?? build/tamsin-identity-door/release/.fingerprint/memchr-5190149e48a6d169/dep-lib-memchr
+?? build/tamsin-identity-door/release/.fingerprint/memchr-5190149e48a6d169/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/memchr-5190149e48a6d169/lib-memchr
+?? build/tamsin-identity-door/release/.fingerprint/memchr-5190149e48a6d169/lib-memchr.json
+?? build/tamsin-identity-door/release/.fingerprint/once_cell-deda87239ab67753/dep-lib-once_cell
+?? build/tamsin-identity-door/release/.fingerprint/once_cell-deda87239ab67753/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/once_cell-deda87239ab67753/lib-once_cell
+?? build/tamsin-identity-door/release/.fingerprint/once_cell-deda87239ab67753/lib-once_cell.json
+?? build/tamsin-identity-door/release/.fingerprint/ppv-lite86-f3bebf4fda616f80/dep-lib-ppv_lite86
+?? build/tamsin-identity-door/release/.fingerprint/ppv-lite86-f3bebf4fda616f80/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/ppv-lite86-f3bebf4fda616f80/lib-ppv_lite86
+?? build/tamsin-identity-door/release/.fingerprint/ppv-lite86-f3bebf4fda616f80/lib-ppv_lite86.json
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-75b996c0752b51c1/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-75b996c0752b51c1/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-75b996c0752b51c1/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-75b996c0752b51c1/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-956e7a2a7e59ef2e/dep-lib-proc_macro2
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-956e7a2a7e59ef2e/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-956e7a2a7e59ef2e/lib-proc_macro2
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-956e7a2a7e59ef2e/lib-proc_macro2.json
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-a07096a8d4206894/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/proc-macro2-a07096a8d4206894/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/quote-7c0e937074b8a33d/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/quote-7c0e937074b8a33d/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/quote-7c0e937074b8a33d/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/quote-7c0e937074b8a33d/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/quote-efc3d5c8ae774656/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/quote-efc3d5c8ae774656/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/quote-f1c855fd081dad4d/dep-lib-quote
+?? build/tamsin-identity-door/release/.fingerprint/quote-f1c855fd081dad4d/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/quote-f1c855fd081dad4d/lib-quote
+?? build/tamsin-identity-door/release/.fingerprint/quote-f1c855fd081dad4d/lib-quote.json
+?? build/tamsin-identity-door/release/.fingerprint/rand-b7d76688b5c57290/dep-lib-rand
+?? build/tamsin-identity-door/release/.fingerprint/rand-b7d76688b5c57290/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rand-b7d76688b5c57290/lib-rand
+?? build/tamsin-identity-door/release/.fingerprint/rand-b7d76688b5c57290/lib-rand.json
+?? build/tamsin-identity-door/release/.fingerprint/rand_chacha-ce1bf01b993a7a20/dep-lib-rand_chacha
+?? build/tamsin-identity-door/release/.fingerprint/rand_chacha-ce1bf01b993a7a20/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rand_chacha-ce1bf01b993a7a20/lib-rand_chacha
+?? build/tamsin-identity-door/release/.fingerprint/rand_chacha-ce1bf01b993a7a20/lib-rand_chacha.json
+?? build/tamsin-identity-door/release/.fingerprint/rand_core-d479db0b522d6624/dep-lib-rand_core
+?? build/tamsin-identity-door/release/.fingerprint/rand_core-d479db0b522d6624/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rand_core-d479db0b522d6624/lib-rand_core
+?? build/tamsin-identity-door/release/.fingerprint/rand_core-d479db0b522d6624/lib-rand_core.json
+?? build/tamsin-identity-door/release/.fingerprint/ring-5e8337284402727d/dep-lib-ring
+?? build/tamsin-identity-door/release/.fingerprint/ring-5e8337284402727d/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/ring-5e8337284402727d/lib-ring
+?? build/tamsin-identity-door/release/.fingerprint/ring-5e8337284402727d/lib-ring.json
+?? build/tamsin-identity-door/release/.fingerprint/ring-64ceb19e605b48d5/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/ring-64ceb19e605b48d5/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/ring-64ceb19e605b48d5/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/ring-64ceb19e605b48d5/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/ring-ffabca768ef3f3b3/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/ring-ffabca768ef3f3b3/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/rustc_version-08b3e9668f571b34/dep-lib-rustc_version
+?? build/tamsin-identity-door/release/.fingerprint/rustc_version-08b3e9668f571b34/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rustc_version-08b3e9668f571b34/lib-rustc_version
+?? build/tamsin-identity-door/release/.fingerprint/rustc_version-08b3e9668f571b34/lib-rustc_version.json
+?? build/tamsin-identity-door/release/.fingerprint/rustls-05ab8b5bb828151a/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/rustls-05ab8b5bb828151a/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/rustls-8995d89c33ec4891/dep-lib-rustls
+?? build/tamsin-identity-door/release/.fingerprint/rustls-8995d89c33ec4891/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rustls-8995d89c33ec4891/lib-rustls
+?? build/tamsin-identity-door/release/.fingerprint/rustls-8995d89c33ec4891/lib-rustls.json
+?? build/tamsin-identity-door/release/.fingerprint/rustls-afa85c05f70bd73b/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/rustls-afa85c05f70bd73b/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/rustls-afa85c05f70bd73b/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/rustls-afa85c05f70bd73b/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rustls-pemfile-faabd0ffff8c9ed3/dep-lib-rustls_pemfile
+?? build/tamsin-identity-door/release/.fingerprint/rustls-pemfile-faabd0ffff8c9ed3/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rustls-pemfile-faabd0ffff8c9ed3/lib-rustls_pemfile
+?? build/tamsin-identity-door/release/.fingerprint/rustls-pemfile-faabd0ffff8c9ed3/lib-rustls_pemfile.json
+?? build/tamsin-identity-door/release/.fingerprint/rustls-pki-types-70d84dc4bbcf971e/dep-lib-rustls_pki_types
+?? build/tamsin-identity-door/release/.fingerprint/rustls-pki-types-70d84dc4bbcf971e/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rustls-pki-types-70d84dc4bbcf971e/lib-rustls_pki_types
+?? build/tamsin-identity-door/release/.fingerprint/rustls-pki-types-70d84dc4bbcf971e/lib-rustls_pki_types.json
+?? build/tamsin-identity-door/release/.fingerprint/rustls-webpki-155330872ade8140/dep-lib-webpki
+?? build/tamsin-identity-door/release/.fingerprint/rustls-webpki-155330872ade8140/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rustls-webpki-155330872ade8140/lib-webpki
+?? build/tamsin-identity-door/release/.fingerprint/rustls-webpki-155330872ade8140/lib-webpki.json
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-03b31423498e7e70/dep-lib-rustversion
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-03b31423498e7e70/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-03b31423498e7e70/lib-rustversion
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-03b31423498e7e70/lib-rustversion.json
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-389b18cccf0c12a6/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-389b18cccf0c12a6/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-389b18cccf0c12a6/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-389b18cccf0c12a6/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-edd81b014b8c55eb/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/rustversion-edd81b014b8c55eb/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/semver-e7fa89512efd46af/dep-lib-semver
+?? build/tamsin-identity-door/release/.fingerprint/semver-e7fa89512efd46af/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/semver-e7fa89512efd46af/lib-semver
+?? build/tamsin-identity-door/release/.fingerprint/semver-e7fa89512efd46af/lib-semver.json
+?? build/tamsin-identity-door/release/.fingerprint/serde-4befa24f2ebd1f49/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/serde-4befa24f2ebd1f49/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/serde-4befa24f2ebd1f49/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/serde-4befa24f2ebd1f49/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/serde-5da982fad931e736/dep-lib-serde
+?? build/tamsin-identity-door/release/.fingerprint/serde-5da982fad931e736/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/serde-5da982fad931e736/lib-serde
+?? build/tamsin-identity-door/release/.fingerprint/serde-5da982fad931e736/lib-serde.json
+?? build/tamsin-identity-door/release/.fingerprint/serde-65ae852253195e6f/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/serde-65ae852253195e6f/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-178fc5029802c1b6/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-178fc5029802c1b6/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-6a24abd5cdaa2a7e/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-6a24abd5cdaa2a7e/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-6a24abd5cdaa2a7e/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-6a24abd5cdaa2a7e/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-b272ce6335ada522/dep-lib-serde_core
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-b272ce6335ada522/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-b272ce6335ada522/lib-serde_core
+?? build/tamsin-identity-door/release/.fingerprint/serde_core-b272ce6335ada522/lib-serde_core.json
+?? build/tamsin-identity-door/release/.fingerprint/serde_derive-40a4c06b4abacbbf/dep-lib-serde_derive
+?? build/tamsin-identity-door/release/.fingerprint/serde_derive-40a4c06b4abacbbf/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/serde_derive-40a4c06b4abacbbf/lib-serde_derive
+?? build/tamsin-identity-door/release/.fingerprint/serde_derive-40a4c06b4abacbbf/lib-serde_derive.json
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-255fa2fb4efae326/dep-lib-serde_json
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-255fa2fb4efae326/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-255fa2fb4efae326/lib-serde_json
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-255fa2fb4efae326/lib-serde_json.json
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-33090d4f9278f20d/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-33090d4f9278f20d/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-33090d4f9278f20d/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-33090d4f9278f20d/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-dcd4f4513e3ff293/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/serde_json-dcd4f4513e3ff293/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/sha2-34acc9299f069966/dep-lib-sha2
+?? build/tamsin-identity-door/release/.fingerprint/sha2-34acc9299f069966/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/sha2-34acc9299f069966/lib-sha2
+?? build/tamsin-identity-door/release/.fingerprint/sha2-34acc9299f069966/lib-sha2.json
+?? build/tamsin-identity-door/release/.fingerprint/shlex-774284f130671ede/dep-lib-shlex
+?? build/tamsin-identity-door/release/.fingerprint/shlex-774284f130671ede/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/shlex-774284f130671ede/lib-shlex
+?? build/tamsin-identity-door/release/.fingerprint/shlex-774284f130671ede/lib-shlex.json
+?? build/tamsin-identity-door/release/.fingerprint/signature-a600714c6487288d/dep-lib-signature
+?? build/tamsin-identity-door/release/.fingerprint/signature-a600714c6487288d/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/signature-a600714c6487288d/lib-signature
+?? build/tamsin-identity-door/release/.fingerprint/signature-a600714c6487288d/lib-signature.json
+?? build/tamsin-identity-door/release/.fingerprint/smallvec-16701f93cca8d17e/dep-lib-smallvec
+?? build/tamsin-identity-door/release/.fingerprint/smallvec-16701f93cca8d17e/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/smallvec-16701f93cca8d17e/lib-smallvec
+?? build/tamsin-identity-door/release/.fingerprint/smallvec-16701f93cca8d17e/lib-smallvec.json
+?? build/tamsin-identity-door/release/.fingerprint/subtle-0ec8695fe1e59beb/dep-lib-subtle
+?? build/tamsin-identity-door/release/.fingerprint/subtle-0ec8695fe1e59beb/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/subtle-0ec8695fe1e59beb/lib-subtle
+?? build/tamsin-identity-door/release/.fingerprint/subtle-0ec8695fe1e59beb/lib-subtle.json
+?? build/tamsin-identity-door/release/.fingerprint/syn-435917980ca80107/dep-lib-syn
+?? build/tamsin-identity-door/release/.fingerprint/syn-435917980ca80107/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/syn-435917980ca80107/lib-syn
+?? build/tamsin-identity-door/release/.fingerprint/syn-435917980ca80107/lib-syn.json
+?? build/tamsin-identity-door/release/.fingerprint/syn-510347cf38b278ef/dep-lib-syn
+?? build/tamsin-identity-door/release/.fingerprint/syn-510347cf38b278ef/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/syn-510347cf38b278ef/lib-syn
+?? build/tamsin-identity-door/release/.fingerprint/syn-510347cf38b278ef/lib-syn.json
+?? build/tamsin-identity-door/release/.fingerprint/typenum-e3f0c2138fb720a3/dep-lib-typenum
+?? build/tamsin-identity-door/release/.fingerprint/typenum-e3f0c2138fb720a3/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/typenum-e3f0c2138fb720a3/lib-typenum
+?? build/tamsin-identity-door/release/.fingerprint/typenum-e3f0c2138fb720a3/lib-typenum.json
+?? build/tamsin-identity-door/release/.fingerprint/unicode-ident-2e0d08e1c7483d3f/dep-lib-unicode_ident
+?? build/tamsin-identity-door/release/.fingerprint/unicode-ident-2e0d08e1c7483d3f/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/unicode-ident-2e0d08e1c7483d3f/lib-unicode_ident
+?? build/tamsin-identity-door/release/.fingerprint/unicode-ident-2e0d08e1c7483d3f/lib-unicode_ident.json
+?? build/tamsin-identity-door/release/.fingerprint/untrusted-0ff67eac619fd89c/dep-lib-untrusted
+?? build/tamsin-identity-door/release/.fingerprint/untrusted-0ff67eac619fd89c/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/untrusted-0ff67eac619fd89c/lib-untrusted
+?? build/tamsin-identity-door/release/.fingerprint/untrusted-0ff67eac619fd89c/lib-untrusted.json
+?? build/tamsin-identity-door/release/.fingerprint/version_check-0907659e93949233/dep-lib-version_check
+?? build/tamsin-identity-door/release/.fingerprint/version_check-0907659e93949233/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/version_check-0907659e93949233/lib-version_check
+?? build/tamsin-identity-door/release/.fingerprint/version_check-0907659e93949233/lib-version_check.json
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-120b0f9aa039703e/dep-lib-zerocopy
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-120b0f9aa039703e/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-120b0f9aa039703e/lib-zerocopy
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-120b0f9aa039703e/lib-zerocopy.json
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-5715b49296e992cf/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-5715b49296e992cf/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-ef85c8c18f809947/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-ef85c8c18f809947/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-ef85c8c18f809947/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/zerocopy-ef85c8c18f809947/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/zeroize-a73a16d7610cff0d/dep-lib-zeroize
+?? build/tamsin-identity-door/release/.fingerprint/zeroize-a73a16d7610cff0d/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/zeroize-a73a16d7610cff0d/lib-zeroize
+?? build/tamsin-identity-door/release/.fingerprint/zeroize-a73a16d7610cff0d/lib-zeroize.json
+?? build/tamsin-identity-door/release/.fingerprint/zmij-6472a0d5bbafc060/run-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/zmij-6472a0d5bbafc060/run-build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/zmij-8473b265a5bd2f4c/dep-lib-zmij
+?? build/tamsin-identity-door/release/.fingerprint/zmij-8473b265a5bd2f4c/invoked.timestamp
+?? build/tamsin-identity-door/release/.fingerprint/zmij-8473b265a5bd2f4c/lib-zmij
+?? build/tamsin-identity-door/release/.fingerprint/zmij-8473b265a5bd2f4c/lib-zmij.json
+?? build/tamsin-identity-door/release/.fingerprint/zmij-b6b5019f2cb5540e/build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/zmij-b6b5019f2cb5540e/build-script-build-script-build.json
+?? build/tamsin-identity-door/release/.fingerprint/zmij-b6b5019f2cb5540e/dep-build-script-build-script-build
+?? build/tamsin-identity-door/release/.fingerprint/zmij-b6b5019f2cb5540e/invoked.timestamp
+?? build/tamsin-identity-door/release/build/blake3-7a7af62be3ea3884/build-script-build.exe
+?? build/tamsin-identity-door/release/build/blake3-7a7af62be3ea3884/build_script_build-7a7af62be3ea3884.d
+?? build/tamsin-identity-door/release/build/blake3-7a7af62be3ea3884/build_script_build-7a7af62be3ea3884.exe
+?? build/tamsin-identity-door/release/build/blake3-7a7af62be3ea3884/build_script_build-7a7af62be3ea3884.pdb
+?? build/tamsin-identity-door/release/build/blake3-7a7af62be3ea3884/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/invoked.timestamp
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/aaf99da1167dd115-blake3_avx2_x86-64_windows_msvc.o
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/aaf99da1167dd115-blake3_avx512_x86-64_windows_msvc.o
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/aaf99da1167dd115-blake3_sse2_x86-64_windows_msvc.o
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/aaf99da1167dd115-blake3_sse41_x86-64_windows_msvc.o
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/blake3_avx512_assembly.lib
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/blake3_sse2_sse41_avx2_assembly.lib
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/flag_check.c
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/flag_check.obj
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/libblake3_avx512_assembly.a
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/out/libblake3_sse2_sse41_avx2_assembly.a
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/output
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/root-output
+?? build/tamsin-identity-door/release/build/blake3-e10376c6ecf5ac02/stderr
+?? build/tamsin-identity-door/release/build/constant_time_eq-2bcd3eee7c651048/build-script-build.exe
+?? build/tamsin-identity-door/release/build/constant_time_eq-2bcd3eee7c651048/build_script_build-2bcd3eee7c651048.d
+?? build/tamsin-identity-door/release/build/constant_time_eq-2bcd3eee7c651048/build_script_build-2bcd3eee7c651048.exe
+?? build/tamsin-identity-door/release/build/constant_time_eq-2bcd3eee7c651048/build_script_build-2bcd3eee7c651048.pdb
+?? build/tamsin-identity-door/release/build/constant_time_eq-2bcd3eee7c651048/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/constant_time_eq-fead700209458fef/invoked.timestamp
+?? build/tamsin-identity-door/release/build/constant_time_eq-fead700209458fef/output
+?? build/tamsin-identity-door/release/build/constant_time_eq-fead700209458fef/root-output
+?? build/tamsin-identity-door/release/build/constant_time_eq-fead700209458fef/stderr
+?? build/tamsin-identity-door/release/build/curve25519-dalek-248ddcbc5bbaf9ef/invoked.timestamp
+?? build/tamsin-identity-door/release/build/curve25519-dalek-248ddcbc5bbaf9ef/output
+?? build/tamsin-identity-door/release/build/curve25519-dalek-248ddcbc5bbaf9ef/root-output
+?? build/tamsin-identity-door/release/build/curve25519-dalek-248ddcbc5bbaf9ef/stderr
+?? build/tamsin-identity-door/release/build/curve25519-dalek-aeecb7450bbbdc59/build-script-build.exe
+?? build/tamsin-identity-door/release/build/curve25519-dalek-aeecb7450bbbdc59/build_script_build-aeecb7450bbbdc59.d
+?? build/tamsin-identity-door/release/build/curve25519-dalek-aeecb7450bbbdc59/build_script_build-aeecb7450bbbdc59.exe
+?? build/tamsin-identity-door/release/build/curve25519-dalek-aeecb7450bbbdc59/build_script_build-aeecb7450bbbdc59.pdb
+?? build/tamsin-identity-door/release/build/curve25519-dalek-aeecb7450bbbdc59/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/generic-array-383a747ef68cb48f/invoked.timestamp
+?? build/tamsin-identity-door/release/build/generic-array-383a747ef68cb48f/output
+?? build/tamsin-identity-door/release/build/generic-array-383a747ef68cb48f/root-output
+?? build/tamsin-identity-door/release/build/generic-array-383a747ef68cb48f/stderr
+?? build/tamsin-identity-door/release/build/generic-array-85ecbfa4ac02465b/build-script-build.exe
+?? build/tamsin-identity-door/release/build/generic-array-85ecbfa4ac02465b/build_script_build-85ecbfa4ac02465b.d
+?? build/tamsin-identity-door/release/build/generic-array-85ecbfa4ac02465b/build_script_build-85ecbfa4ac02465b.exe
+?? build/tamsin-identity-door/release/build/generic-array-85ecbfa4ac02465b/build_script_build-85ecbfa4ac02465b.pdb
+?? build/tamsin-identity-door/release/build/generic-array-85ecbfa4ac02465b/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/proc-macro2-75b996c0752b51c1/build-script-build.exe
+?? build/tamsin-identity-door/release/build/proc-macro2-75b996c0752b51c1/build_script_build-75b996c0752b51c1.d
+?? build/tamsin-identity-door/release/build/proc-macro2-75b996c0752b51c1/build_script_build-75b996c0752b51c1.exe
+?? build/tamsin-identity-door/release/build/proc-macro2-75b996c0752b51c1/build_script_build-75b996c0752b51c1.pdb
+?? build/tamsin-identity-door/release/build/proc-macro2-75b996c0752b51c1/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/proc-macro2-a07096a8d4206894/invoked.timestamp
+?? build/tamsin-identity-door/release/build/proc-macro2-a07096a8d4206894/output
+?? build/tamsin-identity-door/release/build/proc-macro2-a07096a8d4206894/root-output
+?? build/tamsin-identity-door/release/build/proc-macro2-a07096a8d4206894/stderr
+?? build/tamsin-identity-door/release/build/quote-7c0e937074b8a33d/build-script-build.exe
+?? build/tamsin-identity-door/release/build/quote-7c0e937074b8a33d/build_script_build-7c0e937074b8a33d.d
+?? build/tamsin-identity-door/release/build/quote-7c0e937074b8a33d/build_script_build-7c0e937074b8a33d.exe
+?? build/tamsin-identity-door/release/build/quote-7c0e937074b8a33d/build_script_build-7c0e937074b8a33d.pdb
+?? build/tamsin-identity-door/release/build/quote-7c0e937074b8a33d/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/quote-efc3d5c8ae774656/invoked.timestamp
+?? build/tamsin-identity-door/release/build/quote-efc3d5c8ae774656/output
+?? build/tamsin-identity-door/release/build/quote-efc3d5c8ae774656/root-output
+?? build/tamsin-identity-door/release/build/quote-efc3d5c8ae774656/stderr
+?? build/tamsin-identity-door/release/build/ring-64ceb19e605b48d5/build-script-build.exe
+?? build/tamsin-identity-door/release/build/ring-64ceb19e605b48d5/build_script_build-64ceb19e605b48d5.d
+?? build/tamsin-identity-door/release/build/ring-64ceb19e605b48d5/build_script_build-64ceb19e605b48d5.exe
+?? build/tamsin-identity-door/release/build/ring-64ceb19e605b48d5/build_script_build-64ceb19e605b48d5.pdb
+?? build/tamsin-identity-door/release/build/ring-64ceb19e605b48d5/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/invoked.timestamp
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/6b51893b35673cb8-constant_time_test.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/6b51893b35673cb8-cpu_intel.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/6b51893b35673cb8-crypto.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/6b51893b35673cb8-mem.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/7736c421cf8019b4-limbs.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/ab9568c5fa8def67-curve25519.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/ab9568c5fa8def67-curve25519_64_adx.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/bcf3f5d66ce5dffc-poly1305.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/d400a0202faa66d0-montgomery.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/d400a0202faa66d0-montgomery_inv.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/ee74896e12b96507-ecp_nistz.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/ee74896e12b96507-gfp_p256.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/ee74896e12b96507-gfp_p384.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/ee74896e12b96507-p256-nistz.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/ee74896e12b96507-p256.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/eef856d0cd8e20d0-aes_nohw.o
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/libring_core_0_17_14_.a
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/libring_core_0_17_14__test.a
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/ring_core_0_17_14_.lib
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/out/ring_core_0_17_14__test.lib
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/output
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/root-output
+?? build/tamsin-identity-door/release/build/ring-ffabca768ef3f3b3/stderr
+?? build/tamsin-identity-door/release/build/rustls-05ab8b5bb828151a/invoked.timestamp
+?? build/tamsin-identity-door/release/build/rustls-05ab8b5bb828151a/output
+?? build/tamsin-identity-door/release/build/rustls-05ab8b5bb828151a/root-output
+?? build/tamsin-identity-door/release/build/rustls-05ab8b5bb828151a/stderr
+?? build/tamsin-identity-door/release/build/rustls-afa85c05f70bd73b/build-script-build.exe
+?? build/tamsin-identity-door/release/build/rustls-afa85c05f70bd73b/build_script_build-afa85c05f70bd73b.d
+?? build/tamsin-identity-door/release/build/rustls-afa85c05f70bd73b/build_script_build-afa85c05f70bd73b.exe
+?? build/tamsin-identity-door/release/build/rustls-afa85c05f70bd73b/build_script_build-afa85c05f70bd73b.pdb
+?? build/tamsin-identity-door/release/build/rustls-afa85c05f70bd73b/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/rustversion-389b18cccf0c12a6/build-script-build.exe
+?? build/tamsin-identity-door/release/build/rustversion-389b18cccf0c12a6/build_script_build-389b18cccf0c12a6.d
+?? build/tamsin-identity-door/release/build/rustversion-389b18cccf0c12a6/build_script_build-389b18cccf0c12a6.exe
+?? build/tamsin-identity-door/release/build/rustversion-389b18cccf0c12a6/build_script_build-389b18cccf0c12a6.pdb
+?? build/tamsin-identity-door/release/build/rustversion-389b18cccf0c12a6/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/rustversion-edd81b014b8c55eb/invoked.timestamp
+?? build/tamsin-identity-door/release/build/rustversion-edd81b014b8c55eb/out/version.expr
+?? build/tamsin-identity-door/release/build/rustversion-edd81b014b8c55eb/output
+?? build/tamsin-identity-door/release/build/rustversion-edd81b014b8c55eb/root-output
+?? build/tamsin-identity-door/release/build/rustversion-edd81b014b8c55eb/stderr
+?? build/tamsin-identity-door/release/build/serde-4befa24f2ebd1f49/build-script-build.exe
+?? build/tamsin-identity-door/release/build/serde-4befa24f2ebd1f49/build_script_build-4befa24f2ebd1f49.d
+?? build/tamsin-identity-door/release/build/serde-4befa24f2ebd1f49/build_script_build-4befa24f2ebd1f49.exe
+?? build/tamsin-identity-door/release/build/serde-4befa24f2ebd1f49/build_script_build-4befa24f2ebd1f49.pdb
+?? build/tamsin-identity-door/release/build/serde-4befa24f2ebd1f49/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/serde-65ae852253195e6f/invoked.timestamp
+?? build/tamsin-identity-door/release/build/serde-65ae852253195e6f/out/private.rs
+?? build/tamsin-identity-door/release/build/serde-65ae852253195e6f/output
+?? build/tamsin-identity-door/release/build/serde-65ae852253195e6f/root-output
+?? build/tamsin-identity-door/release/build/serde-65ae852253195e6f/stderr
+?? build/tamsin-identity-door/release/build/serde_core-178fc5029802c1b6/invoked.timestamp
+?? build/tamsin-identity-door/release/build/serde_core-178fc5029802c1b6/out/private.rs
+?? build/tamsin-identity-door/release/build/serde_core-178fc5029802c1b6/output
+?? build/tamsin-identity-door/release/build/serde_core-178fc5029802c1b6/root-output
+?? build/tamsin-identity-door/release/build/serde_core-178fc5029802c1b6/stderr
+?? build/tamsin-identity-door/release/build/serde_core-6a24abd5cdaa2a7e/build-script-build.exe
+?? build/tamsin-identity-door/release/build/serde_core-6a24abd5cdaa2a7e/build_script_build-6a24abd5cdaa2a7e.d
+?? build/tamsin-identity-door/release/build/serde_core-6a24abd5cdaa2a7e/build_script_build-6a24abd5cdaa2a7e.exe
+?? build/tamsin-identity-door/release/build/serde_core-6a24abd5cdaa2a7e/build_script_build-6a24abd5cdaa2a7e.pdb
+?? build/tamsin-identity-door/release/build/serde_core-6a24abd5cdaa2a7e/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/serde_json-33090d4f9278f20d/build-script-build.exe
+?? build/tamsin-identity-door/release/build/serde_json-33090d4f9278f20d/build_script_build-33090d4f9278f20d.d
+?? build/tamsin-identity-door/release/build/serde_json-33090d4f9278f20d/build_script_build-33090d4f9278f20d.exe
+?? build/tamsin-identity-door/release/build/serde_json-33090d4f9278f20d/build_script_build-33090d4f9278f20d.pdb
+?? build/tamsin-identity-door/release/build/serde_json-33090d4f9278f20d/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/serde_json-dcd4f4513e3ff293/invoked.timestamp
+?? build/tamsin-identity-door/release/build/serde_json-dcd4f4513e3ff293/output
+?? build/tamsin-identity-door/release/build/serde_json-dcd4f4513e3ff293/root-output
+?? build/tamsin-identity-door/release/build/serde_json-dcd4f4513e3ff293/stderr
+?? build/tamsin-identity-door/release/build/zerocopy-5715b49296e992cf/invoked.timestamp
+?? build/tamsin-identity-door/release/build/zerocopy-5715b49296e992cf/output
+?? build/tamsin-identity-door/release/build/zerocopy-5715b49296e992cf/root-output
+?? build/tamsin-identity-door/release/build/zerocopy-5715b49296e992cf/stderr
+?? build/tamsin-identity-door/release/build/zerocopy-ef85c8c18f809947/build-script-build.exe
+?? build/tamsin-identity-door/release/build/zerocopy-ef85c8c18f809947/build_script_build-ef85c8c18f809947.d
+?? build/tamsin-identity-door/release/build/zerocopy-ef85c8c18f809947/build_script_build-ef85c8c18f809947.exe
+?? build/tamsin-identity-door/release/build/zerocopy-ef85c8c18f809947/build_script_build-ef85c8c18f809947.pdb
+?? build/tamsin-identity-door/release/build/zerocopy-ef85c8c18f809947/build_script_build.pdb
+?? build/tamsin-identity-door/release/build/zmij-6472a0d5bbafc060/invoked.timestamp
+?? build/tamsin-identity-door/release/build/zmij-6472a0d5bbafc060/output
+?? build/tamsin-identity-door/release/build/zmij-6472a0d5bbafc060/root-output
+?? build/tamsin-identity-door/release/build/zmij-6472a0d5bbafc060/stderr
+?? build/tamsin-identity-door/release/build/zmij-b6b5019f2cb5540e/build-script-build.exe
+?? build/tamsin-identity-door/release/build/zmij-b6b5019f2cb5540e/build_script_build-b6b5019f2cb5540e.d
+?? build/tamsin-identity-door/release/build/zmij-b6b5019f2cb5540e/build_script_build-b6b5019f2cb5540e.exe
+?? build/tamsin-identity-door/release/build/zmij-b6b5019f2cb5540e/build_script_build-b6b5019f2cb5540e.pdb
+?? build/tamsin-identity-door/release/build/zmij-b6b5019f2cb5540e/build_script_build.pdb
+?? build/tamsin-identity-door/release/deps/arrayvec-78c6aa443f2ebd6d.d
+?? build/tamsin-identity-door/release/deps/blake3-1332ac9bd616c958.d
+?? build/tamsin-identity-door/release/deps/block_buffer-5842cba2465c3ecd.d
+?? build/tamsin-identity-door/release/deps/cc-a212cae932827ab0.d
+?? build/tamsin-identity-door/release/deps/cfg_if-b551a52ef8b9cdba.d
+?? build/tamsin-identity-door/release/deps/constant_time_eq-02b5c93bc74b157a.d
+?? build/tamsin-identity-door/release/deps/cpufeatures-a0af5a101f10fe41.d
+?? build/tamsin-identity-door/release/deps/cpufeatures-db0fa9e3cad147bd.d
+?? build/tamsin-identity-door/release/deps/crypto_common-a0dd78001ce2995c.d
+?? build/tamsin-identity-door/release/deps/curve25519_dalek-cb9bfa684feebad1.d
+?? build/tamsin-identity-door/release/deps/curve25519_dalek_derive-ef9aba777541dea7.d
+?? build/tamsin-identity-door/release/deps/curve25519_dalek_derive-ef9aba777541dea7.dll
+?? build/tamsin-identity-door/release/deps/curve25519_dalek_derive-ef9aba777541dea7.dll.exp
+?? build/tamsin-identity-door/release/deps/curve25519_dalek_derive-ef9aba777541dea7.dll.lib
+?? build/tamsin-identity-door/release/deps/curve25519_dalek_derive-ef9aba777541dea7.pdb
+?? build/tamsin-identity-door/release/deps/devkit_example.d
+?? build/tamsin-identity-door/release/deps/devkit_example.exe
+?? build/tamsin-identity-door/release/deps/devkit_example.pdb
+?? build/tamsin-identity-door/release/deps/digest-5ad10918374bed40.d
+?? build/tamsin-identity-door/release/deps/ed25519-0d0db7c0e6d95c89.d
+?? build/tamsin-identity-door/release/deps/ed25519_dalek-781f8e896191b04b.d
+?? build/tamsin-identity-door/release/deps/find_msvc_tools-84afc7b331960416.d
+?? build/tamsin-identity-door/release/deps/generic_array-bfcafc19d9b95bd5.d
+?? build/tamsin-identity-door/release/deps/getrandom-0166425238b32194.d
+?? build/tamsin-identity-door/release/deps/itoa-d5e65d7dd49f97ab.d
+?? build/tamsin-identity-door/release/deps/log-e896af10e0677f84.d
+?? build/tamsin-identity-door/release/deps/memchr-5190149e48a6d169.d
+?? build/tamsin-identity-door/release/deps/once_cell-deda87239ab67753.d
+?? build/tamsin-identity-door/release/deps/ppv_lite86-f3bebf4fda616f80.d
+?? build/tamsin-identity-door/release/deps/proc_macro2-956e7a2a7e59ef2e.d
+?? build/tamsin-identity-door/release/deps/quote-f1c855fd081dad4d.d
+?? build/tamsin-identity-door/release/deps/rand-b7d76688b5c57290.d
+?? build/tamsin-identity-door/release/deps/rand_chacha-ce1bf01b993a7a20.d
+?? build/tamsin-identity-door/release/deps/rand_core-d479db0b522d6624.d
+?? build/tamsin-identity-door/release/deps/ring-5e8337284402727d.d
+?? build/tamsin-identity-door/release/deps/rustc_version-08b3e9668f571b34.d
+?? build/tamsin-identity-door/release/deps/rustls-8995d89c33ec4891.d
+?? build/tamsin-identity-door/rele
