@@ -1113,9 +1113,30 @@ fn main() {
             }
         }
         Some("mcp") => {
-            // The surface a second harness connects to. stdio, one JSON-RPC message per line, no network port:
-            // no listener means nothing to reach with a bare http client and nothing to expose.
-            if let Err(error) = mcp::serve() {
+            let mut http = false;
+            let mut bind = "127.0.0.1:8795".to_string();
+            let mut path = "/mcp".to_string();
+            let mut ticket = String::new();
+            let mut scope_file: Option<std::path::PathBuf> = None;
+            let mut origin: Option<String> = None;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--http" => http = true,
+                    "--bind" => bind = rest.next().cloned().unwrap_or_default(),
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--scope-file" => scope_file = rest.next().map(std::path::PathBuf::from),
+                    "--origin" => origin = rest.next().cloned(),
+                    _ => {}
+                }
+            }
+            if http {
+                if let Err(error) = mcp::mcp_http::serve(&bind, &path, &ticket, scope_file, origin) {
+                    eprintln!("refused mcp-http-failed {error}");
+                    std::process::exit(2);
+                }
+            } else if let Err(error) = mcp::serve() {
                 eprintln!("refused mcp-stdio-failed {error}");
                 std::process::exit(2);
             }
@@ -2005,6 +2026,11 @@ fn main() {
             let mut out = String::new();
             let mut ticket = String::new();
             let mut life = String::new();
+            let mut x = String::new();
+            let mut y = String::new();
+            let mut caller = String::new();
+            let mut reason = String::new();
+            let mut selected = false;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -2012,8 +2038,27 @@ fn main() {
                     "--out" => out = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--x" => x = rest.next().cloned().unwrap_or_default(),
+                    "--y" => y = rest.next().cloned().unwrap_or_default(),
+                    "--caller" => caller = rest.next().cloned().unwrap_or_default(),
+                    "--reason" => reason = rest.next().cloned().unwrap_or_default(),
+                    "--selected" => selected = true,
                     _ => {}
                 }
+            }
+            if act_kind == "halo" {
+                if x.is_empty() || y.is_empty() || caller.is_empty() || ticket.is_empty() {
+                    eprintln!("usage: devkit-example cua --act halo --x <screen x> --y <screen y> --caller <roster key> --ticket <ticket> [--reason fresh|aging|stale] [--selected] [--out <halo.bmp>]");
+                    std::process::exit(2);
+                }
+                let xv: i32 = match x.parse() { Ok(value) => value, Err(_) => { eprintln!("refused halo-x-not-integer {x}"); std::process::exit(2); } };
+                let yv: i32 = match y.parse() { Ok(value) => value, Err(_) => { eprintln!("refused halo-y-not-integer {y}"); std::process::exit(2); } };
+                let mut arguments = serde_json::json!({ "x": xv, "y": yv, "ticket": ticket, "reason": if reason.is_empty() { "fresh" } else { reason.as_str() }, "selected": selected });
+                if !out.is_empty() { arguments["out"] = serde_json::json!(out); }
+                let answer = mcp::call_for_caller(&caller, "cua_halo_move", &arguments, None);
+                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                if answer["held"].as_bool() != Some(true) { std::process::exit(1); }
+                return;
             }
             if act_kind.is_empty() || ticket.is_empty() {
                 eprintln!("usage: devkit-example cua --act shot --out <image.bmp> --ticket <id> [--life <civilian>]");
