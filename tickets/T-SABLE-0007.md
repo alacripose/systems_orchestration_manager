@@ -170,8 +170,8 @@ Sable walks each group in time order, then id order.
 
 | Group | Rows | Layer file | Head file |
 |---|---|---|---|
-| collision | 98 | `logs/authority/2026-12-21-sable-collision-prev-digest-chain.jsonl` | `logs/authority/2026-12-21-sable-collision-prev-digest-chain-head.json` |
-| breach | 98 | `logs/authority/2026-12-21-sable-breach-prev-digest-chain.jsonl` | `logs/authority/2026-12-21-sable-breach-prev-digest-chain-head.json` |
+| collision | 100 | `logs/authority/2026-12-21-sable-collision-prev-digest-chain.jsonl` | `logs/authority/2026-12-21-sable-collision-prev-digest-chain-head.json` |
+| breach | 100 | `logs/authority/2026-12-21-sable-breach-prev-digest-chain.jsonl` | `logs/authority/2026-12-21-sable-breach-prev-digest-chain-head.json` |
 
 Each head file records schema, group, genesis, order, formula, row count, head digest and chain file path.
 
@@ -191,7 +191,7 @@ It reports the row count, the head and the first break row.
 ## Eleven: acceptance
 
 - The chain layer joins each row on `id` equal to `record`.
-- The verifier reports 98 rows and one head for each group.
+- The verifier reports the measured row count and one head for each group.
 - The verifier reports no break on both runs.
 - A tampered row breaks the chain at that row.
 - A tampered head shows as a head mismatch.
@@ -199,3 +199,37 @@ It reports the row count, the head and the first break row.
 - The pinned prose gate passes over this ticket.
 - Sable pushes the branch as `Sable <sable@family>`.
 - The pull request to `main` stays open for Buffy to merge.
+
+## Twelve: follow-up for Buffy review
+
+Buffy asked for four authority rows after review of this branch.
+The rows record two acts: a temp file write and local probe writes.
+Each act has one collision row and one breach row.
+
+| Kind | Row path | File digest | Signed claim digest |
+|---|---|---|---|
+| collision | `logs/authority/2026-12-21-sable-collision-098-temp-sable-gate.jsonl` | `blake3:a9747b6c4c442c3dcd7a2d1fc0f5e3f867b6fb9dc1fb8604eb2c3bc29b350800` | `2d122827f832a74aefe1dec2d8d2d6e0ce84714aede1dad6f17f391b072fc40a` |
+| breach | `logs/authority/2026-12-21-sable-breach-098-temp-sable-gate.jsonl` | `blake3:9b8406808f8cb9c253e2491e991a4101b5e86c4de51bb12e36d27a72f17bc9a7` | `15b0fd66ccf043b6b8b7242228ef450740f3c938ca8c68caaf12f479e728e826` |
+| collision | `logs/authority/2026-12-21-sable-collision-099-office-probe-local-writes.jsonl` | `blake3:1420261b0da60d3ab983b4fb35eca2029fe998da349a22866e29976dad221f18` | `1117e9af48d9245f3599e4b743e50e88a05883e1cfeb13df1a68d4286e18096e` |
+| breach | `logs/authority/2026-12-21-sable-breach-099-office-probe-local-writes.jsonl` | `blake3:73a20e20a1f53b22333501d049b6ecf850278180e1ab80a1ce472fd844abbaae` | `9cb486f367f0e2ddf39fbb8069fab1e63aedc983d7e0dc3066b2b0e71d270a8f` |
+
+The four rows appended to the same two chains, one layer per kind.
+Both chain heads were rewritten through the door after the append.
+The old signed rows stay unedited.
+
+A door read of main commit `bc862e91` found no duplicate row.
+The tree listing under `logs/authority` covered every authority entry.
+
+A recursive scan covered every authority file and every old digest.
+Same-name hits were 0 and same-digest hits were 0.
+
+The verifier now accepts `--group collision` or `--group breach`.
+The default checks both chains.
+The output prints row integrity and chain integrity as separate passes.
+
+The head check compares row count before the head digest.
+A cut tail reports `row-count` only.
+The chain pass compares stored link against stored link and reports only the first break.
+
+The pointer note under `logs/authority` links the earlier record pull request rows to both chain layers.
+The note records that the old signed rows stay unedited.
