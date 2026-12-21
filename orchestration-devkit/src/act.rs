@@ -3614,3 +3614,462 @@ fn undeclared(value: &Value, roster: &[(String, String)]) -> Vec<(String, String
         .cloned()
         .collect()
 }
+
+// **Status through the door, whole, without the silent 100,000-character cut.**
+//
+// Git's porcelain v2 `-z` stream is parsed here, record by record, so a path with spaces or a rename's
+// original path arrives whole. The old `run` route cut stdout at 100,000 characters with no field telling
+// a caller that the tail was missing; this route captures the whole stream, pages it, and reports both
+// `truncated` and `entry_count` on every answer. A page size above the bound is refused by name rather
+// than quietly lowered.
+pub const STATUS_PAGE_SIZE: usize = 1000;
+pub const STATUS_PAGE_LIMIT: usize = 20_000;
+pub const STATUS_RAW_LIMIT: usize = 20_000_000;
+
+#[derive(Clone)]
+pub struct StatusEntry {
+    pub kind: String,
+    pub xy: String,
+    pub path: String,
+    pub orig_path: Option<String>,
+    pub short: String,
+}
+
+fn status_raw(root: &str) -> Result<Vec<u8>, String> {
+    let output = std::process::Command::new("git")
+        .arg("-C")
+        .arg(root)
+        .args(["status", "--porcelain=v2", "-z"])
+        .output()
+        .map_err(|error| format!("git did not start: {error}"))?;
+    if !output.status.success() {
+        return Err(format!(
+            "git status exited with {}: {}",
+            output.status,
+            String::from_utf8_lossy(&output.stderr).trim()
+        ));
+    }
+    Ok(output.stdout)
+}
+
+/// Parse the whole `--porcelain=v2 -z` stream into entries. Records are NUL-terminated; a rename or copy
+/// record (`2`) is followed by a second NUL-terminated original path, consumed with its record.
+pub fn status_parse_porcelain_v2(bytes: &[u8]) -> Vec<StatusEntry> {
+    let text = String::from_utf8_lossy(bytes);
+    let tokens: Vec<&str> = text.split('\0').collect();
+    let mut out: Vec<StatusEntry> = Vec::new();
+    let mut index = 0usize;
+    while index < tokens.len() {
+        let token = tokens[index];
+        index += 1;
+        if token.is_empty() || token.starts_with('#') {
+            continue;
+        }
+        let kind = token.chars().next().unwrap_or('?');
+        match kind {
+            '1' => {
+                let parts: Vec<&str> = token.splitn(9, ' ').collect();
+                if parts.len() >= 9 {
+                    let xy = parts[1].to_string();
+                    let path = parts[8].to_string();
+                    let short = format!("{xy} {path}");
+                    out.push(StatusEntry { kind: "1".to_string(), xy, path, orig_path: None, short });
+                }
+            }
+            '2' => {
+                let parts: Vec<&str> = token.splitn(10, ' ').collect();
+                let original = tokens.get(index).copied().unwrap_or("");
+                index += 1;
+                if parts.len() >= 10 {
+                    let xy = parts[1].to_string();
+                    let path = parts[9].to_string();
+                    let orig_path = if original.is_empty() { None } else { Some(original.to_string()) };
+                    let short = match &orig_path {
+                        Some(old) => format!("{xy} {old} -> {path}"),
+                        None => format!("{xy} {path}"),
+                    };
+                    out.push(StatusEntry { kind: "2".to_string(), xy, path, orig_path, short });
+                }
+            }
+            'u' => {
+                let parts: Vec<&str> = token.splitn(11, ' ').collect();
+                if parts.len() >= 11 {
+                    let xy = parts[1].to_string();
+                    let path = parts[10].to_string();
+                    let short = format!("{xy} {path}");
+                    out.push(StatusEntry { kind: "u".to_string(), xy, path, orig_path: None, short });
+                }
+            }
+            '?' | '!' => {
+                let parts: Vec<&str> = token.splitn(2, ' ').collect();
+                if parts.len() >= 2 {
+                    let xy = if kind == '?' { "??".to_string() } else { "!!".to_string() };
+                    let path = parts[1].to_string();
+                    let short = format!("{xy} {path}");
+                    out.push(StatusEntry { kind: kind.to_string(), xy, path, orig_path: None, short });
+                }
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
+/// Read the whole status of a repository in one page or a slice of pages. Every answer carries
+/// `truncated` and `entry_count`, so a page can never pass for the whole list. Short human lines are in
+/// `human` and in each entry's `short` field; structured entries keep full paths.
+pub fn status_read(path: &str, ticket: &str, page: usize, page_size: usize) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return json!({ "held": false, "refusal": refusal });
+    }
+    let target = match inside(path, ticket) {
+        Ok(target) => target,
+        Err(refusal) => return json!({ "held": false, "refusal": refusal }),
+    };
+    if page == 0 {
+        return json!({
+            "held": false,
+            "refusal": "status-page-outside",
+            "page": page,
+            "pages": 0,
+            "detail": "page 0 is outside the page range; pages start at 1",
+        });
+    }
+    if page_size == 0 || page_size > STATUS_PAGE_LIMIT {
+        return json!({
+            "held": false,
+            "refusal": "status-limit-exceeded",
+            "page_size": page_size,
+            "limit": STATUS_PAGE_LIMIT,
+            "detail": format!("requested page size {page_size} is outside 1..={STATUS_PAGE_LIMIT}"),
+        });
+    }
+    let raw = match status_raw(&target.display().to_string()) {
+        Ok(raw) => raw,
+        Err(detail) => {
+            return json!({
+                "held": false,
+                "refusal": "status-failed",
+                "path": target.display().to_string(),
+                "detail": detail,
+            })
+        }
+    };
+    if raw.len() > STATUS_RAW_LIMIT {
+        return json!({
+            "held": false,
+            "refusal": "status-limit-exceeded",
+            "raw_bytes": raw.len(),
+            "limit": STATUS_RAW_LIMIT,
+            "detail": format!("raw status is {} bytes, above the bound {STATUS_RAW_LIMIT}", raw.len()),
+        });
+    }
+    let entries = status_parse_porcelain_v2(&raw);
+    let total = entries.len();
+    let pages = if total == 0 { 1 } else { (total + page_size - 1) / page_size };
+    if page > pages {
+        return json!({
+            "held": false,
+            "refusal": "status-page-outside",
+            "page": page,
+            "pages": pages,
+            "page_size": page_size,
+            "entry_count": total,
+            "detail": format!("page {page} is outside 1..={pages}"),
+        });
+    }
+    let start = (page - 1) * page_size;
+    let end = std::cmp::min(start + page_size, total);
+    let slice: &[StatusEntry] = if total == 0 { &entries[0..0] } else { &entries[start..end] };
+    let returned = slice.len();
+    let truncated = returned < total;
+    let human = slice.iter().map(|entry| entry.short.clone()).collect::<Vec<_>>().join("\n");
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "path": target.display().to_string(),
+        "page": page,
+        "page_size": page_size,
+        "pages": pages,
+        "entry_count": total,
+        "returned": returned,
+        "truncated": truncated,
+        "entries": slice.iter().map(|entry| json!({
+            "kind": entry.kind,
+            "xy": entry.xy,
+            "path": entry.path,
+            "orig_path": entry.orig_path,
+            "short": entry.short,
+        })).collect::<Vec<_>>(),
+        "human": human,
+        "raw_bytes": raw.len(),
+        "raw_digest": digest_of(&raw),
+        "ticket": ticket,
+    })
+}
+
+/// Selftest rows for the status route: one per refusal, and one proving a long list returns whole in pages.
+pub fn status_guards() -> Vec<(bool, &'static str, String)> {
+    let limit = status_read(&office(), "T-1", 1, STATUS_PAGE_LIMIT + 1);
+    let limit_ok = limit["held"].as_bool() == Some(false)
+        && limit["refusal"].as_str() == Some("status-limit-exceeded")
+        && limit["limit"].as_u64() == Some(STATUS_PAGE_LIMIT as u64);
+    let outside = status_read(&office(), "T-1", 0, 10);
+    let outside_ok = outside["held"].as_bool() == Some(false)
+        && outside["refusal"].as_str() == Some("status-page-outside");
+
+    let root = format!("{}/probes/build/status-selftest-long", office());
+    let _ = std::fs::remove_dir_all(&root);
+    let _ = std::fs::create_dir_all(&root);
+    let _ = std::process::Command::new("git")
+        .args(["-C", root.as_str(), "init", "-q"])
+        .output();
+    let tail = "x".repeat(55);
+    for number in 0..1500 {
+        let file = format!("{root}/f-{number:04}-{tail}.txt");
+        let _ = std::fs::write(&file, b"x");
+    }
+    let raw = status_raw(&root).unwrap_or_default();
+    let direct: Vec<String> = status_parse_porcelain_v2(&raw)
+        .into_iter()
+        .map(|entry| entry.path)
+        .collect();
+    let page_size = 400usize;
+    let first = status_read(&root, "T-1", 1, page_size);
+    let total = first["entry_count"].as_u64().unwrap_or(0) as usize;
+    let pages = first["pages"].as_u64().unwrap_or(0) as usize;
+    let first_truncated = first["truncated"].as_bool() == Some(true);
+    let mut paged: Vec<String> = Vec::new();
+    let mut flags_ok = first["held"].as_bool() == Some(true);
+    for page in 1..=pages {
+        let answer = status_read(&root, "T-1", page, page_size);
+        if answer["held"].as_bool() == Some(true) {
+            if let Some(rows) = answer["entries"].as_array() {
+                for row in rows {
+                    if let Some(path) = row["path"].as_str() {
+                        paged.push(path.to_string());
+                    }
+                }
+            }
+            if answer["truncated"].as_bool() != Some(answer["returned"].as_u64().unwrap_or(0) < total as u64) {
+                flags_ok = false;
+            }
+        } else {
+            flags_ok = false;
+        }
+    }
+    let mut sorted_direct = direct.clone();
+    sorted_direct.sort();
+    let mut sorted_paged = paged.clone();
+    sorted_paged.sort();
+    let same = sorted_direct == sorted_paged && direct.len() == 1500 && total == direct.len();
+    let long_enough = raw.len() > 100_000;
+    let paged_ok = flags_ok && same && long_enough && pages > 1 && first_truncated;
+    let _ = std::fs::remove_dir_all(&root);
+    vec![
+        (
+            limit_ok,
+            "status-route-refuses-a-page-size-above-the-bound",
+            format!(
+                "refusal {:?}, requested {}, limit {}",
+                limit["refusal"], limit["page_size"], limit["limit"]
+            ),
+        ),
+        (
+            outside_ok,
+            "status-route-refuses-a-page-outside-the-range",
+            format!("refusal {:?}, detail {:?}", outside["refusal"], outside["detail"]),
+        ),
+        (
+            paged_ok,
+            "status-route-pages-a-long-list-whole",
+            format!(
+                "raw {} bytes, entries {}, pages {}, first page truncated {}, paged set equals direct set {}",
+                raw.len(), total, pages, first_truncated, same
+            ),
+        ),
+    ]
+}
+
+// **Register-digest recompute.** Automation writes the line from live bytes and the check refuses a pin
+// that no longer matches those bytes. The line shape is the pinned gate's own: `**Register digest:**`
+// followed by `blake3:` and 64 lowercase hex digits, removed before hashing the rest of the UTF-8 text.
+const REGISTER_PREFIX: &str = "**Register digest:** `blake3:";
+const REGISTER_PLACEHOLDER: &str = "**Register digest:**";
+
+fn register_line_hex(line: &str) -> Option<String> {
+    let trimmed = line.trim_end_matches(|character: char| character.is_whitespace());
+    let rest = trimmed.strip_prefix(REGISTER_PREFIX)?;
+    let hex = rest.strip_suffix('`')?;
+    if hex.len() == 64 && hex.chars().all(|character| character.is_ascii_hexdigit() && !character.is_ascii_uppercase()) {
+        Some(hex.to_string())
+    } else {
+        None
+    }
+}
+
+fn register_find_line(text: &str) -> Result<Option<(usize, usize, String)>, String> {
+    let mut found: Option<(usize, usize, String)> = None;
+    let mut offset = 0usize;
+    for segment in text.split_inclusive('\n') {
+        let no_newline = segment.strip_suffix('\n').unwrap_or(segment);
+        let body = no_newline.strip_suffix('\r').unwrap_or(no_newline);
+        if let Some(hex) = register_line_hex(body) {
+            if found.is_some() {
+                return Err("register-digest-mismatch: the register carries more than one Register digest line".to_string());
+            }
+            found = Some((offset, offset + body.len(), hex));
+        }
+        offset += segment.len();
+    }
+    Ok(found)
+}
+
+/// Compute the live digest and the text after writing the line from that digest. The returned tuple is
+/// (updated text, old stated digest, new digest, changed). A missing line is appended at the end.
+pub fn register_digest_candidate(text: &str) -> Result<(String, Option<String>, String, bool), String> {
+    match register_find_line(text)? {
+        Some((start, end, old_hex)) => {
+            let mut payload = String::with_capacity(text.len());
+            payload.push_str(&text[..start]);
+            payload.push_str(REGISTER_PLACEHOLDER);
+            payload.push_str(&text[end..]);
+            let new_hex = blake3::hash(payload.as_bytes()).to_hex().to_string();
+            let old_digest = format!("blake3:{old_hex}");
+            let new_digest = format!("blake3:{new_hex}");
+            let replacement = format!("{REGISTER_PLACEHOLDER} `blake3:{new_hex}`");
+            let mut updated = String::with_capacity(text.len());
+            updated.push_str(&text[..start]);
+            updated.push_str(&replacement);
+            updated.push_str(&text[end..]);
+            let changed = old_digest != new_digest;
+            Ok((updated, Some(old_digest), new_digest, changed))
+        }
+        None => {
+            let base = if text.is_empty() || text.ends_with('\n') {
+                text.to_string()
+            } else {
+                format!("{text}\n")
+            };
+            let placeholder_text = format!("{base}{REGISTER_PLACEHOLDER}");
+            let new_hex = blake3::hash(placeholder_text.as_bytes()).to_hex().to_string();
+            let new_digest = format!("blake3:{new_hex}");
+            let updated = format!("{base}{REGISTER_PLACEHOLDER} `blake3:{new_hex}`");
+            Ok((updated, None, new_digest, true))
+        }
+    }
+}
+
+/// The check: compare the stated line with the digest recomputed from the rest of the live text.
+/// It refuses `register-digest-mismatch` when the line is missing or the pin differs from live bytes.
+pub fn register_digest_check_text(text: &str) -> Value {
+    let found = match register_find_line(text) {
+        Ok(found) => found,
+        Err(detail) => {
+            return json!({
+                "held": false,
+                "refusal": "register-digest-mismatch",
+                "check": "register-digest-check",
+                "detail": detail,
+            })
+        }
+    };
+    let Some((start, end, old_hex)) = found else {
+        return json!({
+            "held": false,
+            "refusal": "register-digest-mismatch",
+            "check": "register-digest-check",
+            "stated": Value::Null,
+            "computed": Value::Null,
+            "detail": "the register carries no Register digest line",
+        });
+    };
+    let mut payload = String::with_capacity(text.len());
+    payload.push_str(&text[..start]);
+    payload.push_str(REGISTER_PLACEHOLDER);
+    payload.push_str(&text[end..]);
+    let computed_hex = blake3::hash(payload.as_bytes()).to_hex().to_string();
+    let stated = format!("blake3:{old_hex}");
+    let computed = format!("blake3:{computed_hex}");
+    if stated != computed {
+        return json!({
+            "held": false,
+            "refusal": "register-digest-mismatch",
+            "check": "register-digest-check",
+            "stated": stated,
+            "computed": computed,
+            "detail": format!("the stated digest {stated} differs from the live recomputation {computed}"),
+        });
+    }
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "check": "register-digest-check",
+        "stated": stated,
+        "computed": computed,
+        "digest": computed,
+    })
+}
+
+/// Read the live register through the door and run the check on its bytes.
+pub fn register_digest_check(path: &str, ticket: &str) -> Value {
+    let current = read(path, ticket);
+    if current["held"].as_bool() != Some(true) {
+        return current;
+    }
+    let text = current["content"].as_str().unwrap_or("");
+    let mut answer = register_digest_check_text(text);
+    answer["path"] = current["path"].clone();
+    answer["bytes"] = current["bytes"].clone();
+    answer["file_digest"] = current["digest"].clone();
+    answer["ticket"] = json!(ticket);
+    answer
+}
+
+/// Selftest rows for the register-digest helper: stale pin refusal, write from live bytes, missing line.
+pub fn register_digest_guards() -> Vec<(bool, &'static str, String)> {
+    let body = "# Register\n\nA line.\n";
+    let (pinned, _, original_digest, _) = match register_digest_candidate(body) {
+        Ok(parts) => parts,
+        Err(_) => (String::new(), None, String::new(), false),
+    };
+    let edited = pinned.replace("A line.", "A changed line.");
+    let stale = register_digest_check_text(&edited);
+    let stale_ok = stale["held"].as_bool() == Some(false)
+        && stale["refusal"].as_str() == Some("register-digest-mismatch")
+        && stale["stated"].as_str() == Some(original_digest.as_str());
+    let (fixed, old_digest, new_digest, changed) = match register_digest_candidate(&edited) {
+        Ok(parts) => parts,
+        Err(_) => (String::new(), None, String::new(), false),
+    };
+    let after = register_digest_check_text(&fixed);
+    let write_ok = changed
+        && old_digest.as_deref() == Some(original_digest.as_str())
+        && after["held"].as_bool() == Some(true)
+        && after["digest"].as_str() == Some(new_digest.as_str())
+        && fixed.contains(&new_digest)
+        && !fixed.contains(&original_digest);
+    let missing = register_digest_check_text("# Register\n\nNo digest line.\n");
+    let missing_ok = missing["held"].as_bool() == Some(false)
+        && missing["refusal"].as_str() == Some("register-digest-mismatch");
+    vec![
+        (
+            stale_ok,
+            "register-digest-check-refuses-a-stale-pin",
+            format!(
+                "pin changed after {original_digest}; stated {:?}, computed {:?}, refusal {:?}",
+                stale["stated"], stale["computed"], stale["refusal"]
+            ),
+        ),
+        (
+            write_ok,
+            "register-digest-writes-the-line-from-the-live-file",
+            format!("old {original_digest}, new {new_digest}, check held {}", after["held"]),
+        ),
+        (
+            missing_ok,
+            "register-digest-check-refuses-a-missing-line",
+            format!("refusal {:?}", missing["refusal"]),
+        ),
+    ]
+}
