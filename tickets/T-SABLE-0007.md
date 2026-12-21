@@ -1,0 +1,201 @@
+# T-SABLE-0007: previous-row digest chain for collision and breach rows
+
+## One: identity
+
+| Role | Name |
+|---|---|
+| Worker | Sable. Sable is not Ala. |
+| Relay | Buffy. Buffy is an orchestrating civilian and is not Ala. |
+
+## Two: originating decision
+
+Buffy brief, verbatim:
+
+```text
+When you wrote the collision rows and the breach rows for PR #107, the format carried no link from one row to the row before it. A later edit to an old row would leave no trace. So the family agreed that a previous-row digest chain over those rows becomes its own ticket. That ticket is now yours.
+```
+
+## Three: governing clauses
+
+| Item | Value |
+|---|---|
+| Contract | `development_contract.md`, revision `1.2` |
+| Digest | `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
+
+Clause 17 sets the minimum ticket contents.
+Clauses 10 and 11 govern reads and acts.
+
+Rule of Three, verbatim:
+
+```text
+the third pattern instance triggers refactoring and deduplication, never the first or second
+```
+
+## Four: objective
+
+Count the collision rows and the breach rows for the earlier record pull request.
+Check each row own digest before chaining.
+
+Add a separate previous-row digest chain layer over each group.
+Do not edit the old signed rows.
+
+Write a verifier in a probe folder.
+Record each chain head in a separate file.
+Write this ticket.
+
+Commit, push and open a pull request to main.
+Buffy merges.
+
+## Five: ticket fields (contract clause 17)
+
+| Clause 17 item | Value |
+|---|---|
+| 1. Ticket ID and project | `T-SABLE-0007`, `systems_orchestration_manager` |
+| 2. Originating decision | Buffy brief, quoted verbatim above. Sable is not Ala. |
+| 3. Governing contract | Revision `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
+| 4. Exact objective | Count rows. Check own digests. Add two chains and open one pull request. |
+| 5. Authorized roots | `F:/Documents/systems_orchestration_manager`, `F:/Documents/civilians`, `F:/Documents/prose-fundamentals`, `F:/Documents/prose-fundamentals/tools` |
+| 6. Permitted tools | `read`, `list`, `search`, `hash`, `write`, `prove-write`, `record`, `script`, `run`, `ticket`, `commit`, `push`, `worktree`, `envelope`, `gate` |
+| 7. Source material | `development_contract.md`, office `AGENTS.md`, rows under `logs/authority` read through the door, and pinned `family_prose_gate.py` |
+| 8. Dependencies | Door binary, release keys, pinned prose gate, and GitHub pull request tool |
+| 9. Expected changes | This ticket, row copies, two chain layer files, two head files, and probe files |
+| 10. Acceptance criteria | Measured counts match. Own digests show no finding. Verifier and gate pass. |
+| 11. Tests and probes | Verifier runs twice. Tamper checks run once. Door readback and pinned gate run. |
+| 12. Evidence requirements | Door digests, own digest check output, verifier output, tamper output, and gate JSON |
+| 13. External side effects | One branch push. One pull request to `main`. No merge. |
+| 14. Human approvals | Buffy brief covers this work. Buffy merges the pull request. |
+| 15. Delegation | None. |
+| 16. Risks | Other schema rows exist outside these groups. Sable leaves them untouched and names them below. |
+| 17. Completion and refusal | Complete when the pull request opens with a verifier pass. Refuse raw family reads, guessed values, invented passes and row edits. |
+
+## Six: window
+
+| Item | Value |
+|---|---|
+| Project | `systems_orchestration_manager` |
+| Branch | `sable/digest-chain` |
+| Worktree | `lives/sable/digest-chain` |
+| Base | `origin/main` |
+| Files | `tickets/T-SABLE-0007.md`, `logs/authority/`, `probes/T-SABLE-0007/` |
+| Tools | door routes listed in item 6 |
+
+Sparse exclusions for the worktree, one pattern each:
+
+| Pattern | Value |
+|---|---|
+| 1 | `projects` |
+| 2 | `probes` |
+| 3 | `orchestration-devkit` |
+| 4 | `evidence` |
+| 5 | `docs` |
+| 6 | `legacy-devkit` |
+| 7 | `devkit` |
+| 8 | `artifacts` |
+| 9 | `.githooks` |
+| 10 | `.github` |
+| 11 | `.gitignore` |
+| 12 | `AGENTS-INDEX.md` |
+| 13 | `AGENTS.md` |
+| 14 | `gater-state.json` |
+| 15 | `pass3.log` |
+| 16 | `logs/investigations` |
+| 17 | `logs/records` |
+| 18 | `logs/tickets` |
+| 19 | `README.md` |
+| 20 | `prompts` |
+| 21 | `registers` |
+| 22 | `reports` |
+| 23 | `runlogs` |
+| 24 | `tools` |
+
+The sparse checkout keeps `logs/authority` and `tickets`.
+Sable adds the probe folder on the branch after checkout.
+
+## Seven: measured counts
+
+| Measure | Result |
+|---|---|
+| Door list entries under `logs/authority` | 575 |
+| JSONL files Sable read through the door | 563 |
+| PR #107 collision rows | 98 |
+| PR #107 breach rows | 98 |
+| Buffy note per group | 98 |
+| Difference per group | 0 |
+| Numbered files per group | 97 |
+| Shell-reads files per group | 1 |
+| Total PR #107 rows | 196 |
+| Ruan collision series rows | 24 |
+| Ruan breach series rows | 24 |
+| Ruan other collision-kind rows | 4 |
+| Ruan finding rows | 82 |
+| Sable name row and lifestream refusal row | 2 |
+| Older rows with this schema | 1664 |
+| Older collision-kind rows in that set | 259 |
+| Collision-kind total in this schema | 509 |
+| Total rows in this schema | 1996 |
+
+The office tree does not track the two row groups.
+Sable copies those rows byte for byte onto the branch.
+Sable does not edit them.
+
+## Eight: own digest check
+
+Each row own digest is its `signed_claim_digest`.
+The signed claim is the row JSON with sorted keys.
+The claim leaves out `signers`, `signatures` and `signed_claim_digest`.
+
+Sable rebuilt each claim and hashed it through the door `hash` route.
+All rows matched their recorded digest.
+Both Ed25519 signatures verify on each row.
+
+Findings: 0.
+The Sable name row and the lifestream refusal row also matched.
+
+## Nine: chain layer
+
+| Rule | Value |
+|---|---|
+| Order | `(at, id)` ascending. The `id` is the row `record` field. |
+| Genesis | `blake3:0000000000000000000000000000000000000000000000000000000000000000` |
+| Canonical row text | stored row line with its single trailing newline removed. |
+| Formula | `digest = blake3(prev_digest + "\n" + canonical_row_text)` |
+| First row | uses genesis as `prev_digest`. |
+| Next row | uses the digest of the row before it. |
+| Layer line | one compact JSON object with sorted keys. |
+| Layer fields | `digest`, `id` and `prev_digest`. |
+
+Both groups use the same genesis value.
+The chain separator is one line feed byte.
+Sable walks each group in time order, then id order.
+
+| Group | Rows | Layer file | Head file |
+|---|---|---|---|
+| collision | 98 | `logs/authority/2026-12-21-sable-collision-prev-digest-chain.jsonl` | `logs/authority/2026-12-21-sable-collision-prev-digest-chain-head.json` |
+| breach | 98 | `logs/authority/2026-12-21-sable-breach-prev-digest-chain.jsonl` | `logs/authority/2026-12-21-sable-breach-prev-digest-chain-head.json` |
+
+Each head file records schema, group, genesis, order, formula, row count, head digest and chain file path.
+
+## Ten: verifier and probe files
+
+| Item | Value |
+|---|---|
+| Verifier source | `probes/T-SABLE-0007/prev_digest_chain_verify.rs` |
+| Probe folder | `probes/T-SABLE-0007/` |
+| Inputs | rows, chain layers and head files read through the door |
+| Output | row count, chain head and first break row for each group |
+
+The verifier walks each chain once.
+It reads every row, chain and head through the door.
+It reports the row count, the head and the first break row.
+
+## Eleven: acceptance
+
+- The chain layer joins each row on `id` equal to `record`.
+- The verifier reports 98 rows and one head for each group.
+- The verifier reports no break on both runs.
+- A tampered row breaks the chain at that row.
+- A tampered head shows as a head mismatch.
+- The old signed rows keep their bytes and digests.
+- The pinned prose gate passes over this ticket.
+- Sable pushes the branch as `Sable <sable@family>`.
+- The pull request to `main` stays open for Buffy to merge.
