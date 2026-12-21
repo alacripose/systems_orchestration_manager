@@ -3152,6 +3152,144 @@ pub fn scope_settle(name: &str, outcome: &str, live_root: &str, reason: &str, ti
 }
 
 
+fn scope_live_root(row: &Value) -> Option<&str> {
+    row.get("live_root")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|root| !root.is_empty())
+}
+
+fn scope_report_state(row: &Value) -> Option<&str> {
+    let state = row.get("state").and_then(Value::as_str).map(str::trim).filter(|value| !value.is_empty());
+    if state == Some("retired") || scope_live_root(row).is_some() {
+        Some(state.unwrap_or("settled"))
+    } else {
+        None
+    }
+}
+
+fn scope_receipt_missing(row: &Value) -> Vec<&'static str> {
+    let mut missing: Vec<&'static str> = Vec::new();
+    for key in ["root", "root_digest", "ticket", "at"] {
+        let present = row.get(key).and_then(Value::as_str).map(|value| !value.trim().is_empty()).unwrap_or(false);
+        if !present {
+            missing.push(key);
+        }
+    }
+    missing
+}
+
+fn scope_receipt_digest(name: &str, state: &str, row: &Value) -> Option<String> {
+    let field = |key: &str| -> Option<&str> {
+        row.get(key).and_then(Value::as_str).map(str::trim).filter(|value| !value.is_empty())
+    };
+    let root = field("root")?;
+    let root_digest = field("root_digest")?;
+    let reason = field("reason")?;
+    let at = field("at")?;
+    let ticket = field("ticket")?;
+    let live = scope_live_root(row).unwrap_or("");
+    let payload = format!("scope-settled|{name}|{root}|{state}|{live}|{root_digest}|{reason}|{at}|{ticket}");
+    Some(digest_of(payload.as_bytes()))
+}
+
+fn scope_settled_rows(value: &Value) -> Result<Vec<Value>, Value> {
+    let rows = match value.get("projects").and_then(Value::as_object) {
+        Some(rows) => rows,
+        None => return Err(json!({ "held": false, "refusal": "scope-file-invalid", "detail": "projects object absent" })),
+    };
+    let mut names: Vec<&String> = rows.keys().collect();
+    names.sort();
+    let mut out: Vec<Value> = Vec::new();
+    for name in names {
+        let row = &rows[name];
+        let state = match scope_report_state(row) {
+            Some(state) => state,
+            None => continue,
+        };
+        let root = row.get("root").and_then(Value::as_str).unwrap_or("");
+        let reason = row.get("reason").and_then(Value::as_str).unwrap_or("").trim();
+        if reason.is_empty() {
+            return Err(json!({
+                "held": false,
+                "refusal": "scope-settled-reason-absent",
+                "name": name,
+                "root": root,
+                "state": state,
+                "detail": format!("settled row {name} has no reason"),
+            }));
+        }
+        let missing = scope_receipt_missing(row);
+        if !missing.is_empty() {
+            return Err(json!({
+                "held": false,
+                "refusal": "scope-settled-receipt-absent",
+                "name": name,
+                "root": root,
+                "state": state,
+                "missing": missing,
+                "detail": format!("settled row {name} has no receipt: missing {}", missing.join(", ")),
+            }));
+        }
+        let receipt_digest = match scope_receipt_digest(name, state, row) {
+            Some(digest) => digest,
+            None => return Err(json!({
+                "held": false,
+                "refusal": "scope-settled-receipt-absent",
+                "name": name,
+                "root": root,
+                "state": state,
+                "detail": format!("settled row {name} has no receipt"),
+            })),
+        };
+        out.push(json!({
+            "name": name,
+            "root": root,
+            "state": state,
+            "live_root": row.get("live_root").cloned().unwrap_or(Value::Null),
+            "reason": reason,
+            "ticket": row.get("ticket").cloned().unwrap_or(Value::Null),
+            "root_digest": row.get("root_digest").cloned().unwrap_or(Value::Null),
+            "at": row.get("at").cloned().unwrap_or(Value::Null),
+            "receipt_digest": receipt_digest,
+        }));
+    }
+    Ok(out)
+}
+
+/// Report every settled declared root with its reason, ticket and receipt digest.
+///
+/// A row is settled when its state is `retired` or it carries a live root. The receipt
+/// digest is BLAKE3 over one canonical settlement line built from the row. A settled
+/// row with no reason or no receipt is refused by name.
+pub fn scope_settled_report(ticket: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return json!({ "held": false, "refusal": refusal });
+    }
+    let file = std::path::PathBuf::from(office()).join(SCOPE_FILE);
+    let text = match std::fs::read_to_string(&file) {
+        Ok(text) => text,
+        Err(error) => return json!({ "held": false, "refusal": "scope-file-unreadable", "detail": error.to_string() }),
+    };
+    let value: Value = match serde_json::from_str(&text) {
+        Ok(value) => value,
+        Err(error) => return json!({ "held": false, "refusal": "scope-file-invalid", "detail": error.to_string() }),
+    };
+    match scope_settled_rows(&value) {
+        Ok(rows) => json!({
+            "held": true,
+            "refusal": Value::Null,
+            "settled": rows.len(),
+            "rows": rows,
+            "file": file.display().to_string(),
+            "digest": digest_of(text.as_bytes()),
+            "ticket": ticket,
+        }),
+        Err(refusal) => refusal,
+    }
+}
+
+
 /// Two guards on the scope register, each proved by its own plant.
 ///
 /// A check that cannot fail is not a check, so each case runs twice: once on the live register, which must be clean,
@@ -3272,7 +3410,54 @@ pub fn scope_guards() -> Vec<(bool, &'static str, String)> {
         "a-scope-repoint-keeps-the-old-root-and-names-the-live-root",
         format!("row {:?}, missing now {:?}", repointed_row, missing_roots(&repointed)),
     );
-    vec![case_one, case_two, case_three, case_four, case_five, case_six, case_seven, case_eight]
+    // 4. The settled-roots report. The live register is clean; each refusal is proved on a planted settled row.
+    let live_report = scope_settled_rows(&live);
+    let live_report_clean = live_report.as_ref().map(|rows| {
+        !rows.is_empty()
+            && rows.iter().all(|row| {
+                row["reason"].as_str().map(|reason| !reason.trim().is_empty()).unwrap_or(false)
+                    && row["ticket"].as_str().map(|ticket| !ticket.trim().is_empty()).unwrap_or(false)
+                    && row["receipt_digest"].as_str().map(|digest| digest.starts_with("blake3:")).unwrap_or(false)
+            })
+    }).unwrap_or(false);
+    let no_reason_report = planted_row(json!({
+        "root": dead,
+        "state": "retired",
+        "root_digest": dead_digest.clone(),
+        "reason": "   ",
+        "at": "2026-12-21T00:00:00Z",
+        "ticket": "T-RUAN-0026",
+        "live_root": Value::Null
+    }));
+    let no_reason = scope_settled_rows(&no_reason_report).err().unwrap_or(Value::Null);
+    let case_nine = (
+        live_report_clean
+            && no_reason["refusal"].as_str() == Some("scope-settled-reason-absent")
+            && no_reason["name"].as_str() == Some("guard-plant-dead")
+            && no_reason["detail"].as_str().map(|detail| detail.contains("guard-plant-dead")).unwrap_or(false),
+        "a-scope-settled-refuses-a-row-with-no-reason",
+        format!("live settled report clean {live_report_clean}; planted missing reason refused as {:?} for {:?}",
+                no_reason["refusal"], no_reason["name"]),
+    );
+    let no_receipt_report = planted_row(json!({
+        "root": dead,
+        "state": "retired",
+        "reason": "the folder is gone and no live root covers it",
+        "at": "2026-12-21T00:00:00Z",
+        "ticket": "T-RUAN-0026",
+        "live_root": Value::Null
+    }));
+    let no_receipt = scope_settled_rows(&no_receipt_report).err().unwrap_or(Value::Null);
+    let case_ten = (
+        live_report_clean
+            && no_receipt["refusal"].as_str() == Some("scope-settled-receipt-absent")
+            && no_receipt["name"].as_str() == Some("guard-plant-dead")
+            && no_receipt["detail"].as_str().map(|detail| detail.contains("guard-plant-dead")).unwrap_or(false),
+        "a-scope-settled-refuses-a-row-with-no-receipt",
+        format!("live settled report clean {live_report_clean}; planted missing receipt refused as {:?} for {:?}",
+                no_receipt["refusal"], no_receipt["name"]),
+    );
+    vec![case_one, case_two, case_three, case_four, case_five, case_six, case_seven, case_eight, case_nine, case_ten]
 }
 
 fn declared_count(value: &Value) -> usize {
