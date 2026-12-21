@@ -2835,7 +2835,18 @@ pub fn scope_list(ticket: &str) -> Value {
     let projects = value.get("projects").and_then(Value::as_object).cloned().unwrap_or_default();
     let mut rows: Vec<Value> = projects
         .iter()
-        .map(|(name, row)| json!({ "name": name, "root": row.get("root").cloned().unwrap_or(Value::Null) }))
+        .map(|(name, row)| {
+            let mut item = json!({ "name": name, "root": row.get("root").cloned().unwrap_or(Value::Null) });
+            if let Some(state) = scope_settled(row) {
+                item["state"] = json!(state);
+                item["root_digest"] = row.get("root_digest").cloned().unwrap_or(Value::Null);
+                item["reason"] = row.get("reason").cloned().unwrap_or(Value::Null);
+                item["at"] = row.get("at").cloned().unwrap_or(Value::Null);
+                item["live_root"] = row.get("live_root").cloned().unwrap_or(Value::Null);
+                item["ticket"] = row.get("ticket").cloned().unwrap_or(Value::Null);
+            }
+            item
+        })
         .collect();
     rows.sort_by(|a, b| a["name"].as_str().unwrap_or("").cmp(b["name"].as_str().unwrap_or("")));
     json!({
@@ -2954,6 +2965,193 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
 }
 
 
+fn scope_settled(row: &Value) -> Option<&str> {
+    match row.get("state").and_then(Value::as_str) {
+        Some(state) if state == "retired" || state == "repointed" => Some(state),
+        _ => None,
+    }
+}
+
+fn scope_root_digest(root: &str) -> String {
+    digest_of(root.as_bytes())
+}
+
+fn scope_settlement_claim(outcome: &str, name: &str, old_root: &str, live_root: &str, reason: &str, ticket: &str) -> String {
+    if outcome == "repoint" {
+        format!("scope-repoint|{name}|{old_root}|{live_root}|{}|{reason}|{ticket}", scope_root_digest(old_root))
+    } else {
+        format!("scope-retire|{name}|{old_root}|{}|{reason}|{ticket}", scope_root_digest(old_root))
+    }
+}
+
+/// Settle one declared row in place. A retire marks a dead root with no replacement, and a repoint names
+/// the live root that covers the same project. Both keep the old root and its digest, the reason, the
+/// time and the ticket. A live root, a second settlement and an empty reason are refused by name.
+fn scope_settle_row(value: &mut Value, name: &str, outcome: &str, live_root: &str, reason: &str, ticket: &str) -> Result<Value, Value> {
+    let reason = reason.trim();
+    let live = live_root.trim().trim_end_matches('/').to_string();
+    let row = {
+        let rows = match value.get("projects").and_then(Value::as_object) {
+            Some(rows) => rows,
+            None => return Err(json!({ "held": false, "refusal": "scope-file-invalid", "detail": "projects object absent" })),
+        };
+        match rows.get(name) {
+            Some(row) => row.clone(),
+            None => return Err(json!({ "held": false, "refusal": "scope-name-absent", "name": name })),
+        }
+    };
+    let old_root = row.get("root").and_then(Value::as_str).unwrap_or("").to_string();
+    if old_root.is_empty() {
+        return Err(json!({ "held": false, "refusal": "scope-root-absent", "name": name }));
+    }
+    if let Some(state) = scope_settled(&row) {
+        let refusal = if state == "retired" { "scope-already-retired" } else { "scope-already-repointed" };
+        return Err(json!({ "held": false, "refusal": refusal, "name": name, "root": old_root, "state": state,
+            "detail": format!("{name} is already {state}; a declared root is settled once") }));
+    }
+    if std::path::Path::new(&old_root).is_dir() {
+        return Err(json!({ "held": false, "refusal": "scope-root-still-in-use", "name": name, "root": old_root,
+            "detail": format!("the declared root {name} at {old_root} is still on disk; a live root is not settled") }));
+    }
+    if reason.is_empty() {
+        return Err(json!({ "held": false, "refusal": "scope-reason-absent", "name": name, "root": old_root,
+            "detail": format!("a {outcome} of {name} needs a reason in words") }));
+    }
+    if outcome == "repoint" {
+        let candidate = std::path::Path::new(&live);
+        if live.is_empty() || !candidate.is_absolute() || !candidate.is_dir() {
+            return Err(json!({ "held": false, "refusal": "scope-live-root-absent", "name": name, "live_root": live,
+                "detail": format!("a repoint of {name} needs a live root directory") }));
+        }
+    }
+    let root_digest = scope_root_digest(&old_root);
+    let at = crate::utc_now_iso();
+    let ticket_id = ticket.split_whitespace().next().unwrap_or(ticket).to_string();
+    let mut updated = row;
+    updated["state"] = json!(if outcome == "repoint" { "repointed" } else { "retired" });
+    updated["root_digest"] = json!(root_digest);
+    updated["reason"] = json!(reason);
+    updated["at"] = json!(at);
+    updated["ticket"] = json!(ticket_id);
+    updated["live_root"] = if outcome == "repoint" { json!(live) } else { Value::Null };
+    if let Some(rows) = value.get_mut("projects").and_then(Value::as_object_mut) {
+        rows.insert(name.to_string(), updated.clone());
+    }
+    Ok(updated)
+}
+
+/// The signed settlement act. It settles one declared row through one dual-signed envelope over the
+/// decision, writes the register whole and returns the receipt that names the root, replacement,
+/// digest, reason and time.
+pub fn scope_settle(name: &str, outcome: &str, live_root: &str, reason: &str, ticket: &str, proof: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return json!({ "held": false, "refusal": refusal });
+    }
+    let name = name.trim();
+    if name.len() < 2 || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+        return json!({ "held": false, "refusal": "scope-name-malformed", "name": name });
+    }
+    let file = std::path::PathBuf::from(office()).join(SCOPE_FILE);
+    let text = match std::fs::read_to_string(&file) {
+        Ok(text) => text,
+        Err(error) => return json!({ "held": false, "refusal": "scope-file-unreadable", "detail": error.to_string() }),
+    };
+    let mut value: Value = match serde_json::from_str(&text) {
+        Ok(value) => value,
+        Err(error) => return json!({ "held": false, "refusal": "scope-file-invalid", "detail": error.to_string() }),
+    };
+    if value.get("schema").and_then(Value::as_str) != Some("popit.devkit-scope/1") {
+        return json!({ "held": false, "refusal": "scope-schema-other" });
+    }
+    let old_root = value
+        .get("projects")
+        .and_then(Value::as_object)
+        .and_then(|rows| rows.get(name))
+        .and_then(|row| row.get("root"))
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string();
+    if old_root.is_empty() {
+        return json!({ "held": false, "refusal": "scope-name-absent", "name": name });
+    }
+    let live = live_root.trim().trim_end_matches('/').to_string();
+    let reason_text = reason.trim();
+    let claim = scope_settlement_claim(outcome, name, &old_root, &live, reason_text, ticket);
+    if proof.trim().is_empty() {
+        return json!({ "held": false, "refusal": "receipt-absent", "claim": claim,
+            "detail": "a scope settlement needs --proof <envelope>: two distinct keys over the decision" });
+    }
+    let proof_text = if proof.trim_start().starts_with('{') {
+        proof.to_string()
+    } else {
+        match std::fs::read_to_string(proof) {
+            Ok(text) => text,
+            Err(error) => return json!({ "held": false, "refusal": "envelope-absent", "detail": format!("{proof}: {error}") }),
+        }
+    };
+    let envelope: crate::envelope::Envelope = match serde_json::from_str(&proof_text) {
+        Ok(envelope) => envelope,
+        Err(error) => return json!({ "held": false, "refusal": "envelope-malformed", "detail": error.to_string(), "claim": claim }),
+    };
+    let verified = match crate::envelope::verify(&envelope) {
+        Ok(detail) => detail,
+        Err(code) => return json!({ "held": false, "refusal": code, "claim": claim }),
+    };
+    if envelope.claim != claim {
+        return json!({ "held": false, "refusal": "receipt-not-this-settlement", "claim": claim, "signed": envelope.claim });
+    }
+    let row = match scope_settle_row(&mut value, name, outcome, &live, reason_text, ticket) {
+        Ok(row) => row,
+        Err(mut frame) => { frame["claim"] = json!(claim); return frame; }
+    };
+    let pretty = serde_json::to_string_pretty(&value).unwrap_or_default();
+    let updated = if text.contains("\r\n") {
+        format!("{}\r\n", pretty.replace('\n', "\r\n"))
+    } else {
+        format!("{pretty}\n")
+    };
+    if let Err((written, wanted, error)) = write_whole(&file, updated.as_bytes()) {
+        return json!({ "held": false, "refusal": "scope-write-failed", "written": written, "wanted": wanted, "detail": error });
+    }
+    let root_digest = scope_root_digest(&old_root);
+    let at_value = row.get("at").cloned().unwrap_or(Value::Null);
+    let live_value = if outcome == "repoint" { json!(live.clone()) } else { Value::Null };
+    let claim_digest = digest_of(claim.as_bytes());
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "outcome": outcome,
+        "name": name,
+        "old_root": old_root.clone(),
+        "live_root": live_value.clone(),
+        "reason": reason_text,
+        "root_digest": root_digest.clone(),
+        "at": at_value.clone(),
+        "row": row,
+        "projects": value.get("projects").and_then(Value::as_object).map(|rows| rows.len()).unwrap_or(0),
+        "file": file.display().to_string(),
+        "digest_before": digest_of(text.as_bytes()),
+        "digest": digest_of(updated.as_bytes()),
+        "ticket": ticket,
+        "claim": claim.clone(),
+        "receipt": {
+            "outcome": outcome,
+            "name": name,
+            "old_root": old_root,
+            "live_root": live_value,
+            "root_digest": root_digest,
+            "reason": reason_text,
+            "at": at_value,
+            "ticket": ticket,
+            "claim": claim,
+            "claim_digest": claim_digest,
+            "verified": verified,
+            "signers": envelope.signers.len(),
+        },
+    })
+}
+
+
 /// Two guards on the scope register, each proved by its own plant.
 ///
 /// A check that cannot fail is not a check, so each case runs twice: once on the live register, which must be clean,
@@ -2998,7 +3196,83 @@ pub fn scope_guards() -> Vec<(bool, &'static str, String)> {
         format!("{} roster row(s) with a repo on the disk, undeclared {:?}; dropping the first row from a plant was caught",
                 roster.len(), live_undeclared),
     );
-    vec![case_one, case_two]
+    // 3. The settlement act. Each refusal is proved on a planted row, and both outcomes leave the row in place.
+    let planted_row = |row: Value| -> Value {
+        let mut copy = live.clone();
+        if let Some(rows) = copy.get_mut("projects").and_then(Value::as_object_mut) {
+            rows.insert("guard-plant-dead".to_string(), row);
+        }
+        copy
+    };
+    let refusal = |result: Result<Value, Value>| -> Value { result.err().unwrap_or(Value::Null) };
+    let ticket = "T-RUAN-0025 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager";
+    let dead = "F:/Documents/guard-plant-dead-root-2026-12-21";
+    let dead_digest = scope_root_digest(dead);
+    let mut in_use = planted_row(json!({ "root": office() }));
+    let in_use_refusal = refusal(scope_settle_row(&mut in_use, "guard-plant-dead", "retire", "", "a live root must not be settled", ticket));
+    let case_three = (
+        in_use_refusal["refusal"].as_str() == Some("scope-root-still-in-use")
+            && in_use_refusal["name"].as_str() == Some("guard-plant-dead")
+            && in_use_refusal["detail"].as_str().map(|detail| detail.contains("guard-plant-dead")).unwrap_or(false),
+        "a-scope-retire-refuses-a-root-still-in-use-by-name",
+        format!("a live declared root was refused as {:?} for {:?}", in_use_refusal["refusal"], in_use_refusal["name"]),
+    );
+    let mut no_reason = planted_row(json!({ "root": dead }));
+    let no_reason_refusal = refusal(scope_settle_row(&mut no_reason, "guard-plant-dead", "retire", "", "  ", ticket));
+    let case_four = (
+        no_reason_refusal["refusal"].as_str() == Some("scope-reason-absent")
+            && no_reason_refusal["name"].as_str() == Some("guard-plant-dead"),
+        "a-scope-retire-refuses-a-retire-with-no-reason",
+        format!("an empty reason was refused as {:?} for {:?}", no_reason_refusal["refusal"], no_reason_refusal["name"]),
+    );
+    let mut twice = planted_row(json!({ "root": dead, "state": "retired", "root_digest": dead_digest,
+        "reason": "retired once", "at": "2026-12-21T00:00:00Z", "ticket": "T-RUAN-0025", "live_root": Value::Null }));
+    let second_refusal = refusal(scope_settle_row(&mut twice, "guard-plant-dead", "retire", "", "retired again", ticket));
+    let case_five = (
+        second_refusal["refusal"].as_str() == Some("scope-already-retired")
+            && second_refusal["name"].as_str() == Some("guard-plant-dead"),
+        "a-scope-retire-refuses-a-second-retire",
+        format!("a second retire was refused as {:?} for {:?}", second_refusal["refusal"], second_refusal["name"]),
+    );
+    let mut absent_live = planted_row(json!({ "root": dead }));
+    let absent_refusal = refusal(scope_settle_row(&mut absent_live, "guard-plant-dead", "repoint",
+        "F:/Documents/guard-plant-live-root-absent-2026-12-21", "the live root is absent", ticket));
+    let case_six = (
+        absent_refusal["refusal"].as_str() == Some("scope-live-root-absent")
+            && absent_refusal["name"].as_str() == Some("guard-plant-dead"),
+        "a-scope-repoint-refuses-a-missing-live-root",
+        format!("a missing live root was refused as {:?} for {:?}", absent_refusal["refusal"], absent_refusal["name"]),
+    );
+    let mut retired = planted_row(json!({ "root": dead }));
+    let retired_result = scope_settle_row(&mut retired, "guard-plant-dead", "retire", "", "the folder is gone and no live root covers it", ticket);
+    let retired_row = retired["projects"]["guard-plant-dead"].clone();
+    let case_seven = (
+        retired_result.is_ok()
+            && retired_row["root"].as_str() == Some(dead)
+            && retired_row["state"].as_str() == Some("retired")
+            && retired_row["live_root"].is_null()
+            && retired_row["root_digest"].as_str() == Some(dead_digest.as_str())
+            && retired_row["reason"].as_str().map(|reason| !reason.is_empty()).unwrap_or(false)
+            && retired_row["at"].as_str().map(|at| !at.is_empty()).unwrap_or(false)
+            && !missing_roots(&retired).iter().any(|name| name == "guard-plant-dead"),
+        "a-scope-retire-keeps-the-row-and-marks-it-retired",
+        format!("row {:?}, missing now {:?}", retired_row, missing_roots(&retired)),
+    );
+    let mut repointed = planted_row(json!({ "root": dead }));
+    let repointed_result = scope_settle_row(&mut repointed, "guard-plant-dead", "repoint", office(), "the live root covers the same project", ticket);
+    let repointed_row = repointed["projects"]["guard-plant-dead"].clone();
+    let case_eight = (
+        repointed_result.is_ok()
+            && repointed_row["root"].as_str() == Some(dead)
+            && repointed_row["state"].as_str() == Some("repointed")
+            && repointed_row["live_root"].as_str() == Some(office())
+            && repointed_row["root_digest"].as_str() == Some(dead_digest.as_str())
+            && repointed_row["reason"].as_str().map(|reason| !reason.is_empty()).unwrap_or(false)
+            && !missing_roots(&repointed).iter().any(|name| name == "guard-plant-dead"),
+        "a-scope-repoint-keeps-the-old-root-and-names-the-live-root",
+        format!("row {:?}, missing now {:?}", repointed_row, missing_roots(&repointed)),
+    );
+    vec![case_one, case_two, case_three, case_four, case_five, case_six, case_seven, case_eight]
 }
 
 fn declared_count(value: &Value) -> usize {
@@ -3010,6 +3284,9 @@ fn missing_roots(value: &Value) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     if let Some(rows) = value.get("projects").and_then(Value::as_object) {
         for (name, row) in rows.iter() {
+            if scope_settled(row).is_some() {
+                continue;
+            }
             let root = row.get("root").and_then(Value::as_str).unwrap_or("");
             if root.is_empty() || !std::path::Path::new(root).is_dir() {
                 out.push(name.clone());
