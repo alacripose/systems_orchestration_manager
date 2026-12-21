@@ -1,0 +1,31 @@
+# T-RUAN-0028 real checks
+
+## Selftest before and after
+before: 331/335 held, 4 refused
+after: 337/341 held, 4 refused
+held      status-route-refuses-a-page-size-above-the-bound refusal String("status-limit-exceeded"), requested 20001, limit 20000
+held      status-route-refuses-a-page-outside-the-range refusal String("status-page-outside"), detail String("page 0 is outside the page range; pages start at 1")
+held      status-route-pages-a-long-list-whole raw 103500 bytes, entries 1500, pages 4, first page truncated true, paged set equals direct set true
+held      register-digest-check-refuses-a-stale-pin pin changed after blake3:5ce02cca2ca7c12dc16aace40a4b5ec1726056507ae28cd5f2014cae7196b6d2; stated String("blake3:5ce02cca2ca7c12dc16aace40a4b5ec1726056507ae28cd5f2014cae7196b6d2"), computed String("blake3:4f9abdc6f810f02c90f5b1b68d24ce846d6a541dd4e4ec8f36cb8e08f6981c3e"), refusal String("register-digest-mismatch")
+held      register-digest-writes-the-line-from-the-live-file old blake3:5ce02cca2ca7c12dc16aace40a4b5ec1726056507ae28cd5f2014cae7196b6d2, new blake3:4f9abdc6f810f02c90f5b1b68d24ce846d6a541dd4e4ec8f36cb8e08f6981c3e, check held true
+held      register-digest-check-refuses-a-missing-line refusal String("register-digest-mismatch")
+
+## Real office tree status
+page 1/3: entry_count 2987, returned 1000, truncated true, page_size 1000, raw_bytes 219493, raw_digest blake3:df731c4d606a5a6ad635499d5e77d39d798898699b7995d606467f5bf7e7de31
+page 2/3: entry_count 2987, returned 1000, truncated true, page_size 1000, raw_bytes 219493, raw_digest blake3:df731c4d606a5a6ad635499d5e77d39d798898699b7995d606467f5bf7e7de31
+page 3/3: entry_count 2987, returned 987, truncated true, page_size 1000, raw_bytes 219493, raw_digest blake3:df731c4d606a5a6ad635499d5e77d39d798898699b7995d606467f5bf7e7de31
+direct whole page: entry_count 2987, returned 2987, truncated false, page_size 20000, raw_bytes 219493
+paged set equals direct set: true, paged entries 2987, direct entries 2987
+limit refusal: status-limit-exceeded, page_size 20001, limit 20000, detail requested page size 20001 is outside 1..=20000
+page refusal: status-page-outside, page 9, pages 3, detail page 9 is outside 1..=3
+sample short lines:
+  .M .github/workflows/ci.yml
+  .M AGENTS.md
+  .M evidence/2026-12-11-register-loss/AWSO_BSPT-main.missing.tsv
+
+## Real registers
+office AGENTS.md check: held true, refusal null, bytes 55748, stated blake3:444341c4a7e192adcfd23bed53ef190887aaebda984217deb7ecf329515caff2, computed blake3:444341c4a7e192adcfd23bed53ef190887aaebda984217deb7ecf329515caff2, file_digest blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059
+bspt AGENTS.md check: held true, refusal null, bytes 32875, stated blake3:aac86fc36e060895e58a73c721db6f177bc87b741772a65db28f763e42789c8e, computed blake3:aac86fc36e060895e58a73c721db6f177bc87b741772a65db28f763e42789c8e, file_digest blake3:d77c9b658cc9fda880d9e49cd68f6c5308e41228618133952cabcb70f7de022d
+fixture check before write: held false, refusal register-digest-mismatch, stated blake3:444341c4a7e192adcfd23bed53ef190887aaebda984217deb7ecf329515caff2, computed blake3:9b6b2e50cbd0fb4e568ef2802e166d531b85e3901d12861ab5975a5a707d08fd, file_digest blake3:e7a9b63e3228ae48cd67d3b3b021570b1dc1e6c3f8bb2b883c9ad3b40ae2f2cd
+fixture write command: held true, changed true, old_digest blake3:444341c4a7e192adcfd23bed53ef190887aaebda984217deb7ecf329515caff2, new_digest blake3:9b6b2e50cbd0fb4e568ef2802e166d531b85e3901d12861ab5975a5a707d08fd, bytes 55816, file_digest blake3:e5f2fd247248b2ee71900a6c4549a7ca045bd6983ffb92acb0496969c0e2b046
+fixture check after write: held true, refusal null, stated blake3:9b6b2e50cbd0fb4e568ef2802e166d531b85e3901d12861ab5975a5a707d08fd, computed blake3:9b6b2e50cbd0fb4e568ef2802e166d531b85e3901d12861ab5975a5a707d08fd, file_digest blake3:e5f2fd247248b2ee71900a6c4549a7ca045bd6983ffb92acb0496969c0e2b046
