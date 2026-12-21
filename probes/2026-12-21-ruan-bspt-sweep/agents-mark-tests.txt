@@ -1,0 +1,6 @@
+held      agents-mark-refuses-a-missing-root refusal String("agents-mark-root-absent"), field String("root")
+held      agents-mark-refuses-a-missing-date refusal String("agents-mark-date-absent"), field String("date")
+held      agents-mark-refuses-a-missing-reason refusal String("agents-mark-reason-absent"), field String("reason")
+held      agents-mark-refuses-a-missing-pointer refusal String("agents-mark-pointer-absent"), field String("pointer")
+held      agents-mark-writes-the-same-mark-every-time mark String("**Retired mark (2026-12-21):** `AWSO_BSPT-main` is retired. Reason: the downloaded snapshot is gone. Pointer: T-RUAN-0025.")
+331/335 held, 4 refused

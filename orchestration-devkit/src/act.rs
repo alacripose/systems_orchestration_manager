@@ -3290,6 +3290,50 @@ pub fn scope_settled_report(ticket: &str) -> Value {
 }
 
 
+/// One shared helper for AGENTS.md retired marks.
+///
+/// The mark names the root, the date, the reason and the pointer. A missing input
+/// is refused by name, and the same inputs always produce the same mark.
+pub fn agents_retired_mark(root: &str, date: &str, reason: &str, pointer: &str) -> Value {
+    let root = root.trim();
+    let date = date.trim();
+    let reason = reason.trim();
+    let pointer = pointer.trim();
+    for (field, value, refusal) in [
+        ("root", root, "agents-mark-root-absent"),
+        ("date", date, "agents-mark-date-absent"),
+        ("reason", reason, "agents-mark-reason-absent"),
+        ("pointer", pointer, "agents-mark-pointer-absent"),
+    ] {
+        if value.is_empty() {
+            return json!({
+                "held": false,
+                "refusal": refusal,
+                "field": field,
+                "detail": format!("the {field} input is missing"),
+            });
+        }
+    }
+    let mark = format!("**Retired mark ({date}):** `{root}` is retired. Reason: {reason}. Pointer: {pointer}.");
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "mark": mark,
+        "root": root,
+        "date": date,
+        "reason": reason,
+        "pointer": pointer,
+    })
+}
+
+/// Route wrapper: a ticket is required before the shared mark helper answers.
+pub fn agents_mark(root: &str, date: &str, reason: &str, pointer: &str, ticket: &str) -> Value {
+    if let Err(refusal) = ticketed(ticket) {
+        return json!({ "held": false, "refusal": refusal });
+    }
+    agents_retired_mark(root, date, reason, pointer)
+}
+
 /// Two guards on the scope register, each proved by its own plant.
 ///
 /// A check that cannot fail is not a check, so each case runs twice: once on the live register, which must be clean,
@@ -3458,6 +3502,51 @@ pub fn scope_guards() -> Vec<(bool, &'static str, String)> {
                 no_receipt["refusal"], no_receipt["name"]),
     );
     vec![case_one, case_two, case_three, case_four, case_five, case_six, case_seven, case_eight, case_nine, case_ten]
+}
+
+/// Guards for the shared AGENTS.md mark helper: one refusal test per input.
+pub fn agents_mark_guards() -> Vec<(bool, &'static str, String)> {
+    let missing_root = agents_retired_mark("", "2026-12-21", "the snapshot is gone", "T-RUAN-0025");
+    let missing_date = agents_retired_mark("AWSO_BSPT-main", " ", "the snapshot is gone", "T-RUAN-0025");
+    let missing_reason = agents_retired_mark("AWSO_BSPT-main", "2026-12-21", "", "T-RUAN-0025");
+    let missing_pointer = agents_retired_mark("AWSO_BSPT-main", "2026-12-21", "the snapshot is gone", "");
+    let first = agents_retired_mark("AWSO_BSPT-main", "2026-12-21", "the downloaded snapshot is gone", "T-RUAN-0025");
+    let second = agents_retired_mark("AWSO_BSPT-main", "2026-12-21", "the downloaded snapshot is gone", "T-RUAN-0025");
+    let same = first["held"].as_bool() == Some(true)
+        && first["mark"].as_str().map(|mark| mark == second["mark"].as_str().unwrap_or("")).unwrap_or(false)
+        && first["mark"].as_str().map(|mark| mark.contains("AWSO_BSPT-main") && mark.contains("2026-12-21")
+            && mark.contains("the downloaded snapshot is gone") && mark.contains("T-RUAN-0025")).unwrap_or(false);
+    vec![
+        (
+            missing_root["refusal"].as_str() == Some("agents-mark-root-absent")
+                && missing_root["field"].as_str() == Some("root"),
+            "agents-mark-refuses-a-missing-root",
+            format!("refusal {:?}, field {:?}", missing_root["refusal"], missing_root["field"]),
+        ),
+        (
+            missing_date["refusal"].as_str() == Some("agents-mark-date-absent")
+                && missing_date["field"].as_str() == Some("date"),
+            "agents-mark-refuses-a-missing-date",
+            format!("refusal {:?}, field {:?}", missing_date["refusal"], missing_date["field"]),
+        ),
+        (
+            missing_reason["refusal"].as_str() == Some("agents-mark-reason-absent")
+                && missing_reason["field"].as_str() == Some("reason"),
+            "agents-mark-refuses-a-missing-reason",
+            format!("refusal {:?}, field {:?}", missing_reason["refusal"], missing_reason["field"]),
+        ),
+        (
+            missing_pointer["refusal"].as_str() == Some("agents-mark-pointer-absent")
+                && missing_pointer["field"].as_str() == Some("pointer"),
+            "agents-mark-refuses-a-missing-pointer",
+            format!("refusal {:?}, field {:?}", missing_pointer["refusal"], missing_pointer["field"]),
+        ),
+        (
+            same,
+            "agents-mark-writes-the-same-mark-every-time",
+            format!("mark {:?}", first["mark"]),
+        ),
+    ]
 }
 
 fn declared_count(value: &Value) -> usize {
