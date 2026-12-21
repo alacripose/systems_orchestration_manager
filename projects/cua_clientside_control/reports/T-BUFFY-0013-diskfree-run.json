@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "lives/ruan/build/diskfree/target/release/diskfree.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\build\\diskfree\\target\\release\\diskfree.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "path=F:/ available_to_caller_bytes=1136353280 total_bytes=249304182784 total_free_bytes=1136353280\n",
+  "stdout_digest": "blake3:7c5d8a4222117e35d2fb49720200df8e734c4a1443ea4ef99ad61cd2fda0c14d",
+  "ticket": "T-BUFFY-0013 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager"
+}
