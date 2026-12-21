@@ -25,6 +25,18 @@ Sable carries this row ticket. Sable is not Ala. Buffy relays this work.
 | Fidelity | `verbatim` for the thread and updated fields. `normalized` for the row summary. |
 | GitHub issue | Opened from this ticket in `alacripose/civilians`. |
 
+## Open-work row
+
+| Item | Value |
+|---|---|
+| Source | `legacy-sweep/open-work.md`, held by Buffy, 16 lines |
+| Fidelity | `verbatim` for the copied row |
+| Earlier thread id | `09826b50-4eb0-4dd3-9106-7e28a5996a9e` kept from the first record as correction retention |
+
+```text
+| Civilians player controller and prose CUA (som) | Probe temp on C: caused by unset TEMP/TMP; tools pinned to F: probes/tmp. Four gameplay faults not proven complete; receipt, lamp stills and watcher are not one run; commit and CI pending. | 7271c37f, f93cdc81, f56de7ea | none | none |
+```
+
 ## Five: ticket fields (contract clause 17)
 
 | Clause 17 item | Value |

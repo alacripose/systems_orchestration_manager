@@ -25,6 +25,18 @@ Sable carries this row ticket. Sable is not Ala. Buffy relays this work.
 | Fidelity | `verbatim` for the thread and audit fields. `normalized` for the row summary. |
 | GitHub issue | Opened from this ticket in `alacripose/civilians`. |
 
+## Open-work row
+
+| Item | Value |
+|---|---|
+| Source | `legacy-sweep/open-work.md`, held by Buffy, 16 lines |
+| Fidelity | `verbatim` for the copied row |
+| Earlier thread id | `b81245ed-7f48-4f61-9eb7-00bd958b11b1` kept from the first record as correction retention |
+
+```text
+| Civilians game Phase 0 (som) | Last turn failed on provider 503 with motion.rs and world.rs edits uncommitted. Live page still carries prose (checks could not see it). Hand-rolled player controller must be replaced with the family controller. Basement Chat collab exchange still owed. | 4bcf8fa7, 619f6b37, 5cd8d51d | none | none |
+```
+
 ## Five: ticket fields (contract clause 17)
 
 | Clause 17 item | Value |
