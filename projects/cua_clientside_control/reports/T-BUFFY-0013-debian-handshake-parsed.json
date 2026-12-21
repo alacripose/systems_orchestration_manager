@@ -1,0 +1,15 @@
+{
+  "presented_subject": "CN=family-desk",
+  "presented_issuer": "CN=family-desk-ca",
+  "presented_serial": "64E483A33095BD297F5FE6645C449B90F5D53747",
+  "presented_fingerprint256": "38:44:D4:0B:66:E5:54:E7:8E:4F:5C:37:69:56:2D:E0:ED:10:D0:81:CF:6A:B3:F8:55:61:81:F4:20:26:92:69",
+  "validFrom": "Dec 21 13:42:27 2026 GMT",
+  "validTo": "Dec 18 13:42:27 2036 GMT",
+  "verify_return_code": "Verify return code: 0 (ok)",
+  "verification": "Verification: OK",
+  "protocol": "Protocol: TLSv1.3",
+  "cipher": "Cipher is TLS_AES_256_GCM_SHA384",
+  "handshake_utc": "2026-12-21T14:32:31.538Z",
+  "stdout_digest": "blake3:5700933fa5713f0f89cb927ce545b597a2044b10754c428fa4fea809ed6660e8",
+  "verified": "449bcfb44411d45fa583a268584effcdf4d866271366ab747443283c5c239774 signed by 2 distinct keys"
+}
