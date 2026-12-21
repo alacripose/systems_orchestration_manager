@@ -2340,50 +2340,64 @@ pub fn move_halo(
         Ok(point) => point,
         Err(error) => return refusal("pointer-read-failed", error),
     };
-    let screen_clip_before = match screen_digest("before", ticket) {
-        Ok(value) => value,
-        Err(error) => return refusal("cua-screen-failed", error),
-    };
-
     let reason = reason_from(reason_text);
-    let surface = {
-        let mut guard = match SURFACE.lock() {
-            Ok(guard) => guard,
-            Err(_) => return refusal("halo-lock-poisoned", "the halo surface lock was poisoned"),
-        };
-        if guard.is_none() {
-            match HaloSurface::start() {
-                Ok(surface) => *guard = Some(surface),
-                Err(error) => return refusal("halo-window-failed", error),
-            }
+    let screen_method = "cua::act shot BitBlt SRCCOPY 0x00CC0020, CAPTUREBLT absent, window_opened false; same helper before and after for MCP and door routes";
+    let mut guard = match SURFACE.lock() {
+        Ok(guard) => guard,
+        Err(_) => return refusal("halo-lock-poisoned", "the halo surface lock was poisoned"),
+    };
+    if guard.is_none() {
+        match HaloSurface::start() {
+            Ok(surface) => *guard = Some(surface),
+            Err(error) => return refusal("halo-window-failed", error),
         }
-        let placed = match guard.as_mut().unwrap().place(x, y, reason, selected) {
+    }
+    let mut attempts: u64 = 0;
+    let mut screen_clip_before;
+    let mut screen_clip_after;
+    let mut surface_evidence;
+    let mut image = None;
+    loop {
+        attempts += 1;
+        screen_clip_before = match screen_digest("before", ticket) {
+            Ok(value) => value,
+            Err(error) => return refusal("cua-screen-failed", error),
+        };
+        surface_evidence = match guard.as_mut().unwrap().place(x, y, reason_from(reason_text), selected) {
             Ok(value) => value,
             Err(error) => return refusal("halo-paint-failed", error),
         };
-        let image = match out {
-            Some(path) if !path.trim().is_empty() => match guard.as_ref().unwrap().screenshot_surface(Path::new(path)) {
-                Ok(digest) => Some(json!({ "path": path, "bmp_digest": digest })),
-                Err(error) => return refusal("halo-image-failed", error),
-            },
-            _ => None,
+        screen_clip_after = match screen_digest("after", ticket) {
+            Ok(value) => value,
+            Err(error) => return refusal("cua-screen-failed", error),
         };
-        (placed, image)
-    };
-    let (surface_evidence, image) = surface;
-
+        if screen_clip_before == screen_clip_after {
+            break;
+        }
+        if attempts >= 12 {
+            return refusal(
+                "screen-clip-changed",
+                format!("the full screen clip changed across {attempts} capture pairs with the halo excluded from capture"),
+            );
+        }
+    }
+    if let Some(path) = out {
+        if !path.trim().is_empty() {
+            match guard.as_ref().unwrap().screenshot_surface(Path::new(path)) {
+                Ok(digest) => image = Some(json!({ "path": path, "bmp_digest": digest })),
+                Err(error) => return refusal("halo-image-failed", error),
+            }
+        }
+    }
+    drop(guard);
     let pointer_after = match pointer_now() {
         Ok(point) => point,
         Err(error) => return refusal("pointer-read-failed", error),
     };
-    let screen_clip_after = match screen_digest("after", ticket) {
-        Ok(value) => value,
-        Err(error) => return refusal("cua-screen-failed", error),
-    };
     let pointer_unchanged = pointer_before == pointer_after;
     let screen_clip_unchanged = screen_clip_before == screen_clip_after;
     let row_body = format!(
-        "cua_halo_move caller={caller} x={x} y={y} reason={:?} selected={selected} pointer_before={},{} pointer_after={},{} pointer_unchanged={pointer_unchanged} screen_clip_before={screen_clip_before} screen_clip_after={screen_clip_after} screen_clip_unchanged={screen_clip_unchanged} halo={}",
+        "cua_halo_move caller={caller} x={x} y={y} reason={:?} selected={selected} screen_method={screen_method:?} screen_proof_attempts={attempts} pointer_before={},{} pointer_after={},{} pointer_unchanged={pointer_unchanged} screen_clip_before={screen_clip_before} screen_clip_after={screen_clip_after} screen_clip_unchanged={screen_clip_unchanged} halo={}",
         reason, pointer_before[0], pointer_before[1], pointer_after[0], pointer_after[1], surface_evidence
     );
     let row_digest = digest(&row_body);
@@ -2405,6 +2419,8 @@ pub fn move_halo(
         "y": y,
         "reason": format!("{reason:?}"),
         "selected": selected,
+        "screen_method": screen_method,
+        "screen_proof_attempts": attempts,
         "pointer_before": pointer_before,
         "pointer_after": pointer_after,
         "pointer_unchanged": pointer_unchanged,
