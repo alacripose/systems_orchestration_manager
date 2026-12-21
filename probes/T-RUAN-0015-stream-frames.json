@@ -1,0 +1,139 @@
+{
+  "connected_to": "127.0.0.1:57111",
+  "request_count": 4,
+  "frame_count": 4,
+  "error": null,
+  "frames": [
+    {
+      "body": {
+        "at_ms": 1797825705754,
+        "bytes": 282,
+        "detail": "ruan to buffy",
+        "digest": "blake3:2274fd85f6c3453d6887c58299394aa3fa4b0506fb630a17dbf91309592bda0b",
+        "held": true,
+        "refusal": null
+      },
+      "digest": "blake3:f1548da3a90f995ec0a827595bfe77092d21a360259882d4bdb1a01fad6880e2",
+      "expires_ms": 1797829305754,
+      "sequence": 1,
+      "signatures": [
+        "20ab16b34d572243ce82a7cac5a3096f7710e065e448fe81dffbde8907407131cc4309f250e93511b08938b6afaeacc45a8cf0b78fe4e5ff189a91b2b698e706",
+        "e852b3696ce4898c681b6449890d53ecb742494a3dbf0b303686ae7687d5868b4c555bfc80a6fae7d7862511eb2342783f9f6f3cfe366a3ecaa22bda0342a90c"
+      ],
+      "signers": [
+        "524299a3432c22e0ae087c972499c97821f595395d6676f402720e3f31cc9f39",
+        "c5bfd50ceca58e37bd4d47aa36393aad23b36d0c890df1490487de4fb52d2d45"
+      ],
+      "started_ms": 1797825705754
+    },
+    {
+      "body": {
+        "at_ms": 1797825705755,
+        "bytes": 269,
+        "detail": "ruan to buffy",
+        "digest": "blake3:e8750b7164d01f9de1b84795d2b2c846175cc80e47d9214f14a0163076ddf843",
+        "held": true,
+        "refusal": null
+      },
+      "digest": "blake3:a9261866053393dde97b58d17da596d08a4cc41683070ac8e024665ffeccdbb7",
+      "expires_ms": 1797829305755,
+      "sequence": 2,
+      "signatures": [
+        "3a004b462b0512c63a6d9346733172a86d01f0e5269ee24441b3bcbbc69409d87ddbdeaa8e656c97029480636cb1327aa655aa83e0bdd96b2b29a7dfbf880601",
+        "ddeed2043568b504250a28974ebfcf36a25084b9bea038b6563f46663b4a690c04ad7a1d75ad288781e6879b30f24a5f43445fde3c593b2782fb49bf131ceb00"
+      ],
+      "signers": [
+        "524299a3432c22e0ae087c972499c97821f595395d6676f402720e3f31cc9f39",
+        "c5bfd50ceca58e37bd4d47aa36393aad23b36d0c890df1490487de4fb52d2d45"
+      ],
+      "started_ms": 1797825705755
+    },
+    {
+      "body": {
+        "at_ms": 1797825705761,
+        "bytes": 268,
+        "detail": "ruan to buffy",
+        "digest": "blake3:b8d3d1e6f59227e3374e84276924dc37eb6215521128c01fd4dbe631c077691b",
+        "held": true,
+        "refusal": null
+      },
+      "digest": "blake3:266271bdf53c0206808e1cdf84afca14da8e51641dedcb1756445e1614118717",
+      "expires_ms": 1797829305761,
+      "sequence": 3,
+      "signatures": [
+        "e400860a2273c4dca5e48ad344e2627d435b24b1768fa214cb1b72cdc86a0e7fac4c25fa2d8226de4ddf58acd61786a0bd350d5e8d08f2351defd73c1334cd0b",
+        "dcc69a596420a28635cce600be55a68ffd0b6739c3745e574ed882cacf65590615f2bd86a580e1fb8a2e9d0431063d3e6a1ccb88ce2fc1ca76bf5ec2b59f410d"
+      ],
+      "signers": [
+        "524299a3432c22e0ae087c972499c97821f595395d6676f402720e3f31cc9f39",
+        "c5bfd50ceca58e37bd4d47aa36393aad23b36d0c890df1490487de4fb52d2d45"
+      ],
+      "started_ms": 1797825705761
+    },
+    {
+      "body": {
+        "file_digest": "blake3:f3d84d3b5af4d0fc82024367e1411ec17c41426a663d81c7530dec9ff3d86775",
+        "messages": [
+          {
+            "at_ms": 1797825688284,
+            "body": "ruan start: opening the office working-tree branch work and signed stream evidence; committing as Ruan and stopping for Buffy review.",
+            "digest": "blake3:6c149ee1567da7957798d9c6f35fdfe665b577cd8d48e2286fba97f8e76f6da7",
+            "from": "ruan",
+            "to": "buffy"
+          },
+          {
+            "at_ms": 1797825688286,
+            "body": "ruan progress: branch worktree built from origin main; capturing start and completion frames over one signed connection.",
+            "digest": "blake3:6e7b0f9c574a666b45fd92dd2f18eddc75f22cea7d4ac1e1a3db2f1f4523f099",
+            "from": "ruan",
+            "to": "buffy"
+          },
+          {
+            "at_ms": 1797825688291,
+            "body": "ruan completion: office branch changes and signed stream frames are captured; pull request stays open for Buffy review.",
+            "digest": "blake3:6ec6a5ae7c7f65be473347497485e5090a943ca91c483fb740f977575ff9cc2f",
+            "from": "ruan",
+            "to": "buffy"
+          },
+          {
+            "at_ms": 1797825705754,
+            "body": "ruan start: opening the office working-tree branch work and signed stream evidence; committing as Ruan and stopping for Buffy review.",
+            "digest": "blake3:2274fd85f6c3453d6887c58299394aa3fa4b0506fb630a17dbf91309592bda0b",
+            "from": "ruan",
+            "to": "buffy"
+          },
+          {
+            "at_ms": 1797825705755,
+            "body": "ruan progress: branch worktree built from origin main; capturing start and completion frames over one signed connection.",
+            "digest": "blake3:e8750b7164d01f9de1b84795d2b2c846175cc80e47d9214f14a0163076ddf843",
+            "from": "ruan",
+            "to": "buffy"
+          },
+          {
+            "at_ms": 1797825705761,
+            "body": "ruan completion: office branch changes and signed stream frames are captured; pull request stays open for Buffy review.",
+            "digest": "blake3:b8d3d1e6f59227e3374e84276924dc37eb6215521128c01fd4dbe631c077691b",
+            "from": "ruan",
+            "to": "buffy"
+          }
+        ],
+        "shown": 6,
+        "tampered": [],
+        "total_lines": 6,
+        "transcript": "workspace.transcript.jsonl"
+      },
+      "digest": "blake3:9c05da1af92ae5078866e0faa6e308f7e1798e649eaa86cdbdffd91cb5edde76",
+      "expires_ms": 1797829305771,
+      "sequence": 4,
+      "signatures": [
+        "b0ffa089279e311572a8ec3900089841df5e81f5c39195a3915015a081b29c99c2c3cb91ef5c730932324ab3d56c27c159de38e4315b75e90cc2079f2f9bd60c",
+        "1567cd425c4850e0292e2e4239ece27bfb9d646914466477035ac45779f178aebde8226fd4b534a440436adf6d9d95d0308ecded6450adcf5bf8db3b897e9a05"
+      ],
+      "signers": [
+        "524299a3432c22e0ae087c972499c97821f595395d6676f402720e3f31cc9f39",
+        "c5bfd50ceca58e37bd4d47aa36393aad23b36d0c890df1490487de4fb52d2d45"
+      ],
+      "started_ms": 1797825705771
+    }
+  ]
+}
