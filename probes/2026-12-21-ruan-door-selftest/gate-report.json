@@ -1,7 +1,7 @@
 {
   "ticket": "T-RUAN-0023",
   "ticket_path": "tickets/T-RUAN-0023.md",
-  "ticket_digest": "blake3:ae27b8834930762850de8d9d249be1d0f8074e91fa8b5f3e75f498162a7e3418",
+  "ticket_digest": "blake3:c600f23be9ceaa964eb8a173c2be68328c7128cfb703beded8c46f0e4950cdaf",
   "gate": "F:/Documents/prose-fundamentals/tools/family_prose_gate.py",
   "gate_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
   "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
