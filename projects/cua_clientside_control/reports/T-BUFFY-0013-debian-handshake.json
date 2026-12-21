@@ -1,0 +1,33 @@
+{
+  "argv": [
+    "/usr/bin/timeout",
+    "20",
+    "/usr/bin/openssl",
+    "s_client",
+    "-connect",
+    "192.168.0.2:8842",
+    "-cert",
+    "/home/alacrity/buffy-duty/desk-client.pem",
+    "-key",
+    "/home/alacrity/buffy-duty/desk-client.key",
+    "-CAfile",
+    "/home/alacrity/buffy-duty/ca.pem",
+    "-servername",
+    "localhost",
+    "-verify_return_error",
+    "-showcerts"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/timeout 20 /usr/bin/openssl s_client -connect 192.168.0.2:8842 -cert /home/alacrity/buffy-duty/desk-client.pem -key /home/alacrity/buffy-duty/desk-client.key -CAfile /home/alacrity/buffy-duty/ca.pem -servername localhost -verify_return_error -showcerts|T-BUFFY-0013 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 310,
+  "refusal": null,
+  "stderr": "Connecting to 192.168.0.2\ndepth=1 CN=family-desk-ca\nverify return:1\ndepth=0 CN=family-desk\nverify return:1\nDONE\n",
+  "stdout": "CONNECTED(00000003)\n---\nCertificate chain\n 0 s:CN=family-desk\n   i:CN=family-desk-ca\n   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption\n   v:NotBefore: Dec 21 13:42:27 2026 GMT; NotAfter: Dec 18 13:42:27 2036 GMT\n-----BEGIN CERTIFICATE-----\nMIID3DCCAkSgAwIBAgIUZOSDozCVvSl/X+ZkXESbkPXVN0cwDQYJKoZIhvcNAQEL\nBQAwGTEXMBUGA1UEAwwOZmFtaWx5LWRlc2stY2EwHhcNMjYxMjIxMTM0MjI3WhcN\nMzYxMjE4MTM0MjI3WjAWMRQwEgYDVQQDDAtmYW1pbHktZGVzazCCASIwDQYJKoZI\nhvcNAQEBBQADggEPADCCAQoCggEBAMugbgAlfyjxfpdQCqbvc0FyJTyp2cExTAaf\nMSIKwCkKVMUvHzSYge5q6PAQm0IbOXCm+ySnlNgB4MYU+i77xEAv6NbESz1gU1/T\njN52XuooqveBGnS3fB07Cj3N3shvstiyZhC1GCHUMC4Eph4OQpzv09qeIn9pAkqf\nksgavHN5ZB4SPdMVnuwjiDCSoWifgXjyEs6XMY9zYwOweY7mKTMFR1RgHkeE1zzS\n8MW7SpE69juFrQca4qp7yELt6GjLmWa4+7LZlj5YeNq+1acmNoQ10F/YZ47ZZlWD\ncTWbuHx/edIcydBsir/FY8UooLx9FNc56WdBDOQrnPkCABkknM8CAwEAAaOBnjCB\nmzAMBgNVHRMBAf8EAjAAMA4GA1UdDwEB/wQEAwIFoDATBgNVHSUEDDAKBggrBgEF\nBQcDATAmBgNVHREEHzAdgglsb2NhbGhvc3SHBH8AAAGHBKwZQAGHBMCoAAIwHQYD\nVR0OBBYEFG+j1ddoTCmdmfr8dcTQxV7jFYIkMB8GA1UdIwQYMBaAFCtzPl5bkbn3\n09xIeSmrF1d6u60tMA0GCSqGSIb3DQEBCwUAA4IBgQAxI3/9S2vZeJoZdvG4XAM5\ngaOiL3//uO4zW6uW9gAYDnjPldv0L9gKE/hPxgxPiUQ8+wEFR6aVPG0Z94pU4HM4\nOtOYqgOXvDrwXX2TgAhYDVZgVPww5VRS1XszTNCAsXzXF5v6rZzuyNvxOYBoeqhu\nG0HftI8r8m94g86irHMn70gfcpqqV/5J2VQ/wFmnAAUckHGPaTkk8+Uw9KVnfIWB\n0M8He3rvC0fF5Kd68m75VPWLonvXvZIARzN5NSGPiD+Mt+sc5qFUtxHe2CT8/Qoi\nLOOpBPMev9JZQpYyT+LHrf9FB/CFCBgLOKBfkgnyp2lb18yho3cTQ0wOW9Fqz5Wi\nl6RceFQpsoMX5ms0dc1G+koD83Q0walhA2+88K6OLrb+FDHLpzPcC6wZo72g8Hlf\nFsJw0pTe51Pq9frfbQ+6dQEFT7ZRO0yGZYtoGG+yo9dy0+h6fH+eRPkdE3rs9ZsF\n1Nax6Hqt6b3nL1ibz2TtX/vo9QNpLb3yS/RCdJmQgr0=\n-----END CERTIFICATE-----\n---\nServer certificate\nsubject=CN=family-desk\nissuer=CN=family-desk-ca\n---\nAcceptable client certificate CA names\nCN=family-desk-ca\nRequested Signature Algorithms: ECDSA+SHA384:ECDSA+SHA256:ed25519:RSA-PSS+SHA512:RSA-PSS+SHA384:RSA-PSS+SHA256:RSA+SHA512:RSA+SHA384:RSA+SHA256\nShared Requested Signature Algorithms: ECDSA+SHA384:ECDSA+SHA256:ed25519:RSA-PSS+SHA512:RSA-PSS+SHA384:RSA-PSS+SHA256:RSA+SHA512:RSA+SHA384:RSA+SHA256\nPeer signing digest: SHA512\nPeer signature type: rsa_pss_rsae_sha512\nPeer Temp Key: X25519, 253 bits\n---\nSSL handshake has read 1552 bytes and written 3977 bytes\nVerification: OK\n---\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\nProtocol: TLSv1.3\nServer public key is 2048 bit\nThis TLS version forbids renegotiation.\nCompression: NONE\nExpansion: NONE\nNo ALPN negotiated\nEarly data was not sent\nVerify return code: 0 (ok)\n---\n",
+  "stdout_digest": "blake3:5700933fa5713f0f89cb927ce545b597a2044b10754c428fa4fea809ed6660e8",
+  "ticket": "T-BUFFY-0013 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "449bcfb44411d45fa583a268584effcdf4d866271366ab747443283c5c239774 signed by 2 distinct keys"
+}
