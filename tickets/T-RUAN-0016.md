@@ -97,3 +97,25 @@ de91b6233394763d778ceca5e90d9e4f483beb84
 - The installed door answers the full route list.
 - The selftest result comes from a real bounded run.
 - The proof branch is gone and the office root keeps its staged relay paths.
+
+## Nine: page cleanup
+
+The earlier page check wrote two untracked pages. The dry run listed both exact paths. The scoped clean removed both paths.
+
+```text
+courts.html before: 6972 bytes, blake3:f90cd9bcd175b8317aa2709e75671249fffa7a33e544a8b77c897787c0355088
+sweep.html before: 15752 bytes, blake3:7420b0492508fd6a15155454e13bc6b6e6d71dbea7cdd1dad67cdc72f719bbfe
+after: absent, door read gives read-failed for both.
+```
+
+The selftest ran only the pinned page rows after the dry run and clean. It wrote both pages again and read page-generated-absent for both rows. It did not read page-not-generated.
+
+The aggregate row read 18 page(s) through the door, 7 refused.
+
+I cleaned both exact paths again with a dry run first. The door read gave read-failed for both paths again.
+
+The family page rows answer page-contour-absent.
+
+```text
+The declared-root row names AWSO_BSPT-main and deadlock-tech-transcripts missing from the live register.
+```
