@@ -201,7 +201,7 @@ The remaining hold stays because it holds the previous released binary. I kept i
 
 | Binary | Bytes | Digest | Role |
 |---|---|---|---|
-| `orchestration-devkit/target/release/devkit-example.exe` | `7488000` | `blake3:7f9160ef4c6f7526f2b48fb1c6cdf09c73b34244cda9a22e5957ed4313271f45` | Current T32 release. |
+| `orchestration-devkit/target/release/devkit-example.exe` | `7500288` | `blake3:2f19eb7e2286db5e97287b27425ec07e89c0f28fe47251cbb9115251a78032b5` | Current T32 release. |
 | `orchestration-devkit/target/release/devkit-example.exe.hold13` | `7408640` | `blake3:550aa2e51b955c145927f0128d495da9127f2756ffefe80db262eace809177f8` | Previous T31 release, the one surviving hold. |
 
 The door list of the release directory shows only two executable names after the removals. Those names are `devkit-example.exe` and `devkit-example.exe.hold13`. The hold log carries the removal lines and the absent checks for holds 4 through 12.
@@ -403,48 +403,52 @@ The new start route also refuses a state write failure by name. The next stop go
 
 ## Six: source changes and build
 
-Signed `prove-write` calls wrote five changed source files and one new route file. The worktree carries the exact bytes below.
+Signed `prove-write` calls wrote five changed source files and one new route file. A second prove-write updated `main.rs`. The worktree carries the exact bytes below.
 
 | File | Before bytes | Before digest | After bytes | After digest |
 |---|---|---|---|---|
 | `orchestration-devkit/src/page.rs` | `61043` | `blake3:5cfff8341ff42ec108e6761ceaeec107082ce3110455bd7e71e9fefb951cb5b9` | `61147` | `blake3:e6001015731a4052872f0be232ed85bc80b4341697ab1bdab2120629952a4e66` |
 | `orchestration-devkit/src/verbs.rs` | `12550` | `blake3:f340487aeebc5d779a5e13a587b4a984151a8a03d9a30eda0942a02f2ee2b438` | `17262` | `blake3:2b148e541a52a1fddfd5472501314995c2345f88776f95588e1ca20fc88a22c9` |
-| `orchestration-devkit/src/main.rs` | `218615` | `blake3:038500d080b2053a3e9f003fed8375bab30d956ee060c31432fbd476915134fa` | `219999` | `blake3:d7142b5913acd594807ab8d3c96b96c9edbb2eddcd8454b3321b6b0580a0febc` |
+| `orchestration-devkit/src/main.rs` | `218615` | `blake3:038500d080b2053a3e9f003fed8375bab30d956ee060c31432fbd476915134fa` | `221515` | `blake3:83cce13f704a31c06d62c89fcbef6365174c9f66fed0c712706405eadcebf3f1` |
 | `orchestration-devkit/src/answer_shape.rs` | `15115` | `blake3:92b4a66de69763f248f2f4917c391640605414a1a143ec581b94a0d64e2247ed` | `15231` | `blake3:afd44d580266a35e701f0038a0e58afee40692f3cf7451e13a252161a1ec1ee1` |
 | `orchestration-devkit/src/reach.rs` | new | none | `4321` | `blake3:0f98a0c97ac5e635f458c1552f29a729fb89da00804c379c40bd8a1de5d1256b` |
 | `orchestration-devkit/ANSWER-SHAPE.md` | `3949` | `blake3:123f13e5e8e92ce48322faa3a46cc172011c5b2f8ea9206e4b00fd6569d1c770` | `3955` | `blake3:042adcaa6bdca52e9a3adabc1c88d33ca797d5e957fcff371d6a3ad8e3bf400e` |
 
 The verb lists grew from 71 names to 72 names. The route walk grew from 58 routes to 59 routes. The shape document names `reach`, and the selftest walks 59 answer routes.
 
-The final source holds two new selftest rows. One cell covers the server stop refusal, and one covers the reach input refusals. The route walk adds a row for `reach`.
+The final source holds three new selftest rows and one new route-walk row for `reach`. One row covers the server stop refusal, and one row proves the `server --stop` flag reaches the route. One row covers the reach input refusals.
 
-The scratch build finished in 47 seconds and wrote the release binary. The office binary swap put that build at the office door path.
+The first scratch build finished in 47 seconds and wrote the release binary. Its digest is `blake3:7f9160ef4c6f7526f2b48fb1c6cdf09c73b34244cda9a22e5957ed4313271f45`.
 
-The new office marker emitted before the final commit carried parent `b72410513816799ebe556562afe717421d1e8673`. Its receipt follows.
+The first `server --stop` call refused `server: unknown option --stop` because the dispatch arm accepted only `--start`. I added the `--stop` arm and the CLI selftest row. A second scratch build finished in 23.77 seconds with digest `blake3:2f19eb7e2286db5e97287b27425ec07e89c0f28fe47251cbb9115251a78032b5`.
+
+I replaced the running office binary with this build and removed the set-aside old file through the door. The sole hold stayed `hold13`.
+
+The office marker emitted before the final commit carried parent `af88b08d3700a7732f1ccc9571e4c7e8b719633f`. Its receipt follows.
 
 ```json
 {
   "bytes": 816,
-  "digest": "blake3:58aa96c28bf23df8ad80d02602cfa4f270439ffcb9743eec9ba386a97838d38d",
-  "door_digest": "blake3:7f9160ef4c6f7526f2b48fb1c6cdf09c73b34244cda9a22e5957ed4313271f45",
+  "digest": "blake3:62c088354a88a075b7f031843d1996fbb09d9cbd05e378592ee463f3ac765379",
+  "door_digest": "blake3:2f19eb7e2286db5e97287b27425ec07e89c0f28fe47251cbb9115251a78032b5",
   "held": true,
-  "parent_commit": "b72410513816799ebe556562afe717421d1e8673",
+  "parent_commit": "af88b08d3700a7732f1ccc9571e4c7e8b719633f",
   "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\devkit-marker.json",
   "refusal": null,
-  "source_digest": "blake3:6f41dbc17fca1d8f8dd4386734b288332fdadc93cb6b7e58dbc942181d1a0158"
+  "source_digest": "blake3:4169e3ab99bcf054e0a1281b3a48fb7d08a70beb892eb059b5314c8e707d0c46"
 }
 {
   "detail": "the parent commit, the door bytes and the source all match the marker",
-  "door_digest": "blake3:7f9160ef4c6f7526f2b48fb1c6cdf09c73b34244cda9a22e5957ed4313271f45",
-  "emitted_at": "2026-12-22T04:13:42Z",
+  "door_digest": "blake3:2f19eb7e2286db5e97287b27425ec07e89c0f28fe47251cbb9115251a78032b5",
+  "emitted_at": "2026-12-22T04:32:21Z",
   "held": true,
   "hint": "answer returned whole; no next page.",
-  "parent_commit": "b72410513816799ebe556562afe717421d1e8673",
+  "parent_commit": "af88b08d3700a7732f1ccc9571e4c7e8b719633f",
   "refusal": null,
   "returned_bytes": 69,
   "schema": "popit.door-drift/1",
   "signers": 2,
-  "source_digest": "blake3:6f41dbc17fca1d8f8dd4386734b288332fdadc93cb6b7e58dbc942181d1a0158",
+  "source_digest": "blake3:4169e3ab99bcf054e0a1281b3a48fb7d08a70beb892eb059b5314c8e707d0c46",
   "total_bytes": 69,
   "truncated": false
 }
@@ -454,18 +458,47 @@ I re-emit the office marker after the final commit. That step sets the parent to
 
 ## Seven: final selftest quoted whole
 
-The final selftest ran through the office door after the source, hold and breach work. It returned 418 held rows and 0 refused rows. The final line is `418/418 held`.
+The final selftest ran through the office door after the source, hold and breach work. It returned 419 held rows and 0 refused rows. The final line is `419/419 held`.
 
 | Log field | Value |
 |---|---|
 | Path | `probes/2026-12-22-ruan-close-loose-ends/selftest-final.log` |
-| Lines | `420` |
-| Bytes | `53471` |
-| Digest | `blake3:afcc4d2378b6580fc652f1a21de0fcb735993978ac3f7c8d353b67d6022f433a` |
+| Lines | `450` |
+| Bytes | `54373` |
+| Digest | `blake3:b6736540d294a50ed5ad09bbaadd1a75ac73a7a3859e4f8cba5c93c369e9f44e` |
 
 That table records the path, line count, bytes and digest. The whole selftest output follows verbatim.
 
 ```text
+selftest-group envelope
+selftest-group transport
+selftest-group contour
+selftest-group cursor
+selftest-group tempguard
+selftest-group page
+selftest-group manifest
+selftest-group stack
+selftest-group mcp
+selftest-group act
+selftest-group act-remove
+selftest-group act-rename
+selftest-group act-atomic
+selftest-group verbs
+selftest-group debian
+selftest-group desk
+selftest-group drift
+selftest-group cua
+selftest-group life
+selftest-group act-remove-list
+selftest-group debian-store
+selftest-group ratchet
+selftest-group world
+selftest-group sweep
+selftest-group pad
+selftest-group chat
+selftest-group agents
+selftest-group answer-shape
+selftest-group stream
 held      dual-signature                     two distinct keys over the same claim
 held      signature-absent                   signature-absent
 held      signature-not-dual                 signature-not-dual
@@ -560,8 +593,8 @@ held      a-scope-retire-refuses-a-root-still-in-use-by-name a live declared roo
 held      a-scope-retire-refuses-a-retire-with-no-reason an empty reason was refused as String("scope-reason-absent") for String("guard-plant-dead")
 held      a-scope-retire-refuses-a-second-retire a second retire was refused as String("scope-already-retired") for String("guard-plant-dead")
 held      a-scope-repoint-refuses-a-missing-live-root a missing live root was refused as String("scope-live-root-absent") for String("guard-plant-dead")
-held      a-scope-retire-keeps-the-row-and-marks-it-retired row Object {"at": String("2026-12-22T04:16:34Z"), "live_root": Null, "reason": String("the folder is gone and no live root covers it"), "root": String("F:/Documents/guard-plant-dead-root-2026-12-21"), "root_digest": String("blake3:586e69bbc162da080e7c8f574b9d0695bbd17e9ad715ba2cd0795976ec171fbf"), "state": String("retired"), "ticket": String("T-RUAN-0025")}, missing now []
-held      a-scope-repoint-keeps-the-old-root-and-names-the-live-root row Object {"at": String("2026-12-22T04:16:34Z"), "live_root": String("F:/Documents/systems_orchestration_manager"), "reason": String("the live root covers the same project"), "root": String("F:/Documents/guard-plant-dead-root-2026-12-21"), "root_digest": String("blake3:586e69bbc162da080e7c8f574b9d0695bbd17e9ad715ba2cd0795976ec171fbf"), "state": String("repointed"), "ticket": String("T-RUAN-0025")}, missing now []
+held      a-scope-retire-keeps-the-row-and-marks-it-retired row Object {"at": String("2026-12-22T04:33:05Z"), "live_root": Null, "reason": String("the folder is gone and no live root covers it"), "root": String("F:/Documents/guard-plant-dead-root-2026-12-21"), "root_digest": String("blake3:586e69bbc162da080e7c8f574b9d0695bbd17e9ad715ba2cd0795976ec171fbf"), "state": String("retired"), "ticket": String("T-RUAN-0025")}, missing now []
+held      a-scope-repoint-keeps-the-old-root-and-names-the-live-root row Object {"at": String("2026-12-22T04:33:05Z"), "live_root": String("F:/Documents/systems_orchestration_manager"), "reason": String("the live root covers the same project"), "root": String("F:/Documents/guard-plant-dead-root-2026-12-21"), "root_digest": String("blake3:586e69bbc162da080e7c8f574b9d0695bbd17e9ad715ba2cd0795976ec171fbf"), "state": String("repointed"), "ticket": String("T-RUAN-0025")}, missing now []
 held      a-scope-settled-refuses-a-row-with-no-reason live settled report clean true; planted missing reason refused as String("scope-settled-reason-absent") for String("guard-plant-dead")
 held      a-scope-settled-refuses-a-row-with-no-receipt live settled report clean true; planted missing receipt refused as String("scope-settled-receipt-absent") for String("guard-plant-dead")
 held      agents-mark-refuses-a-missing-root refusal String("agents-mark-root-absent"), field String("root")
@@ -591,6 +624,7 @@ held      search-refuses-an-offset-past-the-end refusal String("offset-outside")
 held      a-server-starts-only-through-the-door no ticket answered Some(String("act-not-ticketed: a server act is an act and needs a ticket")), no proof answered Some(String("receipt-absent")), 1 declared server(s), programs absent []
 held      a-server-stops-only-through-the-door stop no ticket answered Some(String("act-not-ticketed: a server act is an act and needs a ticket")), stop no proof answered Some(String("receipt-absent"))
 held      a-reach-probe-refuses-bad-input    no ticket answered Some(String("reach-act-not-ticketed")), bad host answered Some(String("reach-host-refused")), bad port answered Some(String("reach-port-refused"))
+held      a-server-stop-reaches-the-route    server --stop with no ticket answered {"claim":"server-stop|desk-stream|","held":false,"hint":"answer returned whole; no next page.","refusal":"act-not-ticketed: a server act is an act and needs a t
 held      a-browser-runs-only-through-the-door no ticket answered Some(String("act-not-ticketed: a route call is an act and needs a ticket")), no proof answered Some(String("receipt-absent")), 0 declared browser(s), absent [], windowed []
 held      a-device-answers-only-through-the-door no ticket answered Some(String("act-not-ticketed: a route call is an act and needs a ticket")), no proof answered Some(String("receipt-absent")), 1 declared device(s), programs absent []
 held      a-fetch-runs-only-through-the-door no ticket answered Some(String("act-not-ticketed: a route call is an act and needs a ticket")), no proof answered Some(String("receipt-absent")), 0 declared fetch(es), unpinned [], unhosted []
@@ -635,7 +669,7 @@ held      judge-refuses-a-python-candidate   "python-shell-refused"
 held      judge-refuses-an-interpolated-command "shell-interpolation-refused"
 held      judge-allows-a-typed-ticketed-act  "a typed act with a ticket and no interpolating construct"
 held      the-launcher-rule-answers-by-name  String("launcher-absent") "F:\\Documents\\systems_orchestration_manager has no .cmd/.bat/.exe/.sh at its root; a family project needs one click"
-held      the-third-instance-guard-counts-without-refusing-unrelated-work count Number(124), cleared Null
+held      the-third-instance-guard-counts-without-refusing-unrelated-work count Number(125), cleared Null
 held      the-write-door-refuses-a-write-with-no-proof "receipt-absent"
 held      the-write-door-refuses-a-ticket-with-no-agents-digest String("agents-not-read")
 held      the-write-door-refuses-a-ticket-whose-agents-digest-is-not-the-files String("agents-stale")
@@ -766,14 +800,14 @@ held      clamp-does-not-invert-when-the-range-is-empty 10
 held      the-artifact-classes-are-one-data-file 14 rules, 39 extensions
 held      a-named-artifact-class-resolves-from-the-data-file 11 sample paths
 held      a-path-is-written-in-family-form   <home>/Documents/example.md <drive-F>/Documents/example.md
-held      a-first-edit-lands                 blake3:f5cb1409c2d54fae4a71e9aa6b91574c99a64ef83bf698333551a63836842c1a
+held      a-first-edit-lands                 blake3:3832606f8396ecc473250ca4f8c5ea1deca3b52362c07ca43d02f8dab4945b78
 held      an-out-of-order-edit-is-refused    sequence 5 after sequence 1
 held      an-offset-past-the-end-is-refused  offset 999 into a 6 character pad
 held      two-agents-editing-one-pad-produce-one-document "hello world" from 2 authors
 held      a-stroke-draws-on-the-same-pad     3 points, family gold
 held      the-pad-reports-its-strokes-separately-from-its-text hello world
 held      a-tampered-pad-operation-is-refused Some("pad-operation-tampered")
-held      the-same-operation-digests-the-same blake3:f5cb1409c2d54fae4a71e9aa6b91574c99a64ef83bf698333551a63836842c1a
+held      the-same-operation-digests-the-same blake3:3832606f8396ecc473250ca4f8c5ea1deca3b52362c07ca43d02f8dab4945b78
 held      a-message-round-trips-through-the-transcript Ok("blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4")
 held      the-same-message-digests-the-same  blake3:e84bef07bfa52e916d8210cfbc2d5f13efd35b26deac3a49fd0d77d5805ec0c4
 held      a-changed-word-changes-the-digest  blake3:30374ce6b3704d9a314a0cd2563bf7d08492f61979077d13fc1d1bda3d831a6e
@@ -872,20 +906,20 @@ held      a-signature-lifted-from-another-frame-is-refused Some("signature-inval
 held      a-signature-shaped-string-is-not-a-signature Some("signature-invalid")
 held      loopback-is-permitted              127.0.0.1
 held      a-non-loopback-peer-is-refused     203.0.113.9
-held      a-frame-verifies-from-its-own-bytes-alone f30cab9961e0392775a4ccd36c8f0d5ea7311c53c101de2b359cc44bc4752898 signed by 2 distinct keys
+held      a-frame-verifies-from-its-own-bytes-alone f12fcc3523a336cf4c1538ea74183789edc1fa72987e815cf6ced42330bf73d0 signed by 2 distinct keys
 held      a-frame-names-the-two-keys-that-signed-it 2 signer(s) in the frame
 held      a-frame-edited-after-signing-is-refused frame-tampered
 held      a-frame-without-its-signers-is-refused signature-absent
 held      two-frames-in-a-session-are-both-verifiable frame 1 true, frame 2 true
 held      the-transport-reports-what-it-actually-is plain-loopback, not tls: frames are signed but the channel is not encrypted
-held      the-window-is-reached-from-one-arm-in-one-file 50 source files read; the call is at main.rs:4061
+held      the-window-is-reached-from-one-arm-in-one-file 50 source files read; the call is at main.rs:4084
 held      the-window-scan-reads-code-only    a comment and a string carrying the call are ignored; two calls in code count as 2
 held      an-unknown-subcommand-is-refused-by-name exit Some(1), said REFUSED unknown-subcommand: `blake3` is not a subcommand; the subcommands are: verify, selftest, stream, mcp, film, launcher, note, judge, audit, hash, browser, device, envelope, fetch, page, record, keygen, prove-write, write, read, list, search, script, program-refresh, run, lock-temp, replace, repo-check, gate, commit, contour, stack, stills, player, sweep, window, scan, debian-read, debian-run, debian-write, remove, remove-tree, desk, remove-list, debian-store, debian-publish, rename, index-add, index-drop, retire, restore, claim-rename, collab, lifestream, drift, life, cua, index-reset, worktree, push, run-log, reach, merge, language, endpoint, ticket, issue, server, scope, agents-mark, register-digest, status
 held      a-bare-invocation-is-refused-and-opens-nothing exit Some(1), said REFUSED unknown-subcommand: no subcommand was named; the subcommands are: verify, selftest, stream, mcp, film, launcher, note, judge, audit, hash, browser, device, envelope, fetch, page, record, keygen, prove-write, write, read, list, search, script, program-refresh, run, lock-temp, replace, repo-check, gate, commit, contour, stack, stills, player, sweep, window, scan, debian-read, debian-run, debian-write, remove, remove-tree, desk, remove-list, debian-store, debian-publish, rename, index-add, index-drop, retire, restore, claim-rename, collab, lifestream, drift, life, cua, index-reset, worktree, push, run-log, reach, merge, language, endpoint, ticket, issue, server, scope, agents-mark, register-digest, status
 held      the-window-verb-refuses-without-the-interactive-flag exit Some(2), stderr REFUSED window-needs-interactive: `window` opens the gpui surface only when the caller also passes --interactive; nothing opened
 held      every-listed-subcommand-has-a-dispatch-arm 72 listed verbs all carry a Some("..") arm in this source
 
-418/418 held
+419/419 held
 ```
 
 ## Eight: stream server, branch, commit and pull request
@@ -902,7 +936,7 @@ The earlier convention holds for file types. Probe and machine output use `.log`
 
 | Probe or ledger | Path in worktree | Bytes | Digest |
 |---|---|---|---|
-| `selftest-final.log` | `probes/2026-12-22-ruan-close-loose-ends/selftest-final.log` | `53471` | `blake3:afcc4d2378b6580fc652f1a21de0fcb735993978ac3f7c8d353b67d6022f433a` |
+| `selftest-final.log` | `probes/2026-12-22-ruan-close-loose-ends/selftest-final.log` | `54373` | `blake3:b6736540d294a50ed5ad09bbaadd1a75ac73a7a3859e4f8cba5c93c369e9f44e` |
 | `holds.log` | `probes/2026-12-22-ruan-close-loose-ends/holds.log` | `2899` | `blake3:6b2bf85dbc2259d4e3459b8e747a652c2d8d2f9abac4f40eada98af70f1436cc` |
 | `reach-192.json` | `probes/2026-12-22-ruan-close-loose-ends/reach-192.json` | `907` | `blake3:c794357ed5b8e47ca5f7f1224a4113a4230e7a5ff43875ca1917a3a834546c75` |
 | `debian-read-os.json` | `probes/2026-12-22-ruan-close-loose-ends/debian-read-os.json` | `894` | `blake3:b19e4f6bf0f1c457c20bf1f6ccbc770701ef598ba52b22d3eba7c939cc6e09c2` |
