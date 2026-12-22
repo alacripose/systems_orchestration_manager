@@ -85,4 +85,3 @@ Space is tight: no new worktree, no build, no pinned gate run, text only. Pinned
 ## 7. Lifestream and commit proof
 
 Lifestream retry refused: held false, refusal lifestream-not-answering, detail 192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061), returned_bytes 110. Quoted and continued through the door.
-Commit claim kept at probes/T-SABLE-0036/commit-claim.txt digest blake3:6396b280582e27b1b2905c771239741381d78439a854586248b7fa61af96293d for message digest blake3:6396b280582e27b1b2905c771239741381d78439a854586248b7fa61af96293d.
