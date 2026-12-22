@@ -1,0 +1,127 @@
+T-RUAN-0029 real checks
+
+## Selftest before and after
+before: 337/341 held, 4 refused
+after: 340/344 held, 4 refused
+held      run-output-cut-reports-truncated-and-offset-hint total 233764 bytes, returned 100000 bytes, truncated Bool(true), hint String("stdout cut at 0 bytes: returned 100000 of 233764 bytes. Call run again with --stdout-offset 100000 to read the next page.")
+held      run-output-whole-reports-truncated-false total 233764 bytes, returned Number(233764) bytes, truncated Bool(false), tail matches true
+held      run-refuses-an-offset-past-the-end refusal String("run-offset-outside"), offset Number(233765), total Number(233764)
+
+## Real office tree run route
+== cut (default page) ==
+{
+  "held": true,
+  "state": "completed",
+  "refusal": null,
+  "exit": 0,
+  "program": "git",
+  "truncated": true,
+  "returned_bytes": 100000,
+  "total_bytes": 233764,
+  "offset_bytes": 0,
+  "page_bytes": 100000,
+  "stdout_digest": "blake3:6cf28770cc14bc4ecd48e4808f8df61ef5b9ade9b648bdea4761100652201fac",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "hint": "stdout cut at 0 bytes: returned 100000 of 233764 bytes. Call run again with --stdout-offset 100000 to read the next page.",
+  "stdout_head_excerpt": ".githooks/pre-commit\n.github/workflows/ci.yml\n.gitignore\nAGENTS-INDEX.md\nAGENTS.md\nartifacts/receipts/2026-12-11-headed-",
+  "stdout_tail_excerpt": "S-OWNER-0770.md\ntickets/archive/SHPLOINGUS-OWNER-0771.md\ntickets/archive/SHPLOINGUS-OWNER-0772.md\ntickets/archive/SHPLOINGUS-OWNER-0773.md\ntickets/archive/TESTPORT1-OWNER-1397.md\ntools/prose_check.py\n",
+  "stdout_length": 100000,
+  "tail_length": 2000
+}
+
+== next page (--stdout-offset 100000) ==
+{
+  "held": true,
+  "state": "completed",
+  "refusal": null,
+  "exit": 0,
+  "program": "git",
+  "truncated": true,
+  "returned_bytes": 100000,
+  "total_bytes": 233764,
+  "offset_bytes": 100000,
+  "page_bytes": 100000,
+  "stdout_digest": "blake3:6cf28770cc14bc4ecd48e4808f8df61ef5b9ade9b648bdea4761100652201fac",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "hint": "stdout cut at 100000 bytes: returned 100000 of 233764 bytes. Call run again with --stdout-offset 200000 to read the next page.",
+  "stdout_head_excerpt": "e_fixture2.py\nprojects/prose-audit/merge.log\nprojects/prose-audit/merge_d_sweep.py\nprojects/prose-audit/patch_debian_dig",
+  "stdout_tail_excerpt": "S-OWNER-0770.md\ntickets/archive/SHPLOINGUS-OWNER-0771.md\ntickets/archive/SHPLOINGUS-OWNER-0772.md\ntickets/archive/SHPLOINGUS-OWNER-0773.md\ntickets/archive/TESTPORT1-OWNER-1397.md\ntools/prose_check.py\n",
+  "stdout_length": 100000,
+  "tail_length": 2000
+}
+
+== last page (--stdout-offset 200000) ==
+{
+  "held": true,
+  "state": "completed",
+  "refusal": null,
+  "exit": 0,
+  "program": "git",
+  "truncated": true,
+  "returned_bytes": 33764,
+  "total_bytes": 233764,
+  "offset_bytes": 200000,
+  "page_bytes": 100000,
+  "stdout_digest": "blake3:6cf28770cc14bc4ecd48e4808f8df61ef5b9ade9b648bdea4761100652201fac",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "hint": "stdout page ends at byte 233764 of 233764. Call run again with --stdout-offset 0 to read the head.",
+  "stdout_head_excerpt": "chive/OPENLOCK-OWNER-1095.md\ntickets/archive/OPENLOCK-OWNER-1096.md\ntickets/archive/OPENLOCK-OWNER-1097.md\ntickets/archi",
+  "stdout_tail_excerpt": "S-OWNER-0770.md\ntickets/archive/SHPLOINGUS-OWNER-0771.md\ntickets/archive/SHPLOINGUS-OWNER-0772.md\ntickets/archive/SHPLOINGUS-OWNER-0773.md\ntickets/archive/TESTPORT1-OWNER-1397.md\ntools/prose_check.py\n",
+  "stdout_length": 33764,
+  "tail_length": 2000
+}
+
+== whole (--stdout-limit 233764) ==
+{
+  "held": true,
+  "state": "completed",
+  "refusal": null,
+  "exit": 0,
+  "program": "git",
+  "truncated": false,
+  "returned_bytes": 233764,
+  "total_bytes": 233764,
+  "offset_bytes": 0,
+  "page_bytes": 233764,
+  "stdout_digest": "blake3:6cf28770cc14bc4ecd48e4808f8df61ef5b9ade9b648bdea4761100652201fac",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "hint": "stdout returned whole; no next page.",
+  "stdout_head_excerpt": ".githooks/pre-commit\n.github/workflows/ci.yml\n.gitignore\nAGENTS-INDEX.md\nAGENTS.md\nartifacts/receipts/2026-12-11-headed-",
+  "stdout_tail_excerpt": "S-OWNER-0770.md\ntickets/archive/SHPLOINGUS-OWNER-0771.md\ntickets/archive/SHPLOINGUS-OWNER-0772.md\ntickets/archive/SHPLOINGUS-OWNER-0773.md\ntickets/archive/TESTPORT1-OWNER-1397.md\ntools/prose_check.py\n",
+  "stdout_length": 233764,
+  "tail_length": 2000
+}
+
+== past end (--stdout-offset 233765) ==
+{
+  "held": false,
+  "refusal": "run-offset-outside",
+  "program": "git",
+  "total_bytes": 233764,
+  "offset_bytes": 233765,
+  "detail": "requested offset 233765 is past the end of 233764-byte stdout",
+  "stdout_head_excerpt": "",
+  "stdout_tail_excerpt": "",
+  "stdout_length": 0,
+  "tail_length": 0
+}
+
+== checks ==
+{
+  "cut_total_over_page": true,
+  "cut_truncated_true": true,
+  "cut_returned_matches_page": true,
+  "cut_hint_names_next_offset": true,
+  "next_page_starts_at_100000": true,
+  "last_page_returns_remainder": true,
+  "pages_join_to_whole": true,
+  "tail_matches_whole_tail": true,
+  "whole_truncated_false": true,
+  "whole_hint_says_whole": true,
+  "past_end_refused_by_name": true
+}
+all_checks_hold: true
+exit_statuses: cut=0 next=0 last=0 whole=0 past=1
+reconstructed_bytes: 233764 total_bytes: 233764
+whole_stdout_digest: blake3:6cf28770cc14bc4ecd48e4808f8df61ef5b9ade9b648bdea4761100652201fac
+cut_tail_last_line: ["tickets/archive/SHPLOINGUS-OWNER-0773.md","tickets/archive/TESTPORT1-OWNER-1397.md","tools/prose_check.py",""]
