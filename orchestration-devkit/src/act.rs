@@ -2261,7 +2261,109 @@ fn worktree_fixture() -> Option<PathBuf> {
     None
 }
 
+/// Default byte page for `run` stdout. The old limit took 100,000 characters and hid the cut.
+pub const RUN_STDOUT_PAGE_BYTES: usize = 100_000;
+/// Tail bytes kept beside the page so an error at the end of a build log is visible.
+pub const RUN_STDOUT_TAIL_BYTES: usize = 2000;
+
+fn run_stdout_fields(raw: &[u8], offset: usize, limit: usize) -> Value {
+    let total = raw.len();
+    if offset > total {
+        return json!({
+            "held": false,
+            "refusal": "run-offset-outside",
+            "offset_bytes": offset,
+            "total_bytes": total,
+            "detail": format!("requested offset {offset} is past the end of {total}-byte stdout"),
+        });
+    }
+    let page_bytes = if limit == 0 { RUN_STDOUT_PAGE_BYTES } else { limit };
+    let end = std::cmp::min(offset.saturating_add(page_bytes), total);
+    let returned = end - offset;
+    let truncated = returned < total;
+    let next = end;
+    let hint = if total == 0 {
+        "stdout is empty; total_bytes 0.".to_string()
+    } else if truncated && next < total {
+        format!("stdout cut at {offset} bytes: returned {returned} of {total} bytes. Call run again with --stdout-offset {next} to read the next page.")
+    } else if truncated {
+        format!("stdout page ends at byte {next} of {total}. Call run again with --stdout-offset 0 to read the head.")
+    } else {
+        "stdout returned whole; no next page.".to_string()
+    };
+    let tail_start = total.saturating_sub(RUN_STDOUT_TAIL_BYTES);
+    let tail = String::from_utf8_lossy(&raw[tail_start..]).to_string();
+    let page = String::from_utf8_lossy(&raw[offset..end]).to_string();
+    json!({
+        "stdout": page,
+        "stdout_tail": tail,
+        "truncated": truncated,
+        "returned_bytes": returned,
+        "total_bytes": total,
+        "offset_bytes": offset,
+        "page_bytes": page_bytes,
+        "hint": hint,
+    })
+}
+
+fn run_output_answer(
+    raw_stdout: &[u8],
+    raw_stderr: &[u8],
+    success: bool,
+    exit: Option<i32>,
+    program: &str,
+    resolved_program: &str,
+    declared: &Option<String>,
+    ticket: &str,
+    stdout_offset: usize,
+    stdout_limit: usize,
+) -> Value {
+    let page = run_stdout_fields(raw_stdout, stdout_offset, stdout_limit);
+    if page["held"].as_bool() == Some(false) {
+        let mut refusal = page;
+        if let Some(object) = refusal.as_object_mut() {
+            object.insert("program".to_string(), json!(program));
+            object.insert("ticket".to_string(), json!(ticket));
+        }
+        return refusal;
+    }
+    let stdout = page["stdout"].as_str().unwrap_or("").to_string();
+    let stdout_tail = page["stdout_tail"].as_str().unwrap_or("").to_string();
+    let truncated = page["truncated"].as_bool().unwrap_or(false);
+    let returned_bytes = page["returned_bytes"].as_u64().unwrap_or(0);
+    let total_bytes = page["total_bytes"].as_u64().unwrap_or(0);
+    let offset_bytes = page["offset_bytes"].as_u64().unwrap_or(0);
+    let page_bytes = page["page_bytes"].as_u64().unwrap_or(0);
+    let hint = page["hint"].as_str().unwrap_or("").to_string();
+    let stderr = String::from_utf8_lossy(raw_stderr).to_string();
+    json!({
+        "held": success,
+        "state": if success { "completed" } else { "failed" },
+        "refusal": if success { Value::Null } else { json!("run-failed") },
+        "exit": exit,
+        "stdout_digest": digest_of(raw_stdout),
+        "stderr_digest": digest_of(raw_stderr),
+        "stdout": stdout,
+        "stdout_tail": stdout_tail,
+        "truncated": truncated,
+        "returned_bytes": returned_bytes,
+        "total_bytes": total_bytes,
+        "offset_bytes": offset_bytes,
+        "page_bytes": page_bytes,
+        "hint": hint,
+        "stderr": stderr.chars().take(2000).collect::<String>(),
+        "program": program,
+        "resolved_program": resolved_program,
+        "declared": declared,
+        "ticket": ticket,
+    })
+}
+
 pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms: Option<u64>) -> Value {
+    run_with_timeout_page(program, args, ticket, timeout_ms, 0, RUN_STDOUT_PAGE_BYTES)
+}
+
+pub fn run_with_timeout_page(program: &str, args: &[String], ticket: &str, timeout_ms: Option<u64>, stdout_offset: usize, stdout_limit: usize) -> Value {
     let (act_env, clear_wrapper) = ACT_ENV.with(|cell| cell.borrow().clone());
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
@@ -2529,25 +2631,18 @@ pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms
         }
     };
     match outcome {
-        Ok(done) => {
-            let stdout = String::from_utf8_lossy(&done.stdout).to_string();
-            let stderr = String::from_utf8_lossy(&done.stderr).to_string();
-            json!({
-                "held": done.status.success(),
-                "state": if done.status.success() { "completed" } else { "failed" },
-                "refusal": if done.status.success() { Value::Null }
-                           else { json!("run-failed") },
-                "exit": done.status.code(),
-                "stdout_digest": digest_of(stdout.as_bytes()),
-                "stderr_digest": digest_of(stderr.as_bytes()),
-                "stdout": stdout.chars().take(100_000).collect::<String>(),
-                "stderr": stderr.chars().take(2000).collect::<String>(),
-                "program": program,
-                "resolved_program": resolved_program.clone(),
-                "declared": declared.clone(),
-                "ticket": ticket,
-            })
-        }
+        Ok(done) => run_output_answer(
+            &done.stdout,
+            &done.stderr,
+            done.status.success(),
+            done.status.code(),
+            program,
+            &resolved_program,
+            &declared,
+            ticket,
+            stdout_offset,
+            stdout_limit,
+        ),
         Err(error) => json!({ "held": false, "state": "failed", "refusal": "run-failed",
                               "detail": format!("{error}") }),
     }
@@ -4070,6 +4165,70 @@ pub fn register_digest_guards() -> Vec<(bool, &'static str, String)> {
             missing_ok,
             "register-digest-check-refuses-a-missing-line",
             format!("refusal {:?}", missing["refusal"]),
+        ),
+    ]
+}
+
+/// Selftest rows for the run route: the cut answer, the whole answer and the past-end refusal.
+/// Each row gets its output from the real office tree through `git ls-files`, not a planted fixture.
+pub fn run_output_guards() -> Vec<(bool, &'static str, String)> {
+    let real_args = vec!["-C".to_string(), office().to_string(), "ls-files".to_string()];
+    let cut = run_with_timeout_page("git", &real_args, "T-1", None, 0, RUN_STDOUT_PAGE_BYTES);
+    let total = cut["total_bytes"].as_u64().unwrap_or(0) as usize;
+    let cut_returned = cut["returned_bytes"].as_u64().unwrap_or(0) as usize;
+    let cut_hint = cut["hint"].as_str().unwrap_or("");
+    let cut_tail = cut["stdout_tail"].as_str().unwrap_or("");
+    let cut_stdout = cut["stdout"].as_str().unwrap_or("");
+    let cut_ok = cut["held"].as_bool() == Some(true)
+        && total > RUN_STDOUT_PAGE_BYTES
+        && cut["truncated"].as_bool() == Some(true)
+        && cut_returned == RUN_STDOUT_PAGE_BYTES
+        && cut_stdout.len() == cut_returned
+        && cut_hint.contains("--stdout-offset")
+        && cut_hint.contains(&format!("--stdout-offset {cut_returned}"))
+        && !cut_tail.is_empty();
+
+    let whole = run_with_timeout_page("git", &real_args, "T-1", None, 0, total.max(1));
+    let whole_stdout = whole["stdout"].as_str().unwrap_or("");
+    let tail_matches = whole_stdout.ends_with(cut_tail);
+    let whole_ok = whole["held"].as_bool() == Some(true)
+        && whole["truncated"].as_bool() == Some(false)
+        && whole["returned_bytes"].as_u64() == Some(total as u64)
+        && whole["total_bytes"].as_u64() == Some(total as u64)
+        && whole["offset_bytes"].as_u64() == Some(0)
+        && whole_stdout.len() == total
+        && tail_matches;
+
+    let past = run_with_timeout_page("git", &real_args, "T-1", None, total.saturating_add(1), RUN_STDOUT_PAGE_BYTES);
+    let past_ok = past["held"].as_bool() == Some(false)
+        && past["refusal"].as_str() == Some("run-offset-outside")
+        && past["offset_bytes"].as_u64() == Some(total.saturating_add(1) as u64)
+        && past["total_bytes"].as_u64() == Some(total as u64);
+
+    vec![
+        (
+            cut_ok,
+            "run-output-cut-reports-truncated-and-offset-hint",
+            format!(
+                "total {} bytes, returned {} bytes, truncated {:?}, hint {:?}",
+                total, cut["returned_bytes"], cut["truncated"], cut["hint"]
+            ),
+        ),
+        (
+            whole_ok,
+            "run-output-whole-reports-truncated-false",
+            format!(
+                "total {} bytes, returned {:?} bytes, truncated {:?}, tail matches {}",
+                total, whole["returned_bytes"], whole["truncated"], tail_matches
+            ),
+        ),
+        (
+            past_ok,
+            "run-refuses-an-offset-past-the-end",
+            format!(
+                "refusal {:?}, offset {:?}, total {:?}",
+                past["refusal"], past["offset_bytes"], past["total_bytes"]
+            ),
         ),
     ]
 }
