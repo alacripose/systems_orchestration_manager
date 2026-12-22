@@ -1,0 +1,13 @@
+T-RUAN-0031 answer shape cost measurement, 2026-12-22.
+browser refusal: old stdout 118 bytes, new stdout 219 bytes, delta 101 bytes; added keys hint, returned_bytes, total_bytes, truncated.
+old keys detail, held, refusal; new keys detail, held, hint, refusal, returned_bytes, total_bytes, truncated.
+old compact 117 bytes; new compact 218 bytes; compact delta 101 bytes.
+note refusal: old stdout 185 bytes, new stdout 302 bytes, delta 117 bytes; added keys hint, returned_bytes, total_bytes, truncated.
+old keys detail, evidence_digest, held, refusal; new keys detail, evidence_digest, held, hint, refusal, returned_bytes, total_bytes, truncated.
+old compact 167 bytes; new compact 268 bytes; compact delta 101 bytes.
+bare missing both: compact 11 -> 39 delta 28; pretty 16 -> 52 delta 36; added keys held, refusal.
+bare held only: compact 13 -> 28 delta 15; pretty 18 -> 37 delta 19; added keys refusal.
+minimal text answer: compact 41 -> 140 delta 99; pretty 54 -> 169 delta 115; added keys returned_bytes, total_bytes, truncated, hint.
+small held text answer: compact 42 -> 141 delta 99; pretty 55 -> 170 delta 115; added keys returned_bytes, total_bytes, truncated, hint.
+Shared keys held and refusal: 0 bytes added when the answer already carries both.
+Hint sentence: answer returned whole; no next page.

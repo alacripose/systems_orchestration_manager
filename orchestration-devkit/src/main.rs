@@ -5,6 +5,7 @@
 //! --interactive`, and an unknown word refuses `unknown-subcommand` with exit 1 and no window.
 mod act;
 mod agents;
+mod answer_shape;
 mod chat;
 mod contour;
 mod cursor;
@@ -331,6 +332,9 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // The streaming surface's refusals. This was missing here and in the orchestration copy, so seven refusals
     // ran nowhere while the total still looked clean at 55/55. Found while bringing this session's changes into
     // the copy; the defect was in the source of truth, not only in what was copied from it.
+    eprintln!("selftest-group answer-shape");
+    if cutoff_hit("answer-shape") { return rows; }
+    rows.extend(answer_shape::selftest());
     eprintln!("selftest-group stream");
     if cutoff_hit("stream") { return rows; }
     for row in stream::selftest() {
@@ -1017,13 +1021,12 @@ fn main() {
         eprintln!("REFUSED flag-not-taken: `{route}` does not take `{flag}`");
         println!(
             "{}",
-            serde_json::to_string_pretty(&serde_json::json!({
+            crate::answer_shape::pretty(&serde_json::json!({
                 "refusal": "flag-not-taken",
                 "flag": flag,
                 "route": route,
                 "detail": format!("`{route}` does not take `{flag}`; the flags are listed in ROUTE_FLAGS"),
             }))
-            .unwrap_or_default()
         );
         std::process::exit(2);
     }
@@ -1037,7 +1040,7 @@ fn main() {
             frame["refusal"].as_str().unwrap_or("refusal-absent"),
             frame["detail"].as_str().unwrap_or("")
         );
-        println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+        println!("{}", crate::answer_shape::pretty(&frame));
         std::process::exit(1);
     }
     match args.first().map(String::as_str) {
@@ -1162,7 +1165,7 @@ fn main() {
         Some("film") => match args.get(1) {
             Some(path) => {
                 let answer = mcp::call("film", &serde_json::json!({ "file": path }));
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
             }
             None => {
                 eprintln!("REFUSED swf-file-absent: `film` needs a path to a .swf");
@@ -1177,7 +1180,7 @@ fn main() {
         Some("launcher") => match args.get(1) {
             Some(path) => {
                 let answer = mcp::call("launcher", &serde_json::json!({ "project": path }));
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
             }
             None => {
                 eprintln!("REFUSED project-absent: `launcher` needs a project path or a file inside one");
@@ -1187,7 +1190,7 @@ fn main() {
         Some("note") => match args.get(1) {
             Some(pattern) => {
                 let answer = mcp::call("note", &serde_json::json!({ "pattern": pattern }));
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
             }
             None => {
                 eprintln!("REFUSED pattern-unnamed: `note` needs the pattern to record");
@@ -1223,13 +1226,13 @@ fn main() {
                     "ticket": ticket,
                 }),
             );
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
         }
         Some("audit") => {            // The feature-by-feature comparison, runnable without an MCP client so a reader can see it first.
             let root = args.get(1).cloned()
                 .unwrap_or_else(|| act::office().into());
             let answer = mcp::call("audit", &serde_json::json!({ "orchestrator": root }));
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
         }
         // **BLAKE3, as a command, so a project can carry the family digest without reimplementing it.**
         //
@@ -1340,7 +1343,7 @@ fn main() {
                     "state": "language-register-read",
                 }),
             };
-            println!("{}", serde_json::to_string_pretty(&out).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&out));
             if out["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -1394,7 +1397,7 @@ fn main() {
             } else {
                 act::scope_declare(&name, &root, &ticket, &proof)
             };
-            println!("{}", answer);
+            println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("agents-mark") => {
@@ -1419,7 +1422,7 @@ fn main() {
                 }
             }
             let answer = act::agents_mark(&root, &date, &reason, &pointer, &ticket);
-            println!("{}", answer);
+            println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("fetch") => {
@@ -1451,7 +1454,7 @@ fn main() {
             } else {
                 routes::fetch_get(&name, &ticket, &proof)
             };
-            println!("{answer}");
+            println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("browser") => {
@@ -1483,7 +1486,7 @@ fn main() {
             } else {
                 routes::browser_show(&name, &shown, &ticket, &proof)
             };
-            println!("{answer}");
+            println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("device") => {
@@ -1508,7 +1511,7 @@ fn main() {
                 }
             }
             let answer = routes::device_page(&name, &page, &ticket, &proof);
-            println!("{answer}");
+            println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("endpoint") => {
@@ -1550,8 +1553,8 @@ fn main() {
             } else {
                 println!(
                     "{}",
-                    serde_json::json!({ "held": false, "refusal": "endpoint-role-absent",
-                                        "detail": "name --dial or --serve; there is no third role" })
+                    crate::answer_shape::compact(&serde_json::json!({ "held": false, "refusal": "endpoint-role-absent",
+                                        "detail": "name --dial or --serve; there is no third role" }))
                 );
                 2
             };
@@ -1579,7 +1582,7 @@ fn main() {
             let mut body = Vec::new();
             std::io::Read::read_to_end(&mut std::io::stdin(), &mut body).ok();
             let answer = verbs::ticket_write(&path, &body, &ticket, &proof);
-            println!("{}", answer);
+            println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("issue") => {
@@ -1605,7 +1608,7 @@ fn main() {
                 }
             }
             let answer = verbs::issue_create(&repo, &title, &body, &ticket, &proof);
-            println!("{}", answer);
+            println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("server") => {
@@ -1627,7 +1630,7 @@ fn main() {
                 }
             }
             let answer = verbs::server_start(&name, &ticket, &proof);
-            println!("{}", answer);
+            println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("page") => {
@@ -1716,7 +1719,7 @@ fn main() {
                 "digest": result.digest,
                 "state": result.state,
             });
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if !result.held {
                 std::process::exit(1);
             }
@@ -1798,7 +1801,7 @@ fn main() {
             }
             let text = serde_json::to_string(&row).unwrap_or_default() + "\n";
             let answer = act::write(&path, &text, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -1831,7 +1834,7 @@ fn main() {
             let key = ed25519_dalek::SigningKey::generate(&mut rand::rngs::OsRng);
             let hex: String = key.to_bytes().iter().map(|byte| format!("{byte:02x}")).collect();
             let answer = act::write(&path, &hex, &act::stamp(&ticket, &path));
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -1895,17 +1898,17 @@ fn main() {
             };
             if !life.is_empty() {
                 if let Some(frame) = life::guard(&life, &path) {
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             }
             if let Err(frame) = window_gate(&path, gate_text, &ticket, &capability, &window_path, "prove-write") {
-                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                     "held": false, "stage": "ratchet", "path": measured,
                     "refusal": frame["refusal"], "field": frame["field"],
                     "measured_against": frame["measured_against"], "register": frame["register"],
                     "detail": frame["detail"], "signatures": 0,
-                })).unwrap_or_default());
+                })));
                 std::process::exit(1);
             }
             let claim_result = match encoding.as_str() {
@@ -1949,7 +1952,7 @@ fn main() {
             let envelope = envelope::sign(&claim, &key_a, &key_b);
             let proof = serde_json::to_string(&envelope).unwrap_or_default();
             let answer = act::write_bytes_with_proof(&path, &bytes, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             println!("{}", serde_json::to_string_pretty(&envelope).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -1975,7 +1978,7 @@ fn main() {
             }
             if !life.is_empty() {
                 if let Some(frame) = life::guard(&life, &path) {
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             }
@@ -2001,16 +2004,16 @@ fn main() {
             };
             // **`write` measures its own target.** A proof for one path does not carry a window for another.
             if let Err(frame) = window_gate(&path, gate_text, &ticket, "", "", "write") {
-                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                     "held": false, "stage": "ratchet", "path": path,
                     "refusal": frame["refusal"], "field": frame["field"],
                     "measured_against": frame["measured_against"], "register": frame["register"],
                     "detail": frame["detail"], "signatures": 0,
-                })).unwrap_or_default());
+                })));
                 std::process::exit(1);
             }
             let answer = act::write_bytes_with_proof(&path, &bytes, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -2032,7 +2035,7 @@ fn main() {
                 }
             }
             let answer = gate::repo_check(&path, &ticket, &remote);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -2074,7 +2077,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = merge_gate::run(pr, &ticket, &repo, dry, bootstrap.as_deref());
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -2114,7 +2117,7 @@ fn main() {
                 let mut arguments = serde_json::json!({ "x": xv, "y": yv, "ticket": ticket, "reason": if reason.is_empty() { "fresh" } else { reason.as_str() }, "selected": selected });
                 if !out.is_empty() { arguments["out"] = serde_json::json!(out); }
                 let answer = mcp::call_for_caller(&caller, "cua_halo_move", &arguments, None);
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
                 if answer["held"].as_bool() != Some(true) { std::process::exit(1); }
                 return;
             }
@@ -2124,12 +2127,12 @@ fn main() {
             }
             if !life.is_empty() {
                 if let Some(frame) = life::guard(&life, &out) {
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             }
             let answer = cua::act(&act_kind, &out, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -2169,7 +2172,7 @@ fn main() {
             }
             if inside_flag {
                 let answer = life::inside(&path);
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
                 if answer["held"].as_bool() != Some(true) {
                     std::process::exit(1);
                 }
@@ -2177,7 +2180,7 @@ fn main() {
             }
             if size {
                 let answer = life::size(&path, &ticket);
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
                 if answer["held"].as_bool() != Some(true) {
                     std::process::exit(1);
                 }
@@ -2185,7 +2188,7 @@ fn main() {
             }
             if list {
                 let answer = life::list();
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
                 return;
             }
             if name.is_empty() {
@@ -2197,7 +2200,7 @@ fn main() {
             } else {
                 life::check(&name)
             };
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -2241,7 +2244,7 @@ fn main() {
                 let ticket_text = std::fs::read_to_string(door_root().join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))).unwrap_or_default();
                 if !ticket_text.contains(&branch) {
                     let answer = serde_json::json!({ "held": false, "refusal": "commit-branch-unlisted", "detail": format!("{branch} is not named in the ticket for this commit") });
-                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&answer));
                     std::process::exit(1);
                 }
                 let checkout = std::process::Command::new("git").arg("-C").arg(&path).arg("checkout").arg("-b").arg(&branch).output();
@@ -2249,7 +2252,7 @@ fn main() {
                 if !ok {
                     let detail = checkout.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string()).unwrap_or_default();
                     let answer = serde_json::json!({ "held": false, "refusal": "commit-branch-failed", "detail": detail });
-                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&answer));
                     std::process::exit(1);
                 }
             }
@@ -2273,7 +2276,7 @@ fn main() {
                 if !inside_lives {
                     let answer = serde_json::json!({ "held": false, "refusal": "gate-worktree-commit-path-refused",
                         "detail": format!("{worktree} is not under lives/ in this office") });
-                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&answer));
                     std::process::exit(1);
                 }
                 let branch_read = act::run_with_timeout(
@@ -2287,13 +2290,13 @@ fn main() {
                 if branch.is_empty() || branch == "HEAD" {
                     let answer = serde_json::json!({ "held": false, "refusal": "gate-worktree-commit-detached-refused",
                         "detail": format!("{worktree} is not on a branch") });
-                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&answer));
                     std::process::exit(1);
                 }
                 if branch == "main" || branch == "master" {
                     let answer = serde_json::json!({ "held": false, "refusal": "gate-worktree-commit-main-refused",
                         "detail": format!("{branch} is never committed by an agent") });
-                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&answer));
                     std::process::exit(1);
                 }
                 let ticket_text = std::fs::read_to_string(
@@ -2302,7 +2305,7 @@ fn main() {
                 if !ticket_text.contains(&branch) {
                     let answer = serde_json::json!({ "held": false, "refusal": "gate-worktree-commit-branch-unlisted",
                         "detail": format!("{branch} is not named in the ticket for {worktree}") });
-                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&answer));
                     std::process::exit(1);
                 }
             }
@@ -2314,7 +2317,7 @@ fn main() {
                 life::commit(&life, &message, &ticket, &proof, &name, &email, &stage,
                              &carrier, &carrier_email, &author_row)
             };
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -2344,7 +2347,7 @@ fn main() {
             if !target.starts_with(root.join("logs").join("runs")) || to.contains("..") {
                 let frame = serde_json::json!({ "held": false, "refusal": "run-log-path-refused",
                     "detail": format!("{to} is not under {}/logs/runs/", root.display()) });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             let listed = std::process::Command::new("gh")
@@ -2356,7 +2359,7 @@ fn main() {
                 Err(error) => {
                     let frame = serde_json::json!({ "held": false, "refusal": "run-log-run-unreadable",
                         "detail": format!("{error}") });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             };
@@ -2377,7 +2380,7 @@ fn main() {
             if job_id.is_empty() {
                 let frame = serde_json::json!({ "held": false, "refusal": "run-log-job-absent",
                     "detail": format!("run {run} names no job like {job}") });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             let read = std::process::Command::new("gh")
@@ -2390,7 +2393,7 @@ fn main() {
             if !ok {
                 let frame = serde_json::json!({ "held": false, "refusal": "run-log-unreadable",
                     "detail": body.chars().take(400).collect::<String>() });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             if let Some(parent) = target.parent() {
@@ -2400,7 +2403,7 @@ fn main() {
             if let Err(error) = written {
                 let frame = serde_json::json!({ "held": false, "refusal": "run-log-write-refused",
                     "detail": format!("{error}") });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             let answer = serde_json::json!({ "held": true, "run": run, "job": job_name, "job_id": job_id,
@@ -2408,7 +2411,7 @@ fn main() {
                 "lines": body.lines().count(),
                 "digest": format!("blake3:{}", blake3::hash(body.as_bytes()).to_hex()),
                 "cut": serde_json::Value::Null, "ticket": ticket });
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
         }
         Some("merge") => {
             // GATE-0040: the branch could not be closed because the door had no merge. A target that is not a
@@ -2438,7 +2441,7 @@ fn main() {
                 }
             }
             let answer = sync::merge_branch(&branch, &from, &worktree, &ticket, &proof, &name, &email);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("push") => {
@@ -2469,19 +2472,19 @@ fn main() {
             if forced {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-force-refused",
                     "detail": format!("{branch} may not be forced; the door pushes a fast-forward only") });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             if !tag.is_empty() {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-tag-refused",
                     "detail": format!("{tag} is a tag; the door pushes branches only") });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             if branch == "main" || branch == "master" {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-to-main-refused",
                     "detail": format!("{branch} is never pushed by an agent; the gate merges it") });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             let root = door_root();
@@ -2524,7 +2527,7 @@ fn main() {
                 if !repo.join(".git").exists() {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-push-worktree-absent",
                         "detail": format!("no worktree found for {branch} under {}", root.join("lives").display()) });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             }
@@ -2534,7 +2537,7 @@ fn main() {
             if !ticket_text.contains(&branch) {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-branch-unlisted",
                     "detail": format!("{branch} is not named in the ticket for this push") });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             let refspec = format!("{branch}:{branch}");
@@ -2559,7 +2562,7 @@ fn main() {
                 "stdout": stdout, "stderr": stderr,
                 "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
                 "ticket": ticket });
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if !ok {
                 std::process::exit(1);
             }
@@ -2582,7 +2585,7 @@ fn main() {
             let branch = match guard_worktree(&worktree, &ticket) {
                 Ok(branch) => branch,
                 Err(frame) => {
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             };
@@ -2593,7 +2596,7 @@ fn main() {
                 let frame = serde_json::json!({ "held": false, "refusal": "index-reset-untracked-staged",
                     "detail": format!("{} staged path(s) no head tracks", added.len()),
                     "paths": added, "worktree": worktree, "ticket": ticket });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             let dropped = git_paths(&worktree, &["diff", "--cached", "--name-only"]);
@@ -2605,21 +2608,21 @@ fn main() {
                 Err(error) => {
                     let frame = serde_json::json!({ "held": false, "refusal": "index-reset-failed",
                         "detail": format!("{error}") });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             };
             if !output.status.success() {
                 let frame = serde_json::json!({ "held": false, "refusal": "index-reset-failed",
                     "detail": String::from_utf8_lossy(&output.stderr).to_string() });
-                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             let kept = git_paths(&worktree, &["status", "--porcelain"]);
             let answer = serde_json::json!({ "held": true, "worktree": worktree, "branch": branch,
                 "dropped": dropped, "dropped_count": dropped.len(),
                 "kept": kept, "kept_count": kept.len(), "ticket": ticket });
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
         }
         Some("worktree") => {
             let mut add = String::new();
@@ -2655,7 +2658,7 @@ fn main() {
                 if add.is_empty() || !candidate.starts_with(root.join("lives")) || add.contains("..") {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
                         "detail": format!("{add} is not under {}/lives/", root.display()) });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
                 let ticket_text = std::fs::read_to_string(
@@ -2664,7 +2667,7 @@ fn main() {
                 if !ticket_text.contains(&use_branch) {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-branch-unlisted",
                         "detail": format!("{use_branch} is not named in the ticket") });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
                 // The branch is held when another worktree HEAD names it. The door git route refuses the
@@ -2700,7 +2703,7 @@ fn main() {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-branch-checked-out",
                         "detail": format!("refs/heads/{use_branch} is checked out at {here}"),
                         "branch": use_branch, "checked_out_at": here, "ticket": ticket });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
                 // Ruling twenty-six (GATE-0017): a narrowed checkout leaves a named path out, and the
@@ -2711,7 +2714,7 @@ fn main() {
                     if !ticket_text.contains(pattern.as_str()) {
                         let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-exclude-unlisted",
                             "detail": format!("{pattern} is not named in the ticket") });
-                        println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                        println!("{}", crate::answer_shape::pretty(&frame));
                         std::process::exit(1);
                     }
                 }
@@ -2765,7 +2768,7 @@ fn main() {
                                         "detail": format!("{pattern} was excluded and is still on disk at {still}"),
                                         "worktree": add, "branch": use_branch,
                                         "excludes": patterns.join(","), "steps": steps, "ticket": ticket });
-                                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                                    println!("{}", crate::answer_shape::pretty(&frame));
                                     std::process::exit(1);
                                 }
                             }
@@ -2781,7 +2784,7 @@ fn main() {
                     "steps": steps,
                     "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
                     "detail": stderr, "ticket": ticket });
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
                 if !ok {
                     std::process::exit(1);
                 }
@@ -2790,7 +2793,7 @@ fn main() {
                 if !candidate.starts_with(root.join("lives")) || add.contains("..") {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
                         "detail": format!("{add} is not under {}/lives/", root.display()) });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
                 if branch.is_empty() || base.is_empty() {
@@ -2812,7 +2815,7 @@ fn main() {
                 let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": branch,
                     "base": base, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
                     "detail": stderr, "ticket": ticket });
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
                 if !ok {
                     std::process::exit(1);
                 }
@@ -2821,7 +2824,7 @@ fn main() {
                 if !candidate.starts_with(root.join("lives")) || remove.contains("..") {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
                         "detail": format!("{remove} is not under {}/lives/", root.display()) });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
                 let branch_read = act::run_with_timeout(
@@ -2838,7 +2841,7 @@ fn main() {
                 if !found.is_empty() && found != "HEAD" && !ticket_text.contains(&found) {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-branch-unlisted",
                         "detail": format!("{found} is not named in the ticket") });
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
                 let output = std::process::Command::new("git")
@@ -2853,7 +2856,7 @@ fn main() {
                     "removed": gone, "branch": found,
                     "refusal": if ok && gone { serde_json::Value::Null } else { serde_json::json!("worktree-remove-failed") },
                     "detail": stderr, "ticket": ticket });
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
                 if !(ok && gone) {
                     std::process::exit(1);
                 }
@@ -2881,7 +2884,7 @@ fn main() {
             // so one civilian cannot read another's branch or the office tree by accident.
             if !life.is_empty() {
                 if let Some(frame) = life::guard(&life, &path) {
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             }
@@ -2889,7 +2892,7 @@ fn main() {
             if raw && answer["held"].as_bool() == Some(true) {
                 print!("{}", answer["content"].as_str().unwrap_or(""));
             } else {
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
             }
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -2916,7 +2919,7 @@ fn main() {
                 }
             }
             let answer = act::status_read(&path, &ticket, page, page_size);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -2948,7 +2951,7 @@ fn main() {
             }
             if check {
                 let answer = act::register_digest_check(&path, &ticket);
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
                 if answer["held"].as_bool() != Some(true) {
                     std::process::exit(1);
                 }
@@ -2959,7 +2962,7 @@ fn main() {
                 }
                 let current = act::read(&path, &ticket);
                 if current["held"].as_bool() != Some(true) {
-                    println!("{}", serde_json::to_string_pretty(&current).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&current));
                     std::process::exit(1);
                 }
                 let text = current["content"].as_str().unwrap_or("");
@@ -2967,27 +2970,27 @@ fn main() {
                     Ok(parts) => parts,
                     Err(code) => {
                         let (refusal, detail) = code.split_once(": ").unwrap_or((code.as_str(), ""));
-                        println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                        println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                             "held": false, "refusal": refusal, "detail": detail,
                             "path": current["path"], "ticket": ticket,
-                        })).unwrap_or_default());
+                        })));
                         std::process::exit(1);
                     }
                 };
                 if !changed {
-                    println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                    println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                         "held": true, "refusal": null, "check": "register-digest-check",
                         "path": current["path"], "old_digest": old_digest, "new_digest": new_digest,
                         "changed": false, "bytes": current["bytes"], "ticket": ticket,
-                    })).unwrap_or_default());
+                    })));
                 } else {
                     if let Err(frame) = window_gate(&path, &updated, &ticket, "", "", "write") {
-                        println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                        println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                             "held": false, "stage": "ratchet", "path": path,
                             "refusal": frame["refusal"], "field": frame["field"],
                             "measured_against": frame["measured_against"], "register": frame["register"],
                             "detail": frame["detail"], "signatures": 0,
-                        })).unwrap_or_default());
+                        })));
                         std::process::exit(1);
                     }
                     let claim = match act::claim_for_write(&path, &updated, &ticket) {
@@ -3018,7 +3021,7 @@ fn main() {
                     answer["new_digest"] = serde_json::json!(new_digest);
                     answer["changed"] = serde_json::json!(true);
                     answer["check"] = serde_json::json!("register-digest-write");
-                    println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&answer));
                     if answer["held"].as_bool() != Some(true) {
                         std::process::exit(1);
                     }
@@ -3046,7 +3049,7 @@ fn main() {
                     println!("{name}{}", if dir { "/" } else { "" });
                 }
             } else {
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
             }
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -3087,7 +3090,7 @@ fn main() {
                 }
             }
             let answer = act::search_window(&query, &path, &ticket, limit, offset, deadline, from, max_visited);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3117,7 +3120,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::script(&file, &program_args, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3141,7 +3144,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::refresh_program(&program, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3188,7 +3191,7 @@ fn main() {
             }
             if !life.is_empty() {
                 if let Some(frame) = life::guard(&life, &program) {
-                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             }
@@ -3204,7 +3207,7 @@ fn main() {
             if !capture.is_empty() {
                 let text = answer["stdout"].as_str().unwrap_or("");
                 let written = act::write(&capture, text, &act::stamp(&ticket, &capture));
-                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                     "held": answer["held"],
                     "exit": answer["exit"],
                     "refusal": answer["refusal"],
@@ -3216,12 +3219,12 @@ fn main() {
                     "total_bytes": answer["total_bytes"],
                     "offset_bytes": answer["offset_bytes"],
                     "hint": answer["hint"],
-                })).unwrap_or_default());
+                })));
                 if written["held"].as_bool() != Some(true) {
                     std::process::exit(1);
                 }
             } else {
-                println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&answer));
             }
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
@@ -3248,7 +3251,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = debian_run::run(&program, &words, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3269,7 +3272,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = debian::read(&path, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3310,7 +3313,7 @@ fn main() {
                 text.into_bytes()
             };
             let answer = debian::write_with_proof(&path, &bytes, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3333,7 +3336,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = tree_remove::remove_tree_with_proof(&path, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3357,7 +3360,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::remove_with_proof(&path, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3380,7 +3383,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::index_add_with_proof(&root, &path, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3403,7 +3406,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::restore_with_proof(&root, &path, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3428,7 +3431,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::retire_with_proof(&root, &path, &ticket, &this_act);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3451,7 +3454,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::index_drop_with_proof(&root, &path, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3478,7 +3481,7 @@ fn main() {
             match act::claim_for_rename_in(&root, &old, &new, &ticket) {
                 Ok(claim) => println!("{claim}"),
                 Err(refusal) => {
-                    println!("{}", serde_json::to_string_pretty(&serde_json::json!({ "held": false, "refusal": refusal })).unwrap_or_default());
+                    println!("{}", crate::answer_shape::pretty(&serde_json::json!({ "held": false, "refusal": refusal })));
                     std::process::exit(1);
                 }
             }
@@ -3505,7 +3508,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::rename_with_proof(&root, &old, &new, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3526,7 +3529,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = desk::state(&app, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3588,7 +3591,7 @@ fn main() {
                 });
                 let text = drift::build(&repo_now, &door_now, &source_now, &utc_now_iso(), &key_a, &key_b);
                 let written = act::write(&path, &text, &act::stamp(&ticket, &path));
-                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                     "held": written["held"],
                     "refusal": written["refusal"],
                     "path": written["path"],
@@ -3597,13 +3600,13 @@ fn main() {
                     "parent_commit": repo_now,
                     "door_digest": door_now,
                     "source_digest": source_now,
-                })).unwrap_or_default());
+                })));
                 if written["held"].as_bool() != Some(true) {
                     std::process::exit(1);
                 }
             }
             let answer = drift::check(&path, &repo_now, &door_now, &source_now);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3641,7 +3644,7 @@ fn main() {
                 return;
             }
             let answer = act::remove_list_with_proof(&list, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 if answer["refusal"].as_str() != Some("receipt-absent") {
                     std::process::exit(1);
@@ -3668,7 +3671,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = debian_store::act(&action, &app, revision, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3699,7 +3702,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = debian_store::publish(&app, revision, &identity, &kind, &driver, &audit, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3726,7 +3729,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = tempguard::lock(&path, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3755,7 +3758,7 @@ fn main() {
             }
             let current = act::read(&path, &ticket);
             if current["held"].as_bool() != Some(true) {
-                println!("{}", serde_json::to_string_pretty(&current).unwrap_or_default());
+                println!("{}", crate::answer_shape::pretty(&current));
                 std::process::exit(1);
             }
             let text = current["content"].as_str().unwrap_or("");
@@ -3777,12 +3780,12 @@ fn main() {
             // **`replace` measures the bytes it is about to sign, at its own path.** This was the gap: a
             // caller could hold a proof for one file and aim a replace at another.
             if let Err(frame) = window_gate(&path, &updated, &ticket, "", "", "replace") {
-                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                     "held": false, "stage": "ratchet", "path": path,
                     "refusal": frame["refusal"], "field": frame["field"],
                     "measured_against": frame["measured_against"], "register": frame["register"],
                     "detail": frame["detail"], "signatures": 0,
-                })).unwrap_or_default());
+                })));
                 std::process::exit(1);
             }
             // **The proof is over the result, not the input.** A replace changes the bytes, so the
@@ -3794,17 +3797,17 @@ fn main() {
             // proof answers the claim over the bytes as they will be, and the second call carries it.
             if proof.trim().is_empty() {
                 let claim = act::claim_for_write(&path, &updated, &ticket).unwrap_or_default();
-                println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                     "held": false, "refusal": "replace-proof-absent", "stage": "edit-route",
                     "path": path, "old_digest": old_digest, "new_digest": new_digest,
                     "bytes_before": text.len(), "bytes_after": updated.len(), "claim": claim,
-                })).unwrap_or_default());
+                })));
                 std::process::exit(1);
             }
             let mut answer = act::write_with_proof(&path, &updated, &act::stamp(&ticket, &path), &proof);
             answer["old_digest"] = serde_json::json!(old_digest);
             answer["new_digest"] = serde_json::json!(new_digest);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
@@ -3939,7 +3942,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = sweep::run(&roots, &out, &pins, &classes, &ticket, resume, limit, redo_partial);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 // A refusal names the project or root that caused it, so exit 1 never ends without a cause.
                 let cause = ["project", "root", "path"]
@@ -3987,7 +3990,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = lifestream::post_collab(&post, &who, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) { std::process::exit(1); }
         }
         Some("lifestream") => {
@@ -4010,7 +4013,7 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = lifestream::post_lifestream(&say, &to, &who, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) { std::process::exit(1); }
         }
         // **The window has one verb, and that verb needs `--interactive`.**
