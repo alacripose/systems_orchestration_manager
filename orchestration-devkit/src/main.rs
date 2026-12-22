@@ -182,6 +182,17 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
     rows.extend(reach::guards());
+    // The server stop route has its own CLI case: the flag must reach the route, not the unknown-option arm.
+    let self_exe = std::env::current_exe().map(|path| path.to_string_lossy().to_string()).unwrap_or_default();
+    let stop_cli = std::process::Command::new(&self_exe)
+        .args(["server", "--stop", "desk-stream"])
+        .env("DEVKIT_ROOT", act::office())
+        .stdin(std::process::Stdio::null())
+        .output();
+    let stop_cli_text = stop_cli.as_ref().map(|done| String::from_utf8_lossy(&done.stdout).to_string()).unwrap_or_default();
+    rows.push((stop_cli_text.contains("act-not-ticketed") && !stop_cli_text.contains("unknown option"),
+        "a-server-stop-reaches-the-route",
+        format!("server --stop with no ticket answered {}", stop_cli_text.chars().take(160).collect::<String>())));
     rows.extend(routes::guards());
     // The flag rule, once, and the check that writes nothing.
     rows.extend(flags_selftest());
@@ -1614,24 +1625,36 @@ fn main() {
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("server") => {
-            // A declared family server, started by ticket. There is no other way to start one from this binary.
-            let mut name = String::new();
+            // A declared family server, started or stopped by ticket. There is no other way from this binary.
+            let mut start_name = String::new();
+            let mut stop_name = String::new();
             let mut ticket = String::new();
             let mut proof = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(word) = rest.next() {
                 match word.as_str() {
-                    "--start" => name = rest.next().cloned().unwrap_or_default(),
+                    "--start" => start_name = rest.next().cloned().unwrap_or_default(),
+                    "--stop" => stop_name = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     other => {
                         eprintln!("server: unknown option {other}");
-                        eprintln!("usage: devkit-example server --start <name> --ticket <id> --proof <envelope>");
+                        eprintln!("usage: devkit-example server --start|--stop <name> --ticket <id> --proof <envelope>");
                         std::process::exit(2);
                     }
                 }
             }
-            let answer = verbs::server_start(&name, &ticket, &proof);
+            if !start_name.is_empty() && !stop_name.is_empty() {
+                let answer = serde_json::json!({ "held": false, "refusal": "server-mode-ambiguous",
+                    "detail": "name --start <name> or --stop <name>, not both" });
+                println!("{}", crate::answer_shape::compact(&answer));
+                std::process::exit(1);
+            }
+            let answer = if !stop_name.is_empty() {
+                verbs::server_stop(&stop_name, &ticket, &proof)
+            } else {
+                verbs::server_start(&start_name, &ticket, &proof)
+            };
             println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
