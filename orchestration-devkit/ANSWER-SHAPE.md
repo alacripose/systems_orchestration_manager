@@ -35,12 +35,12 @@ Paged routes from the earlier capture shape keep their own page and tail shape. 
 3. A refused answer carries `held: false` and a named `refusal`. Its text, when present, is whole.
 4. Raw flags and non-answer utilities are not JSON answers. The list below names them.
 
-## Answer routes (58 JSON answer routes)
+## Answer routes (59 JSON answer routes)
 
 ```text
 film launcher note judge audit browser device fetch
 page record keygen prove-write write read list search
-script program-refresh run lock-temp replace repo-check gate commit
+script program-refresh run reach lock-temp replace repo-check gate commit
 sweep debian-read debian-run debian-write remove remove-tree desk remove-list
 debian-store debian-publish rename index-add index-drop retire restore collab
 lifestream drift life cua index-reset worktree push run-log
