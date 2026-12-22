@@ -26,6 +26,8 @@ Copies: this is the office copy (`F:/Documents/systems_orchestration_manager`, b
 | 16. Known risks and unresolved matters | Space on `F:` is tight and the door has no free-space verb; the blockout commit's own 9-test suite was not run because it needs the `243d822` tree; the four screenshots were read by digest and caption, not viewed as pixels through the door. |
 | 17. Completion and refusal conditions | Complete when the ticket and record are committed on `maren/blockout-gap` and pushed. Refuse an invented path, line, digest, check result or absence; refuse a commit on `main`; refuse a route around a door refusal. |
 
+T-MAREN-0002: the lock fix and its static guard live in `F:/Documents/civilians` on branch `maren/lock-pointer-events` (`tickets/T-MAREN-0002.md`, `tools/check-lock/`, `probes/T-MAREN-0002/lock-fix-record.md`). The branch copy of the T-MAREN-0002 record carries the naming and copies note.
+
 ## What this ticket authorizes
 
 Door reads of `F:/Documents/civilians` at `243d822`; door read-only git queries; door `cargo test` in `core`; door writes of this ticket and the record in the branch worktree; door commit and push on `maren/blockout-gap`.

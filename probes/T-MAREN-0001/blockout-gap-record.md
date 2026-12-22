@@ -7,6 +7,8 @@ Attribution: no turn read ties the four blockout commits `6a7502c`, `3dd18c0`, `
 
 Copies: this is the office copy on branch `maren/blockout-gap` in `F:/Documents/systems_orchestration_manager`, tying the record to the thread. A civilians copy exists on branch `maren/blockout-gap` in `F:/Documents/civilians`, beside the code.
 
+Next piece: `T-MAREN-0002` (lock fix and static guard) lives in `F:/Documents/civilians` on branch `maren/lock-pointer-events`: `tickets/T-MAREN-0002.md`, `tools/check-lock/`, `probes/T-MAREN-0002/lock-fix-record.md`. `T-MAREN-0003` (guard on `main` and the no-teleport gallery walk test) lives in `F:/Documents/civilians` on branch `maren/lock-guard-on-main`.
+
 Naming record: read at branch `sable/digest-chain-followup` in `F:/Documents/systems_orchestration_manager` through door `run --program git ... show`: `probes/T-SABLE-0035/blockout-threads-naming-record.md`, 21076 bytes, digest `blake3:01747e63ed9c801561234005ac8b376d9f9fb57547934a9ce01862ce71c6d9a8`. It confirms the thread id and title and that the blockout-commit attribution stays unverified.
 
 ## Door and contract
