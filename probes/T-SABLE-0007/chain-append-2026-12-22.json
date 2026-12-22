@@ -1,0 +1,20 @@
+{
+  "ticket": "T-SABLE-0007",
+  "append": "2026-12-22",
+  "kind": "collision",
+  "row": {
+    "path": "logs/authority/2026-12-22-sable-chain-shape-choices.jsonl",
+    "file_digest": "blake3:0bc7c9b0e6e121d68fd6e1e83124860298877219c53615186375bfdad58fa1d3",
+    "signed_claim_digest": "bb31fe16f91d43e855035f19fc9460ffbc52a8f14c3b1d5abe7ca1f1f7f4f893"
+  },
+  "previous_head": "blake3:197d1700aad663ec094938703307db3311a336d293b419cd3b7fb00206ab8553",
+  "new_head": "blake3:dd95f7966026c870adb32c19b5bd226ec1fcdd1929db0fc6d69c362d589bda38",
+  "row_count": 101,
+  "chain_file": "logs/authority/2026-12-21-sable-collision-prev-digest-chain.jsonl",
+  "chain_bytes": 26474,
+  "chain_lines": 101,
+  "head_file": "logs/authority/2026-12-21-sable-collision-prev-digest-chain-head.json",
+  "head_bytes": 521,
+  "head_lines": 11,
+  "rule": "one file per append"
+}

@@ -3,9 +3,9 @@
   "digest_formula": "digest = blake3(prev_digest + \"\n\" + canonical_row_text)",
   "genesis": "blake3:0000000000000000000000000000000000000000000000000000000000000000",
   "group": "collision",
-  "head_digest": "blake3:197d1700aad663ec094938703307db3311a336d293b419cd3b7fb00206ab8553",
+  "head_digest": "blake3:dd95f7966026c870adb32c19b5bd226ec1fcdd1929db0fc6d69c362d589bda38",
   "order": "(at, id) ascending",
-  "row_count": 100,
+  "row_count": 101,
   "schema": "popit.family-collision-prev-digest-chain-head/1",
   "separator": "LF byte 0x0A"
 }
