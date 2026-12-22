@@ -196,6 +196,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(routes::guards());
     // The flag rule, once, and the check that writes nothing.
     rows.extend(flags_selftest());
+    rows.extend(cone_add_selftest());
     rows.push((act::refresh_program("build-family", "", "").get("refusal").and_then(|value| value.as_str()).map(|code| code.starts_with("act-not-ticketed")).unwrap_or(false), "program-refresh-needs-a-ticket", "the refresh route refuses an unticketed call".to_string()));
     // GATE-0040: the two verbs the door was missing, each refusal proved by calling the verb.
     rows.extend(sync::guards());
@@ -412,9 +413,9 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 72] = [
+      const ARM_NAMES: [&str; 73] = [
     "register-digest", "status",
-    "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
+    "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "cone-add", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
@@ -506,14 +507,14 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 72] = [
+      const VERBS: [&str; 73] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
     // The rename routes, named here as well as in the match arms. Measured 2026-12-13: a verb built in the arms
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
-    "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
+    "cone-add", "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
     "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "reach",
     // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
     "merge",
@@ -938,6 +939,154 @@ fn git_paths(worktree: &str, args: &[&str]) -> Vec<String> {
         .lines().map(|line| line.trim().to_string()).filter(|line| !line.is_empty()).collect()
 }
 
+
+/// Read the ticket that authorizes a push or a cone-add. The pushed worktree's own tickets/ wins;
+/// the office tickets/ is only a fallback when the worktree has no ticket file.
+/// Returns (text, path, digest, source); an absent ticket has empty text, path and digest.
+fn ticket_for_repo(repo: &std::path::Path, root: &std::path::Path, ticket: &str) -> (String, String, String, String) {
+    let id = ratchet::ticket_id(ticket);
+    let candidates = [
+        (repo.join("tickets").join(format!("{id}.md")), "repo"),
+        (repo.join("tickets").join("archive").join(format!("{id}.md")), "repo-archive"),
+        (root.join("tickets").join(format!("{id}.md")), "office"),
+        (root.join("tickets").join("archive").join(format!("{id}.md")), "office-archive"),
+    ];
+    for (path, source) in candidates {
+        if let Ok(bytes) = std::fs::read(&path) {
+            let digest = format!("blake3:{}", blake3::hash(&bytes).to_hex());
+            let text = String::from_utf8_lossy(&bytes).to_string();
+            let shown = path.display().to_string().replace(std::path::MAIN_SEPARATOR, "/");
+            return (text, shown, digest, source.to_string());
+        }
+    }
+    (String::new(), String::new(), String::new(), "absent".to_string())
+}
+
+/// The one branch match a ticket uses: the branch text appears in the ticket text.
+fn ticket_names_branch(ticket_text: &str, branch: &str) -> bool {
+    !branch.trim().is_empty() && ticket_text.contains(branch)
+}
+
+/// The worktree that holds this branch, read from the door's worktree bookkeeping.
+fn worktree_for_branch(root: &std::path::Path, branch: &str) -> Option<String> {
+    if branch.is_empty() || branch == "main" || branch == "master" { return None; }
+    let bookkeeping = root.join(".git").join("worktrees");
+    if let Ok(entries) = std::fs::read_dir(&bookkeeping) {
+        for entry in entries.flatten() {
+            let head = std::fs::read_to_string(entry.path().join("HEAD")).unwrap_or_default();
+            if head.trim() == format!("ref: refs/heads/{branch}") {
+                let gitdir = std::fs::read_to_string(entry.path().join("gitdir")).unwrap_or_default();
+                let gitdir = gitdir.trim().replace('\\', "/");
+                let dir = gitdir.trim_end_matches("/.git").to_string();
+                if !dir.is_empty() && std::path::Path::new(&dir).join(".git").exists() {
+                    return Some(dir);
+                }
+            }
+        }
+    }
+    None
+}
+
+/// A single relative directory below the repository root. Absolute paths, parent walks and globs
+/// are outside the cone scope and are refused by name.
+fn cone_scope_refusal(directory: &str) -> Option<&'static str> {
+    let trimmed = directory.trim();
+    if trimmed.is_empty() || trimmed.starts_with('-') {
+        return Some("cone-add-outside-cone-scope");
+    }
+    let normalized = trimmed.replace('\\', "/");
+    if normalized.starts_with('/') || normalized.contains(':') {
+        return Some("cone-add-outside-cone-scope");
+    }
+    for part in normalized.split('/') {
+        if part.is_empty() || part == "." || part == ".." {
+            return Some("cone-add-outside-cone-scope");
+        }
+        if part.contains('*') || part.contains('?') || part.contains('[') || part.contains(']') {
+            return Some("cone-add-outside-cone-scope");
+        }
+    }
+    None
+}
+
+fn git_text(worktree: &str, args: &[&str]) -> String {
+    std::process::Command::new("git")
+        .arg("-C").arg(worktree).args(args)
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR").env_remove("GIT_WORK_TREE").env_remove("GIT_INDEX_FILE")
+        .output().ok()
+        .filter(|done| done.status.success())
+        .map(|done| String::from_utf8_lossy(&done.stdout).trim().to_string())
+        .unwrap_or_default()
+}
+
+/// The object kind of a directory in HEAD: "tree" for a directory, "blob" for a file, empty if absent.
+fn cone_directory_type(worktree: &str, directory: &str) -> String {
+    let spec = format!("HEAD:{directory}");
+    git_text(worktree, &["cat-file", "-t", &spec])
+}
+
+/// Read the sparse-checkout cone list back after the act.
+fn cone_list(worktree: &str) -> Vec<String> {
+    std::process::Command::new("git")
+        .arg("-C").arg(worktree).args(["sparse-checkout", "list"])
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .env_remove("GIT_DIR").env_remove("GIT_WORK_TREE").env_remove("GIT_INDEX_FILE")
+        .output().ok()
+        .filter(|done| done.status.success())
+        .map(|done| String::from_utf8_lossy(&done.stdout).lines().map(|line| line.trim().to_string()).filter(|line| !line.is_empty()).collect())
+        .unwrap_or_default()
+}
+
+fn cone_add_error(refusal: &str, detail: String, branch: &str, directory: &str, worktree: &str,
+    ticket: &str, ticket_text: &str, ticket_path: &str, ticket_digest: &str, ticket_source: &str) -> serde_json::Value {
+    serde_json::json!({
+        "held": false, "refusal": refusal, "detail": detail,
+        "branch": branch, "directory": directory, "worktree": worktree,
+        "ticket": ticket, "ticket_text": ticket_text, "ticket_path": ticket_path,
+        "ticket_digest": ticket_digest, "ticket_source": ticket_source
+    })
+}
+
+/// Prove the cone-add refusal helpers and the push ticket match, without widening a real cone.
+fn cone_add_selftest() -> Vec<(bool, &'static str, String)> {
+    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    let good = cone_scope_refusal("docs");
+    let escapes = ["../docs", "/docs", "docs/../x", "C:/docs", "docs/*"];
+    let refused: Vec<bool> = escapes.iter().map(|dir| cone_scope_refusal(dir) == Some("cone-add-outside-cone-scope")).collect();
+    rows.push((
+        good.is_none() && refused.iter().all(|item| *item),
+        "a-cone-add-path-outside-the-root-is-refused",
+        format!("docs {good:?}; escapes refused {}/{}", refused.iter().filter(|item| **item).count(), refused.len()),
+    ));
+    let office = crate::act::office();
+    let tree = cone_directory_type(&office, "orchestration-devkit");
+    let file = cone_directory_type(&office, "AGENTS.md");
+    let absent = cone_directory_type(&office, "no-such-directory-for-cone-add");
+    rows.push((
+        tree == "tree" && file == "blob" && absent.is_empty(),
+        "a-cone-add-directory-is-a-directory-at-head",
+        format!("orchestration-devkit {tree:?}, AGENTS.md {file:?}, missing {absent:?}"),
+    ));
+    let (text, path, digest, source) = ticket_for_repo(
+        std::path::Path::new(&office), std::path::Path::new(&office),
+        "T-CONE-9999 agents=probe@systems_orchestration_manager",
+    );
+    rows.push((
+        text.is_empty() && path.is_empty() && digest.is_empty() && source == "absent",
+        "a-cone-add-without-a-ticket-is-refused",
+        format!("absent ticket answered source {source}, path {path:?}, digest {digest:?}"),
+    ));
+    let named = ticket_names_branch("branch ruan/sample named", "ruan/sample");
+    let unlisted = ticket_names_branch("branch ruan/sample named", "ruan/other");
+    rows.push((
+        named && !unlisted,
+        "a-branch-is-named-only-when-the-ticket-says-it",
+        format!("named {named}, unlisted {unlisted}"),
+    ));
+    rows
+}
+
 // **One flag table, checked once, before any route acts.**
 //
 // Three routes accepted a flag and answered without honouring it: `read --offset`, `read --limit`, and
@@ -952,6 +1101,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
+    ("cone-add", &["--branch", "--directory", "--dir", "--path", "--worktree", "--root", "--ticket"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -2519,24 +2669,6 @@ fn main() {
                 eprintln!("usage: devkit-example push --branch <name> --ticket <id> [--remote origin]");
                 std::process::exit(2);
             }
-            if forced {
-                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-force-refused",
-                    "detail": format!("{branch} may not be forced; the door pushes a fast-forward only") });
-                println!("{}", crate::answer_shape::pretty(&frame));
-                std::process::exit(1);
-            }
-            if !tag.is_empty() {
-                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-tag-refused",
-                    "detail": format!("{tag} is a tag; the door pushes branches only") });
-                println!("{}", crate::answer_shape::pretty(&frame));
-                std::process::exit(1);
-            }
-            if branch == "main" || branch == "master" {
-                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-to-main-refused",
-                    "detail": format!("{branch} is never pushed by an agent; the gate merges it") });
-                println!("{}", crate::answer_shape::pretty(&frame));
-                std::process::exit(1);
-            }
             let root = door_root();
             let mut repo = if path.is_empty() { root.clone() } else { std::path::PathBuf::from(&path) };
             if path.is_empty() {
@@ -2560,33 +2692,55 @@ fn main() {
                     }
                 }
                 if found.is_empty() {
-                    let bookkeeping = root.join(".git").join("worktrees");
-                    if let Ok(entries) = std::fs::read_dir(&bookkeeping) {
-                        for entry in entries.flatten() {
-                            let head = std::fs::read_to_string(entry.path().join("HEAD")).unwrap_or_default();
-                            if head.trim() == format!("ref: refs/heads/{branch}") {
-                                let gitdir = std::fs::read_to_string(entry.path().join("gitdir")).unwrap_or_default();
-                                let gitdir = gitdir.trim().replace(std::path::MAIN_SEPARATOR, "/");
-                                let gitdir = gitdir.trim_end_matches("/.git").to_string();
-                                if std::path::Path::new(&gitdir).exists() { found = gitdir; break; }
-                            }
-                        }
-                    }
+                    if let Some(candidate) = worktree_for_branch(&root, &branch) { found = candidate; }
                 }
                 if !found.is_empty() { repo = std::path::PathBuf::from(&found); }
+                let (ticket_text, ticket_path, ticket_digest, ticket_source) = ticket_for_repo(&repo, &root, &ticket);
                 if !repo.join(".git").exists() {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-push-worktree-absent",
-                        "detail": format!("no worktree found for {branch} under {}", root.join("lives").display()) });
+                        "detail": format!("no worktree found for {branch} under {}", root.join("lives").display()),
+                        "branch": branch, "branch_named": ticket_names_branch(&ticket_text, &branch),
+                        "ticket": ticket, "ticket_text": ticket_text, "ticket_path": ticket_path,
+                        "ticket_digest": ticket_digest, "ticket_source": ticket_source });
                     println!("{}", crate::answer_shape::pretty(&frame));
                     std::process::exit(1);
                 }
             }
-            let ticket_text = std::fs::read_to_string(
-                root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))
-            ).unwrap_or_default();
-            if !ticket_text.contains(&branch) {
+            let (ticket_text, ticket_path, ticket_digest, ticket_source) = ticket_for_repo(&repo, &root, &ticket);
+            let branch_named = ticket_names_branch(&ticket_text, &branch);
+            if forced {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-force-refused",
+                    "detail": format!("{branch} may not be forced; the door pushes a fast-forward only"),
+                    "branch": branch, "branch_named": branch_named, "ticket": ticket,
+                    "ticket_text": ticket_text, "ticket_path": ticket_path,
+                    "ticket_digest": ticket_digest, "ticket_source": ticket_source });
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            if !tag.is_empty() {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-tag-refused",
+                    "detail": format!("{tag} is a tag; the door pushes branches only"),
+                    "branch": branch, "tag": tag, "branch_named": branch_named, "ticket": ticket,
+                    "ticket_text": ticket_text, "ticket_path": ticket_path,
+                    "ticket_digest": ticket_digest, "ticket_source": ticket_source });
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            if branch == "main" || branch == "master" {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-to-main-refused",
+                    "detail": format!("{branch} is never pushed by an agent; the gate merges it"),
+                    "branch": branch, "branch_named": branch_named, "ticket": ticket,
+                    "ticket_text": ticket_text, "ticket_path": ticket_path,
+                    "ticket_digest": ticket_digest, "ticket_source": ticket_source });
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            if !branch_named {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-branch-unlisted",
-                    "detail": format!("{branch} is not named in the ticket for this push") });
+                    "detail": format!("{branch} is not named in the ticket for this push"),
+                    "branch": branch, "branch_named": false, "ticket": ticket,
+                    "ticket_text": ticket_text, "ticket_path": ticket_path,
+                    "ticket_digest": ticket_digest, "ticket_source": ticket_source });
                 println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
@@ -2611,7 +2765,9 @@ fn main() {
                 "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("push-failed") },
                 "stdout": stdout, "stderr": stderr,
                 "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
-                "ticket": ticket });
+                "branch_named": true, "ticket": ticket, "ticket_text": ticket_text,
+                "ticket_path": ticket_path, "ticket_digest": ticket_digest,
+                "ticket_source": ticket_source });
             println!("{}", crate::answer_shape::pretty(&answer));
             if !ok {
                 std::process::exit(1);
@@ -3410,6 +3566,119 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::remove_with_proof(&path, &ticket, &proof);
+            println!("{}", crate::answer_shape::pretty(&answer));
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("cone-add") => {
+            let mut branch = String::new();
+            let mut directory = String::new();
+            let mut ticket = String::new();
+            let mut worktree = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--directory" | "--dir" | "--path" => directory = rest.next().cloned().unwrap_or_default(),
+                    "--worktree" | "--root" => worktree = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            let root = door_root();
+            if ticket.is_empty() {
+                let frame = cone_add_error("cone-add-ticket-absent",
+                    "no ticket was named for this cone-add".to_string(),
+                    &branch, &directory, &worktree, &ticket, "", "", "", "absent");
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            if branch.is_empty() {
+                let frame = cone_add_error("cone-add-ticket-absent",
+                    "no branch was named for this cone-add; the ticket cannot name it".to_string(),
+                    &branch, &directory, &worktree, &ticket, "", "", "", "absent");
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            let mut tree = worktree.clone();
+            if tree.is_empty() {
+                if let Some(found) = worktree_for_branch(&root, &branch) { tree = found; }
+            }
+            if tree.is_empty() || !std::path::Path::new(&tree).join(".git").exists() {
+                let (ticket_text, ticket_path, ticket_digest, ticket_source) =
+                    ticket_for_repo(std::path::Path::new(&tree), &root, &ticket);
+                let frame = cone_add_error("cone-add-outside-cone-scope",
+                    format!("no worktree for {branch} was found under {}", root.join("lives").display()),
+                    &branch, &directory, &tree, &ticket, &ticket_text, &ticket_path, &ticket_digest, &ticket_source);
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            let (ticket_text, ticket_path, ticket_digest, ticket_source) =
+                ticket_for_repo(std::path::Path::new(&tree), &root, &ticket);
+            if ticket_text.is_empty() {
+                let frame = cone_add_error("cone-add-ticket-absent",
+                    format!("tickets/{}.md is absent under the worktree and the office", ratchet::ticket_id(&ticket)),
+                    &branch, &directory, &tree, &ticket, &ticket_text, &ticket_path, &ticket_digest, &ticket_source);
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            if !ticket_names_branch(&ticket_text, &branch) {
+                let frame = cone_add_error("gate-worktree-branch-unlisted",
+                    format!("{branch} is not named in the ticket for this cone-add"),
+                    &branch, &directory, &tree, &ticket, &ticket_text, &ticket_path, &ticket_digest, &ticket_source);
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            let current = git_text(&tree, &["rev-parse", "--abbrev-ref", "HEAD"]);
+            if current != branch {
+                let frame = cone_add_error("cone-add-outside-cone-scope",
+                    format!("{tree} is on branch {current}, not {branch}"),
+                    &branch, &directory, &tree, &ticket, &ticket_text, &ticket_path, &ticket_digest, &ticket_source);
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            if let Some(refusal) = cone_scope_refusal(&directory) {
+                let frame = cone_add_error(refusal,
+                    format!("{directory} is outside the repository root cone scope"),
+                    &branch, &directory, &tree, &ticket, &ticket_text, &ticket_path, &ticket_digest, &ticket_source);
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            let kind = cone_directory_type(&tree, &directory);
+            if kind != "tree" {
+                let frame = cone_add_error("cone-add-not-a-directory",
+                    format!("{directory} is {} at HEAD in {tree}, not a directory", if kind.is_empty() { "absent".to_string() } else { kind }),
+                    &branch, &directory, &tree, &ticket, &ticket_text, &ticket_path, &ticket_digest, &ticket_source);
+                println!("{}", crate::answer_shape::pretty(&frame));
+                std::process::exit(1);
+            }
+            let output = std::process::Command::new("git")
+                .arg("-C").arg(&tree)
+                .args(["sparse-checkout", "add"])
+                .arg(&directory)
+                .env("GIT_TERMINAL_PROMPT", "0")
+                .env_remove("GIT_DIR").env_remove("GIT_WORK_TREE").env_remove("GIT_INDEX_FILE")
+                .output();
+            let (ok, stderr) = match output {
+                Ok(done) => (done.status.success(), String::from_utf8_lossy(&done.stderr).to_string()),
+                Err(error) => (false, format!("{error}")),
+            };
+            let cone = cone_list(&tree);
+            let directory_listed = cone.iter().any(|line| {
+                let cleaned = line.trim().trim_start_matches('!').trim_matches('/');
+                cleaned == directory.trim().trim_matches('/')
+            });
+            let command = format!("git -C {tree} sparse-checkout add {directory}");
+            let answer = serde_json::json!({
+                "held": ok && directory_listed,
+                "refusal": if ok && directory_listed { serde_json::Value::Null } else { serde_json::json!("cone-add-failed") },
+                "detail": stderr, "branch": branch, "directory": directory, "worktree": tree,
+                "command": command, "cone": cone.clone(), "cone_list": cone,
+                "directory_listed": directory_listed,
+                "ticket": ticket, "ticket_text": ticket_text, "ticket_path": ticket_path,
+                "ticket_digest": ticket_digest, "ticket_source": ticket_source
+            });
             println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
