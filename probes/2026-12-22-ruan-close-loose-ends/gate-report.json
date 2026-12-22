@@ -1,0 +1,15 @@
+{
+  "root": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/close-loose-ends/probes/2026-12-22-ruan-close-loose-ends/gate",
+  "state": "pass",
+  "code": "",
+  "prose_files": 3,
+  "prose_strings": 372,
+  "partial": false,
+  "files": 3,
+  "copy_strings": 0,
+  "floor": 1,
+  "findings": 0,
+  "sample": [],
+  "capped": false,
+  "skipped_large": 0
+}
