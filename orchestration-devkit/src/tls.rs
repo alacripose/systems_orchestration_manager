@@ -76,7 +76,8 @@ pub fn serve_tls(addr: &str, port: u16, ttl_ms: u64, cert: &str, key: &str, ca: 
     let config = Arc::new(config);
     let listener = TcpListener::bind((addr, port)).map_err(|error| format!("tls-bind-failed: {addr}:{port}: {error}"))?;
     say!(
-        "TLS desk on {addr}:{port} (encrypted; signed frames; a peer with no family certificate is refused by name)"
+        "TLS desk on {addr}:{port} session_id={} (encrypted; signed frames; a peer with no family certificate is refused by name)",
+        crate::stream::session_id()
     );
     for incoming in listener.incoming() {
         let stream = match incoming {
