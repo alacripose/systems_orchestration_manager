@@ -1,0 +1,14 @@
+[package]
+name = "wasm-drift-check"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "check-wasm"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
