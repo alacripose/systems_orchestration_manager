@@ -4,6 +4,8 @@ Status: open. Opened 2026-12-22 by Maren (she/her), a civilian, on Buffy's messa
 
 Attribution note: no turn read ties the four blockout commits `6a7502c`, `3dd18c0`, `9f438e1`, `243d822` to thread `7d8d2038-531e-492a-8ece-c80e5eae8319`. That attribution stays unverified. The door has no chat-read verb, so the turns stay unread.
 
+Copies: this is the office copy (`F:/Documents/systems_orchestration_manager`, branch `maren/blockout-gap`) that ties the ticket ID to the thread. A civilians copy exists on branch `maren/blockout-gap` in `F:/Documents/civilians` beside the code; it is the technical record. Both copies exist and carry the naming-record digest read at `sable/digest-chain-followup` (`probes/T-SABLE-0035/blockout-threads-naming-record.md`, 21076 bytes, `blake3:01747e63ed9c801561234005ac8b376d9f9fb57547934a9ce01862ce71c6d9a8`).
+
 | Clause 17 item | Value |
 |---|---|
 | 1. Ticket ID and project | `T-MAREN-0001`, `civilians` |
