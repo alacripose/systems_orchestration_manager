@@ -1,0 +1,5 @@
+held      run-output-cut-reports-truncated-and-offset-hint total 233764 bytes, returned 100000 bytes, truncated Bool(true), hint String("stdout cut at 0 bytes: returned 100000 of 233764 bytes. Call run again with --stdout-offset 100000 to read the next page.")
+held      run-output-whole-reports-truncated-false total 233764 bytes, returned Number(233764) bytes, truncated Bool(false), tail matches true
+held      run-refuses-an-offset-past-the-end refusal String("run-offset-outside"), offset Number(233765), total Number(233764)
+
+340/344 held, 4 refused
