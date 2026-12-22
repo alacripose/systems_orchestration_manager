@@ -980,6 +980,10 @@ fn judge(candidate: &str, command: &str, ticket: &str) -> Value {
 
 /// Answer one tool call.
 pub fn call(name: &str, arguments: &Value) -> Value {
+    crate::answer_shape::shape(call_route(name, arguments))
+}
+
+fn call_route(name: &str, arguments: &Value) -> Value {
     match name {
         "contour" => {
             // The real API: `Role::variable()` names the CSS custom property and `Theme::get(role)` resolves the
@@ -1420,11 +1424,11 @@ pub fn call_for_caller(caller: &str, name: &str, arguments: &Value, scope_file: 
     let allowed = allowed_tools(caller, scope_file);
     if !allowed.contains(&name) {
         let detail = format!("caller {caller:?} is not granted tool {name:?}");
-        return json!({
+        return crate::answer_shape::shape(json!({
             "held": false, "refusal": "caller-not-granted", "caller": caller, "tool": name,
             "granted_tools": allowed, "detail": detail,
             "evidence_digest": digest(&format!("caller-not-granted\x1f{caller}\x1f{name}")),
-        });
+        }));
     }
     let mut effective = arguments.clone();
     if let Some(object) = effective.as_object_mut() { object.insert("caller".to_string(), json!(caller)); }
