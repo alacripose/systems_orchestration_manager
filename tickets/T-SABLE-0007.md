@@ -163,6 +163,7 @@ The Sable name row and the lifestream refusal row also matched.
 | Next row | uses the digest of the row before it. |
 | Layer line | one compact JSON object with sorted keys. |
 | Layer fields | `digest`, `id` and `prev_digest`. |
+| Append evidence | One file per append. Each append gets its own evidence file. A later append never rewrites an older record. |
 
 Both groups use the same genesis value.
 The chain separator is one line feed byte.
@@ -170,7 +171,7 @@ Sable walks each group in time order, then id order.
 
 | Group | Rows | Layer file | Head file |
 |---|---|---|---|
-| collision | 100 | `logs/authority/2026-12-21-sable-collision-prev-digest-chain.jsonl` | `logs/authority/2026-12-21-sable-collision-prev-digest-chain-head.json` |
+| collision | 101 | `logs/authority/2026-12-21-sable-collision-prev-digest-chain.jsonl` | `logs/authority/2026-12-21-sable-collision-prev-digest-chain-head.json` |
 | breach | 100 | `logs/authority/2026-12-21-sable-breach-prev-digest-chain.jsonl` | `logs/authority/2026-12-21-sable-breach-prev-digest-chain-head.json` |
 
 Each head file records schema, group, genesis, order, formula, row count, head digest and chain file path.
@@ -183,6 +184,7 @@ Each head file records schema, group, genesis, order, formula, row count, head d
 | Probe folder | `probes/T-SABLE-0007/` |
 | Inputs | rows, chain layers and head files read through the door |
 | Output | row count, chain head and first break row for each group |
+| Example | `prev_digest_chain_verify --group collision` checks only the collision chain. |
 
 The verifier walks each chain once.
 It reads every row, chain and head through the door.
@@ -233,3 +235,22 @@ The chain pass compares stored link against stored link and reports only the fir
 
 The pointer note under `logs/authority` links the earlier record pull request rows to both chain layers.
 The note records that the old signed rows stay unedited.
+
+The pointer note now lists each exact head path in a table.
+Section Nine states the one-file-per-append rule.
+
+| Follow-up item | Value |
+|---|---|
+| Pointer note head table | `logs/authority/2026-12-21-sable-prev-digest-chain-note.md` |
+| Append rule | One file per append, so a later append never rewrites an older record. |
+| Verifier example | `prev_digest_chain_verify --group collision` |
+| Choice row | `logs/authority/2026-12-22-sable-chain-shape-choices.jsonl` |
+| Choice row file digest | `blake3:0bc7c9b0e6e121d68fd6e1e83124860298877219c53615186375bfdad58fa1d3` |
+| Choice row signed claim digest | `bb31fe16f91d43e855035f19fc9460ffbc52a8f14c3b1d5abe7ca1f1f7f4f893` |
+| Collision chain row count | 101 |
+| New collision head | `blake3:dd95f7966026c870adb32c19b5bd226ec1fcdd1929db0fc6d69c362d589bda38` |
+| Append evidence file | `probes/T-SABLE-0007/chain-append-2026-12-22.json` |
+
+The choice row appends to the collision chain.
+Its own evidence file carries the append.
+Older evidence files keep their bytes.

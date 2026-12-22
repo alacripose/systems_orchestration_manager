@@ -1,0 +1,4 @@
+group=collision pass=row_integrity rows=101 first_mismatch=none
+group=collision pass=chain rows=101 head=blake3:dd95f7966026c870adb32c19b5bd226ec1fcdd1929db0fc6d69c362d589bda38 first_break=none head_check=match
+group=breach pass=row_integrity rows=100 first_mismatch=none
+group=breach pass=chain rows=100 head=blake3:6054f0085434f2194c8a763b82297130399d92e2bcb89ffe8c211df0923bd155 first_break=none head_check=match
