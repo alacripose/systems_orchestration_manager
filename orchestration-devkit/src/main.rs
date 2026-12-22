@@ -31,6 +31,7 @@ mod mcp;
 mod nvbridge;
 mod pad;
 mod ratchet;
+mod reach;
 // The merge gate: the family checks, the prose pin and the ticket, before any merge.
 mod merge_gate;
 mod tree_remove;
@@ -180,6 +181,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(act::search_output_guards());
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
+    rows.extend(reach::guards());
     rows.extend(routes::guards());
     // The flag rule, once, and the check that writes nothing.
     rows.extend(flags_selftest());
@@ -399,12 +401,12 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 71] = [
+      const ARM_NAMES: [&str; 72] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
-    "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "read", "record", "remove", "remove-list",
+    "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
     "write",
@@ -493,7 +495,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 71] = [
+      const VERBS: [&str; 72] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -501,7 +503,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // The rename routes, named here as well as in the match arms. Measured 2026-12-13: a verb built in the arms
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
     "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
-    "drift", "life", "cua", "index-reset", "worktree", "push", "run-log",
+    "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "reach",
     // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
     "merge",
     // Measured 2026-12-13: the arm at `Some("language")` answered while the list did not name it, so the word the
@@ -1723,6 +1725,31 @@ fn main() {
             if !result.held {
                 std::process::exit(1);
             }
+        }
+        Some("reach") => {
+            let mut host = String::new();
+            let mut port: u16 = 22;
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--host" => host = rest.next().cloned().unwrap_or_default(),
+                    "--port" => port = rest.next().and_then(|value| value.parse().ok()).unwrap_or(0),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("reach: unknown option {other}");
+                        eprintln!("usage: devkit-example reach --host <ipv4> [--port <n>] --ticket <id>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            if host.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example reach --host <ipv4> [--port <n>] --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = reach::probe(&host, port, &ticket);
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("record") => {
             let mut path = String::new();

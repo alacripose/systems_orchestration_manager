@@ -1,0 +1,19 @@
+hold4 digest blake3:7106f1a84e4a729be8a97f1fd0184aab5c4ca41d977dc44c87993cff5c780537 -> held true refusal null bytes 6716928 path F:\Documents\systems_orchestration_manager\orchestration-devkit\target\release\devkit-example.exe.hold4 removed undefined
+hold5 digest blake3:7c150449a5b9e1ff137f1effe11d351e35227e6fdaf7828a935fd9d7d1112d8f -> held true refusal null bytes 6619648 path F:\Documents\systems_orchestration_manager\orchestration-devkit\target\release\devkit-example.exe.hold5 removed undefined
+hold6 digest blake3:773398cfa8877e80867de73e660ec555f8ec6e9a85148575d249aaf3670980b0 -> held true refusal null bytes 6998016 path F:\Documents\systems_orchestration_manager\orchestration-devkit\target\release\devkit-example.exe.hold6 removed undefined
+hold7 digest blake3:b27f49939901451241bff9483cd05ead6a62d4c5f4aef2a8ca16e8a91afbb43f -> held true refusal null bytes 7092736 path F:\Documents\systems_orchestration_manager\orchestration-devkit\target\release\devkit-example.exe.hold7 removed undefined
+hold8 digest blake3:848f6ed97d3d12ed2799681b13b4b1c4f23c75555eacf8bae4259bac36446c10 -> held true refusal null bytes 7153152 path F:\Documents\systems_orchestration_manager\orchestration-devkit\target\release\devkit-example.exe.hold8 removed undefined
+hold9 digest blake3:085bb93da4c539d27c7851afd1351d3aaf250ae8290938f11866ec1207fa1b05 -> held true refusal null bytes 7221760 path F:\Documents\systems_orchestration_manager\orchestration-devkit\target\release\devkit-example.exe.hold9 removed undefined
+hold10 digest blake3:8e9500703f463b4c9eca8f52c73682f1e1010a36d8dccfeaea9c5b4d6bc6d1ca -> held true refusal null bytes 7336960 path F:\Documents\systems_orchestration_manager\orchestration-devkit\target\release\devkit-example.exe.hold10 removed undefined
+hold11 digest blake3:ce7ff6516a9fd346eb42c648475e1d919d14c81ed36378163a2ebe9dee612d6c -> held true refusal null bytes 7356928 path F:\Documents\systems_orchestration_manager\orchestration-devkit\target\release\devkit-example.exe.hold11 removed undefined
+hold12 digest blake3:ce1af64d35f20a2a92160766a9bb4d95194d5f5877b9240aeb3d1960b0ef1579 -> held true refusal null bytes 7394816 path F:\Documents\systems_orchestration_manager\orchestration-devkit\target\release\devkit-example.exe.hold12 removed undefined
+release exe entries after removals: devkit-example.exe, devkit-example.exe.hold13
+hold4 status after removal held false refusal status-failed
+hold5 status after removal held false refusal status-failed
+hold6 status after removal held false refusal status-failed
+hold7 status after removal held false refusal status-failed
+hold8 status after removal held false refusal status-failed
+hold9 status after removal held false refusal status-failed
+hold10 status after removal held false refusal status-failed
+hold11 status after removal held false refusal status-failed
+hold12 status after removal held false refusal status-failed

@@ -889,11 +889,12 @@ fn repo_root() -> std::path::PathBuf {
 /// Roots that are not a page tree this door owes. A pin file under a lane checkout is the office page
 /// in another checkout, a frozen record is what a past run rendered, a drop area is not a page and a
 /// patch record is markup a patch left behind. One list, one reason per root, quoted by a selftest row.
-const NOT_A_PAGE_TREE: [(&str, &str); 4] = [
+const NOT_A_PAGE_TREE: [(&str, &str); 5] = [
     ("lives", "a lane checkout, whose page is audited at its office path"),
     ("evidence", "a frozen record of a past run, not a live page"),
     ("upload", "a drop area for uploads, not a door page"),
     ("probes/patches", "a kept patch record, not a page the door owes"),
+    ("probes/2026-12-15-ruan-doc-audit", "a frozen record of a past document audit, not a live page"),
 ];
 
 fn relative_to_root(path: &Path) -> String {
@@ -1193,7 +1194,7 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
         format!("{} pins file(s) walked; the probe planted under lives/probe-skip/tree is not one", walked.len()),
     ));
     rows.push((
-        NOT_A_PAGE_TREE.len() == 4,
+        NOT_A_PAGE_TREE.len() == 5,
         "the-page-walks-name-the-roots-they-skip",
         NOT_A_PAGE_TREE.iter().map(|(root, why)| format!("{root}: {why}")).collect::<Vec<_>>().join("; "),
     ));
