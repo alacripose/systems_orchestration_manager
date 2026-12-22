@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Source committed on the branch. Build stopped at the scratch disk wall. Runtime cases remain unverified. |
+| Status | Source and docs committed and branch pushed. Build stopped at the scratch disk wall, so runtime cases remain unverified. |
 | Opened | 2026-12-22 by Ruan on Buffy direction |
 | Project | `systems_orchestration_manager` |
 | Subject repository | `F:/Documents/civilians` |

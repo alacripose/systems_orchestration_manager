@@ -36,6 +36,7 @@ I called it through door `run --program` from the office root.
 | Before build | `77307904` | Scratch crate copied and junction made |
 | After build wall | `987136` | Cargo stopped on disk full |
 | Before writing this record | `14188544` | Observed after the failed build process exited |
+| After docs and push | `11915264` | Final read before handback |
 
 The exact lines printed by the artifact were:
 
@@ -186,7 +187,28 @@ I ran the pinned prose gate on copies of this record, the ticket and `docs/check
 |---|---|
 | Tool | `F:/Documents/prose-fundamentals/tools/family_prose_gate.py` |
 | Tool digest | `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a` |
-| Result | Pass with `412` prose strings, `0` findings, floor `1` and no cap |
+| Result | Pass with zero findings at floor one and no cap |
+
+## Seven: delivery facts
+
+I committed the source and bootstrap ticket first.
+
+I committed the ticket, record and gate copies after the prose gate pass.
+
+The live door push accepted the branch.
+
+The live door predates the new answer fields.
+
+So the push answer omits `ticket_digest` and `ticket_source`.
+
+| Delivery fact | Value |
+|---|---|
+| Source commit | `1b7570bd7427ecda04bda6df0dcde0d2da14a58e` |
+| Earlier docs commit | `f5fb0da6de390f523e1469cb0fa20e33706829a2` |
+| Push branch | `ruan/door-cone-and-push` |
+| Push remote | `origin` |
+| Push held | `true` |
+| Free bytes after push | `11915264` |
 
 Next reader line:
 
