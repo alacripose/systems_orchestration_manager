@@ -46,6 +46,7 @@ pub const ANSWER_ROUTE_PROBES: &[RouteProbe] = &[
     RouteProbe { verb: "script", args: &["script", "--file", "no-such-shape-probe", "--ticket", "@TICKET@"] },
     RouteProbe { verb: "program-refresh", args: &["program-refresh", "--program", "no-such", "--ticket", "@TICKET@"] },
     RouteProbe { verb: "run", args: &["run", "--program", "git", "--ticket", "@TICKET@", "--", "--version"] },
+    RouteProbe { verb: "reach", args: &["reach", "--host", "not-an-ip", "--port", "22", "--ticket", "@TICKET@"] },
     RouteProbe { verb: "lock-temp", args: &["lock-temp", "--path", "F:/not-allowed", "--ticket", "@TICKET@"] },
     RouteProbe { verb: "replace", args: &["replace", "--path", "AGENTS.md", "--ticket", "@TICKET@", "--find", "x", "--replace", "y"] },
     RouteProbe { verb: "repo-check", args: &["repo-check", "--path", ".", "--remote", "no-such-shape-remote", "--ticket", "@TICKET@"] },
