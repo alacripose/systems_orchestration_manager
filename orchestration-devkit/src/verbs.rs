@@ -64,7 +64,7 @@ fn names() -> Vec<String> {
 /// start with no proof, then a proof that is malformed, unsigned, or signed over another act.
 fn judge_proof(claim: &str, ticket: &str, proof: &str) -> Option<Value> {
     if ticket.trim().is_empty() {
-        return Some(json!({ "held": false, "refusal": "act-not-ticketed: a start is an act and needs a ticket", "claim": claim }));
+        return Some(json!({ "held": false, "refusal": "act-not-ticketed: a server act is an act and needs a ticket", "claim": claim }));
     }
     if proof.trim().is_empty() {
         return Some(json!({ "held": false, "refusal": "receipt-absent", "claim": claim }));
@@ -196,17 +196,87 @@ pub fn server_start(name: &str, ticket: &str, proof: &str) -> Value {
     }
     let child = command.spawn();
     match child {
-        Ok(child) => {
+        Ok(mut child) => {
             let pid = child.id();
+            // The state file carries the PID so the next stop is a door act, never a shell taskkill.
+            let state_path = office_path("logs/servers").join(format!("{name}.state.json"));
+            let state = json!({
+                "schema": "popit.devkit-server-state/1",
+                "name": name,
+                "program": program,
+                "args": args,
+                "pid": pid,
+                "port": row.get("port").cloned().unwrap_or(Value::Null),
+                "log": log_path.to_string_lossy(),
+                "ticket": ticket,
+                "started_by": "devkit-example server --start",
+            });
+            if let Err(error) = std::fs::write(&state_path, serde_json::to_string(&state).unwrap_or_default()) {
+                let _ = child.kill();
+                return json!({ "held": false, "refusal": "server-state-not-written", "name": name,
+                               "program": program, "pid": pid, "state_file": state_path.to_string_lossy(),
+                               "detail": error.to_string() });
+            }
             // The child is kept running by the operating system; this verb does not wait, because a server that
             // the door waits on is a server nobody can call.
             std::mem::forget(child);
             json!({ "held": true, "refusal": Value::Null, "name": name, "program": program, "args": args,
                     "pid": pid, "port": row.get("port").cloned().unwrap_or(Value::Null),
                     "health": row.get("health").cloned().unwrap_or(Value::Null), "log": log_path.to_string_lossy(), "ticket": ticket,
+                    "state_file": state_path.to_string_lossy(),
                     "started_by": "devkit-example server --start", "claim": claim })
         }
         Err(error) => json!({ "held": false, "refusal": "server-start-failed", "program": program, "detail": error.to_string() }),
+    }
+}
+
+/// `server --stop <name> --ticket <id> --proof <envelope>`: stop the declared server by its recorded PID through the door.
+pub fn server_stop(name: &str, ticket: &str, proof: &str) -> Value {
+    let claim = format!("server-stop|{name}|{ticket}");
+    if let Some(refusal) = judge_proof(&claim, ticket, proof) {
+        return refusal;
+    }
+    if declared(name).is_none() {
+        return json!({ "held": false, "refusal": "server-not-declared", "name": name, "declared": names() });
+    }
+    let state_path = office_path("logs/servers").join(format!("{name}.state.json"));
+    let text = match std::fs::read_to_string(&state_path) {
+        Ok(text) => text,
+        Err(error) => return json!({ "held": false, "refusal": "server-not-running", "name": name,
+                                     "state_file": state_path.to_string_lossy(), "detail": error.to_string() }),
+    };
+    let state: Value = match serde_json::from_str(&text) {
+        Ok(value) => value,
+        Err(error) => return json!({ "held": false, "refusal": "server-state-malformed", "name": name,
+                                     "state_file": state_path.to_string_lossy(), "detail": error.to_string() }),
+    };
+    let pid = state.get("pid").and_then(Value::as_u64).unwrap_or(0);
+    if pid == 0 {
+        return json!({ "held": false, "refusal": "server-state-malformed", "name": name,
+                       "state_file": state_path.to_string_lossy(), "detail": "state carries no pid" });
+    }
+    let pid_word = pid.to_string();
+    let stopped = if cfg!(windows) {
+        std::process::Command::new("taskkill").args(["/PID", &pid_word, "/F"]).output()
+    } else {
+        std::process::Command::new("kill").args(["-TERM", &pid_word]).output()
+    };
+    match stopped {
+        Ok(output) if output.status.success() => {
+            let _ = std::fs::remove_file(&state_path);
+            json!({ "held": true, "refusal": Value::Null, "name": name, "pid": pid,
+                    "state_file": state_path.to_string_lossy(),
+                    "stdout": String::from_utf8_lossy(&output.stdout).to_string(),
+                    "stderr": String::from_utf8_lossy(&output.stderr).to_string(),
+                    "stopped_by": "devkit-example server --stop", "claim": claim, "ticket": ticket })
+        }
+        Ok(output) => json!({ "held": false, "refusal": "server-stop-failed", "name": name, "pid": pid,
+                              "exit": output.status.code(),
+                              "stdout": String::from_utf8_lossy(&output.stdout).to_string(),
+                              "stderr": String::from_utf8_lossy(&output.stderr).to_string(),
+                              "claim": claim }),
+        Err(error) => json!({ "held": false, "refusal": "server-stop-failed", "name": name, "pid": pid,
+                              "detail": error.to_string(), "claim": claim }),
     }
 }
 
@@ -215,6 +285,8 @@ pub fn server_start(name: &str, ticket: &str, proof: &str) -> Value {
 pub fn guards() -> Vec<(bool, &'static str, String)> {
     let no_ticket = server_start("basement-chat", "", "");
     let no_proof = server_start("basement-chat", "GATE-0000 x@y", "");
+    let stop_no_ticket = server_stop("desk-stream", "", "");
+    let stop_no_proof = server_stop("desk-stream", "GATE-0000 x@y", "");
     let unknown = declared("no-such-family-server");
     let rows = names();
     let mut absent: Vec<String> = Vec::new();
@@ -235,5 +307,12 @@ pub fn guards() -> Vec<(bool, &'static str, String)> {
         format!("no ticket answered {:?}, no proof answered {:?}, {} declared server(s), programs absent {:?}",
                 no_ticket.get("refusal"), no_proof.get("refusal"), rows.len(), absent),
     );
-    vec![case]
+    let stop_case = (
+        stop_no_ticket.get("refusal").and_then(Value::as_str).map(|code| code.starts_with("act-not-ticketed")).unwrap_or(false)
+            && stop_no_proof.get("refusal").and_then(Value::as_str) == Some("receipt-absent"),
+        "a-server-stops-only-through-the-door",
+        format!("stop no ticket answered {:?}, stop no proof answered {:?}",
+                stop_no_ticket.get("refusal"), stop_no_proof.get("refusal")),
+    );
+    vec![case, stop_case]
 }
