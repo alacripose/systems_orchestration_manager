@@ -1,0 +1,7 @@
+held read rc 0 85ms shared true text_keys true bytes 55748 content_bytes 55748/55748 truncated false
+held list rc 0 92ms shared true text_keys true count 115 returned_bytes 5968/5968 truncated false
+held search rc 0 101ms shared true text_keys true hits 248 returned_bytes 33694/41953 truncated true
+held status rc 0 485ms shared true text_keys true entries 2993 returned 2 returned_bytes 40/144158 truncated true hint status cut at page 1 of 1497: returned 2 of 2993 entries (40 of 144158 bytes); status has no byte offset input, so call status again with --page 2 to read the next page.
+held run rc 0 137ms shared true text_keys true exit 0 stdout_bytes 100000/233764 truncated true hint stdout cut at 0 bytes: returned 100000 of 233764 bytes; call run again with --stdout-offset 100000 to read the next page.
+held browser rc 1 98ms shared true text_keys true refusal browser-dump-not-asked hint answer returned whole; no next page. returned_bytes 56
+6/6 real office tree checks held
