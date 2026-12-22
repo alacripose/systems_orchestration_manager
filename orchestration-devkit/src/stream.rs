@@ -30,11 +30,28 @@ use crate::envelope::{sign, verify, Envelope};
 use serde_json::{json, Value};
 use std::io::Write;
 use std::net::{TcpListener, TcpStream};
+use std::sync::OnceLock;
 use std::time::{SystemTime, UNIX_EPOCH};
+
+/// One id for this desk-stream process, printed on its start line and on every signed frame.
+/// DESK_SESSION_ID names it when set; otherwise it is derived from the process id and start time.
+pub fn session_id() -> String {
+    static SESSION: OnceLock<String> = OnceLock::new();
+    SESSION.get_or_init(|| {
+        let named = std::env::var("DESK_SESSION_ID").unwrap_or_default();
+        let trimmed = named.trim();
+        if !trimmed.is_empty() {
+            return trimmed.to_string();
+        }
+        format!("desk-{}-{}", std::process::id(), now_ms())
+    }).clone()
+}
 
 /// A signed frame: the unit of evidence on this surface.
 #[derive(Debug, Clone)]
 pub struct Frame {
+    /// The desk-stream session this frame belongs to.
+    pub session_id: String,
     /// Monotonic within a session, so a gap is visible.
     pub sequence: u64,
     /// The frame body as canonical JSON.
@@ -118,7 +135,11 @@ pub fn refuse_frame(frame: &Frame, now_ms: u64) -> Option<&'static str> {
     if signers.len() < 2 {
         return Some("signature-not-dual");
     }
-    let claim = signed_claim(frame.sequence, &frame.digest, frame.started_ms, frame.expires_ms);
+    let claim = if frame.session_id.is_empty() {
+        signed_claim(frame.sequence, &frame.digest, frame.started_ms, frame.expires_ms)
+    } else {
+        signed_claim_for(&frame.session_id, frame.sequence, &frame.digest, frame.started_ms, frame.expires_ms)
+    };
     // **The envelope's `digest` is BARE hex, not the `blake3:`-prefixed form the frame carries.**
     //
     // `envelope::verify` recomputes `hex(blake3::hash(claim))` and compares it to `envelope.digest` directly, so a prefixed
@@ -185,8 +206,9 @@ pub fn serve(port: u16, ttl_ms: u64) -> Result<(), String> {
         .map_err(|error| format!("loopback-bind-failed: {error}"))?;
     let bound = listener.local_addr().map_err(|error| error.to_string())?;
     say!(
-        "streaming surface on 127.0.0.1:{} ({}; signed frames; ttl {ttl_ms}ms)",
+        "streaming surface on 127.0.0.1:{} session_id={} ({}; signed frames; ttl {ttl_ms}ms)",
         bound.port(),
+        session_id(),
         tls_state()
     );
 
@@ -323,18 +345,24 @@ pub fn signed_claim(sequence: u64, digest: &str, started_ms: u64, expires_ms: u6
     format!("frame\x1f{sequence}\x1f{digest}\x1f{started_ms}\x1f{expires_ms}")
 }
 
+/// The session-bearing claim signed by every new frame, so a frame cannot be replayed into another desk session.
+pub fn signed_claim_for(session_id: &str, sequence: u64, digest: &str, started_ms: u64, expires_ms: u64) -> String {
+    format!("frame\x1f{session_id}\x1f{sequence}\x1f{digest}\x1f{started_ms}\x1f{expires_ms}")
+}
+
 pub fn signed_frame(sequence: u64, body: Value, ttl_ms: u64) -> String {
     let digest = format!("blake3:{}", blake3::hash(
         serde_json::to_string(&body).unwrap_or_default().as_bytes()).to_hex());
     let started = now_ms();
     let expires = started + ttl_ms;
+    let session_id = session_id();
 
     // Sign the canonical claim, and publish the public keys alongside the signatures.
     //
     // The `signers` field is the fix for a real defect: the frame used to carry `signatures` and no signers, and
     // `sign_demo` discarded its keys on return, so no third party could verify a frame -- and neither could this
     // process. An outside auditor found it. A signature nobody can check is a decoration.
-    let claim = signed_claim(sequence, &digest, started, expires);
+    let claim = signed_claim_for(&session_id, sequence, &digest, started, expires);
     let signers = crate::envelope::demo_signers();
     let signatures = match Envelope::sign_demo(&claim) {
         Ok(pair) => pair,
@@ -342,6 +370,7 @@ pub fn signed_frame(sequence: u64, body: Value, ttl_ms: u64) -> String {
     };
 
     let frame = json!({
+        "session_id": session_id,
         "sequence": sequence,
         "digest": digest,
         "body": body,
@@ -380,6 +409,7 @@ pub fn verify_frame(frame_text: &str) -> Result<String, String> {
     }
 
     // 2. Freshness, from the frame's own signed deadlines.
+    let session = frame.get("session_id").and_then(Value::as_str).unwrap_or("").to_string();
     let sequence = frame.get("sequence").and_then(Value::as_u64).unwrap_or(0);
     let started = frame.get("started_ms").and_then(Value::as_u64).unwrap_or(0);
     let expires = frame.get("expires_ms").and_then(Value::as_u64).unwrap_or(0);
@@ -405,7 +435,11 @@ pub fn verify_frame(frame_text: &str) -> Result<String, String> {
     }
 
     // 4. Rebuild the exact bytes that were signed, and check both signatures over it.
-    let claim = signed_claim(sequence, &declared, started, expires);
+    let claim = if session.is_empty() {
+        signed_claim(sequence, &declared, started, expires)
+    } else {
+        signed_claim_for(&session, sequence, &declared, started, expires)
+    };
     let envelope = crate::envelope::Envelope {
         digest: {
             let mut hex = String::new();
@@ -443,11 +477,12 @@ pub fn selftest() -> Vec<crate::envelope::CheckRow> {
     // verifier agree — and a real signature is the only thing that passes.
     let started = now;
     let expires = now + 60_000;
-    let claim = signed_claim(1, &digest, started, expires);
+    let claim = signed_claim_for(&session_id(), 1, &digest, started, expires);
     let signers = crate::envelope::demo_signers();
     let signatures = Envelope::sign_demo(&claim).unwrap_or_else(|_| vec![String::new(), String::new()]);
 
     let good = Frame {
+        session_id: session_id(),
         sequence: 1,
         body: body.clone(),
         digest: digest.clone(),
@@ -500,7 +535,7 @@ pub fn selftest() -> Vec<crate::envelope::CheckRow> {
     //
     // So the signature of a DIFFERENT frame is transplanted here: correctly formed, signed by the right keys, and covering
     // the wrong claim. Only real verification refuses it.
-    let other_claim = signed_claim(1, &digest, started, expires + 1_000);
+    let other_claim = signed_claim_for(&session_id(), 1, &digest, started, expires + 1_000);
     let other_signatures = Envelope::sign_demo(&other_claim).unwrap_or_default();
     let replayed = Frame { signatures: other_signatures, ..good.clone() };
     rows.push(CheckRow {
@@ -548,6 +583,13 @@ pub fn selftest() -> Vec<crate::envelope::CheckRow> {
         state: if signers == 2 { "held" } else { "REFUSED" },
         check: "a-frame-names-the-two-keys-that-signed-it",
         detail: format!("{signers} signer(s) in the frame"),
+    });
+
+    let carried = parsed.get("session_id").and_then(Value::as_str).unwrap_or("");
+    rows.push(CheckRow {
+        state: if !carried.is_empty() && carried == session_id() { "held" } else { "REFUSED" },
+        check: "a-frame-carries-the-desk-session-id",
+        detail: format!("session {carried:?}"),
     });
 
     // A frame whose body was edited must fail its own digest.
