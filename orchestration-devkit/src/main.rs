@@ -175,6 +175,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(act::agents_mark_guards());
     rows.extend(act::status_guards());
     rows.extend(act::register_digest_guards());
+    rows.extend(act::run_output_guards());
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
     rows.extend(routes::guards());
@@ -3149,6 +3150,8 @@ fn main() {
             let mut ticket = String::new();
             let mut capture = String::new();
             let mut timeout_ms: Option<u64> = None;
+            let mut stdout_offset: usize = 0;
+            let mut stdout_limit: usize = act::RUN_STDOUT_PAGE_BYTES;
             let mut program_args: Vec<String> = Vec::new();
             let mut life = String::new();
             // The environment for this act, and the flag that clears a build wrapper for this act only. Both are
@@ -3173,6 +3176,8 @@ fn main() {
                     // The door's own clock. A run that exceeds it is recorded as `timed-out` by the door,
                     // so an unfinished search cannot become a caller's claim of absence.
                     "--timeout-ms" => timeout_ms = rest.next().and_then(|value| value.parse().ok()),
+                    "--stdout-offset" => stdout_offset = rest.next().and_then(|value| value.parse().ok()).unwrap_or(0),
+                    "--stdout-limit" => stdout_limit = rest.next().and_then(|value| value.parse().ok()).filter(|value| *value > 0).unwrap_or(act::RUN_STDOUT_PAGE_BYTES),
                     "--" => {
                         program_args.extend(rest.cloned());
                         break;
@@ -3187,11 +3192,11 @@ fn main() {
                 }
             }
             if program.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example run --program <program> --ticket <id> [--life <civilian>] [--capture-to <file>] [-- args...]");
+                eprintln!("usage: devkit-example run --program <program> --ticket <id> [--life <civilian>] [--capture-to <file>] [--stdout-offset <bytes>] [--stdout-limit <bytes>] [-- args...]");
                 std::process::exit(2);
             }
             act::set_act_env(&act_env, clear_wrapper);
-            let answer = act::run_with_timeout(&program, &program_args, &ticket, timeout_ms);
+            let answer = act::run_with_timeout_page(&program, &program_args, &ticket, timeout_ms, stdout_offset, stdout_limit);
             // A writer's evidence is its stdout, and a capture path writes it through `act::write` so the
             // ledger is a kit write rather than a shell redirect or a Python file write. A refusing check
             // still captures its rows, because the refusal is the evidence.
@@ -3205,6 +3210,11 @@ fn main() {
                     "capture": capture,
                     "bytes": written["bytes"],
                     "digest": written["digest"],
+                    "truncated": answer["truncated"],
+                    "returned_bytes": answer["returned_bytes"],
+                    "total_bytes": answer["total_bytes"],
+                    "offset_bytes": answer["offset_bytes"],
+                    "hint": answer["hint"],
                 })).unwrap_or_default());
                 if written["held"].as_bool() != Some(true) {
                     std::process::exit(1);
