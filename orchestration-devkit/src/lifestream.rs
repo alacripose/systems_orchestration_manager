@@ -127,6 +127,8 @@ fn post(route: &str, key: &str, name: &str, row: &str, address: &str, to: &str, 
     };
     let envelope = crate::envelope::sign(&claim, &key_a, &key_b);
     let frame_digest = reply_frame.get("digest").and_then(Value::as_str).unwrap_or("").to_string();
+    let session_id = reply_frame.get("session_id").and_then(Value::as_str).unwrap_or("").to_string();
+    let signer_count = reply_frame.get("signers").and_then(Value::as_array).map(|rows| rows.len()).unwrap_or(0);
     json!({
         "held": true,
         "route": route,
@@ -139,6 +141,8 @@ fn post(route: &str, key: &str, name: &str, row: &str, address: &str, to: &str, 
         "ticket": ticket,
         "message_digest": message_digest,
         "reply_frame_digest": frame_digest,
+        "session_id": session_id,
+        "signer_count": signer_count,
         "frame_verified": verified,
         "claim": claim,
         "signers": envelope.signers,
