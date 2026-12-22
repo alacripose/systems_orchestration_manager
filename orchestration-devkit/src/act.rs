@@ -2072,6 +2072,27 @@ pub fn search_window(pattern: &str, path: &str, ticket: &str, limit: usize, offs
     if skips[2] > 0 {
         coverage.push(format!("unreadable:{}", skips[2]));
     }
+    if offset > hits.len() {
+        return json!({
+            "held": false,
+            "refusal": OFFSET_OUTSIDE,
+            "offset": offset,
+            "count": hits.len(),
+            "total": hits.len(),
+            "detail": format!("requested offset {offset} is past the end of {} matches", hits.len()),
+        });
+    }
+    let total_hits = hits.len();
+    let page_hits: Vec<Value> = hits.iter().skip(offset).take(if limit == 0 { usize::MAX } else { limit }).cloned().collect();
+    let returned_hits = page_hits.len();
+    let truncated_hits = returned_hits < total_hits;
+    let all_hits_text = serde_json::to_string(&hits).unwrap_or_default();
+    let page_hits_text = serde_json::to_string(&page_hits).unwrap_or_default();
+    let total_bytes = all_hits_text.len();
+    let returned_bytes = page_hits_text.len();
+    let tail = utf8_tail(&all_hits_text, CAPTURE_TAIL_BYTES);
+    let end = if limit == 0 { total_hits } else { std::cmp::min(offset.saturating_add(limit), total_hits) };
+    let hint = capture_hint("search hits", "search", Some("--offset"), offset, returned_hits, total_hits, Some(end), "hits");
     let digest = digest_of(
         hits.iter().map(|hit| hit.to_string()).collect::<Vec<_>>().join("\n").as_bytes(),
     );
@@ -2080,15 +2101,19 @@ pub fn search_window(pattern: &str, path: &str, ticket: &str, limit: usize, offs
         "refusal": Value::Null,
         "pattern": pattern,
         "root": target.display().to_string(),
-        "hits": hits.iter().skip(offset).take(if limit == 0 { usize::MAX } else { limit }).cloned().collect::<Vec<_>>(),
-        "returned": hits.iter().skip(offset).take(if limit == 0 { usize::MAX } else { limit }).count(),
+        "hits": page_hits,
+        "returned": returned_hits,
         "limit": limit,
         "offset": offset,
-        "count": hits.len(),
+        "count": total_hits,
+        "returned_bytes": returned_bytes,
+        "total_bytes": total_bytes,
+        "tail": tail,
+        "hint": hint,
         "skipped_by_size": skips[0],
         "skipped_by_extension": skips[1],
         "skipped_unreadable": skips[2],
-        "complete": limits.is_empty(),
+        "complete": limits.is_empty() && !truncated_hits,
         "finished": limits.is_empty(),
         "stopped_by": stop,
         "limits": limits,
@@ -2096,7 +2121,8 @@ pub fn search_window(pattern: &str, path: &str, ticket: &str, limit: usize, offs
         "max_visited": max_visited,
         "visited_entries": entered,
         "from": from,
-        "truncated": capped,
+        "truncated": truncated_hits,
+        "walk_truncated": capped,
         "seconds": (started.elapsed().as_secs_f64() * 1000.0).round() / 1000.0,
         "deadline_seconds": if deadline_seconds == 0 { 8 } else { deadline_seconds },
         "digest": digest,
@@ -2192,7 +2218,7 @@ fn collect_hits(path: &Path, pattern: &str, out: &mut Vec<Value>, depth: usize, 
             out.push(json!({
                 "path": path.display().to_string(),
                 "line": index + 1,
-                "text": line.trim().chars().take(200).collect::<String>(),
+                "text": line.trim().to_string(),
             }));
             // No hit cap here either. Measured 2026-12-13: this was the twin of the one at the top of the walk, and
             // it made a count stop at 200 while still reporting itself as the total.
@@ -2261,17 +2287,77 @@ fn worktree_fixture() -> Option<PathBuf> {
     None
 }
 
+/// Default byte page for captured output. Every capped route inherits this page unless it has a smaller documented cap.
+pub const CAPTURE_PAGE_BYTES: usize = 100_000;
+/// Tail bytes kept beside every page or capped field so an error at the end is visible.
+pub const CAPTURE_TAIL_BYTES: usize = 2000;
+/// The one refusal name used when an offset or page is past the end of the captured output.
+pub const OFFSET_OUTSIDE: &str = "offset-outside";
 /// Default byte page for `run` stdout. The old limit took 100,000 characters and hid the cut.
-pub const RUN_STDOUT_PAGE_BYTES: usize = 100_000;
+pub const RUN_STDOUT_PAGE_BYTES: usize = CAPTURE_PAGE_BYTES;
 /// Tail bytes kept beside the page so an error at the end of a build log is visible.
-pub const RUN_STDOUT_TAIL_BYTES: usize = 2000;
+pub const RUN_STDOUT_TAIL_BYTES: usize = CAPTURE_TAIL_BYTES;
+
+/// One sentence shape for every capture hint. The route names its offset input when it has one.
+/// A route with no offset input says so in plain words.
+pub fn capture_hint(label: &str, route: &str, offset_flag: Option<&str>, offset: usize, returned: usize, total: usize, next: Option<usize>, unit: &str) -> String {
+    if total == 0 {
+        return format!("{label} is empty; total {unit} 0.");
+    }
+    if returned < total {
+        if let Some(flag) = offset_flag {
+            match next {
+                Some(next) if next < total => format!("{label} cut at {offset} {unit}: returned {returned} of {total} {unit}; call {route} again with {flag} {next} to read the next page."),
+                _ => format!("{label} last page, no next offset: returned {returned} of {total} {unit}; call {route} again with {flag} 0 to read the head."),
+            }
+        } else {
+            format!("{label} cut at {offset} {unit}: returned {returned} of {total} {unit}; this route has no offset input and the tail keeps the end.")
+        }
+    } else {
+        format!("{label} returned whole: returned {returned} of {total} {unit}; no next page.")
+    }
+}
+
+/// The first `limit` bytes of UTF-8 text, cut at a character boundary.
+pub fn utf8_head(text: &str, limit: usize) -> String {
+    if text.len() <= limit { return text.to_string(); }
+    let mut end = limit;
+    while end > 0 && !text.is_char_boundary(end) { end -= 1; }
+    text[..end].to_string()
+}
+
+/// The last `limit` bytes of UTF-8 text, cut at a character boundary.
+pub fn utf8_tail(text: &str, limit: usize) -> String {
+    if text.len() <= limit { return text.to_string(); }
+    let mut start = text.len() - limit;
+    while start < text.len() && !text.is_char_boundary(start) { start += 1; }
+    text[start..].to_string()
+}
+
+/// Shared byte shape for a capped string with no offset input.
+pub fn text_capture_fields(text: &str, limit: usize, label: &str, route: &str) -> Value {
+    let total = text.len();
+    let page = utf8_head(text, limit);
+    let returned = page.len();
+    let truncated = returned < total;
+    let tail = utf8_tail(text, CAPTURE_TAIL_BYTES);
+    let hint = capture_hint(label, route, None, 0, returned, total, None, "bytes");
+    json!({
+        "text": page,
+        "tail": tail,
+        "truncated": truncated,
+        "returned_bytes": returned,
+        "total_bytes": total,
+        "hint": hint,
+    })
+}
 
 fn run_stdout_fields(raw: &[u8], offset: usize, limit: usize) -> Value {
     let total = raw.len();
     if offset > total {
         return json!({
             "held": false,
-            "refusal": "run-offset-outside",
+            "refusal": OFFSET_OUTSIDE,
             "offset_bytes": offset,
             "total_bytes": total,
             "detail": format!("requested offset {offset} is past the end of {total}-byte stdout"),
@@ -2282,15 +2368,7 @@ fn run_stdout_fields(raw: &[u8], offset: usize, limit: usize) -> Value {
     let returned = end - offset;
     let truncated = returned < total;
     let next = end;
-    let hint = if total == 0 {
-        "stdout is empty; total_bytes 0.".to_string()
-    } else if truncated && next < total {
-        format!("stdout cut at {offset} bytes: returned {returned} of {total} bytes. Call run again with --stdout-offset {next} to read the next page.")
-    } else if truncated {
-        format!("stdout page ends at byte {next} of {total}. Call run again with --stdout-offset 0 to read the head.")
-    } else {
-        "stdout returned whole; no next page.".to_string()
-    };
+    let hint = capture_hint("stdout", "run", Some("--stdout-offset"), offset, returned, total, Some(next), "bytes");
     let tail_start = total.saturating_sub(RUN_STDOUT_TAIL_BYTES);
     let tail = String::from_utf8_lossy(&raw[tail_start..]).to_string();
     let page = String::from_utf8_lossy(&raw[offset..end]).to_string();
@@ -2335,7 +2413,13 @@ fn run_output_answer(
     let offset_bytes = page["offset_bytes"].as_u64().unwrap_or(0);
     let page_bytes = page["page_bytes"].as_u64().unwrap_or(0);
     let hint = page["hint"].as_str().unwrap_or("").to_string();
-    let stderr = String::from_utf8_lossy(raw_stderr).to_string();
+    let stderr_text = String::from_utf8_lossy(raw_stderr).to_string();
+    let stderr_total = stderr_text.len();
+    let stderr_page = utf8_head(&stderr_text, CAPTURE_TAIL_BYTES);
+    let stderr_returned = stderr_page.len();
+    let stderr_truncated = stderr_returned < stderr_total;
+    let stderr_tail = utf8_tail(&stderr_text, CAPTURE_TAIL_BYTES);
+    let stderr_hint = capture_hint("stderr", "run", None, 0, stderr_returned, stderr_total, None, "bytes");
     json!({
         "held": success,
         "state": if success { "completed" } else { "failed" },
@@ -2351,7 +2435,12 @@ fn run_output_answer(
         "offset_bytes": offset_bytes,
         "page_bytes": page_bytes,
         "hint": hint,
-        "stderr": stderr.chars().take(2000).collect::<String>(),
+        "stderr": stderr_page,
+        "stderr_truncated": stderr_truncated,
+        "stderr_returned_bytes": stderr_returned,
+        "stderr_total_bytes": stderr_total,
+        "stderr_tail": stderr_tail,
+        "stderr_hint": stderr_hint,
         "program": program,
         "resolved_program": resolved_program,
         "declared": declared,
@@ -3824,7 +3913,7 @@ pub fn status_read(path: &str, ticket: &str, page: usize, page_size: usize) -> V
     if page == 0 {
         return json!({
             "held": false,
-            "refusal": "status-page-outside",
+            "refusal": OFFSET_OUTSIDE,
             "page": page,
             "pages": 0,
             "detail": "page 0 is outside the page range; pages start at 1",
@@ -3865,7 +3954,7 @@ pub fn status_read(path: &str, ticket: &str, page: usize, page_size: usize) -> V
     if page > pages {
         return json!({
             "held": false,
-            "refusal": "status-page-outside",
+            "refusal": OFFSET_OUTSIDE,
             "page": page,
             "pages": pages,
             "page_size": page_size,
@@ -3879,6 +3968,17 @@ pub fn status_read(path: &str, ticket: &str, page: usize, page_size: usize) -> V
     let returned = slice.len();
     let truncated = returned < total;
     let human = slice.iter().map(|entry| entry.short.clone()).collect::<Vec<_>>().join("\n");
+    let all_human = entries.iter().map(|entry| entry.short.clone()).collect::<Vec<_>>().join("\n");
+    let total_bytes = all_human.len();
+    let returned_bytes = human.len();
+    let tail = utf8_tail(&all_human, CAPTURE_TAIL_BYTES);
+    let hint = if !truncated || total == 0 {
+        format!("status returned whole: returned {returned} of {total} entries; no next page.")
+    } else if page < pages {
+        format!("status cut at page {page} of {pages}: returned {returned} of {total} entries ({returned_bytes} of {total_bytes} bytes); status has no byte offset input, so call status again with --page {} to read the next page.", page + 1)
+    } else {
+        format!("status last page, no next offset: returned {returned} of {total} entries ({returned_bytes} of {total_bytes} bytes); status has no byte offset input, so call status again with --page 1 to read the head.")
+    };
     json!({
         "held": true,
         "refusal": Value::Null,
@@ -3889,6 +3989,10 @@ pub fn status_read(path: &str, ticket: &str, page: usize, page_size: usize) -> V
         "entry_count": total,
         "returned": returned,
         "truncated": truncated,
+        "returned_bytes": returned_bytes,
+        "total_bytes": total_bytes,
+        "tail": tail,
+        "hint": hint,
         "entries": slice.iter().map(|entry| json!({
             "kind": entry.kind,
             "xy": entry.xy,
@@ -3903,7 +4007,7 @@ pub fn status_read(path: &str, ticket: &str, page: usize, page_size: usize) -> V
     })
 }
 
-/// Selftest rows for the status route: one per refusal, and one proving a long list returns whole in pages.
+/// Selftest rows for the status route: refusals, cut and whole shape, last-page wording and paging.
 pub fn status_guards() -> Vec<(bool, &'static str, String)> {
     let limit = status_read(&office(), "T-1", 1, STATUS_PAGE_LIMIT + 1);
     let limit_ok = limit["held"].as_bool() == Some(false)
@@ -3911,7 +4015,7 @@ pub fn status_guards() -> Vec<(bool, &'static str, String)> {
         && limit["limit"].as_u64() == Some(STATUS_PAGE_LIMIT as u64);
     let outside = status_read(&office(), "T-1", 0, 10);
     let outside_ok = outside["held"].as_bool() == Some(false)
-        && outside["refusal"].as_str() == Some("status-page-outside");
+        && outside["refusal"].as_str() == Some("offset-outside");
 
     let root = format!("{}/probes/build/status-selftest-long", office());
     let _ = std::fs::remove_dir_all(&root);
@@ -3960,6 +4064,29 @@ pub fn status_guards() -> Vec<(bool, &'static str, String)> {
     let same = sorted_direct == sorted_paged && direct.len() == 1500 && total == direct.len();
     let long_enough = raw.len() > 100_000;
     let paged_ok = flags_ok && same && long_enough && pages > 1 && first_truncated;
+
+    let cut_ok = first["held"].as_bool() == Some(true)
+        && first["truncated"].as_bool() == Some(true)
+        && first["returned_bytes"].as_u64().unwrap_or(0) < first["total_bytes"].as_u64().unwrap_or(0)
+        && !first["tail"].as_str().unwrap_or("").is_empty()
+        && first["hint"].as_str().unwrap_or("").contains("--page 2")
+        && first["hint"].as_str().unwrap_or("").contains("no byte offset input");
+    let whole = status_read(&root, "T-1", 1, STATUS_PAGE_LIMIT);
+    let whole_ok = whole["held"].as_bool() == Some(true)
+        && whole["truncated"].as_bool() == Some(false)
+        && whole["returned"].as_u64() == whole["entry_count"].as_u64()
+        && whole["returned_bytes"].as_u64() == Some(whole["total_bytes"].as_u64().unwrap_or(0))
+        && !whole["tail"].as_str().unwrap_or("").is_empty()
+        && whole["hint"].as_str().unwrap_or("").contains("returned whole");
+    let last = status_read(&root, "T-1", pages, page_size);
+    let last_ok = last["held"].as_bool() == Some(true)
+        && last["hint"].as_str().unwrap_or("").contains("last page, no next offset")
+        && last["hint"].as_str().unwrap_or("").contains("--page 1");
+    let past = status_read(&root, "T-1", pages + 1, page_size);
+    let past_ok = past["held"].as_bool() == Some(false)
+        && past["refusal"].as_str() == Some("offset-outside")
+        && past["page"].as_u64() == Some((pages + 1) as u64);
+
     let _ = std::fs::remove_dir_all(&root);
     vec![
         (
@@ -3983,10 +4110,36 @@ pub fn status_guards() -> Vec<(bool, &'static str, String)> {
                 raw.len(), total, pages, first_truncated, same
             ),
         ),
+        (
+            cut_ok,
+            "status-route-cut-reports-bytes-tail-and-hint",
+            format!(
+                "entries {} total {} returned {}, returned_bytes {:?}, total_bytes {:?}, hint {:?}",
+                total, first["returned"], first["returned"], first["returned_bytes"], first["total_bytes"], first["hint"]
+            ),
+        ),
+        (
+            whole_ok,
+            "status-route-whole-reports-truncated-false",
+            format!(
+                "entries {:?}, returned_bytes {:?}, total_bytes {:?}, hint {:?}",
+                whole["entry_count"], whole["returned_bytes"], whole["total_bytes"], whole["hint"]
+            ),
+        ),
+        (
+            last_ok,
+            "status-route-last-page-says-no-next-offset",
+            format!("page {} of {}, hint {:?}", last["page"], last["pages"], last["hint"]),
+        ),
+        (
+            past_ok,
+            "status-route-refuses-a-page-past-the-end",
+            format!("refusal {:?}, page {:?}, pages {:?}", past["refusal"], past["page"], past["pages"]),
+        ),
     ]
 }
 
-// **Register-digest recompute.** Automation writes the line from live bytes and the check refuses a pin
+// **Register-digest recompute.**// **Register-digest recompute.** Automation writes the line from live bytes and the check refuses a pin
 // that no longer matches those bytes. The line shape is the pinned gate's own: `**Register digest:**`
 // followed by `blake3:` and 64 lowercase hex digits, removed before hashing the rest of the UTF-8 text.
 const REGISTER_PREFIX: &str = "**Register digest:** `blake3:";
@@ -4169,7 +4322,69 @@ pub fn register_digest_guards() -> Vec<(bool, &'static str, String)> {
     ]
 }
 
-/// Selftest rows for the run route: the cut answer, the whole answer and the past-end refusal.
+/// Selftest rows for the search route: cut, whole, last-page wording and past-end refusal.
+/// Each row gets its long output from real files in this repository, not a planted fixture.
+pub fn search_output_guards() -> Vec<(bool, &'static str, String)> {
+    let root = format!("{}/orchestration-devkit/src", office());
+    let cut = search_window("fn ", &root, "T-1", 200, 0, 30, 0, 20000);
+    let total_hits = cut["count"].as_u64().unwrap_or(0) as usize;
+    let cut_returned = cut["returned"].as_u64().unwrap_or(0);
+    let cut_bytes = cut["returned_bytes"].as_u64().unwrap_or(0);
+    let total_bytes = cut["total_bytes"].as_u64().unwrap_or(0);
+    let cut_ok = cut["held"].as_bool() == Some(true)
+        && total_hits > 200
+        && cut["truncated"].as_bool() == Some(true)
+        && cut_returned == 200
+        && cut_bytes < total_bytes
+        && !cut["tail"].as_str().unwrap_or("").is_empty()
+        && cut["hint"].as_str().unwrap_or("").contains("--offset 200");
+    let whole = search_window("fn ", &root, "T-1", 0, 0, 30, 0, 20000);
+    let whole_ok = whole["held"].as_bool() == Some(true)
+        && whole["truncated"].as_bool() == Some(false)
+        && whole["returned"].as_u64() == Some(total_hits as u64)
+        && whole["returned_bytes"].as_u64() == whole["total_bytes"].as_u64()
+        && whole["tail"].as_str().unwrap_or("").len() <= CAPTURE_TAIL_BYTES
+        && whole["hint"].as_str().unwrap_or("").contains("returned whole");
+    let last_offset = if total_hits > 1 { total_hits - 1 } else { 0 };
+    let last = search_window("fn ", &root, "T-1", 200, last_offset, 30, 0, 20000);
+    let last_ok = last["held"].as_bool() == Some(true)
+        && last["hint"].as_str().unwrap_or("").contains("last page, no next offset")
+        && last["hint"].as_str().unwrap_or("").contains("--offset 0");
+    let past = search_window("fn ", &root, "T-1", 200, total_hits + 1, 30, 0, 20000);
+    let past_ok = past["held"].as_bool() == Some(false)
+        && past["refusal"].as_str() == Some("offset-outside")
+        && past["offset"].as_u64() == Some((total_hits + 1) as u64);
+    vec![
+        (
+            cut_ok,
+            "search-hits-cut-reports-truncated-and-offset-hint",
+            format!(
+                "hits {} total, returned {} hits, returned_bytes {}, total_bytes {}, hint {:?}",
+                total_hits, cut_returned, cut_bytes, total_bytes, cut["hint"]
+            ),
+        ),
+        (
+            whole_ok,
+            "search-hits-whole-reports-truncated-false",
+            format!(
+                "hits {} total, returned {:?}, returned_bytes {:?}, total_bytes {:?}, hint {:?}",
+                total_hits, whole["returned"], whole["returned_bytes"], whole["total_bytes"], whole["hint"]
+            ),
+        ),
+        (
+            last_ok,
+            "search-hits-last-page-says-no-next-offset",
+            format!("offset {}, hint {:?}", last["offset"], last["hint"]),
+        ),
+        (
+            past_ok,
+            "search-refuses-an-offset-past-the-end",
+            format!("refusal {:?}, offset {:?}, count {:?}", past["refusal"], past["offset"], past["count"]),
+        ),
+    ]
+}
+
+/// Selftest rows for the run route: the cut answer, whole answer, last-page wording, stderr cap and past-end refusal.
 /// Each row gets its output from the real office tree through `git ls-files`, not a planted fixture.
 pub fn run_output_guards() -> Vec<(bool, &'static str, String)> {
     let real_args = vec!["-C".to_string(), office().to_string(), "ls-files".to_string()];
@@ -4197,11 +4412,30 @@ pub fn run_output_guards() -> Vec<(bool, &'static str, String)> {
         && whole["total_bytes"].as_u64() == Some(total as u64)
         && whole["offset_bytes"].as_u64() == Some(0)
         && whole_stdout.len() == total
-        && tail_matches;
+        && tail_matches
+        && whole["hint"].as_str().unwrap_or("").contains("returned whole");
+
+    let mut last_offset = (total / RUN_STDOUT_PAGE_BYTES) * RUN_STDOUT_PAGE_BYTES;
+    if last_offset >= total {
+        last_offset = total.saturating_sub(RUN_STDOUT_PAGE_BYTES);
+    }
+    let last = run_with_timeout_page("git", &real_args, "T-1", None, last_offset, RUN_STDOUT_PAGE_BYTES);
+    let last_hint = last["hint"].as_str().unwrap_or("");
+    let last_ok = last["held"].as_bool() == Some(true)
+        && last_hint.contains("last page, no next offset")
+        && last_hint.contains("--stdout-offset 0");
+
+    let stderr_answer = run_output_answer(&[], whole_stdout.as_bytes(), true, Some(0), "git", "git", &None, "T-1", 0, RUN_STDOUT_PAGE_BYTES);
+    let stderr_total = stderr_answer["stderr_total_bytes"].as_u64().unwrap_or(0) as usize;
+    let stderr_ok = stderr_total > CAPTURE_TAIL_BYTES
+        && stderr_answer["stderr_truncated"].as_bool() == Some(true)
+        && stderr_answer["stderr_returned_bytes"].as_u64() == Some(CAPTURE_TAIL_BYTES as u64)
+        && !stderr_answer["stderr_tail"].as_str().unwrap_or("").is_empty()
+        && stderr_answer["stderr_hint"].as_str().unwrap_or("").contains("no offset input");
 
     let past = run_with_timeout_page("git", &real_args, "T-1", None, total.saturating_add(1), RUN_STDOUT_PAGE_BYTES);
     let past_ok = past["held"].as_bool() == Some(false)
-        && past["refusal"].as_str() == Some("run-offset-outside")
+        && past["refusal"].as_str() == Some("offset-outside")
         && past["offset_bytes"].as_u64() == Some(total.saturating_add(1) as u64)
         && past["total_bytes"].as_u64() == Some(total as u64);
 
@@ -4220,6 +4454,19 @@ pub fn run_output_guards() -> Vec<(bool, &'static str, String)> {
             format!(
                 "total {} bytes, returned {:?} bytes, truncated {:?}, tail matches {}",
                 total, whole["returned_bytes"], whole["truncated"], tail_matches
+            ),
+        ),
+        (
+            last_ok,
+            "run-last-page-says-no-next-offset-and-head",
+            format!("offset {}, hint {:?}", last_offset, last["hint"]),
+        ),
+        (
+            stderr_ok,
+            "run-stderr-cap-reports-cut-and-no-offset-hint",
+            format!(
+                "stderr total {} bytes, returned {:?}, hint {:?}",
+                stderr_total, stderr_answer["stderr_returned_bytes"], stderr_answer["stderr_hint"]
             ),
         ),
         (

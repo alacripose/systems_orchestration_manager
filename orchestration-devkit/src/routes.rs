@@ -103,10 +103,7 @@ fn visible_text(markup: &str) -> String {
             _ => {}
         }
     }
-    let folded = out.split_whitespace().collect::<Vec<_>>().join(" ");
-    let trimmed = folded.chars().take(2000).collect::<String>();
-    let _ = trimmed;
-    folded.chars().take(2000).collect()
+    out.split_whitespace().collect::<Vec<_>>().join(" ")
 }
 
 /// The device's own text: every `text` and `content-desc` the accessibility dump carries, joined, because that is what
@@ -129,7 +126,7 @@ fn device_text(dump: &str) -> String {
             }
         }
     }
-    parts.join(" | ").chars().take(2000).collect()
+    parts.join(" | ")
 }
 
 fn run_program(program: &str, args: &[String]) -> std::io::Result<std::process::Output> {
@@ -185,10 +182,15 @@ pub fn browser_show(name: &str, url: &str, ticket: &str, proof: &str) -> Value {
         return json!({ "held": false, "refusal": "browser-page-unread", "name": name, "url": url, "log": log_path.to_string_lossy(),
                        "exit": output.status.code(), "stderr": String::from_utf8_lossy(&output.stderr).chars().take(400).collect::<String>() });
     }
+    let full_text = visible_text(&dump);
+    let fields = crate::act::text_capture_fields(&full_text, 2000, "browser text", "browser");
+    let text = fields["text"].as_str().unwrap_or("").to_string();
     json!({ "held": true, "refusal": Value::Null, "name": name, "url": url, "program": program,
             "headless": true, "exit": output.status.code(), "log": log_path.to_string_lossy(),
             "bytes": dump.len(), "digest": format!("blake3:{}", blake3::hash(dump.as_bytes()).to_hex()),
-            "text": visible_text(&dump), "ticket": ticket, "claim": claim })
+            "text": text, "truncated": fields["truncated"], "returned_bytes": fields["returned_bytes"],
+            "total_bytes": fields["total_bytes"], "tail": fields["tail"], "hint": fields["hint"],
+            "ticket": ticket, "claim": claim })
 }
 
 /// `device --page <url>` under a declared name: the address opens in the device's own browser, and the receipt carries
@@ -251,15 +253,19 @@ pub fn device_page(name: &str, url: &str, ticket: &str, proof: &str) -> Value {
     };
     let log_path = log_name(name, url, "logs/device");
     let _ = std::fs::write(&log_path, format!("{opened}\n{dumped}\n{tree}"));
-    let text = device_text(&tree);
-    if text.trim().is_empty() {
+    let full_text = device_text(&tree);
+    if full_text.trim().is_empty() {
         return json!({ "held": false, "refusal": "device-page-empty", "name": name, "url": url,
                        "log": log_path.to_string_lossy(), "devices": listing.chars().take(200).collect::<String>() });
     }
+    let fields = crate::act::text_capture_fields(&full_text, 2000, "device text", "device");
+    let text = fields["text"].as_str().unwrap_or("").to_string();
     json!({ "held": true, "refusal": Value::Null, "name": name, "url": url, "program": program, "serial": serial,
             "log": log_path.to_string_lossy(), "bytes": tree.len(),
             "digest": format!("blake3:{}", blake3::hash(tree.as_bytes()).to_hex()),
-            "text": text, "ticket": ticket, "claim": claim })
+            "text": text, "truncated": fields["truncated"], "returned_bytes": fields["returned_bytes"],
+            "total_bytes": fields["total_bytes"], "tail": fields["tail"], "hint": fields["hint"],
+            "ticket": ticket, "claim": claim })
 }
 
 /// The digest of a downloaded file, computed by a declared program rather than by this door: the crate has no SHA-256
@@ -457,5 +463,33 @@ pub fn guards() -> Vec<(bool, &'static str, String)> {
         format!("no ticket answered {:?}, no proof answered {:?}, {} declared fetch(es), unpinned {:?}, unhosted {:?}",
                 fetch_no_ticket.get("refusal"), fetch_no_proof.get("refusal"), names("fetch").len(), unpinned, unhosted),
     );
-    vec![browser, device, fetch]
+    let real_args = vec!["-C".to_string(), crate::act::office().to_string(), "ls-files".to_string()];
+    let real = crate::act::run_with_timeout_page("git", &real_args, "T-1", None, 0, 10_000_000);
+    let long = real["stdout"].as_str().unwrap_or("");
+    let total = long.len();
+    let browser_cut = crate::act::text_capture_fields(long, 2000, "browser text", "browser");
+    let browser_whole = crate::act::text_capture_fields(long, total.max(1), "browser text", "browser");
+    let device_cut = crate::act::text_capture_fields(long, 2000, "device text", "device");
+    let device_whole = crate::act::text_capture_fields(long, total.max(1), "device text", "device");
+    let cut_ok = |answer: &Value| -> bool {
+        total > 2000
+            && answer["truncated"].as_bool() == Some(true)
+            && answer["returned_bytes"].as_u64() == Some(2000)
+            && answer["total_bytes"].as_u64() == Some(total as u64)
+            && answer["hint"].as_str().unwrap_or("").contains("no offset input")
+            && !answer["tail"].as_str().unwrap_or("").is_empty()
+    };
+    let whole_ok = |answer: &Value| -> bool {
+        answer["truncated"].as_bool() == Some(false)
+            && answer["returned_bytes"].as_u64() == Some(total as u64)
+            && answer["total_bytes"].as_u64() == Some(total as u64)
+            && answer["hint"].as_str().unwrap_or("").contains("returned whole")
+    };
+    vec![
+        browser, device, fetch,
+        (cut_ok(&browser_cut), "browser-text-cut-reports-truncated-and-hint", format!("real long output {} bytes, returned {:?}, total {:?}, hint {:?}", total, browser_cut["returned_bytes"], browser_cut["total_bytes"], browser_cut["hint"])),
+        (whole_ok(&browser_whole), "browser-text-whole-reports-truncated-false", format!("real long output {} bytes, returned {:?}, truncated {:?}", total, browser_whole["returned_bytes"], browser_whole["truncated"])),
+        (cut_ok(&device_cut), "device-text-cut-reports-truncated-and-hint", format!("real long output {} bytes, returned {:?}, total {:?}, hint {:?}", total, device_cut["returned_bytes"], device_cut["total_bytes"], device_cut["hint"])),
+        (whole_ok(&device_whole), "device-text-whole-reports-truncated-false", format!("real long output {} bytes, returned {:?}, truncated {:?}", total, device_whole["returned_bytes"], device_whole["truncated"])),
+    ]
 }

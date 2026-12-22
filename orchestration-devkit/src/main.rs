@@ -176,6 +176,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(act::status_guards());
     rows.extend(act::register_digest_guards());
     rows.extend(act::run_output_guards());
+    rows.extend(act::search_output_guards());
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
     rows.extend(routes::guards());
