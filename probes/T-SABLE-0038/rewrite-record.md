@@ -23,6 +23,12 @@ Sable rewrote prose in the eight gate files listed in `tickets/T-SABLE-0038.md` 
 
 Sable ran the family writer through the devkit script route. Sable applied the family writer prose output outside fenced blocks and inline code spans. Sable ran no attribution work, opened no new worktree and ran no build.
 
+## Gate scope (fixed)
+
+The prose scope holds exactly eight files: `tickets/T-SABLE-0035.md`, `probes/T-SABLE-0035/blockout-threads-naming-record.md`, `tickets/T-SABLE-0036.md`, `probes/T-SABLE-0036/handover-maren.md`, `probes/T-SABLE-0036/handover-mira.md`, `probes/T-SABLE-0036/life-folders-and-handover-record.md`, `tickets/T-SABLE-0037.md`, and `probes/T-SABLE-0037/issue-body.md`.
+
+The T-SABLE-0038 ticket, issue body, this record and gate output stay outside that scope. A later gate run compares these same eight files.
+
 ## Two: rules fixed
 
 | Rule | Fix Sable applied |
@@ -93,7 +99,7 @@ Dated note for all eight files: 2026-12-23 (year 2026), style-only rewrite, old 
 | `tickets/T-SABLE-0038.md` | `5930` | `blake3:5d1ddfec24b6cb1eaa787505e327a42c01bebae44655382b1ece501ee8c0f422` |
 | `probes/T-SABLE-0038/issue-body.md` | `996` | `blake3:f08c3a748a7ee4d749b50af603121322a1a4a6d04a2ba255984045cdcef2e0dd` |
 
-The table lists bytes and digests Sable read through the door after the rewrite. The family writer ran through the devkit script route on
+The table lists bytes and digests Sable read through the door after the rewrite. The family writer ran through the devkit script route on the eight prose files.
 
 ## Six: final gate result
 

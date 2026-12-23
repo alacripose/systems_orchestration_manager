@@ -1,0 +1,2 @@
+F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0038/gatefix.cjs
+F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0038/gatecheck.cjs
