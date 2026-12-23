@@ -1,0 +1,10 @@
+{
+  "detail": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "lifestream-not-answering",
+  "returned_bytes": 110,
+  "route": "lifestream",
+  "total_bytes": 110,
+  "truncated": false
+}

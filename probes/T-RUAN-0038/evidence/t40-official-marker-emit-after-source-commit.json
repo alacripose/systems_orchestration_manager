@@ -1,0 +1,10 @@
+{
+  "bytes": 816,
+  "digest": "blake3:70073657e0e36bd67036038483f0be3dfb64e417141abecf9f0c96485eccab51",
+  "door_digest": "blake3:a72f58db7f090993b0e42c64e758a883c54d374870939caa68a6e2c966c4ae3d",
+  "held": true,
+  "parent_commit": "f98b831bd05fbac5289b9bf71a2276250ba220c3",
+  "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\devkit-marker.json",
+  "refusal": null,
+  "source_digest": "blake3:219cb93e491270f2099e64b16a3a1dabed3b16e159bd1ead04c4facdcf29da4e"
+}

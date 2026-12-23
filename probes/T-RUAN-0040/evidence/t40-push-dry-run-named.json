@@ -1,0 +1,42 @@
+{
+  "branch": "ruan/door-wall-routes",
+  "branch_named": true,
+  "branch_offset": 113,
+  "dry_run": true,
+  "head": "f98b831bd05fbac5289b9bf71a2276250ba220c3",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refspec": "ruan/door-wall-routes:ruan/door-wall-routes",
+  "refusal": null,
+  "remote": "origin",
+  "returned_bytes": 153,
+  "searched_bytes": 4900,
+  "searched_offset": 0,
+  "stderr": "",
+  "stdout": "To https://github.com/alacripose/systems_orchestration_manager.git\n*\trefs/heads/ruan/door-wall-routes:refs/heads/ruan/door-wall-routes\t[new branch]\nDone\n",
+  "stdout_digest": "blake3:ec9c1f646a43fd32d157b8e17f88550b5d01a34cde3cb1164148823e957ef7aa",
+  "ticket": "T-RUAN-0040 agents=blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112@systems_orchestration_manager",
+  "ticket_digest": "blake3:88c8e0bde372ac6922e7eccf729bf92a84f9efc208fc0ed376b44c66c1eec43d",
+  "ticket_path": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree/tickets/T-RUAN-0040.md",
+  "ticket_source": "repo",
+  "ticket_text": "# T-RUAN-0040: door push dry-run route\n\n| Field | Value |\n|---|---|\n| Status | Route work in progress on branch `ruan/door-wall-routes` |\n| Opened | 2026-12-23 by Ruan on Buffy direction |\n| Project | `systems_orchestration_manager` |\n| Subject repository | `F:/Documents/civilians` |\n| Branch | `ruan/door-wall-routes` |\n| Worktree | `lives/ruan/remove-declared-tree` |\n| Base | `e713deb3b37234a9e25de5727c8cf15bea68732a` |\n| Commit author | `Ruan <ruan@family>` |\n| Route | `push --dry-run` |\n| Route record | `probes/T-RUAN-0040/push-dry-run.md` |\n| Evidence folder | `probes/T-RUAN-0040/evidence` |\n| Gate folder | `probes/T-RUAN-0040/gate` |\n\n## One: instruction and governing words\n\nBuffy is an orchestrating civilian and a separate AI agent.\n\nShe asked for four measured wall routes with one ticket each.\n\nThis ticket covers the push dry run.\n\nDoor `run` refuses `git push --dry-run` with `run-script-subcommand-refused`.\n\nThe `push` route has no dry-run flag.\n\nI add `--dry-run` to `push`.\n\nThe dry run keeps the same gate checks and returns the ref update it would make.\n\nThe dry run writes no ref update.\n\nI read the governing documents through the door.\n\n| Document | Bytes | Lines | Digest |\n|---|---|---|---|\n| Contract revision `1.2` | `85367` | `1965` | `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |\n| Office `AGENTS.md` | `55748` | `574` | `blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059` |\n| Worktree `AGENTS.md` | `56321` | `574` | `blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112` |\n| Prose gate tool | | | `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a` |\n\nRule of Three, verbatim: \"the third pattern instance triggers refactoring and deduplication, never the first or second.\"\n\nEvery read and act went through the door from the office root.\n\nThe door rule, branch-only rule, contract hash, no-temp rule and no-C rule held.\n\nI used no Codex or Claude Code.\n\n## Two: case and proof\n\nThe failing case holds the first row.\n\n| Case | Expected | State |\n|---|---|---|\n| Failing case first: `git push --dry-run` through `run` refuses with `run-script-subcommand-refused` | The new `push --dry-run` answers the ref update | Pending |\n| `push --dry-run` on a named branch | Same gate checks pass and the answer names the ref update | Pending |\n| `push --dry-run` on an unlisted branch | Same `gate-push-branch-unlisted` refusal | Pending |\n| `push --dry-run` writes no ref | The remote ref and remote-tracking ref stay unchanged | Pending |\n\n## Three: clause 17 table\n\n| Clause 17 item | Value |\n|---|---|\n| 1. Ticket ID and project | `T-RUAN-0040`. `F:/Documents/systems_orchestration_manager`. Subject repository `F:/Documents/civilians` |\n| 2. Owner instruction | Buffy gave four measured wall routes as an orchestrating civilian. |\n| 3. Governing clause | Contract revision 1.2 digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81`. Office `AGENTS.md` digest `blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059`. Worktree `AGENTS.md` digest `blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112`. |\n| 4. Exact objective | Add `--dry-run` to `push` with the same gate checks, the planned ref update and no write. |\n| 5. Authorized roots | `F:/Documents/systems_orchestration_manager`, `F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree`, `F:/Documents/systems_orchestration_manager/lives/ruan/build/t40-prep`, `F:/Documents/systems_orchestration_manager/tickets`, `F:/Documents/civilians`, `F:/Documents/prose-fundamentals`, `F:/agent_god_build`, `F:/ala-cities-target` |\n| 6. Permitted tools | `read`, `list`, `hash`, `run`, `prove-write`, `ticket`, `commit`, `push`, `envelope`, `lifestream`, `drift`, `script`, `selftest`, `debian-read`, `cone-add`, `remove-declared-tree`, `count-objects` |\n| 7. Source material | `orchestration-devkit/src/main.rs`, `orchestration-devkit/src/act.rs`, `F:/Documents/civilians/contracts/development_contract.md` |\n| 8. Dependencies | Door binary, release keys, diskfree artifact, cargo, rustc and git. |\n| 9. Expected changes | Branch adds `--dry-run` to push, tests, ticket and probe record. |\n| 10. Acceptance criteria | The dry run runs the gate checks, returns the planned ref update and writes no ref. |\n| 11. Tests and probes | Door tests, selftest, record and gate pass. |\n| 12. Evidence requirements | Source digest, free bytes, dry-run answer, unchanged ref evidence and gate copies. |\n| 13. External side effects | Branch commits and branch push. |\n| 14. Human approvals | Buffy direction of 2026-12-23. |\n| 15. Delegation | None |\n| 16. Risks | A dry run still contacts the remote. |\n| 17. Completion and refusal | Finish on the branch with ticket, probes, commit and push. Never use `main`, Codex or Claude Code, or route past a refusal. |\n",
+  "total_bytes": 153,
+  "truncated": false,
+  "updates": [
+    {
+      "flag": "*",
+      "from": "refs/heads/ruan/door-wall-routes",
+      "summary": "[new branch]",
+      "to": "refs/heads/ruan/door-wall-routes"
+    }
+  ],
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree",
+  "would_update": [
+    {
+      "flag": "*",
+      "from": "refs/heads/ruan/door-wall-routes",
+      "summary": "[new branch]",
+      "to": "refs/heads/ruan/door-wall-routes"
+    }
+  ]
+}

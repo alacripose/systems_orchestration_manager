@@ -1,0 +1,9 @@
+{
+  "detail": "git push can write; the door runs read-only git subcommands",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "run-script-subcommand-refused",
+  "returned_bytes": 59,
+  "total_bytes": 59,
+  "truncated": false
+}

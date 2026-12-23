@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\remove-declared-tree\\AGENTS.md"
+  },
+  "bytes": 251,
+  "digest": "blake3:e13500fc8de631d022c86a2dab5492aab68819350cac5b193057369a4b17e023",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\remove-declared-tree\\orchestration-devkit\\evidence\\patterns.txt",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\remove-declared-tree\\orchestration-devkit\\evidence\\patterns.txt|blake3:e13500fc8de631d022c86a2dab5492aab68819350cac5b193057369a4b17e023|T-RUAN-0038 agents=blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\ruan\\\\remove-declared-tree\\\\orchestration-devkit\\\\evidence\\\\patterns.txt|blake3:e13500fc8de631d022c86a2dab5492aab68819350cac5b193057369a4b17e023|T-RUAN-0038 agents=blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112@systems_orchestration_manager\",\"digest\":\"961379b5d39ac4dec733ac3a2611ae2673f7daaaff4cc9bc75e27546142ab854\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"7680f3364592999b4cb732fb2d6dbf1e889ee68088b623d9173c8e4b2f5a83f4ac26be834a9785c98c87b79adf71df81eef528d7eff153502b6b9bf6525e070e\",\"cbcef2ea4cc1a634088cbd2e0151f11d3e998bf2286f41db04e0fee73f5a69eab2febd4c8aa11d5d5e73f32f0686b0e26a325bd9ea83ed98cbf8e0624c63420e\"]}",
+    "signers": 2,
+    "verified": "961379b5d39ac4dec733ac3a2611ae2673f7daaaff4cc9bc75e27546142ab854 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0038 agents=blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112@systems_orchestration_manager"
+}

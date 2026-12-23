@@ -1,0 +1,10 @@
+{
+  "bytes": 816,
+  "digest": "blake3:401405235800658f124f8b6ff9109cb4107d938c97b156d27405c28d9e6f0505",
+  "door_digest": "blake3:a72f58db7f090993b0e42c64e758a883c54d374870939caa68a6e2c966c4ae3d",
+  "held": true,
+  "parent_commit": "e713deb3b37234a9e25de5727c8cf15bea68732a",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\build\\t40-prep\\t40-swap-marker.json",
+  "refusal": null,
+  "source_digest": "blake3:219cb93e491270f2099e64b16a3a1dabed3b16e159bd1ead04c4facdcf29da4e"
+}

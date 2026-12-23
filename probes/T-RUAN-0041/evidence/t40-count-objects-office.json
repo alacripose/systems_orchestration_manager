@@ -1,0 +1,339 @@
+{
+  "count_objects": {
+    "command": "git -C F:/Documents/systems_orchestration_manager count-objects -v",
+    "exit": 0,
+    "stderr": "",
+    "stdout": "count: 12522\nsize: 415800\nin-pack: 9165\npacks: 8\nsize-pack: 708002\nprune-packable: 48\ngarbage: 0\nsize-garbage: 0\n"
+  },
+  "counts": {
+    "count": 12522,
+    "garbage": 0,
+    "in_pack": 9165,
+    "packs": 8,
+    "prune_packable": 48,
+    "size": 415800,
+    "size_garbage": 0,
+    "size_pack": 708002
+  },
+  "garbage": 0,
+  "head": "fbdh-002-desk-session-collab-origin",
+  "held": true,
+  "loose": 12522,
+  "ls_remote": {
+    "exit": 0,
+    "held": true,
+    "refs": [
+      {
+        "head": "94a9e5920cc3cbea2567a68c8bfc4f821d4a8f84",
+        "ref": "refs/heads/emb/T-EMBER-0003-debian-write"
+      },
+      {
+        "head": "5838667fd214a4e5ff0d79a18b6eba7a66fd35a2",
+        "ref": "refs/heads/emb/T-EMBER-TURN-0001-collab-route"
+      },
+      {
+        "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+        "ref": "refs/heads/emb/gate-0001"
+      },
+      {
+        "head": "abcb68cc7e4437c063d0864aa56b68a2c1f43a01",
+        "ref": "refs/heads/emb/gate-0002"
+      },
+      {
+        "head": "88085cef454976e9971844c0bb0f6731f126d294",
+        "ref": "refs/heads/emb/gate-0040"
+      },
+      {
+        "head": "c47eab1bb3c821a6e45139c385b683e8d08e4583",
+        "ref": "refs/heads/emb/gate-0043"
+      },
+      {
+        "head": "4a670352f51f0a3c22434e0bd3135cf2074686dd",
+        "ref": "refs/heads/emb/gate-0044"
+      },
+      {
+        "head": "6d391088d6cc5bae0e8d5c21f819d22fb87d6086",
+        "ref": "refs/heads/emb/live-address"
+      },
+      {
+        "head": "07e0dfdf744c49b7a9c33441dbd0b41d3adf2c4e",
+        "ref": "refs/heads/emb/pr60-merge-record"
+      },
+      {
+        "head": "2adf7dbd72d3462ff5cfe73c5d85eb5f3f9ad2f7",
+        "ref": "refs/heads/emb/prose-0003"
+      },
+      {
+        "head": "1002c9e6103a1082eadfc70a303e707d36b75753",
+        "ref": "refs/heads/emb/prose-0004"
+      },
+      {
+        "head": "22f69987f75d52a5c962f7bbfbd02c497ce1abca",
+        "ref": "refs/heads/emb/prose-0014"
+      },
+      {
+        "head": "ce82bf92c4b5b1c9df12ab4bff7deeb5b63f3e6c",
+        "ref": "refs/heads/emb/read-0007"
+      },
+      {
+        "head": "2942ebbba6b2ac43497bce80ac990ceca4e117fe",
+        "ref": "refs/heads/emb/relay-0001"
+      },
+      {
+        "head": "ca367d576c40b34f403ec9790ab78182984863e3",
+        "ref": "refs/heads/emb/relay-0002"
+      },
+      {
+        "head": "95cfbc72e3d3faeb38a3a6c7da906d1dd30fba2f",
+        "ref": "refs/heads/emb/relay-0003"
+      },
+      {
+        "head": "5b47fd361ec8b35dab19415d38d2190558d7cf20",
+        "ref": "refs/heads/emb/relay-0004"
+      },
+      {
+        "head": "d57bea6b8bbe0bd1ce56cc3d01ded67fb221a8fd",
+        "ref": "refs/heads/emb/two-machine-notice"
+      },
+      {
+        "head": "2db2ebb6ca8d4421700a77d96e54edc46c4af13d",
+        "ref": "refs/heads/emb/two-machine-receipts"
+      },
+      {
+        "head": "ccb943308ac01ebe4aa21faffdeb39ca5e7ef4d8",
+        "ref": "refs/heads/enrichment-civilian-features"
+      },
+      {
+        "head": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+        "ref": "refs/heads/family/pve-balance-mode"
+      },
+      {
+        "head": "0c014188a49288f4162be69cc62a6eb34d178a9f",
+        "ref": "refs/heads/fbdh-002-desk-session-collab-origin"
+      },
+      {
+        "head": "9b3c6430bb4cd363d79719035be51d4b6a505e0e",
+        "ref": "refs/heads/feat/tamsin-skill-inventory"
+      },
+      {
+        "head": "5f3cffc2cb184cc32abc0dffd125b2cd50cb657b",
+        "ref": "refs/heads/feat/tamsin-skill-scope"
+      },
+      {
+        "head": "9c2f4a9d6028fbdfe8315c3cb396ea9c4f2a0f1d",
+        "ref": "refs/heads/fix/maren-office-program-table"
+      },
+      {
+        "head": "eb2097a302599ffff2a2843f033a87056230fae6",
+        "ref": "refs/heads/fix/tamsin-ci-baseline-repair"
+      },
+      {
+        "head": "f3dae7a1275effa4a1dce829174e48621dd90fa4",
+        "ref": "refs/heads/fix/tamsin-door-civilian-identity"
+      },
+      {
+        "head": "29c1308b5251bb64bd0e8aefd77da7edfa4126e6",
+        "ref": "refs/heads/fix/tamsin-door-gaps"
+      },
+      {
+        "head": "22b904f1ce4cfc3adfa3cfc15619c08643ff8aa5",
+        "ref": "refs/heads/fix/tamsin-door-routes"
+      },
+      {
+        "head": "b4c0c03e82ca932bf7b71fe593ae01da0cf6023f",
+        "ref": "refs/heads/fix/tamsin-hook-pin"
+      },
+      {
+        "head": "b86b416bfbe0d67cd4547d88a4952a4630a37888",
+        "ref": "refs/heads/fix/tamsin-roster-maren"
+      },
+      {
+        "head": "5565e637cba9ccbf4547fd4cd6c561fbcdfe5e1a",
+        "ref": "refs/heads/fix/tamsin-scope-nonrepo"
+      },
+      {
+        "head": "d3c4898916da59f7dbcc4b1ec2e252ade8fd807b",
+        "ref": "refs/heads/life/orla-office"
+      },
+      {
+        "head": "8dd9e7aed9ef2a9e9c0b228c5c9dc6819a21c237",
+        "ref": "refs/heads/life/ruan"
+      },
+      {
+        "head": "5f1ea2cb596f612e5fb1b2c60eb28eed39a9c7bf",
+        "ref": "refs/heads/life/ruan-door-faults"
+      },
+      {
+        "head": "c83dc182cce5c9dfb276c4bc36dffe09a5f22965",
+        "ref": "refs/heads/life/ruan-reward"
+      },
+      {
+        "head": "a374c91690fe77df320899702cb04d2d825b6110",
+        "ref": "refs/heads/life/wren"
+      },
+      {
+        "head": "4b0b09d1ad6ea59e7700cfc9bf009f65238dd93d",
+        "ref": "refs/heads/life/wren-0010"
+      },
+      {
+        "head": "c6362d425bbb31c12ac356356e74153526c04209",
+        "ref": "refs/heads/main"
+      },
+      {
+        "head": "c7b594945a11c66a45cb27949820cf057033b0d8",
+        "ref": "refs/heads/maren/blockout-gap"
+      },
+      {
+        "head": "3ca898b6f07d486c77829026aa524df64bf25c34",
+        "ref": "refs/heads/mira/blockout-renderer-record"
+      },
+      {
+        "head": "73bd297b9d3a47429136633e876c159b64304943",
+        "ref": "refs/heads/orla/carrier-nell-sources"
+      },
+      {
+        "head": "6aa078252936f34428764e286319c16b1b16a700",
+        "ref": "refs/heads/orla/t-nell-0001-window"
+      },
+      {
+        "head": "b416de0c7f8adf7cda884f311f1193a42a8bb248",
+        "ref": "refs/heads/ruan/answer-shape"
+      },
+      {
+        "head": "7c39b3f3d57256b6a0eea3f0ed07057bd2605149",
+        "ref": "refs/heads/ruan/blob-byte-route"
+      },
+      {
+        "head": "9668dd589ca778c023dd0ef2a67b900943f5f617",
+        "ref": "refs/heads/ruan/bspt-sweep-mark-helper"
+      },
+      {
+        "head": "36640adff913b4f2b3cccedd0bc6ad242d3b7ff6",
+        "ref": "refs/heads/ruan/capture-audit"
+      },
+      {
+        "head": "e071baf862e50079f051fa60d96689741190aa92",
+        "ref": "refs/heads/ruan/close-loose-ends"
+      },
+      {
+        "head": "3f0e96e0e9452c9515346df50be434d86d3d983b",
+        "ref": "refs/heads/ruan/contour-probes-round-1"
+      },
+      {
+        "head": "0eae9871cffba201b50015992939391a02ffd345",
+        "ref": "refs/heads/ruan/cua-family-mcp-halo"
+      },
+      {
+        "head": "ddd897714b575b7f74655c15682bc1aac760e876",
+        "ref": "refs/heads/ruan/dead-root-act"
+      },
+      {
+        "head": "79dcb402ce02bac41fce11030e84c14da2932292",
+        "ref": "refs/heads/ruan/desk-ca-keyusage"
+      },
+      {
+        "head": "b85776a9570d837bdb96c98b40d4a2406bcc2844",
+        "ref": "refs/heads/ruan/door-commit-identity"
+      },
+      {
+        "head": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+        "ref": "refs/heads/ruan/door-cone-and-push"
+      },
+      {
+        "head": "390de4c514d32ee89e4b91cad7ac37c992fae571",
+        "ref": "refs/heads/ruan/door-selftest-round-1"
+      },
+      {
+        "head": "fc3faa075b27ec048ddde892c72d04cd3e35ac58",
+        "ref": "refs/heads/ruan/legacy-naming-round-1"
+      },
+      {
+        "head": "a1ddebe134ba23f50ad930f60202a6f2cd8b1355",
+        "ref": "refs/heads/ruan/legacy-naming-round-2"
+      },
+      {
+        "head": "af2a556f1c86f8493ec1149b3bafed1239dae1e0",
+        "ref": "refs/heads/ruan/legacy-naming-round-3"
+      },
+      {
+        "head": "b8382b9d45e425eff4d60e1279bf62ce6fd6ca27",
+        "ref": "refs/heads/ruan/marlowe-roster"
+      },
+      {
+        "head": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+        "ref": "refs/heads/ruan/marlowe-watch"
+      },
+      {
+        "head": "c0fdf454abdfcb726e96f89d5f9ab891301c0d32",
+        "ref": "refs/heads/ruan/office-closeout-record"
+      },
+      {
+        "head": "f684cb992465852e34b6ef92fe2ac76d6ef7cffc",
+        "ref": "refs/heads/ruan/office-page-cleanup-record"
+      },
+      {
+        "head": "8af2cce2900e47ccbf29d36f3ef6320a6d4f88df",
+        "ref": "refs/heads/ruan/office-working-tree"
+      },
+      {
+        "head": "e5821aabcf3f0080e3f898b2e842d26d46d38467",
+        "ref": "refs/heads/ruan/prove-stream-across-machines"
+      },
+      {
+        "head": "e713deb3b37234a9e25de5727c8cf15bea68732a",
+        "ref": "refs/heads/ruan/remove-declared-tree"
+      },
+      {
+        "head": "9ea6317aaa44aae540835a6824781c41716e1fa9",
+        "ref": "refs/heads/ruan/run-cut-visible"
+      },
+      {
+        "head": "a814616c0592b4f3b70fdf9856c21ddc874aec2d",
+        "ref": "refs/heads/ruan/settled-roots-report"
+      },
+      {
+        "head": "b95bd4867c00937f841a9b109f04a7bf82cece1d",
+        "ref": "refs/heads/ruan/status-register"
+      },
+      {
+        "head": "584743913554b9af6e361926c09f46b21270a2d4",
+        "ref": "refs/heads/sable/digest-chain"
+      },
+      {
+        "head": "817cf40eafa9e86a084baa7f9bbffb14f617ef91",
+        "ref": "refs/heads/sable/digest-chain-followup"
+      },
+      {
+        "head": "313153f8c873b82b2f12ea01d0885086be7eb584",
+        "ref": "refs/heads/sable/legacy-record"
+      },
+      {
+        "head": "fa57707c8358f9d7993680ac77848ec576c28203",
+        "ref": "refs/heads/skydive-subagent-mcp-access"
+      },
+      {
+        "head": "1175e2c850e25cb3ee082814fa40462bebef1fd8",
+        "ref": "refs/heads/skydive-subagent-mcp-access-main"
+      },
+      {
+        "head": "3467881a09a053ae17e297c73d1d4c17b527a849",
+        "ref": "refs/heads/t-mira-0005-family-mail"
+      },
+      {
+        "head": "8f21fe75389ce070c449f2f05e38e8e51125edb8",
+        "ref": "refs/heads/t-prose-0005-registers-and-pin"
+      }
+    ],
+    "refusal": null,
+    "stderr": "",
+    "stdout": "94a9e5920cc3cbea2567a68c8bfc4f821d4a8f84\trefs/heads/emb/T-EMBER-0003-debian-write\n5838667fd214a4e5ff0d79a18b6eba7a66fd35a2\trefs/heads/emb/T-EMBER-TURN-0001-collab-route\n5cec01706b9ee16c6931cd031cab2a1ebf683094\trefs/heads/emb/gate-0001\nabcb68cc7e4437c063d0864aa56b68a2c1f43a01\trefs/heads/emb/gate-0002\n88085cef454976e9971844c0bb0f6731f126d294\trefs/heads/emb/gate-0040\nc47eab1bb3c821a6e45139c385b683e8d08e4583\trefs/heads/emb/gate-0043\n4a670352f51f0a3c22434e0bd3135cf2074686dd\trefs/heads/emb/gate-0044\n6d391088d6cc5bae0e8d5c21f819d22fb87d6086\trefs/heads/emb/live-address\n07e0dfdf744c49b7a9c33441dbd0b41d3adf2c4e\trefs/heads/emb/pr60-merge-record\n2adf7dbd72d3462ff5cfe73c5d85eb5f3f9ad2f7\trefs/heads/emb/prose-0003\n1002c9e6103a1082eadfc70a303e707d36b75753\trefs/heads/emb/prose-0004\n22f69987f75d52a5c962f7bbfbd02c497ce1abca\trefs/heads/emb/prose-0014\nce82bf92c4b5b1c9df12ab4bff7deeb5b63f3e6c\trefs/heads/emb/read-0007\n2942ebbba6b2ac43497bce80ac990ceca4e117fe\trefs/heads/emb/relay-0001\nca367d576c40b34f403ec9790ab78182984863e3\trefs/heads/emb/relay-0002\n95cfbc72e3d3faeb38a3a6c7da906d1dd30fba2f\trefs/heads/emb/relay-0003\n5b47fd361ec8b35dab19415d38d2190558d7cf20\trefs/heads/emb/relay-0004\nd57bea6b8bbe0bd1ce56cc3d01ded67fb221a8fd\trefs/heads/emb/two-machine-notice\n2db2ebb6ca8d4421700a77d96e54edc46c4af13d\trefs/heads/emb/two-machine-receipts\nccb943308ac01ebe4aa21faffdeb39ca5e7ef4d8\trefs/heads/enrichment-civilian-features\n0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f\trefs/heads/family/pve-balance-mode\n0c014188a49288f4162be69cc62a6eb34d178a9f\trefs/heads/fbdh-002-desk-session-collab-origin\n9b3c6430bb4cd363d79719035be51d4b6a505e0e\trefs/heads/feat/tamsin-skill-inventory\n5f3cffc2cb184cc32abc0dffd125b2cd50cb657b\trefs/heads/feat/tamsin-skill-scope\n9c2f4a9d6028fbdfe8315c3cb396ea9c4f2a0f1d\trefs/heads/fix/maren-office-program-table\neb2097a302599ffff2a2843f033a87056230fae6\trefs/heads/fix/tamsin-ci-baseline-repair\nf3dae7a1275effa4a1dce829174e48621dd90fa4\trefs/heads/fix/tamsin-door-civilian-identity\n29c1308b5251bb64bd0e8aefd77da7edfa4126e6\trefs/heads/fix/tamsin-door-gaps\n22b904f1ce4cfc3adfa3cfc15619c08643ff8aa5\trefs/heads/fix/tamsin-door-routes\nb4c0c03e82ca932bf7b71fe593ae01da0cf6023f\trefs/heads/fix/tamsin-hook-pin\nb86b416bfbe0d67cd4547d88a4952a4630a37888\trefs/heads/fix/tamsin-roster-maren\n5565e637cba9ccbf4547fd4cd6c561fbcdfe5e1a\trefs/heads/fix/tamsin-scope-nonrepo\nd3c4898916da59f7dbcc4b1ec2e252ade8fd807b\trefs/heads/life/orla-office\n8dd9e7aed9ef2a9e9c0b228c5c9dc6819a21c237\trefs/heads/life/ruan\n5f1ea2cb596f612e5fb1b2c60eb28eed39a9c7bf\trefs/heads/life/ruan-door-faults\nc83dc182cce5c9dfb276c4bc36dffe09a5f22965\trefs/heads/life/ruan-reward\na374c91690fe77df320899702cb04d2d825b6110\trefs/heads/life/wren\n4b0b09d1ad6ea59e7700cfc9bf009f65238dd93d\trefs/heads/life/wren-0010\nc6362d425bbb31c12ac356356e74153526c04209\trefs/heads/main\nc7b594945a11c66a45cb27949820cf057033b0d8\trefs/heads/maren/blockout-gap\n3ca898b6f07d486c77829026aa524df64bf25c34\trefs/heads/mira/blockout-renderer-record\n73bd297b9d3a47429136633e876c159b64304943\trefs/heads/orla/carrier-nell-sources\n6aa078252936f34428764e286319c16b1b16a700\trefs/heads/orla/t-nell-0001-window\nb416de0c7f8adf7cda884f311f1193a42a8bb248\trefs/heads/ruan/answer-shape\n7c39b3f3d57256b6a0eea3f0ed07057bd2605149\trefs/heads/ruan/blob-byte-route\n9668dd589ca778c023dd0ef2a67b900943f5f617\trefs/heads/ruan/bspt-sweep-mark-helper\n36640adff913b4f2b3cccedd0bc6ad242d3b7ff6\trefs/heads/ruan/capture-audit\ne071baf862e50079f051fa60d96689741190aa92\trefs/heads/ruan/close-loose-ends\n3f0e96e0e9452c9515346df50be434d86d3d983b\trefs/heads/ruan/contour-probes-round-1\n0eae9871cffba201b50015992939391a02ffd345\trefs/heads/ruan/cua-family-mcp-halo\nddd897714b575b7f74655c15682bc1aac760e876\trefs/heads/ruan/dead-root-act\n79dcb402ce02bac41fce11030e84c14da2932292\trefs/heads/ruan/desk-ca-keyusage\nb85776a9570d837bdb96c98b40d4a2406bcc2844\trefs/heads/ruan/door-commit-identity\n6b74c4128be528fe24dbe4749a8d3df38803fa5c\trefs/heads/ruan/door-cone-and-push\n390de4c514d32ee89e4b91cad7ac37c992fae571\trefs/heads/ruan/door-selftest-round-1\nfc3faa075b27ec048ddde892c72d04cd3e35ac58\trefs/heads/ruan/legacy-naming-round-1\na1ddebe134ba23f50ad930f60202a6f2cd8b1355\trefs/heads/ruan/legacy-naming-round-2\naf2a556f1c86f8493ec1149b3bafed1239dae1e0\trefs/heads/ruan/legacy-naming-round-3\nb8382b9d45e425eff4d60e1279bf62ce6fd6ca27\trefs/heads/ruan/marlowe-roster\n4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b\trefs/heads/ruan/marlowe-watch\nc0fdf454abdfcb726e96f89d5f9ab891301c0d32\trefs/heads/ruan/office-closeout-record\nf684cb992465852e34b6ef92fe2ac76d6ef7cffc\trefs/heads/ruan/office-page-cleanup-record\n8af2cce2900e47ccbf29d36f3ef6320a6d4f88df\trefs/heads/ruan/office-working-tree\ne5821aabcf3f0080e3f898b2e842d26d46d38467\trefs/heads/ruan/prove-stream-across-machines\ne713deb3b37234a9e25de5727c8cf15bea68732a\trefs/heads/ruan/remove-declared-tree\n9ea6317aaa44aae540835a6824781c41716e1fa9\trefs/heads/ruan/run-cut-visible\na814616c0592b4f3b70fdf9856c21ddc874aec2d\trefs/heads/ruan/settled-roots-report\nb95bd4867c00937f841a9b109f04a7bf82cece1d\trefs/heads/ruan/status-register\n584743913554b9af6e361926c09f46b21270a2d4\trefs/heads/sable/digest-chain\n817cf40eafa9e86a084baa7f9bbffb14f617ef91\trefs/heads/sable/digest-chain-followup\n313153f8c873b82b2f12ea01d0885086be7eb584\trefs/heads/sable/legacy-record\nfa57707c8358f9d7993680ac77848ec576c28203\trefs/heads/skydive-subagent-mcp-access\n1175e2c850e25cb3ee082814fa40462bebef1fd8\trefs/heads/skydive-subagent-mcp-access-main\n3467881a09a053ae17e297c73d1d4c17b527a849\trefs/heads/t-mira-0005-family-mail\n8f21fe75389ce070c449f2f05e38e8e51125edb8\trefs/heads/t-prose-0005-registers-and-pin\n",
+    "stdout_digest": "blake3:43a8c83f25977d83d3e9c4dd3d66511150b5af435a0159735d3e40303dc798b7"
+  },
+  "packed": 9165,
+  "path": "F:/Documents/systems_orchestration_manager",
+  "prune_packable": 48,
+  "refusal": null,
+  "remote": "origin",
+  "repository": "F:/Documents/systems_orchestration_manager",
+  "ticket": "T-RUAN-0041 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager"
+}

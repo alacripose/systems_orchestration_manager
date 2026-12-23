@@ -1,0 +1,9 @@
+{
+  "detail": "F:/agent_god_build/t40-ruan-git-fixture holds a .git directory",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "remove-declared-tree-git-refused",
+  "returned_bytes": 62,
+  "total_bytes": 62,
+  "truncated": false
+}

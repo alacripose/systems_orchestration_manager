@@ -1,0 +1,9 @@
+{
+  "detail": "F:\\ala-cities-target\\t40-ruan-write-probe.txt is under read-only declared root ala-cities-target; only list and read answer there",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "scope-read-only",
+  "returned_bytes": 129,
+  "total_bytes": 129,
+  "truncated": false
+}

@@ -1,0 +1,17 @@
+{
+  "branch": "ruan/door-wall-routes",
+  "detail": "tickets/T-RUAN-9999.md is absent under the worktree and the office",
+  "directory": "artifacts",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "cone-add-ticket-absent",
+  "returned_bytes": 66,
+  "ticket": "T-RUAN-9999 agents=blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112@systems_orchestration_manager",
+  "ticket_digest": "",
+  "ticket_path": "",
+  "ticket_source": "absent",
+  "ticket_text": "",
+  "total_bytes": 66,
+  "truncated": false,
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree"
+}
