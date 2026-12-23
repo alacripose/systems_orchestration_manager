@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Source fixed and tested, live swap stopped at runbook |
+| Status | Source fixed and tested, docs committed, branch pushed, live swap stopped at runbook |
 | Opened | 2026-12-23 by Ruan on Buffy direction |
 | Project | `systems_orchestration_manager` |
 | Subject repository | `F:/Documents/civilians` |
@@ -243,7 +243,11 @@ The Debian read held true.
 
 The branch holds the fix, tests, ticket, record, runbook, evidence and gate copies.
 
-I committed the source with author `Ruan <ruan@family>`.
+I committed the source and the docs with author `Ruan <ruan@family>`.
+
+I pushed the branch and read the remote ref back.
+
+The remote ref matches the delivery commit.
 
 The live binary remains the old build because the desk stream process holds it.
 
@@ -253,6 +257,22 @@ After the close, rerun the holder check and `t43-swap.js`.
 
 The swap script installs the candidate, emits the official marker and checks both digests and the live selftest.
 
-## Ten: handback questions
+| Delivery item | Value |
+|---|---|
+| Branch | `ruan/door-office-register` |
+| Base | `b831f642a05c49c7045295021a63196e051f40cd` |
+| Source commit | `a29e18d24f650274d77309ae15127966d720e8b7` |
+| Delivery commit | `31587ee8a3794a5317bd7b86974725de73c41245` |
+| Push head | `31587ee8a3794a5317bd7b86974725de73c41245` |
+| Remote ref read | `31587ee8a3794a5317bd7b86974725de73c41245` |
+| Remote branch | `refs/heads/ruan/door-office-register` |
 
-Pending handback questions in the final reply.
+## Ten: handback
+
+The final reply carries handback questions and needs from Ala.
+
+The office register does not answer by default yet on the live door.
+
+The rebuilt candidate binary answers from the office register by default.
+
+The live swap waits on Ala and the desk stream process.
