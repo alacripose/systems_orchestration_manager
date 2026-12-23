@@ -1,0 +1,9 @@
+{
+  "detail": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t37-prep is inside the office root; use remove-tree for office trees",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "remove-declared-tree-office-refused",
+  "returned_bytes": 128,
+  "total_bytes": 128,
+  "truncated": false
+}

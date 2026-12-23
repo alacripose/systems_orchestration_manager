@@ -1,0 +1,9 @@
+{
+  "detail": "F:/agent_god_build/t37-ruan-scratch is outside F:/Documents/systems_orchestration_manager",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "scope-out",
+  "returned_bytes": 89,
+  "total_bytes": 89,
+  "truncated": false
+}

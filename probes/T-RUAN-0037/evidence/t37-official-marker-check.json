@@ -1,0 +1,15 @@
+{
+  "detail": "the parent commit, the door bytes and the source all match the marker",
+  "door_digest": "blake3:e7d20a1fb7aff681b0b09acd2096273dbd7e51344bb49c8185fde2e4057c5a1a",
+  "emitted_at": "2026-12-23T00:56:31Z",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "parent_commit": "69a5253a6161fb3c8a7354060e257bfee931b082",
+  "refusal": null,
+  "returned_bytes": 69,
+  "schema": "popit.door-drift/1",
+  "signers": 2,
+  "source_digest": "blake3:2d957e70259c575e19865b6e5b8fe6308af4fda5079a9fa00cb6eb571b6d321e",
+  "total_bytes": 69,
+  "truncated": false
+}

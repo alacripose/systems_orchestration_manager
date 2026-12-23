@@ -1,0 +1,30 @@
+{
+  "agents": {
+    "digest": "blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 7571456,
+  "digest": "blake3:e7d20a1fb7aff681b0b09acd2096273dbd7e51344bb49c8185fde2e4057c5a1a",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\target\\release\\devkit-example.exe",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\target\\release\\devkit-example.exe|blake3:e7d20a1fb7aff681b0b09acd2096273dbd7e51344bb49c8185fde2e4057c5a1a|T-RUAN-0037 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\orchestration-devkit\\\\target\\\\release\\\\devkit-example.exe|blake3:e7d20a1fb7aff681b0b09acd2096273dbd7e51344bb49c8185fde2e4057c5a1a|T-RUAN-0037 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager\",\"digest\":\"587706989d3d27deb76b5b6f2e5b8c6c4a8b5e3c5df03c60b5c5cd29c30a8357\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"ce5954fb2dd316d2cd0087d7fef2f8564b3faf142f0e105590f1ede6a2c0691ab46b167337267619a3ee49540e6299970a665ac6816f727de81893ccb787a10c\",\"fa91e86fb7b8bc882226b42c640f83b449404fb21fa40d5859bec1ffe715d14fdfa87b913e4b08010621ab8ea51b42194693fab1bd74b8fcc9db405baca3f000\"]}",
+    "signers": 2,
+    "verified": "587706989d3d27deb76b5b6f2e5b8c6c4a8b5e3c5df03c60b5c5cd29c30a8357 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0037 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager"
+}
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\target\\release\\devkit-example.exe|blake3:e7d20a1fb7aff681b0b09acd2096273dbd7e51344bb49c8185fde2e4057c5a1a|T-RUAN-0037 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "digest": "587706989d3d27deb76b5b6f2e5b8c6c4a8b5e3c5df03c60b5c5cd29c30a8357",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "ce5954fb2dd316d2cd0087d7fef2f8564b3faf142f0e105590f1ede6a2c0691ab46b167337267619a3ee49540e6299970a665ac6816f727de81893ccb787a10c",
+    "fa91e86fb7b8bc882226b42c640f83b449404fb21fa40d5859bec1ffe715d14fdfa87b913e4b08010621ab8ea51b42194693fab1bd74b8fcc9db405baca3f000"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "detail": "scope-out: F:\\not-declared-t37 is outside the office root and every declared project",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "scope-out",
+  "returned_bytes": 84,
+  "total_bytes": 84,
+  "truncated": false
+}

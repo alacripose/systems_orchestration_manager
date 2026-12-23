@@ -1,0 +1,24 @@
+{
+  "count": 2,
+  "digest": "blake3:7127d7e333a68aa0b0b9f3b56f00a28a5a0903c596aac6281d8ea2c3d8404e20",
+  "entries": [
+    {
+      "bytes": 57,
+      "dir": false,
+      "name": "note.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "sub"
+    }
+  ],
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "path": "F:\\agent_god_build\\t37-ruan-scratch",
+  "refusal": null,
+  "returned_bytes": 80,
+  "ticket": "T-RUAN-0037 agents=blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756@agent_god_build",
+  "total_bytes": 80,
+  "truncated": false
+}

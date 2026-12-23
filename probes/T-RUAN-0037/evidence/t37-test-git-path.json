@@ -1,0 +1,9 @@
+{
+  "detail": "F:/agent_god_build/t37-ruan-scratch/.git is or lies inside a .git directory",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "remove-declared-tree-git-refused",
+  "returned_bytes": 75,
+  "total_bytes": 75,
+  "truncated": false
+}

@@ -1,0 +1,14 @@
+{
+  "bytes": 57,
+  "content": "T-RUAN-0037 scratch note for declared tree removal test.\n",
+  "digest": "blake3:baf20ef1f68b9833db70ba5a9d79bc42f1bf3dba0f3171a1002385c472e4daed",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\agent_god_build\\t37-ruan-scratch\\note.txt",
+  "refusal": null,
+  "returned_bytes": 57,
+  "ticket": "T-RUAN-0037 agents=blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756@agent_god_build",
+  "total_bytes": 57,
+  "truncated": false
+}

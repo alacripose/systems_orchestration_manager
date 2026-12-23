@@ -1,0 +1,9 @@
+{
+  "detail": "F:/Documents/systems_orchestration_manager is the office root, not a declared tree outside it",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "remove-declared-tree-refused",
+  "returned_bytes": 93,
+  "total_bytes": 93,
+  "truncated": false
+}

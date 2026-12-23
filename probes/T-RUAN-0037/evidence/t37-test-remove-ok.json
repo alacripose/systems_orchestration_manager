@@ -1,0 +1,21 @@
+{
+  "claim": "remove-declared-tree|F:/agent_god_build/t37-ruan-scratch|T-RUAN-0037 agents=blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756@agent_god_build",
+  "files": 2,
+  "files_named": [
+    "F:\\agent_god_build\\t37-ruan-scratch\\note.txt",
+    "F:\\agent_god_build\\t37-ruan-scratch\\sub\\inner.txt"
+  ],
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "listing_digest": "blake3:7febebc2913b82817476aae61f079591b745d2047cfa028cdf8f7a538a10e88b",
+  "millis": 22,
+  "path": "F:/agent_god_build/t37-ruan-scratch",
+  "project": "agent_god_build",
+  "refusal": null,
+  "returned_bytes": 163,
+  "route": "remove-declared-tree",
+  "ticket": "T-RUAN-0037 agents=blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756@agent_god_build",
+  "total_bytes": 163,
+  "truncated": false,
+  "verified": "5af58e234e581e3a2f1d55f107558a5d04b8d43f1fee15ae33f67a4e63a9ede6 signed by 2 distinct keys"
+}

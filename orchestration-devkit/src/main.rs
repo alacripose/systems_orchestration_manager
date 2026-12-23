@@ -197,6 +197,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // The flag rule, once, and the check that writes nothing.
     rows.extend(flags_selftest());
     rows.extend(cone_add_selftest());
+    rows.extend(tree_remove::declared_selftest());
     rows.push((act::refresh_program("build-family", "", "").get("refusal").and_then(|value| value.as_str()).map(|code| code.starts_with("act-not-ticketed")).unwrap_or(false), "program-refresh-needs-a-ticket", "the refresh route refuses an unticketed call".to_string()));
     // GATE-0040: the two verbs the door was missing, each refusal proved by calling the verb.
     rows.extend(sync::guards());
@@ -413,13 +414,13 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 73] = [
+      const ARM_NAMES: [&str; 74] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "cone-add", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
-    "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
+    "remove-declared-tree", "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
     "write",
 ];
@@ -507,11 +508,11 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 73] = [
+      const VERBS: [&str; 74] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
-    "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
+    "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "remove-declared-tree", "desk", "remove-list", "debian-store", "debian-publish",
     // The rename routes, named here as well as in the match arms. Measured 2026-12-13: a verb built in the arms
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
     "cone-add", "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
@@ -1102,6 +1103,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
     ("cone-add", &["--branch", "--directory", "--dir", "--path", "--worktree", "--root", "--ticket"]),
+    ("remove-declared-tree", &["--path", "--ticket", "--proof"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -1520,6 +1522,7 @@ fn main() {
             let mut ticket = String::new();
             let mut reason = String::new();
             let mut list = false;
+            let mut read_only = false;
             let mut retire = false;
             let mut repoint = false;
             let mut settled = false;
@@ -1535,10 +1538,11 @@ fn main() {
                     "--reason" => reason = rest.next().cloned().unwrap_or_default(),
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     "--list" => list = true,
+                    "--read-only" => read_only = true,
                     "--settled" => settled = true,
                     other => {
                         eprintln!("scope: unknown option {other}");
-                        eprintln!("usage: devkit-example scope --declare <name> --root <path> --ticket <id> --proof <envelope> | scope --retire <name> --reason <text> --ticket <id> --proof <envelope> | scope --repoint <name> --root <live-root> --reason <text> --ticket <id> --proof <envelope> | scope --list --ticket <id> | scope --settled --ticket <id>");
+                        eprintln!("usage: devkit-example scope --declare <name> --root <path> --ticket <id> --proof <envelope> [--read-only] | scope --retire <name> --reason <text> --ticket <id> --proof <envelope> | scope --repoint <name> --root <live-root> --reason <text> --ticket <id> --proof <envelope> | scope --list --ticket <id> | scope --settled --ticket <id>");
                         std::process::exit(2);
                     }
                 }
@@ -1558,7 +1562,7 @@ fn main() {
             } else if repoint {
                 act::scope_settle(&name, "repoint", &root, &reason, &ticket, &proof)
             } else {
-                act::scope_declare(&name, &root, &ticket, &proof)
+                act::scope_declare(&name, &root, &ticket, &proof, read_only)
             };
             println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
@@ -3542,6 +3546,29 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = tree_remove::remove_tree_with_proof(&path, &ticket, &proof);
+            println!("{}", crate::answer_shape::pretty(&answer));
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("remove-declared-tree") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if path.is_empty() || ticket.is_empty() || proof.is_empty() {
+                eprintln!("usage: devkit-example remove-declared-tree --path <tree> --ticket <id> --proof <envelope>");
+                std::process::exit(2);
+            }
+            let answer = tree_remove::remove_declared_tree_with_proof(&path, &ticket, &proof);
             println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);

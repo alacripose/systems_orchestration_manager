@@ -120,6 +120,7 @@ pub const SCOPE_FILE: &str = "orchestration-devkit/scope/projects.json";
 struct Declared {
     name: String,
     root: PathBuf,
+    read_only: bool,
 }
 
 /// Lexical normalisation. `..` is resolved before any comparison, so `../../x` cannot spell its way in.
@@ -192,6 +193,7 @@ fn office_row() -> Declared {
     Declared {
         name,
         root: normalise(&root),
+        read_only: false,
     }
 }
 
@@ -216,6 +218,7 @@ fn load_declared() -> Result<Vec<Declared>, String> {
         rows.push(Declared {
             name: name.clone(),
             root: normalise(Path::new(root)),
+            read_only: entry.get("read_only").and_then(Value::as_bool).unwrap_or(false),
         });
     }
     let own = office_row();
@@ -244,6 +247,23 @@ fn project_from_ticket(ticket: &str) -> Option<String> {
     ticket.rsplit_once('@')
         .map(|(_, project)| project.trim().to_string())
         .filter(|project| !project.is_empty())
+}
+
+/// The deepest read-only declared root a path falls under, if any. List and read answer under it.
+fn read_only_declared_name(path: &Path) -> Option<String> {
+    let declared = declared().ok()?;
+    let mut best: Option<&Declared> = None;
+    for row in declared.iter() {
+        if row.read_only && under(path, &row.root) {
+            let deeper = best
+                .map(|held| row.root.to_string_lossy().len() > held.root.to_string_lossy().len())
+                .unwrap_or(true);
+            if deeper {
+                best = Some(row);
+            }
+        }
+    }
+    best.map(|row| row.name.clone())
 }
 
 /// Refuse a path outside the office and every declared project.
@@ -610,6 +630,10 @@ pub(crate) fn write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Value {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
+    if let Some(name) = read_only_declared_name(&target) {
+        return json!({ "held": false, "refusal": "scope-read-only",
+            "detail": format!("{} is under read-only declared root {name}; only list and read answer there", target.display()) });
+    }
     if is_scope_file(&target.display().to_string()) {
         return json!({ "held": false, "refusal": "scope-declaration-immutable",
                        "detail": "the declared scope is owner-authored; edit it with the editor and a claim row" });
@@ -1023,6 +1047,11 @@ pub fn remove_with_proof(path: &str, ticket: &str, proof: &str) -> Value {
         Ok(target) => target,
         Err(refusal) => return refusal_value(refusal),
     };
+    if let Some(name) = read_only_declared_name(&target) {
+        return json!({ "held": false, "refusal": "scope-read-only",
+                       "path": target.display().to_string(),
+                       "detail": format!("{} is under read-only declared root {name}; only list and read answer there", target.display()) });
+    }
     if target.is_dir() {
         return json!({ "held": false, "refusal": "remove-tree-refused",
                        "path": target.display().to_string(),
@@ -3021,6 +3050,9 @@ pub fn scope_list(ticket: &str) -> Value {
         .iter()
         .map(|(name, row)| {
             let mut item = json!({ "name": name, "root": row.get("root").cloned().unwrap_or(Value::Null) });
+            if row.get("read_only").and_then(Value::as_bool) == Some(true) {
+                item["read_only"] = json!(true);
+            }
             if let Some(state) = scope_settled(row) {
                 item["state"] = json!(state);
                 item["root_digest"] = row.get("root_digest").cloned().unwrap_or(Value::Null);
@@ -3045,7 +3077,7 @@ pub fn scope_list(ticket: &str) -> Value {
 }
 
 /// The declaration act. It refuses by name and it writes one row, atomically, keeping schema, note and every row.
-pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value {
+pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str, read_only: bool) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -3080,9 +3112,9 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
     // and a target folder stay refused: neither is inside the office and neither holds `.git`.
     let git = target.join(".git");
     let inside_office = inside_the_office(target);
-    if !git.is_dir() && !inside_office {
+    if !git.is_dir() && !inside_office && !read_only {
         return json!({ "held": false, "refusal": "scope-not-a-repo", "root": root,
-                       "detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder" });
+                       "detail": "the root holds no .git directory and is outside the office, so it is a copy or a target folder; declare read-only with --read-only" });
     }
     let config = std::fs::read_to_string(git.join("config")).unwrap_or_default();
     let origin = config
@@ -3092,7 +3124,9 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
         .next()
         .map(|line| line.trim_start_matches("url =").trim().to_string())
         .unwrap_or_default();
-    let kind = if git.is_dir() { "repo-with-git" } else { "office-project" };
+    let kind = if read_only {
+        if git.is_dir() { "read-only-repo" } else { "read-only" }
+    } else if git.is_dir() { "repo-with-git" } else { "office-project" };
     let file = std::path::PathBuf::from(office()).join(SCOPE_FILE);
     let text = match std::fs::read_to_string(&file) {
         Ok(text) => text,
@@ -3122,9 +3156,14 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
     };
     if added {
         if let Some(rows) = value.get_mut("projects").and_then(Value::as_object_mut) {
-            rows.insert(name.to_string(), json!({ "root": root }));
+            let row = if read_only { json!({ "root": root, "read_only": true }) } else { json!({ "root": root }) };
+            rows.insert(name.to_string(), row);
         }
-        let note = format!(" 2026-12-13: {name} declared at {root} through `scope --declare`.");
+        let note = if read_only {
+            format!(" 2026-12-23: {name} declared at {root} through `scope --declare --read-only`.")
+        } else {
+            format!(" 2026-12-13: {name} declared at {root} through `scope --declare`.")
+        };
         let held_note = value.get("note").and_then(Value::as_str).unwrap_or("").to_string();
         value["note"] = json!(format!("{held_note}{note}"));
         let bytes = format!("{}\n", serde_json::to_string_pretty(&value).unwrap_or_default());
@@ -3143,6 +3182,7 @@ pub fn scope_declare(name: &str, root: &str, ticket: &str, proof: &str) -> Value
         "projects_before": before,
         "projects": before + if added { 1 } else { 0 },
         "row": json!({ "name": name, "root": root }),
+        "read_only": read_only,
         "file": file.display().to_string(),
         "ticket": ticket,
     })
