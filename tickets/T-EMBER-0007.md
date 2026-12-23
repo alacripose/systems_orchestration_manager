@@ -2,7 +2,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Open |
+| Status | Complete |
 | Author | `Ember <ember@family>` |
 | Branch | `emb/lifestream-restore` |
 | Record | `docs/ember/2026-12-23-prose-runner.md` |
