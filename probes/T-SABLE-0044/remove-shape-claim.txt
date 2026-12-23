@@ -1,0 +1,1 @@
+remove|F:\Documents\systems_orchestration_manager\lives\sable\digest-chain-followup\probes\T-SABLE-0044\.shape-test|blake3:41efae3d922341b48f9ec9108070c1ecd44e3e36cc30209d64e834e4c3f59308|T-SABLE-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager

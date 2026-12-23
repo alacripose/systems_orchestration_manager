@@ -1,0 +1,42 @@
+{
+  "port": 8770,
+  "requested_program": "stream-gate-runner.exe",
+  "frame_keys": [
+    "body",
+    "digest",
+    "expires_ms",
+    "sequence",
+    "session_id",
+    "signatures",
+    "signers",
+    "started_ms"
+  ],
+  "session_id": "desk-17612-1798066889966",
+  "ok": null,
+  "body": {
+    "declared": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "exit": 1,
+    "held": false,
+    "hint": "stdout returned whole: returned 1372 of 1372 bytes; no next page.",
+    "offset_bytes": 0,
+    "page_bytes": 100000,
+    "program": "stream-gate-runner.exe",
+    "refusal": "run-failed",
+    "resolved_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "returned_bytes": 1372,
+    "state": "failed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stderr_hint": "stderr is empty; total bytes 0.",
+    "stderr_returned_bytes": 0,
+    "stderr_tail": "",
+    "stderr_total_bytes": 0,
+    "stderr_truncated": false,
+    "stdout": "{\n  \"state\": \"refused\",\n  \"findings\": 6,\n  \"files_walked\": 3,\n  \"prose_strings\": 347,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": [\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 169,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"0044\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"139\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"140\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"142\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"143\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"145\"\n    }\n  ]\n}\n",
+    "stdout_digest": "blake3:01afdbd75b33bb11f14f531ffb747f4d17cce1515f226c7ac835c8d5d38bbd1e",
+    "stdout_tail": "{\n  \"state\": \"refused\",\n  \"findings\": 6,\n  \"files_walked\": 3,\n  \"prose_strings\": 347,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": [\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 169,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"0044\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"139\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"140\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"142\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"143\"\n    },\n    {\n      \"file\": \"lives/sable/digest-chain-followup/probes/T-SABLE-0044/record.md\",\n      \"line\": 179,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"145\"\n    }\n  ]\n}\n",
+    "ticket": "T-SABLE-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "total_bytes": 1372,
+    "truncated": false
+  }
+}

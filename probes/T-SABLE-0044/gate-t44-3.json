@@ -1,0 +1,42 @@
+{
+  "port": 8772,
+  "requested_program": "stream-gate-runner.exe",
+  "frame_keys": [
+    "body",
+    "digest",
+    "expires_ms",
+    "sequence",
+    "session_id",
+    "signatures",
+    "signers",
+    "started_ms"
+  ],
+  "session_id": "desk-1688-1798067187362",
+  "ok": null,
+  "body": {
+    "declared": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "exit": 0,
+    "held": true,
+    "hint": "stdout returned whole: returned 364 of 364 bytes; no next page.",
+    "offset_bytes": 0,
+    "page_bytes": 100000,
+    "program": "stream-gate-runner.exe",
+    "refusal": null,
+    "resolved_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "returned_bytes": 364,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stderr_hint": "stderr is empty; total bytes 0.",
+    "stderr_returned_bytes": 0,
+    "stderr_tail": "",
+    "stderr_total_bytes": 0,
+    "stderr_truncated": false,
+    "stdout": "{\n  \"state\": \"pass\",\n  \"findings\": 0,\n  \"files_walked\": 3,\n  \"prose_strings\": 483,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": []\n}\n",
+    "stdout_digest": "blake3:16008ac456de37f8bb8cb3c78708790c8761210b180d7b3522702c5485156e4f",
+    "stdout_tail": "{\n  \"state\": \"pass\",\n  \"findings\": 0,\n  \"files_walked\": 3,\n  \"prose_strings\": 483,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": []\n}\n",
+    "ticket": "T-SABLE-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "total_bytes": 364,
+    "truncated": false
+  }
+}

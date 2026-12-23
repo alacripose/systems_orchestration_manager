@@ -3,6 +3,7 @@ use std::process::Command;
 const OFFICE: &str = "F:/Documents/systems_orchestration_manager";
 const DOOR: &str = "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe";
 const EXPECTED_REL: &str = "lives/sable/digest-chain-followup/probes/T-SABLE-0044/expected-table.txt";
+const EXIT_PROGRAM_TABLE_PATH_ABSENT: i32 = 3;
 const TICKET: &str = "T-SABLE-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager";
 
 fn norm(path: &str) -> String {
@@ -207,7 +208,7 @@ fn main() {
         println!("door_table_digest=none");
         println!("refusal=program-table-path-absent");
         println!("recording=door-answer-names-no-program-table");
-        std::process::exit(3);
+        std::process::exit(EXIT_PROGRAM_TABLE_PATH_ABSENT);
     }
     println!("door_table_path={}", door_table);
     let actual = match door_hash(&door_table) {

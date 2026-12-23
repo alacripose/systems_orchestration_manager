@@ -163,3 +163,122 @@ The gate answer files sit in the probes folder.
 | Gate answer | `probes/T-SABLE-0044/gate-t44.json` |
 | Writer log | `probes/T-SABLE-0044/stream-8763.log` |
 | Gate log | `probes/T-SABLE-0044/stream-8764.log` |
+
+## Eight: Buffy answers to the five questions
+
+Buffy answered the five questions.
+
+| Question | Answer |
+|---|---|
+| One | The named table path and its digest both come directly from the live door. |
+| Two | The three `T-SABLE-0044` documents stay outside the fixed eight-file gate scope for now. |
+| Three | `comment-142.md` stays outside the `T-SABLE-0044` gate scope. |
+| Four | Close issue `#143` only after the check and the live door answer show the office table. |
+| Five | `program-table-path-absent` gets its own non-zero exit code now. |
+
+Buffy sent a green check with those answers.
+The piece closes three issues through the door with `gh`.
+
+| Issue | State after close |
+|---|---|
+| `https://github.com/alacripose/systems_orchestration_manager/issues/139` | closed |
+| `https://github.com/alacripose/systems_orchestration_manager/issues/140` | closed |
+| `https://github.com/alacripose/systems_orchestration_manager/issues/142` | closed |
+| `https://github.com/alacripose/systems_orchestration_manager/issues/143` | open |
+| `https://github.com/alacripose/systems_orchestration_manager/issues/145` | open |
+
+The door defect issue and the new check issue stay open until the door swap lands.
+
+## Nine: path-absent code, its test and the rerun
+
+The check now names its path-absent exit status in one constant.
+The named code is `program-table-path-absent` with exit status `3`.
+
+| Check item | Value |
+|---|---|
+| Check source | `probes/T-SABLE-0044/check_program_table.rs` |
+| Source digest | `blake3:990a26e2ae83c80b8065cd5c89e71956cd0e1cfab706977228c44b2e8b1a1fb3` |
+| Build receipt | `probes/T-SABLE-0044/build-check-receipt.json` |
+| Build receipt digest | `blake3:ea1ac4b30daa4bd937fe122d4c35cc023930eaa1c39d5f8473b140e6bd29c772` |
+| Check binary | `lives/sable/build/check-program-table.exe` |
+| Check binary digest | `blake3:64bc7b3ea3eb0af9a4663e175568807588eca61d40e1d9fae6800746def36f71` |
+| Test source | `probes/T-SABLE-0044/test_program_table_path_absent.rs` |
+| Test source digest | `blake3:67027405c93692122928f6891e77a8633e6c37653afe38adc68aff63cc7df421` |
+| Test binary | `lives/sable/build/test-program-table-path-absent.exe` |
+| Test binary digest | `blake3:f424af88937ab492529f2cad8edce8b87dab1a2f52f2fefb98806866da55f27f` |
+| Test receipt | `probes/T-SABLE-0044/test-path-absent-run.json` |
+| Test receipt digest | `blake3:021c9555f67b7c5bf1c09d7347c2ee35a3c167487a82de90cf9202e901e698cb` |
+
+The test runs the check and reads its exit code.
+The test passes only on the path-absent code.
+
+| Test item | Value |
+|---|---|
+| Exit code | `3` |
+| Refusal found | `program-table-path-absent` |
+| Door table path | `none` |
+| Current marker found | `false` |
+| State | `pass` |
+
+| Exit status map | Code |
+|---|---|
+| `0` | `program-table-current` |
+| `1` | `program-table-stale` |
+| `2` | check error |
+| `3` | `program-table-path-absent` |
+
+Sable reran the check through the door from the office root.
+The live door still names no program table path.
+
+| Check run item | Value |
+|---|---|
+| Run receipt | `probes/T-SABLE-0044/check-run-2.json` |
+| Run receipt digest | `blake3:361fe0930beb7b1923e553862c494bf7a928274805e3bca8ce27a662b2055467` |
+| Door run exit | `3` |
+| Stdout digest | `blake3:dc6f74a5668b14278352b5295c8e95ff6643edd8202a60ccfe6a9f67a00863dd` |
+| Refusal | `program-table-path-absent` |
+| Door binary digest | `blake3:075801cdcc2073a14fd8d88cbf85eb35ce0bb059c74e62a6a95795bd45a41498` |
+
+Sable refreshed the family writer on the three T44 documents.
+The writer returned `pass` with no changes.
+
+| Writer item | Value |
+|---|---|
+| Record answer | `probes/T-SABLE-0044/writer6-record.json` |
+| Ticket answer | `probes/T-SABLE-0044/writer6-ticket.json` |
+| Issue body answer | `probes/T-SABLE-0044/writer6-issue.json` |
+| Stream log | `probes/T-SABLE-0044/stream-8771.log` |
+
+Sable then ran the pinned gate on the three T44 documents through a fresh stream.
+The gate returned `pass` with no findings.
+
+| Gate item | Value |
+|---|---|
+| Gate answer | `probes/T-SABLE-0044/gate-t44-3.json` |
+| Gate log | `probes/T-SABLE-0044/stream-8772.log` |
+| State | `pass` |
+| Findings | `0` |
+| Files walked | `3` |
+| Prose strings | `483` |
+| Gate digest | `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a` |
+| Pin | `3de8be73c521526792cc28bd4ebb726b8dbbe13e` |
+| Gate sha256 | `9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921` |
+| Stdout digest | `blake3:16008ac456de37f8bb8cb3c78708790c8761210b180d7b3522702c5485156e4f` |
+
+Sable closed three issues through the door with `gh`.
+The door defect issue and the new check issue stay open.
+
+| Issue | State after close |
+|---|---|
+| `https://github.com/alacripose/systems_orchestration_manager/issues/139` | closed |
+| `https://github.com/alacripose/systems_orchestration_manager/issues/140` | closed |
+| `https://github.com/alacripose/systems_orchestration_manager/issues/142` | closed |
+| `https://github.com/alacripose/systems_orchestration_manager/issues/143` | open |
+| `https://github.com/alacripose/systems_orchestration_manager/issues/145` | open |
+
+| Close evidence | Digest |
+|---|---|
+| `probes/T-SABLE-0044/issue-states-after-close.json` | `blake3:18706642a52ee9c72131753d14ff621888ab820a53c32d1cc84ab8e371e8ccc2` |
+| `probes/T-SABLE-0044/close-139-receipt.json` | `blake3:5443b723e35cee53b23ef46de8a84f77002d1923626053e4f93f20da3179c823` |
+| `probes/T-SABLE-0044/close-140-receipt.json` | `blake3:92dd99755b7f69c2e232edd5f7006aceb7adfe493d092819ffc3df6a8443d68d` |
+| `probes/T-SABLE-0044/close-142-receipt.json` | `blake3:1a2e134e121c14fbeb15cb0dae754643d91e600c0c4e99c8f0d7c6811042280d` |
