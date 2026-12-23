@@ -1,0 +1,349 @@
+{
+  "branch": "basement-chat-publish",
+  "branch_list_digest": "blake3:32faa1c48747d4f306777cc752c8fdc75b95030db23035c8cda6b08dc8b65c35",
+  "failed_fields": [
+    "gate:state:refused",
+    "gate:findings:1218"
+  ],
+  "files": {
+    "README.md": "blake3:b6c1fb817412921fe1aa5b29bbbdd05d38fd251f5fda3b6e32f9a15f20b05df6",
+    "REQUIREMENTS.md": "blake3:45b4cf5b1882424d42fd745612c16defaeab9b544bc9655ba9349e335f1b3f2e",
+    "agreements/AP-BC-001-acceptance.md": "blake3:b87ad3f86fd24e8b648a00a1335efc19d1f5e7e24ce9c7d8779f2f184aa8a88c",
+    "agreements/AP-BC-001-schedule-4.md": "blake3:7773027a0486301731192f974be0c3531f4b91a6d5d2190fec426686f0c5dae9",
+    "agreements/AP-BC-001-v2.0.md": "blake3:9bd2bad8f52b943733b03d5dff07503f629be6a3edef0d23c0d9f0894da39f3b",
+    "agreements/CONTRACT-REGISTRY.md": "blake3:6a7b010050960d9059c628fbaa6985d821f28610f237a88bf8dd3ffe4c25265b",
+    "contract/civilian-contract.md": "blake3:e5d89565a54c5804fb44fe308bf3e91249b33c47b7b11d262699e351ed7b7cdf",
+    "contract/references/gist-llm-ui-smells.md": "blake3:a990e52e6952176476bfe5ba4fa6c2c9253f8826841fa066acb4a8db7118aa30",
+    "contract/sources/cua-civilian-acceptance.md": "blake3:f272d4b1ef2a85a830e3793030c77607aaec7cbec2edf895b47312143016921f",
+    "contract/sources/debian-cua-devkit-AGENTS.md": "blake3:d62018cc0995e094acf68965af4f8f0208db18a90adb17eb4b6e38bd53ed47e7",
+    "contract/sources/debian-popit-driver-AGENTS.md": "blake3:ed8de4d7362632103bd4f5a6c9c87b0b35db89420b3970b417fcf9bdf661b7bb",
+    "decisions/2026-12-08-r12-memory-planes.md": "blake3:d33fe6a86e0d1a075886f10513ee5a23aca7c155dc58ccb1cc7322a5cb04ff66",
+    "deploy/README.md": "blake3:3cac3365fb14c369fa46054ea3f3a40dfd72be98d2733c039d57861d5c22221f",
+    "docs/CAPABILITY-INVENTORY.md": "blake3:0b8b59e5566ea5adc822b84d886c80bd9a2036a365dcc64473a664a0fd54cf81",
+    "logs/2026-12-08-code-mode-and-r11.md": "blake3:138c14d9d673ea969bc08761f6deaa2a9d05deba2ae42ea3a3365e7b88d90797",
+    "logs/2026-12-08-contract-and-tickets.md": "blake3:786f2279f39ecac4eb1373e9a2e0c5439d4e3f3e24c813ca8dff664ee3ae7679",
+    "logs/2026-12-08-desktop-bridge-persistence.md": "blake3:b9eb756335bb9a31ca45d3dd79f5fcf41c07f9746f4af2fe4a8ac847c47d2781",
+    "logs/2026-12-08-harness-tools-and-the-two-machines.md": "blake3:5f818c1377494d887cd8eb924a46d055351b615f3faeb2413c08d98ae74b4502",
+    "logs/2026-12-08-memory-planes.md": "blake3:6d41499c1855bf7e699ce54425691253497508e6a3da2299009806a8ec16bddb",
+    "logs/2026-12-08-phone-shell.md": "blake3:e5d8e6bb8e71ff24a6868c3e56cb55a9ba2fd4435e32f56b9d60474ae1757670",
+    "logs/2026-12-08-pwa-tool-activity.md": "blake3:f3193f3cd8581074b6c03adaa2c13bd249b1ff023caff983887ec3c325b8ec2c",
+    "logs/2026-12-08-requirement-register-and-ticket.md": "blake3:e4aed27008dd9260b12f26a190347654876d9deccebb2b9977b2f9e1c3da6347",
+    "logs/2026-12-08-streaming.md": "blake3:1478d581a9986093a4cdc6ed88dde73ceed401afa3e43b73d7f9a3ff5c984eb2",
+    "logs/2026-12-08-tools-and-desktop-bridge.md": "blake3:60b4d0f2a7f099f84b9aae542cadc19702ab46696b5b7a290622afa51145b48f",
+    "logs/records/2026-12-08-ap-fb-bc-001-capability-restoration.md": "blake3:2dc02b57bb21f72cb71e1285421eca780ab7ac5971bdb6e774490772c59608e0",
+    "logs/records/2026-12-08-ap-fb-bc-002-availability-and-isolation.md": "blake3:d7cc49ce800acc9c8bd406af1fb293da437411ab90c6360ca70b4653e0dfb739",
+    "logs/records/2026-12-08-ap-fb-bc-002-r2-durable-turn-and-self-repair.md": "blake3:4de0505bac12041b6303e954c8aabb09addaa35da88437437c00617f760d3b55",
+    "logs/records/2026-12-08-ap-fb-bc-003-observability-and-collaboration.md": "blake3:133da1f7d9e2295d921704593d6e93d045d357ecd3e2eb659d9b68fa90f47fb6",
+    "probes/2026-12-08-page-conformity.md": "blake3:a2bdc3ef7c6c99ea9fca9c08f4f55690105d10b88aee37f4e7c4e036dcbe72ac",
+    "runlogs/authority/2026-12-09-fbdh-issue-13-update.md": "blake3:0b312b12c310939b0b4e0b0c43b26ee0575831b9469e085dee82c0948bd6dc09",
+    "runlogs/authority/2026-12-09-fbdh-live-install.md": "blake3:b1956c7474c56a4e99a158e9ac32551082608483422ccc794685d2ddedb85e39",
+    "runlogs/authority/2026-12-09-fbdh-pr-body.md": "blake3:6dfb51ea1824c14ad03457d283fb5f4515e85be14537034cc2a59d2f2898be29",
+    "runlogs/authority/2026-12-09-fbdh-publication.md": "blake3:a0de9e374e77bcbf0723b00bc22d30ee01c7f412e27f3b49a8c2156fea31962e",
+    "tickets/T-BASEMENT-0002.md": "blake3:89c3447f8a4a8aa11f3b9d956e50fd80d3e3aa412e462a8f3a080d26201b5572"
+  },
+  "files_walked": 29,
+  "findings": 1218,
+  "floor": 1,
+  "gate": {
+    "capped": false,
+    "code": "prose-refused",
+    "copy_strings": 0,
+    "files": 29,
+    "findings": 1218,
+    "floor": 1,
+    "partial": true,
+    "prose_files": 29,
+    "prose_strings": 2787,
+    "root": "/mnt/f/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/work/2ec5b119d30c",
+    "sample": [
+      {
+        "code": "passive-voice",
+        "detail": "was refused",
+        "file": "README.md",
+        "line": 3
+      },
+      {
+        "code": "sentence-budget 24",
+        "detail": "The owner's real-world agent chat: a TLS-only server on the office mac",
+        "file": "README.md",
+        "line": 3
+      },
+      {
+        "code": "sentence-budget 19",
+        "detail": "It was first attempted in a temp directory on C: on 2026-12-08 and was",
+        "file": "README.md",
+        "line": 3
+      },
+      {
+        "code": "number-unsourced",
+        "detail": "2026",
+        "file": "README.md",
+        "line": 3
+      },
+      {
+        "code": "passive-voice",
+        "detail": "is exposed",
+        "file": "README.md",
+        "line": 14
+      },
+      {
+        "code": "sentence-budget 22",
+        "detail": "There is no plain-HTTP listener in the binary at all: a plain request ",
+        "file": "README.md",
+        "line": 14
+      },
+      {
+        "code": "sentence-budget 23",
+        "detail": "One row per contractual requirement, with the plain-language requireme",
+        "file": "REQUIREMENTS.md",
+        "line": 3
+      },
+      {
+        "code": "sentence-budget 24",
+        "detail": "States are the amendment's own terms and are not interchangeable: Not ",
+        "file": "REQUIREMENTS.md",
+        "line": 3
+      },
+      {
+        "code": "word: harness",
+        "detail": "Last pass: 2026-12-08, commits code (harness tools), code (page shows ",
+        "file": "REQUIREMENTS.md",
+        "line": 11
+      },
+      {
+        "code": "sentence-budget 32",
+        "detail": "Last pass: 2026-12-08, commits code (harness tools), code (page shows ",
+        "file": "REQUIREMENTS.md",
+        "line": 11
+      },
+      {
+        "code": "number-unsourced",
+        "detail": "2026",
+        "file": "REQUIREMENTS.md",
+        "line": 11
+      },
+      {
+        "code": "sentence-budget 36",
+        "detail": "Governing contracts in force: the Parent contract, Amendment 01 (regis",
+        "file": "REQUIREMENTS.md",
+        "line": 15
+      },
+      {
+        "code": "number-unsourced",
+        "detail": "2026",
+        "file": "agreements/AP-BC-001-acceptance.md",
+        "line": 3
+      },
+      {
+        "code": "passive-voice",
+        "detail": "is stated",
+        "file": "agreements/AP-BC-001-acceptance.md",
+        "line": 7
+      },
+      {
+        "code": "passive-voice",
+        "detail": "is marked",
+        "file": "agreements/AP-BC-001-acceptance.md",
+        "line": 7
+      },
+      {
+        "code": "sentence-budget 19",
+        "detail": "Every row below is stated from a measurement taken in this project or ",
+        "file": "agreements/AP-BC-001-acceptance.md",
+        "line": 7
+      },
+      {
+        "code": "read-aloud: symbol",
+        "detail": "#",
+        "file": "agreements/AP-BC-001-acceptance.md",
+        "line": 17
+      },
+      {
+        "code": "read-aloud: symbol",
+        "detail": "*",
+        "file": "agreements/AP-BC-001-acceptance.md",
+        "line": 17
+      },
+      {
+        "code": "number-unsourced",
+        "detail": "001",
+        "file": "agreements/AP-BC-001-schedule-4.md",
+        "line": 13
+      },
+      {
+        "code": "sentence-budget 36",
+        "detail": "Its purpose is to prevent the Civilian from interpreting requirements ",
+        "file": "agreements/AP-BC-001-schedule-4.md",
+        "line": 15
+      },
+      {
+        "code": "word: harness",
+        "detail": "This Schedule controls over inconsistent implementation assumptions, g",
+        "file": "agreements/AP-BC-001-schedule-4.md",
+        "line": 21
+      },
+      {
+        "code": "sentence-budget 20",
+        "detail": "This Schedule controls over inconsistent implementation assumptions, g",
+        "file": "agreements/AP-BC-001-schedule-4.md",
+        "line": 21
+      },
+      {
+        "code": "sentence-budget 23",
+        "detail": "Basement Chat must conform to the family\u2019s established UI contour, sha",
+        "file": "agreements/AP-BC-001-schedule-4.md",
+        "line": 27
+      },
+      {
+        "code": "sentence-budget 20",
+        "detail": "The Civilian must not independently create a competing interface for a",
+        "file": "agreements/AP-BC-001-schedule-4.md",
+        "line": 35
+      },
+      {
+        "code": "passive-voice",
+        "detail": "be completed",
+        "file": "agreements/AP-BC-001-v2.0.md",
+        "line": 3
+      },
+      {
+        "code": "sentence-budget 27",
+        "detail": "Agreement reference: AP-BC-001 Revision: 2.0, Consolidated Revision St",
+        "file": "agreements/AP-BC-001-v2.0.md",
+        "line": 3
+      },
+      {
+        "code": "sentence-budget 20",
+        "detail": "Designated application: Basement Chat PWA Designated worker: The Civil",
+        "file": "agreements/AP-BC-001-v2.0.md",
+        "line": 3
+      },
+      {
+        "code": "passive-voice",
+        "detail": "is intended",
+        "file": "agreements/AP-BC-001-v2.0.md",
+        "line": 18
+      },
+      {
+        "code": "sentence-budget 26",
+        "detail": "This Agreement is intended to govern the operation of the Basement Cha",
+        "file": "agreements/AP-BC-001-v2.0.md",
+        "line": 18
+      },
+      {
+        "code": "passive-voice",
+        "detail": "is designated",
+        "file": "agreements/AP-BC-001-v2.0.md",
+        "line": 20
+      },
+      {
+        "code": "paragraph-budget 4",
+        "detail": "Authority: AP-BC-001 rev 2.0 \u00a77.1, \u00a77.8, Schedule 1 and Schedule 2. Ho",
+        "file": "agreements/CONTRACT-REGISTRY.md",
+        "line": 3
+      },
+      {
+        "code": "number-unsourced",
+        "detail": "001",
+        "file": "agreements/CONTRACT-REGISTRY.md",
+        "line": 3
+      },
+      {
+        "code": "passive-voice",
+        "detail": "is registered",
+        "file": "agreements/CONTRACT-REGISTRY.md",
+        "line": 7
+      },
+      {
+        "code": "passive-voice",
+        "detail": "is preserved",
+        "file": "agreements/CONTRACT-REGISTRY.md",
+        "line": 7
+      },
+      {
+        "code": "passive-voice",
+        "detail": "is recorded",
+        "file": "agreements/CONTRACT-REGISTRY.md",
+        "line": 7
+      },
+      {
+        "code": "sentence-budget 21",
+        "detail": "A contract is registered here only when its full text is preserved in ",
+        "file": "agreements/CONTRACT-REGISTRY.md",
+        "line": 7
+      },
+      {
+        "code": "read-aloud: symbol",
+        "detail": "&",
+        "file": "contract/references/gist-llm-ui-smells.md",
+        "line": 1
+      },
+      {
+        "code": "voice: you can",
+        "detail": "*\"The worst thing you can have in cinema is an unmotivated camera move",
+        "file": "contract/references/gist-llm-ui-smells.md",
+        "line": 3
+      },
+      {
+        "code": "sentence-budget 23",
+        "detail": "If you're panning across a scene, you better be following something mo",
+        "file": "contract/references/gist-llm-ui-smells.md",
+        "line": 3
+      },
+      {
+        "code": "paragraph-budget 4",
+        "detail": "*\"The worst thing you can have in cinema is an unmotivated camera move",
+        "file": "contract/references/gist-llm-ui-smells.md",
+        "line": 3
+      }
+    ],
+    "skipped_large": 1,
+    "state": "refused"
+  },
+  "gate_digest": "blake3:d0b8b97ac4894f2df5329219ae40d15d1cfc5bfff44ba30f42558950cb2ab035",
+  "head_at_run_time": "2ec5b119d30c0153639df8aeae4493ad4657f441",
+  "pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "program": "T-EMBER-0008 branch_runner over T-EMBER-0007 runner engine",
+  "program_digest": "blake3:8445836153d125f06c4cdd02e0cd2e4fd24b3c9745bb5f19f31237f3c55499c9",
+  "prose_strings_read": 2787,
+  "result_claim": "prose-run-result|F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/basement-chat-publish.result.json|blake3:8445836153d125f06c4cdd02e0cd2e4fd24b3c9745bb5f19f31237f3c55499c9|T-EMBER-0008|branch-basement-chat-publish|README.md=blake3:b6c1fb817412921fe1aa5b29bbbdd05d38fd251f5fda3b6e32f9a15f20b05df6|REQUIREMENTS.md=blake3:45b4cf5b1882424d42fd745612c16defaeab9b544bc9655ba9349e335f1b3f2e|agreements/AP-BC-001-acceptance.md=blake3:b87ad3f86fd24e8b648a00a1335efc19d1f5e7e24ce9c7d8779f2f184aa8a88c|agreements/AP-BC-001-schedule-4.md=blake3:7773027a0486301731192f974be0c3531f4b91a6d5d2190fec426686f0c5dae9|agreements/AP-BC-001-v2.0.md=blake3:9bd2bad8f52b943733b03d5dff07503f629be6a3edef0d23c0d9f0894da39f3b|agreements/CONTRACT-REGISTRY.md=blake3:6a7b010050960d9059c628fbaa6985d821f28610f237a88bf8dd3ffe4c25265b|contract/civilian-contract.md=blake3:e5d89565a54c5804fb44fe308bf3e91249b33c47b7b11d262699e351ed7b7cdf|contract/references/gist-llm-ui-smells.md=blake3:a990e52e6952176476bfe5ba4fa6c2c9253f8826841fa066acb4a8db7118aa30|contract/sources/cua-civilian-acceptance.md=blake3:f272d4b1ef2a85a830e3793030c77607aaec7cbec2edf895b47312143016921f|contract/sources/debian-cua-devkit-AGENTS.md=blake3:d62018cc0995e094acf68965af4f8f0208db18a90adb17eb4b6e38bd53ed47e7|contract/sources/debian-popit-driver-AGENTS.md=blake3:ed8de4d7362632103bd4f5a6c9c87b0b35db89420b3970b417fcf9bdf661b7bb|decisions/2026-12-08-r12-memory-planes.md=blake3:d33fe6a86e0d1a075886f10513ee5a23aca7c155dc58ccb1cc7322a5cb04ff66|deploy/README.md=blake3:3cac3365fb14c369fa46054ea3f3a40dfd72be98d2733c039d57861d5c22221f|docs/CAPABILITY-INVENTORY.md=blake3:0b8b59e5566ea5adc822b84d886c80bd9a2036a365dcc64473a664a0fd54cf81|logs/2026-12-08-code-mode-and-r11.md=blake3:138c14d9d673ea969bc08761f6deaa2a9d05deba2ae42ea3a3365e7b88d90797|logs/2026-12-08-contract-and-tickets.md=blake3:786f2279f39ecac4eb1373e9a2e0c5439d4e3f3e24c813ca8dff664ee3ae7679|logs/2026-12-08-desktop-bridge-persistence.md=blake3:b9eb756335bb9a31ca45d3dd79f5fcf41c07f9746f4af2fe4a8ac847c47d2781|logs/2026-12-08-harness-tools-and-the-two-machines.md=blake3:5f818c1377494d887cd8eb924a46d055351b615f3faeb2413c08d98ae74b4502|logs/2026-12-08-memory-planes.md=blake3:6d41499c1855bf7e699ce54425691253497508e6a3da2299009806a8ec16bddb|logs/2026-12-08-phone-shell.md=blake3:e5d8e6bb8e71ff24a6868c3e56cb55a9ba2fd4435e32f56b9d60474ae1757670|logs/2026-12-08-pwa-tool-activity.md=blake3:f3193f3cd8581074b6c03adaa2c13bd249b1ff023caff983887ec3c325b8ec2c|logs/2026-12-08-requirement-register-and-ticket.md=blake3:e4aed27008dd9260b12f26a190347654876d9deccebb2b9977b2f9e1c3da6347|logs/2026-12-08-streaming.md=blake3:1478d581a9986093a4cdc6ed88dde73ceed401afa3e43b73d7f9a3ff5c984eb2|logs/2026-12-08-tools-and-desktop-bridge.md=blake3:60b4d0f2a7f099f84b9aae542cadc19702ab46696b5b7a290622afa51145b48f|logs/records/2026-12-08-ap-fb-bc-001-capability-restoration.md=blake3:2dc02b57bb21f72cb71e1285421eca780ab7ac5971bdb6e774490772c59608e0|logs/records/2026-12-08-ap-fb-bc-002-availability-and-isolation.md=blake3:d7cc49ce800acc9c8bd406af1fb293da437411ab90c6360ca70b4653e0dfb739|logs/records/2026-12-08-ap-fb-bc-002-r2-durable-turn-and-self-repair.md=blake3:4de0505bac12041b6303e954c8aabb09addaa35da88437437c00617f760d3b55|logs/records/2026-12-08-ap-fb-bc-003-observability-and-collaboration.md=blake3:133da1f7d9e2295d921704593d6e93d045d357ecd3e2eb659d9b68fa90f47fb6|probes/2026-12-08-page-conformity.md=blake3:a2bdc3ef7c6c99ea9fca9c08f4f55690105d10b88aee37f4e7c4e036dcbe72ac|runlogs/authority/2026-12-09-fbdh-issue-13-update.md=blake3:0b312b12c310939b0b4e0b0c43b26ee0575831b9469e085dee82c0948bd6dc09|runlogs/authority/2026-12-09-fbdh-live-install.md=blake3:b1956c7474c56a4e99a158e9ac32551082608483422ccc794685d2ddedb85e39|runlogs/authority/2026-12-09-fbdh-pr-body.md=blake3:6dfb51ea1824c14ad03457d283fb5f4515e85be14537034cc2a59d2f2898be29|runlogs/authority/2026-12-09-fbdh-publication.md=blake3:a0de9e374e77bcbf0723b00bc22d30ee01c7f412e27f3b49a8c2156fea31962e|tickets/T-BASEMENT-0002.md=blake3:89c3447f8a4a8aa11f3b9d956e50fd80d3e3aa412e462a8f3a080d26201b5572",
+  "run": "branch-basement-chat-publish",
+  "state": "refused",
+  "ticket": "T-EMBER-0008",
+  "writer_changed": [
+    "README.md",
+    "REQUIREMENTS.md",
+    "agreements/AP-BC-001-acceptance.md",
+    "agreements/AP-BC-001-schedule-4.md",
+    "agreements/AP-BC-001-v2.0.md",
+    "agreements/CONTRACT-REGISTRY.md",
+    "contract/civilian-contract.md",
+    "contract/references/gist-llm-ui-smells.md",
+    "contract/sources/cua-civilian-acceptance.md",
+    "contract/sources/debian-cua-devkit-AGENTS.md",
+    "contract/sources/debian-popit-driver-AGENTS.md",
+    "decisions/2026-12-08-r12-memory-planes.md",
+    "deploy/README.md",
+    "docs/CAPABILITY-INVENTORY.md",
+    "logs/2026-12-08-code-mode-and-r11.md",
+    "logs/2026-12-08-contract-and-tickets.md",
+    "logs/2026-12-08-desktop-bridge-persistence.md",
+    "logs/2026-12-08-harness-tools-and-the-two-machines.md",
+    "logs/2026-12-08-memory-planes.md",
+    "logs/2026-12-08-phone-shell.md",
+    "logs/2026-12-08-pwa-tool-activity.md",
+    "logs/2026-12-08-requirement-register-and-ticket.md",
+    "logs/2026-12-08-streaming.md",
+    "logs/2026-12-08-tools-and-desktop-bridge.md",
+    "logs/records/2026-12-08-ap-fb-bc-001-capability-restoration.md",
+    "logs/records/2026-12-08-ap-fb-bc-002-availability-and-isolation.md",
+    "logs/records/2026-12-08-ap-fb-bc-002-r2-durable-turn-and-self-repair.md",
+    "logs/records/2026-12-08-ap-fb-bc-003-observability-and-collaboration.md",
+    "probes/2026-12-08-page-conformity.md",
+    "runlogs/authority/2026-12-09-fbdh-issue-13-update.md",
+    "runlogs/authority/2026-12-09-fbdh-live-install.md",
+    "runlogs/authority/2026-12-09-fbdh-pr-body.md",
+    "runlogs/authority/2026-12-09-fbdh-publication.md",
+    "tickets/T-BASEMENT-0002.md"
+  ]
+}

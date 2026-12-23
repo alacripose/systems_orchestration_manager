@@ -1,0 +1,1749 @@
+{
+  "branch_list_digest": "blake3:32faa1c48747d4f306777cc752c8fdc75b95030db23035c8cda6b08dc8b65c35",
+  "count": 116,
+  "pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "program_digest": "blake3:8445836153d125f06c4cdd02e0cd2e4fd24b3c9745bb5f19f31237f3c55499c9",
+  "rows": [
+    {
+      "branch": "mira/blockout-renderer-record",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8241"
+      ],
+      "files_walked": 400,
+      "findings": 8241,
+      "gate_digest": "blake3:abee8c10be46b0cca0cc1f208c5b7ea031e800eb4f9dd5c3c4f050d642e02404",
+      "head": "3ca898b6f07d486c77829026aa524df64bf25c34",
+      "prose_strings_read": 21728,
+      "result_digest": "blake3:34196354854cfa5c44c59b752b241610275bf63a653d1da008fe38a689a39063",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/mira__blockout-renderer-record.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/maren-office-program-table",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8111"
+      ],
+      "files_walked": 400,
+      "findings": 8111,
+      "gate_digest": "blake3:4c31b629241f66df01c95ffae7809ed1b4ef8463ef7eee01af9a296f5f72ea17",
+      "head": "9c2f4a9d6028fbdfe8315c3cb396ea9c4f2a0f1d",
+      "prose_strings_read": 20705,
+      "result_digest": "blake3:2042a3d313864b452c1133c65db7516e6500b68302a7f50e608b84390b1f6d20",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__maren-office-program-table.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/relay-0004",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8103"
+      ],
+      "files_walked": 400,
+      "findings": 8103,
+      "gate_digest": "blake3:8e4a03b5a68e551ee7bd62cb5931ff73b3565366ad4a6af3f92cd8718196e225",
+      "head": "5b47fd361ec8b35dab19415d38d2190558d7cf20",
+      "prose_strings_read": 20508,
+      "result_digest": "blake3:ce45807983275b21c14b7fcd9456ac8a75ea052e0a764afd0a8bfff60dbcc1fa",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__relay-0004.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/legacy-naming-round-1",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8070"
+      ],
+      "files_walked": 400,
+      "findings": 8070,
+      "gate_digest": "blake3:74a26647df3e20b85a9b42201e2a9129f223c3fda70e96d8e7074ecb37f8a865",
+      "head": "fc3faa075b27ec048ddde892c72d04cd3e35ac58",
+      "prose_strings_read": 20593,
+      "result_digest": "blake3:eee6cd3ae0f8e004241ebf9437b70bcfebf8c451605f3e5b9e0394a1a66f0a66",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__legacy-naming-round-1.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/relay-0003",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8068"
+      ],
+      "files_walked": 400,
+      "findings": 8068,
+      "gate_digest": "blake3:a24aa919148def399d8874ae16ce30188ec48f10edda0b1ae0f3accbd03b2022",
+      "head": "95cfbc72e3d3faeb38a3a6c7da906d1dd30fba2f",
+      "prose_strings_read": 20513,
+      "result_digest": "blake3:d65a97ea892630a9504298d1b6fd8b1bd941e20d45dca8adce5db59b52dc8120",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__relay-0003.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/relay-0001",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8067"
+      ],
+      "files_walked": 400,
+      "findings": 8067,
+      "gate_digest": "blake3:b7ce1ae79afad5ebe7241f49968ea42d5e7474f5129de967f5268f5fc3da3991",
+      "head": "2942ebbba6b2ac43497bce80ac990ceca4e117fe",
+      "prose_strings_read": 20469,
+      "result_digest": "blake3:6e201c7f482e5114945cf936e6ce27bc9c1eb7f6d6cc694a812e26e484050d2d",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__relay-0001.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/read-0007",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8053"
+      ],
+      "files_walked": 400,
+      "findings": 8053,
+      "gate_digest": "blake3:c8d85e3f2a7da90f5627812c83f6000bdb997ed46344509266889fc869c0f769",
+      "head": "ce82bf92c4b5b1c9df12ab4bff7deeb5b63f3e6c",
+      "prose_strings_read": 20494,
+      "result_digest": "blake3:2aa605fa9c3b71e7227293d28b782164cdd1b041a702cd2b43034c8b3c4ebd89",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__read-0007.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/relay-0002",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8050"
+      ],
+      "files_walked": 400,
+      "findings": 8050,
+      "gate_digest": "blake3:334d8f677d2dac5944758d6b4c6f7904c51e6d45c9175d1314e2bbe5120412de",
+      "head": "ca367d576c40b34f403ec9790ab78182984863e3",
+      "prose_strings_read": 20482,
+      "result_digest": "blake3:992ea7affa09e7c88ffe9ba265815555195b4c00d0c856838bff089be33ca4b1",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__relay-0002.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/ruan",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8050"
+      ],
+      "files_walked": 400,
+      "findings": 8050,
+      "gate_digest": "blake3:e45b060263e60644ee510908b5bfd173bb86742d6fc91d0e62c244b8a23c68d1",
+      "head": "952ddf86b2458aa380f27190b84a08509de4b8a4",
+      "prose_strings_read": 20475,
+      "result_digest": "blake3:303b63e9864dec89fc0dacae4c559479a19af8cec9dd0dbf26ceacd432ddfcb9",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__ruan.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/gate-0002",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8048"
+      ],
+      "files_walked": 400,
+      "findings": 8048,
+      "gate_digest": "blake3:2814cba3477a801d65194aeb622ad37809b609e85dc26dd4a63bdd4130f11648",
+      "head": "abcb68cc7e4437c063d0864aa56b68a2c1f43a01",
+      "prose_strings_read": 20477,
+      "result_digest": "blake3:9612087c61c490099b271ed521f648e77935191fb87c768e710ac0a5e7b826bb",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__gate-0002.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/T-EMBER-0003-debian-write",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:43b146ab3b5d8e9a85a8e5158c23e5682e24b68714d3db90d452f7f02f3d5e0d",
+      "head": "94a9e5920cc3cbea2567a68c8bfc4f821d4a8f84",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:14d54323ac5ebacbf71b63090e6f890bd5a3252e2ce5e194825aa5a4321caed9",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__T-EMBER-0003-debian-write.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/live-address",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:4109acc8c664a1a8a6fd30c3c49fa79b7a7b577e1933cd62a7c3f6a7c0f078bd",
+      "head": "6d391088d6cc5bae0e8d5c21f819d22fb87d6086",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:2868e8e15a45dada94dc455dd4545aa1c14f814092072065c6b0746a54c47f44",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__live-address.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "feat/tamsin-skill-inventory",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:a898ef2369acb837915f122b19a73a3b264b463d36b7f140b0b238f2a1abde31",
+      "head": "9b3c6430bb4cd363d79719035be51d4b6a505e0e",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:a205a8abe277162f9c01081fd3085f13af737b201c524b04bca35760284356a0",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/feat__tamsin-skill-inventory.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "feat/tamsin-skill-scope",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:1fc885c759b6041d77c0bddb9706e14e4717ef7eaed9ddef28a4ed1538841632",
+      "head": "5f3cffc2cb184cc32abc0dffd125b2cd50cb657b",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:577ee774c00595bfeec4c24d1e89a2aa2f9d7cb335792baf6d8a8411cb70eab6",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/feat__tamsin-skill-scope.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/T-WORKBENCH-0001-custom-bake-short-path",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:901016764fb74fad365d5386dce1a858c3841980c4f0c3601aa639bd83da3fc3",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:966640a4a1bf6e0f846bbab7ded93ff0219d0a46ecab20af28c7e87107c1c7bf",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__T-WORKBENCH-0001-custom-bake-short-path.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/headless-tests-voxel-appearance",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:901016764fb74fad365d5386dce1a858c3841980c4f0c3601aa639bd83da3fc3",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:5c17e7c816dd28acaebe05a2be733360f49fa0024395026ffae4905bf10dd5e6",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__headless-tests-voxel-appearance.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "gate-0035-0036-0037-routes",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:901016764fb74fad365d5386dce1a858c3841980c4f0c3601aa639bd83da3fc3",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:6767a467c95a1d08c2967236e681b3175ff58998e9cf193f91c20c731367cc51",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/gate-0035-0036-0037-routes.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "gate-probe-inside",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:901016764fb74fad365d5386dce1a858c3841980c4f0c3601aa639bd83da3fc3",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:ee2c9e0674671d7cb3c0cb51ff9fb2e1fc285776b88644cd4f8d007dba4e6b87",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/gate-probe-inside.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "hidden-stat-interactions",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:901016764fb74fad365d5386dce1a858c3841980c4f0c3601aa639bd83da3fc3",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:09fb39fe4329a777c01e9cacb6dd038fd277d9af3e8398204caf28147d76c038",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/hidden-stat-interactions.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/ruan-door-faults",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:0b0aa263583055019938f96201f5ec7b957f760975924b19aa23263032e56c42",
+      "head": "5f1ea2cb596f612e5fb1b2c60eb28eed39a9c7bf",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:48f91297b6e02602811e7d631b6d24d996629dd86dfb5b18cdee73fd560f0cb6",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__ruan-door-faults.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/ruan-reward",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:50dc8be5d0c4991ade1e6030a754af66f5ddb6ae3e2d0c19a11348773808464b",
+      "head": "c83dc182cce5c9dfb276c4bc36dffe09a5f22965",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:dd5a0f0a64bbd674f6afc41e4bb3d4007595e0012ffbbfa0ff9ed60dc01dabeb",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__ruan-reward.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/wren-0010",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:2634049b13ce6b63ab1820db9a5c0ff33027723be3fbdaf7261f6a16d0522acf",
+      "head": "4b0b09d1ad6ea59e7700cfc9bf009f65238dd93d",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:9778b4e484de57c37c5e33fb4f26e260e21611252c53eb5dea8d1516ae6d9d39",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__wren-0010.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/contract-miranda-6",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:901016764fb74fad365d5386dce1a858c3841980c4f0c3601aa639bd83da3fc3",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:c933ee136cb0b825ed115b91e9009a8802122bb0587f843170e1fa601c6f97fd",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__contract-miranda-6.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "sbox-mount-probe",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:901016764fb74fad365d5386dce1a858c3841980c4f0c3601aa639bd83da3fc3",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:913ad6bd4ea86dbfc16091160376c5d937bf5fffab42c19b96a48496752f4310",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/sbox-mount-probe.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "t-popit-0010-landing-project-content",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8047"
+      ],
+      "files_walked": 400,
+      "findings": 8047,
+      "gate_digest": "blake3:901016764fb74fad365d5386dce1a858c3841980c4f0c3601aa639bd83da3fc3",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "prose_strings_read": 20478,
+      "result_digest": "blake3:62dfe328d6f8b939a3aa0ed4ccc840962b84eb16824975628c0deaf12327e20d",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/t-popit-0010-landing-project-content.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "orla/carrier-nell-sources",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8046"
+      ],
+      "files_walked": 400,
+      "findings": 8046,
+      "gate_digest": "blake3:6a76cd939c731f1f8b42114b890d6b3342648f121c556714c050dd975b5d2a65",
+      "head": "73bd297b9d3a47429136633e876c159b64304943",
+      "prose_strings_read": 20510,
+      "result_digest": "blake3:23276fa7b5109acd6c214d443404b5d55cba610047f68fd50514cb440893e5a4",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/orla__carrier-nell-sources.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "orla/asks-who-holds-the-checkout",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8045"
+      ],
+      "files_walked": 400,
+      "findings": 8045,
+      "gate_digest": "blake3:b352c51dbfb65bcae03c8e6f38d229f4951b840499107ea8965c0af4a3dc243a",
+      "head": "fcbcc1ddd8e8e7e49b7a0a25afbdaf867e0ddfba",
+      "prose_strings_read": 20492,
+      "result_digest": "blake3:257e59183dd0c14fb45b773ac7bf07192d210e4cb6a7cfb5dd380961845bacfb",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/orla__asks-who-holds-the-checkout.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "orla/refusal-word-only",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8045"
+      ],
+      "files_walked": 400,
+      "findings": 8045,
+      "gate_digest": "blake3:cc7e51d17b3cb430c0c841f5143ef1d13133f9f9bab8d0c8a6259682d2a9d778",
+      "head": "67c050ece47f22035ace14054430db5f4ccb7791",
+      "prose_strings_read": 20492,
+      "result_digest": "blake3:9a4b201177f7a764c57115347352593f8cc43bd3b49dc0ad9f187304e9e67a38",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/orla__refusal-word-only.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/gate-0040",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8042"
+      ],
+      "files_walked": 400,
+      "findings": 8042,
+      "gate_digest": "blake3:29054c8a8d17c8f6abbe4c545c0826c045faf3872d7ba787471a0527152bcbf9",
+      "head": "88085cef454976e9971844c0bb0f6731f126d294",
+      "prose_strings_read": 20512,
+      "result_digest": "blake3:d32a4878d2a2f0a574b6cfb4e9a267ed120c7d120ca5e80e84508a6ecfff35cd",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__gate-0040.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/wren",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8042"
+      ],
+      "files_walked": 400,
+      "findings": 8042,
+      "gate_digest": "blake3:1fe94ea77e5c2e5c7cfe1136e26cbb778bf42870985118ca06719fedbc2582e9",
+      "head": "a374c91690fe77df320899702cb04d2d825b6110",
+      "prose_strings_read": 20495,
+      "result_digest": "blake3:e73d9e47311325d1be482c1851de7f0e0804bf5d816dc44f037ff2c18fa5069b",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__wren.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "t-prose-0005-registers-and-pin",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8042"
+      ],
+      "files_walked": 400,
+      "findings": 8042,
+      "gate_digest": "blake3:e60d788f7109cebca25f93ae28f2a114c7698d6266140c60d3e0afe976a03445",
+      "head": "8f21fe75389ce070c449f2f05e38e8e51125edb8",
+      "prose_strings_read": 20649,
+      "result_digest": "blake3:7e813a4f8a2ceabfb8a6dd36bf05f0fe75f2e8b0ae36c42df246eed60093f307",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/t-prose-0005-registers-and-pin.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/gate-0043",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8038"
+      ],
+      "files_walked": 400,
+      "findings": 8038,
+      "gate_digest": "blake3:679eb312388f873abbe003c451ceb1ed03e5be935c8c691be391081fe75b4d79",
+      "head": "c47eab1bb3c821a6e45139c385b683e8d08e4583",
+      "prose_strings_read": 20534,
+      "result_digest": "blake3:1e12018ac3a3065080ecf246582e9a1d812f270d9a2b41011ec32aeb6dcd70d3",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__gate-0043.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/gate-0044",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8038"
+      ],
+      "files_walked": 400,
+      "findings": 8038,
+      "gate_digest": "blake3:16ff3e41e71a967e4c517bad06c2aa6c3eb7e89afe1302228de3ffb9c1ba6cb9",
+      "head": "4a670352f51f0a3c22434e0bd3135cf2074686dd",
+      "prose_strings_read": 20534,
+      "result_digest": "blake3:1ff7e48610058b9dfd89e18b55637b5efab5565ac40bcd3b7868242e4547b729",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__gate-0044.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "t-mira-0005-family-mail",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8038"
+      ],
+      "files_walked": 400,
+      "findings": 8038,
+      "gate_digest": "blake3:54724c4add28e168d9231ededc5a89fb1f6cd42e4c442b9af7c8f2c2269acb0a",
+      "head": "3467881a09a053ae17e297c73d1d4c17b527a849",
+      "prose_strings_read": 20495,
+      "result_digest": "blake3:aae7c7c38a5fcede4ab120397588161a29f1dc282b3cfb2ba5d876255af15523",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/t-mira-0005-family-mail.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/gate-0001",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8025"
+      ],
+      "files_walked": 400,
+      "findings": 8025,
+      "gate_digest": "blake3:068c0a6550ac8357378e950d175f3670a1609a9f21a9e6682c9417f1a1738572",
+      "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+      "prose_strings_read": 20610,
+      "result_digest": "blake3:35f604574d2139dd25b3d7e03f8117143414b95b1b1416741f81285a577f5033",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__gate-0001.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/tamsin-door-routes",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8025"
+      ],
+      "files_walked": 400,
+      "findings": 8025,
+      "gate_digest": "blake3:a04eb20eb9b143f4d21de6bc41eb07743bb435d9384b9b070fce966c0001aa68",
+      "head": "22b904f1ce4cfc3adfa3cfc15619c08643ff8aa5",
+      "prose_strings_read": 20610,
+      "result_digest": "blake3:28c6e1f3ab51a08aca43fbd34d7482a3003533fc6f259d6f43f2dbe46d7240bc",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__tamsin-door-routes.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/verity-collab-lifestream-routes",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8025"
+      ],
+      "files_walked": 400,
+      "findings": 8025,
+      "gate_digest": "blake3:068c0a6550ac8357378e950d175f3670a1609a9f21a9e6682c9417f1a1738572",
+      "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+      "prose_strings_read": 20610,
+      "result_digest": "blake3:803272f2f856b3a5eb784aa25e6350a7a0d32ae3d2a57537f919978b97bfcd6a",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__verity-collab-lifestream-routes.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/two-machine-notice",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8022"
+      ],
+      "files_walked": 400,
+      "findings": 8022,
+      "gate_digest": "blake3:f8661b920db0c74d552dfdb2b9da99ab7a679457956623b43c68be9da5a06b70",
+      "head": "d57bea6b8bbe0bd1ce56cc3d01ded67fb221a8fd",
+      "prose_strings_read": 20600,
+      "result_digest": "blake3:68786cfbe6d50f2eb3c3e1728cd6dd2fae155a1f695d8b14968dff54b9665c42",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__two-machine-notice.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/two-machine-receipts",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8022"
+      ],
+      "files_walked": 400,
+      "findings": 8022,
+      "gate_digest": "blake3:dee8366e1228916d4df68d24365129ea7a072a85d9121f6df77ce25590012518",
+      "head": "2db2ebb6ca8d4421700a77d96e54edc46c4af13d",
+      "prose_strings_read": 20600,
+      "result_digest": "blake3:a598369941323cb053bd72ffef5555d4182a3a068c1c04cc89465ff48f99dcb6",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__two-machine-receipts.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/tamsin-scope-nonrepo",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8022"
+      ],
+      "files_walked": 400,
+      "findings": 8022,
+      "gate_digest": "blake3:a0ad1397077fccce09570b764eb70fb64097fd9ea8c1b5a83eff6ed4e62e98c2",
+      "head": "5565e637cba9ccbf4547fd4cd6c561fbcdfe5e1a",
+      "prose_strings_read": 20626,
+      "result_digest": "blake3:3effa682f079df3d18d8efddfee39c7afbc72dc5310d00fffd9ed706a803826d",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__tamsin-scope-nonrepo.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "maren/blockout-gap",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8016"
+      ],
+      "files_walked": 400,
+      "findings": 8016,
+      "gate_digest": "blake3:7fcb52a1c2c4ab1346247f9679e3cef2f926e88c127706a028022a9db0b73aad",
+      "head": "c7b594945a11c66a45cb27949820cf057033b0d8",
+      "prose_strings_read": 21579,
+      "result_digest": "blake3:e121969228acb63e7ff674d8e5b0d3f3327ca587bfa87086c79b81dd48e1f710",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/maren__blockout-gap.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/tamsin",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8008"
+      ],
+      "files_walked": 400,
+      "findings": 8008,
+      "gate_digest": "blake3:6906103a2298701556cbcdabd7d34392be73440446a7e1aa531e73c438208c33",
+      "head": "f8f9d86001a2aed6864396c7122b9e190f275523",
+      "prose_strings_read": 20142,
+      "result_digest": "blake3:5feeeef82def3779798b7d4ae4fdd4fa4a2cd1d8357d330d5e229901c36bab24",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__tamsin.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/nell",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:8003"
+      ],
+      "files_walked": 400,
+      "findings": 8003,
+      "gate_digest": "blake3:b4b51b615838c20942d09442ffe87daa113af89e90f7d2ee7a15358d7511ace8",
+      "head": "1d9fb01099b42c0b44630d2497fe8e7b6be85b46",
+      "prose_strings_read": 20310,
+      "result_digest": "blake3:5a13906008a6f58ebd5d19f6f840c7a74691dde64e5e3b9bd7c9b19179d8e2c0",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__nell.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fbdh-002-desk-session-collab-origin",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7990"
+      ],
+      "files_walked": 400,
+      "findings": 7990,
+      "gate_digest": "blake3:fd7f8b5c3ada2165295f193073b5ac3d181cdcca2d2b1561c7f1e8f7eec2162f",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "prose_strings_read": 20520,
+      "result_digest": "blake3:c6a307797c7c0c4ade222adf18e40ebfa4fe1c68e6d85d4713f6d8af131572b0",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fbdh-002-desk-session-collab-origin.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/orla",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7990"
+      ],
+      "files_walked": 400,
+      "findings": 7990,
+      "gate_digest": "blake3:dd87e2954498f60482a6b78e5b17a97d66131f84eb72385bfbef3028a170df69",
+      "head": "3a1311c8ea477011fc0776759cdc0030744682f5",
+      "prose_strings_read": 20520,
+      "result_digest": "blake3:6fee6084619c2995e4de83b69d616d82a900c8de7817fdfe1ba041cead58ef5f",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__orla.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/orla-office",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7990"
+      ],
+      "files_walked": 400,
+      "findings": 7990,
+      "gate_digest": "blake3:e1d3680e3eef9623c15e67d14cabf99a04404b7eb91fb4c9eb5e63f1a3b11ac4",
+      "head": "d3c4898916da59f7dbcc4b1ec2e252ade8fd807b",
+      "prose_strings_read": 20520,
+      "result_digest": "blake3:27eb2be2bdd929719bceb81dfac7ba1479f4495ab868fa9c9f4d69374b4e1831",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__orla-office.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "perrin/basement-chat-pwa",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7990"
+      ],
+      "files_walked": 400,
+      "findings": 7990,
+      "gate_digest": "blake3:fd7f8b5c3ada2165295f193073b5ac3d181cdcca2d2b1561c7f1e8f7eec2162f",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "prose_strings_read": 20520,
+      "result_digest": "blake3:db0efbe97928fa5912c166743126cd850c80ced4f9b3d0e75456e79ec1ee6d15",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/perrin__basement-chat-pwa.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "rook/hypergrill-1-2",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7990"
+      ],
+      "files_walked": 400,
+      "findings": 7990,
+      "gate_digest": "blake3:fd7f8b5c3ada2165295f193073b5ac3d181cdcca2d2b1561c7f1e8f7eec2162f",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "prose_strings_read": 20520,
+      "result_digest": "blake3:9bb9036cc126fc705a715525fa0d2aa1a7ef36e01fc985cca47aa3c8e1bf1aec",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/rook__hypergrill-1-2.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "orla/t-nell-0001-window",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7985"
+      ],
+      "files_walked": 400,
+      "findings": 7985,
+      "gate_digest": "blake3:8d726ae4aa99e6ef2abaa2324be6ee1652874bc2ef1a19a491009d5093a53e62",
+      "head": "6aa078252936f34428764e286319c16b1b16a700",
+      "prose_strings_read": 20511,
+      "result_digest": "blake3:1fdc605aa127b57f22243c8ec6824476382336d28f2f86e50be8cb5be2a4e802",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/orla__t-nell-0001-window.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/prose-0003",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7976"
+      ],
+      "files_walked": 400,
+      "findings": 7976,
+      "gate_digest": "blake3:3cc84f9736818914198cce83902241d2ef8bf834628e6a1c3abe1ef4ff93691d",
+      "head": "2adf7dbd72d3462ff5cfe73c5d85eb5f3f9ad2f7",
+      "prose_strings_read": 20510,
+      "result_digest": "blake3:90d66f8c924817639926d05a43b1eecf107c1037fc6cbcdfc8ba1cad7de51efc",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__prose-0003.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/T-EMBER-TURN-0001-collab-route",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7942"
+      ],
+      "files_walked": 400,
+      "findings": 7942,
+      "gate_digest": "blake3:b7f41d9a0428b9664ca45299c4d37f716326fe94f93221c7e9550af513c9c0b7",
+      "head": "5838667fd214a4e5ff0d79a18b6eba7a66fd35a2",
+      "prose_strings_read": 20579,
+      "result_digest": "blake3:3204f416e15505f711c4b038ed2c16194e6de33fd5d3478f0ab433c18507696b",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__T-EMBER-TURN-0001-collab-route.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/ember",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7942"
+      ],
+      "files_walked": 400,
+      "findings": 7942,
+      "gate_digest": "blake3:3b405d03a5245537fb162a845e00a6aaeb6c7fefc1954973cface4d0adbf3028",
+      "head": "a518e2f818dcc275b7cc8952e0b07062ba96130e",
+      "prose_strings_read": 20579,
+      "result_digest": "blake3:a36808ad64f4c29c474ce7b1f02c8132c642230ad91f333aa80c0d7cbb44cfa7",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__ember.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/pr60-merge-record",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7900"
+      ],
+      "files_walked": 400,
+      "findings": 7900,
+      "gate_digest": "blake3:bf2709a120d4ed4b76553b32923dd26a92ecac01e9fd47000a23eaa8060f4939",
+      "head": "07e0dfdf744c49b7a9c33441dbd0b41d3adf2c4e",
+      "prose_strings_read": 20764,
+      "result_digest": "blake3:fcac81811db6e6c7c539c8b68d7720345331406b5f373ac527b7f9a5ff15c12e",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__pr60-merge-record.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/prose-0004",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7900"
+      ],
+      "files_walked": 400,
+      "findings": 7900,
+      "gate_digest": "blake3:a8d6343558ca13aef1ddd50e0803e20f0cbd27948c30cdad005cb761179459c4",
+      "head": "1002c9e6103a1082eadfc70a303e707d36b75753",
+      "prose_strings_read": 20764,
+      "result_digest": "blake3:2c94d5dff1d7a1b4a816cf9ebc56f43d7c2bed11dba9e579e61acf9079dc73d1",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__prose-0004.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/tamsin-ci-baseline-repair",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7900"
+      ],
+      "files_walked": 400,
+      "findings": 7900,
+      "gate_digest": "blake3:77b0241e0990495e80df7150bc4abae67b34664e1c3a7695ca00f7a36204d495",
+      "head": "eb2097a302599ffff2a2843f033a87056230fae6",
+      "prose_strings_read": 20764,
+      "result_digest": "blake3:2f40a216fd2e9a5ecb1c89319360997dc27c32a3eedd7939718d2d1eafcad6d3",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__tamsin-ci-baseline-repair.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/tamsin-door-civilian-identity",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7900"
+      ],
+      "files_walked": 400,
+      "findings": 7900,
+      "gate_digest": "blake3:2b6baa8c85c032716573b57341acd39991ff9738f2902cce5215ae27b3a1a8b8",
+      "head": "f3dae7a1275effa4a1dce829174e48621dd90fa4",
+      "prose_strings_read": 20764,
+      "result_digest": "blake3:3e4e4f418929821acf55b274cd24f383f49656f29daffc76486bdf43c52e454e",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__tamsin-door-civilian-identity.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/tamsin-identity-proof",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7900"
+      ],
+      "files_walked": 400,
+      "findings": 7900,
+      "gate_digest": "blake3:04e62a7814379910be772aab9fd3bc99288eac8430d80fb8ce3dce57277d206c",
+      "head": "086d6fe5095a61142cfe5a568012c69d9820622a",
+      "prose_strings_read": 20764,
+      "result_digest": "blake3:b857b52b7d10dd9704dadc97aecaa22f7ea1467d11d0e26abfebd0aebe2c2165",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__tamsin-identity-proof.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/tamsin-roster-maren",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7900"
+      ],
+      "files_walked": 400,
+      "findings": 7900,
+      "gate_digest": "blake3:eccdfd61b949fba80f5f70c5b8dad2714952a156efbf4881e64c8c3fb27b0c92",
+      "head": "b86b416bfbe0d67cd4547d88a4952a4630a37888",
+      "prose_strings_read": 20764,
+      "result_digest": "blake3:1c4db83def468a1a553f2fc49bd78c3227d6d874c9d2d5acdf5d7f9ea9ea78c4",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__tamsin-roster-maren.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "t-mira-0003-pin-prose-gate",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7900"
+      ],
+      "files_walked": 400,
+      "findings": 7900,
+      "gate_digest": "blake3:3e62d43e375662a80e83d42eaac9b71afbafaecb8fef98586ad111727ad8c0a6",
+      "head": "62ce011fd41e55e3bd81a85b3dd0cb24742cfdc4",
+      "prose_strings_read": 20764,
+      "result_digest": "blake3:168971d75e695af2dd7948074f373742c5d85ecb456732aff4445866ab359730",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/t-mira-0003-pin-prose-gate.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "enrichment-civilian-features",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7897"
+      ],
+      "files_walked": 400,
+      "findings": 7897,
+      "gate_digest": "blake3:dfffd4789785feb16186cdf80e6e03b09f77238b65634d9234c3164cb7dc71de",
+      "head": "ccb943308ac01ebe4aa21faffdeb39ca5e7ef4d8",
+      "prose_strings_read": 20785,
+      "result_digest": "blake3:55bb27350509ddc32343139eb9fbf3ff44879bc5f1e81308f096991a92aa9e0b",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/enrichment-civilian-features.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/basement-chat-phone-path",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7897"
+      ],
+      "files_walked": 400,
+      "findings": 7897,
+      "gate_digest": "blake3:dfffd4789785feb16186cdf80e6e03b09f77238b65634d9234c3164cb7dc71de",
+      "head": "ccb943308ac01ebe4aa21faffdeb39ca5e7ef4d8",
+      "prose_strings_read": 20785,
+      "result_digest": "blake3:a49774c2a37329ee7a3e97c14a4d3cdbe8b7c6662f487fa672493fddb15988fd",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__basement-chat-phone-path.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/tamsin-hook-pin",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7897"
+      ],
+      "files_walked": 400,
+      "findings": 7897,
+      "gate_digest": "blake3:048ff2fd7720f67dc0aa588ffbdf1e6dbd350d48a5db562132c746d757e33645",
+      "head": "b4c0c03e82ca932bf7b71fe593ae01da0cf6023f",
+      "prose_strings_read": 20785,
+      "result_digest": "blake3:5375e83913ab8fafb431bdd972659c671e613b73565dd6992a9e01e72a15e690",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__tamsin-hook-pin.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "probe/tamsin-checkout-main",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7897"
+      ],
+      "files_walked": 400,
+      "findings": 7897,
+      "gate_digest": "blake3:e20708fe22ba20ffc495182a918578d8f5dd076582d6c76fe3c4f3e204a2f918",
+      "head": "e5e7f0f8a5b4320d6354405a4571beae04d84bb8",
+      "prose_strings_read": 20785,
+      "result_digest": "blake3:d02729dcf6f4df93e28b3922ab3d2da7d9c18931b7d3b7153de33c0d3873fdfd",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/probe__tamsin-checkout-main.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "skydive-subagent-mcp-access",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7897"
+      ],
+      "files_walked": 400,
+      "findings": 7897,
+      "gate_digest": "blake3:050001e7e3a588fe995d3beb3ddaded0c132869e1c242d5f1fd85c69f463b287",
+      "head": "fa57707c8358f9d7993680ac77848ec576c28203",
+      "prose_strings_read": 20785,
+      "result_digest": "blake3:534cbfd16568cf7a02682709ca31b7af40d276d8dd0912c51727c39d809296bf",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/skydive-subagent-mcp-access.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "skydive-subagent-mcp-access-main",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7897"
+      ],
+      "files_walked": 400,
+      "findings": 7897,
+      "gate_digest": "blake3:68cabb61299dfb5fd8246d337e51ac050d14ded1183627c990548fad7d092c3d",
+      "head": "1175e2c850e25cb3ee082814fa40462bebef1fd8",
+      "prose_strings_read": 20785,
+      "result_digest": "blake3:5ef5e18093bfdaf9c3a2d29c60311909e3ccb141dc9aac13b162cdb76e5c6e9a",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/skydive-subagent-mcp-access-main.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/prose-0014",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7896"
+      ],
+      "files_walked": 400,
+      "findings": 7896,
+      "gate_digest": "blake3:ef16f8933a587d428175e12c4dca7b5d804c5de31e46e06b6d58a8456c8d0113",
+      "head": "22f69987f75d52a5c962f7bbfbd02c497ce1abca",
+      "prose_strings_read": 20524,
+      "result_digest": "blake3:be5841d520b75419cbd046cbdd952cdbe9f48642e9c68b204e39623c80914845",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__prose-0014.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "perrin/basement-chat-incident",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7894"
+      ],
+      "files_walked": 400,
+      "findings": 7894,
+      "gate_digest": "blake3:9d9df36fdadc16c68e7fe1909df594a110fb97e797f5d2de18a384115aa86c6e",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "prose_strings_read": 20768,
+      "result_digest": "blake3:67cddbd5c9d0c307d4304ac01e9d59959b99f04b2a1c7f9f2c0796847ae4e8cb",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/perrin__basement-chat-incident.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "perrin/basement-chat-incident-2",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7894"
+      ],
+      "files_walked": 400,
+      "findings": 7894,
+      "gate_digest": "blake3:9d9df36fdadc16c68e7fe1909df594a110fb97e797f5d2de18a384115aa86c6e",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "prose_strings_read": 20768,
+      "result_digest": "blake3:86adc5565a072f9d89acb415e2839e3adbac6fb319cd5a22eefeb527ef60a68c",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/perrin__basement-chat-incident-2.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "routines-civilian-app",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7894"
+      ],
+      "files_walked": 400,
+      "findings": 7894,
+      "gate_digest": "blake3:9d9df36fdadc16c68e7fe1909df594a110fb97e797f5d2de18a384115aa86c6e",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "prose_strings_read": 20768,
+      "result_digest": "blake3:7255bcb0b5b2e8937ab4c041ed852f4661e3c56ba02b59d15f86294c5e200d80",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/routines-civilian-app.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/office-working-tree",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7888"
+      ],
+      "files_walked": 400,
+      "findings": 7888,
+      "gate_digest": "blake3:0fa2821b1f0f0ed8fe70480e8b26995ca5780d94f50e4e46e4befa5755be9f46",
+      "head": "8af2cce2900e47ccbf29d36f3ef6320a6d4f88df",
+      "prose_strings_read": 20849,
+      "result_digest": "blake3:f9f321af3515b5fb4470f7b611778f49ce52fa1e5dc0a43f9f40868c8ea791b0",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__office-working-tree.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/door-commit-identity",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7885"
+      ],
+      "files_walked": 400,
+      "findings": 7885,
+      "gate_digest": "blake3:3c3e481a75da0fbc68e3b6da6e198626fea44627d68df6449585fb2f21942806",
+      "head": "b85776a9570d837bdb96c98b40d4a2406bcc2844",
+      "prose_strings_read": 20849,
+      "result_digest": "blake3:532297ffc18d8a2e7fb8a015c81b0c17a9a3493d38d8daf1ec041b420155d291",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__door-commit-identity.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/legacy-naming-round-3",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7884"
+      ],
+      "files_walked": 400,
+      "findings": 7884,
+      "gate_digest": "blake3:1abd7571aa3cb9d83fcb5ee8b35cf589d5243669bd4df7e11dc0efcb0e70467a",
+      "head": "af2a556f1c86f8493ec1149b3bafed1239dae1e0",
+      "prose_strings_read": 21693,
+      "result_digest": "blake3:cbe250092a199217ab54bca51bb684de91341fa1878c25fb9ca4e5b215de7eea",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__legacy-naming-round-3.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/office-door-merged",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7882"
+      ],
+      "files_walked": 400,
+      "findings": 7882,
+      "gate_digest": "blake3:d140b541aa960e528c76167ec19d86e61a81621580240fd6f5dc9069d2e3e087",
+      "head": "de91b6233394763d778ceca5e90d9e4f483beb84",
+      "prose_strings_read": 20859,
+      "result_digest": "blake3:aa643547d41724dbe9eebc36b960cddb09977e11770f21f63444117a03beae54",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__office-door-merged.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/office-closeout-record",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7878"
+      ],
+      "files_walked": 400,
+      "findings": 7878,
+      "gate_digest": "blake3:8585a0a4908c8c780697ecf155b62329491f6d2ad56770e822802f169dc52805",
+      "head": "c0fdf454abdfcb726e96f89d5f9ab891301c0d32",
+      "prose_strings_read": 20909,
+      "result_digest": "blake3:4dd0f8590e546330c72d7e551d1253235e2ae990f6e7be67d00a0a1b7a26a4df",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__office-closeout-record.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/cua-family-mcp-halo",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7875"
+      ],
+      "files_walked": 400,
+      "findings": 7875,
+      "gate_digest": "blake3:5ba7efd6747c909c366e0b1a123600ac7e8126bf9da0254323eb238683630f09",
+      "head": "0eae9871cffba201b50015992939391a02ffd345",
+      "prose_strings_read": 20937,
+      "result_digest": "blake3:fb2a0ef4f5fc22a2619207443792be7ab3deb06ab632f74ef816a1cf119c2ba0",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__cua-family-mcp-halo.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/desk-ca-keyusage",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7875"
+      ],
+      "files_walked": 400,
+      "findings": 7875,
+      "gate_digest": "blake3:e3a285d49bb801374918977ed6d0a477f2ffdc49e1ca54e00dfa3fa5abb08534",
+      "head": "79dcb402ce02bac41fce11030e84c14da2932292",
+      "prose_strings_read": 20824,
+      "result_digest": "blake3:c08893c3c9451a58b298c780e82d1336e08db6c68e020c6d54d2753434980da8",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__desk-ca-keyusage.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/office-door-a231",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7875"
+      ],
+      "files_walked": 400,
+      "findings": 7875,
+      "gate_digest": "blake3:0ad772deedb4aa4f94241c07f3dfbd223321fcf83183fef94afda35d610951c0",
+      "head": "a231bf5d40cd9a956eae778c654b918d1235032a",
+      "prose_strings_read": 20937,
+      "result_digest": "blake3:d02b2a1e28b83cefb2c97e2e9b0f5772c09474c5597456b2c115eee793232ca4",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__office-door-a231.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/office-page-cleanup-record",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7875"
+      ],
+      "files_walked": 400,
+      "findings": 7875,
+      "gate_digest": "blake3:1baa8189fec945f047f9069c6a069b3d3fdf4426d568736426e9a223baf74f2d",
+      "head": "f684cb992465852e34b6ef92fe2ac76d6ef7cffc",
+      "prose_strings_read": 20937,
+      "result_digest": "blake3:3311b1235f357fc8d0320e8820d2fad34387cfe15b288e1fbb38ad4dec7022fc",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__office-page-cleanup-record.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/door-selftest-round-1",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7873"
+      ],
+      "files_walked": 400,
+      "findings": 7873,
+      "gate_digest": "blake3:8d46aabc89e60e00dcbd17e1932c0cd31329fb6b0d9b7a5e1bda1264cb461ea3",
+      "head": "390de4c514d32ee89e4b91cad7ac37c992fae571",
+      "prose_strings_read": 22111,
+      "result_digest": "blake3:53e51fd1055bd49ea6829aba7c0fe50d65d3c9a98c83c7a14bf9db143e0a6635",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__door-selftest-round-1.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/marlowe-watch",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7873"
+      ],
+      "files_walked": 400,
+      "findings": 7873,
+      "gate_digest": "blake3:fdf68aa1b4e3c82e77d06b59ec8fc22ffe5f761ccb983d875cda6d7fca7f9ab8",
+      "head": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+      "prose_strings_read": 21629,
+      "result_digest": "blake3:71371f1cc703334fd9657f65f92dbf704ba088f1c6264a4b7c78c2e3753e73e3",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__marlowe-watch.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "sable/digest-chain",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7865"
+      ],
+      "files_walked": 400,
+      "findings": 7865,
+      "gate_digest": "blake3:82b7ac5e193fdfc6b2cab835c13ad440f799d236e578fe0e331075a7c344a134",
+      "head": "584743913554b9af6e361926c09f46b21270a2d4",
+      "prose_strings_read": 21880,
+      "result_digest": "blake3:fe35f9e694f1e1a9cf339853c839be0501295219349ba24339492c33e442aab5",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/sable__digest-chain.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/contour-probes-round-1",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7863"
+      ],
+      "files_walked": 400,
+      "findings": 7863,
+      "gate_digest": "blake3:83cd02f2a93abc5a857fcf8f78b6ded4faea146e911aff4f508b803ad86d2177",
+      "head": "3f0e96e0e9452c9515346df50be434d86d3d983b",
+      "prose_strings_read": 22594,
+      "result_digest": "blake3:24d91bccb2f8e2288abe128ece73aef56b3115bc5a5c4e45b6e32e103f0141df",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__contour-probes-round-1.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/dead-root-act",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7851"
+      ],
+      "files_walked": 400,
+      "findings": 7851,
+      "gate_digest": "blake3:e3fa5a7690394132a92ed14c4e6cab6fc3ada3d7f4079ca1ff3064be9e9f349e",
+      "head": "ddd897714b575b7f74655c15682bc1aac760e876",
+      "prose_strings_read": 23215,
+      "result_digest": "blake3:c15030774b9ac31ce7dd51618863a2102b9b43a8e8d924e7cf871a9e3cf8ecc5",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__dead-root-act.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/legacy-naming-round-2",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7847"
+      ],
+      "files_walked": 400,
+      "findings": 7847,
+      "gate_digest": "blake3:a5f75a4de9484c203e6d06abf0daed891afefba79da9847a4b7901cc63d1a67c",
+      "head": "a1ddebe134ba23f50ad930f60202a6f2cd8b1355",
+      "prose_strings_read": 21534,
+      "result_digest": "blake3:257bd3a961443df70ede5562da415bb098876ff6f328640d75321b52061018cf",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__legacy-naming-round-2.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "sable/legacy-record",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7847"
+      ],
+      "files_walked": 400,
+      "findings": 7847,
+      "gate_digest": "blake3:5d8e50e76196aa2cdece095198158e26803cc18250e0362e9143210b8dd3c22f",
+      "head": "313153f8c873b82b2f12ea01d0885086be7eb584",
+      "prose_strings_read": 21397,
+      "result_digest": "blake3:93951b24dc1ae9d97f71bdba3f5bb6fc773f6a73f918dc0ac10c7b191111fc07",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/sable__legacy-record.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "family/pve-balance-mode",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7841"
+      ],
+      "files_walked": 400,
+      "findings": 7841,
+      "gate_digest": "blake3:24c49e54e4358a2bee6b9a3829f8aa4395ba9c9551292d0d5f3a9f885f154729",
+      "head": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+      "prose_strings_read": 21477,
+      "result_digest": "blake3:b047dcd0fd049ed731d938f63038df64ccc2ebad4056ccb8b303efcfebc0b670",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/family__pve-balance-mode.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "main",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7841"
+      ],
+      "files_walked": 400,
+      "findings": 7841,
+      "gate_digest": "blake3:24c49e54e4358a2bee6b9a3829f8aa4395ba9c9551292d0d5f3a9f885f154729",
+      "head": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+      "prose_strings_read": 21477,
+      "result_digest": "blake3:a62084318c165776351a249cf097f3a97ec51801b9c6a4f56e7ebbcee72f1585",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/main.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/settled-roots-report",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7840"
+      ],
+      "files_walked": 400,
+      "findings": 7840,
+      "gate_digest": "blake3:bc1ebbc1f4b30d521b4efe412f29c1715e0f046b1fa61ad13e3427bdafb98773",
+      "head": "a814616c0592b4f3b70fdf9856c21ddc874aec2d",
+      "prose_strings_read": 23681,
+      "result_digest": "blake3:14f46d22b3475158c83ce0acb5991645e88a6aca8ebd68f379b4b22cedcc1763",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__settled-roots-report.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/marlowe-roster",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7831"
+      ],
+      "files_walked": 400,
+      "findings": 7831,
+      "gate_digest": "blake3:d609d3ec5bc1877d26795448decfb13eead16b3f13274e96b24ffd1bdbc9a081",
+      "head": "b8382b9d45e425eff4d60e1279bf62ce6fd6ca27",
+      "prose_strings_read": 21387,
+      "result_digest": "blake3:d7d1922ed0fa8440228bbd2ca30a0516aad99970a3c839c93df5de9718b6da65",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__marlowe-roster.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/bspt-sweep-mark-helper",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7820"
+      ],
+      "files_walked": 400,
+      "findings": 7820,
+      "gate_digest": "blake3:f8e1a18b66708ccea3f2116955da50b94abee2f5e3cd93bba48ef8d19faf7fb4",
+      "head": "9668dd589ca778c023dd0ef2a67b900943f5f617",
+      "prose_strings_read": 24349,
+      "result_digest": "blake3:74392f639e7924064d35ab5885d1918adc333e1c30ea07e5d3ba22fd2a0f2b89",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__bspt-sweep-mark-helper.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/run-visible-cut",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7810"
+      ],
+      "files_walked": 400,
+      "findings": 7810,
+      "gate_digest": "blake3:eccb7ea3f49c976f309e7e5eeb4c14dbfd7b98bf1662444e603efe21f46df083",
+      "head": "dae8bfdd2edac8055a7ed77ec4b6681a5993cb07",
+      "prose_strings_read": 24792,
+      "result_digest": "blake3:775aac5fe2b4cd5cc1ae2b22754aeb2c0adff3838c01de72e01248d8ed26b85d",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__run-visible-cut.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/status-register",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7810"
+      ],
+      "files_walked": 400,
+      "findings": 7810,
+      "gate_digest": "blake3:171bb2e69491ba4fb9a3d177a32ee6d8a48503f60fd0d49604420d4a2d973c0b",
+      "head": "b95bd4867c00937f841a9b109f04a7bf82cece1d",
+      "prose_strings_read": 24792,
+      "result_digest": "blake3:5c50a648b91bdb6b76a60b0fb1802b03fce86df59bf6037fd7f871e578c9ac80",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__status-register.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/run-cut-visible",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7798"
+      ],
+      "files_walked": 400,
+      "findings": 7798,
+      "gate_digest": "blake3:9d6da5ede08f875b34be2150057ba6d7129562e314121e57aff28b80a16be4f5",
+      "head": "9ea6317aaa44aae540835a6824781c41716e1fa9",
+      "prose_strings_read": 25347,
+      "result_digest": "blake3:5f96d35395573ab234d3f0403a03d83d7ad94f71d2dbc43650fff45a00b99790",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__run-cut-visible.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/perrin-ticket-0016",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7787"
+      ],
+      "files_walked": 400,
+      "findings": 7787,
+      "gate_digest": "blake3:ba628f151240716c049b518b532931502449282c4a2ff6a457de9c6ee5760019",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "prose_strings_read": 22335,
+      "result_digest": "blake3:0e833c871f4131be02a6444bd9a1cf39f1b1d182dc9f13850a41ab14d8e07674",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__perrin-ticket-0016.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/perrin-ticket-0016-open",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7787"
+      ],
+      "files_walked": 400,
+      "findings": 7787,
+      "gate_digest": "blake3:ba628f151240716c049b518b532931502449282c4a2ff6a457de9c6ee5760019",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "prose_strings_read": 22335,
+      "result_digest": "blake3:73172bcf9b22a2dd9a1117f74050bfb81d671019482fd3f5ddaba67aa5117447",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__perrin-ticket-0016-open.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/capture-audit",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7787"
+      ],
+      "files_walked": 400,
+      "findings": 7787,
+      "gate_digest": "blake3:a20e1113c47d408713207a701655e6522d0d33ae0fbd6e9a39333cda1549cbbe",
+      "head": "36640adff913b4f2b3cccedd0bc6ad242d3b7ff6",
+      "prose_strings_read": 26107,
+      "result_digest": "blake3:0b68e8d554cf358c4fba00e95b55389aea513a767a567dfe65f4d47fbf4ea7cd",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__capture-audit.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/answer-shape",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7770"
+      ],
+      "files_walked": 400,
+      "findings": 7770,
+      "gate_digest": "blake3:be51c66d45c7f04439e24f22ca75edab13cf7ca11b10efcd3eb7fee73e5b4cac",
+      "head": "b416de0c7f8adf7cda884f311f1193a42a8bb248",
+      "prose_strings_read": 26810,
+      "result_digest": "blake3:8f8f79c6436a65151f024c706f10be05ca3f38a43c5ac464416a88ca4bad9987",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__answer-shape.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "sable/digest-chain-followup",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7760"
+      ],
+      "files_walked": 400,
+      "findings": 7760,
+      "gate_digest": "blake3:6419bed628959112976782e0c30cbf9480230dac6d0b77c86d057336006801ee",
+      "head": "05cf6cc7b3a32fe73f1135481c82b9405b105a54",
+      "prose_strings_read": 28215,
+      "result_digest": "blake3:d2d1c9d633086ffaff6570754098740dadf7412a7588d26f5d260f96acdd2fe2",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/sable__digest-chain-followup.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/close-loose-ends",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7757"
+      ],
+      "files_walked": 400,
+      "findings": 7757,
+      "gate_digest": "blake3:2186454e5fed237a1f3dcc8d83e8054724d3e52aff40c615c601a20f8440639e",
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "prose_strings_read": 27408,
+      "result_digest": "blake3:dfe8c6dbee8ee6aece97134289c5e7244c008228561fd26532db0b87fb717c1e",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__close-loose-ends.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/stream-across-machines",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7757"
+      ],
+      "files_walked": 400,
+      "findings": 7757,
+      "gate_digest": "blake3:2186454e5fed237a1f3dcc8d83e8054724d3e52aff40c615c601a20f8440639e",
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "prose_strings_read": 27408,
+      "result_digest": "blake3:f15b2d1f8601fc2a758f27bdd79b590417bc876575854ebf1f49ddf77ddd81cd",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__stream-across-machines.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "life/perrin",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7754"
+      ],
+      "files_walked": 400,
+      "findings": 7754,
+      "gate_digest": "blake3:2b15616437fb27553520fe15db36fc636abb8ca24b192e0958865c482c94f37f",
+      "head": "0f828da149db4cf5823a0bae7efc5fe105c2edce",
+      "prose_strings_read": 24237,
+      "result_digest": "blake3:efbaeb4a6aed794bff7b4a33843abf57b23166433f82e0a0c81d7c304b60ac63",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/life__perrin.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/prove-stream-across-machines",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7746"
+      ],
+      "files_walked": 400,
+      "findings": 7746,
+      "gate_digest": "blake3:2367f73ebb7ff6d623dc4870e0ea4d08593ffa160829571cae01922866a69191",
+      "head": "e5821aabcf3f0080e3f898b2e842d26d46d38467",
+      "prose_strings_read": 27969,
+      "result_digest": "blake3:72fdded0b3ce451d4d80c2cf7e49772d76d62747beca09828965abe14228b551",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__prove-stream-across-machines.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/ratholowmew-post",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7742"
+      ],
+      "files_walked": 400,
+      "findings": 7742,
+      "gate_digest": "blake3:151f80789508c64ff998ea8438fcb7aca2d282fbe5ee0358da218050852c6774",
+      "head": "5150c265e42c74b36694171336f5225a9c04e07b",
+      "prose_strings_read": 28028,
+      "result_digest": "blake3:0c17287da5d53418cfae1356eff7ad3f25ee58cd06883ab610075fcbc765edaf",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__ratholowmew-post.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/blob-byte-route",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7716"
+      ],
+      "files_walked": 400,
+      "findings": 7716,
+      "gate_digest": "blake3:3db90f12bb9e3a8e8e7eab44ef0f43893268e5277c01290f2dd6f79c9aec8101",
+      "head": "7c39b3f3d57256b6a0eea3f0ed07057bd2605149",
+      "prose_strings_read": 29302,
+      "result_digest": "blake3:8c92969c44b2d751d48d68eed094274bef01cef43898a7b4fdb442b02917d84c",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__blob-byte-route.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "emb/lifestream-restore",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7702"
+      ],
+      "files_walked": 400,
+      "findings": 7702,
+      "gate_digest": "blake3:47cb9c073700a6d1423d581498831da892a3c5148bb7f53b09149ecfffc42566",
+      "head": "b6efbd1bee8b661b5aae3139205eaad3c9a622ec",
+      "prose_strings_read": 28809,
+      "result_digest": "blake3:6d53a1cbe38290f40a414c5323efb2a4764b949bda36258e31f7de96a5a9de42",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/emb__lifestream-restore.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/door-cone-and-push",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7696"
+      ],
+      "files_walked": 400,
+      "findings": 7696,
+      "gate_digest": "blake3:f319a17280e40eb40bfde4581a05fef938f88a72c0974453da080534c37ece50",
+      "head": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+      "prose_strings_read": 30049,
+      "result_digest": "blake3:e81170d02925928f3e75a7f35a77d0a0d5754f5b82c8cf79b7f7d022aa4dad2d",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__door-cone-and-push.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/remove-declared-tree",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7670"
+      ],
+      "files_walked": 400,
+      "findings": 7670,
+      "gate_digest": "blake3:da1e630a756dc00e440a6969e22b2f597505d6e64d0418943b1161e96ecf467e",
+      "head": "e713deb3b37234a9e25de5727c8cf15bea68732a",
+      "prose_strings_read": 31011,
+      "result_digest": "blake3:2e06d9048eafa83b3fc50755ec8059e87492fb8dc5992f8ad619c980008edd49",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__remove-declared-tree.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/door-wall-routes",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7610"
+      ],
+      "files_walked": 400,
+      "findings": 7610,
+      "gate_digest": "blake3:e7cd529f787a1e0ffb869bd0e4419e82600e601b488d1ade132b5047b6e3b177",
+      "head": "76334e88f2d172ddd454f79fb883750503222fce",
+      "prose_strings_read": 32721,
+      "result_digest": "blake3:3de83ed79182940d4aa14f05cd796b496ac5ebf4eeef52590e604f5fbca29a9d",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__door-wall-routes.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/t41-fixture-locked",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7610"
+      ],
+      "files_walked": 400,
+      "findings": 7610,
+      "gate_digest": "blake3:e7cd529f787a1e0ffb869bd0e4419e82600e601b488d1ade132b5047b6e3b177",
+      "head": "76334e88f2d172ddd454f79fb883750503222fce",
+      "prose_strings_read": 32721,
+      "result_digest": "blake3:7fd9240f8f555433b94581e9815e697cfc4486e0d0d7fdc67695b462ce2a6c4e",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__t41-fixture-locked.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/worktree-remove-route",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7588"
+      ],
+      "files_walked": 400,
+      "findings": 7588,
+      "gate_digest": "blake3:df58d1d47fbae55f626d3bc5d7a0944a8171554f05ed28c8654a71a718e6aaa8",
+      "head": "b831f642a05c49c7045295021a63196e051f40cd",
+      "prose_strings_read": 33709,
+      "result_digest": "blake3:b32f076eb48616e9066b7a9b1ceaad80c85c7102719383c98a4060dd8577a807",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__worktree-remove-route.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "ruan/door-office-register",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7566"
+      ],
+      "files_walked": 400,
+      "findings": 7566,
+      "gate_digest": "blake3:d399561fe6be18f3672d91a3bd15b17822b70c2bda27a70efc12c4c27d02c7da",
+      "head": "61f9a8cb429bf6831bdb80fcc43975a6e088a8f2",
+      "prose_strings_read": 35097,
+      "result_digest": "blake3:3f7fd229f63db29aaf9df26f715a8b8ab188397605095728d1515b5b2e4b00bf",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/ruan__door-office-register.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/tamsin-door-gaps",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:7182"
+      ],
+      "files_walked": 400,
+      "findings": 7182,
+      "gate_digest": "blake3:928af732f88ebdc1c9cd88a67264e05f4a8db185400599ff9aee0e60fa5546ed",
+      "head": "29c1308b5251bb64bd0e8aefd77da7edfa4126e6",
+      "prose_strings_read": 20960,
+      "result_digest": "blake3:5d7ca32ba663a35b4e943a8225aae14b511ce55206ca99b88e7f2c3327fffe5b",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__tamsin-door-gaps.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fix/basement-chat-user-input",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:5220"
+      ],
+      "files_walked": 169,
+      "findings": 5220,
+      "gate_digest": "blake3:ca8a35b92d83af9808b631f326ab0444a1b9641bcf920c172ca014d76b792f35",
+      "head": "74fed71c63b1cb6507f670726ce19cf673ad5e79",
+      "prose_strings_read": 9426,
+      "result_digest": "blake3:6427c9df511cbcb178494a79d82a3962508cf228c332c0f781e43187edbda37c",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fix__basement-chat-user-input.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "fwca-001-a",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:5220"
+      ],
+      "files_walked": 169,
+      "findings": 5220,
+      "gate_digest": "blake3:ca8a35b92d83af9808b631f326ab0444a1b9641bcf920c172ca014d76b792f35",
+      "head": "74fed71c63b1cb6507f670726ce19cf673ad5e79",
+      "prose_strings_read": 9426,
+      "result_digest": "blake3:ecc279aa78e95ebc0178ac2c6a6819169a0719dad7227fef2f615b70c4756813",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/fwca-001-a.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "family/lattice-office",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:3082"
+      ],
+      "files_walked": 116,
+      "findings": 3082,
+      "gate_digest": "blake3:11d149aab715dbb570ce4a5c9f6aa0808ba97bc0689efc0639c29e169a2598d8",
+      "head": "3a4b5a954859f4c260c89a2b21f211ab4621e665",
+      "prose_strings_read": 5240,
+      "result_digest": "blake3:f3d6afb73222ef0d40939508a3af9fde7e75ff89bad29b4e58575e58b17f2a85",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/family__lattice-office.result.json",
+      "state": "refused"
+    },
+    {
+      "branch": "basement-chat-publish",
+      "failed_fields": [
+        "gate:state:refused",
+        "gate:findings:1218"
+      ],
+      "files_walked": 29,
+      "findings": 1218,
+      "gate_digest": "blake3:d0b8b97ac4894f2df5329219ae40d15d1cfc5bfff44ba30f42558950cb2ab035",
+      "head": "2ec5b119d30c0153639df8aeae4493ad4657f441",
+      "prose_strings_read": 2787,
+      "result_digest": "blake3:c7ec8b9e91fffc72c304b21a0ac24400ba35f9832b629a3692d31be5935debec",
+      "result_path": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0008/results/basement-chat-publish.result.json",
+      "state": "refused"
+    }
+  ],
+  "ticket": "T-EMBER-0008"
+}
