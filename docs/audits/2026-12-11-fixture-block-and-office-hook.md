@@ -77,7 +77,7 @@ lines 1 to 80; the rest are in the project section.
 
 The block's own ten largest are `number-unsourced 15`, `no-semicolon 13`,
 `passive-voice 9`, `no-dash 7`, `paragraph-budget 4 5`, `read-aloud: symbol 5`,
-`sentence-budget 25 4`, and `sentence-budget 20`, `21`, `22` and `35` at 3 each.
+`sentence-budget 25 4`. And `sentence-budget 20`, `21`, `22` and `35` at 3 each.
 
 ## After the block alone is exempted
 
@@ -117,7 +117,7 @@ not name it:
 - `fundamentals.json` has the keys `schema`, `decided`, `rules`, `planted`; 14 rules. It has no
   `fixture`, `AGENTS`, `register`, `writer` or `surface` entry. It does not name the block.
 - `inventory.json` names `AGENTS.md` for `deadlock-classic` as a whole file (`registers[0]`), has
-  `[]` for `citadel_compiler`, and has no `registers` key for the three Debian rows. It does not
+  `[]` for `citadel_compiler`. And has no `registers` key for the three Debian rows. It does not
   name the block.
 - The gate has `rewrite` at line 729. It rewrites a text it is given; it does not read or own
   the block.
@@ -133,5 +133,5 @@ can fix.
 ## One line
 
 The evidence supports the recorded fixture exemption, scoped to the block's exact bytes and
-digest; the 119 findings outside the block are project prose and need a writer pass, so a
+digest; the 119 findings outside the block are project prose and need a writer pass. So a
 block rewrite alone cannot make the register green.

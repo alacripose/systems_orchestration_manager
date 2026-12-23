@@ -37,7 +37,7 @@ The digest is BLAKE3 over the register's own bytes, with its `Register digest` l
 - Debian: 3 registers, 0 refused (the local copy is named `AGENTS.md`, so the register canon applies).
 - family total: 264,670 (prior 278,460; the drop is the canon registers and the Debian fixtures).
 
-The sweep hung on the row after `ala_package_designer`; the bounded runner (`projects/prose-audit/sweep_runner.py`) scans one root per process with a 120 s limit, so a slow root is a named row, not a stalled sweep.
+The sweep hung on the row after `ala_package_designer`; the bounded runner (`projects/prose-audit/sweep_runner.py`) scans one root per process with a 120 s limit. So a slow root is a named row, not a stalled sweep.
 
 ## The pushes
 

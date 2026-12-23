@@ -4,7 +4,7 @@ A small, testable answer to the failure recorded in
 `docs/family evidence/The screenshot shows an AI coding agent interface where unparsed tool….md`:
 a harness that scraped tool calls out of free text rendered a raw `[{"type":"json","value":{...}}]`
 frame and its stray closing brace as Thought/Run prose instead of executing or refusing them,
-reasoning text bled into command strings, inline `python -c` probes collided with the payload, and
+reasoning text bled into command strings, inline `python -c` probes collided with the payload. And
 popit-shell `runlogs/` envelope frames leaking into context taught the model the wrong wire format.
 
 | module | responsibility |
@@ -18,7 +18,7 @@ popit-shell `runlogs/` envelope frames leaking into context taught the model the
 ## The family project setup baseline
 
 `setup_baseline.py` reads `app_base.PROJECT_SETUP` — the `popit.project-setup/1` record every app
-package is built against — rather than copying it, and pins the digest the kit was built against.
+package is built against — rather than copying it. And pins the digest the kit was built against.
 A record that moved under the kit is the named refusal `project-setup-stale`; a missing field is
 `project-setup-field-empty:<names>`; an unreadable authority is `project-setup-unreadable:<error>`.
 The reproduction's `project-setup` check holds only when the record reads back with all eight
@@ -38,10 +38,10 @@ program output.
 
 `fixtures/` holds the inputs the evidence file photographed: a leaked `{"type":"json"}` frame with a
 stray brace, thinking text carrying a command, an inline `python -c` probe plus a bulk
-`text.replace(` edit, a malformed JSON call, and a runlog line carrying an envelope frame.
+`text.replace(` edit, a malformed JSON call. And a runlog line carrying an envelope frame.
 
 ## Limits
 
 The kit is a library, not the Freebuff runtime: it proves the parsing, refusal, dispatch and context
-boundary that the evidence file names, and it cannot change how an outer harness renders its own
+boundary that the evidence file names. And it cannot change how an outer harness renders its own
 blocks. Wiring `kit_turn` in place of a scrape is the change an outer harness has to make.

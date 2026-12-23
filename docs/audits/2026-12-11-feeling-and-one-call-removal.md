@@ -7,7 +7,7 @@ Ticket: `tickets/BASEMENT-0004.md`. All paths are under `projects/basement-chat`
 | Part | Where | What it is |
 |---|---|---|
 | the vocabulary | `server/posix/basement_chat_posix.cpp:2713` `static const WheelLabel kWheel[] = {` | 79 labels in 6 families, with the family colour. The comment above it says: "The wheel exactly as agent/wheel.py defines it: 6 families, 6 secondaries each, one tertiary per secondary, with the family colour sampled there." |
-| the lookup | `:2746` `static bool wheel_lookup(const std::string& label, std::string& primary, std::string& hex)` | returns the family and the colour for one label, and false for a word outside the table |
+| the lookup | `:2746` `static bool wheel_lookup(const std::string& label, std::string& primary, std::string& hex)` | returns the family and the colour for one label. And false for a word outside the table |
 | the fields | `:1383` `... civilian TEXT, feeling TEXT, feeling_family TEXT,` and `:1384` `feeling_end TEXT, feeling_end_family TEXT, ...` | four columns on `events`, added to a live database at `:1427` to `:1430` |
 | the row writer | `:2777` `static void store_tool_act(...)` | one shape for every tool row: `label (family) · record` |
 | the event writer | `:3470` `const std::string label = "undeclared";` and `:3471` `const std::string family = "no wheel state declared";` | the event records a state, and records `undeclared` when it has none |
@@ -64,7 +64,7 @@ Its comment also went, including the line "Nothing maps an exit code to a feelin
 | the final answer | stripped a leading state, wrote it to every open event | keeps the words whole |
 | `store_tool_act` callers | passed the parsed label | pass an empty state |
 
-No rule, no limit and no mapping took their place. The wheel table, the lookup, the four fields and the page display stay, and the state they show is the state the event carries.
+No rule, no limit and no mapping took their place. The wheel table, the lookup, the four fields and the page display stay. And the state they show is the state the event carries.
 
 Compile check: `g++ (Debian 14.2.0-19) 14.2.0`, `-O2 -std=c++17 -Wall`, on the live Debian host in `/tmp` only, then deleted. Exit 0. Two warnings, both older than this change: `deepseek_call` and `append_file` are defined and not used. No warning names a site this change touched.
 
@@ -78,7 +78,7 @@ The code never limited the round to one call. It runs every call in the message:
 for (const Jv& call : calls->a) {
 ```
 
-The comment at `:4459` records why: "Every call the model asked for runs, and every call gets its own result message. Refusing the second and later calls was measured on 2026-12-10 as the cause of the narrating turn: a request for three commands was answered \"Sending `date -u` as the first call.\" and the turn closed with one act out of three..."
+The comment at `:4459` records why: "Every call the model asked for runs. And every call gets its own result message. Refusing the second and later calls was measured on 2026-12-10 as the cause of the narrating turn: a request for three commands was answered \"Sending `date -u` as the first call.\" and the turn closed with one act out of three..."
 
 Commit `42bfb18` on 2026-12-10 removed the refusal from the code. The two sentences in the prompt were the last place the limit remained, and both are gone now. A second call in one message runs, and each call gets its own event and its own tool message.
 

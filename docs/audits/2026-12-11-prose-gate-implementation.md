@@ -246,7 +246,7 @@ digest and the three Debian failure rows.
    `reproduce.py`, `setup_baseline.py`, `surface.py` and `toolcalls.py`. The family rule says the
    devkits do not drift; this is a live drift, named by the probe.
 3. **`kit_digest` is stale.** `devkit/PINNED.json` still carries `6a248347…`. The probe checks only
-   that it is present, so a manifest digest that no longer describes the module set passes.
+   that it is present. So a manifest digest that no longer describes the module set passes.
 4. **`devkit_drift.py` labels blake2b as blake3.** The pin was made with blake2b. The probe's `b3()`
    uses `hashlib.blake2b` and prefixes `blake3:`. The digest comparison is consistent; the algorithm
    name is false.

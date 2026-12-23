@@ -1,0 +1,2007 @@
+{
+ "branch": "emb/t-ember-0011-rule-repair",
+ "files": {
+  "AGENTS.md": {
+   "register-digest-mismatch": 1
+  },
+  "devkit/README.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "sentence-budget": 4,
+   "word-choice": 2
+  },
+  "docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md": {
+   "paragraph-budget": 2,
+   "passive-voice": 5,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 12,
+   "word-choice": 1
+  },
+  "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md": {
+   "number-unsourced": 7,
+   "paragraph-budget": 7,
+   "passive-voice": 7,
+   "read-aloud: symbol": 17,
+   "sentence-budget": 15,
+   "voice: you can": 1,
+   "word-choice": 2
+  },
+  "docs/2026-12-01-lattice-answered-archived-history.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 5,
+   "sentence-budget": 9
+  },
+  "docs/2026-12-01-sweep-and-read-aloud-contradiction.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 1,
+   "passive-voice": 5,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 7,
+   "word-choice": 1
+  },
+  "docs/2026-12-01-the-body-can-see-the-desktop.md": {
+   "number-unsourced": 4,
+   "passive-voice": 7,
+   "sentence-budget": 9,
+   "word-choice": 2
+  },
+  "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md": {
+   "no-meta": 1,
+   "number-unsourced": 7,
+   "passive-voice": 11,
+   "read-aloud: symbol": 8,
+   "sentence-budget": 11
+  },
+  "docs/2026-12-01-ui-audit-is-the-desk.md": {
+   "number-unsourced": 5,
+   "passive-voice": 4,
+   "phrase: in order to": 1,
+   "sentence-budget": 13,
+   "word-choice": 1
+  },
+  "docs/2026-12-01-why-the-pinned-press-does-nothing.md": {
+   "no-meta": 4,
+   "number-unsourced": 6,
+   "paragraph-budget": 3,
+   "passive-voice": 29,
+   "phrase: not only": 1,
+   "read-aloud: symbol": 14,
+   "sentence-budget": 41,
+   "word-choice": 2
+  },
+  "docs/2026-12-01-why-the-voice-sounded-bad.md": {
+   "number-unsourced": 11,
+   "paragraph-budget": 7,
+   "passive-voice": 2,
+   "sentence-budget": 10,
+   "word-choice": 1
+  },
+  "docs/2026-12-03-deadlock-forge-bone-masks-and-mapping.md": {
+   "no-meta": 8,
+   "number-unsourced": 55,
+   "paragraph-budget": 11,
+   "passive-voice": 47,
+   "phrase: not only": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 68,
+   "word-choice": 1
+  },
+  "docs/2026-12-07-work-outside-devkit-reconciliation.md": {
+   "no-meta": 2,
+   "number-unsourced": 8,
+   "paragraph-budget": 11,
+   "passive-voice": 26,
+   "sentence-budget": 10,
+   "word-choice": 13
+  },
+  "docs/audits/2026-12-11-block-owner-source.md": {
+   "no-meta": 1,
+   "passive-voice": 3,
+   "sentence-budget": 2
+  },
+  "docs/audits/2026-12-11-civilian-name-denial.md": {
+   "no-meta": 1,
+   "number-unsourced": 36,
+   "paragraph-budget": 8,
+   "passive-voice": 17,
+   "read-aloud: symbol": 9,
+   "sentence-budget": 30,
+   "word-choice": 11
+  },
+  "docs/audits/2026-12-11-civilian-name-retraction.md": {
+   "number-unsourced": 8,
+   "sentence-budget": 2,
+   "word-choice": 3
+  },
+  "docs/audits/2026-12-11-family-register-audit.md": {
+   "no-meta": 4,
+   "number-unsourced": 25,
+   "paragraph-budget": 13,
+   "passive-voice": 20,
+   "sentence-budget": 8,
+   "voice: so you": 1
+  },
+  "docs/audits/2026-12-11-feeling-and-one-call-removal.md": {
+   "number-unsourced": 9,
+   "paragraph-budget": 2,
+   "passive-voice": 4,
+   "read-aloud: symbol": 1,
+   "read-aloud: unbalanced": 2,
+   "sentence-budget": 5,
+   "word-choice": 4
+  },
+  "docs/audits/2026-12-11-fixture-block-and-office-hook.md": {
+   "number-unsourced": 8,
+   "paragraph-budget": 3,
+   "passive-voice": 7,
+   "sentence-budget": 3
+  },
+  "docs/audits/2026-12-11-fixture-canon-and-debian-writer.md": {
+   "no-meta": 1,
+   "number-unsourced": 4,
+   "paragraph-budget": 7,
+   "passive-voice": 16,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 5
+  },
+  "docs/audits/2026-12-11-prose-gate-implementation.md": {
+   "number-unsourced": 13,
+   "paragraph-budget": 13,
+   "passive-voice": 18,
+   "read-aloud: symbol": 26,
+   "sentence-budget": 3
+  },
+  "docs/audits/2026-12-11-prose-hook-debian-and-register.md": {
+   "no-meta": 1,
+   "number-unsourced": 18,
+   "paragraph-budget": 7,
+   "passive-voice": 8,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 14
+  },
+  "docs/audits/2026-12-11-prose-systems-audit.md": {
+   "no-meta": 7,
+   "number-unsourced": 18,
+   "paragraph-budget": 22,
+   "passive-voice": 35,
+   "phrase: not just": 1,
+   "read-aloud: symbol": 30,
+   "sentence-budget": 15,
+   "word-choice": 5
+  },
+  "docs/audits/2026-12-11-register-loss.md": {
+   "no-meta": 5,
+   "number-unsourced": 49,
+   "paragraph-budget": 8,
+   "passive-voice": 29,
+   "read-aloud: symbol": 17,
+   "sentence-budget": 31,
+   "word-choice": 3
+  },
+  "docs/audits/2026-12-11-utterance-drops.md": {
+   "no-meta": 1,
+   "number-unsourced": 26,
+   "paragraph-budget": 3,
+   "passive-voice": 8,
+   "read-aloud: symbol": 2,
+   "read-aloud: unbalanced": 3,
+   "sentence-budget": 7,
+   "word-choice": 3
+  },
+  "docs/audits/2026-12-11-whole-register-canon.md": {
+   "number-unsourced": 14,
+   "passive-voice": 5,
+   "sentence-budget": 6
+  },
+  "docs/devkit-scope.md": {
+   "passive-voice": 6,
+   "sentence-budget": 5,
+   "voice: so you": 1,
+   "word-choice": 1
+  },
+  "evidence/2026-12-11-fixture-rollout.md": {
+   "fixture-digest-mismatch": 1,
+   "number-unsourced": 5,
+   "paragraph-budget": 1,
+   "passive-voice": 5,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 8
+  },
+  "evidence/2026-12-11-fixture-settlement.md": {
+   "number-unsourced": 15,
+   "paragraph-budget": 5,
+   "passive-voice": 8,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 6
+  },
+  "evidence/2026-12-11-provenance-debian-probe.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 2,
+   "passive-voice": 10,
+   "sentence-budget": 10
+  },
+  "evidence/2026-12-11-ratchet-at-the-door.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 4,
+   "passive-voice": 20,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 17
+  },
+  "evidence/2026-12-11-ratchet-ticket-window.md": {
+   "number-unsourced": 10,
+   "paragraph-budget": 1,
+   "passive-voice": 24,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 13
+  },
+  "evidence/2026-12-11-ratchet.md": {
+   "number-unsourced": 2,
+   "passive-voice": 8,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 5
+  },
+  "evidence/2026-12-11-session-archive-read.md": {
+   "number-unsourced": 15,
+   "paragraph-budget": 8,
+   "passive-voice": 10,
+   "sentence-budget": 10
+  },
+  "evidence/2026-12-11-window-door-fix.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 1,
+   "passive-voice": 7,
+   "read-aloud: repeated-word": 1,
+   "sentence-budget": 10
+  },
+  "legacy-devkit/README.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "sentence-budget": 5,
+   "word-choice": 2
+  },
+  "logs/authority/2026-12-12-lane-index-proof.md": {
+   "number-unsourced": 4,
+   "passive-voice": 1,
+   "sentence-budget": 3
+  },
+  "logs/authority/2026-12-12-orla-carrier-field-proof.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 1,
+   "sentence-budget": 1
+  },
+  "logs/investigations/2026-12-08-civilians/CORRECTIVE-WORK.md": {
+   "no-meta": 1,
+   "number-unsourced": 7,
+   "paragraph-budget": 1,
+   "passive-voice": 5,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 10,
+   "word-choice": 1
+  },
+  "logs/investigations/2026-12-08-civilians/README.md": {
+   "number-unsourced": 1,
+   "passive-voice": 5,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 3,
+   "word-choice": 1
+  },
+  "logs/investigations/2026-12-08-civilians/REPORT.md": {
+   "claim-kind-invalid": 18,
+   "evidence-missing": 75,
+   "no-meta": 1,
+   "number-unsourced": 29,
+   "paragraph-budget": 4,
+   "passive-voice": 18,
+   "read-aloud: symbol": 43,
+   "sentence-budget": 26,
+   "word-choice": 18
+  },
+  "logs/investigations/2026-12-08-civilians/RESOLUTION-INGEST-AND-STORE.md": {
+   "number-unsourced": 23,
+   "paragraph-budget": 3,
+   "passive-voice": 18,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 23
+  },
+  "logs/investigations/2026-12-08-civilians/STORE-AND-GATE-BOUNDARY.md": {
+   "number-unsourced": 14,
+   "paragraph-budget": 2,
+   "passive-voice": 8,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 13,
+   "word-choice": 1
+  },
+  "logs/investigations/2026-12-08-civilians/tickets/CIV-2026-12-08-01-register-measured-at-pin.md": {
+   "number-unsourced": 2,
+   "passive-voice": 3,
+   "sentence-budget": 7
+  },
+  "logs/investigations/2026-12-08-civilians/tickets/CIV-2026-12-08-02-memory-identity-conformance.md": {
+   "number-unsourced": 7,
+   "paragraph-budget": 1,
+   "passive-voice": 6,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 4
+  },
+  "logs/investigations/2026-12-08-civilians/tickets/PR-body-register.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 6
+  },
+  "logs/investigations/2026-12-08-civilians/tickets/civilians-store-is-the-debian-game-store.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 1,
+   "passive-voice": 4,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 9,
+   "word-choice": 1
+  },
+  "logs/investigations/2026-12-08-civilians/tickets/java-build-pinned-jdk.md": {
+   "number-unsourced": 1,
+   "passive-voice": 1,
+   "sentence-budget": 8
+  },
+  "logs/investigations/2026-12-08-civilians/tickets/portal-ui-prose-raw-home-paths.md": {
+   "number-unsourced": 6,
+   "passive-voice": 8,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 8
+  },
+  "logs/investigations/2026-12-08-civilians/verdicts-memory-and-identity.md": {
+   "number-unsourced": 19,
+   "paragraph-budget": 3,
+   "passive-voice": 15,
+   "phrase: not just": 1,
+   "read-aloud: symbol": 18,
+   "sentence-budget": 16,
+   "word-choice": 2
+  },
+  "logs/tickets/2026-12-08/forge-model-forge-gate-remediation.md": {
+   "number-unsourced": 8,
+   "passive-voice": 6,
+   "read-aloud: symbol": 11,
+   "sentence-budget": 12,
+   "word-choice": 2
+  },
+  "logs/tickets/2026-12-08/harness-civilian-contract.md": {
+   "number-unsourced": 4,
+   "paragraph-budget": 7,
+   "passive-voice": 14,
+   "read-aloud: symbol": 19,
+   "sentence-budget": 20,
+   "word-choice": 9
+  },
+  "logs/tickets/2026-12-08/landing-writer-llm-ui-smell-register.md": {
+   "number-unsourced": 10,
+   "paragraph-budget": 2,
+   "passive-voice": 7,
+   "read-aloud: symbol": 14,
+   "sentence-budget": 11
+  },
+  "orchestration-devkit/HANDOFF.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 1,
+   "sentence-budget": 1
+  },
+  "orchestration-devkit/README.md": {
+   "paragraph-budget": 6,
+   "passive-voice": 6,
+   "sentence-budget": 9,
+   "word-choice": 2
+  },
+  "orchestration-devkit/evidence/2bb0165d-renders-and-the-probes-were-wrong.md": {
+   "number-unsourced": 11,
+   "paragraph-budget": 3,
+   "passive-voice": 3,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 10,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/34-of-41-interior-eoi-splice.md": {
+   "number-unsourced": 3,
+   "passive-voice": 6,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 4,
+   "word-choice": 2
+  },
+  "orchestration-devkit/evidence/AGENTS-generated.md": {
+   "fixture-digest-mismatch": 1,
+   "number-unsourced": 1
+  },
+  "orchestration-devkit/evidence/COORDINATION.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 1,
+   "passive-voice": 2,
+   "sentence-budget": 4,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/MCP-STREAM.md": {
+   "no-meta": 2,
+   "number-unsourced": 10,
+   "paragraph-budget": 3,
+   "passive-voice": 10,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 14
+  },
+  "orchestration-devkit/evidence/README.md": {
+   "number-unsourced": 4,
+   "paragraph-budget": 3,
+   "passive-voice": 8,
+   "read-aloud: symbol": 8,
+   "sentence-budget": 14,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/agents-a.md": {
+   "fixture-digest-mismatch": 1,
+   "number-unsourced": 1
+  },
+  "orchestration-devkit/evidence/agents-b-live.md": {
+   "fixture-digest-mismatch": 1,
+   "number-unsourced": 1
+  },
+  "orchestration-devkit/evidence/buttons-cannot-be-verified-here.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 1,
+   "passive-voice": 9,
+   "read-aloud: symbol": 10,
+   "sentence-budget": 12,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/buttons-refused-simulate-click-crashes.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 6,
+   "read-aloud: symbol": 8,
+   "sentence-budget": 10,
+   "word-choice": 3
+  },
+  "orchestration-devkit/evidence/buttons-work-measured.md": {
+   "number-unsourced": 8,
+   "paragraph-budget": 1,
+   "passive-voice": 8,
+   "read-aloud: symbol": 20,
+   "sentence-budget": 12,
+   "word-choice": 4
+  },
+  "orchestration-devkit/evidence/corpus-32-of-41-render.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 3,
+   "passive-voice": 4,
+   "phrase: the fact that": 1,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 6
+  },
+  "orchestration-devkit/evidence/corpus-coverage-measured.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 1,
+   "passive-voice": 5,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 8
+  },
+  "orchestration-devkit/evidence/player-fits-large-movies.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 3,
+   "passive-voice": 5,
+   "sentence-budget": 9
+  },
+  "orchestration-devkit/evidence/player-stub-view-2026-12-04.md": {
+   "paragraph-budget": 2,
+   "passive-voice": 1,
+   "read-aloud: spacing": 1,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 15
+  },
+  "orchestration-devkit/evidence/protect-named-and-crate-builds.md": {
+   "number-unsourced": 2,
+   "passive-voice": 8,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 8,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/seq32-revocation-race-closed.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 1,
+   "passive-voice": 7,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 9,
+   "word-choice": 3
+  },
+  "orchestration-devkit/evidence/seq53-frame-signatures-closed.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 6,
+   "passive-voice": 11,
+   "read-aloud: spacing": 1,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 12
+  },
+  "orchestration-devkit/evidence/seven-copies-of-one-scan.md": {
+   "number-unsourced": 1,
+   "passive-voice": 1,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 9,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/stub-view-shows-the-list.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 3,
+   "passive-voice": 5,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 7,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/text-is-read.md": {
+   "no-meta": 2,
+   "number-unsourced": 23,
+   "paragraph-budget": 1,
+   "passive-voice": 11,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 19,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/the-bar-was-too-wide.md": {
+   "number-unsourced": 8,
+   "paragraph-budget": 2,
+   "passive-voice": 5,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 9,
+   "word-choice": 2
+  },
+  "orchestration-devkit/evidence/the-list-is-browsable.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 3,
+   "passive-voice": 2,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 7,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/the-list-scrolls.md": {
+   "paragraph-budget": 2,
+   "passive-voice": 3,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 8,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/the-wheel-is-not-wired.md": {
+   "number-unsourced": 6,
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 6
+  },
+  "orchestration-devkit/evidence/the-wheel-works.md": {
+   "number-unsourced": 1,
+   "passive-voice": 3,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 9,
+   "word-choice": 2
+  },
+  "orchestration-devkit/evidence/the-window-says-what-it-cannot-play.md": {
+   "no-meta": 1,
+   "passive-voice": 6,
+   "phrase: not just": 1,
+   "sentence-budget": 9,
+   "word-choice": 1
+  },
+  "orchestration-devkit/evidence/two-devkit-rules-2026-12-04.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 3,
+   "passive-voice": 8,
+   "read-aloud: repeated-word": 1,
+   "read-aloud: spacing": 1,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 18
+  },
+  "orchestration-devkit/evidence/window-cap-reads-the-screen.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 1,
+   "passive-voice": 4,
+   "read-aloud: spacing": 1,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 9,
+   "word-choice": 2
+  },
+  "orchestration-devkit/future_steps.md": {
+   "number-unsourced": 15,
+   "paragraph-budget": 29,
+   "passive-voice": 18,
+   "phrase: not just": 1,
+   "read-aloud: repeated-word": 1,
+   "read-aloud: spacing": 1,
+   "read-aloud: symbol": 8,
+   "sentence-budget": 54,
+   "word-choice": 5
+  },
+  "orchestration-devkit/xattr-patch/README.md": {
+   "read-aloud: spacing": 1,
+   "voice: you can": 2
+  },
+  "probes/2026-12-08-mod-episode-plan/README.md": {
+   "number-unsourced": 8,
+   "paragraph-budget": 2,
+   "passive-voice": 15,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 10,
+   "word-choice": 1
+  },
+  "probes/2026-12-11-name-fix/README.md": {
+   "number-unsourced": 1
+  },
+  "probes/T-MIRA-0001/renderer-and-asset-record.md": {
+   "number-unsourced": 67,
+   "paragraph-budget": 16,
+   "passive-voice": 23,
+   "read-aloud: symbol": 12,
+   "sentence-budget": 25
+  },
+  "probes/T-MIRA-0002/rebuild-recipe-record.md": {
+   "number-unsourced": 32,
+   "paragraph-budget": 4,
+   "passive-voice": 14,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 9
+  },
+  "probes/T-MIRA-0003/wasm-drift-record.md": {
+   "number-unsourced": 32,
+   "paragraph-budget": 3,
+   "passive-voice": 10,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 10
+  },
+  "probes/scratch/nvdriver-README.md": {
+   "number-unsourced": 46,
+   "paragraph-budget": 2,
+   "passive-voice": 6,
+   "read-aloud: symbol": 75,
+   "sentence-budget": 31,
+   "word-choice": 6
+  },
+  "projects/basement-chat/README.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 1,
+   "passive-voice": 7,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 9
+  },
+  "projects/basement-chat/REQUIREMENTS.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 3,
+   "passive-voice": 15,
+   "read-aloud: symbol": 3,
+   "read-aloud: unbalanced": 2,
+   "sentence-budget": 15,
+   "word-choice": 6
+  },
+  "projects/basement-chat/agreements/AP-BC-001-acceptance.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 3,
+   "passive-voice": 14,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 5,
+   "word-choice": 1
+  },
+  "projects/basement-chat/agreements/AP-BC-001-schedule-4.md": {
+   "no-meta": 2,
+   "number-unsourced": 1,
+   "passive-voice": 20,
+   "phrase: the fact that": 1,
+   "sentence-budget": 24,
+   "word-choice": 15
+  },
+  "projects/basement-chat/agreements/AP-BC-001-v2.0.md": {
+   "no-meta": 5,
+   "number-unsourced": 8,
+   "paragraph-budget": 1,
+   "passive-voice": 69,
+   "sentence-budget": 78,
+   "word-choice": 19
+  },
+  "projects/basement-chat/agreements/CONTRACT-REGISTRY.md": {
+   "number-unsourced": 6,
+   "paragraph-budget": 5,
+   "passive-voice": 20,
+   "read-aloud: symbol": 25,
+   "sentence-budget": 10,
+   "word-choice": 4
+  },
+  "projects/basement-chat/contract/references/gist-llm-ui-smells.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 2,
+   "passive-voice": 4,
+   "phrase: not just": 2,
+   "read-aloud: symbol": 35,
+   "sentence-budget": 15,
+   "voice: you can": 1,
+   "word-choice": 11
+  },
+  "projects/basement-chat/contract/sources/cua-civilian-acceptance.md": {
+   "no-meta": 1,
+   "number-unsourced": 1,
+   "paragraph-budget": 4,
+   "passive-voice": 8,
+   "phrase: not only": 1,
+   "read-aloud: symbol": 26,
+   "sentence-budget": 11,
+   "word-choice": 3
+  },
+  "projects/basement-chat/contract/sources/debian-cua-devkit-AGENTS.md": {
+   "fixture-digest-mismatch": 1
+  },
+  "projects/basement-chat/contract/sources/debian-popit-driver-AGENTS.md": {
+   "fixture-digest-mismatch": 1
+  },
+  "projects/basement-chat/decisions/2026-12-08-r12-memory-planes.md": {
+   "number-unsourced": 7,
+   "paragraph-budget": 2,
+   "passive-voice": 7,
+   "sentence-budget": 7,
+   "word-choice": 1
+  },
+  "projects/basement-chat/deploy/README.md": {
+   "number-unsourced": 7,
+   "paragraph-budget": 1,
+   "passive-voice": 8,
+   "sentence-budget": 7,
+   "word-choice": 4
+  },
+  "projects/basement-chat/docs/CAPABILITY-INVENTORY.md": {
+   "passive-voice": 10,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 4,
+   "word-choice": 3
+  },
+  "projects/basement-chat/logs/2026-12-08-code-mode-and-r11.md": {
+   "number-unsourced": 3,
+   "passive-voice": 5,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 7
+  },
+  "projects/basement-chat/logs/2026-12-08-contract-and-tickets.md": {
+   "number-unsourced": 8,
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 3,
+   "word-choice": 5
+  },
+  "projects/basement-chat/logs/2026-12-08-desktop-bridge-persistence.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 1,
+   "passive-voice": 7,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 4,
+   "word-choice": 3
+  },
+  "projects/basement-chat/logs/2026-12-08-harness-tools-and-the-two-machines.md": {
+   "no-meta": 2,
+   "number-unsourced": 6,
+   "paragraph-budget": 2,
+   "passive-voice": 10,
+   "sentence-budget": 20,
+   "word-choice": 7
+  },
+  "projects/basement-chat/logs/2026-12-08-memory-planes.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 2,
+   "passive-voice": 2,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 4
+  },
+  "projects/basement-chat/logs/2026-12-08-phone-shell.md": {
+   "number-unsourced": 6,
+   "passive-voice": 11,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 11
+  },
+  "projects/basement-chat/logs/2026-12-08-pwa-tool-activity.md": {
+   "number-unsourced": 3,
+   "passive-voice": 10,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 9,
+   "word-choice": 3
+  },
+  "projects/basement-chat/logs/2026-12-08-requirement-register-and-ticket.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 3,
+   "passive-voice": 6,
+   "sentence-budget": 7,
+   "word-choice": 1
+  },
+  "projects/basement-chat/logs/2026-12-08-streaming.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 1,
+   "passive-voice": 4,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 6
+  },
+  "projects/basement-chat/logs/2026-12-08-tools-and-desktop-bridge.md": {
+   "number-unsourced": 10,
+   "paragraph-budget": 2,
+   "passive-voice": 5,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 7,
+   "word-choice": 5
+  },
+  "projects/basement-chat/logs/records/2026-12-08-ap-fb-bc-001-capability-restoration.md": {
+   "number-unsourced": 10,
+   "paragraph-budget": 6,
+   "passive-voice": 19,
+   "read-aloud: symbol": 30,
+   "sentence-budget": 6,
+   "word-choice": 1
+  },
+  "projects/basement-chat/logs/records/2026-12-08-ap-fb-bc-002-availability-and-isolation.md": {
+   "number-unsourced": 6,
+   "paragraph-budget": 2,
+   "passive-voice": 19,
+   "read-aloud: symbol": 20,
+   "sentence-budget": 18,
+   "word-choice": 8
+  },
+  "projects/basement-chat/logs/records/2026-12-08-ap-fb-bc-002-r2-durable-turn-and-self-repair.md": {
+   "number-unsourced": 11,
+   "paragraph-budget": 6,
+   "passive-voice": 14,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 19,
+   "word-choice": 3
+  },
+  "projects/basement-chat/logs/records/2026-12-08-ap-fb-bc-003-observability-and-collaboration.md": {
+   "number-unsourced": 14,
+   "paragraph-budget": 6,
+   "passive-voice": 28,
+   "read-aloud: symbol": 24,
+   "sentence-budget": 27,
+   "word-choice": 10
+  },
+  "projects/basement-chat/logs/records/2026-12-08-civilian-name-feeling-and-truncated-stream.md": {
+   "number-unsourced": 7,
+   "passive-voice": 5,
+   "read-aloud: symbol": 7,
+   "sentence-budget": 8,
+   "word-choice": 2
+  },
+  "projects/basement-chat/probes/2026-12-08-page-conformity.md": {
+   "no-meta": 1,
+   "number-unsourced": 3,
+   "paragraph-budget": 1,
+   "passive-voice": 6,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 6
+  },
+  "projects/basement-chat/probes/2026-12-09-cua-vision-route.md": {
+   "number-unsourced": 13,
+   "paragraph-budget": 5,
+   "passive-voice": 9,
+   "phrase: not just": 1,
+   "sentence-budget": 9,
+   "word-choice": 3
+  },
+  "projects/basement-chat/probes/2026-12-09-image-route-recovery.md": {
+   "number-unsourced": 24,
+   "paragraph-budget": 4,
+   "passive-voice": 1,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 8
+  },
+  "projects/basement-chat/probes/2026-12-09-image-turn-history.md": {
+   "number-unsourced": 16,
+   "paragraph-budget": 2,
+   "passive-voice": 5,
+   "sentence-budget": 12,
+   "word-choice": 4
+  },
+  "projects/basement-chat/probes/2026-12-10-harness-drop.md": {
+   "no-meta": 2,
+   "number-unsourced": 52,
+   "paragraph-budget": 8,
+   "passive-voice": 27,
+   "read-aloud: symbol": 4,
+   "read-aloud: unbalanced": 1,
+   "sentence-budget": 32,
+   "word-choice": 4
+  },
+  "projects/basement-chat/reviews/2026-12-10-collab-gate-review.md": {
+   "number-unsourced": 9,
+   "passive-voice": 6,
+   "sentence-budget": 5
+  },
+  "projects/basement-chat/tickets/T-BASEMENT-0002.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 3
+  },
+  "projects/cua_clientside_control/AGENTS.md": {
+   "register-digest-mismatch": 1
+  },
+  "projects/cua_clientside_control/docs/FAMILY-STACK.md": {
+   "paragraph-budget": 5,
+   "passive-voice": 5,
+   "read-aloud: symbol": 13,
+   "sentence-budget": 5
+  },
+  "projects/cua_clientside_control/docs/FRAMEWORK-REGISTER.md": {
+   "no-meta": 1,
+   "number-unsourced": 3,
+   "paragraph-budget": 1,
+   "passive-voice": 20,
+   "read-aloud: symbol": 10,
+   "sentence-budget": 16,
+   "word-choice": 6
+  },
+  "projects/cua_clientside_control/docs/HALO-CURSOR.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 2,
+   "passive-voice": 4,
+   "phrase: not just": 1,
+   "read-aloud: spacing": 1,
+   "read-aloud: symbol": 7,
+   "sentence-budget": 10
+  },
+  "projects/cua_clientside_control/docs/OWNER-NOTE-SECOND-MIGRATION.md": {
+   "passive-voice": 4,
+   "sentence-budget": 8,
+   "word-choice": 1
+  },
+  "projects/cua_clientside_control/docs/PAGE-ACT.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 3,
+   "passive-voice": 7,
+   "phrase: not just": 1,
+   "sentence-budget": 6
+  },
+  "projects/cua_clientside_control/docs/SHOKADO.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 3
+  },
+  "projects/cua_clientside_control/docs/SOURCE-ACT.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 12,
+   "sentence-budget": 4
+  },
+  "projects/cua_clientside_control/docs/WHY-NOT-FAMILY-BACKED.md": {
+   "number-unsourced": 4,
+   "paragraph-budget": 5,
+   "passive-voice": 12,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 18,
+   "word-choice": 4
+  },
+  "projects/cua_clientside_control/reports/message-for-buffy.md": {
+   "number-unsourced": 14,
+   "paragraph-budget": 3,
+   "passive-voice": 9,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 17,
+   "word-choice": 1
+  },
+  "projects/cua_clientside_control/reports/reply-to-buffy.md": {
+   "number-unsourced": 6,
+   "paragraph-budget": 4,
+   "passive-voice": 13,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 13
+  },
+  "projects/cua_clientside_control/tickets/CLIENTSIDE-1.md": {
+   "passive-voice": 2,
+   "sentence-budget": 4
+  },
+  "projects/cua_clientside_control/tickets/CLIENTSIDE-2.md": {
+   "passive-voice": 3,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 5
+  },
+  "projects/cua_clientside_control/tickets/CLIENTSIDE-3.md": {
+   "number-unsourced": 1,
+   "passive-voice": 2,
+   "sentence-budget": 4
+  },
+  "projects/cua_clientside_control/tickets/CLIENTSIDE-4.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "sentence-budget": 5
+  },
+  "projects/family_radio/AGENTS.md": {
+   "register-digest-mismatch": 1
+  },
+  "projects/family_radio/docs/AUDIO-OUTPUT-PATH.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 8,
+   "word-choice": 1
+  },
+  "projects/family_radio/docs/BUFFY-ANSWERS.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 5,
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "projects/family_radio/docs/BUFFY-HANDOFF.md": {
+   "number-unsourced": 10,
+   "paragraph-budget": 2,
+   "passive-voice": 7,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 15,
+   "voice: you can": 1,
+   "word-choice": 3
+  },
+  "projects/family_radio/docs/BUFFY-MESSAGE-DRAFT.md": {
+   "passive-voice": 14,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 15,
+   "voice: so you": 1
+  },
+  "projects/family_radio/docs/DESIGN.md": {
+   "no-meta": 1,
+   "paragraph-budget": 3,
+   "passive-voice": 23,
+   "read-aloud: symbol": 13,
+   "sentence-budget": 19
+  },
+  "projects/family_radio/docs/INTERLOCK.md": {
+   "passive-voice": 4,
+   "read-aloud: symbol": 10,
+   "sentence-budget": 8
+  },
+  "projects/family_radio/docs/OPEN-QUESTIONS.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 1,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 5
+  },
+  "projects/family_radio/docs/RULING-INTERLOCK.md": {
+   "number-unsourced": 1,
+   "passive-voice": 4,
+   "sentence-budget": 3
+  },
+  "projects/family_radio/docs/VOICE-LAYER.md": {
+   "paragraph-budget": 2,
+   "passive-voice": 7,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 8
+  },
+  "projects/family_radio/tickets/BUFFY-MISSION-PROMPT.md": {
+   "number-unsourced": 9,
+   "paragraph-budget": 2,
+   "passive-voice": 11,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 11,
+   "voice: so you": 1,
+   "voice: you can": 3,
+   "word-choice": 1
+  },
+  "projects/family_radio/tickets/DEVELOPER-FOLLOWUP-COMMIT.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 3,
+   "passive-voice": 5,
+   "read-aloud: symbol": 11,
+   "sentence-budget": 9
+  },
+  "projects/family_radio/tickets/FOLLOWUP-PR-BODY.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 2,
+   "passive-voice": 5,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 5,
+   "word-choice": 1
+  },
+  "projects/family_radio/tickets/LEDGER-LOCK.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 4,
+   "sentence-budget": 8
+  },
+  "projects/family_radio/tickets/POPIT-LEDGER-LOCK.md": {
+   "passive-voice": 1,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 8
+  },
+  "projects/family_radio/tickets/PR-BODY-CORRECTION.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 2,
+   "passive-voice": 5,
+   "phrase: not just": 1,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 8,
+   "word-choice": 3
+  },
+  "projects/family_radio/tickets/PR-BODY-UPDATE.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 9,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 3
+  },
+  "projects/family_radio/tickets/PR-BODY.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 1,
+   "passive-voice": 4,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 9
+  },
+  "projects/nvbridge/AGENTS.md": {
+   "register-digest-mismatch": 1
+  },
+  "projects/nvbridge/README.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 2,
+   "passive-voice": 6,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 10
+  },
+  "projects/nvbridge/docs/ARCHITECTURE.md": {
+   "paragraph-budget": 2,
+   "passive-voice": 5,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 10,
+   "word-choice": 1
+  },
+  "projects/nvbridge/docs/BUILD.md": {
+   "paragraph-budget": 1,
+   "passive-voice": 5,
+   "read-aloud: symbol": 7,
+   "sentence-budget": 5,
+   "word-choice": 1
+  },
+  "projects/nvbridge/docs/GATE4.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 6
+  },
+  "projects/nvbridge/docs/GATES.md": {
+   "number-unsourced": 2,
+   "passive-voice": 5,
+   "read-aloud: symbol": 11,
+   "sentence-budget": 7
+  },
+  "projects/nvbridge/tickets/NVB-0001.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 2,
+   "passive-voice": 8,
+   "read-aloud: symbol": 7,
+   "sentence-budget": 3
+  },
+  "projects/prose-audit/siphon-original.md": {
+   "evidence-missing": 149,
+   "no-meta": 9,
+   "number-unsourced": 25,
+   "passive-voice": 45
+  },
+  "projects/prose-audit/work/bad_blockquote.md": {
+   "word-choice": 2
+  },
+  "projects/prose-audit/work/bad_fixture_block.md": {
+   "fixture-digest-mismatch": 1
+  },
+  "projects/prose-audit/work/bad_table_row.md": {
+   "sentence-budget": 1
+  },
+  "projects/prose-audit/work/banned_word.md": {
+   "word-choice": 2
+  },
+  "projects/prose-audit/work/four_sentence_paragraph.md": {
+   "paragraph-budget": 1
+  },
+  "projects/prose-audit/work/interpolation.md": {
+   "passive-voice": 1
+  },
+  "projects/prose-audit/work/invented_number.md": {
+   "number-unsourced": 1
+  },
+  "projects/prose-audit/work/long_sentence.md": {
+   "sentence-budget": 1
+  },
+  "projects/prose-audit/work/meta_scaffolding.md": {
+   "no-meta": 4
+  },
+  "projects/prose-audit/work/passive_voice.md": {
+   "passive-voice": 3
+  },
+  "projects/prose-audit/work/repeated_word.md": {
+   "read-aloud: repeated-word": 1
+  },
+  "projects/prose-audit/work/unbalanced_bracket.md": {
+   "read-aloud: unbalanced": 1
+  },
+  "projects/prose-audit/work/wrapped_long_sentence.md": {
+   "sentence-budget": 1
+  },
+  "projects/swf-cell-runtime/AGENTS.md": {
+   "register-digest-mismatch": 1
+  },
+  "projects/swf-cell-runtime/README.md": {
+   "number-unsourced": 16,
+   "paragraph-budget": 5,
+   "passive-voice": 8,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 22,
+   "word-choice": 1
+  },
+  "projects/swf-cell-runtime/docs/GATES.md": {
+   "no-meta": 1,
+   "number-unsourced": 12,
+   "paragraph-budget": 6,
+   "passive-voice": 23,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 39
+  },
+  "projects/swf-cell-runtime/reports/157c7a71-was-not-a-regression.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 2,
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 11
+  },
+  "projects/swf-cell-runtime/reports/bounds-probe-withdrawn.md": {
+   "passive-voice": 4,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 9,
+   "word-choice": 2
+  },
+  "projects/swf-cell-runtime/reports/btd5-is-not-a-swf.md": {
+   "number-unsourced": 5,
+   "passive-voice": 2,
+   "read-aloud: symbol": 2,
+   "read-aloud: unbalanced": 1,
+   "sentence-budget": 10
+  },
+  "projects/swf-cell-runtime/reports/corpus-after-moveto-2026-12-04.md": {
+   "number-unsourced": 23,
+   "paragraph-budget": 1,
+   "passive-voice": 2,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 10
+  },
+  "projects/swf-cell-runtime/reports/corpus-baseline-2026-12-04.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 4,
+   "passive-voice": 6,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 12,
+   "word-choice": 1
+  },
+  "projects/swf-cell-runtime/reports/corpus-window-baseline-2026-12-04.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 1,
+   "passive-voice": 1,
+   "read-aloud: symbol": 9,
+   "sentence-budget": 6,
+   "word-choice": 2
+  },
+  "projects/swf-cell-runtime/reports/dangling-bitmap-fills-2026-12-04.md": {
+   "number-unsourced": 10,
+   "paragraph-budget": 1,
+   "passive-voice": 8,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 9
+  },
+  "projects/swf-cell-runtime/reports/fault-files-2026-12-04.md": {
+   "number-unsourced": 31,
+   "paragraph-budget": 1,
+   "passive-voice": 6,
+   "read-aloud: symbol": 8,
+   "sentence-budget": 15,
+   "word-choice": 1
+  },
+  "projects/swf-cell-runtime/reports/film-tool-2026-12-04.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 1,
+   "passive-voice": 8,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 12,
+   "word-choice": 3
+  },
+  "projects/swf-cell-runtime/reports/framerate-fixed-2026-12-04.md": {
+   "number-unsourced": 9,
+   "passive-voice": 2,
+   "read-aloud: spacing": 1,
+   "read-aloud: symbol": 5,
+   "read-aloud: unbalanced": 2,
+   "sentence-budget": 12
+  },
+  "projects/swf-cell-runtime/reports/matrix-align-belongs.md": {
+   "number-unsourced": 5,
+   "passive-voice": 6,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 8
+  },
+  "projects/swf-cell-runtime/reports/message-from-lattice.md": {
+   "number-unsourced": 8,
+   "paragraph-budget": 4,
+   "passive-voice": 5,
+   "sentence-budget": 6
+  },
+  "projects/swf-cell-runtime/reports/message-timeline.md": {
+   "number-unsourced": 2,
+   "passive-voice": 4,
+   "read-aloud: spacing": 1,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 7
+  },
+  "projects/swf-cell-runtime/reports/owner-verdicts-2026-12-04.md": {
+   "paragraph-budget": 4,
+   "passive-voice": 12,
+   "read-aloud: symbol": 13,
+   "sentence-budget": 12,
+   "word-choice": 1
+  },
+  "projects/swf-cell-runtime/reports/owner-window-verdicts-sheet.md": {
+   "number-unsourced": 7,
+   "paragraph-budget": 3,
+   "passive-voice": 3,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 11
+  },
+  "projects/swf-cell-runtime/reports/playback-corpus.md": {
+   "no-meta": 1,
+   "paragraph-budget": 2,
+   "passive-voice": 5,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 13
+  },
+  "projects/swf-cell-runtime/reports/scatter-0a1a-code-comparison.md": {
+   "no-meta": 1,
+   "number-unsourced": 6,
+   "passive-voice": 3,
+   "read-aloud: symbol": 7,
+   "sentence-budget": 11
+  },
+  "projects/swf-cell-runtime/reports/scatter-code-comparison-final.md": {
+   "number-unsourced": 7,
+   "paragraph-budget": 2,
+   "passive-voice": 3,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 10,
+   "word-choice": 1
+  },
+  "projects/swf-cell-runtime/reports/scatter-not-located.md": {
+   "number-unsourced": 7,
+   "paragraph-budget": 3,
+   "passive-voice": 5,
+   "read-aloud: symbol": 9,
+   "sentence-budget": 10,
+   "word-choice": 1
+  },
+  "projects/swf-cell-runtime/reports/sentinel-read-as-measurement.md": {
+   "number-unsourced": 1,
+   "passive-voice": 5,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 6
+  },
+  "projects/swf-cell-runtime/reports/settled-frame-is-not-the-film.md": {
+   "number-unsourced": 4,
+   "passive-voice": 4,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 9,
+   "word-choice": 1
+  },
+  "projects/swf-cell-runtime/reports/still-is-not-a-measurement-0a1a.md": {
+   "number-unsourced": 6,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 10
+  },
+  "projects/swf-cell-runtime/tickets/SWF-0001-playability.md": {
+   "number-unsourced": 10,
+   "paragraph-budget": 2,
+   "passive-voice": 12,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 11
+  },
+  "projects/swf-cell-runtime/tickets/SWF-0002-player-usable.md": {
+   "paragraph-budget": 2,
+   "passive-voice": 6,
+   "read-aloud: symbol": 22,
+   "sentence-budget": 13,
+   "word-choice": 4
+  },
+  "projects/swf-cell-runtime/tickets/SWF-0003-abbreviated-jpeg.md": {
+   "number-unsourced": 6,
+   "paragraph-budget": 1,
+   "passive-voice": 13,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 10
+  },
+  "prompts/2026-12-01-buffy-commons-mission.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 5,
+   "passive-voice": 13,
+   "sentence-budget": 11,
+   "voice: so you": 1,
+   "word-choice": 1
+  },
+  "prompts/2026-12-01-voice-phoneme-e2e.md": {
+   "number-unsourced": 2,
+   "passive-voice": 4,
+   "sentence-budget": 15,
+   "voice: you can": 1,
+   "word-choice": 1
+  },
+  "reports/fwca-001-a/BASEMENT-CHAT-REVIEW.md": {
+   "number-unsourced": 8,
+   "paragraph-budget": 1,
+   "passive-voice": 2,
+   "read-aloud: symbol": 3,
+   "sentence-budget": 5,
+   "word-choice": 2
+  },
+  "reports/fwca-001-a/PROBE-REGISTER-2.md": {
+   "number-unsourced": 8,
+   "paragraph-budget": 5,
+   "passive-voice": 13,
+   "sentence-budget": 7
+  },
+  "reports/fwca-001-a/PROBE-REGISTER.md": {
+   "number-unsourced": 1,
+   "paragraph-budget": 1,
+   "passive-voice": 2,
+   "read-aloud: symbol": 6,
+   "word-choice": 1
+  },
+  "reports/fwca-001-a/README.md": {
+   "number-unsourced": 4,
+   "paragraph-budget": 4,
+   "passive-voice": 8,
+   "read-aloud: symbol": 4,
+   "sentence-budget": 6,
+   "word-choice": 1
+  },
+  "reports/fwca-001-a/RECOVERY.md": {
+   "no-meta": 2,
+   "number-unsourced": 6,
+   "paragraph-budget": 1,
+   "passive-voice": 8,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 8
+  },
+  "reports/fwca-001-a/SOURCES.md": {
+   "passive-voice": 2
+  },
+  "reports/fwca-001-a/STATE-LABEL.md": {
+   "number-unsourced": 8,
+   "paragraph-budget": 5,
+   "passive-voice": 8,
+   "sentence-budget": 6
+  },
+  "tickets/BASEMENT-0001-basement-chat.md": {
+   "number-unsourced": 10,
+   "paragraph-budget": 1,
+   "passive-voice": 14,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 9
+  },
+  "tickets/CLASSIC-0001-landing-page-standards.md": {
+   "number-unsourced": 4,
+   "paragraph-budget": 6,
+   "passive-voice": 6,
+   "word-choice": 1
+  },
+  "tickets/CLASSIC-0002-custom-games-browser.md": {
+   "number-unsourced": 2,
+   "paragraph-budget": 6,
+   "passive-voice": 13,
+   "phrase: not only": 1,
+   "read-aloud: symbol": 1
+  },
+  "tickets/DEVKIT-0001-declared-project-scope.md": {
+   "number-unsourced": 5,
+   "paragraph-budget": 12,
+   "passive-voice": 21,
+   "sentence-budget": 1,
+   "word-choice": 2
+  },
+  "tickets/FIXTURE-0002.md": {
+   "number-unsourced": 1,
+   "sentence-budget": 2
+  },
+  "tickets/FIXTURE-0003.md": {
+   "number-unsourced": 1
+  },
+  "tickets/FIXTURE-0004.md": {
+   "number-unsourced": 1,
+   "sentence-budget": 2
+  },
+  "tickets/GATE-0001.md": {
+   "number-unsourced": 2,
+   "sentence-budget": 4
+  },
+  "tickets/RATCHET-0002.md": {
+   "number-unsourced": 1,
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/RATCHET-0003.md": {
+   "number-unsourced": 1,
+   "passive-voice": 4,
+   "sentence-budget": 1
+  },
+  "tickets/T-BUFFY-0019-legacy-thread-survey.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 5,
+   "passive-voice": 8,
+   "read-aloud: spacing": 1,
+   "read-aloud: symbol": 2
+  },
+  "tickets/T-BUFFY-0020.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 8,
+   "passive-voice": 4,
+   "read-aloud: spacing": 2,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 1
+  },
+  "tickets/T-FORGE-BRIDGE-0001-forge-bridge.md": {
+   "number-unsourced": 3,
+   "paragraph-budget": 2,
+   "passive-voice": 8,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 5
+  },
+  "tickets/T-MIRA-0001.md": {
+   "no-meta": 1,
+   "number-unsourced": 1,
+   "paragraph-budget": 10,
+   "passive-voice": 8,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 11
+  },
+  "tickets/T-MIRA-0002-rebuild-recipe.md": {
+   "no-meta": 1,
+   "number-unsourced": 19,
+   "paragraph-budget": 15,
+   "passive-voice": 23,
+   "read-aloud: symbol": 6,
+   "sentence-budget": 17
+  },
+  "tickets/T-MIRA-0003-wasm-drift.md": {
+   "no-meta": 1,
+   "number-unsourced": 6,
+   "paragraph-budget": 12,
+   "passive-voice": 11,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 15
+  },
+  "tickets/T-RUAN-0002-open-measure.md": {
+   "number-unsourced": 12,
+   "paragraph-budget": 1,
+   "passive-voice": 4,
+   "read-aloud: symbol": 5,
+   "sentence-budget": 4
+  },
+  "tickets/T-RUAN-0003.md": {
+   "number-unsourced": 13,
+   "paragraph-budget": 1,
+   "sentence-budget": 2
+  },
+  "tickets/T-RUAN-0004.md": {
+   "number-unsourced": 9,
+   "paragraph-budget": 1,
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/T-RUAN-0005.md": {
+   "number-unsourced": 4,
+   "passive-voice": 1,
+   "read-aloud: symbol": 2,
+   "sentence-budget": 5
+  },
+  "tickets/VOICE-0001-phoneme-time-e2e.md": {
+   "number-unsourced": 6,
+   "paragraph-budget": 1,
+   "passive-voice": 3,
+   "sentence-budget": 4
+  },
+  "tickets/VOICE-0002-response-unsigned.md": {
+   "number-unsourced": 6,
+   "paragraph-budget": 1,
+   "passive-voice": 8,
+   "sentence-budget": 3
+  },
+  "tickets/archive/35302103-OWNER-1174.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1,
+   "word-choice": 1
+  },
+  "tickets/archive/35302103-OWNER-1175.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1176.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1177.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/35302103-OWNER-1178.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/35302103-OWNER-1179.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1180.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "read-aloud: unbalanced": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1181.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1182.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1183.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1184.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2,
+   "word-choice": 1
+  },
+  "tickets/archive/35302103-OWNER-1185.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1186.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/35302103-OWNER-1187.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/35302103-OWNER-1188.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1189.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1190.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/35302103-OWNER-1191.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/35302103-OWNER-1192.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1193.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1194.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1195.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1196.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1197.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1198.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1199.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/35302103-OWNER-1200.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/35302103-OWNER-1201.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0375.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0376.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0377.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0378.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0379.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0380.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0381.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0382.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0383.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0384.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0385.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0386.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0387.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0388.md": {
+   "passive-voice": 4,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0389.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0390.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0391.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1,
+   "word-choice": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0392.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0393.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0394.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0395.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0396.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0397.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0398.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0399.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0400.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0401.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0402.md": {
+   "passive-voice": 3,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0403.md": {
+   "passive-voice": 2,
+   "phrase: everything you need": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0404.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0405.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0406.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0407.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0408.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1,
+   "word-choice": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0409.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0410.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0411.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0412.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0413.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0414.md": {
+   "passive-voice": 3,
+   "sentence-budget": 1
+  },
+  "tickets/archive/AGENTGODFILES-OWNER-0415.md": {
+   "passive-voice": 3,
+   "sentence-budget": 2
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1283.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1284.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1285.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1286.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1287.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1288.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1289.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1290.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1291.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1292.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1293.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1294.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1295.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1296.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1297.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1298.md": {
+   "passive-voice": 2,
+   "sentence-budget": 2
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1299.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1300.md": {
+   "passive-voice": 2,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1301.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1302.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1303.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1304.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1305.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  },
+  "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1306.md": {
+   "passive-voice": 2,
+   "read-aloud: symbol": 1,
+   "sentence-budget": 1
+  }
+ },
+ "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+ "head": "3ca898b6f07d486c77829026aa524df64bf25c34",
+ "ticket": "T-EMBER-0011"
+}
