@@ -1,0 +1,38 @@
+[
+ {
+  "file": "tickets/T-SABLE-0041.md",
+  "port": 8756,
+  "session_id": "desk-17992-1798048582697",
+  "held": true,
+  "exit": 0,
+  "changed": false,
+  "before_bytes": 6571,
+  "after_bytes": 6571,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
+ },
+ {
+  "file": "probes/T-SABLE-0041/route-record.md",
+  "port": 8756,
+  "session_id": "desk-17992-1798048582697",
+  "held": true,
+  "exit": 0,
+  "changed": false,
+  "before_bytes": 7496,
+  "after_bytes": 7496,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
+ },
+ {
+  "file": "probes/T-SABLE-0041/copyable-page.md",
+  "port": 8756,
+  "session_id": "desk-17992-1798048582697",
+  "held": true,
+  "exit": 0,
+  "changed": false,
+  "before_bytes": 3051,
+  "after_bytes": 3051,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
+ }
+]
