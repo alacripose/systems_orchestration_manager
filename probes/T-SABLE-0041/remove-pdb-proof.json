@@ -1,0 +1,13 @@
+{
+  "bytes": 1724416,
+  "digest": "blake3:dbda53a4e900873628b8533a6eab73572c846cd25d724176c7b91b71c063536a",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\build\\stream-gate-runner.pdb",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\lives\\sable\\build\\stream-gate-runner.pdb|blake3:dbda53a4e900873628b8533a6eab73572c846cd25d724176c7b91b71c063536a|T-SABLE-0041 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "518732c2caf56fbbb4c31099cc907bc94742f3234e75abb60d3ce08c761334ac signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-SABLE-0041 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager"
+}
