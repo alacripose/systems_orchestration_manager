@@ -1,0 +1,2 @@
+desk-door blake3:075801cdcc2073a14fd8d88cbf85eb35ce0bb059c74e62a6a95795bd45a41498
+streaming surface on 127.0.0.1:8780 session_id=desk-4212-1798069883098 (plain-loopback, not tls: frames are signed but the channel is not encrypted; signed frames; ttl 120000ms)
