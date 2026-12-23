@@ -12,3 +12,7 @@
 | `probes/T-SABLE-0037/issue-body.md` | `blake3:9d0ec0b6ed43c997b6146dd9cda8366c4f6f11a8d7c9ab7cbd0133ab848a4448` | Sable (she/her), line `Author:     Sable <sable@family>` | `9d150c3548a8ea37141373dbe9f4499f7427bd6a` on 2026-12-23. Message `T-SABLE-0037: add gate ticket, issue body and record update`. | `1936e5179bd7a913ff04792a0f3442f46e8638b1` on 2026-12-23. T-SABLE-0038 prose rewrite. |
 
 The table proves Sable is the only author on every earlier commit touching the eight files. It proves no identity beyond the commit author line, which is a statement. Line blame at parent `7e0749d8ebe86a8d486d4c600c69e9b90200cc40` refused with code `run-script-subcommand-refused`.
+
+## Dated note 2026-12-23
+
+T-SABLE-0039 application stream gate attempt refused Python with code `python-execution-surface-refused`. The detail line read `F:/Documents/prose-fundamentals/tools/family_prose_gate.py would be an execution surface`. T-SABLE-0040 answered this refusal at `probes/T-SABLE-0040/stream-route-record.md`.

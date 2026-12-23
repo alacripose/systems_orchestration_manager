@@ -55,3 +55,5 @@ GitHub issue #136 opened on 2026-12-23. Sable removed both scratch helpers throu
 The stream gate route refused the Python gate with code `python-execution-surface-refused`. The eight gate files keep unchanged bytes and their T-SABLE-0038 pass.
 
 Sable changed no prose in those eight files. The new ticket, issue body and record stay outside the fixed eight-file scope.
+
+Dated refusal note sits in `probes/T-SABLE-0039/attribution-record.md`.

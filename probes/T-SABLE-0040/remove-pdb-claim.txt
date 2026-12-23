@@ -1,0 +1,1 @@
+No removal claim applies. The PDB stays in the shared build folder.
