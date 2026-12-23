@@ -36,6 +36,7 @@ mod reach;
 mod merge_gate;
 mod tree_remove;
 mod count_objects;
+mod worktree_remove;
 mod tls;
 mod page;
 // The three verbs the door was missing: ticket, issue and server.
@@ -200,6 +201,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(cone_add_selftest());
     rows.extend(push_selftest());
     rows.extend(count_objects::selftest());
+    rows.extend(worktree_remove::selftest());
     rows.extend(tree_remove::declared_selftest());
     rows.push((act::refresh_program("build-family", "", "").get("refusal").and_then(|value| value.as_str()).map(|code| code.starts_with("act-not-ticketed")).unwrap_or(false), "program-refresh-needs-a-ticket", "the refresh route refuses an unticketed call".to_string()));
     // GATE-0040: the two verbs the door was missing, each refusal proved by calling the verb.
@@ -417,7 +419,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 75] = [
+      const ARM_NAMES: [&str; 76] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "cone-add", "count-objects", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
@@ -425,7 +427,7 @@ pub(crate) fn utc_now_iso() -> String {
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
     "remove-declared-tree", "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
-    "write",
+    "worktree-remove", "write",
 ];
 
 // A check that can be skipped is a check that will be skipped, so the disagreement is a compile error. The const
@@ -511,7 +513,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 75] = [
+      const VERBS: [&str; 76] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -519,7 +521,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // The rename routes, named here as well as in the match arms. Measured 2026-12-13: a verb built in the arms
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
     "cone-add", "count-objects", "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
-    "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "reach",
+    "drift", "life", "cua", "index-reset", "worktree", "worktree-remove", "push", "run-log", "reach",
     // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
     "merge",
     // Measured 2026-12-13: the arm at `Some("language")` answered while the list did not name it, so the word the
@@ -1173,6 +1175,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("cone-add", &["--branch", "--directory", "--dir", "--path", "--worktree", "--root", "--ticket"]),
     ("push", &["--branch", "--ticket", "--remote", "--force", "--force-with-lease", "--tag", "--path", "--life", "--dry-run"]),
     ("count-objects", &["--path", "--ticket", "--remote"]),
+    ("worktree-remove", &["--path", "--branch", "--ticket"]),
     ("remove-declared-tree", &["--path", "--ticket", "--proof"]),
 ];
 
@@ -1207,6 +1210,8 @@ fn flags_selftest() -> Vec<(bool, &'static str, String)> {
     let dry_run = refused(&["push", "--dry-run", "--branch", "x"]);
     let push_bogus = refused(&["push", "--bogus"]);
     let objects_ok = refused(&["count-objects", "--path", "x", "--remote", "origin"]);
+    let worktree_remove_ok = refused(&["worktree-remove", "--path", "x", "--branch", "b", "--ticket", "T"]);
+    let worktree_remove_bogus = refused(&["worktree-remove", "--bogus"]);
     rows.push((
         declared_offset.is_none()
             && bogus_on_read == Some(("--bogus".to_string(), "read".to_string()))
@@ -1214,10 +1219,12 @@ fn flags_selftest() -> Vec<(bool, &'static str, String)> {
             && undeclared_route.is_none()
             && dry_run.is_none()
             && push_bogus == Some(("--bogus".to_string(), "push".to_string()))
-            && objects_ok.is_none(),
+            && objects_ok.is_none()
+            && worktree_remove_ok.is_none()
+            && worktree_remove_bogus == Some(("--bogus".to_string(), "worktree-remove".to_string())),
         "a-flag-a-route-does-not-take-is-refused",
         format!(
-            "read --offset/--limit {declared_offset:?}, read --bogus {bogus_on_read:?}, list --offset {offset_on_list:?}, push --dry-run {dry_run:?}, push --bogus {push_bogus:?}, count-objects {objects_ok:?}, selftest --bogus {undeclared_route:?} (a route not in the table is not narrowed)"
+            "read --offset/--limit {declared_offset:?}, read --bogus {bogus_on_read:?}, list --offset {offset_on_list:?}, push --dry-run {dry_run:?}, push --bogus {push_bogus:?}, count-objects {objects_ok:?}, worktree-remove {worktree_remove_ok:?}, worktree-remove --bogus {worktree_remove_bogus:?}, selftest --bogus {undeclared_route:?} (a route not in the table is not narrowed)"
         ),
     ));
     // **The assertion is an identity.** A probe file is written, hashed, put through the route's own decision
@@ -3714,6 +3721,25 @@ fn main() {
                 std::process::exit(2);
             }
             let answer = act::remove_with_proof(&path, &ticket, &proof);
+            println!("{}", crate::answer_shape::pretty(&answer));
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
+        Some("worktree-remove") => {
+            let mut path = String::new();
+            let mut branch = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            let answer = worktree_remove::worktree_remove(&path, &branch, &ticket);
             println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
