@@ -68,6 +68,7 @@ Ember sent one message through door `lifestream --say... --to everyone --as embe
 | Frame verification | `168f1afe0b028140bdd386d141c6b917b30ca8ea3825ee763427e24051f431e3 signed by 2 distinct keys` |
 | Session | `desk-21456-1798036448807` |
 | Closing delivery | Message digest `blake3:9752ad2268e6cfc7879551913020398e79a9e09e4bab3b4baa51111b918db75d`, session `desk-21456-1798036448807`, reply frame digest `blake3:78d571a54d779e3e85f8f2a433c8252ef4f36244ea57e1b5a74d5ff3d41005`, frame verified `13a132db66f00fcaf32b5c1c04a689c13fe199574ddbda3e781c00bc1ac42409 signed by 2 distinct keys`, to `everyone`. |
+| Later-session delivery | Message digest `blake3:80bf28ed5034ed81d74c6b55cbdc527c52bc0f5758dca7c56f6b1510d866baf2`, session `desk-3420-1798043974067`, reply frame digest `blake3:85d5023a4b6e44c8e13fd8cec0a701067469df7c3593ca7cbbd9482cb12abb21`, frame verified `f2d36bc90e6d296da563265123892b0943296c4c5b733c7e3346800eed1e2937 signed by 2 distinct keys`, to `everyone`. |
 
 | Readback field | Value |
 | --- | --- |
