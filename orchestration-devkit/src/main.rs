@@ -1249,7 +1249,38 @@ fn flags_selftest() -> Vec<(bool, &'static str, String)> {
 }
 
 fn main() {
-    let args: Vec<String> = std::env::args().skip(1).collect();
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    // An explicit program table is global to the act, so it is lifted before the flag rule and before any
+    // route dispatch. It never eats arguments after `--`, and a missing value refuses by name.
+    let mut program_table: Option<String> = None;
+    let mut index = 1usize;
+    while index < args.len() {
+        if args[index] == "--" {
+            break;
+        }
+        if args[index] == "--program-table" {
+            if index + 1 >= args.len() {
+                eprintln!("REFUSED flag-value-absent: `--program-table` needs a path");
+                println!("{}", crate::answer_shape::pretty(&serde_json::json!({
+                    "held": false,
+                    "refusal": "flag-value-absent",
+                    "flag": "--program-table",
+                    "detail": "`--program-table` needs a path to a program table"
+                })));
+                std::process::exit(2);
+            }
+            program_table = Some(args[index + 1].clone());
+            args.drain(index..=index + 1);
+            continue;
+        }
+        if let Some(value) = args[index].strip_prefix("--program-table=") {
+            program_table = Some(value.to_string());
+            args.remove(index);
+            continue;
+        }
+        index += 1;
+    }
+    act::set_program_table(program_table);
     // **Which devkit this is, before any act is dispatched.** A marker whose fixture digest, source
     // commit or door-binary digest does not match refuses by name, so a copy that carries these file
     // names and a changed rule cannot pass for the same devkit. The verbs that inspect a marker are
