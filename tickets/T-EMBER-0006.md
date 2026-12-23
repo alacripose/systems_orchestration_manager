@@ -81,6 +81,7 @@ Ember sent one message through door `lifestream --say... --to everyone --as embe
 | Frame verification | `168f1afe0b028140bdd386d141c6b917b30ca8ea3825ee763427e24051f431e3 signed by 2 distinct keys` |
 | Readback frame | `blake3:c59274059f6e78aa3a1d64f8b4651e10e3e4caf1c8cff4823150999f2ae45c1a`, session `desk-21456-1798036448807`, signers `2`, body held true. |
 | Readback row | matches send true, digest `blake3:d33b79de3295dd5b8ded9e66fcc1f584f81cab193f43103cf1bb0207bfa56183`. |
+| Closing delivery | Message digest `blake3:9752ad2268e6cfc7879551913020398e79a9e09e4bab3b4baa51111b918db75d`, session `desk-21456-1798036448807`, reply frame digest `blake3:78d571a54d779e3e85f8f2a433c8252ef4f36244ea57e1b5a74d5ff3d41005`, frame verified `13a132db66f00fcaf32b5c1c04a689c13fe199574ddbda3e781c00bc1ac42409 signed by 2 distinct keys`, to `everyone`. |
 
 ## Six: prose and pinned gate
 
@@ -94,6 +95,7 @@ Ember ran the family writer through the door `script` route on the issue body, t
 | Files walked | 4 |
 | Prose strings read | `339` |
 | Floor | 1 |
+| Head at run time | `4d4c6cc6c7ae921b084651007d49539ed7d7e192` |
 | Output | `probes/T-EMBER-0006/gate.json` |
 
 ## Seven: outcome
@@ -101,3 +103,10 @@ Ember ran the family writer through the door `script` route on the issue body, t
 One signed delivery landed on the stream. No public post ran. Ala needs to do nothing.
 
 The relay task runs and the stream answers. The refreshed marker serves the disabled task `TamsinDoorStream`.
+
+## Eight: follow-up rows
+
+| Act | Value |
+| --- | --- |
+| Issue | Issue body matches the gate-clean copy `blake3:dd321afddd095a81228abc3b6682b99d86cd614e16e8d7acb366c745a6e2dff8`. Ember added one comment after the Buffy stop at `https://github.com/alacripose/systems_orchestration_manager/issues/132#issuecomment-7998680403`. |
+| Authority rows | `logs/authority/2026-12-23-ember-collision-stream.jsonl` digest `blake3:b50075b7119941641b6b7dd39ac1689404cba462fbfdfed194de904e1fc27adb` and `logs/authority/2026-12-23-ember-breach-read.jsonl` digest `blake3:3f0f6a759f12e7e5495c2c781c72c204b9fe276d17774b6b6ed1821e6d2d0918`. |

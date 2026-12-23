@@ -1,0 +1,12 @@
+{
+  "claim": "prose-run|F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0007/prose_runner.py|blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8|T-EMBER-0007|pass|tickets/T-EMBER-0007.md=blake3:e59f2ed0d6788068926f2d251f276e1a51d8f9fc2895d4144a5b53e7a5ca17d7|probes/T-EMBER-0007/issue-body.md=blake3:157bcb4ae6c45035eee4c2c000795917969bd376f57c9f6effab935d54269a69",
+  "digest": "611605ad5307fa46284f580f1d6a0ae527ab2fd41ca9780ddfe759f883a77ec9",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "be74fe736ef3ca1707e0b39b69da8af54ad7af8825b41b83c018d53da1802a54a4df57677ddb701263f58b96815e133fa4073580cbc8c8ffe43b0858fea2d50c",
+    "51f8022db7dadd160a1ea2f6ee9b933e574dc9a6877115f56b2977fe608f314c339aadf0ffae1fa1df9bd54b1d5fd653312899b8f2a57f454f1f8f4f6459500c"
+  ]
+}

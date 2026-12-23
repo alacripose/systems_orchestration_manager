@@ -1,0 +1,20 @@
+{
+  "claim": "prose-run|F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0007/prose_runner.py|blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8|T-EMBER-0007|fields|tickets/T-EMBER-0007.md=blake3:e59f2ed0d6788068926f2d251f276e1a51d8f9fc2895d4144a5b53e7a5ca17d7|probes/T-EMBER-0007/issue-body.md=blake3:0000000000000000000000000000000000000000000000000000000000000000",
+  "failed_fields": [
+    "file:probes/T-EMBER-0007/missing.md:missing",
+    "file:probes/T-EMBER-0007/issue-body.md:digest-moved"
+  ],
+  "files": {},
+  "files_walked": 0,
+  "findings": 0,
+  "floor": 1,
+  "gate_digest": "",
+  "head_at_run_time": "4d4c6cc6c7ae921b084651007d49539ed7d7e192",
+  "pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "program_digest": "blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8",
+  "prose_strings_read": 0,
+  "receipt_digest": "blake3:2af876dd119ad1fcce5c636004e56876b9ea6f93333b0b7730b69feb690f6c82",
+  "run": "fields",
+  "state": "refused",
+  "ticket": "T-EMBER-0007"
+}

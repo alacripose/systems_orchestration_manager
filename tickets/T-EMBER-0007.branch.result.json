@@ -1,0 +1,41 @@
+{
+  "claim": "prose-run|F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0007/prose_runner.py|blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8|T-EMBER-0007|branch|tickets/T-EMBER-0007.md=blake3:6f8493936c24cc00280b22356ec8e757a35b0ea48f55cb2a63c45b0db3197a79|probes/T-EMBER-0007/issue-body.md=blake3:157bcb4ae6c45035eee4c2c000795917969bd376f57c9f6effab935d54269a69|docs/ember/2026-12-23-prose-runner.md=blake3:359bba1d159dd7d8bf12a65b89c8e0f479b75b8dbe35f3e8fc3cfcd6d58ba434|tickets/T-EMBER-0006.md=blake3:1a03877b705a3bbbf53d17544b259d8830e086a3132245821d472bd5c59b8404|docs/ember/2026-12-23-lifestream-relay.md=blake3:3d262c2236fe062db4203963d4b9800b11e4b78bda33f3b728ea782726e56222|probes/T-EMBER-0006/evidence.md=blake3:fb7391226311bade35dfe648d7bbd26f5fb198504490a175a5f714dd3dc8aa12",
+  "failed_fields": [],
+  "files": {
+    "docs/ember/2026-12-23-lifestream-relay.md": "blake3:3d262c2236fe062db4203963d4b9800b11e4b78bda33f3b728ea782726e56222",
+    "docs/ember/2026-12-23-prose-runner.md": "blake3:359bba1d159dd7d8bf12a65b89c8e0f479b75b8dbe35f3e8fc3cfcd6d58ba434",
+    "probes/T-EMBER-0006/evidence.md": "blake3:fb7391226311bade35dfe648d7bbd26f5fb198504490a175a5f714dd3dc8aa12",
+    "probes/T-EMBER-0007/issue-body.md": "blake3:157bcb4ae6c45035eee4c2c000795917969bd376f57c9f6effab935d54269a69",
+    "tickets/T-EMBER-0006.md": "blake3:1a03877b705a3bbbf53d17544b259d8830e086a3132245821d472bd5c59b8404",
+    "tickets/T-EMBER-0007.md": "blake3:6f8493936c24cc00280b22356ec8e757a35b0ea48f55cb2a63c45b0db3197a79"
+  },
+  "files_walked": 6,
+  "findings": 0,
+  "floor": 1,
+  "gate": {
+    "capped": false,
+    "code": "",
+    "copy_strings": 0,
+    "files": 6,
+    "findings": 0,
+    "floor": 1,
+    "partial": false,
+    "prose_files": 6,
+    "prose_strings": 593,
+    "root": "/mnt/f/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0007/stage/branch",
+    "sample": [],
+    "skipped_large": 0,
+    "state": "pass"
+  },
+  "gate_digest": "blake3:7864cf2da21aabd17c73fa9121280b32543f1934d54ae6bad440a1b43c3bebbe",
+  "head_at_run_time": "4d4c6cc6c7ae921b084651007d49539ed7d7e192",
+  "pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "program_digest": "blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8",
+  "prose_strings_read": 593,
+  "receipt_digest": "blake3:9a97fda4555961379c1b8781dbe0aa5e2314bfe38b6db75e58f3ab06675e4c1b",
+  "result_claim": "prose-run-result|F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/tickets/T-EMBER-0007.branch.result.json|blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8|T-EMBER-0007|branch|docs/ember/2026-12-23-lifestream-relay.md=blake3:3d262c2236fe062db4203963d4b9800b11e4b78bda33f3b728ea782726e56222|docs/ember/2026-12-23-prose-runner.md=blake3:359bba1d159dd7d8bf12a65b89c8e0f479b75b8dbe35f3e8fc3cfcd6d58ba434|probes/T-EMBER-0006/evidence.md=blake3:fb7391226311bade35dfe648d7bbd26f5fb198504490a175a5f714dd3dc8aa12|probes/T-EMBER-0007/issue-body.md=blake3:157bcb4ae6c45035eee4c2c000795917969bd376f57c9f6effab935d54269a69|tickets/T-EMBER-0006.md=blake3:1a03877b705a3bbbf53d17544b259d8830e086a3132245821d472bd5c59b8404|tickets/T-EMBER-0007.md=blake3:6f8493936c24cc00280b22356ec8e757a35b0ea48f55cb2a63c45b0db3197a79",
+  "run": "branch",
+  "state": "pass",
+  "ticket": "T-EMBER-0007",
+  "writer_changed": []
+}

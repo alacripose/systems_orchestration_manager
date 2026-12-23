@@ -1,0 +1,52 @@
+{
+  "claim": "prose-run|F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0007/prose_runner.py|blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8|T-EMBER-0007|refuse|probes/T-EMBER-0007/refuse-sample.md=blake3:e0abedd68ce8eef48a6daa94b22030612f0ee5d51709e96656145ca81b59bf0b",
+  "failed_fields": [
+    "gate:state:refused",
+    "gate:findings:2"
+  ],
+  "files": {
+    "probes/T-EMBER-0007/refuse-sample.md": "blake3:e0abedd68ce8eef48a6daa94b22030612f0ee5d51709e96656145ca81b59bf0b"
+  },
+  "files_walked": 1,
+  "findings": 2,
+  "floor": 1,
+  "gate": {
+    "capped": false,
+    "code": "prose-refused",
+    "copy_strings": 0,
+    "files": 1,
+    "findings": 2,
+    "floor": 1,
+    "partial": false,
+    "prose_files": 1,
+    "prose_strings": 2,
+    "root": "/mnt/f/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0007/stage/refuse",
+    "sample": [
+      {
+        "code": "word: robust",
+        "detail": "This robust sentence carries a banned word and this second sentence is",
+        "file": "probes/T-EMBER-0007/refuse-sample.md",
+        "line": 3
+      },
+      {
+        "code": "sentence-budget 25",
+        "detail": "This robust sentence carries a banned word and this second sentence is",
+        "file": "probes/T-EMBER-0007/refuse-sample.md",
+        "line": 3
+      }
+    ],
+    "skipped_large": 0,
+    "state": "refused"
+  },
+  "gate_digest": "blake3:3fb47e43ee18c772c14a0bacdf90aaf0283187c6e2ad2bb9de0b354768a35f33",
+  "head_at_run_time": "4d4c6cc6c7ae921b084651007d49539ed7d7e192",
+  "pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "program_digest": "blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8",
+  "prose_strings_read": 2,
+  "receipt_digest": "blake3:e6a661f15dd86aa5738a0d18c2bc86397e715063afd14a3d03b9156257f3767f",
+  "result_claim": "prose-run-result|F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/tickets/T-EMBER-0007.refuse.result.json|blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8|T-EMBER-0007|refuse|probes/T-EMBER-0007/refuse-sample.md=blake3:e0abedd68ce8eef48a6daa94b22030612f0ee5d51709e96656145ca81b59bf0b",
+  "run": "refuse",
+  "state": "refused",
+  "ticket": "T-EMBER-0007",
+  "writer_changed": []
+}

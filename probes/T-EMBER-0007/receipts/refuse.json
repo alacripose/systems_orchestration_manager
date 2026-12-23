@@ -1,0 +1,12 @@
+{
+  "claim": "prose-run|F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0007/prose_runner.py|blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8|T-EMBER-0007|refuse|probes/T-EMBER-0007/refuse-sample.md=blake3:e0abedd68ce8eef48a6daa94b22030612f0ee5d51709e96656145ca81b59bf0b",
+  "digest": "a09abbad68dc329c03a08e2f5e2ba43b937daf7337f311af47737d28996eb727",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "a3b720fdd749aae32efd4ef48fab14d32449a5e4767540c7169ed90bf3e47f91ed01896fd26826b80aa821e07d791b54bdbcfcf8e2f9ade9e5c9cbd74f066d04",
+    "3439c9d5424848cbc18e4a5f1462c1e39fee6d59ba5385b98de8506fd6ed7a88505dbbc7686dfa1df8ad2b1bb1beb2ba7aa0b7e990023afd67092f53fb0b8a0f"
+  ]
+}

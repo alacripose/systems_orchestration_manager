@@ -1,0 +1,12 @@
+{
+  "claim": "prose-run|F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0007/prose_runner.py|blake3:47f05ece22a0fb704ce18a70cafc4072652bbc33cc384e8339812a69813e13c8|T-EMBER-0007|branch|tickets/T-EMBER-0007.md=blake3:6f8493936c24cc00280b22356ec8e757a35b0ea48f55cb2a63c45b0db3197a79|probes/T-EMBER-0007/issue-body.md=blake3:157bcb4ae6c45035eee4c2c000795917969bd376f57c9f6effab935d54269a69|docs/ember/2026-12-23-prose-runner.md=blake3:359bba1d159dd7d8bf12a65b89c8e0f479b75b8dbe35f3e8fc3cfcd6d58ba434|tickets/T-EMBER-0006.md=blake3:1a03877b705a3bbbf53d17544b259d8830e086a3132245821d472bd5c59b8404|docs/ember/2026-12-23-lifestream-relay.md=blake3:3d262c2236fe062db4203963d4b9800b11e4b78bda33f3b728ea782726e56222|probes/T-EMBER-0006/evidence.md=blake3:fb7391226311bade35dfe648d7bbd26f5fb198504490a175a5f714dd3dc8aa12",
+  "digest": "108cf163444513f1d4d25bfb866cb58552e7b10b6e139477902384e5c8b64926",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "34c180a7043ee7120180593de1f1734025fd90ca32614403d37bd63acd39987707bbf45b88fca861a9f95135d65fb7b6d13c294db7fe3495f6c52b0ac82fb001",
+    "fd3247588cfc3b56483a1aab32365e5340a5f36d74712070b111c3e72c7f69340db41009172efbe460fd5bbf8be4f0e0af946b6138436fb1e305ab640a94b80c"
+  ]
+}
