@@ -1,0 +1,42 @@
+{
+  "port": 8759,
+  "requested_program": "stream-gate-runner.exe",
+  "frame_keys": [
+    "body",
+    "digest",
+    "expires_ms",
+    "sequence",
+    "session_id",
+    "signatures",
+    "signers",
+    "started_ms"
+  ],
+  "session_id": "desk-17252-1798051625879",
+  "ok": null,
+  "body": {
+    "declared": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "exit": 0,
+    "held": true,
+    "hint": "stdout returned whole: returned 1547 of 1547 bytes; no next page.",
+    "offset_bytes": 0,
+    "page_bytes": 100000,
+    "program": "stream-gate-runner.exe",
+    "refusal": null,
+    "resolved_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "returned_bytes": 1547,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stderr_hint": "stderr is empty; total bytes 0.",
+    "stderr_returned_bytes": 0,
+    "stderr_tail": "",
+    "stderr_total_bytes": 0,
+    "stderr_truncated": false,
+    "stdout": "{\"state\": \"pass\", \"changed\": false, \"before\": \"T-SABLE-0042 closure: commit `8b9159cf1d25d1e762d79a7c3d0969cb6909a62a` is pushed on `sable/digest-chain-followup`.\\n\\nCommit `d6ecce7e4a2c1f5625f624d450edd68cd901efb6` updates issue #143 with both table paths, both table digests and the quoted `program-row-absent` refusal.\\n\\nCommit 8b9159c: https://github.com/alacripose/systems_orchestration_manager/commit/8b9159cf1d25d1e762d79a7c3d0969cb6909a62a\\n\\nCommit d6ecce7: https://github.com/alacripose/systems_orchestration_manager/commit/d6ecce7e4a2c1f5625f624d450edd68cd901efb6\\n\\nIssue #143 stays open until Ruan door swap lands and the live door check shows the office table.\\n\", \"after\": \"T-SABLE-0042 closure: commit `8b9159cf1d25d1e762d79a7c3d0969cb6909a62a` is pushed on `sable/digest-chain-followup`.\\n\\nCommit `d6ecce7e4a2c1f5625f624d450edd68cd901efb6` updates issue #143 with both table paths, both table digests and the quoted `program-row-absent` refusal.\\n\\nCommit 8b9159c: https://github.com/alacripose/systems_orchestration_manager/commit/8b9159cf1d25d1e762d79a7c3d0969cb6909a62a\\n\\nCommit d6ecce7: https://github.com/alacripose/systems_orchestration_manager/commit/d6ecce7e4a2c1f5625f624d450edd68cd901efb6\\n\\nIssue #143 stays open until Ruan door swap lands and the live door check shows the office table.\\n\", \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\", \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\", \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\"}\n",
+    "stdout_digest": "blake3:b9997786ee60097cb2fac868d5f6a56344e0e8081bfeebeade1fb654cb1afa14",
+    "stdout_tail": "{\"state\": \"pass\", \"changed\": false, \"before\": \"T-SABLE-0042 closure: commit `8b9159cf1d25d1e762d79a7c3d0969cb6909a62a` is pushed on `sable/digest-chain-followup`.\\n\\nCommit `d6ecce7e4a2c1f5625f624d450edd68cd901efb6` updates issue #143 with both table paths, both table digests and the quoted `program-row-absent` refusal.\\n\\nCommit 8b9159c: https://github.com/alacripose/systems_orchestration_manager/commit/8b9159cf1d25d1e762d79a7c3d0969cb6909a62a\\n\\nCommit d6ecce7: https://github.com/alacripose/systems_orchestration_manager/commit/d6ecce7e4a2c1f5625f624d450edd68cd901efb6\\n\\nIssue #143 stays open until Ruan door swap lands and the live door check shows the office table.\\n\", \"after\": \"T-SABLE-0042 closure: commit `8b9159cf1d25d1e762d79a7c3d0969cb6909a62a` is pushed on `sable/digest-chain-followup`.\\n\\nCommit `d6ecce7e4a2c1f5625f624d450edd68cd901efb6` updates issue #143 with both table paths, both table digests and the quoted `program-row-absent` refusal.\\n\\nCommit 8b9159c: https://github.com/alacripose/systems_orchestration_manager/commit/8b9159cf1d25d1e762d79a7c3d0969cb6909a62a\\n\\nCommit d6ecce7: https://github.com/alacripose/systems_orchestration_manager/commit/d6ecce7e4a2c1f5625f624d450edd68cd901efb6\\n\\nIssue #143 stays open until Ruan door swap lands and the live door check shows the office table.\\n\", \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\", \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\", \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\"}\n",
+    "ticket": "T-SABLE-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "total_bytes": 1547,
+    "truncated": false
+  }
+}

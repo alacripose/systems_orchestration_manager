@@ -1,0 +1,12 @@
+{
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup|blake3:aee8bfdccd5867b05cc5e2309866edbfb5dbaa48c3c23db369b6a3bafaaf9cd9|T-SABLE-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "95571984f2d2a8ca6b19c5709d2c76b32fd085a35d7090d3553fe73fc7cbd592",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "23afd4d14a4dd24877273da292cfd9c8b1b9db4dda1e1dfc8d24979d9f688dc160cd3a6ef373945cdddbcc620bec0d00b229de8610c6e42a7de894edc6213a0b",
+    "a12aa29532b95dd6e8d6d62bd2219e5aa9bb3779a8998495e3fa20735faf43ea467bbff12f93490125b3bdb79620784d80ea4868f5904e054abb08ad0929f904"
+  ]
+}

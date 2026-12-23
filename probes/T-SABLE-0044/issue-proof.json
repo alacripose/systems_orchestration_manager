@@ -1,0 +1,12 @@
+{
+  "claim": "issue-create|alacripose/systems_orchestration_manager|T-SABLE-0044: check the program table the live door reads|T-SABLE-0044 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "digest": "d242aee9e418a4aaaf582400c059dfc2f24cb2dfac5e35810a2f93a5340db29e",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "72ba03548100b37b8caebc8f65d069698e1f7e0ede9763b55e774b6c6931e6f013f5d76233182590a21b762035be3c9fdb13768d4a184f3fcb235c84fbbf340e",
+    "a774bdf3ab31d09b1638eaf0bd4b21bfa44fbead6a5245cfcaa22116691e9982e67e5510cf3fb87e1ff90beb624d9a999f5a9da329e68af2418d09fc81730301"
+  ]
+}

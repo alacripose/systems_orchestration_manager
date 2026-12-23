@@ -1,0 +1,12 @@
+{
+  "claim": "remove|F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\probes\\T-SABLE-0044\\.issue-view.tmp|blake3:0bac4a6193604c4a7918f0709cc3e3fccd01cb52da26f6635ef9795a6d14d3db|T-SABLE-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "59c495bd546015a71502a77f4814c7d7cbe50f0fd08b55e886b225e3f483aed6",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "cdef28981ce4bef7f93ad3a1b504649c6bdf3e087c8c86d9e83603e3d36e534886fc0ebeb118106ae38d17888c87221ff403a4c26ceeda0d59dcc22e1f2e9004",
+    "7e2ba94a0d733903e335648fc2cf8ee392ef4e60cf2abe957ca08d1a99323b1e58d074badd3fbdab07afad73cceabcf7c1e0a7305a7a08ce951b1da59c467602"
+  ]
+}

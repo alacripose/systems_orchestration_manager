@@ -1,0 +1,6 @@
+expected_path=F:/Documents/systems_orchestration_manager/orchestration-devkit/scope/programs.json
+expected_digest=blake3:f4851698dbcb992d5d9ce0040c1b0923297a08e4ef4b9ef8a80cd0e7516bd2d7
+read_command=F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe hash F:/Documents/systems_orchestration_manager/orchestration-devkit/scope/programs.json --ticket "T-SABLE-0044 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager"
+read_output=blake3:f4851698dbcb992d5d9ce0040c1b0923297a08e4ef4b9ef8a80cd0e7516bd2d7
+read_bytes=8898
+read_date=2026-12-23
