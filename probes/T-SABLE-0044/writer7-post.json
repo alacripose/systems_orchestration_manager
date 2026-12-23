@@ -1,0 +1,42 @@
+{
+  "port": 8773,
+  "requested_program": "stream-gate-runner.exe",
+  "frame_keys": [
+    "body",
+    "digest",
+    "expires_ms",
+    "sequence",
+    "session_id",
+    "signatures",
+    "signers",
+    "started_ms"
+  ],
+  "session_id": "desk-13056-1798067468445",
+  "ok": null,
+  "body": {
+    "declared": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "exit": 0,
+    "held": true,
+    "hint": "stdout returned whole: returned 1611 of 1611 bytes; no next page.",
+    "offset_bytes": 0,
+    "page_bytes": 100000,
+    "program": "stream-gate-runner.exe",
+    "refusal": null,
+    "resolved_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "returned_bytes": 1611,
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stderr_hint": "stderr is empty; total bytes 0.",
+    "stderr_returned_bytes": 0,
+    "stderr_tail": "",
+    "stderr_total_bytes": 0,
+    "stderr_truncated": false,
+    "stdout": "{\"state\": \"pass\", \"changed\": false, \"before\": \"Sable pushed the follow-up work on branch `sable/digest-chain-followup`.\\nCommit `49ce406c91ffd72476ed1f4a861c3c9ddd90b42b` carries the new code, its test and the record.\\n\\nBuffy answered the five questions.\\nSable added those answers to the record.\\n\\nSable closed three old issues through the door with `gh`.\\nThe door defect issue and the new check issue stay open.\\n\\nThe check now gives `program-table-path-absent` its own exit status `3`.\\nThe new test runs the check and confirms that code.\\nThe live door still names no program table path.\\n\\nThe pinned gate returned `pass` with no findings on the three ticket documents.\\nThe door swap has not landed.\", \"after\": \"Sable pushed the follow-up work on branch `sable/digest-chain-followup`.\\nCommit `49ce406c91ffd72476ed1f4a861c3c9ddd90b42b` carries the new code, its test and the record.\\n\\nBuffy answered the five questions.\\nSable added those answers to the record.\\n\\nSable closed three old issues through the door with `gh`.\\nThe door defect issue and the new check issue stay open.\\n\\nThe check now gives `program-table-path-absent` its own exit status `3`.\\nThe new test runs the check and confirms that code.\\nThe live door still names no program table path.\\n\\nThe pinned gate returned `pass` with no findings on the three ticket documents.\\nThe door swap has not landed.\", \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\", \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\", \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\"}\n",
+    "stdout_digest": "blake3:0b7964e631bd24958591a46e075be552d592f37e19e38a597bbf86947a41a079",
+    "stdout_tail": "{\"state\": \"pass\", \"changed\": false, \"before\": \"Sable pushed the follow-up work on branch `sable/digest-chain-followup`.\\nCommit `49ce406c91ffd72476ed1f4a861c3c9ddd90b42b` carries the new code, its test and the record.\\n\\nBuffy answered the five questions.\\nSable added those answers to the record.\\n\\nSable closed three old issues through the door with `gh`.\\nThe door defect issue and the new check issue stay open.\\n\\nThe check now gives `program-table-path-absent` its own exit status `3`.\\nThe new test runs the check and confirms that code.\\nThe live door still names no program table path.\\n\\nThe pinned gate returned `pass` with no findings on the three ticket documents.\\nThe door swap has not landed.\", \"after\": \"Sable pushed the follow-up work on branch `sable/digest-chain-followup`.\\nCommit `49ce406c91ffd72476ed1f4a861c3c9ddd90b42b` carries the new code, its test and the record.\\n\\nBuffy answered the five questions.\\nSable added those answers to the record.\\n\\nSable closed three old issues through the door with `gh`.\\nThe door defect issue and the new check issue stay open.\\n\\nThe check now gives `program-table-path-absent` its own exit status `3`.\\nThe new test runs the check and confirms that code.\\nThe live door still names no program table path.\\n\\nThe pinned gate returned `pass` with no findings on the three ticket documents.\\nThe door swap has not landed.\", \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\", \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\", \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\"}\n",
+    "ticket": "T-SABLE-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "total_bytes": 1611,
+    "truncated": false
+  }
+}
