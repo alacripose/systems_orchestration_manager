@@ -1,0 +1,29 @@
+{
+  "tree": "marlowe-watch-branch",
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/marlowe-watch-branch",
+  "branch": "ruan/marlowe-watch",
+  "branch_before": "ruan/marlowe-watch",
+  "went": true,
+  "refusal": null,
+  "held": true,
+  "record_gone": true,
+  "directory_absent": true,
+  "branch_after": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+  "branch_free": true,
+  "count_before_route": 24,
+  "count_after_route": 23,
+  "worktree_count_before": 23,
+  "worktree_count_after": 22,
+  "absent_read": {
+    "held": false,
+    "refusal": "read-failed",
+    "detail": "The system cannot find the path specified. (os error 3)"
+  },
+  "removal": {
+    "command": "git -C F:/Documents/systems_orchestration_manager worktree remove F:/Documents/systems_orchestration_manager/lives/ruan/marlowe-watch-branch",
+    "exit": 0,
+    "ok": true,
+    "stderr": "",
+    "stdout": ""
+  }
+}

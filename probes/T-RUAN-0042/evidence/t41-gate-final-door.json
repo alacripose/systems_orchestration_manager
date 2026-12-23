@@ -1,0 +1,26 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@prose-fundamentals",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\prose-fundamentals\\\\tools\\\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@prose-fundamentals\",\n  \"digest\": \"620f345feacb869ee97ac254db3c076bdb574ab24c2d177819bd723fae7e7c3a\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"f987a4e1814f7752362b61b999521f86e26870d133ce61d9d9709f56ef8af93800d82c48d4185ac02892f289e2f9846ba2a5375dbc1739a4269bfd96f2f91f04\",\n    \"b7af446cfd592014e2994c13eed503cda142ba5034916a71186ca04e93703d488393c80de80bbf4d10d5221f8de054bc3443c20b9fc5515401c5f159968fb808\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "620f345feacb869ee97ac254db3c076bdb574ab24c2d177819bd723fae7e7c3a signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "returned_bytes": 287,
+  "script": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "seconds": 0.25,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"root\": \"lives/ruan/build/t41-final/probes/T-RUAN-0042/gate\",\n  \"state\": \"pass\",\n  \"code\": \"\",\n  \"prose_files\": 3,\n  \"prose_strings\": 557,\n  \"partial\": false,\n  \"files\": 3,\n  \"copy_strings\": 0,\n  \"floor\": 1,\n  \"findings\": 0,\n  \"sample\": [],\n  \"capped\": false,\n  \"skipped_large\": 0\n}\n",
+  "stdout_digest": "blake3:ad6cb32e4283fab98a23630551d2aa6d16c10ba4aac9e6eb9ba6025e6713ffca",
+  "ticket": "T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@prose-fundamentals",
+  "total_bytes": 287,
+  "truncated": false
+}

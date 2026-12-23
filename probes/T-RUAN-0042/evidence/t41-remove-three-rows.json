@@ -1,0 +1,89 @@
+[
+  {
+    "tree": "door-cone-and-push",
+    "path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push",
+    "branch": "ruan/door-cone-and-push",
+    "branch_before": "ruan/door-cone-and-push",
+    "went": true,
+    "refusal": null,
+    "held": true,
+    "record_gone": true,
+    "directory_absent": true,
+    "branch_after": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+    "branch_free": true,
+    "count_before_route": 25,
+    "count_after_route": 24,
+    "worktree_count_before": 24,
+    "worktree_count_after": 23,
+    "absent_read": {
+      "held": false,
+      "refusal": "read-failed",
+      "detail": "The system cannot find the path specified. (os error 3)"
+    },
+    "removal": {
+      "command": "git -C F:/Documents/systems_orchestration_manager worktree remove F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push",
+      "exit": 0,
+      "ok": true,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  {
+    "tree": "marlowe-watch-branch",
+    "path": "F:/Documents/systems_orchestration_manager/lives/ruan/marlowe-watch-branch",
+    "branch": "ruan/marlowe-watch",
+    "branch_before": "ruan/marlowe-watch",
+    "went": true,
+    "refusal": null,
+    "held": true,
+    "record_gone": true,
+    "directory_absent": true,
+    "branch_after": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+    "branch_free": true,
+    "count_before_route": 24,
+    "count_after_route": 23,
+    "worktree_count_before": 23,
+    "worktree_count_after": 22,
+    "absent_read": {
+      "held": false,
+      "refusal": "read-failed",
+      "detail": "The system cannot find the path specified. (os error 3)"
+    },
+    "removal": {
+      "command": "git -C F:/Documents/systems_orchestration_manager worktree remove F:/Documents/systems_orchestration_manager/lives/ruan/marlowe-watch-branch",
+      "exit": 0,
+      "ok": true,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  {
+    "tree": "remove-declared-tree",
+    "path": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree",
+    "branch": "ruan/worktree-remove-route",
+    "branch_before": "ruan/worktree-remove-route",
+    "went": true,
+    "refusal": null,
+    "held": true,
+    "record_gone": true,
+    "directory_absent": true,
+    "branch_after": "b745c06fec3e70b07cedd0f036c0cc5e32541116",
+    "branch_free": true,
+    "count_before_route": 23,
+    "count_after_route": 22,
+    "worktree_count_before": 22,
+    "worktree_count_after": null,
+    "absent_read": {
+      "held": false,
+      "refusal": "drift-parent-changed",
+      "detail": "the marker carries b745c06fec3e70b07cedd0f036c0cc5e32541116 and this door is 69a5253a6161fb3c8a7354060e257bfee931b082"
+    },
+    "removal": {
+      "command": "git -C F:/Documents/systems_orchestration_manager worktree remove F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree",
+      "exit": 0,
+      "ok": true,
+      "stderr": "",
+      "stdout": ""
+    }
+  }
+]

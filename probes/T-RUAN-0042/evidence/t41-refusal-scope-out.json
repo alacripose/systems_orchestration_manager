@@ -1,0 +1,9 @@
+{
+  "detail": "ticket-does-not-name-the-project: F:\\agent_god_build\\t41-not-a-tree is under agent_god_build, and the ticket names Some(\"systems_orchestration_manager\")",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "ticket-does-not-name-the-project",
+  "returned_bytes": 152,
+  "total_bytes": 152,
+  "truncated": false
+}

@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 7838720,
+  "digest": "blake3:075801cdcc2073a14fd8d88cbf85eb35ce0bb059c74e62a6a95795bd45a41498",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\target\\release\\devkit-example.exe",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\target\\release\\devkit-example.exe|blake3:075801cdcc2073a14fd8d88cbf85eb35ce0bb059c74e62a6a95795bd45a41498|T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\orchestration-devkit\\\\target\\\\release\\\\devkit-example.exe|blake3:075801cdcc2073a14fd8d88cbf85eb35ce0bb059c74e62a6a95795bd45a41498|T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager\",\"digest\":\"5a17c951b5a7fe648f3c9c0cab607ca1e649ba6733331d8ae9dd0ce64d1a6b6e\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"07f5e623e90d3b38408cd64565af29e9c74215ef13331b536f5b845c62dbafa703ac7a478e7dc87806568d466315cc9d1895be9cb20b17d97e3ffc9a9292d10c\",\"cc20fc02926cfe0dfa66bd522e2416e096eff3abdc008834c88b8756faaafa8cd7f88a99f6cc6f5e82d949ed9bdc5f5ab181bc3c4ff176a8cd10758531509b05\"]}",
+    "signers": 2,
+    "verified": "5a17c951b5a7fe648f3c9c0cab607ca1e649ba6733331d8ae9dd0ce64d1a6b6e signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager"
+}

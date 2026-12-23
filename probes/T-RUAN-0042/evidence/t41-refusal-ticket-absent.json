@@ -1,0 +1,18 @@
+{
+  "branch": "ruan/t41-fixture-locked",
+  "detail": "ticket file for T-RUAN-9999 was not readable in the office ticket folders",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t41-prep/fixtures/locked",
+  "refusal": "worktree-remove-ticket-absent",
+  "returned_bytes": 73,
+  "searched": [
+    "F:/Documents/systems_orchestration_manager/tickets/T-RUAN-9999.md",
+    "F:/Documents/systems_orchestration_manager/tickets/archive/T-RUAN-9999.md",
+    "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree/tickets/T-RUAN-9999.md"
+  ],
+  "ticket": "T-RUAN-9999 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "ticket_id": "T-RUAN-9999",
+  "total_bytes": 73,
+  "truncated": false
+}

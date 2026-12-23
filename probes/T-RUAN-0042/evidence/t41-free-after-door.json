@@ -1,0 +1,26 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\build\\t41-final\\probes\\T-RUAN-0042\\evidence\\disk_free.py|blake3:27c73395b54f99e22dade5b2478b691d37a6a354033072361fa9c7692d21179f|T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\ruan\\\\build\\\\t41-final\\\\probes\\\\T-RUAN-0042\\\\evidence\\\\disk_free.py|blake3:27c73395b54f99e22dade5b2478b691d37a6a354033072361fa9c7692d21179f|T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager\",\n  \"digest\": \"dd179370385c6d0b31b9e2d8033e2b1c0c06addb05af2b2b8ab4e813b6769ed8\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"94ee60ba292aa982e7cfe4e722bbf4a6e1bb1ca09210e9e1c7acb8738c69e3b7990a4e4198051fbe22b2b335d8e2cf1af1b7e6a6714915c11be9e83d33230b08\",\n    \"ca5a5a304ca08c8c978a95b8f5a51bec4460711e52c15050a5ab446262f9b10c1e6777635893c9932bd38cf21a2adae4a84f457123a76cbbae086c2a0992f104\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "dd179370385c6d0b31b9e2d8033e2b1c0c06addb05af2b2b8ab4e813b6769ed8 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "returned_bytes": 102,
+  "script": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\build\\t41-final\\probes\\T-RUAN-0042\\evidence\\disk_free.py",
+  "script_digest": "blake3:27c73395b54f99e22dade5b2478b691d37a6a354033072361fa9c7692d21179f",
+  "seconds": 0.192,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"path\": \"/mnt/f\", \"total_bytes\": 249304182784, \"free_bytes\": 3022868480, \"used_bytes\": 246281314304}\n",
+  "stdout_digest": "blake3:b9b86bf2eff1ce56a308adc798f3b87642d7534a66089b2e2e9a6a5a21a9cb43",
+  "ticket": "T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 102,
+  "truncated": false
+}

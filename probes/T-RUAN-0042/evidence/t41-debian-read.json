@@ -1,0 +1,3 @@
+
+STDERR:
+usage: devkit-example debian-read --path <absolute path on the host> --ticket <id>

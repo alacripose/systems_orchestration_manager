@@ -1,0 +1,13 @@
+{
+  "branch": "ruan/t41-unlisted-fixture",
+  "detail": "ruan/t41-unlisted-fixture is not named in ticket T-RUAN-0042",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t41-prep/fixtures/locked",
+  "refusal": "gate-worktree-branch-unlisted",
+  "returned_bytes": 60,
+  "ticket": "T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "ticket_path": "F:/Documents/systems_orchestration_manager/tickets/T-RUAN-0042.md",
+  "total_bytes": 60,
+  "truncated": false
+}

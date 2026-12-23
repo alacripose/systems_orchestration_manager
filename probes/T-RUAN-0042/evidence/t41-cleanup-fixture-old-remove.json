@@ -1,0 +1,13 @@
+{
+  "branch": "",
+  "detail": "",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "removed": true,
+  "returned_bytes": 0,
+  "ticket": "T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 0,
+  "truncated": false,
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t41-prep/fixtures/locked"
+}

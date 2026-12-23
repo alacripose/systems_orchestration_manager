@@ -1,0 +1,10 @@
+{
+  "detail": "The system cannot find the path specified. (os error 3)",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\marlowe-watch-branch\\AGENTS.md",
+  "refusal": "read-failed",
+  "returned_bytes": 55,
+  "total_bytes": 55,
+  "truncated": false
+}

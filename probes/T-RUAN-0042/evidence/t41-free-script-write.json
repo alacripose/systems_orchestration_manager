@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\build\\t41-final\\AGENTS.md"
+  },
+  "bytes": 158,
+  "digest": "blake3:27c73395b54f99e22dade5b2478b691d37a6a354033072361fa9c7692d21179f",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\build\\t41-final\\probes\\T-RUAN-0042\\evidence\\disk_free.py",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\build\\t41-final\\probes\\T-RUAN-0042\\evidence\\disk_free.py|blake3:27c73395b54f99e22dade5b2478b691d37a6a354033072361fa9c7692d21179f|T-RUAN-0042 agents=blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\ruan\\\\build\\\\t41-final\\\\probes\\\\T-RUAN-0042\\\\evidence\\\\disk_free.py|blake3:27c73395b54f99e22dade5b2478b691d37a6a354033072361fa9c7692d21179f|T-RUAN-0042 agents=blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112@systems_orchestration_manager\",\"digest\":\"85d5697a6fdfc6732a4e707452cc7f03ff190f1f30ff9ded9ca7bbb313b5c085\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"e2a65f8d531119b315a80fc40c4cb351900c06c75637cceda2c1ca29f64eb247e157c1ef816121cca86ec736210d5df6a26eadcbdf566edf0767e25036b3290d\",\"49c234ec26fc4427b6950da862805af959a09f8e1f1b38552aeab6a0f862f103272a46d52ec6d2514af890a960ea8106dd98e8e6ac20c431fb0f56ffb4ac5508\"]}",
+    "signers": 2,
+    "verified": "85d5697a6fdfc6732a4e707452cc7f03ff190f1f30ff9ded9ca7bbb313b5c085 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0042 agents=blake3:0b9c7381a3befde0c6c077669ffefc2c7d71d9ad10234bb5880937ac7c75e112@systems_orchestration_manager"
+}

@@ -1,0 +1,785 @@
+{
+  "branch": "ruan/door-cone-and-push",
+  "branch_after": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+  "branch_read": {
+    "exit": 0,
+    "free": true,
+    "listed_as_worktree": false,
+    "ok": true,
+    "same_hash": true,
+    "stderr": "",
+    "still_present": true
+  },
+  "count_after": 24,
+  "count_before": 25,
+  "detail": null,
+  "directory_absent": true,
+  "fallback": null,
+  "held": true,
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push",
+  "record_after": null,
+  "record_before": {
+    "branch": "ruan/door-cone-and-push",
+    "gitdir": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push/.git",
+    "head": "ref: refs/heads/ruan/door-cone-and-push",
+    "locked": false,
+    "locked_reason": "",
+    "record_name": "door-cone-and-push",
+    "record_path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push"
+  },
+  "record_gone": true,
+  "refusal": null,
+  "removal": {
+    "command": "git -C F:/Documents/systems_orchestration_manager worktree remove F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push",
+    "exit": 0,
+    "ok": true,
+    "stderr": "",
+    "stdout": ""
+  },
+  "route": "worktree-remove",
+  "state_before": {
+    "branch": "ruan/door-cone-and-push",
+    "branch_of_tree": "ruan/door-cone-and-push",
+    "clean": true,
+    "count_before": 25,
+    "directory_exists": true,
+    "local_head": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+    "local_read": {
+      "exit": 0,
+      "ok": true,
+      "stderr": ""
+    },
+    "local_ref": "refs/heads/ruan/door-cone-and-push",
+    "locked": false,
+    "locked_reason": null,
+    "path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push",
+    "prunable": false,
+    "prunable_reason": null,
+    "pushed": true,
+    "record": {
+      "branch": "ruan/door-cone-and-push",
+      "gitdir": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push/.git",
+      "head": "ref: refs/heads/ruan/door-cone-and-push",
+      "locked": false,
+      "locked_reason": "",
+      "record_name": "door-cone-and-push",
+      "record_path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push"
+    },
+    "record_branch": "ruan/door-cone-and-push",
+    "record_head": "ref: refs/heads/ruan/door-cone-and-push",
+    "record_name": "door-cone-and-push",
+    "record_path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push",
+    "remote": "origin",
+    "remote_head": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+    "remote_ls": {
+      "exit": 0,
+      "ok": true,
+      "stderr": "",
+      "stdout": "6b74c4128be528fe24dbe4749a8d3df38803fa5c\trefs/heads/ruan/door-cone-and-push\n"
+    },
+    "remote_ref": "refs/heads/ruan/door-cone-and-push",
+    "status": {
+      "exit": 0,
+      "ok": true,
+      "stderr": "",
+      "stdout": ""
+    },
+    "worktree_list_before": [
+      {
+        "branch": "fbdh-002-desk-session-collab-origin",
+        "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+        "path": "F:/Documents/systems_orchestration_manager"
+      },
+      {
+        "branch": "emb/gate-0001",
+        "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+        "locked": true,
+        "locked_reason": "initializing",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ember/gate-tree"
+      },
+      {
+        "branch": "maren/blockout-gap",
+        "head": "c7b594945a11c66a45cb27949820cf057033b0d8",
+        "path": "F:/Documents/systems_orchestration_manager/lives/maren/tree"
+      },
+      {
+        "branch": "perrin/basement-chat-incident",
+        "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+        "locked": true,
+        "locked_reason": "initializing",
+        "path": "F:/Documents/systems_orchestration_manager/lives/perrin/basement-chat-incident"
+      },
+      {
+        "branch": "life/perrin-ticket-0016",
+        "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+        "locked": true,
+        "locked_reason": "initializing",
+        "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016"
+      },
+      {
+        "branch": "life/perrin-ticket-0016-open",
+        "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+        "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016-open"
+      },
+      {
+        "branch": "rook/hypergrill-1-2",
+        "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+        "locked": true,
+        "locked_reason": "initializing",
+        "path": "F:/Documents/systems_orchestration_manager/lives/rook/hypergrill-1-2"
+      },
+      {
+        "branch": "ruan/answer-shape",
+        "head": "b416de0c7f8adf7cda884f311f1193a42a8bb248",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/answer-shape"
+      },
+      {
+        "branch": "ruan/blob-byte-route",
+        "head": "7c39b3f3d57256b6a0eea3f0ed07057bd2605149",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/blob-byte-route"
+      },
+      {
+        "branch": "ruan/t41-fixture-locked",
+        "head": "76334e88f2d172ddd454f79fb883750503222fce",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t41-prep/fixtures/locked"
+      },
+      {
+        "branch": "ruan/capture-audit",
+        "head": "36640adff913b4f2b3cccedd0bc6ad242d3b7ff6",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/capture-audit"
+      },
+      {
+        "branch": "ruan/close-loose-ends",
+        "head": "e071baf862e50079f051fa60d96689741190aa92",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/close-loose-ends"
+      },
+      {
+        "branch": "ruan/door-cone-and-push",
+        "head": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push"
+      },
+      {
+        "branch": "ruan/bspt-sweep-mark-helper",
+        "head": "9668dd589ca778c023dd0ef2a67b900943f5f617",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/legacy-naming-round-1"
+      },
+      {
+        "branch": "ruan/marlowe-watch",
+        "head": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/marlowe-watch-branch"
+      },
+      {
+        "branch": "ruan/office-door-a231",
+        "head": "a231bf5d40cd9a956eae778c654b918d1235032a",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/office-door-a231"
+      },
+      {
+        "branch": "ruan/worktree-remove-route",
+        "head": "b745c06fec3e70b07cedd0f036c0cc5e32541116",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree"
+      },
+      {
+        "branch": "ruan/run-cut-visible",
+        "head": "9ea6317aaa44aae540835a6824781c41716e1fa9",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/run-cut-visible"
+      },
+      {
+        "branch": "ruan/status-register",
+        "head": "b95bd4867c00937f841a9b109f04a7bf82cece1d",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/status-register"
+      },
+      {
+        "branch": "ruan/prove-stream-across-machines",
+        "head": "e5821aabcf3f0080e3f898b2e842d26d46d38467",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan/stream-across-machines"
+      },
+      {
+        "branch": "ruan/contract-miranda-6",
+        "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+        "locked": true,
+        "locked_reason": "initializing",
+        "path": "F:/Documents/systems_orchestration_manager/lives/ruan-contract-6"
+      },
+      {
+        "branch": "sable/digest-chain",
+        "head": "584743913554b9af6e361926c09f46b21270a2d4",
+        "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain"
+      },
+      {
+        "branch": "sable/digest-chain-followup",
+        "head": "817cf40eafa9e86a084baa7f9bbffb14f617ef91",
+        "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup"
+      },
+      {
+        "branch": "sbox-mount-probe",
+        "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+        "locked": true,
+        "locked_reason": "initializing",
+        "path": "F:/Documents/systems_orchestration_manager/lives/sbox-mount-probe"
+      },
+      {
+        "branch": "t-popit-0010-landing-project-content",
+        "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+        "locked": true,
+        "locked_reason": "initializing",
+        "path": "F:/Documents/systems_orchestration_manager/lives/t-popit-0010"
+      }
+    ]
+  },
+  "ticket": "T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "ticket_path": "F:/Documents/systems_orchestration_manager/tickets/T-RUAN-0042.md",
+  "worktree_list_after": [
+    {
+      "branch": "fbdh-002-desk-session-collab-origin",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "path": "F:/Documents/systems_orchestration_manager"
+    },
+    {
+      "branch": "emb/gate-0001",
+      "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ember/gate-tree"
+    },
+    {
+      "branch": "maren/blockout-gap",
+      "head": "c7b594945a11c66a45cb27949820cf057033b0d8",
+      "path": "F:/Documents/systems_orchestration_manager/lives/maren/tree"
+    },
+    {
+      "branch": "perrin/basement-chat-incident",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/basement-chat-incident"
+    },
+    {
+      "branch": "life/perrin-ticket-0016",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016"
+    },
+    {
+      "branch": "life/perrin-ticket-0016-open",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016-open"
+    },
+    {
+      "branch": "rook/hypergrill-1-2",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/rook/hypergrill-1-2"
+    },
+    {
+      "branch": "ruan/answer-shape",
+      "head": "b416de0c7f8adf7cda884f311f1193a42a8bb248",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/answer-shape"
+    },
+    {
+      "branch": "ruan/blob-byte-route",
+      "head": "7c39b3f3d57256b6a0eea3f0ed07057bd2605149",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/blob-byte-route"
+    },
+    {
+      "branch": "ruan/t41-fixture-locked",
+      "head": "76334e88f2d172ddd454f79fb883750503222fce",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t41-prep/fixtures/locked"
+    },
+    {
+      "branch": "ruan/capture-audit",
+      "head": "36640adff913b4f2b3cccedd0bc6ad242d3b7ff6",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/capture-audit"
+    },
+    {
+      "branch": "ruan/close-loose-ends",
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/close-loose-ends"
+    },
+    {
+      "branch": "ruan/bspt-sweep-mark-helper",
+      "head": "9668dd589ca778c023dd0ef2a67b900943f5f617",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/legacy-naming-round-1"
+    },
+    {
+      "branch": "ruan/marlowe-watch",
+      "head": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/marlowe-watch-branch"
+    },
+    {
+      "branch": "ruan/office-door-a231",
+      "head": "a231bf5d40cd9a956eae778c654b918d1235032a",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/office-door-a231"
+    },
+    {
+      "branch": "ruan/worktree-remove-route",
+      "head": "b745c06fec3e70b07cedd0f036c0cc5e32541116",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree"
+    },
+    {
+      "branch": "ruan/run-cut-visible",
+      "head": "9ea6317aaa44aae540835a6824781c41716e1fa9",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/run-cut-visible"
+    },
+    {
+      "branch": "ruan/status-register",
+      "head": "b95bd4867c00937f841a9b109f04a7bf82cece1d",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/status-register"
+    },
+    {
+      "branch": "ruan/prove-stream-across-machines",
+      "head": "e5821aabcf3f0080e3f898b2e842d26d46d38467",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/stream-across-machines"
+    },
+    {
+      "branch": "ruan/contract-miranda-6",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan-contract-6"
+    },
+    {
+      "branch": "sable/digest-chain",
+      "head": "584743913554b9af6e361926c09f46b21270a2d4",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain"
+    },
+    {
+      "branch": "sable/digest-chain-followup",
+      "head": "817cf40eafa9e86a084baa7f9bbffb14f617ef91",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup"
+    },
+    {
+      "branch": "sbox-mount-probe",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sbox-mount-probe"
+    },
+    {
+      "branch": "t-popit-0010-landing-project-content",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/t-popit-0010"
+    }
+  ],
+  "worktree_list_before": [
+    {
+      "branch": "fbdh-002-desk-session-collab-origin",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "path": "F:/Documents/systems_orchestration_manager"
+    },
+    {
+      "branch": "emb/gate-0001",
+      "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ember/gate-tree"
+    },
+    {
+      "branch": "maren/blockout-gap",
+      "head": "c7b594945a11c66a45cb27949820cf057033b0d8",
+      "path": "F:/Documents/systems_orchestration_manager/lives/maren/tree"
+    },
+    {
+      "branch": "perrin/basement-chat-incident",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/basement-chat-incident"
+    },
+    {
+      "branch": "life/perrin-ticket-0016",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016"
+    },
+    {
+      "branch": "life/perrin-ticket-0016-open",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016-open"
+    },
+    {
+      "branch": "rook/hypergrill-1-2",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/rook/hypergrill-1-2"
+    },
+    {
+      "branch": "ruan/answer-shape",
+      "head": "b416de0c7f8adf7cda884f311f1193a42a8bb248",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/answer-shape"
+    },
+    {
+      "branch": "ruan/blob-byte-route",
+      "head": "7c39b3f3d57256b6a0eea3f0ed07057bd2605149",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/blob-byte-route"
+    },
+    {
+      "branch": "ruan/t41-fixture-locked",
+      "head": "76334e88f2d172ddd454f79fb883750503222fce",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t41-prep/fixtures/locked"
+    },
+    {
+      "branch": "ruan/capture-audit",
+      "head": "36640adff913b4f2b3cccedd0bc6ad242d3b7ff6",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/capture-audit"
+    },
+    {
+      "branch": "ruan/close-loose-ends",
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/close-loose-ends"
+    },
+    {
+      "branch": "ruan/door-cone-and-push",
+      "head": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push"
+    },
+    {
+      "branch": "ruan/bspt-sweep-mark-helper",
+      "head": "9668dd589ca778c023dd0ef2a67b900943f5f617",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/legacy-naming-round-1"
+    },
+    {
+      "branch": "ruan/marlowe-watch",
+      "head": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/marlowe-watch-branch"
+    },
+    {
+      "branch": "ruan/office-door-a231",
+      "head": "a231bf5d40cd9a956eae778c654b918d1235032a",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/office-door-a231"
+    },
+    {
+      "branch": "ruan/worktree-remove-route",
+      "head": "b745c06fec3e70b07cedd0f036c0cc5e32541116",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree"
+    },
+    {
+      "branch": "ruan/run-cut-visible",
+      "head": "9ea6317aaa44aae540835a6824781c41716e1fa9",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/run-cut-visible"
+    },
+    {
+      "branch": "ruan/status-register",
+      "head": "b95bd4867c00937f841a9b109f04a7bf82cece1d",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/status-register"
+    },
+    {
+      "branch": "ruan/prove-stream-across-machines",
+      "head": "e5821aabcf3f0080e3f898b2e842d26d46d38467",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/stream-across-machines"
+    },
+    {
+      "branch": "ruan/contract-miranda-6",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan-contract-6"
+    },
+    {
+      "branch": "sable/digest-chain",
+      "head": "584743913554b9af6e361926c09f46b21270a2d4",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain"
+    },
+    {
+      "branch": "sable/digest-chain-followup",
+      "head": "817cf40eafa9e86a084baa7f9bbffb14f617ef91",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup"
+    },
+    {
+      "branch": "sbox-mount-probe",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sbox-mount-probe"
+    },
+    {
+      "branch": "t-popit-0010-landing-project-content",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/t-popit-0010"
+    }
+  ],
+  "worktrees_after": [
+    {
+      "branch": "fbdh-002-desk-session-collab-origin",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "path": "F:/Documents/systems_orchestration_manager"
+    },
+    {
+      "branch": "emb/gate-0001",
+      "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ember/gate-tree"
+    },
+    {
+      "branch": "maren/blockout-gap",
+      "head": "c7b594945a11c66a45cb27949820cf057033b0d8",
+      "path": "F:/Documents/systems_orchestration_manager/lives/maren/tree"
+    },
+    {
+      "branch": "perrin/basement-chat-incident",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/basement-chat-incident"
+    },
+    {
+      "branch": "life/perrin-ticket-0016",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016"
+    },
+    {
+      "branch": "life/perrin-ticket-0016-open",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016-open"
+    },
+    {
+      "branch": "rook/hypergrill-1-2",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/rook/hypergrill-1-2"
+    },
+    {
+      "branch": "ruan/answer-shape",
+      "head": "b416de0c7f8adf7cda884f311f1193a42a8bb248",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/answer-shape"
+    },
+    {
+      "branch": "ruan/blob-byte-route",
+      "head": "7c39b3f3d57256b6a0eea3f0ed07057bd2605149",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/blob-byte-route"
+    },
+    {
+      "branch": "ruan/t41-fixture-locked",
+      "head": "76334e88f2d172ddd454f79fb883750503222fce",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t41-prep/fixtures/locked"
+    },
+    {
+      "branch": "ruan/capture-audit",
+      "head": "36640adff913b4f2b3cccedd0bc6ad242d3b7ff6",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/capture-audit"
+    },
+    {
+      "branch": "ruan/close-loose-ends",
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/close-loose-ends"
+    },
+    {
+      "branch": "ruan/bspt-sweep-mark-helper",
+      "head": "9668dd589ca778c023dd0ef2a67b900943f5f617",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/legacy-naming-round-1"
+    },
+    {
+      "branch": "ruan/marlowe-watch",
+      "head": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/marlowe-watch-branch"
+    },
+    {
+      "branch": "ruan/office-door-a231",
+      "head": "a231bf5d40cd9a956eae778c654b918d1235032a",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/office-door-a231"
+    },
+    {
+      "branch": "ruan/worktree-remove-route",
+      "head": "b745c06fec3e70b07cedd0f036c0cc5e32541116",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree"
+    },
+    {
+      "branch": "ruan/run-cut-visible",
+      "head": "9ea6317aaa44aae540835a6824781c41716e1fa9",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/run-cut-visible"
+    },
+    {
+      "branch": "ruan/status-register",
+      "head": "b95bd4867c00937f841a9b109f04a7bf82cece1d",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/status-register"
+    },
+    {
+      "branch": "ruan/prove-stream-across-machines",
+      "head": "e5821aabcf3f0080e3f898b2e842d26d46d38467",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/stream-across-machines"
+    },
+    {
+      "branch": "ruan/contract-miranda-6",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan-contract-6"
+    },
+    {
+      "branch": "sable/digest-chain",
+      "head": "584743913554b9af6e361926c09f46b21270a2d4",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain"
+    },
+    {
+      "branch": "sable/digest-chain-followup",
+      "head": "817cf40eafa9e86a084baa7f9bbffb14f617ef91",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup"
+    },
+    {
+      "branch": "sbox-mount-probe",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sbox-mount-probe"
+    },
+    {
+      "branch": "t-popit-0010-landing-project-content",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/t-popit-0010"
+    }
+  ],
+  "worktrees_before": [
+    {
+      "branch": "fbdh-002-desk-session-collab-origin",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "path": "F:/Documents/systems_orchestration_manager"
+    },
+    {
+      "branch": "emb/gate-0001",
+      "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ember/gate-tree"
+    },
+    {
+      "branch": "maren/blockout-gap",
+      "head": "c7b594945a11c66a45cb27949820cf057033b0d8",
+      "path": "F:/Documents/systems_orchestration_manager/lives/maren/tree"
+    },
+    {
+      "branch": "perrin/basement-chat-incident",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/basement-chat-incident"
+    },
+    {
+      "branch": "life/perrin-ticket-0016",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016"
+    },
+    {
+      "branch": "life/perrin-ticket-0016-open",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "path": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016-open"
+    },
+    {
+      "branch": "rook/hypergrill-1-2",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/rook/hypergrill-1-2"
+    },
+    {
+      "branch": "ruan/answer-shape",
+      "head": "b416de0c7f8adf7cda884f311f1193a42a8bb248",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/answer-shape"
+    },
+    {
+      "branch": "ruan/blob-byte-route",
+      "head": "7c39b3f3d57256b6a0eea3f0ed07057bd2605149",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/blob-byte-route"
+    },
+    {
+      "branch": "ruan/t41-fixture-locked",
+      "head": "76334e88f2d172ddd454f79fb883750503222fce",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/build/t41-prep/fixtures/locked"
+    },
+    {
+      "branch": "ruan/capture-audit",
+      "head": "36640adff913b4f2b3cccedd0bc6ad242d3b7ff6",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/capture-audit"
+    },
+    {
+      "branch": "ruan/close-loose-ends",
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/close-loose-ends"
+    },
+    {
+      "branch": "ruan/door-cone-and-push",
+      "head": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push"
+    },
+    {
+      "branch": "ruan/bspt-sweep-mark-helper",
+      "head": "9668dd589ca778c023dd0ef2a67b900943f5f617",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/legacy-naming-round-1"
+    },
+    {
+      "branch": "ruan/marlowe-watch",
+      "head": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/marlowe-watch-branch"
+    },
+    {
+      "branch": "ruan/office-door-a231",
+      "head": "a231bf5d40cd9a956eae778c654b918d1235032a",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/office-door-a231"
+    },
+    {
+      "branch": "ruan/worktree-remove-route",
+      "head": "b745c06fec3e70b07cedd0f036c0cc5e32541116",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree"
+    },
+    {
+      "branch": "ruan/run-cut-visible",
+      "head": "9ea6317aaa44aae540835a6824781c41716e1fa9",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/run-cut-visible"
+    },
+    {
+      "branch": "ruan/status-register",
+      "head": "b95bd4867c00937f841a9b109f04a7bf82cece1d",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/status-register"
+    },
+    {
+      "branch": "ruan/prove-stream-across-machines",
+      "head": "e5821aabcf3f0080e3f898b2e842d26d46d38467",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan/stream-across-machines"
+    },
+    {
+      "branch": "ruan/contract-miranda-6",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/ruan-contract-6"
+    },
+    {
+      "branch": "sable/digest-chain",
+      "head": "584743913554b9af6e361926c09f46b21270a2d4",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain"
+    },
+    {
+      "branch": "sable/digest-chain-followup",
+      "head": "817cf40eafa9e86a084baa7f9bbffb14f617ef91",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup"
+    },
+    {
+      "branch": "sbox-mount-probe",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sbox-mount-probe"
+    },
+    {
+      "branch": "t-popit-0010-landing-project-content",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "locked": true,
+      "locked_reason": "initializing",
+      "path": "F:/Documents/systems_orchestration_manager/lives/t-popit-0010"
+    }
+  ]
+}

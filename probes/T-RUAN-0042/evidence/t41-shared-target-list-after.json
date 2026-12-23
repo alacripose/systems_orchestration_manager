@@ -1,0 +1,24 @@
+{
+  "count": 2,
+  "digest": "blake3:fa120c65320e92bba6a5ad8cd8e65d4e6e98c36f016c7670e52c1d26b41a12e5",
+  "entries": [
+    {
+      "bytes": 177,
+      "dir": false,
+      "name": "CACHEDIR.TAG"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "release"
+    }
+  ],
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "path": "F:\\agent_god_build\\targets\\office\\build",
+  "refusal": null,
+  "returned_bytes": 89,
+  "ticket": "T-RUAN-0042 agents=blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756@agent_god_build",
+  "total_bytes": 89,
+  "truncated": false
+}

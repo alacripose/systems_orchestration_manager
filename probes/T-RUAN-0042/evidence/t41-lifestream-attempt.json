@@ -1,0 +1,3 @@
+
+STDERR:
+usage: devkit-example lifestream --say <text> [--to <name>] --as <roster-key> --ticket <id>

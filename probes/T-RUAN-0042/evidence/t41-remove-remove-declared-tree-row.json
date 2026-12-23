@@ -1,0 +1,29 @@
+{
+  "tree": "remove-declared-tree",
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree",
+  "branch": "ruan/worktree-remove-route",
+  "branch_before": "ruan/worktree-remove-route",
+  "went": true,
+  "refusal": null,
+  "held": true,
+  "record_gone": true,
+  "directory_absent": true,
+  "branch_after": "b745c06fec3e70b07cedd0f036c0cc5e32541116",
+  "branch_free": true,
+  "count_before_route": 23,
+  "count_after_route": 22,
+  "worktree_count_before": 22,
+  "worktree_count_after": null,
+  "absent_read": {
+    "held": false,
+    "refusal": "drift-parent-changed",
+    "detail": "the marker carries b745c06fec3e70b07cedd0f036c0cc5e32541116 and this door is 69a5253a6161fb3c8a7354060e257bfee931b082"
+  },
+  "removal": {
+    "command": "git -C F:/Documents/systems_orchestration_manager worktree remove F:/Documents/systems_orchestration_manager/lives/ruan/remove-declared-tree",
+    "exit": 0,
+    "ok": true,
+    "stderr": "",
+    "stdout": ""
+  }
+}

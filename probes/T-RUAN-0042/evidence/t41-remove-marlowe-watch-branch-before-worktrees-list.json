@@ -1,0 +1,129 @@
+{
+  "count": 23,
+  "digest": "blake3:116cf4103b1c8eee4ed1808e9a396c171471b87189d8dba27546938b74bb1cfc",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "T-PERRIN-0016"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "T-PERRIN-0016-open"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "answer-shape"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "basement-chat-incident"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "blob-byte-route"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "capture-audit"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "close-loose-ends"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "digest-chain"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "digest-chain-followup"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "gate-tree"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "hypergrill-1-2"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "legacy-naming-round-1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "locked"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "marlowe-watch-branch"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "office-door-a231"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "remove-declared-tree"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-contract-6"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "run-cut-visible"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "sbox-mount-probe"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "status-register"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "stream-across-machines"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "t-popit-0010"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tree"
+    }
+  ],
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "path": "F:\\Documents\\systems_orchestration_manager\\.git\\worktrees",
+  "refusal": null,
+  "returned_bytes": 1107,
+  "ticket": "T-RUAN-0042 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 1107,
+  "truncated": false
+}

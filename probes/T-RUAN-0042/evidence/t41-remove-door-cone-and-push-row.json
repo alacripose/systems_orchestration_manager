@@ -1,0 +1,29 @@
+{
+  "tree": "door-cone-and-push",
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push",
+  "branch": "ruan/door-cone-and-push",
+  "branch_before": "ruan/door-cone-and-push",
+  "went": true,
+  "refusal": null,
+  "held": true,
+  "record_gone": true,
+  "directory_absent": true,
+  "branch_after": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+  "branch_free": true,
+  "count_before_route": 25,
+  "count_after_route": 24,
+  "worktree_count_before": 24,
+  "worktree_count_after": 23,
+  "absent_read": {
+    "held": false,
+    "refusal": "read-failed",
+    "detail": "The system cannot find the path specified. (os error 3)"
+  },
+  "removal": {
+    "command": "git -C F:/Documents/systems_orchestration_manager worktree remove F:/Documents/systems_orchestration_manager/lives/ruan/door-cone-and-push",
+    "exit": 0,
+    "ok": true,
+    "stderr": "",
+    "stdout": ""
+  }
+}

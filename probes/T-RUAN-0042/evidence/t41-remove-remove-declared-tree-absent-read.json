@@ -1,0 +1,11 @@
+{
+  "carried": "b745c06fec3e70b07cedd0f036c0cc5e32541116",
+  "detail": "the marker carries b745c06fec3e70b07cedd0f036c0cc5e32541116 and this door is 69a5253a6161fb3c8a7354060e257bfee931b082",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "measured": "69a5253a6161fb3c8a7354060e257bfee931b082",
+  "refusal": "drift-parent-changed",
+  "returned_bytes": 117,
+  "total_bytes": 117,
+  "truncated": false
+}
