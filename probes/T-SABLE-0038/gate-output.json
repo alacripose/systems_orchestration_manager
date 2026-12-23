@@ -1,0 +1,26 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\tools\\prose_check.py|blake3:e5cfc52c82c6a69acb5a6df446b06550377bf9bf8e5906524b0b46997c58b6f9|T-SABLE-0038 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\tools\\\\prose_check.py|blake3:e5cfc52c82c6a69acb5a6df446b06550377bf9bf8e5906524b0b46997c58b6f9|T-SABLE-0038 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager\",\n  \"digest\": \"6164697da16c0d265097aafe62a2b5cc65f76ea04c868d34777bf9a84350e15f\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"2d0a8af4b02aa7a9a7e493ca742e563e75d9a4a188a33af1fedaa20436687a96dc1a9dee31192a4efcad42903d646afa94ae1e0358d8e1ed7d3d86655ad3d307\",\n    \"302eef349b4fdc736b2bb8231cb2ff24ed1a4022ea8c94712dfa09d458afa4400427b0a91bad35cd8a9c04fbf8c616aa43e000693da9dbd2d3cf1db19e8bd907\"\n  ]\n}",
+    "signers": 2,
+    "verified": "6164697da16c0d265097aafe62a2b5cc65f76ea04c868d34777bf9a84350e15f signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "returned_bytes": 328,
+  "script": "F:\\Documents\\systems_orchestration_manager\\tools\\prose_check.py",
+  "script_digest": "blake3:e5cfc52c82c6a69acb5a6df446b06550377bf9bf8e5906524b0b46997c58b6f9",
+  "seconds": 0.282,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate\": \"/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py\",\n  \"sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"prose_files\": 8,\n  \"prose_strings\": 561,\n  \"unreadable\": [],\n  \"findings\": 0,\n  \"state\": \"pass\",\n  \"sample\": []\n}\n",
+  "stdout_digest": "blake3:cb4e78c5862ceaab5648e557202d073b4d5f5b8d4a93560bd8c59fe64b3bb453",
+  "ticket": "T-SABLE-0038 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 328,
+  "truncated": false
+}
