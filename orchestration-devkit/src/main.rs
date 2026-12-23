@@ -35,6 +35,7 @@ mod reach;
 // The merge gate: the family checks, the prose pin and the ticket, before any merge.
 mod merge_gate;
 mod tree_remove;
+mod count_objects;
 mod tls;
 mod page;
 // The three verbs the door was missing: ticket, issue and server.
@@ -197,6 +198,8 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // The flag rule, once, and the check that writes nothing.
     rows.extend(flags_selftest());
     rows.extend(cone_add_selftest());
+    rows.extend(push_selftest());
+    rows.extend(count_objects::selftest());
     rows.extend(tree_remove::declared_selftest());
     rows.push((act::refresh_program("build-family", "", "").get("refusal").and_then(|value| value.as_str()).map(|code| code.starts_with("act-not-ticketed")).unwrap_or(false), "program-refresh-needs-a-ticket", "the refresh route refuses an unticketed call".to_string()));
     // GATE-0040: the two verbs the door was missing, each refusal proved by calling the verb.
@@ -414,9 +417,9 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 74] = [
+      const ARM_NAMES: [&str; 75] = [
     "register-digest", "status",
-    "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "cone-add", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
+    "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "cone-add", "count-objects", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
@@ -508,14 +511,14 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 74] = [
+      const VERBS: [&str; 75] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "remove-declared-tree", "desk", "remove-list", "debian-store", "debian-publish",
     // The rename routes, named here as well as in the match arms. Measured 2026-12-13: a verb built in the arms
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
-    "cone-add", "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
+    "cone-add", "count-objects", "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
     "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "reach",
     // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
     "merge",
@@ -965,7 +968,59 @@ fn ticket_for_repo(repo: &std::path::Path, root: &std::path::Path, ticket: &str)
 
 /// The one branch match a ticket uses: the branch text appears in the ticket text.
 fn ticket_names_branch(ticket_text: &str, branch: &str) -> bool {
-    !branch.trim().is_empty() && ticket_text.contains(branch)
+    branch_search(ticket_text, branch).0
+}
+
+/// The branch match and the exact byte range the route searched: match offset and searched bytes.
+fn branch_search(ticket_text: &str, branch: &str) -> (bool, Option<usize>, usize) {
+    let needle = branch.trim();
+    let found = if needle.is_empty() { None } else { ticket_text.find(needle) };
+    (found.is_some(), found, ticket_text.len())
+}
+
+/// Parse `git push --dry-run --porcelain` lines into the ref updates it would make.
+fn push_dry_run_updates(stdout: &str) -> Vec<serde_json::Value> {
+    let mut rows: Vec<serde_json::Value> = Vec::new();
+    for line in stdout.lines() {
+        let mut parts = line.splitn(3, '\t');
+        let flag = parts.next().unwrap_or("");
+        let refs = parts.next().unwrap_or("");
+        let summary = parts.next().unwrap_or("");
+        if refs.trim().is_empty() { continue; }
+        let mut sides = refs.splitn(2, ':');
+        let from = sides.next().unwrap_or("").trim();
+        let to = sides.next().unwrap_or("").trim();
+        rows.push(serde_json::json!({
+            "flag": flag.trim(), "from": from, "to": to, "summary": summary.trim()
+        }));
+    }
+    rows
+}
+
+/// Prove the push search evidence and dry-run parser without touching a remote.
+fn push_selftest() -> Vec<(bool, &'static str, String)> {
+    let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
+    let text = "intro line\nbranch ruan/sample named here\n";
+    let (named, offset, bytes) = branch_search(text, "ruan/sample");
+    let expected = text.find("ruan/sample");
+    let (absent, missing, _) = branch_search(text, "ruan/other");
+    rows.push((
+        named && offset == expected && expected.unwrap_or(0) > 0
+            && bytes == text.len() && !absent && missing.is_none(),
+        "a-ticket-search-reports-text-and-offset",
+        format!("named {named}, offset {offset:?}, bytes {bytes}, absent {absent}, missing {missing:?}"),
+    ));
+    let parsed = push_dry_run_updates("To https://example.invalid/repo.git\n*\trefs/heads/ruan/sample:refs/heads/ruan/sample\t[new branch]\n");
+    let one = parsed.len() == 1
+        && parsed[0]["from"].as_str() == Some("refs/heads/ruan/sample")
+        && parsed[0]["to"].as_str() == Some("refs/heads/ruan/sample")
+        && parsed[0]["summary"].as_str() == Some("[new branch]");
+    rows.push((
+        one,
+        "a-push-dry-run-parses-the-planned-ref-update",
+        format!("parsed {} update(s) from a new branch line", parsed.len()),
+    ));
+    rows
 }
 
 /// The worktree that holds this branch, read from the door's worktree bookkeeping.
@@ -1049,6 +1104,11 @@ fn cone_add_error(refusal: &str, detail: String, branch: &str, directory: &str, 
     })
 }
 
+/// True when every old cone entry still appears in the new cone list; add extends and never replaces.
+fn cone_entries_kept(before: &[String], after: &[String]) -> bool {
+    before.iter().all(|entry| after.iter().any(|line| line == entry))
+}
+
 /// Prove the cone-add refusal helpers and the push ticket match, without widening a real cone.
 fn cone_add_selftest() -> Vec<(bool, &'static str, String)> {
     let mut rows: Vec<(bool, &'static str, String)> = Vec::new();
@@ -1085,6 +1145,14 @@ fn cone_add_selftest() -> Vec<(bool, &'static str, String)> {
         "a-branch-is-named-only-when-the-ticket-says-it",
         format!("named {named}, unlisted {unlisted}"),
     ));
+    let before = vec!["/*".to_string(), "!/docs".to_string()];
+    let after = vec!["/*".to_string(), "!/docs".to_string(), "/docs/".to_string()];
+    let replaced = vec!["/docs/".to_string()];
+    rows.push((
+        cone_entries_kept(&before, &after) && !cone_entries_kept(&before, &replaced),
+        "a-cone-add-keeps-the-old-cone-entries",
+        format!("extended kept {}, replaced kept {}", cone_entries_kept(&before, &after), cone_entries_kept(&before, &replaced)),
+    ));
     rows
 }
 
@@ -1103,6 +1171,8 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
     ("cone-add", &["--branch", "--directory", "--dir", "--path", "--worktree", "--root", "--ticket"]),
+    ("push", &["--branch", "--ticket", "--remote", "--force", "--force-with-lease", "--tag", "--path", "--life", "--dry-run"]),
+    ("count-objects", &["--path", "--ticket", "--remote"]),
     ("remove-declared-tree", &["--path", "--ticket", "--proof"]),
 ];
 
@@ -1134,14 +1204,20 @@ fn flags_selftest() -> Vec<(bool, &'static str, String)> {
     let bogus_on_read = refused(&["read", "--bogus"]);
     let offset_on_list = refused(&["list", "--offset", "3"]);
     let undeclared_route = refused(&["selftest", "--bogus"]);
+    let dry_run = refused(&["push", "--dry-run", "--branch", "x"]);
+    let push_bogus = refused(&["push", "--bogus"]);
+    let objects_ok = refused(&["count-objects", "--path", "x", "--remote", "origin"]);
     rows.push((
         declared_offset.is_none()
             && bogus_on_read == Some(("--bogus".to_string(), "read".to_string()))
             && offset_on_list == Some(("--offset".to_string(), "list".to_string()))
-            && undeclared_route.is_none(),
+            && undeclared_route.is_none()
+            && dry_run.is_none()
+            && push_bogus == Some(("--bogus".to_string(), "push".to_string()))
+            && objects_ok.is_none(),
         "a-flag-a-route-does-not-take-is-refused",
         format!(
-            "read --offset/--limit {declared_offset:?}, read --bogus {bogus_on_read:?}, list --offset {offset_on_list:?}, selftest --bogus {undeclared_route:?} (a route not in the table is not narrowed)"
+            "read --offset/--limit {declared_offset:?}, read --bogus {bogus_on_read:?}, list --offset {offset_on_list:?}, push --dry-run {dry_run:?}, push --bogus {push_bogus:?}, count-objects {objects_ok:?}, selftest --bogus {undeclared_route:?} (a route not in the table is not narrowed)"
         ),
     ));
     // **The assertion is an identity.** A probe file is written, hashed, put through the route's own decision
@@ -2656,6 +2732,7 @@ fn main() {
             let mut tag = String::new();
             let mut path = String::new();
             let mut life = String::new();
+            let mut dry_run = false;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -2666,11 +2743,12 @@ fn main() {
                     "--tag" => tag = rest.next().cloned().unwrap_or_default(),
                     "--path" => path = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--dry-run" => dry_run = true,
                     _ => {}
                 }
             }
             if branch.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example push --branch <name> --ticket <id> [--remote origin]");
+                eprintln!("usage: devkit-example push --branch <name> --ticket <id> [--remote origin] [--dry-run]");
                 std::process::exit(2);
             }
             let root = door_root();
@@ -2701,9 +2779,11 @@ fn main() {
                 if !found.is_empty() { repo = std::path::PathBuf::from(&found); }
                 let (ticket_text, ticket_path, ticket_digest, ticket_source) = ticket_for_repo(&repo, &root, &ticket);
                 if !repo.join(".git").exists() {
+                    let (named, offset, bytes) = branch_search(&ticket_text, &branch);
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-push-worktree-absent",
                         "detail": format!("no worktree found for {branch} under {}", root.join("lives").display()),
-                        "branch": branch, "branch_named": ticket_names_branch(&ticket_text, &branch),
+                        "branch": branch, "branch_named": named, "branch_offset": offset,
+                        "searched_offset": 0usize, "searched_bytes": bytes,
                         "ticket": ticket, "ticket_text": ticket_text, "ticket_path": ticket_path,
                         "ticket_digest": ticket_digest, "ticket_source": ticket_source });
                     println!("{}", crate::answer_shape::pretty(&frame));
@@ -2711,11 +2791,12 @@ fn main() {
                 }
             }
             let (ticket_text, ticket_path, ticket_digest, ticket_source) = ticket_for_repo(&repo, &root, &ticket);
-            let branch_named = ticket_names_branch(&ticket_text, &branch);
+            let (branch_named, branch_offset, searched_bytes) = branch_search(&ticket_text, &branch);
             if forced {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-force-refused",
                     "detail": format!("{branch} may not be forced; the door pushes a fast-forward only"),
-                    "branch": branch, "branch_named": branch_named, "ticket": ticket,
+                    "branch": branch, "branch_named": branch_named, "branch_offset": branch_offset,
+                    "searched_offset": 0usize, "searched_bytes": searched_bytes, "ticket": ticket,
                     "ticket_text": ticket_text, "ticket_path": ticket_path,
                     "ticket_digest": ticket_digest, "ticket_source": ticket_source });
                 println!("{}", crate::answer_shape::pretty(&frame));
@@ -2724,7 +2805,8 @@ fn main() {
             if !tag.is_empty() {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-tag-refused",
                     "detail": format!("{tag} is a tag; the door pushes branches only"),
-                    "branch": branch, "tag": tag, "branch_named": branch_named, "ticket": ticket,
+                    "branch": branch, "tag": tag, "branch_named": branch_named, "branch_offset": branch_offset,
+                    "searched_offset": 0usize, "searched_bytes": searched_bytes, "ticket": ticket,
                     "ticket_text": ticket_text, "ticket_path": ticket_path,
                     "ticket_digest": ticket_digest, "ticket_source": ticket_source });
                 println!("{}", crate::answer_shape::pretty(&frame));
@@ -2733,7 +2815,8 @@ fn main() {
             if branch == "main" || branch == "master" {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-to-main-refused",
                     "detail": format!("{branch} is never pushed by an agent; the gate merges it"),
-                    "branch": branch, "branch_named": branch_named, "ticket": ticket,
+                    "branch": branch, "branch_named": branch_named, "branch_offset": branch_offset,
+                    "searched_offset": 0usize, "searched_bytes": searched_bytes, "ticket": ticket,
                     "ticket_text": ticket_text, "ticket_path": ticket_path,
                     "ticket_digest": ticket_digest, "ticket_source": ticket_source });
                 println!("{}", crate::answer_shape::pretty(&frame));
@@ -2741,40 +2824,78 @@ fn main() {
             }
             if !branch_named {
                 let frame = serde_json::json!({ "held": false, "refusal": "gate-push-branch-unlisted",
-                    "detail": format!("{branch} is not named in the ticket for this push"),
-                    "branch": branch, "branch_named": false, "ticket": ticket,
+                    "detail": format!("{branch} is not named in the ticket for this push (searched {searched_bytes} bytes from offset 0)"),
+                    "branch": branch, "branch_named": false, "branch_offset": branch_offset,
+                    "searched_offset": 0usize, "searched_bytes": searched_bytes, "ticket": ticket,
                     "ticket_text": ticket_text, "ticket_path": ticket_path,
                     "ticket_digest": ticket_digest, "ticket_source": ticket_source });
                 println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
             let refspec = format!("{branch}:{branch}");
-            let output = std::process::Command::new("git")
-                .arg("-C").arg(&repo)
-                .arg("push").arg(&remote).arg(&refspec)
-                .output();
-            let (ok, stdout, stderr) = match output {
-                Ok(done) => (done.status.success(),
-                             String::from_utf8_lossy(&done.stdout).to_string(),
-                             String::from_utf8_lossy(&done.stderr).to_string()),
-                Err(error) => (false, String::new(), format!("{error}")),
-            };
-            let head = std::process::Command::new("git")
-                .arg("-C").arg(&repo).arg("rev-parse").arg(&branch).output().ok()
-                .and_then(|done| String::from_utf8(done.stdout).ok())
-                .map(|text| text.trim().to_string()).unwrap_or_default();
-            let answer = serde_json::json!({ "held": ok, "branch": branch, "remote": remote,
-                "worktree": repo.display().to_string().replace(std::path::MAIN_SEPARATOR, "/"),
-                "refspec": refspec, "head": head,
-                "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("push-failed") },
-                "stdout": stdout, "stderr": stderr,
-                "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
-                "branch_named": true, "ticket": ticket, "ticket_text": ticket_text,
-                "ticket_path": ticket_path, "ticket_digest": ticket_digest,
-                "ticket_source": ticket_source });
-            println!("{}", crate::answer_shape::pretty(&answer));
-            if !ok {
-                std::process::exit(1);
+            if dry_run {
+                let output = std::process::Command::new("git")
+                    .arg("-C").arg(&repo)
+                    .arg("push").arg("--dry-run").arg("--porcelain").arg(&remote).arg(&refspec)
+                    .env("GIT_TERMINAL_PROMPT", "0")
+                    .env_remove("GIT_DIR").env_remove("GIT_WORK_TREE").env_remove("GIT_INDEX_FILE")
+                    .output();
+                let (ok, stdout, stderr) = match output {
+                    Ok(done) => (done.status.success(),
+                                 String::from_utf8_lossy(&done.stdout).to_string(),
+                                 String::from_utf8_lossy(&done.stderr).to_string()),
+                    Err(error) => (false, String::new(), format!("{error}")),
+                };
+                let head = std::process::Command::new("git")
+                    .arg("-C").arg(&repo).arg("rev-parse").arg(&branch).output().ok()
+                    .and_then(|done| String::from_utf8(done.stdout).ok())
+                    .map(|text| text.trim().to_string()).unwrap_or_default();
+                let updates = push_dry_run_updates(&stdout);
+                let answer = serde_json::json!({ "held": ok, "dry_run": true, "branch": branch, "remote": remote,
+                    "worktree": repo.display().to_string().replace(std::path::MAIN_SEPARATOR, "/"),
+                    "refspec": refspec, "head": head, "updates": updates.clone(), "would_update": updates,
+                    "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("push-dry-run-failed") },
+                    "stdout": stdout, "stderr": stderr,
+                    "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
+                    "branch_named": true, "branch_offset": branch_offset,
+                    "searched_offset": 0usize, "searched_bytes": searched_bytes,
+                    "ticket": ticket, "ticket_text": ticket_text,
+                    "ticket_path": ticket_path, "ticket_digest": ticket_digest,
+                    "ticket_source": ticket_source });
+                println!("{}", crate::answer_shape::pretty(&answer));
+                if !ok {
+                    std::process::exit(1);
+                }
+            } else {
+                let output = std::process::Command::new("git")
+                    .arg("-C").arg(&repo)
+                    .arg("push").arg(&remote).arg(&refspec)
+                    .output();
+                let (ok, stdout, stderr) = match output {
+                    Ok(done) => (done.status.success(),
+                                 String::from_utf8_lossy(&done.stdout).to_string(),
+                                 String::from_utf8_lossy(&done.stderr).to_string()),
+                    Err(error) => (false, String::new(), format!("{error}")),
+                };
+                let head = std::process::Command::new("git")
+                    .arg("-C").arg(&repo).arg("rev-parse").arg(&branch).output().ok()
+                    .and_then(|done| String::from_utf8(done.stdout).ok())
+                    .map(|text| text.trim().to_string()).unwrap_or_default();
+                let answer = serde_json::json!({ "held": ok, "dry_run": false, "branch": branch, "remote": remote,
+                    "worktree": repo.display().to_string().replace(std::path::MAIN_SEPARATOR, "/"),
+                    "refspec": refspec, "head": head,
+                    "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("push-failed") },
+                    "stdout": stdout, "stderr": stderr,
+                    "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
+                    "branch_named": true, "branch_offset": branch_offset,
+                    "searched_offset": 0usize, "searched_bytes": searched_bytes,
+                    "ticket": ticket, "ticket_text": ticket_text,
+                    "ticket_path": ticket_path, "ticket_digest": ticket_digest,
+                    "ticket_source": ticket_source });
+                println!("{}", crate::answer_shape::pretty(&answer));
+                if !ok {
+                    std::process::exit(1);
+                }
             }
         }
         Some("index-reset") => {
@@ -3598,6 +3719,30 @@ fn main() {
                 std::process::exit(1);
             }
         }
+        Some("count-objects") => {
+            let mut path = String::new();
+            let mut ticket = String::new();
+            let mut remote = String::from("origin");
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--path" => path = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--remote" => remote = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if ticket.is_empty() {
+                eprintln!("usage: devkit-example count-objects --path <repo> --ticket <id> [--remote origin]");
+                std::process::exit(2);
+            }
+            if path.is_empty() { path = act::office().to_string(); }
+            let answer = count_objects::count_objects(&path, &remote, &ticket);
+            println!("{}", crate::answer_shape::pretty(&answer));
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
+        }
         Some("cone-add") => {
             let mut branch = String::new();
             let mut directory = String::new();
@@ -3680,6 +3825,7 @@ fn main() {
                 println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
+            let cone_before = cone_list(&tree);
             let output = std::process::Command::new("git")
                 .arg("-C").arg(&tree)
                 .args(["sparse-checkout", "add"])
@@ -3691,18 +3837,21 @@ fn main() {
                 Ok(done) => (done.status.success(), String::from_utf8_lossy(&done.stderr).to_string()),
                 Err(error) => (false, format!("{error}")),
             };
-            let cone = cone_list(&tree);
-            let directory_listed = cone.iter().any(|line| {
+            let cone_after = cone_list(&tree);
+            let directory_listed = cone_after.iter().any(|line| {
                 let cleaned = line.trim().trim_start_matches('!').trim_matches('/');
                 cleaned == directory.trim().trim_matches('/')
             });
+            let old_entries_kept = cone_entries_kept(&cone_before, &cone_after);
+            let held = ok && directory_listed && old_entries_kept;
             let command = format!("git -C {tree} sparse-checkout add {directory}");
             let answer = serde_json::json!({
-                "held": ok && directory_listed,
-                "refusal": if ok && directory_listed { serde_json::Value::Null } else { serde_json::json!("cone-add-failed") },
+                "held": held,
+                "refusal": if held { serde_json::Value::Null } else { serde_json::json!("cone-add-failed") },
                 "detail": stderr, "branch": branch, "directory": directory, "worktree": tree,
-                "command": command, "cone": cone.clone(), "cone_list": cone,
-                "directory_listed": directory_listed,
+                "command": command, "cone_before": cone_before, "cone_after": cone_after,
+                "cone": cone_after.clone(), "cone_list": cone_after,
+                "directory_listed": directory_listed, "old_entries_kept": old_entries_kept,
                 "ticket": ticket, "ticket_text": ticket_text, "ticket_path": ticket_path,
                 "ticket_digest": ticket_digest, "ticket_source": ticket_source
             });

@@ -823,6 +823,11 @@ pub fn write_bytes_with_proof(path: &str, bytes: &[u8], ticket: &str, proof: &st
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
+    // A read-only declared root answers with the read-only refusal before any register gate.
+    if let Some(name) = read_only_declared_name(&target) {
+        return json!({ "held": false, "refusal": "scope-read-only",
+            "detail": format!("{} is under read-only declared root {name}; only list and read answer there", target.display()) });
+    }
     // Authority first: a ticket that does not carry the register's digest is refused before the envelope is judged.
     if let Err(refusal) = agents_gate(&target, ticket) {
         return refusal_value(refusal);
