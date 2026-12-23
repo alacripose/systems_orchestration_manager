@@ -99,7 +99,7 @@ The office register commit was not made; it would be refused without editing own
 | `systems_orchestration_manager` | this report | `prose-gate-evidence-exempt` |
 
 The first office pin attempt was refused by the hook: another session had two unrelated
-`evidence/` documents staged, and the gate found 26 findings in them. Those files were unstaged;
+`evidence/` documents staged. And the gate found 26 findings in them. Those files were unstaged;
 only the three pin files were committed. No `--no-verify` was used.
 
 The pin is `d38f1e8` / sha256 `3baf1362…0bdd9` in the office wrapper and CI, the deadlock `ci`,

@@ -75,15 +75,15 @@ write. No fixture, no second database and no local substitute was introduced to 
   only Laya. A schema valid episode therefore does not exist yet."* Line 147 names `von-absent` in the
   refusal table.
 
-So `instrument` is an identity, not a tag: it names which instrument produced the decision, and the
+So `instrument` is an identity, not a tag: it names which instrument produced the decision. And the
 only honest way to fill it for the mod's rows is to have laya and von actually read them. laya is the
 seam the family's instruments implement; von answers a five-stage choice over its own calibration
 corpus and refuses every other question by name. Stamping `"von"` on a Minecraft gather would put a
-false claim behind a real Axis receipt, and the family's own measurement document already says no
+false claim behind a real Axis receipt. And the family's own measurement document already says no
 schema-valid episode exists.
 
 ## 4. What this does not claim
 
 This probe does not claim an admission happened. It claims: the forward authenticates, the store is
 readable, the mod's real rows are refused by the store's own validator with the instrument clause
-named, and the store is unchanged by the attempt (0 → 0).
+named. And the store is unchanged by the attempt (0 → 0).

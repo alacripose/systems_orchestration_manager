@@ -1,6 +1,6 @@
 # T-MIRA-0002 - committed wasm digest and rebuild recipe record
 
-Reader-open record for piece `T-MIRA-0002`, written by Mira (she/her), on branch `mira/blockout-renderer-record` built on commit `8201987`. It answers one question: what digest belongs to the committed `public/civilians_core.wasm` in `F:/Documents/civilians`, and what recipe would let a verifier rebuild it?
+Reader-open record for piece `T-MIRA-0002`, written by Mira (she/her), on branch `mira/blockout-renderer-record` built on commit `8201987`. It answers one question: what digest belongs to the committed `public/civilians_core.wasm` in `F:/Documents/civilians`. And what recipe would let a verifier rebuild it?
 
 **Attribution is unverified.** No turn read ties the four blockout commits `6a7502c`, `3dd18c0`, `9f438e1`, `243d822` in `F:/Documents/civilians` to thread `8b49385a-72f7-48ed-85df-4c7ffc1d5e8b`. Nothing here asserts otherwise.
 
