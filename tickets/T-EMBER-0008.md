@@ -58,6 +58,8 @@ Put a refusal reason other than prose in its own column. Give one plain next-ste
 | Range | Findings from `8241` to `1218`. All `116` rows refused at the prose gate. Other refusal column is `none` for every row. |
 | Settings | Written once above the table: writer first, gate floor one, prune list, four hundred file cap. |
 | Prose fixes | None. |
+| Branch commit | `c433792608748a6ff098acb84f53d2d90f20ebf9`, author `Ember <ember@family>`. |
+| Remote ref | `refs/heads/emb/lifestream-restore` at `c433792608748a6ff098acb84f53d2d90f20ebf9`. |
 
 ## Scratch cleanup
 

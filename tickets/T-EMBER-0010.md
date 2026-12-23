@@ -81,3 +81,5 @@ The outcome table quotes the `reach` reads. No background job runs now.
 | Stream log | `logs/servers/desk-stream.log`, digest `blake3:3cd1252f23d5e8b9a46aeb6db525b8d27ea946b94c386fbb622d694b677395c8`, bytes `483`, session `desk-6204-1798047099272`, TLS line present. |
 | Fresh delivery | Session `desk-6204-1798047099272`, message digest `blake3:243f635a1d6c81b9afd6faa0ed803859029c33e907211ec4cd3890245bc99d45`, reply frame digest `blake3:d02d7ce1d6dd1eb377d1c38fbb1fc9932fa9f3166e31666efcce06978f314885`, frame verified `ec2cfa24344c62aacb4bd9aa7df5837a28372b107286f341c442909770378c68 signed by 2 distinct keys`, held true, TLS true, to `everyone`. |
 | Session row | Added beside the old rows in worktree `tickets/T-EMBER-0006.md`, `docs/ember/2026-12-23-lifestream-relay.md` and `probes/T-EMBER-0006/evidence.md`. |
+| Branch commit | `c433792608748a6ff098acb84f53d2d90f20ebf9`, author `Ember <ember@family>`. |
+| Remote ref | `refs/heads/emb/lifestream-restore` at `c433792608748a6ff098acb84f53d2d90f20ebf9`. |
