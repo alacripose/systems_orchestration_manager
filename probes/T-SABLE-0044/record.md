@@ -282,3 +282,62 @@ The door defect issue and the new check issue stay open.
 | `probes/T-SABLE-0044/close-139-receipt.json` | `blake3:5443b723e35cee53b23ef46de8a84f77002d1923626053e4f93f20da3179c823` |
 | `probes/T-SABLE-0044/close-140-receipt.json` | `blake3:92dd99755b7f69c2e232edd5f7006aceb7adfe493d092819ffc3df6a8443d68d` |
 | `probes/T-SABLE-0044/close-142-receipt.json` | `blake3:1a2e134e121c14fbeb15cb0dae754643d91e600c0c4e99c8f0d7c6811042280d` |
+
+## Ten: breach row for a local list attempt and cleanup
+
+Sable tried to list the probe folder with the local list tool.
+That tool failed with ENOENT and read no bytes.
+Door `list` had already refused the same act with `act-not-ticketed`.
+
+| Breach item | Value |
+|---|---|
+| Code | `read-outside-devkit` |
+| Tool | `list_directory` |
+| Tool result | `ENOENT` |
+| Door refusal | `act-not-ticketed` |
+| Bytes read | `0` |
+| Record path | `logs/authority/2026-12-23-t44-local-list-attempt.jsonl` |
+| Record bytes | `1330` |
+| Record digest | `blake3:ecfb7ca2167225f1e552fe2062df7d54f6f383cb96e54d52407b51fa1877a927` |
+
+A prove-write shape check also left the accidental file below.
+A signed door `remove` cleared it.
+
+| Cleanup item | Value |
+|---|---|
+| Accidental file | `probes/T-SABLE-0044/.shape-test` |
+| File bytes | `11` |
+| File digest | `blake3:41efae3d922341b48f9ec9108070c1ecd44e3e36cc30209d64e834e4c3f59308` |
+| Remove claim | `probes/T-SABLE-0044/remove-shape-claim.txt` |
+| Remove claim digest | `blake3:deddf3b02d57dd63974f8bff20d6b5cb36024855c1a3b723fb453f95444ddd57` |
+| Remove proof | `probes/T-SABLE-0044/remove-shape-proof.json` |
+| Remove proof digest | `blake3:b61fba91c35bf59d6951c0fc6c3c06155d9cc95b0e56c3420d0f46120729947a` |
+| Remove state | `held` |
+
+Sable refreshed the family writer on the three T44 documents.
+The writer returned `pass` with no changes.
+
+| Writer item | Value |
+|---|---|
+| Record answer | `probes/T-SABLE-0044/writer8-record.json` |
+| Ticket answer | `probes/T-SABLE-0044/writer8-ticket.json` |
+| Issue body answer | `probes/T-SABLE-0044/writer8-issue.json` |
+| Stream log | `probes/T-SABLE-0044/stream-8775.log` |
+
+Sable then ran the pinned gate on the three T44 documents through a fresh stream.
+The gate returned `pass` with no findings.
+
+| Gate item | Value |
+|---|---|
+| Gate answer | `probes/T-SABLE-0044/gate-t44-4.json` |
+| Gate log | `probes/T-SABLE-0044/stream-8776.log` |
+| State | `pass` |
+| Findings | `0` |
+| Files walked | `3` |
+| Prose strings | `560` |
+| Previous prose strings | `483` |
+| Count change reason | The new breach section adds prose strings to the record. |
+| Gate digest | `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a` |
+| Pin | `3de8be73c521526792cc28bd4ebb726b8dbbe13e` |
+| Gate sha256 | `9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921` |
+| Stdout digest | `blake3:3afcc0806155b4321544240ce2fc30b1c93b6d1cc458c9bfb93272b98b57310f` |
