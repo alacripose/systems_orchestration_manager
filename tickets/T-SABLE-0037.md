@@ -38,7 +38,7 @@ Free space read through the door on 2026-12-23: `run --program lives/ruan/build/
 
 The objective is one pinned family prose gate run through the devkit `script` route. The run covers the branch worktree and both tickets. Sable records the whole gate answer and the two ticket digests. Sable adds the permanent life shape line and packet links to the T-SABLE-0036 record.
 
-Sable writes the ticket first. Sable opens the GitHub issue next. Sable then runs the gate on the committed head.
+Sable wrote the ticket first. Sable opened the GitHub issue next. Sable ran the gate on the committed head.
 
 ## Four: ticket fields (contract clause 17)
 
@@ -69,6 +69,12 @@ Pin read through the door from `tools/prose_check.py`, bytes `3287`, digest `bla
 Gate file read through the door with suffix `@prose-fundamentals`, bytes `48742`, digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`. Covered ticket digests: T-SABLE-0035 `blake3:dea8073f61ef284d725ac6a22a6b7b53815e6895197a3d1b12f08910aac4c072` and T-SABLE-0036 `blake3:1b91f8dea7335f6e47e7fb561bce15298e26f763e2f9a9c9bf1e59de012aa094`.
 
 Gate help and the whole answer sit in `probes/T-SABLE-0037/gate-record.md`.
+
+Gate result at head `9d150c3548a8ea37141373dbe9f4499f7427bd6a`: door refusal `script-failed`, gate state `refused`, findings `486`, files `8`, strings `364`.
+
+Smallest honest fix: rewrite the flagged prose to the gate rules, starting with the T-SABLE-0035 ticket and record. Then rerun the pinned gate once under a new instruction.
+
+Sable does not route past this refusal. Attribution work does not start.
 
 Gate help read through the `script` route as a family program. The family gate help returned held true, exit 0, interpreter `wsl.exe -d Debian -e python3`.
 

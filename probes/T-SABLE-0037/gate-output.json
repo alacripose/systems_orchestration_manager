@@ -1,0 +1,59 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\tickets\\T-SABLE-0035.md"
+    },
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0035/blockout-threads-naming-record.md",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\probes\\T-SABLE-0035\\blockout-threads-naming-record.md"
+    },
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0036.md",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\tickets\\T-SABLE-0036.md"
+    },
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0036/handover-maren.md",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\probes\\T-SABLE-0036\\handover-maren.md"
+    },
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0036/handover-mira.md",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\probes\\T-SABLE-0036\\handover-mira.md"
+    },
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0036/life-folders-and-handover-record.md",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\probes\\T-SABLE-0036\\life-folders-and-handover-record.md"
+    },
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0037.md",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\tickets\\T-SABLE-0037.md"
+    },
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0037/issue-body.md",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\probes\\T-SABLE-0037\\issue-body.md"
+    }
+  ],
+  "exit": 1,
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\tools\\prose_check.py|blake3:e5cfc52c82c6a69acb5a6df446b06550377bf9bf8e5906524b0b46997c58b6f9|T-SABLE-0037 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\tools\\\\prose_check.py|blake3:e5cfc52c82c6a69acb5a6df446b06550377bf9bf8e5906524b0b46997c58b6f9|T-SABLE-0037 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager\",\n  \"digest\": \"5d12f8ee54454a1f913a481408d551ce7ddf78b2111639deca2a0a798a679a8c\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"04208ad4d068be9c8b5f55e8b25671245cd647a1ba7e234cda3888821385c0547754b5efd3876f918639f67a56a7683e5a771a9469020e0f5928df28f8bc100f\",\n    \"1ea46cc7c2e207de214661903f3a0239bf10fd9a4a3f33b798cd6049ba25baaf83c345f6bed887852af4056a491530f648e8371a8ed8e0838e8cc23ef5226f0d\"\n  ]\n}",
+    "signers": 2,
+    "verified": "5d12f8ee54454a1f913a481408d551ce7ddf78b2111639deca2a0a798a679a8c signed by 2 distinct keys"
+  },
+  "refusal": "script-failed",
+  "returned_bytes": 5107,
+  "script": "F:\\Documents\\systems_orchestration_manager\\tools\\prose_check.py",
+  "script_digest": "blake3:e5cfc52c82c6a69acb5a6df446b06550377bf9bf8e5906524b0b46997c58b6f9",
+  "seconds": 0.285,
+  "state": "failed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate\": \"/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py\",\n  \"sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"prose_files\": 8,\n  \"prose_strings\": 364,\n  \"unreadable\": [],\n  \"findings\": 486,\n  \"state\": \"refused\",\n  \"sample\": [\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 3,\n      \"rule\": \"paragraph-budget 7\",\n      \"text\": \"Status: open. Opened 2026-12-22 by Sable on Buffy instruction. Project\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 3,\n      \"rule\": \"read-aloud: symbol\",\n      \"text\": \"_\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 3,\n      \"rule\": \"read-aloud: spacing\",\n      \"text\": \"' .'\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 3,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"2026\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 14,\n      \"rule\": \"passive-voice\",\n      \"text\": \"is pushed\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 14,\n      \"rule\": \"sentence-budget 28\",\n      \"text\": \"The record covers two pre-civilian Civilians blockout threads, their n\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 14,\n      \"rule\": \"paragraph-budget 5\",\n      \"text\": \"Buffy asked Sable to write one ticket and one record that a reader can\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 14,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"0035\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 14,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"21076\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 22,\n      \"rule\": \"no-semicolon\",\n      \"text\": \"Contract: code revision code, digest code, read through the door with \"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 22,\n      \"rule\": \"passive-voice\",\n      \"text\": \"is used\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 22,\n      \"rule\": \"passive-voice\",\n      \"text\": \"is written\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 22,\n      \"rule\": \"passive-voice\",\n      \"text\": \"was used\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 22,\n      \"rule\": \"passive-voice\",\n      \"text\": \"were made\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 22,\n      \"rule\": \"sentence-budget 32\",\n      \"text\": \"No new worktree, no build and no pinned gate run were made because spa\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 22,\n      \"rule\": \"paragraph-budget 8\",\n      \"text\": \"Contract: code revision code, digest code, read through the door with \"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 22,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"435\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 29,\n      \"rule\": \"sentence-budget 25\",\n      \"text\": \"Record both thread ids, exact titles, project, both survey rows verbat\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 29,\n      \"rule\": \"sentence-budget 19\",\n      \"text\": \"Record the naming decision: Maren for code, Mira for code, each reason\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md\",\n      \"line\": 29,\n      \"rule\": \"sentence-budget 28\",\n      \"text\": \"Record the 97 uncommitted paths on code at code as their own section w\"\n    }\n  ]\n}\n",
+  "stdout_digest": "blake3:e93a10863e87bdc8c81eda72410329eada0557e95ec4027e24f6a66832e586ac",
+  "ticket": "T-SABLE-0037 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "total_bytes": 5107,
+  "truncated": false
+}
