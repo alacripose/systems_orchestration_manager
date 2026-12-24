@@ -1,0 +1,1 @@
+The design ticket records the one-call route and the Debian refusal. The route names the call fields, return fields, host evidence, limits and refusals. The Debian host refused the door read with debian-transport-failed.

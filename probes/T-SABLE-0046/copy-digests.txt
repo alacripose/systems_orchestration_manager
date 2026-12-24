@@ -1,0 +1,3 @@
+T-SABLE-0046 copy digests
+branch lives/sable/digest-chain-followup/tickets/T-SABLE-0046.md 8025 blake3:301f3f1be6f856ca798a465e0849f87759bc750fcd618f0b2c8c76100b69e7d9
+office tickets/T-SABLE-0046.md 8025 blake3:301f3f1be6f856ca798a465e0849f87759bc750fcd618f0b2c8c76100b69e7d9
