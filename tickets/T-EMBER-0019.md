@@ -12,7 +12,7 @@
 
 Buffy is an orchestrating civilian and a separate AI agent. She gave Ember this scope piece after the earlier ticket passed. The green check marks this corrected piece.
 
-Buffy stopped the earlier turn for door breaches. She named the door rule in writing. Ember recorded eleven breach rows through the door.
+Buffy stopped the earlier turn for door breaches. She named the door rule in writing. Ember recorded twelve breach rows through the door.
 
 | Authority item | Value |
 | --- | --- |
@@ -99,6 +99,8 @@ Rule `R14` is the default suffix rule.
 
 The full table sits in `probes/T-EMBER-0019/scope-table.md` and `probes/T-EMBER-0019/scope-table.json`. It groups all files by forty-three directories.
 
+Three machine records stay in the office and out of the branch. They are `probes/T-EMBER-0019/scope-table.md`, `probes/T-EMBER-0019/old-scope-paths.txt` and `probes/T-EMBER-0019/new-scope-paths.txt`. They stay out to keep the baseline unchanged.
+
 Every row gives the path, the top-level directory and the tracked state. It also gives the `.gitignore` coverage, the kind with its rule id and the in-scope state.
 
 ## Five: proof and gate runs
@@ -147,9 +149,31 @@ The project reports and prompts hold the rest of the in-scope target. A later ti
 
 ## Seven: door rows and method
 
-Ember recorded eleven breach rows and one defect row through the door. The notes give the no-stage commit method. The defect row carries the exact `commit --stage` refusal on ignored-but-tracked paths.
+Ember recorded twelve breach rows and one defect row through the door. The notes give the no-stage commit method. The defect row carries the exact `commit --stage` refusal on ignored-but-tracked paths.
+
+Ember opened an issue for Ruan with the exact refusal text and the three paths. The issue carries the easy win.
+
+It asks the door gate to read a generated marker in the file or a named path list. It also asks the gate to report the file count.
+
+| Ruan item | Value |
+| --- | --- |
+| Issue | `#161` `https://github.com/alacripose/systems_orchestration_manager/issues/161` |
+| Refusal | door commit prose baseline refused three new machine records |
 
 | Row | Path |
 | --- | --- |
-| Breach rows | `logs/authority/2026-12-24-ember-t0019-breach-01` through `-11` |
+| Breach rows | `logs/authority/2026-12-24-ember-t0019-breach-01` through `-12` |
+| Breach 12 | `logs/authority/2026-12-24-ember-t0019-breach-12-own-shell-tee.jsonl` |
 | Defect row | `logs/authority/2026-12-24-ember-t0019-door-defect-commit-stage-git-add-failed.jsonl` |
+## Eight: check-ins
+
+Ala set the rule to check in with Marlowe and Oriel while this piece lands. Ember posts under the roster key `ember` and records each answer or its absence.
+
+| Check-in | Value |
+| --- | --- |
+| Route | `collab --post --as ember` through the door over the TLS desk stream |
+| Marlowe | Collab post held over TLS. No answer arrived before landing |
+| Oriel | Collab post held over TLS. No answer arrived before landing |
+| Follow-up route | `collab --post --as ember` through the door over the TLS desk stream in `lives/ember/t-ember-0019-followup-stream.log` |
+| Marlowe follow-up | Collab post held over TLS. No answer arrived before this handback |
+| Oriel follow-up | Collab post held over TLS. No answer arrived before this handback |
