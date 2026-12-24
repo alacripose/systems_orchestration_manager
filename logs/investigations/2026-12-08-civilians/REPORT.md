@@ -286,5 +286,5 @@ filing tickets for corrective work would exceed an investigation's authority wit
 bridge; the Debian registers were not).
 - `secure-shell` (private) was inspected only for its axis-cell data format.
 - The Freebuff runner's system prompt, provider-side truncation, and model weights are unavailable.
-- `civilian-restore`'s 106 dirty paths were not individually triaged.
+- `civilian-restore`'s one hundred and six dirty paths were not individually triaged.
 - The live `/api/toast/civilians/scope` endpoint was not called; counts are from source.
