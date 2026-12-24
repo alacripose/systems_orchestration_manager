@@ -545,7 +545,7 @@ fn refuse_unknown_subcommand(word: Option<&str>) -> ! {
         Some(word) => format!("`{word}` is not a subcommand"),
         None => "no subcommand was named".to_string(),
     };
-    eprintln!("REFUSED unknown-subcommand: {said}; the subcommands are: {}", VERBS.join(", "));
+    eprintln!("REFUSED unknown-subcommand: {said}; the subcommands are: {}, issue close", VERBS.join(", "));
     eprintln!("  the window is `devkit-example window --interactive`, and nothing else opens it");
     std::process::exit(1);
 }
@@ -707,7 +707,7 @@ fn window_door_rows() -> Vec<(bool, &'static str, String)> {
     let unknown = child(&["blake3", "README.md"]);
     let said = both(&unknown);
     rows.push((
-        matches!(unknown.status.code(), Some(1) | Some(2)) && said.contains("unknown-subcommand") && said.contains("blake3"),
+        matches!(unknown.status.code(), Some(1) | Some(2)) && said.contains("unknown-subcommand") && said.contains("blake3") && said.contains("issue close"),
         "an-unknown-subcommand-is-refused-by-name",
         format!("exit {:?}, said {}", unknown.status.code(), said.lines().next().unwrap_or("")),
     ));
@@ -1599,6 +1599,37 @@ fn main() {
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("issue") => {
+            if args.get(1).map(String::as_str) == Some("close") {
+                let mut repo = String::new();
+                let mut number = String::new();
+                let mut reason = String::new();
+                let mut duplicate_of = String::new();
+                let mut comment: Option<String> = None;
+                let mut comment_file: Option<String> = None;
+                let mut ticket = String::new();
+                let mut proof = String::new();
+                let mut rest = args.iter().skip(2);
+                while let Some(word) = rest.next() {
+                    match word.as_str() {
+                        "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                        "--number" => number = rest.next().cloned().unwrap_or_default(),
+                        "--reason" => reason = rest.next().cloned().unwrap_or_default(),
+                        "--duplicate-of" => duplicate_of = rest.next().cloned().unwrap_or_default(),
+                        "--comment" => comment = Some(rest.next().cloned().unwrap_or_default()),
+                        "--comment-file" => comment_file = Some(rest.next().cloned().unwrap_or_default()),
+                        "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                        "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                        other => {
+                            eprintln!("issue close: unknown option {other}");
+                            eprintln!("usage: devkit-example issue close --repo <owner/name> --number <n> --reason completed|not_planned|duplicate --ticket <id> --proof <envelope> [--comment <text> | --comment-file <path>] [--duplicate-of <database id>]");
+                            std::process::exit(2);
+                        }
+                    }
+                }
+                let answer = verbs::issue_close(&repo, &number, &reason, &duplicate_of, comment.as_deref(), comment_file.as_deref(), &ticket, &proof);
+                println!("{}", crate::answer_shape::compact(&answer));
+                std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+            }
             // One GitHub issue from a signed claim, so the ticket and the issue name each other and both are the door's.
             let mut repo = String::new();
             let mut title = String::new();
