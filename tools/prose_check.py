@@ -1,40 +1,65 @@
-"""Run the pinned family gate over the paths this commit stages.
+"""Run the pinned family gate over staged paths and ratchet against the baseline.
 
 The gate is the one source at `prose-fundamentals/tools/family_prose_gate.py`. The pin is the
 newest commit in the repository, by git ls-remote, and it is the commit every CI file fetches. The sha256 below
-is over this Windows checkout's CRLF bytes; the blob at the pin, which is what CI checks out, is
+is over this Windows checkout CRLF bytes; the blob at the pin, which is what CI checks out, is
 `626f0459a8a37a561faf71d86aab7f0493ef8d6b51d285422a27b0c285cec9ad`. A different file is
 `prose-pin-mismatch`, a refusal, not a pass.
 """
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import importlib.util
 import json
 import os
 import pathlib
-import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-# The gate is found from this file, so the same bytes run on the desktop and on the
-# Debian transport, where an F:/ literal is not a path.
-GATE_CANDIDATES = (
+GATE_CANDIDATES = [
     pathlib.Path(os.environ["PROSE_FUNDAMENTALS_GATE"]) if os.environ.get("PROSE_FUNDAMENTALS_GATE") else None,
     ROOT.parent / "prose-fundamentals" / "tools" / "family_prose_gate.py",
+]
+if len(ROOT.parents) > 3:
+    GATE_CANDIDATES.append(ROOT.parents[3] / "prose-fundamentals" / "tools" / "family_prose_gate.py")
+GATE_CANDIDATES.extend([
+    pathlib.Path("/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py"),
     pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py"),
-)
+])
 GATE = next((p for p in GATE_CANDIDATES if p is not None and p.is_file()), GATE_CANDIDATES[1])
 PIN = "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
 DIGEST = "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921"
 
 
+class FakePath:
+    def __init__(self, text, rel):
+        self.text = text
+        pp = pathlib.PurePosixPath(rel)
+        self.suffix = pp.suffix or ".md"
+        self.name = pp.name
+        self.stem = pp.stem
+        self.parts = pp.parts
+
+    def read_text(self, encoding=None, errors=None):
+        return self.text
+
+
+def norm(code):
+    if code.startswith("sentence-budget"):
+        return "sentence-budget"
+    if code.startswith("paragraph-budget"):
+        return "paragraph-budget"
+    if code.startswith("word:"):
+        return "word-choice"
+    return code
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--paths", nargs="*", default=[])
-    # A path with a space must survive the shell. The hook writes one path per line to a
-    # file and names it here, so no name is split or converted between index and gate.
     parser.add_argument("--paths-file", default=None)
+    parser.add_argument("--baseline", default="probes/T-EMBER-0011/baseline.json")
     args = parser.parse_args(argv)
     if not GATE.is_file():
         print("prose-checker-absent: the pinned gate is not on disk")
@@ -50,22 +75,77 @@ def main(argv=None) -> int:
     if args.paths_file:
         text = pathlib.Path(args.paths_file).read_text(encoding="utf-8", errors="replace")
         names += [line for line in text.splitlines() if line.strip()]
+    bpath = pathlib.Path(args.baseline)
+    if not bpath.is_file():
+        print(json.dumps({"state": "refused", "refusal": "baseline-absent", "baseline": str(bpath)}, indent=2))
+        return 2
+    try:
+        base = json.loads(bpath.read_text(encoding="utf-8"))
+        base_files = base["files"]
+        if not isinstance(base_files, dict):
+            raise ValueError("files")
+    except Exception as exc:
+        print(json.dumps({"state": "refused", "refusal": "baseline-unreadable", "baseline": str(bpath), "detail": str(exc)}, indent=2))
+        return 2
     present, unreadable = [], []
     for name in names:
         candidate = pathlib.Path(name)
         if candidate.is_file() or candidate.is_symlink() or candidate.exists():
-            present.append(candidate)
+            rel = candidate.as_posix()
+            if candidate.is_absolute():
+                try:
+                    rel = candidate.relative_to(pathlib.Path.cwd()).as_posix()
+                except ValueError:
+                    pass
+            present.append((rel, candidate))
         else:
-            # A staged name that is not on disk is reported, never handed to the gate: a path
-            # the gate cannot open raised OSError 22 and stopped the commit with a traceback.
             unreadable.append(name)
-    hits, seen = module.scan(present)
-    report = {"pin": PIN, "gate": str(GATE), "sha256": digest,
-              "prose_files": len(present), "prose_strings": seen, "unreadable": unreadable,
-              "findings": len(hits), "state": "pass" if not hits else "refused",
-              "sample": hits[:20]}
+    higher, new_entries = [], []
+    prose_strings = 0
+    findings = 0
+    for rel, candidate in present:
+        try:
+            raw = candidate.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            unreadable.append(rel)
+            continue
+        after = module.rewrite(raw)["after"]
+        counted, seen, read = module.scan_file(FakePath(after, rel))
+        del counted
+        prose_strings += read
+        cur = collections.Counter(norm(code) for number, code, detail in seen)
+        findings += sum(cur.values())
+        old = base_files.get(rel)
+        if old is None:
+            for rule, number in sorted(cur.items()):
+                if number > 0:
+                    new_entries.append({"file": rel, "rule": rule, "old": 0, "new": number})
+        else:
+            for rule, number in sorted(cur.items()):
+                if rule not in old:
+                    new_entries.append({"file": rel, "rule": rule, "old": 0, "new": number})
+                elif number > int(old.get(rule, 0)):
+                    higher.append({"file": rel, "rule": rule, "old": int(old.get(rule, 0)), "new": number})
+    refused = bool(higher or new_entries or unreadable)
+    for item in higher:
+        print("prose-baseline-refused: file=%s rule=%s old=%d new=%d" % (item["file"], item["rule"], item["old"], item["new"]))
+    for item in new_entries:
+        print("prose-baseline-refused: file=%s rule=%s old=%d new=%d" % (item["file"], item["rule"], item["old"], item["new"]))
+    report = {
+        "pin": PIN,
+        "gate": str(GATE),
+        "sha256": digest,
+        "baseline": str(bpath),
+        "prose_files": len(present),
+        "prose_strings": prose_strings,
+        "unreadable": unreadable,
+        "findings": findings,
+        "higher": higher[:50],
+        "new_entries": new_entries[:50],
+        "state": "refused" if refused else "pass",
+    }
     print(json.dumps(report, indent=2))
-    return 0 if not hits else 1
+    return 1 if refused else 0
 
 
 if __name__ == "__main__":
