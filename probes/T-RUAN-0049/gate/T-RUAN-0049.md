@@ -107,4 +107,7 @@ Post one lifestream row through the door. Stop the stream and ports when the wor
 | Fresh install | Source and installed digest `blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4`. |
 | Evidence | Under `probes/T-RUAN-0049/evidence/`. |
 | Landing | The pinned gate, one lifestream row, branch push and PR land on `ruan/t-ruan-0049-install-route`. |
+| Pull request | PR #157 at `https://github.com/alacripose/systems_orchestration_manager/pull/157`. |
+| Marker update | Official marker digest `blake3:ec13dbbe08394ec33fe01f4ea02c4004aababcb90a919e5f121cba7aca3f86e9`, parent `94762e401b5295a393dea30f086657b92030d6b2`. Unset ticket read and drift check held. |
+| Server stop ticket | `T-RUAN-0050` covers the missing stop route and the `unknown option --stop` refusal. |
 
