@@ -1,0 +1,12 @@
+{
+  "claim": "remove|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\life.json|blake3:f5ddefbb17a1dd611222eabf3aaeea20d6637c639fb00fc661fc823b56049342|T-RUAN-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "d639acdb21abf31409e7337e3ec13149a80042d9dca9d19740ac401f9f6fcbba",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "f6afaa18bd7af7e5b650cbb4643cc39c393d63caee13b07a91d0946c7453093238b7216a81f1e6042acef50ed27710e4c518a49f419edc25b76826bbeaa7fa0e",
+    "91dccf42e275e8e6c73e71da4ee9a36e62d38659137246a7f286e15b5cc275bf8ad09fc371df1374d43951e44e5c78d48c4dabb40e35ee6c9862a919b57de800"
+  ]
+}
