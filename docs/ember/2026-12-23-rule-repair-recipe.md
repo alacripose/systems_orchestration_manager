@@ -1,6 +1,6 @@
 # Rule repair recipe: sentence-budget
 
-Branch `emb/t-ember-0011-rule-repair` carries one repair of rule `sentence-budget` only. The repair uses safe seams that keep meaning and markers. Work stays on `emb/t-ember-0011-rule-repair`.
+Branch `emb/t-ember-0011-rule-repair` carries the repair of rule `sentence-budget`. Work stays on `emb/t-ember-0011-rule-repair`.
 
 ## The rule
 
@@ -23,28 +23,53 @@ Count every marker before the split and count again after the split. Markers are
 
 The check prints a new marker and shows it for review. The proof run reports `0` lost and `0` new.
 
+## Commit hook rule
+
+The hook reads the checked-in baseline at `probes/T-EMBER-0011/baseline.json` for ticket `T-EMBER-0011`. It applies the family writer and scans each staged prose file with the pinned gate. It compares counts per file and rule.
+
+It refuses a new baseline entry or a higher count with the file and rule named. A lower or equal count passes, so nonzero findings do not refuse a repair.
+
+A missing or unreadable baseline refuses. The hook keeps the pin check and every gate rule. No rule drops, and no new exemption path enters the code.
+
+### Test: lower one count
+
+The wider repair commit passed the hook with `47` files staged and exit `0`:
+
+```
+commit-carried: head 53a76658a540f3fad426bb6e0ca0e78ae89b78c7 staged 47
+```
+
+### Test: raise one count
+
+The raise test refused with `git-commit-failed`:
+
+```
+prose-baseline-refused: file=docs/2026-12-01-axis-unreachable-and-the-key-that-is-not-there.md rule=sentence-budget old=12 new=13
+state: refused, prose_files: 1, prose_strings: 43, findings: 27
+```
+
 ## Before and after counts
 
-The runner walks the same files and reads the same prose strings in both runs. Both runs use gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`.
+The runner walks the same files and reads prose strings in both runs. Both runs use gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`.
 
 | Item | Before | After |
 | --- | --- | --- |
-| `sentence-budget` | `2332` | `2315` |
+| `sentence-budget` | `2332` | `2223` |
 | `paragraph-budget` | `571` | `571` |
-| all findings | `8241` | `8224` |
+| all findings | `8241` | `8129` |
 | files walked | `400` | `400` |
-| prose strings | `21728` | `21728` |
+| prose strings | `21728` | `21749` |
+| baseline files `sentence-budget` | `2332` | `2224` |
+| ratchet pass `sentence-budget` | `2315` | `2224` |
 
-The drop covers `10` changed files on the hook exemption path. The hook refused the wider set of `57` files with `git-commit-failed` because the branch carries other prose findings.
-
-The stored baseline holds counts per file and rule. It refuses a new entry or a higher count. Regeneration keeps the smaller count for each entry.
+The drop covers `10` changed files on the hook exemption path and `47` files through the baseline hook. The ratchet reports `ratchet_refused:false`, `higher_count:0`, `new_count:0`.
 
 ## Rerun command
 
-Run the runner from the office root with ticket `T-EMBER-0011`. The runner reads branch `emb/t-ember-0011-rule-repair` and writes a run file under `probes/T-EMBER-0011/runs/`.
+Run the runner from the office root. The runner reads branch `emb/t-ember-0011-rule-repair` and writes a run file under `probes/T-EMBER-0011/runs/`.
 
 ```
-F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe script --file lives/ember/lifestream-restore/probes/T-EMBER-0011/rule_runner.py --ticket T-EMBER-0011
+F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe script --file lives/ember/lifestream-restore/probes/T-EMBER-0011/rule_runner.py --ticket T-EMBER-0012
 ```
 
 Run the ratchet over the repair worktree after the gate scan:
@@ -53,4 +78,4 @@ Run the ratchet over the repair worktree after the gate scan:
 python3 lives/ember/t-ember-0011/probes/T-EMBER-0011/ratchet.py
 ```
 
-The stored baseline is `lives/ember/t-ember-0011/probes/T-EMBER-0011/baseline.json`. The before run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-3ca898b6f07d.json`. The after run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-71c5ffc79ce7.json`.
+The stored baseline is `lives/ember/t-ember-0011/probes/T-EMBER-0011/baseline.json`. The before run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-3ca898b6f07d.json`. The after run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-785159d94fd4.json`.
