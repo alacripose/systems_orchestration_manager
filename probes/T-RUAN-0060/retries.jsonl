@@ -1,0 +1,2 @@
+{"ticket":"T-RUAN-0060","at":"2026-12-24","surface":"lifestream","call":"check-in as ruan to Marlowe","refusal":"lifestream-not-answering","detail":"192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)"}
+{"ticket":"T-RUAN-0060","at":"2026-12-24","surface":"lifestream","call":"check-in as ruan to Oriel","refusal":"lifestream-not-answering","detail":"192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)"}
