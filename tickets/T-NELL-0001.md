@@ -494,6 +494,8 @@ check-in result before office roster: refusal roster-row-absent
 check-in result after office roster: held false, refusal lifestream-not-answering, detail 192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)
 check-in retry after roster restore: held false, refusal lifestream-not-answering, detail 192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)
 answers: no answer from Marlowe or Oriel
-route ticket: tickets/T-NELL-0002.md, digest blake3:7a2c8613e737097359fada6107642a0edf55358f8872f5d25d5a8ad19b95336d
+route ticket: tickets/T-NELL-0002.md, digest blake3:fcd0018ef84ed7c1d9445f8fb9312002ad2e2c356ff586b77a791296b75775be
+route ticket branch: nell/T-NELL-0002-pr-comment-route
+route ticket pull request: https://github.com/alacripose/systems_orchestration_manager/pull/168
 route issue: #166 https://github.com/alacripose/systems_orchestration_manager/issues/166
 ```
