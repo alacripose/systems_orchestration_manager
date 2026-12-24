@@ -83,3 +83,24 @@ python3 lives/ember/t-ember-0011/probes/T-EMBER-0011/ratchet.py
 The stored baseline is `lives/ember/t-ember-0011/probes/T-EMBER-0011/baseline.json`. The before run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-3ca898b6f07d.json`.
 
 The first after run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-785159d94fd4.json`. The final after run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-68391c8feb46.json`.
+
+## Debian rerun
+
+The Debian machine ran the recipe after `/mnt/f` served the live office tree.
+
+| Item | Result |
+| --- | --- |
+| command | `/usr/bin/python3 /mnt/f/Documents/systems_orchestration_manager/lives/ember/lifestream-restore/probes/T-EMBER-0011/rule_runner.py` |
+| exit | `0` |
+| head | `e0ee4b8a7be1` |
+| state | `refused` with baseline findings |
+| findings | `8129` |
+| files walked | `400` |
+| prose strings | `21772` |
+| capped | `true` |
+| `sentence-budget` | `2223` |
+| `paragraph-budget` | `571` |
+| gate digest | `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a` |
+| run digest | `blake3:8763786d93693a977bce67cc4994bf96da539f7f8f625fff037e97b9e38bd127` |
+| ratchet exit | `0` |
+| ratchet result | `ratchet_refused:false`, `higher_count:0`, `new_count:0` |
