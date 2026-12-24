@@ -1,8 +1,6 @@
 # 2026-12-08 — the top half of the phone was dead; the shell is one viewport now
 
-Owner, verbatim: *"and I can’t even fucking interact with the top half of the pwa on my phone which popit
-shell already fucking fixed"*. He is right that the family had already solved this, and the fix is taken
-from `F:/Documents/popit-shell/ui/phone.css`, not invented here.
+Owner, verbatim: *"and I can’t even fucking interact with the top half of the pwa on my phone which popit shell already fucking fixed"*. He is right that the family had already solved this. And the fix is taken from `F:/Documents/popit-shell/ui/phone.css`, not invented here.
 
 ## What was measured first, at 390 × 844
 
@@ -15,17 +13,17 @@ from `F:/Documents/popit-shell/ui/phone.css`, not invented here.
 | hit at y = 130 / 200 / 400 | the log's contents, under a bar that floats over them while scrolling |
 | header buttons at y = 47 | `code-toggle`, `clear` — reachable, but only after the page scrolled to them |
 
-A body that scrolls under a sticky header and a sticky composer moves the bar across the reading area: on a
-phone the top band is the bar, and the conversation beneath it cannot be reached without scrolling it out
-from under the overlay. popit-shell avoids the whole class by making the shell one viewport tall with the
-conversation scrolling inside its own box.
+A body that scrolls under a sticky header and a sticky composer moves the bar across the reading area: on a phone the top band is the bar. And the conversation beneath it cannot be reached without scrolling it out from under the overlay. popit-shell avoids the whole class by making the shell one viewport tall with the conversation scrolling inside its own box.
 
 ## What changed (`web/styles.css`, `web/app.js`)
 
 - `body` is `height: 100dvh; overflow: hidden` — one viewport, no document scroll.
 - `.bar` and `.composer` are docked flex items (`position: relative`), not sticky overlays.
-- `.log` is the scroll box: `flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain`.
+- `.log` is the scroll box: `flex: 1;
+- min-height: 0;
+- overflow-y: auto;
+- -webkit-overflow-scrolling: touch;
+- overscroll-behavior: contain`.
 - safe-area insets carried as `--safe-top/--safe-bottom/…` with `0px` fallbacks, the way popit-shell does it.
 - `touch-action: manipulation` and no tap highlight on buttons, inputs and the attach label.
 - `.code` is `flex: none`, capped at `45dvh` with its own scroll, so the panel cannot swallow the conversation.
@@ -57,15 +55,17 @@ structure, not something this machine can prove.
 
 ## The waiting spinner, and why it was broken
 
-Owner, verbatim: *"you also broke the fucking spinning loader which is supposed to be the one exception to the
-contour if it can’t be done right."* He is right, and the cause is the contour audit itself.
+Owner, verbatim: *"you also broke the fucking spinning loader which is supposed to be the one exception to the contour if it can’t be done right."* He is right. And the cause is the contour audit itself.
 
-Measured: the mark computed `border: 0px` with `background: none; clip-path: none` written **inline**, while
-`animation: busy-turn … running` and `border-radius: 50%` came from the stylesheet untouched. Inline styles are
-the only thing that beats the sheet, and `contour.js` writes exactly those three inline, in `refuse()`:
-`auditSurfaces()` walks `querySelectorAll("*")` and treats any element with a non-zero border as an
-un-contoured painted surface, so the ring was refused as `surface-not-nine-slice` and stripped to a still
-block. That is why it read as a solid gold square in the screenshot.
+Measured: the mark computed `border: 0px` with `background: none; clip-path: none` written **inline**, while `animation: busy-turn … running` and `border-radius: 50%` came from the stylesheet untouched.
+
+Inline styles are the only thing that beats the sheet.
+
+And `contour.js` writes exactly those three inline, in `refuse()`: `auditSurfaces()` walks `querySelectorAll("*")` and treats any element with a non-zero border as an un-contoured painted surface.
+
+So the ring was refused as `surface-not-nine-slice` and stripped to a still block.
+
+That is why it read as a solid gold square in the screenshot.
 
 Fixed as a **named exception in the runtime**, not an `!important`:
 

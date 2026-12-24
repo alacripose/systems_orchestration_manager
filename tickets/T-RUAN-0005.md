@@ -1,10 +1,21 @@
 # T-RUAN-0005 - the door owes an edit route
 
-**Owner instruction, verbatim:** "That is the door failing to let a civilian make a small, proven change to a large file, and every one of you will hit it. Give the door an edit route: a replacement expressed as find-and-replace over existing bytes, with the proof carried over the bytes as they will be, and the old and new digests in the receipt. Land it."
+**Owner instruction, verbatim:** "That is the door failing to let a civilian make a small, proven change to a large file.
+
+And every one of you will hit it.
+
+Give the door an edit route: a replacement expressed as find-and-replace over existing bytes, with the proof carried over the bytes as they will be.
+
+And the old and new digests in the receipt.
+
+Land it."
 
 ## One: the gap
 
-- `orchestration-devkit/src/main.rs` is 104,843 bytes. `prove-write` needs the whole file in one call, and `replace` demanded a proof over bytes that did not exist yet. So a one-line change could not be made at all: the door could do nothing small on its own largest file.
+- `orchestration-devkit/src/main.rs` is 104,843 bytes.
+- `prove-write` needs the whole file in one call.
+- And `replace` demanded a proof over bytes that did not exist yet.
+- So a one-line change could not be made at all: the door could do nothing small on its own largest file.
 
 ## Two: what changed
 

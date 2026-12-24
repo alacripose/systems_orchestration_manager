@@ -17,10 +17,13 @@ The devkit here is `orchestration-devkit` (`devkit-example.exe`), and this pass 
 
 ## D2 — the defect this pass fixed
 
-The harness stored a `tool` row for every act and painted nothing during a request. `app.js` painted
-only what a send returned, and it rendered stored history through a bubble that treated every non-assistant
-row as plain text. Consequences: a tool loop of six rounds read as one frozen "Thinking" button, and after
-a reload the acts appeared as ordinary chat bubbles with raw `sh exit 0 :: …` text.
+The harness stored a `tool` row for every act and painted nothing during a request.
+
+`app.js` painted only what a send returned, and it rendered stored history through a bubble that treated every non-assistant row as plain text.
+
+Consequences: a tool loop of six rounds read as one frozen "Thinking" button.
+
+And after a reload the acts appeared as ordinary chat bubbles with raw `sh exit 0 :: …` text.
 
 Contract §10.2 requires *"Clear presentation of tool activity and results"* and §10.4 requires that
 *"Interaction must remain coherent during long-running operations."*
@@ -34,9 +37,7 @@ Contract §10.2 requires *"Clear presentation of tool activity and results"* and
 - `bubble()` gives a `tool` row its own class and does not run the markdown renderer over it.
 - `painted` tracks what is on screen by `at|role|content-prefix`, so a poll only appends new rows.
 - `tail()` polls `/api/history` every 2.5 s while a request is open, so acts appear as they are stored.
-- On a delivered turn the log is re-read (`history()`), which replaces the optimistic bubble with the
-  stored row and surfaces every act from the loop. On a refused turn the person's own bubble is kept:
-  the server stores nothing for a refusal, and re-reading would erase the words they just typed.
+- On a delivered turn the log is re-read (`history()`), which replaces the optimistic bubble with the stored row and surfaces every act from the loop. On a refused turn the person's own bubble is kept: the server stores nothing for a refusal. And re-reading would erase the words they just typed.
 
 `web/styles.css`: `.msg.tool` is a monospace line with a gold left edge and no bubble fill.
 

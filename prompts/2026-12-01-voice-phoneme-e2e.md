@@ -1,8 +1,12 @@
 # Prompt: voice synth e2e for a frontier implementation model
 
-Written 2026-12-01 by Lattice (systems orchestration manager). Paste everything below the
-rule into a fresh session on the frontier harness. It is self-contained: the model needs no
-access to this conversation, and it is not allowed to widen the work.
+Written 2026-12-01 by Lattice (systems orchestration manager).
+
+Paste everything below the rule into a fresh session on the frontier harness.
+
+It is self-contained: the model needs no access to this conversation.
+
+And it is not allowed to widen the work.
 
 ---
 
@@ -17,18 +21,13 @@ prompt names.
 - `voice.py` is the service. `SpectrogramEngine` calls `spectrogram_voice.synthesize`.
 - `spectrogram_voice.py` builds a WAV and a `popit.voice-receipt/2` receipt with a BLAKE3
   identity over the PCM and over the WAV bytes.
-- `voice_model.py` loads one spectral envelope per corpus voice from `voice_baseline.json`
-  (`VOICE_BANK`), applies f0 and formant scaling, and raises `voice-baseline-uncovered` for
-  a name it does not carry.
+- `voice_model.py` loads one spectral envelope per corpus voice from `voice_baseline.json` (`VOICE_BANK`), applies f0 and formant scaling. And raises `voice-baseline-uncovered` for a name it does not carry.
 - `voice_frames.py` turns text into magnitude frames and resynthesizes them with a seeded
   phase walk.
 - `dialin.py` `CivilianDialin.enroll()` writes the roster row; `CivilianDialin.dial()` writes
   the package directory, `identity.txt`, tones and `verified`. A roster row reaches a
   witness only through `dial()`.
-- `dialin_witness.py` records the owner's Hear/Witness two-step. The witness binds the
-  civilian id, the spoken line, the package identity, the corpus voice, the f0, the formant
-  scale, the seconds and the audio digest, and it refuses a stale package, a changed voice
-  or a changed line.
+- `dialin_witness.py` records the owner's Hear/Witness two-step. The witness binds the civilian id, the spoken line, the package identity, the corpus voice, the f0, the formant scale, the seconds and the audio digest. And it refuses a stale package, a changed voice or a changed line.
 
 ## The defect, measured
 
@@ -71,8 +70,7 @@ schema, the baseline format, or any other module.
   `voice_config._refuse` and `LEGACY_ENGINES` stay as they are.
 - No change to `voice_baseline.json` values to make the result sound better. The corpus is
   the source of the timbre; this task is about time structure.
-- No edit outside `voice_frames.py` except: adding a `--selftest` style check inside the
-  same file if you need one, and the probe file at the path below.
+- No edit outside `voice_frames.py` except: adding a `--selftest` style check inside the same file if you need one. And the probe file at the path below.
 - No new project, no new directory outside `F:/Documents/popit-shell/data/probes/`, and no
   writes to `%TEMP%` or to any other drive.
 - Do not claim the voice is good. Claim what you measured.
@@ -85,8 +83,7 @@ and one receipt `F:/Documents/popit-shell/artifacts/receipts/voice-phoneme-time.
 1. The digest of `voice_frames.py` before and after.
 2. For two utterances (one short, one with mask/2 and plurals), the content digest, the
    seconds, and the frame count before and after.
-3. A syllable count you computed from your own tokenizer versus the character count, for
-   both utterances, so the time structure change is visible as a number.
+3. A syllable count you computed from your own tokenizer versus the character count, for both utterances. So the time structure change is visible as a number.
 4. Proof of determinism: the same utterance rendered twice, same content digest, same audio
    digest.
 5. Proof that a legacy engine is still refused: call `spectrogram_voice.synthesize` with

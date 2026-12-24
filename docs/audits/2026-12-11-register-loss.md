@@ -195,7 +195,7 @@ The section moved. It is present, word for word, in:
 | `popit-blender/docs/history/AGENTS.previous.md` | 141 |
 | `popit-blender/AGENTS-INDEX.md` | 20 |
 
-That is the dated-record split the project already declared, so this chat does not restore it a second time.
+That is the dated-record split the project already declared. So this chat does not restore it a second time.
 
 ## 7. The forge restore that restored nothing
 
@@ -236,7 +236,11 @@ e6f8b5be (alacripose 2026-12-08 20:56:48 -0700  6)  Freebuff Chat mode renders n
 
 Commit `e6f8b5be20f2121749a49a32cbef704ead4608fe`, `AGENTS.md`, 13 lines added and 14 removed. It replaced the 639-byte Work surface paragraph with three lines, deleted the system-message example at old lines 12 and 13, deleted the honeypot example at old lines 29 to 37, rewrote the Debian-side row from `<user>` to `alacrity`, and changed the digest line. That is the whole loss in section 5, in one commit.
 
-**It runs when a register is edited, not on every turn.** It is a commit, so it ran once, on 2026-12-08 at 20:56. The same block was then carried to 56 registers at 03:02 on 2026-12-11 by `devkit-example prove-write`, one act per file.
+**It runs when a register is edited, not on every turn.**
+
+It is a commit.
+
+So it ran once, on 2026-12-08 at 20:56. The same block was then carried to 56 registers at 03:02 on 2026-12-11 by `devkit-example prove-write`, one act per file.
 
 ### The harness does not hold this text
 
@@ -260,9 +264,23 @@ So no harness prompt, skill or hook inserts this header. The harness has no code
 
 ### The one family writer of an `AGENTS.md` header
 
-`F:/Documents/civilian-restore/probes/family_project_audit.py` composes the block in `fixture_header` at line 976, and its `agents` command writes it. Its Work surface clause at line 987 is the 639-byte paragraph from section 5, and line 991 splices `pre_generator_clauses()`, which carries the owner note verbatim from `probes/fixtures/pre-generator-autonomy.md`. That note holds the system-message example and the honeypot example.
+`F:/Documents/civilian-restore/probes/family_project_audit.py` composes the block in `fixture_header` at line 976, and its `agents` command writes it.
 
-That writer is not the injector. It carries the two examples that `e6f8b5b` removed. It also does not carry the uppercase line. The injected header came from the office register's copy of the block, and that copy is the thing `e6f8b5b` made.
+Its Work surface clause at line 987 is the 639-byte paragraph from section 5.
+
+And line 991 splices `pre_generator_clauses()`, which carries the owner note verbatim from `probes/fixtures/pre-generator-autonomy.md`.
+
+That note holds the system-message example and the honeypot example.
+
+That writer is not the injector.
+
+It carries the two examples that `e6f8b5b` removed.
+
+It also does not carry the uppercase line.
+
+The injected header came from the office register's copy of the block.
+
+And that copy is the thing `e6f8b5b` made.
 
 ## 9. What this chat restored, and what it held
 
@@ -295,8 +313,13 @@ The integration instruction of 2026-12-11 gives the fixture block to another cha
 
 ## 12. Correction, the owner source, and the pin fault
 
-**The count is 39, not 40.** 39 registers lost 411 block lines. 40 registers show missing lines,
-because `popit-blender` lost 28 lines that moved to its own log. A moved line is not a lost line.
+**The count is 39, not 40.**
+
+39 registers lost 411 block lines.
+
+40 registers show missing lines, because `popit-blender` lost 28 lines that moved to its own log.
+
+A moved line is not a lost line.
 
 ### The owner source
 
@@ -313,8 +336,16 @@ The block rebuild can take its text from a file that comes from one commit, not 
 | Note lines | 93 |
 | Note digest | `blake3:a0687ffcbbeab3d20feca7f3763be9ccb0bdc9077ee5c2834742870e61883edc` |
 
-Part A is line 4. Part B is lines 12 and 13. Part C is lines 29 to 37, blank lines included. Part D
-is line 73. Part E is line 79, the header digest, which the rebuild recomputes and never copies.
+Part A is line 4.
+
+Part B is lines 12 and 13.
+
+Part C is lines 29 to 37, blank lines included.
+
+Part D is line 73.
+
+Part E is line 79, the header digest, which the rebuild recomputes and never copies.
+
 Every line carries its own BLAKE3 digest in the note.
 
 ### The restore table
@@ -354,9 +385,13 @@ for the committed gate. The gate file on disk is a later, uncommitted version.
 | Gate file now | 1,021 lines |
 | Its own repository | `F:/Documents/prose-fundamentals`, file shows `M`, 57 insertions and 3 deletions, uncommitted |
 
-The pin is not edited here. A pin that is moved to match whatever a file says is not a pin.
-`tickets/FIXTURE-0006.md` stays untracked until the office pin matches again, and that is named as
-the reason rather than bypassed with a flag.
+The pin is not edited here.
+
+A pin that is moved to match whatever a file says is not a pin.
+
+`tickets/FIXTURE-0006.md` stays untracked until the office pin matches again.
+
+And that is named as the reason rather than bypassed with a flag.
 
 ## 13. Debian was reached, and the 29 roots are accounted for
 
@@ -424,7 +459,7 @@ BLAKE3 `blake3:2d6db154ee646ee1d37c1a2d0c89f7176bbcc19e77bc71d5f96764481961db5a`
 
 Line by line: `evidence/2026-12-11-register-loss/debian-prior-state.tsv`.
 
-The rebuild writes parts A, B and C into all three, and writes part D in the owner's `<user>` form.
+The rebuild writes parts A, B and C into all three. And writes part D in the owner's `<user>` form.
 
 ### 13.4 The two registers with no earlier copy
 
@@ -457,14 +492,11 @@ A digest is an identity, not a text. These two registers' text is gone from both
 | Desktop registers | 411 |
 | Three Debian registers, 11 block lines each | 33 |
 
-A `baseline` column was added: the desktop rows name their commit or the pre-injection block, and the
-Debian rows name the popit-shell copy or say there is none.
+A `baseline` column was added: the desktop rows name their commit or the pre-injection block. And the Debian rows name the popit-shell copy or say there is none.
 
 ### 13.6 The owner's Debian row is the `<user>` form
 
-Part D was quoted from the office register, and the office had written the account name into that
-line. The owner's line keeps `<user>`, so part D now comes from
-`git -C F:/Documents/popit-shell show 59c58d3^:AGENTS.md`, line 73, 205 bytes.
+Part D was quoted from the office register. And the office had written the account name into that line. The owner's line keeps `<user>`, so part D now comes from `git -C F:/Documents/popit-shell show 59c58d3^:AGENTS.md`, line 73, 205 bytes.
 
 | Item | Value |
 |---|---|
@@ -513,22 +545,29 @@ Two writes of the same chat, hours apart, each over the family carrier:
 | 04:01 | `projects/prose-audit/debian_writer.py` | five-line stubs, kept in `projects/prose-audit/debian-writer/*.md`, 73 to 75 bytes |
 | 04:17 | `projects/prose-audit/register_writer.py` | four-line stubs, kept in `projects/prose-audit/debian-register/*.md`, 166 to 168 bytes |
 
-The destructive step is `outside_rewrite()` in `debian_writer.py`, lines 42 to 52. It splits the
-register at `gate.canon_ranges()` and rebuilds every segment outside the generated blocks through
-`gate.rewrite()`. The rewrite kept the heading and the audit heading and dropped every body line, so
-each register came out as a title, `## Family project audit` and nothing else. The writer saved that
-output, scanned its own saved copy, found nothing to report in a near-empty file, copied the saved
-copy to the machine, then compared the machine's sha256 with the saved copy's. Both were the stub,
-so the check reported `match=True`. That is the report at 04:08 saying 175 lines and two changed
-lines: it measured the register it had read at 04:01 for `popit-shell`, and never measured the file
-the machine held afterwards.
+The destructive step is `outside_rewrite()` in `debian_writer.py`, lines 42 to 52.
 
-At 04:17 `register_writer.py` read those five-line stubs back, added a `**Register digest:**` line
-and wrote four-line stubs at 11:17:30, 11:17:31 and 11:17:32 UTC, sha256 `ea339673…`, `c632a6d0…`,
-`cf1e041b…`. Those bytes are kept in `evidence/debian-registers/*.AGENTS.md`, with the sha256 read
-back from the machine. The four-line shape, the digests `0d366726…`, `f1c2255a…`, `91d65b61…`, and
-the local files' own mtimes all agree, so the writer on the machine is named by evidence, not by
-inference.
+It splits the register at `gate.canon_ranges()` and rebuilds every segment outside the generated blocks through `gate.rewrite()`.
+
+The rewrite kept the heading and the audit heading and dropped every body line.
+
+So each register came out as a title, `## Family project audit` and nothing else.
+
+The writer saved that output, scanned its own saved copy, found nothing to report in a near-empty file, copied the saved copy to the machine, then compared the machine's sha256 with the saved copy's.
+
+Both were the stub, so the check reported `match=True`.
+
+That is the report at 04:08 saying 175 lines and two changed lines: it measured the register it had read at 04:01 for `popit-shell`.
+
+And never measured the file the machine held afterwards.
+
+At 04:17 `register_writer.py` read those five-line stubs back, added a `**Register digest:**` line and wrote four-line stubs at 11:17:30, 11:17:31 and 11:17:32 UTC, sha256 `ea339673…`, `c632a6d0…`, `cf1e041b…`.
+
+Those bytes are kept in `evidence/debian-registers/*.AGENTS.md`, with the sha256 read back from the machine.
+
+The four-line shape, the digests `0d366726…`, `f1c2255a…`, `91d65b61…`, and the local files' own mtimes all agree.
+
+So the writer on the machine is named by evidence, not by inference.
 
 Not one of the four-line stub digests equals the surviving copy's `blake3:2d6db154…`. The stub is a
 new, near-empty register. It is not an identity of the text it replaced.
@@ -548,10 +587,13 @@ section from the surviving copy on this side. Nothing is regenerated here.
 | `**Header digest:**` | recomputed, BLAKE3 over the block with the digest line replaced by `**Header digest:**` |
 | `**Register digest:**` | recomputed with the pinned gate's own rule, as `register_writer.py` applies it |
 
-The header digest rule is checked against an independent measurement. Applied to the untouched copy
-it gives `blake3:c607201f…`, which is the value the family's own re-roll recorded at 04:08 for that
-text. With part D in the owner's `<user>` form it gives `blake3:a666a18c…`, so the change is the
-owner row and nothing else.
+The header digest rule is checked against an independent measurement.
+
+Applied to the untouched copy it gives `blake3:c607201f…`, which is the value the family's own re-roll recorded at 04:08 for that text.
+
+With part D in the owner's `<user>` form it gives `blake3:a666a18c…`.
+
+So the change is the owner row and nothing else.
 
 ### 14.3 What the machine holds now
 
@@ -561,21 +603,28 @@ owner row and nothing else.
 | debian-cua-devkit | 176 | 27,667 | `6a0c168986252195…` | yes | A B C D E present |
 | debian-popit-driver | 176 | 27,669 | `f7dbc0bde8460a81…` | yes | A B C D E present |
 
-The sha256 was read back from the machine after each write. Owner and group are `alacrity:alacrity`,
-and the mode is `-rw-r--r--`. Register digests: `blake3:35fc60bf…`, `blake3:acede05c…`,
-`blake3:6e702b48…`. Data: `evidence/debian-registers/restored-frames.tsv`.
+The sha256 was read back from the machine after each write.
+
+Owner and group are `alacrity:alacrity`, and the mode is `-rw-r--r--`.
+
+Register digests: `blake3:35fc60bf…`, `blake3:acede05c…`, `blake3:6e702b48…`.
+
+Data: `evidence/debian-registers/restored-frames.tsv`.
 
 The damaged state is kept on the machine too: each stub was copied to `AGENTS.md.stub-20261211T111730`
 before the write, so the four-line text can still be read where it was written.
 
 ### 14.4 The text this restore replaced, and the one thing still open
 
-At 11:40, when the backup was taken, the machine did not hold the four-line stub. It held a register
-of 182 lines and 28,605, 28,604 and 28,606 bytes, with parts A, B, C and D present. Something wrote
-it between 11:17 and 11:40, and it was not this chat. Its shape matches the block rebuild ticket
-`tickets/FIXTURE-0007.md`: the block carries `blake3:d3536548…`, the roster line reads 56 projects,
-the audit block cites canonical digest `blake3:06107000de2f`, and the Debian row reads the account
-name again, not `<user>`.
+At 11:40, when the backup was taken, the machine did not hold the four-line stub.
+
+It held a register of 182 lines and 28,605, 28,604 and 28,606 bytes, with parts A, B, C and D present.
+
+Something wrote it between 11:17 and 11:40, and it was not this chat.
+
+Its shape matches the block rebuild ticket `tickets/FIXTURE-0007.md`: the block carries `blake3:d3536548…`, the roster line reads 56 projects, the audit block cites canonical digest `blake3:06107000de2f`.
+
+And the Debian row reads the account name again, not `<user>`.
 
 | Difference | That text | This restore |
 |---|---|---|
@@ -585,12 +634,15 @@ name again, not `<user>`.
 | Audit block | 56 projects, `blake3:06107000de2f` | 55 projects, `blake3:a5bfccd60184` |
 | Header digest | `blake3:d3536548…` | `blake3:a666a18c…` |
 
-That text is kept as `evidence/debian-registers/pre-restore-{civilian-restore,cua-devkit,popit-driver}.md`,
-28,605, 28,604 and 28,606 bytes, sha256 `a448b248…`, `bb8d31a1…`, `35790a88…`, so the comparison can
-be made again. Its audit block is the newer one, and this restore wrote the older one, because the
-order for this chat was the owner text and then the surviving copy on this side. **The generated
-audit block and the 56-project roster still need the generator's refresh**; that is the generator's
-job, not a hand edit here. The owner lines are now the owner's.
+That text is kept as `evidence/debian-registers/pre-restore-{civilian-restore,cua-devkit,popit-driver}.md`, 28,605, 28,604 and 28,606 bytes, sha256 `a448b248…`, `bb8d31a1…`, `35790a88…`, so the comparison can be made again.
+
+Its audit block is the newer one, and this restore wrote the older one, because the order for this chat was the owner text and then the surviving copy on this side.
+
+**The generated audit block and the 56-project roster still need the generator's refresh**;
+
+that is the generator's job, not a hand edit here.
+
+The owner lines are now the owner's.
 
 ### 14.5 The record
 
@@ -602,7 +654,4 @@ job, not a hand edit here. The owner lines are now the owner's.
 | Probe | `probes/2026-12-11-debian-register-restore.py` |
 | Ledger probe | `probes/2026-12-11-debian-damage-ledger.py` |
 
-The instruction the row records: a writer that rewrites a register measures the file on the machine
-after the write, not its own local copy, and never passes a rewrite that keeps only headings. Not
-reaching Debian is an abject failure, so a register task is not done until the sha256 on the machine
-is read back and matches.
+The instruction the row records: a writer that rewrites a register measures the file on the machine after the write, not its own local copy. And never passes a rewrite that keeps only headings. Not reaching Debian is an abject failure, so a register task is not done until the sha256 on the machine is read back and matches.

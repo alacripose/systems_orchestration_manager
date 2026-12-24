@@ -1,7 +1,9 @@
 # Contract Registry — Basement Chat
 
 Authority: AP-BC-001 rev 2.0 §7.1–§7.8, Schedule 1 and Schedule 2.
+
 Holder: Basement Chat PWA, `projects/basement-chat`.
+
 Registry opened: 2026-12-08. Last entry: 2026-12-08.
 
 A contract is registered here only when its **full text** is preserved in this project and its
@@ -63,17 +65,17 @@ Completion rule (§Schedule 1): a row is complete only when its identity is veri
 
 ## Evidence of registration
 
-- AP-FB-BC-003 probe: `probes/2026-12-08-ap-fb-bc-003-observability.sh` — **22 passed, 0 failed** on
-  2026-12-08 against the live model; rows in `probes/ap-fb-bc-003/`. The two real calls carry the model's
-  own pre- and post-call prose, and the coordination message was answered by the DeepSeek Civilian.
+- AP-FB-BC-003 probe: `probes/2026-12-08-ap-fb-bc-003-observability.sh` — **22 passed, 0 failed** on 2026-12-08 against the live model; rows in `probes/ap-fb-bc-003/`.
+- The two real calls carry the model's own pre- and post-call prose.
+- And the coordination message was answered by the DeepSeek Civilian.
 - AP-FB-BC-003 lifecycle probe: `probes/2026-12-08-ap-fb-bc-003-refusal-check.sh` — **4 passed, 0 failed**;
   output in `probes/ap-fb-bc-003/refusal-check.txt`. This probe was written while the refusals still existed.
   The owner ruled on 2026-12-08 that those refusals were never asked for, and they are now deleted: the probe
   records a boundary that no longer applies and is kept only as the evidence of that pass.
-- AP-FB-BC-003 failing-tool proof: turn `t-c7104208151b3b487c`, three calls in one `turns` row
-  (`read_file` failed, `sh` held, `read_file` failed), each with the model's own pre- and post-call prose,
-  its arguments and its real result; audio `played` on every invocation and `played/fail`, `played/done`,
-  `played/fail` on its settle. `NRestarts = 0`, one `MainPID` throughout. Record §8.3.
+- AP-FB-BC-003 failing-tool proof: turn `t-c7104208151b3b487c`, three calls in one `turns` row (`read_file` failed, `sh` held, `read_file` failed), each with the model's own pre- and post-call prose, its arguments and its real result;
+- audio `played` on every invocation and `played/fail`, `played/done`, `played/fail` on its settle.
+- `NRestarts = 0`, one `MainPID` throughout.
+- Record §8.3.
 - AP-FB-BC-003 browser proof: `probes/2026-12-08-ap-fb-bc-003-browser-chromium.mjs` via
   `…-browser-chromium.sh` on the host — Chromium 156, `problems: []`, three invocation chimes on the same three
   event ids, two `fail` and one `done` settle chime, state words `generating` / `executing a tool`,
@@ -88,8 +90,5 @@ Completion rule (§Schedule 1): a row is complete only when its identity is veri
 - Hashes computed in this project and recorded above.
 - Commit: the commit that carries this file (see `git log -- agreements/`).
 - GitHub: issue #12 comments recording the registration and the inventory state.
-- **Registration failure, 2026-12-08:** the rev 2.0 evidence comment for AP-FB-BC-002 could not be posted to
-  `alacripose/secure-shell-restore#12` — the integration returned **403** on `GITHUB_CREATE_AN_ISSUE_COMMENT`
-  (the issue is open and unlocked, so this is a token/permission refusal, not a missing issue). The evidence is
-  preserved in this registry, in `logs/records/2026-12-08-ap-fb-bc-002-r2-durable-turn-and-self-repair.md` and in
-  `probes/mcp-r2/`, and the publication stays outstanding until write access to that repository is restored.
+- **Registration failure, 2026-12-08:** the rev 2.0 evidence comment for AP-FB-BC-002 could not be posted to `alacripose/secure-shell-restore#12` — the integration returned **403** on `GITHUB_CREATE_AN_ISSUE_COMMENT` (the issue is open and unlocked. So this is a token/permission refusal, not a missing issue). The evidence is preserved in this registry, in `logs/records/2026-12-08-ap-fb-bc-002-r2-durable-turn-and-self-repair.md` and in `probes/mcp-r2/`.
+- And the publication stays outstanding until write access to that repository is restored.

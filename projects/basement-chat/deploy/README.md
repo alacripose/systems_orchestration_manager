@@ -1,9 +1,10 @@
 # The desktop bridge: how the Debian harness reaches the owner's Windows machine
 
-The harness runs on the physical Debian host. The owner's drives are on the Windows machine. Debian
-cannot open a connection to Windows (no ICMP answer from 192.168.0.2; ports 22, 445 and 5985 refused),
-so the link is built the other way round — from the desktop, using the transport the family already
-has: the desktop's WSL, which is the transport to the Debian machine and never a workspace.
+The harness runs on the physical Debian host.
+
+The owner's drives are on the Windows machine.
+
+Debian cannot open a connection to Windows (no ICMP answer from 192.168.0.2; ports 22, 445 and 5985 refused), so the link is built the other way round — from the desktop, using the transport the family already has: the desktop's WSL, which is the transport to the Debian machine and never a workspace.
 
 ```
 harness (Debian)  --ssh-->  127.0.0.1:2222  --reverse tunnel-->  WSL sshd:2222  -->  /mnt/c /mnt/d /mnt/f
@@ -30,11 +31,13 @@ schtasks /Create /TN "family-desktop-bridge-watchdog" /TR "F:\Documents\systems_
 schtasks /Create /TN "family-desktop-bridge"          /TR "...same..." /SC ONLOGON /F
 ```
 
-The minute watchdog is what actually recovers the link: it survives a Windows restart, a dropped
-tunnel, and WSL itself being shut down, because it only has to notice that the supervisor is gone and
-start it again. **Registering the `ONLOGON` task needs an administrator** (`ERROR: Access is denied.`
-as the normal user, measured) — the watchdog alone covers boot within a minute, so the logon task is a
-convenience that needs one elevated command:
+The minute watchdog is what actually recovers the link: it survives a Windows restart, a dropped tunnel.
+
+And WSL itself being shut down, because it only has to notice that the supervisor is gone and start it again.
+
+**Registering the `ONLOGON` task needs an administrator** (`ERROR: Access is denied.` as the normal user, measured) — the watchdog alone covers boot within a minute.
+
+So the logon task is a convenience that needs one elevated command:
 
 ```
 schtasks /Create /TN "family-desktop-bridge" /TR "F:\Documents\systems_orchestration_manager\projects\basement-chat\deploy\desktop-bridge-task.cmd" /SC ONLOGON /F
@@ -60,9 +63,13 @@ is kept because it prints the failure if one happens.
 
 ## Accounts and reset
 
-The first visit to `/sign-up` creates the owner account. A password is stored only as a scrypt hash, never as
-plain text. `/sign-in` takes the username and password, `/api/signout` revokes the current session, and the
-Account button in the chat changes the password.
+The first visit to `/sign-up` creates the owner account.
+
+A password is stored only as a scrypt hash, never as plain text.
+
+`/sign-in` takes the username and password, `/api/signout` revokes the current session.
+
+And the Account button in the chat changes the password.
 
 A lost password is recovered without email. Run this as root on the Debian host:
 

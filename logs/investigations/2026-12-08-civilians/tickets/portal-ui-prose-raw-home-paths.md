@@ -24,9 +24,10 @@ and `portal-shell/tools/ui_prose.py:1381` builds that report with
   tracked, a working copy carrying a freshly regenerated receipt cannot commit *anything* — including work
   that never touches `artifacts/`. This is how it was hit: the register change for #204 could not be
   committed until the receipt was redacted.
-- **It contradicts the family's own convention.** `portal-shell/AGENTS.md:71` and `:385` already write
-  `<drive-F>` and `<legacy-home>/Documents/citadel_compiler`. The producer writes the raw legacy home
-  anyway, so the family publishes, in machine-readable form, the personal path that its prose redacts.
+- **It contradicts the family's own convention.**
+- `portal-shell/AGENTS.md:71` and `:385` already write `<drive-F>` and `<legacy-home>/Documents/citadel_compiler`.
+- The producer writes the raw legacy home anyway.
+- So the family publishes, in machine-readable form, the personal path that its prose redacts.
 - **The same class of leak is one scan away from any repository** that runs `ui_prose.py` and commits its
   receipt: 11 projects on this machine alone carried an absolute home path.
 
@@ -43,7 +44,10 @@ and `portal-shell/tools/ui_prose.py:1381` builds that report with
 
 ## What was done here (partial, deliberately)
 
-The popit-shell working copy was rewritten to `<legacy-home>` and the gate now exits 0 with
-`0 findings`; the fix is at the artifact, so the next regeneration will reintroduce the leak until step 1
-lands. `popit-shell` itself needs no gate change: a clean checkout passes, and weakening the rule would hide
-the producer bug rather than fix it.
+The popit-shell working copy was rewritten to `<legacy-home>` and the gate now exits 0 with `0 findings`;
+
+the fix is at the artifact, so the next regeneration will reintroduce the leak until step 1 lands.
+
+`popit-shell` itself needs no gate change: a clean checkout passes.
+
+And weakening the rule would hide the producer bug rather than fix it.

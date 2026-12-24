@@ -72,18 +72,25 @@ All four present modes are offered, which is worth noting: a translator that onl
 would still pass a naive test. Four images and unbounded `maxImageCount` mean the swapchain is a
 real one, not a stub.
 
-**Why not `vkcube`.** `vkcube --c 30` exited 0 and printed
-`Selected GPU 0: Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)` with `Selected WSI platform:
-xcb` — strong evidence, but it never names the surface or the swapchain, so a verdict resting on its
-exit code would be an inference from a process's silence. The gate is a program that prints the
-`VkResult` of every call instead.
+**Why not `vkcube`.**
+
+`vkcube --c 30` exited 0 and printed `Selected GPU 0: Microsoft Direct3D12 (NVIDIA GeForce RTX 2070 SUPER)` with `Selected WSI platform: xcb` — strong evidence.
+
+But it never names the surface or the swapchain.
+
+So a verdict resting on its exit code would be an inference from a process's silence.
+
+The gate is a program that prints the `VkResult` of every call instead.
 
 ## Gate 4 — Deadlock: not run
 
-The game ships `rendersystemvulkan.dll` and `shaders_vulkan*.vpk`, so its Vulkan path exists. Whether
-Dzn satisfies what that DLL requires is a separate measurement with its own feature set, extension
-list and limits, and it is **not** inferred from gates 1–3. A driver that presents a cube is not a
-driver that runs a Source 2 title.
+The game ships `rendersystemvulkan.dll` and `shaders_vulkan*.vpk`, so its Vulkan path exists.
+
+Whether Dzn satisfies what that DLL requires is a separate measurement with its own feature set, extension list and limits.
+
+And it is **not** inferred from gates 1–3.
+
+A driver that presents a cube is not a driver that runs a Source 2 title.
 
 ## Predictions that were wrong, kept rather than deleted
 
@@ -98,13 +105,19 @@ driver that runs a Source 2 title.
 
 The driver worked on the first honest attempt. Three of the failures along the way were mine:
 
-1. **`probes/dzn_enumerate.sh` printed `VERDICT: HELD` on a failed enumeration.** It installed the
-   library to `/usr/lib/x86_64-linux-gnu/` while the generated ICD named
-   `/usr/local/lib/x86_64-linux-gnu/`, so the loader said `Found no drivers!` — and the verdict grep
-   matched the word `dzn` in the **error path**. Fixed by installing where the ICD points and reading
-   structured fields.
+1. **`probes/dzn_enumerate.sh` printed `VERDICT: HELD` on a failed enumeration.**
+
+It installed the library to `/usr/lib/x86_64-linux-gnu/` while the generated ICD named `/usr/local/lib/x86_64-linux-gnu/`.
+
+So the loader said `Found no drivers!` — and the verdict grep matched the word `dzn` in the **error path**.
+
+Fixed by installing where the ICD points and reading structured fields.
 2. **`vkcube` was accepted as gate 3 evidence.** It is a process exit code, not a swapchain result.
    Replaced by `dzn_swapchain.c`.
-3. **The gate-3 probe built from a mangled path.** A stray `replace()` in the `.c` path made gcc
-   report "no such file", so the gate read REFUSED for a source that compiles cleanly by hand.
-   Fixed by building the mount path once.
+3. **The gate-3 probe built from a mangled path.**
+
+A stray `replace()` in the `.c` path made gcc report "no such file".
+
+So the gate read REFUSED for a source that compiles cleanly by hand.
+
+Fixed by building the mount path once.

@@ -41,9 +41,13 @@ verdict about the player:
 4. **It is `Open...`.** The bar is laid out Open(40-80), <<(100-120), >>(140-160), Play/Pause(180+), measured by clicking each
    position in a **fresh process** so one crash could not hide the next. Only x=40-80 crashes, and only `Open...` is there.
 
-`Open...` calls `GetOpenFileNameW` — a modal native dialog. A modal system dialog cannot open inside a headless test
-dispatch, and the termination is the platform's, not the player's. **That is a property of the test environment, not a fault
-the owner would ever see**, because in a real window the dialog opens normally.
+`Open...` calls `GetOpenFileNameW` — a modal native dialog.
+
+A modal system dialog cannot open inside a headless test dispatch.
+
+And the termination is the platform's, not the player's.
+
+**That is a property of the test environment, not a fault the owner would ever see**, because in a real window the dialog opens normally.
 
 ## The button positions, measured rather than computed
 
@@ -75,13 +79,15 @@ padding sums and was wrong about which button lived there.
 
 A right-click opens the menu, and clicking `Previous file` runs the action and closes the menu. Both are asserted.
 
-**The row offset is measured, not derived.** The first version computed row 5 from `py(4)` + `5 * 24` and missed; the sweep
-found the working row at **offset 174**, which is the tenth slot, because each row is taller than the text it holds. A number
-derived from styling is not a measurement.
+**The row offset is measured, not derived.**
 
-**The sweep cannot click every row**, because `Open file...` opens the native Windows dialog and terminates a headless test.
-It sweeps rows 9, 8, 7, 6, 0, 1, 2 and skips the middle — and the day a row stops working the sweep fails with the offsets it
-tried, so the gap is visible rather than silent.
+The first version computed row 5 from `py(4)` + `5 * 24` and missed;
+
+the sweep found the working row at **offset 174**, which is the tenth slot, because each row is taller than the text it holds.
+
+A number derived from styling is not a measurement.
+
+**The sweep cannot click every row**, because `Open file...` opens the native Windows dialog and terminates a headless test. It sweeps rows 9, 8, 7, 6, 0, 1, 2 and skips the middle — and the day a row stops working the sweep fails with the offsets it tried. So the gap is visible rather than silent.
 
 ## Final state of every interactive surface
 

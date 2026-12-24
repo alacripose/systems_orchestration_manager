@@ -43,24 +43,27 @@ def _attest(self, name: str, args: dict) -> dict | None:
   every one of this session's bare writes if it had existed.
 - **`act-attestation-stale`** — the attestation names a kit digest that is not the loaded kit's. This
   is `family-devkits-do-not-drift` caught at the moment of the act instead of months later.
-- **`act-ledger-head-moved`** — the attestation named a ledger head that is no longer the head. This
-  is the fork detector: two concurrent acts cannot both hold the same head, so the second one is
-  refused rather than appending a competing row. It closes the defect ticket
-  `projects/family_radio/tickets/POPIT-LEDGER-LOCK.md` from the other side.
+- **`act-ledger-head-moved`** — the attestation named a ledger head that is no longer the head.
+- This is the fork detector: two concurrent acts cannot both hold the same head.
+- So the second one is refused rather than appending a competing row.
+- It closes the defect ticket `projects/family_radio/tickets/POPIT-LEDGER-LOCK.md` from the other side.
 - **`act-mutating-tool-unknown`** — a tool that writes exists but is not declared in `MUTATING`.
   Without this, a new door is opened by adding a `_write_something` handler and never being asked
   whether it mutates.
 
 ## 4. What the interlock deliberately does not do
 
-- **It does not sign.** A signature proves who asked; the interlock answers whether the kit performed
-  the act. Dual signatures stay on surfaces and on star records, where the family already requires
-  them.
+- **It does not sign.**
+- A signature proves who asked;
+- the interlock answers whether the kit performed the act.
+- Dual signatures stay on surfaces and on star records, where the family already requires them.
 - **It does not block reads.** `read_file`, `list_dir`, `search`, `ledger_chain` stay open, because a
   read that goes through the kit is already governed and blocking it would push sessions to bare
   reads — which is the collision this exists to prevent.
-- **It does not replace `session_account`.** The audit still runs and still reports; the interlock
-  stops the act, the audit accounts for what happened. Two jobs, two instruments.
+- **It does not replace `session_account`.**
+- The audit still runs and still reports;
+- the interlock stops the act, the audit accounts for what happened.
+- Two jobs, two instruments.
 - **It does not guess.** A missing `ledger` on the `Dispatch` is `act-unattested`, not "assume fine".
 
 ## 5. Acceptance
@@ -75,6 +78,4 @@ def _attest(self, name: str, args: dict) -> dict | None:
 
 ## 6. Where it lands
 
-`popit-shell`, branch `fix/ledger-record-lock`, as one change with the lock fix, because the two
-close the same defect from both ends: the lock makes the head trustworthy, and the interlock makes an
-unattested writer impossible. Shipping one without the other leaves the chain forkable.
+`popit-shell`, branch `fix/ledger-record-lock`, as one change with the lock fix, because the two close the same defect from both ends: the lock makes the head trustworthy. And the interlock makes an unattested writer impossible. Shipping one without the other leaves the chain forkable.

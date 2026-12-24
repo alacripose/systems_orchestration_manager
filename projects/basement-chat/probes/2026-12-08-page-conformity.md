@@ -27,9 +27,14 @@ diff render-check.html web/index.html
 ## Classification
 
 **Capability migration defect caused by this Civilian, not a DevKit defect and not a Freebuff defect.**
-The family rule is that a page is rendered from pins; I added the R9 Code panel by editing the generated
-HTML, so the page and its pins diverged and the kit's own audit named it. The kit behaved correctly: it
-refused the page rather than accepting it.
+
+The family rule is that a page is rendered from pins;
+
+I added the R9 Code panel by editing the generated HTML.
+
+So the page and its pins diverged and the kit's own audit named it.
+
+The kit behaved correctly: it refused the page rather than accepting it.
 
 ## Corrective work, scoped by the diff
 
@@ -40,16 +45,17 @@ not have:
 1. a header `actions` list (so `Code` and `Clear` both render), and
 2. a `code-panel` block (path input, Read/Save, editor, command input, Run, output line).
 
-Then: rebuild the kit with `cargo build --release`, re-render `index.html` from the extended pins, re-run
-`selftest` to **158/158**, and mirror the changed kit to the Debian host, because a kit file that differs
-between the two machines is `family-devkits-do-not-drift`.
+Then: rebuild the kit with `cargo build --release`, re-render `index.html` from the extended pins, re-run `selftest` to **158/158**. And mirror the changed kit to the Debian host, because a kit file that differs between the two machines is `family-devkits-do-not-drift`.
 
 ## Why it is recorded and not done in this pass
 
-Deleting the Code panel to make the audit green would undo R9's verified surface — a descope to satisfy a
-check. Doing half the renderer change (pins written, kit not rebuilt and not mirrored) would leave two
-machine copies of the kit disagreeing, which is its own collision. The work is therefore written down with
-its exact scope, and it is the first item of the next pass.
+Deleting the Code panel to make the audit green would undo R9's verified surface — a descope to satisfy a check.
+
+Doing half the renderer change (pins written, kit not rebuilt and not mirrored) would leave two machine copies of the kit disagreeing, which is its own collision.
+
+The work is therefore written down with its exact scope.
+
+And it is the first item of the next pass.
 
 ## Not claimed
 

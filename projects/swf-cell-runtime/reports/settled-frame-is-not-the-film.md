@@ -47,8 +47,7 @@ judging `157c7a71` from its near-empty **first** frame — made from the opposit
 
 Both numbers are needed and neither substitutes for the other:
 
-  * **`colours`** answers *what the window is showing when the movie stops* — which is what a person sees last, and a
-    movie that blanks itself really does end blank.
+  * **`colours`** answers *what the window is showing when the movie stops* — which is what a person sees last. And a movie that blanks itself really does end blank.
   * **`peak_colours`** answers *whether this film draws anything at all* — which is what a corpus sweep is asking.
 
 ## The pattern, now at three
@@ -57,9 +56,15 @@ Both numbers are needed and neither substitutes for the other:
   2. `695f50aa` and 14 others judged from their last frame — a movie clearing its stage — and called blank.
   3. Both were the instrument, not the code, and both were caught by the owner before I caught them.
 
-The rule that would have prevented all three: **a film is a sequence of states, and any single frame is one state.** A
-verdict about a file has to name which state it was read from. `film` now reports the settled frame AND the richest
-sampled frame, with the frame numbers, so a claim cannot quietly choose the convenient one.
+The rule that would have prevented all three: **a film is a sequence of states.
+
+And any single frame is one state.**
+
+A verdict about a file has to name which state it was read from.
+
+`film` now reports the settled frame AND the richest sampled frame, with the frame numbers.
+
+So a claim cannot quietly choose the convenient one.
 
 ## What is not claimed
 

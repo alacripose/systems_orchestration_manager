@@ -1,0 +1,1264 @@
+{
+ "ticket": "T-EMBER-0015",
+ "cats": {
+  "no-sentence-change": 84,
+  "already-changed": 52,
+  "no-pb-drop": 129,
+  "other-rule": 14,
+  "marker": 2,
+  "not-guard-pb": 23
+ },
+ "old_pb_hist_no_pb": {
+  "1": 11,
+  "0": 114,
+  "3": 2,
+  "2": 2
+ },
+ "other_counts": {
+  "word-choice": 3,
+  "number-unsourced": 4,
+  "read-aloud: symbol": 6,
+  "read-aloud: unbalanced": 3
+ },
+ "no_pb": [
+  {
+   "file": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+   "old_sb": 7,
+   "old_pb": 1,
+   "fixed_sb": 4,
+   "fixed_pb": 3,
+   "pt_pb": 1
+  },
+  {
+   "file": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+   "old_sb": 9,
+   "old_pb": 0,
+   "fixed_sb": 7,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+   "old_sb": 11,
+   "old_pb": 0,
+   "fixed_sb": 10,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "docs/2026-12-01-ui-audit-is-the-desk.md",
+   "old_sb": 13,
+   "old_pb": 0,
+   "fixed_sb": 10,
+   "fixed_pb": 2,
+   "pt_pb": 0
+  },
+  {
+   "file": "logs/authority/2026-12-12-lane-index-proof.md",
+   "old_sb": 3,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "logs/investigations/2026-12-08-civilians/CORRECTIVE-WORK.md",
+   "old_sb": 10,
+   "old_pb": 1,
+   "fixed_sb": 7,
+   "fixed_pb": 3,
+   "pt_pb": 1
+  },
+  {
+   "file": "logs/investigations/2026-12-08-civilians/tickets/civilians-store-is-the-debian-game-store.md",
+   "old_sb": 9,
+   "old_pb": 1,
+   "fixed_sb": 5,
+   "fixed_pb": 3,
+   "pt_pb": 1
+  },
+  {
+   "file": "logs/investigations/2026-12-08-civilians/tickets/portal-ui-prose-raw-home-paths.md",
+   "old_sb": 8,
+   "old_pb": 0,
+   "fixed_sb": 6,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "orchestration-devkit/evidence/buttons-refused-simulate-click-crashes.md",
+   "old_sb": 10,
+   "old_pb": 1,
+   "fixed_sb": 9,
+   "fixed_pb": 2,
+   "pt_pb": 1
+  },
+  {
+   "file": "orchestration-devkit/evidence/buttons-work-measured.md",
+   "old_sb": 12,
+   "old_pb": 1,
+   "fixed_sb": 11,
+   "fixed_pb": 2,
+   "pt_pb": 1
+  },
+  {
+   "file": "orchestration-devkit/evidence/player-fits-large-movies.md",
+   "old_sb": 9,
+   "old_pb": 3,
+   "fixed_sb": 6,
+   "fixed_pb": 4,
+   "pt_pb": 3
+  },
+  {
+   "file": "orchestration-devkit/evidence/player-stub-view-2026-12-04.md",
+   "old_sb": 15,
+   "old_pb": 2,
+   "fixed_sb": 13,
+   "fixed_pb": 4,
+   "pt_pb": 2
+  },
+  {
+   "file": "orchestration-devkit/evidence/seven-copies-of-one-scan.md",
+   "old_sb": 9,
+   "old_pb": 0,
+   "fixed_sb": 7,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "orchestration-devkit/evidence/two-devkit-rules-2026-12-04.md",
+   "old_sb": 18,
+   "old_pb": 3,
+   "fixed_sb": 14,
+   "fixed_pb": 5,
+   "pt_pb": 3
+  },
+  {
+   "file": "projects/basement-chat/README.md",
+   "old_sb": 9,
+   "old_pb": 1,
+   "fixed_sb": 8,
+   "fixed_pb": 3,
+   "pt_pb": 1
+  },
+  {
+   "file": "projects/basement-chat/logs/2026-12-08-code-mode-and-r11.md",
+   "old_sb": 7,
+   "old_pb": 0,
+   "fixed_sb": 7,
+   "fixed_pb": 2,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/basement-chat/logs/2026-12-08-desktop-bridge-persistence.md",
+   "old_sb": 4,
+   "old_pb": 1,
+   "fixed_sb": 3,
+   "fixed_pb": 2,
+   "pt_pb": 1
+  },
+  {
+   "file": "projects/basement-chat/logs/2026-12-08-phone-shell.md",
+   "old_sb": 11,
+   "old_pb": 0,
+   "fixed_sb": 10,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/basement-chat/logs/2026-12-08-pwa-tool-activity.md",
+   "old_sb": 9,
+   "old_pb": 0,
+   "fixed_sb": 7,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/basement-chat/logs/records/2026-12-08-civilian-name-feeling-and-truncated-stream.md",
+   "old_sb": 8,
+   "old_pb": 0,
+   "fixed_sb": 7,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/basement-chat/probes/2026-12-08-page-conformity.md",
+   "old_sb": 6,
+   "old_pb": 1,
+   "fixed_sb": 4,
+   "fixed_pb": 2,
+   "pt_pb": 1
+  },
+  {
+   "file": "projects/basement-chat/reviews/2026-12-10-collab-gate-review.md",
+   "old_sb": 5,
+   "old_pb": 0,
+   "fixed_sb": 2,
+   "fixed_pb": 2,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/cua_clientside_control/tickets/CLIENTSIDE-2.md",
+   "old_sb": 5,
+   "old_pb": 0,
+   "fixed_sb": 4,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/family_radio/docs/BUFFY-MESSAGE-DRAFT.md",
+   "old_sb": 15,
+   "old_pb": 0,
+   "fixed_sb": 14,
+   "fixed_pb": 3,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/family_radio/docs/INTERLOCK.md",
+   "old_sb": 8,
+   "old_pb": 0,
+   "fixed_sb": 7,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/nvbridge/docs/BUILD.md",
+   "old_sb": 5,
+   "old_pb": 1,
+   "fixed_sb": 3,
+   "fixed_pb": 2,
+   "pt_pb": 1
+  },
+  {
+   "file": "projects/nvbridge/docs/GATE4.md",
+   "old_sb": 6,
+   "old_pb": 1,
+   "fixed_sb": 5,
+   "fixed_pb": 2,
+   "pt_pb": 1
+  },
+  {
+   "file": "projects/nvbridge/docs/GATES.md",
+   "old_sb": 7,
+   "old_pb": 0,
+   "fixed_sb": 6,
+   "fixed_pb": 2,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/swf-cell-runtime/reports/157c7a71-was-not-a-regression.md",
+   "old_sb": 11,
+   "old_pb": 2,
+   "fixed_sb": 8,
+   "fixed_pb": 4,
+   "pt_pb": 2
+  },
+  {
+   "file": "projects/swf-cell-runtime/reports/bounds-probe-withdrawn.md",
+   "old_sb": 9,
+   "old_pb": 0,
+   "fixed_sb": 4,
+   "fixed_pb": 3,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/swf-cell-runtime/reports/btd5-is-not-a-swf.md",
+   "old_sb": 10,
+   "old_pb": 0,
+   "fixed_sb": 7,
+   "fixed_pb": 2,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/swf-cell-runtime/reports/dangling-bitmap-fills-2026-12-04.md",
+   "old_sb": 9,
+   "old_pb": 1,
+   "fixed_sb": 7,
+   "fixed_pb": 2,
+   "pt_pb": 1
+  },
+  {
+   "file": "projects/swf-cell-runtime/reports/message-timeline.md",
+   "old_sb": 7,
+   "old_pb": 0,
+   "fixed_sb": 3,
+   "fixed_pb": 3,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/swf-cell-runtime/reports/scatter-0a1a-code-comparison.md",
+   "old_sb": 11,
+   "old_pb": 0,
+   "fixed_sb": 9,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/swf-cell-runtime/reports/sentinel-read-as-measurement.md",
+   "old_sb": 6,
+   "old_pb": 0,
+   "fixed_sb": 6,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/swf-cell-runtime/reports/settled-frame-is-not-the-film.md",
+   "old_sb": 9,
+   "old_pb": 0,
+   "fixed_sb": 6,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/swf-cell-runtime/reports/still-is-not-a-measurement-0a1a.md",
+   "old_sb": 10,
+   "old_pb": 0,
+   "fixed_sb": 8,
+   "fixed_pb": 2,
+   "pt_pb": 0
+  },
+  {
+   "file": "prompts/2026-12-01-voice-phoneme-e2e.md",
+   "old_sb": 15,
+   "old_pb": 0,
+   "fixed_sb": 11,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/GATE-0001.md",
+   "old_sb": 4,
+   "old_pb": 0,
+   "fixed_sb": 3,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/T-RUAN-0005.md",
+   "old_sb": 5,
+   "old_pb": 0,
+   "fixed_sb": 4,
+   "fixed_pb": 2,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1174.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1175.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1176.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1177.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1178.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1179.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1180.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1181.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1182.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1183.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1184.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1185.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1186.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1187.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1188.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1189.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1190.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1191.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1192.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1193.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1194.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1195.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1196.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1197.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1198.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1199.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/35302103-OWNER-1201.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0375.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0376.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0377.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0378.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0379.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0380.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0381.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0382.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0383.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0384.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0385.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0386.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0387.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0388.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0389.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0390.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0391.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0392.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0393.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0394.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0395.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0396.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0398.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0399.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0400.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0401.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0402.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0403.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0404.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0405.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0406.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0407.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0408.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0409.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0410.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0411.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0412.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0413.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0414.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/AGENTGODFILES-OWNER-0415.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1283.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1284.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1285.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1286.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1287.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1288.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1289.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1290.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1291.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1292.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1293.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1294.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1295.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1296.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1297.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1298.md",
+   "old_sb": 2,
+   "old_pb": 0,
+   "fixed_sb": 1,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1299.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1301.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1302.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1303.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1305.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  },
+  {
+   "file": "tickets/archive/ALACIVBOTSPROTOTYPE-OWNER-1306.md",
+   "old_sb": 1,
+   "old_pb": 0,
+   "fixed_sb": 0,
+   "fixed_pb": 1,
+   "pt_pb": 0
+  }
+ ],
+ "other_rule": [
+  {
+   "file": "docs/audits/2026-12-11-civilian-name-denial.md",
+   "other": {
+    "word-choice": [
+     11,
+     13
+    ]
+   },
+   "old_sb": 30,
+   "old_pb": 8,
+   "fixed_sb": 23,
+   "fixed_pb": 10,
+   "pt_pb": 4
+  },
+  {
+   "file": "docs/audits/2026-12-11-register-loss.md",
+   "other": {
+    "number-unsourced": [
+     49,
+     50
+    ]
+   },
+   "old_sb": 31,
+   "old_pb": 8,
+   "fixed_sb": 20,
+   "fixed_pb": 14,
+   "pt_pb": 1
+  },
+  {
+   "file": "logs/investigations/2026-12-08-civilians/verdicts-memory-and-identity.md",
+   "other": {
+    "read-aloud: symbol": [
+     18,
+     12
+    ]
+   },
+   "old_sb": 16,
+   "old_pb": 3,
+   "fixed_sb": 12,
+   "fixed_pb": 5,
+   "pt_pb": 1
+  },
+  {
+   "file": "logs/tickets/2026-12-08/harness-civilian-contract.md",
+   "other": {
+    "read-aloud: symbol": [
+     19,
+     23
+    ]
+   },
+   "old_sb": 20,
+   "old_pb": 7,
+   "fixed_sb": 19,
+   "fixed_pb": 8,
+   "pt_pb": 0
+  },
+  {
+   "file": "orchestration-devkit/evidence/MCP-STREAM.md",
+   "other": {
+    "read-aloud: symbol": [
+     2,
+     3
+    ]
+   },
+   "old_sb": 14,
+   "old_pb": 3,
+   "fixed_sb": 9,
+   "fixed_pb": 5,
+   "pt_pb": 2
+  },
+  {
+   "file": "orchestration-devkit/evidence/seq53-frame-signatures-closed.md",
+   "other": {
+    "read-aloud: symbol": [
+     4,
+     6
+    ],
+    "read-aloud: unbalanced": [
+     0,
+     1
+    ]
+   },
+   "old_sb": 12,
+   "old_pb": 6,
+   "fixed_sb": 6,
+   "fixed_pb": 9,
+   "pt_pb": 2
+  },
+  {
+   "file": "orchestration-devkit/future_steps.md",
+   "other": {
+    "read-aloud: symbol": [
+     8,
+     11
+    ],
+    "word-choice": [
+     5,
+     6
+    ]
+   },
+   "old_sb": 54,
+   "old_pb": 29,
+   "fixed_sb": 42,
+   "fixed_pb": 32,
+   "pt_pb": 0
+  },
+  {
+   "file": "probes/T-MIRA-0003/wasm-drift-record.md",
+   "other": {
+    "read-aloud: unbalanced": [
+     0,
+     2
+    ]
+   },
+   "old_sb": 10,
+   "old_pb": 3,
+   "fixed_sb": 8,
+   "fixed_pb": 4,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/basement-chat/agreements/CONTRACT-REGISTRY.md",
+   "other": {
+    "number-unsourced": [
+     6,
+     8
+    ]
+   },
+   "old_sb": 10,
+   "old_pb": 5,
+   "fixed_sb": 8,
+   "fixed_pb": 7,
+   "pt_pb": 3
+  },
+  {
+   "file": "projects/basement-chat/deploy/README.md",
+   "other": {
+    "read-aloud: unbalanced": [
+     0,
+     2
+    ]
+   },
+   "old_sb": 7,
+   "old_pb": 1,
+   "fixed_sb": 6,
+   "fixed_pb": 2,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/basement-chat/logs/2026-12-08-tools-and-desktop-bridge.md",
+   "other": {
+    "read-aloud: symbol": [
+     3,
+     5
+    ]
+   },
+   "old_sb": 7,
+   "old_pb": 2,
+   "fixed_sb": 5,
+   "fixed_pb": 3,
+   "pt_pb": 0
+  },
+  {
+   "file": "projects/basement-chat/logs/records/2026-12-08-ap-fb-bc-002-r2-durable-turn-and-self-repair.md",
+   "other": {
+    "word-choice": [
+     3,
+     4
+    ]
+   },
+   "old_sb": 19,
+   "old_pb": 6,
+   "fixed_sb": 16,
+   "fixed_pb": 7,
+   "pt_pb": 3
+  },
+  {
+   "file": "projects/basement-chat/logs/records/2026-12-08-ap-fb-bc-003-observability-and-collaboration.md",
+   "other": {
+    "number-unsourced": [
+     14,
+     16
+    ]
+   },
+   "old_sb": 27,
+   "old_pb": 6,
+   "fixed_sb": 20,
+   "fixed_pb": 7,
+   "pt_pb": 2
+  },
+  {
+   "file": "projects/swf-cell-runtime/docs/GATES.md",
+   "other": {
+    "number-unsourced": [
+     12,
+     14
+    ]
+   },
+   "old_sb": 39,
+   "old_pb": 6,
+   "fixed_sb": 26,
+   "fixed_pb": 12,
+   "pt_pb": 1
+  }
+ ],
+ "samples": []
+}

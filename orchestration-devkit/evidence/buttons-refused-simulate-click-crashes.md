@@ -37,20 +37,28 @@ project to be worth naming as the standing hazard: **a measurement that cannot b
     process didn't exit successfully: swf_player-....exe
     (exit code: 0xc0000005, STATUS_ACCESS_VIOLATION)
 
-With the click removed the same test runs and reports its ordinary failure, so the crash is `simulate_click`, not the window,
-not the state construction, not the file corpus. Reduced to **one** click on **one** window, and it still crashes; opening
-39 windows in one test crashed for a second reason and that was fixed first (test windows are real platform windows).
+With the click removed the same test runs and reports its ordinary failure.
+
+So the crash is `simulate_click`, not the window, not the state construction, not the file corpus.
+
+Reduced to **one** click on **one** window, and it still crashes;
+
+opening 39 windows in one test crashed for a second reason and that was fixed first (test windows are real platform windows).
 
 This is a fault in gpui 0.2.2's test harness, not in the player. It is also not something to route around by inventing a
 sixth instrument: four have already been invented and each produced a false reading.
 
 ## What would settle it
 
-**One click with the owner's mouse on `>>` in a running window.** It costs a second and answers what this session could not
-answer in two hours. `PLAY.cmd` opens the player on the corpus; the bar's `>>` button is the third control.
+**One click with the owner's mouse on `>>` in a running window.**
 
-If that click does nothing, the fault is in gpui's hit-testing for this window, and the next instrument is to read the
-window's own hitbox table with `InspectorElementId` rather than to guess at another way to synthesise a click.
+It costs a second and answers what this session could not answer in two hours.
+
+`PLAY.cmd` opens the player on the corpus;
+
+the bar's `>>` button is the third control.
+
+If that click does nothing, the fault is in gpui's hit-testing for this window. And the next instrument is to read the window's own hitbox table with `InspectorElementId` rather than to guess at another way to synthesise a click.
 
 ## Files
 

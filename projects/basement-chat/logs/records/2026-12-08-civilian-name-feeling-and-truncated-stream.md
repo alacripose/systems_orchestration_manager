@@ -7,13 +7,22 @@ status 200 and the reply could not be read as a message"*.
 
 ## 1. What was wrong
 
-1. **A call had no actor and no affect.** The page showed `DeepSeek · sh · {…}`. The register says a civilian
-   is an actor with an id and its acts are records (`agent_god_files/reference/CIVILIANS.md` §3.1/§3.8), and
-   the affect vocabulary is the feeling wheel (`feeling-wheel`, AFFECT.md is its design doc). The store had
-   neither, so the owner's own rule could not be read from the chat.
-2. **A 200 whose body stopped mid-JSON ended the turn.** `jparse` failed on a truncated body, the turn was
-   marked `failed` with `model-response-unusable`, and the page labelled that `Refused:`. The model's own
-   words, already received, were discarded. This is the sentence in the pasted transcript.
+1. **A call had no actor and no affect.**
+
+The page showed `DeepSeek · sh · {…}`.
+
+The register says a civilian is an actor with an id and its acts are records (`agent_god_files/reference/CIVILIANS.md` §3.1/§3.8).
+
+And the affect vocabulary is the feeling wheel (`feeling-wheel`, AFFECT.md is its design doc).
+
+The store had neither, so the owner's own rule could not be read from the chat.
+2. **A 200 whose body stopped mid-JSON ended the turn.**
+
+`jparse` failed on a truncated body, the turn was marked `failed` with `model-response-unusable`, and the page labelled that `Refused:`.
+
+The model's own words, already received, were discarded.
+
+This is the sentence in the pasted transcript.
 3. **The page labelled a provider fault as a refusal.** Both failure paths wrote `Refused: …`, which claims
    the civilian or the harness refused. Nothing refused.
 

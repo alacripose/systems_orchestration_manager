@@ -22,7 +22,15 @@ names as `V4` (`popit-shell/civilian_scope.py:22`), sha256 `f8d139d7d6d96daec0ed
 > "Do not store all memory as one giant transcript or periodically ask a language model to rewrite it. Use
 > at least:"
 > 1. "**Working memory:** short-lived current sensory buffer, active intention, immediate plan, unresolved conflicts and nearby entities."
-> 2. "**Episodic memory:** dated, located events personally observed or experienced; who was there; what changed; what the agent did; the outcome."
+> 2. "**Episodic memory:** dated, located events personally observed or experienced;
+>
+> who was there;
+>
+> what changed;
+>
+> what the agent did;
+>
+> the outcome."
 > 3. "**Semantic memory:** beliefs about world rules, places, people, materials and institutions, each backed by evidence references and a revision history."
 > 4. "**Procedural memory:** verified motor schemas and composite skills, with preconditions, success conditions and failure modes."
 > 5. "**Social memory:** relationships, promises, obligations, disputes, gifts, betrayals, trust and reputation evidence."
@@ -60,15 +68,15 @@ is a Minecraft body, and the game-independence ruling makes an engine measuremen
   That is the §7.1 "rehydrated after a restart" test, met at the snapshot layer.
 - `persist/MindJournal.java:22-32` — "V4 §49.3: identity and lifecycle transitions are written before the
   system reports them complete", append-only text with a CRC32 per line so a torn write is recognisable.
-- `mind/ContinuityLedger.java:22-35` — "What survives a restart: the append-only journal, the snapshots,
-  and the condition every life came back in"; "what is durable about each life, held per AgentId rather
-  than per body", plus lives held while their client is absent.
+- `mind/ContinuityLedger.java:22-35` — "What survives a restart: the append-only journal, the snapshots. And the condition every life came back in"; "what is durable about each life, held per AgentId rather than per body", plus lives held while their client is absent.
 
-Against §7.1's nine fields: present `agent_id`, `name`, `gender`, `birth_or_activation_event`
-(`birth_tick`), `lineage_and_relationship_refs` (a free-text note, not references). **Missing**
-`origin_record`, `species_or_body_type` versioned reference, `current_lifecycle_state`, and
-`identity_revision`. Five of nine, with restart rehydration demonstrated in code — so **partial**, and the
-row's "No AgentId/identity record is built" is contradicted by the source it names as its requirement.
+Against §7.1's nine fields: present `agent_id`, `name`, `gender`, `birth_or_activation_event` (`birth_tick`), `lineage_and_relationship_refs` (a free-text note, not references).
+
+**Missing** `origin_record`, `species_or_body_type` versioned reference, `current_lifecycle_state`, and `identity_revision`.
+
+Five of nine, with restart rehydration demonstrated in code — so **partial**.
+
+And the row's "No AgentId/identity record is built" is contradicted by the source it names as its requirement.
 
 **The row is not wrong about Popit:** the live store `popit-shell/runlogs/toast/civilians.json:3` reads
 `"identities": {}` and operations are keyed by `"lane"`. The correct statement is "Popit has no identity
@@ -83,15 +91,17 @@ record; the family does, partially" — not "blocked" without qualification.
 - `core/Intention.java:97-109` — `fail`, `interrupt` and `block` each require and record a reason; illegal
   transitions throw (`:111-116`), so two subsystems cannot drive the hands at once (§5.3).
 
-That satisfies "active intention, immediate plan, unresolved conflicts" (`BLOCKED`/`INTERRUPTED` with
-reason). **Not found:** a current sensory buffer and a nearby-entity set as a memory record. Verdict
-**partial**; the row's blanket "not a typed working-memory record" is too strict.
+That satisfies "active intention, immediate plan, unresolved conflicts" (`BLOCKED`/`INTERRUPTED` with reason).
+
+**Not found:** a current sensory buffer and a nearby-entity set as a memory record.
+
+Verdict **partial**;
+
+the row's blanket "not a typed working-memory record" is too strict.
 
 ## 3. Episodic memory — PARTIAL (row is stale on location)
 
-- `core/Episode.java:6-15` — "One autobiographical episode. Provenance distinguishes what the agent did
-  from what it was told or inferred, and the evidence reference points at the canonical record." Fields:
-  `episodeId`, `tick`, `kind`, `summary`, `where` (`Vec3i`), `provenance`, `evidenceRef`.
+- `core/Episode.java:6-15` — "One autobiographical episode. Provenance distinguishes what the agent did from what it was told or inferred. And the evidence reference points at the canonical record." Fields: `episodeId`, `tick`, `kind`, `summary`, `where` (`Vec3i`), `provenance`, `evidenceRef`.
 - `core/EpisodicMemory.java:7-20` — bounded to `MAX_EPISODES = 256`, only personally perceived or performed
   events enter, with `restore()` at `:38-45`.
 
@@ -139,11 +149,13 @@ Verdict **blocked, correct**.
 
 ## What this settles, and what it does not
 
-**Settled by evidence:** the six-row blanket "blocked" is **wrong for three of them** (identity, episodic,
-procedural) and **too strict for one** (working); it is **correct for three** (semantic, social,
-autobiographical). The register is measuring **Popit's surface** while its `status` column reads as a family
-statement, and its own `requirement` column cites the very document that the Java implementation partially
-satisfies.
+**Settled by evidence:** the six-row blanket "blocked" is **wrong for three of them** (identity, episodic, procedural) and **too strict for one** (working);
+
+it is **correct for three** (semantic, social, autobiographical).
+
+The register is measuring **Popit's surface** while its `status` column reads as a family statement.
+
+And its own `requirement` column cites the very document that the Java implementation partially satisfies.
 
 **Open, with boundary named:**
 1. **Runtime behaviour** — no test suite was run; whether a restored mind actually rehydrates identity

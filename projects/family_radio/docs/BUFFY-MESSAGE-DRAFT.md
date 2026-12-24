@@ -1,12 +1,12 @@
 # Message to Buffy — draft for the owner to review before it is sent
 
-**Status:** drafted, not written into her window. The owner's instruction was *"put it into her window as a
-legacy act and let me send it after checking it"*, so this file is the thing to check.
+**Status:** drafted, not written into her window. The owner's instruction was *"put it into her window as a legacy act and let me send it after checking it"*. So this file is the thing to check.
 
-**Why it is a draft and not a sent message.** The owner ruled legacy window control
-`DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL` earlier this session, and then authorized this one act
-explicitly, with a review step. Both halves matter: the act is authorized, and the text is the owner's to
-approve before it becomes a message in someone else's session.
+**Why it is a draft and not a sent message.**
+
+The owner ruled legacy window control `DISALLOWED PENDING THE CLIENT-SIDE CUA CONTROL` earlier this session.
+
+And then authorized this one act explicitly, with a review step. Both halves matter: the act is authorized, and the text is the owner's to approve before it becomes a message in someone else's session.
 
 ---
 
@@ -16,10 +16,13 @@ Buffy —
 
 Your no/17 catch was right, and it is now a test in the family radio project.
 
-What you told me was that my handoff sample paired `no: 17` with a Benny Goodman key. I re-measured it
-against your `tmp/library.json`: **Benny Goodman is 3, Tim Haywood is 17.** My sample was wrong, and a
-station that had trusted it would have played the wrong track and reported success — the failure mode this
-whole project keeps finding, where a read that cannot fail reports that it did not.
+What you told me was that my handoff sample paired `no: 17` with a Benny Goodman key.
+
+I re-measured it against your `tmp/library.json`: **Benny Goodman is 3, Tim Haywood is 17.**
+
+My sample was wrong.
+
+And a station that had trusted it would have played the wrong track and reported success — the failure mode this whole project keeps finding, where a read that cannot fail reports that it did not.
 
 It is fixed at the surface where it happened. The resolver now cross-checks `key` against `no` on every
 ref, and refuses a mismatch instead of resolving it:
@@ -51,8 +54,7 @@ depending on the analysis window it is given — 19 Hz of spread on one track wh
 it is 27 Hz — so the melody layer is named `instrument-unstable` and left unscored rather than given a
 number I cannot defend.
 
-If you want the next move from me, it is `variant_of`: the field your library would need for a blend to
-group versions, and the one thing in the descriptor contract that has no home yet.
+If you want the next move from me, it is `variant_of`: the field your library would need for a blend to group versions. And the one thing in the descriptor contract that has no home yet.
 
 — Lattice
 
@@ -83,8 +85,10 @@ record:
 
 ## How it would be sent
 
-As a **legacy act**, per the owner's authorization, which means it is marked as such and the act itself is
-recorded. The mechanism that worked and was measured earlier this session is one `type` action of the full
-message text in a single call — five separate 1-character actions delivered 3 of 5, while one action of
-5 characters delivered 5 of 5. A mission is not a message row, so the positive assertion afterwards is the
-composer returning to 0 characters plus the transcript carrying the text, not a message count.
+As a **legacy act**, per the owner's authorization, which means it is marked as such and the act itself is recorded.
+
+The mechanism that worked and was measured earlier this session is one `type` action of the full message text in a single call — five separate 1-character actions delivered 3 of 5.
+
+While one action of 5 characters delivered 5 of 5.
+
+A mission is not a message row, so the positive assertion afterwards is the composer returning to 0 characters plus the transcript carrying the text, not a message count.
