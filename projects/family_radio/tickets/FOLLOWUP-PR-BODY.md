@@ -15,7 +15,7 @@ dropped.
 The first row was half-right in a way worth stating. Removing `_PROCESS_LOCK` still passes — at **32
 threads x 20 rows**, 640/640 rows and 0 broken links. So that lock is not under-tested; it protects
 nothing measurable, because within one process the file lock already serialises the writers. It is
-**kept** (the kit also runs where `fcntl` is the implementation, and one machine's `msvcrt` behaviour
+**kept** (the kit also runs where `fcntl` is the implementation. And one machine's `msvcrt` behaviour
 does not prove another's) and **documented as an optimisation**, with the measurement in the comment.
 
 There is deliberately **no test** for it. A test whose subject cannot fail is the defect listed as P2
@@ -36,7 +36,7 @@ below; adding one would be the same mistake twice in one branch.
 
 - `test_every_writer_is_declared_with_a_route` asserted `set(routes) == set(MUTATING)` while
   `MUTATING = frozenset(WRITE_ROUTES)`, so that half could not fail.
-- `end_to_end` asserted over a `probe_out.txt` it never cleared, so a seeded artifact made it pass while
+- `end_to_end` asserted over a `probe_out.txt` it never cleared. So a seeded artifact made it pass while
   the probe did nothing.
 
 ### Retraction

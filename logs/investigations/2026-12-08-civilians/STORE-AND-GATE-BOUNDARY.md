@@ -1,7 +1,7 @@
 # Store admission and the `compileGameplayDegrees` gate — measured, with the two decisions that are not mine
 
 Contract: Civilians development and conformity, 2026-12-08. This records what was read and measured while
-trying to make the mod write through the store, what was changed, and why the remaining step is an owner
+trying to make the mod write through the store, what was changed. And why the remaining step is an owner
 decision rather than a guess.
 
 ## 1. The store is real, and it is the civilians store
@@ -68,7 +68,7 @@ receipt, which is worse than the current bypass. That is why `MongoStreams` stil
 reserved authority), or
 (b) an episode is admitted only when a real laya/von decision package exists for it, so the mod's gather
 loop never produces episodes and its stream stays local, or
-(c) the mod's `witness` is declared a third instrument by the owner, named as itself, and `problems()` is
+(c) the mod's `witness` is declared a third instrument by the owner, named as itself. And `problems()` is
 widened to accept it (a store rule change, also reserved).
 
 ## 4. The `compileGameplayDegrees` contradiction, measured
@@ -104,7 +104,7 @@ and the gate pass, at the cost of discarding the 419 newer rows.
 ## 5. Incident record
 
 I first "repaired" `work.json` by moving the unsupported evidence ids into `archived_evidence` for 324
-tickets, without a backup. That was a guess about which side was wrong, and the later measurement (the
+tickets, without a backup. That was a guess about which side was wrong. And the later measurement (the
 world-reset table above) showed it was the wrong theory. I reverted the edit in place; `prove-ingest` returns
 exactly the original single failure, which is the evidence the revert is faithful. The one irrecoverable
 difference is key order inside the 324 edited tickets, which JSON consumers do not depend on. Recorded here

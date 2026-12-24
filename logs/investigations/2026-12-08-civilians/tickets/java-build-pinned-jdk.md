@@ -34,11 +34,11 @@ author and fails for the next person, with the requirement living in a comment i
    with "install Temurin 21" instead of a property error.
 2. Allow a local, untracked override (`gradle-local.properties`, gitignored) for the paths on a given
    machine, so the repository stays portable.
-3. Add a build-time check that the toolchain major version is the expected one, and a test that the build
+3. Add a build-time check that the toolchain major version is the expected one. And a test that the build
    refuses a wrong JDK with the actionable message.
 
 ## Verification required
 
 `./gradlew test` green on a machine with only the documented JDK installed, plus one run proving the
-actionable error when the JDK is absent. Not attempted here: no JDK exists on this machine, and installing
+actionable error when the JDK is absent. Not attempted here: no JDK exists on this machine. And installing
 one is a system-level change the owner has not authorized.

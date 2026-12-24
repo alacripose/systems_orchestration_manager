@@ -71,10 +71,10 @@ and, on the mechanism:
 2. **No raw tool calling.** A read, a write and a command are acts, and an act runs through `runner::Runner`. A
    session that reads a file or spawns a process directly is `work-outside-devkit`.
 3. **No Python.** Not a probe, not a script, not `python -c`, not a heredoc. `runner::Runner::judge` refuses a
-   `.py` program and refuses a shell outright, so there is no string for a layer to rewrite.
+   `.py` program and refuses a shell outright. So there is no string for a layer to rewrite.
 4. **No work outside the office root.** `Runner::inside` normalises the path lexically and refuses anything that
    leaves the root, before it is opened. The refusal is `scope-out`.
-5. **A read is an act.** It needs a ticket, and it returns the digest of the bytes read rather than a count of
+5. **A read is an act.** It needs a ticket. And it returns the digest of the bytes read rather than a count of
    files. An unticketed read is `act-not-ticketed`.
 
 ### The mechanism, not the promise

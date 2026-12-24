@@ -62,7 +62,7 @@ and the digest line did not. That is a real change to the fixture, not a checker
 | `probes/fix_office_header_digest.py` | 19-20 | "with the block's own `Header digest` line **excluded**" |
 | `runlogs/cua-devkit/ledger.jsonl` | 669 | the receipt that first wrote `c607201f…`, reading `without_digest_line` |
 
-`orchestration-devkit/src/agents.rs` line 179 also hashes a block, but it hashes the **generated
+`orchestration-devkit/src/agents.rs` line 179 also hashes a block. But it hashes the **generated
 file** with `blake3:recomputed`, not the source block. It is a different object and is not the
 convention for a register.
 

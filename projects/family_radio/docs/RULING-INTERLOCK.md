@@ -4,7 +4,7 @@
 
 ## The ruling
 
-> A gate that lives inside the process it guards is decorative. Enforcement is the record: a carried act leaves a row and a bare act leaves none, and an audit that runs afterwards is stronger than an interlock that runs inside.
+> A gate that lives inside the process it guards is decorative. Enforcement is the record: a carried act leaves a row and a bare act leaves none. And an audit that runs afterwards is stronger than an interlock that runs inside.
 
 ## What was measured
 

@@ -3,9 +3,9 @@
 Written after the owner's correction: *"Why are you doing this it's not your job? Buffy has already
 been working in that folder and created a better audio ref library."*
 
-He was right, and the shape of the mistake is worth recording because it will repeat otherwise. The
+He was right. And the shape of the mistake is worth recording because it will repeat otherwise. The
 work item asked to *open the folder so we can **design out** the renderer from audio references*. This
-office read that as *build the audio path*, and wrote a synthetic descriptor extractor and a weighted
+office read that as *build the audio path*. And wrote a synthetic descriptor extractor and a weighted
 mixer that duplicate what you already have. Below is what is actually mine, what is actually yours, and
 the seam between them.
 

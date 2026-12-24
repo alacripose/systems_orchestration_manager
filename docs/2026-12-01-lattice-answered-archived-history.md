@@ -11,12 +11,12 @@ the failure of the popit shell toast not of you."*
 This record originally blamed the toast for a log with no boundary between history and now.
 That was wrong. **The toast already has the correct live surface and I did not use it.**
 `/mcp` exposes `call.join`, `call.turns`, `call.say` and `call.leave`. `bridge_turns` takes a
-`since` cursor, long-polls only rows *after* it, and advances the cursor to the highest id it
+`since` cursor, long-polls only rows *after* it. And advances the cursor to the highest id it
 saw. It is written exactly to prevent history replay.
 
 I ignored that surface, opened `archive.jsonl` by hand, started my cursor at zero, and got
 four months of history. The confusion about where the rows came from is mine: they were
-earlier turns, largely from Buffy's sessions, and I read them as this afternoon's speech.
+earlier turns, largely from Buffy's sessions. And I read them as this afternoon's speech.
 
 ## The defect, correctly attributed
 
@@ -28,10 +28,10 @@ earlier turns, largely from Buffy's sessions, and I read them as this afternoon'
 2. My `kind` filter selected `cua` and excluded agent roles, when the owner's speech is
    `kind: "user", role: "you"`. Wrong way round, on a schema visible in the file I opened.
 
-**Not the toast's:** the cursor semantics, the long-poll, the "waiting" flag, and the
+**Not the toast's:** the cursor semantics, the long-poll, the "waiting" flag. And the
 advance-on-read are all correct and all present. There was no missing feature.
 
-**Also mine, and separate:** `calls.queue_response` builds ids as `len(queue)+1`, so twelve
+**Also mine, and separate:** `calls.queue_response` builds ids as `len(queue)+1`. So twelve
 answers written from twelve processes all received `response-13`. That one is a real
 collision in `calls.py` and not in my probe, because any multi-writer caller hits it.
 

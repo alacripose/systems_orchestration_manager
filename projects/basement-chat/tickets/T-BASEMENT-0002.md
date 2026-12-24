@@ -7,7 +7,7 @@ basement-chat has no GitHub remote, so this ticket lives here and the ruling
 
 ## What a person saw
 
-The install page showed `identity unreadable` and never rendered a digest, and pressing Send in the chat
+The install page showed `identity unreadable` and never rendered a digest. And pressing Send in the chat
 produced no message.
 
 ## Measured, in this checkout and in the local browser
@@ -27,7 +27,7 @@ produced no message.
 
 ## Root cause
 
-The click was not swallowed by the app. The browser surface was frozen and not composited, so the browser
+The click was not swallowed by the app. The browser surface was frozen and not composited. So the browser
 never dispatched pointer or key events to any page — the same click produced nothing on example.com. When
 the surface was made to produce frames, the identical click arrived on `#send` and the message posted.
 The app-side fault that made the page look dead to a person was the invalid `/identity.json`; the service

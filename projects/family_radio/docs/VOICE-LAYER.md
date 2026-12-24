@@ -5,8 +5,8 @@
 The instrument and melody layers are numeric: an instrument is a set of formant and noise parameters,
 a melody is rows of MIDI notes on a grid. Both can be scored by distance from a descriptor.
 
-The voice layer cannot. A host segment is not "audio close to the reference" — it is **behaviour**,
-and the owner named the reference for it precisely: *"how civilians on the radio channels would work"*.
+The voice layer cannot. A host segment is not "audio close to the reference" — it is **behaviour**.
+And the owner named the reference for it precisely: *"how civilians on the radio channels would work"*.
 
 ## The measured model
 
@@ -25,7 +25,7 @@ character, inside a running bit** — not an announcement. So a segment is defin
 
 and the load-bearing structural fact is that a **caller turn is answered**: both the caller's turn and
 the host's reply carry `answers_turn`, pointing at each other. A segment with a caller and no response
-is a monologue wearing a call-in's clothes, and it is refused by name rather than shipped.
+is a monologue wearing a call-in's clothes. And it is refused by name rather than shipped.
 
 ## What each turn is rendered by
 
@@ -35,7 +35,7 @@ renderer changes; the voice layer is a structure *above* it.
 
 This is also why the persona must be a broadcast construct. The renderer takes a `profile` with an
 f0, a formant scale and a corpus voice; a persona is a profile plus a name plus a running bit. A family
-civilian has durable identity and history (Civilian Restore §4), so attaching a real civilian to a
+civilian has durable identity and history (Civilian Restore §4). So attaching a real civilian to a
 fictional persona would make the fiction the civilian's own statement. `station.persona.civilian_id`
 is `null` for that reason, and `persona_is_broadcast_construct` is an audit check rather than a note.
 

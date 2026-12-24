@@ -7,9 +7,9 @@ Owner instruction, 2026-12-01: the voice e2e gets a frontier model with a prompt
 - each character emits magnitude frames from `voice_model._magnitude(char, voice)`;
 - `VOWELS` and `NOISE` are looked up on that single character;
 - `config.NOISE` holds two-character keys (`sh`, `th`) that are unreachable, because only one character is ever examined;
-- there is no consonant cluster, no vowel-to-consonant transition, no syllable, no stress, and no phrase-level pitch contour beyond a linear droop over the whole text.
+- there is no consonant cluster, no vowel-to-consonant transition, no syllable, no stress. And no phrase-level pitch contour beyond a linear droop over the whole text.
 
-The engine therefore produces correct voicing with no phonetic time structure. That is the audible reason the owner rejected the witness in #187, and it is fixable without changing the engine, the receipt schema, or the baseline.
+The engine therefore produces correct voicing with no phonetic time structure. That is the audible reason the owner rejected the witness in #187. And it is fixable without changing the engine, the receipt schema, or the baseline.
 
 ## Scope
 

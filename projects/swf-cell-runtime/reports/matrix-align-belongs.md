@@ -35,7 +35,7 @@ missing align. The align was restored and the suite is 30/30.
 
 ## Why this is recorded rather than quietly reverted
 
-The misreading is plausible, it cites a real reference implementation, and it will be made again by anyone who reads
+The misreading is plausible, it cites a real reference implementation. And it will be made again by anyone who reads
 `read_matrix` alone. The note now lives at the call site in `src/reader.rs`, quoting the `DropGuard` that explains it.
 
 It is also the seventh time in this session that an instrument or a reading produced a confident wrong answer:

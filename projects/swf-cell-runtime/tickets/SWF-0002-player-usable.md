@@ -12,7 +12,7 @@ The owner said:
 > control scheme with no mouse controls no file bar no context menu"*
 
 That is the failure this ticket records: a control scheme was **invented** and shipped without asking what the player should
-be operated like, and requirements were carried in chat instead of in a ticket.
+be operated like. And requirements were carried in chat instead of in a ticket.
 
 ## The owner's answers, verbatim
 
@@ -60,7 +60,7 @@ a bullet in this ticket but its own work item.
 | Drag a `.swf` onto the window | **not built** |
 
 The dialog is a real system dialog, not a drawn list: it carries the file bar, places sidebar and recent locations that no
-hand-drawn picker would match. When a file is chosen the reel list is **rebuilt around it**, so `n` / `p` then walk that
+hand-drawn picker would match. When a file is chosen the reel list is **rebuilt around it**. So `n` / `p` then walk that
 file's folder.
 
 ## Why wrapping was right and refusing was wrong

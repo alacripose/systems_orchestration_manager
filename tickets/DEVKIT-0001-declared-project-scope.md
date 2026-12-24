@@ -120,7 +120,7 @@ door. A declared scope for four tools with an open door beside them is not a bou
 | `run-script-subcommand-refused` | the git subcommand can write, such as `commit`, `push`, `checkout` or `reset` |
 
 The program, its working directory and every argument fragment are resolved before the rule runs.
-The kit runs inspectors, `cl` and office build artifacts, so a launcher can carry a path inside the office. A `..` segment, a symlink and a junction are judged by where they land, not by spelling. A path escape is refused before the
+The kit runs inspectors, `cl` and office build artifacts. So a launcher can carry a path inside the office. A `..` segment, a symlink and a junction are judged by where they land, not by spelling. A path escape is refused before the
 argument rule, so one condition has one code.
 A bare name such as `sha256sum` or `git` resolves on PATH and stays permitted. A ticketed read of a
 sibling is an act, not a bypass. The cwd defaults to the office. An interpreter or a transport is refused by name. A path check cannot see a path carried inside

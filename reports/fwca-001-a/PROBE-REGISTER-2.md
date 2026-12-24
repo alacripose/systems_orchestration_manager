@@ -80,13 +80,13 @@ Corrections made after the audit:
 - `systems_orchestration_manager` is not in the family audit's 58 rows; its coverage status is
   `not-in-roster (the office itself); not-inspected`.
 - The actor key count is 89 at 01:05Z, not 88.
-- The stream listener is the same binary, so the frame digest and the subcommand output describe one artefact.
+- The stream listener is the same binary. So the frame digest and the subcommand output describe one artefact.
 
 ### The 283 probes, and what that number is
 
 `audit` reports `orchestrator_probes` from `src/mcp.rs` lines 329-331: it walks `probes/` under the office root
 and keeps files whose extension is `.py`. It is a **count of files**, not an enumeration of sweep probes. The
 listing at the time of this pass is `orchestrator-probes.txt` (399 entries, 284 `.py`); the audit ran when the
-walk found 283, so one `.py` file appeared between the audit and the listing. The difference is recorded here,
+walk found 283. So one `.py` file appeared between the audit and the listing. The difference is recorded here,
 not smoothed over. A per-probe register of those files — purpose, prerequisites, output, verification — has not
 been written; it is owed, and it is the next piece of FWCA-001-A Article II work.

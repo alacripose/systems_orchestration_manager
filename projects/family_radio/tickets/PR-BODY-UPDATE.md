@@ -18,12 +18,12 @@ Four designs, each measured and discarded:
 2. attestation **on the envelope** — parsable, but tautological: a call reaching `Dispatch.call` is
    already carried by the kit;
 3. **instance attestation with the ledger head pinned at construction** — the instance moves its own
-   head by writing, so it refuses itself on the second write;
+   head by writing. So it refuses itself on the second write;
 4. **instance attestation, digest only** — current.
 
 The final shape: `Dispatch(root, ledger, attestation={"kit_digest": ...})`. The digest is **computed**
 from the kit's module files rather than read from `CUA_DEVKIT_DIGEST`; unset, the old version handed
-`Dispatch` an attestation the interlock correctly refused, so the kit could not boot its own
+`Dispatch` an attestation the interlock correctly refused. So the kit could not boot its own
 `reproduce.py`. A gate that cannot run what it guards is broken, not strict. The ledger head is
 checked in `Ledger.record`, the only place it can be checked soundly.
 

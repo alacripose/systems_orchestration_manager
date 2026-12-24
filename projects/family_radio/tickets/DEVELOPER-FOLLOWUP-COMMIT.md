@@ -23,7 +23,7 @@ P0  the cross-process lock had no test at all
 P0  driver_turn() certified a turn it could not see
 
     It read the call's arguments -- a request naming a path -- rather than the
-    artifact on disk, so a handler that silently wrote nothing still reported
+    artifact on disk. So a handler that silently wrote nothing still reported
     held. It now clears artifacts/cua-devkit/driver_turn.txt BEFORE the turn
     runs and requires it afterwards. Both directions measured: the review's
     no-op _write_file mutation yields "driver-turn": false; a working turn
@@ -49,7 +49,7 @@ P1  WRITE_ROUTES named routes the handlers do not take
 P2  a route assertion that could not fail, because MUTATING is derived from
     WRITE_ROUTES.
 
-P2  end_to_end asserted over a probe_out.txt it never cleared, so a seeded
+P2  end_to_end asserted over a probe_out.txt it never cleared. So a seeded
     artifact made it pass while the probe did nothing.
 
 Retraction: ac0d4a9's message claimed that removing write_file or

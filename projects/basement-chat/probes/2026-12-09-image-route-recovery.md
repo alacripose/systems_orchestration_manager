@@ -49,12 +49,12 @@ the `turns` table. The image path was not replaced.
 * 136 KB image (1280 px, q82): done, 2,771-char answer.
 
 So the route works today. Tonight's three failures were the provider answering 200 with no text eight
-times, and one turn cut by the restart storm, not a broken image branch.
+times. And one turn cut by the restart storm, not a broken image branch.
 
 ## 5. The change
 
 `web/app.js downscale()`: `limit` 1280 -> 1024 and JPEG quality 0.82 -> 0.75. That picture is about
-56 KB for the tub frame, and it answered with a 2,353-char description of the tub under the live
+56 KB for the tub frame. And it answered with a 2,353-char description of the tub under the live
 history. Applied to the served page at `/srv/basement-chat/web/app.js` by a two-line sed. Before copy:
 `probes/2026-12-09-app.js.host-before`, `probes/2026-12-09-app.js.live-before`. Served hash after:
 `0f545fca71ce4a166b804cfd6229ff9db254aa03dbf7a4c845e043c481a43879`.

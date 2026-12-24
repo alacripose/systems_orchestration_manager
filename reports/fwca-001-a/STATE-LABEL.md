@@ -67,6 +67,6 @@ close as `turn-interrupted` (see `RECOVERY.md`); both parts must leave `problems
 
 The orphan `t-968d4c0a8ae9f101b9` is closed at 2026-12-09T01:44:41Z by the recovery code: state `failed`,
 code `turn-interrupted`, attempts 3, with the reason. The cause was a reader lock: recovery wrote from a second
-connection while its SELECT was still open, so SQLite returned BUSY and the unchecked write did nothing. The
-write ordering is fixed, the outcome is checked and logged, and the restart-with-orphan case is a `recovery`
+connection while its SELECT was still open. So SQLite returned BUSY and the unchecked write did nothing. The
+write ordering is fixed, the outcome is checked and logged. And the restart-with-orphan case is a `recovery`
 mode of the same probe. See `RECOVERY.md` and `recovery-raw.txt`.

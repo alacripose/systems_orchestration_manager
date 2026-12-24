@@ -11,7 +11,7 @@
 
 `cua-gater probe --root <office> --probe source_act_write --ticket CLIENTSIDE-2` reads the whole file, compares
 its BLAKE3 digest with the one the probe declared, replaces the declared 1-based inclusive line region, reads the
-file back, and writes `reports/source-act.json` with the old and new digests. The receipt's `new_file_digest` is
+file back. And writes `reports/source-act.json` with the old and new digests. The receipt's `new_file_digest` is
 the digest the next write must declare.
 
 The guard is the whole-file digest, not a region digest. Any change anywhere in the file refuses the write, even
@@ -49,7 +49,7 @@ The accepted probe is kept with the **old** digest. Running it a second time is 
 
 ## The door rule
 
-From this receipt onward, **every source change in this project goes through `cua-gater probe`**, and the receipt
+From this receipt onward, **every source change in this project goes through `cua-gater probe`**. And the receipt
 carries the new `blake3:` digest. No editor write is needed or allowed for a source change after that.
 
 The bootstrap is recorded honestly and is not rewritten: the source act itself, the page act, the runner, the

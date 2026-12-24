@@ -1,15 +1,15 @@
 # 2026-12-08 — the answer is readable while it is being written (R4)
 
-## The transport, and why it is the smallest one
+## The transport. And why it is the smallest one
 
 The server already reads upstream over a verified TLS socket to one host with one key. R4 needed the answer
-to be visible while the turn is open, so the change is in the *read discipline*, not in the authority:
+to be visible while the turn is open. So the change is in the *read discipline*, not in the authority:
 
 - upstream request carries `"stream": true` (one flag, same body otherwise, same host, same TLS verification);
 - `deepseek_stream_call` parses headers as soon as they land, decodes `Transfer-Encoding: chunked`
   incrementally, and hands each complete `data:` line to a callback before reading more;
 - `stream_absorb` joins text deltas and rebuilds tool-call fragments by their delta index;
-- `stream_body` synthesises the *same* JSON shape the non-streaming path produced, so everything after that
+- `stream_body` synthesises the *same* JSON shape the non-streaming path produced. So everything after that
   point — the tool executor, its record strings, its digests, the stored row — is one code path, untouched;
 - `GET /api/live` returns `{open, seq, text}` under a mutex; the page samples it every 400 ms into a live
   bubble and drops that bubble when the turn ends, then re-reads the store.
@@ -58,5 +58,5 @@ page's act list went 28 → 29.
 ## Stages
 
 Ticket: issue #12, comment posted with this table. Branch: `fix/basement-chat-user-input`. Commit: below.
-CI: none — the office checkout still has no git remote, so nothing was pushed and no checks ran.
+CI: none — the office checkout still has no git remote. So nothing was pushed and no checks ran.
 Publication: the issue and its comment.
