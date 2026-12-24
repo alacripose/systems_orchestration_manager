@@ -60,6 +60,14 @@
       "path": "C:/Program Files/GitHub CLI/gh.exe",
       "project": "systems_orchestration_manager",
       "purpose": "reads the pull request the gate judges"
+    },
+    {
+      "name": "blood",
+      "path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+      "project": "systems_orchestration_manager",
+      "digest": "blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0",
+      "bytes": 50477568,
+      "purpose": "builds the Blood probe with the verified toolchain for T-RUAN-0058"
     }
   ],
   "schema": "popit.devkit-programs/1"
