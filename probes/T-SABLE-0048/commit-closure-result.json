@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:00498a24c2cf053d90b973da846b509762412fbc8be7d8f6cd255b9ed3cb3b56"
+  },
+  "author": "Sable",
+  "author_email": "sable@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup|blake3:dba2f79f41f7f4a0e6d8ffbf646821602dfd7086df7ba0f8acf8f2b0b744bdaa|T-SABLE-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[sable/digest-chain-followup 1ea662a] Close T-SABLE-0048 with the accepted refusal-line difference, staging removal evidence, blood test result, and closure digests.\n 26 files changed, 417 insertions(+), 8 deletions(-)\n create mode 100644 probes/T-SABLE-0048/blood-test-answer-2.json\n create mode 100644 probes/T-SABLE-0048/blood-test-answer-3.json\n create mode 100644 probes/T-SABLE-0048/blood-test-answer.json\n create mode 100644 probes/T-SABLE-0048/commit-closure-claim.txt\n create mode 100644 probes/T-SABLE-0048/commit-closure-proof.json\n create mode 100644 probes/T-SABLE-0048/gate-closure-answer-2.json\n create mode 100644 probes/T-SABLE-0048/gate-closure-answer-3.json\n create mode 100644 probes/T-SABLE-0048/gate-closure-answer.json\n create mode 100644 probes/T-SABLE-0048/lifestream-checkin-marlowe.json\n create mode 100644 probes/T-SABLE-0048/lifestream-checkin-oriel.json\n create mode 100644 probes/T-SABLE-0048/record.md\n create mode 100644 probes/T-SABLE-0048/remove-blood-exe-claim.txt\n create mode 100644 probes/T-SABLE-0048/remove-blood-exe-result.json\n create mode 100644 probes/T-SABLE-0048/remove-copy-test-claim.txt\n create mode 100644 probes/T-SABLE-0048/remove-copy-test-result.json\n create mode 100644 probes/T-SABLE-0048/remove-std-store-claim.txt\n create mode 100644 probes/T-SABLE-0048/remove-std-store-result.json\n create mode 100644 probes/T-SABLE-0048/stream-closure-gate-2.log\n create mode 100644 probes/T-SABLE-0048/stream-closure-gate-3.log\n create mode 100644 probes/T-SABLE-0048/stream-closure-gate.log\n create mode 100644 probes/T-SABLE-0048/stream-closure-ticket-writer.log\n create mode 100644 probes/T-SABLE-0048/stream-closure-writer.log\n create mode 100644 probes/T-SABLE-0048/writer-record-answer.json\n create mode 100644 probes/T-SABLE-0048/writer-ticket-closure-answer.json",
+    "stdout_digest": "blake3:143d7401b2ce5fcf214923204a084c9d160bc9e7b5fc8c9297a7a717f617c99d"
+  },
+  "head": "1ea662a74bd655a11552c8303a6c6fe2c33f0770",
+  "held": true,
+  "message_digest": "blake3:dba2f79f41f7f4a0e6d8ffbf646821602dfd7086df7ba0f8acf8f2b0b744bdaa",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup",
+  "signers": 2,
+  "staged": 26,
+  "ticket": "T-SABLE-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "verified": "7374ad6ea40f123cbff7d9c2c00bf6a0e2d356854af7d7bf728df4a0def3c25b signed by 2 distinct keys"
+}
