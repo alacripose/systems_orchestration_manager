@@ -1,0 +1,12 @@
+{
+  "claim": "remove|F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\target\\release\\devkit-example.exe.hold4|blake3:1fddc1a6bc4713908a94f11e9a122d743f5085360f56de5c95b0e3a1be1ee5c0|T-RUAN-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "9edee6168aa7fe6352807449dc6dcf6f6c2fde407b20b087b17560dc882d2bcf",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "2fb3dd2cdf2af38db986afef802a59194264a7e6b2fa37a9c25a5f8020a756d1864f20a79a8307e2dec9f14873dd5a441ab980a08319833688ae5597a231e90a",
+    "de6699ad48e8d20951f0a952454a7cf4f4eb300ef9d0cc42afd62adef170fc4ba40f39b72c8bfa44800743818b5a4628914cfecd94d4fc1087f7a2d8e988d102"
+  ]
+}

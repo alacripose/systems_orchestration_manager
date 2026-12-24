@@ -1,8 +1,14 @@
 @echo off
+rem copy-mode: copy one file to another, for a held binary that must be run
+if /I "%~1"=="copy" (
+  if exist "%~3" move /Y "%~3" "%~3.hold4"
+  copy /Y "%~2" "%~3"
+  exit /b %ERRORLEVEL%
+)
 rem Build the family devkit with the MSVC environment cargo's vswhom-sys dependency needs.
 rem
-rem An optional first argument names the target folder. A life passes its own build folder, so the
-rem binary it runs is lives\<name>\build\devkit-example and no other session's rebuild can replace it.
+rem An optional first argument names the target folder. The family uses one shared build folder, so the
+rem Each ticket tree comes from git as a worktree or checkout. See docs/checks.md for the rule.
 rem The office door is always the binary this build produced, whichever target it used: a door built
 rem from a stale tree is not a door. The running image is moved aside first, because cargo cannot
 rem remove an image that is executing, which reported "Access is denied. (os error 5)" and exit 101.
@@ -15,6 +21,8 @@ if errorlevel 1 (
 )
 set OFFICE=F:\Documents\systems_orchestration_manager\orchestration-devkit
 set CARGO_TARGET_DIR=%~1
+set MANIFEST=%~2
+if "%MANIFEST%"=="" set MANIFEST=%OFFICE%Cargo.toml
 if "%CARGO_TARGET_DIR%"=="" set CARGO_TARGET_DIR=%OFFICE%\target
 cd /d %OFFICE%
 rem The linker needs a scratch folder that already exists. A build that has to ask a human for one is a
@@ -51,7 +59,7 @@ if exist "%OFFICE%\target\release\devkit-example.exe" move /Y "%OFFICE%\target\r
 :build
 rem The wrapper decision and the scratch folder go in the log, so a failed build names its own cause.
 echo wrapper=%WRAPPER% scratch=%SCRATCH% target=%CARGO_TARGET_DIR% tmp=%TMP_SET% temp=%TEMP_SET% > "%OFFICE%\target\build.log"
-cargo build --release --bin devkit-example %WRAPPER_FLAGS% >> "%OFFICE%\target\build.log" 2>&1
+cargo build --release --bin devkit-example --manifest-path "%MANIFEST%" %WRAPPER_FLAGS% >> "%OFFICE%\target\build.log" 2>&1
 set RC=%ERRORLEVEL%
 echo exit=%RC% >> "%OFFICE%\target\build.log"
 if "%RC%"=="0" goto good
