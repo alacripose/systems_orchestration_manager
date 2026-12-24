@@ -37,6 +37,8 @@ mod tls;
 mod page;
 // The three verbs the door was missing: ticket, issue and server.
 mod verbs;
+// The concurrency routes: signed branch delete, the worktree remove proof judge and the shared write guard.
+mod concurrent;
 // The window and the movie player, off unless the feature asks for them. A headless door builds
 // without a windowing library, which is what lets it build on a machine with no display.
 #[cfg(feature = "surface")]
@@ -175,6 +177,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
     rows.extend(verbs::install_selftest());
+    rows.extend(concurrent::selftest());
     rows.extend(routes::guards());
     // The flag rule, once, and the check that writes nothing.
     rows.extend(flags_selftest());
@@ -391,8 +394,8 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 69] = [
-    "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
+      const ARM_NAMES: [&str; 70] = [
+    "audit", "branch-delete", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "install", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "read", "record", "remove", "remove-list",
@@ -484,8 +487,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 69] = [
-    "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
+      const VERBS: [&str; 70] = [
+    "verify", "branch-delete", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
@@ -2813,17 +2816,36 @@ fn main() {
                     Some(60_000),
                 );
                 let found = branch_read["stdout"].as_str().unwrap_or("").trim().to_string();
+                if found.is_empty() || found == "HEAD" {
+                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-detached-refused",
+                        "detail": format!("{remove} is not on a branch"), "worktree": remove, "ticket": ticket });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
                 let ticket_text = std::fs::read_to_string(
                     root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))
                 ).unwrap_or_default();
-                if !found.is_empty() && found != "HEAD" && !ticket_text.contains(&found) {
+                if !ticket_text.contains(&found) {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-branch-unlisted",
                         "detail": format!("{found} is not named in the ticket") });
                     println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
                     std::process::exit(1);
                 }
+                let head_read = act::run_with_timeout(
+                    "git",
+                    &["-C".to_string(), remove.clone(), "rev-parse".to_string(), "HEAD".to_string()],
+                    &ticket,
+                    Some(60_000),
+                );
+                let head = head_read["stdout"].as_str().unwrap_or("").trim().to_string();
+                let path_text = remove.replace('\\', "/").trim_end_matches('/').to_string();
+                let claim = format!("worktree-remove|{path_text}|{found}|{head}|{ticket}");
+                if let Some(frame) = concurrent::judge_proof_as(&claim, &ticket, &proof, "receipt-not-this-worktree-remove") {
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
                 let output = std::process::Command::new("git")
-                    .arg("-C").arg(&root)
+                    .arg("-C").arg(&selected)
                     .arg("worktree").arg("remove").arg("-f").arg("-f").arg(&remove)
                     .output();
                 let ok = output.as_ref().map(|done| done.status.success()).unwrap_or(false);
@@ -2831,7 +2853,8 @@ fn main() {
                     .unwrap_or_default();
                 let gone = !std::path::Path::new(&remove).exists();
                 let answer = serde_json::json!({ "held": ok && gone, "worktree": remove,
-                    "removed": gone, "branch": found,
+                    "removed": gone, "branch": found, "head": head, "repo": selected_text,
+                    "claim": claim,
                     "refusal": if ok && gone { serde_json::Value::Null } else { serde_json::json!("worktree-remove-failed") },
                     "detail": stderr, "ticket": ticket });
                 println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
@@ -2841,6 +2864,31 @@ fn main() {
             } else {
                 eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> --ticket <id> | --remove <path> --ticket <id>");
                 std::process::exit(2);
+            }
+        }
+        Some("branch-delete") => {
+            let mut branch = String::new();
+            let mut repo = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if branch.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example branch-delete --branch <name> --ticket <id> --proof <envelope> [--repo <path>]");
+                std::process::exit(2);
+            }
+            let answer = concurrent::branch_delete(&repo, &branch, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
             }
         }
         Some("read") => {
