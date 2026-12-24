@@ -748,10 +748,12 @@ pub fn atomic_selftest() -> Vec<crate::envelope::CheckRow> {
 pub fn refresh_program(program: &str, ticket: &str, proof: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) { return json!({ "held": false, "refusal": refusal }); }
     let row_file = program_row_file();
+    let table_path = row_file.to_string_lossy().replace("\\", "/");
     let text = match std::fs::read_to_string(&row_file) {
         Ok(text) => text,
         Err(error) => return json!({ "held": false, "refusal": "program-table-unreadable", "detail": format!("{}: {error}", row_file.display()) }),
     };
+    let table_digest = format!("blake3:{}", blake3::hash(text.as_bytes()).to_hex());
     let mut value: serde_json::Value = match serde_json::from_str(&text) {
         Ok(value) => value,
         Err(error) => return json!({ "held": false, "refusal": "program-table-malformed", "detail": format!("{error}") }),
@@ -787,7 +789,7 @@ pub fn refresh_program(program: &str, ticket: &str, proof: &str) -> Value {
         return json!({ "held": false, "refusal": "program-row-absent", "detail": format!("no row for {program} under {project}") });
     }
     if old_digest == new_digest {
-        return json!({ "held": true, "refusal": Value::Null, "code": "program-digest-current", "path": path_text, "digest": new_digest, "ticket": ticket });
+        return json!({ "held": true, "refusal": Value::Null, "code": "program-digest-current", "path": path_text, "digest": new_digest, "table": table_path, "table_digest": table_digest, "ticket": ticket });
     }
     let body = format!("{}
 ", serde_json::to_string_pretty(&value).unwrap_or_default());
@@ -803,6 +805,8 @@ pub fn refresh_program(program: &str, ticket: &str, proof: &str) -> Value {
     answer["old_digest"] = serde_json::json!(old_digest);
     answer["new_digest"] = serde_json::json!(new_digest);
     answer["program"] = serde_json::json!(path_text);
+    answer["table"] = serde_json::json!(table_path);
+    answer["table_digest"] = serde_json::json!(table_digest);
     answer
 }
 
@@ -2319,6 +2323,12 @@ fn program_row_file() -> PathBuf {
     PROGRAM_TABLE.with(|cell| program_row_file_for(cell.borrow().as_deref()))
 }
 
+fn program_table_identity() -> (String, String) {
+    let row_file = program_row_file();
+    let bytes = std::fs::read(&row_file).unwrap_or_default();
+    (row_file.to_string_lossy().replace("\\", "/"), format!("blake3:{}", blake3::hash(&bytes).to_hex()))
+}
+
 fn program_project(ticket: &str) -> String {
     ticket.rsplit_once("@").map(|(_, project)| project.trim().to_string()).unwrap_or_default()
 }
@@ -2489,6 +2499,7 @@ fn run_output_answer(
     let stderr_truncated = stderr_returned < stderr_total;
     let stderr_tail = utf8_tail(&stderr_text, CAPTURE_TAIL_BYTES);
     let stderr_hint = capture_hint("stderr", "run", None, 0, stderr_returned, stderr_total, None, "bytes");
+    let (table, table_digest) = program_table_identity();
     json!({
         "held": success,
         "state": if success { "completed" } else { "failed" },
@@ -2513,6 +2524,8 @@ fn run_output_answer(
         "program": program,
         "resolved_program": resolved_program,
         "declared": declared,
+        "table": table,
+        "table_digest": table_digest,
         "ticket": ticket,
     })
 }
@@ -3067,32 +3080,55 @@ pub fn selftest() -> Vec<CheckRow> {
         detail: format!("opt-in build table {} and office table {}", build_opted, office_opted),
     });
 
-    // A row that exists only in the build-tree table must not resolve by default.
-    let default_gh = refresh_program("gh", "T-1@systems_orchestration_manager", "");
+    // The office register holds the office-only curl row. The default answer names the office register
+    // path and its digest, and that row resolves by default.
+    let office_digest = format!("blake3:{}", blake3::hash(&std::fs::read(&office_table).unwrap_or_default()).to_hex());
+    let default_curl = refresh_program("curl.exe", "T-1@systems_orchestration_manager", "");
     rows.push(CheckRow {
-        state: if default_gh["refusal"].as_str() == Some("program-row-absent") { "held" } else { "REFUSED" },
-        check: "a-worktree-only-row-does-not-resolve-by-default",
-        detail: format!("default gh answered refusal={:?} held={:?}", default_gh["refusal"], default_gh["held"]),
+        state: if default_curl["held"].as_bool() == Some(true)
+            && default_curl["table"].as_str() == Some(office_tidy.as_str())
+            && default_curl["table_digest"].as_str() == Some(office_digest.as_str()) { "held" } else { "REFUSED" },
+        check: "the-default-program-refresh-names-the-office-register-and-digest",
+        detail: format!("default curl held={:?} table={:?} table_digest={:?}", default_curl["held"], default_curl["table"], default_curl["table_digest"]),
     });
 
-    // The same row resolves when the caller asks for the build-tree table.
+    // The run answer names the same default table and digest.
+    let default_run = run("where", &["curl.exe".to_string()], "T-1@systems_orchestration_manager");
+    rows.push(CheckRow {
+        state: if default_run["held"].as_bool() == Some(true)
+            && default_run["table"].as_str() == Some(office_tidy.as_str())
+            && default_run["table_digest"].as_str() == Some(office_digest.as_str()) { "held" } else { "REFUSED" },
+        check: "the-default-run-answer-names-the-office-register-and-digest",
+        detail: format!("default run held={:?} table={:?} table_digest={:?}", default_run["held"], default_run["table"], default_run["table_digest"]),
+    });
+
+    // An explicit opt-in table names the build-tree table and its digest, resolves its shared gh row,
+    // and does not resolve the office-only curl row.
+    let build_digest = format!("blake3:{}", blake3::hash(&std::fs::read(&build_table).unwrap_or_default()).to_hex());
     let before_table = PROGRAM_TABLE.with(|cell| cell.borrow().clone());
     PROGRAM_TABLE.with(|cell| *cell.borrow_mut() = Some(build_tidy.clone()));
     let opted_gh = refresh_program("gh", "T-1@systems_orchestration_manager", "");
+    let opted_curl = refresh_program("curl.exe", "T-1@systems_orchestration_manager", "");
+    let opted_run = run("gh", &["--version".to_string()], "T-1@systems_orchestration_manager");
     PROGRAM_TABLE.with(|cell| *cell.borrow_mut() = before_table);
     let opted_gh_held = opted_gh["held"].as_bool() == Some(true)
-        && opted_gh["code"].as_str() == Some("program-digest-current");
+        && opted_gh["code"].as_str() == Some("program-digest-current")
+        && opted_gh["table"].as_str() == Some(build_tidy.as_str())
+        && opted_gh["table_digest"].as_str() == Some(build_digest.as_str());
+    let opted_curl_refused = opted_curl["refusal"].as_str() == Some("program-row-absent");
+    let opted_run_held = opted_run["held"].as_bool() == Some(true)
+        && opted_run["table"].as_str() == Some(build_tidy.as_str())
+        && opted_run["table_digest"].as_str() == Some(build_digest.as_str());
     let opted_gh_ok = if build_tidy != office_tidy && Path::new(&build_tidy).is_file() {
-        opted_gh_held
+        opted_gh_held && opted_curl_refused && opted_run_held
     } else {
         true
     };
     rows.push(CheckRow {
         state: if opted_gh_ok { "held" } else { "REFUSED" },
-        check: "an-explicit-worktree-row-resolves-when-asked",
-        detail: format!("opt-in gh held={:?} code={:?} path={:?}", opted_gh["held"], opted_gh["code"], opted_gh["path"]),
+        check: "an-explicit-worktree-table-names-itself-and-resolves-its-rows",
+        detail: format!("opt-in gh held={:?} code={:?} table={:?} table_digest={:?}; curl refusal={:?}; run held={:?} table={:?}", opted_gh["held"], opted_gh["code"], opted_gh["table"], opted_gh["table_digest"], opted_curl["refusal"], opted_run["held"], opted_run["table"]),
     });
-
     rows
 
 }

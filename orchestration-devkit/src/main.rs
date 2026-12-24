@@ -248,7 +248,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     let gate_ok = gate_cases.iter().all(|(path, want)| worktree_under_lives(path, &gate_root) == *want);
     rows.push((gate_ok, "a-worktree-path-gate-compares-normalized-components",
         format!("{} spellings checked, all matched {}", gate_cases.len(), gate_ok)));
-    let scratch_ticket = "T-RUAN-0045";
+    let scratch_ticket = "T-RUAN-0046";
     let excludes = ["--exclude", "projects", "--exclude", "artifacts", "--exclude", "logs",
         "--exclude", "legacy-devkit", "--exclude", "evidence", "--exclude", "lives",
         "--exclude", "devkit", "--exclude", "docs", "--exclude", "runlogs"];
