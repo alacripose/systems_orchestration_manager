@@ -50,17 +50,19 @@ state: refused, prose_files: 1, prose_strings: 43, findings: 27
 
 ## Before and after counts
 
-The runner walks the same files and reads prose strings in both runs. Both runs use gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`.
+The runner walks the same files in the three runs. All three runs use gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`.
 
-| Item | Before | After |
-| --- | --- | --- |
-| `sentence-budget` | `2332` | `2223` |
-| `paragraph-budget` | `571` | `571` |
-| all findings | `8241` | `8129` |
-| files walked | `400` | `400` |
-| prose strings | `21728` | `21749` |
-| baseline files `sentence-budget` | `2332` | `2224` |
-| ratchet pass `sentence-budget` | `2315` | `2224` |
+| Item | Before `3ca898b6f07d` | After `785159d94fd4` | After final `68391c8feb46` |
+| --- | --- | --- | --- |
+| `sentence-budget` | `2332` | `2223` | `2223` |
+| `paragraph-budget` | `571` | `571` | `571` |
+| all findings | `8241` | `8129` | `8129` |
+| files walked | `400` | `400` | `400` |
+| prose strings | `21728` | `21749` | `21762` |
+| baseline files `sentence-budget` | `2332` | `2224` | `2224` |
+| ratchet pass `sentence-budget` | `2315` | `2224` | `2224` |
+
+The sentence count is `2223` at `785159d94fd4` and `2223` at final head `68391c8feb46`. The recipe page edits raise the prose string count. The baseline file set shows the same sentence drop.
 
 The drop covers `10` changed files on the hook exemption path and `47` files through the baseline hook. The ratchet reports `ratchet_refused:false`, `higher_count:0`, `new_count:0`.
 
@@ -78,4 +80,6 @@ Run the ratchet over the repair worktree after the gate scan:
 python3 lives/ember/t-ember-0011/probes/T-EMBER-0011/ratchet.py
 ```
 
-The stored baseline is `lives/ember/t-ember-0011/probes/T-EMBER-0011/baseline.json`. The before run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-3ca898b6f07d.json`. The after run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-785159d94fd4.json`.
+The stored baseline is `lives/ember/t-ember-0011/probes/T-EMBER-0011/baseline.json`. The before run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-3ca898b6f07d.json`.
+
+The first after run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-785159d94fd4.json`. The final after run is `lives/ember/lifestream-restore/probes/T-EMBER-0011/runs/emb__t-ember-0011-rule-repair-68391c8feb46.json`.
