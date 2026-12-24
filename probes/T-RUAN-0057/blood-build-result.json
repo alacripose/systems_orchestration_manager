@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 1,
+  "held": false,
+  "program": "probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": "run-failed",
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0054\\build\\blood\\bin\\blood.exe",
+  "state": "failed",
+  "stderr": "error: native link failed for probe.main -> F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target/hello.exe\nlink F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target/hello.exe: exited 1\nlld-link: error: could not open 'legacy_stdio_definitions.lib': no such file or directory\r\nlld-link: error: could not open 'msvcrt.lib': no such file or directory\r\nlld-link: error: could not open 'vcruntime.lib': no such file or directory\r\nclang: error: linker command failed with exit code 1 (use -v to see invocation)\r\n\nhint: Windows SDK or MSVC CRT libraries were not found. Install Visual Studio Build Tools with the C++ desktop workload (`winget install Microsoft.VisualStudio.2022.BuildTools`) or run from a Visual Studio Developer Prompt.\n",
+  "stderr_digest": "blake3:f591fb32eddd7191f556f5bb595fcad34b56e65bbe83645ee5d158971ff003eb",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0057 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
