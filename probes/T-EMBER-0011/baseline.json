@@ -29,7 +29,7 @@
   "docs/2026-12-01-lattice-answered-archived-history.md": {
    "paragraph-budget": 1,
    "passive-voice": 5,
-   "sentence-budget": 9
+   "sentence-budget": 5
   },
   "docs/2026-12-01-sweep-and-read-aloud-contradiction.md": {
    "number-unsourced": 1,
@@ -73,7 +73,7 @@
    "number-unsourced": 11,
    "paragraph-budget": 7,
    "passive-voice": 2,
-   "sentence-budget": 10,
+   "sentence-budget": 4,
    "word-choice": 1
   },
   "docs/2026-12-03-deadlock-forge-bone-masks-and-mapping.md": {
@@ -91,7 +91,7 @@
    "number-unsourced": 8,
    "paragraph-budget": 11,
    "passive-voice": 26,
-   "sentence-budget": 10,
+   "sentence-budget": 5,
    "word-choice": 13
   },
   "docs/audits/2026-12-11-block-owner-source.md": {
@@ -212,7 +212,7 @@
    "paragraph-budget": 5,
    "passive-voice": 8,
    "read-aloud: symbol": 1,
-   "sentence-budget": 6
+   "sentence-budget": 5
   },
   "evidence/2026-12-11-provenance-debian-probe.md": {
    "number-unsourced": 3,
@@ -256,7 +256,7 @@
   "legacy-devkit/README.md": {
    "paragraph-budget": 1,
    "passive-voice": 3,
-   "sentence-budget": 5,
+   "sentence-budget": 4,
    "word-choice": 2
   },
   "logs/authority/2026-12-12-lane-index-proof.md": {
@@ -308,13 +308,13 @@
    "paragraph-budget": 2,
    "passive-voice": 8,
    "read-aloud: symbol": 2,
-   "sentence-budget": 13,
+   "sentence-budget": 12,
    "word-choice": 1
   },
   "logs/investigations/2026-12-08-civilians/tickets/CIV-2026-12-08-01-register-measured-at-pin.md": {
    "number-unsourced": 2,
    "passive-voice": 3,
-   "sentence-budget": 7
+   "sentence-budget": 4
   },
   "logs/investigations/2026-12-08-civilians/tickets/CIV-2026-12-08-02-memory-identity-conformance.md": {
    "number-unsourced": 7,
@@ -328,7 +328,7 @@
    "paragraph-budget": 1,
    "passive-voice": 3,
    "read-aloud: symbol": 2,
-   "sentence-budget": 6
+   "sentence-budget": 4
   },
   "logs/investigations/2026-12-08-civilians/tickets/civilians-store-is-the-debian-game-store.md": {
    "number-unsourced": 2,
@@ -341,7 +341,7 @@
   "logs/investigations/2026-12-08-civilians/tickets/java-build-pinned-jdk.md": {
    "number-unsourced": 1,
    "passive-voice": 1,
-   "sentence-budget": 8
+   "sentence-budget": 6
   },
   "logs/investigations/2026-12-08-civilians/tickets/portal-ui-prose-raw-home-paths.md": {
    "number-unsourced": 6,
@@ -362,7 +362,7 @@
    "number-unsourced": 8,
    "passive-voice": 6,
    "read-aloud: symbol": 11,
-   "sentence-budget": 12,
+   "sentence-budget": 11,
    "word-choice": 2
   },
   "logs/tickets/2026-12-08/harness-civilian-contract.md": {
@@ -388,7 +388,7 @@
   "orchestration-devkit/README.md": {
    "paragraph-budget": 6,
    "passive-voice": 6,
-   "sentence-budget": 9,
+   "sentence-budget": 6,
    "word-choice": 2
   },
   "orchestration-devkit/evidence/2bb0165d-renders-and-the-probes-were-wrong.md": {
@@ -477,7 +477,7 @@
    "paragraph-budget": 1,
    "passive-voice": 5,
    "read-aloud: symbol": 2,
-   "sentence-budget": 8
+   "sentence-budget": 7
   },
   "orchestration-devkit/evidence/player-fits-large-movies.md": {
    "number-unsourced": 5,
@@ -496,7 +496,7 @@
    "number-unsourced": 2,
    "passive-voice": 8,
    "read-aloud: symbol": 2,
-   "sentence-budget": 8,
+   "sentence-budget": 7,
    "word-choice": 1
   },
   "orchestration-devkit/evidence/seq32-revocation-race-closed.md": {
@@ -544,7 +544,7 @@
    "paragraph-budget": 2,
    "passive-voice": 5,
    "read-aloud: symbol": 2,
-   "sentence-budget": 9,
+   "sentence-budget": 6,
    "word-choice": 2
   },
   "orchestration-devkit/evidence/the-list-is-browsable.md": {
@@ -552,7 +552,7 @@
    "paragraph-budget": 3,
    "passive-voice": 2,
    "read-aloud: symbol": 2,
-   "sentence-budget": 7,
+   "sentence-budget": 6,
    "word-choice": 1
   },
   "orchestration-devkit/evidence/the-list-scrolls.md": {
@@ -573,7 +573,7 @@
    "number-unsourced": 1,
    "passive-voice": 3,
    "read-aloud: symbol": 2,
-   "sentence-budget": 9,
+   "sentence-budget": 7,
    "word-choice": 2
   },
   "orchestration-devkit/evidence/the-window-says-what-it-cannot-play.md": {
@@ -598,7 +598,7 @@
    "passive-voice": 4,
    "read-aloud: spacing": 1,
    "read-aloud: symbol": 3,
-   "sentence-budget": 9,
+   "sentence-budget": 6,
    "word-choice": 2
   },
   "orchestration-devkit/future_steps.md": {
@@ -710,7 +710,7 @@
    "passive-voice": 4,
    "phrase: not just": 2,
    "read-aloud: symbol": 35,
-   "sentence-budget": 15,
+   "sentence-budget": 10,
    "voice: you can": 1,
    "word-choice": 11
   },
@@ -812,7 +812,7 @@
    "paragraph-budget": 1,
    "passive-voice": 4,
    "read-aloud: symbol": 2,
-   "sentence-budget": 6
+   "sentence-budget": 5
   },
   "projects/basement-chat/logs/2026-12-08-tools-and-desktop-bridge.md": {
    "number-unsourced": 10,
@@ -874,7 +874,7 @@
    "paragraph-budget": 5,
    "passive-voice": 9,
    "phrase: not just": 1,
-   "sentence-budget": 9,
+   "sentence-budget": 8,
    "word-choice": 3
   },
   "projects/basement-chat/probes/2026-12-09-image-route-recovery.md": {
@@ -882,7 +882,7 @@
    "paragraph-budget": 4,
    "passive-voice": 1,
    "read-aloud: symbol": 2,
-   "sentence-budget": 8
+   "sentence-budget": 6
   },
   "projects/basement-chat/probes/2026-12-09-image-turn-history.md": {
    "number-unsourced": 16,
@@ -911,7 +911,7 @@
    "paragraph-budget": 1,
    "passive-voice": 3,
    "read-aloud: symbol": 2,
-   "sentence-budget": 3
+   "sentence-budget": 2
   },
   "projects/cua_clientside_control/AGENTS.md": {
    "register-digest-mismatch": 1
@@ -928,7 +928,7 @@
    "paragraph-budget": 1,
    "passive-voice": 20,
    "read-aloud: symbol": 10,
-   "sentence-budget": 16,
+   "sentence-budget": 14,
    "word-choice": 6
   },
   "projects/cua_clientside_control/docs/HALO-CURSOR.md": {
@@ -938,7 +938,7 @@
    "phrase: not just": 1,
    "read-aloud: spacing": 1,
    "read-aloud: symbol": 7,
-   "sentence-budget": 10
+   "sentence-budget": 9
   },
   "projects/cua_clientside_control/docs/OWNER-NOTE-SECOND-MIGRATION.md": {
    "passive-voice": 4,
@@ -950,7 +950,7 @@
    "paragraph-budget": 3,
    "passive-voice": 7,
    "phrase: not just": 1,
-   "sentence-budget": 6
+   "sentence-budget": 5
   },
   "projects/cua_clientside_control/docs/SHOKADO.md": {
    "paragraph-budget": 1,
@@ -961,7 +961,7 @@
   "projects/cua_clientside_control/docs/SOURCE-ACT.md": {
    "paragraph-budget": 1,
    "passive-voice": 12,
-   "sentence-budget": 4
+   "sentence-budget": 3
   },
   "projects/cua_clientside_control/docs/WHY-NOT-FAMILY-BACKED.md": {
    "number-unsourced": 4,
@@ -1012,7 +1012,7 @@
   "projects/family_radio/docs/AUDIO-OUTPUT-PATH.md": {
    "passive-voice": 2,
    "read-aloud: symbol": 6,
-   "sentence-budget": 8,
+   "sentence-budget": 7,
    "word-choice": 1
   },
   "projects/family_radio/docs/BUFFY-ANSWERS.md": {
@@ -1026,7 +1026,7 @@
    "paragraph-budget": 2,
    "passive-voice": 7,
    "read-aloud: symbol": 6,
-   "sentence-budget": 15,
+   "sentence-budget": 14,
    "voice: you can": 1,
    "word-choice": 3
   },
@@ -1057,13 +1057,13 @@
   "projects/family_radio/docs/RULING-INTERLOCK.md": {
    "number-unsourced": 1,
    "passive-voice": 4,
-   "sentence-budget": 3
+   "sentence-budget": 2
   },
   "projects/family_radio/docs/VOICE-LAYER.md": {
    "paragraph-budget": 2,
    "passive-voice": 7,
    "read-aloud: symbol": 3,
-   "sentence-budget": 8
+   "sentence-budget": 5
   },
   "projects/family_radio/tickets/BUFFY-MISSION-PROMPT.md": {
    "number-unsourced": 9,
@@ -1080,14 +1080,14 @@
    "paragraph-budget": 3,
    "passive-voice": 5,
    "read-aloud: symbol": 11,
-   "sentence-budget": 9
+   "sentence-budget": 7
   },
   "projects/family_radio/tickets/FOLLOWUP-PR-BODY.md": {
    "number-unsourced": 1,
    "paragraph-budget": 2,
    "passive-voice": 5,
    "read-aloud: symbol": 2,
-   "sentence-budget": 5,
+   "sentence-budget": 4,
    "word-choice": 1
   },
   "projects/family_radio/tickets/LEDGER-LOCK.md": {
@@ -1098,7 +1098,7 @@
   "projects/family_radio/tickets/POPIT-LEDGER-LOCK.md": {
    "passive-voice": 1,
    "read-aloud: symbol": 2,
-   "sentence-budget": 8
+   "sentence-budget": 5
   },
   "projects/family_radio/tickets/PR-BODY-CORRECTION.md": {
    "number-unsourced": 2,
@@ -1113,7 +1113,7 @@
    "paragraph-budget": 1,
    "passive-voice": 9,
    "read-aloud: symbol": 5,
-   "sentence-budget": 3
+   "sentence-budget": 1
   },
   "projects/family_radio/tickets/PR-BODY.md": {
    "number-unsourced": 3,
@@ -1136,7 +1136,7 @@
    "paragraph-budget": 2,
    "passive-voice": 5,
    "read-aloud: symbol": 3,
-   "sentence-budget": 10,
+   "sentence-budget": 7,
    "word-choice": 1
   },
   "projects/nvbridge/docs/BUILD.md": {
@@ -1270,7 +1270,7 @@
    "paragraph-budget": 1,
    "passive-voice": 1,
    "read-aloud: symbol": 9,
-   "sentence-budget": 6,
+   "sentence-budget": 5,
    "word-choice": 2
   },
   "projects/swf-cell-runtime/reports/dangling-bitmap-fills-2026-12-04.md": {
@@ -1308,7 +1308,7 @@
    "number-unsourced": 5,
    "passive-voice": 6,
    "read-aloud: symbol": 4,
-   "sentence-budget": 8
+   "sentence-budget": 7
   },
   "projects/swf-cell-runtime/reports/message-from-lattice.md": {
    "number-unsourced": 8,
@@ -1327,7 +1327,7 @@
    "paragraph-budget": 4,
    "passive-voice": 12,
    "read-aloud: symbol": 13,
-   "sentence-budget": 12,
+   "sentence-budget": 8,
    "word-choice": 1
   },
   "projects/swf-cell-runtime/reports/owner-window-verdicts-sheet.md": {
@@ -1396,7 +1396,7 @@
    "paragraph-budget": 2,
    "passive-voice": 6,
    "read-aloud: symbol": 22,
-   "sentence-budget": 13,
+   "sentence-budget": 12,
    "word-choice": 4
   },
   "projects/swf-cell-runtime/tickets/SWF-0003-abbreviated-jpeg.md": {
@@ -1404,13 +1404,13 @@
    "paragraph-budget": 1,
    "passive-voice": 13,
    "read-aloud: symbol": 3,
-   "sentence-budget": 10
+   "sentence-budget": 8
   },
   "prompts/2026-12-01-buffy-commons-mission.md": {
    "number-unsourced": 5,
    "paragraph-budget": 5,
    "passive-voice": 13,
-   "sentence-budget": 11,
+   "sentence-budget": 9,
    "voice: so you": 1,
    "word-choice": 1
   },
@@ -1433,7 +1433,7 @@
    "number-unsourced": 8,
    "paragraph-budget": 5,
    "passive-voice": 13,
-   "sentence-budget": 7
+   "sentence-budget": 6
   },
   "reports/fwca-001-a/PROBE-REGISTER.md": {
    "number-unsourced": 1,
@@ -1465,7 +1465,7 @@
    "number-unsourced": 8,
    "paragraph-budget": 5,
    "passive-voice": 8,
-   "sentence-budget": 6
+   "sentence-budget": 4
   },
   "tickets/BASEMENT-0001-basement-chat.md": {
    "number-unsourced": 10,
@@ -1491,7 +1491,6 @@
    "number-unsourced": 5,
    "paragraph-budget": 12,
    "passive-voice": 21,
-   "sentence-budget": 1,
    "word-choice": 2
   },
   "tickets/FIXTURE-0002.md": {
@@ -1516,8 +1515,7 @@
   },
   "tickets/RATCHET-0003.md": {
    "number-unsourced": 1,
-   "passive-voice": 4,
-   "sentence-budget": 1
+   "passive-voice": 4
   },
   "tickets/T-BUFFY-0019-legacy-thread-survey.md": {
    "number-unsourced": 3,
@@ -1539,7 +1537,7 @@
    "paragraph-budget": 2,
    "passive-voice": 8,
    "read-aloud: symbol": 1,
-   "sentence-budget": 5
+   "sentence-budget": 4
   },
   "tickets/T-MIRA-0001.md": {
    "no-meta": 1,
@@ -1593,7 +1591,7 @@
    "number-unsourced": 6,
    "paragraph-budget": 1,
    "passive-voice": 3,
-   "sentence-budget": 4
+   "sentence-budget": 2
   },
   "tickets/VOICE-0002-response-unsigned.md": {
    "number-unsourced": 6,
