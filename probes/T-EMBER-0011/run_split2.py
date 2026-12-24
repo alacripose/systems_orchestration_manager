@@ -36,9 +36,10 @@ for rel in files:
     if ch: rejected.append({"file":rel,"reason":"marker"}); continue
     old=base[rel]; cur=scan_text(fixed,rel)
     deltas={r:[old.get(r,0),cur.get(r,0)] for r in sorted(set(old)|set(cur)) if old.get(r,0)!=cur.get(r,0)}
-    bad={r:v for r,v in deltas.items() if r!="sentence-budget"}
-    if bad or cur.get("sentence-budget",0)>=old.get("sentence-budget",0):
-        rejected.append({"file":rel,"splits":splits,"deltas":deltas}); continue
+    bad={r:v for r,v in deltas.items() if r not in ("sentence-budget","paragraph-budget")}
+    guard_ok, guard_reason = sl.split_guard({k:int(v) for k,v in old.items()}, {k:int(v) for k,v in cur.items()})
+    if bad or not guard_ok or cur.get("sentence-budget",0)>=old.get("sentence-budget",0):
+        rejected.append({"file":rel,"splits":splits,"deltas":deltas,"guard":guard_reason}); continue
     p.write_text(fixed,encoding="utf-8"); changed.append(rel); total_splits+=splits
     before_sb+=old.get("sentence-budget",0); after_sb+=cur.get("sentence-budget",0)
 out={"ticket":"T-EMBER-0011","tests":tests,"files_changed":len(changed),"files_rejected":len(rejected),"splits":total_splits,"sentence_budget_before_changed_files":before_sb,"sentence_budget_after_changed_files":after_sb,"drop":before_sb-after_sb,"lost":len(lost),"new":len(new),"rejected_sample":rejected[:12]}

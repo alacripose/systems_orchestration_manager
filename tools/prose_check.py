@@ -71,6 +71,9 @@ def main(argv=None) -> int:
     spec = importlib.util.spec_from_file_location("family_prose_gate", GATE)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+    split_spec = importlib.util.spec_from_file_location("split_lib_guard", ROOT / "probes" / "T-EMBER-0011" / "split_lib.py")
+    split_lib = importlib.util.module_from_spec(split_spec)
+    split_spec.loader.exec_module(split_lib)
     names = list(args.paths)
     if args.paths_file:
         text = pathlib.Path(args.paths_file).read_text(encoding="utf-8", errors="replace")
@@ -100,7 +103,7 @@ def main(argv=None) -> int:
             present.append((rel, candidate))
         else:
             unreadable.append(name)
-    higher, new_entries = [], []
+    higher, new_entries, paragraph_guard = [], [], []
     prose_strings = 0
     findings = 0
     for rel, candidate in present:
@@ -120,16 +123,23 @@ def main(argv=None) -> int:
                 if number > 0:
                     new_entries.append({"file": rel, "rule": rule, "old": 0, "new": number})
         else:
+            allowed, reason = split_lib.split_guard({k: int(v) for k, v in old.items()}, {k: int(v) for k, v in cur.items()})
+            if not allowed:
+                paragraph_guard.append({"file": rel, "rule": "paragraph-guard", "old": int(old.get("paragraph-budget", 0)), "new": int(cur.get("paragraph-budget", 0)), "reason": reason})
             for rule, number in sorted(cur.items()):
+                if rule in ("sentence-budget", "paragraph-budget"):
+                    continue
                 if rule not in old:
                     new_entries.append({"file": rel, "rule": rule, "old": 0, "new": number})
                 elif number > int(old.get(rule, 0)):
                     higher.append({"file": rel, "rule": rule, "old": int(old.get(rule, 0)), "new": number})
-    refused = bool(higher or new_entries or unreadable)
+    refused = bool(higher or new_entries or paragraph_guard or unreadable)
     for item in higher:
         print("prose-baseline-refused: file=%s rule=%s old=%d new=%d" % (item["file"], item["rule"], item["old"], item["new"]))
     for item in new_entries:
         print("prose-baseline-refused: file=%s rule=%s old=%d new=%d" % (item["file"], item["rule"], item["old"], item["new"]))
+    for item in paragraph_guard:
+        print("prose-baseline-refused: file=%s rule=paragraph-guard old=%d new=%d reason=%s" % (item["file"], item["old"], item["new"], item["reason"]))
     report = {
         "pin": PIN,
         "gate": str(GATE),
@@ -141,6 +151,7 @@ def main(argv=None) -> int:
         "findings": findings,
         "higher": higher[:50],
         "new_entries": new_entries[:50],
+        "paragraph_guard": paragraph_guard[:50],
         "state": "refused" if refused else "pass",
     }
     print(json.dumps(report, indent=2))

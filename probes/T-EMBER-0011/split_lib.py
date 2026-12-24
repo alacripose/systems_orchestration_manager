@@ -104,6 +104,20 @@ def repair_text(text,max_passes=12):
         passes+=1; total+=n; text=new
     return text,total,passes
 
+def split_guard(old_counts, new_counts):
+    """Allow a sentence-budget drop only when paragraph-budget stays level or lower."""
+    old_s = int(old_counts.get("sentence-budget", 0))
+    new_s = int(new_counts.get("sentence-budget", 0))
+    old_p = int(old_counts.get("paragraph-budget", 0))
+    new_p = int(new_counts.get("paragraph-budget", 0))
+    if new_s < old_s and new_p > old_p:
+        return False, f"paragraph-budget raised old={old_p} new={new_p} while sentence-budget lowered old={old_s} new={new_s}"
+    if new_s > old_s:
+        return False, f"sentence-budget raised old={old_s} new={new_s}"
+    if new_p > old_p:
+        return False, f"paragraph-budget raised old={old_p} new={new_p}"
+    return True, ""
+
 def selftest():
     details=[]; ok=True
     cases=[("Dr. Smith stayed. He left.",2),("Use e.g. this item. J. Smith wrote the U.S. report.",2),("He said "+chr(34)+"stop."+chr(34)+" Then left.",2),("We ship v1.2.3 today. It works.",2),("First sentence. tail without stop",2),("One. Two; three",3)]
@@ -121,4 +135,10 @@ def selftest():
     cond="Alpha one two three four five six seven eight nine, and ten eleven twelve thirteen fourteen fifteen sixteen only if this condition stays whole."
     cf,cs,_=repair_text(cond)
     if cs!=0: ok=False; details.append({"cond":cf,"splits":cs})
+    allowed, why = split_guard({"sentence-budget": 5, "paragraph-budget": 2}, {"sentence-budget": 4, "paragraph-budget": 2})
+    if not allowed:
+        ok=False; details.append({"guard_allow":why})
+    allowed, why = split_guard({"sentence-budget": 5, "paragraph-budget": 2}, {"sentence-budget": 4, "paragraph-budget": 3})
+    if allowed or "paragraph-budget" not in why:
+        ok=False; details.append({"guard_refuse":why})
     return {"ok":ok,"details":details}
