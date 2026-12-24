@@ -1,0 +1,8 @@
+{
+  "code": "program-digest-current",
+  "digest": "blake3:8ee207ad3a91194c0b36f22c562d8f14417dbf41b7bb0a7061732b23d3193e72",
+  "held": true,
+  "path": "C:/Windows/System32/curl.exe",
+  "refusal": null,
+  "ticket": "T-RUAN-0043 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager"
+}

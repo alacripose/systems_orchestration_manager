@@ -2280,8 +2280,43 @@ pub fn set_act_env(act_env: &[(String, String)], clear_wrapper: bool) {
     ACT_ENV.with(|cell| *cell.borrow_mut() = (act_env.to_vec(), clear_wrapper));
 }
 
+thread_local! {
+    /// An explicit program table chosen for the act in flight. Empty means the office register.
+    static PROGRAM_TABLE: std::cell::RefCell<Option<String>> = std::cell::RefCell::new(None);
+}
+
+/// Set the explicit program table for this thread. `None` restores the office register.
+pub fn set_program_table(path: Option<String>) {
+    PROGRAM_TABLE.with(|cell| *cell.borrow_mut() = path);
+}
+
+/// The office register. A standalone clone keeps its table under `scope/`, beside `scope/projects.json`.
+fn default_program_row_file() -> PathBuf {
+    let office_root = PathBuf::from(office());
+    let trunk = office_root.join("orchestration-devkit").join("scope").join("programs.json");
+    if trunk.is_file() {
+        return trunk;
+    }
+    office_root.join("scope").join("programs.json")
+}
+
+/// The table a caller asked for, or the office register when the caller asked for none.
+fn program_row_file_for(option: Option<&str>) -> PathBuf {
+    match option.map(str::trim).filter(|path| !path.is_empty()) {
+        Some(path) => {
+            let candidate = Path::new(path);
+            if candidate.is_absolute() {
+                normalise(candidate)
+            } else {
+                normalise(&PathBuf::from(office()).join(candidate))
+            }
+        }
+        None => default_program_row_file(),
+    }
+}
+
 fn program_row_file() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("scope").join("programs.json")
+    PROGRAM_TABLE.with(|cell| program_row_file_for(cell.borrow().as_deref()))
 }
 
 fn program_project(ticket: &str) -> String {
@@ -3004,6 +3039,58 @@ pub fn selftest() -> Vec<CheckRow> {
             "held" } else { "REFUSED" },
         check: "a-project-python-writer-is-refused-like-any-other-python-program",
         detail: landing_check["refusal"].to_string(),
+    });
+
+    // The default program table must be the office register, not the table in the build tree.
+    // The row pins the path the default resolves to, not only an answer, because a door that answers
+    // from a build tree is a config-path fault first.
+    let chosen_table = program_row_file();
+    let office_table = PathBuf::from(office()).join("orchestration-devkit").join("scope").join("programs.json");
+    let build_table = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("scope").join("programs.json");
+    let tidy_path = |p: &Path| p.to_string_lossy().replace('\\', "/").trim_end_matches('/').to_string();
+    let chosen_tidy = tidy_path(&chosen_table);
+    let office_tidy = tidy_path(&office_table);
+    let build_tidy = tidy_path(&build_table);
+    let outside_build_tree = build_tidy == office_tidy || chosen_tidy != build_tidy;
+    rows.push(CheckRow {
+        state: if chosen_tidy == office_tidy && outside_build_tree { "held" } else { "REFUSED" },
+        check: "the-default-program-table-is-the-office-register",
+        detail: format!("default table {} (build tree {}, office {})", chosen_tidy, build_tidy, office_tidy),
+    });
+
+    // An explicit opt-in flag names the build-tree table for that act only, and the default stays the register.
+    let build_opted = tidy_path(&program_row_file_for(Some(&build_tidy)));
+    let office_opted = tidy_path(&program_row_file_for(Some(&office_tidy)));
+    rows.push(CheckRow {
+        state: if build_opted == build_tidy && office_opted == office_tidy { "held" } else { "REFUSED" },
+        check: "an-explicit-program-table-is-read-when-asked",
+        detail: format!("opt-in build table {} and office table {}", build_opted, office_opted),
+    });
+
+    // A row that exists only in the build-tree table must not resolve by default.
+    let default_gh = refresh_program("gh", "T-1@systems_orchestration_manager", "");
+    rows.push(CheckRow {
+        state: if default_gh["refusal"].as_str() == Some("program-row-absent") { "held" } else { "REFUSED" },
+        check: "a-worktree-only-row-does-not-resolve-by-default",
+        detail: format!("default gh answered refusal={:?} held={:?}", default_gh["refusal"], default_gh["held"]),
+    });
+
+    // The same row resolves when the caller asks for the build-tree table.
+    let before_table = PROGRAM_TABLE.with(|cell| cell.borrow().clone());
+    PROGRAM_TABLE.with(|cell| *cell.borrow_mut() = Some(build_tidy.clone()));
+    let opted_gh = refresh_program("gh", "T-1@systems_orchestration_manager", "");
+    PROGRAM_TABLE.with(|cell| *cell.borrow_mut() = before_table);
+    let opted_gh_held = opted_gh["held"].as_bool() == Some(true)
+        && opted_gh["code"].as_str() == Some("program-digest-current");
+    let opted_gh_ok = if build_tidy != office_tidy && Path::new(&build_tidy).is_file() {
+        opted_gh_held
+    } else {
+        true
+    };
+    rows.push(CheckRow {
+        state: if opted_gh_ok { "held" } else { "REFUSED" },
+        check: "an-explicit-worktree-row-resolves-when-asked",
+        detail: format!("opt-in gh held={:?} code={:?} path={:?}", opted_gh["held"], opted_gh["code"], opted_gh["path"]),
     });
 
     rows

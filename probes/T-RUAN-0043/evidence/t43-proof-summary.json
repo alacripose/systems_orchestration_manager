@@ -1,0 +1,12 @@
+{
+  "hashes": {
+    "live-exe": "blake3:075801cdcc2073a14fd8d88cbf85eb35ce0bb059c74e62a6a95795bd45a41498",
+    "rebuilt-exe": "blake3:b13c7a084d514d3eb975f12e774ac842188fb1e8c1a705c1bfdf789f0ac68c4a",
+    "office-register": "blake3:e3a7b6e80cc6cb5e274658085f2b0ab9046cc7604d0f24047885477e7bfb5508",
+    "worktree-table": "blake3:a58346d7786112b63bc77ba76af358a263bd614c57dab6c78aae925c7aee039a",
+    "stale-table": "blake3:06ccc08f0291bf158c8b8cdab1fca8df55b8866d16c8ba5b0a7237777b8a1d9d"
+  },
+  "ok": true,
+  "rebuilt_bytes": 7873536,
+  "live_bytes": 7838720
+}

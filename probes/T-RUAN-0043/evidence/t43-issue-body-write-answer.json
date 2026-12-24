@@ -1,0 +1,30 @@
+{
+  "agents": {
+    "digest": "blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 764,
+  "digest": "blake3:5b8b42b6317f30f751c7a68a56aa5408acf93c9c044ebb183d797134af982a44",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\github\\T-RUAN-0043-issue-body.md",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\probes\\github\\T-RUAN-0043-issue-body.md|blake3:5b8b42b6317f30f751c7a68a56aa5408acf93c9c044ebb183d797134af982a44|T-RUAN-0043 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\github\\\\T-RUAN-0043-issue-body.md|blake3:5b8b42b6317f30f751c7a68a56aa5408acf93c9c044ebb183d797134af982a44|T-RUAN-0043 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager\",\"digest\":\"0aaee1f7c97896891ee5ea0f907f3ae5c623df2da86ec4b47bcbee1f9d8a655b\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"452f79528606868f8c48328165f3ba143ea1195b3f0b16aaee4f18f4d9c93be1901962801e2502360c599afc3f1fd1e450646753a99972cc1f49a567d78eef03\",\"874e3c8f76088c09a9053e530c2a1de15f286e7178fdac31efa0c93003e264941ec0a54521d3f38693f7e3b0aa7c0932c817cffb9dd7693b93a38c5124a0db06\"]}",
+    "signers": 2,
+    "verified": "0aaee1f7c97896891ee5ea0f907f3ae5c623df2da86ec4b47bcbee1f9d8a655b signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0043 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager"
+}
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\probes\\github\\T-RUAN-0043-issue-body.md|blake3:5b8b42b6317f30f751c7a68a56aa5408acf93c9c044ebb183d797134af982a44|T-RUAN-0043 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@systems_orchestration_manager",
+  "digest": "0aaee1f7c97896891ee5ea0f907f3ae5c623df2da86ec4b47bcbee1f9d8a655b",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "452f79528606868f8c48328165f3ba143ea1195b3f0b16aaee4f18f4d9c93be1901962801e2502360c599afc3f1fd1e450646753a99972cc1f49a567d78eef03",
+    "874e3c8f76088c09a9053e530c2a1de15f286e7178fdac31efa0c93003e264941ec0a54521d3f38693f7e3b0aa7c0932c817cffb9dd7693b93a38c5124a0db06"
+  ]
+}
