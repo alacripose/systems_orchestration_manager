@@ -190,7 +190,7 @@ The owner changes four settings in `server.properties`. The server, query and RC
 
 `online-mode` stays `false`. The dev server uses only the copied disposable world. Nell never touches the live world or `/var/minecraft/server-26.4`.
 
-Cost: one folder copy on Debian, a spare port and one extra Java server process. Nell needs no new jar because the copy carries both jars. Nell has not run this work yet.
+Cost: one folder copy on Debian, a spare port and one extra Java server process. Nell needs no new jar because the copy carries both jars. Nell ran this work today.
 
 ## Issue, branch and pull request
 
@@ -224,3 +224,209 @@ the third instance of a pattern should trigger refactoring and deduplication. Th
 ```
 
 No port file changed. Marlowe holds the port.
+
+## Characterization on the disposable copy
+
+Nell ran the characterization runs on the disposable copy today. The copy carried the shipped mods plus a dev-only test companion jar. The door deleted the copy and the live server stayed up.
+
+Check-in remains blocked because the family roster still has no `nell` row. Ala owns that row. Nell did not contact Marlowe through the blocked route.
+
+### Copy identity and first boot
+
+The copy carried the same two mod jars as the live server. I started it on the spare game and query port with RCON off. The first boot log kept two Java warnings, the offline mode warning and one missing toast surface error.
+
+```
+copy path: /var/minecraft/dev-nell-26.4
+copy size: 188M before harness companion, 191M at removal
+source: /var/minecraft/server-26.4 copied after save-off, save-all flush, then save-on
+copy server.properties digest: blake3:d4573464ac0358c5da472c03c462fcfbeb8af2696cb9e6d841f17138f5a919d5
+copy ports: server-port=25665, query.port=25665, enable-rcon=false, rcon.port=25675
+mods: ensouled-0.1.0+mc26.4.port.jar (2026-12-19 21:49, 6000465 bytes, sha256 17999c9c5a61a1c9d3520a173f16520874e5ff54515e59b01da24f33c944e0ae)
+      fabric-api-0.169.3+26.4.jar (2026-12-19 08:27, 1838436 bytes, sha256 53b9c4db99453483854381d6147f1ae4865aed50c348a38c3108765e04cdf926)
+      ensouled_selftest-1.0.0.jar (added in copy only for selftest harness, 25862 bytes, blake3:1d4b37eb8154a841998477561d74687dff9944972129fbd4b2cd97422e00ef96)
+server.jar: 2026-12-17 00:39, 64185881 bytes
+fabric-server-launch.jar: 2026-12-19 08:23, 616 bytes
+launcher properties: 2026-12-19 08:28, 51 bytes
+Java: /var/minecraft/jdk/jdk-27.0.1.1/bin/java, OpenJDK 27.0.1.1 2026-11-17
+env: ENSOULED_FAKE_BODIES=1 ENSOULED_RESIDENTS=Marlowe,Fern
+first boot log: logs/dev-first-boot.log, 19349 bytes, blake3:c0a86b33c8d1c44bd267824f4075b14888c1467c81ee58e97ee9e4c1f65f475c
+first boot: Loading Minecraft 26.4 with Fabric Loader 0.20.1, 45 mods; start 07:45:59; Starting Minecraft server on *:25665 07:46:14; Done (0.655s)! 07:46:15; Query running on 0.0.0.0:25665
+first boot warnings:
+WARNING: A restricted method in java.lang.foreign.SymbolLookup has been called
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[ensouled] stream refused @surface-missing: /var/minecraft/dev-nell-26.4/packages/toast/toast.surface
+[Server thread/WARN]: Can't keep up! Is the server overloaded? Running 2846ms or 56 ticks behind
+first boot continuity:
+[ensouled] journal ./world/./ensouled/journal.log replayed 837 transition(s) up to #837, 837 txn(s)
+[ensouled] continuity Marlowe [agent:8dff90c7-81de-497b-8cae-be75f379f551] state=RECOVERING gen=0 boots=1 body=player condition=interrupted request_from_human at 23,80,32; outcome indeterminate until observed
+[ensouled] materialized fake player Marlowe (8dff90c7-81de-497b-8cae-be75f379f551) at BlockPos{x=23, y=80, z=30} in minecraft:overworld (restoredData=true)
+```
+
+### Characterization row C1, humanprobe from console
+
+I sent the humanprobe command to the copy console. The console answered with one refusal line. The line says a player must run the command.
+
+```
+sent: ensouled humanprobe
+time: 2026-12-24 07:48:19
+[07:48:19] [Server thread/INFO]: System chat: Run /ensouled humanprobe as a player: the demo needs somebody to ask.
+```
+
+### Characterization row C2, humanprobe as Marlowe
+
+I sent the humanprobe command as Marlowe through the console. Ash spawned beside Marlowe and the server printed the setup lines. A skeleton killed Ash before any ask line appeared.
+
+```
+sent: execute as Marlowe run ensouled humanprobe
+start time: 2026-12-24 07:48:57
+[07:48:57] [Server thread/INFO]: Ash[local] logged in with entity id 408 at (0.0, 0.0, 0.0)
+[07:48:57] [Server thread/INFO]: [ensouled] session Ash joined as PARTICIPANT
+[07:48:57] [Server thread/INFO]: System chat: Ash joined the game
+[07:48:57] [Server thread/INFO]: [ensouled] materialized fake player Ash (b6f99f1b-0c75-4208-8795-d20e66cbfc57) at BlockPos{x=22, y=80, z=28} in minecraft:overworld (restoredData=false)
+[07:48:57] [Server thread/INFO]: System chat: Ash [agent:b6f99f1b-0c75-4208-8795-d20e66cbfc57] will ask you in chat for 2 oak_log. Press Q beside it to drop them; it will pick them up and stow them in BlockPos{x=22, y=80, z=29}.
+death time: 2026-12-24 07:49:20
+[07:49:20] [Server thread/INFO]: System chat: Ash was shot by Skeleton
+[07:49:20] [Server thread/INFO]: [ensouled] Ash died; body removed from the player list, mind agent:b6f99f1b-0c75-4208-8795-d20e66cbfc57 kept
+list after death:
+[Server thread/INFO]: System chat: There are 1 of a max of 20 players online: Marlowe
+world after run:
+world world:956dca68-c0fb-4c72-bdc6-82aa9dcb4e72 rev=0 schema=1 bases=1 runs=0
+base:b6b6fa05-80f6-4610-a515-5904faeda5f9 Marlowe by agent:8dff90c7-81de-497b-8cae-be75f379f551 at 22,80,31
+frames ./world/./ensouled/frames.jsonl rows=0
+```
+
+### Characterization row C3, selftest phase one
+
+I sent the phase one test command to the copy console. The test run started a mob-body Ash at the attach plot. Ash never reached the tree and the run timed out.
+
+```
+sent: ensouled harness phase1
+run: dev-my1onst3
+start time: 2026-12-24 07:54:56; fixture time 07:54:57; failure time 07:57:29
+harness boot log: logs/dev-harness-boot.log, 163251 bytes, blake3:5515e41e9aa783564a052a47fd041d4ce6500a4797147c0dd8c68f1645c9843e
+fixture line:
+[07:54:57] [Server thread/INFO]: [ensouled] SELFTEST fixture kind=mob site=134,68,128 spawn=129,68,128 agent=agent:4867416c-0fe9-40d1-8dac-b9032837affa
+progress ticks observed: 1585636, 1585836, 1586036, 1586836, 1587036
+body progress: body=mob@132,68,128; current intention harvest_tree@134,68,128
+repeated line: [ensouled] Ash failed harvest_tree: path_invalid at no_path: no path to 133,68,128
+failure line:
+[07:57:29] [Server thread/INFO]: [ensouled] SELFTEST FAIL phase=phase1 run=dev-my1onst3 timeout: no canonical collection event within 3000 ticks; body=mob current=intention[intent:645 harvest_tree@134,68,128 EXECUTING]
+result line:
+SELFTEST FAIL phase=phase1 run=dev-my1onst3 timeout: no canonical collection event within 3000 ticks; body=mob current=intention[intent:645 harvest_tree@134,68,128 EXECUTING]
+```
+
+### Characterization row C4, selftest player one
+
+I sent the player one test command to the copy console. The test run started a player-body Ash at the attach plot. Ash left the task to rest and the run timed out.
+
+```
+sent: ensouled harness player1
+run: dev-my1os35x
+start time: 2026-12-24 07:58:16; failure time 08:00:46
+failure line:
+[08:00:46] [Server thread/INFO]: [ensouled] SELFTEST FAIL phase=player1 run=dev-my1os35x timeout: no canonical collection event within 3000 ticks; body=player current=intention[intent:40 rest@27,68,-24 EXECUTING]
+marker after run:
+agent=agent:b6f99f1b-0c75-4208-8795-d20e66cbfc57
+kind=player
+profile=b6f99f1b-0c75-4208-8795-d20e66cbfc57
+site=134,68,128
+spawn=129,68,128
+owners: run=dev-my1os35x, plot=128,76,128, agent=agent:b6f99f1b-0c75-4208-8795-d20e66cbfc57
+result line:
+SELFTEST FAIL phase=player1 run=dev-my1os35x timeout: no canonical collection event within 3000 ticks; body=player current=intention[intent:40 rest@27,68,-24 EXECUTING]
+```
+
+### Characterization row C5, selftest phase two after restart
+
+I restarted the copy and sent the phase two test command. The boot restored Ash as a player body. The test run still failed with a not-restored message.
+
+```
+restart boot log: logs/dev-phase2-boot.log, 15673 bytes, blake3:9e282bd3020e8e4d28dad668cbfcac01d7830c52ef6754eb003a254fb9b6eff5
+restart boot: 2026-12-24 08:01:39, 46 mods, Done 08:01:53
+boot continuity fragments:
+Ash [agent:4867416c-0fe9-40d1-8dac-b9032837affa] harvest_tree at 134,68,128
+Marlowe [agent:8dff90c7-81de-497b-8cae-be75f379f551] boots=3
+Ash [agent:b6f99f1b-0c75-4208-8795-d20e66cbfc57] rest at 25,68,-23
+sent: ensouled harness phase2
+run: dev-my1owxse
+start time: 2026-12-24 08:02:03; failure time 08:02:33
+[08:02:03] [ensouled] removed previous fixture body agent:b6f99f1b-0c75-4208-8795-d20e66cbfc57
+failure line:
+[08:02:33] [Server thread/INFO]: [ensouled] SELFTEST FAIL phase=phase2 run=dev-my1owxse persisted mind agent:b6f99f1b-0c75-4208-8795-d20e66cbfc57 was not restored after restart
+result line:
+SELFTEST FAIL phase=phase2 run=dev-my1owxse persisted mind agent:b6f99f1b-0c75-4208-8795-d20e66cbfc57 was not restored after restart
+```
+
+### Characterization row C6, selftest verbs crash
+
+I sent the verbs test command to the copy console. The probe created Ash and measured a stone fixture. A motor exception crashed the server before the test wrote a result.
+
+```
+sent: ensouled harness verbs
+run: dev-my1oxw9i
+fixture time: 2026-12-24 08:02:47; crash time 08:02:49
+fixture line:
+[08:02:47] [Server thread/INFO]: [ensouled] SELFTEST verb fixture stone=131,68,128 floor=131,67,128 spawn=129,68,128 agent=agent:026a2308-3ee0-466f-9aab-e4c3c46c13a7
+crash lines:
+[08:02:49] [Server thread/ERROR]: Encountered an unexpected exception
+java.lang.IllegalStateException: motor already executing move_to(125,68,132, r=1.5)
+at dev.ensouled.body.PlayerMotor.start(PlayerMotor.java:58)
+at dev.ensouled.body.BodyMotorProxy.start(BodyMotorProxy.java:45)
+at dev.ensouled.selftest.SelfTestDriver.issueProbe(SelfTestDriver.java:986)
+at dev.ensouled.selftest.SelfTestDriver.probeJump(SelfTestDriver.java:516)
+at dev.ensouled.selftest.SelfTestDriver.tickVerbs(SelfTestDriver.java:500)
+at dev.ensouled.selftest.SelfTestDriver.tick(SelfTestDriver.java:300)
+crash report: /var/minecraft/dev-nell-26.4/crash-reports/crash-2026-12-24_08.02.49-server.txt, 7590 bytes, blake3:48adb095e910d70ea0f63abdc208506f54c8597febdb6ab535bd38a7efa38e41
+result: no verbs line; server stopped and later booted for handoff and chest
+```
+
+### Characterization row C7, selftest handoff
+
+I restarted the copy and sent the handoff test command. The test run spawned two citizens and ran to its timeout. Neither citizen asked, answered or transferred food.
+
+```
+restart boot log: logs/dev-handoff-boot.log, 27987 bytes, blake3:b8ff352348eb5a79b2912dea73a35d4737dc0ec87ce7be93938e604cfbe6f0ce
+restart boot: 2026-12-24 08:05:39, Done 08:05:41
+sent: ensouled harness handoff
+run: dev-my1p1og2
+start time: 2026-12-24 08:05:44; failure time 08:07:14
+failure line:
+[08:07:14] [Server thread/INFO]: [ensouled] SELFTEST FAIL phase=handoff run=dev-my1p1og2 handoff did not complete: transfers=0 supplier_transfers=0 asked=false answered=false heard=false declined=false requests=0 accepts=0 food=6->6 supplier_bread=1 asker_bread=0 requester_current=intention[intent:53 rest@25,68,-23 EXECUTING] supplier_current=intention[intent:60 harvest_tree@132,67,110 EXECUTING]
+result line:
+SELFTEST FAIL phase=handoff run=dev-my1p1og2 handoff did not complete: transfers=0 supplier_transfers=0 asked=false answered=false heard=false declined=false requests=0 accepts=0 food=6->6 supplier_bread=1 asker_bread=0 requester_current=intention[intent:53 rest@25,68,-23 EXECUTING] supplier_current=intention[intent:60 harvest_tree@132,67,110 EXECUTING]
+```
+
+### Characterization row C8, selftest chest
+
+I sent the chest test command to the same copy session. The test run failed at once on fixture perception. It reported both reference chests as absent.
+
+```
+sent: ensouled harness chest
+run: dev-my1p3uj9
+start time: 2026-12-24 08:07:25; failure time 08:07:26
+failure line:
+[08:07:26] [Server thread/INFO]: [ensouled] SELFTEST FAIL phase=chest run=dev-my1p3uj9 chest refusals: the fixture chests were not perceived (far=null near=null)
+result file: /var/minecraft/dev-nell-26.4/ensouled-selftest-result.txt, 951 bytes, blake3:c2cf9a6e23184bb268b23169e1cc1084869572b74bca69584c257655b7617703
+result line:
+SELFTEST FAIL phase=chest run=dev-my1p3uj9 chest refusals: the fixture chests were not perceived (far=null near=null)
+```
+
+### Characterization row C9, copy removal receipt
+
+I stopped the copy and deleted `/var/minecraft/dev-nell-26.4` through the door. The delete returned exit zero and the verify call found no such path. The live server stayed up on its own ports with its own PID.
+
+```
+claim: debian-run|192.168.0.15|/bin/rm -rf /var/minecraft/dev-nell-26.4|T-NELL-0001 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager
+claim proof digest: blake3:fb105c08ab4aaa5f2219e9b7bf987925cb896a11839c7886ab0215b60736bdfc
+verified: signed by 2 distinct keys
+exit: 0
+held: true
+stdout_digest: blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262
+verify ls: exit 2, ls: cannot access '/var/minecraft/dev-nell-26.4': No such file or directory
+live check after delete: PID 3117035 /var/minecraft/jdk/jdk-27.0.1.1/bin/java -Xms1G -Xmx2G -XX:+UseG1GC -jar fabric-server-launch.jar --nogui
+authority record characterization digest: blake3:c0dbdfb236181e3cd9e48fde5c4ab9027a88d846ef117fb28a349b12291b72b7
+authority record removal digest: blake3:ba7e41ac526a510d87c8eb5f9616b6a1bb821a2c056bbcbff1b98f262ba50926
+```
