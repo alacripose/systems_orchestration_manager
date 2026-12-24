@@ -56,14 +56,9 @@ The mod's decision rows carry `token`, `verb`, `verb_basis`, `witness`, `code`, 
 `witness` is an evidence id (`ev:…`), not an instrument identity: `grep -c instrument` over the
 ledger is 0 and no Java source produces `laya` or `von`.
 
-The instruments are real and calibrated, which is why the labels cannot be borrowed:
-`shploingus-clean/clean-room/src/laya.rs` carries the four fail-closed rules ("an uncalibrated run
-writes nothing", a `not_belongs` needs a human reason, a non-reading is never a pass, and an answer
-whose calibration does not beat the majority class is not handed out at all —
-`RefusalKind::NotEstablished`); `von.rs` is calibrated over the sixteen shared `hyperskill/*` patch
-records at five stages, and its known-answer set "may not be edited to manufacture a pass". A
-mod row judged by von would be an uncalibrated reading, i.e. a refusal, not a decision. Stamping
-`instrument: "von"` on it would put a false claim behind a real Axis receipt.
+The instruments are real and calibrated, which is why the labels cannot be borrowed: `shploingus-clean/clean-room/src/laya.rs` carries the four fail-closed rules ("an uncalibrated run writes nothing", a `not_belongs` needs a human reason, a non-reading is never a pass, and an answer whose calibration does not beat the majority class is not handed out at all — `RefusalKind::NotEstablished`); `von.rs` is calibrated over the sixteen shared `hyperskill/*` patch records at five stages, and its known-answer set "may not be edited to manufacture a pass". A mod row judged by von would be an uncalibrated reading, i.e.
+
+a refusal, not a decision. Stamping `instrument: "von"` on it would put a false claim behind a real Axis receipt.
 
 **Rule to change if the owner wants episodes admitted** (one of these, all reserved authority):
 `admission.py:problems()` instrument clause + `game_learning_audit.validate_episode`, either widened
@@ -74,20 +69,20 @@ So the write path through the store was left unchanged, as the instruction allow
 is the private database around it:
 
 - `MongoStreams` (294 lines, database `ensouled_streams`, direct writes to `streams`/`events`/
-  `verifications`/`training`) is deleted. `StreamProjection` replaces it behind the same API and
-  writes **files** under `run/stream/projection` (`events.jsonl`, `training.jsonl`,
-  `verifications.jsonl`, `streams/`), with the same rule: append, fsync, read back the bytes just
-  written, compare every declared field, stamp `verified`, keep a verification row for every
-  attempt, never serve an unverified row.
+`verifications`/`training`) is deleted. `StreamProjection` replaces it behind the same API and
+writes **files** under `run/stream/projection` (`events.jsonl`, `training.jsonl`,
+`verifications.jsonl`, `streams/`), with the same rule: append, fsync, read back the bytes just
+written, compare every declared field, stamp `verified`, keep a verification row for every
+attempt, never serve an unverified row.
 - Why this was not cosmetic: `SurfaceStream:134` refused to mount at all when the private database
-  could not be opened ("the per-agent store is required, so nothing is served"), and that database
-  did not exist on the machine the mod runs on — so the mod served nothing while logging a missing
-  store. It also logged the store URI, credential included (`stream store {} at {}`); that line now
-  names the projection root and holds no credential.
+could not be opened ("the per-agent store is required, so nothing is served"), and that database
+did not exist on the machine the mod runs on — so the mod served nothing while logging a missing
+store. It also logged the store URI, credential included (`stream store {} at {}`); that line now
+names the projection root and holds no credential.
 - `build.gradle`: the MongoDB driver is gone; only `bson` remains, for `Document` rows.
 - `tools/mongo_parity.py` now compares the logs with the file projection (no database, no URI
-  handling, no credential in any output), and `tools/reconcile_projection.py` re-projects the logs
-  through the same verified write rule for a tree whose server is not up.
+handling, no credential in any output), and `tools/reconcile_projection.py` re-projects the logs
+through the same verified write rule for a tree whose server is not up.
 
 Measured after reconciliation: projection `PASS` — local ledger 419 / projected 419, local training
 2934 / projected 2934, missing 0, mismatched 0, extra 0, unverified 0, failed verifications 0.
@@ -115,12 +110,12 @@ reissue it — this is the one user-owned action in the store item.
 ## Open
 
 1. Store credential refused (above). Until it authenticates, no count of `game_episodes` can be
-   taken and no admission can be made; before/after therefore stands at 0 → 0, measured before this
-   turn's changes and unverifiable after them.
+taken and no admission can be made; before/after therefore stands at 0 → 0, measured before this
+turn's changes and unverifiable after them.
 2. The instrument rule (`admission.py:problems`, `game_learning_audit.validate_episode`): which of
-   the two changes in B the owner wants.
+the two changes in B the owner wants.
 3. `run/` is gitignored, so the projection is runtime state: a fresh checkout has no projection and
-   `verifyStore` reports BEHIND until `tools/reconcile_projection.py --write` runs. That was equally
-   true of the old gate (it refused with no store), but it should be a documented bootstrap step.
+`verifyStore` reports BEHIND until `tools/reconcile_projection.py --write` runs. That was equally
+true of the old gate (it refused with no store), but it should be a documented bootstrap step.
 4. `CHECKPOINT.md:177` still contains a historical log line naming `ensouled_streams`. It is a
-   record of a past run, not a live reference, and was left unedited rather than falsified.
+record of a past run, not a live reference, and was left unedited rather than falsified.

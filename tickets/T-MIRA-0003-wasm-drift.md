@@ -1,6 +1,8 @@
 # T-MIRA-0003-wasm-drift - a check that catches a swapped wasm
 
-Status: open. Mira delivers the reader-open record `probes/T-MIRA-0003/wasm-drift-record.md`, the zero-dependency check crate under `tools/wasm-drift-check/`, and the correction to T-MIRA-0001's record, on branch `mira/blockout-renderer-record` built on commit `970f9d4`. This ticket uses its own path `tickets/T-MIRA-0003-wasm-drift.md` because `tickets/T-MIRA-0003.md` in the office root already belongs to another piece (prose gate at its pin); no tracked or untracked file is swapped to satisfy a push gate.
+Status: open. Mira delivers the reader-open record `probes/T-MIRA-0003/wasm-drift-record.md`, the zero-dependency check crate under `tools/wasm-drift-check/`, and the correction to T-MIRA-0001's record, on branch `mira/blockout-renderer-record` built on commit `970f9d4`. This ticket uses its own path `tickets/T-MIRA-0003-wasm-drift.md` because `tickets/T-MIRA-0003.md` in the office root already belongs to another piece (prose gate at its pin);
+
+no tracked or untracked file is swapped to satisfy a push gate.
 
 Attribution: no turn read ties the four blockout commits `6a7502c`, `3dd18c0`, `9f438e1`, `243d822` in `F:/Documents/civilians` to thread `8b49385a-72f7-48ed-85df-4c7ffc1d5e8b`. That attribution stays **unverified**.
 
@@ -30,8 +32,11 @@ Attribution: no turn read ties the four blockout commits `6a7502c`, `3dd18c0`, `
 
 ## Branch and sparse worktree
 
-Branch: `mira/blockout-renderer-record`, built on commit `970f9d4` (never `main` for commits).
-Delivery worktree: `F:/Documents/systems_orchestration_manager/lives/mira/blockout-renderer-record`, recreated sparse through door `worktree --add ... --use mira/blockout-renderer-record` (held: true, `excluded_count: 26`) because door commit and write routes need a checkout, and removed through door `worktree --remove` after the push; removal answer and final space are quoted in the handback. No second worktree was opened for the crate. Excludes, each named here verbatim: `lives`, `projects`, `logs`, `evidence`, `docs`, `artifacts`, `devkit`, `orchestration-devkit`, `.freebuff`, `.cloud-attachments`, `.publish`, `.scratch`, `.work`, `.github`, `.githooks`, `build`, `keys`, `secret`, `upload`, `runlogs`, `reports`, `registers`, `prompts`, `proofs`, `legacy-devkit.zip`, `bGVnYWN5LWRldmtpdA==`. `tickets`, `probes` and `tools` stay in the sparse checkout.
+Branch: `mira/blockout-renderer-record`, built on commit `970f9d4` (never `main` for commits). Delivery worktree: `F:/Documents/systems_orchestration_manager/lives/mira/blockout-renderer-record`, recreated sparse through door `worktree --add ... --use mira/blockout-renderer-record` (held: true, `excluded_count: 26`) because door commit and write routes need a checkout, and removed through door `worktree --remove` after the push;
+
+removal answer and final space are quoted in the handback. No second worktree was opened for the crate. Excludes, each named here verbatim: `lives`, `projects`, `logs`, `evidence`, `docs`, `artifacts`, `devkit`, `orchestration-devkit`, `.freebuff`, `.cloud-attachments`, `.publish`, `.scratch`, `.work`, `.github`, `.githooks`, `build`, `keys`, `secret`, `upload`, `runlogs`, `reports`, `registers`, `prompts`, `proofs`, `legacy-devkit.zip`, `bGVnYWN5LWRldmtpdA==`.
+
+`tickets`, `probes` and `tools` stay in the sparse checkout.
 
 ## Shared shape line
 
@@ -39,7 +44,11 @@ Delivery worktree: `F:/Documents/systems_orchestration_manager/lives/mira/blocko
 
 ## Restore result
 
-Attempted through the door and refused: `run --program git ... checkout 9f438e1 -- public/civilians_core.wasm` returned `held: false`, `refusal: "run-script-subcommand-refused"`, detail `"git checkout can write; the door runs read-only git subcommands"`; `git restore --source 9f438e1 -- public/civilians_core.wasm` returned the same with detail `"git restore can write; the door runs read-only git subcommands"`. The file stayed 176423 bytes, `blake3:ec88bf79...`. New gap row recorded; the check stays off the pinned gate list until the tree holds the committed blob.
+Attempted through the door and refused: `run --program git ... checkout 9f438e1 -- public/civilians_core.wasm` returned `held: false`, `refusal: "run-script-subcommand-refused"`, detail `"git checkout can write; the door runs read-only git subcommands"`;
+
+`git restore --source 9f438e1 -- public/civilians_core.wasm` returned the same with detail `"git restore can write; the door runs read-only git subcommands"`. The file stayed 176423 bytes, `blake3:ec88bf79...`.
+
+New gap row recorded; the check stays off the pinned gate list until the tree holds the committed blob.
 
 ## What this ticket does not authorise
 

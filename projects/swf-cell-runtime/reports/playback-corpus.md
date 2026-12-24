@@ -21,8 +21,9 @@ swf-play-progress.exe input/<file> 24 reports/playback-progress/<slug>-cap24.jso
 instruction cap, no per-record cap and no total-instruction budget — instruction counts are whatever
 the movie's own records execute inside those 24 frames.
 
-Exit 0 = the frames differ from one another (observable playback). Exit 1 = the probe painted the
-frames and every painted frame is the same image. Exit 2 = a refusal. No file exits 2.
+Exit 0 = the frames differ from one another (observable playback). Exit 1 = the probe painted the frames and every painted frame is the same image. Exit 2 = a refusal.
+
+No file exits 2.
 
 **Result: 39 files — 14 play with distinct frames, 25 paint one image, 0 refuse.**
 

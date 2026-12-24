@@ -44,7 +44,9 @@ The eleven held rules, each naming the refused check and the file:line it read:
 
 ### The evidence-locator gap the owner named
 
-`site/landing-standards.json` records `id`, `rule`, `check`, `max`/`words`, `refusal` — a rule does not carry where in the gist it comes from, so an owner updating a rule has to search the gist by hand. The check output does name `file:line` at refusal time (e.g. `site/index.html:1-250`, `site/landing-copy.json:1-1185`), which is the "evidence can be located" half; the "and updated for rules" half has no anchor.
+`site/landing-standards.json` records `id`, `rule`, `check`, `max`/`words`, `refusal` — a rule does not carry where in the gist it comes from, so an owner updating a rule has to search the gist by hand. The check output does name `file:line` at refusal time (e.g. `site/index.html:1-250`, `site/landing-copy.json:1-1185`), which is the "evidence can be located" half;
+
+the "and updated for rules" half has no anchor.
 
 ## Acceptance gates for this ticket
 
@@ -70,4 +72,6 @@ The eleven held rules, each naming the refused check and the file:line it read:
 
 ## Status
 
-Opened 2026-12-08. Eleven rules held; two gist smells and the per-rule gist anchor are the work. No page was changed by this ticket.
+Opened 2026-12-08. Eleven rules held; two gist smells and the per-rule gist anchor are the work.
+
+No page was changed by this ticket.

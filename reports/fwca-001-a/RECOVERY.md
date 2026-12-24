@@ -22,25 +22,23 @@ recovery: turn t-968d4c0a8ae9f101b9 attempts=3 close=NOT-closed rc=5 changes=0 e
 recovery: 0 turn(s) to re-run
 ```
 
-`turn_resume_all` read the running rows on one connection. While that SELECT statement was still open, the
-`attempts >= 3` branch called `turn_write` on a **second** connection. The reader's shared lock blocked the
-writer's commit, so SQLite returned `SQLITE_BUSY` (rc=5) with `changes=0`. The old code did not check
-`sqlite3_step` or `sqlite3_changes`, so the row stayed `running` and no log line said so. That is why the
-branch was reached and had no effect, on every restart.
+`turn_resume_all` read the running rows on one connection. While that SELECT statement was still open, the `attempts >= 3` branch called `turn_write` on a **second** connection. The reader's shared lock blocked the writer's commit, so SQLite returned `SQLITE_BUSY` (rc=5) with `changes=0`.
+
+The old code did not check `sqlite3_step` or `sqlite3_changes`, so the row stayed `running` and no log line said so. That is why the branch was reached and had no effect, on every restart.
 
 This is a bug in the write ordering, not in the condition: attempts was 3 at each restart.
 
 ## The fix
 
 1. `turn_resume_all` now collects the rows it must close into `to_close`, finalizes the SELECT and closes the
-   reader connection.
+reader connection.
 2. `turn_close_interrupted` then writes `state = 'failed'`, `code = 'turn-interrupted'`, the reason in
-   `error`, the same attempt count in `attempts`, and a new `updated_at`, with
-   `WHERE id = ? AND state = 'running'`.
+`error`, the same attempt count in `attempts`, and a new `updated_at`, with
+`WHERE id = ? AND state = 'running'`.
 3. The write is checked (`sqlite3_step` and `sqlite3_changes`), and every outcome is logged with the id, the
-   attempt count, `rc`, `changes` and the SQLite error. A refused close is visible, not silent.
+attempt count, `rc`, `changes` and the SQLite error. A refused close is visible, not silent.
 4. The row is not rewritten: id, text, created_at and the attempt count stay; only the state, code, reason and
-   update time change.
+update time change.
 
 Build 2 sha256 `e3f96a67c9bf368052ea46453966b37d65a74da0b14e607c76c8bd11fa786dfe`, install exit 0,
 `systemctl is-active` = `active`. The log at 2026-12-09T01:44:41Z:

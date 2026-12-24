@@ -24,10 +24,10 @@ did not have.
 Also measured, and also fixed:
 
 - `reproduce.py:267-268` still indexed `["result"]` unguarded. The previous pass never touched those
-  lines, so the `KeyError` was masked by fixtures rather than fixed.
+lines, so the `KeyError` was masked by fixtures rather than fixed.
 - `test_interlock.py`'s D4 ratchet looked up `def {name}(` after the regex had already consumed the
-  underscore, so `body_of()` returned `""` for every handler and the assertion could never fail.
-  Emptying `MUTATING` entirely still passed.
+underscore, so `body_of()` returned `""` for every handler and the assertion could never fail.
+Emptying `MUTATING` entirely still passed.
 - The `act-mutating-tool-unknown` guard appeared 5 times verbatim; 4 were unreachable.
 
 ### Why the design was wrong, not just buggy
@@ -36,21 +36,20 @@ An attestation the caller can compute is not an attestation. Three passes put it
 envelope, and on the instance — the same mistake with the argument in a different place. The check and
 the bypass run in the same trust domain, so no in-process gate can hold.
 
-**What actually works is already in the family: the ledger.** A carried act leaves a row; a bare write
-leaves none. `civilian-restore/probes/session_account.py` and this office's `office_kit_audit.py`
-compare artifacts against records, and neither can be fooled by a dict. Shipping a gate that does not
-gate is worse than shipping none, so the apparatus is removed rather than repaired.
+**What actually works is already in the family: the ledger.** A carried act leaves a row; a bare write leaves none. `civilian-restore/probes/session_account.py` and this office's `office_kit_audit.py` compare artifacts against records, and neither can be fooled by a dict.
+
+Shipping a gate that does not gate is worse than shipping none, so the apparatus is removed rather than repaired.
 
 ### What this commit does
 
 - **removes** `_attest`, `kit_digest`, `_effective_digest`, `kit_attestation`, `_KIT_DIGEST`, the
-  `CUA_DEVKIT_DIGEST` override, the `attestation` constructor parameter and its refusals;
+`CUA_DEVKIT_DIGEST` override, the `attestation` constructor parameter and its refusals;
 - **keeps** the locks — measured good twice: 16 real processes × 5 rows = 80 rows, `broken_links: []`,
-  `state: held` — and `MUTATING` as a testable inventory;
+`state: held` — and `MUTATING` as a testable inventory;
 - **fixes** `reproduce.py`'s unguarded `["result"]` (`get("result", {})`), the driver's construction, and
-  the 5 duplicate guards (now 1);
+the 5 duplicate guards (now 1);
 - **fixes** the ratchet test to look up `def _{name}(`, plus `test_the_write_inventory_is_not_empty` so
-  a scan that finds nothing cannot pass vacuously.
+a scan that finds nothing cannot pass vacuously.
 
 ### Verification
 
@@ -66,9 +65,6 @@ Receipt: `projects/family_radio/reports/fix-pr202-pass3.json`, all 7 checks held
 
 ### What is still owed on this PR
 
-`test_the_write_inventory_covers_every_ledger_writer` scans for direct `self.ledger.record(` calls. The
-five indirect writers the original D4 named — `civilian_learn`, `debian_probe`, `debian_transport`,
-`family_bring_forward`, `kit_autology` — reach the ledger through `self.debian.*` and
-`self.ledger.bring_forward()`, so a call-site scan cannot see them. `MUTATING` lists all 13, but the
-ratchet does not prove all 13 are writers. Closing that needs a declared registry rather than a source
-scan, and it is stated here rather than papered over.
+`test_the_write_inventory_covers_every_ledger_writer` scans for direct `self.ledger.record(` calls. The five indirect writers the original D4 named — `civilian_learn`, `debian_probe`, `debian_transport`, `family_bring_forward`, `kit_autology` — reach the ledger through `self.debian.*` and `self.ledger.bring_forward()`, so a call-site scan cannot see them. `MUTATING` lists all 13, but the ratchet does not prove all 13 are writers.
+
+Closing that needs a declared registry rather than a source scan, and it is stated here rather than papered over.

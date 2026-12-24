@@ -8,14 +8,14 @@ kept beside this file (`receipts-2026-12-10/`); they were run from `/srv/basemen
 
 - `web/app.js:448` — `submitTurn` posts `{"text","turn"}` once and returns a turn id.
 - `web/app.js:508` — `followTurn` reads `GET /api/turn/<id>` every 700 ms. It stops only when the row
-  says `done` or `failed`, or after eight misses **when the turn was never acknowledged**. The socket
-  is not the turn.
+says `done` or `failed`, or after eight misses **when the turn was never acknowledged**. The socket
+is not the turn.
 - `basement_chat_posix.cpp:3739-3752` (`handle_api_chat`) — stores the words, inserts the row
-  `state='running'`, and starts `std::thread(turn_body, turn_id).detach()`. The request ends there.
+`state='running'`, and starts `std::thread(turn_body, turn_id).detach()`. The request ends there.
 - `basement_chat_posix.cpp:4176` (`turn_body`) — `TurnLease` admits one writer per turn; a second entry
-  returns without writing.
+returns without writing.
 - `basement_chat_posix.cpp:4264` — the model loop:
-  `for (rounds = 1; rounds <= kRounds && !answered && !exhausted; ++rounds)`.
+`for (rounds = 1; rounds <= kRounds && !answered && !exhausted; ++rounds)`.
 
 A turn can end in three places: `turn_settle(..., "done", ...)` at the end of `turn_body`, `turn_fail`
 (`:3267`), or `turn_close_interrupted` at startup (`:3316`). A dropped turn is one of them: a failure
@@ -62,11 +62,11 @@ That is the drop Ala sees: the turn ends, the row says finished, the agent stops
 in the loop, not in the provider:
 
 - `basement_chat_posix.cpp:4553` — a text-only round **is** the final answer. The only defence is a
-  phrase list (`i'll `, `let me `, `next i`, …) with two nudges; "Sending `date -u` as the first call."
-  matches none of them and closed the turn.
+phrase list (`i'll `, `let me `, `next i`, …) with two nudges; "Sending `date -u` as the first call."
+matches none of them and closed the turn.
 - `basement_chat_posix.cpp:4504-4512` — one tool call per message: a second call in the same message was
-  answered *"not run: one tool call per message"*. A three-command request therefore cost three rounds,
-  and the model filled the gap between them with sentences that then became the answer.
+answered *"not run: one tool call per message"*. A three-command request therefore cost three rounds,
+and the model filled the gap between them with sentences that then became the answer.
 
 ## 4. Causes checked and ruled out, each with its measurement
 
@@ -111,21 +111,19 @@ a closing instruction, so the turn ends with what it did.
 ## 5. The three powers removed at the source
 
 1. **A promise is not the work.** `basement_chat_posix.cpp:4558` — a text-only round from a turn
-   that has not performed an act is a pre-call statement, not an answer: the model is told once, plainly
-   ("Do not describe a call you are about to make: make it"), and the turn continues. The second
-   text-only round is taken as its answer, because a harness cannot hold a turn open against a model
-   that has been told and answered. A turn that has already acted keeps the old phrase nudge.
+that has not performed an act is a pre-call statement, not an answer: the model is told once, plainly
+("Do not describe a call you are about to make: make it"), and the turn continues. The second
+text-only round is taken as its answer, because a harness cannot hold a turn open against a model
+that has been told and answered. A turn that has already acted keeps the old phrase nudge.
 2. **Every call in a message runs.** `:4504` — the `not run: one tool call per message` refusal is gone;
-   each call gets its own event, its own act row and its own tool result. This is what made the
-   narrating turn: the model was forced to spend a round per command and narrated between them.
-   Measured before the change (round budget 3): replies such as "step-3 printed; continuing with step-4."
-   After the change, the same task's replies reported the acts that happened ("I ran \`echo step-1\` and
-   \`echo step-2\` this turn").
+each call gets its own event, its own act row and its own tool result. This is what made the narrating turn: the model was forced to spend a round per command and narrated between them. Measured before the change (round budget 3): replies such as "step-3 printed;
+
+continuing with step-4." After the change, the same task's replies reported the acts that happened ("I ran \`echo step-1\` and \`echo step-2\` this turn").
 3. **The end of a turn cannot be lost.** `turn_write` now returns whether the store accepted the write;
-   `turn_settle` retries it 40 times at 250 ms and prints `turn <id> could not be settled` if it never
-   lands. Measured reason: an external reader answered `database is locked` at 20:24 while a turn was
-   streaming, and the old code discarded that result — the recorded way a row stayed `running` with no
-   writer through two restarts (`:3296`).
+`turn_settle` retries it 40 times at 250 ms and prints `turn <id> could not be settled` if it never
+lands. Measured reason: an external reader answered `database is locked` at 20:24 while a turn was
+streaming, and the old code discarded that result — the recorded way a row stayed `running` with no
+writer through two restarts (`:3296`).
 
 ## 6. Ten turns on the installed service (`b3a5b2c1…`, 8443, 20:43:32 UTC)
 
@@ -144,22 +142,21 @@ work that happened.
 ## 7. What is not done
 
 - The page was not driven in a browser in this pass (§8 drives it; this line is kept as what that pass
-  measured).
+measured).
 - The 240 s read timeout and `max_tokens:1200` were not changed: the longest stored answer is 1,879
-  characters and every measured `finish_reason` was `stop`, so no measurement asks for a different value.
+characters and every measured `finish_reason` was `stop`, so no measurement asks for a different value.
 - The `announces` phrase list is still there for turns that have acted. It is a heuristic and it stays
-  one; this pass only removed its power to close a turn that did nothing.
+one; this pass only removed its power to close a turn that did nothing.
 - The older failure codes (`model-response-unusable`, 30 turns before 05:56) belong to the streaming body
-  reader. The whole-body capture that fixes them is in the source and in the binary now; it was not
-  reproduced on the old binary in this pass. §9 answers it for the new build.
+reader. The whole-body capture that fixes them is in the source and in the binary now; it was not reproduced on the old binary in this pass.
+
+§9 answers it for the new build.
 
 ## 8. The page in a real browser, ten times (2026-12-10 23:52–23:58 UTC)
 
-This is the page Ala uses, driven the way he uses it. A real Chromium window (`--headless=new`, the same
-engine, 430×900) sits on the Debian host and is driven over CDP. Each message is typed into `#text` with
-`Input.insertText` and sent with a real Enter key event. The account is made by filling the page's own
-sign-up form and clicking its button, so the page's own Ed25519 key binds before the first turn;
-`/api/me` then answers `200 {"username":"page-probe-…","role":"owner"}`.
+This is the page Ala uses, driven the way he uses it. A real Chromium window (`--headless=new`, the same engine, 430×900) sits on the Debian host and is driven over CDP. Each message is typed into `#text` with `Input.insertText` and sent with a real Enter key event.
+
+The account is made by filling the page's own sign-up form and clicking its button, so the page's own Ed25519 key binds before the first turn; `/api/me` then answers `200 {"username":"page-probe-…","role":"owner"}`.
 
 Scripts: `2026-12-10-page-ten.mjs` (modes `ten`, `tabs`, `reload`, `diag`) and `2026-12-10-page-ten.sh`.
 Raw readings and shots: `receipts-2026-12-10/page/`.
@@ -179,11 +176,9 @@ Ten messages, typed and sent in a row, no reload between them:
 | 9 | echo page-turn-9 printed page-turn-9. | 8.9 s | `t-31d29599595fd6e07f` done | `sh` held, `echo page-turn-9` → `page-turn-9` |
 | 10 | echo page-turn-10 printed page-turn-10. | 11.3 s | `t-f3b6c9ada620dd0e5d` done | `sh` held, `echo page-turn-10` → `page-turn-10` |
 
-The page text above is the words in the answer bubble. The bubble also carries a stamp (`deepseek/… ·
-11:53 PM`), which is the model and the time, not the answer. Each of the ten rows: `state=done`, no code,
-`attempts=1`, and one assistant message row whose content is the same words with the markdown backticks
-the page renders as `<code>`. Every turn ended the same way in the page: the busy line went away, Send
-came back enabled, and the newest answer row was new text.
+The page text above is the words in the answer bubble. The bubble also carries a stamp (`deepseek/… · 11:53 PM`), which is the model and the time, not the answer. Each of the ten rows: `state=done`, no code, `attempts=1`, and one assistant message row whose content is the same words with the markdown backticks the page renders as `<code>`.
+
+Every turn ended the same way in the page: the busy line went away, Send came back enabled, and the newest answer row was new text.
 
 Ten of ten: `endedVisibly: 10`, `pageMatchesStore: 10`, `actRows: 10`, `anomalies: 0`. The slowest turn
 was 20.9 s and the fastest 8.9 s.
@@ -193,20 +188,15 @@ Shots: `page-ten-1.png`, `page-ten-5.png`, `page-ten-10.png`, `tabs-a-after-relo
 
 ### What the page shows while a turn runs
 
-Read from the page itself, mid-turn: the state line says `generating`, `#busy` is visible and says
-**waiting for the model**, Send says **Thinking** and is disabled, the user row is already in the log and
-the log grows by one row. The act's opening sentence is painted as it arrives, and the answer is painted
-while it is written, in a separate `article.msg.assistant.live` node that is replaced by the stored row
-when the turn ends. Eight of the ten runs caught that live text being painted; in the other two the
-answer arrived between two samples 300 ms apart.
+Read from the page itself, mid-turn: the state line says `generating`, `#busy` is visible and says **waiting for the model**, Send says **Thinking** and is disabled, the user row is already in the log and the log grows by one row. The act's opening sentence is painted as it arrives, and the answer is painted while it is written, in a separate `article.msg.assistant.live` node that is replaced by the stored row when the turn ends. Eight of the ten runs caught that live text being painted;
+
+in the other two the answer arrived between two samples 300 ms apart.
 
 ### The stream the page uses, end to end
 
-`sendText` posts once to `/api/turn` and gets a turn id. `followTurn` (`web/app.js:511`) then reads
-`GET /api/turn/<id>` every 700 ms, and paints the act rows from `GET /api/events?after=<seq>&turn=<id>`
-(`web/app.js:291`). When the row says `done`, the page paints `bubble('assistant', row.reply, …)` and
-re-reads the history. The answer never depends on a socket held open: the row is the answer, and the page
-is a reader of it. This is why a dropped connection does not drop the turn.
+`sendText` posts once to `/api/turn` and gets a turn id. `followTurn` (`web/app.js:511`) then reads `GET /api/turn/<id>` every 700 ms, and paints the act rows from `GET /api/events?after=<seq>&turn=<id>` (`web/app.js:291`). When the row says `done`, the page paints `bubble('assistant', row.reply, …)` and re-reads the history.
+
+The answer never depends on a socket held open: the row is the answer, and the page is a reader of it. This is why a dropped connection does not drop the turn.
 
 ### The service worker cannot cut it, and did not
 
@@ -223,13 +213,12 @@ was still running.
 - Tab B, on open: it read the history, painted the same conversation, then joined the running turn. Both
 tabs ended on the same answer: *The command `sleep 12 ; echo tab-test` printed `tab-test`.*
 - Tab A, reload mid-turn, sampled every 150 ms: `reading account` at 166 ms, `reading history` at 320 ms,
-the conversation painted at 552 ms, and the running turn joined at **706 ms** (busy line back, Send
-`Thinking`). The answer then arrived in the new document. It was *"the call returned after the wait
-without the connection dropping"*, and the act row is `sh` held `sleep 9 ; echo reload-test` →
-`reload-test`.
+the conversation painted at 552 ms, and the running turn joined at **706 ms** (busy line back, Send `Thinking`). The answer then arrived in the new document. It was *"the call returned after the wait without the connection dropping"*, and the act row is `sh` held `sleep 9 ;
+
+echo reload-test` → `reload-test`.
 - One measured window: between 552 ms and 706 ms the page shows the conversation, Send is enabled and no
-busy line is shown, while the turn is still running. That is **154 ms**. A message typed in it would be
-sent as a new turn rather than kept as a correction, because `sendText` checks `busy` before it decides.
+busy line is shown, while the turn is still running. That is **154 ms**. A message typed in it would be sent as a new turn rather than kept as a correction, because `sendText` checks `busy` before it decides.
+
 It is small and it is not fixed in this pass.
 
 ## 9. Can the new build still write `model-response-unusable`?
@@ -238,19 +227,19 @@ It is small and it is not fixed in this pass.
 cannot be read twice.**
 
 - What the 30 rows were: every one (2026-12-08T22:16:08 to 2026-12-10T05:52:37) starts its detail with
-  `body starts: {"id":"chatcmpl-gw-…","choices":[{"message":{"content":…` at status **200**. That is a
-  whole JSON reply to a stream request. 0 of them were a 5xx or a 429.
+`body starts: {"id":"chatcmpl-gw-…","choices":[{"message":{"content":…` at status **200**. That is a
+whole JSON reply to a stream request. 0 of them were a 5xx or a 429.
 - Why they were written: the reader looked for SSE `data:` frames, found none, and handed nothing up. The
-  turn then fell through to the unusable branch on a message that was complete.
+turn then fell through to the unusable branch on a message that was complete.
 - Where that is fixed, in the installed source: `server/posix/basement_chat_posix.cpp:2326-2333` —
-  `if (status == 200 && !saw_data) body = trim(whole);`. The bytes go to the normal parser.
+`if (status == 200 && !saw_data) body = trim(whole);`. The bytes go to the normal parser.
 - Where the code text still is, and whether it can fire:
   - `:4627` `} else if (!detail.empty()) {` → a provider answer that is not admitted, with a detail
-    string. This is a 4xx/5xx after the admission retry, for example a refusal.
+string. This is a 4xx/5xx after the admission retry, for example a refusal.
   - `:4631` `} else {` → a status the reader could not turn into a message and no detail, i.e. a 200
-    whose body has no usable choice, twice, after the retry.
-  Both are reachable in principle. Neither fired once since the install: **38 turns** from
-  20:43:43 to 23:58:08, **38 done**, **0 `model-response-unusable`**, 0 of any failure code, with
-  `NRestarts=0` and the same process from 20:43:32.
+whose body has no usable choice, twice, after the retry.
+Both are reachable in principle. Neither fired once since the install: **38 turns** from
+20:43:43 to 23:58:08, **38 done**, **0 `model-response-unusable`**, 0 of any failure code, with
+`NRestarts=0` and the same process from 20:43:32.
 - For the record, the older codes: `model-answer-empty` 8, `model-response-empty` 5,
-  `turn-round-budget` 3, `turn-interrupted` 2 — all before the install; none since.
+`turn-round-budget` 3, `turn-interrupted` 2 — all before the install; none since.

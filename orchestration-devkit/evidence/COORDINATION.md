@@ -21,9 +21,9 @@ The other six modules (`contour`, `cursor`, `envelope`, `manifest`, `stack`, `su
 
 1. A writer edits only its own paths. A path is owned by the claim in `claims.json`.
 2. A cross-boundary edit needs a claim row first, a handoff row saying what changed, and
-   the digest before and after.
+the digest before and after.
 3. The auditor does not read `src/*.rs` to answer what the devkit holds. It calls the
-   surface and records the digest. A bare read is `read-outside-devkit`, with its code.
+surface and records the digest. A bare read is `read-outside-devkit`, with its code.
 4. A refusal is a result. `54/55 held, 1 refused` is a measurement, not a failure to hide.
 
 ## Queue
@@ -35,10 +35,9 @@ prose.
 
 ## Open item for lattice
 
-`selftest` is 54/55. The refused row is `a-long-sentence-is-refused`: the fixture sentence
-is exactly 18 words, and `check_prose` refuses only a sentence over `MAX_SENTENCE_WORDS`
-(18). The test cannot fail, so it proves nothing. The handoff row carries the one-word patch.
-The checker is not wrong. The fixture is.
+`selftest` is 54/55. The refused row is `a-long-sentence-is-refused`: the fixture sentence is exactly 18 words, and `check_prose` refuses only a sentence over `MAX_SENTENCE_WORDS` (18). The test cannot fail, so it proves nothing.
+
+The handoff row carries the one-word patch. The checker is not wrong. The fixture is.
 
 ## What buffy is doing now
 

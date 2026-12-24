@@ -14,12 +14,9 @@ still works, and report plainly.
 | the door's own clock for a run | `orchestration-devkit/src/act.rs:757`, `pub fn run_with_timeout` |
 | the door's state for a run result | `orchestration-devkit/src/ratchet.rs:308`, `pub fn observed_state` |
 
-`prove-write` reads the content, loads the window (`probes/ratchet/window.json`, override
-`--window`), builds the operation from the path and the bytes, and calls `ratchet::measure`. On a
-refusal it prints the frame and exits 1. `envelope::sign`, `claim_for_write` and `write_with_proof`
-are all after that line, so a refused write cannot be signed and cannot land. `write` and `replace`
-still need a proof, and a proof can only come from `prove-write`, so the bypass is closed at the
-one place a signature is made.
+`prove-write` reads the content, loads the window (`probes/ratchet/window.json`, override `--window`), builds the operation from the path and the bytes, and calls `ratchet::measure`. On a refusal it prints the frame and exits 1. `envelope::sign`, `claim_for_write` and `write_with_proof` are all after that line, so a refused write cannot be signed and cannot land.
+
+`write` and `replace` still need a proof, and a proof can only come from `prove-write`, so the bypass is closed at the one place a signature is made.
 
 The frame carries `stage: "ratchet"`, the code, the field, the line it was measured against, the
 register row with its digest, and `signatures: 0`.
@@ -106,17 +103,13 @@ clock, kills it when the limit passes, and records the result itself:
 }
 ```
 
-`ratchet::observed_state` reads `state` from that frame. An absence claim is accepted only when the
-door's own record says `completed` and the resolver was used. A caller's `search_state` is not
-enough: case 3, which declares `search_state: "timed-out"` and no door record, is refused with
-`unresolved-absence`. That is why the door's selftest row count went from 5 of 7 refusing to 6 of 7.
+`ratchet::observed_state` reads `state` from that frame. An absence claim is accepted only when the door's own record says `completed` and the resolver was used. A caller's `search_state` is not enough: case 3, which declares `search_state: "timed-out"` and no door record, is refused with `unresolved-absence`.
 
-**Limit 3, a capability resolved from the file.** The window now carries `markers` for each
-capability, and `measure` matches a marker in the bytes the door is about to sign when no capability
-is declared. Proof c above is exactly that: no declared name, refusal by content. This works where the door sees the bytes, which is every `prove-write`, and only for a source file:
-a marker in a note or a frame means the note quotes the string, not that it reads the store. The
-first run of this evidence proved the point — the door refused my own report for quoting the marker,
-so marker matching is now limited to `.rs .ts .tsx .js .py .go .java .c .cpp .sh .ps1`.
+That is why the door's selftest row count went from 5 of 7 refusing to 6 of 7.
+
+**Limit 3, a capability resolved from the file.** The window now carries `markers` for each capability, and `measure` matches a marker in the bytes the door is about to sign when no capability is declared. Proof c above is exactly that: no declared name, refusal by content. This works where the door sees the bytes, which is every `prove-write`, and only for a source file: a marker in a note or a frame means the note quotes the string, not that it reads the store.
+
+The first run of this evidence proved the point — the door refused my own report for quoting the marker, so marker matching is now limited to `.rs .ts .tsx .js .py .go .java .c .cpp .sh .ps1`.
 
 It does not work for:
 - a copy made by another program, which the door never sees;
@@ -131,8 +124,9 @@ In those cases the name match stands, and the name match is what the register ro
 |---|---|---|
 | `devkit-example selftest` | 170/182 held, 12 refused | 179/191 held, 12 refused |
 
-Nine rows are new: the window row, the six refusals, the control, and the summary. All nine hold.
-The 12 refusals are the same 12 that were refused before; none is new and none was weakened.
+Nine rows are new: the window row, the six refusals, the control, and the summary. All nine hold. The 12 refusals are the same 12 that were refused before;
+
+none is new and none was weakened.
 
 One ordinary signed write that passes is proof b: 38 bytes, dual signature, exit 0, at
 `evidence/2026-12-11-ratchet-door-land.md`.
@@ -140,20 +134,20 @@ One ordinary signed write that passes is proof b: 38 bytes, dual signature, exit
 ## 5. Remaining limits, plainly
 
 1. **`replace` and `write` do not measure the window themselves.** They need a proof, and a proof
-   comes from `prove-write`, which measures. If a proof is ever accepted from another source, the
-   window check must move into `act::write_with_proof` as well.
+comes from `prove-write`, which measures. If a proof is ever accepted from another source, the
+window check must move into `act::write_with_proof` as well.
 2. **The window is still a file, not a ticket.** A caller renders the ticket into it.
 3. **Two copies of the rule exist**: `orchestration-devkit/src/ratchet.rs` enforces, and
-   `probes/ratchet` is the net that CI can build without the gpui link. Both read one window file,
-   but the code is in two places, and that is a drift risk the CI job only partly covers (it diffs
-   the window, not the rules).
+`probes/ratchet` is the net that CI can build without the gpui link. Both read one window file,
+but the code is in two places, and that is a drift risk the CI job only partly covers (it diffs
+the window, not the rules).
 4. **The resolver is not a door command yet.** The door can measure a run it performed, but there is
-   no `resolver` verb, so an absence cannot yet be *proven* at the door; it can only be refused when
-   the record is missing or unfinished.
+no `resolver` verb, so an absence cannot yet be *proven* at the door; it can only be refused when
+the record is missing or unfinished.
 5. **A reader in another extension is matched by name only.** A `.txt` or an extensionless script
-   that opens the store, with no declared capability, is not caught.
+that opens the store, with no declared capability, is not caught.
 6. **Installs are checked by name.** An install op carries a source path, not bytes, so marker
-   matching does not reach it.
+matching does not reach it.
 
 ## 6. Evidence files
 

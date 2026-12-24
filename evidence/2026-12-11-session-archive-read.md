@@ -19,10 +19,9 @@ The archive is the Freebuff desktop store set. The family names it in two places
 | transcript probe | `probes/buffy_transcript.py` line 40 | `APP_DB`, the same folder |
 | transcript probe | `probes/buffy_transcript.py` line 65 | copy `desktop-v2.db` with `-wal` and `-shm`, then open the copy |
 
-Python is not an execution surface in this office, so the read is `probes/session_archive/src/main.rs`.
-Line 45 names the same root. Line 112 always makes a fresh copy of the three files, because a
-read-only open of the main file does not replay the write-ahead log. Line 415 censuses by role,
-`origin` and `steering`.
+Python is not an execution surface in this office, so the read is `probes/session_archive/src/main.rs`. Line 45 names the same root. Line 112 always makes a fresh copy of the three files, because a read-only open of the main file does not replay the write-ahead log.
+
+Line 415 censuses by role, `origin` and `steering`.
 
 One run read every store. There is one batch, not a sample.
 
@@ -38,9 +37,9 @@ One run read every store. There is one batch, not a sample.
 | first message | 2026-10-06T11:00:08Z |
 | last message | 2026-12-02T22:28:17Z |
 
-The origin field is the rule, not my reading of the prose. The 453 program turns are slash commands
-(`/research`, `/review`, `/audit`); the 1,397 typed turns are sentences. A turn with no text part is
-counted as typed but gets no row, because there are no words to keep.
+The origin field is the rule, not my reading of the prose. The 453 program turns are slash commands (`/research`, `/review`, `/audit`); the 1,397 typed turns are sentences.
+
+A turn with no text part is counted as typed but gets no row, because there are no words to keep.
 
 **A limit that matters here.** The office's own store
 (`systems_orchestration_manager-1bae...`) holds 17 threads and **0** messages. This chat is not in
@@ -56,13 +55,9 @@ One row and one planning ticket per typed turn with text.
 | planning tickets | 1,397 |
 | ticket writes refused | 0 |
 
-The rows are one register, `logs/authority/2026-12-11-session-archive-owner-turns.jsonl`, 2,481,225
-bytes, `blake3:61dfb1cd8ded2c8a80af0770851360f8af9366208d098f4642309f41acccc414`.
-Each row carries `owner_verbatim` (the turn's text part, decoded byte for byte), `at` (the turn's
-timestamp), `session` (the thread id), `turn` (`seq N`), `source` with the store, `ticket`, `clause`
-(3, 16, 17, 41, 45), `what_i_did` in my words, and two Ed25519 signatures over the claim digest.
-The claim is the row with sorted keys and no signature fields; the first row was re-parsed and
-re-signed as a round-trip check, and both the digest and the first signature were reproduced.
+The rows are one register, `logs/authority/2026-12-11-session-archive-owner-turns.jsonl`, 2,481,225 bytes, `blake3:61dfb1cd8ded2c8a80af0770851360f8af9366208d098f4642309f41acccc414`. Each row carries `owner_verbatim` (the turn's text part, decoded byte for byte), `at` (the turn's timestamp), `session` (the thread id), `turn` (`seq N`), `source` with the store, `ticket`, `clause` (3, 16, 17, 41, 45), `what_i_did` in my words, and two Ed25519 signatures over the claim digest. The claim is the row with sorted keys and no signature fields;
+
+the first row was re-parsed and re-signed as a round-trip check, and both the digest and the first signature were reproduced.
 
 Tickets are in `tickets/archive/`, one markdown file per turn, each with the seven clause 17 items.
 By project:
@@ -94,11 +89,9 @@ instruction" in a contract:
 Don't implement that approach; inspect the existing source first.
 ```
 
-`blake3:08a6cbb9…` line 75, document FWCA-001-B, "mid-work steering contract". The ten lines above it
-read "Examples:" and list five more instruction-shaped sentences. The last audit counted it as a clear
-owner directive. The bytes say it is an example in a contract. Row:
-`logs/authority/2026-12-11-session-archive-recovered.jsonl` line 3, `authority: contract-text`,
-`state: refused-owner-field`.
+`blake3:08a6cbb9…` line 75, document FWCA-001-B, "mid-work steering contract". The ten lines above it read "Examples:" and list five more instruction-shaped sentences. The last audit counted it as a clear owner directive.
+
+The bytes say it is an example in a contract. Row: `logs/authority/2026-12-11-session-archive-recovered.jsonl` line 3, `authority: contract-text`, `state: refused-owner-field`.
 
 **Statement 2.** Not owner speech, and not a title. The line is a reference entry in a design
 document:
@@ -144,10 +137,9 @@ The provenance is `relayed-by-buffy`. The row says so and does not claim the wor
 This read could not reproduce the number 169. It found **61** rows that carry owner words in a
 top-level field, across 43 registers. It traced **0** to the archive.
 
-The reason is mechanical. The last audit's reader, `probes/registry_sweep/src/main.rs` line 426,
-takes `owner_verbatim` by scanning the line's text. This read parses each line as JSON and requires a
-top-level string field. A text scan also matches a key inside a quoted blob. The archive also holds
-138 lines that contain a `"verbatim"` key, and most of those are not owner rows.
+The reason is mechanical. The last audit's reader, `probes/registry_sweep/src/main.rs` line 426, takes `owner_verbatim` by scanning the line's text. This read parses each line as JSON and requires a top-level string field.
+
+A text scan also matches a key inside a quoted blob. The archive also holds 138 lines that contain a `"verbatim"` key, and most of those are not owner rows.
 
 The reason the traces are zero is different, and it is not a search failure. The same search finds a
 known archive turn:
@@ -157,10 +149,9 @@ store 35302103-…  seq 7  role user  2026-10-30T09:28:52Z
 "everything needs to live in a project folder in my documents"
 ```
 
-The 61 rows quote owner words from the office chat, and the office chat is not in the archive
-(section 1). Each of the 61 is listed in `evidence/2026-12-11-owner-row-trace.json` with its opening
-words and the search that found nothing. None is marked traced. That is a red result with a named
-cause, not a zero.
+The 61 rows quote owner words from the office chat, and the office chat is not in the archive (section 1). Each of the 61 is listed in `evidence/2026-12-11-owner-row-trace.json` with its opening words and the search that found nothing. None is marked traced.
+
+That is a red result with a named cause, not a zero.
 
 ## 6. Numbers
 
@@ -180,10 +171,10 @@ cause, not a zero.
 ## 7. Limits
 
 1. Eleven of the 20 stores hold no typed turn. One of them is this office, with 17 threads and 0
-   messages.
+messages.
 2. The 38 typed turns with no text part carry no row. They are counted, not dropped silently.
 3. The office chat is not in the archive, so the 61 readable owner rows cannot be traced to a turn by
-   this read. The searches are recorded.
+this read. The searches are recorded.
 4. Ticket ids are derived from the store name. The store named only by a UUID gets the code
-   `35302103`.
+`35302103`.
 5. The ratcheter is not built in this turn, as instructed.

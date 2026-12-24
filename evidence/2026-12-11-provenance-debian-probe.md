@@ -38,12 +38,9 @@ AGENTS.md:62: medium home-path-posix  /hom…y/
 3 findings (high 0, medium 3, low 0)
 ```
 
-The line it flags is inside the registered block itself (`Identified addon slot … /home/...`), so the
-register text trips a project's own secret/path scan. Refused by that rule: `brass-meridian`,
-`civilian-restore`, `deadlock-classic`, `deadlock-model-forge`, `openlock`, `secure-shell`,
-`secure_shell_v2`. What it takes: the owning project's scan rule decides — either the block's path
-line is acceptable to it, or the rule is narrowed by that project's owner. This chat does not edit a
-project's hook and does not use `--no-verify`.
+The line it flags is inside the registered block itself (`Identified addon slot … /home/...`), so the register text trips a project's own secret/path scan. Refused by that rule: `brass-meridian`, `civilian-restore`, `deadlock-classic`, `deadlock-model-forge`, `openlock`, `secure-shell`, `secure_shell_v2`. What it takes: the owning project's scan rule decides — either the block's path line is acceptable to it, or the rule is narrowed by that project's owner.
+
+This chat does not edit a project's hook and does not use `--no-verify`.
 
 **Two repositories are blocked by a stale git lock**, so nothing was staged:
 
@@ -52,9 +49,9 @@ fatal: Unable to create 'F:/Documents/AWA3D/.git/index.lock': File exists.
 fatal: Unable to create 'F:/Documents/portal-shell/.git/index.lock': File exists.
 ```
 
-`AWA3D` and `portal-shell`. Their `AGENTS.md` is modified and uncommitted. What it takes: the session
-that left the lock finishes or its lock is removed after confirming no git process owns it; this chat
-did not delete another checkout's lock.
+`AWA3D` and `portal-shell`. Their `AGENTS.md` is modified and uncommitted. What it takes: the session that left the lock finishes or its lock is removed after confirming no git process owns it;
+
+this chat did not delete another checkout's lock.
 
 **Twenty-nine checkouts have no git history at all**, so there is nothing to commit into:
 

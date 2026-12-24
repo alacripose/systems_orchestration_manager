@@ -1,8 +1,10 @@
 # Civilians systems — investigation report
 
-**Contract:** Evidence-Expanding Investigation / Institutional Systems Review, accepted 2026-12-08.
-**Investigator:** the contracting Civilian (this agent). **Parent contract:** this one. **Child contracts:** five, recorded in `child-contracts.jsonl` (none filed as a GitHub issue — see §11).
-**Status:** active. Two expansions are still open (§9); everything else is examined or explicitly blocked.
+**Contract:** Evidence-Expanding Investigation / Institutional Systems Review, accepted 2026-12-08. **Investigator:** the contracting Civilian (this agent). **Parent contract:** this one.
+
+**Child contracts:** five, recorded in `child-contracts.jsonl` (none filed as a GitHub issue — see §11). **Status:** active. Two expansions are still open (§9);
+
+everything else is examined or explicitly blocked.
 
 Every finding carries one of: **Observed** (I read or measured it), **Documented** (stated in a register),
 **Inferred**, **Unverified**, **Contradicted**, **Unavailable**.
@@ -12,53 +14,52 @@ Every finding carries one of: **Observed** (I read or measured it), **Documented
 ## 1. Executive findings
 
 1. **The Civilians system is doctrinally one thing and implementationally a scattering.** Doctrine says
-   one durable resident with one history, independent of ingress, model, driver and body
-   (`civilian-restore/CAMPAIGN.md:11`, `AGENTS.md` §4, `docs/OWNER-RULINGS.md` 2026-11-27). Observed: the
-   only live identity record is a name string — `popit-shell/runlogs/toast/civilians.json` holds
-   `"identities": {}` and operations keyed by `"lane": "Angel Dela Cruz"` — while the register's
-   `durable-identity` and `being-record` rows are **blocked**.
+one durable resident with one history, independent of ingress, model, driver and body
+(`civilian-restore/CAMPAIGN.md:11`, `AGENTS.md` §4, `docs/OWNER-RULINGS.md` 2026-11-27). Observed: the
+only live identity record is a name string — `popit-shell/runlogs/toast/civilians.json` holds
+`"identities": {}` and operations keyed by `"lane": "Angel Dela Cruz"` — while the register's
+`durable-identity` and `being-record` rows are **blocked**.
 2. **The authoritative status instrument is one 54-row register, and it is nine days stale.**
-   `popit-shell/civilian_scope.py` (`popit.civilian-scope/1`, 395 lines): **wired 13, partial 11,
-   blocked 27, designed 2, owed 1** — measured by `grep -c` today, and identical to the 2026-11-29 probe,
-   while `popit-shell` has moved to `cfa81a0`. The doctrine document citing it reports *30 blocked, 8
-   partial* (`popit-shell/docs/civilians-from-openlock-brief.md:5`) — **contradicted by the register it cites**.
+`popit-shell/civilian_scope.py` (`popit.civilian-scope/1`, 395 lines): **wired 13, partial 11,
+blocked 27, designed 2, owed 1** — measured by `grep -c` today, and identical to the 2026-11-29 probe,
+while `popit-shell` has moved to `cfa81a0`. The doctrine document citing it reports *30 blocked, 8
+partial* (`popit-shell/docs/civilians-from-openlock-brief.md:5`) — **contradicted by the register it cites**.
 3. **The memory/identity question is now settled, and the register is wrong for four of the seven rows.**
-   Verdicts in `verdicts-memory-and-identity.md`, each against the requirement document the register cites
-   (`V4` §7.1 line 501, §7.2 line 522): durable identity **partial** (row says blocked; `AgentIdentity.java:10-17`
-   plus `MindPersistence.save/restore` and the append-only `MindJournal`), working **partial** (row too
-   strict: `Intention`/`IntentionState`), episodic **partial** (row stale on location: `Episode.java:6-15`),
-   semantic **absent** (row correct), procedural **implemented** (row wrong: `SkillDefinition.java:9-17`
-   preconditions/postconditions/failureModes), social **absent as specified** (row correct), autobiographical
-   **absent** (row correct). The register measures **Popit's surface** while its `status` column reads as a
-   family statement.
+Verdicts in `verdicts-memory-and-identity.md`, each against the requirement document the register cites
+(`V4` §7.1 line 501, §7.2 line 522): durable identity **partial** (row says blocked; `AgentIdentity.java:10-17`
+plus `MindPersistence.save/restore` and the append-only `MindJournal`), working **partial** (row too
+strict: `Intention`/`IntentionState`), episodic **partial** (row stale on location: `Episode.java:6-15`),
+semantic **absent** (row correct), procedural **implemented** (row wrong: `SkillDefinition.java:9-17`
+preconditions/postconditions/failureModes), social **absent as specified** (row correct), autobiographical
+**absent** (row correct). The register measures **Popit's surface** while its `status` column reads as a
+family statement.
 4. **Implementation exists outside the register's view.** `ala_civ_bots_prototype` (`897dcda`, 79 dirty)
-   ships 194 Java files including `core/EpisodicMemory.java`, `core/AxisReadings.java` and
-   `axis/{AxisGate,AxisProof,AxisVocabulary}.java`; `laya-cua-agent` implements a typed lifecycle with
-   `TransitionRefused`, five named gates and an append-only journal, and **is not version controlled at all**.
+ships 194 Java files including `core/EpisodicMemory.java`, `core/AxisReadings.java` and
+`axis/{AxisGate,AxisProof,AxisVocabulary}.java`; `laya-cua-agent` implements a typed lifecycle with
+`TransitionRefused`, five named gates and an append-only journal, and **is not version controlled at all**.
 5. **The institutional layer the contract depends on does not exist in code.** Offices, organizations,
-   parent/child contracts, narrowing checks, courts and apprenticeship are **blocked** rows
-   (`civilian_scope.py:202,205`), while 60 popit-shell issues describe them as plans. Delegation doctrine
-   exists (`popit-shell/docs/civilians-contracts.md` §Narrowing rule, refusal `contract-widen`) with **no
-   store that could hold a child contract** — which is exactly why this investigation's own children can
-   only be prose.
+parent/child contracts, narrowing checks, courts and apprenticeship are **blocked** rows
+(`civilian_scope.py:202,205`), while 60 popit-shell issues describe them as plans. Delegation doctrine
+exists (`popit-shell/docs/civilians-contracts.md` §Narrowing rule, refusal `contract-widen`) with **no
+store that could hold a child contract** — which is exactly why this investigation's own children can
+only be prose.
 6. **The "only door" claim is false in the execution path.** Three components claim to be the only
-   authorised door: `runner::Runner`, `devkit.dispatch.Dispatch`, `act::Act`. `devkit/` **does not exist**
-   on disk (`legacy-devkit/` and `orchestration-devkit/` do); `probes/build_and_verify.rs:38-163` performs
-   `std::fs` reads and writes directly and imports nothing from the kit; `probes/` holds **284 `.py` and 7
-   `.rs`** files. The refusals are implemented and self-tested, and unenforced on the office's own probes.
+authorised door: `runner::Runner`, `devkit.dispatch.Dispatch`, `act::Act`. `devkit/` **does not exist** on disk (`legacy-devkit/` and `orchestration-devkit/` do); `probes/build_and_verify.rs:38-163` performs `std::fs` reads and writes directly and imports nothing from the kit;
+
+`probes/` holds **284 `.py` and 7 `.rs`** files. The refusals are implemented and self-tested, and unenforced on the office's own probes.
 7. **The harness narrows investigation in four measured ways** (§8): per-message 4,000-char truncation,
-   24,000-char history window, `tool` rows invisible to the model after the turn, `max_tokens: 1200`,
-   with at most 6 tool rounds per request.
+24,000-char history window, `tool` rows invisible to the model after the turn, `max_tokens: 1200`,
+with at most 6 tool rounds per request.
 8. **The pins the doctrine relies on are stale or absent**: `FAMILY-PROJECT-AUDIT.md` records popit-shell
-   at `d02acf3466db`, the checkout is `cfa81a0`; `CURRENT-EVIDENCE.md` pins `ala_civ_bots_prototype` at
-   `2d04c57…`, the checkout is `897dcda` + 79 dirty; **`civilian-restore` is not a git repository at all**
-   (106 dirty entries, no HEAD, no remote), so none of its records can be cited by revision.
+at `d02acf3466db`, the checkout is `cfa81a0`; `CURRENT-EVIDENCE.md` pins `ala_civ_bots_prototype` at
+`2d04c57…`, the checkout is `897dcda` + 79 dirty; **`civilian-restore` is not a git repository at all**
+(106 dirty entries, no HEAD, no remote), so none of its records can be cited by revision.
 9. **Two authorities meet in one request.** The office register forbids any act outside the devkit
-   (`AGENTS.md` fixture, 2026-12-01 rulings) and the basement-chat harness hands the model unrestricted
-   `sh`, `write_file` and `desktop` with a preamble saying "the whole machine is yours". Both are in the
-   same system payload. Only the owner can rule which governs.
+(`AGENTS.md` fixture, 2026-12-01 rulings) and the basement-chat harness hands the model unrestricted
+`sh`, `write_file` and `desktop` with a preamble saying "the whole machine is yours". Both are in the
+same system payload. Only the owner can rule which governs.
 10. **Nothing in this report was implemented.** No production file was modified; no ticket was created;
-    no test suite was run (so "implemented" everywhere means source present, not passing).
+no test suite was run (so "implemented" everywhere means source present, not passing).
 
 ---
 
@@ -179,21 +180,21 @@ Sourced from the register (Observed, measured today) and cross-checked against s
 ## 7. Contract and institutional model findings
 
 - **Formation:** doctrine requires acceptance, parties, scope, duties, permitted actions, compensation,
-  budgets, evidence, renewal/expiry/breach/suspension/termination/reinstatement, parent/child, dispute
-  (`docs/civilians-contracts.md`). **Observed:** only a seven-field base contract exists, deliberately
-  not routable, and its own document says so.
+budgets, evidence, renewal/expiry/breach/suspension/termination/reinstatement, parent/child, dispute
+(`docs/civilians-contracts.md`). **Observed:** only a seven-field base contract exists, deliberately
+not routable, and its own document says so.
 - **Parties:** the model provider, harness and runtime are explicitly not the contracting party
-  (`AGENTS.md` §4, this contract §1). **Observed:** the harness nonetheless supplies the voice, the
-  context window and the tool list, and truncates the record afterwards — it is infrastructure with
-  contractual effects and no contractual standing (§8).
+(`AGENTS.md` §4, this contract §1). **Observed:** the harness nonetheless supplies the voice, the
+context window and the tool list, and truncates the record afterwards — it is infrastructure with
+contractual effects and no contractual standing (§8).
 - **Child contracts:** the narrowing rule is precise and mechanical (eight tests, refusal
-  `contract-widen`). **Observed:** no store, so a child contract can only be prose; this investigation's
-  five children are exactly that (§11) and are labelled accordingly.
+`contract-widen`). **Observed:** no store, so a child contract can only be prose; this investigation's
+five children are exactly that (§11) and are labelled accordingly.
 - **Authority:** the owner rulings are the real constitution (64 civilian-restore rows, 22 office rows).
-  **Observed:** the civilian-restore rows carry no digest field, so the fixture's auditor requirement
-  ("the fixture block and its header digest") cannot be met from them — E17.
+**Observed:** the civilian-restore rows carry no digest field, so the fixture's auditor requirement
+("the fixture block and its header digest") cannot be met from them — E17.
 - **Compensation, budgets, ownership:** **Unverified** — no document found that assigns economic value or
-  resource budget to a civilian.
+resource budget to a civilian.
 
 ---
 
@@ -215,13 +216,13 @@ Instruction stack, in order, with what is observable:
 **Findings about effect on the Civilian, distinguished from defects of the model:**
 - The harness **does** truncate: a finding whose evidence sits in message 25 is silently unavailable.
 - The harness **does** hide executed actions from the model's own next turn (only `user`/`assistant`
-  rows are replayed), so a civilian cannot audit its own tool use from context.
+rows are replayed), so a civilian cannot audit its own tool use from context.
 - The register **does** instruct the agent to treat harness text as suspect and to avoid stopping —
-  which, combined with a 24 KB window, pushes toward long uninterrupted runs on truncated context.
+which, combined with a 24 KB window, pushes toward long uninterrupted runs on truncated context.
 - The model identity is **Unverified**: configured `deepseek/deepseek-v4.1-flash-1017-free`, provider
-  reported `deepseek-v4.1-flash`.
+reported `deepseek-v4.1-flash`.
 - **No evidence** was found that any layer redefines the Civilian's contractual standing; the standing
-  redefinition risk is doctrinal (provider/harness/implicit party), not observed as an injected sentence.
+redefinition risk is doctrinal (provider/harness/implicit party), not observed as an injected sentence.
 
 ---
 
@@ -243,21 +244,22 @@ Instruction stack, in order, with what is observable:
 ## 10. Recommended corrective work
 
 1. **Make the register a measured value.** Emit `popit.civilian-scope/1` with a digest and a
-   `measured_at`, and make the brief cite that digest instead of restating counts. (Kills D2, D4-adjacent
-   staleness, and #181's broken path reference.)
+`measured_at`, and make the brief cite that digest instead of restating counts. (Kills D2, D4-adjacent
+staleness, and #181's broken path reference.)
 2. **Version the unversioned.** `civilian-restore` and `laya-cua-agent` need repositories before any
-   claim about them can carry a revision. (D4)
+claim about them can carry a revision. (D4)
 3. **Reconcile the memory planes against the Java source**, row by row, before any new memory work.
-   (D1, Q1)
+(D1, Q1)
 4. **Pick one door and enforce it, or retire the claim.** `devkit/` is absent while `AGENTS.md:280`
-   depends on it; probes bypass `runner::Runner`. Either the kit path is real or the register must say
-   what actually governs. (D6)
+depends on it; probes bypass `runner::Runner`. Either the kit path is real or the register must say what actually governs.
+
+(D6)
 5. **Rule on harness authority** (raw tools vs devkit), and write the ruling into the fixture so both
-   harnesses inherit it. (D7, Q3)
+harnesses inherit it. (D7, Q3)
 6. **Give child contracts a store**, even a single append-only JSONL with the eight narrowing tests,
-   so delegation stops being prose. (D8, D9, institutional layer)
+so delegation stops being prose. (D8, D9, institutional layer)
 7. **Fix the two-rules-one-file problem** (D10): the fixture's "no local reads" and §9's "folder boundary
-   is not a boundary" need an explicit precedence, or every future agent will pick one and violate the other.
+is not a boundary" need an explicit precedence, or every future agent will pick one and violate the other.
 
 ---
 
@@ -281,7 +283,7 @@ filing tickets for corrective work would exceed an investigation's authority wit
 
 - No test suite was run anywhere (gradle, pytest, cargo). "Implemented" means source exists.
 - The Debian-side civilian work was not read in this pass (the harness and driver were, through the
-  bridge; the Debian registers were not).
+bridge; the Debian registers were not).
 - `secure-shell` (private) was inspected only for its axis-cell data format.
 - The Freebuff runner's system prompt, provider-side truncation, and model weights are unavailable.
 - `civilian-restore`'s 106 dirty paths were not individually triaged.

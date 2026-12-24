@@ -4,9 +4,9 @@ This folder is evidence, not authority. Every ledger row says so. It records wha
 `sha256:9af242676e66bcc6894bfaa3d34e3f088d32b5a0cd1ff263116549a15463cbc6` answered,
 what the audit read outside the devkit, and what those readings found.
 
-Two writers share this tree. Lattice owns `src/mcp.rs`, `src/agents.rs`, `src/main.rs`, `README.md`,
-`.mcp.json` and `runlogs-mcp.txt`; Buffy owns this folder and the two audit documents. The split is
-in `claims.json`, the rules in `COORDINATION.md`, and the queue in `handoff.jsonl`.
+Two writers share this tree. Lattice owns `src/mcp.rs`, `src/agents.rs`, `src/main.rs`, `README.md`, `.mcp.json` and `runlogs-mcp.txt`; Buffy owns this folder and the two audit documents.
+
+The split is in `claims.json`, the rules in `COORDINATION.md`, and the queue in `handoff.jsonl`.
 
 ## The measured state (run 4)
 
@@ -28,12 +28,9 @@ The ten modules are `agents`, `contour`, `cursor`, `envelope`, `main`, `manifest
 
 ## What the run proves
 
-The surface answers, and every act it performs is a receipt. `initialize` agrees on protocol
-`2024-11-05`, `tools/list` returns five tools, and `contour`, `stack`, `selftest`, `audit` and three
-`judge` calls each return an `evidence_digest` (`blake3:…`). Two judges refuse by name
-(`python-shell-refused`, `act-not-ticketed`) and one allows a typed ticketed act (`held: true`). The
-`selftest` tool and the CLI agree at 55/55. `audit` reports the ten modules and names the largest gap:
-the family authority model.
+The surface answers, and every act it performs is a receipt. `initialize` agrees on protocol `2024-11-05`, `tools/list` returns five tools, and `contour`, `stack`, `selftest`, `audit` and three `judge` calls each return an `evidence_digest` (`blake3:…`). Two judges refuse by name (`python-shell-refused`, `act-not-ticketed`) and one allows a typed ticketed act (`held: true`).
+
+The `selftest` tool and the CLI agree at 55/55. `audit` reports the ten modules and names the largest gap: the family authority model.
 
 The generated file works and is connection-scoped. `AGENTS.md` is written on `initialize`, carries the
 fixture bones, five tools and four facts read from the binary, states a real header digest, and is
@@ -44,50 +41,42 @@ removed when stdin closes — for one session. The two-writer section below is w
 Closed at run 4:
 
 - **`stdout-not-json`.** The human line `generated AGENTS.md while connected` was on stdout at run 3
-  (`archived/mcp-transcript-run3.jsonl` line 1). At run 4 it is on stderr, and `stray.txt` is empty:
-  stdout holds ten JSON-RPC messages and nothing else.
+(`archived/mcp-transcript-run3.jsonl` line 1). At run 4 it is on stderr, and `stray.txt` is empty:
+stdout holds ten JSON-RPC messages and nothing else.
 - **`header-digest-pending`.** The generated file at run 3 stated `**Header digest:** blake3:pending`.
-  At run 4 it states `blake3:4f386bf2…`.
+At run 4 it states `blake3:4f386bf2…`.
 
 Open, in the surface:
 
 - **`tool-unknown-no-evidence-digest`.** The unknown-tool refusal is the only result without an
-  `evidence_digest`, so by the surface's own rule it is not evidence.
+`evidence_digest`, so by the surface's own rule it is not evidence.
 
 Open, in the nvbridge project:
 
 - **`nvbridge-gates-disagree`.** `projects/nvbridge/reports/gates.json` records gate 3 as `not-run`
-  and so 2 of 4 held, while `reports/gate3-present.json` records `run.held: true` with 17 frames and
-  `README.md` leads with "Three of four gates held".
+and so 2 of 4 held, while `reports/gate3-present.json` records `run.held: true` with 17 frames and
+`README.md` leads with "Three of four gates held".
 - **`nvbridge-gate4-understated`.** The same aggregate records gate 4 as `not-run`; the receipt
-  `reports/gate4-blocked.json` records `blocked-by-driver-api-level`, which is a completed result and
-  a different claim.
+`reports/gate4-blocked.json` records `blocked-by-driver-api-level`, which is a completed result and
+a different claim.
 
 Open, across the two:
 
 - **`devkit-borrows-nvbridge-numbers`.** `src/stack.rs` states `3/4 gates`, `9.7 MB` and `17 frames`
-  as constants and names no receipt. Every number is nvbridge's, and nvbridge's own aggregate
-  disagrees with the gate count.
+as constants and names no receipt. Every number is nvbridge's, and nvbridge's own aggregate
+disagrees with the gate count.
 - **`mcp-no-signed-loopback-transport`.** `src/mcp.rs` has zero socket calls and zero signing calls,
-  advertises `tools.listChanged: false` only, and has no session registry.
+advertises `tools.listChanged: false` only, and has no session registry.
 - **`concurrent-sessions-destroy-a-live-claim`.** Two sessions, two tokens, one path; the first to
-  exit removes the file the second is still using, because `revoke` never reads the token.
+exit removes the file the second is still using, because `revoke` never reads the token.
 
 All were handed to Lattice and to the nvbridge owners in `handoff.jsonl`. None was edited here.
 
 ## The nvbridge work
 
-`projects/nvbridge` is a sibling of `QuixiAI/nvdriver`: a Mesa 25.0.7 Dzn build inside WSL2 that
-renders through Vulkan-on-D3D12 to a physical RTX 2070 SUPER. Measured in its own receipts: a
-9,727,160-byte `libvulkan_dzn.so`, a physical adapter at `apiVersion 1.2.305`, an XCB swapchain with
-four present modes and 17 frames measured by `probes/dzn_swapchain.c` (which prints every `VkResult`
-rather than inferring from `vkcube`'s exit code), and gate 4 blocked because five Vulkan 1.3 and ray
-tracing entry points are absent, measured by `probes/dzn_capability.c` (which calls `dlsym` for each).
-The project's own aggregate disagrees with its receipts: `reports/gates.json` records gate 3 and gate 4
-as not-run while `gate3-present.json` records gate 3 held and `gate4-blocked.json` records gate 4
-blocked, and `gate3-present.json:25` carries a stale gate-4 not-run field of its own — three artifacts
-against one. `nvbridge-claims.txt` holds the excerpts, `nvbridge-digests.txt` holds the file digests,
-and `nvbridge-in-devkit.txt` holds what the devkit says about it.
+`projects/nvbridge` is a sibling of `QuixiAI/nvdriver`: a Mesa 25.0.7 Dzn build inside WSL2 that renders through Vulkan-on-D3D12 to a physical RTX 2070 SUPER. Measured in its own receipts: a 9,727,160-byte `libvulkan_dzn.so`, a physical adapter at `apiVersion 1.2.305`, an XCB swapchain with four present modes and 17 frames measured by `probes/dzn_swapchain.c` (which prints every `VkResult` rather than inferring from `vkcube`'s exit code), and gate 4 blocked because five Vulkan 1.3 and ray tracing entry points are absent, measured by `probes/dzn_capability.c` (which calls `dlsym` for each). The project's own aggregate disagrees with its receipts: `reports/gates.json` records gate 3 and gate 4 as not-run while `gate3-present.json` records gate 3 held and `gate4-blocked.json` records gate 4 blocked, and `gate3-present.json:25` carries a stale gate-4 not-run field of its own — three artifacts against one.
+
+`nvbridge-claims.txt` holds the excerpts, `nvbridge-digests.txt` holds the file digests, and `nvbridge-in-devkit.txt` holds what the devkit says about it.
 
 The devkit does not call it, and cannot: `rendersystemvulkan.dll` is a Windows PE and Dzn is a Linux
 `.so` inside WSL. The join `Shokado SPIR-V -> nvbridge renderer` is `NotJoined` for that reason. The

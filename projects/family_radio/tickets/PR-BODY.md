@@ -38,23 +38,22 @@ appending a competing row, with a bounded wait that refuses `ledger-lock-timeout
 | `act-ledger-head-moved` | it names a ledger head that has moved |
 | `act-mutating-tool-unknown` | a writing handler is not declared in `MUTATING` |
 
-This is the interlock that `civilian-restore/probes/session_account.py` audits *after* the fact. A
-signature proves who asked; this attests that the kit performed the act, which is the question a
-devkit gate has to answer. Dual signatures stay where the family already requires them — surfaces and
-star records.
+This is the interlock that `civilian-restore/probes/session_account.py` audits *after* the fact. A signature proves who asked; this attests that the kit performed the act, which is the question a devkit gate has to answer.
+
+Dual signatures stay where the family already requires them — surfaces and star records.
 
 ## Three modules that were never committed
 
 `main` tracks nine entries in `tools/cua_devkit/`; the machine runs ten, and the office pin has twelve.
 Three modules that the rest of the kit imports were **not in git at all**:
 
-    ledger.py   11052 bytes
-    surface.py   6771 bytes
-    debian.py    5983 bytes
+ledger.py   11052 bytes
+surface.py   6771 bytes
+debian.py    5983 bytes
 
-`main`'s `dispatch.py` does `from . import surface`, so **a fresh clone of popit-shell could not import
-its own devkit**. They are added here byte-for-byte as they run on the machine, verified by per-piece
-and whole-file sha256 against the machine's own digests. No reformatting.
+`main`'s `dispatch.py` does `from . import surface`, so **a fresh clone of popit-shell could not import its own devkit**. They are added here byte-for-byte as they run on the machine, verified by per-piece and whole-file sha256 against the machine's own digests.
+
+No reformatting.
 
 Reconciling `main`'s older `dispatch.py` against the machine copy is a **separate diff** and is
 deliberately not mixed in here.
@@ -77,9 +76,9 @@ The branch was wrong three times, each caught by a measurement rather than a rev
 
 1. the first push carried the **unpatched** source — `record_uses_lock: False`;
 2. then the test could not collect, because it imported `dispatch` top-level while `dispatch.py` uses
-   `from . import surface`;
+`from . import surface`;
 3. then the module-transfer step **overwrote** the patched files with the pristine machine copies,
-   putting the fix back to zero.
+putting the fix back to zero.
 
 Each is fixed and re-verified. The commits are force-pushed rather than prettied, because a clean
 history that hides three failures is worse evidence than an ugly one that shows them.
@@ -88,4 +87,4 @@ history that hides three failures is worse evidence than an ugly one that shows 
 
 - `dispatch.py` on `main` has diverged from the machine copy; reconciling them is its own diff.
 - `heredoc_audit.py` does not exist in `popit-shell/tools/`; the office's own heredoc scan stood in
-  for it and that substitution is recorded.
+for it and that substitution is recorded.

@@ -1,15 +1,14 @@
 # Family register audit, 2026-12-11
 
-**Audit class:** exhaustive register, ledger and owner-authority audit.
-**Agent:** Buffy, a civilian orchestrating agent. Ala is the owner and is not in this chat.
-**Ticket:** `T-REG-0014@systems_orchestration_manager` and the read tickets named in the evidence.
-**Registers edited:** none. This turn is audit and report only.
+**Audit class:** exhaustive register, ledger and owner-authority audit. **Agent:** Buffy, a civilian orchestrating agent. Ala is the owner and is not in this chat.
+
+**Ticket:** `T-REG-0014@systems_orchestration_manager` and the read tickets named in the evidence. **Registers edited:** none. This turn is audit and report only.
 
 ## The instruction, and where it came from
 
-The instruction arrived through another agent, Buffy, and not from Ala in this chat. It is quoted as
-`owner_verbatim` below. Its provenance is `relayed-by-buffy`. It is not yet verified against a
-registered owner row.
+The instruction arrived through another agent, Buffy, and not from Ala in this chat. It is quoted as `owner_verbatim` below. Its provenance is `relayed-by-buffy`.
+
+It is not yet verified against a registered owner row.
 
 ```
 owner_verbatim:
@@ -60,32 +59,29 @@ Every check is stated as held or refused, with its evidence.
 
 ### Check 1, the fixture digest
 
-`AGENTS.md` line 1 is `family-permanent-fixture:begin`. The door read returns 53735 bytes, 501 lines
-and digest `blake3:7f2f513357162261f99c2eabc9b556317545045d48f1af3ccd06f5edcd7974da`.
-The fixture declares header digest `blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4`.
-Recomputed from the block, with the digest line blanked as the office's own probes do, the block
-digest is `blake3:b212e42554b5510de3d78a6227ae901b81419113c749484f98315e9492459345`.
+`AGENTS.md` line 1 is `family-permanent-fixture:begin`. The door read returns 53735 bytes, 501 lines and digest `blake3:7f2f513357162261f99c2eabc9b556317545045d48f1af3ccd06f5edcd7974da`. The fixture declares header digest `blake3:c607201fd7a75e55d12ed2e5a114527cc313b44ca8bf0aa0aeee6718608fabf4`.
 
-The declared digest does not match the block. The two digests do not match. Check 1 is refused and
-the fixture is not described as verified. I did not stop the other checks, because contract clause 18
-forbids replacing the exhaustive audit with a partial sample.
+Recomputed from the block, with the digest line blanked as the office's own probes do, the block digest is `blake3:b212e42554b5510de3d78a6227ae901b81419113c749484f98315e9492459345`.
 
-Across the family, **58** `AGENTS.md` files carry the fixture. **3** reproduce their stated digest.
-**55** do not. The three that hold are `runlogs/publish` snapshots. Every live register is stale.
+The declared digest does not match the block. The two digests do not match. Check 1 is refused and the fixture is not described as verified.
+
+I did not stop the other checks, because contract clause 18 forbids replacing the exhaustive audit with a partial sample.
+
+Across the family, **58** `AGENTS.md` files carry the fixture. **3** reproduce their stated digest. **55** do not.
+
+The three that hold are `runlogs/publish` snapshots. Every live register is stale.
 
 ### Check 2, the roster
 
-The scope file declares 60 roots: 57 on this desktop and 3 on the Debian machine.
-The 57 local roots were read. The 3 Debian roots are named and refused, not dropped:
-`debian-popit-shell`, `debian-cua-devkit`, `debian-popit-driver`. No carrier was reached from this
-host, so the audit does not claim their state.
+The scope file declares 60 roots: 57 on this desktop and 3 on the Debian machine. The 57 local roots were read. The 3 Debian roots are named and refused, not dropped: `debian-popit-shell`, `debian-cua-devkit`, `debian-popit-driver`.
+
+No carrier was reached from this host, so the audit does not claim their state.
 
 ### Check 4, transport
 
-`devkit-example verify` reports `plain-loopback, not tls: frames are signed but the channel is not
-encrypted`, and the whole run exits 1 with `6 page(s), 6 refused; 169/182 selftest rows held,
-13 refused`. That is a refusal by the family's own definition of `bare-http-surface`. Evidence:
-`evidence/2026-12-11-door-verify.txt`, digest `blake3:33e000dd04e13688f4bce09f3d6dafdf1c0371b1cfc69bcf4196a026f51aea2d`.
+`devkit-example verify` reports `plain-loopback, not tls: frames are signed but the channel is not encrypted`, and the whole run exits 1 with `6 page(s), 6 refused; 169/182 selftest rows held, 13 refused`. That is a refusal by the family's own definition of `bare-http-surface`.
+
+Evidence: `evidence/2026-12-11-door-verify.txt`, digest `blake3:33e000dd04e13688f4bce09f3d6dafdf1c0371b1cfc69bcf4196a026f51aea2d`.
 
 ## 3. Inventory, all registers and ledgers
 
@@ -107,14 +103,15 @@ No file was sampled and no project was skipped.
 | contracts | 2 | 1 | the game contract and this legal baseline |
 | **Total** | **3540** | 57 | |
 
-Expected, for the four classes clause 3 names per project: 60 fixtures, 60 authority registers,
-60 ledgers, 60 evidence registers, or 240 rows. Found: 58 fixtures, 362 authority registers, 138
-ledgers and 1327 evidence registers. Authority registers exist in only 12 of 60 projects.
+Expected, for the four classes clause 3 names per project: 60 fixtures, 60 authority registers, 60 ledgers, 60 evidence registers, or 240 rows. Found: 58 fixtures, 362 authority registers, 138 ledgers and 1327 evidence registers. Authority registers exist in only 12 of 60 projects.
+
 Ledgers exist in only 19 of 60. No project has all four.
 
-Row rules. 602 registers declare a schema. 2938 declare none. 27 registers name a writer in a row
-field. 3513 name no writer. **0** registers appear in a manifest, because the family has no register
-manifest. Clause 3 requires one:
+Row rules. 602 registers declare a schema. 2938 declare none.
+
+27 registers name a writer in a row field. 3513 name no writer. **0** registers appear in a manifest, because the family has no register manifest.
+
+Clause 3 requires one:
 
 > "The project must retain a manifest identifying the exact versions of its governing documents."
 
@@ -163,12 +160,11 @@ that names the owner. Clause 46 refuses that:
 > "The Agent must not silently turn a recommendation into a legal obligation or a hypothesis into
 > project canon."
 
-Row shape is not one register. Two shapes dominate. The signed collision shape carries `schema`,
-`at`, `kind`, `code`, `authority`, `owner_verbatim`, `what_the_session_did`,
-`the_instruction_the_fixture_repeats`, `signers`, `signatures` and `signed_claim_digest`. The plain
-shape carries `date`, `code`, `what`, `evidence` and `instruction`. The plain shape has no owner
-field, no source and no signature. Newest rows use the plain shape. The office row dated 2026-12-11
-is a plain row.
+Row shape is not one register. Two shapes dominate. The signed collision shape carries `schema`, `at`, `kind`, `code`, `authority`, `owner_verbatim`, `what_the_session_did`, `the_instruction_the_fixture_repeats`, `signers`, `signatures` and `signed_claim_digest`.
+
+The plain shape carries `date`, `code`, `what`, `evidence` and `instruction`. The plain shape has no owner field, no source and no signature. Newest rows use the plain shape.
+
+The office row dated 2026-12-11 is a plain row.
 
 ## 5. Durability, every statement of Ala that could be lost
 
@@ -184,17 +180,17 @@ authority row, every `AGENTS.md` and the contract.
 | `.cloud-attachments/8cc76c992b8c38fbea2ff8c8870f313d39ba305cd401ec1dd296b2cb31130761.txt` | "Resident Evil Village: Our Approach to Game Design, Art Direction, and Graphics" | a title, not a statement, kept only because the extractor cannot see a speaker |
 | `prompts/2026-12-01-buffy-commons-mission.md` | "buffy also needs a mission prompt for connecting to the call like you have with mcp and staying connected so you me buffy and qwen can all work together." | owner words relayed in a prompt, no register row |
 
-**The larger risk is not these three.** 169 owner rows hold verbatim words with no source. Those
-rows survive, but the turn behind each one does not. The words can be checked for text and not for
-provenance. Clause 41 is the rule they break:
+**The larger risk is not these three.** 169 owner rows hold verbatim words with no source. Those rows survive, but the turn behind each one does not. The words can be checked for text and not for provenance.
+
+Clause 41 is the rule they break:
 
 > "Authority defines what is permitted. Evidence establishes what happened."
 
 > "A model-generated summary does not become an authority merely because it is repeated."
 
-Every owner statement quoted inside `AGENTS.md` prose has the same defect. It is recoverable as
-prose. It is not recoverable as an authority row with a date and a source. A statement in a chat
-with no row is lost when the chat is lost. A statement in a row with no source is only half kept.
+Every owner statement quoted inside `AGENTS.md` prose has the same defect. It is recoverable as prose. It is not recoverable as an authority row with a date and a source.
+
+A statement in a chat with no row is lost when the chat is lost. A statement in a row with no source is only half kept.
 
 ## 6. The fix pattern, per row type
 
@@ -229,7 +225,7 @@ Clause 18 names the failure this audit avoids:
 5. `owner-statement-unsourced`. 169 of 193 owner rows carry no source.
 6. `bare-http-surface`. The door's own verify reports plain loopback, not TLS.
 7. `read-outside-devkit`. This session read 6 files with a shell or the editor for output
-   filtering. Each is named here and not hidden. No register was written.
+filtering. Each is named here and not hidden. No register was written.
 
 This turn may not edit a register. The seven rows above are therefore recorded in this report and
 not in `logs/authority`. That is a limit of the turn, not a decision about the rule.
@@ -240,7 +236,7 @@ not in `logs/authority`. That is a limit of the turn, not a decision about the r
 2. The desktop chat stores under the user profile were not read. They are outside the declared roots.
 3. The quote extractor sees text inside quotes, not a speaker. It cannot prove who said a span.
 4. The sweep reads register-bearing subtrees, not every source file in a game tree. The rule is
-   stated in section 3, so the set is reproducible.
+stated in section 3, so the set is reproducible.
 5. A digest mismatch is reported as refused. It is not repaired here.
 
 ## 9. Evidence

@@ -26,9 +26,9 @@ commit does not carry the arms as a diff of their own.
 What was still missing, and is landed here:
 
 - `window` was not in `VERBS`, so the refusal message listed 26 verbs and left out the one verb that
-  opens the surface. It is 28 now (`window`, and `scan` for the instrument below).
+opens the surface. It is 28 now (`window`, and `scan` for the instrument below).
 - The ticket the fault belongs to, `tickets/T-FORGE-BRIDGE-0001-forge-bridge.md`, was on disk and
-  untracked.
+untracked.
 
 Diff stat of the commit that carries the arms:
 
@@ -83,11 +83,9 @@ held      the-window-scan-reads-code-only    a comment and a string carrying the
 
 ## 3. What the scan cannot do
 
-It is not a parser. It does not know a raw string `r#"…"#` from code that follows one, and it does not
-know a macro that builds the call from parts (`concat!`, `format!` into a `Command`). A real token
-stream needs `syn` or `proc_macro2`, which this crate does not carry; the scan would then read the AST
-instead of the text. Until then the row states what it measured, and the needle it looks for is the
-literal call.
+It is not a parser. It does not know a raw string `r#"…"#` from code that follows one, and it does not know a macro that builds the call from parts (`concat!`, `format!` into a `Command`). A real token stream needs `syn` or `proc_macro2`, which this crate does not carry;
+
+the scan would then read the AST instead of the text. Until then the row states what it measured, and the needle it looks for is the literal call.
 
 ## 4. Selftest counts
 

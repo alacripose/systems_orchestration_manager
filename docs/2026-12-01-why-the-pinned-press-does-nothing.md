@@ -62,14 +62,14 @@ has been about.
 ## The honest options, none of them done yet
 
 1. **Press native controls only.** The driver works on native Win32/UIA controls. A press target
-   chosen from a native application would actually respond. The body's `CONTROL_ROLES` filter should
-   prefer a target whose host is not a web view.
+chosen from a native application would actually respond. The body's `CONTROL_ROLES` filter should
+prefer a target whose host is not a web view.
 2. **Give the desk a native control to press.** The toast could expose one real Win32 button whose
-   handler the process already owns, so the body's press lands on something that responds. This
-   needs a decision about the desk's own UI, not a driver change.
+handler the process already owns, so the body's press lands on something that responds. This
+needs a decision about the desk's own UI, not a driver change.
 3. **Drive the page through its own API.** The desk already has authenticated HTTP routes for the
-   things those buttons do. A body pressing a web control could call the route instead — but that is
-   an HTTP act, not a press, and should not be reported as one.
+things those buttons do. A body pressing a web control could call the route instead — but that is
+an HTTP act, not a press, and should not be reported as one.
 
 Option 1 is the smallest honest step: measure whether a press on a **native** control changes state,
 using the same instrument that produced `dispatched-no-state-change` here. Until that is measured,
@@ -93,11 +93,9 @@ Every body window is exactly `WIDTH` by `HEIGHT`, so geometry identifies them wi
 cross-process bookkeeping. Control counts are remembered from the previous walk, and a cold start
 walks the first few candidates rather than trusting an app name.
 
-**A false positive was found and retracted.** `body_target_press.py` first reported
-`effect_observed=True` for a press on `Popit agent toast · Debian LXDE`, with the reason
-`state ['Clock 7:19 PM 12/1/2026']`. It had compared **every** control on the window before and
-after, so a taskbar clock ticking over registered as the press's effect. Comparing only the pressed
-control gives `effect_observed=False`. The clock is not evidence about a button.
+**A false positive was found and retracted.** `body_target_press.py` first reported `effect_observed=True` for a press on `Popit agent toast · Debian LXDE`, with the reason `state ['Clock 7:19 PM 12/1/2026']`. It had compared **every** control on the window before and after, so a taskbar clock ticking over registered as the press's effect. Comparing only the pressed control gives `effect_observed=False`.
+
+The clock is not evidence about a button.
 
 **And a fourth instrument failed for the same class of reason.** Reading a taskbar button's z-order
 change requires `z_index`; the probe looked for a key named `z`, which the driver does not emit, so
@@ -107,9 +105,9 @@ never made. Corrected, pressing explorer's taskbar controls through the lane ret
 
 ## Third finding: foreground delivery is not available in this driver build
 
-`body_route_check.py` pressed a control and got `route: synthetic_events`; a later run of the same
-probe through the lane's `--delivery foreground` returned `route: global_input`. Both readings said a
-route had delivered input. Neither could be true, because the pointer never moved:
+`body_route_check.py` pressed a control and got `route: synthetic_events`; a later run of the same probe through the lane's `--delivery foreground` returned `route: global_input`. Both readings said a route had delivered input.
+
+Neither could be true, because the pointer never moved:
 
 ```
 get_cursor_position before move_cursor: {x: 1583, y: 353}
@@ -145,11 +143,11 @@ agree: the press did not reach the page's handler.
 Two bugs had to be fixed before that press was even attempted, and both produced false negatives:
 
 - `--delivery global_input` was rejected by the CLI, which accepts `background`/`foreground`. The
-  route name and the mode name are different words for different things, and passing one where the
-  other belongs made every press fail with `route: None`.
+route name and the mode name are different words for different things, and passing one where the
+other belongs made every press fail with `route: None`.
 - An exact name compare failed for `Buffy · +1 (555) 502-9803`: the middle dot does not survive the
-  command line unchanged, so the lane reported `element-not-in-current-tree` with 25 candidates
-  present and the control among them. The match is now a substring in either direction.
+command line unchanged, so the lane reported `element-not-in-current-tree` with 25 candidates
+present and the control among them. The match is now a substring in either direction.
 
 ## Fifth: the driver already had a verifier, and it classifies the desk as untrusted itself
 
@@ -240,13 +238,13 @@ explorer.exe                  22     18 False    False False
 Three caveats, each measured rather than assumed:
 
 - **The census is not stable run to run.** `DeepSeek Harness.exe` came back `trusted: True` on one run
-  and `False` on the next with the same 163 elements. The driver's verifier is not deterministic here,
-  so a single `satisfied` is a sample, not a verdict.
+and `False` on the next with the same 163 elements. The driver's verifier is not deterministic here,
+so a single `satisfied` is a sample, not a verdict.
 - **Window-level trust means nothing.** `{"window": {"exists": true}}` is satisfied for every window on
-  this desktop, including the desk the driver calls `untrusted_source` by element. Trust has to be
-  asked of an element.
+this desktop, including the desk the driver calls `untrusted_source` by element. Trust has to be
+asked of an element.
 - **`can_act` is therefore an upper bound**, not a promise: it says a window plausibly holds controls
-  an invoke could drive, not that any of them respond.
+an invoke could drive, not that any of them respond.
 
 Pressing in the window that survived all of that produced two more false positives:
 
@@ -262,19 +260,19 @@ own state staying present and changing, and that has not been observed once.
 ## What stands, after all of that
 
 - **Proven:** a press through the civilian driver lane changes the machine on a native window
-  control. `Minimize` on Edge went `minimized false -> true`, bounds `1180x1032 -> 56x21`. The act
-  route is real.
+control. `Minimize` on Edge went `minimized false -> true`, bounds `1180x1032 -> 56x21`. The act
+route is real.
 - **Proven:** every control on the desk surface is inert to injected events, for the stated reason.
 - **Proven:** the desk's own archive wrote no row for a press that reported `pressed: true`, so the
-  negative does not rest on a widget field.
+negative does not rest on a widget field.
 - **Proven:** the body now targets a native, control-rich window instead of the desk.
 - **Proven:** the driver's own verifier returns `satisfied` on native windows and
-  `unknown/untrusted_source` on the desk, so the untrusted-tree conclusion is the tool's, not only
-  mine.
+`unknown/untrusted_source` on the desk, so the untrusted-tree conclusion is the tool's, not only
+mine.
 - **Proven:** the verifier can say yes — satisfied for a present element, not satisfied for an absent
-  one — so its refusals carry weight.
+one — so its refusals carry weight.
 - **Not proven:** that a press inside the body's current target changes the machine. `explorer.exe`
-  taskbar buttons are 18 invokable, and the driver returns `stability_unproven` for them.
+taskbar buttons are 18 invokable, and the driver returns `stability_unproven` for them.
 
 ## Evidence paths
 
@@ -291,4 +289,3 @@ own state staying present and changing, and that has not been observed once.
 - `probes/body_target_press.py` → `body-target-press.json`
 - `probes/taskbar_press.py` → `taskbar-press.json`
 - `probes/native_window_press.py` → `native-window-press.json`
-
