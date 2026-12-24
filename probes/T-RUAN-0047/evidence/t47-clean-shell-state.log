@@ -1,0 +1,7 @@
+/f/Documents/systems_orchestration_manager/tickets
+PATH=/usr/bin:/c/Windows/system32:/c/Windows
+git_entry=absent
+build_entry=absent
+git_in_path=absent
+cargo_in_path=absent
+node_in_path=absent

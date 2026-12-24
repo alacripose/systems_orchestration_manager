@@ -1,0 +1,10 @@
+{
+  "code": "program-digest-current",
+  "digest": "blake3:3b335189804fb4a5685d872746e7ff0995f080120ddb12f580d11882251748dd",
+  "held": true,
+  "path": "C:/Program Files/GitHub CLI/gh.exe",
+  "refusal": null,
+  "table": "F:/Documents/systems_orchestration_manager/orchestration-devkit/scope/programs.json",
+  "table_digest": "blake3:ce67457d72fcfe1db01233f48de379ec80c6e16f8946db8801f64afe3ed981a0",
+  "ticket": "T-RUAN-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

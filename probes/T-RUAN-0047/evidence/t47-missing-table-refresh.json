@@ -1,0 +1,9 @@
+{
+  "detail": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\no-such-program-table-t47.json: The system cannot find the file specified. (os error 2)",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "program-table-unreadable",
+  "returned_bytes": 141,
+  "total_bytes": 141,
+  "truncated": false
+}

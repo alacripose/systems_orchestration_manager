@@ -1,0 +1,9 @@
+{
+  "detail": "no row for curl.exe under systems_orchestration_manager",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "program-row-absent",
+  "returned_bytes": 55,
+  "total_bytes": 55,
+  "truncated": false
+}

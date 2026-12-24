@@ -1,0 +1,4 @@
+desk-door blake3:ad718ba74c03fa58e845c7413d2f5b973403fbb0c41128af6d55dcc227ff3d94
+streaming surface on 127.0.0.1:8742 session_id=ruan-t47-2026-12-24-stream (plain-loopback, not tls: frames are signed but the channel is not encrypted; signed frames; ttl 30000ms)
+TLS desk on 192.168.0.2:8842 session_id=ruan-t47-2026-12-24-stream (encrypted; signed frames; a peer with no family certificate is refused by name)
+stream-idle: no peer connected inside 30000ms; the desk is waiting and says so
