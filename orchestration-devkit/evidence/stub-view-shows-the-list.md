@@ -18,7 +18,7 @@ opposite of "a stub view so I can select a file to load".
         .unwrap_or_else(|| root.join("-- no .swf found --"));
 
 So the file list was never on screen when it mattered most. Measured before the fix: launching with a folder argument started
-a **108-frame** movie (`0a1a91b5`) and the list never appeared.
+a **108-frame** movie (`0a1a91b5`). The list never appeared.
 
 After: `path` is empty when nothing was named, `opened` is `None`, the list is the view, and **0 frames are painted**.
 

@@ -51,7 +51,7 @@ The model's own words, stored as assistant row 746 at 03:16:53Z:
 > before I answer I'll check whether the upload landed on disk where I could at least confirm and process it.
 
 Row 753 at 04:08:39Z repeats it: *"this harness gives me shell, not eyes"*. Row 760 at 04:10:28Z: *"the model
-I'm running as here has no vision — qwen3:4b is text-only — so pulling moondream is the only way for me to
+I'm running as here has no vision — qwen3:4b is text-only —. So pulling moondream is the only way for me to
 actually look at your tub rather than guess."*
 
 ## The picture path that did work, and it is the model's own work, not code

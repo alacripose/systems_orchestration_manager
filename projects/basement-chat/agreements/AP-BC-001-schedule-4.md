@@ -63,7 +63,7 @@ Where a shared component, application factory, component catalogue or establishe
 
 The Civilian must not duplicate a shared component as a bespoke local implementation merely to make a new feature easier to build.
 
-A necessary new component must be implemented through the family’s authorized shared architecture and must preserve the applicable contour.
+A necessary new component must be implemented through the family’s authorized shared architecture. Must preserve the applicable contour.
 
 **2.5 No assumption of design permission**
 

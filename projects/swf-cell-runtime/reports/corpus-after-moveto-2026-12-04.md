@@ -84,4 +84,4 @@ the file.**
 
 The owner says significant but not complete, and the numbers agree — mine reaches 99-100% band coverage like Ruffle but with **17872 colours against Ruffle's 5708**, roughly three times as many. More colours in the same area is not more picture; it is evidence of dithering, double-drawn edges, or fills painted over each other where Ruffle paints one.
 
-That is the next thing to read, and it is a code question about fill order and winding, not a frame measurement.
+That is the next thing to read. It is a code question about fill order and winding, not a frame measurement.

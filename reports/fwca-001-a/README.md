@@ -35,7 +35,7 @@ passes) are the dated appendices; where they disagree with this file, this file 
   The match is the `def serve(...)` signature (`bind: str = "127.0.0.1"`), so the default is read as an
   unnamed bind. The call sites are not the cause.
 - **Signatures** (`signature-absent`): `popit-shell/runlogs/voice/receipts.jsonl` rows carry `digest` and
-  `content_digest`, but no `content_identity`/`blake3` key, so `signature_verdict` refuses at "no BLAKE3
+  `content_digest`, but no `content_identity`/`blake3` key. So `signature_verdict` refuses at "no BLAKE3
   content identity" before the missing signature list is reached.
 - **Office ratchets**: `act-outside-kit` and `project-without-kit-receipts` describe the office's real history
   (files written by the editor, not the kit chain). The missing `devkit/` was restored from its own pin source;

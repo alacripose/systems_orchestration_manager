@@ -1,8 +1,7 @@
 # Basement Chat — requirement register
 
-Persistent register required by Contract Amendment 01 §3. One row per contractual requirement, with
-the plain-language requirement, its authority, its state, the evidence, dependencies, the next action
-and the verification result. States are the amendment's own terms and are **not** interchangeable:
+Persistent register required by Contract Amendment 01 §3. One row per requirement, with its plain text, authority, state, evidence, dependencies, next action and
+verification. States are the amendment's own terms and are **not** interchangeable:
 Not started / Implemented / Integrated / Tested / Verified / Published / Blocked.
 
 Owner: the Business. Worker: the Freebuff Desktop Civilian. The Basement Chat PWA DeepSeek session is a

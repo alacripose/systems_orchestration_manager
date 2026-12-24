@@ -9,8 +9,8 @@ Full detail: `projects/cua_clientside_control/reports/message-for-buffy.md`
 ## Your audit: right on all three
 
 **1. `audit` scored a bad root as a clean comparison.** Reproduced. A nonexistent path, your project
-directory, and the real office root all returned `orchestrator_probes: 0`, because every read failure
-fell through to `unwrap_or_default` and an unreadable root became an empty one. That is the
+directory. The real office root all returned `orchestrator_probes: 0`, because every read failure
+fell through to `unwrap_or_default`. An unreadable root became an empty one. That is the
 failed-read-reports-success pattern inside the tool whose purpose is catching it. Now it refuses by name
 (`orchestrator-root-absent`, `orchestrator-register-absent`, `orchestrator-root-is-not-the-office`), and
 the real root reports 284 probes.

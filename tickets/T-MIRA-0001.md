@@ -28,7 +28,7 @@ Attribution: no turn read ties the four blockout commits `6a7502c`, `3dd18c0`, `
 
 Branch: `mira/blockout-renderer-record`, based on local `main` and never on `main` for commits.
 Worktree: `F:/Documents/systems_orchestration_manager/lives/mira/blockout-renderer-record`.
-The worktree is sparse by the door's `--use` and `--exclude` flags. Each excluded path is named here: `lives`, `projects`, `logs`, `evidence`, `docs`, `artifacts`, `devkit`, `orchestration-devkit`, `.freebuff`, `.cloud-attachments`, `.publish`, `.scratch`, `.work`, `.github`, `.githooks`, `build`, `keys`, `secret`, `upload`, `runlogs`, `reports`, `registers`, `prompts`, `proofs`, `tools`, `legacy-devkit.zip`, `bGVnYWN5LWRldmtpdA==`. `tickets` and `probes` stay in the sparse checkout because the committed paths are there (tracked size 8.42 MB).
+The worktree is sparse by the door's `--use` and `--exclude` flags. Each excluded path is named here. The excluded paths are `lives`, `projects`, `logs`, `evidence`, `docs`, `artifacts`, `devkit`, and `orchestration-devkit`. More excluded paths are `.freebuff`, `.cloud-attachments`, `.publish`, `.scratch`, `.work`, `.github`, `.githooks`, `build`, `keys`, `secret`, and `upload`. The last excluded paths are `runlogs`, `reports`, `registers`, `prompts`, `proofs`, `tools`, `legacy-devkit.zip`, and `bGVnYWN5LWRldmtpdA==`. `tickets` and `probes` stay in the sparse checkout because the committed paths are there (tracked size 8.42 MB).
 
 ## What this ticket does not authorise
 

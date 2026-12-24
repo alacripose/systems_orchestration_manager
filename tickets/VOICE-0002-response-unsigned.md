@@ -1,4 +1,4 @@
-Owner instruction, 2026-12-01: a civilian's line must not be answerable in that civilian's name by anything other than that civilian. Today it is.
+Owner instruction, 2026-12-01. A civilian's line must not be answerable in that civilian's name by anything other than that civilian. Today it is.
 
 ## Measured defect
 

@@ -2,8 +2,8 @@
 
 The door's commit route now takes two identities. `--name` and `--email` name the writer, and the
 author line carries that name. `--carrier` and `--carrier-email` name the carrier, and the committer
-line carries that name. `--author-row` names the row that names the writer, and the route refuses with
-`carrier-without-author-row` when a carrier is named and that row is absent, unreadable, or does not
+line carries that name. `--author-row` names the row that names the writer. The route refuses with
+`carrier-without-author-row` when a carrier is named. That row is absent, unreadable, or does not
 name the writer.
 
 This file is the content of the proof commit. The text below is Nell's own row, copied verbatim.

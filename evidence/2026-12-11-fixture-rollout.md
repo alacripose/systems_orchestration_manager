@@ -31,8 +31,7 @@ digest after, root`). Summary of the 58 declared desktop rows:
 | stale | 1 — `deadlock-model-forge-bridge` |
 | no register | 1 — `testport1` |
 
-Writes, one act per file, each through `prove-write`, each with the digest it read immediately before
-and the digest it read immediately after, each with two signatures:
+Writes, one act per file, each through `prove-write`, each with the digest it read immediately before. The digest it read immediately after, each with two signatures:
 
 | Ticket | Files | Window |
 |---|---|---|
