@@ -1,0 +1,29 @@
+{
+  "port": 8789,
+  "requested_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+  "frame_keys": [
+    "body",
+    "digest",
+    "expires_ms",
+    "sequence",
+    "signatures",
+    "signers",
+    "started_ms"
+  ],
+  "session_id": null,
+  "ok": null,
+  "body": {
+    "declared": null,
+    "exit": 0,
+    "held": true,
+    "program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "refusal": null,
+    "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\build\\stream-gate-runner.exe",
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "{\"state\": \"pass\", \"changed\": false, \"before\": \"Sable finished the Rust baseline ticket for the Blood comparison.\\n\\nSable picked `file_digest` because its source is small and its output is one plain text line.\\nIt ran twice on the same fixed input and both outputs matched byte for byte.\\nBoth outputs carry the same digest and the same byte count.\\n\\nThe ticket records the exact commands, input digest, both output digests, binary digest, Rust version and build profile.\\nThe build used the shared office target dir with the small release profile.\\nSable pushed commit `b981b5e30e1d6e2a41f1f53c3481e3604d678d7b` on `sable/digest-chain-followup`.\\n\\nBlood gave no version answer on this machine.\\nThe door refused `blood` as an undeclared program.\\nThe allowed PATH lookup found no `blood` file.\\n\\nSable installed nothing and fetched nothing.\\nThe ticket also carries the dual-machine note and one breach row for a temp redirect.\\nSable deleted that temp file in the same turn.\\n\\nThe pinned gate passed with no findings on the ticket.\\n\", \"after\": \"Sable finished the Rust baseline ticket for the Blood comparison.\\n\\nSable picked `file_digest` because its source is small and its output is one plain text line.\\nIt ran twice on the same fixed input and both outputs matched byte for byte.\\nBoth outputs carry the same digest and the same byte count.\\n\\nThe ticket records the exact commands, input digest, both output digests, binary digest, Rust version and build profile.\\nThe build used the shared office target dir with the small release profile.\\nSable pushed commit `b981b5e30e1d6e2a41f1f53c3481e3604d678d7b` on `sable/digest-chain-followup`.\\n\\nBlood gave no version answer on this machine.\\nThe door refused `blood` as an undeclared program.\\nThe allowed PATH lookup found no `blood` file.\\n\\nSable installed nothing and fetched nothing.\\nThe ticket also carries the dual-machine note and one breach row for a temp redirect.\\nSable deleted that temp file in the same turn.\\n\\nThe pinned gate passed with no findings on the ticket.\\n\", \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\", \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\", \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\"}\n",
+    "stdout_digest": "blake3:65250cd6e2c5e97b61e8c588628c7a20513da2206273c2b111ffbc718185fec8",
+    "ticket": "T-SABLE-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+  }
+}

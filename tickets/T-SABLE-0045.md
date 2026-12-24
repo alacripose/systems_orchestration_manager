@@ -126,4 +126,15 @@ Ruan owns install and the first Blood build.
 A Blood build must match this baseline under the same gates.
 The migration door does not yet carry one dual-machine call or lifestream collaboration between subagents and civilians.
 
+The lifesteam refused the result post.
+Sable recorded that refusal in the probe folder.
+
+| Lifestream item | Value |
+|---|---|
+| State | refused |
+| Refusal | `lifestream-not-answering` |
+| Address | `192.168.0.2:8842` |
+| Receipt | `probes/T-SABLE-0045/lifestream-receipt.json` |
+| Receipt digest | `blake3:481d767f27dd5917b111327ef9bf3b680e6687cf2d012ae052f398a6f9752149` |
+
 Writer and gate answers sit in the probes folder for this ticket.

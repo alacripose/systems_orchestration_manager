@@ -1,0 +1,19 @@
+Sable finished the Rust baseline ticket for the Blood comparison.
+
+Sable picked `file_digest` because its source is small and its output is one plain text line.
+It ran twice on the same fixed input and both outputs matched byte for byte.
+Both outputs carry the same digest and the same byte count.
+
+The ticket records the exact commands, input digest, both output digests, binary digest, Rust version and build profile.
+The build used the shared office target dir with the small release profile.
+Sable pushed commit `b981b5e30e1d6e2a41f1f53c3481e3604d678d7b` on `sable/digest-chain-followup`.
+
+Blood gave no version answer on this machine.
+The door refused `blood` as an undeclared program.
+The allowed PATH lookup found no `blood` file.
+
+Sable installed nothing and fetched nothing.
+The ticket also carries the dual-machine note and one breach row for a temp redirect.
+Sable deleted that temp file in the same turn.
+
+The pinned gate passed with no findings on the ticket.
