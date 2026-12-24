@@ -1,0 +1,12 @@
+{
+  "claim": "remove-tree|F:/Documents/systems_orchestration_manager/lives/ruan/tree|T-RUAN-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "b1ae6a2626d92f95ecf219c961dba4f0d294e7d71033d4b5aa6c04e8cdb83ef2",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "d0327b74bc10c55c0bec0b60abb85ecb73edef4cbd6f1028988754fc40530e09c5a8ecd557a96306eafa8e674ae50017e800d1825f88eb4ab5bf5edd177bab0a",
+    "c73a6120e5cd87cbc22fbd7fbef2cb408c0f40935e71d29c47b1f79d920709cfb2d770c40ba7ab0ed0a8a5d70c150424fefcd10af476c20a09bfab6ea23a0e06"
+  ]
+}

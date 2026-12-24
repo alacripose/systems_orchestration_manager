@@ -37,8 +37,8 @@ The file `orchestration-devkit/scope/build-env.json` extends the named block wit
 | UCRT lib | `C:/Program Files (x86)/Windows Kits/10/Lib/10.0.26100.0/ucrt/x64` |
 | SDK lib | `C:/Program Files (x86)/Windows Kits/10/Lib/10.0.26100.0/um/x64` |
 | INCLUDE | `C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/include`, `C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/ucrt`, `C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/shared`, `C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/um`, `C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/winrt`, `C:/Program Files (x86)/Windows Kits/10/Include/10.0.26100.0/cppwinrt` |
-| Program table digest | `blake3:a0e8121c282747c625ec2c4e08113ff01b03189c9cf3913445bbab33d638aad4` (office, restored from HEAD plus Blood) |
-| Worktree program table digest | `blake3:329c4b95b8c723a0b6730031ea16b121aa1828b03486245a887de5ea5b4059a0` |
+| Program table digest | `blake3:c1cd30efdd2cb7c0a7eb42264fb5bd0fd4835e2ad1ee8e61eb46d1397aa08c14` (office, repaired to 30 rows and 9488 bytes) |
+| Worktree program table digest | `blake3:c1cd30efdd2cb7c0a7eb42264fb5bd0fd4835e2ad1ee8e61eb46d1397aa08c14` |
 
 ## Four: Blood build and run
 
@@ -100,8 +100,9 @@ Reads under the compiler SDK trees on C: owe their own rows. The row file record
 | Breach item | Value |
 | --- | --- |
 | Breach row file | `probes/T-RUAN-0058/breach-rows.jsonl` |
-| Breach file bytes | `1894` |
-| Breach file digest | `blake3:8c0cb670bbd41db59e2dab3ca687b4823e2a3fb8b86a202bd2a4a2db9536563c` |
+| Breach file bytes | `3190` |
+| Breach file digest | `blake3:f3d8d3aaf88631fb72e345e15e622da92ae47be1edc4b6cbcbcdb86c0e03668e` |
+| Accidental zeroing row | `programs-table-zeroed-accidental` |
 | Identity row digest before append | `blake3:2227dd1fd7a41be0e6a924de587c391107379393b671ceaf99255235799c3d51` |
 | Identity row code | `identity-name-usurped` |
 | C: header read row | `c-drive-read-msvc-sdk-include` |
@@ -121,3 +122,90 @@ Debian and the lifestream both refused at the start of the turn. The retry evide
 ## Nine: landing
 
 The change lands on the branch named above with a commit as Ruan. The prose writer and the pinned gate judge the prose before the commit.
+## Ten: program table repair
+
+The accidental zeroing damaged the office program table. The saved T-DLMOUNT snapshot holds the pre-edit rows. The dirty table also held the `gh` row.
+
+The repaired table adds `gh` and keeps `blood`. It refreshes the `build-family` digest to match the copy-mode fix. The whole text went through door prove-write and came back whole.
+
+| Repair item | Value |
+| --- | --- |
+| Source snapshot | `lives/ruan/build/t46-office-programs.json.txt`, bytes `8898`, rows `28`, digest `blake3:f4851698dbcb992d5d9ce0040c1b0923297a08e4ef4b9ef8a80cd0e7516bd2d7` |
+| Original dirty table before zero | bytes `9182`, rows `29` |
+| Added `gh` row digest | `blake3:3b335189804fb4a5685d872746e7ff0995f080120ddb12f580d11882251748dd` |
+| Retained `blood` row digest | `blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0` |
+| Repaired file | `orchestration-devkit/scope/programs.json` |
+| Repaired bytes | `9488` |
+| Repaired rows | `30` |
+| Repaired digest | `blake3:c1cd30efdd2cb7c0a7eb42264fb5bd0fd4835e2ad1ee8e61eb46d1397aa08c14` |
+| Readback check | Whole file read back and parsed. row by row check ran against `probes/T-RUAN-0058/office-programs-head.json` |
+
+Every HEAD row appears in the repaired table. Seven HEAD rows keep their values. Two HEAD rows differ in one digest field.
+
+| Changed HEAD row | HEAD digest | Repaired digest |
+| --- | --- | --- |
+| `deadlock-model-forge-bridge` | `blake3:ed45a2876da1bd7e972f1b281b4858398e00b1eb891ac4ff3d2bbe8dd7874eb5` | `blake3:2d6370939d7744a86dea7f52ec9118de79eac0409d97f27c2ae6953454f7132b` |
+| `build-family` | `blake3:5d0443cc4c51e44a31904bbf459a6c883459b458f26848d4fc74f6302cbd73bc` | `blake3:7050e6ad457176b9fbf011ac06815778c8885a67b9ea9239bcedc25d780f897e` |
+
+The remaining rows came from the saved snapshot plus the retained `blood` row. They include three `dotnet.exe` rows, `netstat.exe`, `stream-gate-runner.exe`, `MountingPatcher.exe`, the sbox rows and the comfyui rows. No original row is missing.
+
+## Eleven: accidental zeroing breach row and prevention rule
+
+The breach file holds five rows now. The new row is `programs-table-zeroed-accidental` in Ruan own name.
+
+It states what the zeroing lost and how the repair rebuilt the table. It also names a second zeroing during repair.
+
+| Breach item | Value |
+| --- | --- |
+| Breach file | `probes/T-RUAN-0058/breach-rows.jsonl`, bytes `3190`, digest `blake3:f3d8d3aaf88631fb72e345e15e622da92ae47be1edc4b6cbcbcdb86c0e03668e` |
+| New row | `programs-table-zeroed-accidental`, name `Ruan` |
+| Original loss | bytes `9182`, rows `29` |
+| Repair result | bytes `9488`, rows `30`, digest `blake3:c1cd30efdd2cb7c0a7eb42264fb5bd0fd4835e2ad1ee8e61eb46d1397aa08c14` |
+
+Read the whole file before any edit. Build the complete replacement text in memory. Check its byte count and row count before the write.
+
+Write the whole text with one prove-write command. Never redirect prove-write stdin to `/dev/null` or a failed generator.
+
+Read the whole file back after the write. Hash it and compare every row with the baseline.
+
+## Twelve: checkout sparse rebuild, free space and removed old door copies
+
+Door `life --open` rebuilt the life checkout sparse after signed removal of the old record and tree. The rebuilt life check held and records the live door digest.
+
+| Space or removal item | Value |
+| --- | --- |
+| F: free bytes before sparse rebuild | `1532211200` |
+| F: free bytes after sparse rebuild | `1145217024` |
+| Free delta across rebuild | `-386994176` |
+| Life sparse files after rebuild | `662` |
+| Life index total | `4695` |
+| Old door copy `.hold4` | removed with signed proof, before digest `blake3:1fddc1a6bc4713908a94f11e9a122d743f5085360f56de5c95b0e3a1be1ee5c0` |
+| Old door copy `.hold13` | removed with signed proof, before digest `blake3:550aa2e51b955c145927f0128d495da9127f2756ffefe80db262eace809177f8` |
+| Live door digest after all work | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
+
+## Thirteen: Sable Blood recipe
+
+Copy these steps for Sable.
+
+| Step | Value |
+| --- | --- |
+| Build-env block name | `msvc-14.44.35207-x64-sdk-10.0.26100.0` in `orchestration-devkit/scope/build-env.json` |
+| `BLOOD_CC` | `F:/agent_god_build/tools/llvm-21.1.8/bin/clang.exe` |
+| `BLOOD_OBJ_CACHE` | `0` |
+| Scratch folders `TMP` and `TEMP` | `F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target/linker-scratch` |
+| Home folders `HOME`, `USERPROFILE`, `LOCALAPPDATA` and `APPDATA` | `F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target/home` |
+| Command form | `blood --db F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target/blood-db build probe.main --release -o F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target/hello.exe` |
+| First successful stdout | `ok: built probe.main -> F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target/hello.exe` with exit `0` |
+| Binary and run | `95232` bytes digest `blake3:fc2c1ca1c881661ae2f2709c6d26f1390ba68debab317334c0ad841c9263c6b1`. run printed `hello from blood` |
+
+## Fourteen: follow-up door patch ticket
+
+The follow-up ticket lands the door source patch on the branch named above. The live door was not installed or replaced.
+
+| Follow-up item | Value |
+| --- | --- |
+| Ticket | `T-RUAN-0059` |
+| Branch | `ruan/t-ruan-0057-llvm-install` |
+| Worktree | `lives/ruan/t-ruan-0057-llvm-install` |
+| Files | `orchestration-devkit/src/act.rs`, `orchestration-devkit/build-family.cmd` |
+| Live door digest | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
