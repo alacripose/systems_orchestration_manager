@@ -36,10 +36,10 @@ text being written. A ticket has to come into existence before it can be read.
 Two real tickets were created this way, each under its own id:
 
 - `tickets/RATCHET-0002.md` — root `F:/Documents/systems_orchestration_manager`, tools
-  `prove-write`, `write`, `replace`, `read_file`, `verify`, `git`.
+`prove-write`, `write`, `replace`, `read_file`, `verify`, `git`.
 - `tickets/RATCHET-0003.md` — one root, `F:/Documents/systems_orchestration_manager/ratchet-e2e`, so an
-  outside path is refused by the door rather than only in a test. It was written under RATCHET-0002,
-  whose root contains `tickets/`.
+outside path is refused by the door rather than only in a test. It was written under RATCHET-0002,
+whose root contains `tickets/`.
 
 ## 2. A wider window is refused; the ticket's own window holds
 
@@ -107,29 +107,25 @@ which is the order that matters. `write` measures the same way, at `main.rs:831`
 Six of the seven new rows hold: `window-from-ticket`, `window-wider-than-ticket`,
 `ticket-window-absent`, and three more.
 
-The one new refusal is **not one of my rows and not a row that passed before**:
-`the-window-is-reached-from-one-arm-in-one-file` reports `surface::run( at main.rs:209, main.rs:218,
-main.rs:1187`. That row scans `src/` for the literal and its own message text contains it, so it finds
-itself. There is exactly one call arm, at `main.rs:1187`. Another session's uncommitted edit to
-`main.rs` (a scan row, a doc comment, and `_ => surface::run()` moved to `surface::run()`) appeared in
-this working tree at 02:15 during this work; I did not write it, I did not revert it, and I did not
-weaken the row. Fixing it belongs to the session that wrote it.
+The one new refusal is **not one of my rows and not a row that passed before**: `the-window-is-reached-from-one-arm-in-one-file` reports `surface::run( at main.rs:209, main.rs:218, main.rs:1187`. That row scans `src/` for the literal and its own message text contains it, so it finds itself. There is exactly one call arm, at `main.rs:1187`.
+
+Another session's uncommitted edit to `main.rs` (a scan row, a doc comment, and `_ => surface::run()` moved to `surface::run()`) appeared in this working tree at 02:15 during this work; I did not write it, I did not revert it, and I did not weaken the row. Fixing it belongs to the session that wrote it.
 
 ## 5. Remaining limits, plainly
 
 1. **The open tickets have no clause 17 table.** `tickets/` holds eight tickets and only the two
-   created here carry one, so nine of eleven writes through them now refuse `ticket-window-absent`.
-   That is the true state: they were never authorized windows for door writes.
+created here carry one, so nine of eleven writes through them now refuse `ticket-window-absent`.
+That is the true state: they were never authorized windows for door writes.
 2. **The archive tickets' rows say something else.** Their item 5 is `Scope`, not authorized roots, and
-   item 6 is `Acceptance gate`, not permitted tools. A window derived from them has a root and no tools,
-   so a write is refused `tool-not-permitted`. Reading them is unaffected.
+item 6 is `Acceptance gate`, not permitted tools. A window derived from them has a root and no tools,
+so a write is refused `tool-not-permitted`. Reading them is unaffected.
 3. **A ticket can be written under a broader ticket.** RATCHET-0003 was written under RATCHET-0002.
-   The door measured that write against RATCHET-0002's root and allowed it. Whether a ticket write
-   should need the new ticket's own window is open.
+The door measured that write against RATCHET-0002's root and allowed it. Whether a ticket write
+should need the new ticket's own window is open.
 4. **Capability resolution from content needs a marker.** A reader that opens the store without any
-   marker string, or in an extension outside the source list, is matched by name only.
+marker string, or in an extension outside the source list, is matched by name only.
 5. **`write` and `replace` still require a proof.** A proof is only produced by `prove-write`, so the
-   window is measured twice on that path — once when the proof is made, once when it is used.
+window is measured twice on that path — once when the proof is made, once when it is used.
 
 ## 6. Evidence
 

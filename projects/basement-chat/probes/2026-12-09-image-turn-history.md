@@ -14,9 +14,9 @@ on `/srv/basement-chat/data/chat.db` (driver task-1358).
 | 2 | `t-e20548d934a6c5e9bd` | 2026-12-09T03:23:05Z | 375,295 | "here’s the tub" | failed · `model-answer-empty` | empty |
 | 3 | `t-aee42eed1f42312082` | 2026-12-09T03:51:34Z | 375,295 | "here you go this one should send the knob is the most glaring issue…" | failed · `model-answer-empty` | empty |
 
-That is the whole list. The `turns` table holds 63 rows from 2026-12-08T20:54:27Z to 2026-12-09T04:07:32Z,
-and only these three carry an image. The store in use is the owner desk session; there is no session column,
-so the store itself is the session.
+That is the whole list. The `turns` table holds 63 rows from 2026-12-08T20:54:27Z to 2026-12-09T04:07:32Z, and only these three carry an image. The store in use is the owner desk session;
+
+there is no session column, so the store itself is the session.
 
 The next turn is `t-807b170ead7abc4b10` (04:07:32Z) — the owner's Google Drive link, not an image part.
 
@@ -42,7 +42,7 @@ or rotated copy exists under the data directory (task-1353).
 The hosted model, through the same `image_url` part the code sends today. It did not describe anything:
 
 - turn 1 ran three attempts and was marked `turn-interrupted`; its one tool event (seq 127, 03:16:54Z) is a
-  `desktop` call where the model searches the host for the upload.
+`desktop` call where the model searches the host for the upload.
 - turns 2 and 3 finished with `model-answer-empty`.
 
 The model's own words, stored as assistant row 746 at 03:16:53Z:
@@ -67,11 +67,9 @@ So the "vision model pull" the owner saw is this: an agent with no eyes pulling 
 
 ## Code history
 
-`git log -S'image_url' -- server/posix/basement_chat_posix.cpp` returns exactly one commit:
-`a3cb39b` (2026-12-08 01:22 -0700, "Run the chat on the Debian host with OpenSSL and retire the Windows
-role"). The `image_url` part was in the file when it was created and has never been removed or moved behind
-a flag. The Windows reference got its image part in `a890489`. `git log -S'cua'` on the posix file returns
-no commit that added or removed a CUA call.
+`git log -S'image_url' -- server/posix/basement_chat_posix.cpp` returns exactly one commit: `a3cb39b` (2026-12-08 01:22 -0700, "Run the chat on the Debian host with OpenSSL and retire the Windows role"). The `image_url` part was in the file when it was created and has never been removed or moved behind a flag. The Windows reference got its image part in `a890489`.
+
+`git log -S'cua'` on the posix file returns no commit that added or removed a CUA call.
 
 ## The answer
 

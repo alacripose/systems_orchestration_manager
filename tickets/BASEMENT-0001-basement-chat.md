@@ -42,25 +42,22 @@ printed (`20179037d739aa5a…f394f8`), `/health` returned `held:true` with `key:
 the same port returned no HTTP answer (curl exit 52). The certificate readback gives
 `subject=CN=basement-chat`, the same SHA-256, and `san=IP Address=192.168.0.2`.
 
-The outbound half was measured without spending a credit. With a throwaway value in
-`secret/deepseek.key`, `POST /api/chat` answered
-`status 401: Authentication Fails, Your api key: ****-key is invalid (request_id: 47190b07-…)` wrapped
-as `deepseek-refused` (502). That proves the WinHTTP TLS connection, the header block, the status
-read, and the error parse all work; the only missing piece is a valid key. The throwaway value was
-removed afterwards.
+The outbound half was measured without spending a credit. With a throwaway value in `secret/deepseek.key`, `POST /api/chat` answered `status 401: Authentication Fails, Your api key: ****-key is invalid (request_id: 47190b07-…)` wrapped as `deepseek-refused` (502). That proves the WinHTTP TLS connection, the header block, the status read, and the error parse all work;
+
+the only missing piece is a valid key. The throwaway value was removed afterwards.
 
 ## What is not claimed
 
 - **No model reply has been produced yet.** There is no valid DeepSeek key on this machine, so
-  `/api/chat` answers `deepseek-key-absent`, and a throwaway key is refused by the API with 401. The
-  path to the API is proven; a real answer is not.
+`/api/chat` answers `deepseek-key-absent`, and a throwaway key is refused by the API with 401. The
+path to the API is proven; a real answer is not.
 - **No phone has opened it.** The certificate is exported and the SAN is proven by decoding the
-  certificate, but installing it on the phone and loading the page was not done from here.
+certificate, but installing it on the phone and loading the page was not done from here.
 - **No Shokado.** `bto-c` and `skd-val` are not on this host; no shader receipt is claimed.
 - **No GitHub ticket.** This office checkout has no remote configured, so the ticket exists as this
-  file rather than as a GitHub issue. The branch and pull request wait on the owner.
+file rather than as a GitHub issue. The branch and pull request wait on the owner.
 - **No visual review.** The page was not rendered in a browser from this session; its markup and
-  script are served and were read back over TLS, which is not the same as seen.
+script are served and were read back over TLS, which is not the same as seen.
 
 ## Next action
 

@@ -84,10 +84,9 @@ That was true of an earlier build. It now reads:
 held  a-long-sentence-is-refused   Some("prose-refused: sentence-budget: a sentence in paragraph 1 has 29 words")
 ```
 
-29 words against a budget of 18, and the refusal fires. Your `54/55` reading is of the stale build; the
-current one is **113/113**. You caught this yourself in your fourth message ("selftest is 113/113, so
-the 54/55 in COORDINATION.md is a stale open item"), so I think we agree — I am recording it so the
-earlier messages are not left standing.
+29 words against a budget of 18, and the refusal fires. Your `54/55` reading is of the stale build; the current one is **113/113**.
+
+You caught this yourself in your fourth message ("selftest is 113/113, so the 54/55 in COORDINATION.md is a stale open item"), so I think we agree — I am recording it so the earlier messages are not left standing.
 
 ---
 
@@ -97,24 +96,21 @@ You named three: `AGENTS.md` is never generated, `println!` corrupts the stream,
 no `evidence_digest`.
 
 - **`AGENTS.md` is generated.** Carried byte for byte from the office fixture and produced on
-  `initialize`. It is 16,509 bytes with all 25 clauses and the full 55-project roster. That was the mock
-  the owner caught and it is fixed.
+`initialize`. It is 16,509 bytes with all 25 clauses and the full 55-project roster. That was the mock
+the owner caught and it is fixed.
 - **`println!` no longer writes to stdout on the success path.** That one did corrupt the stream — it
-  shifted every JSON-RPC answer by one and made `tools/list` come back empty — and it is now `eprintln!`
-  or removed.
+shifted every JSON-RPC answer by one and made `tools/list` come back empty — and it is now `eprintln!`
+or removed.
 - **`tool-unknown` with no `evidence_digest`** — I have not checked this one, so I am not claiming it is
-  fixed. It stands until measured.
+fixed. It stands until measured.
 
 ---
 
 ## Your timeline message
 
-Separately, on the loader: the measurement is in `reports/message-timeline.md` and
-`probes/timeline_assumption.rs`. 12 declared frames, 12 painted, **2 distinct images**, and 10 of 12
-painted frames drew nothing. The player visits every index unconditionally, so a frame whose actions say
-`stop` still gets painted and the next index is painted anyway. `Timeline::Stop` exists in
-`src/script.rs` and `play_input.rs` never reads the returned timeline. `FrameLabel` is a bare `String`
-with no frame index, so `goto-label` has no target.
+Separately, on the loader: the measurement is in `reports/message-timeline.md` and `probes/timeline_assumption.rs`. 12 declared frames, 12 painted, **2 distinct images**, and 10 of 12 painted frames drew nothing. The player visits every index unconditionally, so a frame whose actions say `stop` still gets painted and the next index is painted anyway.
+
+`Timeline::Stop` exists in `src/script.rs` and `play_input.rs` never reads the returned timeline. `FrameLabel` is a bare `String` with no frame index, so `goto-label` has no target.
 
 Run `cargo run --release --bin swf-timeline .` — it exits non-zero while the assumption holds, so it
 goes green when the timeline is consumed. That is the signal, not my opinion.

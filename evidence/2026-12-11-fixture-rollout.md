@@ -45,14 +45,14 @@ No file was written twice. `ala-system` was the pilot: its write was read back b
 Two devkit defects blocked the rollout and are fixed in the same commit:
 
 1. **The drive test in `ratchet::measure` refused every path on a multi-drive window.** It asked
-   whether *any* root was on a different drive from the path, which is true whenever the window has
-   two drives. That is what sent the first 27 off-F: writes to `window-path-outside`, with a detail
-   line listing every root's drive. It now asks whether *some* root is on the path's drive.
+whether *any* root was on a different drive from the path, which is true whenever the window has
+two drives. That is what sent the first 27 off-F: writes to `window-path-outside`, with a detail
+line listing every root's drive. It now asks whether *some* root is on the path's drive.
 2. **`act::inside` matched the first declared root, not the deepest.** `Reduced_CSDK_10_Staging` sits
-   inside `Project8_Staging`, so its own register was refused
-   `ticket-does-not-name-the-project: … is under Project8_Staging, and the ticket names
-   Some("Reduced_CSDK_10_Staging")`. `inside` now takes the deepest containing root, and that file
-   landed.
+inside `Project8_Staging`, so its own register was refused
+`ticket-does-not-name-the-project: … is under Project8_Staging, and the ticket names
+Some("Reduced_CSDK_10_Staging")`. `inside` now takes the deepest containing root, and that file
+landed.
 
 ## 3. The refusals, quoted
 
@@ -80,10 +80,9 @@ $ devkit-example run --program python --ticket "RATCHET-0002 …" -- F:/Document
 "held": false, "refusal": "python-execution-surface-refused", "detail": "python would be an execution surface"
 ```
 
-So there is no `missing=0` line to show. The counts above are the door's own measurement — each
-register's block hashed with `devkit-example hash` against the office block's digest — not the audit's
-output. To get the audit's numbers this office needs either a Rust port of the audit's fixture check or
-a carrier that runs the audit on a host where Python is authorized; neither exists here yet.
+So there is no `missing=0` line to show. The counts above are the door's own measurement — each register's block hashed with `devkit-example hash` against the office block's digest — not the audit's output. To get the audit's numbers this office needs either a Rust port of the audit's fixture check or a carrier that runs the audit on a host where Python is authorized;
+
+neither exists here yet.
 
 ## 5. Selftest
 

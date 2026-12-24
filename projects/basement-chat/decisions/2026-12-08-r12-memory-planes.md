@@ -12,8 +12,8 @@ across a service restart; and have a delivered chat turn write the planes as wel
 ## 2. Authority
 
 - `contract/civilian-contract.md` §3.2 row `memory-episodic` and §3 item 3: *"Working, episodic, semantic,
-  procedural, social and autobiographical memory are named and absent. Nothing a lane does today is
-  remembered as an episode with participants and an outcome."*
+procedural, social and autobiographical memory are named and absent. Nothing a lane does today is
+remembered as an episode with participants and an outcome."*
 - Parent contract §10.3 (the conversation keeps its continuity) and this project's R12 row.
 - Civilian Doctrine and Legal Reasoning Contract §2 (identify authority) and §4 (analysis before acting).
 
@@ -25,20 +25,20 @@ does not ask for a retrieval model, embeddings, or a UI; it asks that the planes
 ## 4. Evidence
 
 - The register's R12 row cited `logs/tickets/2026-12-08/harness-civilian-contract.md` gate 3 and
-  `docs/civilians-from-openlock-brief.md` §12.4. **Neither path exists in this project** — `logs/tickets/`
-  is absent, there is no `docs/`, and `tickets/T-BASEMENT-0002.md` contains no gate 3. The citation was
-  wrong, not merely stale.
+`docs/civilians-from-openlock-brief.md` §12.4. **Neither path exists in this project** — `logs/tickets/`
+is absent, there is no `docs/`, and `tickets/T-BASEMENT-0002.md` contains no gate 3. The citation was
+wrong, not merely stale.
 - The real authority is present: `contract/civilian-contract.md` lines 2160 and 2188 carry the plane names
-  and the sentence quoted above.
+and the sentence quoted above.
 - Before this pass the store held one `messages` table (measured: `sqlite_master` listed only `messages`,
-  `identity`, `meta`).
+`identity`, `meta`).
 
 ## 5. Doctrine
 
 - §3: an internal project register is family doctrine, not statute; the contract text is the higher
-  authority, so where a register citation disagrees with the contract, the contract controls.
+authority, so where a register citation disagrees with the contract, the contract controls.
 - §5: I may not widen or narrow a requirement to suit a convenient shape. Six planes means six stores, not
-  one table with a `plane` column — the requirement names separate read and write paths.
+one table with a `plane` column — the requirement names separate read and write paths.
 - §8: a defective decision is corrected on the record, with the original preserved.
 
 ## 6. Application
@@ -62,14 +62,14 @@ turn writes `working/objective` and `episodic/<upstream request id>` with the re
 
 ## 9. Record
 
-This file; the register row R12; `logs/2026-12-08-memory-planes.md`; commit on
-`fix/basement-chat-user-input`. Measured after deployment: six rows written from the page, each answered
-`200` with its own digest; a service restart followed; all six still read back with the same digests; a live
-turn then added `working/objective` (`sha256:8edafb4c…`) and `episodic/chatcmpl-gw-ce79361e39a8`
-(outcome `plane-check`).
+This file; the register row R12; `logs/2026-12-08-memory-planes.md`;
+
+commit on `fix/basement-chat-user-input`. Measured after deployment: six rows written from the page, each answered `200` with its own digest; a service restart followed;
+
+all six still read back with the same digests; a live turn then added `working/objective` (`sha256:8edafb4c…`) and `episodic/chatcmpl-gw-ce79361e39a8` (outcome `plane-check`).
 
 ## Not decided here, and why
 
-Whether a plane should have a retrieval policy (how many rows, which rows) is not in R12's text; the read
-path returns the most recent 50 and nothing more is claimed. The `plane-unwritable` refusal exists in code
-but was not exercised, because the store answered every write; that is a gap, not a pass.
+Whether a plane should have a retrieval policy (how many rows, which rows) is not in R12's text; the read path returns the most recent 50 and nothing more is claimed. The `plane-unwritable` refusal exists in code but was not exercised, because the store answered every write;
+
+that is a gap, not a pass.

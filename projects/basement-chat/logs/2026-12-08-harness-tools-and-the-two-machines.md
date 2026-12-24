@@ -4,10 +4,9 @@ Owner, verbatim: *"the work once again was the basement chat and wiring civilian
 *"exposing the full capabilities of the debian machine to that harness, including communicating with my
 windows machine and projects, which you have not been doing"*.
 
-The register line this work sits under, quoted rather than paraphrased (`AGENTS.md`, work surface):
-*"THIS DOES NOT MEAN TO IGNORE THE REST OF THE FILE. THIS DOES NOT MEAN TO STAY CONFINED ARTIFICIALLY
-WITHIN THE DEVKIT'S PROJECT DIRECTORY."* The harness lives here; its acts land on the Debian host and on
-the Windows drives. Neither is out of scope because it is outside a kit directory.
+The register line this work sits under, quoted rather than paraphrased (`AGENTS.md`, work surface): *"THIS DOES NOT MEAN TO IGNORE THE REST OF THE FILE. THIS DOES NOT MEAN TO STAY CONFINED ARTIFICIALLY WITHIN THE DEVKIT'S PROJECT DIRECTORY."* The harness lives here; its acts land on the Debian host and on the Windows drives.
+
+Neither is out of scope because it is outside a kit directory.
 
 ## What was missing, measured before the change
 
@@ -36,38 +35,38 @@ root on the Debian host:
 Three smaller corrections, all in the same file:
 
 - `/health` reports `tools`, read out of the same JSON that is sent upstream (`tool_names_json()` parses
-  `tools_json()`), so a build cannot advertise a tool it does not send.
+`tools_json()`), so a build cannot advertise a tool it does not send.
 - A stored `tool` row is folded into the history as an assistant line prefixed `[act] `, so the next
-  request knows what the harness ran and what came back. This is the continuity the harness did not have.
+request knows what the harness ran and what came back. This is the continuity the harness did not have.
 - `desktop` runs ssh with `-o LogLevel=ERROR`, so the host-key warning no longer lands in the model's
-  answer.
+answer.
 
 ## Evidence
 
 - Source, office and host identical: `sha256 627a436e22a980ad1f54f37c3f9e5ed80a6596f84dc2466d71212419cdf7363e`
-  (`server/posix/basement_chat_posix.cpp`, `/srv/basement-chat/server/posix/basement_chat_posix.cpp`).
+(`server/posix/basement_chat_posix.cpp`, `/srv/basement-chat/server/posix/basement_chat_posix.cpp`).
 - Installed binary: `sha256 3182143226fbfbb19d32da53bf4672f314f789a1ef025481e319f4585445dec9`,
-  `popit-basement-chat.service` `active`, restarted at 18:17Z.
+`popit-basement-chat.service` `active`, restarted at 18:17Z.
 - `/health` after:
-  `{"held":true,…,"contract_sha256":"67d6b350…f475","contract_bytes":228667,`
-  `"tools":["sh","read_file","write_file","desktop","list_dir","edit_file"],"desktop_link":"up"}`
-  (the contract digest is unchanged, so the system message the model gets is the same 228,667-byte
-  contract as before).
+`{"held":true,…,"contract_sha256":"67d6b350…f475","contract_bytes":228667,`
+`"tools":["sh","read_file","write_file","desktop","list_dir","edit_file"],"desktop_link":"up"}`
+(the contract digest is unchanged, so the system message the model gets is the same 228,667-byte
+contract as before).
 - One request, both machines, rows 41–44 of `data/chat.db`:
-  reply `WINDOWS: DESKTOP-1PSLSA3 — basement-chat: basement-chat.exe, basement_chat.obj, build.cmd,
-  contract, data, deploy, logs, README.md, runlogs, secret, server, tickets, tools, web`
-  `DEBIAN: cua-driver — active`, with `tool` rows
-  `41 desktop exit 0 :: hostname; ls /mnt/f/Documents/systems_orchestration_manager/projects/basement-chat`
-  and `42 sh exit 0 :: hostname; systemctl is-active popit-basement-chat`, each carrying its own
-  `sha256:` output digest.
+reply `WINDOWS: DESKTOP-1PSLSA3 — basement-chat: basement-chat.exe, basement_chat.obj, build.cmd,
+contract, data, deploy, logs, README.md, runlogs, secret, server, tickets, tools, web`
+`DEBIAN: cua-driver — active`, with `tool` rows
+`41 desktop exit 0 :: hostname; ls /mnt/f/Documents/systems_orchestration_manager/projects/basement-chat`
+and `42 sh exit 0 :: hostname; systemctl is-active popit-basement-chat`, each carrying its own
+`sha256:` output digest.
 - Continuity, rows 45–46: asked with no tool available to name what the *previous* request's `desktop`
-  call listed, the model answered `` `basement-chat.exe`, `basement_chat.obj`, `build.cmd` ``. That is
-  the folded `[act]` row being read, not a guess.
+call listed, the model answered `` `basement-chat.exe`, `basement_chat.obj`, `build.cmd` ``. That is
+the folded `[act]` row being read, not a guess.
 - Write/edit/read, rows 47–51: `write_file` → `edit_file` → `read_file` on
-  `/srv/basement-chat/data/tool-edit-proof.txt`; all three `exit 0`, the file on disk is `alpha gamma`,
-  and three output digests are stored.
+`/srv/basement-chat/data/tool-edit-proof.txt`; all three `exit 0`, the file on disk is `alpha gamma`,
+and three output digests are stored.
 - Request ids: `chatcmpl-gw-4814f8046511` (two machines), `chatcmpl-gw-ce3ae40bdd02` (recall),
-  `chatcmpl-gw-b280771390fc` (write/edit/read), all answered by `deepseek-v4.1-flash`.
+`chatcmpl-gw-b280771390fc` (write/edit/read), all answered by `deepseek-v4.1-flash`.
 
 ## Still not built — named, not implied
 
@@ -75,24 +74,19 @@ The ticket `logs/tickets/2026-12-08/harness-civilian-contract.md` lists ten gate
 of gates 3–10, and says so rather than claiming the harness is finished:
 
 - six memory planes (working, episodic, semantic, procedural, social, autobiographical) — the store is
-  still one `messages` table plus the `[act]` rows;
+still one `messages` table plus the `[act]` rows;
 - CUA through the attested Debian driver (`/home/alacrity/popit-driver/call.sh`, `envelope.py`,
-  `posix_port.py`) with an Axis ticket — the harness drives the Debian host through `sh`, which is raw
-  root and carries no ticket;
+`posix_port.py`) with an Axis ticket — the harness drives the Debian host through `sh`, which is raw
+root and carries no ticket;
 - the §2 per-action record fields (body/version, session id, operation id, ticket, postcondition,
-  rollback reference) on tool rows — rows carry name, exit, arguments prefix, output digest only;
+rollback reference) on tool rows — rows carry name, exit, arguments prefix, output digest only;
 - catalogue, revision, cancellation and metric gates.
 
 ## Correction, 18:22Z — the devkit is orchestration-devkit, and this section was wrong
 
-This section first said the registered door was missing because there is no `devkit/` directory. That
-was wrong, and the owner named the error: *"The devkit is the Orchestration devkit for the love of god
-this has never been a fucking issue"*. The devkit in this office is `orchestration-devkit`, its binary is
-`orchestration-devkit/target/release/devkit-example.exe` (present, 14,584,832 bytes, 2026-12-08 03:35),
-`projects/basement-chat/build.cmd` already points at it, and it is the door for acts: `read`, `list`,
-`search`, `write`, `replace`, `run`, `record`, `verify`, `selftest`. It is a tool boundary, not a
-filesystem boundary: its `read`/`replace`/`write` arms act on office paths, and its `run` arm is the
-program door.
+This section first said the registered door was missing because there is no `devkit/` directory. That was wrong, and the owner named the error: *"The devkit is the Orchestration devkit for the love of god this has never been a fucking issue"*. The devkit in this office is `orchestration-devkit`, its binary is `orchestration-devkit/target/release/devkit-example.exe` (present, 14,584,832 bytes, 2026-12-08 03:35), `projects/basement-chat/build.cmd` already points at it, and it is the door for acts: `read`, `list`, `search`, `write`, `replace`, `run`, `record`, `verify`, `selftest`.
+
+It is a tool boundary, not a filesystem boundary: its `read`/`replace`/`write` arms act on office paths, and its `run` arm is the program door.
 
 What remains true, and is the only part of the old text worth keeping: the prose in `docs/devkit-scope.md`
 and in the 2026-12-02 `AGENTS.md` section still says `devkit/` and `devkit.dispatch.Dispatch`, which is the
@@ -107,8 +101,8 @@ office`, so a JavaScript syntax check has no door in the kit yet.
 ## Next
 
 1. Name the six memory planes as tables with their own read/write paths in this store, and refuse a plane
-   the session cannot read back.
+the session cannot read back.
 2. Route GUI acts on the Debian display through the attested driver and an Axis ticket, so `sh` is no
-   longer the only way to touch the surface.
+longer the only way to touch the surface.
 3. Give the kit a JavaScript/TypeScript check door, since `node` is refused by the program allowlist and
 the PWA is JavaScript.

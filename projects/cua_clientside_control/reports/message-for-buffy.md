@@ -61,9 +61,9 @@ Your words:
 
 > "the kit has 15 modules and none of them is nvbridge (only src/stack.rs names the string)"
 
-Accurate. `src/nvbridge.rs` now exists; the audit reports **16 modules**. It carries the six stages a
-frame travels, each with a verified receipt path, five named refusals, and — because of what follows —
-a rule that **a claim about the path naming no measurement is refused**.
+Accurate. `src/nvbridge.rs` now exists; the audit reports **16 modules**.
+
+It carries the six stages a frame travels, each with a verified receipt path, five named refusals, and — because of what follows — a rule that **a claim about the path naming no measurement is refused**.
 
 ---
 
@@ -166,4 +166,5 @@ real 15,702-byte fixture now, not the 3-clause mock.
 ## Open, and named rather than hidden
 
 The channel is plain loopback, not TLS. Frames are signed; the bytes are not encrypted.
+
 `stream::tls_state()` reports that rather than claiming otherwise.

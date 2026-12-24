@@ -39,11 +39,9 @@ vkQueuePresentKHR     VK_SUCCESS   (17 frames, 16/16 repeats)
 `vkCmdBeginRendering`) and **ray tracing** (`vkCreateRayTracingPipelinesKHR`). Dzn advertises
 `apiVersion 1.2.305` and does not export those symbols.
 
-The subtlety worth recording: `dynamicRendering` and `synchronization2` report **YES** as *features*,
-while their *entry points* are **ABSENT** — because Vulkan only promises core-1.3 symbols when
-`apiVersion >= 1.3`. The capability exists and is unreachable. A report checking only feature flags
-would have claimed 1.3 support; one checking only the version field would have missed that the
-capability is there.
+The subtlety worth recording: `dynamicRendering` and `synchronization2` report **YES** as *features*, while their *entry points* are **ABSENT** — because Vulkan only promises core-1.3 symbols when `apiVersion >= 1.3`. The capability exists and is unreachable. A report checking only feature flags would have claimed 1.3 support;
+
+one checking only the version field would have missed that the capability is there.
 
 There is also an architectural fact gate 4 settles regardless: `rendersystemvulkan.dll` is a **Windows
 PE** loaded through Windows' `vulkan-1.dll`, while Dzn is a **Linux `.so`** loaded by the Linux loader
@@ -52,11 +50,9 @@ hit the same 1.2 ceiling, because Wine translates to Vulkan and the driver below
 
 ## Why nvdriver is a sibling, not a dependency
 
-nvdriver is a clean-room `#![no_std]` Rust **Linux kernel** driver: it builds `nvidia_rs.ko` and binds
-a GPU on a PCI bus. WSL2 runs a Microsoft kernel with no PCI access to the host GPU, so it cannot bind
-here. Its contribution to this project is documented hardware knowledge — GSP-RM framing,
-`CONFIG_MODVERSIONS` bridging, BAR1 behaviour — not a module this loads. Claiming otherwise would be
-adjacency without mechanism.
+nvdriver is a clean-room `#![no_std]` Rust **Linux kernel** driver: it builds `nvidia_rs.ko` and binds a GPU on a PCI bus. WSL2 runs a Microsoft kernel with no PCI access to the host GPU, so it cannot bind here. Its contribution to this project is documented hardware knowledge — GSP-RM framing, `CONFIG_MODVERSIONS` bridging, BAR1 behaviour — not a module this loads.
+
+Claiming otherwise would be adjacency without mechanism.
 
 ## Layout
 

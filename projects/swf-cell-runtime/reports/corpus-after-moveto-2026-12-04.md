@@ -13,22 +13,22 @@ window holds.
 Every contour therefore started wherever the previous contours had drifted to. On `0a1a91b5`, shape 6's loops marched right
 without ever returning:
 
-    loop 0     0,0..4320,1845          a real contour
-    loop 3     15268,2278..15353       fragments from here
-    loop 9     29414,5429..29499       the last, at 2.5x the stage width
+loop 0     0,0..4320,1845          a real contour
+loop 3     15268,2278..15353       fragments from here
+loop 9     29414,5429..29499       the last, at 2.5x the stage width
 
 After the fix, the same loops all sit inside the shape's own declared bounds:
 
-    loop 1     185,292..4535,1460      was 4125,736..8475,1904
-    loop 2     210,647..4255,1775      was 8592,1854..12637,2982
-    loop 9     2030,455..2130,525      was 29414,5429..29499,5474
+loop 1     185,292..4535,1460      was 4125,736..8475,1904
+loop 2     210,647..4255,1775      was 8592,1854..12637,2982
+loop 9     2030,455..2130,525      was 29414,5429..29499,5474
 
 And the picture, band by band, against Ruffle:
 
-    band      1     2     3     4     5     6     7     8
-    Ruffle  100%  100%  100%  100%  100%  100%  100%  100%
-    before   36%   47%   75%   82%   77%   82%   81%   76%
-    after    99%   99%  100%  100%  100%  100%  100%  100%
+band      1     2     3     4     5     6     7     8
+Ruffle  100%  100%  100%  100%  100%  100%  100%  100%
+before   36%   47%   75%   82%   77%   82%   81%   76%
+after    99%   99%  100%  100%  100%  100%  100%  100%
 
 The owner's verdict on that: *"that is a significant improvement but not all the way there"*. Both halves are right.
 
@@ -36,8 +36,8 @@ The owner's verdict on that: *"that is a significant improvement but not all the
 
 Counted after the fix, with the sampling fault corrected (below):
 
-    files that draw a real picture   30 of 41
-    files that do not                11
+files that draw a real picture   30 of 41
+files that do not                11
 
 ### Files that went from blank to drawing
 
@@ -82,7 +82,6 @@ the file.**
 
 ## Where the remaining gap is
 
-The owner says significant but not complete, and the numbers agree — mine reaches 99-100% band coverage like Ruffle but with
-**17872 colours against Ruffle's 5708**, roughly three times as many. More colours in the same area is not more picture; it
-is evidence of dithering, double-drawn edges, or fills painted over each other where Ruffle paints one. That is the next
-thing to read, and it is a code question about fill order and winding, not a frame measurement.
+The owner says significant but not complete, and the numbers agree — mine reaches 99-100% band coverage like Ruffle but with **17872 colours against Ruffle's 5708**, roughly three times as many. More colours in the same area is not more picture; it is evidence of dithering, double-drawn edges, or fills painted over each other where Ruffle paints one.
+
+That is the next thing to read, and it is a code question about fill order and winding, not a frame measurement.

@@ -55,11 +55,11 @@ radio works, and how civilians on the radio channels would work"*.
 Measured from the game's coverage (`reports/gta6-radio-facts.json`):
 
 - station identity is carried by **named stations** with a genre and an era (V-Rock, Flash FM,
-  Emotion 98.3, Vice City FM, Dirty South Classics);
+Emotion 98.3, Vice City FM, Dirty South Classics);
 - a **real host persona** voices each station (Trina and Trick Daddy; "Weird Al" Yankovic as Vice
-  City FM's DJ);
+City FM's DJ);
 - **talk stations carry civilians in character** — Nita's call-in show on The Wipe, where she plays a
-  doctor taking questions, with a second voiced character in the scene.
+doctor taking questions, with a second voiced character in the scene.
 
 That last one is the model for `voice`: a family civilian on a channel is **a persona answering, in
 character, inside a running bit** — not a TTS announcement. So a station's voice star is judged on
@@ -90,7 +90,7 @@ outcome diagnosable instead of mysterious.
 - **No corpus audio in the repository.** Descriptors, patterns, stars and receipts only.
 - **No `--only` selection.** A layer that cannot be rendered is named, never skipped.
 - **No claiming a gate exists** because a document says so. `reports/debian-dispatch-diff.json`
-  measured that the devkit's write path has no signature check; the dual-signature gate is built here.
+measured that the devkit's write path has no signature check; the dual-signature gate is built here.
 - **No 1:1 imitation.** `copy-not-version` is a refusal, not a high score.
 
 ## 8. First slice
@@ -122,11 +122,9 @@ sources[]            each reduced to a descriptor (survey -> descriptor.schema.j
   -> one render        _frames_for(text, voice_mix)
 ```
 
-Why not chained pairwise morphs: each fold re-normalises, the last source dominates, and the order of
-folding ends up hidden inside a receipt. Weighted mixing is commutative and its weights are the
-evidence. A station may still use the renderer's own 2-way blend for a deliberate A/B inside one
-layer; a station asking the **renderer** for more than two voices is refused
-`blend-arity-exceeded` rather than silently approximated.
+Why not chained pairwise morphs: each fold re-normalises, the last source dominates, and the order of folding ends up hidden inside a receipt. Weighted mixing is commutative and its weights are the evidence. A station may still use the renderer's own 2-way blend for a deliberate A/B inside one layer;
+
+a station asking the **renderer** for more than two voices is refused `blend-arity-exceeded` rather than silently approximated.
 
 Weights are stored, not inferred, and they must sum to something the star can report.
 
@@ -150,7 +148,6 @@ No family civilian is accountable for what a station says. The persona is a broa
 recorded in the station file with its own name and voice parameters. It carries **no civilian id**, and
 a station that names one is refused `persona-claims-civilian`.
 
-This matters because family civilians have durable identity and history (Civilian Restore §4: one
-civilian, many execution contexts). A radio persona is a performance inside a fiction; attaching a real
-civilian's identity to it would make the fiction the civilian's own statement. The audit checks this by
-name: `persona_is_broadcast_construct`.
+This matters because family civilians have durable identity and history (Civilian Restore §4: one civilian, many execution contexts). A radio persona is a performance inside a fiction; attaching a real civilian's identity to it would make the fiction the civilian's own statement.
+
+The audit checks this by name: `persona_is_broadcast_construct`.

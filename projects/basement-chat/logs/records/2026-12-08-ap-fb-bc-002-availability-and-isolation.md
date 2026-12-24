@@ -1,8 +1,8 @@
 # AP-FB-BC-002 — availability, request lifecycle and Civilian isolation (2026-12-08)
 
-Contract: AP-FB-BC-002 rev 1.0. Target: the existing Basement Chat PWA at `https://basement.local:8443`.
-Execution boundary: the Orchestration DevKit MCP (AP-ODK-001); its `selftest` was 159/159 held earlier in
-this session and the stream was used again here for the record.
+Contract: AP-FB-BC-002 rev 1.0. Target: the existing Basement Chat PWA at `https://basement.local:8443`. Execution boundary: the Orchestration DevKit MCP (AP-ODK-001);
+
+its `selftest` was 159/159 held earlier in this session and the stream was used again here for the record.
 
 ## 1. Incident as reported and as measured
 
@@ -51,9 +51,9 @@ request"), each of which ends every open connection. Those restarts were mine: t
 ("Give the harness tools on its host and a path back to the Windows machine") added two things:
 
 1. `kSelfEditNote`, injected into **every** system prompt, which printed the exact incantation:
-   `g++ … -o /srv/basement-chat/basement-chat-posix.new …` then `install` and `systemctl restart popit-basement-chat`.
+`g++ … -o /srv/basement-chat/basement-chat-posix.new …` then `install` and `systemctl restart popit-basement-chat`.
 2. `sh_run()`, which executes any model-supplied string as a command under `timeout 60 sh -lc` with the
-   harness's own privileges, with no boundary between "the project" and "the service hosting me".
+harness's own privileges, with no boundary between "the project" and "the service hosting me".
 
 Together those are a complete drop-the-harness capability: the prompt names the unit and the tool will run the
 restart, so a model turn ends the application that is executing it and the page shows exactly the failure above.
@@ -68,25 +68,25 @@ after the model answered.
 `server/posix/basement_chat_posix.cpp`
 
 - `kSelfEditNote` no longer prints a restart recipe. It states the boundary: the harness owns its lifecycle, its
-  source is readable project code, and the owner deploys it.
+source is readable project code, and the owner deploys it.
 - New `lifecycle_refusal()` / `lifecycle_path_refusal()`, checked inside `tool_call()` **before anything runs**,
-  for `sh` and `desktop` commands and for `write_file` / `edit_file` targets:
+for `sh` and `desktop` commands and for `write_file` / `edit_file` targets:
   - power state (`reboot`, `shutdown`, `poweroff`, `halt`, `init 0/6`) — refused unconditionally;
   - anything naming the unit or the installed binary together with a mutating verb (`systemctl`, `kill`, `pkill`,
-    `rm`, `mv`, `install`, `dd`, `truncate`, `chmod`, `chown`, `sed -i`, `>`, `tee`) — refused;
+`rm`, `mv`, `install`, `dd`, `truncate`, `chmod`, `chown`, `sed -i`, `>`, `tee`) — refused;
   - writes to `/etc/systemd/system/**` or to `basement-chat-posix` — refused.
-  A refusal is recorded like any other outcome: `refused harness-lifecycle :: <command> :: sha256:<digest>`, and
-  the step fails, so an attempt to drop the harness is visible in the ledger instead of vanishing.
+A refusal is recorded like any other outcome: `refused harness-lifecycle :: <command> :: sha256:<digest>`, and
+the step fails, so an attempt to drop the harness is visible in the ledger instead of vanishing.
 - The user's message is now stored **before** the model is asked, from a history snapshot taken first so the turn
-  is not injected twice. A dead connection, a provider refusal or a page that is gone no longer erases it.
+is not injected twice. A dead connection, a provider refusal or a page that is gone no longer erases it.
 - `repeats_pending_user_row()`: if the newest row is a user row with exactly this text, the send is the retry of
-  a turn that never landed, so it is not stored twice.
+a turn that never landed, so it is not stored twice.
 
 `web/app.js`, `web/sw.js`
 
 - On a request that gets no answer: the words go back into the box, one line says the request got no answer and
-  they are kept, the header says `connection lost`, and the next send recovers without a reload. Cache bumped to
-  `basement-chat-v7` so a phone drops the old shell.
+they are kept, the header says `connection lost`, and the next send recovers without a reload. Cache bumped to
+`basement-chat-v7` so a phone drops the old shell.
 
 ## 5. Acceptance tests (Art. 8), against the running PWA
 
@@ -107,23 +107,21 @@ after the model answered.
 
 Probe kept: `probes/2026-12-08-ap-fb-bc-002-acceptance.sh` (10/10 pass).
 
-**Test B, stated honestly:** I did not cause a provider-side outage. What was exercised is (a) the provider
-refusing under a cold-admission burst, which is a real provider response and is returned as
-`model-admission-refused` / `model-unreachable` JSON, and (b) the credential-absent path, where the provider is
-never reached and the failure is therefore *not* attributed to it (Art. 5.3). A genuine upstream outage is
-inferred from (a), not separately induced.
+**Test B, stated honestly:** I did not cause a provider-side outage. What was exercised is (a) the provider refusing under a cold-admission burst, which is a real provider response and is returned as `model-admission-refused` / `model-unreachable` JSON, and (b) the credential-absent path, where the provider is never reached and the failure is therefore *not* attributed to it (Art. 5.3).
+
+A genuine upstream outage is inferred from (a), not separately induced.
 
 ## 6. Remaining failures and open items
 
 - **Concurrent turns share prompt context.** During E, one of two parallel turns saw the other's user line and
-  answered both questions. Both replies were stored correctly and neither request aborted the other, but a turn
-  builds its prompt from the shared history, so two simultaneous sends can see each other. This is a fidelity
-  issue, not a lifecycle one, and it is recorded rather than papered over.
+answered both questions. Both replies were stored correctly and neither request aborted the other, but a turn
+builds its prompt from the shared history, so two simultaneous sends can see each other. This is a fidelity
+issue, not a lifecycle one, and it is recorded rather than papered over.
 - **No cancel control in the PWA.** Cancellation is per request (each fetch's own controller) but there is no
-  button to cancel a turn, because adding UI that was not asked for is its own defect. Cancellation isolation
-  was proven at the request level instead.
+button to cancel a turn, because adding UI that was not asked for is its own defect. Cancellation isolation
+was proven at the request level instead.
 - **No request id from the browser.** Retry safety is word-based (`repeats_pending_user_row`), not
-  id-based; two identical messages typed deliberately inside the same pending window would be collapsed.
+id-based; two identical messages typed deliberately inside the same pending window would be collapsed.
 - **The browser-side error text differs by engine** (`Load failed` in WebKit, `Failed to fetch` in Chromium);
-  the page now reports whichever it receives and no longer infers a cause from the wording.
+the page now reports whichever it receives and no longer infers a cause from the wording.
 - **Q-equivalent independent verification is still unrun** — this record is my evidence.

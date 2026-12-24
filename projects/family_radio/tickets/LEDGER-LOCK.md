@@ -59,10 +59,9 @@ named refusals:
 
 ## Why an attestation and not a signature
 
-The original intent was "dual sign the calls". A signature proves who asked; the interlock answers
-whether the kit performed the act. Signing every call is expensive and answers the wrong question, so
-the dual signature stays on surfaces and on star records, where the family already requires it, and
-the interlock carries a BLAKE3 attestation of the loaded kit plus the ledger head.
+The original intent was "dual sign the calls". A signature proves who asked; the interlock answers whether the kit performed the act.
+
+Signing every call is expensive and answers the wrong question, so the dual signature stays on surfaces and on star records, where the family already requires it, and the interlock carries a BLAKE3 attestation of the loaded kit plus the ledger head.
 
 ## Why both parts, together
 
@@ -77,5 +76,5 @@ prevents a writer that never took the lock.
 - `test_unattested_write_is_refused` — `act-unattested`, and the file is not written.
 - `test_stale_attestation_is_refused` — `act-attestation-stale`.
 - `test_reads_need_no_attestation` — reads stay open, because blocking them pushes sessions to bare
-  reads, which is the collision this exists to prevent.
+reads, which is the collision this exists to prevent.
 - `python -m tools.cua_devkit.reproduce` still exits 0.

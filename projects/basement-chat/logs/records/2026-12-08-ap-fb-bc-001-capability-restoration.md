@@ -1,8 +1,8 @@
 # AP-FB-BC-001 — capability restoration record (2026-12-08)
 
-Contract: AP-FB-BC-001 rev 1.0, *Basement Chat Harness Capability Restoration and Unrequested Restriction Removal*.
-Target: `projects/basement-chat`. Worker: the Freebuff Desktop Civilian. Execution interface: the family
-Orchestration DevKit, over its actual MCP surface.
+Contract: AP-FB-BC-001 rev 1.0, *Basement Chat Harness Capability Restoration and Unrequested Restriction Removal*. Target: `projects/basement-chat`. Worker: the Freebuff Desktop Civilian.
+
+Execution interface: the family Orchestration DevKit, over its actual MCP surface.
 
 ## 1. DevKit inventory and self-test (Art. 6.1–6.2)
 
@@ -53,15 +53,15 @@ if (text.size() > 8000) {
 ```
 
 - **Layer:** Basement Chat application code (`server/posix/basement_chat_posix.cpp`), before encoding, before
-  the store, before the provider.
+the store, before the provider.
 - **Measured quantity:** bytes of the trimmed UTF-8 body.
 - **Affected types:** ordinary chat messages only. `/api/act`, `/api/plane` and `/api/assignment` had no such
-  cap; documents did not exist at all.
+cap; documents did not exist at all.
 - **Behaviour above the threshold:** HTTP 413 with `text-too-long`.
 - **Other occurrences of the number:** none in the server or the web assets. The three `8000` values in
-  `app.js` are millisecond timeouts in `soon(...)`, not message sizes.
+`app.js` are millisecond timeouts in `soon(...)`, not message sizes.
 - **Classification:** **A — application-imposed restriction.** No provider, protocol or infrastructure
-  requirement asked for it; nothing in any register authorises it; the constant had no comment.
+requirement asked for it; nothing in any register authorises it; the constant had no comment.
 
 ## 4. Change made (Art. 4.1, 4.2)
 
@@ -74,11 +74,11 @@ Document ingestion was added because a governing document is not a chat message 
 
 - `documents` table: id, name, media type, bytes, sha256, path, status, note, created_at.
 - `POST /api/document` with `{name, text}` or `{name, path}` — a path is only accepted under
-  `<data>/incoming/`, anything else is refused by name.
+`<data>/incoming/`, anything else is refused by name.
 - `GET /api/document` lists; `GET /api/document/<id>` returns identity, byte length, sha256 and the **whole**
-  text read back from the stored file.
+text read back from the stored file.
 - `POST /api/chat` accepts `{"document": "<id>"}` and carries the whole document into the prompt, prefixed with
-  its identity and the words "full text follows, nothing truncated". The stored file remains the authority.
+its identity and the words "full text follows, nothing truncated". The stored file remains the authority.
 
 ## 5. Test results (Art. 6.7, Art. 10)
 
@@ -108,10 +108,10 @@ refused both with 413 and neither was refused.
 ## 6. Remaining constraints and open items
 
 - **Provider context** is the real limit. A 204 KB message was accepted here; a message past the provider's
-  window will be refused **by the provider**, and that refusal names it. No claim is made that any size works.
+window will be refused **by the provider**, and that refusal names it. No claim is made that any size works.
 - **Ingestion is text only**, media type recorded as `text/plain`. Binary documents are not supported by this
-  path, and that is a gap rather than a policy.
+path, and that is a gap rather than a policy.
 - **DevKit "run" and "replace" as distinct tools** were not available over the MCP surface; the operations that
-  exist were used and are listed above. If AP-FB-BC-001 requires a DevKit shell runner specifically, that tool
-  does not exist in this kit and the omission is recorded rather than papered over.
+exist were used and are listed above. If AP-FB-BC-001 requires a DevKit shell runner specifically, that tool
+does not exist in this kit and the omission is recorded rather than papered over.
 - **Q** remains unrun: this record is my own evidence, not an independent review.
