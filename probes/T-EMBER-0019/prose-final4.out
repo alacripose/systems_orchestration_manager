@@ -1,0 +1,42 @@
+[
+ {
+  "file": "final-ticket.md",
+  "changed": false,
+  "bytes": 11385,
+  "details": [],
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "gate_exit": 0,
+  "gate_stdout": "{\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate\": \"/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py\",\n  \"sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"baseline\": \"/mnt/f/Documents/systems_orchestration_manager/lives/ember/t-ember-0019-scope/probes/T-EMBER-0011/baseline.json\",\n  \"prose_files\": 1,\n  \"prose_strings\": 291,\n  \"unreadable\": [],\n  \"findings\": 0,\n  \"higher\": [],\n  \"new_entries\": [],\n  \"paragraph_guard\": [],\n  \"state\": \"pass\"\n}\n",
+  "gate_stderr": ""
+ },
+ {
+  "file": "final-notes3.md",
+  "changed": false,
+  "bytes": 3106,
+  "details": [],
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "gate_exit": 0,
+  "gate_stdout": "{\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate\": \"/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py\",\n  \"sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"baseline\": \"/mnt/f/Documents/systems_orchestration_manager/lives/ember/t-ember-0019-scope/probes/T-EMBER-0011/baseline.json\",\n  \"prose_files\": 1,\n  \"prose_strings\": 29,\n  \"unreadable\": [],\n  \"findings\": 0,\n  \"higher\": [],\n  \"new_entries\": [],\n  \"paragraph_guard\": [],\n  \"state\": \"pass\"\n}\n",
+  "gate_stderr": ""
+ },
+ {
+  "file": "final-record.md",
+  "changed": false,
+  "bytes": 7070,
+  "details": [],
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "gate_exit": 0,
+  "gate_stdout": "{\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate\": \"/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py\",\n  \"sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"baseline\": \"/mnt/f/Documents/systems_orchestration_manager/lives/ember/t-ember-0019-scope/probes/T-EMBER-0011/baseline.json\",\n  \"prose_files\": 1,\n  \"prose_strings\": 148,\n  \"unreadable\": [],\n  \"findings\": 0,\n  \"higher\": [],\n  \"new_entries\": [],\n  \"paragraph_guard\": [],\n  \"state\": \"pass\"\n}\n",
+  "gate_stderr": ""
+ },
+ {
+  "file": "pr-body.md",
+  "changed": false,
+  "bytes": 2212,
+  "details": [],
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "gate_exit": 0,
+  "gate_stdout": "{\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate\": \"/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py\",\n  \"sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"baseline\": \"/mnt/f/Documents/systems_orchestration_manager/lives/ember/t-ember-0019-scope/probes/T-EMBER-0011/baseline.json\",\n  \"prose_files\": 1,\n  \"prose_strings\": 38,\n  \"unreadable\": [],\n  \"findings\": 0,\n  \"higher\": [],\n  \"new_entries\": [],\n  \"paragraph_guard\": [],\n  \"state\": \"pass\"\n}\n",
+  "gate_stderr": ""
+ }
+]
