@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 1,
+  "held": false,
+  "program": "F:/agent_god_build/targets/office/build/release/file-digest.exe",
+  "refusal": "run-failed",
+  "resolved_program": "F:\\agent_god_build\\targets\\office\\build\\release\\file-digest.exe",
+  "state": "failed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/small.txt 18 blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44\nF:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/empty.bin 0 blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262\nF:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/unreadable.bin REFUSED file-unreadable: The system cannot find the file specified. (os error 2)\n",
+  "stdout_digest": "blake3:8c1115180488a29717fd69ccae959d02ba233f18b84c28d4c4c71f98a71d09c1",
+  "ticket": "T-SABLE-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@agent_god_build"
+}

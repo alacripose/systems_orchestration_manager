@@ -15,7 +15,7 @@ pub fn format_line(path: str, bytes: [u8]) -> str {
 pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
     let bad: u8 = 0
     for path in std.os.args() {
-        let maybe = try { .Some(std.sys.Fs.read(path)?) } catch { std.sys.IoError { .. } => .None }
+        let maybe: Option<Vec<u8>> = try { Option.Some(std.sys.Fs.read(path)?) } catch { std.sys.IoError { .. } => Option.None }
         if maybe is .Some(bytes) {
             std.sys.Stdio.write_out(format_line(path, bytes))?
         } else {

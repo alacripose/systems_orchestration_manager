@@ -1,5 +1,5 @@
 {
-  "port": 19060,
+  "port": 19166,
   "requested_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
   "frame_keys": [
     "body",
@@ -22,8 +22,8 @@
     "state": "completed",
     "stderr": "",
     "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
-    "stdout": "{\"state\": \"pass\", \"changed\": false, \"before\": \"The Blood twin source and tests sit beside the Rust baseline. The tests use digests measured from the Rust baseline run, and the ticket records the comparison steps. Ruan owns the Blood install and first build, so the twin stays unbuilt for now.\\n\", \"after\": \"The Blood twin source and tests sit beside the Rust baseline. The tests use digests measured from the Rust baseline run, and the ticket records the comparison steps. Ruan owns the Blood install and first build, so the twin stays unbuilt for now.\\n\", \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\", \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\", \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\"}\n",
-    "stdout_digest": "blake3:2137438a37bbd9349e7f1378eee2425b01f9f565b39891987e7d2a078e55f5ea",
+    "stdout": "{\"state\": \"pass\", \"changed\": false, \"before\": \"Sable built the Blood twin and compared it with the Rust baseline. Both tools print the same normal and empty lines.\\n\\nBoth tools exit with the same failure code on the unreadable path. The Blood refusal line omits the system error detail that the Rust line prints.\\n\\nThe build and comparison evidence, digests and open items sit in the ticket.\\n\", \"after\": \"Sable built the Blood twin and compared it with the Rust baseline. Both tools print the same normal and empty lines.\\n\\nBoth tools exit with the same failure code on the unreadable path. The Blood refusal line omits the system error detail that the Rust line prints.\\n\\nThe build and comparison evidence, digests and open items sit in the ticket.\\n\", \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\", \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\", \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\"}\n",
+    "stdout_digest": "blake3:dcecb75511742dc6960475593fa4783e1ce8f0e8fd592111a1c4db29b95f7166",
     "ticket": "T-SABLE-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
   }
 }

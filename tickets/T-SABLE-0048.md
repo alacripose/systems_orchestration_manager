@@ -14,9 +14,11 @@ Status: open. Opened 2026-12-24 (year 2026) by Sable on Buffy instruction. Proje
 
 ## One: objective and scope
 
-Buffy brief asks for the Blood twin of the Rust file-digest tool. Sable writes source and tests only. This ticket carries no build and no fetch.
+Buffy brief asks for the Blood twin of the Rust file-digest tool. Sable built the twin on the branch and compared it to the Rust baseline.
 
-The twin stays source and tests until Ruan installs Blood and builds it. Ruan owns the Blood install and the first build. The twin is not built yet.
+Ruan got Blood linking and running on 2026-12-24 (year 2026). Ruan supplied the build recipe and Buffy approved the build in a follow-up brief.
+
+The build follows the recipe with no guessed paths. Sable records the build, the comparison and the free space.
 
 ## Two: real Blood files and API names
 
@@ -62,12 +64,16 @@ The twin sits at `lives/sable/digest-chain-followup/blood/file-digest/`. The fil
 | Twin file | Bytes | Digest |
 |---|---|---|
 | `package.blood` | `66` | `blake3:c050a42263b181cec0e1fa4e558fdaa70efc5a7306a7d99069d920e0e354e7c3` |
-| `main.blood` | `1673` | `blake3:395232d05f611ff87ffb106d1fe844fe7fd9e59e8237023bd33bd8d04cbf9977` |
+| `main.blood` | `1702` | `blake3:78a4da0b10915a3baa2e0001298e1f31c9bb89f1f97113c0540023140bcfd24e` |
 | `fixtures/small.txt` | `18` | `blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44` |
 | `fixtures/empty.bin` | `0` | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262` |
 | `fixtures/small-copy.txt` | `18` | `blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44` |
 
-`main.blood` reads each command-line path from `std.os.args()` in order. It prints one line per readable path in the Rust shape `<path> <bytes> blake3:<digest>`. It prints a refusal row and exits non-zero when `std.sys.Fs.read` raises `std.sys.IoError`.
+`main.blood` reads each command-line path from `std.os.args()` in order. It prints one line per readable path in the Rust shape `<path> <bytes> blake3:<digest>`.
+
+`main.blood` prints a refusal row when `std.sys.Fs.read` raises `std.sys.IoError`. It exits with code `1` on that refusal.
+
+The source uses `Option<Vec<u8>>` with `Option.Some` and `Option.None`. This form lets the Blood checker resolve the enum type.
 
 `package.blood` sets `name` to `file-digest` and `entry` to `file_digest.main`. `main.blood` calls `std.hash.blake3` and formats the digest with `std.enc.hex_32`.
 
@@ -88,6 +94,7 @@ Sable ran the existing Rust binary on the three fixtures and kept its output in 
 | Cargo manifest | `lives/sable/digest-chain-followup/probes/T-SABLE-0045/file-digest-build/Cargo.toml` digest `blake3:f50ae84f0804e87d3c45319864f6a07bfbcd95cdd19da47b4a52906568db1734` |
 | Built binary | `F:/agent_god_build/targets/office/build/release/file-digest.exe` |
 | Built binary digest | `blake3:a5b7c3ee4f0324cd1d0eebc0b13f57170bf62e98e28e8f8d9093b0090b96b753` |
+| Built binary bytes | `209408` |
 | Rust version | `rustc 1.100.1 (20ddd0171 2026-11-25), cargo 1.100.1 (3acc79c0c 2026-11-05)` |
 | Exact rustc flags | `--edition=2021 -C opt-level=1 -C debuginfo=0 -C strip=symbols -C incremental=false --crate-type bin` |
 | Shared target dir | `F:/agent_god_build/targets/office/build` |
@@ -96,36 +103,42 @@ Sable ran the existing Rust binary on the three fixtures and kept its output in 
 
 ## Five: comparison procedure
 
-Run these steps in order after Ruan installs Blood. Stop at the first mismatch and record the exact line or digest.
+Buffy set the three comparison inputs in the build brief. Both tools receive the same arguments in the same order through the door.
 
 | Step | Action |
 |---|---|
-| 1. Build the Rust tool | From `F:/Documents/systems_orchestration_manager` run `cargo build --release --manifest-path lives/sable/digest-chain-followup/probes/T-SABLE-0045/file-digest-build/Cargo.toml --target-dir F:/agent_god_build/targets/office/build`. Record binary path, size, digest, Rust version, rustc flags and target dir. |
-| 2. Build the Blood twin | After Ruan installs Blood, from `lives/sable/digest-chain-followup/blood/file-digest/` run `blood build`. Record binary path, size, digest, compiler version and profile. |
-| 3. Run both tools | Run both binaries with the same three inputs in this order: `fixtures/small.txt`, `fixtures/empty.bin` and `fixtures/small-copy.txt`. |
-| 4. Compare printed lines | Compare the three printed lines byte for byte in order. Record both outputs and both exit codes. |
-| 5. Compare binaries | Record the size and digest of each binary. Record both numbers side by side. |
+| 1. Rust baseline | Sable ran `F:/agent_god_build/targets/office/build/release/file-digest.exe` through the door with the three inputs. Sable recorded the exit code, stdout lines and digests. |
+| 2. Blood twin | Sable built the Blood twin with the recipe from Ruan. Sable ran `F:/agent_god_build/targets/office/build/file-digest-blood.exe` through the door with the same three inputs. |
+| 3. Compare printed lines | Compare printed lines byte for byte in order. Name a real behaviour difference first if found. |
+| 4. Compare binaries | Record the size and digest of each binary side by side. |
 
-A matching printed line proves the output matches. A matching binary digest is a stronger claim that needs separate proof. A path difference alone can break the binary match.
+The Rust and Blood binary digests will differ. Different linkers and flags make different bytes.
+
+The comparison treats behaviour and printed output as primary. A binary digest difference alone is not a behaviour difference.
 
 ## Six: build status and claim limits
 
-The Blood twin is not built yet. Ruan owns the Blood install and the first Blood build. Source and tests wait for that install.
+Sable built the Blood twin on the branch. The build follows the recipe from Ruan with the shared office Blood database and target dir.
 
-Keep this twin as a speed and equivalence test, never as a security claim.
+Keep this twin as a speed and equivalence test, never as a security claim. Blood marks `std.hash` BLAKE3 as pre-alpha and unaudited.
 
 | Status item | Value |
 |---|---|
-| Twin build status | not built |
-| Build owner | Ruan |
-| Three comparison inputs | `fixtures/small.txt`, `fixtures/empty.bin`, `fixtures/small-copy.txt` |
-| Evidence beside the ticket digest | Rust version, exact rustc flags, shared target dir |
-| Line match claim | proves the output matches |
-| Binary digest claim | stronger claim that needs separate proof |
+| Twin build status | built |
+| Build block | `msvc-14.44.35207-x64-sdk-10.0.26100.0` |
+| Build owner | Sable on the build brief from Buffy |
+| Twin binary | `F:/agent_god_build/targets/office/build/file-digest-blood.exe` |
+| Twin binary bytes | `226304` |
+| Twin binary digest | `blake3:e682579414c69fab934943733f0ed111637de499d49331d6cf49dcea9904b7c7` |
+| Three comparison inputs | `fixtures/small.txt`, `fixtures/empty.bin`, `fixtures/unreadable.bin` |
+| Refusal exit pin | `1`, matching the Rust tool |
+| Real behaviour difference | the Blood refusal line omits the system error detail |
 
 ## Seven: lifesteam record
 
-At the start of this turn Sable retried the pending prior result post once. The endpoint refused again with `lifestream-not-answering`. Sable keeps the recorded refusal as the result and does not call the post delivered.
+Sable retried the pending post once at the start of the build turn. The endpoint refused again with `lifestream-not-answering`.
+
+Sable keeps the recorded refusal as the result and does not call the post delivered. The earlier T48 post attempt also refused.
 
 | Lifestream item | Value |
 |---|---|
@@ -138,6 +151,10 @@ At the start of this turn Sable retried the pending prior result post once. The 
 | T48 post refusal | `lifestream-not-answering` |
 | T48 post receipt | `lives/sable/digest-chain-followup/probes/T-SABLE-0048/lifestream-receipt.json` |
 | T48 post receipt digest | `blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f` |
+| Build-turn retry | refused |
+| Build-turn retry refusal | `lifestream-not-answering` |
+| Build-turn retry receipt | `lives/sable/digest-chain-followup/probes/T-SABLE-0048/lifestream-retry-2.json` |
+| Build-turn retry receipt digest | `blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f` |
 
 ## Eight: copies and evidence
 
@@ -149,6 +166,15 @@ The office copy and the branch copy carry identical bytes. Sable records both pa
 | Office ticket | `tickets/T-SABLE-0048.md` |
 | Copy digest record | `lives/sable/digest-chain-followup/probes/T-SABLE-0048/copy-digests.txt` |
 
+The build and comparison evidence sits beside the ticket. The evidence files carry these bytes and digests.
+
+| Evidence file | Bytes | Digest |
+|---|---|---|
+| `probes/T-SABLE-0048/blood-build-evidence.json` | `1526` | `blake3:47cf0b3df259e28337f09f919f6011f9ac550e13b71f8e2d951adbf00022ba2a` |
+| `probes/T-SABLE-0048/run-rust-three.json` | `1137` | `blake3:5b9ce6b402a88dfc14bd7946015af7a67451520b26923ba8e5fb53604bf5774c` |
+| `probes/T-SABLE-0048/run-blood-three.json` | `1199` | `blake3:1cf9f6b9d672aa4bd478f86b2957d8a4f13c8e63e32f9ea43dd0ba7861dd4e42` |
+| `probes/T-SABLE-0048/lifestream-retry-2.json` | `212` | `blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f` |
+
 ## Ten: ticket fields (contract clause 17)
 
 | Clause 17 item | Value |
@@ -156,17 +182,131 @@ The office copy and the branch copy carry identical bytes. Sable records both pa
 | 1. Ticket ID and project | `T-SABLE-0048`, `systems_orchestration_manager` |
 | 2. Originating decision | Buffy brief of 2026-12-24. Buffy is an orchestrating civilian and a separate AI agent, not Ala. Sable is not Ala. |
 | 3. Governing contract | Revision `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
-| 4. Exact objective | Write the Blood twin of the Rust file-digest tool and its tests. Source and tests only, with no build and no fetch. |
+| 4. Exact objective | Build the Blood twin with the recipe from Ruan. Compare both twins on a normal file, an empty file and an unreadable path. |
 | 5. Authorized roots | `F:/Documents/systems_orchestration_manager` |
 | 6. Permitted tools | `read`, `list`, `search`, `hash`, `write`, `prove-write`, `ticket`, `record`, `run`, `commit`, `push`, `lifestream`, `envelope`, `gate`, `stream` |
 | 7. Source material | `probes/file_digest.rs`, `lives/sable/digest-chain-followup/tickets/T-SABLE-0045.md`, `probes/T-RUAN-0054/build/blood/share/blood/skill/examples/cli/main.blood`, `probes/T-RUAN-0054/build/blood/share/blood/skill/examples/io.blood`, `probes/T-RUAN-0054/build/blood/share/blood/skill/SKILL.md`, `F:/Documents/civilians/contracts/development_contract.md`, `AGENTS.md` |
 | 8. Dependencies | Door binary `blake3:1fddc1a6bc4713908a94f11e9a122d743f5085360f56de5c95b0e3a1be1ee5c0`, release keys, cargo, rustc, git, Sable roster row, Ruan install |
-| 9. Expected changes | Blood twin source, tests, fixtures, comparison ticket, probe records, writer and gate answers, commit and push |
-| 10. Acceptance criteria | Twin matches Rust output shape, tests name measured digests, copies match, gate passes. |
-| 11. Tests and probes | Small file, empty file and duplicate-bytes tests. Compare baseline outputs from the existing Rust binary. |
-| 12. Evidence requirements | Keep Blood source digests, fixture digests, Rust baseline outputs, contract digest, both copy digests and gate answer. |
+| 9. Expected changes | Sable edits the twin source and build marker. Sable adds evidence, updates both copies and pushes the branch. |
+| 10. Acceptance criteria | Both twins run on the same three inputs. Sable records the exit codes, line differences, copy match and gate pass. |
+| 11. Tests and probes | Sable runs the twin tests and the three-input binary comparison. Sable records exit codes and printed lines. |
+| 12. Evidence requirements | Sable keeps the build output digests and the binary sizes and digests. Sable keeps the raw runs, fixture digests, contract digest, copy digests and gate answer. |
 | 13. External side effects | Commit and push on the Sable branch. Try one lifesteam post and record any refusal. |
 | 14. Human approvals | Buffy brief of 2026-12-24 covers this work |
-| 15. Delegation | None. Ruan owns the Blood install and the first build. |
-| 16. Risks | Blood is not built yet. The twin stays source and tests until Ruan installs and builds it. |
-| 17. Completion and refusal | Complete when source, tests, ticket and gate pass and both copies match. Record every refusal plainly. |
+| 15. Delegation | Ruan installed Blood and supplied the build recipe. Sable did the rest with no delegation. |
+| 16. Risks | Free space stays above the stop threshold. Blood marks BLAKE3 pre-alpha and the refusal line lacks system detail. |
+| 17. Completion and refusal | Sable completes the build evidence, comparison, ticket, both copies, gate and commit. Sable records every refusal plainly. |
+## Eleven: Blood build recipe and result
+
+Sable read the build recipe from the Ruan record section Thirteen through the door. All recipe parts exist.
+
+| Recipe part | Value |
+|---|---|
+| Recipe record | `probes/T-RUAN-0058/record.md` section Thirteen |
+| Build settings block name | `msvc-14.44.35207-x64-sdk-10.0.26100.0` |
+| Block file | `orchestration-devkit/scope/build-env.json`, digest `blake3:e719f82e9edd26abf9b7abf1d4901637b6e628f9bfbcf2edfabd6fa8299914d8` |
+| Compiler path | `F:/agent_god_build/tools/llvm-21.1.8/bin/clang.exe` |
+| Object cache | `BLOOD_OBJ_CACHE=0` |
+| Scratch folder | `F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target/linker-scratch` for `TMP` and `TEMP` |
+| Home folder | `F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/target/home` for `HOME`, `USERPROFILE`, `LOCALAPPDATA` and `APPDATA` |
+| Command form | `blood --db <dir> build <entry> --release -o <out>` |
+
+Door `run` sets the working directory to the nearest `AGENTS.md` root above the program. Sable staged exact copies inside the branch package with door `build-family copy`.
+
+The staged compiler copy is `lives/sable/digest-chain-followup/blood/file-digest/build/blood.exe`. Its digest is `blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0`.
+
+The branch package marker `AGENTS.md` carries digest `blake3:112652a1acc0471acd79a30b884ddbe406c98a2d1b1afd67664c2d4d5a6fdf09`. Sable copied the core `std-store` files to `share/blood/std-store/` and copied no `proofs` payload.
+
+Sable did not commit the compiler copy or the `std-store` copy. Both remain staging files in the branch worktree.
+
+Sable used the shared office database `F:/agent_god_build/targets/office/build/blood-db`. The database beside the Ruan package gives a workspace root warning and selects that package.
+
+Sable fixed one source check error before the build passed. The twin source table lists the updated source digest.
+
+| Build attempt | Exit | stderr digest | Outcome |
+|---|---|---|---|
+| Fresh shared db before std-store copy | `1` | `blake3:c8879aba46ab80cd9707fc36978e2c4aef4e16847ef766eff0454c5bd0b88de4` | unbound std names |
+| Ruan db trial | `1` | `blake3:ae521290b334362a9876e07723fb94bd51eac7b49670aaf6a027f7bcbc7c33d4` | workspace root warning and wrong package |
+| First build after std-store copy | `1` | `blake3:87778780217efa2ce0ebae7bc03fdc3fbc77dd30231c216749a9a4c001de0dde` | call error at `main.blood:18:27` |
+| After Option constructor fix | `1` | `blake3:59ea0cb37c960b2613fc3f44f84dc191168d46f1f815378e68637b9e575d2b10` | missing Option type argument at `main.blood:18:99` |
+| Final build | `0` | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262` | success |
+
+The final build command ran through the door with the recipe environment.
+
+| Build result item | Value |
+|---|---|
+| Build command | `blood --db F:/agent_god_build/targets/office/build/blood-db build file_digest.main --release -o F:/agent_god_build/targets/office/build/file-digest-blood.exe` |
+| Exit code | `0` |
+| stdout | `ok: built file_digest.main -> F:/agent_god_build/targets/office/build/file-digest-blood.exe` with a trailing newline |
+| stdout digest | `blake3:d2a062653acb8ffde3e30397d5cd860e1ee5dc8d8f82a691daef6d5ea310df38` |
+| stderr | empty |
+| stderr digest | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262` |
+| Produced binary | `F:/agent_god_build/targets/office/build/file-digest-blood.exe` |
+| Produced binary bytes | `226304` |
+| Produced binary digest | `blake3:e682579414c69fab934943733f0ed111637de499d49331d6cf49dcea9904b7c7` |
+| Build evidence file | `probes/T-SABLE-0048/blood-build-evidence.json`, 1526 bytes, digest `blake3:47cf0b3df259e28337f09f919f6011f9ac550e13b71f8e2d951adbf00022ba2a` |
+
+## Twelve: three-input comparison
+
+Both binaries ran through the door on the same three absolute paths in this order. The fixture prefix is `F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/`.
+
+| Input | Path under fixture prefix | Bytes | Digest |
+|---|---|---|---|
+| Normal file | `small.txt` | `18` | `blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44` |
+| Empty file | `empty.bin` | `0` | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262` |
+| Unreadable path | `unreadable.bin` | absent | no bytes read |
+
+| Run item | Rust baseline | Blood twin |
+|---|---|---|
+| Binary | `F:/agent_god_build/targets/office/build/release/file-digest.exe` | `F:/agent_god_build/targets/office/build/file-digest-blood.exe` |
+| Binary bytes | `209408` | `226304` |
+| Binary digest | `blake3:a5b7c3ee4f0324cd1d0eebc0b13f57170bf62e98e28e8f8d9093b0090b96b753` | `blake3:e682579414c69fab934943733f0ed111637de499d49331d6cf49dcea9904b7c7` |
+| Exit code | `1` | `1` |
+| stderr | empty | empty |
+| stderr digest | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262` | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262` |
+| stdout digest | `blake3:8c1115180488a29717fd69ccae959d02ba233f18b84c28d4c4c71f98a71d09c1` | `blake3:3787f7567128903887516a9051853d50de14ddbb3d71a3d2646abfbb4cbd8952` |
+| Raw run evidence | `probes/T-SABLE-0048/run-rust-three.json`, 1137 bytes, digest `blake3:5b9ce6b402a88dfc14bd7946015af7a67451520b26923ba8e5fb53604bf5774c` | `probes/T-SABLE-0048/run-blood-three.json`, 1199 bytes, digest `blake3:1cf9f6b9d672aa4bd478f86b2957d8a4f13c8e63e32f9ea43dd0ba7861dd4e42` |
+
+The exact printed lines appear side by side below. Each line repeats the fixture prefix in full.
+
+| Input | Rust printed line | Blood printed line |
+|---|---|---|
+| Normal | `F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/small.txt 18 blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44` | `F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/small.txt 18 blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44` |
+| Empty | `F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/empty.bin 0 blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262` | `F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/empty.bin 0 blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262` |
+| Unreadable | `F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/unreadable.bin REFUSED file-unreadable: The system cannot find the file specified. (os error 2)` | `F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/unreadable.bin REFUSED file-unreadable` |
+
+Both tools exit with the same failure code. Both tools print the normal line and the empty line byte for byte.
+
+Both tools keep stderr empty. Both tools print three rows for three path arguments and no extra executable row.
+
+On the unreadable path, the Rust line adds the system error detail after `REFUSED file-unreadable`. The Blood line stops at `REFUSED file-unreadable` and omits that detail.
+
+Both tools still exit with the same failure code. Matching the Rust detail stays an open follow-up.
+
+The binary sizes and digests differ. Different linkers and flags make different bytes.
+
+The comparison treats behaviour and printed output as primary. Buffy pre-recorded the digest difference as a build difference, not a behaviour difference.
+
+## Thirteen: free space, breaches and open items
+
+Free space fell during the turn. The final measured value stays above the stop threshold.
+
+| Free space point | Bytes |
+|---|---|
+| Turn start | `1119780864` |
+| After compiler copy | `1018572800` |
+| After std-store copy | `890372096` |
+| After successful build | `718442496` |
+| After evidence files | `718303232` |
+| Stop threshold | about `629145600` |
+
+Breach rows: none. Sable stayed inside the door, the office root and the branch worktree.
+
+Sable did not read or write outside the allowed roots.
+
+Open items:
+
+- Lifestream refuses connections with `lifestream-not-answering`. The post stays undelivered.
+- The Blood unreadable-path line omits the system error detail in the Rust line. Exit code `1` matches.
+- The staged compiler copy and the `std-store` copy stay untracked in the branch worktree. Sable did not commit these build staging files.
+- Blood marks `std.hash` BLAKE3 as pre-alpha and unaudited. Keep the twin as a speed and equivalence test, never as a security claim.
