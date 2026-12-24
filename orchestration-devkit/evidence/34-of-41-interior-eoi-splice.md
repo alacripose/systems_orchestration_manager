@@ -33,7 +33,7 @@ EOI, never sees the SOF, and reports no frame header. That is why both files ref
 > DefineBits image data, encased in its own SOI+EOI pair. When these data are glued together, an interior EOI+SOI sequence is
 > produced. The Flash JPEG decoder expects this pair and ignores it, despite standard JPEG decoders stopping at the EOI."
 
-Ruffle **splices the four bytes out**. Its search rule is specific and is copied with it: only markers up to the first `SOF0`
+Ruffle **splices the four bytes out**. Its search rule is specific and is copied with it. Only markers up to the first `SOF0`
 are examined, because the sequence can only appear before it.
 
 `splice_interior_eoi_soi` in `src/bitmap.rs` is that function, ported.

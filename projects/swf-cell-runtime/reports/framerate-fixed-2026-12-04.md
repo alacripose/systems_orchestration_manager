@@ -11,7 +11,7 @@ is fixed and measured. The first is still open.
     paint_ms        1965.1 ms      <- ONE frame
     fits_its_rate   false
 
-One frame cost **1965 ms against a 55.6 ms budget — 35x over**. The window repaints on every advance, so the film could
+One frame cost **1965 ms against a 55.6 ms budget — 35x over**. The window repaints on every advance. So the film could
 only run at about 0.5 fps while its header claims 18.
 
 ## The cause

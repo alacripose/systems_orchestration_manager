@@ -39,4 +39,4 @@ Until then the register's `family_state` strings say "partial"/"absent" and noth
 
 The Minecraft body is a game body; the family's game-independence ruling makes an engine measurement
 advisory. The `live` authority question (office devkit-only vs basement-chat raw tools) is owner-reserved
-and is not touched by this work order.
+and untouched here.

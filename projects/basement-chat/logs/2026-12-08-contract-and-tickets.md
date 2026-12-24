@@ -13,7 +13,7 @@ Measured on the Debian host and in this office. Every value below was read, not 
 ## The contract the harness is given
 
 - assembled by `projects/basement-chat/deploy/build-contract.sh` from 8 registers, each carried whole with its
-  own sha256: the office `AGENTS.md`, `family-development-policy.md`, `FAMILY-PROJECT-AUDIT.md`,
+  own sha256. The office `AGENTS.md`, `family-development-policy.md`, `FAMILY-PROJECT-AUDIT.md`,
   `FAMILY-FIXTURE-COVERAGE.md`, `civilians-from-openlock-brief.md`, the Debian `cua-devkit` AGENTS, the
   `popit-driver` AGENTS and `SECURE-SHELL-V2-CUA-CIVILIAN-ACCEPTANCE.md`
 - `228,667 bytes`, sha256 `67d6b350bb5fc17429941520da9ac7a467df1416b28bf8b3b5083aea0bc9f475`

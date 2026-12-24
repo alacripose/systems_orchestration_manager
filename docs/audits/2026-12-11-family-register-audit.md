@@ -65,7 +65,7 @@ Recomputed from the block, with the digest line blanked as the office's own prob
 
 The declared digest does not match the block. The two digests do not match. Check 1 is refused and the fixture is not described as verified.
 
-I did not stop the other checks, because contract clause 18 forbids replacing the exhaustive audit with a partial sample.
+I did not stop the other checks. The contract clause 18 forbids replacing the exhaustive audit with a partial sample.
 
 Across the family, **58** `AGENTS.md` files carry the fixture. **3** reproduce their stated digest. **55** do not.
 

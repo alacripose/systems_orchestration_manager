@@ -2,8 +2,7 @@
 
 ## What a person can now do without leaving the page
 
-A **Code** button in the header opens a panel with a path field, Read and Save, an editor, and a command
-field with Run. Every button posts to `POST /api/act`, which is the same `tool_call()` executor the model
+A **Code** button in the header opens a panel with a path field, Read, Save, editor, and Run. Every button posts to `POST /api/act`, which is the same `tool_call()` executor the model
 uses, stores the same `tool` row shape with its own digest, and then appends the new act to the activity
 list. There is no second, weaker door: the page inherits the model's guards because it is the same code.
 

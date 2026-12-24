@@ -5,7 +5,7 @@
 
 ## Why it is a ticket and not a setting
 
-The legacy shape asked nothing. A script that cast a UIA pattern and typed into a window did so with the same authority as the person at the keyboard, so nothing in the record could distinguish an act the owner guided from one an agent performed.
+The legacy shape asked nothing. A script cast a UIA pattern and typed into a window. It carried the person's authority, so the record could not tell owner-guided acts from agent acts.
 
 ## Shape
 

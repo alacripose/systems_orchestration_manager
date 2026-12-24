@@ -51,8 +51,8 @@ not, the instrument is wrong before the subject is.**
 
 ## What the corrected sweep will say
 
-The number is being re-measured with the fix. The previous run said 23 of 41, and that figure included at least one file
-wrongly counted as blank, so it is not the answer — the corrected run is.
+The number is being re-measured with the fix. The previous run said 23 of 41. That figure included at least one file
+wrongly counted as blank, so the corrected run is the answer.
 
 ## Recorded because the pattern is the finding
 

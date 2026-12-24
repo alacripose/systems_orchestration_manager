@@ -45,7 +45,7 @@ run at about 0.5 fps while claiming 18. That is the whole cause of the framerate
 
 **And the first version of this measurement lied.** It reported `fits_its_rate: true` for this film by dividing
 `ms_per_tick` by the sample stride — arithmetic that compared a sampling interval with a frame period and produced
-agreement. The window repaints on EVERY advance, so the only number that answers the question is one paint's cost against
+agreement. The window repaints on EVERY advance. So the only number that answers the question is one paint's cost against
 one period. Corrected, and the same film now reports `false`.
 | 2 | `0a91a1ee056bdc9f94e1772832e470ee` | — | 17 | |
 | 3 | `0ed73643b6a75d2701913871b4c6bc39` | 0 (1 frame) | 0 | |

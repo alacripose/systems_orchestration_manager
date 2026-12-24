@@ -15,6 +15,5 @@ its window from the ticket it is handed rather than from a file the caller rende
 
 ## What this ticket authorizes
 
-A write whose path is under the office root, with a proof, for the tools named above. It authorizes no
-root outside the office. A window file that adds another root, a tool or a capability is not this
-ticket's window and is refused by name.
+A write under the office root, with a proof, covers the tools named above and no outside root. A window file
+that adds another root, a tool or a capability is not this ticket's window. It is refused by name.

@@ -4,7 +4,7 @@
 descope from it."*
 
 This directory is the answer to that. The office (`systems_orchestration_manager`) is now a git
-checkout in its own right, on branch `family/lattice-office`, and it carries a **pinned copy**
+checkout in its own right, on branch `family/lattice-office`. It carries a **pinned copy**
 of the family devkit under `devkit/` with the digest it was taken at.
 
 ## Why a pinned copy and not a symlink

@@ -5,7 +5,7 @@
 
 ## Why it is a ticket and not a setting
 
-This session's failures were all staleness wearing a success label: `Fleet.wait` returned `done` for typing that had been truncated; a composer read 8 chars for a buffer that held 0; a message count was compared against a store with a 988 KB unflushed WAL and reported 1 when the transcript was invisible. Each was a reading taken at a time that no longer described the thing read.
+This session's failures were all staleness wearing a success label: `Fleet.wait` returned `done` for typing that had been truncated; a composer read 8 chars for a buffer that held 0; a message count was compared against a store with a 988 KB unflushed WAL. It reported 1 when the transcript was invisible. Each was a reading taken at a time that no longer described the thing read.
 
 ## Shape
 
