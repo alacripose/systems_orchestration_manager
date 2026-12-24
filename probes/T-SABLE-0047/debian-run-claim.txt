@@ -1,0 +1,1 @@
+debian-run|192.168.0.15|/bin/true|T-SABLE-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager
