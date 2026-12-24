@@ -18,7 +18,7 @@ one durable resident with one history, independent of ingress, model, driver and
 (`civilian-restore/CAMPAIGN.md:11`, `AGENTS.md` §4, `docs/OWNER-RULINGS.md` 2026-11-27). Observed: the
 only live identity record is a name string — `popit-shell/runlogs/toast/civilians.json` holds
 `"identities": {}` and operations keyed by `"lane": "Angel Dela Cruz"` — while the register's
-`durable-identity` and `being-record` rows are **blocked**.
+`durable-identity` and `being-record` rows are **blocked** [E7].
 2. **The authoritative status instrument is one 54-row register, and it is nine days stale.**
 `popit-shell/civilian_scope.py` (`popit.civilian-scope/1`, 395 lines): **wired 13, partial 11,
 blocked 27, designed 2, owed 1** — measured by `grep -c` today, and identical to the 2026-11-29 probe,
