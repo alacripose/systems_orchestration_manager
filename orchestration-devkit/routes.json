@@ -1,46 +1,30 @@
 {
   "schema": "popit.devkit-routes/1",
-  "note": "A program is started by `devkit-example browser --shown <url> --dump` or `devkit-example device --page <url>` only if it is declared here. A name that is not in this list is `browser-program-undeclared` or `device-program-undeclared`, and no shell stands in for the door.",
+  "remotes": [
+    "origin"
+  ],
+  "note": "The office checkout declares the one remote its fetch route reads, and the programs it has added. A name that is not in this list is refused by name instead of by a shell.",
   "routes": [
-    {
-      "name": "edge-desk",
-      "kind": "browser",
-      "program": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-      "args": [
-        "--headless=new",
-        "--disable-gpu",
-        "--no-first-run",
-        "--no-default-browser-check",
-        "--user-data-dir=F:/Documents/systems_orchestration_manager/logs/browser/profile",
-        "--ignore-certificate-errors",
-        "--host-resolver-rules=MAP basement.local 192.168.0.2",
-        "--virtual-time-budget=9000",
-        "--dump-dom"
-      ],
-      "headless": true,
-      "note": "Measured on this machine 2026-12-13: the only browsers present are Edge and Firefox. Edge is declared because --dump-dom returns the page's own rendered text.",
-      "ticket": "GATE-0035"
-    },
     {
       "name": "adb-mako",
       "kind": "device",
-      "program": "F:/Documents/systems_orchestration_manager/lives/ember/gate-tree/tools/platform-tools/adb.exe",
+      "program": "F:/Documents/mako-ios6/host/platform-tools/adb.exe",
       "serial": "01acf2a84f107762",
-      "note": "mako: Android 9, root, on USB. The program goes in the family's own tools folder, not a system folder. Measured 2026-12-13: no adb exists on this machine yet, so the route refuses device-program-absent until the family's copy is in place.",
-      "ticket": "GATE-0036"
+      "note": "mako serial 01acf2a84f107762; the project platform-tools adb declared for the T-MAKO-0001 phone check through the door",
+      "ticket": "T-MAKO-0001"
     },
     {
-      "name": "adb-platform-tools",
+      "name": "blood-0.0.22-windows",
       "kind": "fetch",
       "program": "C:/Windows/System32/curl.exe",
       "digest_program": "C:/Windows/System32/certutil.exe",
-      "host": "dl.google.com",
-      "url": "https://dl.google.com/android/repository/platform-tools-latest-windows.zip",
-      "sha256": "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d",
-      "out": "tools/platform-tools.zip",
+      "host": "github.com",
+      "url": "https://github.com/anomalyco/blood/releases/download/v0.0.22/blood-0.0.22-windows-x86_64.zip",
+      "sha256": "52292dd17861f8f33edab7b8f395e52487d184c5da01c6e2392d2cb2132cfbff",
+      "out": "probes/T-RUAN-0054/build/blood/blood-0.0.22-windows-x86_64.zip",
       "unpack": {
         "program": "C:/Windows/System32/tar.exe",
-        "into": "tools",
+        "into": "probes/T-RUAN-0054/build/blood",
         "args": [
           "-xf",
           "{zip}",
@@ -48,8 +32,8 @@
           "{into}"
         ]
       },
-      "note": "platform-tools is free to download and needs no exception. The pin is measured by the first fetch and then carried here.",
-      "ticket": "GATE-0037"
+      "note": "Blood 0.0.22 Windows x86_64 release archive; fetched and unpinned for T-RUAN-0054",
+      "ticket": "T-RUAN-0054"
     }
   ]
 }
