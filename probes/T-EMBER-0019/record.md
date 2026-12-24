@@ -75,7 +75,7 @@ The family writer wrote the ticket, notes, record and PR body. The pinned prose 
 
 ## Door rows and method
 
-Ember recorded eleven breach rows and one defect row through the door. The rows carry exact commands and times. The defect row records the door `commit --stage` refusal on ignored-but-tracked paths.
+Ember recorded twelve breach rows and one defect row through the door. The rows carry exact commands and times. The defect row records the door `commit --stage` refusal on ignored-but-tracked paths.
 
 | Row | Path |
 | --- | --- |
@@ -90,6 +90,7 @@ Ember recorded eleven breach rows and one defect row through the door. The rows 
 | Breach 09 | `logs/authority/2026-12-24-ember-t0019-breach-09-own-write-file.jsonl` |
 | Breach 10 | `logs/authority/2026-12-24-ember-t0019-breach-10-own-str-replace.jsonl` |
 | Breach 11 | `logs/authority/2026-12-24-ember-t0019-breach-11-own-read-files.jsonl` |
+| Breach 12 | `logs/authority/2026-12-24-ember-t0019-breach-12-own-shell-tee.jsonl` |
 | Defect | `logs/authority/2026-12-24-ember-t0019-door-defect-commit-stage-git-add-failed.jsonl` |
 
 Use door commit with no `--stage` names. The door runs `git add -A` and carries every changed path. The notes keep the claim shape.
@@ -103,6 +104,17 @@ Ala set the rule to check in with Marlowe and Oriel while this piece lands. Embe
 | Route | `collab --post --as ember` through the door over the TLS desk stream |
 | Marlowe | Collab post held over TLS. No answer arrived before landing |
 | Oriel | Collab post held over TLS. No answer arrived before landing |
+
+## Follow-up
+
+Buffy asked for one follow-up on the same branch. The issue carries the easy win.
+
+| Follow-up item | Value |
+| --- | --- |
+| Breach 12 | `logs/authority/2026-12-24-ember-t0019-breach-12-own-shell-tee.jsonl` |
+| Ruan issue | `#161` `https://github.com/alacripose/systems_orchestration_manager/issues/161` |
+| Office-only records | `probes/T-EMBER-0019/scope-table.md`, `probes/T-EMBER-0019/old-scope-paths.txt` and `probes/T-EMBER-0019/new-scope-paths.txt` stay in the office out of the branch to keep the baseline unchanged |
+| Follow-up check-in | Collab post held over TLS. No answer arrived before this handback |
 
 ## Landing
 
