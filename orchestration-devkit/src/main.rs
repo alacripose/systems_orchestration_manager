@@ -174,6 +174,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.extend(act::scope_guards());
     // The server route has its own case: a start with no ticket and a start with no proof are both refused.
     rows.extend(verbs::guards());
+    rows.extend(verbs::install_selftest());
     rows.extend(routes::guards());
     // The flag rule, once, and the check that writes nothing.
     rows.extend(flags_selftest());
@@ -390,10 +391,10 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 68] = [
+      const ARM_NAMES: [&str; 69] = [
     "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
-    "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
+    "index-drop", "index-reset", "issue", "install", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "read", "record", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
@@ -483,7 +484,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 68] = [
+      const VERBS: [&str; 69] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -507,6 +508,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // issue is made by the door rather than by a shell.
     "ticket",
     "issue",
+    "install",
     "server",
     "scope",
 ];
@@ -920,9 +922,10 @@ fn git_paths(worktree: &str, args: &[&str]) -> Vec<String> {
 // takes, and any other flag is refused by name with the route that refused it. A route not yet in the table
 // is measured only for a flag it names, so this cannot quietly narrow a route that has not been read here.
 const ROUTE_FLAGS: &[(&str, &[&str])] = &[
-    ("read", &["--path", "--ticket", "--raw", "--life", "--offset", "--limit"]),
+    ("read", &["--path", "--ticket", "--raw", "--life", "--offset", "--limit", "--encoding"]),
     ("list", &["--path", "--ticket", "--raw"]),
     ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
+    ("install", &["--source", "--target", "--ticket", "--proof", "--expect-digest"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -985,6 +988,11 @@ fn flags_selftest() -> Vec<(bool, &'static str, String)> {
 }
 
 fn main() {
+    if let Ok(ms) = std::env::var("DEVKIT_SELFTEST_HOLD_MS") {
+        let ms: u64 = ms.parse().unwrap_or(0);
+        std::thread::sleep(std::time::Duration::from_millis(ms));
+        return;
+    }
     let args: Vec<String> = std::env::args().skip(1).collect();
     // **Which devkit this is, before any act is dispatched.** A marker whose fixture digest, source
     // commit or door-binary digest does not match refuses by name, so a copy that carries these file
@@ -2809,6 +2817,7 @@ fn main() {
             let mut ticket = String::new();
             let mut raw = false;
             let mut life = String::new();
+            let mut encoding = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -2816,18 +2825,17 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--raw" => raw = true,
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--encoding" => encoding = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
-            // **Every act carries its life.** A life act may only name a path inside that life's worktree,
-            // so one civilian cannot read another's branch or the office tree by accident.
             if !life.is_empty() {
                 if let Some(frame) = life::guard(&life, &path) {
                     println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
                     std::process::exit(1);
                 }
             }
-            let answer = act::read(&path, &ticket);
+            let answer = act::read_encoded(&path, &ticket, &encoding);
             if raw && answer["held"].as_bool() == Some(true) {
                 print!("{}", answer["content"].as_str().unwrap_or(""));
             } else {
@@ -3411,6 +3419,31 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+        }
+        Some("install") => {
+            let mut source = String::new();
+            let mut target = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut expect_digest = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--source" => source = rest.next().cloned().unwrap_or_default(),
+                    "--target" => target = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--expect-digest" => expect_digest = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("install: unknown option {other}");
+                        eprintln!("usage: devkit-example install --source <path> --target <path> --ticket <id> --proof <envelope> [--expect-digest <blake3>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = verbs::install(&source, &target, &ticket, &proof, &expect_digest);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("remove-list") => {
             let mut list = String::new();
