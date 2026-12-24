@@ -1,0 +1,473 @@
+{
+ "schema": "popit.scope-proof/1",
+ "scope_directories": [
+  "docs/",
+  "prompts/",
+  "projects/<name>/reports/",
+  "logs/investigations/"
+ ],
+ "excluded_not_scanned": [
+  "tickets/ (record directory, same rule as logs/authority/)",
+  "logs/authority/",
+  "probes/ outputs",
+  "evidence/",
+  "orchestration-devkit/",
+  "reports/",
+  "projects/prose-audit/",
+  "logs/tickets/",
+  "project Markdown outside projects/*/reports/",
+  "non-Markdown files"
+ ],
+ "globals": {
+  "gate_path": "/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "pin_expected": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "wt": "/mnt/f/Documents/systems_orchestration_manager/lives/ember/t-ember-0019-scope"
+ },
+ "baseline": {
+  "files": 333,
+  "rows_with_findings": 184,
+  "totals_all_333": {
+   "evidence-missing": 223,
+   "number-unsourced": 1539
+  },
+  "in_scope_baseline_files": 63,
+  "in_scope_baseline_groups": {
+   "docs/": {
+    "files": 25,
+    "evidence-missing": 0,
+    "number-unsourced": 332
+   },
+   "logs/investigations/": {
+    "files": 12,
+    "evidence-missing": 74,
+    "number-unsourced": 116
+   },
+   "projects/cua_clientside_control/reports/": {
+    "files": 2,
+    "evidence-missing": 0,
+    "number-unsourced": 20
+   },
+   "projects/swf-cell-runtime/reports/": {
+    "files": 22,
+    "evidence-missing": 0,
+    "number-unsourced": 140
+   },
+   "prompts/": {
+    "files": 2,
+    "evidence-missing": 0,
+    "number-unsourced": 7
+   }
+  }
+ },
+ "old_scope": {
+  "paths_file": "probes/T-EMBER-0019/old-scope-paths.txt",
+  "paths": 333,
+  "exit": 0,
+  "stderr": "",
+  "prose_files": 333,
+  "prose_strings": 18495,
+  "findings": 7659,
+  "higher": 0,
+  "new_entries_list_len": 0,
+  "new_entries_capped_at_50": false,
+  "refusal_lines": 0,
+  "refusal_files": 0,
+  "refusal_lines_by_group": {},
+  "refusal_files_by_group": {},
+  "refusal_rules": {},
+  "paragraph_guard": 0,
+  "unreadable": [],
+  "state": "pass",
+  "result_file": "probes/T-EMBER-0019/old-scope-gate.json",
+  "stdout_bytes": 510,
+  "stdout_sha256": "2113ed9a4c6737118611f45a88702fdfdc86d76e8e0f23b69009690a4e78fa80",
+  "gate_reported_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_reported_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921"
+ },
+ "new_scope": {
+  "paths_file": "probes/T-EMBER-0019/new-scope-paths.txt",
+  "paths": 72,
+  "ticket_present_in_wt": false,
+  "exit": 0,
+  "stderr": "",
+  "prose_files": 72,
+  "prose_strings": 6037,
+  "findings": 2516,
+  "higher": 0,
+  "new_entries_list_len": 0,
+  "new_entries_capped_at_50": false,
+  "refusal_lines": 0,
+  "refusal_files": 0,
+  "refusal_lines_by_group": {},
+  "refusal_files_by_group": {},
+  "refusal_rules": {},
+  "paragraph_guard": 0,
+  "unreadable": [],
+  "state": "pass",
+  "result_file": "probes/T-EMBER-0019/new-scope-gate.json",
+  "stdout_bytes": 508,
+  "stdout_sha256": "022b0c07cc7d5ef604ec475125a1e18c031575e2ce568f8209b293d32d9da229",
+  "gate_reported_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_reported_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921"
+ },
+ "new_scope_selected_by_group": {
+  "docs/": 30,
+  "logs/investigations/": 12,
+  "projects/cua_clientside_control/reports/": 6,
+  "projects/swf-cell-runtime/reports/": 22,
+  "prompts/": 2
+ },
+ "new_scope_rule_counts_by_group": {
+  "docs/": {
+   "files": 30,
+   "evidence-missing": 0,
+   "number-unsourced": 332,
+   "all_findings": 1291,
+   "prose_strings": 3746
+  },
+  "logs/investigations/": {
+   "files": 12,
+   "evidence-missing": 74,
+   "number-unsourced": 116,
+   "all_findings": 534,
+   "prose_strings": 777
+  },
+  "projects/cua_clientside_control/reports/": {
+   "files": 6,
+   "evidence-missing": 0,
+   "number-unsourced": 20,
+   "all_findings": 82,
+   "prose_strings": 151
+  },
+  "projects/swf-cell-runtime/reports/": {
+   "files": 22,
+   "evidence-missing": 0,
+   "number-unsourced": 140,
+   "all_findings": 556,
+   "prose_strings": 1278
+  },
+  "prompts/": {
+   "files": 2,
+   "evidence-missing": 0,
+   "number-unsourced": 7,
+   "all_findings": 53,
+   "prose_strings": 85
+  }
+ },
+ "new_scope_total": {
+  "files": 72,
+  "evidence-missing": 74,
+  "number-unsourced": 615,
+  "all_findings": 2516,
+  "prose_strings": 6037
+ },
+ "new_scope_rows_with_either_rule": 56,
+ "new_scope_rule_rows": [
+  {
+   "path": "docs/2026-12-01-civilian-bodies-one-body-two-controllers.md",
+   "evidence-missing": 0,
+   "number-unsourced": 7
+  },
+  {
+   "path": "docs/2026-12-01-sweep-and-read-aloud-contradiction.md",
+   "evidence-missing": 0,
+   "number-unsourced": 1
+  },
+  {
+   "path": "docs/2026-12-01-the-body-can-see-the-desktop.md",
+   "evidence-missing": 0,
+   "number-unsourced": 4
+  },
+  {
+   "path": "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+   "evidence-missing": 0,
+   "number-unsourced": 7
+  },
+  {
+   "path": "docs/2026-12-01-ui-audit-is-the-desk.md",
+   "evidence-missing": 0,
+   "number-unsourced": 5
+  },
+  {
+   "path": "docs/2026-12-01-why-the-pinned-press-does-nothing.md",
+   "evidence-missing": 0,
+   "number-unsourced": 6
+  },
+  {
+   "path": "docs/2026-12-01-why-the-voice-sounded-bad.md",
+   "evidence-missing": 0,
+   "number-unsourced": 11
+  },
+  {
+   "path": "docs/2026-12-03-deadlock-forge-bone-masks-and-mapping.md",
+   "evidence-missing": 0,
+   "number-unsourced": 55
+  },
+  {
+   "path": "docs/2026-12-07-work-outside-devkit-reconciliation.md",
+   "evidence-missing": 0,
+   "number-unsourced": 8
+  },
+  {
+   "path": "docs/audits/2026-12-11-civilian-name-denial.md",
+   "evidence-missing": 0,
+   "number-unsourced": 36
+  },
+  {
+   "path": "docs/audits/2026-12-11-civilian-name-retraction.md",
+   "evidence-missing": 0,
+   "number-unsourced": 8
+  },
+  {
+   "path": "docs/audits/2026-12-11-family-register-audit.md",
+   "evidence-missing": 0,
+   "number-unsourced": 25
+  },
+  {
+   "path": "docs/audits/2026-12-11-feeling-and-one-call-removal.md",
+   "evidence-missing": 0,
+   "number-unsourced": 9
+  },
+  {
+   "path": "docs/audits/2026-12-11-fixture-block-and-office-hook.md",
+   "evidence-missing": 0,
+   "number-unsourced": 8
+  },
+  {
+   "path": "docs/audits/2026-12-11-fixture-canon-and-debian-writer.md",
+   "evidence-missing": 0,
+   "number-unsourced": 4
+  },
+  {
+   "path": "docs/audits/2026-12-11-prose-gate-implementation.md",
+   "evidence-missing": 0,
+   "number-unsourced": 13
+  },
+  {
+   "path": "docs/audits/2026-12-11-prose-hook-debian-and-register.md",
+   "evidence-missing": 0,
+   "number-unsourced": 18
+  },
+  {
+   "path": "docs/audits/2026-12-11-prose-systems-audit.md",
+   "evidence-missing": 0,
+   "number-unsourced": 18
+  },
+  {
+   "path": "docs/audits/2026-12-11-register-loss.md",
+   "evidence-missing": 0,
+   "number-unsourced": 49
+  },
+  {
+   "path": "docs/audits/2026-12-11-utterance-drops.md",
+   "evidence-missing": 0,
+   "number-unsourced": 26
+  },
+  {
+   "path": "docs/audits/2026-12-11-whole-register-canon.md",
+   "evidence-missing": 0,
+   "number-unsourced": 14
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/CORRECTIVE-WORK.md",
+   "evidence-missing": 0,
+   "number-unsourced": 7
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/README.md",
+   "evidence-missing": 0,
+   "number-unsourced": 1
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/REPORT.md",
+   "evidence-missing": 74,
+   "number-unsourced": 29
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/RESOLUTION-INGEST-AND-STORE.md",
+   "evidence-missing": 0,
+   "number-unsourced": 23
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/STORE-AND-GATE-BOUNDARY.md",
+   "evidence-missing": 0,
+   "number-unsourced": 14
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/tickets/CIV-2026-12-08-01-register-measured-at-pin.md",
+   "evidence-missing": 0,
+   "number-unsourced": 2
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/tickets/CIV-2026-12-08-02-memory-identity-conformance.md",
+   "evidence-missing": 0,
+   "number-unsourced": 7
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/tickets/PR-body-register.md",
+   "evidence-missing": 0,
+   "number-unsourced": 5
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/tickets/civilians-store-is-the-debian-game-store.md",
+   "evidence-missing": 0,
+   "number-unsourced": 2
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/tickets/java-build-pinned-jdk.md",
+   "evidence-missing": 0,
+   "number-unsourced": 1
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/tickets/portal-ui-prose-raw-home-paths.md",
+   "evidence-missing": 0,
+   "number-unsourced": 6
+  },
+  {
+   "path": "logs/investigations/2026-12-08-civilians/verdicts-memory-and-identity.md",
+   "evidence-missing": 0,
+   "number-unsourced": 19
+  },
+  {
+   "path": "projects/cua_clientside_control/reports/message-for-buffy.md",
+   "evidence-missing": 0,
+   "number-unsourced": 14
+  },
+  {
+   "path": "projects/cua_clientside_control/reports/reply-to-buffy.md",
+   "evidence-missing": 0,
+   "number-unsourced": 6
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/157c7a71-was-not-a-regression.md",
+   "evidence-missing": 0,
+   "number-unsourced": 2
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/btd5-is-not-a-swf.md",
+   "evidence-missing": 0,
+   "number-unsourced": 5
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/corpus-after-moveto-2026-12-04.md",
+   "evidence-missing": 0,
+   "number-unsourced": 23
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/corpus-baseline-2026-12-04.md",
+   "evidence-missing": 0,
+   "number-unsourced": 3
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/corpus-window-baseline-2026-12-04.md",
+   "evidence-missing": 0,
+   "number-unsourced": 1
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/dangling-bitmap-fills-2026-12-04.md",
+   "evidence-missing": 0,
+   "number-unsourced": 10
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/fault-files-2026-12-04.md",
+   "evidence-missing": 0,
+   "number-unsourced": 31
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/film-tool-2026-12-04.md",
+   "evidence-missing": 0,
+   "number-unsourced": 3
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/framerate-fixed-2026-12-04.md",
+   "evidence-missing": 0,
+   "number-unsourced": 9
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/matrix-align-belongs.md",
+   "evidence-missing": 0,
+   "number-unsourced": 5
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/message-from-lattice.md",
+   "evidence-missing": 0,
+   "number-unsourced": 8
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/message-timeline.md",
+   "evidence-missing": 0,
+   "number-unsourced": 2
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/owner-window-verdicts-sheet.md",
+   "evidence-missing": 0,
+   "number-unsourced": 7
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/scatter-0a1a-code-comparison.md",
+   "evidence-missing": 0,
+   "number-unsourced": 6
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/scatter-code-comparison-final.md",
+   "evidence-missing": 0,
+   "number-unsourced": 7
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/scatter-not-located.md",
+   "evidence-missing": 0,
+   "number-unsourced": 7
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/sentinel-read-as-measurement.md",
+   "evidence-missing": 0,
+   "number-unsourced": 1
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/settled-frame-is-not-the-film.md",
+   "evidence-missing": 0,
+   "number-unsourced": 4
+  },
+  {
+   "path": "projects/swf-cell-runtime/reports/still-is-not-a-measurement-0a1a.md",
+   "evidence-missing": 0,
+   "number-unsourced": 6
+  },
+  {
+   "path": "prompts/2026-12-01-buffy-commons-mission.md",
+   "evidence-missing": 0,
+   "number-unsourced": 5
+  },
+  {
+   "path": "prompts/2026-12-01-voice-phoneme-e2e.md",
+   "evidence-missing": 0,
+   "number-unsourced": 2
+  }
+ ],
+ "table": {
+  "rows": 184,
+  "generated_rows": 74,
+  "hand_written_rows": 110,
+  "in_scope_rows": 56,
+  "out_of_scope_rows": 128,
+  "tracked_rows": 184,
+  "ignored_rows": 18,
+  "group_count": 43,
+  "by_rule": {
+   "R1": 21,
+   "R7": 8,
+   "R8": 1,
+   "R5": 12,
+   "R9": 3,
+   "R10": 26,
+   "R11": 6,
+   "R6": 54,
+   "R4": 21,
+   "R13": 2,
+   "R2": 2,
+   "R12": 6,
+   "R3": 22
+  }
+ }
+}
