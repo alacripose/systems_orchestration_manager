@@ -1,0 +1,96 @@
+# T-RUAN-0049 record
+
+## One: governing words
+
+I read the contract, both AGENTS files and the language file through the door.
+
+| Document | Bytes | Lines | Digest |
+| --- | --- | --- | --- |
+| Contract rev 1.2 | 85367 | 1966 | `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
+| Office AGENTS | read in full | read in full | `blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296` |
+| Worktree AGENTS | 55845 | 572 | `blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4` |
+| Language file | 2952 | 113 | `blake3:40145546d10fb3e130474b88694ace7dc98e7b1e47ed229ee3587efa3b4cfc3a` |
+
+## Two: what changed
+
+The door now owns a byte-exact `install` route.
+
+The route reads raw bytes into `<target>.pending`. It hashes the pending file.
+
+It renames the live target to `<target>.previous`. It renames the pending file into place.
+
+| Refusal | Condition |
+| --- | --- |
+| `install-target-refused` | The target sits outside the release folder. |
+| `install-source-digest-mismatch` | The expected digest differs before any touch. |
+| `install-copy-mismatch` | The pending hash differs and the route removes the pending file. |
+| `install-rename-refused` | A rename fails and the live door stays unchanged. |
+
+The answer names the source digest and the installed digest. It names the previous path and the marker digest. It states whether a restore is available.
+
+`read --raw` now refuses invalid UTF-8 with `read-binary-refused`. The refusal names `--encoding base64` as the honest route. A base64 answer states its decoded digest.
+
+Changed files are `orchestration-devkit/src/act.rs`, `orchestration-devkit/src/verbs.rs` and `orchestration-devkit/src/main.rs`.
+
+## Three: selftest
+
+| Selftest row | Result |
+| --- | --- |
+| `install-target-refused` | Held |
+| `install-source-digest-mismatch` | Held |
+| `install-copy-mismatch` | Held |
+| `install-rename-refused` | Held |
+| `install-happy-path` | Held |
+| `install-rename-aside-leaves-running-door-working` | Held |
+| `read-binary-refused` | Held |
+| `read-base64-round-trip` | Held |
+
+| Selftest count | Value |
+| --- | --- |
+| Total rows | 300 |
+| Held rows | 289 |
+| Pre-existing environment refusals | 11 |
+
+| Evidence | Bytes | Digest |
+| --- | --- | --- |
+| `probes/T-RUAN-0049/evidence/t49-selftest.log` | 36513 | `blake3:ad634a42b0b6ea0ea6de2c840b88abac7f9a684a12b4cd1d2bf6b85e216dec1e` |
+
+## Four: real checks
+
+| Self install field | Value |
+| --- | --- |
+| Source digest | `blake3:e72538e646ee082fe26ba67e10e048ef6ba953853e29ee0585a8f5162406bf5b` |
+| Installed digest | `blake3:e72538e646ee082fe26ba67e10e048ef6ba953853e29ee0585a8f5162406bf5b` |
+| Previous path | `orchestration-devkit/target/release/devkit-example.exe.previous` |
+| Marker digest | `blake3:e811df9f5ab7ffa1223689b5a371db27dc2d419e0858d201caf6a82d0a1944bd` |
+| Restore available | true |
+| Embedded drift check | held true |
+| Live `drift --check` with `DEVKIT_MARKER` unset | held true |
+
+| Fresh install field | Value |
+| --- | --- |
+| Source digest | `blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4` |
+| Installed digest | `blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4` |
+| Previous path | `orchestration-devkit/target/release/devkit-example.exe.previous` |
+| Marker digest | `blake3:e811df9f5ab7ffa1223689b5a371db27dc2d419e0858d201caf6a82d0a1944bd` |
+| Restore available | true |
+| Embedded drift check | refused `drift-parent-changed` against the old parent marker |
+
+The self install kept the digest unchanged. Drift held with `DEVKIT_MARKER` unset. The fresh build digest matched the installed digest.
+
+| Evidence | Bytes | Digest |
+| --- | --- | --- |
+| `probes/T-RUAN-0049/evidence/t49-self-install.log` | 1501 | `blake3:59cb9b3118bc05d0eb81a6846712c9961d6709dcfd0190c07271b808eb084168` |
+| `probes/T-RUAN-0049/evidence/t49-self-drift.log` | 579 | `blake3:e08a59c1c5b134ccbdbbc5437aa02d7a3d9ecf849dec2c1adae1de7667a88dd1` |
+| `probes/T-RUAN-0049/evidence/t49-fresh-install.log` | 1217 | `blake3:d30272e5d1f38f5724054113d214ac1c341f1c2d0090bb08ff7c4c667797b2c9` |
+| `probes/T-RUAN-0049/evidence/t49-candidate-marker.json` | 816 | `blake3:9f8196399c332ce00068a224a7590637c175e125270749ae108acc0b8023cf65` |
+
+The fresh answer text sits in `t49-fresh-install.log`. The self install answer text sits in `t49-self-install.log`.
+
+## Five: landing
+
+The family prose writers rewrote the ticket, record, gate copies and PR body.
+
+The pinned gate runs through a foreground door stream. The stream log sits at `lives/ruan/build/t49-stream.log`.
+
+I post one lifestream row through the door. The stream and ports stop after the gate. The branch commit, push and PR follow.

@@ -532,7 +532,12 @@ fn refusal_value(refusal: String) -> Value {
 
 /// Read a file as an act. Returns the digest of the bytes and the bytes themselves, because a reader that gets a
 /// count cannot check anything.
-pub fn read(path: &str, ticket: &str) -> Value {
+pub fn read(path: &str, ticket: &str) -> Value { read_encoded(path, ticket, "utf8") }
+
+/// A read with a named encoding. `utf8` is strict: invalid UTF-8 refuses by name instead of
+/// being rewritten through a lossy conversion. `base64` carries the bytes honestly and states the
+/// decoded digest so a caller can prove the round trip.
+pub fn read_encoded(path: &str, ticket: &str, encoding: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -541,34 +546,7 @@ pub fn read(path: &str, ticket: &str) -> Value {
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
     match std::fs::read(&target) {
-        Ok(bytes) => {
-            let text = String::from_utf8_lossy(&bytes).to_string();
-            // A read that got no text is not a successful read. Measured 2026-12-13: a contents read of a commit
-            // ref answered with no content, the caller wrote a zero-byte file, and the digest of nothing was
-            // reported as the digest of a file. The refusal names the cause, the path and the status it got.
-            if text.trim().is_empty() {
-                return json!({
-                    "held": false,
-                    "refusal": "content-absent",
-                    "ref": Value::Null,
-                    "path": target.display().to_string(),
-                    "bytes": bytes.len(),
-                    "status": "the read returned no text",
-                    "detail": "the read got no text, so it writes nothing and reports no digest",
-                });
-            }
-            json!({
-                "held": true,
-                "refusal": Value::Null,
-                "path": target.display().to_string(),
-                "bytes": bytes.len(),
-                "lines": text.lines().count(),
-                "digest": digest_of(&bytes),
-                "ticket": ticket,
-                // The bytes, not an excerpt. An excerpt is a summary and the digest does not cover it.
-                "content": text,
-            })
-        }
+        Ok(bytes) => read_answer(&bytes, &target.display().to_string(), ticket, encoding),
         Err(error) => json!({
             "held": false,
             "refusal": "read-failed",
@@ -576,6 +554,74 @@ pub fn read(path: &str, ticket: &str) -> Value {
             "detail": format!("{error}"),
         }),
     }
+}
+
+/// The answer for bytes already read. This is the pure part the selftest can prove without writing files.
+pub fn read_answer(bytes: &[u8], path: &str, ticket: &str, encoding: &str) -> Value {
+    if encoding == "base64" {
+        let decoded_digest = digest_of(bytes);
+        return json!({
+            "held": true,
+            "refusal": Value::Null,
+            "path": path,
+            "bytes": bytes.len(),
+            "digest": decoded_digest,
+            "decoded_digest": decoded_digest,
+            "encoding": "base64",
+            "ticket": ticket,
+            "content": encode_base64(bytes),
+        });
+    }
+    let text = match std::str::from_utf8(bytes) {
+        Ok(text) => text,
+        Err(_) => return json!({
+            "held": false,
+            "refusal": "read-binary-refused",
+            "path": path,
+            "bytes": bytes.len(),
+            "digest": digest_of(bytes),
+            "encoding": "utf8",
+            "honest_route": "--encoding base64",
+            "detail": "the file is not valid UTF-8; use --encoding base64",
+        }),
+    };
+    if text.trim().is_empty() {
+        return json!({
+            "held": false,
+            "refusal": "content-absent",
+            "ref": Value::Null,
+            "path": path,
+            "bytes": bytes.len(),
+            "status": "the read returned no text",
+            "detail": "the read got no text, so it writes nothing and reports no digest",
+        });
+    }
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "path": path,
+        "bytes": bytes.len(),
+        "lines": text.lines().count(),
+        "digest": digest_of(bytes),
+        "ticket": ticket,
+        "content": text,
+    })
+}
+
+fn encode_base64(bytes: &[u8]) -> String {
+    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    let mut out = String::new();
+    for chunk in bytes.chunks(3) {
+        let b0 = chunk[0] as u32;
+        let b1 = if chunk.len() > 1 { chunk[1] as u32 } else { 0 };
+        let b2 = if chunk.len() > 2 { chunk[2] as u32 } else { 0 };
+        let n = (b0 << 16) | (b1 << 8) | b2;
+        out.push(TABLE[((n >> 18) & 63) as usize] as char);
+        out.push(TABLE[((n >> 12) & 63) as usize] as char);
+        out.push(if chunk.len() > 1 { TABLE[((n >> 6) & 63) as usize] as char } else { '=' });
+        out.push(if chunk.len() > 2 { TABLE[(n & 63) as usize] as char } else { '=' });
+    }
+    out
 }
 
 /// The byte path: ticket, office boundary, scope guard, then `fs::write`. No signature check.
