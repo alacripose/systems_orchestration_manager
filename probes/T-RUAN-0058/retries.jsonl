@@ -1,0 +1,2 @@
+{"ticket":"T-RUAN-0058","at":"2026-12-24","surface":"debian-read","call":"/etc/hostname","refusal":"debian-transport-failed","detail":"exit Some(255): ssh: connect to host 192.168.0.15 port 22: No route to host"}
+{"ticket":"T-RUAN-0058","at":"2026-12-24","surface":"lifestream","call":"ping as ruan","refusal":"lifestream-not-answering","detail":"192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)"}
