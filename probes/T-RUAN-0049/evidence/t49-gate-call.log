@@ -22,21 +22,21 @@
       "state": "completed",
       "stderr": "",
       "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
-      "stdout": "{\n  \"state\": \"pass\",\n  \"findings\": 0,\n  \"files_walked\": 3,\n  \"prose_strings\": 295,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": []\n}\n",
-      "stdout_digest": "blake3:a0c22a20ea166f93f4e56971315a66e0f62b9265e516d2aa14b4cc6da437851b",
+      "stdout": "{\n  \"state\": \"pass\",\n  \"findings\": 0,\n  \"files_walked\": 4,\n  \"prose_strings\": 350,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": []\n}\n",
+      "stdout_digest": "blake3:2044db7e5b484a88f38f628bace6cb8af6646565325836a0d64bcb8e61ffd08a",
       "ticket": "T-RUAN-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals"
     },
-    "digest": "blake3:e5b58204a814290480932bbcc194c5cc0faff9b13ae50f6884efba6c209b5784",
-    "expires_ms": 1798118328561,
+    "digest": "blake3:f79184c097efc9137febb23c11dc57b8798af0a5a17bdc9e9c69ce8e2875149c",
+    "expires_ms": 1798119446616,
     "sequence": 1,
     "signatures": [
-      "c9fcd6cebbc8870bfe299b23f31a6840df8849736da3a0dcf2bfbc57b7a609fc1320b6eb48fca4c182215689fa6a4a19407e0bfc631fbb9402138828bf565f0f",
-      "10977630ed0a48ebaa6c93c66d31fcb0c208be9e0a216e333114f0d0e24944c499bb29d89efa27c3b37213c9e8351fc798d1444a98ac603a7e5df03402709a03"
+      "699398acf104043a003dbe7d1170a0d689b17c6c49e469d25f04bc108c678f6fac692cf7491bccdd7a3389fe65e967d3cc1a824812a1c1239bbd78ec9da3e30c",
+      "865ae808230f50c9f7ddeea4a51a91de98c186c5b1287ae4912be62f152d393069cfb28ad01a2d2f872f9796278d618fd5ee114615d775df47f41963f8a6c104"
     ],
     "signers": [
-      "f2131df64f672a17359314c9e7e33d48ceb87608dcedea7adb67e6535e918936",
-      "02ab265084d161de52c2a5dcd420d92d293c61b40dca5001398557b728332fc8"
+      "52f291819d712e491e8d3c742e24fad6bc41ae4de24428b404fdbd2af419e07f",
+      "e9aef2097cad691fb94f908772771d14ad22ae8e83e6e6f3562458209c16cddf"
     ],
-    "started_ms": 1798118268561
+    "started_ms": 1798119386616
   }
 }

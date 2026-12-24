@@ -1,0 +1,15 @@
+T-RUAN-0049 marker update and unset-marker check
+
+official marker path: orchestration-devkit/devkit-marker.json
+official marker digest: blake3:ec13dbbe08394ec33fe01f4ea02c4004aababcb90a919e5f121cba7aca3f86e9
+official marker bytes: 816
+door digest: blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4
+parent commit: 94762e401b5295a393dea30f086657b92030d6b2
+
+With DEVKIT_MARKER unset:
+ticket read: held true, 6996 bytes, digest blake3:321729a2e1215fd8222cbd635352eb7111bc9222d1a118d6e18a3fe245ece7a8
+drift check: held true, door digest blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4, parent commit 94762e401b5295a393dea30f086657b92030d6b2
+
+Refusals recorded during the marker update:
+rename pending to official marker: rename-target-outside-probes
+direct door drift emit to the official path: held true

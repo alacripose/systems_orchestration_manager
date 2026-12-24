@@ -1,8 +1,8 @@
 {
   "state": "pass",
   "findings": 0,
-  "files_walked": 3,
-  "prose_strings": 295,
+  "files_walked": 4,
+  "prose_strings": 350,
   "floor": 1,
   "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
   "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",

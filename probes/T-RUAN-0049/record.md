@@ -83,7 +83,7 @@ The self install kept the digest unchanged. Drift held with `DEVKIT_MARKER` unse
 | `probes/T-RUAN-0049/evidence/t49-self-install.log` | 1501 | `blake3:59cb9b3118bc05d0eb81a6846712c9961d6709dcfd0190c07271b808eb084168` |
 | `probes/T-RUAN-0049/evidence/t49-self-drift.log` | 579 | `blake3:e08a59c1c5b134ccbdbbc5437aa02d7a3d9ecf849dec2c1adae1de7667a88dd1` |
 | `probes/T-RUAN-0049/evidence/t49-fresh-install.log` | 1217 | `blake3:d30272e5d1f38f5724054113d214ac1c341f1c2d0090bb08ff7c4c667797b2c9` |
-| `probes/T-RUAN-0049/evidence/t49-candidate-marker.json` | 816 | `blake3:9f8196399c332ce00068a224a7590637c175e125270749ae108acc0b8023cf65` |
+| `probes/T-RUAN-0049/evidence/t49-candidate-marker.json` | 816 | `blake3:ec13dbbe08394ec33fe01f4ea02c4004aababcb90a919e5f121cba7aca3f86e9` |
 
 The fresh answer text sits in `t49-fresh-install.log`. The self install answer text sits in `t49-self-install.log`.
 
@@ -94,3 +94,21 @@ The family prose writers rewrote the ticket, record, gate copies and PR body.
 The pinned gate runs through a foreground door stream. The stream log sits at `lives/ruan/build/t49-stream.log`.
 
 I post one lifestream row through the door. The stream and ports stop after the gate. The branch commit, push and PR follow.
+
+## Six: marker update and follow-up
+
+I updated the official marker to the T49 door digest and parent commit `94762e4`. The marker digest is `blake3:ec13dbbe08394ec33fe01f4ea02c4004aababcb90a919e5f121cba7aca3f86e9`.
+
+With `DEVKIT_MARKER` unset, the ticket read held true and `drift --check` held true. The marker update log sits in the follow-up table.
+
+| Follow-up field | Value |
+| --- | --- |
+| Official marker digest | `blake3:ec13dbbe08394ec33fe01f4ea02c4004aababcb90a919e5f121cba7aca3f86e9` |
+| Official marker bytes | 816 |
+| Door digest | `blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4` |
+| Parent commit | `94762e401b5295a393dea30f086657b92030d6b2` |
+| Unset ticket read | held true, 6996 bytes, `blake3:321729a2e1215fd8222cbd635352eb7111bc9222d1a118d6e18a3fe245ece7a8` |
+| Unset drift check | held true |
+| Pull request | `https://github.com/alacripose/systems_orchestration_manager/pull/157` |
+| Marker update log | `probes/T-RUAN-0049/evidence/t49-marker-update.log` |
+| Server stop ticket | `T-RUAN-0050` |

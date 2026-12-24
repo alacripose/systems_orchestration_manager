@@ -18,3 +18,4 @@ The selftest holds eight new rows. Real checks cover a self install and a fresh 
 | Self install log | `probes/T-RUAN-0049/evidence/t49-self-install.log` |
 | Fresh install log | `probes/T-RUAN-0049/evidence/t49-fresh-install.log` |
 | Record | `probes/T-RUAN-0049/record.md` |
+| Follow-up | Official marker update, unset checks and `T-RUAN-0050` recorded in the ticket and record. |
