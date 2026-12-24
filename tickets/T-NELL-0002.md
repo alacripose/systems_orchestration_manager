@@ -47,3 +47,4 @@ A door PR-comment route removes the need for that breach row. The route should v
 | Acceptance | Door posts a PR comment with a signed claim and returns a receipt |
 | Status | open |
 | GitHub issue | recorded in the block above |
+| Branch | `nell/T-NELL-0002-pr-comment-route` |
