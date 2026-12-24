@@ -106,6 +106,6 @@ The family prose writers ran on this ticket, the record and the close message. T
 | Gate result | `probes/T-RUAN-0048/gate/gate-result.log` |
 | Gate call | `probes/T-RUAN-0048/evidence/t48-gate-call.log` |
 | Stream log | `lives/ruan/build/t48-stream.log` |
-| Breach rows | `probes/T-RUAN-0048/evidence/t48-breaches.log` |
+| Breach rows | `probes/T-RUAN-0048/evidence/t48-breaches.log` holds four rows. `probes/T-RUAN-0048/evidence/t48-breaches-extra.log` holds the fifth row, `shell-temp-write`, `blake3:9ce672a4942d592937d508e8253c595a54f3fa9889e661a1104461505d5b3ac0`. |
 
 The record holds the full evidence table and the breach rows.

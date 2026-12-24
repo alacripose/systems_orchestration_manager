@@ -97,7 +97,7 @@ The stream log sits at lives/ruan/build/t48-stream.log. The gate result sits at 
 
 ## Seven: breaches
 
-I recorded four breach rows in the evidence breach log. They cover the stray redirect, the double comment, the binary read and the heredoc write. I used printf for the later writes.
+I recorded five breach rows in the evidence breach log. They cover the stray redirect, the double comment, the binary read and the heredoc write. The fifth row sits in the extra evidence log.
 
 | ID | What happened | Remedy |
 | --- | --- | --- |
@@ -105,3 +105,4 @@ I recorded four breach rows in the evidence breach log. They cover the stray red
 | B2 | An accidental double close call posted two identical comments on issue 155. | The second answer and the view log hold the evidence. I posted no more comments. |
 | B3 | A raw binary read and pipe copy corrupted the live door backup. | I rebuilt the candidate into the live target with cargo. |
 | B4 | The ticket result write used a heredoc. | The rule forbids heredocs. I used printf for later writes and recorded the row. |
+| B5 | A shell redirect wrote a scratch log under `lives/ruan/build`. `rm` removed it during the lifestream desk log save. | I recorded the row in the evidence log and added it to the ticket and record. |
