@@ -34,3 +34,42 @@ A refused stop returns `server-stop-refused` and names the live state.
 Family prose writers run on every prose string. The pinned gate runs through a foreground door stream with its log inside `lives/ruan/`.
 
 Commit as `Ruan <ruan@family>`, push the branch, and keep the PR open for Ala.
+
+## Five: pending marker removal path
+
+The T49 door refused `remove` for `orchestration-devkit/devkit-marker.json.pending` with `receipt-not-this-delete`.
+The file stays in place as recorded in the T49 pending remove refusal log.
+
+The remove proof claim must be one exact string:
+
+`remove|<absolute canonical path>|<blake3 digest of the bytes>|<ticket>`
+
+The path is the path the door builds from `--path`.
+The door shows that path in its refusal.
+
+On this Windows host the path is absolute and uses backslashes.
+For the pending file that path is `F:Documentssystems_orchestration_managerorchestration-devkitdevkit-marker.json.pending`.
+
+The digest is `blake3:410c22e11acdf0653a2df64a970443448e2ed46b635fd42405c6f2882b39315f` for the current bytes.
+The ticket must be the exact ticket string passed to `remove`.
+
+The proof is a dual-signed envelope over that exact claim.
+Two distinct keys must sign it.
+
+`receipt-not-this-delete` fires before any delete.
+The signed claim did not equal the claim the door built at the remove proof check.
+
+The earlier claim used a relative path.
+Its string did not match the full canonical path the door compared.
+
+A later solve should read the path the door reports.
+It should digest the bytes the door reports.
+It should sign that exact claim.
+
+It should pass the ticket unchanged.
+
+A relative path gives the same refusal.
+A forward-slash path gives the same refusal.
+
+A digest from other bytes gives the same refusal.
+The route also returns `rename-source-untracked` for a rename of this untracked file.
