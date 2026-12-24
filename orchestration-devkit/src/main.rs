@@ -272,7 +272,7 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     win_args.extend(["--ticket", scratch_ticket]);
     let add_win = run_child(&win_args);
     let add_win_text = add_win.as_ref().map(|done| String::from_utf8_lossy(&done.stdout).to_string()).unwrap_or_default();
-    let remove_win = run_child(&["worktree", "--remove", &win_path, "--ticket", scratch_ticket]);
+    let remove_win = run_child(&["worktree", "--remove", "--path", &win_path, "--ticket", scratch_ticket]);
     let remove_win_text = remove_win.as_ref().map(|done| String::from_utf8_lossy(&done.stdout).to_string()).unwrap_or_default();
     let win_ok = add_win_text.contains("\"held\": true") && remove_win_text.contains("\"held\": true")
         && !std::path::Path::new(&win_path).exists();
@@ -291,6 +291,15 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.push((slash_ok, "a-worktree-gate-opens-and-removes-forward-slash-spelling",
         format!("add held {}, remove held {}, path gone {}", add_slash_text.contains("\"held\": true"),
             remove_slash_text.contains("\"held\": true"), !std::path::Path::new(&slash_path).exists())));
+    let add_lost = run_child(&["worktree", "--add", "--branch", "ruan/scratch-worktree-gate-win", "--ticket", scratch_ticket]);
+    let add_lost_text = add_lost.as_ref().map(|done| String::from_utf8_lossy(&done.stdout).to_string()).unwrap_or_default();
+    let remove_lost = run_child(&["worktree", "--remove", "--branch", "ruan/scratch-worktree-gate-win", "--ticket", scratch_ticket]);
+    let remove_lost_text = remove_lost.as_ref().map(|done| String::from_utf8_lossy(&done.stdout).to_string()).unwrap_or_default();
+    let lost_ok = add_lost_text.contains("\"refusal\": \"option-value-flaglike\"") && add_lost_text.contains("\"flag\": \"--add\"")
+        && remove_lost_text.contains("\"refusal\": \"option-value-flaglike\"") && remove_lost_text.contains("\"flag\": \"--remove\"");
+    rows.push((lost_ok, "a-worktree-option-never-takes-another-option-as-its-value",
+        format!("add lost value refused flag --add {}, remove lost value refused flag --remove {}",
+            add_lost_text.contains("\"--add\""), remove_lost_text.contains("\"--remove\""))));
     let _ = std::process::Command::new("git").arg("-C").arg(&gate_root)
         .args(["branch", "-D", "ruan/scratch-worktree-gate-win", "ruan/scratch-worktree-gate-slash"]).output();
     eprintln!("selftest-group manifest");
@@ -477,7 +486,7 @@ pub(crate) fn utc_now_iso() -> String {
 /// Every subcommand this binary answers, so a refusal can name the real ones.
 ///
 /// There is no fallback that does anything. Before 2026-12-11 the last arm was `_ => surface::run()`, so
-/// `devkit-example blake3 <file>` — a word the binary does not know — painted the gpui window at 1024x768 over
+/// `devkit-example blake3 <file>` ╬ô├ç├╢ a word the binary does not know ╬ô├ç├╢ painted the gpui window at 1024x768 over
 /// the owner's work, printed nothing and exited 0: a silent wrong answer plus a GUI. Ala, verbatim:
 /// *"devkit-example's ui should never ever ever open"*. An unknown word is now `unknown-subcommand` with exit
 /// 1, and the window has one verb that also needs `--interactive`.
@@ -944,6 +953,29 @@ fn worktree_components(path: &str) -> Option<Vec<String>> {
         return None;
     }
     Some(parts)
+}
+
+fn option_value(flag: &str, next: Option<&String>) -> Result<String, serde_json::Value> {
+    let Some(value) = next else {
+        return Err(serde_json::json!({ "held": false, "refusal": "option-value-absent",
+            "flag": flag, "detail": format!("{flag} needs one value") }));
+    };
+    if value.starts_with("--") {
+        return Err(serde_json::json!({ "held": false, "refusal": "option-value-flaglike",
+            "flag": flag, "value": value,
+            "detail": format!("{flag} lost its value to {value}, which is another option") }));
+    }
+    Ok(value.clone())
+}
+
+fn option_or_exit(flag: &str, next: Option<&String>) -> String {
+    match option_value(flag, next) {
+        Ok(value) => value,
+        Err(frame) => {
+            println!("{}", crate::answer_shape::pretty(&frame));
+            std::process::exit(1);
+        }
+    }
 }
 
 fn worktree_under_lives(path: &str, root: &std::path::Path) -> bool {
@@ -1539,7 +1571,7 @@ fn main() {
         //
         // The tool is served over the signed stream, but a sweep of every file through that stream is not measurement: the
         // first attempt used a 60-second frame TTL and took nineteen minutes, so most requests hit an expired frame and the
-        // run reported "5 of 41 files show a picture" — an artefact of my own timeout, not a finding about the corpus.
+        // run reported "5 of 41 files show a picture" ╬ô├ç├╢ an artefact of my own timeout, not a finding about the corpus.
         // Calling the same function directly removes the TTL from the loop rather than adding a second copy of the logic.
         Some("film") => match args.get(1) {
             Some(path) => {
@@ -1579,7 +1611,7 @@ fn main() {
         // **`judge` from the command line, because a gate a person cannot ask is a gate they work around.**
         //
         // The gate has lived only on the signed surface, so an operator wanting to know whether an act is allowed had to
-        // open a stream. It takes the same three fields the surface takes — candidate, command, ticket — and calls the same
+        // open a stream. It takes the same three fields the surface takes ╬ô├ç├╢ candidate, command, ticket ╬ô├ç├╢ and calls the same
         // `mcp::call`, so there is exactly one implementation of the refusals and no second copy to drift.
         //
         // Usage: `devkit-example judge --candidate <path> --ticket <id>`, both optional because a bare `judge` with no
@@ -3097,29 +3129,40 @@ fn main() {
             let mut use_branch = String::new();
             let mut excludes: Vec<String> = Vec::new();
             let mut ticket = String::new();
-            let mut rest = args.iter().skip(1);
+            let mut mode = String::new();
+            let mut rest = args.iter().skip(1).peekable();
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
                     "--add" => {
-                        add = rest.next().cloned().unwrap_or_default();
-                        if add == "--path" || add == "-p" {
-                            add = rest.next().cloned().unwrap_or_default();
+                        if rest.peek().map(|value| value.as_str() == "--path" || value.as_str() == "-p").unwrap_or(false) {
+                            mode = "add".to_string();
+                        } else {
+                            add = option_or_exit("--add", rest.next());
                         }
                     }
-                    "--path" | "-p" => add = rest.next().cloned().unwrap_or_default(),
-                    "--remove" => remove = rest.next().cloned().unwrap_or_default(),
-                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
-                    "--base" => base = rest.next().cloned().unwrap_or_default(),
-                    "--use" => use_branch = rest.next().cloned().unwrap_or_default(),
+                    "--remove" => {
+                        if rest.peek().map(|value| value.as_str() == "--path" || value.as_str() == "-p").unwrap_or(false) {
+                            mode = "remove".to_string();
+                        } else {
+                            remove = option_or_exit("--remove", rest.next());
+                        }
+                    }
+                    "--path" | "-p" => {
+                        let value = option_or_exit("--path", rest.next());
+                        if mode == "remove" {
+                            remove = value;
+                        } else {
+                            add = value;
+                        }
+                    }
+                    "--branch" => branch = option_or_exit("--branch", rest.next()),
+                    "--base" => base = option_or_exit("--base", rest.next()),
+                    "--use" => use_branch = option_or_exit("--use", rest.next()),
                     // GATE-0043: the flag repeats. Each value is one pattern, and every pattern is one
                     // exclusion. The first version kept only the last value, so a second `--exclude`
                     // silently replaced the first and the tree came out wider than the ticket named.
-                    "--exclude" => {
-                        if let Some(value) = rest.next() {
-                            excludes.push(value.clone());
-                        }
-                    }
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--exclude" => excludes.push(option_or_exit("--exclude", rest.next())),
+                    "--ticket" => ticket = option_or_exit("--ticket", rest.next()),
                     _ => {}
                 }
             }
@@ -3633,23 +3676,23 @@ fn main() {
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
-                    "--program" => program = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--program" => program = option_or_exit("--program", rest.next()),
+                    "--ticket" => ticket = option_or_exit("--ticket", rest.next()),
                     "--env" => {
-                        if let Some(pair) = rest.next() {
+                        if let Some(pair) = Some(option_or_exit("--env", rest.next())) {
                             if let Some((key, value)) = pair.split_once('=') {
                                 act_env.push((key.to_string(), value.to_string()));
                             }
                         }
                     }
                     "--clear-wrapper" => clear_wrapper = true,
-                    "--capture-to" => capture = rest.next().cloned().unwrap_or_default(),
-                    "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--capture-to" => capture = option_or_exit("--capture-to", rest.next()),
+                    "--life" => life = option_or_exit("--life", rest.next()),
                     // The door's own clock. A run that exceeds it is recorded as `timed-out` by the door,
                     // so an unfinished search cannot become a caller's claim of absence.
-                    "--timeout-ms" => timeout_ms = rest.next().and_then(|value| value.parse().ok()),
-                    "--stdout-offset" => stdout_offset = rest.next().and_then(|value| value.parse().ok()).unwrap_or(0),
-                    "--stdout-limit" => stdout_limit = rest.next().and_then(|value| value.parse().ok()).filter(|value| *value > 0).unwrap_or(act::RUN_STDOUT_PAGE_BYTES),
+                    "--timeout-ms" => timeout_ms = option_or_exit("--timeout-ms", rest.next()).parse().ok(),
+                    "--stdout-offset" => stdout_offset = option_or_exit("--stdout-offset", rest.next()).parse().ok().unwrap_or(0),
+                    "--stdout-limit" => stdout_limit = option_or_exit("--stdout-limit", rest.next()).parse().ok().filter(|value| *value > 0).unwrap_or(act::RUN_STDOUT_PAGE_BYTES),
                     "--" => {
                         program_args.extend(rest.cloned());
                         break;
@@ -4394,12 +4437,12 @@ fn main() {
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
-                    "--path" => path = rest.next().cloned().unwrap_or_default(),
-                    "--find" => find = rest.next().cloned().unwrap_or_default(),
-                    "--replace" => replacement = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--path" => path = option_or_exit("--path", rest.next()),
+                    "--find" => find = option_or_exit("--find", rest.next()),
+                    "--replace" => replacement = option_or_exit("--replace", rest.next()),
+                    "--ticket" => ticket = option_or_exit("--ticket", rest.next()),
                     // The dual-signed envelope over the **updated** bytes. Without it the door refuses.
-                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = option_or_exit("--proof", rest.next()),
                     _ => {}
                 }
             }
@@ -4517,7 +4560,7 @@ fn main() {
         // The owner named the fault in the existing instrument: *"swf1 when you capture it you are too slow and don't
         // capture the starting frames, you need to stop using crude frame grabbers"*. A screen grab costs a process
         // launch, a window settle and a `CopyFromScreen`, and by the time it fires the movie has left the frame that was
-        // wanted — so a comparison against Ruffle's start was comparing Ruffle's frame 0 with some later frame of mine.
+        // wanted ╬ô├ç├╢ so a comparison against Ruffle's start was comparing Ruffle's frame 0 with some later frame of mine.
         // Measured: `probes/frame_match.rs` found **no frame of mine within a plausible distance of Ruffle's profile**, and
         // the cause was the comparison moments, not the renderer.
         //
@@ -4672,7 +4715,7 @@ fn main() {
         // Ala, verbatim: "devkit-example's ui should never ever ever open". The fallback arm that used to sit here
         // painted the window for any word at all. No automated path reaches this arm: `read`, `write`, `hash`,
         // `prove-write`, `run`, `replace`, the stream and the MCP door each match their own name, and `mcp::call`
-        // has no verb that paints. A person who wants the window says so twice — the verb and the flag.
+        // has no verb that paints. A person who wants the window says so twice ╬ô├ç├╢ the verb and the flag.
         Some("window") => {
             if !args.iter().any(|argument| argument == "--interactive") {
                 eprintln!("REFUSED window-needs-interactive: `window` opens the gpui surface only when the caller also passes --interactive; nothing opened");
