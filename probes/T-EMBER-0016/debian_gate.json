@@ -1,0 +1,25 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/mnt/f/Documents/systems_orchestration_manager/probes/T-EMBER-0011/t0016_prose_run.py",
+    "tickets/T-EMBER-0016.md",
+    "probes/T-EMBER-0011/t0016-issue-body.md"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/python3 /mnt/f/Documents/systems_orchestration_manager/probes/T-EMBER-0011/t0016_prose_run.py tickets/T-EMBER-0016.md probes/T-EMBER-0011/t0016-issue-body.md|T-EMBER-0016 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 4734,
+  "refusal": null,
+  "returned_bytes": 988,
+  "stderr": "",
+  "stdout": "{\n \"writer\": [\n  {\n   \"file\": \"tickets/T-EMBER-0016.md\",\n   \"changed\": false,\n   \"bytes\": 3671\n  },\n  {\n   \"file\": \"probes/T-EMBER-0011/t0016-issue-body.md\",\n   \"changed\": false,\n   \"bytes\": 656\n  }\n ],\n \"details\": {\n  \"tickets/T-EMBER-0016.md\": [],\n  \"probes/T-EMBER-0011/t0016-issue-body.md\": []\n },\n \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n \"gate_exit\": 0,\n \"gate_stdout\": \"{\\n  \\\"pin\\\": \\\"3de8be73c521526792cc28bd4ebb726b8dbbe13e\\\",\\n  \\\"gate\\\": \\\"/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py\\\",\\n  \\\"sha256\\\": \\\"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\\\",\\n  \\\"baseline\\\": \\\"/mnt/f/Documents/systems_orchestration_manager/lives/ember/t-ember-0015/probes/T-EMBER-0011/baseline.json\\\",\\n  \\\"prose_files\\\": 2,\\n  \\\"prose_strings\\\": 67,\\n  \\\"unreadable\\\": [],\\n  \\\"findings\\\": 0,\\n  \\\"higher\\\": [],\\n  \\\"new_entries\\\": [],\\n  \\\"paragraph_guard\\\": [],\\n  \\\"state\\\": \\\"pass\\\"\\n}\\n\",\n \"gate_stderr\": \"\"\n}\n",
+  "stdout_digest": "blake3:7bdfd7a4028daa29ec1d62433f5c9666ebfa6ec9bbc4b19a03ab792ec65d3dd0",
+  "ticket": "T-EMBER-0016 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "total_bytes": 988,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "4cb50a5c99baa2d89b9fda90d935fa55214c163f822796d847b59019c9acab6c signed by 2 distinct keys"
+}

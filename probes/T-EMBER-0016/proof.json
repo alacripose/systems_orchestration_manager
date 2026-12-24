@@ -1,0 +1,14 @@
+{
+  "ticket": "T-EMBER-0016",
+  "cause": "link dropped and mount stalled",
+  "before": {"mountpoint_exit": 32, "mounted": false, "sshfs_pids": [], "fuse_pids": [], "systemd_unit": "inactive dead", "mnt_f_empty": true},
+  "tunnel": {"port": 2222, "listener_pid": 2990110, "listener_proc": "sshd-session", "answer": "SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4"},
+  "fstab": {"edited": true, "backup": "/etc/fstab.bak-20261224-batchmode", "backup_bytes": 802, "backup_digest": "blake3:a15031c2a2b4f00e135d8d2db0ad58b392f2b768177fce202971330aab8dc7b2", "new_digest": "blake3:bece67cb9d34ba3f6b85f653685d5a4261e7af99d58d46fd81057346cd4c4dda", "new_bytes": 833, "options": ["_netdev", "reconnect", "ServerAliveInterval=15", "ServerAliveCountMax=3", "port=2222", "IdentityFile=/root/.ssh/desktop_ed25519", "StrictHostKeyChecking=yes", "UserKnownHostsFile=/root/.ssh/known_hosts", "nofail", "x-systemd.automount", "BatchMode=yes", "ConnectTimeout=5"], "daemon_reload": true, "restart": true},
+  "repair": {"stale_sshfs_killed": false, "fusermount3_exit": 1, "systemctl_start_exit": 0, "mountpoint_after_exit": 0, "active_sshfs_pid": 3002180},
+  "door_read": {"path": "/mnt/f/Documents/systems_orchestration_manager/AGENTS.md", "bytes": 56377, "debian_digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296", "office_digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296", "match": true},
+  "debian_gate": {"program": "/usr/bin/python3", "runner": "/mnt/f/Documents/systems_orchestration_manager/probes/T-EMBER-0011/t0016_prose_run.py", "held": true, "exit": 0, "writer_changed": false, "gate_exit": 0, "prose_files": 2, "prose_strings": 67, "findings": 0, "state": "pass"},
+  "system_rows": [{"path": "logs/authority/2026-12-24-debian-mount-restore.jsonl", "bytes": 1855, "digest": "blake3:ce71b0b029eaff3a6aa70a7b13da4e0bda98caa6150024df76e6c8c52a4ebdcf"}, {"path": "logs/authority/2026-12-24-debian-mount-batchmode.jsonl", "bytes": 1721, "digest": "blake3:3f3597281c4be751a74605e9ea2f7260244da972dd80d99ce8c5e09eba25167a"}],
+  "collisions": [{"path": "logs/authority/2026-12-24-ember-python-git-worktree-route.jsonl", "bytes": 1974, "digest": "blake3:7482e502f9d4e6dc97b846555a68064c13f03c9216174667a817cd3fe70d3108"}, {"path": "logs/authority/2026-12-24-ember-door-source-drift.jsonl", "bytes": 1330, "digest": "blake3:b28f515450ad53cdd5535d2c0104e24e67e6e4252d8e89f8ea4f2fbe57c258e8"}],
+  "worktree_check": {"branch": "emb/t-ember-0016-debian-mount", "head": "6115938e122d153b335e85820900f549aaac6be4", "ref_matches": true, "path": "lives/ember/t-ember-0016", "digest": "blake3:6fa670475e4ec69957d0cab56cb5b6a1769f9411a429b075fa560a2ed396d28c"},
+  "note": {"path": "docs/ember/2026-12-24-debian-mount-restore.md", "digest": "blake3:b579bd3f24c3d12329f2b2a75f1b2fb5a00f6a706e4cc8c73d474252529aba97", "prose_gate_findings": 0, "prose_gate_state": "pass"}
+}
