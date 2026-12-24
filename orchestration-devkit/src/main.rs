@@ -228,6 +228,71 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
         "a-path-still-on-disk-is-what-the-exclude-refuses",
         format!("present answered {}, absent answered {}",
             std::path::Path::new(&present).exists(), std::path::Path::new(&absent).exists())));
+    // The worktree path gate compares normalized components on one spelling and opens a real scratch
+    // worktree through the door on both Windows and forward-slash spellings.
+    let gate_root = door_root();
+    let gate_root_text = gate_root.to_string_lossy().to_string();
+    let gate_slash = gate_root_text.replace('\\', "/");
+    let gate_win = gate_root_text.replace('/', "\\");
+    let lower_first = format!("{}{}", gate_slash.chars().next().unwrap_or('f').to_ascii_lowercase(), gate_slash.get(1..).unwrap_or(""));
+    let gate_cases = [
+        (format!("{gate_slash}/lives/ruan/scratch"), true),
+        (format!("{gate_win}\\lives\\ruan\\scratch"), true),
+        (format!("{gate_win}\\lives\\ruan\\scratch\\"), true),
+        (format!("{lower_first}/lives/ruan/scratch"), true),
+        (format!("\\\\?\\{gate_win}\\lives\\ruan\\scratch"), true),
+        (format!("{gate_slash}/other/scratch"), false),
+        (format!("{gate_slash}/lives-archive/ruan/scratch"), false),
+        (format!("{gate_slash}/lives/../rocks"), false),
+    ];
+    let gate_ok = gate_cases.iter().all(|(path, want)| worktree_under_lives(path, &gate_root) == *want);
+    rows.push((gate_ok, "a-worktree-path-gate-compares-normalized-components",
+        format!("{} spellings checked, all matched {}", gate_cases.len(), gate_ok)));
+    let scratch_ticket = "T-RUAN-0045";
+    let excludes = ["--exclude", "projects", "--exclude", "artifacts", "--exclude", "logs",
+        "--exclude", "legacy-devkit", "--exclude", "evidence", "--exclude", "lives",
+        "--exclude", "devkit", "--exclude", "docs", "--exclude", "runlogs"];
+    let make_branch = |name: &str| {
+        let _ = std::process::Command::new("git").arg("-C").arg(&gate_root)
+            .args(["branch", "-f", name, "HEAD"]).output();
+    };
+    make_branch("ruan/scratch-worktree-gate-win");
+    make_branch("ruan/scratch-worktree-gate-slash");
+    let win_path = format!("{gate_win}\\lives\\ruan\\scratch-worktree-gate-win");
+    let slash_path = format!("{gate_slash}/lives/ruan/scratch-worktree-gate-slash");
+    let mut run_child = |args: &[&str]| {
+        std::process::Command::new(&self_exe)
+            .args(args)
+            .env("DEVKIT_ROOT", act::office())
+            .stdin(std::process::Stdio::null())
+            .output()
+    };
+    let mut win_args: Vec<&str> = vec!["worktree", "--add", "--path", &win_path, "--use", "ruan/scratch-worktree-gate-win"];
+    win_args.extend(excludes.iter().copied());
+    win_args.extend(["--ticket", scratch_ticket]);
+    let add_win = run_child(&win_args);
+    let add_win_text = add_win.as_ref().map(|done| String::from_utf8_lossy(&done.stdout).to_string()).unwrap_or_default();
+    let remove_win = run_child(&["worktree", "--remove", &win_path, "--ticket", scratch_ticket]);
+    let remove_win_text = remove_win.as_ref().map(|done| String::from_utf8_lossy(&done.stdout).to_string()).unwrap_or_default();
+    let win_ok = add_win_text.contains("\"held\": true") && remove_win_text.contains("\"held\": true")
+        && !std::path::Path::new(&win_path).exists();
+    rows.push((win_ok, "a-worktree-gate-opens-and-removes-windows-spelling",
+        format!("add held {}, remove held {}, path gone {}", add_win_text.contains("\"held\": true"),
+            remove_win_text.contains("\"held\": true"), !std::path::Path::new(&win_path).exists())));
+    let mut slash_args: Vec<&str> = vec!["worktree", "--add", &slash_path, "--use", "ruan/scratch-worktree-gate-slash"];
+    slash_args.extend(excludes.iter().copied());
+    slash_args.extend(["--ticket", scratch_ticket]);
+    let add_slash = run_child(&slash_args);
+    let add_slash_text = add_slash.as_ref().map(|done| String::from_utf8_lossy(&done.stdout).to_string()).unwrap_or_default();
+    let remove_slash = run_child(&["worktree", "--remove", &slash_path, "--ticket", scratch_ticket]);
+    let remove_slash_text = remove_slash.as_ref().map(|done| String::from_utf8_lossy(&done.stdout).to_string()).unwrap_or_default();
+    let slash_ok = add_slash_text.contains("\"held\": true") && remove_slash_text.contains("\"held\": true")
+        && !std::path::Path::new(&slash_path).exists();
+    rows.push((slash_ok, "a-worktree-gate-opens-and-removes-forward-slash-spelling",
+        format!("add held {}, remove held {}, path gone {}", add_slash_text.contains("\"held\": true"),
+            remove_slash_text.contains("\"held\": true"), !std::path::Path::new(&slash_path).exists())));
+    let _ = std::process::Command::new("git").arg("-C").arg(&gate_root)
+        .args(["branch", "-D", "ruan/scratch-worktree-gate-win", "ruan/scratch-worktree-gate-slash"]).output();
     eprintln!("selftest-group manifest");
     if cutoff_hit("manifest") { return rows; }
     rows.extend(manifest::selftest());
@@ -850,13 +915,48 @@ fn door_root() -> std::path::PathBuf {
     manifest.parent().map(|parent| parent.to_path_buf()).unwrap_or(manifest)
 }
 
+/// Normalize a Windows or POSIX spelling into lowercase components for path gate comparison.
+/// Strip a verbatim prefix at the boundary, turn both separators into `/`, drop empty and `.` parts,
+/// and refuse `..` parts. Do not canonicalize into a different folder; compare the user spelling.
+fn worktree_components(path: &str) -> Option<Vec<String>> {
+    let mut text = path.trim().to_string();
+    if let Some(rest) = text.strip_prefix(r"\\?\") {
+        text = rest.to_string();
+    } else if let Some(rest) = text.strip_prefix("//?/") {
+        text = rest.to_string();
+    }
+    text = text.replace('\\', "/");
+    let bytes = text.as_bytes();
+    if bytes.len() < 2 || !bytes[0].is_ascii_alphabetic() || bytes[1] != b':' {
+        return None;
+    }
+    let mut parts = Vec::new();
+    for part in text.split('/') {
+        if part.is_empty() || part == "." {
+            continue;
+        }
+        if part == ".." {
+            return None;
+        }
+        parts.push(part.to_ascii_lowercase());
+    }
+    if parts.is_empty() {
+        return None;
+    }
+    Some(parts)
+}
+
+fn worktree_under_lives(path: &str, root: &std::path::Path) -> bool {
+    let Some(candidate) = worktree_components(path) else { return false; };
+    let root_text = root.to_string_lossy();
+    let Some(mut prefix) = worktree_components(&root_text) else { return false; };
+    prefix.push("lives".to_string());
+    candidate.len() > prefix.len() && candidate.starts_with(&prefix)
+}
+
 fn guard_worktree(worktree: &str, ticket: &str) -> Result<String, serde_json::Value> {
     let root = door_root();
-    let candidate = std::path::PathBuf::from(worktree);
-    let inside_lives = candidate.starts_with(root.join("lives"))
-        && !worktree.contains("..")
-        && candidate.is_absolute();
-    if !inside_lives {
+    if !worktree_under_lives(worktree, &root) {
         return Err(serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
             "detail": format!("{worktree} is not under {}/lives/", root.display()) }));
     }
@@ -2556,11 +2656,7 @@ fn main() {
             // the branch is not main. Everything else refuses by name.
             if !worktree.is_empty() {
                 let root = door_root();
-                let candidate = std::path::PathBuf::from(&worktree);
-                let inside_lives = candidate.starts_with(root.join("lives"))
-                    && !worktree.contains("..")
-                    && candidate.is_absolute();
-                if !inside_lives {
+                if !worktree_under_lives(&worktree, &root) {
                     let answer = serde_json::json!({ "held": false, "refusal": "gate-worktree-commit-path-refused",
                         "detail": format!("{worktree} is not under lives/ in this office") });
                     println!("{}", crate::answer_shape::pretty(&answer));
@@ -2973,7 +3069,13 @@ fn main() {
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
-                    "--add" => add = rest.next().cloned().unwrap_or_default(),
+                    "--add" => {
+                        add = rest.next().cloned().unwrap_or_default();
+                        if add == "--path" || add == "-p" {
+                            add = rest.next().cloned().unwrap_or_default();
+                        }
+                    }
+                    "--path" | "-p" => add = rest.next().cloned().unwrap_or_default(),
                     "--remove" => remove = rest.next().cloned().unwrap_or_default(),
                     "--branch" => branch = rest.next().cloned().unwrap_or_default(),
                     "--base" => base = rest.next().cloned().unwrap_or_default(),
@@ -2992,8 +3094,7 @@ fn main() {
             }
             let root = door_root();
             if !use_branch.is_empty() {
-                let candidate = std::path::PathBuf::from(&add);
-                if add.is_empty() || !candidate.starts_with(root.join("lives")) || add.contains("..") {
+                if add.is_empty() || !worktree_under_lives(&add, &root) {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
                         "detail": format!("{add} is not under {}/lives/", root.display()) });
                     println!("{}", crate::answer_shape::pretty(&frame));
@@ -3127,8 +3228,7 @@ fn main() {
                     std::process::exit(1);
                 }
             } else if !add.is_empty() {
-                let candidate = std::path::PathBuf::from(&add);
-                if !candidate.starts_with(root.join("lives")) || add.contains("..") {
+                if !worktree_under_lives(&add, &root) {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
                         "detail": format!("{add} is not under {}/lives/", root.display()) });
                     println!("{}", crate::answer_shape::pretty(&frame));
@@ -3158,8 +3258,7 @@ fn main() {
                     std::process::exit(1);
                 }
             } else if !remove.is_empty() {
-                let candidate = std::path::PathBuf::from(&remove);
-                if !candidate.starts_with(root.join("lives")) || remove.contains("..") {
+                if !worktree_under_lives(&remove, &root) {
                     let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-path-refused",
                         "detail": format!("{remove} is not under {}/lives/", root.display()) });
                     println!("{}", crate::answer_shape::pretty(&frame));
