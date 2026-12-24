@@ -1,0 +1,13 @@
+{
+  "bytes": 50477568,
+  "digest": "blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\blood\\file-digest\\build\\blood.exe",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\blood\\file-digest\\build\\blood.exe|blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0|T-SABLE-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "7c93ff04789f753cfd4ddd846aa3f719a46e0d0e59e0fbbee5cf2684de0a622f signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-SABLE-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

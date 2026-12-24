@@ -1,6 +1,6 @@
 # T-SABLE-0048: Blood twin of the Rust file-digest tool
 
-Status: open. Opened 2026-12-24 (year 2026) by Sable on Buffy instruction. Project: `systems_orchestration_manager`.
+Status: closed. Opened 2026-12-24 (year 2026) by Sable on Buffy instruction. Project: `systems_orchestration_manager`.
 
 | Field | Value |
 |---|---|
@@ -279,9 +279,9 @@ Both tools exit with the same failure code. Both tools print the normal line and
 
 Both tools keep stderr empty. Both tools print three rows for three path arguments and no extra executable row.
 
-On the unreadable path, the Rust line adds the system error detail after `REFUSED file-unreadable`. The Blood line stops at `REFUSED file-unreadable` and omits that detail.
+On the unreadable path, the Rust line adds the system error detail after `REFUSED file-unreadable`. The Blood line stops at `REFUSED file-unreadable` and omits that detail. Both tools still exit with the same failure code.
 
-Both tools still exit with the same failure code. Matching the Rust detail stays an open follow-up.
+Sable records the detail difference as accepted and not a failure of the twin. Section Fourteen names the reason and the upstream issue numbers.
 
 The binary sizes and digests differ. Different linkers and flags make different bytes.
 
@@ -306,7 +306,81 @@ Sable did not read or write outside the allowed roots.
 
 Open items:
 
-- Lifestream refuses connections with `lifestream-not-answering`. The post stays undelivered.
-- The Blood unreadable-path line omits the system error detail in the Rust line. Exit code `1` matches.
-- The staged compiler copy and the `std-store` copy stay untracked in the branch worktree. Sable did not commit these build staging files.
+- Lifestream refuses connections with `lifestream-not-answering`. Sable leaves the T48 post undelivered on Buffy answer. Section Sixteen records both check-in refusals.
+- The Blood unreadable-path line omits the system error detail in the Rust line. Sable records this accepted known difference in Section Fourteen. Exit code `1` matches.
+- Sable removed the staged compiler copy, the `std-store` copy and the copy-test file through the door. Section Fifteen records the freed bytes.
 - Blood marks `std.hash` BLAKE3 as pre-alpha and unaudited. Keep the twin as a speed and equivalence test, never as a security claim.
+
+## Fourteen: accepted refusal-line difference
+
+Buffy accepted the refusal-line difference as a known difference. Sable does not treat it as a failure of the twin.
+
+| Difference item | Value |
+|---|---|
+| Status | accepted known difference |
+| Reason | Blood `std.sys.IoError` carries the kind and the path, and not the OS error code. |
+| Rust detail | `: The system cannot find the file specified. (os error 2)` |
+| Blood line | stops at `REFUSED file-unreadable` |
+| Exit code | `1` matches on both tools |
+| Upstream issues | `https://github.com/anomalyco/blood/issues/3460`, `https://github.com/anomalyco/blood/issues/2790`, `https://github.com/anomalyco/blood/issues/2652`, `https://github.com/anomalyco/blood/issues/1866` |
+| Decision | The twin stays a speed and equivalence test, never a security claim. |
+
+## Fifteen: staging removal and space
+
+Sable removed the staging copies through the door with signed claims. Free space stayed above the stop threshold.
+
+| Removal item | Value |
+|---|---|
+| Free bytes before removal | `1449701376` |
+| Free bytes after all removals | `1592242176` |
+| Free bytes gained | `142540800` |
+| Free bytes after blood test | `1567297536` |
+| Stop threshold | about `629145600` |
+| `build/blood.exe` | bytes `50477568`, digest `blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0` |
+| `build-copy-test-2.txt` | bytes `18`, digest `blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44` |
+| `std-store` tree | `8` files in `3` directories, bytes `76255827` |
+| `std-store` listing digest | `blake3:f9423b41f334625a1ff1d06d6ed6a83dee647327946cfde7bbe6b411d961d941` |
+| Removal results | `remove-copy-test-result.json` `blake3:d39eb75366702c7602727600d9e88a938d15af198b1057e9a7d031ba64d9117a`. `remove-blood-exe-result.json` `blake3:cca630484fca06e78dabc42f4e2edce0a33e9bd328fd44337b8177767e871fde`. `remove-std-store-result.json` `blake3:7b77c7d53f889121c7825552938cb1e9ee2949f3587cd0f907a9608e46fea922` |
+## Sixteen: blood test and lifestream check-ins
+
+Sable ran `blood test` once on the twin through the door. The runner exited with success on all three tests. Lifestream refused both check-ins with `lifestream-not-answering`.
+
+| Closure item | Value |
+|---|---|
+| Blood test command | `blood --db F:/agent_god_build/targets/office/build/blood-db test F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest` |
+| Blood test ticket suffix | `<T-SABLE-0048 @agent_god_build>` |
+| Blood test exit | `0` |
+| Blood test stdout | `ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0` |
+| Blood test answer | `probes/T-SABLE-0048/blood-test-answer-3.json`, bytes `1031`, digest `blake3:cffb32aacfb4236959f2b06306afcc3bc440ec537827eb728b961a73eb44be6e` |
+| Blood test scope refusals | `blood-test-answer.json` and `blood-test-answer-2.json` |
+| Lifestream detail | `192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)` |
+| Marlowe receipt | `probes/T-SABLE-0048/lifestream-checkin-marlowe.json`, bytes `211`, digest `blake3:481d767f27dd5917b111327ef9bf3b680e6687cf2d012ae052f398a6f9752149` |
+| Oriel receipt | `probes/T-SABLE-0048/lifestream-checkin-oriel.json`, bytes `211`, digest `blake3:481d767f27dd5917b111327ef9bf3b680e6687cf2d012ae052f398a6f9752149` |
+
+## Seventeen: closure evidence and digests
+
+Sable closes this ticket with the evidence table below. Both ticket copies carry the same bytes.
+
+| Closure item | Value |
+|---|---|
+| Record path | `probes/T-SABLE-0048/record.md` |
+| Record bytes | `5367` |
+| Record digest | `blake3:b902499f0d6a2b40b668f92e76fdfcf5550dea0a3145d3b63557c40dadbdecb7` |
+| Gate digest | `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a` |
+| Gate pin | `3de8be73c521526792cc28bd4ebb726b8dbbe13e` |
+| Copy digest record | `probes/T-SABLE-0048/copy-digests.txt` |
+| Free bytes at closure | `1567150080` |
+
+| Evidence file | Bytes | Digest |
+|---|---|---|
+| `probes/T-SABLE-0048/record.md` | `5367` | `blake3:b902499f0d6a2b40b668f92e76fdfcf5550dea0a3145d3b63557c40dadbdecb7` |
+| `probes/T-SABLE-0048/writer-record-answer.json` | `12373` | `blake3:ebdcb75745b79ec9c8f75e08937dfcc9b82ea01983fa93b4f4e48b2253dbff09` |
+| `probes/T-SABLE-0048/blood-test-answer-3.json` | `1031` | `blake3:cffb32aacfb4236959f2b06306afcc3bc440ec537827eb728b961a73eb44be6e` |
+| `probes/T-SABLE-0048/blood-test-answer.json` | `255` | `blake3:ecb0a65f9a930b246150b10dbcc34936ae8dd11b793e14bc649ae8f41ed77452` |
+| `probes/T-SABLE-0048/blood-test-answer-2.json` | `325` | `blake3:f700822341a61f55b37d1c6b49c975697ec98d4b6ffdfd7552d2975ed9b7b243` |
+| `probes/T-SABLE-0048/lifestream-checkin-marlowe.json` | `211` | `blake3:481d767f27dd5917b111327ef9bf3b680e6687cf2d012ae052f398a6f9752149` |
+| `probes/T-SABLE-0048/lifestream-checkin-oriel.json` | `211` | `blake3:481d767f27dd5917b111327ef9bf3b680e6687cf2d012ae052f398a6f9752149` |
+| `probes/T-SABLE-0048/remove-copy-test-result.json` | `907` | `blake3:d39eb75366702c7602727600d9e88a938d15af198b1057e9a7d031ba64d9117a` |
+| `probes/T-SABLE-0048/remove-blood-exe-result.json` | `899` | `blake3:cca630484fca06e78dabc42f4e2edce0a33e9bd328fd44337b8177767e871fde` |
+| `probes/T-SABLE-0048/remove-std-store-result.json` | `2504` | `blake3:7b77c7d53f889121c7825552938cb1e9ee2949f3587cd0f907a9608e46fea922` |
+| `probes/T-SABLE-0048/stream-closure-writer.log` | `225` | `blake3:8772a32c2a9a61c08ae6f71fc1c736386aa945d860b61e907b52acdaeb0dfda9` |

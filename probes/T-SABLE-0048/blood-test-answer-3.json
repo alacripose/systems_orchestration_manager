@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0054\\build\\blood\\bin\\blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/agent_god_build/targets/office/build/blood-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:e435d47eaa694e728ce12f6c899221fc37a0f073c711431d0c1b6f8e57d1ee13",
+  "stdout": "ok listed=0 picked=3 executed=3 passed=3 failed=0 skipped=0 refused=0\n",
+  "stdout_digest": "blake3:638189922182f05c5bde9ef581fac46b363313409542ca1ded3d04691fc10acf",
+  "ticket": "T-SABLE-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@agent_god_build"
+}

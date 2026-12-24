@@ -1,0 +1,2 @@
+desk-door blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372
+streaming surface on 127.0.0.1:19172 (plain-loopback, not tls: frames are signed but the channel is not encrypted; signed frames; ttl 90000ms)

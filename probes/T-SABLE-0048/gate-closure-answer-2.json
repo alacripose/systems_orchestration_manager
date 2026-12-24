@@ -1,0 +1,29 @@
+{
+  "port": 19174,
+  "requested_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+  "frame_keys": [
+    "body",
+    "digest",
+    "expires_ms",
+    "sequence",
+    "signatures",
+    "signers",
+    "started_ms"
+  ],
+  "session_id": null,
+  "ok": null,
+  "body": {
+    "declared": null,
+    "exit": 1,
+    "held": false,
+    "program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "refusal": "run-failed",
+    "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\build\\stream-gate-runner.exe",
+    "state": "failed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "{\n  \"state\": \"refused\",\n  \"findings\": 1,\n  \"files_walked\": 2,\n  \"prose_strings\": 677,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": [\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/tickets/T-SABLE-0048.md\",\n      \"line\": 362,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"0048\"\n    }\n  ]\n}\n",
+    "stdout_digest": "blake3:c2d70b62f9cf485cb6d73f9b7705ac486e70b9d25545dc5a023abf61dbfb30dc",
+    "ticket": "T-SABLE-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+  }
+}
