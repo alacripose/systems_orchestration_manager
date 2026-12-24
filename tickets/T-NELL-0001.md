@@ -430,3 +430,43 @@ live check after delete: PID 3117035 /var/minecraft/jdk/jdk-27.0.1.1/bin/java -X
 authority record characterization digest: blake3:c0dbdfb236181e3cd9e48fde5c4ab9027a88d846ef117fb28a349b12291b72b7
 authority record removal digest: blake3:ba7e41ac526a510d87c8eb5f9616b6a1bb821a2c056bbcbff1b98f262ba50926
 ```
+
+## Defect labels and Marlowe decisions
+
+The rows above are observations of the disposable copy from today. They do not bless the behaviour as required. The failing rows carry suspected defect labels, while the two humanprobe rows stay plain observations.
+
+Marlowe owns the port and decides keep, fix, or retire for each suspected defect. A fix changes the same row on purpose in the reviewed change that makes the fix.
+
+A keep records what depends on the odd behaviour and marks that same row as kept. A retire removes the script or feature and marks that same row as retired in the same change.
+
+The dev-only selftest companion jar stays a test repository fixture and stays out of shipped modpacks. The copy needed it because the shipped jar lacks the test entrypoint.
+
+Only Marlowe can confirm the live jar. That question stays open, and every row remains an observation of the copy until she answers. Nell did not send contact through the blocked roster route.
+
+Three issues carry the suspected defects for Marlowe, with Ala routing them. The ticket names Marlowe and assigns nobody.
+
+```
+row status: every characterization row is an observation of the copy on 2026-12-24; row digests stay as recorded above
+suspected defect labels and row mapping:
+  C3 selftest phase one -> issue #163 need-transfer timeouts; fix changes C3; keep marks C3 kept and records dependency; retire marks C3 retired
+  C4 selftest player one -> issue #163 need-transfer timeouts; fix changes C4; keep marks C4 kept and records dependency; retire marks C4 retired
+  C5 selftest phase two after restart -> issue #163 need-transfer timeouts; fix changes C5; keep marks C5 kept and records dependency; retire marks C5 retired
+  C6 selftest verbs crash -> issue #165 verbs crash; fix changes C6; keep marks C6 kept and records dependency; retire marks C6 retired
+  C7 selftest handoff -> issue #163 need-transfer timeouts; fix changes C7; keep marks C7 kept and records dependency; retire marks C7 retired
+  C8 selftest chest -> issue #164 chest perception failure; fix changes C8; keep marks C8 kept and records dependency; retire marks C8 retired
+plain observations (not defect labels):
+  C1 humanprobe from console
+  C2 humanprobe as Marlowe
+  C9 copy removal receipt
+test fixture jar:
+  ensouled_selftest-1.0.0.jar stays a test fixture in the repo and stays out of shipped modpacks
+  built from the existing port test classes; added in the copy only; copy is removed
+open question:
+  only Marlowe can confirm live jar ensouled-0.1.0+mc26.4.port.jar (2026-12-19 21:49)
+  every row stays an observation of the copy until Marlowe answers
+issues:
+  #163 https://github.com/alacripose/systems_orchestration_manager/issues/163 (need-transfer timeouts, rows C3, C4, C5, C7)
+  #164 https://github.com/alacripose/systems_orchestration_manager/issues/164 (chest perception failure, row C8)
+  #165 https://github.com/alacripose/systems_orchestration_manager/issues/165 (verbs crash, row C6)
+  assignee: none; Marlowe named; routing left to Ala
+```
