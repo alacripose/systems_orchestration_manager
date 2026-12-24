@@ -4,7 +4,7 @@ Kept probe. What was asked: find the CUA vision integration in this harness, fin
 reaches a vision model instead, and fix the routing line. What was measured before any change.
 
 **Result: the harness has no CUA vision integration to route to.** The picture route is the vision-model
-route, and nothing else calls a CUA to look at a picture. No code was changed. The evidence follows.
+route. And nothing else calls a CUA to look at a picture. No code was changed. The evidence follows.
 
 ## The route that exists
 
@@ -42,7 +42,7 @@ Last message of the outgoing request (`last-request.json`, 232,093 bytes):
 ```
 
 Upstream: `api.tokenrouter.com /v1/chat/completions`, model `deepseek/deepseek-v4.1-flash-1017-free`
-(the model named in `/health`). The turn finished `done` with a description of the picture's pixels, so the
+(the model named in `/health`). The turn finished `done` with a description of the picture's pixels. So the
 model is reading the image as image input, not through any CUA surface.
 
 ## Why there is no CUA vision to route to
@@ -61,7 +61,7 @@ model is reading the image as image input, not through any CUA surface.
 | host services | `cua-display`, `cua-driver`, `cua-loop` (8766), `cua-observer`, `cua-peer`, `popit-driver` — all present and active |
 | a vision model on the host | `moondream:latest (1.7 GB, modified 6 minutes before the check)` is loaded in ollama; no file under `/srv`, `/opt/cua-driver`, `/home/alacrity` or `/var/lib/agent` refers to it (task-1347) |
 
-The last row is the useful clue: a vision model was pulled on the Debian host at about 04:08, and no code
+The last row is the useful clue: a vision model was pulled on the Debian host at about 04:08. And no code
 that this checkout can see calls it. That points at work in another chat or a working copy that is not on
 the host yet, not at an integration inside `projects/basement-chat`.
 

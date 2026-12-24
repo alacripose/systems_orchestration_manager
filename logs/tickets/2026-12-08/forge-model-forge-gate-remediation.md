@@ -8,7 +8,7 @@
 
 > "Right now the family projects are all silently failing real-world use cases for just me before anyone else has even gotten to them"
 
-The owner did **not** name which unit is wrong. This ticket therefore carries the measured state of the whole gate, not a chosen favourite, so the owner can point at the row.
+The owner did **not** name which unit is wrong. This ticket therefore carries the measured state of the whole gate, not a chosen favourite. So the owner can point at the row.
 
 ## What is measured today (run on this checkout, 2026-12-08)
 
@@ -55,7 +55,7 @@ Each row is **pass**, **refused-with-evidence**, or **not-run** — never inferr
 
 1. **Gate is meaningful** — every row's detail names the file, line or artifact it measured; a row whose detail is `}` or its own prose is refused by name (`gate-detail-unreadable`) rather than reported as skip or fail.
 2. **Addon boundary** — `python tools/project.py gate` reports the addon boundary held, or the refusal count is down from 71 with each remaining refusal carrying a named reason.
-3. **Skeleton identity** — `seven_tail-pack.json` carries a `skeleton_identity` record, so a packed tail names which game joint kept which slot.
+3. **Skeleton identity** — `seven_tail-pack.json` carries a `skeleton_identity` record. So a packed tail names which game joint kept which slot.
 4. **Haze parity** — `haze_parity` reaches the reference pak (exit 0) or the reason it cannot is recorded with the compiler/runtime output that refused it.
 5. **Shiv** — the bespoke audit actually runs and reports its own rows.
 6. **Probe lane** — with `--extractions` supplied, the four skipped probes run and give per-probe receipts; skipping because a root is missing stays honest only while the root is genuinely absent on this machine.

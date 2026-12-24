@@ -1,4 +1,4 @@
-# `Ledger.record()` reads the tail and appends with no lock, so concurrent acts fork the chain
+# `Ledger.record()` reads the tail and appends with no lock. So concurrent acts fork the chain
 
 **Reported by:** the systems orchestration office (`F:/Documents/systems_orchestration_manager`)
 **Owning project:** `popit-shell` — `tools/cua_devkit/ledger.py`
@@ -18,7 +18,7 @@ with self.path.open("a", encoding="utf-8") as handle:   # 2. append
 ```
 
 Nothing between (1) and (2) is exclusive. Two processes that read the same tail both produce a row
-whose `prev_digest` names that same tail, so the chain has two successors for one predecessor and
+whose `prev_digest` names that same tail. So the chain has two successors for one predecessor and
 every later link check walks the wrong branch.
 
 ## Evidence: three rows from a real ledger
@@ -47,8 +47,8 @@ act.
 
 ## What this costs
 
-- `chain()["state"]` is `refused` from then on, and it is the field the office's pre-report audit
-  reads, so a correct audit of a correct session reports a failure forever.
+- `chain()["state"]` is `refused` from then on. And it is the field the office's pre-report audit
+  reads. So a correct audit of a correct session reports a failure forever.
 - `session_account` (the family's devkit gate probe in `civilian-restore/probes/`) derives its account
   from this ledger; a forked ledger degrades its accounting silently.
 - There is no repair path: `Ledger` has no retraction writer and no verification that a row it is
@@ -62,8 +62,8 @@ Serialise the read+append. Either is acceptable and both are small:
 2. **read-modify-write under `O_EXCL`** on a `.lock` sibling, retrying a bounded number of times and
    raising a named refusal (`ledger-lock-timeout`) when it cannot acquire.
 
-Either way the row should also assert that `prev_digest` still equals the current tail at write time,
-and raise `ledger-head-moved` rather than writing a row that it knows forks the chain. A silent fork
+Either way the row should also assert that `prev_digest` still equals the current tail at write time.
+And raise `ledger-head-moved` rather than writing a row that it knows forks the chain. A silent fork
 is the worst possible outcome, because the artifact that records the failure is the artifact that is
 broken.
 

@@ -46,14 +46,14 @@ Open the surface:
 cargo run --release
 ```
 
-The first build takes a while — gpui is a large dependency graph, and a cold build is minutes, not seconds.
+The first build takes a while — gpui is a large dependency graph. And a cold build is minutes, not seconds.
 
 ## What it demonstrates
 
 **A dual-signed envelope.** A claim is canonical JSON; its identity is BLAKE3 over those bytes; it carries two
 signatures from two *distinct* Ed25519 keys.
 
-**Refusals with names.** Each one is a distinct code, so a caller learns what is wrong instead of being told
+**Refusals with names.** Each one is a distinct code. So a caller learns what is wrong instead of being told
 "invalid":
 
 | refusal | when |
@@ -87,7 +87,7 @@ cargo run --release -- verify envelope.json
 
 Because the convention this example teaches is the one the family moved to: a compiled artifact with a real
 UI, not a script plus a browser. A script's dependencies drift; a binary either builds or does not. And a
-script makes it easy to reach for plain HTTP, so this example has no code path that permits it.
+script makes it easy to reach for plain HTTP. So this example has no code path that permits it.
 
 ## Layout
 
@@ -126,7 +126,7 @@ An agent may use Python only when all five hold. Each fails by name:
 | Python used only as a snippet package | `python-execution-surface-refused` |
 | never as a project's execution surface | `python-execution-surface-refused` |
 
-**The star union is not a level.** A star belongs to the feature that carries it, so a five-star matrix display
+**The star union is not a level.** A star belongs to the feature that carries it. So a five-star matrix display
 and a six-star receipt projection are both kept, with their project and file. No project's star is dropped
 because another project declares a different count. The coverage check is set-shaped for that reason: a count
 would let an agent with five stars on one project claim coverage of twenty.
@@ -139,7 +139,7 @@ This devkit answers MCP over stdio. `./target/release/devkit-example mcp` starts
 so a harness discovers the server instead of guessing at it.
 
 **An audit that reads `src/*.rs` is reading a different artefact from the one this devkit produces.** The source
-says what was written; the surface says what the built binary answers, and in this devkit's own history those
+says what was written; the surface says what the built binary answers. And in this devkit's own history those
 disagreed: a shipped binary predated the sources that carried the `stack` subcommand by six minutes, so `stack`
 fell through to the window and hung while `selftest` still printed a clean total with six checks missing. An
 auditor reading the source would have reported the feature present. The binary did not have it.

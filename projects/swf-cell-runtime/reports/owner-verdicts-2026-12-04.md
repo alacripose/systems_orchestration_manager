@@ -3,7 +3,7 @@
 **Recorded because I misquoted them.** In the turn after these were given I wrote that *"swf1 draws near perfectly"*
 and used that to treat the file as solved. The owner's actual sentence names **three** files as near-perfect and swf1 is
 not among them — it appears only as an example of my capture being too slow to catch starting frames. Putting words in
-the owner's mouth to support a conclusion is worse than the wrong conclusion, so the sentence is kept here exactly as
+the owner's mouth to support a conclusion is worse than the wrong conclusion. So the sentence is kept here exactly as
 given and the misquote is recorded as its own fault.
 
 ## Verbatim
@@ -30,7 +30,7 @@ given and the misquote is recorded as its own fault.
 | `30-caf0a0f9` | **horizontal band scrolls down the file until it renders the full image** |
 | `swf1` | **not judged** — named only as the case where the capture is too slow |
 
-Three files are accepted as drawing correctly. Everything else on the list is an open fault with a named symptom, and
+Three files are accepted as drawing correctly. Everything else on the list is an open fault with a named symptom. And
 `swf1` is not evidence of anything until someone looks at it.
 
 **A correction on the grey/black row.** The first version of this record said the filename was missing for the
@@ -48,11 +48,11 @@ deleted, because guessing at an attribution and then deleting the guess is how a
   `Stage::paint` the window uses, with no window and no capture, so it cannot race anything.
 - **A file is judged against the owner's sentence, not against a colour count.** "Near perfectly" and "bands and
   scatter" are the standard; a histogram neither confirms nor refutes either one.
-- **The three near-perfect files are the regression set.** They draw correctly now, so any change that breaks them is a
+- **The three near-perfect files are the regression set.** They draw correctly now. So any change that breaks them is a
   regression the owner already told us how to spot.
 
 ## The misquote, recorded
 
 The claim made was: *"swf1 is the file that draws near perfectly per your list"*. It does not. The owner's list says
-`34-e8e36f4f`, `19-9a1a10cb` and `05-157c7a71` draw near perfectly, and swf1's only mention is the capture being too
+`34-e8e36f4f`, `19-9a1a10cb` and `05-157c7a71` draw near perfectly. And swf1's only mention is the capture being too
 slow. The claim is withdrawn, and the file is treated as unjudged.

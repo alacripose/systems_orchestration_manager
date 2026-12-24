@@ -17,7 +17,7 @@ be reached: `n` had already opened something.
 
 ## The fix
 
-The two views mean different things by "next", and now say so:
+The two views mean different things by "next". And now say so:
 
     if self.stage.is_none() {
         self.at = next;                       // move the highlight, load nothing
@@ -40,7 +40,7 @@ and instant in a test.
 
 ## Why focus mattered in the test
 
-`cx.simulate_keystrokes` sends a key that reaches a handler only through the **active dispatch node**, and gpui panics at
+`cx.simulate_keystrokes` sends a key that reaches a handler only through the **active dispatch node**. And gpui panics at
 `active_node_id().unwrap()` when nothing holds focus (`key_dispatch.rs:594`). The real window focuses the player on open via
 `window.focus(&handle)` (`window.rs:1386`); a test window does not. The test now does what `run` does, which is also the
 honest shape: it exercises the same focus path the shipped window uses rather than a bypass.

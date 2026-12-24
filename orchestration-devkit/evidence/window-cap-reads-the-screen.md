@@ -22,7 +22,7 @@ machine by breaking the other.
     let max_h = f32::from(display.size.height) * 0.9;
 
 90% of the screen the window will actually open on, leaving room for the bar and the taskbar. With no display to ask, the
-fallback is 1024x768 — the Debian target's size — rather than a large guess, so the window is at least guaranteed to fit
+fallback is 1024x768 — the Debian target's size — rather than a large guess. So the window is at least guaranteed to fit
 somewhere this family works.
 
 ## Measured, on both screens
@@ -42,7 +42,7 @@ cause: `Copy-Item` to the project's `swf-player.exe` had **failed** because a pl
 probe ran the previous build.
 
 That is the seventh instrument fault this session and the same family as the others: a measurement of a binary that was not
-the one just built. The command now prints both timestamps and copies only when the source is newer, so a stale executable
+the one just built. The command now prints both timestamps and copies only when the source is newer. So a stale executable
 cannot be measured as if it were current.
 
 ## The launcher, verified as a double-click
@@ -50,5 +50,5 @@ cannot be measured as if it were current.
     cmd /c PLAY.cmd   ->  cmd exits in 0.1s, player opens, CPU 0.73s after 6s (the LIST, not a movie)
 
 An earlier attempt at this test appeared to hang for ten minutes. It did not: the harness was capturing the launcher's
-stdout, and `start` passes its console to the child, so the pipe stayed open as long as the player did. The launcher was
+stdout, and `start` passes its console to the child. So the pipe stayed open as long as the player did. The launcher was
 always fine; the capture was the fault. Same lesson, eighth time.

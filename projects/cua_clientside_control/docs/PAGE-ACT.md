@@ -9,7 +9,7 @@
 
 `cua-gater probe --root <office> --probe page_act --ticket CLIENTSIDE-2` launches the system Edge or Chrome
 headless, drives `projects/cua_clientside_control/pages/page-act.html` over the DevTools protocol on
-`127.0.0.1`, and reports the page's own pointer as the halo through `cursor::Cursor::place`.
+`127.0.0.1`. And reports the page's own pointer as the halo through `cursor::Cursor::place`.
 
 The act never calls `requestPointerLock`. The page has a click-to-lock door, and the act does not click it.
 Nothing the act does calls `SendInput` or `SetCursorPos`, so the owner's pointer cannot be moved by the act.

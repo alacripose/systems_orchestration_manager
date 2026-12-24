@@ -5,7 +5,7 @@ Discovery CIV-2026-12-08-01 — parent contract: Civilians development and confo
 `civilian_scope.py` counted 54 rows but never stated when or at which bytes the counts were taken, and
 `docs/civilians-from-openlock-brief.md:5` restated **30 blocked / 8 partial** while the register measured
 **27 blocked / 11 partial** at `cfa81a0` (register sha256 `4fd09a3f1e0288ae…`). The brief's rule is "a row
-moves only on its own evidence", but the counts beside it had drifted from the instrument they describe.
+moves only on its own evidence". But the counts beside it had drifted from the instrument they describe.
 
 Second finding: the seven rows for durable identity and the six memory planes set `status` from **this
 desk's** surface while their `blocker` text read as a family-wide absence ("No AgentId/identity record is
@@ -27,12 +27,12 @@ Full verdicts with quoted source: `systems_orchestration_manager/logs/investigat
 ## Corrective action taken (this branch)
 
 - `civilian_scope.py` now reports a `measured` block in `state()`: `at` (`MEASURED_AT = "2026-12-08"`) plus
-  the sha256 of the register file, computed at call time, so a quoted count always carries its instrument.
+  the sha256 of the register file, computed at call time. So a quoted count always carries its instrument.
 - New per-row `family_state` axis, separate from `status`, populated for all seven contested rows with the
   verdict, the `file:line` basis, and the path to the verdict record. `status` was **not** flipped: the
-  status vocabulary describes this desk, and re-labelling it would have hidden the desk's real gap.
+  status vocabulary describes this desk. And re-labelling it would have hidden the desk's real gap.
 - `docs/civilians-from-openlock-brief.md:5` no longer restates counts; it says to run the register and quote
-  its `measured` block, and records the stale figure it used to carry.
+  its `measured` block. And records the stale figure it used to carry.
 
 ## Verification
 

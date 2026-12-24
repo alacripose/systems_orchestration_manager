@@ -1,7 +1,7 @@
 # Corpus, measured through the window: 29 of 41 show a real picture
 
 Measured with `devkit-example film`, which advances the same `stage_live::Stage` the player window holds, one frame per
-due tick, sampling across the timeline, and reporting both the frame the window settles on and the richest frame sampled.
+due tick, sampling across the timeline. And reporting both the frame the window settles on and the richest frame sampled.
 
     files that show a real picture somewhere in the film   29
     files that do not                                      12
@@ -21,7 +21,7 @@ due tick, sampling across the timeline, and reporting both the frame the window 
 | `btd5.swf` | `swf-signature-refused` — `"(61"` is not FWS, CWS or ZWS | **not a SWF file**: compressed or encrypted, so refusing is correct |
 
 Two of these are correct behaviour (`btd5` refusing, the `AirLoader` pair placing nothing), two are files that reference
-bitmaps they do not contain (verified against the legacy importer), and the rest are genuinely flat films that need their
+bitmaps they do not contain (verified against the legacy importer). And the rest are genuinely flat films that need their
 own look.
 
 ## Why this number took four attempts
@@ -32,7 +32,7 @@ The first three corpus numbers this session were all wrong, and every one was th
      run's own output.
   2. **"26 of 41" from settled frames** — a great many of these movies clear their stage as they finish, so the last frame
      is legitimately blank. `695f50aa` settles at 1 colour and peaks at **43090**.
-  3. **"23 of 41"** — a one-frame movie never entered the sampling loop, so `peak_colours` stayed at its initialised `0`
+  3. **"23 of 41"** — a one-frame movie never entered the sampling loop. So `peak_colours` stayed at its initialised `0`
      and the tool reported `colours 38` and `peak_colours 0` for the same frame. `44b70fc2` was wrongly counted blank.
   4. **29 of 41** — the current number, with the peak seeded from the settled frame.
 
@@ -53,5 +53,5 @@ what the window settles on and what its richest sampled frame holds; the owner's
 ## Not claimed
 
   * That the 12 are all faults. Six have an identified non-fault cause.
-  * That 29 is the ceiling. Every fix in this session moved a file between these two lists, and the corpus is the
+  * That 29 is the ceiling. Every fix in this session moved a file between these two lists. And the corpus is the
     regression set: a change that moves it down is a regression the owner would see in a window.

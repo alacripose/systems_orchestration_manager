@@ -5,14 +5,14 @@
     WHEEL MOVED THE LIST: scroll_top 0 -> 100 (positive is further down)
     test result: ok. 18 passed
 
-This closes the refusal recorded in `the-wheel-is-not-wired.md`, and the correction in `the-list-scrolls.md` stands as
+This closes the refusal recorded in `the-wheel-is-not-wired.md`. And the correction in `the-list-scrolls.md` stands as
 written — this round earned the claim the last one withdrew.
 
 ## What was actually wrong
 
 Not a sign. Not a clamp. **The `ScrollHandle` was the wrong place to keep the value.**
 
-Three attempts failed in the same way, and each looked like an arithmetic bug:
+Three attempts failed in the same way. And each looked like an arithmetic bug:
 
 | attempt | measured | why it failed |
 |---|---|---|
@@ -28,7 +28,7 @@ thing**, because the handle is a reporting channel that paint owns, not state th
     let new_scroll_top = (self.scroll_top(scroll_top) - delta.y).max(px(0.)).min(scroll_max);
 
 `List` keeps the position **in its own state, as a positive pixel offset from the top of the content**, clamped to
-`0..scroll_max`. The player now does the same: a `scroll_top: f32` field, positive, clamped, and the list is shifted up by
+`0..scroll_max`. The player now does the same: a `scroll_top: f32` field, positive, clamped. And the list is shifted up by
 `-scroll_top` so the value is visible rather than merely stored.
 
 The test asserts on `scroll_top` — a value the element owns. A value the element owns cannot be overwritten by a paint it

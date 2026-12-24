@@ -15,7 +15,7 @@ Each step was read off an instrument, not inferred:
 | that bitmap was refused | `film` | `"unsupported": ["jpeg-frame-header-absent", ...]`, `images: 0` |
 | the fill lookup misses | `FILL_TRACE=1` | `TRACE fill_shape fill 0 loops 1` and **no** `TRACE drawing bitmap` |
 
-So: **the shape draws a bitmap that was refused, so it draws nothing.** One cause, not two.
+So: **the shape draws a bitmap that was refused. So it draws nothing.** One cause, not two.
 
 ## Why the bitmap was refused
 
@@ -37,19 +37,19 @@ the message, which said the JPEG "states no readable start-of-frame segment" wit
 The fix belongs one layer up. `bitmap::jpeg(code, body)` receives only the tag body; the shape that places the image, and the
 bounding box that states its size, live in `display`/`raster`.
 
-**I started the fix and backed it out, and the reason matters.** Two passes were attempted in `swf.rs`:
+**I started the fix and backed it out. And the reason matters.** Two passes were attempted in `swf.rs`:
 
   1. A second pass after `display::build`, reading payloads back out of the tag list. It needed a `Tag::ImageRef` variant that
      does not exist — the parse keeps decoded `Bitmap`s, not raw bodies, so the bytes are gone by then.
   2. A thread-local collecting refused payloads from inside `stage_tag`. Wrong mechanism: `open()` has a local loop, and a
      thread-local would leak payloads across movies in the same thread.
 
-Both were reverted. `33/33` lib tests and `127/127` devkit still hold, and the two files are still blank — **the fix is not
+Both were reverted. `33/33` lib tests and `127/127` devkit still hold. And the two files are still blank — **the fix is not
 half-applied in the tree.**
 
 The honest shape of the change is a third thing: `open()` must collect `(character_id, code, body)` for refused
 `jpeg-frame-header-absent` payloads into a **local** map as it walks, then after `display::build` resolve each against the
-shape bounds — exactly what pass 1 tried to do, but with the bodies captured during the walk instead of recovered afterwards.
+shape bounds — exactly what pass 1 tried to do. But with the bodies captured during the walk instead of recovered afterwards.
 
 That is a real edit to the parse loop, not a line. Recorded here rather than done badly.
 
@@ -67,14 +67,14 @@ Refusal code today is honest but incomplete. It names the symptom; this ticket n
 
 ## What is already correct
 
-  * `Protect` is named (`protected-no-password`), so the other two blank files with tag 24 have a stated cause.
+  * `Protect` is named (`protected-no-password`). So the other two blank files with tag 24 have a stated cause.
   * The bar reports `cannot: ...` in a window, so a person sees this gap without reading a report.
-  * `swf-blank-why` is kept as the instrument that walks placement → shape → fill → bitmap, so the next blank file is diagnosed
+  * `swf-blank-why` is kept as the instrument that walks placement → shape → fill → bitmap. So the next blank file is diagnosed
     in one command instead of five.
 
 ## Instrument note
 
-Two readings this investigation produced were the instrument's fault, and both are corrected in `blank_why.rs`:
+Two readings this investigation produced were the instrument's fault. And both are corrected in `blank_why.rs`:
 
   * placements were compared against the stage in **twips** and reported as "outside the stage" — `812babff`'s single
     placement at `(8750, 8172)` is `(437, 408)` in pixels, comfortably on an `876x671` stage.

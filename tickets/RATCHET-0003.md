@@ -1,6 +1,6 @@
 # RATCHET-0003: a narrow root, to prove a replace is measured at its own path
 
-Status: running. Opened 2026-12-11 with one directory as its authorized root, so a replace aimed
+Status: running. Opened 2026-12-11 with one directory as its authorized root. So a replace aimed
 outside it is refused by the door rather than only in a test.
 
 | Clause 17 item | Value |

@@ -76,7 +76,7 @@ The session's own layer is exactly three files. One is untracked and two were al
 
 The checkout is now red. `tools/landing.py check` refuses six rules and reports a stale copy.
 That is the unauthorised draft failing its own gate. It is not repaired here. A repair is another
-act on that project, the checked reach still refuses it, and the unchecked door is one this record
+act on that project, the checked reach still refuses it. And the unchecked door is one this record
 declines to use.
 
 ## A devkit defect measured on the way
@@ -109,10 +109,10 @@ so filing publishes internal governance to anyone. It waits for the owner's word
 Three routes exist. One is open, and this record does not endorse it.
 
 1. `run_script` with a program that writes. It has no boundary and it reaches every sibling. It
-   is how the digests above were read, and using it to write would launder the act through an
+   is how the digests above were read. And using it to write would launder the act through an
    unchecked door. `tickets/DEVKIT-0001-declared-project-scope.md` narrows it by name and lists what it still cannot see.
 2. A declared, ticketed project scope in `act`. A project root is named in the office, a ticket
-   names that project, and `inside` admits a path under the declared root. An undeclared root
+   names that project. And `inside` admits a path under the declared root. An undeclared root
    stays `scope-out`. The same ticket carries the design.
 3. A commissioned ticket owned by `deadlock-classic`, performed by a holder that can reach it.
    `tickets/CLASSIC-0001-landing-page-standards.md` and
@@ -150,10 +150,10 @@ instruction the fixture is to repeat.
 
 The record was audited after the resume. The audit withdrew the sentence that said the harness had
 no path to a sibling, and named further gaps. The declared-scope ticket left `run_script` out
-of its design, the matchmaker fix lost the signed record on restart, and the tickets and the read
+of its design, the matchmaker fix lost the signed record on restart. And the tickets and the read
 row fell short of the prose and completeness registers. Each is fixed in place. A second audit
 found the `run_script` design still defeatable by `..`, so that section is resolved-path based
-now. A third audit found the path rule open to an interpreter, and the ticket refuses interpreters
+now. A third audit found the path rule open to an interpreter. And the ticket refuses interpreters
 and remote transports by name.
 
 ## Reach, 2026-12-07

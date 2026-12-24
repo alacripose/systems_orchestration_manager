@@ -8,7 +8,7 @@ Two record defects, both found while settling the Civilians memory/identity inve
    `docs/civilians-from-openlock-brief.md:5` restated *30 blocked / 8 partial* while the register measured
    **27 blocked / 11 partial** at `cfa81a0` — a stale figure presented as current in a file whose own rule
    is "a row moves only on its own evidence".
-2. The seven identity/memory rows set `status` from **this desk's** surface, but their `blocker` text read
+2. The seven identity/memory rows set `status` from **this desk's** surface. But their `blocker` text read
    as a family-wide absence ("No AgentId/identity record is built"). Measured against V4 §7.1/§7.2 — the
    requirement those rows cite — four rows were wrong and three were right.
 
@@ -18,7 +18,7 @@ Two record defects, both found while settling the Civilians memory/identity inve
   register file, read at call time, so any quoted count carries its instrument.
 - New per-row `family_state`, separate from `status`, on all seven contested rows — the measured family
   state, the `file:line` basis, and the path to the verdict record. `status` was **not** flipped: that
-  vocabulary describes this desk, and re-labelling it would have hidden the desk's real gap.
+  vocabulary describes this desk. And re-labelling it would have hidden the desk's real gap.
 - `docs/civilians-from-openlock-brief.md:5` no longer restates counts; it points at the register's
   `measured` block and records the stale figure it used to carry.
 

@@ -10,7 +10,7 @@ gets a **small local halo** whose warmth is its error. Verbatim from the module'
 
 > Warm halos belong to the custom rig; cool halos belong to the hero target. Each bone's warm colour is its
 > position/rotation error: blue when aligned, green/amber as it moves away, red when it is far. A selected bone
-> keeps a warm outline even when it is close, so the bone being nudged is always identifiable.
+> keeps a warm outline even when it is close. So the bone being nudged is always identifiable.
 
 And the correction that shaped it:
 

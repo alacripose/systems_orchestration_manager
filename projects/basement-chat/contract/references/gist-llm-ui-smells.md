@@ -1,18 +1,18 @@
 # LLM UI Smells & How to Avoid Them
 
-> *"The worst thing you can have in cinema is an unmotivated camera move. If you're panning across a scene, you better be following something moving through it, and that thing must have importance to the story. Otherwise, it's just 'Look at me, I'm a director' bullshit. A dolly-zoom that doesn't convey vertigo is just a director showing off a trick."*
+> *"The worst thing you can have in cinema is an unmotivated camera move. If you're panning across a scene, you better be following something moving through it. And that thing must have importance to the story. Otherwise, it's just 'Look at me, I'm a director' bullshit. A dolly-zoom that doesn't convey vertigo is just a director showing off a trick."*
 
 The exact same sickness has infected AI-generated software. LLMs constantly inject the digital equivalent of unmotivated camera moves: scroll parallax for the sake of parallax, ambient glowing purple orbs, glassmorphism blur filters, and gratuitous metadata eyebrows. 
 
-This guide outlines why models generate UI slop, catalogues the loudest smells, and provides practical rules for building restrained, human-grade interfaces.
+This guide outlines why models generate UI slop, catalogues the loudest smells. And provides practical rules for building restrained, human-grade interfaces.
 
 ---
 
 ## 1. The Core Philosophy: The Motivated Move
 
-In filmmaking, camera placement, lighting, and movement exist solely to serve the narrative and orient the audience. In UI/UX design, visual flourish and layout exist solely to **orient the user, communicate state, and reduce cognitive friction**.
+In filmmaking, camera placement, lighting. And movement exist solely to serve the narrative and orient the audience. In UI/UX design, visual flourish and layout exist solely to **orient the user, communicate state, and reduce cognitive friction**.
 
-* **Slop:** Adding an animated gradient border, a glowing backdrop blur, a pulsing green dot, and a monospace eyebrow because "it looks like modern software."
+* **Slop:** Adding an animated gradient border, a glowing backdrop blur, a pulsing green dot. And a monospace eyebrow because "it looks like modern software."
 * **Craft:** Asking, *"Does this flourish communicate a state change or guide attention to a high-priority action?"* If the answer is no, it is unmotivated. Cut it.
 
 If an element does not help a user understand what the tool does, where they are, or what action to take next, it is visual noise.
@@ -28,7 +28,7 @@ Understanding the root cause helps you diagnose and prevent it:
 2. **The RLHF "Flamboyance" Trap:**  
    Models are tuned using human feedback. Evaluators rating responses quickly tend to reward output that *looks* high-effort, flashy, and complete at a glance. Flashy marketing fluff, decorative badges, and whiz-bang styling score higher with hasty reviewers than quiet, functional restraint.
 3. **Context Leakage (The Agent "Thinking Out Loud" on the Canvas):**  
-   When an LLM is prompted with implementation details, instructions, or goals, it frequently bleeds that internal prompt context into user-facing copy and decorative headers. A developer says *"Make this run client-side in the browser"*, and the LLM plasters *"100% Client-Side WebAssembly Processing"* across the header.
+   When an LLM is prompted with implementation details, instructions, or goals, it frequently bleeds that internal prompt context into user-facing copy and decorative headers. A developer says *"Make this run client-side in the browser"*. And the LLM plasters *"100% Client-Side WebAssembly Processing"* across the header.
 
 ---
 
@@ -60,7 +60,7 @@ Understanding the root cause helps you diagnose and prevent it:
 * **The Fix:** Badges are for **exceptional state changes** (e.g., `DISCONNECTED`, `ERROR`, `SYNCING (3 items left)`). If a state is normal and perpetual, do not display a badge. Never animate a badge unless it represents an in-flight background process.
 
 ### Smell 4: The Generic Purple / Aurora Monoculture
-* **The Smell:** An unprovoked `#6366f1` / `#8b5cf6` indigo/violet primary button, 135° diagonal gradients, and giant blurry gradient "aurora" blobs in the background.
+* **The Smell:** An unprovoked `#6366f1` / `#8b5cf6` indigo/violet primary button, 135° diagonal gradients. And giant blurry gradient "aurora" blobs in the background.
 * **Why it happens:** It is the single most over-represented color scheme in modern template libraries.
 * **The Fix:** Ground your palette. Use high-contrast neutrals with a single, deliberate, brand-specific accent color. Never use a gradient where a flat, confident solid color works better.
 
@@ -70,7 +70,7 @@ Understanding the root cause helps you diagnose and prevent it:
 * **The Fix:** Separate content with spacing, divider rules, or subtle typographic hierarchy. Establish priority: make the primary workspace large and asymmetric; make secondary details compact.
 
 ### Smell 6: Emoji & Icon Over-Decoration
-* **The Smell:** Every header, navigation link, and bullet point has an emoji prefix:
+* **The Smell:** Every header, navigation link. And bullet point has an emoji prefix:
   * `🚀 Fast Performance`
   * `✨ Smart Workflows`
   * `💡 Pro Tip`
@@ -88,7 +88,7 @@ Understanding the root cause helps you diagnose and prevent it:
 * **Why it happens:** RLHF annotators reward enthusiastic, polished-sounding prose. When an LLM doesn't know what a screen does, it fills the void with vacuous corporate optimism.
 * **The Fix:** Write literal, humble, human copy:
   * Bad: *"Supercharge your team's velocity with next-generation issue tracking."*
-  * Good: *"Assign bugs, track progress, and ship updates."*
+  * Good: *"Assign bugs, track progress. And ship updates."*
   * Bad: *"Welcome back, Alex! ✨ Ready to unleash today's potential?"*
   * Good: *"Projects"* or *"Open Tasks"*.
   * Bad: `[Add a reference]` with a sentence explaining it.

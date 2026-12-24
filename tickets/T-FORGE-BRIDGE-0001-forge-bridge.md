@@ -65,4 +65,4 @@ Ten acts, ten frames, two distinct signers each, zero bytes changed.
 - Office register: `F:\Documents\systems_orchestration_manager\AGENTS.md`, 53,735 bytes, `blake3:79b7a9e141c3bdc2fdc7eb7ebd3f9692888330d7fe4b5b5d24a484554eaf118d`, read by `devkit-example read` in this session.
 - Bridge register: `F:\Documents\deadlock-model-forge-bridge\AGENTS.md`, `blake3:88dd9550d9eec1644cbd2234b623ee19a4cb7c8cea8ac6068b8329e34aa9c84f`, the digest the door checks for every bridge write.
 
-`agents-not-read` stays a live refusal: a ticket with no `agents=` is refused by name, and the door prints the digest it just read so the ticket can carry it. Every later act uses the digest above, and re-reads it when the register changes.
+`agents-not-read` stays a live refusal: a ticket with no `agents=` is refused by name. And the door prints the digest it just read so the ticket can carry it. Every later act uses the digest above, and re-reads it when the register changes.

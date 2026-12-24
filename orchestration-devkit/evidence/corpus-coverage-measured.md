@@ -24,7 +24,7 @@ Probe: `orchestration-devkit/probes/measure_render_coverage.ps1`.
 The parameter was named `$Input`, which is a **PowerShell automatic variable** holding the pipeline enumerator. A parameter
 of that name silently yields whatever the enumerator already holds instead of the value passed in.
 
-First run: `corpus: 5193`, sweeping all of `docs/ruffle-master` alongside this project's files, and reporting coverage numbers
+First run: `corpus: 5193`, sweeping all of `docs/ruffle-master` alongside this project's files. And reporting coverage numbers
 about a corpus nobody asked about. Renamed to `$Corpus`.
 
 Same fault family as the failed `Measure` that reported a 0x0 window: **an instrument whose variable was not the thing it was

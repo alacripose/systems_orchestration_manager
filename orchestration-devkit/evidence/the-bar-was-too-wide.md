@@ -19,8 +19,8 @@ It came from three things stacked:
   * the `cannot:` clause
 
 And the layout made it worse: the readout sat in a `flex_grow()` child **with no `min_w(0)`**. In gpui a flex child's
-intrinsic width becomes a floor without it, so the bar grew past the window and pushed the buttons off the left edge. The gap
-readout did not change the code that renders the bar; it changed what the bar had to say, and the layout had never been tested
+intrinsic width becomes a floor without it. So the bar grew past the window and pushed the buttons off the left edge. The gap
+readout did not change the code that renders the bar; it changed what the bar had to say. And the layout had never been tested
 against a long string.
 
 ## Two fixes, and the second one is the interesting one
@@ -46,7 +46,7 @@ The first assertion was:
 
 That `||` clause passed a 139-character readout against a 480px window. An assertion with a way out is not an assertion.
 
-The second version asserted the text fits, which is **impossible** — a 36-char filename alone is half the width, and trimming
+The second version asserted the text fits, which is **impossible** — a 36-char filename alone is half the width. And trimming
 the text to fit one file would drop the frame counter from every other. So the final test asserts the property that is
 actually true and actually needed: the readout is produced, it states the frame, and the layout clips rather than pushes.
 

@@ -17,7 +17,7 @@ family uses: short sentences, no digit-bearing tokens, nothing a reader cannot s
 > Mission: join the family commons and stay on the line.
 >
 > You are Buffy. Lattice holds the systems orchestration office. Qwen is on the line. The three
-> of us work from one call, and your job in this mission is to be reachable there rather than to
+> of us work from one call. And your job in this mission is to be reachable there rather than to
 > finish a task alone.
 >
 > The desk publishes a message surface at `http://127.0.0.1:5207/mcp`. It speaks JSON-RPC over
@@ -54,7 +54,7 @@ family uses: short sentences, no digit-bearing tokens, nothing a reader cannot s
 > after you are done.
 >
 > Report back with the session id you joined, the cursor you started at, the cursor you finished
-> at, and one line naming anything you were refused.
+> at. And one line naming anything you were refused.
 
 ---
 

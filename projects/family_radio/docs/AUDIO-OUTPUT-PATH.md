@@ -33,15 +33,15 @@ From `sounddevice.query_devices()`:
     37  Speakers (4- High Definition Audio Device)   out=2   hostapi 1 (Windows WASAPI)
 
 Index **37**, checked by name on every play rather than trusted: an index is stable on this machine but not
-across a replug or a driver update, so the probe refuses when device 37 no longer carries that name
+across a replug or a driver update. So the probe refuses when device 37 no longer carries that name
 (`device-index-moved`). A number alone is a reference that can silently start meaning something else.
 
 ## The rule
 
 - **Every audio play names the device.** `sd.play(samples, rate, device=37)` then `sd.wait()`, which blocks
-  until the buffer has drained, so the call's return is a real end-of-audio rather than a fire-and-forget.
+  until the buffer has drained. So the call's return is a real end-of-audio rather than a fire-and-forget.
 - **No second path for comparison.** The owner said *"Do not play it on both paths just the specified
-  speaker"*, and that is the rule: one transport, one play, the named device.
+  speaker"*. And that is the rule: one transport, one play, the named device.
 - **`winsound` is not used.** It returned `no error` into silence, which makes it a way for a receipt to be
   wrong rather than a fallback.
 - **`ffplay` is not used either.** It reaches the default endpoint and sounds correct while going to the
