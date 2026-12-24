@@ -84,7 +84,7 @@ Each refusal returns `held: false`, the exact refusal name and the measured deta
 | `host-identity-unproven` | `/etc/machine-id` is absent, the identity block is incomplete, or the stored id changed. | `held: false`, `refusal: host-identity-unproven`, detail names the missing or changed fact, no output. |
 | `input-digest-mismatch` | The host input bytes do not match `input_digest`. | `held: false`, `refusal: input-digest-mismatch`, both digests in detail, program does not run. |
 | `compiler-version-mismatch` | The returned `compiler_version` differs from the version recorded for the build under comparison. | `held: false`, `refusal: compiler-version-mismatch`, both versions in detail, no match claim. |
-| `debian-transport-failed` | The transport itself is down before any host answer returns. | `held: false`, `refusal: debian-transport-failed`, exact transport error, no host identity, no output. |
+| `debian-transport-failed` | The transport process cannot start or fails before any host check runs. | `held: false`, `refusal: debian-transport-failed`, exact transport error, no host identity, no output. |
 
 ## Six: conformance list
 
@@ -98,7 +98,7 @@ The door self-test runs one line per case below. Each line names the input and t
 | `host-identity-unproven` | changed or missing `/etc/machine-id` | `held: false`, `refusal: host-identity-unproven`, no stdout. |
 | `input-digest-mismatch` | `input_bytes` digest differs from `input_digest` | `held: false`, `refusal: input-digest-mismatch`, both digests in detail, program does not run. |
 | `compiler-version-mismatch` | returned `compiler_version` differs from build record | `held: false`, `refusal: compiler-version-mismatch`, both versions in detail. |
-| `debian-transport-failed` | normal call while transport is down | `held: false`, `refusal: debian-transport-failed`, exact transport error, no identity. |
+| `debian-transport-failed` | transport process cannot start | `held: false`, `refusal: debian-transport-failed`, exact transport error, no identity. |
 | `no-output-without-digest` | successful call | every `stdout` and `stderr` entry carries `input_digest` equal to the sent digest. |
 | `no-identity-evidence` | identity block absent | `held: false`, `refusal: host-identity-unproven`, no held receipt. |
 
