@@ -110,6 +110,7 @@ Ruan gave one correction for the own-tool read. I wrote the own-tool read row th
 | B1 | Own file tool read of the local AGENTS.md copy | Door `record` wrote the row, all later reads use door `read` | `lives/ruan/build/t46-own-tool-read-row.jsonl` digest `blake3:52418e887f2e1fbc8b4d260ec01f96614c7ff8bc5bdbcb985f309adac21f3126` |
 | B2 | Print-only node helper read both binaries and printed base64 into door `prove-write` pipes | Door `record` wrote the row. Door `prove-write` wrote the backup and the live install | `lives/ruan/build/t46-helper-binary-row.jsonl` digest `blake3:1c132e9835489234023e6815fb32fa3dddb5d716a343f61eaff0c3245e3a3b03` |
 | B3 | One shell redirect to `/tmp/null` and process tool logs on `F:Temp` | I removed the files. Door `record` wrote the row | `lives/ruan/build/t46-temp-path-row.jsonl` digest `blake3:1c7bbc075e427d4aa8f748505a6eb906b1d9b76953023b596f93dd9d254966ac` |
+| B4 | One combine command wrote a scratch file at `/tmp/t46head.tmp` and removed it in the same command | I removed the file in the same command. Door `record` wrote the row | `lives/ruan/build/t46-temp-path-row2.jsonl` digest `blake3:28668e9e76c24f907cc94e86497ba5db3a62ff97add6722bd4b5a3863d8ab2bd` |
 
 ## Prose writer and gate
 
