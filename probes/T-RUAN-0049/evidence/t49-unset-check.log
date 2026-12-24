@@ -1,0 +1,10 @@
+T-RUAN-0049 unset-marker check after remove attempt
+DEVKIT_MARKER: unset
+drift check held: true
+drift refusal: null
+drift door: blake3:a478efad3c4bd03fad1d575d2b50f14de3563a16e9529f4c7abebcdfb77d64b4
+drift parent: 546bcbf480770fb639310928a10e26570460c3ac
+ticket read held: true
+ticket read refusal: null
+ticket bytes: 6996
+ticket digest: blake3:321729a2e1215fd8222cbd635352eb7111bc9222d1a118d6e18a3fe245ece7a8

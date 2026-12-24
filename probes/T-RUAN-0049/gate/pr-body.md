@@ -19,3 +19,5 @@ The selftest holds eight new rows. Real checks cover a self install and a fresh 
 | Fresh install log | `probes/T-RUAN-0049/evidence/t49-fresh-install.log` |
 | Record | `probes/T-RUAN-0049/record.md` |
 | Follow-up | Official marker update, unset checks and `T-RUAN-0050` recorded in the ticket and record. |
+| Final live marker | `blake3:8b8eb045655bbeb5de1e50637af3c82f139d1140239e5c165cf6352db12da1b2` on head `546bcbf480770fb639310928a10e26570460c3ac`. Committed snapshot holds the pre-follow-up marker `blake3:ec13dbbe08394ec33fe01f4ea02c4004aababcb90a919e5f121cba7aca3f86e9`. |
+| Unset check | `drift --check` held true and the ticket read held true after the fresh remove refusal. |

@@ -112,3 +112,8 @@ With `DEVKIT_MARKER` unset, the ticket read held true and `drift --check` held t
 | Pull request | `https://github.com/alacripose/systems_orchestration_manager/pull/157` |
 | Marker update log | `probes/T-RUAN-0049/evidence/t49-marker-update.log` |
 | Server stop ticket | `T-RUAN-0050` |
+| Pending remove attempt | Fresh proof returned `receipt-not-this-delete`. The file stays. |
+
+The committed marker snapshot is the pre-follow-up marker `blake3:ec13dbbe08394ec33fe01f4ea02c4004aababcb90a919e5f121cba7aca3f86e9`. The final live marker is `blake3:8b8eb045655bbeb5de1e50637af3c82f139d1140239e5c165cf6352db12da1b2`.
+
+That final value lives in the PR body and the stream on purpose. A digest inside the tree it hashes is circular.

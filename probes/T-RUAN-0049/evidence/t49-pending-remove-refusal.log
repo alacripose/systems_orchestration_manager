@@ -1,0 +1,8 @@
+T-RUAN-0049 leftover pending marker remove attempt
+path: orchestration-devkit/devkit-marker.json.pending
+digest: blake3:410c22e11acdf0653a2df64a970443448e2ed46b635fd42405c6f2882b39315f
+fresh signed proof: yes
+result held: false
+refusal: receipt-not-this-delete
+detail: the signed claim is not this path, this digest and this ticket
+file left in place: yes
