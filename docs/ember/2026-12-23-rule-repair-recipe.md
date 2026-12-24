@@ -104,3 +104,13 @@ The Debian machine ran the recipe after `/mnt/f` served the live office tree.
 | run digest | `blake3:8763786d93693a977bce67cc4994bf96da539f7f8f625fff037e97b9e38bd127` |
 | ratchet exit | `0` |
 | ratchet result | `ratchet_refused:false`, `higher_count:0`, `new_count:0` |
+
+## Paragraph guard
+
+`split_guard` in the split library checks a split before it lands.
+
+A split may lower `sentence-budget` only when it leaves `paragraph-budget` level or lower.
+
+`run_split2.py` and `tools/prose_check.py` call that same function.
+
+The allow test lowers sentences with paragraphs level. The refuse test lowers sentences and raises paragraphs.
