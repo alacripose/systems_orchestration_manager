@@ -1,0 +1,1 @@
+The Blood twin source and tests sit beside the Rust baseline. The tests use digests measured from the Rust baseline run, and the ticket records the comparison steps. Ruan owns the Blood install and first build, so the twin stays unbuilt for now.

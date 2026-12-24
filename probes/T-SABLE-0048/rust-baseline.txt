@@ -1,0 +1,3 @@
+F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/small.txt 18 blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44
+F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/empty.bin 0 blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262
+F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/blood/file-digest/fixtures/small-copy.txt 18 blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44

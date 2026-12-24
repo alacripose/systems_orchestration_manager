@@ -1,0 +1,3 @@
+branch lives/sable/digest-chain-followup/tickets/T-SABLE-0048.md bytes 12867 digest blake3:4a40d361ec4b34a60cc8d30da749ddc447904364caf19be509bb4476d6caaa23
+office tickets/T-SABLE-0048.md bytes 12867 digest blake3:4a40d361ec4b34a60cc8d30da749ddc447904364caf19be509bb4476d6caaa23
+match yes

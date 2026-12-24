@@ -1,0 +1,4 @@
+Package {
+    name: "file-digest"
+    entry: "file_digest.main"
+}

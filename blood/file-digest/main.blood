@@ -1,0 +1,45 @@
+// file-digest — Blood twin of the Rust file-digest tool.
+// Prints one row per path: <path> <bytes> blake3:<digest>, or a refusal.
+
+namespace file_digest
+
+pub fn digest_hex(bytes: [u8]) -> str {
+    std.enc.hex_32(std.hash.blake3(bytes))
+}
+
+pub fn format_line(path: str, bytes: [u8]) -> str {
+    let digest = digest_hex(bytes)
+    "${path} ${bytes.len()} blake3:${digest}\n"
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError } {
+    let bad: u8 = 0
+    for path in std.os.args() {
+        let maybe = try { .Some(std.sys.Fs.read(path)?) } catch { std.sys.IoError { .. } => .None }
+        if maybe is .Some(bytes) {
+            std.sys.Stdio.write_out(format_line(path, bytes))?
+        } else {
+            bad += 1
+            std.sys.Stdio.write_out("${path} REFUSED file-unreadable\n")?
+        }
+    }
+    if bad == 0 { 0 } else { 1 }
+}
+
+test "small known file matches Rust baseline" {
+    let bytes = std.bytes.of_str("blood twin fixture")
+    assert format_line("fixtures/small.txt", bytes) == "fixtures/small.txt 18 blake3:e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44\n"
+}
+
+test "empty file matches Rust baseline" {
+    let bytes = std.bytes.of_str("")
+    assert format_line("fixtures/empty.bin", bytes) == "fixtures/empty.bin 0 blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262\n"
+}
+
+test "same bytes give the same digest twice" {
+    let bytes = std.bytes.of_str("blood twin fixture")
+    let first = digest_hex(bytes)
+    let second = digest_hex(bytes)
+    assert first == second
+    assert first == "e3f587079d94d316c537797cec9b5e9ffb9deff41fcf8038263f95ca1e328f44"
+}
