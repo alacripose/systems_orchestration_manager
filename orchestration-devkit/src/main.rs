@@ -1801,6 +1801,7 @@ fn main() {
             let mut window_path = String::new();
             let mut capability = String::new();
             let mut life = String::new();
+            let mut if_digest = String::new();
             // **`utf8` (the default) or `base64`.** A frame is evidence too, so the door carries bytes rather than
             // refusing them and leaving a byte copy outside the door as the only way in.
             let mut encoding = String::new();
@@ -1814,6 +1815,7 @@ fn main() {
                     "--window" => window_path = rest.next().cloned().unwrap_or_default(),
                     "--capability" => capability = rest.next().cloned().unwrap_or_default(),
                     "--encoding" => encoding = rest.next().cloned().unwrap_or_default(),
+                    "--if-digest" => if_digest = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
@@ -1901,7 +1903,7 @@ fn main() {
             };
             let envelope = envelope::sign(&claim, &key_a, &key_b);
             let proof = serde_json::to_string(&envelope).unwrap_or_default();
-            let answer = act::write_bytes_with_proof(&path, &bytes, &ticket, &proof);
+            let answer = act::write_bytes_with_proof_expected(&path, &bytes, &ticket, &proof, &if_digest);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             println!("{}", serde_json::to_string_pretty(&envelope).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
@@ -1914,6 +1916,7 @@ fn main() {
             let mut proof = String::new();
             let mut encoding = String::new();
             let mut life = String::new();
+            let mut if_digest = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -1923,6 +1926,7 @@ fn main() {
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     "--encoding" => encoding = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--if-digest" => if_digest = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
@@ -1933,7 +1937,7 @@ fn main() {
                 }
             }
             if path.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example write --path <file> --ticket <id> [--encoding utf8|base64] --proof <envelope> < content");
+                eprintln!("usage: devkit-example write --path <file> --ticket <id> [--encoding utf8|base64] [--if-digest <blake3|absent>] --proof <envelope> < content");
                 std::process::exit(2);
             }
             let mut raw: Vec<u8> = Vec::new();
@@ -1962,7 +1966,7 @@ fn main() {
                 })).unwrap_or_default());
                 std::process::exit(1);
             }
-            let answer = act::write_bytes_with_proof(&path, &bytes, &ticket, &proof);
+            let answer = act::write_bytes_with_proof_expected(&path, &bytes, &ticket, &proof, &if_digest);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);

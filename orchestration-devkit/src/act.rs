@@ -840,7 +840,49 @@ pub fn claim_for_write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Result<S
 
 /// `write_with_proof` over bytes. The proof is over these exact bytes, so a receipt for other bytes is refused;
 /// this is the arm a PNG reaches, and it keeps every refusal the text arm has.
+/// Whether a path is a shared register that several civilians write whole.
+fn is_shared_write(target: &Path) -> bool {
+    let text = target.to_string_lossy().replace('\\', "/").to_lowercase();
+    text.ends_with("/orchestration-devkit/roster.json")
+}
+
+/// The compare-and-swap guard for a shared write: the writer passes the digest it read before it edited.
+///
+/// A shared file with no digest is refused with write-if-digest-required. A digest that differs from the bytes
+/// on disk now is refused with write-digest-changed and both digests, so two writers cannot silently erase one
+/// another's row. The word absent names a file that does not exist yet.
+pub fn shared_write_guard(target: &Path, if_digest: &str) -> Result<(), Value> {
+    let expected = if_digest.trim().trim_matches('"');
+    if is_shared_write(target) && expected.is_empty() {
+        return Err(json!({
+            "held": false, "refusal": "write-if-digest-required",
+            "path": target.display().to_string(),
+            "detail": "this is a shared file; pass --if-digest with the digest you read, or absent when it does not exist yet",
+        }));
+    }
+    if !expected.is_empty() {
+        let current = match std::fs::read(target) {
+            Ok(bytes) => digest_of(&bytes),
+            Err(_) => "absent".to_string(),
+        };
+        if expected != current {
+            return Err(json!({
+                "held": false, "refusal": "write-digest-changed",
+                "path": target.display().to_string(),
+                "expected": expected, "current": current,
+                "detail": "the file changed since it was read; read it again and re-sign",
+            }));
+        }
+    }
+    Ok(())
+}
+
 pub fn write_bytes_with_proof(path: &str, bytes: &[u8], ticket: &str, proof: &str) -> Value {
+    write_bytes_with_proof_expected(path, bytes, ticket, proof, "")
+}
+
+/// The same write with the compare-and-swap digest a shared-file writer read (--if-digest).
+pub fn write_bytes_with_proof_expected(path: &str, bytes: &[u8], ticket: &str, proof: &str, if_digest: &str) -> Value {
     let target = match inside(path, ticket) {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
@@ -848,6 +890,9 @@ pub fn write_bytes_with_proof(path: &str, bytes: &[u8], ticket: &str, proof: &st
     // Authority first: a ticket that does not carry the register's digest is refused before the envelope is judged.
     if let Err(refusal) = agents_gate(&target, ticket) {
         return refusal_value(refusal);
+    }
+    if let Err(frame) = shared_write_guard(&target, if_digest) {
+        return frame;
     }
     if proof.trim().is_empty() {
         return json!({

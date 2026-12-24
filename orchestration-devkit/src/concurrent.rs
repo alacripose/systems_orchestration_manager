@@ -18,12 +18,14 @@ pub fn judge_proof_as(claim: &str, ticket: &str, proof: &str, mismatch: &str) ->
     }
     let text = if proof.trim_start().starts_with('{') {
         proof.to_string()
-    } else {
+    } else if proof.contains('/') || proof.contains(std::path::MAIN_SEPARATOR) {
         match std::fs::read_to_string(proof) {
             Ok(text) => text,
             Err(error) => return Some(json!({ "held": false, "refusal": "envelope-absent",
                 "claim": claim, "detail": format!("{proof}: {error}") })),
         }
+    } else {
+        proof.to_string()
     };
     let envelope: crate::envelope::Envelope = match serde_json::from_str(&text) {
         Ok(envelope) => envelope,
@@ -212,5 +214,40 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
         format!("answered {:?}", missing["refusal"].as_str()),
     ));
 
+    let base = std::path::Path::new(crate::act::office())
+        .join("probes").join("work").join("concurrent-selftest");
+    let target = base.join("orchestration-devkit").join("roster.json");
+    if let Some(parent) = target.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let body = b"{\"schema\":\"popit.family-roster/1\",\"members\":[]}";
+    let _ = std::fs::write(&target, body);
+    let required = crate::act::shared_write_guard(&target, "");
+    rows.push((
+        required.as_ref().err().and_then(|frame| frame["refusal"].as_str()) == Some("write-if-digest-required"),
+        "write-if-digest-required-on-a-shared-file",
+        format!("answered {:?}", required.as_ref().err().and_then(|frame| frame["refusal"].as_str())),
+    ));
+    let changed = crate::act::shared_write_guard(&target, "blake3:0000");
+    rows.push((
+        changed.as_ref().err().and_then(|frame| frame["refusal"].as_str()) == Some("write-digest-changed"),
+        "write-digest-changed-when-the-file-moved",
+        format!("answered {:?}", changed.as_ref().err().and_then(|frame| frame["refusal"].as_str())),
+    ));
+    let digest = format!("blake3:{}", blake3::hash(body).to_hex());
+    let matching = crate::act::shared_write_guard(&target, &digest);
+    rows.push((
+        matching.is_ok(),
+        "write-if-digest-matches-the-bytes-the-writer-read",
+        format!("digest {digest} answered {:?}", matching.as_ref().err().and_then(|frame| frame["refusal"].as_str())),
+    ));
+    let plain = base.join("notes.txt");
+    let _ = std::fs::write(&plain, b"x");
+    rows.push((
+        crate::act::shared_write_guard(&plain, "").is_ok(),
+        "a-private-file-needs-no-if-digest",
+        "a non-shared path was admitted without a digest".to_string(),
+    ));
+    let _ = std::fs::remove_dir_all(&base);
     rows
 }
