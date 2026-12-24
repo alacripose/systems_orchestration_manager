@@ -484,13 +484,15 @@ The small route ticket names the missing door PR-comment route and the exact opt
 ```
 roster shape source: orchestration-devkit/roster.json before write, digest blake3:f74692fbecef4a6f0d1465ae330b04c56fff2dd692ce404d36a76f3f98be065f
 branch roster after write: lives/nell-T-NELL-0001/orchestration-devkit/roster.json, digest blake3:feea90b734a02ec885c9d70342c40ce2ff3e0ee6e429274011c81facaed5ffdf, prove-write held true
-office roster after write: orchestration-devkit/roster.json, digest blake3:5965962cea6d5a107b8858944938b8fd6a26e0366137fbc868d58a57e23f9920, prove-write held true
+office roster first write: orchestration-devkit/roster.json, digest blake3:5965962cea6d5a107b8858944938b8fd6a26e0366137fbc868d58a57e23f9920, prove-write held true; another writer added hesper and overwrote it at digest blake3:c7221962e2f6259e5a5d8283d6655d2aa7ff57cad4d4403e251421a3ad0dc190
+office roster restored after overwrite: orchestration-devkit/roster.json, digest blake3:fefc306098dd54d6cc2c4f8ce24d4cec537171b9635f409e749df15a77b7bfb8, prove-write held true, 17 members incl hesper and nell
 nell row: key=nell, name=Nell, row=logs/authority/2026-12-24-nell-name-row.jsonl, pronouns=she and her, role=characterization and inventory on the ensouled 26.4 port, lifestream=127.0.0.1:8742, lifestream_tls=192.168.0.2:8842, email=nell@family
 name row record: logs/authority/2026-12-24-nell-name-row.jsonl, digest blake3:02485bf6cbe6e0e8db113595bf78c93a18216b6a592f5c8355b267d426b15b9b, code agent-name-registered
 check-in record: logs/authority/2026-12-24-nell-checkin-marlowe-oriel.jsonl, digest blake3:46a74349f09cb602e07a2924db84de31a5438ae1d45e2f789de1df766c22e364
 check-in command: devkit-example collab --post <check-in text> --as nell --ticket T-NELL-0001
 check-in result before office roster: refusal roster-row-absent
 check-in result after office roster: held false, refusal lifestream-not-answering, detail 192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)
+check-in retry after roster restore: held false, refusal lifestream-not-answering, detail 192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)
 answers: no answer from Marlowe or Oriel
 route ticket: tickets/T-NELL-0002.md, digest blake3:7a2c8613e737097359fada6107642a0edf55358f8872f5d25d5a8ad19b95336d
 route issue: #166 https://github.com/alacripose/systems_orchestration_manager/issues/166
