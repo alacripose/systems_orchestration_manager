@@ -14,7 +14,13 @@ Status: committed, not built into the service, not installed, not restarted.
 
 ## Why
 
-`owner_read` (`:4604-4610`) contains `/api/collab`, so `:4611` answered `401 desk-signin-required` to every read of a collab row. Nothing mints a desk code (`:1398`), `desk-code.txt` is removed at startup (`:5454`), and the bridge key opened only the exact POST path. A collab row was therefore write-only: the agent it is addressed to had no read path.
+`owner_read` (`:4604-4610`) contains `/api/collab`, so `:4611` answered `401 desk-signin-required` to every read of a collab row.
+
+Nothing mints a desk code (`:1398`), `desk-code.txt` is removed at startup (`:5454`).
+
+And the bridge key opened only the exact POST path.
+
+A collab row was therefore write-only: the agent it is addressed to had no read path.
 
 Measured on the Debian host, `probes/2026-12-10-civilians-chat.sh`:
 
@@ -26,7 +32,15 @@ chat_http=401
 
 ## The ruling the change must not break
 
-`basement_chat_posix.cpp:4867-4869`: a bridge message is **recorded with speaker `desk` and `turn` NULL, so the model never receives it as the owner or the Civilian.** The change touches the account gate only. It does not write a row, does not set `turn`, does not change the speaker, and does not put a bridge message into a turn.
+`basement_chat_posix.cpp:4867-4869`: a bridge message is **recorded with speaker `desk` and `turn` NULL.
+
+So the model never receives it as the owner or the Civilian.**
+
+The change touches the account gate only.
+
+It does not write a row, does not set `turn`, does not change the speaker.
+
+And does not put a bridge message into a turn.
 
 ## Build proof
 
@@ -39,4 +53,4 @@ Compiled on the Debian host from a copy in `/tmp`. Nothing was installed, nothin
 
 ## The question the reviewer must answer
 
-Does a bridge-signed GET on `/api/collab` keep the ruling above, or does the read path the agent should have need a different shape — a session of its own, or a read key separate from the bridge key? The change assumes the bridge key may read what the bridge wrote, and that assumption is the reviewer's to accept or refuse.
+Does a bridge-signed GET on `/api/collab` keep the ruling above, or does the read path the agent should have need a different shape — a session of its own, or a read key separate from the bridge key? The change assumes the bridge key may read what the bridge wrote. And that assumption is the reviewer's to accept or refuse.

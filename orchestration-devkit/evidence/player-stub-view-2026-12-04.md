@@ -15,9 +15,13 @@ Both were real and neither was there.
         std::process::exit(2);
     };
 
-So a double-click — the most common way a person starts a player, and what a shortcut with no argument does — produced no
-window and a line of usage text on a stderr nobody reads. And `n` / `p` walked only the folder of the current file, so
-`input/BTD5Dfree/Bloons TD 5 Deluxe/assets/` was a one-entry world and the nested corpus was unreachable.
+So a double-click — the most common way a person starts a player.
+
+And what a shortcut with no argument does — produced no window and a line of usage text on a stderr nobody reads.
+
+And `n` / `p` walked only the folder of the current file.
+
+So `input/BTD5Dfree/Bloons TD 5 Deluxe/assets/` was a one-entry world and the nested corpus was unreachable.
 
 ## After
 
@@ -27,17 +31,25 @@ Three shapes, all useful:
     swf-player <folder>        the list under that folder, recursively
     swf-player <file.swf>      that movie, with the list built around it
 
-**The stub view is a list.** With no movie loaded the window renders every reel it found, relative to the folder the player
-opened on, with the current one marked `>`. `n` / `p` move the highlight, `enter` or `right` opens one, `escape` returns to
-the list without losing the place. The bar carries `name  k of 41` so a pass over the corpus is locatable.
+**The stub view is a list.**
+
+With no movie loaded the window renders every reel it found, relative to the folder the player opened on, with the current one marked `>`.
+
+`n` / `p` move the highlight, `enter` or `right` opens one, `escape` returns to the list without losing the place.
+
+The bar carries `name  k of 41` so a pass over the corpus is locatable.
 
 **The list is recursive and built once.** `input/` nests three deep — `BTD5Dfree/Bloons TD 5 Deluxe/assets/btd5.swf` — and a
 non-recursive scan finds 40 of the 41 files. The reels are collected when the window opens and kept, because a directory read
 per frame is what makes a window feel slow.
 
-**A file that will not open no longer refuses the window.** `btd5.swf` is not a SWF at all; six other files draw nothing.
-The honest response is to list them with the reason in the bar, not to refuse to exist — a player that blanked its whole
-view on one bad file would hide the corpus it exists to show.
+**A file that will not open no longer refuses the window.**
+
+`btd5.swf` is not a SWF at all;
+
+six other files draw nothing.
+
+The honest response is to list them with the reason in the bar, not to refuse to exist — a player that blanked its whole view on one bad file would hide the corpus it exists to show.
 
 ## The two borrow faults this exposed, and why they were worth fixing properly
 
@@ -65,7 +77,10 @@ makes the window state unambiguous for the length of the paint.
 
 ## What a screenshot could not show, and what did
 
-`CopyFromScreen` returns a black rectangle for this window: gpui composites on the GPU, so the desktop capture does not see
-it. Two captures came back black and neither was evidence of a broken window — the paint log was, and it shows frames
-advancing. A capture that cannot see a surface is not a report about the surface, which is the same lesson as the
-`window-less-verdict` rule from the other direction.
+`CopyFromScreen` returns a black rectangle for this window: gpui composites on the GPU.
+
+So the desktop capture does not see it.
+
+Two captures came back black and neither was evidence of a broken window — the paint log was, and it shows frames advancing.
+
+A capture that cannot see a surface is not a report about the surface, which is the same lesson as the `window-less-verdict` rule from the other direction.

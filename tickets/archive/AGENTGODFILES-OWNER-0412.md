@@ -21,6 +21,10 @@ the rendering is fine the camera defau;lt just looks at the ocean
 
 ## What this ticket asks for
 
-Read the turn, decide whether its work already exists in the project, and land what is
-missing under this ticket. The ticket is not proof the work is done. It is proof the turn
-is not forgotten.
+Read the turn, decide whether its work already exists in the project.
+
+And land what is missing under this ticket.
+
+The ticket is not proof the work is done.
+
+It is proof the turn is not forgotten.

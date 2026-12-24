@@ -1,8 +1,12 @@
 # Building Mesa Dzn inside the Debian WSL distro
 
-**This plan has been run.** It is not a prediction any more: the driver builds and the loader
-enumerates the physical GPU. Evidence is `reports/gates.json` and `docs/GATES.md`; the raw loader
-answer is reproduced at the end.
+**This plan has been run.**
+
+It is not a prediction any more: the driver builds and the loader enumerates the physical GPU.
+
+Evidence is `reports/gates.json` and `docs/GATES.md`;
+
+the raw loader answer is reproduced at the end.
 
 ## What actually worked
 
@@ -77,6 +81,10 @@ driver's path, so a substring match fires on failure. Read the summary's structu
 | Expected failure #2: "WSLg's X server may not accept a D3D12-backed swapchain" | **not yet tested.** That is gate 3, and enumeration says nothing about presentation. |
 | Expected failure #3: "Deadlock's feature requirements may exceed what Dzn implements" | **not yet tested.** That is gate 4. |
 
-A blocked route reported with its error is a completed experiment. So is a route that opened, if the
-thing that opened is named precisely: **gates 1 and 2 held; gates 3 and 4 have not been run**, and a
-driver that enumerates a device is not yet a renderer.
+A blocked route reported with its error is a completed experiment.
+
+So is a route that opened, if the thing that opened is named precisely: **gates 1 and 2 held;
+
+gates 3 and 4 have not been run**.
+
+And a driver that enumerates a device is not yet a renderer.

@@ -1,7 +1,6 @@
 # Gate 4 — Deadlock: blocked by the driver's API level
 
-**Not run, and not runnable on this driver.** The block is measured, and it is a fact about Dzn, not
-about Deadlock.
+**Not run, and not runnable on this driver.** The block is measured. And it is a fact about Dzn, not about Deadlock.
 
 ## What Deadlock's renderer references
 
@@ -56,8 +55,12 @@ targeting D3D12 without DXR.
 ## The architectural point, which gate 4 also settles
 
 `rendersystemvulkan.dll` is a **Windows PE** loaded by `deadlock.exe` through Windows' `vulkan-1.dll`.
-Dzn is a **Linux `.so`** loaded by the Linux Vulkan loader inside WSL. **A Linux ICD cannot serve a
-Windows process.** So gate 4 could never have meant "`deadlock.exe` loads the WSL driver".
+
+Dzn is a **Linux `.so`** loaded by the Linux Vulkan loader inside WSL.
+
+**A Linux ICD cannot serve a Windows process.**
+
+So gate 4 could never have meant "`deadlock.exe` loads the WSL driver".
 
 The routes that could connect them, and their state:
 
@@ -72,9 +75,6 @@ The routes that could connect them, and their state:
 
 ## What this means for the project
 
-Gates 1–3 held: a Linux Vulkan renderer built from Mesa source in WSL2, enumerating the physical RTX
-2070 SUPER through D3D12, and presenting 17 frames on a real XCB swapchain. Gate 4 is blocked by an
-API-level gap that is now specified rather than guessed.
+Gates 1–3 held: a Linux Vulkan renderer built from Mesa source in WSL2, enumerating the physical RTX 2070 SUPER through D3D12. And presenting 17 frames on a real XCB swapchain. Gate 4 is blocked by an API-level gap that is now specified rather than guessed.
 
-That is the experiment's result. It is not "Deadlock runs on a Linux renderer", and the difference
-is three missing symbols and a version field.
+That is the experiment's result. It is not "Deadlock runs on a Linux renderer". And the difference is three missing symbols and a version field.

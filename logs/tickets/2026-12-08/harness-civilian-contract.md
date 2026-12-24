@@ -4,7 +4,13 @@
 
 > "I asked for persistent memory, cua debian controls. Read the full civilian contracts for kernel level access and do not relegate my civilians features to a couple of handrolled, non evidence backed or kicked down the road requirements"
 
-> "No, you are not authorized to downscope. the family registers and permanent fixture already explain this. Nor are you authorized to work outside of the devkit. You are to give the harness the full civilian contract"
+> "No, you are not authorized to downscope.
+>
+> the family registers and permanent fixture already explain this.
+>
+> Nor are you authorized to work outside of the devkit.
+>
+> You are to give the harness the full civilian contract"
 
 > "that is a whole deepseek fucking agent with a custom harness and you keep scoping out family registers to try and implement a shit solution I didn't ask for instead of just reading shit or asking me"
 
@@ -20,7 +26,11 @@
 | `C:/Users/ala/Documents/deadlock-model-forge` | `https://github.com/alacripose/hero-retarget-workbench.git` |
 | `F:/Documents/civilian-restore` | **no remote** |
 
-No checkout mentions `basement-chat` in any `.md`, `.json` or `.py` (`grep -rIl 'basement-chat'` over `popit-shell`, `civilian-restore`, `secure_shell_v2`, `deadlock-model-forge`: **0 files**). The office checkout is the harness's only home and publishes nothing, so no repository already owns the code. This ticket is filed here because the contract the harness must satisfy lives in this repository's checkout (`docs/SECURE-SHELL-V2-CUA-CIVILIAN-ACCEPTANCE.md`, sha256 `bc940c1cb72f261e…`), and a ticket with no repository would be the "kicked down the road" form the owner named.
+No checkout mentions `basement-chat` in any `.md`, `.json` or `.py` (`grep -rIl 'basement-chat'` over `popit-shell`, `civilian-restore`, `secure_shell_v2`, `deadlock-model-forge`: **0 files**).
+
+The office checkout is the harness's only home and publishes nothing, so no repository already owns the code. This ticket is filed here because the contract the harness must satisfy lives in this repository's checkout (`docs/SECURE-SHELL-V2-CUA-CIVILIAN-ACCEPTANCE.md`, sha256 `bc940c1cb72f261e…`).
+
+And a ticket with no repository would be the "kicked down the road" form the owner named.
 
 ## What is measured today
 
@@ -58,15 +68,87 @@ From `docs/SECURE-SHELL-V2-CUA-CIVILIAN-ACCEPTANCE.md` §1, verbatim:
 
 §2, verbatim: *A repeated operation ID is idempotent. A stale expected revision is refused. Long-running/continuous inputs have maximum duration and automatic release/cancel. Disconnect and cancellation are acceptance tests, not footnotes.*
 
-§3, verbatim — the initial catalogue is **closed and typed**: Observe (`read_shell_head`, `read_client_version`, `read_stream_status`, `read_store_health`); Inspect package (`read_manifest`, `verify_content_digest`, `verify_signature_status`, `read_compatibility`); Present (`present_initial_window`, `open_admitted_revision`); Stream (`request_package`, `resume_stream`, `finalize_stream`); Mount/adopt (`request_mount`, `confirm_adoption`, `restore_previous_revision`); Health (`run_client_health`, `check_server_health`, `verify_backup`); Recovery (`restart_service`, `reconnect_client`, `restore_catalogue_snapshot`, `roll_back_revision`); Migration (`inspect_legacy_family`, `dry_run_migration`, `migrate_explicit_record`); API discovery (`list_tool_contracts`, `fetch_small_template`, `read_schema_version`).
+§3, verbatim — the initial catalogue is **closed and typed**: Observe (`read_shell_head`, `read_client_version`, `read_stream_status`, `read_store_health`);
+
+Inspect package (`read_manifest`, `verify_content_digest`, `verify_signature_status`, `read_compatibility`);
+
+Present (`present_initial_window`, `open_admitted_revision`);
+
+Stream (`request_package`, `resume_stream`, `finalize_stream`);
+
+Mount/adopt (`request_mount`, `confirm_adoption`, `restore_previous_revision`);
+
+Health (`run_client_health`, `check_server_health`, `verify_backup`);
+
+Recovery (`restart_service`, `reconnect_client`, `restore_catalogue_snapshot`, `roll_back_revision`);
+
+Migration (`inspect_legacy_family`, `dry_run_migration`, `migrate_explicit_record`);
+
+API discovery (`list_tool_contracts`, `fetch_small_template`, `read_schema_version`).
 
 §7.4, verbatim — *The day passes only when scheduled acceptance-critical tasks reach expected postcondition or are explicitly refused/blocked with valid reason; every task has evidence; `AgentId` records survive restarts; residents make ordinary autonomous choices; learning does not widen authority; and client witness can replay the actual initial shell window plus an actual CUA action.*
 
 §7.4, verbatim: *A civilian may rest, decline or fail a task and remain a valid resident. A harness that forces every resident to work continuously or complete every objective fails autonomy acceptance even if the task count is high.*
 
-§8, verbatim — acceptance IDs carried forward: **CGA-01** durable individual state across disconnect/restart/body replacement/model upgrade/test completion; **CGA-02** explicit cellular semantics, deterministic update order and resource bounds; **CGA-03** local observation and affordance learning; **CGA-04** observed evidence changes candidate selection; **CGA-05** trial-and-error refinement and failure provenance; **CGA-06** passive social learning with independent reproduction; **CGA-07** individuality and longitudinal behavior; **CGA-08** intrinsic activity and rest; **CGA-09** help-seeking; **CGA-10** partner-specific social behavior; **CGA-11** synchronized multi-agent cooperation; **CGA-12** social provenance and skill transfer; **CGA-13** capability evolution gate; **CGA-14** bounded CUA execution; **CGA-15** package/XML containment; **CGA-17** test completion and return to ordinary life; **CGA-18** model migration and rollback; **CGA-19** population-scale performance and fidelity bounds; **CGA-20** scientific/behavioral validity and uncertainty. *CGA-16 mob adapter parity is a separate adapter family and must not be folded into shell CUA acceptance without its own owner decision.*
+§8, verbatim — acceptance IDs carried forward: **CGA-01** durable individual state across disconnect/restart/body replacement/model upgrade/test completion;
 
-§9, verbatim — report at least: task completion, refusal, timeout, retry, duplicate and recovery counts; per-task expected/observed postcondition and evidence digest; stream throughput, chunk retry rate, resume success, time-to-adoption and stale revision rate; signature/digest failure categories and key lifecycle status; client startup/reconnect/presentation latency and dropped inputs; CUA action latency, cancellation latency and postcondition verification rate; cellular tick p50/p95/p99, updates per resident, neighborhood reads, memory writes and event fan-out; continuity/identity mismatch, duplicate body and lost-commitment counts; work/rest distribution, help-seeking outcomes, independently reproduced skills and social-transfer provenance; court/organisation/learning-tree events with provenance and authority checks.
+**CGA-02** explicit cellular semantics, deterministic update order and resource bounds;
+
+**CGA-03** local observation and affordance learning;
+
+**CGA-04** observed evidence changes candidate selection;
+
+**CGA-05** trial-and-error refinement and failure provenance;
+
+**CGA-06** passive social learning with independent reproduction;
+
+**CGA-07** individuality and longitudinal behavior;
+
+**CGA-08** intrinsic activity and rest;
+
+**CGA-09** help-seeking;
+
+**CGA-10** partner-specific social behavior;
+
+**CGA-11** synchronized multi-agent cooperation;
+
+**CGA-12** social provenance and skill transfer;
+
+**CGA-13** capability evolution gate;
+
+**CGA-14** bounded CUA execution;
+
+**CGA-15** package/XML containment;
+
+**CGA-17** test completion and return to ordinary life;
+
+**CGA-18** model migration and rollback;
+
+**CGA-19** population-scale performance and fidelity bounds;
+
+**CGA-20** scientific/behavioral validity and uncertainty.
+
+*CGA-16 mob adapter parity is a separate adapter family and must not be folded into shell CUA acceptance without its own owner decision.*
+
+§9, verbatim — report at least: task completion, refusal, timeout, retry, duplicate and recovery counts;
+
+per-task expected/observed postcondition and evidence digest;
+
+stream throughput, chunk retry rate, resume success, time-to-adoption and stale revision rate;
+
+signature/digest failure categories and key lifecycle status;
+
+client startup/reconnect/presentation latency and dropped inputs;
+
+CUA action latency, cancellation latency and postcondition verification rate;
+
+cellular tick p50/p95/p99, updates per resident, neighborhood reads, memory writes and event fan-out;
+
+continuity/identity mismatch, duplicate body and lost-commitment counts;
+
+work/rest distribution, help-seeking outcomes, independently reproduced skills and social-transfer provenance;
+
+court/organisation/learning-tree events with provenance and authority checks.
 
 §9, verbatim: *A single civilian, one click, package mount or short parser suite cannot establish population-level or day-long success.*
 
@@ -74,9 +156,23 @@ From `docs/civilians-from-openlock-brief.md` §12.4, the six memory planes the o
 
 ## Acceptance gates for this ticket
 
-1. **Contract gate (held now, re-run by this ticket).** `/health` reports `contract_sha256` equal to the digest of the assembled contract file, and the model, asked to quote a digest line from its system message, quotes it verbatim over the real upstream. Held as of `6df0a6c`; a build that drops the contract fails by name (`contract-unreadable`, `contract-absent`).
-2. **Identity gate.** `AgentId` is stable across restart, body replacement and model change, and every stored row carries it with an event digest. Restart the service, re-read `identity` and the newest rows.
-3. **Memory gate.** All six planes exist as named stores with their own read and write paths and survive a restart. A flat `messages` table is not a plane; a plane a session cannot read back is refused.
+1. **Contract gate (held now, re-run by this ticket).**
+
+`/health` reports `contract_sha256` equal to the digest of the assembled contract file, and the model, asked to quote a digest line from its system message, quotes it verbatim over the real upstream.
+
+Held as of `6df0a6c`;
+
+a build that drops the contract fails by name (`contract-unreadable`, `contract-absent`).
+2. **Identity gate.** `AgentId` is stable across restart, body replacement and model change.
+
+And every stored row carries it with an event digest.
+
+Restart the service, re-read `identity` and the newest rows.
+3. **Memory gate.** All six planes exist as named stores with their own read and write paths and survive a restart.
+
+A flat `messages` table is not a plane;
+
+a plane a session cannot read back is refused.
 4. **Driver gate.** A CUA action runs only through the attested Debian driver (`/home/alacrity/popit-driver/call.sh`, `envelope.py`, `posix_port.py`), carries every §2 field, is admitted by Axis, and has its postcondition observed after execution. A direct keystroke, a bare process or a hand-copied roster row stands for nothing and is refused by name.
 5. **Catalogue gate.** Only the §3 closed typed catalogue is callable; an action outside it is refused, not routed.
 6. **Revision gate.** A stale expected revision is refused; a repeated operation ID is idempotent.
@@ -104,4 +200,12 @@ From `docs/civilians-from-openlock-brief.md` §12.4, the six memory planes the o
 
 ## Status
 
-Opened 2026-12-08. Contract carried and proven end to end (`6df0a6c`); identity and event digests exist on new rows; the six memory planes, the driver path and the ticket/Axis cycle are **not built**. Nothing beyond the measured rows above is claimed.
+Opened 2026-12-08.
+
+Contract carried and proven end to end (`6df0a6c`);
+
+identity and event digests exist on new rows;
+
+the six memory planes, the driver path and the ticket/Axis cycle are **not built**.
+
+Nothing beyond the measured rows above is claimed.

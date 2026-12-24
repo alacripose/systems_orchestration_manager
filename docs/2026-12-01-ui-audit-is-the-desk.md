@@ -10,19 +10,19 @@ buffy is literally the worst ui auditor I've ever seen."*
   live UIA walk returns `DIALIN DESK`, Springboard / Settings / Pin / Close buttons, and
   three signed tiles: `DialIn app-dialin@218 · 8951b0`, `Settings app-settings@207 · 342b1a`,
   `Refusal app-refusal@4 · af2c7e`.
-- The audit instrument exists and is already wired: `tools/ui_audit_kit.py` measures ten
-  window routes through `?uiaudit=1&app=<name>`, posts to `/api/toast/ui-audit`, and writes
-  `artifacts/receipts/ui-audit-kit.json`. `app_package.py` refuses a package whose audit is
-  pending (`app-ui-audit`, `ui-audit-absent`), so the receipt is a gate, not a note.
+- The audit instrument exists and is already wired: `tools/ui_audit_kit.py` measures ten window routes through `?uiaudit=1&app=<name>`, posts to `/api/toast/ui-audit`, and writes `artifacts/receipts/ui-audit-kit.json`. `app_package.py` refuses a package whose audit is pending (`app-ui-audit`, `ui-audit-absent`). So the receipt is a gate, not a note.
 - `tools/window_audit.py` reads the delivered window and publishes its own Popit page.
 - So the family already owns the correction mechanism. The defect is who operates it.
 
 ## The defect
 
-A UI claim from buffy is not evidence. It has produced screenshots, prose, and "measured"
-statements that did not survive reading the tree. Worse, it is expensive: a model that must
-be shown a page in order to judge it consumes the same tokens on a pass and a fail, and it
-fails in the same direction twice, which is the one thing an audit may never do.
+A UI claim from buffy is not evidence.
+
+It has produced screenshots, prose, and "measured" statements that did not survive reading the tree.
+
+Worse, it is expensive: a model that must be shown a page in order to judge it consumes the same tokens on a pass and a fail.
+
+And it fails in the same direction twice, which is the one thing an audit may never do.
 
 The family already decided this for probes on 2026-11-23: *a probe that only prints a pass
 is refused, because a print can say pass while the surface the owner would read shows
@@ -43,10 +43,15 @@ the evidence.
 
 ## Why it matters beyond taste
 
-`app_package.py` already refuses a package with a pending audit, and `tools/popit_desk_admission.py`
-admits desk apps on the strength of `ui-audit-kit.json`. If the audit can be satisfied by an
-opinion, then every signed app in the store inherits an opinion. The chain is only as strong
-as the weakest auditor in it, and the weakest auditor is the one that cannot see the page.
+`app_package.py` already refuses a package with a pending audit.
+
+And `tools/popit_desk_admission.py` admits desk apps on the strength of `ui-audit-kit.json`.
+
+If the audit can be satisfied by an opinion, then every signed app in the store inherits an opinion.
+
+The chain is only as strong as the weakest auditor in it.
+
+And the weakest auditor is the one that cannot see the page.
 
 ## What this does not decide
 

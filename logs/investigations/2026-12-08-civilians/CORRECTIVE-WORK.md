@@ -30,8 +30,7 @@ Commits in `ala_civ_bots_prototype`: `3a426da` (build on JDK 27), `2dbc4f1` (nam
 
 ### How the civilians store is reached from the desktop (measured, not proposed)
 
-The store is on the Debian machine. The carrier is the family ssh path plus a port forward, and the credential is
-a **systemd sealed credential** that only the machine can decrypt:
+The store is on the Debian machine. The carrier is the family ssh path plus a port forward. And the credential is a **systemd sealed credential** that only the machine can decrypt:
 
 ```
 wsl -d Debian -u root -- ssh -N -L 0.0.0.0:27017:127.0.0.1:27017 root@<debian>
@@ -39,29 +38,39 @@ wsl -d Debian -u root -- ssh root@<debian> \
   'systemd-creds decrypt --name=mongo-uri /etc/secure-shell/mongo-uri.cred -'   # -> ENSOULED_MONGO_URI
 ```
 
-The URI is `mongodb://<credential>@127.0.0.1:27017/secure_shell?authSource=secure_shell`, so through the forward it
-reaches the store's own `secure_shell` database. The forward was live and verified on 2026-12-08 (`27017 open`);
-it is a session process, not a service, so a later reader re-establishes it with the two commands above rather
-than assuming it.
+The URI is `mongodb://<credential>@127.0.0.1:27017/secure_shell?authSource=secure_shell`, so through the forward it reaches the store's own `secure_shell` database. The forward was live and verified on 2026-12-08 (`27017 open`);
+
+it is a session process, not a service.
+
+So a later reader re-establishes it with the two commands above rather than assuming it.
 
 ### Correction, recorded because I got it wrong
 
-I reported the store as unreachable (`store-unavailable`, "no servers found"). The owner corrected it: **the Debian store is the civilians store.** Measured through the family carrier on 2026-12-08: `secure-shell-game-store.service` active, `mongod` active, listening on `127.0.0.1:27017`; the sealed credential (`systemd-creds decrypt --name=mongo-uri /etc/secure-shell/mongo-uri.cred -`) opens one database, `secure_shell`, holding `packages` 4,705, `game_store_status` 40,261, `game_episodes` 0, `game_lessons` 0, `game_measurements` 0. What is missing is the **mod's** database and, more importantly, the mod bypasses the store's admission path by design of `MongoStreams` — that is the defect, and it is ticket #8, not a dead fixture.
+I reported the store as unreachable (`store-unavailable`, "no servers found").
+
+The owner corrected it: **the Debian store is the civilians store.**
+
+Measured through the family carrier on 2026-12-08: `secure-shell-game-store.service` active, `mongod` active, listening on `127.0.0.1:27017`;
+
+the sealed credential (`systemd-creds decrypt --name=mongo-uri /etc/secure-shell/mongo-uri.cred -`) opens one database, `secure_shell`, holding `packages` 4,705, `game_store_status` 40,261, `game_episodes` 0, `game_lessons` 0, `game_measurements` 0.
+
+What is missing is the **mod's** database and, more importantly, the mod bypasses the store's admission path by design of `MongoStreams` — that is the defect.
+
+And it is ticket #8, not a dead fixture.
 
 ## Resolved boundary: the Java build ran once the owner's JDK was installed
 
-This section is kept because the failure it recorded was real and the fix was not mine to guess: the owner
-supplied the JDK 27 MSI they had already downloaded, and the pins below were the reason the build refused it.
-`./gradlew test --offline` used to fail before compiling:
+This section is kept because the failure it recorded was real and the fix was not mine to guess: the owner supplied the JDK 27 MSI they had already downloaded. And the pins below were the reason the build refused it. `./gradlew test --offline` used to fail before compiling:
 
 ```
 Value 'C:\Program Files\Eclipse Adoptium\jdk-21.0.10.7-hotspot' given for
 org.gradle.java.home Gradle property is invalid (Java home supplied is invalid)
 ```
 
-Measured state of the machine: `C:\Program Files\Eclipse Adoptium\` contains **only**
-`jre-27.0.1.0-hotspot` (a runtime, not a JDK), `javac` is not on `PATH`, `~/.gradle/jdks` holds no toolchain
-JDK, and `C:\Users\ala\.jdks` does not exist. Installing a JDK is a system-level change with disk cost on a
-drive the owner has stated is space-constrained, so it is **not** done unilaterally: it is the one open
-question in this record. Until then every "implemented" in `verdicts-memory-and-identity.md` remains
-source-present, not verified — and the verdict file says exactly that.
+Measured state of the machine: `C:\Program Files\Eclipse Adoptium\` contains **only** `jre-27.0.1.0-hotspot` (a runtime, not a JDK), `javac` is not on `PATH`, `~/.gradle/jdks` holds no toolchain JDK, and `C:\Users\ala\.jdks` does not exist.
+
+Installing a JDK is a system-level change with disk cost on a drive the owner has stated is space-constrained.
+
+So it is **not** done unilaterally: it is the one open question in this record.
+
+Until then every "implemented" in `verdicts-memory-and-identity.md` remains source-present, not verified — and the verdict file says exactly that.

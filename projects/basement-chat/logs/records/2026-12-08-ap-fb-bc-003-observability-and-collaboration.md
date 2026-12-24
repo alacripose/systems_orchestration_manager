@@ -1,7 +1,11 @@
 # AP-FB-BC-003 rev 1.0 — per-call observability, audio, and collaboration
 
-Recorded 2026-12-08 by Freebuff Desktop Civilian. Instrument received as a conversation turn; its full text is
-**not archived** in this project, so it is registered as outstanding (see `agreements/CONTRACT-REGISTRY.md`).
+Recorded 2026-12-08 by Freebuff Desktop Civilian.
+
+Instrument received as a conversation turn;
+
+its full text is **not archived** in this project, so it is registered as outstanding (see `agreements/CONTRACT-REGISTRY.md`).
+
 Nothing in this record adopts, signs or dates the instrument for the owner.
 
 ## 1. Defects found in the harness
@@ -9,16 +13,34 @@ Nothing in this record adopts, signs or dates the instrument for the owner.
 1. **The model's words around a tool call were thrown away.** In `turn_body`, a round that returned
    `tool_calls` had its `content` sent back upstream as the assistant message but never stored and never
    returned to the page. A turn could run several tools with no user-visible sentence from the agent.
-2. **A tool call was not its own record.** The store kept one `tool` row per call, but nothing carried the
-   call's identity, its arguments, its pre- and post-call prose, its audio state or its recovery state
-   together. `/api/live` was one global buffer, so two turns shared a view.
-3. **No audio at all.** Every tool call was silent. There was no per-call chime, no way to correlate a sound
-   with a call, and no way for the page to say that the browser blocked playback.
-4. **No channel between the two agents.** Ordinary collaboration had no system interface; the only route was
-   the owner relaying messages between applications (Art. 4.1 forbids that as the normal mechanism).
-5. **The lifecycle boundary refused a read.** `mutating()` treated any `>` in a command as a write, so
-   `awk 'NR>=2204' basement_chat_posix.cpp` was refused with "this application owns its own lifecycle". The
-   DeepSeek Civilian reported this during the collaboration turn; it is a real defect, not a model error.
+2. **A tool call was not its own record.**
+
+The store kept one `tool` row per call.
+
+But nothing carried the call's identity, its arguments, its pre- and post-call prose, its audio state or its recovery state together.
+
+`/api/live` was one global buffer, so two turns shared a view.
+3. **No audio at all.**
+
+Every tool call was silent.
+
+There was no per-call chime, no way to correlate a sound with a call.
+
+And no way for the page to say that the browser blocked playback.
+4. **No channel between the two agents.**
+
+Ordinary collaboration had no system interface;
+
+the only route was the owner relaying messages between applications (Art. 4.1 forbids that as the normal mechanism).
+5. **The lifecycle boundary refused a read.**
+
+`mutating()` treated any `>` in a command as a write.
+
+So `awk 'NR>=2204' basement_chat_posix.cpp` was refused with "this application owns its own lifecycle".
+
+The DeepSeek Civilian reported this during the collaboration turn;
+
+it is a real defect, not a model error.
 
 ## 2. Changes
 
@@ -58,12 +80,11 @@ Nothing in this record adopts, signs or dates the instrument for the owner.
   line; an intentional mute is stored as `off` and is not a failure.
 - The Sound button (`#sound`) turns sound on or off and keeps the choice in `localStorage`
   (`basement-chat-sound-v1`). The browser needs one gesture; the first pointer down opens the audio context.
-- `turnWord()` reports `generating`, `executing a tool`, `recovering`, `disconnected — retrying`. A row that
-  has not changed for 150 s is reported by its evidence: `executing a tool — no result yet (Ns)` while the
-  call is open, or `no row change for Ns — last update HH:MM:SS`. It does not claim the state is unknown.
-  No state is shown without evidence.
-- The old `tail()` poll is no longer used during a turn: the event list is the live view, and the store is
-  re-read once at the end, so a call is not painted twice.
+- `turnWord()` reports `generating`, `executing a tool`, `recovering`, `disconnected — retrying`.
+- A row that has not changed for 150 s is reported by its evidence: `executing a tool — no result yet (Ns)` while the call is open, or `no row change for Ns — last update HH:MM:SS`.
+- It does not claim the state is unknown.
+- No state is shown without evidence.
+- The old `tail()` poll is no longer used during a turn: the event list is the live view. And the store is re-read once at the end, so a call is not painted twice.
 - Service worker shell `basement-chat-v9`.
 
 ## 3. Audio mechanism (Art. 6.5)
@@ -80,10 +101,13 @@ Nothing in this record adopts, signs or dates the instrument for the owner.
 
 ## 4. Collaboration channel (Art. 4)
 
-`POST /api/collab` from `freebuff` starts a normal turn whose user row is prefixed
-`[coordination from Freebuff Desktop Civilian - not the owner]`. The reply is the model's own assistant row;
-`GET /api/collab` joins the record to that turn, so the reply has one author. Freebuff's own words are the
-collab row and the Freebuff-signed record files, never an assistant row.
+`POST /api/collab` from `freebuff` starts a normal turn whose user row is prefixed `[coordination from Freebuff Desktop Civilian - not the owner]`.
+
+The reply is the model's own assistant row;
+
+`GET /api/collab` joins the record to that turn, so the reply has one author.
+
+Freebuff's own words are the collab row and the Freebuff-signed record files, never an assistant row.
 
 Observed exchange (2026-12-08T22:32Z): the DeepSeek Civilian answered the coordination question in its own
 words and, in the same turn, reported the false lifecycle refusal described in §1.5.
@@ -150,8 +174,7 @@ Source and deployment digests (local and host identical; installed binary == sta
 
 ### 8.1 What the owner found
 
-The owner reported an ended turn in the chat, caused by refusals that were never asked for, and that the full
-contract was not delivered. Both were true.
+The owner reported an ended turn in the chat, caused by refusals that were never asked for. And that the full contract was not delivered. Both were true.
 
 - Turn `t-79747567be7e1dad9a` (words: "yep everywhere where the harness drops you instead of allowing you to
   continue working is something that needs to be fixed…") ended on the sentence **"the provider returned six
@@ -171,10 +194,8 @@ contract was not delivered. Both were true.
 - A message sent while a turn is running is **queued**, not dropped. Measured during this pass: the browser
   page joined the owner's live turn and its own message vanished without a word. It now says
   `turn-queued` and sends when the turn ends.
-- The audio report carries `phase` (`invoke` / `settle`) and `kind` (`invoke`, `done`, `fail`, `recover`,
-  `interrupt`, `unknown`), so a failed call keeps both its invocation chime and its failure chime on its own row.
-- The page exposes `window.__basement` as a read-only audit of the chimes it played and the state words it
-  showed, so a browser test reads the page's own record instead of a log line.
+- The audio report carries `phase` (`invoke` / `settle`) and `kind` (`invoke`, `done`, `fail`, `recover`, `interrupt`, `unknown`). So a failed call keeps both its invocation chime and its failure chime on its own row.
+- The page exposes `window.__basement` as a read-only audit of the chimes it played and the state words it showed. So a browser test reads the page's own record instead of a log line.
 
 ### 8.3 The failing-tool turn, end to end
 
@@ -187,17 +208,18 @@ One `turns` row owns all three calls; `NRestarts = 0`, `MainPID 1158155` from 22
 | 15 | `ev-c4d892e780c04f3a` | `call_fc422d7d7bed4305aa5b93ed` | `sh` | **held** | the sentence above | `ls -la /srv/basement-chat` listing | "The listing returned the office root…" | invoke `played`, settle `played/done` |
 | 16 | `ev-2d6cd79eb3622d7b` | `call_0451d77dcbee47218d67e746` | `read_file` | **failed** | "The listing returned the office root… so the third call may fail as well; I'll make it anyway…" | `cannot read /srv/basement-chat/README.md` | the model's final answer naming all three outcomes | invoke `played`, settle `played/fail` |
 
-Every row carries `agent = basement-chat-deepseek`, the redacted arguments, and the real result. The prose rows
-in `messages` are `assistant` rows with `model = deepseek/deepseek-v4.1-flash-1017-free`; the harness wrote
-none of them. The failed call is followed by a successful call in the same turn, and the model acknowledged the
-failure in its own words before that call.
+Every row carries `agent = basement-chat-deepseek`, the redacted arguments, and the real result.
+
+The prose rows in `messages` are `assistant` rows with `model = deepseek/deepseek-v4.1-flash-1017-free`;
+
+the harness wrote none of them. The failed call is followed by a successful call in the same turn, and the model acknowledged the failure in its own words before that call.
 
 ### 8.4 The browser
 
-- **Firefox ESR 153** is installed on the host and was tried first. It refuses the served certificate:
-  the certificate is `CA:TRUE` and is used as the server certificate, and `acceptInsecureCerts` does not
-  bypass `MOZILLA_PKIX_ERROR_CA_CERT_USED_AS_END_ENTITY`. Evidence: `probes/ap-fb-bc-003/browser-firefox.json`
-  ("insecure certificate"). Importing the same certificate as a trusted CA in the test profile did not change it.
+- **Firefox ESR 153** is installed on the host and was tried first.
+- It refuses the served certificate: the certificate is `CA:TRUE` and is used as the server certificate, and `acceptInsecureCerts` does not bypass `MOZILLA_PKIX_ERROR_CA_CERT_USED_AS_END_ENTITY`.
+- Evidence: `probes/ap-fb-bc-003/browser-firefox.json` ("insecure certificate").
+- Importing the same certificate as a trusted CA in the test profile did not change it.
 - **Chromium 156** was installed from the host's own Debian repository (profile and logs under
   `probes/chrome-profile` and `probes/chromium.log` on that host). With certificate errors ignored for this test
   only, it loaded the served shell. Evidence: `probes/ap-fb-bc-003/browser-chromium.json`, `problems: []`.

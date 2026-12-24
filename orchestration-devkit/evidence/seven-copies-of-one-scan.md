@@ -19,18 +19,20 @@ which is the same class of error as measuring a stale binary — a measurement o
 
 ## Seven copies is the rule of three, four times over
 
-`read_dir` appeared **7 times**: once in the player and **six times in the test file**, each a hand-rolled copy of the same
-walk with the same extension filter. That is exactly what the rule of three exists to stop, and the copies had already drifted
-in the one way that mattered — recursion.
+`read_dir` appeared **7 times**: once in the player and **six times in the test file**, each a hand-rolled copy of the same walk with the same extension filter. That is exactly what the rule of three exists to stop. And the copies had already drifted in the one way that mattered — recursion.
 
 They now all call `Player::find_reels`, which is the player's own scan, made `pub` for the purpose. A test that scans files
 differently from the window is a test that can pass while the window is broken.
 
 ## Why this was invisible until now
 
-Every previous test picked `reels[0]` or the last reel, and both of those are at the **top level**, where the two scans agree.
-The difference only shows in the COUNT and in whether a nested file can be reached by stepping — which is exactly what the bar
-readout began reporting this session. One honest readout surfaced a defect that six passing click tests had been sitting on.
+Every previous test picked `reels[0]` or the last reel.
+
+And both of those are at the **top level**, where the two scans agree.
+
+The difference only shows in the COUNT and in whether a nested file can be reached by stepping — which is exactly what the bar readout began reporting this session.
+
+One honest readout surfaced a defect that six passing click tests had been sitting on.
 
 ## What the readout proves now
 

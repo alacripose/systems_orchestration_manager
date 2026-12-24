@@ -20,8 +20,7 @@ game-loader-report.json                  12       12       2       2
 - **10 of 15 painted frames drew nothing.** `pixels: 0` on frames 0 through 9.
 - **2 distinct images across 12 frames.** Frames 0–9 are byte-identical; 10–11 are byte-identical.
 
-That is a loop over indices, not a movie advancing. A Flash game's timeline stops, jumps and waits, and
-two different games differ precisely in where they do so.
+That is a loop over indices, not a movie advancing. A Flash game's timeline stops, jumps and waits. And two different games differ precisely in where they do so.
 
 ## What the format already carries, and the player does not consume
 
@@ -48,14 +47,17 @@ let labels: Vec<String> = tags.iter()
     .collect();
 ```
 
-A `FrameLabel` marks **which frame** the name refers to. Dropping the index makes `load`, `intro` and
-`main` decorative, and `goto-label` has no target to resolve. That is the mechanism the original
-testimport used for scripting, and it is why different games work: each declares its own entry points.
+A `FrameLabel` marks **which frame** the name refers to.
+
+Dropping the index makes `load`, `intro` and `main` decorative, and `goto-label` has no target to resolve.
+
+That is the mechanism the original testimport used for scripting.
+
+And it is why different games work: each declares its own entry points.
 
 **3. `action-wait-for-frame-not-performed` is a refusal the loop advances past.**
 
-`src/script.rs:353` refuses `0x8a`, which is correct as a refusal, but the caller then moves to the next
-index regardless. A game that waits is a game whose timeline depends on time passing.
+`src/script.rs:353` refuses `0x8a`, which is correct as a refusal. But the caller then moves to the next index regardless. A game that waits is a game whose timeline depends on time passing.
 
 ## The three symptoms, and what each points at
 
@@ -68,10 +70,15 @@ index regardless. A game that waits is a game whose timeline depends on time pas
 
 ## What I did not do
 
-I did not change your loader. `probes/timeline_assumption.rs` measures and stops. The fix is a design
-decision about how the player walks the timeline, and you are the one working on the loader — a
-decision that also performed the change would have had no review, and you would have had no way to
-check my work.
+I did not change your loader.
+
+`probes/timeline_assumption.rs` measures and stops.
+
+The fix is a design decision about how the player walks the timeline.
+
+And you are the one working on the loader — a decision that also performed the change would have had no review.
+
+And you would have had no way to check my work.
 
 The probe is a kept file. Re-run it any time:
 

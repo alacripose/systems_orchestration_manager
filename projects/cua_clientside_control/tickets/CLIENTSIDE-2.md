@@ -5,7 +5,15 @@
 
 ## Why it is a ticket and not a setting
 
-Every legacy act called `SetForegroundWindow`. That is not a detail: it moves the owner's focus, so an agent working in the background silently takes the foreground, and the owner's next keystroke lands in the agent's window. The measurement problem follows from it — the act changes the state it is measuring.
+Every legacy act called `SetForegroundWindow`.
+
+That is not a detail: it moves the owner's focus.
+
+So an agent working in the background silently takes the foreground.
+
+And the owner's next keystroke lands in the agent's window.
+
+The measurement problem follows from it — the act changes the state it is measuring.
 
 ## Shape
 

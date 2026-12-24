@@ -19,8 +19,7 @@ instead of code: *"you're measuring frames instead of code"*. Both were right.
 | name | `read_str()` | NUL scan | agrees |
 | clip depth | `u16` after name | same | agrees |
 
-Matrix composition also agrees: Ruffle's `impl Mul for Matrix` computes `a = self.a*rhs.a + self.c*rhs.b`, which is
-"rhs first, then self", and this renderer's `placement.matrix.then(outer)` is the same composition.
+Matrix composition also agrees: Ruffle's `impl Mul for Matrix` computes `a = self.a*rhs.a + self.c*rhs.b`, which is "rhs first, then self". And this renderer's `placement.matrix.then(outer)` is the same composition.
 
 **So the placement record and its matrix maths are not the fault.**
 
@@ -60,13 +59,17 @@ Different pictures, and the difference is not in the placement record or in the 
 
   1. **Shape-space mapping.** A shape's own points may carry an offset that this renderer does not subtract, which would
      displace every shape by its own amount — the signature of scatter rather than of a whole-picture offset.
-  2. **Character-instance state.** A character placed at several depths shares one shape in this renderer; Ruffle
-     instantiates a display object per placement. If two placements of one character differ only by matrix, that is fine,
-     but any per-instance state (ratio, colour transform) is not modelled.
+  2. **Character-instance state.**
+
+A character placed at several depths shares one shape in this renderer;
+
+Ruffle instantiates a display object per placement.
+
+If two placements of one character differ only by matrix, that is fine.
+
+But any per-instance state (ratio, colour transform) is not modelled.
   3. **`DefineShape3`/`4` bounds.** This file is `DefineShape3`; a wrong bounds read displaces rather than deforms.
 
 ## The instrument lesson, again
 
-The stills I kept producing were the wrong instrument for this question — that is what the owner meant. Two consecutive
-frames were visually "an image", three colour counts said "healthy", and none of it located a fault, because the question
-is *"does this match the reference implementation"* and the answer lives in the code diff, not in a histogram.
+The stills I kept producing were the wrong instrument for this question — that is what the owner meant. Two consecutive frames were visually "an image", three colour counts said "healthy". And none of it located a fault, because the question is *"does this match the reference implementation"* and the answer lives in the code diff, not in a histogram.

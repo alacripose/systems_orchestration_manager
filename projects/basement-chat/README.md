@@ -46,9 +46,10 @@ the API answers `deepseek-key-absent` (503) — measured, not assumed.
 - It is served with a CSP that allows no third-party script, style or connection.
 - `/identity.json` publishes the certificate fingerprint the page shows in the footer; the server
   prints the same value at startup, so a person can compare them.
-- The page cannot prove its own certificate to itself. A page delivered by the server cannot be the
-  witness against that server. The installed certificate and the compared fingerprint are the evidence;
-  no `verified: true` is claimed here.
+- The page cannot prove its own certificate to itself.
+- A page delivered by the server cannot be the witness against that server.
+- The installed certificate and the compared fingerprint are the evidence;
+- no `verified: true` is claimed here.
 
 ## Routes
 
@@ -61,9 +62,13 @@ the API answers `deepseek-key-absent` (503) — measured, not assumed.
 | `POST /api/chat` | `{"text":"…"}` → `{"reply":"…","at":"…"}` |
 | `POST /api/clear` | `{"confirm":"clear"}` |
 
-The conversation is `data/chat.jsonl`, one JSON object per line, written by the server. The browser
-sends only the new message; the history the model sees is the server's own file, so a client cannot
-rewrite the transcript by posting a doctored message array.
+The conversation is `data/chat.jsonl`, one JSON object per line, written by the server.
+
+The browser sends only the new message;
+
+the history the model sees is the server's own file.
+
+So a client cannot rewrite the transcript by posting a doctored message array.
 
 ## Selftest
 

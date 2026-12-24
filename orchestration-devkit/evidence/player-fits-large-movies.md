@@ -13,18 +13,41 @@ reach the rest.
 
 ## The two faults, which were separate
 
-**1. The window was never capped.** `Bounds::centered` clamps nothing; it centres whatever size you ask for. A movie taller
-than the display produced a window taller than the display. Now both dimensions are clamped — `480..=1000` wide,
-`320..=720` tall, leaving room for the bar and the taskbar.
+**1.
 
-**2. The picture was drawn at its own size inside a smaller frame.** Even with a sane window, a 1200x1215 image in a
-1000x720 client area is mostly outside it. `.overflow_hidden()` was added first and only stopped the crash; it did not make
-the movie visible. The fix is `ObjectFit::ScaleDown` on the `img`.
+The window was never capped.**
 
-**`ScaleDown` rather than `Contain` or `Fill`, deliberately.** It shrinks a too-big movie and leaves a smaller one at its
-exact native size. The corpus has stages from `590x878` to `1280x752`, and most of them already fit — a `Contain` fit would
-blow those up and blur them. That matters here because this player is used to judge whether a renderer is faithful, and a
-rescaled picture is not the picture.
+`Bounds::centered` clamps nothing;
+
+it centres whatever size you ask for.
+
+A movie taller than the display produced a window taller than the display.
+
+Now both dimensions are clamped — `480..=1000` wide, `320..=720` tall, leaving room for the bar and the taskbar.
+
+**2.
+
+The picture was drawn at its own size inside a smaller frame.**
+
+Even with a sane window, a 1200x1215 image in a 1000x720 client area is mostly outside it.
+
+`.overflow_hidden()` was added first and only stopped the crash;
+
+it did not make the movie visible.
+
+The fix is `ObjectFit::ScaleDown` on the `img`.
+
+**`ScaleDown` rather than `Contain` or `Fill`, deliberately.**
+
+It shrinks a too-big movie and leaves a smaller one at its exact native size.
+
+The corpus has stages from `590x878` to `1280x752`.
+
+And most of them already fit — a `Contain` fit would blow those up and blur them.
+
+That matters here because this player is used to judge whether a renderer is faithful.
+
+And a rescaled picture is not the picture.
 
 ## Measured stage sizes in the corpus, which is why this mattered
 
@@ -50,9 +73,13 @@ fitted. The image itself is verified by the owner looking at it.
 
 ## A false pass this probe replaced
 
-The first attempt at this measurement was an inline PowerShell one-liner. Its `Add-Type` failed to compile, so
-`New-Object 'WR+R'` threw, `$r` stayed at zero, and the script reported **"window is 0x0 — CAPPED TO THE DISPLAY"**. It
-passed by having no instrument at all.
+The first attempt at this measurement was an inline PowerShell one-liner.
+
+Its `Add-Type` failed to compile, so `New-Object 'WR+R'` threw, `$r` stayed at zero.
+
+And the script reported **"window is 0x0 — CAPPED TO THE DISPLAY"**.
+
+It passed by having no instrument at all.
 
 `probes/measure_player_window.ps1` is the kept version: it checks `GetWindowRect`'s return value and reports
 `REFUSED GetWindowRect failed with error N` instead of reading a failed call as a zero-sized window. This is the fifth

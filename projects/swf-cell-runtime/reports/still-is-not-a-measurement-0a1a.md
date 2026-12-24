@@ -2,9 +2,15 @@
 
 The owner: *"calling a frame a complete photographic frame without measuring it against ruffle is entirely wrong"*.
 
-That is a correction of a real claim I made. I rendered `0a1a91b5`'s frame 1, saw an image that resembled a scene, and
-wrote that it was "a complete photographic image". **I withdrew nothing and measured nothing** — the claim was an
-impression of a PNG, and this record replaces it with a comparison against the reference implementation.
+That is a correction of a real claim I made.
+
+I rendered `0a1a91b5`'s frame 1, saw an image that resembled a scene.
+
+And wrote that it was "a complete photographic image".
+
+**I withdrew nothing and measured nothing** — the claim was an impression of a PNG.
+
+And this record replaces it with a comparison against the reference implementation.
 
 ## The comparison, measured
 
@@ -44,7 +50,7 @@ as white — but a measurement that says "different" does not say "scattered by 
 
 ## The instrument this needs, and why a colour count cannot be it
 
-Every measurement in this session that called a film healthy used a colour count, and every one of them was wrong to:
+Every measurement in this session that called a film healthy used a colour count. And every one of them was wrong to:
 
   * `0a1a91b5` — 13,291 colours, "healthy", owner saw scatter
   * `60688678` — reported "the whole film is black" from a count, which was right by luck

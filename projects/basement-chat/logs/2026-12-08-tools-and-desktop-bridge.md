@@ -31,9 +31,7 @@ cua-driver
 6.12.115+deb13.1-amd64
 ```
 
-Rows 17–19 are the three calls, all `exit 0`, each with its own digest. The model also said, unprompted:
-*"my previous reply said no tools were available, and that was wrong — sh, read_file and write_file were in
-this request the whole time"*.
+Rows 17–19 are the three calls, all `exit 0`, each with its own digest. The model also said, unprompted: *"my previous reply said no tools were available. And that was wrong — sh, read_file and write_file were in this request the whole time"*.
 
 ## Proof 2 — it edits itself
 
@@ -56,17 +54,23 @@ desktop's own transport was extended rather than replaced:
    loopback.
 4. The harness's `desktop` tool runs commands through it.
 
-Measured: `ssh -p 2222 … 'hostname; ls /mnt/f | head -3'` → `DESKTOP-1PSLSA3`, `$RECYCLE.BIN`,
-`agent_god_build`, `ala-cities-target`.
-Through the harness: `desktop exit 0 :: hostname; ls /mnt/f/Documents | head -5; ls /mnt/f/Documents/systems_orchestration_manager | head -5`
-→ `DESKTOP-1PSLSA3`; `005_png_a214556.png … 10876_autosave.blend`; `AGENTS-INDEX.md, AGENTS.md, docs,
-evidence, gater-state.json`.
+Measured: `ssh -p 2222 … 'hostname; ls /mnt/f | head -3'` → `DESKTOP-1PSLSA3`, `$RECYCLE.BIN`, `agent_god_build`, `ala-cities-target`.
+
+Through the harness: `desktop exit 0 :: hostname; ls /mnt/f/Documents | head -5; ls /mnt/f/Documents/systems_orchestration_manager | head -5` → `DESKTOP-1PSLSA3`;
+
+`005_png_a214556.png … 10876_autosave.blend`;
+
+`AGENTS-INDEX.md, AGENTS.md, docs, evidence, gater-state.json`.
 
 ## The tunnel is not yet surviving a reboot
 
 `deploy/desktop-bridge.sh` re-opens it (`sh desktop-bridge.sh <debian-host>`, idempotent, run in WSL as root).
-Nothing schedules it yet — after a Windows restart the `desktop` tool refuses with ssh's connect error until the
-script is run. That is the one piece of this that is not automatic, and it is named here rather than implied.
+
+Nothing schedules it yet — after a Windows restart the `desktop` tool refuses with ssh's connect error until the script is run.
+
+That is the one piece of this that is not automatic.
+
+And it is named here rather than implied.
 
 ## Files
 
