@@ -2578,10 +2578,14 @@ fn main() {
             let mut base = String::new();
             let mut use_branch = String::new();
             let mut excludes: Vec<String> = Vec::new();
+            let mut repo = String::new();
+            let mut proof = String::new();
             let mut ticket = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     "--add" => add = rest.next().cloned().unwrap_or_default(),
                     "--remove" => remove = rest.next().cloned().unwrap_or_default(),
                     "--branch" => branch = rest.next().cloned().unwrap_or_default(),
@@ -2600,6 +2604,31 @@ fn main() {
                 }
             }
             let root = door_root();
+            // Repo selector: the default is this office repository. A named repository is a declared project
+            // root resolved through the scope gate, and it must hold a .git.
+            let selected = if repo.trim().is_empty() {
+                root.clone()
+            } else {
+                let resolved = match act::inside(&repo, &ticket) {
+                    Ok(path) => path,
+                    Err(refusal) => {
+                        let code = act::refusal_code(&refusal);
+                        let frame = serde_json::json!({ "held": false, "refusal": code,
+                            "detail": refusal, "repo": repo, "ticket": ticket });
+                        println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                        std::process::exit(1);
+                    }
+                };
+                if !resolved.join(".git").exists() {
+                    let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-repo-not-git",
+                        "detail": format!("{} holds no .git, so it is not a repository", resolved.display()),
+                        "repo": repo, "ticket": ticket });
+                    println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                    std::process::exit(1);
+                }
+                resolved
+            };
+            let selected_text = selected.to_string_lossy().replace('\\', "/");
             if !use_branch.is_empty() {
                 let candidate = std::path::PathBuf::from(&add);
                 if add.is_empty() || !candidate.starts_with(root.join("lives")) || add.contains("..") {
@@ -2620,7 +2649,7 @@ fn main() {
                 // The branch is held when another worktree HEAD names it. The door git route refuses the
                 // worktree subcommand, so the list is read from the repository own bookkeeping files.
                 let mut here = String::new();
-                let bookkeeping = root.join(".git").join("worktrees");
+                let bookkeeping = selected.join(".git").join("worktrees");
                 if let Ok(entries) = std::fs::read_dir(&bookkeeping) {
                     for entry in entries.flatten() {
                         let dir = entry.path();
@@ -2668,11 +2697,11 @@ fn main() {
                 let mut steps: Vec<serde_json::Value> = Vec::new();
                 let output = if patterns.is_empty() {
                     std::process::Command::new("git")
-                        .arg("-C").arg(&root).arg("worktree").arg("add").arg(&add).arg(&use_branch)
+                        .arg("-C").arg(&selected).arg("worktree").arg("add").arg(&add).arg(&use_branch)
                         .output()
                 } else {
                     let made = std::process::Command::new("git")
-                        .arg("-C").arg(&root).arg("worktree").arg("add").arg("--no-checkout")
+                        .arg("-C").arg(&selected).arg("worktree").arg("add").arg("--no-checkout")
                         .arg(&add).arg(&use_branch)
                         .output();
                     let made_ok = made.as_ref().map(|done| done.status.success()).unwrap_or(false);
@@ -2727,6 +2756,7 @@ fn main() {
                 let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
                     .unwrap_or_default();
                 let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": use_branch,
+                    "repo": selected_text,
                     "used": ok, "excludes": patterns.join(","), "excluded_count": patterns.len(),
                     "steps": steps,
                     "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
@@ -2749,7 +2779,7 @@ fn main() {
                 }
                 // Ruling fourteen: a worktree may stand on main so the refusal can be proved there.
                 let mut command = std::process::Command::new("git");
-                command.arg("-C").arg(&root).arg("worktree").arg("add");
+                command.arg("-C").arg(&selected).arg("worktree").arg("add");
                 if branch == "main" {
                     command.arg(&add).arg(&base);
                 } else {
@@ -2760,6 +2790,7 @@ fn main() {
                 let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
                     .unwrap_or_default();
                 let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": branch,
+                    "repo": selected_text,
                     "base": base, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
                     "detail": stderr, "ticket": ticket });
                 println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
