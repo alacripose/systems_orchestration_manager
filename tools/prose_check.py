@@ -110,8 +110,7 @@ def main(argv=None) -> int:
             unreadable.append(rel)
             continue
         after = module.rewrite(raw)["after"]
-        counted, seen, read = module.scan_file(FakePath(after, rel))
-        del counted
+        seen, counted, read = module.scan_file(FakePath(after, rel))
         prose_strings += read
         cur = collections.Counter(norm(code) for number, code, detail in seen)
         findings += sum(cur.values())
