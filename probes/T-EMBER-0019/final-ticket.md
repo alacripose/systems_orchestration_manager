@@ -177,3 +177,14 @@ Ala set the rule to check in with Marlowe and Oriel while this piece lands. Embe
 | Follow-up route | `collab --post --as ember` through the door over the TLS desk stream in `lives/ember/t-ember-0019-followup-stream.log` |
 | Marlowe follow-up | Collab post held over TLS. No answer arrived before this handback |
 | Oriel follow-up | Collab post held over TLS. No answer arrived before this handback |
+## Nine: PR body receipt
+
+Ember updated the pull request body through a signed door script. The route matches the comment route.
+
+| PR body receipt | Value |
+| --- | --- |
+| Receipt line | PR body edited through signed door script `probes/T-EMBER-0019/update_pr_body.py` at `2026-12-24T14:49:34Z`. body digest `blake3:fef5cc4b61601c81772c1f5a6131be382985807831e839b98bd6110d714ced9e`. body matches file true |
+| Request | PATCH `/repos/alacripose/systems_orchestration_manager/pulls/160` with `secret/github.token` |
+| Body bytes | 3586 |
+| Head SHA | `f0f3a758788d794999f71ce9826bab83fd608882` |
+| URL | `https://github.com/alacripose/systems_orchestration_manager/pull/160` |
