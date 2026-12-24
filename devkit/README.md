@@ -45,4 +45,3 @@ stray brace, thinking text carrying a command, an inline `python -c` probe plus 
 The kit is a library, not the Freebuff runtime: it proves the parsing, refusal, dispatch and context
 boundary that the evidence file names. And it cannot change how an outer harness renders its own
 blocks. Wiring `kit_turn` in place of a scrape is the change an outer harness has to make.
-This extra test sentence carries many ordinary words so the pinned gate reports one higher sentence budget count for this file now.
