@@ -1,0 +1,31 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/door-register-default/probes/T-RUAN-0046/gate",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\door-register-default\\probes\\T-RUAN-0046\\gate"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0046 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@prose-fundamentals",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\prose-fundamentals\\\\tools\\\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0046 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@prose-fundamentals\",\n  \"digest\": \"3fc7c1758574f3c2d6d9106b7e824e5f67cfab92e753f2e6cc9b029e0c5dcd25\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"034b194b88d5c3e12b602b8ceac417ae72c08f23fe2cdfc519f4fd7910d0e516ce373ada453e5bcfbe80d61868003552c8b29910d627a489e4ca8d26d286160d\",\n    \"e708e5a740777e6915a027623d60877a0e8f7f19292785c5909beb1db0f638671dfe8de7e46ef24daca78fae827f5ee3c648426ff904f54271bc4619d9983004\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "3fc7c1758574f3c2d6d9106b7e824e5f67cfab92e753f2e6cc9b029e0c5dcd25 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "returned_bytes": 340,
+  "script": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "seconds": 0.34,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"root\": \"/mnt/f/Documents/systems_orchestration_manager/lives/ruan/door-register-default/probes/T-RUAN-0046/gate\",\n  \"state\": \"pass\",\n  \"code\": \"\",\n  \"prose_files\": 2,\n  \"prose_strings\": 326,\n  \"partial\": false,\n  \"files\": 3,\n  \"copy_strings\": 0,\n  \"floor\": 1,\n  \"findings\": 0,\n  \"sample\": [],\n  \"capped\": false,\n  \"skipped_large\": 0\n}\n",
+  "stdout_digest": "blake3:0baa7b30ee08a2b3e64b1f52df27141e3623e043996cc54087f3767e8a0a1973",
+  "ticket": "T-RUAN-0046 agents=blake3:aeeb227e55b7c176f390ce7f633ecce20f660154c77f2c2a1dba16ead996a059@prose-fundamentals",
+  "total_bytes": 340,
+  "truncated": false
+}
