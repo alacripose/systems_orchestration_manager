@@ -1,0 +1,17 @@
+[package]
+name = "file-digest-baseline"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "file-digest"
+path = "src/main.rs"
+
+[dependencies]
+blake3 = "1"
+
+[profile.release]
+opt-level = 1
+debug = false
+strip = "symbols"
+incremental = false
