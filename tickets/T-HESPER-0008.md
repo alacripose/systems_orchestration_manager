@@ -117,4 +117,32 @@ The row comparison is a text comparison against the Rust selftest capture, not a
 |---|---|---|
 | `run-script-program-refused` | door `run` of `clang.exe --version` | the door does not run the compiler as a script program; the Clang version came from the `clang.exe` file version instead |
 | `lifestream-not-answering` | check-ins to Marlowe and Oriel | `192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)` |
-| gate refused | pinned gate on the updated tickets | known prose gate findings under defect #167; the gate digest is recorded with each write |
+| `run-script-subcommand-refused` | door `run` of `git push` | the `run` route refuses `git push` by design. The same commit was pushed through the door `push` route, which held at head `8e9c79127353b7568934b93f3ac2d0279add5f24`, and the extended commit held at `d3f5eba40ab55bb5b121a9413d9c381d1ca451d6` |
+
+## Extended refusal rows, run and pushed head (2026-12-25)
+
+The second Blood run adds six refusal rows to the five-row set: bad Huffman code, bad distance, truncation, bad compression method, preset dictionary and output limit. Bad header and Adler mismatch keep their existing rows. The program is `lives/hesper/tree/blood/inflate/main.blood`, `17919` bytes, digest `blake3:ebd4a56508110dfb1cb10ffdba16ace1b1b5ed5d20e20944eedb0febd05f557e`. Blood 0.0.22 with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `142848` bytes, digest `blake3:fd4e11504fa7aa87a986832ef8783caafc548ebc45cc4af68f82c0abeb405255`, sha256 `ed783f0f1a38864b8724cbbe02e1780bcc39a12a96436437d1ad9ba09799ca44`.
+
+One door run printed all eleven rows, exit 0. The capture `probes/T-HESPER-0010/blood-run-capture.txt` is `1053` bytes, digest `blake3:0acbc77d7f7275ce4292312d500d93cc7c1a1e4f47e0eb5142219bbe7725e29b`. The old five rows match lines 3 to 7 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte, and the six new rows hold with the Rust refusal codes:
+
+`held      deflate-huffman-code-is-refused                Some("deflate-code-invalid")`
+
+`held      deflate-distance-is-refused                    Some("deflate-distance-refused")`
+
+`held      deflate-truncated-stream-is-refused            Some("deflate-truncated")`
+
+`held      zlib-compression-method-is-refused             Some("zlib-compression-method-refused")`
+
+`held      zlib-preset-dictionary-is-refused              Some("zlib-preset-dictionary-refused")`
+
+`held      deflate-output-limit-is-refused                Some("deflate-output-limit")`
+
+No bad stream returns a short silent output: a success prints `None` and marks the row `FAILED`. The comparison is behavior parity against the Rust capture, not a same-source compiler comparison. The Blood source is new code, so the same-source rule does not apply, and the Blood version and Clang version sit beside each binary digest.
+
+| Item | Value |
+|---|---|
+| Pushed head for the code and ticket run | `d3f5eba40ab55bb5b121a9413d9c381d1ca451d6` |
+| First pushed head on branch `life/hesper` | `8e9c79127353b7568934b93f3ac2d0279add5f24` |
+| Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0010 --remote origin`, held with refspec `life/hesper:life/hesper` |
+| Refusals on the push route | the first attempt before ticket T-HESPER-0010 existed refused `gate-push-branch-unlisted`; the `run` route refuses `git push` with `run-script-subcommand-refused` |
+| Ticket for the second run | `T-HESPER-0010` |
