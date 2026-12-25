@@ -2338,7 +2338,12 @@ pub fn set_act_env(act_env: &[(String, String)], clear_wrapper: bool) {
 }
 
 fn program_row_file() -> PathBuf {
-    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("scope").join("programs.json")
+    let root = PathBuf::from(office());
+    let office_kit = root.join("orchestration-devkit");
+    if office_kit.is_dir() {
+        return office_kit.join("scope").join("programs.json");
+    }
+    root.join("scope").join("programs.json")
 }
 
 fn program_project(ticket: &str) -> String {

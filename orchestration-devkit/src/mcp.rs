@@ -1042,6 +1042,7 @@ fn call_route(name: &str, arguments: &Value) -> Value {
                     "count": count,
                     "refuses_next": count >= 2,
                     "detail": format!("{name:?} is now at {count}; the next act that would add a copy is refused"),
+                    "root": crate::act::office(),
                     "registry": crate::suite::registry_path().display().to_string(),
                     "evidence_digest": digest(&format!("{name}{count}")),
                 }),
@@ -1627,7 +1628,7 @@ pub fn selftest() -> Vec<(bool, &'static str, String)> {
     rows.push((
         noted["held"] == true && cleared["held"] == true,
         "the-third-instance-guard-counts-without-refusing-unrelated-work",
-        format!("count {:?}, cleared {:?}", noted["count"], cleared["refusal"]),
+        format!("root {}, registry {}, count {:?}, cleared {:?}", crate::act::office(), crate::suite::registry_path().display(), noted["count"], cleared["refusal"]),
     ));
 
     // **The write door, checked through the door itself.**
