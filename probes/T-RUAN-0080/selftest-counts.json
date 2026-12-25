@@ -1,0 +1,10 @@
+{
+  "before": "341/341 held",
+  "before_floor_rows": 0,
+  "before_candidate": "blake3:45ace665950149fa08759cc6e77c6487ef320524fbffd5684ef0a208eb4fba72",
+  "after": "346/346 held",
+  "after_floor_rows": 5,
+  "added": 5,
+  "after_candidate": "blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a",
+  "floor_rows": ["route-floor-badtext", "route-floor-only-read", "route-floor-no-table", "route-floor-full", "route-floor-unknown"]
+}

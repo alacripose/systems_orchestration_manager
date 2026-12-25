@@ -1,0 +1,14 @@
+{
+  "ticket": "blake3:673ad087a4cd4572cdebfe5822a0d8b34db7b09d78e9f1535eca9b6a429e64e8",
+  "ratchet": "blake3:0bc97f72544664dda6457a7a1026cdefdba5364b26a9a138bd39eb03d5788b15",
+  "act": "blake3:e8157868a9d5847ed46ecc7cf0c23b31d8834ca6d045c185f97ff45612d0a696",
+  "candidate": "blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a",
+  "build_result": "blake3:17e7dabeb3847356dc49d008f8b1e4b302f265543597cf44d57ecec1e36d8012",
+  "gate_ticket": "blake3:a7db3118fe7600682858b1f059412ee30b0bde3a9bded7f91efbea3db9f36dbd",
+  "replay_result": "blake3:fbfc6ff86cfeba423965bacc4b567adcc96d1f602452a1e4b5e4bc74e579d297",
+  "marker_emit_result": "blake3:50dbf5daa4f4cbec16e00a5e6377417cab59838c63b777e069b67158dd864930",
+  "marker_replay": "blake3:3af3f5db4c5b9a50dd231764d1a2646630cd38ce12bf3b1516e87b5c917143d2",
+  "source_digest": "blake3:eb7a0158c6fac9ce5ae0e3aef6880fd0581cbaf2ac77d0f8b0bf82754e8275c1",
+  "selftest_before_file": "blake3:a48d956873f3621afd5746d0658d93bbdf73730ebb55de9e8ce326ce033ccac1",
+  "selftest_after_file": "blake3:65f93561ad75a1bb4ff8f17d539fe237d4c84d36b1d6b3f10d395156bd8d56b0"
+}

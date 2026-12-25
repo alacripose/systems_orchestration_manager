@@ -1,0 +1,13 @@
+{
+  "bytes": 816,
+  "digest": "blake3:3af3f5db4c5b9a50dd231764d1a2646630cd38ce12bf3b1516e87b5c917143d2",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0080\\candidate-marker-replay.json",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0080\\candidate-marker-replay.json|blake3:3af3f5db4c5b9a50dd231764d1a2646630cd38ce12bf3b1516e87b5c917143d2|T-RUAN-0080 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "50843426d66ac1efaaf73c178a0264ffe877cb3cb49b28ebae65ec1a3b8f9ffe signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0080 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
