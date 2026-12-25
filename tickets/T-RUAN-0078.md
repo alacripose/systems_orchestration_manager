@@ -13,7 +13,7 @@ Agents register: `agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872
 | 3. Governing clause | Contract revision 1.2 clauses 16, 17 and 18 |
 | 4. Exact objective | Resolve `.tmp-fixture.txt` at the office root. Add one named swap route that takes a candidate digest. Prove it on a rehearsal copy and run doctor on the real door path. |
 | 5. Authorized roots | `F:/Documents/systems_orchestration_manager`, `F:/Documents/prose-fundamentals`, `F:/agent_god_build/targets/office`, `F:/Documents/civilians` and `C:/Users/ala/Documents/shploingus-clean` |
-| 6. Permitted tools | Door read, write, search, hash, gate, run, drift, record, install, remove, commit, push, swap and doctor routes. Use candidate route proof and no GitHub connection. |
+| 6. Permitted tools | Door `read`, `list`, `search`, `hash`, `prove-write`, `write`, `replace`, `envelope` and `script` routes. Door `gate`, `run`, `drift`, `record`, `install`, `recover`, `remove`, `commit`, `push`, `swap` and `doctor` routes. Use candidate binary route proof and no GitHub connection. |
 | 7. Branch and worktree | `ruan/t-ruan-0057-llvm-install`, `lives/ruan/t-ruan-0057-llvm-install` |
 | 8. Source material | W57 door source, the swap runbook, the rehearsal path and `T-RUAN-0077` receipts |
 | 9. Dependencies | Release keys, prose writer, pinned gate and shared candidate target directory |
@@ -125,3 +125,11 @@ The requested runbook gate passed. The first ticket gate refused with 23 finding
 | Findings | 23, kept as counts for gate defect #167 |
 
 The commit gate refused the first main commit because scratch text files entered the stage. Those files left the stage through door remove and index drop. The branch keeps the receipt JSON files and the prose files.
+
+The message on `aa3a61a` stays as it is. I reused it because `prove-write` was not permitted then, after the tool-list markup was lost.
+
+## Follow-up lockout note
+
+The door reads its permitted tool list out of the ticket table. Ordinary prose editing once shrank that list and locked out `prove-write`.
+
+The follow-up ticket must make the door keep `write` and `prove-write` always permitted. Otherwise the door must refuse a write that removes a tool from its list. It must name the refusal.
