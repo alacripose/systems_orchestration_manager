@@ -77,3 +77,23 @@ The live door digest stays `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf70
 The authority log records the earlier shell reads of app data as rows under `logs/authority/`. It holds breach and collision row pairs.
 
 The pinned gate passed with zero findings. The `gate-prose.json` file holds its receipt.
+
+## Six: issue, candidate selftest and swap runbook, 2026-12-25
+
+The GitHub issue is #171 at `https://github.com/alacripose/systems_orchestration_manager/issues/171`. The door issue route returned it with `held` true and `number` 171. The door read of `issue-result.json` returned the same number.
+
+The issue body is `issue-body.md` with digest `blake3:7c3dfe5fcb45acc16df89a5e056119336b70bd3c17b8ef932625c3676c52cf50`. The writer left it unchanged. The pinned gate passed with zero findings, and `gate-issue.json` holds the receipt.
+
+The candidate build `febe7794` passed the full office-root selftest at `341/341 held`, exit 0. The receipt is `selftest-candidate-febe7794.json` with digest `blake3:09712f7c3f3e1aae4117163b66545a19b93dd57a11479a6cedefa5838fd3f134`. The live door stays at `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`.
+
+The swap runbook copies now carry digest `blake3:14b20663596abcb2daa027f0b26fedd16555bc7ad2d9570399d174d6e7953f24`. The runbook names `blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec` as the build to install when Ala gives the word. It lists the candidate marker at `candidate-marker.json` with digest `blake3:7a052f9aff3fdd6510804cd66bf0b79e946effe7637914bce1c495ccfdb949d4`.
+
+The runbook marks the earlier candidate `b1c2f02f` as superseded and keeps rollback at `d96e3afe`. The live swap and the read-only app store copy on `C:` both still wait on Ala.
+
+One earlier commit, `6ff12c08ae789c50c5b27adf502b568c3f6d5a2a`, has a malformed message. The message text is `door-held true exit 0 refusal null writer {"changed":false,"before":128,"after":128}`. Shell capture put writer output into the message text.
+
+The door has no `git-commit-amend` route, and `run --program git` refused with `run-script-subcommand-refused`. That commit stays in history, and the follow-up commit `40682f21f7efef8f2bfe305c7364071120749f44` carries the corrected ticket and gate receipt. I added no amend route in this piece.
+
+The first issue call passed a proof file path and refused with `envelope-malformed`. The retry passed the signed envelope value and held.
+
+The Lifestream check-ins to Marlowe and Oriel refused with `lifestream-not-answering`. The receipts are `checkin-lifestream-marlowe-refusal-second.json` and `checkin-lifestream-oriel-refusal-second.json`, both with digest `blake3:481d767f27dd5917b111327ef9bf3b680e6687cf2d012ae052f398a6f9752149`.
