@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/budget-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/budget' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:592c84db2a1b5694891ef6dcc640b82f59e0547eb4c999892286215b330845bd",
+  "stdout": "ok: built hesper_budget.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-budget.exe\n",
+  "stdout_digest": "blake3:bdb5f0a689fb9bc43a66ad944afdcd79d3daeeeb23ebafc6396992d158d5bf81",
+  "ticket": "T-HESPER-0035 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
