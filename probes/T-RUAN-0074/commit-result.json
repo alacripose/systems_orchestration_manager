@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:87cdd31e205ffc2217e2dc96e35b4580ed5e14fa592df27816e71135f894bd72"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:1c934f8d5274f5d06bbc71be50590253e7c4017340631b604a1fa6e3fbd871b1|T-RUAN-0074 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 816b902] Add crash-safe claim fields to `issue-comment` and the `issue-comment-check` route self-check. Post closing lines on both open issues and carry the store, runbook and receipts on W57.\n 1 file changed, 372 insertions(+), 67 deletions(-)",
+    "stdout_digest": "blake3:1e1a084aaf2bc3040ffbf5922341d63d5ce29b46cea3f834e1d37ba571f9dcf0"
+  },
+  "head": "816b90298355bece37870286ec39d2c11ba933e8",
+  "held": true,
+  "message_digest": "blake3:1c934f8d5274f5d06bbc71be50590253e7c4017340631b604a1fa6e3fbd871b1",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 1,
+  "ticket": "T-RUAN-0074 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "ecc8b55f0512cea207b04382cc24815c0b62993524de0b9535cf6d94bcd87a9b signed by 2 distinct keys"
+}
