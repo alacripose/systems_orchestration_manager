@@ -1,0 +1,498 @@
+// hesper-vdf: T-HESPER-0037 Blood port of deadlock-classic classic/vdf.py
+// Key-value text reader: parse(text) -> nested object, unescape(raw) -> text.
+// deadlock-classic is read-only for this slice.
+
+namespace hesper_vdf
+
+const T_STRING: u8 = 1
+const T_OPEN: u8 = 2
+const T_CLOSE: u8 = 3
+
+struct Token {
+    kind: u8
+    value: Vec<u8>
+}
+
+struct Frame {
+    keys: Vec<Vec<u8>>
+    vals: Vec<str>
+    pending_key: Vec<u8>
+    state: u8
+}
+
+struct ParseRes {
+    ok: bool
+    literal: str
+    err: Vec<u8>
+}
+
+fn as_bytes(s: str) -> Vec<u8> {
+    let b = std.bytes.Bytes.new()
+    b.push_str(s)
+    b.into_vec()
+}
+
+fn hex_text(bytes: [u8]) -> str {
+    let digits = "0123456789abcdef"
+    let out = ""
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(digits[hi..hi + 1].clone())
+        out.push(digits[lo..lo + 1].clone())
+    }
+    out
+}
+
+fn unescape_range(data: [u8], start: u64, end: u64) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    let i: u64 = start
+    while i < end {
+        let c = data[i]
+        if c == 92 && i + 1 < end {
+            let nxt = data[i + 1]
+            if nxt == 92 {
+                out.push(92)
+            } else if nxt == 34 {
+                out.push(34)
+            } else if nxt == 110 {
+                out.push(10)
+            } else if nxt == 116 {
+                out.push(9)
+            } else {
+                out.push(nxt)
+            }
+            i += 2
+        } else {
+            out.push(c)
+            i += 1
+        }
+    }
+    out
+}
+
+fn tokenize(data: [u8]) -> Vec<Token> {
+    let tokens = Vec.new<Token>()
+    let n = data.len()
+    let i: u64 = 0
+    while i < n {
+        let b = data[i]
+        if b == 34 {
+            let j = i + 1
+            let matched = false
+            let end: u64 = 0
+            while j < n {
+                let c = data[j]
+                if c == 92 {
+                    if j + 1 < n && data[j + 1] != 10 {
+                        j += 2
+                        continue
+                    }
+                    break
+                } else if c == 34 {
+                    end = j
+                    matched = true
+                    break
+                } else {
+                    j += 1
+                    continue
+                }
+            }
+            if matched {
+                let raw = unescape_range(data, i + 1, end)
+                tokens.push(Token { kind: T_STRING, value: raw })
+                i = end + 1
+            } else {
+                i += 1
+            }
+        } else if b == 123 {
+            tokens.push(Token { kind: T_OPEN, value: Vec.new<u8>() })
+            i += 1
+        } else if b == 125 {
+            tokens.push(Token { kind: T_CLOSE, value: Vec.new<u8>() })
+            i += 1
+        } else {
+            i += 1
+        }
+    }
+    tokens
+}
+
+fn valid_utf8(data: [u8]) -> bool {
+    let n = data.len()
+    let i: u64 = 0
+    while i < n {
+        let b = data[i]
+        if b < 0x80 {
+            i += 1
+            continue
+        }
+        if b >= 0xC2 && b <= 0xDF {
+            if i + 1 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            if c1 < 0x80 || c1 > 0xBF {
+                return false
+            }
+            i += 2
+            continue
+        }
+        if b == 0xE0 {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0xA0 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if (b >= 0xE1 && b <= 0xEC) || (b >= 0xEE && b <= 0xEF) {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0x80 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if b == 0xED {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0x80 || c1 > 0x9F || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if b == 0xF0 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x90 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        if b >= 0xF1 && b <= 0xF3 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x80 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        if b == 0xF4 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x80 || c1 > 0x8F || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        return false
+    }
+    true
+}
+
+fn bytes_eq(a: [u8], b: [u8]) -> bool {
+    if a.len() != b.len() {
+        return false
+    }
+    for i in 0..a.len() {
+        if a[i] != b[i] {
+            return false
+        }
+    }
+    true
+}
+
+fn string_lit(raw: [u8]) -> str {
+    let out = "\""
+    out.push(hex_text(raw))
+    out.push("\"")
+    out
+}
+
+fn frame_literal(keys: Vec<Vec<u8>>, vals: Vec<str>) -> str {
+    let out = "{"
+    for j in 0..keys.len() {
+        if j > 0 {
+            out.push(",")
+        }
+        out.push(hex_text(keys[j]))
+        out.push(":")
+        out.push(vals[j].clone())
+    }
+    out.push("}")
+    out
+}
+
+fn fail_expected(i: u64) -> ParseRes {
+    let m = "expected key at token ${i}"
+    ParseRes { ok: false, literal: "", err: as_bytes(m) }
+}
+
+fn key_message(prefix: str, key: Vec<u8>) -> Vec<u8> {
+    let m = as_bytes(prefix)
+    for j in 0..key.len() {
+        m.push(key[j])
+    }
+    m
+}
+
+fn fail_unclosed() -> ParseRes {
+    ParseRes { ok: false, literal: "", err: as_bytes("unclosed object") }
+}
+
+fn parse_bytes(data: [u8]) -> ParseRes {
+    let tokens = tokenize(data)
+    let keys0 = Vec.new<Vec<u8>>()
+    let vals0 = Vec.new<str>()
+    let pending0 = Vec.new<u8>()
+    let stack = Vec.new<Frame>()
+    stack.push(Frame { keys: keys0, vals: vals0, pending_key: pending0, state: 0 })
+    let sp: u64 = 0
+    let i: u64 = 0
+    if tokens.len() > 0 && tokens[0].kind == T_OPEN {
+        i = 1
+    }
+    while true {
+        let top = stack[sp].clone()
+        if i >= tokens.len() {
+            if top.state == 1 {
+                let msg = key_message("missing value for ", top.pending_key.clone())
+                return ParseRes { ok: false, literal: "", err: msg }
+            }
+            if sp > 0 {
+                return fail_unclosed()
+            }
+            return ParseRes { ok: true, literal: frame_literal(top.keys, top.vals), err: Vec.new<u8>() }
+        }
+        let t = tokens[i].clone()
+        if top.state == 0 {
+            if t.kind == T_CLOSE {
+                i += 1
+                if sp == 0 {
+                    return ParseRes { ok: true, literal: frame_literal(top.keys, top.vals), err: Vec.new<u8>() }
+                }
+                let lit = frame_literal(top.keys, top.vals)
+                sp -= 1
+                let parent = stack[sp].clone()
+                let key = parent.pending_key.clone()
+                let found = false
+                let at: u64 = 0
+                for j in 0..parent.keys.len() {
+                    if bytes_eq(parent.keys[j], key) {
+                        found = true
+                        at = j
+                    }
+                }
+                if found {
+                    parent.vals.items.set(at, lit)
+                } else {
+                    parent.keys.push(key)
+                    parent.vals.push(lit)
+                }
+                parent.state = 0
+                stack.items.set(sp, parent)
+                continue
+            }
+            if t.kind != T_STRING {
+                return fail_expected(i)
+            }
+            top.pending_key = t.value.clone()
+            top.state = 1
+            stack.items.set(sp, top)
+            i += 1
+        } else {
+            if t.kind == T_OPEN {
+                i += 1
+                let child = Frame { keys: Vec.new<Vec<u8>>(), vals: Vec.new<str>(), pending_key: Vec.new<u8>(), state: 0 }
+                if sp + 1 < stack.len() {
+                    stack.items.set(sp + 1, child)
+                } else {
+                    stack.push(child)
+                }
+                sp += 1
+            } else if t.kind == T_STRING {
+                let lit = string_lit(t.value)
+                let key = top.pending_key.clone()
+                let found = false
+                let at: u64 = 0
+                for j in 0..top.keys.len() {
+                    if bytes_eq(top.keys[j], key) {
+                        found = true
+                        at = j
+                    }
+                }
+                if found {
+                    top.vals.items.set(at, lit)
+                } else {
+                    top.keys.push(key)
+                    top.vals.push(lit)
+                }
+                top.state = 0
+                stack.items.set(sp, top)
+                i += 1
+            } else {
+                let msg = key_message("unexpected token for ", top.pending_key.clone())
+                return ParseRes { ok: false, literal: "", err: msg }
+            }
+        }
+    }
+    ParseRes { ok: false, literal: "", err: as_bytes("unreachable") }
+}
+
+struct HexResult {
+    ok: bool
+    bytes: Vec<u8>
+    detail: str
+}
+
+fn hex_val(c: u8) -> u8 {
+    if c >= 48 && c <= 57 {
+        return c - 48
+    }
+    if c >= 97 && c <= 102 {
+        return c - 97 + 10
+    }
+    if c >= 65 && c <= 70 {
+        return c - 65 + 10
+    }
+    255
+}
+
+fn hex_bytes(text: str) -> HexResult {
+    let out = Vec.new<u8>()
+    if text.len() % 2 != 0 {
+        return HexResult { ok: false, bytes: out, detail: "odd hex length" }
+    }
+    let n = text.len() / 2
+    for i in 0..n {
+        let hi = hex_val(text.byte(i * 2))
+        let lo = hex_val(text.byte(i * 2 + 1))
+        if hi == 255 || lo == 255 {
+            return HexResult { ok: false, bytes: out, detail: "bad hex digit" }
+        }
+        out.push(hi * 16 + lo)
+    }
+    HexResult { ok: true, bytes: out, detail: "" }
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 124 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: hesper-vdf <cases-file>")
+        return 2
+    }
+    let text = std.sys.Fs.read_text(args[0].clone())?
+    let lines = lines_of(text)
+    let invalid_hex = hex_text(as_bytes("invalid utf-8 input"))
+    let out = ""
+    for line in lines {
+        if line.len() == 0 {
+            continue
+        }
+        let parts = split_row(line)
+        let label = parts[0].clone()
+        let op = ""
+        if parts.len() > 1 {
+            op = parts[1].clone()
+        }
+        if op == "" {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 1\n")
+            continue
+        }
+        if parts.len() <= 2 {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 2\n")
+            continue
+        }
+        if op == "parse" || op == "unescape" {
+            let h = hex_bytes(parts[2].clone())
+            if !h.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${h.detail}\n")
+                continue
+            }
+            if !valid_utf8(h.bytes) {
+                out.push("row ${label} refused op ${op} code invalid-utf8 message ${invalid_hex}\n")
+                continue
+            }
+            if op == "unescape" {
+                let res = unescape_range(h.bytes, 0, h.bytes.len())
+                out.push("row ${label} ok unescape bytes ${h.bytes.len()} result ${hex_text(res)}\n")
+                continue
+            }
+            let r = parse_bytes(h.bytes)
+            if r.ok {
+                out.push("row ${label} ok parse bytes ${h.bytes.len()} result ${r.literal}\n")
+            } else {
+                out.push("row ${label} refused parse code malformed-input message ${hex_text(r.err)}\n")
+            }
+        } else {
+            out.push("row ${label} refused op ${op} code malformed-input detail unknown op ${op}\n")
+        }
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}
