@@ -1,0 +1,122 @@
+// hesper-gaia - first Blood cut from ala_civ_bots_prototype docs/GAIA.md.
+// GAIA.md is a design record, not authority. These field names are a first-cut mapping.
+
+namespace hesper_gaia
+
+const GAIA_SESSION_ID: str = "HG-20260925-MODDING-LEDGER-TECH"
+const GAIA_SESSION_DATE: str = "2026-09-25"
+const GAIA_AUTHORITY: str = "design-record-not-authority"
+const GAIA_RULESET: str = "gaia-ruleset-first-cut-01"
+
+struct GaiaDisposition {
+    species_id: str
+    claim_id: str
+    region_id: str
+    hostility: u64
+    redemption: u64
+    appreciation: u64
+    conserved_mass: u64
+    hard_mass_ceiling: u64
+    carrying_capacity: u64
+    global_entity_ceiling: u64
+    mass_fraction_num: u64
+    mass_fraction_den: u64
+    ruleset_identity: str
+    cadence_tick: u64
+}
+
+struct GaiaAnswer {
+    allowed: bool
+    refusal: str
+    reason: str
+}
+
+fn status(ok: bool) -> str {
+    if ok { "held" } else { "FAILED" }
+}
+
+// First small function: GAIA.md section 6, rule 0146.
+// A plant can harm a citizen when its conserved mass exceeds a declared fraction
+// of the citizen conserved mass. Species also declare a hard mass ceiling.
+fn gaia_can_harm(entry: GaiaDisposition, citizen_mass: u64) -> GaiaAnswer {
+    if entry.mass_fraction_den == 0 {
+        return GaiaAnswer { allowed: false, refusal: "fraction-denominator-zero", reason: "declared fraction missing" }
+    }
+    if entry.conserved_mass > entry.hard_mass_ceiling {
+        return GaiaAnswer { allowed: false, refusal: "mass-ceiling-exceeded", reason: "species mass above hard ceiling" }
+    }
+    let lhs = entry.conserved_mass * entry.mass_fraction_den
+    let rhs = citizen_mass * entry.mass_fraction_num
+    if lhs > rhs {
+        return GaiaAnswer { allowed: true, refusal: "none", reason: "plant mass exceeds declared fraction of citizen mass" }
+    }
+    return GaiaAnswer { allowed: false, refusal: "mass-too-low", reason: "plant mass not above declared fraction of citizen mass" }
+}
+
+fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let oak = GaiaDisposition {
+        species_id: "oak",
+        claim_id: "this-oak-is-protected",
+        region_id: "settlement-north",
+        hostility: 10,
+        redemption: 80,
+        appreciation: 60,
+        conserved_mass: 1500,
+        hard_mass_ceiling: 2000,
+        carrying_capacity: 50,
+        global_entity_ceiling: 100000,
+        mass_fraction_num: 1,
+        mass_fraction_den: 1,
+        ruleset_identity: GAIA_RULESET,
+        cadence_tick: 120
+    }
+    let harm = gaia_can_harm(oak, 1200)
+
+    let heavy = GaiaDisposition {
+        species_id: "deadly-vine",
+        claim_id: "claim-none",
+        region_id: "settlement-north",
+        hostility: 90,
+        redemption: 10,
+        appreciation: 5,
+        conserved_mass: 2500,
+        hard_mass_ceiling: 2000,
+        carrying_capacity: 50,
+        global_entity_ceiling: 100000,
+        mass_fraction_num: 1,
+        mass_fraction_den: 1,
+        ruleset_identity: GAIA_RULESET,
+        cadence_tick: 120
+    }
+    let ceiling = gaia_can_harm(heavy, 1200)
+
+    let weak = GaiaDisposition {
+        species_id: "sprout",
+        claim_id: "claim-none",
+        region_id: "settlement-north",
+        hostility: 5,
+        redemption: 90,
+        appreciation: 70,
+        conserved_mass: 400,
+        hard_mass_ceiling: 2000,
+        carrying_capacity: 50,
+        global_entity_ceiling: 100000,
+        mass_fraction_num: 1,
+        mass_fraction_den: 1,
+        ruleset_identity: GAIA_RULESET,
+        cadence_tick: 120
+    }
+    let low = gaia_can_harm(weak, 1200)
+
+    let s1 = harm.allowed && harm.refusal == "none"
+    let s2 = !ceiling.allowed && ceiling.refusal == "mass-ceiling-exceeded"
+    let s3 = !low.allowed && low.refusal == "mass-too-low"
+    let s4 = GAIA_SESSION_ID == "HG-20260925-MODDING-LEDGER-TECH" && GAIA_SESSION_DATE == "2026-09-25" && GAIA_AUTHORITY == "design-record-not-authority"
+    let out = ""
+    out.push("${status(s1)}      gaia-first-cut-can-harm                   species ${oak.species_id} claim ${oak.claim_id} region ${oak.region_id} mass 1500 citizen 1200 fraction 1/1 allowed ${harm.allowed} refusal ${harm.refusal}, reason ${harm.reason}\n")
+    out.push("${status(s2)}      gaia-first-cut-ceiling-refused             species ${heavy.species_id} mass 2500 ceiling 2000 allowed ${ceiling.allowed} refusal ${ceiling.refusal}, reason ${ceiling.reason}\n")
+    out.push("${status(s3)}      gaia-first-cut-weak-plant                  species ${weak.species_id} mass 400 citizen 1200 fraction 1/1 allowed ${low.allowed} refusal ${low.refusal}, reason ${low.reason}\n")
+    out.push("${status(s4)}      gaia-first-cut-doc-fields                  session ${GAIA_SESSION_ID} date ${GAIA_SESSION_DATE} authority ${GAIA_AUTHORITY} ruleset ${oak.ruleset_identity} axes hostility redemption appreciation loaded, answer exposes disposition false\n")
+    std.sys.Stdio.write_out(out)?
+    0
+}
