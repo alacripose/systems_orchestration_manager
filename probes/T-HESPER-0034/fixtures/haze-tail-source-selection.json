@@ -1,0 +1,772 @@
+{
+  "at": "2026-11-15T04:23:28-07:00",
+  "role": "tail-motion source clip per target clip",
+  "rule": "same-label when the source hero has the label, else the source clip with the highest measured tail_swing",
+  "metric": "tail_swing from tools/tail_swing_probe.py over the complete staged source set",
+  "candidates": 188,
+  "best": "air_dash_right",
+  "best_swing": 6.2388,
+  "runner_up": {
+    "clip": "jump_ground",
+    "tail_swing": 6.1412
+  },
+  "pairs": 197,
+  "kinds": {
+    "same-label": 91,
+    "max-swing": 106
+  },
+  "all_candidates": [
+    {
+      "clip": "air_dash_right",
+      "tail_swing": 6.2388
+    },
+    {
+      "clip": "jump_ground",
+      "tail_swing": 6.1412
+    },
+    {
+      "clip": "falling_grace_dive",
+      "tail_swing": 3.5567
+    },
+    {
+      "clip": "falling_grace_impact",
+      "tail_swing": 2.3676
+    },
+    {
+      "clip": "ground_dash",
+      "tail_swing": 1.6212
+    },
+    {
+      "clip": "zipline_awaiting_tether",
+      "tail_swing": 1.5363
+    },
+    {
+      "clip": "slide_start",
+      "tail_swing": 1.3311
+    },
+    {
+      "clip": "zipline_awaiting_tether_above",
+      "tail_swing": 1.226
+    },
+    {
+      "clip": "falling_grace_attached_intro",
+      "tail_swing": 1.1517
+    },
+    {
+      "clip": "falling_grace_intro",
+      "tail_swing": 1.1517
+    },
+    {
+      "clip": "item_run_se",
+      "tail_swing": 1.1297
+    },
+    {
+      "clip": "mantle_128",
+      "tail_swing": 1.1121
+    },
+    {
+      "clip": "item_run_sw",
+      "tail_swing": 1.0787
+    },
+    {
+      "clip": "air_dash_left",
+      "tail_swing": 1.0569
+    },
+    {
+      "clip": "zipline_attached_start",
+      "tail_swing": 1.052
+    },
+    {
+      "clip": "land_impact_idle.vnmclip+non_additive",
+      "tail_swing": 1.0466
+    },
+    {
+      "clip": "lift_loop",
+      "tail_swing": 0.9635
+    },
+    {
+      "clip": "knockdown_in_air_loop",
+      "tail_swing": 0.9633
+    },
+    {
+      "clip": "item_run_s",
+      "tail_swing": 0.9385
+    },
+    {
+      "clip": "kockdown_in_air_start",
+      "tail_swing": 0.9157
+    },
+    {
+      "clip": "air_dash_forward",
+      "tail_swing": 0.885
+    },
+    {
+      "clip": "land_impact_idle",
+      "tail_swing": 0.8753
+    },
+    {
+      "clip": "mantle_64",
+      "tail_swing": 0.8617
+    },
+    {
+      "clip": "mantle_96",
+      "tail_swing": 0.8617
+    },
+    {
+      "clip": "mantle_32",
+      "tail_swing": 0.8356
+    },
+    {
+      "clip": "falling_grace_release",
+      "tail_swing": 0.7941
+    },
+    {
+      "clip": "melee_hit",
+      "tail_swing": 0.7426
+    },
+    {
+      "clip": "out_of_combat_run_w",
+      "tail_swing": 0.7306
+    },
+    {
+      "clip": "weapon_run_w",
+      "tail_swing": 0.7306
+    },
+    {
+      "clip": "ability_stone_form",
+      "tail_swing": 0.7256
+    },
+    {
+      "clip": "falling_grace_injured_intro",
+      "tail_swing": 0.6658
+    },
+    {
+      "clip": "out_of_combat_run_se",
+      "tail_swing": 0.6449
+    },
+    {
+      "clip": "weapon_run_se",
+      "tail_swing": 0.6449
+    },
+    {
+      "clip": "slide_getup",
+      "tail_swing": 0.5853
+    },
+    {
+      "clip": "out_of_combat_run_sw",
+      "tail_swing": 0.5657
+    },
+    {
+      "clip": "weapon_run_sw",
+      "tail_swing": 0.5657
+    },
+    {
+      "clip": "out_of_combat_run_e",
+      "tail_swing": 0.5575
+    },
+    {
+      "clip": "weapon_run_e",
+      "tail_swing": 0.5575
+    },
+    {
+      "clip": "out_of_combat_run_ne",
+      "tail_swing": 0.527
+    },
+    {
+      "clip": "weapon_run_ne",
+      "tail_swing": 0.527
+    },
+    {
+      "clip": "out_of_combat_run_s",
+      "tail_swing": 0.4882
+    },
+    {
+      "clip": "weapon_run_s",
+      "tail_swing": 0.4882
+    },
+    {
+      "clip": "falling_grace_level_flight_flaps",
+      "tail_swing": 0.4702
+    },
+    {
+      "clip": "out_of_combat_run_nw",
+      "tail_swing": 0.4682
+    },
+    {
+      "clip": "weapon_run_nw",
+      "tail_swing": 0.4682
+    },
+    {
+      "clip": "out_of_combat_run_c",
+      "tail_swing": 0.4606
+    },
+    {
+      "clip": "out_of_combat_run_n",
+      "tail_swing": 0.4606
+    },
+    {
+      "clip": "weapon_run_center",
+      "tail_swing": 0.4606
+    },
+    {
+      "clip": "weapon_run_n",
+      "tail_swing": 0.4606
+    },
+    {
+      "clip": "melee_dash",
+      "tail_swing": 0.4167
+    },
+    {
+      "clip": "falling_grace_flying_loop",
+      "tail_swing": 0.4071
+    },
+    {
+      "clip": "flying_attached_loop",
+      "tail_swing": 0.4071
+    },
+    {
+      "clip": "ui_hero_select",
+      "tail_swing": 0.4071
+    },
+    {
+      "clip": "item_crouch_idle",
+      "tail_swing": 0.3474
+    },
+    {
+      "clip": "item_stand_idle",
+      "tail_swing": 0.3474
+    },
+    {
+      "clip": "out_of_combat_crouch_idle",
+      "tail_swing": 0.3474
+    },
+    {
+      "clip": "out_of_combat_idle",
+      "tail_swing": 0.3474
+    },
+    {
+      "clip": "primary_stand_idle_lean_r",
+      "tail_swing": 0.3474
+    },
+    {
+      "clip": "weapon_crouch_idle",
+      "tail_swing": 0.3474
+    },
+    {
+      "clip": "weapon_idle",
+      "tail_swing": 0.3474
+    },
+    {
+      "clip": "in_air_loop_apex",
+      "tail_swing": 0.3264
+    },
+    {
+      "clip": "in_air_loop_down",
+      "tail_swing": 0.3264
+    },
+    {
+      "clip": "item_crouch_run_center",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "item_crouch_run_e",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "item_crouch_run_n",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "item_crouch_run_ne",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "item_crouch_run_nw",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "item_crouch_run_s",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "item_crouch_run_se",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "item_crouch_run_sw",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "item_crouch_run_w",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "weapon_crouch_run_center",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "weapon_crouch_run_e",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "weapon_crouch_run_n",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "weapon_crouch_run_ne",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "weapon_crouch_run_nw",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "weapon_crouch_run_s",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "weapon_crouch_run_se",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "weapon_crouch_run_sw",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "weapon_crouch_run_w",
+      "tail_swing": 0.3152
+    },
+    {
+      "clip": "item_run_w",
+      "tail_swing": 0.2814
+    },
+    {
+      "clip": "item_run_e",
+      "tail_swing": 0.2798
+    },
+    {
+      "clip": "falling_grace_flying_injured_loop",
+      "tail_swing": 0.2454
+    },
+    {
+      "clip": "falling_grace_level_flight",
+      "tail_swing": 0.1287
+    },
+    {
+      "clip": "zipline_attached_loop",
+      "tail_swing": 0.05
+    },
+    {
+      "clip": "sleep_idle",
+      "tail_swing": 0.039
+    },
+    {
+      "clip": "sleep_loop",
+      "tail_swing": 0.039
+    },
+    {
+      "clip": "knockdown_small",
+      "tail_swing": 0.0303
+    },
+    {
+      "clip": "item_throw",
+      "tail_swing": 0.0177
+    },
+    {
+      "clip": "generic_cast_loop",
+      "tail_swing": 0.0063
+    },
+    {
+      "clip": "generic_cast_start",
+      "tail_swing": 0.0063
+    },
+    {
+      "clip": "parry",
+      "tail_swing": 0.0029
+    },
+    {
+      "clip": "aim_item_idle",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_item_idle.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_item_idle_down",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_item_idle_down.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_item_idle_up",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_item_idle_up.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_crouch",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_crouch.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_crouch_down",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_crouch_down.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_crouch_up",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_crouch_up.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_idle",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_idle.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_idle_down",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_idle_down.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_idle_up",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_out_of_combat_idle_up.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_weapon_idle",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_weapon_idle.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_weapon_idle_down",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_weapon_idle_down.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_weapon_idle_up",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_weapon_idle_up.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "aim_weapon_slide",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "air_dash_back",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_lean_left",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_lean_left.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_lean_right",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_lean_right.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_pitch_center",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_pitch_center.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_pitch_down",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_pitch_down.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_pitch_up",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "airdrop_pitch_up.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "falling_grace_aim",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "falling_grace_aim_vert",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "falling_grace_aim_vert.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "falling_grace_flying_dive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "fire_breath_aim",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "generic_cast_channeling_end",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "generic_cast_channeling_loop",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "generic_cast_channeling_start",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "generic_cast_end",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "item_run_center",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "item_run_n",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "item_run_ne",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "item_run_nw",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "knockdown_large_getup",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "knockdown_large_loop",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "knockdown_large_start",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "knockdown_medium",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "knockdown_medium_loop",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_back",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_back.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_center",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_center.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_forward",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_forward.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_left",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_left.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_right",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "loco_lean_right.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "melee_quick_1",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "melee_quick_2",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "melee_start",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "parry_success",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "reload_quick",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "reload_stand_idle",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "rope_climb_down",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "rope_climb_idle",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "rope_climb_idle_settle",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "rope_climb_up",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "run_to_stop_stand",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "run_to_stop_stand.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "shoot_lean_crouch",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "shoot_lean_crouch.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "shoot_lean_idle",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "shoot_lean_idle.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "slide_loop",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "stone_form_cast",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "stone_form_cast_in_air",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "turn_left",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "turn_left_crouch",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "turn_right",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "turn_right_crouch",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "ui_pose",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "wall_attach_forward",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "wall_attach_left",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "wall_attach_right",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "weapon_shoot",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "weapon_shoot.vnmclip+non_additive",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "wings_folded",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "zipline_latched_loop",
+      "tail_swing": 0.0
+    },
+    {
+      "clip": "zipline_tethered_reeling_loop_above",
+      "tail_swing": 0.0
+    }
+  ]
+}

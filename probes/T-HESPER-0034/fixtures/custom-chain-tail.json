@@ -1,0 +1,46 @@
+{
+  "checks": {
+    "scan-custom-chain": {
+      "pass": true,
+      "observed": {
+        "result": "{'FINISHED'}",
+        "chain": "custom_tail"
+      }
+    },
+    "join-preserves-world-position-and-parent": {
+      "pass": true,
+      "observed": {
+        "result": "{'FINISHED'}",
+        "difference": 0.0,
+        "parent": true,
+        "child": true,
+        "roll_dot": 1.000000074505806
+      }
+    },
+    "build-cloth-on-custom-mesh": {
+      "pass": true,
+      "observed": {
+        "result": "{'FINISHED'}",
+        "cloth": "DMF Cloth custom_tail",
+        "bound": true
+      }
+    },
+    "bake-action": {
+      "pass": true,
+      "observed": {
+        "frames": 5,
+        "curves": 50
+      }
+    },
+    "tail-blend-writes-action": {
+      "pass": true,
+      "observed": {
+        "scan": "{'FINISHED'}",
+        "blend": "{'FINISHED'}",
+        "action": "tail_walk_tail",
+        "curves": 20
+      }
+    }
+  },
+  "failed": []
+}
