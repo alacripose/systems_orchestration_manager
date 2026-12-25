@@ -1,0 +1,70 @@
+{
+  "count": 12,
+  "digest": "blake3:1731f430baaf3b8898a5a75a16f836f58ada9f541a1079e1374b58b7731c7c0b",
+  "entries": [
+    {
+      "bytes": 2640,
+      "dir": false,
+      "name": "audio.ts"
+    },
+    {
+      "bytes": 4657,
+      "dir": false,
+      "name": "copy.ts"
+    },
+    {
+      "bytes": 2979,
+      "dir": false,
+      "name": "farWasm.ts"
+    },
+    {
+      "bytes": 19008,
+      "dir": false,
+      "name": "main.ts"
+    },
+    {
+      "bytes": 6100,
+      "dir": false,
+      "name": "map.ts"
+    },
+    {
+      "bytes": 768,
+      "dir": false,
+      "name": "prod.ts"
+    },
+    {
+      "bytes": 1044,
+      "dir": false,
+      "name": "refusals.ts"
+    },
+    {
+      "bytes": 1649,
+      "dir": false,
+      "name": "save.ts"
+    },
+    {
+      "bytes": 19984,
+      "dir": false,
+      "name": "sim.ts"
+    },
+    {
+      "bytes": 33578,
+      "dir": false,
+      "name": "styles.css"
+    },
+    {
+      "bytes": 23403,
+      "dir": false,
+      "name": "ui.ts"
+    },
+    {
+      "bytes": 77241,
+      "dir": false,
+      "name": "view.ts"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\src",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}
