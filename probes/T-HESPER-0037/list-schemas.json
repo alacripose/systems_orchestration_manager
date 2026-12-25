@@ -1,0 +1,20 @@
+{
+  "count": 2,
+  "digest": "blake3:c5f91fe2c5aa3d448152862331be392c89081bd204454a5e1f0a6bac0cd4880a",
+  "entries": [
+    {
+      "bytes": 2660,
+      "dir": false,
+      "name": "catalog.schema.json"
+    },
+    {
+      "bytes": 1066,
+      "dir": false,
+      "name": "payload.schema.json"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic\\schemas",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}
