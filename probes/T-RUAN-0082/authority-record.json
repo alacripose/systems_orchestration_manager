@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 1548,
+  "digest": "blake3:690803f4fb4d5d0f05b1cc09fd5589641b4bcb1367eb83dcaf92f27472af47fd",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-25-ruan-breach-temp-path-redirect.jsonl",
+  "refusal": null,
+  "ticket": "T-RUAN-0082 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
