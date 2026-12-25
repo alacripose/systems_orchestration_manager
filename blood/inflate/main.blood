@@ -26,6 +26,10 @@ const WITH_UNSUPPORTED_FWS: [u8; 125] = b"\x46\x57\x53\x09\x7d\x00\x00\x00\x78\x
 const WITH_CURVE_FWS: [u8; 96] = b"\x46\x57\x53\x09\x60\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x00\x00\x00\x33\x08\x01\x00\x78\x3e\x82\x71\x00\xfa\x09\xc4\x00\x01\x00\xfa\xd2\x54\xff\x00\x10\x0d\xe0\x00\x00\x00\x6d\x0f\xa0\x00\x00\x3e\x80\x7d\x0b\x40\x00\x07\xd0\xf0\x60\x00\x03\xdf\x83\x00\x00\x1e\xc0\x00\x78\x30\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x0b\xb8\x05\xdc\x00\x40\x00\x00\x00"
 const TEXT_TRUNC_BODY: [u8; 11] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00"
 const TEXT_BITS_BODY: [u8; 14] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00\x00\x21\x00"
+const ANGLE_FWS: [u8; 84] = b"\x46\x57\x53\x09\x54\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
+const CURVE_FWS: [u8; 93] = b"\x46\x57\x53\x09\x5d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x30\x08\x01\x00\x78\x00\x01\xf4\x00\x00\x03\xe8\x00\x01\x00\x50\xb4\x78\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x8f\xa0\x00\x01\xec\x00\x00\x7d\x0b\x7c\x18\x78\x30\xf0\x60\x1f\x43\xd8\x00\x0f\x06\x00\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
+const SCALED_ANGLE_FWS: [u8; 89] = b"\x46\x57\x53\x09\x59\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x90\x06\x06\x01\x00\x01\x00\xcc\x40\x00\x08\x00\x04\x40\xfa\x00\x7d\x00\x40\x00\x00\x00"
+const SCALED_SHAPE_FWS: [u8; 122] = b"\x46\x57\x53\x09\x7a\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x3f\x08\x44\x00\x00\x00\x01\x00\x78\x00\x02\x71\x00\x00\x07\xd0\x00\x01\x00\xdc\x3c\x3c\xff\x00\x10\x0d\xe0\xfa\x01\xf4\x7d\x8f\xa0\x00\x01\xec\x00\x00\xbb\x8f\x7c\x18\x00\x00\x7b\x00\x01\xd1\x20\x37\x88\x98\x0e\x11\xf6\x00\x00\x25\x87\xb0\xc8\x00\x00\x3d\x80\x00\xf6\xa1\xef\xce\x00\x00\x00\x00\x90\x06\x06\x01\x00\x01\x00\xcc\x40\x00\x08\x00\x04\x40\xfa\x00\x7d\x00\x40\x00\x00\x00"
 const BAD_HEADER: [u8; 6] = b"\x78\x00\x00\x00\x00\x00"
 const LENGTH_BASE: [u64; 29] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
 const LENGTH_EXTRA: [u64; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
@@ -1443,6 +1447,16 @@ struct Edge {
     y1: i64
 }
 
+@derive(Copy)
+struct MatT {
+    a: i64
+    b: i64
+    c: i64
+    d: i64
+    tx: i64
+    ty: i64
+}
+
 struct PlayInfo {
     ok: bool
     width: u64
@@ -1450,10 +1464,8 @@ struct PlayInfo {
     bg_r: u64
     bg_g: u64
     bg_b: u64
-    tx0: i64
-    ty0: i64
-    tx1: i64
-    ty1: i64
+    m0: MatT
+    m1: MatT
     shape_pos: u64
     shape_len: u64
 }
@@ -1470,14 +1482,13 @@ struct CanvasOut {
     width: u64
     height: u64
     pix: Vec<u8>
+    cov: Vec<u64>
     painted: u64
     loops_painted: u64
 }
 
-@derive(Copy)
-struct MatT {
-    tx: i64
-    ty: i64
+fn mat_identity() -> MatT {
+    MatT { a: 65536, b: 0, c: 0, d: 65536, tx: 0, ty: 0 }
 }
 
 fn raster_bad_shape() -> RasterShape {
@@ -1486,27 +1497,29 @@ fn raster_bad_shape() -> RasterShape {
 }
 
 fn raster_bad_play() -> PlayInfo {
-    PlayInfo { ok: false, width: 0, height: 0, bg_r: 0, bg_g: 0, bg_b: 0, tx0: 0, ty0: 0, tx1: 0, ty1: 0, shape_pos: 0, shape_len: 0 }
+    PlayInfo { ok: false, width: 0, height: 0, bg_r: 0, bg_g: 0, bg_b: 0, m0: mat_identity(), m1: mat_identity(), shape_pos: 0, shape_len: 0 }
 }
 
 fn parse_place_matrix3(body: [u8], start: u64) -> MatT {
     let st = SwBits { pos: start, bit: 0, truncated: false }
+    let mut_mat = MatT { a: 65536, b: 0, c: 0, d: 65536, tx: 0, ty: 0 }
     let hs = sw_bits(body, mut st, 1)
     if hs == 1 {
         let nb = sw_bits(body, mut st, 5)
-        let _ = sw_signed_i(body, mut st, nb)
-        let _ = sw_signed_i(body, mut st, nb)
+        mut_mat.a = sw_signed_i(body, mut st, nb)
+        mut_mat.d = sw_signed_i(body, mut st, nb)
     }
     let hr = sw_bits(body, mut st, 1)
     if hr == 1 {
         let nb = sw_bits(body, mut st, 5)
-        let _ = sw_signed_i(body, mut st, nb)
-        let _ = sw_signed_i(body, mut st, nb)
+        mut_mat.b = sw_signed_i(body, mut st, nb)
+        mut_mat.c = sw_signed_i(body, mut st, nb)
     }
     let nb = sw_bits(body, mut st, 5)
-    let tx = sw_signed_i(body, mut st, nb)
-    let ty = sw_signed_i(body, mut st, nb)
-    MatT { tx: tx, ty: ty }
+    mut_mat.tx = sw_signed_i(body, mut st, nb)
+    mut_mat.ty = sw_signed_i(body, mut st, nb)
+    sw_align(mut st)
+    mut_mat
 }
 
 fn plain_info(data: [u8]) -> PlayInfo {
@@ -1539,12 +1552,9 @@ fn plain_info(data: [u8]) -> PlayInfo {
     let bg_r: u64 = 16
     let bg_g: u64 = 24
     let bg_b: u64 = 32
-    let tx: i64 = 0
-    let ty: i64 = 0
-    let tx0: i64 = 0
-    let ty0: i64 = 0
-    let tx1: i64 = 0
-    let ty1: i64 = 0
+    let mut_mat = mat_identity()
+    let mut_m0 = mat_identity()
+    let mut_m1 = mat_identity()
     let frames: u64 = 0
     let shape_pos: u64 = 0
     let shape_len: u64 = 0
@@ -1584,26 +1594,22 @@ fn plain_info(data: [u8]) -> PlayInfo {
                     at += 2
                 }
                 if flags & 0x04 != 0 && at < pos + length {
-                    let m = parse_place_matrix3(body, at)
-                    tx = m.tx
-                    ty = m.ty
+                    mut_mat = parse_place_matrix3(body, at)
                 }
             }
             if code == 1 {
                 if frames == 0 {
-                    tx0 = tx
-                    ty0 = ty
+                    mut_m0 = mut_mat
                 }
                 if frames == 1 {
-                    tx1 = tx
-                    ty1 = ty
+                    mut_m1 = mut_mat
                 }
                 frames += 1
             }
             pos += length
         }
     }
-    PlayInfo { ok: true, width: width, height: height, bg_r: bg_r, bg_g: bg_g, bg_b: bg_b, tx0: tx0, ty0: ty0, tx1: tx1, ty1: ty1, shape_pos: shape_pos, shape_len: shape_len }
+    PlayInfo { ok: true, width: width, height: height, bg_r: bg_r, bg_g: bg_g, bg_b: bg_b, m0: mut_m0, m1: mut_m1, shape_pos: shape_pos, shape_len: shape_len }
 }
 
 fn parse_shape_raster(code: u64, body: [u8]) -> RasterShape {
@@ -1715,7 +1721,7 @@ fn parse_shape_raster(code: u64, body: [u8]) -> RasterShape {
                 }
                 cursor_x = dx
                 cursor_y = dy
-                cur.push(Pt { x: cursor_x, y: cursor_y })
+                cur.push(Pt { x: cursor_x * 1024, y: cursor_y * 1024 })
             }
             if flags & 2 != 0 {
                 fill0 = sw_bits(body, mut st, fill_bits).to_i64() - 1
@@ -1751,17 +1757,31 @@ fn parse_shape_raster(code: u64, body: [u8]) -> RasterShape {
                 }
                 cursor_x += dx
                 cursor_y += dy
-                cur.push(Pt { x: cursor_x, y: cursor_y })
+                cur.push(Pt { x: cursor_x * 1024, y: cursor_y * 1024 })
             } else {
+                let from_x = cursor_x
+                let from_y = cursor_y
                 let cdx = sw_signed_i(body, mut st, nb)
                 let cdy = sw_signed_i(body, mut st, nb)
-                let ctl_x = cursor_x + cdx
-                let ctl_y = cursor_y + cdy
+                let ctl_x = from_x + cdx
+                let ctl_y = from_y + cdy
                 let adx = sw_signed_i(body, mut st, nb)
                 let ady = sw_signed_i(body, mut st, nb)
-                cursor_x = ctl_x + adx
-                cursor_y = ctl_y + ady
-                cur.push(Pt { x: cursor_x, y: cursor_y })
+                let to_x = ctl_x + adx
+                let to_y = ctl_y + ady
+                let steps = curve_steps(from_x, from_y, ctl_x, ctl_y, to_x, to_y)
+                let denom = (steps * steps).to_i64()
+                let step: u64 = 1
+                while step <= steps {
+                    let inv = (steps - step).to_i64()
+                    let s = step.to_i64()
+                    let nx = inv * inv * from_x + 2 * inv * s * ctl_x + s * s * to_x
+                    let ny = inv * inv * from_y + 2 * inv * s * ctl_y + s * s * to_y
+                    cur.push(Pt { x: nx * 1024 / denom, y: ny * 1024 / denom })
+                    step += 1
+                }
+                cursor_x = to_x
+                cursor_y = to_y
             }
         }
         if st.truncated {
@@ -1777,12 +1797,18 @@ fn parse_shape_raster(code: u64, body: [u8]) -> RasterShape {
     RasterShape { ok: true, loops: loops, r: fr, g: fg, b: fb, a: fa }
 }
 
+fn apply_mat3(m: MatT, pt: Pt) -> Pt {
+    let x = (m.a * pt.x + m.c * pt.y) / 65536 + m.tx * 1024
+    let y = (m.b * pt.x + m.d * pt.y) / 65536 + m.ty * 1024
+    Pt { x: x, y: y }
+}
+
 fn blend_channel(dest: u64, src: u64, total: u64) -> u64 {
-    let denom: u64 = 40800
+    let denom: u64 = 20889600
     if total == 0 {
         return dest
     }
-    let value = (dest * (denom - total) + src * total + 20400) / denom
+    let value = (dest * (denom - total) + src * total + 10444800) / denom
     if value > 255 {
         return 255
     }
@@ -1794,13 +1820,12 @@ fn paint_shape_cells(info: PlayInfo, shape: RasterShape, frame: u64) -> CanvasOu
     let height = info.height
     if !info.ok || !shape.ok || width == 0 || height == 0 {
         let pix: Vec<u8> = Vec.new()
-        return CanvasOut { ok: false, width: width, height: height, pix: pix, painted: 0, loops_painted: 0 }
+        let cov: Vec<u64> = Vec.new()
+        return CanvasOut { ok: false, width: width, height: height, pix: pix, cov: cov, painted: 0, loops_painted: 0 }
     }
-    let tx = info.tx0
-    let ty = info.ty0
+    let mat = info.m0
     if frame == 1 {
-        tx = info.tx1
-        ty = info.ty1
+        mat = info.m1
     }
     let edges: Vec<Edge> = Vec.new()
     let li: u64 = 0
@@ -1809,10 +1834,10 @@ fn paint_shape_cells(info: PlayInfo, shape: RasterShape, frame: u64) -> CanvasOu
         let pn = pts.len()
         let i: u64 = 0
         while i < pn {
-            let a = pts[i]
-            let b = pts[(i + 1) % pn]
+            let a = apply_mat3(mat, pts[i])
+            let b = apply_mat3(mat, pts[(i + 1) % pn])
             if a.y != b.y {
-                edges.push(Edge { x0: (a.x + tx) * 2, y0: (a.y + ty) * 2, x1: (b.x + tx) * 2, y1: (b.y + ty) * 2 })
+                edges.push(Edge { x0: a.x, y0: a.y, x1: b.x, y1: b.y })
             }
             i += 1
         }
@@ -1838,7 +1863,7 @@ fn paint_shape_cells(info: PlayInfo, shape: RasterShape, frame: u64) -> CanvasOu
     while row < height {
         let sample: u64 = 0
         while sample < 4 {
-            let ys = (40 * row + 5 * (2 * sample + 1)).to_i64()
+            let ys = (20480 * row + 2560 * (2 * sample + 1)).to_i64()
             let crossings: Vec<Cross> = Vec.new()
             let ei: u64 = 0
             while ei < edges.len() {
@@ -1877,13 +1902,13 @@ fn paint_shape_cells(info: PlayInfo, shape: RasterShape, frame: u64) -> CanvasOu
                     let inside = winding != 0
                     if !was && inside && k + 1 < crossings.len() {
                         let from = if crossings[k].x > 0 { crossings[k].x } else { 0 }
-                        let maxx = (width * 40).to_i64()
+                        let maxx = (width * 20480).to_i64()
                         let to = if crossings[k + 1].x < maxx { crossings[k + 1].x } else { maxx }
                         if to > from {
                             let x = from
                             while x < to {
-                                let pixel = x / 40
-                                let next = (pixel + 1) * 40
+                                let pixel = x / 20480
+                                let next = (pixel + 1) * 20480
                                 let piece = if next < to { next } else { to } - x
                                 if pixel < width.to_i64() {
                                     let pidx = row * width + pixel.to_u64()
@@ -1905,7 +1930,7 @@ fn paint_shape_cells(info: PlayInfo, shape: RasterShape, frame: u64) -> CanvasOu
     while idx2 < n {
         let c0 = cov[idx2]
         if c0 > 0 {
-            let cs = if c0 > 160 { 160 } else { c0 }
+            let cs = if c0 > 81920 { 81920 } else { c0 }
             let total = cs * shape.a
             let base = idx2 * 4
             pix[base] = blend_channel(pix[base].to_u64(), shape.r, total).to_u8()
@@ -1923,12 +1948,16 @@ fn paint_shape_cells(info: PlayInfo, shape: RasterShape, frame: u64) -> CanvasOu
     if shape.loops.len() > 0 {
         loops_painted = 1
     }
-    CanvasOut { ok: true, width: width, height: height, pix: pix, painted: painted, loops_painted: loops_painted }
+    CanvasOut { ok: true, width: width, height: height, pix: pix, cov: cov, painted: painted, loops_painted: loops_painted }
 }
 
 fn pixel_at(canvas: CanvasOut, x: u64, y: u64) -> Color {
     let idx = (y * canvas.width + x) * 4
     Color { r: canvas.pix[idx].to_u64(), g: canvas.pix[idx + 1].to_u64(), b: canvas.pix[idx + 2].to_u64(), a: canvas.pix[idx + 3].to_u64() }
+}
+
+fn coverage_at(canvas: CanvasOut, x: u64, y: u64) -> u64 {
+    canvas.cov[y * canvas.width + x]
 }
 
 pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
@@ -2102,6 +2131,39 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     out.push("${status(s40)}      cell-rasterizer-leaves-the-outside-background  [${p10.r}, ${p10.g}, ${p10.b}, ${p10.a}] at 10,10\n")
     out.push("${status(s41)}      cell-rasterizer-keeps-the-hole                 [${phole.r}, ${phole.g}, ${phole.b}, ${phole.a}] at 150,120 inside the second loop, ${c0.painted} pixels painted\n")
     out.push("${status(s42)}      frame-motion-changes-a-pixel                   [${p60a.r}, ${p60a.g}, ${p60a.b}, ${p60a.a}] then [${p60b.r}, ${p60b.g}, ${p60b.b}, ${p60b.a}] at 60,60, and [${p270.r}, ${p270.g}, ${p270.b}, ${p270.a}] at 270,215\n")
+    let aInfo = plain_info(ANGLE_FWS)
+    let aShape = parse_shape_raster(32, ANGLE_FWS[(8 + aInfo.shape_pos)..(8 + aInfo.shape_pos + aInfo.shape_len)])
+    let aCan = paint_shape_cells(aInfo, aShape, 0)
+    let a10 = pixel_at(aCan, 10, 10)
+    let a50 = pixel_at(aCan, 50, 10)
+    let aout = pixel_at(aCan, 10, 50)
+    let acov = coverage_at(aCan, 10, 10)
+    let cInfo = plain_info(CURVE_FWS)
+    let cShape = parse_shape_raster(32, CURVE_FWS[(8 + cInfo.shape_pos)..(8 + cInfo.shape_pos + cInfo.shape_len)])
+    let cCan = paint_shape_cells(cInfo, cShape, 0)
+    let c50 = pixel_at(cCan, 90, 50)
+    let cin = pixel_at(cCan, 90, 20)
+    let cout = pixel_at(cCan, 90, 80)
+    let ccov = coverage_at(cCan, 90, 50)
+    let saInfo = plain_info(SCALED_ANGLE_FWS)
+    let saShape = parse_shape_raster(32, SCALED_ANGLE_FWS[(8 + saInfo.shape_pos)..(8 + saInfo.shape_pos + saInfo.shape_len)])
+    let saCan = paint_shape_cells(saInfo, saShape, 0)
+    let sa110 = pixel_at(saCan, 110, 110)
+    let scov = coverage_at(saCan, 110, 110)
+    let sInfo = plain_info(SCALED_SHAPE_FWS)
+    let sShapeIn = parse_shape_raster(32, SCALED_SHAPE_FWS[(8 + sInfo.shape_pos)..(8 + sInfo.shape_pos + sInfo.shape_len)])
+    let sCan = paint_shape_cells(sInfo, sShapeIn, 0)
+    let s130 = pixel_at(sCan, 130, 130)
+    let s170 = pixel_at(sCan, 170, 160)
+    let s110 = pixel_at(sCan, 110, 110)
+    let s43 = aCan.ok && acov == 40960 && a10.r == 108 && a10.g == 62 && a10.b == 41 && a50.r == 200 && a50.g == 100 && a50.b == 50 && aout.r == 16 && aout.g == 24 && aout.b == 32
+    let s44 = cCan.ok && ccov == 40960 && c50.r == 48 && c50.g == 102 && c50.b == 76 && cin.r == 80 && cin.g == 180 && cin.b == 120 && cout.r == 16 && cout.g == 24 && cout.b == 32
+    let s45 = saCan.ok && scov == 40960 && sa110.r == 108 && sa110.g == 62 && sa110.b == 41
+    let s46 = sCan.ok && s130.r == 220 && s130.g == 60 && s130.b == 60 && s170.r == 16 && s170.g == 24 && s170.b == 32 && s110.r == 16 && s110.g == 24 && s110.b == 32 && sCan.painted == 6300
+    out.push("${status(s43)}      angled-edge-boundary-coverage                  coverage ${acov}/81920 at 10,10 pixel [${a10.r}, ${a10.g}, ${a10.b}, ${a10.a}], inside [${a50.r}, ${a50.g}, ${a50.b}, ${a50.a}], outside [${aout.r}, ${aout.g}, ${aout.b}, ${aout.a}]\n")
+    out.push("${status(s44)}      curved-edge-boundary-coverage                  coverage ${ccov}/81920 at 90,50 pixel [${c50.r}, ${c50.g}, ${c50.b}, ${c50.a}], inside [${cin.r}, ${cin.g}, ${cin.b}, ${cin.a}], outside [${cout.r}, ${cout.g}, ${cout.b}, ${cout.a}]\n")
+    out.push("${status(s45)}      scaled-edge-keeps-the-same-coverage            coverage ${scov}/81920 at 110,110 pixel [${sa110.r}, ${sa110.g}, ${sa110.b}, ${sa110.a}]\n")
+    out.push("${status(s46)}      placement-scale-and-translation-lands-on-pixels  [${s130.r}, ${s130.g}, ${s130.b}, ${s130.a}] at 130,130, [${s170.r}, ${s170.g}, ${s170.b}, ${s170.a}] at 170,160, [${s110.r}, ${s110.g}, ${s110.b}, ${s110.a}] at 110,110, ${sCan.painted} pixels painted\n")
     std.sys.Stdio.write_out(out)?
     0
 }
