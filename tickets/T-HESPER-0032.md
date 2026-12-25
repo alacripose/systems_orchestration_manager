@@ -81,3 +81,7 @@ Normal counts for this slice are in the gate receipts and authority row `logs/au
 ## Prior slice continuity
 
 T-HESPER-0031 on testport1 is accepted at head `41dc9f9dd250460ba711e5f1a75dc439635fdbdb` with the follow-up lane authority copy commit `f2e49ab1517d415f6ce0556743e5d1bfc427a966`. T-HESPER-0030 on ala_civ_bots_prototype is accepted at head `ede883694c85e9f3ba091cfaad8ea26f5812822b`. T-HESPER-0029 closing vector amendment is at head `3cd85fdded5a84f524a08fc20bd8344ee19fc8b8`. This slice follows the order: newest coverage first and the next oldest un-attacked project is openlock_modern; secure_shell_v2 already carries canonical_bytes slices.
+
+## Code commit
+
+Code commit: 34b84f9d1f58260356a4f916422704bb0899fe68 on life/hesper. Gate receipts probes/T-HESPER-0032/pack-ticket-gate.json, probes/T-HESPER-0032/pack-ticket-gate-final.json and probes/T-HESPER-0032/pack-t0008-gate.json. Gate digest blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a, pin 3de8be73c521526792cc28bd4ebb726b8dbbe13e. Normal counts are in authority row logs/authority/2026-12-25-hesper-pack-vpk.jsonl. This slice changes no file in openlock_modern, secure_shell_v2 or testport1.
