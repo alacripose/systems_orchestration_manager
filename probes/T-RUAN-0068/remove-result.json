@@ -1,0 +1,13 @@
+{
+  "bytes": 6,
+  "digest": "blake3:5d8a583fc5861f86043796eefee5ce9e3c537b5f30f29431c0dd26c12a91a118",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0064\\probe-write-test.txt",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0064\\probe-write-test.txt|blake3:5d8a583fc5861f86043796eefee5ce9e3c537b5f30f29431c0dd26c12a91a118|T-RUAN-0068 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "9ac3f884c134910c48b2402c4b01b898909c53a38c6ea97bdb03302ac0dd2f50 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0068 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
