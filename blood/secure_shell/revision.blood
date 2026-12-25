@@ -75,6 +75,7 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     out.push("${ok(s4)} secure-shell-revision-refuse-zero refusal ${z.refusal} subject ${z.subject} reason ${z.reason}\n")
     out.push("${ok(s5)} secure-shell-revision-refuse-leading-zero refusal ${l.refusal}\n")
     out.push("${ok(s6)} secure-shell-revision-refuse-dotted refusal ${q.refusal}\n")
+    out.push(canon_proof())
     std.sys.Stdio.write_out(out)?
     0
 }

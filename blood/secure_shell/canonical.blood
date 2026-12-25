@@ -1,0 +1,162 @@
+// hesper-secure-shell: canonical_bytes from secure_shell_v2 impl/packages/identity.py lines 223-228.
+// Source reference only. secure_shell_v2 is not modified.
+namespace hesper_secure_shell
+struct CanonField { key: str, value: CanonValue }
+enum CanonValue {
+    Null,
+    Bool(bool),
+    Int(i64),
+    Str(str),
+    Array(Vec<CanonValue>),
+    Object(Vec<CanonField>),
+    Bad { type_name: str, subject: str },
+}
+struct CanonAnswer { schema: str, state: str, allowed: bool, text: str, bytes: Vec<u8>, refusal: str, subject: str, reason: str }
+fn canon_less(a: str, b: str) -> bool {
+    let n = a.len()
+    if b.len() < n { n = b.len() }
+    for i in 0..n {
+        let x = a.byte(i)
+        let y = b.byte(i)
+        if x < y { return true }
+        if x > y { return false }
+    }
+    a.len() < b.len()
+}
+fn canon_escape(s: str) -> str {
+    let out = "\""
+    let start: u64 = 0
+    let hex = "0123456789abcdef"
+    for i in 0..s.len() {
+        let b = s.byte(i)
+        if b == 34 || b == 92 || b < 32 {
+            if i > start { out.push(s[start..i].clone()) }
+            if b == 34 { out.push("\\\"") }
+            else if b == 92 { out.push("\\\\") }
+            else if b == 8 { out.push("\\b") }
+            else if b == 12 { out.push("\\f") }
+            else if b == 10 { out.push("\n") }
+            else if b == 13 { out.push("\r") }
+            else if b == 9 { out.push("\t") }
+            else {
+                let hi = (b / 16).to_u64()
+                let lo = (b % 16).to_u64()
+                out.push("\\u00")
+                out.push(hex[hi..hi + 1].clone())
+                out.push(hex[lo..lo + 1].clone())
+            }
+            start = i + 1
+        }
+    }
+    if start < s.len() { out.push(s[start..s.len()].clone()) }
+    out.push("\"")
+    out
+}
+fn canon_json(value: CanonValue) -> str {
+    match value {
+        .Null => "null",
+        .Bool(v) => if v { "true" } else { "false" },
+        .Int(v) => "${v}",
+        .Str(v) => canon_escape(v),
+        .Array(items) => {
+            let out = "["
+            for i in 0..items.len() {
+                if i > 0 { out.push(",") }
+                out.push(canon_json(items[i].clone()))
+            }
+            out.push("]")
+            out
+        },
+        .Object(fields) => {
+            let sorted = Vec.new<CanonField>()
+            for f in fields {
+                let inserted = false
+                let next = Vec.new<CanonField>()
+                for s in sorted {
+                    if !inserted && canon_less(f.key, s.key) {
+                        next.push(f.clone())
+                        inserted = true
+                    }
+                    next.push(s.clone())
+                }
+                if !inserted { next.push(f.clone()) }
+                sorted = next
+            }
+            let out = "{"
+            for i in 0..sorted.len() {
+                if i > 0 { out.push(",") }
+                out.push(canon_escape(sorted[i].key.clone()))
+                out.push(":")
+                out.push(canon_json(sorted[i].value.clone()))
+            }
+            out.push("}")
+            out
+        },
+        .Bad { type_name, subject } => "",
+    }
+}
+fn canon_refuse(subject: str, reason: str) -> CanonAnswer {
+    CanonAnswer { schema: SCHEMA, state: REFUSED, allowed: false, text: "", bytes: Vec.new<u8>(), refusal: "manifest-malformed", subject: subject_of(subject), reason: reason.clone() }
+}
+fn canonical_bytes(value: CanonValue) -> CanonAnswer {
+    match value {
+        .Bad { type_name, subject } => canon_refuse(subject, "value is not canonically serializable: Object of type ${type_name} is not JSON serializable"),
+        other => {
+            let text = canon_json(other)
+            CanonAnswer { schema: SCHEMA, state: HELD, allowed: true, text: text.clone(), bytes: std.bytes.of_str(text), refusal: "none", subject: "", reason: "" }
+        }
+    }
+}
+fn cf(k: str, v: CanonValue) -> CanonField { CanonField { key: k.clone(), value: v.clone() } }
+fn co(fields: Vec<CanonField>) -> CanonValue { CanonValue.Object(fields.clone()) }
+fn hex_digest(bytes: [u8]) -> str {
+    let h = std.hash.blake3(bytes)
+    let hex = "0123456789abcdef"
+    let out = "blake3:"
+    for i in 0..32 {
+        let b = h[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(hex[hi..hi + 1].clone())
+        out.push(hex[lo..lo + 1].clone())
+    }
+    out
+}
+fn canon_proof() -> str {
+    let f1 = Vec.new<CanonField>()
+    f1.push(cf("b", CanonValue.Int(1)))
+    f1.push(cf("a", CanonValue.Int(2)))
+    let c1 = canonical_bytes(co(f1))
+    let f1b = Vec.new<CanonField>()
+    f1b.push(cf("a", CanonValue.Int(2)))
+    f1b.push(cf("b", CanonValue.Int(1)))
+    let c1b = canonical_bytes(co(f1b))
+    let s1 = c1.allowed && c1b.allowed && c1.text == "{\"a\":2,\"b\":1}" && c1.text == c1b.text
+    let f2 = Vec.new<CanonField>()
+    f2.push(cf("revision", CanonValue.Int(1)))
+    f2.push(cf("name", CanonValue.Str("secure-shell-store")))
+    let c2 = canonical_bytes(co(f2))
+    let f2b = Vec.new<CanonField>()
+    f2b.push(cf("name", CanonValue.Str("secure-shell-store")))
+    f2b.push(cf("revision", CanonValue.Int(1)))
+    let c2b = canonical_bytes(co(f2b))
+    let s2 = c2.allowed && c2b.allowed && c2.text == "{\"name\":\"secure-shell-store\",\"revision\":1}" && c2.text == c2b.text
+    let f3 = Vec.new<CanonField>()
+    f3.push(cf("name", CanonValue.Str("secure-shell-store")))
+    let c3 = canonical_bytes(co(f3))
+    let f3b = Vec.new<CanonField>()
+    f3b.push(cf("extra", CanonValue.Bool(true)))
+    f3b.push(cf("name", CanonValue.Str("secure-shell-store")))
+    let c3b = canonical_bytes(co(f3b))
+    let s3 = c3.allowed && c3b.allowed && c3.text == "{\"name\":\"secure-shell-store\"}" && c3b.text == "{\"extra\":true,\"name\":\"secure-shell-store\"}"
+    let bad = CanonValue.Bad { type_name: "set", subject: "{1, 2}" }
+    let r = canonical_bytes(bad)
+    let s4 = !r.allowed && r.state == REFUSED && r.refusal == "manifest-malformed" && r.subject == "{1, 2}" && r.reason == "value is not canonically serializable: Object of type set is not JSON serializable"
+    let out = ""
+    out.push("${ok(s1)} canonical-case-1 serialization_is_deterministic_across_key_order len ${c1.bytes.len()} digest ${hex_digest(c1.bytes.clone())} bytes ${c1.text}\n")
+    out.push("${ok(s2)} canonical-case-2 digest_is_stable_across_key_order len ${c2.bytes.len()} digest ${hex_digest(c2.bytes.clone())} bytes ${c2.text}\n")
+    out.push("${ok(s3)} canonical-case-3a digest_changes_with_payload_and_with_content len ${c3.bytes.len()} digest ${hex_digest(c3.bytes.clone())} bytes ${c3.text}\n")
+    out.push("${ok(s3)} canonical-case-3b digest_changes_with_payload_and_with_content len ${c3b.bytes.len()} digest ${hex_digest(c3b.bytes.clone())} bytes ${c3b.text}\n")
+    out.push("${ok(s4)} canonical-refusal-set refusal ${r.refusal} subject ${r.subject} reason ${r.reason}\n")
+    out
+}
