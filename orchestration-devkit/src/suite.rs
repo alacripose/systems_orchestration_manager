@@ -35,10 +35,12 @@ use std::path::{Path, PathBuf};
 /// Beside the kit's own evidence rather than in a project, because the rule is devkit-level. The path is derived from this
 /// file's own location so a checkout at any root works: `src/suite.rs` means the registry is `../evidence/patterns.txt`.
 pub fn registry_path() -> PathBuf {
-    let mut path = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    path.push("evidence");
-    path.push("patterns.txt");
-    path
+    let root = PathBuf::from(crate::act::office());
+    let office_kit = root.join("orchestration-devkit");
+    if office_kit.is_dir() {
+        return office_kit.join("evidence").join("patterns.txt");
+    }
+    root.join("evidence").join("patterns.txt")
 }
 
 /// Read the registry as pattern to count.

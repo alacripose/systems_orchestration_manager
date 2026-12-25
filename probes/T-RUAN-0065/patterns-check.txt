@@ -1,0 +1,15 @@
+# T-RUAN-0065 patterns proof
+
+| Item | Value |
+| --- | --- |
+| Candidate | `blake3:c188e03787aaef18abb4cd017e3a55cc63b3b2e53efe963a848d96a744556b2c` |
+| Selftest | Held true, exit 0, 341/341 rows held |
+| Chosen root | `F:/Documents/systems_orchestration_manager` |
+| Registry | `F:/Documents/systems_orchestration_manager/orchestration-devkit/evidence/patterns.txt` |
+| Office registry before | `blake3:1302ea1047180e2081cf199127c3af0bd7a0b0051be7792c97a8ec2c8d086fbe` |
+| Office registry after | `blake3:001e564871d6991be9bfaa023629390b530173609c8cd78b26f0a3d2b0ed6cc0` |
+| Build worktree patterns | `blake3:e13500fc8de631d022c86a2dab5492aab68819350cac5b193057369a4b17e023`, unchanged |
+| Live-door worktree patterns | `blake3:cec860add665850dcf5584bf8e4d2d53b1c2adb24f951cb95bb973ac6fef05f4`, unchanged |
+| Worktree roots checked | Office root plus 38 linked worktrees with `evidence/patterns.txt` |
+| Worktree patterns changed | None |
+| Office registry changed | Yes, the candidate wrote the office registry only |
