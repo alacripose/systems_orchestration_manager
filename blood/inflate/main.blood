@@ -17,6 +17,11 @@ const PLAYABLE_FWS: [u8; 141] = b"\x46\x57\x53\x09\x8d\x00\x00\x00\x78\x00\x03\x
 const SIG_BAD: [u8; 8] = b"\x42\x41\x44\x09\x00\x00\x00\x00"
 const ZWS_INPUT: [u8; 56] = b"\x5a\x57\x53\x09\x40\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
 const BOMB_CWS: [u8; 99] = b"\x43\x57\x53\x09\x00\x04\x00\x00\x78\xda\xed\xc1\x31\x01\x00\x00\x00\xc2\xa0\xf5\x4f\x6d\x09\x4f\xa0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\xb7\x01\x11\x7f\x00\x01"
+const READER_END_FWS: [u8; 26] = b"\x46\x57\x53\x09\x1a\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x41\x02\x11\x00\x00"
+const EXPORTS_TRUNC_FWS: [u8; 26] = b"\x46\x57\x53\x09\x1a\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x01\x0e\x01\x00\x00"
+const EXPORTS_ID_FWS: [u8; 27] = b"\x46\x57\x53\x09\x1b\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x02\x0e\x01\x00\x00\x00"
+const EXPORTS_NAME_FWS: [u8; 30] = b"\x46\x57\x53\x09\x1e\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x05\x0e\x01\x00\x01\x00\x61\x00\x00"
+const BAD_BODY_CWS: [u8; 74] = b"\x43\x57\x53\x09\x8d\x00\x00\x00\x78\x01\x01\x37\x00\xc8\xff\x74\x68\x65\x20\x63\x65\x6c\x6c\x20\x72\x75\x6e\x74\x69\x6d\x65\x20\x70\x6c\x61\x79\x73\x20\x61\x20\x73\x77\x66\x20\x66\x69\x6c\x65\x2c\x20\x6e\x6f\x74\x20\x61\x20\x70\x69\x63\x74\x75\x72\x65\x20\x6f\x66\x20\x6f\x6e\x65\x2d\x8b\x13\x4e"
 const BAD_HEADER: [u8; 6] = b"\x78\x00\x00\x00\x00\x00"
 const LENGTH_BASE: [u64; 29] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
 const LENGTH_EXTRA: [u64; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
@@ -450,6 +455,13 @@ struct SwMovie {
     shapes: u64
 }
 
+struct TagWalk {
+    ok: bool
+    code: str
+    frames: u64
+    shapes: u64
+}
+
 fn sw_bad(kind: str) -> SwMovie {
     SwMovie { ok: false, kind: kind.clone(), version: 0, declared: 0, width: 0, height: 0, rate_whole: 0, rate_rem: 0, frame_count: 0, inflated: 0, bytes: 0, frames: 0, shapes: 0 }
 }
@@ -482,6 +494,146 @@ fn body_plain(data: [u8]) -> Vec<u8> {
         v.push(data[i])
     }
     v
+}
+
+fn check_exports(body: [u8]) -> str {
+    if body.len() < 2 {
+        return "exports-truncated"
+    }
+    let count = body[0].to_u64() | (body[1].to_u64() << 8)
+    let at: u64 = 2
+    for _ in 0..count {
+        if at + 2 > body.len() {
+            return "exports-id-truncated"
+        }
+        at += 2
+        let found = false
+        while at < body.len() {
+            if body[at] == 0 {
+                found = true
+                at += 1
+                break
+            }
+            at += 1
+        }
+        if !found {
+            return "exports-name-unterminated"
+        }
+    }
+    ""
+}
+
+fn check_tag(code: u64, body: [u8]) -> str {
+    if code == 5 {
+        if body.len() < 4 {
+            return "reader-end"
+        }
+    }
+    if code == 9 {
+        if body.len() < 3 {
+            return "reader-end"
+        }
+    }
+    if code == 28 {
+        if body.len() < 2 {
+            return "reader-end"
+        }
+    }
+    if code == 26 || code == 70 {
+        if body.len() < 3 {
+            return "reader-end"
+        }
+        let flags = body[0].to_u64()
+        let need: u64 = 3
+        if code == 70 {
+            need += 1
+            if body.len() < need {
+                return "reader-end"
+            }
+            let p3 = body[3].to_u64()
+            if p3 & 0x04 != 0 {
+                need += 2
+            }
+        }
+        if flags & 0x02 != 0 {
+            need += 2
+        }
+        if flags & 0x04 != 0 {
+            need += 1
+        }
+        if code == 26 {
+            if flags & 0x08 != 0 {
+                need += 1
+            }
+            if flags & 0x10 != 0 {
+                need += 2
+            }
+            if flags & 0x20 != 0 {
+                need += 1
+            }
+            if flags & 0x40 != 0 {
+                need += 2
+            }
+        }
+        if body.len() < need {
+            return "reader-end"
+        }
+    }
+    if code == 39 {
+        if body.len() < 4 {
+            return "reader-end"
+        }
+        let inner = walk_tags(body, 4)
+        if !inner.ok {
+            return inner.code
+        }
+    }
+    if code == 56 {
+        return check_exports(body)
+    }
+    ""
+}
+
+fn walk_tags(body: [u8], start: u64) -> TagWalk {
+    let pos = start
+    let frames: u64 = 0
+    let shapes: u64 = 0
+    let done = false
+    while !done {
+        if pos + 2 > body.len() {
+            return TagWalk { ok: true, code: "", frames: frames, shapes: shapes }
+        }
+        let raw = body[pos].to_u64() | (body[pos + 1].to_u64() << 8)
+        let code = raw >> 6
+        let length = raw & 63
+        pos += 2
+        if length == 63 {
+            if pos + 4 > body.len() {
+                return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes }
+            }
+            length = body[pos].to_u64() | (body[pos + 1].to_u64() << 8) | (body[pos + 2].to_u64() << 16) | (body[pos + 3].to_u64() << 24)
+            pos += 4
+        }
+        if pos + length > body.len() {
+            return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes }
+        }
+        if code == 0 {
+            done = true
+        } else {
+            if code == 1 {
+                frames += 1
+            }
+            if code == 2 || code == 22 || code == 32 || code == 83 {
+                shapes += 1
+            }
+            let err = check_tag(code, body[pos..pos + length])
+            if err != "" {
+                return TagWalk { ok: false, code: err.clone(), frames: frames, shapes: shapes }
+            }
+            pos += length
+        }
+    }
+    TagWalk { ok: true, code: "", frames: frames, shapes: shapes }
 }
 
 fn swf_open(data: [u8]) -> SwMovie {
@@ -543,38 +695,9 @@ fn swf_open(data: [u8]) -> SwMovie {
     let rate_fixed = body[st.pos].to_u64() | (body[st.pos + 1].to_u64() << 8)
     let frame_count = body[st.pos + 2].to_u64() | (body[st.pos + 3].to_u64() << 8)
     st.pos += 4
-    let frames: u64 = 0
-    let shapes: u64 = 0
-    let done = false
-    while !done {
-        if st.pos + 2 > body.len() {
-            return sw_bad("swf-truncated")
-        }
-        let raw = body[st.pos].to_u64() | (body[st.pos + 1].to_u64() << 8)
-        let code = raw >> 6
-        let length = raw & 63
-        st.pos += 2
-        if length == 63 {
-            if st.pos + 4 > body.len() {
-                return sw_bad("swf-truncated")
-            }
-            length = body[st.pos].to_u64() | (body[st.pos + 1].to_u64() << 8) | (body[st.pos + 2].to_u64() << 16) | (body[st.pos + 3].to_u64() << 24)
-            st.pos += 4
-        }
-        if code == 0 {
-            done = true
-        } else {
-            if st.pos + length > body.len() {
-                return sw_bad("swf-truncated")
-            }
-            if code == 1 {
-                frames += 1
-            }
-            if code == 2 || code == 22 || code == 32 || code == 83 {
-                shapes += 1
-            }
-            st.pos += length
-        }
+    let tw = walk_tags(body, st.pos)
+    if !tw.ok {
+        return sw_bad(tw.code)
     }
     SwMovie {
         ok: true,
@@ -588,8 +711,8 @@ fn swf_open(data: [u8]) -> SwMovie {
         frame_count: frame_count,
         inflated: body.len(),
         bytes: n,
-        frames: frames,
-        shapes: shapes,
+        frames: tw.frames,
+        shapes: tw.shapes,
     }
 }
 
@@ -606,6 +729,21 @@ fn lib_inflate(input: [u8]) -> LibOut {
         _ => Vec.new()
     }
     LibOut { ok: got.len() > 0, len: got.len(), out: got }
+}
+
+fn lib_error(input: [u8]) -> str {
+    let name: str = try {
+        let _ = std.compress.deflate.inflate_zlib(input, std.compress.deflate.Options.default())?
+        "no-error"
+    } catch {
+        std.compress.deflate.Error.Malformed => "Malformed",
+        std.compress.deflate.Error.Truncated => "Truncated",
+        std.compress.deflate.Error.OutputTooLarge => "OutputTooLarge",
+        std.compress.deflate.Error.ChecksumMismatch => "ChecksumMismatch",
+        std.compress.deflate.Error.BlockLimit => "BlockLimit",
+        std.compress.deflate.Error.UnsupportedDictionary => "UnsupportedDictionary",
+    }
+    name
 }
 
 struct BitOut {
@@ -889,6 +1027,25 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     out.push("${status(s17)}      swf-body-too-large-is-refused                  ${sw_refusal(bomb)}\n")
     out.push("${status(s18)}      swf-truncated-body-is-refused                  ${sw_refusal(cut)}\n")
     out.push("${status(s19)}      swf-cws-std-deflate-reads-the-fixed-table      133 bytes equal the hand-written output\n")
+    let badb = swf_open(BAD_BODY_CWS)
+    let re = swf_open(READER_END_FWS)
+    let xt = swf_open(EXPORTS_TRUNC_FWS)
+    let xid = swf_open(EXPORTS_ID_FWS)
+    let xn = swf_open(EXPORTS_NAME_FWS)
+    let broken = zlib(CORRUPT, 1048576)
+    let lib_bad = lib_error(CORRUPT)
+    let s20 = !badb.ok && badb.kind == "swf-body-refused"
+    let s21 = !re.ok && re.kind == "reader-end"
+    let s22 = !xt.ok && xt.kind == "exports-truncated"
+    let s23 = !xid.ok && xid.kind == "exports-id-truncated"
+    let s24 = !xn.ok && xn.kind == "exports-name-unterminated"
+    let s25 = !broken.ok && lib_bad == "ChecksumMismatch"
+    out.push("${status(s20)}      swf-bad-body-is-refused                        ${sw_refusal(badb)}\n")
+    out.push("${status(s21)}      swf-reader-end-is-refused                      ${sw_refusal(re) }\n")
+    out.push("${status(s22)}      swf-exports-truncated-is-refused               ${sw_refusal(xt)}\n")
+    out.push("${status(s23)}      swf-exports-id-truncated-is-refused            ${sw_refusal(xid)}\n")
+    out.push("${status(s24)}      swf-exports-name-unterminated-is-refused       ${sw_refusal(xn)}\n")
+    out.push("${status(s25)}      swf-cws-std-deflate-refusal-is-named           ${lib_bad} answers ${broken.kind}\n")
     std.sys.Stdio.write_out(out)?
     0
 }
