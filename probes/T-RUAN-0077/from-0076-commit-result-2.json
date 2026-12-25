@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:8b881fabc0b95381608da0c4928939d7fc961ccab233f69fb168aec598dda3bf"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:540f62d781e12822a6f917cb74eb31a4c8a6ea1788eead7847b54282d0bf02a4|T-RUAN-0076 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 76bdbbd] Add check-in and commit receipts\n 4 files changed, 50 insertions(+)\n create mode 100644 probes/T-RUAN-0076/checkin-lifestream-marlowe-refusal.json\n create mode 100644 probes/T-RUAN-0076/checkin-lifestream-oriel-refusal.json\n create mode 100644 probes/T-RUAN-0076/commit-result.json\n create mode 100644 probes/T-RUAN-0076/push-result.json",
+    "stdout_digest": "blake3:a7ca0d329544f54bbd1b5e4563ed227d903055467b49c496283056f1aa279f43"
+  },
+  "head": "76bdbbd376a7aba55f6f40608601f2221e0b34c4",
+  "held": true,
+  "message_digest": "blake3:540f62d781e12822a6f917cb74eb31a4c8a6ea1788eead7847b54282d0bf02a4",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 4,
+  "ticket": "T-RUAN-0076 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "25da38e08c88170e40ee8c09ad5631e97d00b4cd0bd1b93057f04c2744555f0f signed by 2 distinct keys"
+}

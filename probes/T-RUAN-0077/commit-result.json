@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:52d56ba20a661781ae91192279427fa76094aebef0ad47d6fc7be881355e242f"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:1c2e141e418de1a277572d72f9f508a72257c98f52c85974865764a66c4d51fd|T-RUAN-0077 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 1197ef5] Add read-only doctor route for recover states\n 22 files changed, 518 insertions(+), 3 deletions(-)\n create mode 100644 probes/T-RUAN-0077/build-result.json\n create mode 100644 probes/T-RUAN-0077/candidate-marker.json\n create mode 100644 probes/T-RUAN-0077/doctor-absent.json\n create mode 100644 probes/T-RUAN-0077/doctor-clean.json\n create mode 100644 probes/T-RUAN-0077/doctor-cut.json\n create mode 100644 probes/T-RUAN-0077/doctor-finished.json\n create mode 100644 probes/T-RUAN-0077/gate-commit-message.json\n create mode 100644 probes/T-RUAN-0077/gate-runbook.json\n create mode 100644 probes/T-RUAN-0077/gate-ticket.json\n create mode 100644 probes/T-RUAN-0077/program-refresh-result.json\n create mode 100644 probes/T-RUAN-0077/proof-script.json\n create mode 100644 probes/T-RUAN-0077/readonly-absent.json\n create mode 100644 probes/T-RUAN-0077/readonly-clean.json\n create mode 100644 probes/T-RUAN-0077/readonly-cut.json\n create mode 100644 probes/T-RUAN-0077/readonly-finished.json\n create mode 100644 probes/T-RUAN-0077/refusal-out-of-scope.json\n create mode 100644 probes/T-RUAN-0077/refusal-path-unreachable.json\n create mode 100644 probes/T-RUAN-0077/refusal-ticket-missing.json\n create mode 100644 tickets/T-RUAN-0077.md",
+    "stdout_digest": "blake3:e98f7766c0a1ce4ef32c9da604231988be1a686fb5a8e24e608bc117c27b0e2f"
+  },
+  "head": "1197ef5271f2e8ea2b4a77d35698c1fc29353c00",
+  "held": true,
+  "message_digest": "blake3:1c2e141e418de1a277572d72f9f508a72257c98f52c85974865764a66c4d51fd",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 22,
+  "ticket": "T-RUAN-0077 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "ac68848e85f925902a690df280f69ea7e6217c3bac657ced8412018565dffa79 signed by 2 distinct keys"
+}
