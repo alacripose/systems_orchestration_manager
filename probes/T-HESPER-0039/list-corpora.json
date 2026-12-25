@@ -1,0 +1,15 @@
+{
+  "count": 1,
+  "digest": "blake3:fa98fcc58ee95ada7c814d1aceca039571ac4891e0c1e731a89095ef49d6e6b8",
+  "entries": [
+    {
+      "bytes": 5737,
+      "dir": false,
+      "name": "names.json"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\corpora",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

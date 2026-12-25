@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/posix-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/posix_port' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:416683417f94c6f77ac563c1b82a8823b8c8b28035db292f550c9cc58651a3e7",
+  "stdout": "ok: built hesper_posix_port.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-posix-port.exe\n",
+  "stdout_digest": "blake3:1ac05d29752d34430faaf42de173b7a78ab38cbb997f19f0ef4b4c31e5f0e349",
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

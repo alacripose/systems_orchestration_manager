@@ -1,0 +1,530 @@
+{
+  "count": 104,
+  "digest": "blake3:bac158afac0ffc79e93e8f24a7e5ab9b8dc1ab4176962bf3792e43ef31d74166",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "__pycache__"
+    },
+    {
+      "bytes": 2442,
+      "dir": false,
+      "name": "affect.py"
+    },
+    {
+      "bytes": 16173,
+      "dir": false,
+      "name": "app_package_probe.py"
+    },
+    {
+      "bytes": 10438,
+      "dir": false,
+      "name": "app_store.py"
+    },
+    {
+      "bytes": 5151,
+      "dir": false,
+      "name": "apply_kit_edits.py"
+    },
+    {
+      "bytes": 1507,
+      "dir": false,
+      "name": "apply_kit_edits_2.py"
+    },
+    {
+      "bytes": 1040,
+      "dir": false,
+      "name": "apply_kit_edits_3.py"
+    },
+    {
+      "bytes": 3715,
+      "dir": false,
+      "name": "apply_kit_edits_4.py"
+    },
+    {
+      "bytes": 1239,
+      "dir": false,
+      "name": "apply_kit_edits_5.py"
+    },
+    {
+      "bytes": 2651,
+      "dir": false,
+      "name": "apply_kit_edits_6.py"
+    },
+    {
+      "bytes": 7156,
+      "dir": false,
+      "name": "axis_star_presentation.py"
+    },
+    {
+      "bytes": 1725,
+      "dir": false,
+      "name": "bar_pin.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "bin"
+    },
+    {
+      "bytes": 2678,
+      "dir": false,
+      "name": "boot_timing.py"
+    },
+    {
+      "bytes": 2133,
+      "dir": false,
+      "name": "buffy_call_mcp.py"
+    },
+    {
+      "bytes": 4241,
+      "dir": false,
+      "name": "build_voice_baseline.py"
+    },
+    {
+      "bytes": 14939,
+      "dir": false,
+      "name": "call_client_gate.py"
+    },
+    {
+      "bytes": 3282,
+      "dir": false,
+      "name": "call_client_gate_ui.html"
+    },
+    {
+      "bytes": 13569,
+      "dir": false,
+      "name": "capacity_audit.py"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "capacity_ui"
+    },
+    {
+      "bytes": 18148,
+      "dir": false,
+      "name": "civilian_audit.py"
+    },
+    {
+      "bytes": 7355,
+      "dir": false,
+      "name": "civilian_audit_ui.html"
+    },
+    {
+      "bytes": 493,
+      "dir": false,
+      "name": "civilian_inventory.py"
+    },
+    {
+      "bytes": 5474,
+      "dir": false,
+      "name": "controls_audit.py"
+    },
+    {
+      "bytes": 5117,
+      "dir": false,
+      "name": "controls_coverage.py"
+    },
+    {
+      "bytes": 800,
+      "dir": false,
+      "name": "controls_sheet.py"
+    },
+    {
+      "bytes": 341,
+      "dir": false,
+      "name": "controls_write.py"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "cua_devkit"
+    },
+    {
+      "bytes": 87951,
+      "dir": false,
+      "name": "cua_devkit.zip"
+    },
+    {
+      "bytes": 21007,
+      "dir": false,
+      "name": "cua_gateway.py"
+    },
+    {
+      "bytes": 1936,
+      "dir": false,
+      "name": "debian_route_probe.py"
+    },
+    {
+      "bytes": 2182,
+      "dir": false,
+      "name": "debian_trust_cert.sh"
+    },
+    {
+      "bytes": 5681,
+      "dir": false,
+      "name": "desk_launcher.py"
+    },
+    {
+      "bytes": 5748,
+      "dir": false,
+      "name": "desk_signin.py"
+    },
+    {
+      "bytes": 4807,
+      "dir": false,
+      "name": "desk_tunnel.py"
+    },
+    {
+      "bytes": 14093,
+      "dir": false,
+      "name": "devkit_ratchet.py"
+    },
+    {
+      "bytes": 6351,
+      "dir": false,
+      "name": "dialin_call.py"
+    },
+    {
+      "bytes": 15321,
+      "dir": false,
+      "name": "dialin_driver.py"
+    },
+    {
+      "bytes": 3463,
+      "dir": false,
+      "name": "dialin_push.py"
+    },
+    {
+      "bytes": 9446,
+      "dir": false,
+      "name": "dialin_ring.py"
+    },
+    {
+      "bytes": 7353,
+      "dir": false,
+      "name": "external_agent.py"
+    },
+    {
+      "bytes": 10414,
+      "dir": false,
+      "name": "external_call_verify.py"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "family"
+    },
+    {
+      "bytes": 15966,
+      "dir": false,
+      "name": "family_failures.py"
+    },
+    {
+      "bytes": 1866,
+      "dir": false,
+      "name": "family_look.json"
+    },
+    {
+      "bytes": 22350,
+      "dir": false,
+      "name": "freshness.py"
+    },
+    {
+      "bytes": 90359,
+      "dir": false,
+      "name": "gate.py"
+    },
+    {
+      "bytes": 3689,
+      "dir": false,
+      "name": "handoff_brief.py"
+    },
+    {
+      "bytes": 7215,
+      "dir": false,
+      "name": "handoff_to_debian.py"
+    },
+    {
+      "bytes": 13214,
+      "dir": false,
+      "name": "hangup_probe.py"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "hermetic"
+    },
+    {
+      "bytes": 3850,
+      "dir": false,
+      "name": "install_desk_launcher.ps1"
+    },
+    {
+      "bytes": 6198,
+      "dir": false,
+      "name": "kit_axis_act.py"
+    },
+    {
+      "bytes": 691,
+      "dir": false,
+      "name": "kit_carry.py"
+    },
+    {
+      "bytes": 2186,
+      "dir": false,
+      "name": "kit_sync.py"
+    },
+    {
+      "bytes": 2683,
+      "dir": false,
+      "name": "kit_write.py"
+    },
+    {
+      "bytes": 28938,
+      "dir": false,
+      "name": "landing.py"
+    },
+    {
+      "bytes": 2508,
+      "dir": false,
+      "name": "landing_project.py"
+    },
+    {
+      "bytes": 5684,
+      "dir": false,
+      "name": "landing_project_render.py"
+    },
+    {
+      "bytes": 2362,
+      "dir": false,
+      "name": "landing_project_style.py"
+    },
+    {
+      "bytes": 5020,
+      "dir": false,
+      "name": "landing_publish.py"
+    },
+    {
+      "bytes": 1288,
+      "dir": false,
+      "name": "mic_listen.ps1"
+    },
+    {
+      "bytes": 9628,
+      "dir": false,
+      "name": "mic_whisper.py"
+    },
+    {
+      "bytes": 6951,
+      "dir": false,
+      "name": "misalignment.py"
+    },
+    {
+      "bytes": 6241,
+      "dir": false,
+      "name": "piper_corpus.py"
+    },
+    {
+      "bytes": 4724,
+      "dir": false,
+      "name": "popit_bridge.py"
+    },
+    {
+      "bytes": 4964,
+      "dir": false,
+      "name": "popit_desk_admission.py"
+    },
+    {
+      "bytes": 8323,
+      "dir": false,
+      "name": "popit_package_facts.py"
+    },
+    {
+      "bytes": 6832,
+      "dir": false,
+      "name": "presence_vector.py"
+    },
+    {
+      "bytes": 2872,
+      "dir": false,
+      "name": "probe_tray.ps1"
+    },
+    {
+      "bytes": 46310,
+      "dir": false,
+      "name": "prose_family.py"
+    },
+    {
+      "bytes": 2607,
+      "dir": false,
+      "name": "record_debian_drive.py"
+    },
+    {
+      "bytes": 2539,
+      "dir": false,
+      "name": "record_driver_display_adapter.py"
+    },
+    {
+      "bytes": 2684,
+      "dir": false,
+      "name": "record_handoff.py"
+    },
+    {
+      "bytes": 7601,
+      "dir": false,
+      "name": "record_handoff_message.py"
+    },
+    {
+      "bytes": 2879,
+      "dir": false,
+      "name": "record_handoff_order_note.py"
+    },
+    {
+      "bytes": 2188,
+      "dir": false,
+      "name": "record_inventory_pass.py"
+    },
+    {
+      "bytes": 3076,
+      "dir": false,
+      "name": "record_surface_incident.py"
+    },
+    {
+      "bytes": 6402,
+      "dir": false,
+      "name": "record_vnc_access.py"
+    },
+    {
+      "bytes": 2755,
+      "dir": false,
+      "name": "record_vnc_session.py"
+    },
+    {
+      "bytes": 9101,
+      "dir": false,
+      "name": "redact_paths.py"
+    },
+    {
+      "bytes": 1850,
+      "dir": false,
+      "name": "remote_http.py"
+    },
+    {
+      "bytes": 5274,
+      "dir": false,
+      "name": "render_probe.py"
+    },
+    {
+      "bytes": 2511,
+      "dir": false,
+      "name": "restart_desk.ps1"
+    },
+    {
+      "bytes": 1907,
+      "dir": false,
+      "name": "run_checks_hermetic.py"
+    },
+    {
+      "bytes": 5051,
+      "dir": false,
+      "name": "run_popit_issue_codemode.py"
+    },
+    {
+      "bytes": 856,
+      "dir": false,
+      "name": "sapi_wav.ps1"
+    },
+    {
+      "bytes": 17109,
+      "dir": false,
+      "name": "secrets_gate.py"
+    },
+    {
+      "bytes": 13326,
+      "dir": false,
+      "name": "session_archive_probe.py"
+    },
+    {
+      "bytes": 4700,
+      "dir": false,
+      "name": "supervise_toast.py"
+    },
+    {
+      "bytes": 1908,
+      "dir": false,
+      "name": "test_app_store_window.py"
+    },
+    {
+      "bytes": 2028,
+      "dir": false,
+      "name": "test_civilian_surface.py"
+    },
+    {
+      "bytes": 4285,
+      "dir": false,
+      "name": "test_dialin_voice_engine.py"
+    },
+    {
+      "bytes": 10693,
+      "dir": false,
+      "name": "test_dialin_witness.py"
+    },
+    {
+      "bytes": 9682,
+      "dir": false,
+      "name": "test_family_security.py"
+    },
+    {
+      "bytes": 442,
+      "dir": false,
+      "name": "test_live_surface.py"
+    },
+    {
+      "bytes": 2903,
+      "dir": false,
+      "name": "test_refusal_window.py"
+    },
+    {
+      "bytes": 3745,
+      "dir": false,
+      "name": "test_spectrogram_voice.py"
+    },
+    {
+      "bytes": 31088,
+      "dir": false,
+      "name": "toast_probe.py"
+    },
+    {
+      "bytes": 13750,
+      "dir": false,
+      "name": "tone_probe.py"
+    },
+    {
+      "bytes": 1750,
+      "dir": false,
+      "name": "transcribe_wav.py"
+    },
+    {
+      "bytes": 7528,
+      "dir": false,
+      "name": "ui_audit_kit.py"
+    },
+    {
+      "bytes": 6770,
+      "dir": false,
+      "name": "voice_replacement_selftest.py"
+    },
+    {
+      "bytes": 16784,
+      "dir": false,
+      "name": "window_audit.py"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\tools",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

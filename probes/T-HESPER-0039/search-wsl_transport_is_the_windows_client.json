@@ -1,0 +1,39 @@
+{
+  "complete": false,
+  "count": 1,
+  "coverage": [
+    "skipped-by-size:49",
+    "skipped-by-extension:1631",
+    "unreadable:321"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:6dd37676c27cc6385e1e3aeb4f49247763f487441a19946b5ccb6317924c0d07",
+  "finished": false,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 22,
+      "path": "F:\\Documents\\popit-shell\\posix_port.py",
+      "text": "stdout=b\"\" if binary else \"\", stderr=f\"{module}: wsl-transport-is-the-windows-client\","
+    }
+  ],
+  "limit": 200,
+  "limits": [
+    "time"
+  ],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "wsl-transport-is-the-windows-client",
+  "refusal": null,
+  "returned": 1,
+  "root": "F:\\Documents\\popit-shell",
+  "seconds": 9.876,
+  "skipped_by_extension": 1631,
+  "skipped_by_size": 49,
+  "skipped_unreadable": 321,
+  "stopped_by": "time",
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell",
+  "truncated": true,
+  "visited_entries": 4273
+}

@@ -1,0 +1,138 @@
+{
+  "complete": false,
+  "count": 21,
+  "coverage": [
+    "skipped-by-size:30",
+    "skipped-by-extension:432"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:1552af244a2c6c7bcfe9e0a7c9dcfe437bf19ad39367fdd0ee0a97da4d5ae133",
+  "finished": false,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; ala-system</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">F:\\Documents\\ala-system<"
+    },
+    {
+      "line": 1751,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${passed ? 'ok ' : 'FAIL'}] ${id.padEnd(28)} ${expectation}\\\\n\""
+    },
+    {
+      "line": 1940,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"${entry.collection.padEnd(18)} ${String(entry.documents).padStart(7)} document(s)\""
+    },
+    {
+      "line": 3508,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${claim.outcome.padEnd(13)}] ${(claim.level ?? '—').padEnd(18)} ${claim.text}\""
+    },
+    {
+      "line": 3515,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${claim.outcome.padEnd(13)}] ${(claim.level ?? '—').padEnd(18)} ${claim.text}\""
+    },
+    {
+      "line": 3522,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${claim.outcome.padEnd(13)}] ${(claim.level ?? '—').padEnd(18)} ${claim.text}\""
+    },
+    {
+      "line": 3683,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${glyph}] ${manifest.sourceId.padEnd(26)} ${manifest.acquisitionMode.padEnd(12)}\""
+    },
+    {
+      "line": 3746,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${project.outcome.padEnd(13)}] ${project.name} ${project.artifacts} artifact(s)\""
+    },
+    {
+      "line": 17495,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${passed ? 'ok ' : 'FAIL'}] ${id.padEnd(28)} ${expectation}\\\\n\","
+    },
+    {
+      "line": 17864,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${marker}] ${item.collection.padEnd(18)} ${item.detail}\\\\n\","
+    },
+    {
+      "line": 17878,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \".padEnd( 34, )} ${item.detail}\\\\n\","
+    },
+    {
+      "line": 17961,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${glyph}] ${check.id.padEnd(34)} ${check.detail}\\\\n\","
+    },
+    {
+      "line": 17977,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"${entry.collection.padEnd(18)} ${String(entry.documents).padStart(7)} document(s)\","
+    },
+    {
+      "line": 19643,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${claim.outcome.padEnd(13)}] ${(claim.level ?? '—').padEnd(18)} ${claim.text}\","
+    },
+    {
+      "line": 19875,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${glyph}] ${manifest.sourceId.padEnd(26)} ${manifest.acquisitionMode.padEnd(12)}\","
+    },
+    {
+      "line": 19948,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\ala-system\\inventory.json",
+      "text": "\"text\": \"[${project.outcome.padEnd(13)}] ${project.name} ${project.artifacts} artifact(s)\","
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; dl-enclave</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">~\\Documents\\dl-enclave</"
+    },
+    {
+      "line": 1845,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"${String(wish.kind).padEnd(9)} ${String(wish.state).padEnd(9)} ${wish.target}\""
+    },
+    {
+      "line": 20841,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\dl-enclave\\inventory.json",
+      "text": "\"text\": \"${String(wish.kind).padEnd(9)} ${String(wish.state).padEnd(9)} ${wish.target}\","
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure-shell\\index.html",
+      "text": "<header><h1><span class=\"mark\">&#9671;</span> prose &middot; secure-shell</h1></header><main><nav><a href=\"/api/toast/prose/doc/../index.html\">family index</a><span class=\"mono\">~\\Documents\\secure-she"
+    },
+    {
+      "line": 12233,
+      "path": "F:\\Documents\\popit-shell\\docs\\prose\\secure-shell\\inventory.json",
+      "text": "\"text\": \"${tag} ${row.gate.padEnd(20)} ${row.subject}\\\\n ${row.why}\\\\n\","
+    }
+  ],
+  "limit": 200,
+  "limits": [
+    "time"
+  ],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "padEnd",
+  "refusal": null,
+  "returned": 21,
+  "root": "F:\\Documents\\popit-shell",
+  "seconds": 9.719,
+  "skipped_by_extension": 432,
+  "skipped_by_size": 30,
+  "skipped_unreadable": 0,
+  "stopped_by": "time",
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell",
+  "truncated": true,
+  "visited_entries": 1128
+}

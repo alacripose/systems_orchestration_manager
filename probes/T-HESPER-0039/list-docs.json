@@ -1,0 +1,115 @@
+{
+  "count": 21,
+  "digest": "blake3:3b485a40216e67d65c3222c558cd293b9895749cb2d95aaad193966ff477ea1d",
+  "entries": [
+    {
+      "bytes": 13340,
+      "dir": false,
+      "name": "app-packages.md"
+    },
+    {
+      "bytes": 2912,
+      "dir": false,
+      "name": "app-store.json"
+    },
+    {
+      "bytes": 4331,
+      "dir": false,
+      "name": "civilians-contracts.md"
+    },
+    {
+      "bytes": 6321,
+      "dir": false,
+      "name": "civilians-from-openlock-brief.md"
+    },
+    {
+      "bytes": 9301,
+      "dir": false,
+      "name": "civilians.md"
+    },
+    {
+      "bytes": 13916,
+      "dir": false,
+      "name": "contour.js"
+    },
+    {
+      "bytes": 1510,
+      "dir": false,
+      "name": "contour.json"
+    },
+    {
+      "bytes": 10721,
+      "dir": false,
+      "name": "external-agents.md"
+    },
+    {
+      "bytes": 18995,
+      "dir": false,
+      "name": "family-development-policy.md"
+    },
+    {
+      "bytes": 9700,
+      "dir": false,
+      "name": "family-failures.md"
+    },
+    {
+      "bytes": 3921,
+      "dir": false,
+      "name": "family-look.md"
+    },
+    {
+      "bytes": 322708,
+      "dir": false,
+      "name": "hero.png"
+    },
+    {
+      "bytes": 12016,
+      "dir": false,
+      "name": "index.html"
+    },
+    {
+      "bytes": 1373,
+      "dir": false,
+      "name": "landing-copy.json"
+    },
+    {
+      "bytes": 1604,
+      "dir": false,
+      "name": "landing-projects.md"
+    },
+    {
+      "bytes": 8740,
+      "dir": false,
+      "name": "phone-commons.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prose"
+    },
+    {
+      "bytes": 3596,
+      "dir": false,
+      "name": "prose-parked-sweep.json"
+    },
+    {
+      "bytes": 66066,
+      "dir": false,
+      "name": "prose-planner-items.json"
+    },
+    {
+      "bytes": 2525,
+      "dir": false,
+      "name": "prose-ratchet-status.json"
+    },
+    {
+      "bytes": 1656,
+      "dir": false,
+      "name": "sw.js"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\docs",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}
