@@ -396,10 +396,10 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 69] = [
+      const ARM_NAMES: [&str; 70] = [
     "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
-    "index-drop", "index-reset", "issue", "issue-comment", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
+    "index-drop", "index-reset", "issue", "issue-comment", "issue-comment-check", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "read", "record", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
@@ -489,7 +489,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 69] = [
+      const VERBS: [&str; 70] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -514,6 +514,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "ticket",
     "issue",
     "issue-comment",
+    "issue-comment-check",
     "server",
     "scope",
 ];
@@ -1008,6 +1009,7 @@ fn git_paths(worktree: &str, args: &[&str]) -> Vec<String> {
 // is measured only for a flag it names, so this cannot quietly narrow a route that has not been read here.
 const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("read", &["--path", "--ticket", "--raw", "--life", "--offset", "--limit"]),
+    ("issue-comment-check", &["--store", "--repo", "--issue", "--body", "--ticket", "--step", "--claim-token", "--comment-id", "--url"]),
     ("list", &["--path", "--ticket", "--raw"]),
     ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
 ];
@@ -1660,6 +1662,40 @@ fn main() {
                 }
             }
             let answer = verbs::issue_comment(&repo, &issue, &body, &ticket, &proof);
+            println!("{}", answer);
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("issue-comment-check") => {
+            // The route self-check against a throwaway store: claim, read back, refuse a repeat, complete.
+            let mut store = String::new();
+            let mut repo = String::new();
+            let mut issue = String::new();
+            let mut body = String::new();
+            let mut ticket = String::new();
+            let mut step = String::new();
+            let mut claim_token = String::new();
+            let mut comment_id: u64 = 1;
+            let mut url = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--store" => store = rest.next().cloned().unwrap_or_default(),
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--issue" => issue = rest.next().cloned().unwrap_or_default(),
+                    "--body" => body = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--step" => step = rest.next().cloned().unwrap_or_default(),
+                    "--claim-token" => claim_token = rest.next().cloned().unwrap_or_default(),
+                    "--comment-id" => comment_id = rest.next().and_then(|value| value.parse().ok()).unwrap_or(1),
+                    "--url" => url = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("issue-comment-check: unknown option {other}");
+                        eprintln!("usage: devkit-example issue-comment-check --store <throwaway.json> --repo <owner/name> --issue <number> --body <file> --ticket <id> [--step claim|verify|complete|all] [--claim-token <token>] [--comment-id <n>] [--url <url>]");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = verbs::issue_comment_check(&store, &repo, &issue, &body, &ticket, &step, &claim_token, comment_id, &url);
             println!("{}", answer);
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }

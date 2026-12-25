@@ -96,3 +96,9 @@ This rehearsal used the earlier candidate `blake3:b1c2f02f3f70363ca43516a8db3699
 | Rollback result | `held` true, installed `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`, previous `blake3:b1c2f02f3f70363ca43516a8db36992c640107f76816a96dad9fafa1ae851efb` |
 | Rollback result file | `probes/T-RUAN-0064/rehearsal-rollback-result.json`, digest `blake3:7a48e4e6ac6e96aca163d1aaa0bf46dddcf9fcf5834a9ca61b237543a4ea9345` |
 | Live door after rehearsal | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
+## Six: newest candidate
+
+The newest candidate is `blake3:7a5188716ff5ef1df2f5b418a5b8cf63b5a306cbafe0d4d747a12b1236569001`. It supersedes candidate `blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5`, which stays listed as the earlier candidate. Candidate `blake3:a2cd8b01faebe039e9d88bf83ed6516c3844e67cc0b7078bb451f76bb2da3e0e` stays listed as superseded.
+
+The marker for the newest candidate sits at `probes/T-RUAN-0074/candidate-check-marker.json` with digest `blake3:8fb61afb6f60ae6bc4f77fc0923780648c5a6b97488d8cfcce0f5e70928d4ce7`. Ala still holds the swap word.
+The `T-RUAN-0074` ticket carries the self-check and comment receipts.

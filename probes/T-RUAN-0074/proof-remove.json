@@ -1,0 +1,12 @@
+{
+  "claim": "remove|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\src\\main.rs|blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262|T-RUAN-0074 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "digest": "e5283c609775c8ee7b0f00132cb7b6fe75af98a823b57a2d610c0ece71e074b6",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "3dc9f8686c7cfc49e8ae7f4ba677b2a9cb856086755909f54ce5619f9c515c9bbe36158ec7fda835cf0a7f1b9d1fef7ace75a3511357efdd4e85952dcac3f30b",
+    "6da81d068cd542584dc3db2bb46d24c723921bc367aae561dcf95cd4071f35521fdbdd6ad1674b720eb1b49f2df0c05262c4e64af632b17319e2bf475d1c1408"
+  ]
+}

@@ -7,6 +7,28 @@
       "repo": "alacripose/systems_orchestration_manager",
       "ticket": "T-RUAN-0072 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
       "url": "https://github.com/alacripose/systems_orchestration_manager/issues/171#issuecomment-8061724703"
+    },
+    {
+      "body_digest": "blake3:be6e49f34a4205461c3f2ba526a3991a3b68153f7f75d64b53ac559094e470da",
+      "claim_token": "claim-f8a2e2bdff15e36e2f0bcc8a925a4436",
+      "claimed_at": "2026-12-25T10:17:26Z",
+      "comment_id": 8063288749,
+      "issue": "173",
+      "repo": "alacripose/systems_orchestration_manager",
+      "status": "done",
+      "ticket": "T-RUAN-0074 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+      "url": "https://github.com/alacripose/systems_orchestration_manager/issues/173#issuecomment-8063288749"
+    },
+    {
+      "body_digest": "blake3:4365ed6aa827a114049f00c3384f5b439890ebb609fdb8a06487f734dd8d0e57",
+      "claim_token": "claim-5553e94cc304a1266dda787ff22e0c04",
+      "claimed_at": "2026-12-25T10:17:27Z",
+      "comment_id": 8063289073,
+      "issue": "174",
+      "repo": "alacripose/systems_orchestration_manager",
+      "status": "done",
+      "ticket": "T-RUAN-0074 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+      "url": "https://github.com/alacripose/systems_orchestration_manager/issues/174#issuecomment-8063289073"
     }
   ],
   "schema": "popit.devkit-issue-comments/1"

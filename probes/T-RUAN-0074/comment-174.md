@@ -1,0 +1,1 @@
+Closing line: the store readback and the fresh-process refusal sit in the probe folder. Evidence still owed is the W57 copy of the commit and push receipts for this ticket. The live door swap waits for Ala's word, so this issue stays open.
