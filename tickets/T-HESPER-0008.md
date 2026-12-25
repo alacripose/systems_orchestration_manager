@@ -397,3 +397,31 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | prove-write `ticket-window-absent` once, load `untyped_literal` once, hash `hash-unreadable` once, Marlowe and Oriel `lifestream-not-answering` |
+
+
+## Exact 90 degree clockwise rotation and rotated PNG file (2026-12-25)
+
+T-HESPER-0020 states one fixed 90 degree clockwise matrix: source `(x, y)` goes to destination `(height - 1 - y, x)`. the destination pixel `(dx, dy)` reads source `(dy, height - 1 - dx)`, with whole-number mapping at pixel centres and no averaging. T-HESPER-0020 extends `lives/hesper/tree/blood/inflate/main.blood` to `101401` bytes, digest `blake3:742669c8e6c9c6522416c1ffc5292ffab8b39213d4b57e43b26efd13657fcd92`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `500736` bytes, digest `blake3:1a9cfccff96419561804971460375be617c09cd308b2cfc9d015f7b43dfea72a`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all fifty-six rows, exit 0. The capture `probes/T-HESPER-0020/blood-run-capture.txt` is `6469` bytes, digest `blake3:765346176de2862faba57d3e098fa3dcc0c5dd935b385b44ada6669b4d2980c4`. Every row starts `held`. The first fifty-two rows are unchanged. The four new rows are:
+
+`held rotate-four-times-returns-original four rotations equal original bytes true, 307200 of 307200 bytes, one rotation 307200 bytes`
+
+`held hard-pixel-half-coverage-after-rotation coverage 19119/81920 at 50,50 maps to 189,50 pixel [59, 46, 34, 255]`
+
+`held rotated-frame-has-no-holes non-background before 25200, after 25200, inverse-map mismatches 0, background [16, 24, 32, 255]`
+
+`held rotated-png-encodes-and-decodes 307608 bytes, sha256 873ba7fec7f7e497b6b9e46bb21f1d3d5cdb8d130252d20c04dd63ed783aaf34, 240x320 decoded, 307200 of 307200 bytes equal, pixel [220, 60, 60, 255] at 100,100, filters 0/2/315/0/3`
+
+The Blood program writes `probes/T-HESPER-0020/cell-frame-rotated.png`, `307608` bytes, BLAKE3 `blake3:491138feed41f4b6322ea1b55f82100fbcf50ac18790fe9ce14e08aa275e5d12`, SHA-256 `873ba7fec7f7e497b6b9e46bb21f1d3d5cdb8d130252d20c04dd63ed783aaf34`, and reads it back with the eight signature bytes, all three chunk CRCs and 307200 of 307200 equal bytes. The decoded pixel at 100,100 is [220, 60, 60, 255]. The independent Node parse matches the rotation byte for byte and confirms four rotations return the original frame. The first run printed one FAILED row because the hard-pixel check expected x=49. the canvas is 320 by 240, so the matrix maps 50,50 to 189,50, and the corrected rerun held all 56 rows. The PNG writer still uses stored DEFLATE blocks. fixed or dynamic blocks are a later ticket and are not started here.
+
+Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-rotation.jsonl` records the head. Refusals this turn: Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
+
+| Item | Value |
+|---|---|
+| Ticket for the rotation slice | `T-HESPER-0020` |
+| Code commit | `PENDING` |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-rotation.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | Marlowe and Oriel `lifestream-not-answering` |
