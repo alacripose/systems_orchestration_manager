@@ -3362,6 +3362,417 @@ fn png_encode_matches(width: u64, height: u64, rgba: [u8], tokens: LzTokens) -> 
     png_with_zlib(width, height, zl)
 }
 
+
+const MATCH_MAX_LAZY: u64 = 32
+const MATCH_TOO_FAR: u64 = 4096
+
+struct LazyStats {
+    lazy_ties: u64
+    lazy_replaces: u64
+    lazy_suppressed: u64
+    guard_drops: u64
+    first_change_pos: u64
+    first_change_pending: u64
+    first_change_new: u64
+    first_change_dist: u64
+    last_tie_len: u64
+    last_tie_dist: u64
+}
+
+struct LazyOut {
+    tok: LzTokens
+    stats: LazyStats
+}
+
+fn find_matches_lazy(data: [u8]) -> LazyOut {
+    let head = zeros_vec(32768)
+    let prev = zeros_vec(data.len())
+    let kind = Vec.new()
+    let a = Vec.new()
+    let b = Vec.new()
+    let matches: u64 = 0
+    let literals: u64 = 0
+    let chain_steps: u64 = 0
+    let chain_cuts: u64 = 0
+    let max_match_len: u64 = 0
+    let last_len: u64 = 0
+    let last_dist: u64 = 0
+    let covered: u64 = 0
+    let bad_bounds: u64 = 0
+    let last_match_len: u64 = 0
+    let last_match_dist: u64 = 0
+    let lazy_ties: u64 = 0
+    let lazy_replaces: u64 = 0
+    let lazy_suppressed: u64 = 0
+    let guard_drops: u64 = 0
+    let first_change_pos: u64 = 0
+    let first_change_pending: u64 = 0
+    let first_change_new: u64 = 0
+    let first_change_dist: u64 = 0
+    let last_tie_len: u64 = 0
+    let last_tie_dist: u64 = 0
+    let pending = false
+    let pend_pos: u64 = 0
+    let pend_len: u64 = 0
+    let pend_dist: u64 = 0
+    let i: u64 = 0
+    while i < data.len() {
+        if pending && pend_len >= MATCH_MAX_LAZY {
+            lazy_suppressed += 1
+            kind.push(1)
+            a.push(pend_len)
+            b.push(pend_dist)
+            matches += 1
+            covered += pend_len
+            if pend_len > max_match_len {
+                max_match_len = pend_len
+            }
+            last_match_len = pend_len
+            last_match_dist = pend_dist
+            last_len = pend_len
+            if pend_len < 3 || pend_len > 258 || pend_dist < 1 || pend_dist > 32768 {
+                bad_bounds += 1
+            }
+            let k = pend_pos + 1
+            let stop = pend_pos + pend_len
+            while k < stop && k + 2 < data.len() {
+                let hk = match_hash(data, k)
+                prev.items.set(k, head[hk])
+                head.items.set(hk, k + 1)
+                k += 1
+            }
+            i = pend_pos + pend_len
+            pending = false
+        } else {
+            let cur_len: u64 = 2
+            let cur_dist: u64 = 0
+            if i + 2 < data.len() {
+                let h = match_hash(data, i)
+                prev.items.set(i, head[h])
+                head.items.set(h, i + 1)
+                let max_len = if data.len() - i > 258 { 258 } else { data.len() - i }
+                let best_len: u64 = 2
+                let best_dist: u64 = 0
+                let chain_limit = MATCH_MAX_CHAIN
+                if last_len >= MATCH_GOOD {
+                    chain_limit = MATCH_MAX_CHAIN / 4
+                    chain_cuts += 1
+                }
+                let steps: u64 = 0
+                let cand_plus = prev[i]
+                let searching = true
+                while searching && cand_plus != 0 && steps < chain_limit && best_len < max_len {
+                    steps += 1
+                    let pos = cand_plus - 1
+                    let dist = i - pos
+                    if dist > 32768 {
+                        searching = false
+                    } else {
+                        if data[pos + best_len] == data[i + best_len] {
+                            let l: u64 = 0
+                            while l < max_len && data[pos + l] == data[i + l] {
+                                l += 1
+                            }
+                            if l >= 3 && l > best_len {
+                                best_len = l
+                                best_dist = dist
+                            }
+                        }
+                        if best_len >= MATCH_NICE {
+                            searching = false
+                        } else {
+                            cand_plus = prev[pos]
+                        }
+                    }
+                }
+                chain_steps += steps
+                if best_len >= 3 {
+                    if best_len == 3 && best_dist > MATCH_TOO_FAR {
+                        guard_drops += 1
+                    } else {
+                        cur_len = best_len
+                        cur_dist = best_dist
+                    }
+                }
+            }
+            if pending {
+                if cur_len >= 3 && cur_len == pend_len {
+                    lazy_ties += 1
+                    last_tie_len = cur_len
+                    last_tie_dist = cur_dist
+                }
+                if cur_len > pend_len {
+                    kind.push(0)
+                    a.push(data[pend_pos].to_u64())
+                    b.push(0)
+                    literals += 1
+                    covered += 1
+                    last_len = 0
+                    lazy_replaces += 1
+                    if first_change_new == 0 {
+                        first_change_pos = pend_pos
+                        first_change_pending = pend_len
+                        first_change_new = cur_len
+                        first_change_dist = cur_dist
+                    }
+                    pend_pos = i
+                    pend_len = cur_len
+                    pend_dist = cur_dist
+                    i += 1
+                } else {
+                    kind.push(1)
+                    a.push(pend_len)
+                    b.push(pend_dist)
+                    matches += 1
+                    covered += pend_len
+                    if pend_len > max_match_len {
+                        max_match_len = pend_len
+                    }
+                    last_match_len = pend_len
+                    last_match_dist = pend_dist
+                    last_len = pend_len
+                    if pend_len < 3 || pend_len > 258 || pend_dist < 1 || pend_dist > 32768 {
+                        bad_bounds += 1
+                    }
+                    let k = i + 1
+                    let stop = pend_pos + pend_len
+                    while k < stop && k + 2 < data.len() {
+                        let hk = match_hash(data, k)
+                        prev.items.set(k, head[hk])
+                        head.items.set(hk, k + 1)
+                        k += 1
+                    }
+                    i = pend_pos + pend_len
+                    pending = false
+                }
+            } else {
+                if cur_len >= 3 {
+                    pending = true
+                    pend_pos = i
+                    pend_len = cur_len
+                    pend_dist = cur_dist
+                    i += 1
+                } else {
+                    kind.push(0)
+                    a.push(data[i].to_u64())
+                    b.push(0)
+                    literals += 1
+                    covered += 1
+                    last_len = 0
+                    i += 1
+                }
+            }
+        }
+    }
+    let tok = LzTokens {
+        kind: kind, a: a, b: b,
+        matches: matches, literals: literals,
+        chain_steps: chain_steps, chain_cuts: chain_cuts,
+        max_match_len: max_match_len,
+        last_len: last_match_len, last_dist: last_match_dist,
+        covered: covered, bad_bounds: bad_bounds
+    }
+    let stats = LazyStats {
+        lazy_ties: lazy_ties, lazy_replaces: lazy_replaces,
+        lazy_suppressed: lazy_suppressed, guard_drops: guard_drops,
+        first_change_pos: first_change_pos, first_change_pending: first_change_pending,
+        first_change_new: first_change_new, first_change_dist: first_change_dist,
+        last_tie_len: last_tie_len, last_tie_dist: last_tie_dist
+    }
+    LazyOut { tok: tok, stats: stats }
+}
+
+fn lazy_zlib(data: [u8]) -> Vec<u8> {
+    let lo = find_matches_lazy(data)
+    dynamic_match_zlib(data, lo.tok)
+}
+
+fn fuzz_rand_next(s: u64) -> u64 {
+    (s * 1664525 + 1013904223) & 4294967295
+}
+
+fn push_u32(mut buf: Vec<u8>, v: u64) {
+    buf.push((v & 255).to_u8())
+    buf.push(((v >> 8) & 255).to_u8())
+    buf.push(((v >> 16) & 255).to_u8())
+    buf.push(((v >> 24) & 255).to_u8())
+}
+
+fn push_blob(mut buf: Vec<u8>, data: [u8]) {
+    let i: u64 = 0
+    while i < data.len() {
+        buf.push(data[i])
+        i += 1
+    }
+}
+
+fn copy_bytes(data: [u8]) -> Vec<u8> {
+    let v: Vec<u8> = Vec.new()
+    let i: u64 = 0
+    while i < data.len() {
+        v.push(data[i])
+        i += 1
+    }
+    v
+}
+
+struct FuzzPack {
+    bytes: Vec<u8>
+    count: u64
+    self_held: u64
+    len0: bool
+    len1: bool
+    len2: bool
+    len3: bool
+    repeat_ok: bool
+}
+
+struct FuzzBad {
+    bytes: Vec<u8>
+    count: u64
+}
+
+fn fuzz_valid_pack() -> FuzzPack {
+    let buf: Vec<u8> = Vec.new()
+    buf.push('H')
+    buf.push('S')
+    buf.push('L')
+    buf.push('Z')
+    buf.push('1')
+    push_u32(mut buf, 205)
+    let seed: u64 = 123456789
+    let count: u64 = 0
+    let self_held: u64 = 0
+    let len0 = false
+    let len1 = false
+    let len2 = false
+    let len3 = false
+    let repeat_ok = false
+    let idx: u64 = 0
+    while idx < 205 {
+        let raw: Vec<u8> = Vec.new()
+        if idx == 0 {
+            len0 = true
+        } else if idx == 1 {
+            len1 = true
+            seed = fuzz_rand_next(seed)
+            raw.push(((seed >> 16) & 255).to_u8())
+        } else if idx == 2 {
+            len2 = true
+            let j: u64 = 0
+            while j < 2 {
+                seed = fuzz_rand_next(seed)
+                raw.push(((seed >> 16) & 255).to_u8())
+                j += 1
+            }
+        } else if idx == 3 {
+            len3 = true
+            let j: u64 = 0
+            while j < 3 {
+                seed = fuzz_rand_next(seed)
+                raw.push(((seed >> 16) & 255).to_u8())
+                j += 1
+            }
+        } else if idx == 4 {
+            let j: u64 = 0
+            while j < 512 {
+                raw.push(90)
+                j += 1
+            }
+            repeat_ok = raw.len() == 512
+        } else {
+            seed = fuzz_rand_next(seed)
+            let n = (seed >> 8) % 1025
+            let j: u64 = 0
+            while j < n {
+                seed = fuzz_rand_next(seed)
+                raw.push(((seed >> 16) & 255).to_u8())
+                j += 1
+            }
+        }
+        let lo = find_matches_lazy(raw)
+        let z = dynamic_match_zlib(raw, lo.tok)
+        let dec = zlib(z, 1048576)
+        if dec.ok && same(dec.out, raw) {
+            self_held += 1
+        }
+        push_u32(mut buf, raw.len())
+        push_u32(mut buf, z.len())
+        push_blob(mut buf, raw)
+        push_blob(mut buf, z)
+        count += 1
+        idx += 1
+    }
+    FuzzPack {
+        bytes: buf, count: count, self_held: self_held,
+        len0: len0, len1: len1, len2: len2, len3: len3, repeat_ok: repeat_ok
+    }
+}
+
+fn fuzz_bad_pack() -> FuzzBad {
+    let buf: Vec<u8> = Vec.new()
+    buf.push('H')
+    buf.push('S')
+    buf.push('B')
+    buf.push('Z')
+    buf.push('1')
+    push_u32(mut buf, 26)
+    let baseData = b"abcabcabcabcabcabcabcabc"
+    let base = lazy_zlib(baseData)
+    let k: u64 = 0
+    while k < 16 {
+        let t: Vec<u8> = Vec.new()
+        let j: u64 = 0
+        let lim = if k > base.len() { base.len() } else { k }
+        while j < lim {
+            t.push(base[j])
+            j += 1
+        }
+        push_u32(mut buf, t.len())
+        push_blob(mut buf, t)
+        k += 1
+    }
+    let t16: Vec<u8> = Vec.new()
+    let j16: u64 = 0
+    while j16 + 1 < base.len() {
+        t16.push(base[j16])
+        j16 += 1
+    }
+    push_u32(mut buf, t16.len())
+    push_blob(mut buf, t16)
+    let f: u64 = 0
+    while f < 4 {
+        let z = copy_bytes(base)
+        let at = base.len() - 1 - f
+        z.items.set(at, (z[at].to_u64() ^ 1).to_u8())
+        push_u32(mut buf, z.len())
+        push_blob(mut buf, z)
+        f += 1
+    }
+    let zc = copy_bytes(base)
+    zc.items.set(1, (zc[1].to_u64() ^ 1).to_u8())
+    push_u32(mut buf, zc.len())
+    push_blob(mut buf, zc)
+    let zm = copy_bytes(base)
+    zm.items.set(0, 119)
+    push_u32(mut buf, zm.len())
+    push_blob(mut buf, zm)
+    let zp = copy_bytes(base)
+    zp.items.set(0, 120)
+    zp.items.set(1, 32)
+    push_u32(mut buf, zp.len())
+    push_blob(mut buf, zp)
+    let zb = copy_bytes(base)
+    zb.items.set(2, ((zb[2].to_u64() & 248) | 7).to_u8())
+    push_u32(mut buf, zb.len())
+    push_blob(mut buf, zb)
+    let zf = copy_bytes(base)
+    zf.items.set(2, (zf[2].to_u64() & 254).to_u8())
+    push_u32(mut buf, zf.len())
+    push_blob(mut buf, zf)
+    FuzzBad { bytes: buf, count: 26 }
+}
+
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
     let stored = zlib(STORED, 1048576)
     let fixed = zlib(FIXED, 1048576)
@@ -3793,6 +4204,54 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError 
     let matchFileRead = png_roundtrip(matchFile, c0.pix, 100, 100)
     let s78 = matchLen > 0 && matchFileSha == matchedSha && matchFileRead.ok && matchFileRead.sig && matchFileRead.crc && matchFileRead.width == 320 && matchFileRead.height == 240 && matchFileRead.equal == 307200
     out.push("${status(s78)}      match-png-file-written-and-opens              ${matchLen} bytes, sha256 ${matchFileSha}, signature ${matchFileRead.sig}, crc ${matchFileRead.crc}, ${matchFileRead.width}x${matchFileRead.height} decoded, ${matchFileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${matchFileRead.r}, ${matchFileRead.g}, ${matchFileRead.b}, ${matchFileRead.a}] at 100,100\n")
+
+    let lazyOut = find_matches_lazy(frameRaw)
+    let lazyTok = lazyOut.tok
+    let lazyStats = lazyOut.stats
+    let lazyBlock = dynamic_match_block(frameRaw, lazyTok)
+    let lazyHead = dyn_head(lazyBlock)
+    let lazyZ = dynamic_match_zlib(frameRaw, lazyTok)
+    let lazyDec = zlib(lazyZ, 1048576)
+    let lazySame = lazyDec.ok && same(lazyDec.out, frameRaw)
+    let lazyPng = png_encode_matches(320, 240, c0.pix, lazyTok)
+    let lazySha = sha256_hex(lazyPng)
+    let lazyRead = png_roundtrip(lazyPng, c0.pix, 100, 100)
+    let s79 = MATCH_MAX_LAZY == 32 && MATCH_TOO_FAR == 4096 && lazyTok.matches > 0 && lazyTok.literals > 0 && lazyTok.max_match_len >= 3 && lazyTok.chain_steps > 0 && lazyTok.bad_bounds == 0
+    out.push("${status(s79)}      lazy-config-and-stats                        good_match ${MATCH_GOOD} nice_match ${MATCH_NICE} max_chain ${MATCH_MAX_CHAIN} max_lazy_match ${MATCH_MAX_LAZY} too_far ${MATCH_TOO_FAR}, matches ${lazyTok.matches}, literals ${lazyTok.literals}, max match ${lazyTok.max_match_len}, chain steps ${lazyTok.chain_steps}, chain cuts ${lazyTok.chain_cuts}, lazy ties ${lazyStats.lazy_ties}, lazy replaces ${lazyStats.lazy_replaces}, lazy suppressed ${lazyStats.lazy_suppressed}, guard drops ${lazyStats.guard_drops}\n")
+    let lzTieData = b"ABCQBCZABCZ"
+    let lzTieOut = find_matches_lazy(lzTieData)
+    let s80 = lzTieOut.tok.matches == 1 && lzTieOut.tok.last_len == 3 && lzTieOut.tok.last_dist == 7 && lzTieOut.stats.lazy_ties >= 1 && lzTieOut.stats.last_tie_len == 3 && lzTieOut.stats.last_tie_dist == 4
+    out.push("${status(s80)}      lazy-tie-keeps-earlier-pending               kept pending len ${lzTieOut.tok.last_len} dist ${lzTieOut.tok.last_dist} over equal look-ahead len ${lzTieOut.stats.last_tie_len} dist ${lzTieOut.stats.last_tie_dist}, matches ${lzTieOut.tok.matches}, lazy ties ${lzTieOut.stats.lazy_ties}\n")
+    let lzChData = b"BCZWABCQABCZW"
+    let lzChOut = find_matches_lazy(lzChData)
+    let s81 = lzChOut.tok.matches == 1 && lzChOut.tok.last_len == 4 && lzChOut.tok.last_dist == 9 && lzChOut.tok.literals == 9 && lzChOut.stats.lazy_replaces == 1 && lzChOut.stats.first_change_pos == 8 && lzChOut.stats.first_change_pending == 3 && lzChOut.stats.first_change_new == 4 && lzChOut.stats.first_change_dist == 9
+    out.push("${status(s81)}      lazy-longer-at-next-replaces-pending         at pos ${lzChOut.stats.first_change_pos} pending len ${lzChOut.stats.first_change_pending} replaced by literal then len ${lzChOut.stats.first_change_new} dist ${lzChOut.stats.first_change_dist}, matches ${lzChOut.tok.matches}, literals ${lzChOut.tok.literals}\n")
+    let s82 = c0.ok && lazySame && lazyTok.bad_bounds == 0 && lazyTok.covered == frameRaw.len() && lazyRead.ok && lazyRead.sig && lazyRead.crc && lazyRead.width == 320 && lazyRead.height == 240 && lazyRead.equal == 307200 && lazyRead.r == 220 && lazyRead.g == 60 && lazyRead.b == 60 && lazyRead.a == 255
+    out.push("${status(s82)}      lazy-frame-decodes-and-size-compared         lazy zlib ${lazyZ.len()} vs greedy ${frameZ.len()} bytes, lazy png ${lazyPng.len()} vs greedy ${matchedPng.len()}, greedy zlib 1544 threshold, raw equal ${lazySame}, matches ${lazyTok.matches}, literals ${lazyTok.literals}, frame first change pos ${lazyStats.first_change_pos} pending ${lazyStats.first_change_pending} new ${lazyStats.first_change_new} dist ${lazyStats.first_change_dist}, sha256 ${lazySha}, decoded ${lazyRead.equal} of 307200 bytes, pixel [${lazyRead.r}, ${lazyRead.g}, ${lazyRead.b}, ${lazyRead.a}] at 100,100, filters ${lazyRead.f0}/${lazyRead.f1}/${lazyRead.f2}/${lazyRead.f3}/${lazyRead.f4}\n")
+    let lazyPath = "probes/T-HESPER-0024/cell-frame-lazy.png"
+    std.sys.Fs.write(lazyPath, lazyPng)?
+    let lazyFile = std.sys.Fs.read(lazyPath)?
+    let lazyLen = lazyFile.len()
+    let lazyFileSha = sha256_hex(lazyFile)
+    let lazyFileRead = png_roundtrip(lazyFile, c0.pix, 100, 100)
+    let s83 = lazyLen > 0 && lazyFileSha == lazySha && lazyFileRead.ok && lazyFileRead.sig && lazyFileRead.crc && lazyFileRead.width == 320 && lazyFileRead.height == 240 && lazyFileRead.equal == 307200
+    out.push("${status(s83)}      lazy-png-file-written-and-opens              ${lazyLen} bytes, sha256 ${lazyFileSha}, signature ${lazyFileRead.sig}, crc ${lazyFileRead.crc}, ${lazyFileRead.width}x${lazyFileRead.height} decoded, ${lazyFileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${lazyFileRead.r}, ${lazyFileRead.g}, ${lazyFileRead.b}, ${lazyFileRead.a}] at 100,100\n")
+    let fuzzPack = fuzz_valid_pack()
+    let fuzzPath = "probes/T-HESPER-0024/fuzz-valid.bin"
+    std.sys.Fs.write(fuzzPath, fuzzPack.bytes)?
+    let fuzzBack = std.sys.Fs.read(fuzzPath)?
+    let fuzzBackSame = same(fuzzBack, fuzzPack.bytes)
+    let fuzzSha = sha256_hex(fuzzPack.bytes)
+    let s84 = fuzzPack.count >= 200 && fuzzPack.self_held == fuzzPack.count && fuzzPack.len0 && fuzzPack.len1 && fuzzPack.len2 && fuzzPack.len3 && fuzzPack.repeat_ok && fuzzBackSame
+    out.push("${status(s84)}      lazy-fuzz-valid-frames-roundtrip             ${fuzzPack.count} frames generated and self round-tripped ${fuzzPack.self_held}, lengths 0/1/2/3 ${fuzzPack.len0}/${fuzzPack.len1}/${fuzzPack.len2}/${fuzzPack.len3}, repeated run 512 bytes ${fuzzPack.repeat_ok}, bundle ${fuzzPack.bytes.len()} bytes sha256 ${fuzzSha}, readback equal ${fuzzBackSame}\n")
+    let badPack = fuzz_bad_pack()
+    let badPath = "probes/T-HESPER-0024/fuzz-bad.bin"
+    std.sys.Fs.write(badPath, badPack.bytes)?
+    let badBack = std.sys.Fs.read(badPath)?
+    let badBackSame = same(badBack, badPack.bytes)
+    let badSha = sha256_hex(badPack.bytes)
+    let s85 = badPack.count >= 20 && badBackSame
+    out.push("${status(s85)}      lazy-fuzz-malformed-frames-written           ${badPack.count} malformed frames written, hand case truncated-one-byte, bundle ${badPack.bytes.len()} bytes sha256 ${badSha}, readback equal ${badBackSame}\n")
     std.sys.Stdio.write_out(out)?
     0
 }
