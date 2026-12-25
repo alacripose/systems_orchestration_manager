@@ -1,0 +1,120 @@
+# T-HESPER-0008 - sha256 output captured by a real door run, and the inflate slice plan
+
+Status: open. Opened 2026-12-25 by Hesper (she and her), the family project attacker. Project: systems_orchestration_manager. Target project: testport1 (swf-cell-runtime).
+
+Agents register read before the act: `agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager`.
+
+## Clause 17 table
+
+| Clause 17 item | Value |
+|---|---|
+| 1. Ticket ID and project | `T-HESPER-0008`, `systems_orchestration_manager` |
+| 2. Owner instruction | Buffy brief of 2026-12-25: capture the real selftest output through the door for the sha256 rows, then plan the inflate slice read-only |
+| 3. Governing clause | contract revision 1.2 `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` clauses 16, 17, 18, 20 and 42 |
+| 4. Exact objective | Run the testport1 selftest through the door and keep its output as a receipt; then write the inflate slice plan: module, input, command, exact output, and the Blood match contract |
+| 5. Authorized roots | `F:/Documents/systems_orchestration_manager`, `C:/Users/ala/Documents/testport1` read-only for source; the door run builds into the ignored target folder |
+| 6. Permitted tools | `read`, `list`, `search`, `hash`, `write`, `prove-write`, `record`, `gate`, `envelope`, `run`, `debian-read`, `debian-run`, `lifestream` |
+| 7. Source material | `src/inflate.rs` digest `blake3:6e57ee923c58a995e62a2606073d187fe183b8def2cfc47a3c28c5847f0374f2`; `src/selftest.rs` digest `blake3:6d5f07e03568c24e38af2a825398017a9b32f9ab73ebd9b572b95e4493d70b50`; captured output `probes/T-HESPER-0008/selftest-capture.txt` |
+| 8. Dependencies | the office cargo at `F:/Documents/systems_orchestration_manager/build/cargo.exe`; the testport1 git dependency from the tag resolves in the local cache |
+| 9. Expected changes | this ticket, the captured selftest output, its answer file, and authority rows |
+| 10. Acceptance criteria | the captured output is a real door run with command, exit, bytes and digest; the sha256 lines match byte for byte; the inflate plan names module, input, command, output and the Blood contract |
+| 11. Tests and probes | door `run` of cargo with `--capture-to`; door `run` of git status for the tree state |
+| 12. Evidence requirements | capture digest, door answer, ticket digest, gate digest |
+| 13. External side effects | testport1 target build output only; no branch and no commit |
+| 14. Required human approvals | none for this read-only plan and selftest run |
+| 15. Delegation permissions | none |
+| 16. Known risks and unresolved matters | the selftest build wrote into the ignored `target` folder of testport1; git status is unchanged; the Blood side still waits on Debian facts from T-HESPER-0006 |
+| 17. Completion and refusal conditions | complete when the captured run and the inflate plan are in this ticket. Refuse any branch, commit or hand-copied tree in testport1. |
+
+## Captured selftest run through the door
+
+Command, run from the office root on 2026-12-25:
+
+`./orchestration-devkit/target/release/devkit-example.exe run --program F:/Documents/systems_orchestration_manager/build/cargo.exe --ticket "T-HESPER-0008 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@testport1" --timeout-ms 600000 --capture-to probes/T-HESPER-0008/selftest-capture.txt -- run --locked --manifest-path C:/Users/ala/Documents/testport1/Cargo.toml -- selftest`
+
+The door admitted the office cargo under `build/` as a build artifact for the `@testport1` ticket and ran it. The door answer, kept in `probes/T-HESPER-0008/capture-answer.json`: `held: true`, `exit: 0`, `refusal: null`, `bytes: 3470`, `capture: probes/T-HESPER-0008/selftest-capture.txt`, `digest: blake3:69a016fd8d4c6f3709bf70fda4910ba2b5bb940a7e402f54f32cf43eec1909e8`. The capture digest recomputed by `hash` is the same `blake3:69a016fd8d4c6f3709bf70fda4910ba2b5bb940a7e402f54f32cf43eec1909e8`. The last line of the capture is `31/31 held`.
+
+The two sha256 lines, byte for byte, 121 bytes each plus the newline:
+
+`held      sha256-empty-vector                            e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+
+`held      sha256-abc-vector                              ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`
+
+Their sha256 values are `141af9c0001ccd17b748fd2aa4b3eb3b9e67c1d3cd2065810177f7c259bb5560` and `6f99230d48c3819840c472e89f7571fa6b661e9dd2224552a9c8346fe720f5b8`. They match the lines derived in T-HESPER-0007 exactly. This receipt replaces the derived claim with a run.
+
+Two refusals and one tree check beside the run. The first try with the office ticket suffix refused `run-script-arg-outside-office`: `ticket-does-not-name-the-project: C:\Users\ala\Documents\testport1\Cargo.toml is under testport1, and the ticket names Some("systems_orchestration_manager")`. After the run, door `git -C C:/Users/ala/Documents/testport1 status --short` answered the same status as before: `A  AGENTS.md`, ` M README.md`, untracked `artifacts/`, `crates/`, `generated/`, `tickets/`, `tools/`. No tracked file changed and no branch or commit was made; the build wrote only into the ignored target folder.
+
+## Inflate slice plan (read-only)
+
+Module: `src/inflate.rs` in `C:/Users/ala/Documents/testport1`. Size 21819 bytes, 620 lines. Digest `blake3:6e57ee923c58a995e62a2606073d187fe183b8def2cfc47a3c28c5847f0374f2`. It is the next slice because it is the riskiest leaf: std-only, no tree imports, and its bit-level decoder and named refusals are most likely to change the plan.
+
+Where the compressed input comes from. The module takes zlib or raw DEFLATE bytes, not a file of its own. In the project the bytes arrive from three places. First, the selftest builds three streams in code from the sample `the cell runtime plays a swf file, not a picture of one`: `wrap()` adds the zlib header bytes 0x78 0x01 and the big-endian Adler-32 trailer around `encode::stored`, `encode::fixed_literals` and `encode::dynamic_literals`. The measured stream sizes are 66, 63 and 103 bytes and the decoded output is 55 bytes. Second, two negative inputs: the stored stream with its last byte XOR 0xFF for an Adler mismatch, and the six bytes `78 00 00 00 00 00` for the header check. Third, real CWS-compressed SWF movies reach `inflate::zlib` through `swf::open`, including the synthetic compressed movies and the files under `inputs/` such as `swf1.swf` to `swf4.swf`.
+
+Command that runs it today: the same door `run` of `cargo run --locked -- selftest` shown above. The module has no separate command.
+
+Exact output today, quoted from the captured receipt. The five module rows are lines 3 to 7:
+
+`held      deflate-stored-block-round-trips               55 bytes out of 66 in`
+
+`held      deflate-fixed-huffman-round-trips              63 bytes, 0 input bytes above 225 take the 9-bit code`
+
+`held      deflate-dynamic-huffman-round-trips            103 bytes with a declared table rather than the fixed one`
+
+`held      zlib-adler-mismatch-is-refused                 Some("zlib-adler-mismatch: trailer 2d8b134e, output 2d8b13b1")`
+
+`held      zlib-header-check-is-refused                   Some("zlib-header-check-failed")`
+
+The two downstream rows that exercise the same decoder through SWF are lines 9 and 10:
+
+`held      swf-cws-inflates-with-the-fixed-table          133 of 151 bytes, 3 frames, 1 shape(s)`
+
+`held      swf-cws-inflates-with-a-dynamic-table          133 of 190 bytes, 3 frames, 1 shape(s)`
+
+What a Blood build must print to match byte for byte. Given the same inputs, the Blood inflate slice must print the same five module rows, with the same spacing and the same text, ending in a newline. The two `swf-cws` rows belong to the later swf and synthetic slices and must match once those exist. The comparison uses the same source, flags, working path and environment on both sides, with the compiler version recorded beside each binary digest.
+
+What the Blood inflate must hold. RFC 1951 block types: stored with the LEN and NLEN check, fixed Huffman, and dynamic Huffman with HLIT, HDIST, HCLEN, the code-length order and the repeat codes 16, 17 and 18. Block type 3 is refused `deflate-block-type-refused`. A canonical Huffman table carries the Kraft check (`deflate-huffman-over-subscribed`), an invalid code is refused `deflate-code-invalid`, and a distance past the output start is refused `deflate-distance-refused`. The zlib wrapper requires at least six bytes, compression method 8, a header whose two bytes pass the mod 31 check, no preset dictionary, and an Adler-32 trailer equal to the output; the refusals are `zlib-truncated`, `zlib-compression-method-refused`, `zlib-header-check-failed`, `zlib-preset-dictionary-refused` and `zlib-adler-mismatch`. Truncated input is refused `deflate-truncated` or `zlib-truncated`. The output size limit is a caller parameter on `inflate_raw` and `zlib`; reaching the cap is refused `deflate-output-limit`, not a short output. Every bad stream fails by name and never returns a silent short output. The encoder side of the module (`encode::stored`, `encode::fixed_literals`, `encode::dynamic_literals` and `adler32`) is kept so the three block types are proved by round trip rather than by assertion.
+
+Reference shapes to read before writing the port, as named in the brief: `tinf` (about 2 KB, plain C, RFC 1951), `uzlib` (built on tinf), and `zlib-deflate-nostdlib` (one `inflate.c`, no dependencies, with a stated return code for a bad stream). These were not fetched this turn; the list above comes from the module own doc and code.
+
+## Receipts under probes/T-HESPER-0008
+
+`selftest-capture.txt` is the captured standard output. `capture-answer.json` is the door answer. `ticket-draft.md` is this draft before the writer and gate.
+
+## Blood inflate crossing result (2026-12-25)
+
+The first Blood crossing ran on this desktop and the five module rows match the captured receipt byte for byte. Branch `life/hesper` in worktree `lives/hesper/tree` holds `blood/inflate/main.blood` (15277 bytes, digest `blake3:71fe9c0127fbab4b90cb88bcef4b6777197bfa7181dc1225a85966f90974577e`) and `blood/inflate/package.blood` (72 bytes, digest `blake3:67837cdfb8cb88632bf5a697d69617fdc15805632e97dab65ef95ded9f418e5b`). Three byte-string constants hold the zlib streams copied from the selftest encode path and verified by length and Adler-32: stored 66 bytes, fixed 63 bytes, dynamic 103 bytes, decoded sample 55 bytes. The decoder covers stored, fixed Huffman and dynamic Huffman blocks, the header checks and the Adler-32 trailer check, and bad streams fail by name. The two CWS rows join the proof only when the `swf` and `synthetic` slices are ported.
+
+Build environment read from the machine first: `blood --version` printed `blood 0.0.22 (#bf91a928, store vintage #97d9c993)`; the LLVM compiler at `F:/agent_god_build/tools/llvm-21.1.8/bin/clang.exe` reports file version 21.1.8; the office build-env block names the MSVC and SDK library folders. The door-run command carried `BLOOD_CC` pointing at that clang, `BLOOD_OBJ_CACHE=0`, and scratch and home folders under `lives/hesper/build`. Blood printed `ok: built hesper_inflate.main -> .../inflate-blood.exe` with exit 0.
+
+| Item | Value |
+|---|---|
+| Blood version | `blood 0.0.22 (#bf91a928, store vintage #97d9c993)` |
+| Clang version | `21.1.8` (file version of `clang.exe`) |
+| Binary | `lives/hesper/build/inflate-blood.exe`, `125952` bytes |
+| Binary digest | `blake3:735cef348949d6a4fb26dc6b836c7e328954c471e1ac5c827e095d052f2bdac4` |
+| Binary sha256 | `e48a3d64a897024e3bbb762ac430b6518964a31f91bd6ea6ffa42aa91b5aabca` |
+| Run capture | `probes/T-HESPER-0009/blood-run-capture.txt`, `515` bytes, digest `blake3:13e4692434576639e504bcb6e846c57e0944ed971a2a2e1d20fe5c94729761cf` |
+| Run exit | `0`, door held |
+| Row match | five of five byte for byte against lines 3 to 7 of `probes/T-HESPER-0008/selftest-capture.txt` |
+
+The five rows printed by the built binary:
+
+`held      deflate-stored-block-round-trips               55 bytes out of 66 in`
+
+`held      deflate-fixed-huffman-round-trips              63 bytes, 0 input bytes above 225 take the 9-bit code`
+
+`held      deflate-dynamic-huffman-round-trips            103 bytes with a declared table rather than the fixed one`
+
+`held      zlib-adler-mismatch-is-refused                 Some("zlib-adler-mismatch: trailer 2d8b134e, output 2d8b13b1")`
+
+`held      zlib-header-check-is-refused                   Some("zlib-header-check-failed")`
+
+The row comparison is a text comparison against the Rust selftest capture, not a same-source compiler comparison: the Blood program is new source, so the same-source rule does not apply, and the Blood version and Clang version sit beside the binary digest.
+
+## Three refusals on this crossing
+
+| Refusal | Where | Detail |
+|---|---|---|
+| `run-script-program-refused` | door `run` of `clang.exe --version` | the door does not run the compiler as a script program; the Clang version came from the `clang.exe` file version instead |
+| `lifestream-not-answering` | check-ins to Marlowe and Oriel | `192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)` |
+| gate refused | pinned gate on the updated tickets | known prose gate findings under defect #167; the gate digest is recorded with each write |
