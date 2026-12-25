@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:8e30805bf2eb252ff5dd5f2b5bcd4d518f724281520f900b24a37278073bc68c"
+  },
+  "author": "Hesper",
+  "author_email": "hesper@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree|blake3:56fc1dab6a281d9f2dfddb777494b309464c557e373cee28721e406250a84025|T-HESPER-0042 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[life/hesper 4480e66] T-HESPER-0042: record authority stop line for the interrupted Hesper turn.\n 1 file changed, 1 insertion(+)\n create mode 100644 logs/authority/2026-12-25-hesper-ala-civ-bots-slice.jsonl",
+    "stdout_digest": "blake3:8c628b6b0858de390cdbd5d89095a1ee18e9c19f803346c8d25b50e623ff857e"
+  },
+  "head": "4480e66f41af5b6bb5d7f7bbd7ab0ebc69e7be97",
+  "held": true,
+  "message_digest": "blake3:56fc1dab6a281d9f2dfddb777494b309464c557e373cee28721e406250a84025",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree",
+  "signers": 2,
+  "staged": 1,
+  "ticket": "T-HESPER-0042 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "verified": "54b3add52a8303bae3331976bd324e4159b5347e45e5bad5894e13176a8ece6d signed by 2 distinct keys"
+}

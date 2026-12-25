@@ -1,0 +1,732 @@
+{
+  "module": "ala_civ_bots_prototype/tools/residents/src/axis.mjs",
+  "source_digest": "blake3:7b3aabc9a8e5edde1616f6a5d40cbd640c46b13b455081ea7083749274c93250",
+  "source_bytes": 16357,
+  "oracle": "WSL Debian node v22.23.4 running unchanged axis.mjs copy and oracle/driver.mjs",
+  "oracle_output": "oracle-cases.out",
+  "oracle_output_digest": "blake3:d29a85fa6e9243b6c3bc493b6fc1abb5b335670a65dc3a28cca827058e36b3e5",
+  "oracle_output_rows": 186,
+  "oracle_before_fix_output": "oracle-cases-before-fix.out",
+  "oracle_before_fix_digest": "blake3:c95c464d3717e5c87e5abb7187ba768f28971e74b41c9089a2b961c49c309cdb",
+  "oracle_before_fix_rows": 182,
+  "driver": "oracle/driver.mjs",
+  "driver_digest": "blake3:d9ebcdf3ff54c1c1f98409c11241908f217759d5d8e0c9e5aafca94afabe31a7",
+  "oracle_copy_digest": "blake3:7b3aabc9a8e5edde1616f6a5d40cbd640c46b13b455081ea7083749274c93250",
+  "oracle_wrap_digest": "blake3:895d995a7433cb734b0d777e821c68a61182fa410a43a412323824ec8e11dbb0",
+  "expected": "expected-cases.txt",
+  "expected_digest": "blake3:d29a85fa6e9243b6c3bc493b6fc1abb5b335670a65dc3a28cca827058e36b3e5",
+  "expected_rows": 186,
+  "expected_before_fix": "expected-cases-before-fix.txt",
+  "expected_before_fix_digest": "blake3:c95c464d3717e5c87e5abb7187ba768f28971e74b41c9089a2b961c49c309cdb",
+  "promoted_once": false,
+  "expectation_re_promoted": true,
+  "expectation_rows_changed_after_promotion": 36,
+  "expectation_rows_added": 4,
+  "expectation_rows_removed": 0,
+  "expectation_changed_rows": [
+    {
+      "id": "rd-real-pass",
+      "before": "rd-real-pass\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-real-pass\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-pass-unicode-artifact",
+      "before": "rd-pass-unicode-artifact\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-pass-unicode-artifact\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-fail-format",
+      "before": "rd-fail-format\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tFormatRefused+UncoveredAxis\tfalse",
+      "after": "rd-fail-format\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tFormatRefused\tfalse"
+    },
+    {
+      "id": "rd-fail-bare-token",
+      "before": "rd-fail-bare-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tPASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-fail-bare-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tPASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tBareTokenRefused\tfalse"
+    },
+    {
+      "id": "rd-fail-misfiled-token",
+      "before": "rd-fail-misfiled-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\testablishment active\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-fail-misfiled-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\testablishment active\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tAxisInterchangeRefused\tfalse"
+    },
+    {
+      "id": "rd-fail-establishment-bare",
+      "before": "rd-fail-establishment-bare\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\tactive\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-fail-establishment-bare\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\tactive\ttrue\ttrue\tobs:Ash/1\ttrue\tBareTokenRefused\tfalse"
+    },
+    {
+      "id": "rd-fail-unchecked-witness",
+      "before": "rd-fail-unchecked-witness\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\tfalse\t\ttrue\tUncoveredAxis+UncheckedReading\tfalse",
+      "after": "rd-fail-unchecked-witness\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\tfalse\t\ttrue\tUncheckedReading\tfalse"
+    },
+    {
+      "id": "rd-fail-unchecked-flag-only",
+      "before": "rd-fail-unchecked-flag-only\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\tfalse\tobs:Ash/1\ttrue\tUncoveredAxis+UncheckedReading\tfalse",
+      "after": "rd-fail-unchecked-flag-only\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\tfalse\tobs:Ash/1\ttrue\tUncheckedReading\tfalse"
+    },
+    {
+      "id": "rd-fail-digest-tampered",
+      "before": "rd-fail-digest-tampered\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\tfalse\tUncoveredAxis+DigestMismatch\tfalse",
+      "after": "rd-fail-digest-tampered\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\tfalse\tDigestMismatch\tfalse"
+    },
+    {
+      "id": "rd-fail-digest-missing",
+      "before": "rd-fail-digest-missing\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\tfalse\tUncoveredAxis+DigestMismatch\tfalse",
+      "after": "rd-fail-digest-missing\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\tfalse\tDigestMismatch\tfalse"
+    },
+    {
+      "id": "rd-fail-digest-absent",
+      "before": "rd-fail-digest-absent\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\tfalse\tUncoveredAxis+DigestMismatch\tfalse",
+      "after": "rd-fail-digest-absent\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\tfalse\tDigestMismatch\tfalse"
+    },
+    {
+      "id": "rd-fail-order-all",
+      "before": "rd-fail-order-all\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tPASS\tactive\ttrue\tfalse\t\tfalse\tFormatRefused+UncoveredAxis+UncheckedReading+DigestMismatch\tfalse",
+      "after": "rd-fail-order-all\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tPASS\tactive\ttrue\tfalse\t\tfalse\tFormatRefused+BareTokenRefused+BareTokenRefused+UncheckedReading+DigestMismatch\tfalse"
+    },
+    {
+      "id": "rd-fail-order-format-before-token",
+      "before": "rd-fail-order-format-before-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tPASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tFormatRefused+UncoveredAxis\tfalse",
+      "after": "rd-fail-order-format-before-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tPASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tFormatRefused+BareTokenRefused\tfalse"
+    },
+    {
+      "id": "rd-fail-order-token-before-witness",
+      "before": "rd-fail-order-token-before-witness\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tPASS\testablishment active\ttrue\tfalse\t\ttrue\tUncoveredAxis+UncheckedReading\tfalse",
+      "after": "rd-fail-order-token-before-witness\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tPASS\testablishment active\ttrue\tfalse\t\ttrue\tBareTokenRefused+UncheckedReading\tfalse"
+    },
+    {
+      "id": "rd-fail-order-witness-before-digest",
+      "before": "rd-fail-order-witness-before-digest\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\tfalse\t\tfalse\tUncoveredAxis+UncheckedReading+DigestMismatch\tfalse",
+      "after": "rd-fail-order-witness-before-digest\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\tfalse\t\tfalse\tUncheckedReading+DigestMismatch\tfalse"
+    },
+    {
+      "id": "rd-edge-empty-token",
+      "before": "rd-edge-empty-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-empty-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tBareTokenRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-token-spaces",
+      "before": "rd-edge-token-spaces\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t   \testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-token-spaces\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t   \testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tBareTokenRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-one-char-token",
+      "before": "rd-edge-one-char-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tA\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-one-char-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tA\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tBareTokenRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-token-separator-start",
+      "before": "rd-edge-token-separator-start\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t procedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-token-separator-start\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t procedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-edge-token-trailing-space",
+      "before": "rd-edge-token-trailing-space\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS \testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-token-trailing-space\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS \testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-edge-combining-accent",
+      "before": "rd-edge-combining-accent\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade Á\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-combining-accent\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade Á\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tAxisInterchangeRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-precomposed-accent",
+      "before": "rd-edge-precomposed-accent\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade Á\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-precomposed-accent\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade Á\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tAxisInterchangeRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-capital-I",
+      "before": "rd-edge-capital-I\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade I\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-capital-I\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade I\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tAxisInterchangeRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-dotted-I",
+      "before": "rd-edge-dotted-I\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade İ\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-dotted-I\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade İ\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tAxisInterchangeRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-emoji",
+      "before": "rd-edge-emoji\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade A😀\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-emoji\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tgrade A😀\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tAxisInterchangeRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-numeric-007-token",
+      "before": "rd-edge-numeric-007-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t007\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-numeric-007-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t007\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tBareTokenRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-numeric-7.0-token",
+      "before": "rd-edge-numeric-7.0-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t7.0\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-numeric-7.0-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t7.0\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tBareTokenRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-numeric-spaced-7-token",
+      "before": "rd-edge-numeric-spaced-7-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t 7 \testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-numeric-spaced-7-token\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\t 7 \testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tBareTokenRefused\tfalse"
+    },
+    {
+      "id": "rd-edge-numeric-target-007",
+      "before": "rd-edge-numeric-target-007\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t7,7,7\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-numeric-target-007\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t7,7,7\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-edge-target-invalid",
+      "before": "rd-edge-target-invalid\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\tnull\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-target-invalid\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\tnull\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-edge-target-absent",
+      "before": "rd-edge-target-absent\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\tnull\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-target-absent\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\tnull\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-edge-admitted-string",
+      "before": "rd-edge-admitted-string\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\tfalse\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-admitted-string\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\tfalse\ttrue\tobs:Ash/1\ttrue\tNONE\tfalse"
+    },
+    {
+      "id": "rd-edge-witness-tabs-trim",
+      "before": "rd-edge-witness-tabs-trim\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-witness-tabs-trim\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-edge-tick-missing",
+      "before": "rd-edge-tick-missing\tREAD\tdec:Ash/1\tNaN\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-tick-missing\tREAD\tdec:Ash/1\tNaN\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-edge-tick-numeric",
+      "before": "rd-edge-tick-numeric\tREAD\tdec:Ash/1\t7\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tUncoveredAxis\tfalse",
+      "after": "rd-edge-tick-numeric\tREAD\tdec:Ash/1\t7\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\ttrue\tNONE\ttrue"
+    },
+    {
+      "id": "rd-edge-digest-mismatch-real-message",
+      "before": "rd-edge-digest-mismatch-real-message\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\tfalse\tUncoveredAxis+DigestMismatch\tfalse",
+      "after": "rd-edge-digest-mismatch-real-message\tREAD\tdec:Ash/1\t120\tharvest_tree\tharvest_tree@4,0,0\tharvest\tlexicon:7\t4,0,0\tminecraft:oak_log\tprocedural_gate PASS\testablishment active\ttrue\ttrue\tobs:Ash/1\tfalse\tDigestMismatch\tfalse"
+    }
+  ],
+  "expectation_added_rows": [
+    "edge-nbsp-trim",
+    "edge-check-nbsp-trim",
+    "rd-edge-witness-nbsp-only",
+    "rt-edge-witness-nbsp-only"
+  ],
+  "expectation_removed_rows": [],
+  "expectation_change_reason": "One explained re-promotion: oracle/driver.mjs had a bug in the rd coverageNull branch (it passed null when raw flag was \"0\" instead of \"1\"). It was fixed to read coverage only when raw flag is \"1\"; oracle was rerun through the same door script. Also four new rows were added to cases.txt and expected-cases.txt to give the non-breaking space (U+00A0) its own rows (split, check, rd witness, rt witness), per the Rule-of-Three note. No row was masked; every non-masked row comes byte for byte from the oracle output. Old expected digest blake3:c95c464d3717e5c87e5abb7187ba768f28971e74b41c9089a2b961c49c309cdb; new expected digest blake3:d29a85fa6e9243b6c3bc493b6fc1abb5b335670a65dc3a28cca827058e36b3e5.",
+  "masked_rows": 0,
+  "oracle_refusal_names": [
+    {
+      "name": "AxisInterchangeRefused",
+      "rows": [
+        {
+          "id": "real-refuse-probe-axis-misfiled",
+          "exact_text": "real-refuse-probe-axis-misfiled\tREFUSE\tAxisInterchangeRefused"
+        },
+        {
+          "id": "edge-check-misfiled-before-value",
+          "exact_text": "edge-check-misfiled-before-value\tREFUSE\tAxisInterchangeRefused"
+        },
+        {
+          "id": "edge-check-misfiled-before-value-2",
+          "exact_text": "edge-check-misfiled-before-value-2\tREFUSE\tAxisInterchangeRefused"
+        },
+        {
+          "id": "rd-fail-misfiled-token",
+          "exact_text": "AxisInterchangeRefused"
+        },
+        {
+          "id": "rd-edge-combining-accent",
+          "exact_text": "AxisInterchangeRefused"
+        },
+        {
+          "id": "rd-edge-precomposed-accent",
+          "exact_text": "AxisInterchangeRefused"
+        },
+        {
+          "id": "rd-edge-capital-I",
+          "exact_text": "AxisInterchangeRefused"
+        },
+        {
+          "id": "rd-edge-dotted-I",
+          "exact_text": "AxisInterchangeRefused"
+        },
+        {
+          "id": "rd-edge-emoji",
+          "exact_text": "AxisInterchangeRefused"
+        }
+      ]
+    },
+    {
+      "name": "BareTokenRefused",
+      "rows": [
+        {
+          "id": "real-refuse-probe-axis-bare-PASS",
+          "exact_text": "real-refuse-probe-axis-bare-PASS\tREFUSE\tBareTokenRefused"
+        },
+        {
+          "id": "edge-check-empty",
+          "exact_text": "edge-check-empty\tREFUSE\tBareTokenRefused"
+        },
+        {
+          "id": "edge-check-one-char",
+          "exact_text": "edge-check-one-char\tREFUSE\tBareTokenRefused"
+        },
+        {
+          "id": "edge-check-spaces-only",
+          "exact_text": "edge-check-spaces-only\tREFUSE\tBareTokenRefused"
+        },
+        {
+          "id": "edge-check-numeric-007",
+          "exact_text": "edge-check-numeric-007\tREFUSE\tBareTokenRefused"
+        },
+        {
+          "id": "edge-check-numeric-7.0",
+          "exact_text": "edge-check-numeric-7.0\tREFUSE\tBareTokenRefused"
+        },
+        {
+          "id": "edge-check-numeric-spaced-7",
+          "exact_text": "edge-check-numeric-spaced-7\tREFUSE\tBareTokenRefused"
+        },
+        {
+          "id": "edge-check-bare-before-unknown-ladder",
+          "exact_text": "edge-check-bare-before-unknown-ladder\tREFUSE\tBareTokenRefused"
+        },
+        {
+          "id": "edge-check-tab-not-separator",
+          "exact_text": "edge-check-tab-not-separator\tREFUSE\tBareTokenRefused"
+        },
+        {
+          "id": "rd-fail-bare-token",
+          "exact_text": "BareTokenRefused"
+        },
+        {
+          "id": "rd-fail-establishment-bare",
+          "exact_text": "BareTokenRefused"
+        },
+        {
+          "id": "rd-fail-order-all",
+          "exact_text": "FormatRefused+BareTokenRefused+BareTokenRefused+UncheckedReading+DigestMismatch"
+        },
+        {
+          "id": "rd-fail-order-all",
+          "exact_text": "FormatRefused+BareTokenRefused+BareTokenRefused+UncheckedReading+DigestMismatch"
+        },
+        {
+          "id": "rd-fail-order-format-before-token",
+          "exact_text": "FormatRefused+BareTokenRefused"
+        },
+        {
+          "id": "rd-fail-order-token-before-witness",
+          "exact_text": "BareTokenRefused+UncheckedReading"
+        },
+        {
+          "id": "rd-edge-empty-token",
+          "exact_text": "BareTokenRefused"
+        },
+        {
+          "id": "rd-edge-token-spaces",
+          "exact_text": "BareTokenRefused"
+        },
+        {
+          "id": "rd-edge-one-char-token",
+          "exact_text": "BareTokenRefused"
+        },
+        {
+          "id": "rd-edge-numeric-007-token",
+          "exact_text": "BareTokenRefused"
+        },
+        {
+          "id": "rd-edge-numeric-7.0-token",
+          "exact_text": "BareTokenRefused"
+        },
+        {
+          "id": "rd-edge-numeric-spaced-7-token",
+          "exact_text": "BareTokenRefused"
+        }
+      ]
+    },
+    {
+      "name": "CellBudgetRefused",
+      "rows": [
+        {
+          "id": "rt-fail-cells-declared-zero",
+          "exact_text": "CellBudgetRefused"
+        },
+        {
+          "id": "rt-fail-cells-declared-negative",
+          "exact_text": "CellBudgetRefused"
+        },
+        {
+          "id": "rt-fail-cells-used-negative",
+          "exact_text": "CellBudgetRefused"
+        },
+        {
+          "id": "rt-fail-cells-used-over",
+          "exact_text": "CellBudgetRefused"
+        },
+        {
+          "id": "rt-fail-cells-nonnumeric",
+          "exact_text": "CellBudgetRefused"
+        },
+        {
+          "id": "rt-fail-cells-float",
+          "exact_text": "CellBudgetRefused"
+        },
+        {
+          "id": "rt-fail-cells-declared-missing",
+          "exact_text": "CellBudgetRefused"
+        },
+        {
+          "id": "rt-fail-order-state-cells",
+          "exact_text": "TicketStateRefused+CellBudgetRefused"
+        },
+        {
+          "id": "rt-fail-order-cells-witness",
+          "exact_text": "CellBudgetRefused+UncheckedReading"
+        }
+      ]
+    },
+    {
+      "name": "CompletionByDeclaration",
+      "rows": [
+        {
+          "id": "rt-fail-completion-by-declaration",
+          "exact_text": "CompletionByDeclaration"
+        },
+        {
+          "id": "rt-fail-completion-held-no-count",
+          "exact_text": "CompletionByDeclaration"
+        },
+        {
+          "id": "rt-fail-completion-held-fraction-missing",
+          "exact_text": "CompletionByDeclaration"
+        },
+        {
+          "id": "rt-fail-order-witness-completion",
+          "exact_text": "UncheckedReading+CompletionByDeclaration+DigestMismatch"
+        },
+        {
+          "id": "rt-edge-witness-separator-twice",
+          "exact_text": "CompletionByDeclaration"
+        }
+      ]
+    },
+    {
+      "name": "decision_mismatch",
+      "rows": [
+        {
+          "id": "fr-fail-mismatch-skill",
+          "exact_text": "decision_mismatch frame skill=\"gather_block\" but package says \"harvest_tree\""
+        },
+        {
+          "id": "fr-fail-mismatch-verb",
+          "exact_text": "decision_mismatch frame verb=\"gather\" but package says \"harvest\""
+        },
+        {
+          "id": "fr-fail-mismatch-verb-basis",
+          "exact_text": "decision_mismatch frame verb_basis=\"lexicon:9\" but package says \"lexicon:7\""
+        },
+        {
+          "id": "fr-fail-mismatch-token",
+          "exact_text": "decision_mismatch frame token=\"procedural_gate FAIL\" but package says \"procedural_gate PASS\""
+        },
+        {
+          "id": "fr-fail-mismatch-target",
+          "exact_text": "decision_mismatch frame target={\"x\":5,\"y\":0,\"z\":0} but package says {\"x\":4,\"y\":0,\"z\":0}"
+        },
+        {
+          "id": "fr-fail-mismatch-target-block",
+          "exact_text": "decision_mismatch frame target_block=\"minecraft:stone\" but package says \"minecraft:oak_log\""
+        },
+        {
+          "id": "fr-fail-reading-target-null-command-target",
+          "exact_text": "decision_mismatch frame target={\"x\":4,\"y\":0,\"z\":0} but package says null"
+        },
+        {
+          "id": "fr-fail-reading-target-null-mismatch",
+          "exact_text": "decision_mismatch frame target={\"x\":4,\"y\":0,\"z\":0} but package says null"
+        },
+        {
+          "id": "fr-fail-mismatch-target-precise",
+          "exact_text": "decision_mismatch frame target={\"x\":4,\"y\":0,\"z\":0} but package says {\"x\":9,\"y\":8,\"z\":7}"
+        },
+        {
+          "id": "fr-fail-duplicate-candidates-first-mismatch",
+          "exact_text": "decision_mismatch frame skill=\"harvest_tree\" but package says \"first_skill\""
+        },
+        {
+          "id": "fr-fail-frame-mismatch-fallback",
+          "exact_text": "decision_mismatch frame skill=\"nope\" but package says \"first\""
+        }
+      ]
+    },
+    {
+      "name": "decision_missing",
+      "rows": [
+        {
+          "id": "fr-pass-empty-decision-unread",
+          "exact_text": "decision_missing the motor frame names no AXIS decision"
+        },
+        {
+          "id": "fr-edge-decision-empty-string",
+          "exact_text": "decision_missing the motor frame names no AXIS decision"
+        }
+      ]
+    },
+    {
+      "name": "decision_unread",
+      "rows": [
+        {
+          "id": "fr-fail-decision-unread",
+          "exact_text": "decision_unread no standing AXIS package dec:Ash/1 has been read"
+        },
+        {
+          "id": "fr-edge-decision-whitespace",
+          "exact_text": "decision_unread no standing AXIS package     has been read"
+        },
+        {
+          "id": "fr-edge-decision-combining-accent",
+          "exact_text": "decision_unread no standing AXIS package dec:Á has been read"
+        },
+        {
+          "id": "fr-edge-decision-capital-I",
+          "exact_text": "decision_unread no standing AXIS package dec:I has been read"
+        },
+        {
+          "id": "fr-edge-decision-trailing-space",
+          "exact_text": "decision_unread no standing AXIS package dec:Ash/1  has been read"
+        }
+      ]
+    },
+    {
+      "name": "DigestMismatch",
+      "rows": [
+        {
+          "id": "rd-fail-digest-tampered",
+          "exact_text": "DigestMismatch"
+        },
+        {
+          "id": "rd-fail-digest-missing",
+          "exact_text": "DigestMismatch"
+        },
+        {
+          "id": "rd-fail-digest-absent",
+          "exact_text": "DigestMismatch"
+        },
+        {
+          "id": "rd-fail-order-all",
+          "exact_text": "FormatRefused+BareTokenRefused+BareTokenRefused+UncheckedReading+DigestMismatch"
+        },
+        {
+          "id": "rd-fail-order-witness-before-digest",
+          "exact_text": "UncheckedReading+DigestMismatch"
+        },
+        {
+          "id": "rd-edge-digest-mismatch-real-message",
+          "exact_text": "DigestMismatch"
+        },
+        {
+          "id": "rt-fail-digest-tampered",
+          "exact_text": "DigestMismatch"
+        },
+        {
+          "id": "rt-fail-digest-absent",
+          "exact_text": "DigestMismatch"
+        },
+        {
+          "id": "rt-fail-order-witness-completion",
+          "exact_text": "UncheckedReading+CompletionByDeclaration+DigestMismatch"
+        }
+      ]
+    },
+    {
+      "name": "FormatRefused",
+      "rows": [
+        {
+          "id": "rd-fail-format",
+          "exact_text": "FormatRefused"
+        },
+        {
+          "id": "rd-fail-order-all",
+          "exact_text": "FormatRefused+BareTokenRefused+BareTokenRefused+UncheckedReading+DigestMismatch"
+        },
+        {
+          "id": "rd-fail-order-format-before-token",
+          "exact_text": "FormatRefused+BareTokenRefused"
+        },
+        {
+          "id": "rt-fail-format",
+          "exact_text": "FormatRefused"
+        },
+        {
+          "id": "rt-fail-order-format-state",
+          "exact_text": "FormatRefused+TicketStateRefused+UncheckedReading"
+        }
+      ]
+    },
+    {
+      "name": "TicketStateRefused",
+      "rows": [
+        {
+          "id": "rt-fail-state-lower",
+          "exact_text": "TicketStateRefused"
+        },
+        {
+          "id": "rt-fail-state-empty",
+          "exact_text": "TicketStateRefused"
+        },
+        {
+          "id": "rt-fail-state-missing",
+          "exact_text": "TicketStateRefused"
+        },
+        {
+          "id": "rt-fail-order-format-state",
+          "exact_text": "FormatRefused+TicketStateRefused+UncheckedReading"
+        },
+        {
+          "id": "rt-fail-order-state-cells",
+          "exact_text": "TicketStateRefused+CellBudgetRefused"
+        },
+        {
+          "id": "rt-edge-combining-accent-state",
+          "exact_text": "TicketStateRefused"
+        },
+        {
+          "id": "rt-edge-precomposed-accent-state",
+          "exact_text": "TicketStateRefused"
+        },
+        {
+          "id": "rt-edge-dotted-I-state",
+          "exact_text": "TicketStateRefused"
+        }
+      ]
+    },
+    {
+      "name": "UncheckedReading",
+      "rows": [
+        {
+          "id": "rd-fail-unchecked-witness",
+          "exact_text": "UncheckedReading"
+        },
+        {
+          "id": "rd-fail-unchecked-flag-only",
+          "exact_text": "UncheckedReading"
+        },
+        {
+          "id": "rd-fail-order-all",
+          "exact_text": "FormatRefused+BareTokenRefused+BareTokenRefused+UncheckedReading+DigestMismatch"
+        },
+        {
+          "id": "rd-fail-order-token-before-witness",
+          "exact_text": "BareTokenRefused+UncheckedReading"
+        },
+        {
+          "id": "rd-fail-order-witness-before-digest",
+          "exact_text": "UncheckedReading+DigestMismatch"
+        },
+        {
+          "id": "rd-edge-witness-nbsp-only",
+          "exact_text": "UncheckedReading"
+        },
+        {
+          "id": "rt-fail-witness-missing-nonopen",
+          "exact_text": "UncheckedReading"
+        },
+        {
+          "id": "rt-fail-order-format-state",
+          "exact_text": "FormatRefused+TicketStateRefused+UncheckedReading"
+        },
+        {
+          "id": "rt-fail-order-cells-witness",
+          "exact_text": "CellBudgetRefused+UncheckedReading"
+        },
+        {
+          "id": "rt-fail-order-witness-completion",
+          "exact_text": "UncheckedReading+CompletionByDeclaration+DigestMismatch"
+        },
+        {
+          "id": "rt-edge-spaces-only-witness",
+          "exact_text": "UncheckedReading"
+        },
+        {
+          "id": "rt-edge-witness-nbsp-only",
+          "exact_text": "UncheckedReading"
+        }
+      ]
+    },
+    {
+      "name": "UncoveredAxis",
+      "rows": [
+        {
+          "id": "edge-check-separator-twice",
+          "exact_text": "edge-check-separator-twice\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-extra-separator",
+          "exact_text": "edge-check-extra-separator\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-unknown-ladder",
+          "exact_text": "edge-check-unknown-ladder\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-missing-value",
+          "exact_text": "edge-check-missing-value\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-combining-accent",
+          "exact_text": "edge-check-combining-accent\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-precomposed-accent",
+          "exact_text": "edge-check-precomposed-accent\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-capital-I",
+          "exact_text": "edge-check-capital-I\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-lower-i",
+          "exact_text": "edge-check-lower-i\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-dotted-capital-I",
+          "exact_text": "edge-check-dotted-capital-I\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-emoji",
+          "exact_text": "edge-check-emoji\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-numeric-in-value",
+          "exact_text": "edge-check-numeric-in-value\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-empty-coverage",
+          "exact_text": "edge-check-empty-coverage\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "edge-check-partial-coverage-missing",
+          "exact_text": "edge-check-partial-coverage-missing\tREFUSE\tUncoveredAxis"
+        },
+        {
+          "id": "rd-fail-coverage-null",
+          "exact_text": "UncoveredAxis"
+        },
+        {
+          "id": "rd-fail-coverage-empty",
+          "exact_text": "UncoveredAxis"
+        },
+        {
+          "id": "rd-fail-uncovered-token-value",
+          "exact_text": "UncoveredAxis"
+        },
+        {
+          "id": "rd-edge-token-separator-twice",
+          "exact_text": "UncoveredAxis"
+        }
+      ]
+    }
+  ],
+  "note": "expected-cases.txt is a byte copy of the second oracle output after the disclosed driver fix and NBSP row addition. The test compare never rewrites expectations."
+}
