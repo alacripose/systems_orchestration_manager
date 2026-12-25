@@ -389,6 +389,103 @@ pub fn fetch_get(name: &str, ticket: &str, proof: &str) -> Value {
 
 /// The suite cases that hold these routes: a call with no ticket and a call with no proof are both refused, an
 /// undeclared name is refused by name, and every declared program is a file that exists.
+/// `oracle --name <declared> --ticket <id> --proof <envelope> -- <args...>` runs one declared C sharp oracle
+/// program as a separate argument list, never through a shell. A name that is not declared is
+/// `oracle-program-undeclared`; a program whose bytes do not match its declared digest is `oracle-digest-mismatch`.
+pub fn oracle_run(name: &str, args: &[String], ticket: &str, proof: &str) -> Value {
+    let name = if name.trim().is_empty() {
+        names("oracle").first().cloned().unwrap_or_default()
+    } else {
+        name.to_string()
+    };
+    let name = name.as_str();
+    let claim = format!("oracle-run|{name}|{}|{ticket}", args.join(" | "));
+    let proof_ref = proof.to_string();
+    let proof_text = if proof.trim_start().starts_with('{') {
+        proof.to_string()
+    } else {
+        match std::fs::read_to_string(proof) {
+            Ok(text) => text,
+            Err(error) => return json!({ "held": false, "state": "error", "refusal": "proof-file-unreadable", "detail": format!("{}: {error}", proof), "claim": claim }),
+        }
+    };
+    if let Some(refusal) = judge_proof(&claim, ticket, &proof_text) {
+        return refusal;
+    }
+    let row = match registered(name) {
+        Some(row) if row.get("kind").and_then(Value::as_str) == Some("oracle") => row,
+        _ => return json!({ "held": false, "state": "not-found", "refusal": "oracle-program-undeclared", "name": name,
+                            "declared": names("oracle"), "route": "orchestration-devkit/routes.json", "args": args,
+                            "command": format!("devkit-example oracle --name {name} --ticket {ticket} --proof {proof_ref} -- {}", args.join(" ")) }),
+    };
+    let program = row.get("program").and_then(Value::as_str).unwrap_or("").to_string();
+    if !std::path::Path::new(&program).is_file() {
+        return json!({ "held": false, "state": "not-found", "refusal": "oracle-program-absent", "name": name, "program": program, "args": args });
+    }
+    let pinned = row.get("digest").and_then(Value::as_str).unwrap_or("").to_string();
+    let bytes = match std::fs::read(&program) {
+        Ok(bytes) => bytes,
+        Err(error) => return json!({ "held": false, "state": "error", "refusal": "oracle-program-unreadable", "name": name, "program": program, "detail": error.to_string() }),
+    };
+    let measured = format!("blake3:{}", blake3::hash(&bytes).to_hex());
+    if pinned.trim().is_empty() {
+        return json!({ "held": false, "state": "not-found", "refusal": "oracle-digest-unpinned", "name": name, "program": program, "measured": measured });
+    }
+    if pinned != measured {
+        return json!({ "held": false, "state": "refused", "refusal": "oracle-digest-mismatch", "name": name, "program": program, "pinned": pinned, "measured": measured });
+    }
+    let output = match run_program(&program, args) {
+        Ok(output) => output,
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
+            return json!({ "held": false, "state": "not-found", "refusal": "oracle-program-absent", "name": name, "program": program, "args": args, "detail": error.to_string() });
+        }
+        Err(error) => return json!({ "held": false, "state": "error", "refusal": "oracle-start-failed", "name": name, "program": program, "args": args, "detail": error.to_string() }),
+    };
+    let stdout = String::from_utf8_lossy(&output.stdout).to_string();
+    let stderr = String::from_utf8_lossy(&output.stderr).to_string();
+    let exit = output.status.code();
+    let mut refusal_name: Option<String> = None;
+    for line in stdout.lines() {
+        let words: Vec<&str> = line.split_whitespace().collect();
+        if let Some(code_pos) = words.iter().position(|word| *word == "code") {
+            if words.iter().any(|word| *word == "refused") {
+                if let Some(code) = words.get(code_pos + 1) {
+                    refusal_name = Some((*code).to_string());
+                    break;
+                }
+            }
+        }
+    }
+    let state = if refusal_name.is_some() { "refused" } else if output.status.success() { "ok" } else { "error" };
+    let held = state == "ok";
+    let mut answer = json!({
+        "held": held,
+        "state": state,
+        "exit": exit,
+        "name": name,
+        "program": program,
+        "args": args,
+        "stdout": stdout,
+        "stderr": stderr,
+        "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
+        "stderr_digest": format!("blake3:{}", blake3::hash(stderr.as_bytes()).to_hex()),
+        "ticket": ticket,
+        "claim": claim,
+    });
+    if let Some(code) = refusal_name {
+        answer["refusal"] = json!(code);
+        answer["command"] = json!(format!("devkit-example oracle --name {name} --ticket {ticket} --proof {proof_ref} -- {}", args.join(" ")));
+    } else if held {
+        answer["refusal"] = Value::Null;
+    } else {
+        answer["refusal"] = json!("oracle-program-error");
+        answer["command"] = json!(format!("devkit-example oracle --name {name} --ticket {ticket} --proof {proof_ref} -- {}", args.join(" ")));
+    }
+    answer
+}
+
+/// The suite cases that hold these routes: a call with no ticket and a call with no proof are both refused, an
+/// undeclared name is refused by name, and every declared program is a file that exists.
 pub fn guards() -> Vec<(bool, &'static str, String)> {
     let browser_no_ticket = browser_show("no-such-browser", "https://basement.local:8443/", "", "");
     let browser_no_proof = browser_show("no-such-browser", "https://basement.local:8443/", "GATE-0000 x@y", "");
