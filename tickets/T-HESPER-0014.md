@@ -35,7 +35,7 @@ The unplayed-tag movie is built by the Node port in `probes/T-HESPER-0014/build-
 One row exists for each `std.compress.deflate.Error` variant. ChecksumMismatch is already named by the broken-stream row from T-HESPER-0013. The five new rows feed the library a stream for each remaining variant and print the std error name beside the hand-written refusal name it answers, or the option that caused it for BlockLimit. The Blood version Blood 0.0.22 (`#97d9c993`) and std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stay recorded beside the binary digest.
 ## Result
 
-Code commit: this commit lands `blood/inflate/main.blood` and this ticket body on `life/hesper`. The exact code commit hash is recorded in the follow-up ticket update. The push head is recorded in the authority row `logs/authority/2026-12-25-hesper-tag-rows.jsonl`, not in this ticket body.
+Code commit: `9b8a247752a868e11bb112d052223cc98e101b50` on `life/hesper`, the commit that lands `blood/inflate/main.blood` and this ticket body. The push head is recorded in the authority row `logs/authority/2026-12-25-hesper-tag-rows.jsonl`, not in this ticket body.
 
 Worktree: the door worktree route still has no repository selector. `T-HESPER-0004`, owned by Ruan, carries that request; the slice stayed in the hesper lane `lives/hesper/tree` on branch `life/hesper`.
 
