@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/.git/prose-gate-T-RUAN-0079-ticket",
+      "host": "F:\\Documents\\systems_orchestration_manager\\.git\\prose-gate-T-RUAN-0079-ticket"
+    }
+  ],
+  "exit": 1,
+  "held": false,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0079 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\prose-fundamentals\\\\tools\\\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0079 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals\",\n  \"digest\": \"50010294ef892b1ec725a5eaae69879fdab500f1ebdc380b81f3882704275f4e\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"4176f5d65d1b9345ad0c9560b5a986f00e2c43488f8b1f055cabbdad38d58895ba6aaac80fee6cd5775a7b246813dc78196d4cca0b7261d9965d9a28270a8f0e\",\n    \"13818636763ee7cf7fa3a82577f620e7bea46064a5f2e14c0a842cf1660ab5d279c48333b675107be5cd701891ac6d9da1bc6fa7e019fdece940ac56c53c290e\"\n  ]\n}",
+    "signers": 2,
+    "verified": "50010294ef892b1ec725a5eaae69879fdab500f1ebdc380b81f3882704275f4e signed by 2 distinct keys"
+  },
+  "refusal": "script-failed",
+  "script": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "seconds": 0.216,
+  "state": "failed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"root\": \"/mnt/f/Documents/systems_orchestration_manager/.git/prose-gate-T-RUAN-0079-ticket\",\n  \"state\": \"refused\",\n  \"code\": \"prose-refused\",\n  \"prose_files\": 1,\n  \"prose_strings\": 71,\n  \"partial\": false,\n  \"files\": 1,\n  \"copy_strings\": 0,\n  \"floor\": 1,\n  \"findings\": 9,\n  \"sample\": [\n    {\n      \"file\": \"T-RUAN-0079.md\",\n      \"line\": 21,\n      \"code\": \"paragraph-budget 4\",\n      \"detail\": \"The door joins the floor onto every table read. A ticket write notes a\"\n    },\n    {\n      \"file\": \"T-RUAN-0079.md\",\n      \"line\": 23,\n      \"code\": \"sentence-budget 19\",\n      \"detail\": \"Keep source digests, build result, candidate digest, permitted sets, c\"\n    },\n    {\n      \"file\": \"T-RUAN-0079.md\",\n      \"line\": 32,\n      \"code\": \"passive-voice\",\n      \"detail\": \"being permitted\"\n    },\n    {\n      \"file\": \"T-RUAN-0079.md\",\n      \"line\": 32,\n      \"code\": \"number-unsourced\",\n      \"detail\": \"0078\"\n    },\n    {\n      \"file\": \"T-RUAN-0079.md\",\n      \"line\": 34,\n      \"code\": \"paragraph-budget 4\",\n      \"detail\": \"The floor stops this fault. The door joins five routes onto every tick\"\n    },\n    {\n      \"file\": \"T-RUAN-0079.md\",\n      \"line\": 50,\n      \"code\": \"number-unsourced\",\n      \"detail\": \"0078\"\n    }\n  ],\n  \"capped\": false,\n  \"skipped_large\": 0\n}\n",
+  "stdout_digest": "blake3:b41190262268079f36c4d47a87f4bbd53c3826a55f2e0d1472296ce6d6abfe82",
+  "ticket": "T-RUAN-0079 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals"
+}

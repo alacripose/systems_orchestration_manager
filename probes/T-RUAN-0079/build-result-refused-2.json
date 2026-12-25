@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 101,
+  "held": false,
+  "program": "cargo",
+  "refusal": "run-failed",
+  "resolved_program": "cargo",
+  "state": "failed",
+  "stderr": "   Compiling crc32fast v1.5.6\n   Compiling memchr v2.8.3\n   Compiling snap v1.1.2\n   Compiling num-conv v0.2.2\n   Compiling deranged v0.5.9\n   Compiling equivalent v1.0.3\n   Compiling crc32c v0.6.9\n   Compiling time-core v0.1.9\n   Compiling adler2 v2.0.1\n   Compiling hashbrown v0.17.2\n   Compiling syn v3.0.10\n   Compiling simd-adler32 v0.3.10\n   Compiling powerfmt v0.2.1\n   Compiling thiserror v2.0.21\n   Compiling base64 v0.23.1\n   Compiling hex v0.4.3\n   Compiling miniz_oxide v0.9.1\n   Compiling uuid v1.29.3\n   Compiling integer-encoding v4.1.0\n   Compiling protobuf-forensic-core v0.1.1\n   Compiling base64 v0.22.1\n   Compiling safe-read v0.2.3\nerror: linking with `link.exe` failed: exit code: 1104\n  |\n  = note: \"C:/Program Files/Microsoft Visual Studio/2022/Community/VC/Tools/MSVC/14.44.35207/bin/Hostx64/x64\\\\link.exe\" \"/NOLOGO\" \"F:/agent_god_build/targets/office/build\\\\release\\\\build\\\\crc32fast/44f73157282c59f6\\\\out\\\\rustc9A9O0U\\\\symbols.o\" \"<2 object files omitted>\" \"<sysroot>\\\\lib\\\\rustlib\\\\x86_64-pc-windows-msvc\\\\lib/{libstd-*,libpanic_unwind-*,libcfg_if-*,libwindows_link-*,librustc_demangle-*,libstd_detect-*,libhashbrown-*,librustc_std_workspace_alloc-*,libunwind-*,librustc_std_workspace_core-*,liballoc-*,libcore-*,libcompiler_builtins-*}.rlib\" \"kernel32.lib\" \"kernel32.lib\" \"ntdll.lib\" \"userenv.lib\" \"ws2_32.lib\" \"dbghelp.lib\" \"synchronization.lib\" \"/defaultlib:msvcrt\" \"/NXCOMPAT\" \"/OUT:F:/agent_god_build/targets/office/build\\\\release\\\\build\\\\crc32fast/44f73157282c59f6\\\\out\\\\build_script_build.exe\" \"/OPT:REF,NOICF\" \"/DEBUG\" \"/PDBALTPATH:%_PDB%\" \"/NATVIS:<sysroot>\\\\lib\\\\rustlib\\\\etc\\\\intrinsic.natvis\" \"/NATVIS:<sysroot>\\\\lib\\\\rustlib\\\\etc\\\\liballoc.natvis\" \"/NATVIS:<sysroot>\\\\lib\\\\rustlib\\\\etc\\\\libcore.natvis\" \"/NATVIS:<sysroot>\\\\lib\\\\rustlib\\\\etc\\\\libstd.natvis\"\n  = note: some arguments are omitted. use `--verbose` to show all linker arguments\n  = note: LINK : fatal error LNK1104: cannot open file 'F:\\agent_god_build\\targets\\office\\linker-scratch\\lnk{4F04ACD0-1",
+  "stderr_digest": "blake3:04517d01a41be7c30e217d9b384d7463d06edda03ad8651dc4738fe29ca2d854",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0079 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}

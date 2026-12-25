@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 101,
+  "held": false,
+  "program": "cargo",
+  "refusal": "run-failed",
+  "resolved_program": "cargo",
+  "state": "failed",
+  "stderr": "   Compiling crc32fast v1.5.6\n   Compiling snap v1.1.2\n   Compiling thiserror v2.0.21\n   Compiling crc32c v0.6.9\n   Compiling indexmap v2.14.2\n   Compiling time v0.3.55\n   Compiling quick-xml v0.42.0\n   Compiling serde_derive v1.0.229\n   Compiling thiserror-impl v2.0.21\n   Compiling serde_json v1.0.154\n   Compiling flate2 v1.1.11\n   Compiling leveldb-core v0.1.2\n   Compiling serde v1.0.229\n   Compiling plist v1.11.0\n   Compiling blob-decoder v0.2.2\n   Compiling chromium-storage-indexeddb-core v0.2.0\n   Compiling chromium-storage-indexeddb v0.2.0\n   Compiling devkit-example v0.1.0 (F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit)\nerror[E0762]: unterminated character literal\n   --> src\\ratchet.rs:460:30\n    |\n460 |     let lower = path.replace('\\', \"/\").to_lowercase();\n    |                              ^^^^^^\n\nFor more information about this error, try `rustc --explain E0762`.\nerror: could not compile `devkit-example` (bin \"devkit-example\") due to 1 previous error\n",
+  "stderr_digest": "blake3:9ce5f129e551d77effbd405fb555c5c615e0f4c9114749b27cd776936c4cee90",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0079 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}
