@@ -1,0 +1,80 @@
+// hesper-secure-shell: next_revision from secure_shell_v2 impl/packages/identity.py.
+// Source reference only. secure_shell_v2 is not modified.
+namespace hesper_secure_shell
+const SCHEMA: str = "secure-shell.package/1"
+const HELD: str = "held"
+const REFUSED: str = "refused"
+const LIMIT: u64 = 96
+struct RevisionAnswer { schema: str, state: str, allowed: bool, revision: u64, refusal: str, subject: str, reason: str }
+fn ok(x: bool) -> str { if x { "held" } else { "FAILED" } }
+fn digit(c: u8) -> bool { c >= 48 && c <= 57 }
+fn valid_rev(s: str) -> bool {
+    if s.len() == 0 { return false }
+    if s.byte(0) < 49 || s.byte(0) > 57 { return false }
+    for i in 1..s.len() { if !digit(s.byte(i)) { return false } }
+    true
+}
+fn subject_of(s: str) -> str {
+    if s.len() <= LIMIT { return s.clone() }
+    s[0..LIMIT].clone()
+}
+fn num(s: str) -> u64 {
+    let v: u64 = 0
+    for i in 0..s.len() { v = v * 10 + (s.byte(i) - 48).to_u64() }
+    v
+}
+fn refuse(refusal: str, subject: str, reason: str) -> RevisionAnswer {
+    RevisionAnswer { schema: SCHEMA, state: REFUSED, allowed: false, revision: 0, refusal: refusal.clone(), subject: subject_of(subject), reason: reason.clone() }
+}
+fn check_revision(value: str) -> RevisionAnswer {
+    if !valid_rev(value) {
+        return refuse("revision-invalid", value, "revision must be a monotonic integer starting at 1, with no leading zero")
+    }
+    RevisionAnswer { schema: SCHEMA, state: HELD, allowed: true, revision: num(value), refusal: "none", subject: "", reason: "" }
+}
+fn next_revision(values: Vec<str>) -> RevisionAnswer {
+    let highest: u64 = 0
+    for i in 0..values.len() {
+        let checked = check_revision(values[i].clone())
+        if !checked.allowed { return checked }
+        if checked.revision > highest { highest = checked.revision }
+    }
+    RevisionAnswer { schema: SCHEMA, state: HELD, allowed: true, revision: highest + 1, refusal: "none", subject: "", reason: "" }
+}
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let empty = Vec.new<str>()
+    let e = next_revision(empty)
+    let s1 = e.allowed && e.state == "held" && e.schema == SCHEMA && e.revision == 1 && e.refusal == "none"
+    let mixed = Vec.new<str>()
+    mixed.push("1")
+    mixed.push("3")
+    mixed.push("2")
+    let m = next_revision(mixed)
+    let s2 = m.allowed && m.revision == 4 && m.state == "held"
+    let same = Vec.new<str>()
+    same.push("2")
+    same.push("2")
+    let d = next_revision(same)
+    let s3 = d.allowed && d.revision == 3
+    let zero = Vec.new<str>()
+    zero.push("0")
+    let z = next_revision(zero)
+    let s4 = !z.allowed && z.refusal == "revision-invalid" && z.state == "refused"
+    let lead = Vec.new<str>()
+    lead.push("01")
+    let l = next_revision(lead)
+    let s5 = !l.allowed && l.refusal == "revision-invalid"
+    let dotted = Vec.new<str>()
+    dotted.push("1.2.3")
+    let q = next_revision(dotted)
+    let s6 = !q.allowed && q.refusal == "revision-invalid"
+    let out = ""
+    out.push("${ok(s1)} secure-shell-revision-next-empty schema ${e.schema} state ${e.state} revision ${e.revision} refusal ${e.refusal}\n")
+    out.push("${ok(s2)} secure-shell-revision-next-mixed state ${m.state} revision ${m.revision} refusal ${m.refusal}\n")
+    out.push("${ok(s3)} secure-shell-revision-next-duplicate state ${d.state} revision ${d.revision}\n")
+    out.push("${ok(s4)} secure-shell-revision-refuse-zero refusal ${z.refusal} subject ${z.subject} reason ${z.reason}\n")
+    out.push("${ok(s5)} secure-shell-revision-refuse-leading-zero refusal ${l.refusal}\n")
+    out.push("${ok(s6)} secure-shell-revision-refuse-dotted refusal ${q.refusal}\n")
+    std.sys.Stdio.write_out(out)?
+    0
+}
