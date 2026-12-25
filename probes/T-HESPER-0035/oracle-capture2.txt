@@ -1,0 +1,48 @@
+row real-new-zero refused op new code out_of_declared_range detail a budget of 0 bytes cannot hold anything, so it is not a ceiling
+row real-new-1000 ok op new ceiling 1000 charged 0 free 1000
+row real-charge-900 ok op charge charged 900 free 100
+row real-charge-over-101 refused op charge2 code out_of_declared_range detail charging 101 B would reach 1001 B of a 1000 B ceiling (900, 100 B free)
+row real-release-300 ok op release charged 500 free 500
+row real-release-double ok op release2 charged 0 free 1000
+row real-fill-400 ok op fill fill 0.25
+row real-fits-100 ok op fits fits true free 100
+row real-fits-101 ok op fits fits false free 100
+row real-new-400 ok op new ceiling 400 charged 0 free 400
+row real-budget-256m ok op new ceiling 268435456 charged 0 free 268435456
+row real-scratch-72m ok op charge charged 75497472 free 192937984
+row real-workers-256-64-72 ok op howmany workers 2
+row edge-charge-zero ok op charge charged 0 free 1000
+row edge-charge-exact ok op charge charged 1000 free 0
+row edge-charge-one-over refused op charge code out_of_declared_range detail charging 1001 B would reach 1001 B of a 1000 B ceiling (0, 1000 B free)
+row edge-charge2-exact ok op charge2 charged 1000 free 0
+row edge-charge2-zero-ceiling refused op charge2 code out_of_declared_range detail a budget of 0 bytes cannot hold anything, so it is not a ceiling
+row edge-charge-zero-ceiling refused op charge code out_of_declared_range detail a budget of 0 bytes cannot hold anything, so it is not a ceiling
+row edge-release-equality ok op release charged 0 free 1000
+row edge-release-empty ok op release charged 800 free 200
+row edge-release-after-full ok op release charged 0 free 1000
+row edge-fits-zero-free ok op fits fits true free 0
+row edge-fits-one-over-free ok op fits fits false free 0
+row edge-fill-zero ok op fill fill 0.0
+row edge-fill-full ok op fill fill 1.0
+row edge-fill-half ok op fill fill 0.5
+row edge-fill-eighth ok op fill fill 0.125
+row edge-fill-tenth ok op fill fill 0.1
+row edge-fill-third ok op fill fill 0.3333333333333333
+row edge-fill-big ok op fill fill 1.0
+row edge-howmany-zero-each ok op howmany workers 0
+row edge-howmany-reserve-over ok op howmany workers 0
+row edge-howmany-exact ok op howmany workers 8
+row edge-max-ceiling ok op new ceiling 18446744073709551615 charged 0 free 18446744073709551615
+row edge-saturating-charge ok op charge charged 18446744073709551615 free 0
+row edge-saturating-add ok op charge2 charged 18446744073709551615 free 0
+row malformed-bad-number refused op new code malformed-input detail bad number arg 1: twelve
+row malformed-overflow refused op charge code malformed-input detail bad number arg 1: 18446744073709551616
+row malformed-unknown-op refused op frobnicate code malformed-input detail unknown op frobnicate
+row malformed-missing-charge2 refused op charge2 code malformed-input detail missing field arg 3
+row malformed-empty-op refused op  code malformed-input detail missing field arg 1
+row empty-field-new refused op new code malformed-input detail empty field arg 1
+row unset-field-new refused op new code malformed-input detail missing field arg 1
+row empty-second-charge refused op charge code malformed-input detail empty field arg 2
+row unset-second-charge refused op charge code malformed-input detail missing field arg 2
+row empty-third-release refused op release code malformed-input detail empty field arg 3
+row unset-third-release refused op release code malformed-input detail missing field arg 3
