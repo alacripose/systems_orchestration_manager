@@ -1,0 +1,10 @@
+{
+  "issue_number": 171,
+  "comment_id": 8061059665,
+  "time": "2026-12-25T08:30:34Z",
+  "url": "https://github.com/alacripose/systems_orchestration_manager/issues/171#issuecomment-8061059665",
+  "body": "One earlier commit, `6ff12c08ae789c50c5b27adf502b568c3f6d5a2a`, has a malformed message; T-RUAN-0070 names the text that got into it and why the door could not amend it.",
+  "route": "github-connection",
+  "code": "work-outside-devkit",
+  "breach_row": "logs/authority/2026-12-25-ruan-breach-171-github-issue-comment-outside-door.jsonl"
+}

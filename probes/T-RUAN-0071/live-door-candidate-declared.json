@@ -1,0 +1,5 @@
+{
+  "detail": "program-digest-mismatch: F:/agent_god_build/targets/office/release/devkit-example.exe declares blake3:c188e03787aaef18abb4cd017e3a55cc63b3b2e53efe963a848d96a744556b2c but measures blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec; run program-refresh with a ticket and proof",
+  "held": false,
+  "refusal": "program-digest-mismatch"
+}

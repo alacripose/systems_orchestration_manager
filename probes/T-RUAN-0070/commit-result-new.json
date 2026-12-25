@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:5136bb482779144569634c1f4f80ecf913f6efe58f4c7b1fb52fef43ee04f611"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:b77fa834d1bfefdb0f4dedec942f9db2685a81b81c6feecf033761ce7c180b59|T-RUAN-0070 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install fa158b1] T-RUAN-0070: record issue 171, candidate selftest and swap runbook\n 14 files changed, 612 insertions(+), 8 deletions(-)\n create mode 100644 probes/T-RUAN-0070/checkin-lifestream-marlowe-refusal-second.json\n create mode 100644 probes/T-RUAN-0070/checkin-lifestream-oriel-refusal-second.json\n create mode 100644 probes/T-RUAN-0070/gate-issue.json\n create mode 100644 probes/T-RUAN-0070/gate-prose-issue-runbook-refused.json\n create mode 100644 probes/T-RUAN-0070/gate-prose-issue-runbook.json\n create mode 100644 probes/T-RUAN-0070/issue-body.md\n create mode 100644 probes/T-RUAN-0070/issue-result.json\n create mode 100644 probes/T-RUAN-0070/proof-issue.json\n create mode 100644 probes/T-RUAN-0070/selftest-candidate-febe7794.json\n create mode 100644 probes/T-RUAN-0070/writer-T-RUAN-0070.json\n create mode 100644 probes/T-RUAN-0070/writer-issue-body.json\n create mode 100644 probes/T-RUAN-0070/writer-live-door-swap-runbook.json",
+    "stdout_digest": "blake3:9458f2695894404deed80f7084f1341bc4da451dbeddb226f8962f524a80cbfc"
+  },
+  "head": "fa158b10d5f5f58d72334eff395458fb522b2184",
+  "held": true,
+  "message_digest": "blake3:b77fa834d1bfefdb0f4dedec942f9db2685a81b81c6feecf033761ce7c180b59",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 14,
+  "ticket": "T-RUAN-0070 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "9336c024587a479d0e5090e0e7e55475fc2b898b1efa2c96c858374b9f89f565 signed by 2 distinct keys"
+}

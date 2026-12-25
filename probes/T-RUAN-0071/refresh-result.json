@@ -1,0 +1,8 @@
+{
+  "detail": "the ticket carries blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296, F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\AGENTS.md carries blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4",
+  "held": false,
+  "new_digest": "blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec",
+  "old_digest": "blake3:c188e03787aaef18abb4cd017e3a55cc63b3b2e53efe963a848d96a744556b2c",
+  "program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "refusal": "agents-stale"
+}
