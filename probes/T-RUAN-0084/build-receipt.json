@@ -1,0 +1,11 @@
+{
+  "program": "cargo",
+  "args": ["build", "--release", "--bin", "devkit-example", "--manifest-path", "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/Cargo.toml"],
+  "env": {"CARGO_TARGET_DIR": "F:/agent_god_build/targets/office"},
+  "exit": 0,
+  "held": true,
+  "state": "completed",
+  "stderr_digest": "blake3:8213058e3ede69027de59a3556c032c73a146c345831362f18f87f2c8d6f4d87",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "candidate_digest": "blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d"
+}

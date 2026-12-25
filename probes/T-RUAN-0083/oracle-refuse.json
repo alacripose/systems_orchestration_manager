@@ -1,0 +1,13 @@
+{
+  "args": ["F:/Documents/systems_orchestration_manager/probes/T-RUAN-0083/refuse-malformed.txt"],
+  "command": "devkit-example oracle --name format-oracle --ticket 'T-RUAN-0083 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --proof F:/Documents/systems_orchestration_manager/probes/T-RUAN-0083/proof-oracle-refuse.json -- F:/Documents/systems_orchestration_manager/probes/T-RUAN-0083/refuse-malformed.txt",
+  "exit": 0,
+  "held": false,
+  "name": "format-oracle",
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0040/oracle-src/out/FormatOracle.exe",
+  "refusal": "malformed-input",
+  "state": "refused",
+  "stdout": "row refuse-malformed refused op hash code malformed-input detail bad hex digit\n",
+  "stdout_digest": "blake3:378de1f8c739b4c641edba5f946cebd18ba3832c84ca214f8f4310aa3c5e877d",
+  "candidate_digest": "blake3:525211a742ed6193adab9e2584fd90ac533174a4d3b86a4eb4761cf10d2da28b"
+}

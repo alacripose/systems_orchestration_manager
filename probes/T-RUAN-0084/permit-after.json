@@ -1,0 +1,150 @@
+{
+  "programs": [
+    {
+      "name": "MountingPatcher.exe",
+      "path": "C:/Users/ala/Documents/shploingus-clean/.scratch/buffy-sbox-mount/engine-patch/patcher/publish-fd/MountingPatcher.exe"
+    },
+    {
+      "name": "Source2Viewer-CLI.exe",
+      "path": "C:/Users/ala/Downloads/cli-windows-x64/Source2Viewer-CLI.exe"
+    },
+    {
+      "name": "_kestrel_launch.bat",
+      "path": "C:/Users/ala/Downloads/ComfyUI_windows_portable_nvidia_cu126/ComfyUI_windows_portable/_kestrel_launch.bat"
+    },
+    {
+      "name": "_kestrel_py.bat",
+      "path": "C:/Users/ala/Downloads/ComfyUI_windows_portable_nvidia_cu126/ComfyUI_windows_portable/_kestrel_py.bat"
+    },
+    {
+      "name": "blender.exe",
+      "path": "C:/Program Files (x86)/Steam/steamapps/common/Blender/blender.exe"
+    },
+    {
+      "name": "blood",
+      "path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe"
+    },
+    {
+      "name": "build-family",
+      "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd"
+    },
+    {
+      "name": "candidate-devkit-example.exe",
+      "path": "F:/agent_god_build/targets/office/release/devkit-example.exe"
+    },
+    {
+      "name": "cargo",
+      "path": "F:/Documents/deadlock-model-forge-bridge/build/cargo.exe"
+    },
+    {
+      "name": "cargo.exe",
+      "path": "F:/Documents/systems_orchestration_manager/build/cargo.exe"
+    },
+    {
+      "name": "curl.exe",
+      "path": "C:/Windows/System32/curl.exe"
+    },
+    {
+      "name": "curl.exe",
+      "path": "C:/Windows/System32/curl.exe"
+    },
+    {
+      "name": "curl.exe",
+      "path": "C:/Windows/System32/curl.exe"
+    },
+    {
+      "name": "deadlock-model-forge-bridge",
+      "path": "F:/Documents/deadlock-model-forge-bridge/target/release/deadlock-model-forge-bridge.exe"
+    },
+    {
+      "name": "dotnet.exe",
+      "path": "C:/Program Files/dotnet/dotnet.exe"
+    },
+    {
+      "name": "dotnet.exe",
+      "path": "C:/Program Files/dotnet/dotnet.exe"
+    },
+    {
+      "name": "dotnet.exe",
+      "path": "C:/Program Files/dotnet/dotnet.exe"
+    },
+    {
+      "name": "gh",
+      "path": "C:/Program Files/GitHub CLI/gh.exe"
+    },
+    {
+      "name": "netstat.exe",
+      "path": "C:/Windows/System32/netstat.exe"
+    },
+    {
+      "name": "page-pin",
+      "path": "F:/Documents/deadlock-model-forge-bridge/target/release/page-pin.exe"
+    },
+    {
+      "name": "resourcecompiler.exe",
+      "path": "C:/Users/ala/Downloads/Reduced_CSDK_13/game/bin/win64/resourcecompiler.exe"
+    },
+    {
+      "name": "run_nvidia_gpu.bat",
+      "path": "C:/Users/ala/Downloads/ComfyUI_windows_portable_nvidia_cu126/ComfyUI_windows_portable/run_nvidia_gpu.bat"
+    },
+    {
+      "name": "rustc.exe",
+      "path": "F:/Documents/systems_orchestration_manager/build/rustc.exe"
+    },
+    {
+      "name": "sbox-cli.exe",
+      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/bin/managed/sbox-cli.exe"
+    },
+    {
+      "name": "sbox-cli.exe",
+      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/bin/managed/sbox-cli.exe"
+    },
+    {
+      "name": "sbox-dev.exe",
+      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox-dev.exe"
+    },
+    {
+      "name": "sbox-dev.exe",
+      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox-dev.exe"
+    },
+    {
+      "name": "sbox-server.exe",
+      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox-server.exe"
+    },
+    {
+      "name": "sbox.exe",
+      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox.exe"
+    },
+    {
+      "name": "ssh.exe",
+      "path": "C:/Windows/System32/OpenSSH/ssh.exe"
+    },
+    {
+      "name": "stream-gate-runner.exe",
+      "path": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe"
+    }
+  ],
+  "routes": [
+    {
+      "kind": "device",
+      "name": "adb-mako"
+    },
+    {
+      "kind": "fetch",
+      "name": "blood-0.0.22-windows"
+    },
+    {
+      "kind": "oracle",
+      "name": "format-oracle"
+    },
+    {
+      "kind": "fetch",
+      "name": "llvm-21.1.8-license"
+    },
+    {
+      "kind": "fetch",
+      "name": "llvm-21.1.8-windows-x64"
+    }
+  ]
+}
