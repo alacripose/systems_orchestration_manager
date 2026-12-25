@@ -392,6 +392,47 @@ pub fn fetch_get(name: &str, ticket: &str, proof: &str) -> Value {
 /// `oracle --name <declared> --ticket <id> --proof <envelope> -- <args...>` runs one declared C sharp oracle
 /// program as a separate argument list, never through a shell. A name that is not declared is
 /// `oracle-program-undeclared`; a program whose bytes do not match its declared digest is `oracle-digest-mismatch`.
+fn posix_quote(value: &str) -> String {
+    format!("'{}'", value.replace('\'', "'\\''"))
+}
+
+fn oracle_argv(name: &str, ticket: &str, proof_ref: &str, args: &[String]) -> Vec<String> {
+    let program = std::env::current_exe()
+        .ok()
+        .map(|path| path.to_string_lossy().replace('\\', "/"))
+        .unwrap_or_else(|| "devkit-example".to_string());
+    let mut argv = vec![
+        program,
+        "oracle".to_string(),
+        "--name".to_string(),
+        name.to_string(),
+        "--ticket".to_string(),
+        ticket.to_string(),
+        "--proof".to_string(),
+        proof_ref.to_string(),
+        "--".to_string(),
+    ];
+    argv.extend(args.iter().cloned());
+    argv
+}
+
+fn oracle_display(name: &str, ticket: &str, proof_ref: &str, args: &[String]) -> String {
+    let argv = oracle_argv(name, ticket, proof_ref, args);
+    let mut parts = vec![
+        posix_quote(&argv[0]),
+        "oracle".to_string(),
+        "--name".to_string(),
+        posix_quote(name),
+        "--ticket".to_string(),
+        posix_quote(ticket),
+        "--proof".to_string(),
+        posix_quote(proof_ref),
+        "--".to_string(),
+    ];
+    parts.extend(args.iter().map(|arg| posix_quote(arg)));
+    parts.join(" ")
+}
+
 pub fn oracle_run(name: &str, args: &[String], ticket: &str, proof: &str) -> Value {
     let name = if name.trim().is_empty() {
         names("oracle").first().cloned().unwrap_or_default()
@@ -416,21 +457,24 @@ pub fn oracle_run(name: &str, args: &[String], ticket: &str, proof: &str) -> Val
         Some(row) if row.get("kind").and_then(Value::as_str) == Some("oracle") => row,
         _ => return json!({ "held": false, "state": "not-found", "refusal": "oracle-program-undeclared", "name": name,
                             "declared": names("oracle"), "route": "orchestration-devkit/routes.json", "args": args,
-                            "command": format!("devkit-example oracle --name {name} --ticket {ticket} --proof {proof_ref} -- {}", args.join(" ")) }),
+                            "argv": oracle_argv(name, ticket, &proof_ref, args),
+                            "command": oracle_display(name, ticket, &proof_ref, args),
+                            "command_shell": "posix", "command_runnable": true,
+                            "command_note": "The display string is quoted for POSIX sh. Use the argv array for cmd.exe or PowerShell." }),
     };
     let program = row.get("program").and_then(Value::as_str).unwrap_or("").to_string();
+    let pinned = match row.get("digest").and_then(Value::as_str) {
+        Some(value) if !value.trim().is_empty() => value.to_string(),
+        _ => return json!({ "held": false, "state": "not-found", "refusal": "oracle-digest-unpinned", "name": name, "program": program, "field": "digest", "detail": "declared row has no explicit digest field" }),
+    };
     if !std::path::Path::new(&program).is_file() {
         return json!({ "held": false, "state": "not-found", "refusal": "oracle-program-absent", "name": name, "program": program, "args": args });
     }
-    let pinned = row.get("digest").and_then(Value::as_str).unwrap_or("").to_string();
     let bytes = match std::fs::read(&program) {
         Ok(bytes) => bytes,
         Err(error) => return json!({ "held": false, "state": "error", "refusal": "oracle-program-unreadable", "name": name, "program": program, "detail": error.to_string() }),
     };
     let measured = format!("blake3:{}", blake3::hash(&bytes).to_hex());
-    if pinned.trim().is_empty() {
-        return json!({ "held": false, "state": "not-found", "refusal": "oracle-digest-unpinned", "name": name, "program": program, "measured": measured });
-    }
     if pinned != measured {
         return json!({ "held": false, "state": "refused", "refusal": "oracle-digest-mismatch", "name": name, "program": program, "pinned": pinned, "measured": measured });
     }
@@ -472,14 +516,18 @@ pub fn oracle_run(name: &str, args: &[String], ticket: &str, proof: &str) -> Val
         "ticket": ticket,
         "claim": claim,
     });
+    answer["argv"] = json!(oracle_argv(name, ticket, &proof_ref, args));
+    answer["command"] = json!(oracle_display(name, ticket, &proof_ref, args));
+    answer["command_shell"] = json!("posix");
+    answer["command_runnable"] = json!(true);
+    answer["command_note"] = json!("The display string is quoted for POSIX sh. Use the argv array for cmd.exe or PowerShell.");
+    answer["door_exit"] = json!(if held { 0 } else { 1 });
     if let Some(code) = refusal_name {
         answer["refusal"] = json!(code);
-        answer["command"] = json!(format!("devkit-example oracle --name {name} --ticket {ticket} --proof {proof_ref} -- {}", args.join(" ")));
     } else if held {
         answer["refusal"] = Value::Null;
     } else {
         answer["refusal"] = json!("oracle-program-error");
-        answer["command"] = json!(format!("devkit-example oracle --name {name} --ticket {ticket} --proof {proof_ref} -- {}", args.join(" ")));
     }
     answer
 }
