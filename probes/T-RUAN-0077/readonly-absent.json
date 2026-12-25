@@ -1,0 +1,11 @@
+{
+  "state": "absent",
+  "target": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0077/states/absent/orchestration-devkit/target/release/door-throwaway.bin",
+  "backup": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0077/states/absent/orchestration-devkit/target/release/door-throwaway.bin.previous",
+  "target_before": "absent",
+  "target_after": "absent",
+  "backup_before": "absent",
+  "backup_after": "absent",
+  "target_unchanged": true,
+  "backup_unchanged": true
+}

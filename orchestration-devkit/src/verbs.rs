@@ -747,3 +747,109 @@ pub fn guards() -> Vec<(bool, &'static str, String)> {
     );
     vec![case, stop_case]
 }
+
+pub fn doctor(target: &str, ticket: &str) -> Value {
+    if ticket.trim().is_empty() {
+        return json!({
+            "held": false,
+            "refusal": "doctor-ticket-missing",
+            "subject": "ticket",
+            "reason": "a doctor call is a read and needs a ticket",
+        });
+    }
+    if !recover_target_allowed(target) {
+        return json!({
+            "held": false,
+            "refusal": "doctor-target-out-of-scope",
+            "subject": target,
+            "reason": "a doctor target must live under the office root with no parent traversal",
+            "target": target,
+        });
+    }
+    let target_path = if std::path::Path::new(target).is_absolute() {
+        std::path::PathBuf::from(target)
+    } else {
+        office_path(target)
+    };
+    let target_text = target_path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/");
+    let backup_text = format!("{target_text}.previous");
+    let backup_path = std::path::PathBuf::from(&backup_text);
+    let target_exists = target_path.exists();
+    let backup_exists = backup_path.exists();
+    if target_exists && !target_path.is_file() {
+        return json!({
+            "held": false,
+            "refusal": "doctor-path-unreachable",
+            "subject": target_text,
+            "reason": "the target path exists but is not a file",
+            "target": target_text,
+            "backup_path": backup_text,
+        });
+    }
+    if backup_exists && !backup_path.is_file() {
+        return json!({
+            "held": false,
+            "refusal": "doctor-path-unreachable",
+            "subject": backup_text,
+            "reason": "the backup path exists but is not a file",
+            "target": target_text,
+            "backup_path": backup_text,
+        });
+    }
+    let target_digest: Option<String> = if target_exists {
+        match std::fs::read(&target_path) {
+            Ok(bytes) => Some(install_digest(&bytes)),
+            Err(error) => return json!({
+                "held": false,
+                "refusal": "doctor-path-unreachable",
+                "subject": target_text,
+                "reason": format!("the target cannot be read: {error}"),
+                "target": target_text,
+                "backup_path": backup_text,
+            }),
+        }
+    } else {
+        None
+    };
+    let backup_digest: Option<String> = if backup_exists {
+        match std::fs::read(&backup_path) {
+            Ok(bytes) => Some(install_digest(&bytes)),
+            Err(error) => return json!({
+                "held": false,
+                "refusal": "doctor-path-unreachable",
+                "subject": backup_text,
+                "reason": format!("the backup cannot be read: {error}"),
+                "target": target_text,
+                "backup_path": backup_text,
+            }),
+        }
+    } else {
+        None
+    };
+    let preview = recover_core_for(target, false);
+    let action = preview.get("action").and_then(Value::as_str).unwrap_or("recover-source-absent").to_string();
+    let recover_would_return = action.clone();
+    let live_door_path = office_path("orchestration-devkit/target/release/devkit-example.exe");
+    let live_door_digest = match std::fs::read(&live_door_path) {
+        Ok(bytes) => install_digest(&bytes),
+        Err(error) => format!("unreadable: {error}"),
+    };
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "route": "doctor",
+        "action": action,
+        "recover_would_return": recover_would_return,
+        "recover_held": preview.get("held").cloned().unwrap_or(Value::Bool(false)),
+        "target": target_text,
+        "target_present": target_exists,
+        "target_digest": target_digest,
+        "backup_path": backup_text,
+        "backup_present": backup_exists,
+        "backup_digest": backup_digest,
+        "live_door_digest": live_door_digest,
+        "read_only": true,
+        "changed": false,
+        "detail": preview.get("detail").cloned().unwrap_or(Value::Null),
+    })
+}

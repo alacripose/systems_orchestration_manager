@@ -1,0 +1,21 @@
+{
+  "agents": {
+    "digest": "blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\AGENTS.md"
+  },
+  "bytes": 3322,
+  "digest": "blake3:3ec26bae01f43db62cca54ce19522d701a9f36705494a2fb1a53c3942bf17ece",
+  "held": true,
+  "new_digest": "blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad",
+  "old_digest": "blake3:c188e03787aaef18abb4cd017e3a55cc63b3b2e53efe963a848d96a744556b2c",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\orchestration-devkit\\scope\\programs.json",
+  "program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\orchestration-devkit\\scope\\programs.json|blake3:3ec26bae01f43db62cca54ce19522d701a9f36705494a2fb1a53c3942bf17ece|T-RUAN-0077 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\ruan\\\\t-ruan-0049-install-route\\\\orchestration-devkit\\\\scope\\\\programs.json|blake3:3ec26bae01f43db62cca54ce19522d701a9f36705494a2fb1a53c3942bf17ece|T-RUAN-0077 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager\",\n  \"digest\": \"ac07339ade775ce47aaf11bc2a6840a7e0ab10ba6f674ac4b76e2633e9ab6938\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"8bbe36819523961df8eeb3b9f8d4b2eafe1fdd4e3176fd087143d3887670b037b46e93437c98b0aeec40f26c03b026cf6ac7a2e811b4810204e1fc088554050e\",\n    \"2f3ba2323b1be4161b346941c2f950475938dd315ad989dcef858ad027b62cfb4228480bdb65f3e0e9e9d8d76412071465886a188e039f923321a02deac88606\"\n  ]\n}",
+    "signers": 2,
+    "verified": "ac07339ade775ce47aaf11bc2a6840a7e0ab10ba6f674ac4b76e2633e9ab6938 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0077 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}

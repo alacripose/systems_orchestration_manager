@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 1,
+  "held": false,
+  "program": "candidate-devkit-example.exe",
+  "refusal": "run-failed",
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "failed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"held\": false,\n  \"reason\": \"a doctor target must live under the office root with no parent traversal\",\n  \"refusal\": \"doctor-target-out-of-scope\",\n  \"subject\": \"probes/T-RUAN-0077/../T-RUAN-0077/door-throwaway.bin\",\n  \"target\": \"probes/T-RUAN-0077/../T-RUAN-0077/door-throwaway.bin\"\n}\n",
+  "stdout_digest": "blake3:cf05bb2666def5927182fb2981d75466fc03aa8c8630ba41f82a6a3fb38785b3",
+  "ticket": "T-RUAN-0077 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
