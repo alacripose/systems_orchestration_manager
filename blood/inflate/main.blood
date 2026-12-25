@@ -3074,6 +3074,294 @@ fn png_encode_dynamic(width: u64, height: u64, rgba: [u8], run_pos: u64, run_len
     png_with_zlib(width, height, zl)
 }
 
+
+const MATCH_GOOD: u64 = 8
+const MATCH_NICE: u64 = 128
+const MATCH_MAX_CHAIN: u64 = 128
+
+struct LzTokens {
+    kind: Vec<u64>
+    a: Vec<u64>
+    b: Vec<u64>
+    matches: u64
+    literals: u64
+    chain_steps: u64
+    chain_cuts: u64
+    max_match_len: u64
+    last_len: u64
+    last_dist: u64
+    covered: u64
+    bad_bounds: u64
+}
+
+fn match_hash(data: [u8], pos: u64) -> u64 {
+    let b0 = data[pos].to_u64()
+    let b1 = data[pos + 1].to_u64()
+    let b2 = data[pos + 2].to_u64()
+    ((b0 * 251 + b1) * 251 + b2) & 32767
+}
+
+fn find_matches(data: [u8]) -> LzTokens {
+    let head = zeros_vec(32768)
+    let prev = zeros_vec(data.len())
+    let kind = Vec.new()
+    let a = Vec.new()
+    let b = Vec.new()
+    let matches: u64 = 0
+    let literals: u64 = 0
+    let chain_steps: u64 = 0
+    let chain_cuts: u64 = 0
+    let max_match_len: u64 = 0
+    let last_len: u64 = 0
+    let last_dist: u64 = 0
+    let covered: u64 = 0
+    let bad_bounds: u64 = 0
+    let last_match_len: u64 = 0
+    let last_match_dist: u64 = 0
+    let i: u64 = 0
+    while i < data.len() {
+        if i + 2 < data.len() {
+            let h = match_hash(data, i)
+            prev.items.set(i, head[h])
+            head.items.set(h, i + 1)
+            let max_len = if data.len() - i > 258 { 258 } else { data.len() - i }
+            let best_len: u64 = 2
+            let best_dist: u64 = 0
+            let chain_limit = MATCH_MAX_CHAIN
+            if last_len >= MATCH_GOOD {
+                chain_limit = MATCH_MAX_CHAIN / 4
+                chain_cuts += 1
+            }
+            let steps: u64 = 0
+            let cand_plus = prev[i]
+            let searching = true
+            while searching && cand_plus != 0 && steps < chain_limit && best_len < max_len {
+                steps += 1
+                let pos = cand_plus - 1
+                let dist = i - pos
+                if dist > 32768 {
+                    searching = false
+                } else {
+                    if data[pos + best_len] == data[i + best_len] {
+                        let l: u64 = 0
+                        while l < max_len && data[pos + l] == data[i + l] {
+                            l += 1
+                        }
+                        if l >= 3 && l > best_len {
+                            best_len = l
+                            best_dist = dist
+                        }
+                    }
+                    if best_len >= MATCH_NICE {
+                        searching = false
+                    } else {
+                        cand_plus = prev[pos]
+                    }
+                }
+            }
+            chain_steps += steps
+            if best_len >= 3 {
+                kind.push(1)
+                a.push(best_len)
+                b.push(best_dist)
+                matches += 1
+                covered += best_len
+                if best_len > max_match_len {
+                    max_match_len = best_len
+                }
+                last_match_len = best_len
+                last_match_dist = best_dist
+                last_len = best_len
+                if best_len < 3 || best_len > 258 || best_dist < 1 || best_dist > 32768 {
+                    bad_bounds += 1
+                }
+                let k = i + 1
+                let stop = i + best_len
+                while k < stop && k + 2 < data.len() {
+                    let hk = match_hash(data, k)
+                    prev.items.set(k, head[hk])
+                    head.items.set(hk, k + 1)
+                    k += 1
+                }
+                i += best_len
+            } else {
+                kind.push(0)
+                a.push(data[i].to_u64())
+                b.push(0)
+                literals += 1
+                covered += 1
+                last_len = 0
+                i += 1
+            }
+        } else {
+            kind.push(0)
+            a.push(data[i].to_u64())
+            b.push(0)
+            literals += 1
+            covered += 1
+            last_len = 0
+            i += 1
+        }
+    }
+    LzTokens {
+        kind: kind, a: a, b: b,
+        matches: matches, literals: literals,
+        chain_steps: chain_steps, chain_cuts: chain_cuts,
+        max_match_len: max_match_len,
+        last_len: last_match_len, last_dist: last_match_dist,
+        covered: covered, bad_bounds: bad_bounds
+    }
+}
+
+fn collect_lit_used_tokens(tokens: LzTokens) -> Vec<u64> {
+    let flags = zeros_vec(286)
+    let i: u64 = 0
+    while i < tokens.kind.len() {
+        if tokens.kind[i] == 0 {
+            flags.items.set(tokens.a[i], 1)
+        } else {
+            let lc = len_code(tokens.a[i])
+            flags.items.set(lc.symbol, 1)
+        }
+        i += 1
+    }
+    flags.items.set(256, 1)
+    let count: u64 = 0
+    for s in 0..286 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count == 1 {
+        let d: u64 = 0
+        while d < 286 && flags[d] != 0 {
+            d += 1
+        }
+        if d < 286 {
+            flags.items.set(d, 1)
+        }
+    }
+    let count_len: u64 = 286
+    while count_len > 257 && flags[count_len - 1] == 0 {
+        count_len -= 1
+    }
+    let used = Vec.new()
+    for s in 0..count_len {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    used
+}
+
+fn collect_dist_used_tokens(tokens: LzTokens) -> Vec<u64> {
+    let flags = zeros_vec(30)
+    let i: u64 = 0
+    while i < tokens.kind.len() {
+        if tokens.kind[i] == 1 {
+            let dc = dist_code(tokens.b[i])
+            flags.items.set(dc.symbol, 1)
+        }
+        i += 1
+    }
+    let count: u64 = 0
+    for s in 0..30 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count <= 1 {
+        let need: u64 = 2 - count
+        let d: u64 = 0
+        let added: u64 = 0
+        while d < 30 && added < need {
+            if flags[d] == 0 {
+                flags.items.set(d, 1)
+                added += 1
+            }
+            d += 1
+        }
+    }
+    let count_len: u64 = 30
+    while count_len > 1 && flags[count_len - 1] == 0 {
+        count_len -= 1
+    }
+    let used = Vec.new()
+    for s in 0..count_len {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    used
+}
+
+fn dynamic_match_block(data: [u8], tokens: LzTokens) -> Vec<u8> {
+    let lit_used = collect_lit_used_tokens(tokens)
+    let lit_count = lit_used[lit_used.len() - 1] + 1
+    let lit_len = balanced_lengths(lit_used, lit_count)
+    let dist_used = collect_dist_used_tokens(tokens)
+    let dist_count = dist_used[dist_used.len() - 1] + 1
+    let dist_len = balanced_lengths(dist_used, dist_count)
+    let code_tokens = dyn_tokens(lit_len, dist_len)
+    let cl_len = dyn_cl_lengths(code_tokens)
+    let code_count = dyn_code_count(cl_len)
+    let cl_codes = canonical(cl_len)
+    let lit_codes = canonical(lit_len)
+    let dist_codes = canonical(dist_len)
+    let w = bw_new()
+    bw_bits(mut w, 1, 1)
+    bw_bits(mut w, 2, 2)
+    bw_bits(mut w, lit_count - 257, 5)
+    bw_bits(mut w, dist_count - 1, 5)
+    bw_bits(mut w, code_count - 4, 4)
+    let ci: u64 = 0
+    while ci < code_count {
+        bw_bits(mut w, cl_len[ORDER[ci]], 3)
+        ci += 1
+    }
+    let ti: u64 = 0
+    while ti < code_tokens.sym.len() {
+        let ts = code_tokens.sym[ti]
+        bw_code(mut w, cl_codes.code[ts], cl_codes.len[ts])
+        if code_tokens.extra_bits[ti] > 0 {
+            bw_bits(mut w, code_tokens.extra[ti], code_tokens.extra_bits[ti])
+        }
+        ti += 1
+    }
+    let i: u64 = 0
+    while i < tokens.kind.len() {
+        if tokens.kind[i] == 0 {
+            let s = tokens.a[i]
+            bw_code(mut w, lit_codes.code[s], lit_codes.len[s])
+        } else {
+            let lc = len_code(tokens.a[i])
+            bw_code(mut w, lit_codes.code[lc.symbol], lit_codes.len[lc.symbol])
+            if lc.extra_bits > 0 {
+                bw_bits(mut w, lc.extra, lc.extra_bits)
+            }
+            let dc = dist_code(tokens.b[i])
+            bw_code(mut w, dist_codes.code[dc.symbol], dist_codes.len[dc.symbol])
+            if dc.extra_bits > 0 {
+                bw_bits(mut w, dc.extra, dc.extra_bits)
+            }
+        }
+        i += 1
+    }
+    bw_code(mut w, lit_codes.code[256], lit_codes.len[256])
+    bw_finish(move w)
+}
+
+fn dynamic_match_zlib(data: [u8], tokens: LzTokens) -> Vec<u8> {
+    let block = dynamic_match_block(data, tokens)
+    zlib_from_block(data, block)
+}
+
+fn png_encode_matches(width: u64, height: u64, rgba: [u8], tokens: LzTokens) -> Vec<u8> {
+    let raw = png_raw_rows(width, height, rgba)
+    let zl = dynamic_match_zlib(raw, tokens)
+    png_with_zlib(width, height, zl)
+}
+
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
     let stored = zlib(STORED, 1048576)
     let fixed = zlib(FIXED, 1048576)
@@ -3454,6 +3742,57 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError 
     let runStoredZ = stored_zlib_raw(RUN_DATA)
     let s71 = runZ.len() < runStoredZ.len() && dynZ.len() < dynStoredZ.len()
     out.push("${status(s71)}      dynamic-stream-smaller-than-stored-block     RUN_DATA ${runZ.len()} < stored ${runStoredZ.len()} bytes, frame ${dynZ.len()} < stored ${dynStoredZ.len()} bytes\n")
+
+    let frameTok = find_matches(frameRaw)
+    let frameBlock = dynamic_match_block(frameRaw, frameTok)
+    let frameHead = dyn_head(frameBlock)
+    let frameZ = dynamic_match_zlib(frameRaw, frameTok)
+    let frameOut = zlib(frameZ, 1048576)
+    let frameOutSame = frameOut.ok && same(frameOut.out, frameRaw)
+    let matchedPng = png_encode_matches(320, 240, c0.pix, frameTok)
+    let matchedSha = sha256_hex(matchedPng)
+    let matchedRead = png_roundtrip(matchedPng, c0.pix, 100, 100)
+    let s72 = MATCH_GOOD == 8 && MATCH_NICE == 128 && MATCH_MAX_CHAIN == 128 && frameTok.matches > 0 && frameTok.literals > 0 && frameTok.chain_steps > 0 && frameTok.max_match_len >= 3 && frameTok.max_match_len <= 258
+    out.push("${status(s72)}      match-finder-config-and-stats                 good_match ${MATCH_GOOD} nice_match ${MATCH_NICE} max_chain ${MATCH_MAX_CHAIN}, matches ${frameTok.matches}, literals ${frameTok.literals}, max match ${frameTok.max_match_len}, chain steps ${frameTok.chain_steps}, chain cuts ${frameTok.chain_cuts}\n")
+    let tieData = b"ABCQABCZABC"
+    let tieTok = find_matches(tieData)
+    let tieOlder = tieData[0] == tieData[8] && tieData[1] == tieData[9] && tieData[2] == tieData[10] && tieData[3] != tieData[7] && tieData[4] == tieData[8] && tieData[5] == tieData[9] && tieData[6] == tieData[10]
+    let s73 = tieTok.matches >= 2 && tieTok.last_len == 3 && tieTok.last_dist == 4 && tieOlder
+    out.push("${status(s73)}      match-finder-tie-picks-nearest                equal-length candidates at distance 4 and distance 8 exist, chosen len ${tieTok.last_len} dist ${tieTok.last_dist}, matches ${tieTok.matches}\n")
+    let lc3 = len_code(3)
+    let lc258 = len_code(258)
+    let lc30d = len_code(30)
+    let dc1 = dist_code(1)
+    let dc5d = dist_code(5)
+    let dc32768 = dist_code(32768)
+    let s74 = lc3.symbol == 257 && lc3.extra == 0 && lc3.extra_bits == 0 && lc258.symbol == 285 && lc258.extra == 0 && lc258.extra_bits == 0 && lc30d.symbol == 271 && lc30d.extra == 3 && lc30d.extra_bits == 2 && dc1.symbol == 0 && dc1.extra == 0 && dc1.extra_bits == 0 && dc5d.symbol == 4 && dc5d.extra == 0 && dc5d.extra_bits == 1 && dc32768.symbol == 29 && dc32768.extra == 8191 && dc32768.extra_bits == 13
+    out.push("${status(s74)}      match-length-distance-tables                  len 3 symbol ${lc3.symbol}, len 258 symbol ${lc258.symbol} extra x${lc258.extra_bits}, len 30 symbol ${lc30d.symbol} extra ${lc30d.extra} x${lc30d.extra_bits}, dist 1 symbol ${dc1.symbol}, dist 5 symbol ${dc5d.symbol} extra ${dc5d.extra} x${dc5d.extra_bits}, dist 32768 symbol ${dc32768.symbol} extra ${dc32768.extra} x${dc32768.extra_bits}\n")
+    let mLitUsed = collect_lit_used_tokens(frameTok)
+    let mLitCount = mLitUsed[mLitUsed.len() - 1] + 1
+    let mDistUsed = collect_dist_used_tokens(frameTok)
+    let mDistCount = mDistUsed[mDistUsed.len() - 1] + 1
+    let mLitLen = balanced_lengths(mLitUsed, mLitCount)
+    let mDistLen = balanced_lengths(mDistUsed, mDistCount)
+    let mCodeTok = dyn_tokens(mLitLen, mDistLen)
+    let mClLen = dyn_cl_lengths(mCodeTok)
+    let mCodeCount = dyn_code_count(mClLen)
+    let mMaxLit = vec_max(mLitLen)
+    let mMaxDist = vec_max(mDistLen)
+    let mMaxCl = vec_max(mClLen)
+    let s75 = frameTok.covered == frameRaw.len() && frameTok.bad_bounds == 0 && frameTok.matches + frameTok.literals == frameTok.kind.len()
+    out.push("${status(s75)}      match-tokens-cover-the-frame                 covered ${frameTok.covered} of ${frameRaw.len()} raw bytes, tokens ${frameTok.kind.len()} = ${frameTok.matches} matches + ${frameTok.literals} literals, bad bounds ${frameTok.bad_bounds}\n")
+    let s76 = frameHead.bfinal == 1 && frameHead.btype == 2 && frameHead.lit_count == mLitCount && frameHead.dist_count == mDistCount && frameHead.code_count == mCodeCount && mMaxLit <= 7 && mMaxDist <= 7 && mMaxCl <= 7
+    out.push("${status(s76)}      match-dynamic-header-and-code-limits           bfinal ${frameHead.bfinal} btype ${frameHead.btype}, hlit ${frameHead.hlit} lit ${frameHead.lit_count} expect ${mLitCount}, hdist ${frameHead.hdist} dist ${frameHead.dist_count} expect ${mDistCount}, hclen ${frameHead.hclen} codes ${frameHead.code_count} expect ${mCodeCount}, max len lit ${mMaxLit} dist ${mMaxDist} cl ${mMaxCl}, repeats 16:${mCodeTok.rep16} 17:${mCodeTok.rep17} 18:${mCodeTok.rep18}\n")
+    let s77 = c0.ok && frameOutSame && frameTok.bad_bounds == 0 && matchedPng.len() < dynPng.len() && matchedPng.len() < pngBytes.len() && frameZ.len() < dynZ.len() && frameZ.len() < dynStoredZ.len() && matchedRead.ok && matchedRead.sig && matchedRead.crc && matchedRead.width == 320 && matchedRead.height == 240 && matchedRead.equal == 307200 && matchedRead.r == 220 && matchedRead.g == 60 && matchedRead.b == 60 && matchedRead.a == 255
+    out.push("${status(s77)}      match-frame-decodes-and-is-smaller            zlib ${frameZ.len()} < one-pair ${dynZ.len()} < stored ${dynStoredZ.len()} bytes, png ${matchedPng.len()} < one-pair ${dynPng.len()} < stored ${pngBytes.len()}, raw equal ${frameOutSame}, matches ${frameTok.matches}, literals ${frameTok.literals}, sha256 ${matchedSha}, decoded ${matchedRead.equal} of 307200 bytes, pixel [${matchedRead.r}, ${matchedRead.g}, ${matchedRead.b}, ${matchedRead.a}] at 100,100, filters ${matchedRead.f0}/${matchedRead.f1}/${matchedRead.f2}/${matchedRead.f3}/${matchedRead.f4}\n")
+    let matchPath = "probes/T-HESPER-0023/cell-frame-matched.png"
+    std.sys.Fs.write(matchPath, matchedPng)?
+    let matchFile = std.sys.Fs.read(matchPath)?
+    let matchLen = matchFile.len()
+    let matchFileSha = sha256_hex(matchFile)
+    let matchFileRead = png_roundtrip(matchFile, c0.pix, 100, 100)
+    let s78 = matchLen > 0 && matchFileSha == matchedSha && matchFileRead.ok && matchFileRead.sig && matchFileRead.crc && matchFileRead.width == 320 && matchFileRead.height == 240 && matchFileRead.equal == 307200
+    out.push("${status(s78)}      match-png-file-written-and-opens              ${matchLen} bytes, sha256 ${matchFileSha}, signature ${matchFileRead.sig}, crc ${matchFileRead.crc}, ${matchFileRead.width}x${matchFileRead.height} decoded, ${matchFileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${matchFileRead.r}, ${matchFileRead.g}, ${matchFileRead.b}, ${matchFileRead.a}] at 100,100\n")
     std.sys.Stdio.write_out(out)?
     0
 }
