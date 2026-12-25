@@ -1,0 +1,12 @@
+{
+  "token": "T-RUAN-0084 x' y",
+  "old_command": "printf '<%s>\\n' --ticket T-RUAN-0084 x' y",
+  "old_exit": 2,
+  "old_stdout": "",
+  "old_stderr": "/bin/sh: 1: Syntax error: Unterminated quoted string\n",
+  "new_command": "printf '<%s>\\n' --ticket 'T-RUAN-0084 x'\\'' y'",
+  "new_exit": 0,
+  "new_stdout": "<--ticket>\n<T-RUAN-0084 x' y>\n",
+  "new_stderr": "",
+  "door_script_stdout_digest": "blake3:82043b84d769be2711025e8c657578ca2af9f3486adb7ec497c37c5777f15024"
+}

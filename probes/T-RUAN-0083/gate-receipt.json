@@ -1,0 +1,13 @@
+{
+  "pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "script_claim_digest": "a301702b473f97f8c55d602d0bc0bfbd59ffa9c33a5cf7123d023eaab9e3400f",
+  "stdout_digest": "blake3:1003177541cabf7af974906945af2dbdc5ef98b5a8816784eb6068a4e9136484",
+  "state": "pass",
+  "prose_files": 1,
+  "prose_strings": 94,
+  "files": 3,
+  "findings": 0,
+  "ticket_digest": "blake3:008bcae6898e4376dcf93abc882bc7b5e268bfdea1b1749819d813cd90f631c1",
+  "row_1_digest": "blake3:42219e8ac68826c1ec104b3886a78b795eefe32f6804fc6ccf96d920284dd3af",
+  "row_2_digest": "blake3:11ca0a1e987567087501198db8b98023ccdbd19417ddb1c17a17988d146893ee"
+}

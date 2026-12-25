@@ -1,0 +1,12 @@
+{
+  "args": ["F:/Documents/systems_orchestration_manager/probes/T-HESPER-0040/real-world-input.txt"],
+  "exit": 0,
+  "held": true,
+  "name": "format-oracle",
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0040/oracle-src/out/FormatOracle.exe",
+  "refusal": null,
+  "state": "ok",
+  "stdout": "row real-world-hash-shell-build ok hash id 6f70656e6c6f636b2e6275696c642f3766303038646136663561313935386130366333356134643336336166306537\n",
+  "stdout_digest": "blake3:1c39e8a3028cdd0adc42568db9544238b991131668bc03719eb03b304db10a0f",
+  "candidate_digest": "blake3:525211a742ed6193adab9e2584fd90ac533174a4d3b86a4eb4761cf10d2da28b"
+}

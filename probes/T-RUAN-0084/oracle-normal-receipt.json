@@ -1,0 +1,34 @@
+{
+  "args": [
+    "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0040/real-world-input.txt"
+  ],
+  "argv": [
+    "F:/agent_god_build/targets/office/release/devkit-example.exe",
+    "oracle",
+    "--name",
+    "format-oracle",
+    "--ticket",
+    "T-RUAN-0084 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "--proof",
+    "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0084/proof-oracle-normal.json",
+    "--",
+    "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0040/real-world-input.txt"
+  ],
+  "claim": "oracle-run|format-oracle|F:/Documents/systems_orchestration_manager/probes/T-HESPER-0040/real-world-input.txt|T-RUAN-0084 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "command": "'F:/agent_god_build/targets/office/release/devkit-example.exe' oracle --name 'format-oracle' --ticket 'T-RUAN-0084 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --proof 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0084/proof-oracle-normal.json' -- 'F:/Documents/systems_orchestration_manager/probes/T-HESPER-0040/real-world-input.txt'",
+  "command_note": "The display string is quoted for POSIX sh. Use the argv array for cmd.exe or PowerShell.",
+  "command_runnable": true,
+  "command_shell": "posix",
+  "door_exit": 0,
+  "exit": 0,
+  "held": true,
+  "name": "format-oracle",
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0040/oracle-src/out/FormatOracle.exe",
+  "refusal": null,
+  "state": "ok",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "row real-world-hash-shell-build ok hash id 6f70656e6c6f636b2e6275696c642f3766303038646136663561313935386130366333356134643336336166306537\n",
+  "stdout_digest": "blake3:1c39e8a3028cdd0adc42568db9544238b991131668bc03719eb03b304db10a0f",
+  "ticket": "T-RUAN-0084 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
