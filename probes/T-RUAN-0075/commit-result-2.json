@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:a199c2a703a99c1d26a0c90960894cb1305dfdc2ceaa5bf86adb44fff2575c3a"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:bea791cab75bab404d4b98fe073bc3c679639b48acd3c2a3be109b933e55c901|T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install df9af6e] Rehearse the swap recovery on throwaway copies and add the recovery runbook section.\n 46 files changed, 659 insertions(+)\n create mode 100644 probes/T-RUAN-0075/cleanup-copy-tmp-proof.json\n create mode 100644 probes/T-RUAN-0075/cleanup-copy-tmp-result.json\n create mode 100644 probes/T-RUAN-0075/cleanup-cut-bin-proof.json\n create mode 100644 probes/T-RUAN-0075/cleanup-cut-bin-result.json\n create mode 100644 probes/T-RUAN-0075/cleanup-cut-exe-proof.json\n create mode 100644 probes/T-RUAN-0075/cleanup-cut-exe-result.json\n create mode 100644 probes/T-RUAN-0075/commit-1-proof.json\n create mode 100644 probes/T-RUAN-0075/commit-result-1.json\n create mode 100644 probes/T-RUAN-0075/copy-0074-commit-result.json\n create mode 100644 probes/T-RUAN-0075/copy-0074-push-result.json\n create mode 100644 probes/T-RUAN-0075/copy-a-proof.json\n create mode 100644 probes/T-RUAN-0075/copy-b-proof.json\n create mode 100644 probes/T-RUAN-0075/copy-b-result.json\n create mode 100644 probes/T-RUAN-0075/cut-bin-index-add-result.json\n create mode 100644 probes/T-RUAN-0075/cut-bin-proof.json\n create mode 100644 probes/T-RUAN-0075/cut-bin-rename-proof.json\n create mode 100644 probes/T-RUAN-0075/cut-bin-rename-result.json\n create mode 100644 probes/T-RUAN-0075/cut-previous-hash.json\n create mode 100644 probes/T-RUAN-0075/cut-recover-rename-proof.json\n create mode 100644 probes/T-RUAN-0075/cut-recovery-proof.json\n create mode 100644 probes/T-RUAN-0075/cut-recovery-rename-result.json\n create mode 100644 probes/T-RUAN-0075/cut-recovery-result.json\n create mode 100644 probes/T-RUAN-0075/cut-rename-proof.json\n create mode 100644 probes/T-RUAN-0075/cut-rename-result.json\n create mode 100644 probes/T-RUAN-0075/cut-target-absent.json\n create mode 100644 probes/T-RUAN-0075/cut-write-proof.json\n create mode 100644 probes/T-RUAN-0075/cut-write-result.json\n create mode 100644 probes/T-RUAN-0075/gate-final.json\n create mode 100644 probes/T-RUAN-0075/gate-runbook.json\n create mode 100644 probes/T-RUAN-0075/gate-ticket.json\n create mode 100644 probes/T-RUAN-0075/index-add-result.json\n create mode 100644 probes/T-RUAN-0075/index-drop-result-2.json\n create mode 100644 probes/T-RUAN-0075/index-drop-result.json\n create mode 100644 probes/T-RUAN-0075/live-door-hash.json\n create mode 100644 probes/T-RUAN-0075/proof-script.json\n create mode 100644 probes/T-RUAN-0075/rec-install-proof.json\n create mode 100644 probes/T-RUAN-0075/rec-install-result.json\n create mode 100644 probes/T-RUAN-0075/rec-write-proof.json\n create mode 100644 probes/T-RUAN-0075/recovered-route.json\n create mode 100644 probes/T-RUAN-0075/recovery-target-hash.json\n create mode 100644 probes/T-RUAN-0075/swap-previous-hash.json\n create mode 100644 probes/T-RUAN-0075/swap-proof.json\n create mode 100644 probes/T-RUAN-0075/swap-result.json\n create mode 100644 probes/T-RUAN-0075/swap-target-hash.json\n create mode 100644 tickets/T-RUAN-0075.md",
+    "stdout_digest": "blake3:f9ab2b631f9d1ee350c7f13debee463a1de653a45a3662814596914b18f2f067"
+  },
+  "head": "df9af6e1dd23a04474d37ae16ccd10f84f9f7ab2",
+  "held": true,
+  "message_digest": "blake3:bea791cab75bab404d4b98fe073bc3c679639b48acd3c2a3be109b933e55c901",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 46,
+  "ticket": "T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "517684464ff44b739ed057cde7b02284660e7ec68d5dd56205191878b97e2705 signed by 2 distinct keys"
+}

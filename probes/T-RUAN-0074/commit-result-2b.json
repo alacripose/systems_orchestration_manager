@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:9a647cc72c6d2a1cfb075b34fa9f29bbfc999e9e1ffa611e0a47503c2702fac7|T-RUAN-0074 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 0ea4d85] Carry the dispatch arm, runbook, store, evidence copies and receipts on W57. Complete the follow-up evidence copies and closing lines.\n 37 files changed, 541 insertions(+), 4 deletions(-)\n create mode 100644 probes/T-RUAN-0073/commit-result.json\n create mode 100644 probes/T-RUAN-0073/push-result.json\n create mode 100644 probes/T-RUAN-0074/build-result.json\n create mode 100644 probes/T-RUAN-0074/candidate-check-marker.json\n create mode 100644 probes/T-RUAN-0074/checkin-lifestream-marlowe-refusal.json\n create mode 100644 probes/T-RUAN-0074/checkin-lifestream-oriel-refusal.json\n create mode 100644 probes/T-RUAN-0074/comment-173.md\n create mode 100644 probes/T-RUAN-0074/comment-174.md\n create mode 100644 probes/T-RUAN-0074/comment-proof-173.json\n create mode 100644 probes/T-RUAN-0074/comment-proof-174.json\n create mode 100644 probes/T-RUAN-0074/gate-comment-bodies.json\n create mode 100644 probes/T-RUAN-0074/gate-commit-message.json\n create mode 100644 probes/T-RUAN-0074/gate-final.json\n create mode 100644 probes/T-RUAN-0074/gate-ticket.json\n create mode 100644 probes/T-RUAN-0074/proof-dup.json\n create mode 100644 probes/T-RUAN-0074/proof-remove-verbs.json\n create mode 100644 probes/T-RUAN-0074/proof-remove.json\n create mode 100644 probes/T-RUAN-0074/proof-script.json\n create mode 100644 probes/T-RUAN-0074/receipt-all.json\n create mode 100644 probes/T-RUAN-0074/receipt-claim.json\n create mode 100644 probes/T-RUAN-0074/receipt-comment-173.json\n create mode 100644 probes/T-RUAN-0074/receipt-comment-174.json\n create mode 100644 probes/T-RUAN-0074/receipt-complete.json\n create mode 100644 probes/T-RUAN-0074/receipt-duplicate.json\n create mode 100644 probes/T-RUAN-0074/receipt-store-after-duplicate.json\n create mode 100644 probes/T-RUAN-0074/receipt-store-all.json\n create mode 100644 probes/T-RUAN-0074/receipt-store-done.json\n create mode 100644 probes/T-RUAN-0074/receipt-store-pending.json\n create mode 100644 probes/T-RUAN-0074/receipt-verify.json\n create mode 100644 probes/T-RUAN-0074/throwaway-store-all.json\n create mode 100644 probes/T-RUAN-0074/throwaway-store-final.json\n create mode 100644 probes/T-RUAN-0074/throwaway-store-run.json\n create mode 100644 probes/T-RUAN-0074/throwaway-store.json\n create mode 100644 tickets/T-RUAN-0074.md",
+    "stdout_digest": "blake3:bf4dffde2432b9788111bdcf68fd59f3e634ac538f10f8576c491e3609cf7663"
+  },
+  "head": "0ea4d8527081c1a5a856179ab91ff0c15bba0d2d",
+  "held": true,
+  "message_digest": "blake3:9a647cc72c6d2a1cfb075b34fa9f29bbfc999e9e1ffa611e0a47503c2702fac7",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 37,
+  "ticket": "T-RUAN-0074 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "8ef6b51be7540c089219182c3da561436ce793702367847bb58e46f793f134c4 signed by 2 distinct keys"
+}

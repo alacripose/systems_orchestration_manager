@@ -1,0 +1,14 @@
+{
+  "detail": "installed byte-exact; previous file retained as a stale backup",
+  "held": true,
+  "installed_digest": "blake3:7b7bd3ed9a280d89bd230d8342b283fb80ce34bfa790757e3af05418c24f27dc",
+  "marker_digest": "absent",
+  "marker_path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-cut/orchestration-devkit/devkit-marker.json",
+  "previous_path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-cut/orchestration-devkit/target/release/door-throwaway.bin.previous",
+  "refusal": null,
+  "restore_available": true,
+  "source": "probes/T-RUAN-0076/new-door-bytes.bin",
+  "source_digest": "blake3:7b7bd3ed9a280d89bd230d8342b283fb80ce34bfa790757e3af05418c24f27dc",
+  "target": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-cut/orchestration-devkit/target/release/door-throwaway.bin",
+  "ticket": "T-RUAN-0076 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

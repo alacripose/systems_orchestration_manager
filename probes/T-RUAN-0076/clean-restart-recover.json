@@ -1,0 +1,11 @@
+{
+  "action": "clean-noop",
+  "backup_path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-clean/orchestration-devkit/target/release/door-throwaway.bin.previous",
+  "backup_present": false,
+  "detail": "clean state; target present and no backup; nothing to do",
+  "held": true,
+  "recovered": false,
+  "refusal": null,
+  "target": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-clean/orchestration-devkit/target/release/door-throwaway.bin",
+  "target_digest": "blake3:56ddd3429ebef499a39e334c1f63c4d3d48363a1beb3864019dc79cb8ea2ea76"
+}

@@ -1,0 +1,10 @@
+{
+  "command": "git -C F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install ls-files --error-unmatch -- probes/T-RUAN-0076/rehearsal-cut/orchestration-devkit/target/release/door-throwaway.bin exit Some(1)",
+  "detail": "The following paths are ignored by one of your .gitignore files:\nprobes/T-RUAN-0076/rehearsal-cut/orchestration-devkit/target\nhint: Use -f if you really want to add them.\nhint: Disable this message with \"git config set advice.addIgnoredFile false\"\n",
+  "exit": 1,
+  "held": false,
+  "in_index": false,
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install\\probes/T-RUAN-0076/rehearsal-cut/orchestration-devkit/target/release/door-throwaway.bin",
+  "refusal": "index-add-failed",
+  "ticket": "T-RUAN-0076 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}

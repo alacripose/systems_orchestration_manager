@@ -1,0 +1,12 @@
+{
+  "action": "stale-backup-left",
+  "backup_path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-finished/orchestration-devkit/target/release/door-throwaway.bin.previous",
+  "detail": "the target is present and the backup is stale; the target stayed untouched",
+  "held": true,
+  "recovered": false,
+  "refusal": null,
+  "stale_backup": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-finished/orchestration-devkit/target/release/door-throwaway.bin.previous",
+  "stale_digest": "blake3:d716e778b942dd69c4d6fb5b206c918236ef8234136ea34f5218faae76df6578",
+  "target": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-finished/orchestration-devkit/target/release/door-throwaway.bin",
+  "target_digest": "blake3:7b7bd3ed9a280d89bd230d8342b283fb80ce34bfa790757e3af05418c24f27dc"
+}
