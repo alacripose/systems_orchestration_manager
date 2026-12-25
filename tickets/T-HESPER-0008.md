@@ -289,3 +289,31 @@ The gate reported `refused` with `24` findings, known defect #167. gate digest `
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | load `invalid_operator` once. Marlowe and Oriel `lifestream-not-answering` |
+
+
+## Cell rasterizer rows (2026-12-25)
+
+T-HESPER-0016 extends `lives/hesper/tree/blood/inflate/main.blood` to `74047` bytes, digest `blake3:c7a4536ba0c20dba484982dfcf61a3edba6880db6312dfc1b3b0cb8a0fed95eb`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `316928` bytes, digest `blake3:e6e81e8640d21461251b049e3e325b381d9f59cb04f510115f323cd006c18d9e`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all forty-two rows, exit 0. The capture `probes/T-HESPER-0016/blood-run-capture.txt` is `4087` bytes, digest `blake3:b80268c948503d7a0ae0fad5f8bca5376d2fdd7f02209d899d5eb7127badac11`. Every row starts `held`. The first thirty-eight rows are unchanged. The four new rows are:
+
+`held cell-rasterizer-paints-the-fill [220, 60, 60, 255] at 100,100 from 1 loop(s) painted`
+
+`held cell-rasterizer-leaves-the-outside-background [16, 24, 32, 255] at 10,10`
+
+`held cell-rasterizer-keeps-the-hole [16, 24, 32, 255] at 150,120 inside the second loop, 25200 pixels painted`
+
+`held frame-motion-changes-a-pixel [220, 60, 60, 255] then [16, 24, 32, 255] at 60,60, and [220, 60, 60, 255] at 270,215`
+
+The four rows match lines 20 to 23 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte, and the earlier shape, tag and library rows still hold. The rasterizer reads loops from the shape parser, groups loops of one fill, transforms each point through the frame placement, and keeps a signed winding sum per scanline sample. A span is emitted only when the sum moves from zero to non-zero, so the reversed second loop cuts the hole and 25200 pixels stay painted. Frame 1 applies the move of 800 by 600 twips, equal to 40 by 30 pixels. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
+
+Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-cell-rows.jsonl` records the head. Refusals this turn: load refused `old_syntax` once and `untyped_literal` once. Marlowe and Oriel check-ins refused `lifestream-not-answering`. The worktree route has a repository selector in candidate build `febe7794`. the live door is still the older build and waits for Ala to say the word to swap. The worktree route still has no selector on the live door. T-HESPER-0004 records that note.
+
+| Item | Value |
+|---|---|
+| Ticket for the cell rows | `T-HESPER-0016` |
+| Code commit | `PENDING` |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-cell-rows.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | load `old_syntax` once, load `untyped_literal` once, Marlowe and Oriel `lifestream-not-answering` |
