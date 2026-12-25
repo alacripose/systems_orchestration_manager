@@ -70,3 +70,10 @@ The rehearsal copied the live door bytes to throwaway paths under the branch tar
 The runbook gained section Seven with the recovery move and two check commands. The earlier lines stayed untouched, and the final digest is `blake3:f85a1d5c5cf4d990a59b3058ec7e9308c753da09a2fb87f1774e1a968ac2aaab`. The prose gate passed both changed prose files with receipt `blake3:bf60719fa18525388d377ff60df061a573a90ddeb1f19bc523c340898f0e9105`.
 
 An `install` attempt from a set-aside copy to an empty target failed with `install-rename-refused`. That route removed both throwaway copies. The runbook now warns against that route while the path stays empty.
+
+
+## Final push record
+
+The later commit pushed the branch head to `df9af6e1dd23a04474d37ae16ccd10f84f9f7ab2`. The commit receipt is `probes/T-RUAN-0075/commit-result-2.json` with digest `blake3:c5410430000bbbdddc4c2e13caf5a6aaf14c0c1faa6d88fc7b558d1161ac8b8b`. The push receipt is `probes/T-RUAN-0075/push-result.json` with digest `blake3:712c421bacb485ccd2321245cbad1e4eef79b8b501430ac2d5e1bcecda8010bd`.
+
+Buffy later answered both copy questions in the next handback. The follow-up copies now sit in the branch.

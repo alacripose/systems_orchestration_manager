@@ -1,0 +1,9 @@
+{
+  "detail": "a stale backup exists beside the target; the swap did not start and the backup stayed untouched",
+  "held": false,
+  "previous_digest": "blake3:d716e778b942dd69c4d6fb5b206c918236ef8234136ea34f5218faae76df6578",
+  "previous_path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-finished/orchestration-devkit/target/release/door-throwaway.bin.previous",
+  "refusal": "install-stale-backup",
+  "stale_backup": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-finished/orchestration-devkit/target/release/door-throwaway.bin.previous",
+  "target": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-finished/orchestration-devkit/target/release/door-throwaway.bin"
+}

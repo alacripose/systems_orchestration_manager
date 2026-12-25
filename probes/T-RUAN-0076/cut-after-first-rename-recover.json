@@ -1,0 +1,12 @@
+{
+  "action": "restored-from-backup",
+  "backup_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+  "backup_path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-cut/orchestration-devkit/target/release/door-throwaway.bin.previous",
+  "backup_present": false,
+  "detail": "restored the target from the deterministic backup",
+  "held": true,
+  "recovered": true,
+  "refusal": null,
+  "target": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-cut/orchestration-devkit/target/release/door-throwaway.bin",
+  "target_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372"
+}

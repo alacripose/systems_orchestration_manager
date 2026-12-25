@@ -119,3 +119,25 @@ Then run these checks with the restored binary.
 | --- | --- | --- |
 | Restored hash | `orchestration-devkit/target/release/devkit-example.exe hash F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe` | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
 | Route answer | `orchestration-devkit/target/release/devkit-example.exe hash F:/Documents/systems_orchestration_manager/tickets/T-RUAN-0064.md` | One digest answer, not a refusal. |
+
+
+## Eight: guard and recovery route
+
+The `install` route now checks for a stale backup before it starts a swap. A `.previous` file beside the target makes `install` refuse with `install-stale-backup`.
+
+The receipt names the stale backup path and its digest. The target and the backup stay untouched.
+
+The `recover` route takes only the target path. It uses the deterministic name `<target>.previous` and does not scan for other names. Run it before anything uses the door binary.
+
+| State | `recover` action | Result |
+| --- | --- | --- |
+| Target absent, backup present | `restored-from-backup` | The route renames the backup to the target and reports `recovered: true`. |
+| Target present, backup present | `stale-backup-left` | The route leaves the target alone and reports the stale backup path and digest. |
+| Target present, backup absent | `clean-noop` | The route does nothing and reports `recovered: false`. |
+| Target absent, backup absent | `recover-source-absent` | The route refuses and names both paths. |
+
+A cut after the first rename leaves the target absent and the old bytes in `<target>.previous`. Run `recover --target <target>` to restore the old door.
+
+A finished swap leaves the new door at the target and the stale backup beside it. The same route reports the stale copy and leaves the new door alone.
+
+The rehearsal receipts live in the `probes` folder for this ticket. The route restored a cut copy to `blake3:d96e3afe…` from the old door. The live door stayed at `blake3:d96e3afe…` and the swap still waits on the word from Ala.

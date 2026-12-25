@@ -668,3 +668,315 @@ pub fn guards() -> Vec<(bool, &'static str, String)> {
     );
     vec![case]
 }
+
+fn install_digest(bytes: &[u8]) -> String {
+    format!("blake3:{}", blake3::hash(bytes).to_hex())
+}
+
+fn install_target_allowed(target: &str) -> bool {
+    let path = if std::path::Path::new(target).is_absolute() {
+        std::path::PathBuf::from(target)
+    } else {
+        office_path(target)
+    };
+    if path.components().any(|part| matches!(part, std::path::Component::ParentDir)) {
+        return false;
+    }
+    let text = path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/").to_lowercase();
+    text.contains("/orchestration-devkit/target/release/")
+}
+
+pub fn install(source: &str, target: &str, ticket: &str, proof: &str, expect_digest: &str) -> Value {
+    let claim = format!("install|{source}|{target}|{expect_digest}|{ticket}");
+    if let Some(refusal) = judge_proof(&claim, ticket, proof) {
+        return refusal;
+    }
+    install_core_for(source, target, expect_digest, false, ticket)
+}
+
+fn install_core_for(source: &str, target: &str, expect_digest: &str, simulate_copy_mismatch: bool, ticket: &str) -> Value {
+    if !install_target_allowed(target) {
+        return json!({
+            "held": false,
+            "refusal": "install-target-refused",
+            "target": target,
+            "detail": "a target must live under orchestration-devkit/target/release/",
+        });
+    }
+    let source_path = if std::path::Path::new(source).is_absolute() {
+        std::path::PathBuf::from(source)
+    } else {
+        office_path(source)
+    };
+    let target_path = if std::path::Path::new(target).is_absolute() {
+        std::path::PathBuf::from(target)
+    } else {
+        office_path(target)
+    };
+    let target_text = target_path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/");
+    let pending_text = format!("{target_text}.pending");
+    let previous_text = format!("{target_text}.previous");
+    let pending_path = std::path::PathBuf::from(&pending_text);
+    let previous_path = std::path::PathBuf::from(&previous_text);
+    if previous_path.exists() {
+        let previous_digest = std::fs::read(&previous_path)
+            .map(|bytes| install_digest(&bytes))
+            .unwrap_or_else(|_| "unreadable".to_string());
+        return json!({
+            "held": false,
+            "refusal": "install-stale-backup",
+            "target": target_text,
+            "stale_backup": previous_text,
+            "previous_path": previous_text,
+            "previous_digest": previous_digest,
+            "detail": "a stale backup exists beside the target; the swap did not start and the backup stayed untouched",
+        });
+    }
+
+    let source_bytes = match std::fs::read(&source_path) {
+        Ok(bytes) => bytes,
+        Err(error) => return json!({
+            "held": false,
+            "refusal": "install-source-absent",
+            "source": source,
+            "detail": error.to_string(),
+        }),
+    };
+    let source_digest = install_digest(&source_bytes);
+    if !expect_digest.is_empty() && expect_digest != source_digest {
+        return json!({
+            "held": false,
+            "refusal": "install-source-digest-mismatch",
+            "source": source,
+            "source_digest": source_digest,
+            "expect_digest": expect_digest,
+            "target": target,
+            "detail": "the expected digest differs; the target was not touched",
+        });
+    }
+    if let Err(error) = std::fs::write(&pending_path, &source_bytes) {
+        return json!({
+            "held": false,
+            "refusal": "install-copy-failed",
+            "pending": pending_text,
+            "detail": error.to_string(),
+        });
+    }
+    if simulate_copy_mismatch {
+        let mut broken = source_bytes.clone();
+        if let Some(first) = broken.first_mut() {
+            *first ^= 0xff;
+        }
+        let _ = std::fs::write(&pending_path, &broken);
+    }
+    let pending_bytes = match std::fs::read(&pending_path) {
+        Ok(bytes) => bytes,
+        Err(error) => {
+            let _ = std::fs::remove_file(&pending_path);
+            return json!({
+                "held": false,
+                "refusal": "install-copy-mismatch",
+                "source_digest": source_digest,
+                "pending": pending_text,
+                "detail": format!("the pending file could not be read back: {error}"),
+            });
+        }
+    };
+    let pending_digest = install_digest(&pending_bytes);
+    if pending_digest != source_digest {
+        let _ = std::fs::remove_file(&pending_path);
+        return json!({
+            "held": false,
+            "refusal": "install-copy-mismatch",
+            "source_digest": source_digest,
+            "pending_digest": pending_digest,
+            "pending": pending_text,
+            "target": target_text,
+            "detail": "the pending copy did not match the source; pending removed and target unchanged",
+        });
+    }
+    if let Err(error) = std::fs::rename(&target_path, &previous_path) {
+        let _ = std::fs::remove_file(&pending_path);
+        return json!({
+            "held": false,
+            "refusal": "install-rename-refused",
+            "stage": "target-to-previous",
+            "live_door": "unchanged",
+            "source_digest": source_digest,
+            "installed_digest": Value::Null,
+            "previous_path": previous_text,
+            "restore_available": false,
+            "detail": format!("the target was left unchanged: {error}"),
+        });
+    }
+    if let Err(error) = std::fs::rename(&pending_path, &target_path) {
+        let restored = std::fs::rename(&previous_path, &target_path).is_ok();
+        let _ = std::fs::remove_file(&pending_path);
+        return json!({
+            "held": false,
+            "refusal": "install-rename-refused",
+            "stage": "pending-to-target",
+            "live_door": if restored { "unchanged" } else { "restore-failed" },
+            "source_digest": source_digest,
+            "installed_digest": Value::Null,
+            "previous_path": previous_text,
+            "restore_available": previous_path.is_file(),
+            "detail": format!("the target was {}: {error}", if restored { "restored and left unchanged" } else { "not restored" }),
+        });
+    }
+
+    let installed_bytes = std::fs::read(&target_path).unwrap_or_default();
+    let installed_digest = install_digest(&installed_bytes);
+    let marker_path = target_path.ancestors().skip(1).find(|part| part.file_name().map(|name| name == "orchestration-devkit").unwrap_or(false)).map(|part| part.join("devkit-marker.json")).unwrap_or_else(|| office_path("orchestration-devkit/devkit-marker.json"));
+    let marker_text = marker_path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/");
+    let marker_digest = std::fs::read(&marker_path)
+        .map(|bytes| install_digest(&bytes))
+        .unwrap_or_else(|_| "absent".to_string());
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "source": source,
+        "target": target_text,
+        "source_digest": source_digest,
+        "installed_digest": installed_digest,
+        "previous_path": previous_text,
+        "marker_path": marker_text,
+        "marker_digest": marker_digest,
+        "restore_available": previous_path.is_file(),
+        "detail": "installed byte-exact; previous file retained as a stale backup",
+        "ticket": ticket,
+    })
+}
+
+fn recover_target_allowed(target: &str) -> bool {
+    let path = if std::path::Path::new(target).is_absolute() {
+        std::path::PathBuf::from(target)
+    } else {
+        office_path(target)
+    };
+    if path.components().any(|part| matches!(part, std::path::Component::ParentDir)) {
+        return false;
+    }
+    let text = path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/").to_lowercase();
+    text.contains("/systems_orchestration_manager/")
+}
+
+pub fn recover(target: &str, ticket: &str, proof: &str) -> Value {
+    let claim = format!("recover|{target}|{ticket}");
+    if let Some(refusal) = judge_proof(&claim, ticket, proof) {
+        return refusal;
+    }
+    recover_core(target)
+}
+
+fn recover_core(target: &str) -> Value {
+    if !recover_target_allowed(target) {
+        return json!({
+            "held": false,
+            "refusal": "recover-target-refused",
+            "target": target,
+            "detail": "a recovery target must live under the office root",
+        });
+    }
+    let target_path = if std::path::Path::new(target).is_absolute() {
+        std::path::PathBuf::from(target)
+    } else {
+        office_path(target)
+    };
+    let target_text = target_path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/");
+    let backup_text = format!("{target_text}.previous");
+    let backup_path = std::path::PathBuf::from(&backup_text);
+    let target_exists = target_path.exists();
+    let backup_exists = backup_path.exists();
+    if target_exists && !target_path.is_file() {
+        return json!({
+            "held": false,
+            "refusal": "recover-target-not-file",
+            "target": target_text,
+            "detail": "the target path exists but is not a file",
+        });
+    }
+    if backup_exists && !backup_path.is_file() {
+        return json!({
+            "held": false,
+            "refusal": "recover-backup-not-file",
+            "target": target_text,
+            "backup_path": backup_text,
+            "detail": "the deterministic backup path exists but is not a file",
+        });
+    }
+
+    if !target_exists && !backup_exists {
+        return json!({
+            "held": false,
+            "refusal": "recover-source-absent",
+            "target": target_text,
+            "backup_path": backup_text,
+            "detail": "the target and its deterministic backup are both absent",
+        });
+    }
+    if target_exists && backup_exists {
+        let target_digest = std::fs::read(&target_path).map(|bytes| install_digest(&bytes)).unwrap_or_else(|_| "unreadable".to_string());
+        let backup_digest = std::fs::read(&backup_path).map(|bytes| install_digest(&bytes)).unwrap_or_else(|_| "unreadable".to_string());
+        return json!({
+            "held": true,
+            "refusal": Value::Null,
+            "action": "stale-backup-left",
+            "recovered": false,
+            "target": target_text,
+            "target_digest": target_digest,
+            "backup_path": backup_text,
+            "stale_backup": backup_text,
+            "stale_digest": backup_digest,
+            "detail": "the target is present and the backup is stale; the target stayed untouched",
+        });
+    }
+    if target_exists && !backup_exists {
+        let target_digest = std::fs::read(&target_path).map(|bytes| install_digest(&bytes)).unwrap_or_else(|_| "unreadable".to_string());
+        return json!({
+            "held": true,
+            "refusal": Value::Null,
+            "action": "clean-noop",
+            "recovered": false,
+            "target": target_text,
+            "target_digest": target_digest,
+            "backup_path": backup_text,
+            "backup_present": false,
+            "detail": "clean state; target present and no backup; nothing to do",
+        });
+    }
+    let backup_bytes = match std::fs::read(&backup_path) {
+        Ok(bytes) => bytes,
+        Err(error) => return json!({
+            "held": false,
+            "refusal": "recover-backup-unreadable",
+            "target": target_text,
+            "backup_path": backup_text,
+            "detail": error.to_string(),
+        }),
+    };
+    let backup_digest = install_digest(&backup_bytes);
+    if let Err(error) = std::fs::rename(&backup_path, &target_path) {
+        return json!({
+            "held": false,
+            "refusal": "recover-rename-refused",
+            "target": target_text,
+            "backup_path": backup_text,
+            "backup_digest": backup_digest,
+            "detail": format!("the backup stayed untouched: {error}"),
+        });
+    }
+    let target_digest = std::fs::read(&target_path).map(|bytes| install_digest(&bytes)).unwrap_or_else(|_| "unreadable".to_string());
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "action": "restored-from-backup",
+        "recovered": true,
+        "target": target_text,
+        "target_digest": target_digest,
+        "backup_path": backup_text,
+        "backup_digest": backup_digest,
+        "backup_present": false,
+        "detail": "restored the target from the deterministic backup",
+    })
+}
