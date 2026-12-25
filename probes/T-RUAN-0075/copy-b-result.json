@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\AGENTS.md"
+  },
+  "bytes": 7217664,
+  "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\target\\release\\swap-cut-0075.exe",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\target\\release\\swap-cut-0075.exe|blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372|T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+    "proof": "probes/T-RUAN-0075/copy-b-proof.json",
+    "signers": 2,
+    "verified": "230a14930a4ceef1aafa46a085fc5ebee75d9660b17e8e2ec2f341939d1323eb signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}

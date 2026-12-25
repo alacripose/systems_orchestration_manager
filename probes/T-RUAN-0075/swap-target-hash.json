@@ -1,0 +1,6 @@
+{
+  "probe": "swap-target-hash",
+  "held": true,
+  "refusal": null,
+  "digest": "blake3:7a5188716ff5ef1df2f5b418a5b8cf63b5a306cbafe0d4d747a12b1236569001"
+}

@@ -102,3 +102,20 @@ The newest candidate is `blake3:7a5188716ff5ef1df2f5b418a5b8cf63b5a306cbafe0d4d7
 
 The marker for the newest candidate sits at `probes/T-RUAN-0074/candidate-check-marker.json` with digest `blake3:8fb61afb6f60ae6bc4f77fc0923780648c5a6b97488d8cfcce0f5e70928d4ce7`. Ala still holds the swap word.
 The `T-RUAN-0074` ticket carries the self-check and comment receipts.
+
+## Seven: recovery after a cut swap
+
+A cut between the two renames leaves the path empty and keeps the old bytes in `.previous`. Run the move below in Git Bash to put the newest set-aside copy back at the path.
+
+```
+mv orchestration-devkit/target/release/devkit-example.exe.previous orchestration-devkit/target/release/devkit-example.exe
+```
+
+Do not run the `install` route while the path stays empty. The rehearsal showed that route removed both throwaway copies.
+
+Then run these checks with the restored binary.
+
+| Check | Command | Expected |
+| --- | --- | --- |
+| Restored hash | `orchestration-devkit/target/release/devkit-example.exe hash F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe` | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
+| Route answer | `orchestration-devkit/target/release/devkit-example.exe hash F:/Documents/systems_orchestration_manager/tickets/T-RUAN-0064.md` | One digest answer, not a refusal. |

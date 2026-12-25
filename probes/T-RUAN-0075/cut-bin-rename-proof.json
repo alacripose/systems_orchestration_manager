@@ -1,0 +1,12 @@
+{
+  "claim": "rename F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install\\probes/T-RUAN-0075/swap-cut-0075.bin -> F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install\\probes/T-RUAN-0075/swap-cut-0075.bin.previous digest blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372 ticket T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "digest": "ecbfe5aff76bb6ada830ffdb69eca4cdaba6f797ca69e6ef606254aa67fb220d",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b218c250fa6f97408f1d971fc37b75c86a6a69d07fbdb752ec9aaf7c8c534e881e3c9c04f44c808e7a718c3b77f9a4d2df8167490460e482f5b66de52d922e0d",
+    "9d1082d96b05b731964bf7cc2cf5798a020ccba1cb1f8a6014eb05abc34f71d37ef20d3a669ace653ed972089f33b7da58d9d12e87dd65ea01f6c079c3a0770b"
+  ]
+}

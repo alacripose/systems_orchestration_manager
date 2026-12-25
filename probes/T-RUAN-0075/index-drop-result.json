@@ -1,0 +1,6 @@
+{
+  "detail": "the file is still on disk; a staged deletion of a present file is a disagreement",
+  "held": false,
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install\\probes/T-RUAN-0075/swap-cut-0075.bin",
+  "refusal": "index-drop-still-present"
+}

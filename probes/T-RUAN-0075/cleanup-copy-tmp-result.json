@@ -1,0 +1,13 @@
+{
+  "bytes": 1222,
+  "digest": "blake3:4f0a9076dd30bb980bbf9d238a4694ec5fd91d9d970a637509eb0b7b3e4320b8",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0075\\copy-a-result.tmp",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0075\\copy-a-result.tmp|blake3:4f0a9076dd30bb980bbf9d238a4694ec5fd91d9d970a637509eb0b7b3e4320b8|T-RUAN-0075 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "7a788d68475aa7f5cd83653d1b0f5d390b80a780dd34fa021ed0890dae35bf00 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0075 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

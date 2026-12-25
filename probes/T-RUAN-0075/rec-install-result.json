@@ -1,0 +1,12 @@
+{
+  "detail": "the live door was left unchanged: The system cannot find the file specified. (os error 2)",
+  "held": false,
+  "installed_digest": null,
+  "live_door": "unchanged",
+  "marker_digest": null,
+  "previous_path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/target/release/swap-recovery-0075.exe.previous",
+  "refusal": "install-rename-refused",
+  "restore_available": false,
+  "source_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+  "stage": "target-to-previous"
+}
