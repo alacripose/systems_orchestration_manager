@@ -6,6 +6,14 @@
   "note": "The office checkout declares the one remote its fetch route reads, and the programs it has added. A name that is not in this list is refused by name instead of by a shell.",
   "routes": [
     {
+      "name": "format-oracle",
+      "kind": "oracle",
+      "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0040/oracle-src/out/FormatOracle.exe",
+      "digest": "blake3:0e5987e079dea140afaaa18fb80f38510f406b29efdba348cfc15f61307d7516",
+      "note": "C sharp FormatOracle; decides FormatId hash, classify, family and suffix over case files for T-RUAN-0083",
+      "ticket": "T-RUAN-0083"
+    },
+    {
       "name": "adb-mako",
       "kind": "device",
       "program": "F:/Documents/mako-ios6/host/platform-tools/adb.exe",
