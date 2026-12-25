@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-format-id"
+    entry: "hesper_format_id.main"
+}
