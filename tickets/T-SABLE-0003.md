@@ -25,6 +25,7 @@ Sable carries this row ticket. Sable is not Ala. Buffy relays this work.
 | Source check | `probes/2026-12-15-ruan-doc-audit/office-db-deep.txt:120` |
 | Fidelity | `verbatim` for the issue and thread fields. `normalized` for the row summary. |
 | GitHub issue | Existing open issue `alacripose/civilian-restore#1` covers this row. This ticket records the missing door ticket without a duplicate issue. |
+| unread_reason | Owner verbatim is unread: door has no turn or chat reader. `T-SABLE-0051` tracks the missing route. |
 
 ## Open-work row
 

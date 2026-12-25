@@ -24,6 +24,7 @@ Sable carries this row ticket. Sable is not Ala. Buffy relays this work.
 | Source check | `probes/2026-12-15-ruan-doc-audit/office-threads.txt:31` and `probes/2026-12-15-ruan-doc-audit/audit-report-rev3.md` |
 | Fidelity | `verbatim` for the thread and audit fields. `normalized` for the row summary. |
 | GitHub issue | Opened from this ticket in `alacripose/civilians`. |
+| unread_reason | Owner verbatim is unread: door has no turn or chat reader. `T-SABLE-0051` tracks the missing route. |
 
 ## Open-work row
 

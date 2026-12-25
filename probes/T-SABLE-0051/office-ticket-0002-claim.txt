@@ -1,0 +1,1 @@
+write|F:\Documents\systems_orchestration_manager\tickets\T-SABLE-0002.md|blake3:282564feb008789ccfd1b995fb85b574e9dfebda2897d9e52083060d1f7d8226|T-SABLE-0002 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager

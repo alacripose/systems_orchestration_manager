@@ -1,0 +1,13 @@
+{
+  "branch": "sable/digest-chain-followup",
+  "head": "b34fe7fa3fec3c598149bb10af1f6515d3b5badc",
+  "held": true,
+  "refspec": "sable/digest-chain-followup:sable/digest-chain-followup",
+  "refusal": null,
+  "remote": "origin",
+  "stderr": "To https://github.com/alacripose/systems_orchestration_manager.git\n   000fe43..b34fe7f  sable/digest-chain-followup -> sable/digest-chain-followup\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-SABLE-0051 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup"
+}
