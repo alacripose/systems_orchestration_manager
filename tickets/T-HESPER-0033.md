@@ -1,4 +1,3 @@
-T0033 true blake3:5ccd1d03cabd5a6eb3d1cec3356ae29c63181bdcee529247b40f6a8c8477c154
 # T-HESPER-0033 - first Blood slice on db-mc-indev
 
 Status: open. Opened 2026-12-25 by Hesper (she and her). Project: systems_orchestration_manager. Target project: db-mc-indev. Branch: life/hesper.
@@ -78,3 +77,7 @@ Normal counts for this slice are in the gate receipts and authority row `logs/au
 ## Prior slice continuity
 
 T-HESPER-0032 on openlock_modern is accepted at head `80c8f2c2fcbe49586fd624990ba29bfadbabd60f` with code commit `34b84f9d1f58260356a4f916422704bb0899fe68`, ticket amendment commit `f82bb3191f1310491932a3775d053de7af94d415`, authority row commit `0656fcc12ec30b16fff2ff4e98ccaf2f9750fd7c` and lane authority follow-up commit `80c8f2c2fcbe49586fd624990ba29bfadbabd60f`. Its office authority file `logs/authority/2026-12-25-hesper-pack-vpk.jsonl` is authoritative and its lane copy carries both lines with equal digest `blake3:ef5feaf20a3e3f88389e436a27f380299cabe34c9064bae63f9b47acc4abaaae`. T-HESPER-0031 carry-over is complete with follow-up commit `f2e49ab1517d415f6ce0556743e5d1bfc427a966`. This slice follows the order: next oldest un-attacked project is `db-mc-indev`; `openlock_modern` keeps its slice.
+
+## Code commit
+
+Code commit: 0a50c2b2c3ec42189f68ecd358eab1f0884749a3 on life/hesper. Gate receipts probes/T-HESPER-0033/formats-ticket-gate.json, probes/T-HESPER-0033/formats-ticket-gate-final.json and probes/T-HESPER-0033/formats-t0008-gate.json. Gate digest blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a, pin 3de8be73c521526792cc28bd4ebb726b8dbbe13e. Normal counts are in authority row logs/authority/2026-12-25-hesper-db-mc-indev.jsonl. This slice changes no file in db-mc-indev, openlock_modern, secure_shell_v2 or testport1.
