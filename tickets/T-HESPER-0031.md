@@ -79,3 +79,7 @@ T-HESPER-0030 on ala_civ_bots_prototype is accepted at head `ede883694c85e9f3ba0
 ## Code commit
 
 Code commit: 44accf0dfa97f6595d12666fad7f796be2074c92 on life/hesper. Gate receipts probes/T-HESPER-0031/ticket-gate.json, probes/T-HESPER-0031/ticket-gate-final.json and probes/T-HESPER-0031/t0008-gate.json. Gate digest blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a, pin 3de8be73c521526792cc28bd4ebb726b8dbbe13e. Normal counts are in authority row logs/authority/2026-12-25-hesper-inflate.jsonl. This slice changes no file in testport1 and no file in secure_shell_v2.
+
+## Authority copy rule follow-up
+
+The office authority file logs/authority/2026-12-25-hesper-inflate.jsonl is authoritative. It keeps the original first line and the amendment as its own second line. The lane copy lives/hesper/tree/logs/authority/2026-12-25-hesper-inflate.jsonl follows the office file and carries both lines. Where the copies differ, the office file wins.
