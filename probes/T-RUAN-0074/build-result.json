@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "cargo",
+  "refusal": null,
+  "resolved_program": "cargo",
+  "state": "completed",
+  "stderr": "src\\act.rs:2299:1: warning: unused doc comment\nsrc\\stream.rs:29:23: warning: unused import: `sign`\nsrc\\act.rs:2590:9: warning: variable `build_env_name` is assigned to, but never used\nsrc\\act.rs:2593:13: warning: value assigned to `build_env_name` is never read\nsrc\\endpoint.rs:314:13: warning: variable does not need to be mutable\nsrc\\life_open.rs:156:9: warning: unused variable: `skipped`: help: if this is intentional, prefix it with an underscore: `_skipped`\nsrc\\sweep.rs:420:22: warning: value assigned to `remote` is never read: this value is reassigned later and never used\nsrc\\sweep.rs:999:9: warning: variable does not need to be mutable\nsrc\\sweep.rs:1000:9: warning: variable does not need to be mutable\nsrc\\sweep.rs:999:9: warning: unused variable: `found_by_listing`: help: if this is intentional, prefix it with an underscore: `_found_by_listing`\nsrc\\world.rs:187:13: warning: unused variable: `participant`: help: if this is intentional, prefix it with an underscore: `_participant`\nsrc\\main.rs:3856:9: warning: unreachable pattern: no value can reach this\nsrc\\main.rs:1941:17: warning: variable does not need to be mutable\nsrc\\act.rs:1091:8: warning: function `claim_for_delete` is never used\nsrc\\contour.rs:67:12: warning: associated function `from_hex` is never used\nsrc\\contour.rs:105:5: warning: variants `Ios`, `Material`, and `Touchwiz` are never constructed\nsrc\\contour.rs:135:5: warning: variants `Card`, `Glass`, `Tint`, `Ink`, `Accent`, and `Bare` are never constructed\nsrc\\contour.rs:158:18: warning: method `wash_role` is never used\nsrc\\contour.rs:186:5: warning: variants `Pop`, `Fold`, `Snap`, and `Sweep` are never constructed\nsrc\\contour.rs:203:15: warning: associated constant `BEZIER` is never used\nsrc\\contour.rs:218:15: warning: constant `SOURCE` is never used\nsrc\\contour.rs:223:15: warning: constant `START` is never used\nsrc\\contour.rs:226:15: warning: constant `SEGMENTS` is never used\nsrc\\cursor.rs:21:11: warning: constant `WARM` is never used\nsrc\\cursor.rs:",
+  "stderr_digest": "blake3:ecb65d10ec5234c03ad40907b01c1a07e716f2b7514033d14dc2649024052f8a",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0074 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}
