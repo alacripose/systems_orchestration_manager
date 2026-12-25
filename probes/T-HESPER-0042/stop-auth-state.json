@@ -1,0 +1,6 @@
+{
+  "stop_digest": "blake3:9718cb9e23abb492c87e777041afb8e2de6cdfa013581a0d9bed47fbd7b34803",
+  "stop_row_digest": "blake3:9718cb9e23abb492c87e777041afb8e2de6cdfa013581a0d9bed47fbd7b34803",
+  "stop_commit": "4480e66f41af5b6bb5d7f7bbd7ab0ebc69e7be97",
+  "stop_pushed_head": "4480e66f41af5b6bb5d7f7bbd7ab0ebc69e7be97"
+}
