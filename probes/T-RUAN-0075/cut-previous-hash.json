@@ -1,0 +1,6 @@
+{
+  "probe": "hash-set-aside-after-cut",
+  "held": true,
+  "refusal": null,
+  "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372"
+}

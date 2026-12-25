@@ -1,0 +1,10 @@
+{
+  "command": "git -C F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install ls-files --error-unmatch -- probes/T-RUAN-0075/swap-cut-0075.bin exit Some(0)",
+  "detail": "",
+  "exit": 0,
+  "held": true,
+  "in_index": true,
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install\\probes/T-RUAN-0075/swap-cut-0075.bin",
+  "refusal": null,
+  "ticket": "T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}

@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:3855e3e28043af15ab8b6e24deb1a7be1c9d4fc84eedc994ab5348cb02f8cea7"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:d661ea20526a312e0b31110cc432f576cfb126e1c2106256479ed094a32975e4|T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 329704c] Copy the T-RUAN-0074 commit and push results into W57.\n 2 files changed, 38 insertions(+)\n create mode 100644 probes/T-RUAN-0074/commit-result.json\n create mode 100644 probes/T-RUAN-0074/push-result.json",
+    "stdout_digest": "blake3:3247f84a4719f10c7d127c2320714885bd918195810a07ef28ed92d1430adab6"
+  },
+  "head": "329704c82f58057f3c9425ef75c8ee45205bc661",
+  "held": true,
+  "message_digest": "blake3:d661ea20526a312e0b31110cc432f576cfb126e1c2106256479ed094a32975e4",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 2,
+  "ticket": "T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "e5a97c729e144d25b190e7e01802b01db2db6095ff672d195cb3814c305ed03a signed by 2 distinct keys"
+}

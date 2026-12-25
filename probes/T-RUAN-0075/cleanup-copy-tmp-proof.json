@@ -1,0 +1,12 @@
+{
+  "claim": "remove|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0075\\copy-a-result.tmp|blake3:4f0a9076dd30bb980bbf9d238a4694ec5fd91d9d970a637509eb0b7b3e4320b8|T-RUAN-0075 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "7a788d68475aa7f5cd83653d1b0f5d390b80a780dd34fa021ed0890dae35bf00",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "03f4335c1a9b3b2075197b9d629b115c875a4c911a6e1758f8538eeb22ec864e9ae61ca9c253c11eb665ef0c05b7f1a7f0e339b034d50783633d86af73fdd600",
+    "6e15054c8217c7b791ff4d04176c0f020596fa525a28115e42a01a14ddfc3a005f1e4ad213052e4ba0a42fe647582d8c18b09e9e881ff9c86bf0607c043b2e0b"
+  ]
+}
