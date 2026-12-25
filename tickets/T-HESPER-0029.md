@@ -125,7 +125,7 @@ Family small profile build with Blood 0.0.22 and Clang 21.1.8 held true, exit 0.
 
 ## Gate, prose and authority
 
-Normal counts for this slice are in the gate receipt and the authority row logs/authority/2026-12-25-hesper-canonical-edges.jsonl. The ticket goes through the family writer lives/sable/build/stream-gate-runner.exe rewrite, then the pinned gate lives/sable/build/stream-gate-runner.exe gate. Gate digest blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a, pin 3de8be73c521526792cc28bd4ebb726b8dbbe13e. Gate receipts are probes/T-HESPER-0029/ticket-gate.json and probes/T-HESPER-0029/t0008-gate.json. T-HESPER-0008 gets a dated section for this slice. Code commit is recorded in the ticket amendment and the authority row. Ticket bodies do not carry the pushed head. This slice changes no file in secure_shell_v2.
+Normal counts for this slice are in the gate receipt and the authority row logs/authority/2026-12-25-hesper-canonical-edges.jsonl. The ticket goes through the family writer lives/sable/build/stream-gate-runner.exe rewrite, then the pinned gate lives/sable/build/stream-gate-runner.exe gate. Gate digest blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a, pin 3de8be73c521526792cc28bd4ebb726b8dbbe13e. Gate receipts are probes/T-HESPER-0029/ticket-gate.json and probes/T-HESPER-0029/t0008-gate.json. T-HESPER-0008 gets a dated section for this slice. Code commit: cc089086187192382fc0ed99951286b84dc7ee1d. Ticket bodies do not carry the pushed head. This slice changes no file in secure_shell_v2.
 
 ## Refusals and not-found rows
 
