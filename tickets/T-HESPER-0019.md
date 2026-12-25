@@ -28,7 +28,7 @@ Agents register read before the act: `agents=blake3:2304d724c50ae0b30cc0ab10b38e
 
 ## Result
 
-T-HESPER-0019 extends `lives/hesper/tree/blood/inflate/main.blood` to `97761` bytes, digest `blake3:1f00b21c5de19c47bac794b1761c7da6809be3fc039751717b58134ea63eca5a`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `477696` bytes, digest `blake3:b8bb32e55e87fcf76089e518a7b0f5dee25663e8c4145753026d06be866590e8`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+T-HESPER-0019 extends `lives/hesper/tree/blood/inflate/main.blood` to `97761` bytes, digest `blake3:1f00b21c5de19c47bac794b1761c7da6809be3fc039751717b58134ea63eca5a`, and lands as code commit `e3361c1681c9f83fad7e1a7be50e7770d9a56bff`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `477696` bytes, digest `blake3:b8bb32e55e87fcf76089e518a7b0f5dee25663e8c4145753026d06be866590e8`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
 
 One door run printed all fifty-two rows, exit 0. The capture `probes/T-HESPER-0019/blood-run-capture.txt` is `5808` bytes, digest `blake3:3f9432ab1c9a2176a80ae55d16fb5c8339ea587c5c0497a396a0fcdedac36cf1`. Every row starts `held`. The first forty-seven rows are unchanged. Row 48 keeps its name and stays held, now through the adaptive encoder with SHA-256 `aabc5c618f0d79949134ccc72e50dac8683b331c4b01f0c80c8e4ce98498d0ea`. The four new rows are:
 
@@ -50,12 +50,12 @@ The hard pixel at 50,50 still reads coverage 19119 of 81920, about 0.233, blende
 
 Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. Refusals this turn: prove-write refused `ticket-window-absent` once before this ticket existed. Load refused `run-failed` with `untyped_literal` once in one build. Door `hash` refused `hash-unreadable` once when `--path` was passed. Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
 
-Code commit: `PENDING`. The authority row `logs/authority/2026-12-25-hesper-png-filter.jsonl` records the head. Ticket bodies do not carry the pushed head.
+Code commit: `e3361c1681c9f83fad7e1a7be50e7770d9a56bff`. The authority row `logs/authority/2026-12-25-hesper-png-filter.jsonl` records the head. Ticket bodies do not carry the pushed head.
 
 | Item | Value |
 |---|---|
 | Ticket for the adaptive filter slice | `T-HESPER-0019` |
-| Code commit | `PENDING` |
+| Code commit | `e3361c1681c9f83fad7e1a7be50e7770d9a56bff` |
 | Authority row | The authority row `logs/authority/2026-12-25-hesper-png-filter.jsonl` records the head |
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
