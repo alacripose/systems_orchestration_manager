@@ -317,3 +317,31 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | load `old_syntax` once, load `untyped_literal` once, Marlowe and Oriel `lifestream-not-answering` |
+
+
+## Edge coverage, curves and placement matrix rows (2026-12-25)
+
+T-HESPER-0017 extends `lives/hesper/tree/blood/inflate/main.blood` to `79860` bytes, digest `blake3:8eef3c2cc245afe3177c20a60c335a3f2d824747c460a7f85a7d612ffa18869f`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `342016` bytes, digest `blake3:808217efceb28b5f90b76421471ed0f1856cb756d76b6d57c0bbc2b765851e41`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all forty-six rows, exit 0. The capture `probes/T-HESPER-0017/blood-run-capture.txt` is `4705` bytes, digest `blake3:a6a962e9d560a4f804bf4800695769c339b6e85fb5ffb8bcfae3ab48a9339258`. Every row starts `held`. The first forty-two rows are unchanged. The four new rows are:
+
+`held angled-edge-boundary-coverage coverage 40960/81920 at 10,10 pixel [108, 62, 41, 255], inside [200, 100, 50, 255], outside [16, 24, 32, 255]`
+
+`held curved-edge-boundary-coverage coverage 40960/81920 at 90,50 pixel [48, 102, 76, 255], inside [80, 180, 120, 255], outside [16, 24, 32, 255]`
+
+`held scaled-edge-keeps-the-same-coverage coverage 40960/81920 at 110,110 pixel [108, 62, 41, 255]`
+
+`held placement-scale-and-translation-lands-on-pixels [220, 60, 60, 255] at 130,130, [16, 24, 32, 255] at 170,160, [16, 24, 32, 255] at 110,110, 6300 pixels painted`
+
+The angled edge pixel and the curve boundary pixel both carry half coverage, 40960 of 81920. The scaled triangle keeps the same share at pixel 110,110, and the scaled rectangle with hole paints 6300 pixels with the hole open. The coverage values come from the twin span rule in `probes/T-HESPER-0017/twin-sim.js` and match the Blood output. Parity is behavior parity against the Rust twin, not a same-source compiler comparison.
+
+Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-edge-rows.jsonl` records the head. Refusals this turn: load refused `unbound_name` once. Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
+
+| Item | Value |
+|---|---|
+| Ticket for the edge rows | `T-HESPER-0017` |
+| Code commit | `PENDING` |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-edge-rows.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | load `unbound_name` once, Marlowe and Oriel `lifestream-not-answering` |
