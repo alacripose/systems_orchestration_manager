@@ -53,4 +53,4 @@ The angled edge pixel and the curve boundary pixel both carry half coverage, 409
 
 Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. Refusals this turn: load refused `run-failed` with `unbound_name` once on a checker variable name. fixed. Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
 
-Code commit: this commit lands `blood/inflate/main.blood`, this ticket body and the T-HESPER-0008 update on `life/hesper`. The exact code commit hash is recorded in the follow-up ticket update. The authority row `logs/authority/2026-12-25-hesper-edge-rows.jsonl` records the pushed head. ticket bodies do not carry the pushed head.
+Code commit: `61fc8301d2e692cfa4d203da4688d07c0a23d112` on `life/hesper`, the commit that lands `blood/inflate/main.blood`, this ticket body and the T-HESPER-0008 update. The authority row `logs/authority/2026-12-25-hesper-edge-rows.jsonl` records the head. Ticket bodies do not carry the pushed head.
