@@ -29,6 +29,8 @@ Agents register: `agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872
 
 ## One: docket
 
+The prior ticket office folder keeps raw `.txt` and `.md` copies. The branch keeps JSON wrappers because the commit gate reads those extensions as prose.
+
 The prior ticket gave the door a route floor. Probes prove the floor, not the door selftest. This piece makes one function own the floor and adds five cases to the door selftest.
 
 The marker sits beside the binary, not inside it. A rebuild changes the binary, so the operator re-issues the marker from outside. The door keeps the digest outside the bytes it covers.
