@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Program Files/GitHub CLI/gh.exe",
+  "exit": 0,
+  "held": true,
+  "program": "gh.exe",
+  "refusal": null,
+  "resolved_program": "C:/Program Files/GitHub CLI/gh.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"number\":170,\"state\":\"OPEN\",\"title\":\"T-SABLE-0051: door route to read one old turn by thread and turn id\",\"url\":\"https://github.com/alacripose/systems_orchestration_manager/issues/170\"}\n",
+  "stdout_digest": "blake3:5c06ae43b66dbe63514b6bd7eddfc0c86b824b1bd908ef1619832902f9ad7377",
+  "ticket": "T-SABLE-0051 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

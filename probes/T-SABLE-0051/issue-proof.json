@@ -1,0 +1,12 @@
+{
+  "claim": "issue-create|alacripose/systems_orchestration_manager|T-SABLE-0051: door route to read one old turn by thread and turn id|T-SABLE-0051 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "635143762e21925f23794b002558828eab0eaad2234a7dc9995501501ddb80eb",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "2d01f8b0fc27c59722c979d392b507b047d9653211a93a98c3b4ec06153a0d5de4f9d821dfd51a5464a63714dc829801ef627e689d155a0f11fce69f3553080d",
+    "abae8ae6fff220c36d4fa994cc67b500c7fe75507b44f00c8ef32aee424520cb7f5f91cb684e68bd075c2c8d78b4288f8c0c314686c7ff01dc089e178e239702"
+  ]
+}
