@@ -1,0 +1,10 @@
+{
+  "bytes": 1507,
+  "content": "\"\"\"Second wiring pass: the publisher key lives in the settings package root; the ledger must dedupe.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\n\nHERE = pathlib.Path(__file__).resolve().parent\n\n\ndef patch(path: pathlib.Path, edits: list[tuple[str, str]]) -> None:\n    text = path.read_text(encoding=\"utf-8\")\n    for anchor, replacement in edits:\n        if anchor not in text:\n            if replacement in text:\n                print(f\"{path.name}: already applied\")\n                continue\n            raise SystemExit(f\"anchor-absent in {path.name}: {anchor[:60]!r}\")\n        text = text.replace(anchor, replacement, 1)\n    path.write_text(text, encoding=\"utf-8\")\n    print(f\"{path.name}: patched\")\n\n\npatch(HERE / \"popit_package_facts.py\", [\n    (\"SIGNERS = ((\\\"Popit settings publisher\\\", ROOT / \\\"settings.key\\\"),\\n\"\n     \"           (\\\"Owner desk\\\", ROOT / \\\"runlogs\\\" / \\\"toast\\\" / \\\"desk.key\\\"))\",\n     \"SIGNERS = ((\\\"Popit settings publisher\\\", ROOT / \\\"runlogs\\\" / \\\"toast\\\" / \\\"settings\\\" / \\\"settings.key\\\"),\\n\"\n     \"           (\\\"Owner desk\\\", ROOT / \\\"runlogs\\\" / \\\"toast\\\" / \\\"desk.key\\\"))\"),\n])\npatch(HERE / \"cua_devkit\" / \"ledger.py\", [\n    (\"            try:\\n                written.append(self.record(\\\"family\\\", **row))\\n\"\n     \"            except ValueError:\\n                continue\",\n     \"            try:\\n                written.append(self.record(\\\"family\\\", **row))\\n\"\n     \"            except ValueError:\\n                continue\\n            seen.add(key)\"),\n])\n",
+  "digest": "blake3:81559779b2e78c2deac0492949bed832fd0e5a32845d4b4557cbaa976cba5379",
+  "held": true,
+  "lines": 33,
+  "path": "F:\\Documents\\popit-shell\\tools\\apply_kit_edits_2.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

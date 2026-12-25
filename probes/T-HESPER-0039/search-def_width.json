@@ -1,0 +1,33 @@
+{
+  "complete": false,
+  "count": 0,
+  "coverage": [
+    "skipped-by-size:38",
+    "skipped-by-extension:896",
+    "unreadable:46"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "finished": false,
+  "from": 0,
+  "held": true,
+  "hits": [],
+  "limit": 200,
+  "limits": [
+    "time"
+  ],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "def width",
+  "refusal": null,
+  "returned": 0,
+  "root": "F:\\Documents\\popit-shell",
+  "seconds": 8.046,
+  "skipped_by_extension": 896,
+  "skipped_by_size": 38,
+  "skipped_unreadable": 46,
+  "stopped_by": "time",
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell",
+  "truncated": true,
+  "visited_entries": 2519
+}

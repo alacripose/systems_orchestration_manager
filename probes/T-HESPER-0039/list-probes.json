@@ -1,0 +1,40 @@
+{
+  "count": 6,
+  "digest": "blake3:7bf112d5fe9d62b4b392304cc46f6603c5af59926630d18b283825ebe6f6928e",
+  "entries": [
+    {
+      "bytes": 1440,
+      "dir": false,
+      "name": "2026-12-09-chain-record-decode-show.py"
+    },
+    {
+      "bytes": 4330,
+      "dir": false,
+      "name": "2026-12-09-chain-record-decode.py"
+    },
+    {
+      "bytes": 4121,
+      "dir": false,
+      "name": "2026-12-09-temp-and-reword-checks.py"
+    },
+    {
+      "bytes": 3853,
+      "dir": false,
+      "name": "2026-12-11-carry-through-kit.py"
+    },
+    {
+      "bytes": 3028,
+      "dir": false,
+      "name": "2026-12-11-work-outside-devkit-record.py"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "kit"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\probes",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

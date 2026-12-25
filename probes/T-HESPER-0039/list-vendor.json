@@ -1,0 +1,15 @@
+{
+  "count": 1,
+  "digest": "blake3:5659455261a650c344d860aad9b00445920f866013b8c945336b2ad9f3544d9a",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "blake3"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\vendor",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

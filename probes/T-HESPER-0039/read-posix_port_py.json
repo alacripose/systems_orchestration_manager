@@ -1,0 +1,10 @@
+{
+  "bytes": 836,
+  "content": "\"\"\"Subprocess shapes that only Windows accepts.\n\n`creationflags` raises on POSIX, and `wsl.exe` does not exist there. The desk's WSL hop is\nthe Windows client's surface; the host that carries the desk answers `unavailable()` with a\nnamed refusal instead of a crash, so one process can serve the fleet from either machine.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport os\nimport subprocess\n\nWINDOWLESS = {\"creationflags\": 0x08000000} if os.name == \"nt\" else {}\nPOSIX = os.name != \"nt\"\n\n\ndef unavailable(module: str, *, binary: bool = False) -> subprocess.CompletedProcess:\n    \"\"\"The shape a caller expects when this host has no WSL transport to offer.\"\"\"\n\n    return subprocess.CompletedProcess(\n        args=[module], returncode=1,\n        stdout=b\"\" if binary else \"\", stderr=f\"{module}: wsl-transport-is-the-windows-client\",\n    )\n",
+  "digest": "blake3:d42f6c07b25695eb94f5a48a0b03b6a0279e8640468beb9bf673ae9cc4c483de",
+  "held": true,
+  "lines": 23,
+  "path": "F:\\Documents\\popit-shell\\posix_port.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}
