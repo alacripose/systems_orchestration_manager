@@ -39,7 +39,7 @@ Answer one asks for one row that calls the library on the same CWS bytes. The ro
 The swf open path returns the Rust codes. The new rows cover `swf-signature-refused` on an 8-byte input with signature `BAD`, `zws-not-played` on the 56-byte ZWS fixture, `swf-body-too-large` on a CWS movie with declared length 1024 whose limit is 65536 bytes and whose zlib stream expands to 70000 bytes, and `swf-truncated` on the 141-byte movie cut to 50 bytes. The held rows cover the FWS header and the two CWS movies already proven.
 ## Result
 
-Code commit: this commit lands `blood/inflate/main.blood` and this ticket on `life/hesper`. The exact code commit hash is recorded in the follow-up ticket update. The push head is recorded in the authority row `logs/authority/2026-12-25-hesper-swf-refusals.jsonl`, not in this ticket body.
+Code commit: `febb1d8ba3e8036a1b70b0e22d05a2c2c33cd1da` on `life/hesper`, the commit that lands `blood/inflate/main.blood` and this ticket body. The push head is recorded in the authority row `logs/authority/2026-12-25-hesper-swf-refusals.jsonl`, not in this ticket body.
 
 Worktree: the door worktree route still has no repository selector. `T-HESPER-0004`, owned by Ruan, carries that request; no second ticket is opened for it. The slice stayed in the hesper lane `lives/hesper/tree` on branch `life/hesper`.
 

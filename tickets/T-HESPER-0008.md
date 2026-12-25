@@ -170,3 +170,26 @@ These match lines 9 and 10 of `probes/T-HESPER-0008/selftest-capture.txt` byte f
 | Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0011 --remote origin`, held with refspec `life/hesper:life/hesper`, previous head `78a02c4c6184cfbfebc38686ab0ec4ccd506eddb` |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | Marlowe and Oriel check-ins refused `lifestream-not-answering`; commit proofs refused `life-receipt-not-this-life` once (claim trailing newline) and `git-add-failed` once (lane ticket not yet written) before the commit held |
+
+
+## Nineteen-row run with swf held rows, swf refusals and the library row (2026-12-25)
+
+T-HESPER-0012 extends `lives/hesper/tree/blood/inflate/main.blood` to `30833` bytes, digest `blake3:c83146557e3598aebe251602c5ce7d9b35cd78b74ef1a1b7153af8d21dc84c63`, and lands as code commit `febb1d8ba3e8036a1b70b0e22d05a2c2c33cd1da`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `242688` bytes, digest `blake3:6b7f436ab96f329d36a744adc9f3a2c653a8e58ca1fb3277d7375b3804c1ec7e`, sha256 `5eb6d1214ef253d7649c0312e7a6a4940a45ac5ad341421e30a1677d606e69c9`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays recorded beside the binary digest.
+
+One door run printed all nineteen rows, exit 0. The capture `probes/T-HESPER-0012/blood-run-capture.txt` is `1774` bytes, digest `blake3:9116de43d1c6af31d6c79620c2f35b1dafe7564b0db5b3a49fdd1c0e9e14d900`. Every row starts `held`. The first thirteen rows are unchanged. The six new rows are:
+
+`held      swf-fws-header-is-read                         none v9 320x240 at 24 fps, 3 declared frames`
+
+`held      swf-zws-is-refused-by-name                     Some("zws-not-played")`
+
+`held      swf-signature-is-refused                       Some("swf-signature-refused")`
+
+`held      swf-body-too-large-is-refused                  Some("swf-body-too-large")`
+
+`held      swf-truncated-body-is-refused                  Some("swf-truncated")`
+
+`held      swf-cws-std-deflate-reads-the-fixed-table      133 bytes equal the hand-written output`
+
+The FWS header row, the fixed and dynamic CWS rows and the ZWS refusal row match lines 8 to 11 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte. The signature, body-too-large and truncation rows assert the exact refusal codes the Rust `swf::open` returns; no Rust selftest rows exist for them. The library row called `std.compress.deflate.inflate_zlib` on the fixed CWS zlib bytes and returned the same 133 bytes as the hand-written path. The 141-byte `PLAYABLE_FWS` literal comes from the Node port of `testport1/src/synthetic.rs` at `probes/T-HESPER-0011/gen-swf-fixture.js`. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
+
+The push head lives in authority row `logs/authority/2026-12-25-hesper-swf-refusals.jsonl`. Refusals this turn: load refused `run-failed` with `old_syntax` and then `unsupported_pattern`; Marlowe and Oriel check-ins at 08:03 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
