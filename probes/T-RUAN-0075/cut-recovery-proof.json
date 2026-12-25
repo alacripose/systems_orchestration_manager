@@ -1,0 +1,12 @@
+{
+  "claim": "install|F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0075/swap-cut-0075.bin.previous|F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0075/swap-cut-0075.bin|blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372|T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "digest": "326a41f0507693e59874a1ba7c0e32b2e6ec7d28dad4f060da9dc1382e7496ac",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "fb00a6551efb217e9ee74ee0d36d1d19523edf87f42b2f6d13a89f0c7733dc1910b850374522fade58df297aca2738a5effe082a8824f6e40c31fc8c49799e08",
+    "53f6b268dc31ec4aa9c01a6e434d0ecfd57123e534c40f03ff6d49089f9f8ef55aa7b84dfebb29ab9f24e16f7cb770d3c9a4341e619f9215077069657839cc03"
+  ]
+}

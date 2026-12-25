@@ -1,0 +1,6 @@
+{
+  "probe": "hash-target-after-cut",
+  "output": "REFUSED hash-unreadable: lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0075/swap-cut-0075.bin",
+  "held": false,
+  "refusal": "hash-unreadable"
+}

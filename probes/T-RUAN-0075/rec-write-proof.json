@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\target\\release\\swap-recovery-0075.exe.previous|blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372|T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "digest": "9482619340b05a98dda4b143097028c90f3f01f8d30cc22f021ce1313c2f93e1",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "9dc9e5c573813e7ad43940f6c0711772214cc08f64d95176c0245b134ef9fdc35a1eebdbb6883a4c232ffe2f5e6149965f52c8a68bb67b4f11dd3b702bf45b05",
+    "2669dd40c373473b73f6dfec87d94ed44be3b68e82d4912fe8958ca5d21ce4501f85bfb9a6edf78bc88dca4522bb7dfdb886320bd133bd609a78a8e2e0c58506"
+  ]
+}

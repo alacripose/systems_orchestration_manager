@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\AGENTS.md"
+  },
+  "bytes": 745,
+  "digest": "blake3:7f33ab69a68701f4b24c31f4927c20232b360f144166aece094d9799615a6c1b",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\probes\\T-RUAN-0074\\push-result.json",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\probes\\T-RUAN-0074\\push-result.json|blake3:7f33ab69a68701f4b24c31f4927c20232b360f144166aece094d9799615a6c1b|T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\ruan\\\\t-ruan-0057-llvm-install\\\\probes\\\\T-RUAN-0074\\\\push-result.json|blake3:7f33ab69a68701f4b24c31f4927c20232b360f144166aece094d9799615a6c1b|T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager\",\"digest\":\"222efdd45b3e5d9b3dc9cd5cfc0bc91503fba3e614c8505474b30bfc5acec752\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"b45c4d56d77b47b44520fe104e1fdd5a3a065e6e0354a0016c2410b0ce744425f3be86b5d9e10fc63ca3458c51027fcce0e8f98e708edb17d151643a186bbc0b\",\"a8425773d1f99bde169bae2b7829b4fc8b90c5dff35ae2b517c4eab43cf26569496db5ee617e0f573521c57aedefe8f6245ab291acf91c2a98e6fc07e189b607\"]}",
+    "signers": 2,
+    "verified": "222efdd45b3e5d9b3dc9cd5cfc0bc91503fba3e614c8505474b30bfc5acec752 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}

@@ -1,0 +1,7 @@
+{
+  "probe": "recovered-binary-route",
+  "route": "hash",
+  "path": "tickets/T-RUAN-0075.md",
+  "expected": "blake3:7addd896adec10339f6e163c55975836039d294c523aefa8f9f3247316685b88",
+  "output": "blake3:7addd896adec10339f6e163c55975836039d294c523aefa8f9f3247316685b88"
+}

@@ -1,0 +1,20 @@
+{
+  "detail": "installed byte-exact; previous file retained for restore",
+  "drift": {
+    "carried": "b6f979aff5776a1cf559f095623d20c746e925a6",
+    "detail": "the marker carries b6f979aff5776a1cf559f095623d20c746e925a6 and this door is 0ea4d8527081c1a5a856179ab91ff0c15bba0d2d",
+    "held": false,
+    "measured": "0ea4d8527081c1a5a856179ab91ff0c15bba0d2d",
+    "refusal": "drift-parent-changed"
+  },
+  "held": true,
+  "installed_digest": "blake3:7a5188716ff5ef1df2f5b418a5b8cf63b5a306cbafe0d4d747a12b1236569001",
+  "marker_digest": "blake3:705b8a70185f2de1236761156a108a6790667a3a9683a61960ab8d1cab1fd49a",
+  "marker_path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/devkit-marker.json",
+  "previous_path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/target/release/swap-rehearsal-0075.exe.previous",
+  "refusal": null,
+  "restore_available": true,
+  "source": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "source_digest": "blake3:7a5188716ff5ef1df2f5b418a5b8cf63b5a306cbafe0d4d747a12b1236569001",
+  "target": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/target/release/swap-rehearsal-0075.exe"
+}

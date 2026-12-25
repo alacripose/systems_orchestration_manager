@@ -1,0 +1,12 @@
+{
+  "claim": "install|F:/agent_god_build/targets/office/release/devkit-example.exe|F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/target/release/swap-rehearsal-0075.exe|blake3:7a5188716ff5ef1df2f5b418a5b8cf63b5a306cbafe0d4d747a12b1236569001|T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "digest": "ba4c31d5ff783c32d02b00764fa711238b7e73f257e141125c2f9758ab8b2f02",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "466bf8b25ee7538d9fdfaa5ab8c16264db61816fe991f979f0cf1bad80bce956af891b6065915fc94ae62de2b72cb47a31928f3236835dbeaec7ab9969739605",
+    "8c73c9059cb5c39f5536b37f4af35dd77df12df9f53fc1e5280eaf8d2100ff9ad60951a8ceb5c9f9b46e10a7932c5c07ba29b8f1826cd112e0fd6f38d2da4d0d"
+  ]
+}

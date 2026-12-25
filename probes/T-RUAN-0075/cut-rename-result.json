@@ -1,0 +1,6 @@
+{
+  "detail": "git -C F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install ls-files --error-unmatch -- probes/T-RUAN-0075/swap-cut-0075.exe exit Some(1)",
+  "held": false,
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install\\probes/T-RUAN-0075/swap-cut-0075.exe",
+  "refusal": "rename-source-untracked"
+}

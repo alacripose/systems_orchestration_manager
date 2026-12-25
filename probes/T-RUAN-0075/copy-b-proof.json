@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\target\\release\\swap-cut-0075.exe|blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372|T-RUAN-0075 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "digest": "230a14930a4ceef1aafa46a085fc5ebee75d9660b17e8e2ec2f341939d1323eb",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "2d3ca239e1c3612a6abf0759c4414e62efc705525b9968e21bebcd4d0b87309e9678fe66a1c94895e701d66f5cb984868da1707db6c0971e07dbba80a3f71e06",
+    "2481a6f6d612c2db055887c932cf0cccda864cc1b5aafe4c32f78f9f78f14a3b064ba4b19f24f059a9c0d94551e70459c7b44a63c3e353d5c44cad75a657b60f"
+  ]
+}
