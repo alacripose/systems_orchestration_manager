@@ -1,0 +1,160 @@
+{
+  "count": 30,
+  "digest": "blake3:27772c1ed86bb9769637a244b2bdbb267c6c1bb7dd63bd7499e7c4c5241f5058",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".git"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".githooks"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".github"
+    },
+    {
+      "bytes": 162,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 33727,
+      "dir": false,
+      "name": "AGENTS.md"
+    },
+    {
+      "bytes": 5297,
+      "dir": false,
+      "name": "CHANGELOG.md"
+    },
+    {
+      "bytes": 522,
+      "dir": false,
+      "name": "CONTRIBUTING.md"
+    },
+    {
+      "bytes": 1067,
+      "dir": false,
+      "name": "LICENSE"
+    },
+    {
+      "bytes": 6171,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 5275,
+      "dir": false,
+      "name": "STATUS.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "artifacts"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "contract"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "core"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "data"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "docs"
+    },
+    {
+      "bytes": 987,
+      "dir": false,
+      "name": "index.html"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ledger"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 54256,
+      "dir": false,
+      "name": "package-lock.json"
+    },
+    {
+      "bytes": 1526,
+      "dir": false,
+      "name": "package.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "public"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "reports"
+    },
+    {
+      "bytes": 93,
+      "dir": false,
+      "name": "rust-toolchain.toml"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "src"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "state"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tests"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tickets"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tools"
+    },
+    {
+      "bytes": 569,
+      "dir": false,
+      "name": "tsconfig.json"
+    },
+    {
+      "bytes": 431,
+      "dir": false,
+      "name": "vite.config.ts"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

@@ -1,0 +1,76 @@
+{
+  "complete": true,
+  "count": 9,
+  "coverage": [
+    "skipped-by-extension:47",
+    "unreadable:3"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:a4a71c0acd2ba0b3d5ac77792447bfb0c0db88a16d8c03fc238904c2b5cf07db",
+  "finished": true,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 56,
+      "path": "F:\\Documents\\brass-meridian\\artifacts\\receipts\\kit-writes.jsonl",
+      "text": "{\"door\":\"tools/kit-write.mjs\",\"at\":\"2026-12-09T15:09:41.287Z\",\"target\":\"data/maps/maze-01.json\",\"act\":\"create\",\"edits\":0,\"bytes_before\":0,\"bytes_after\":414,\"sha256_before\":\"e3b0c44298fc1c149afbf4c8996"
+    },
+    {
+      "line": 484,
+      "path": "F:\\Documents\\brass-meridian\\src\\main.ts",
+      "text": "import maze01 from \"../data/maps/maze-01.json\";"
+    },
+    {
+      "line": 3,
+      "path": "F:\\Documents\\brass-meridian\\tools\\maze.mjs",
+      "text": "//   node tools/maze.mjs data/maps/maze-01.json"
+    },
+    {
+      "line": 29,
+      "path": "F:\\Documents\\brass-meridian\\tools\\maze.mjs",
+      "text": "const path = process.argv[2] ?? \"data/maps/maze-01.json\";"
+    },
+    {
+      "line": 209,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const grid = JSON.parse(readFileSync(resolve(root, \"data/maps/maze-01.json\"), \"utf8\")).grid;"
+    },
+    {
+      "line": 228,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const grid = JSON.parse(readFileSync(resolve(root, \"data/maps/maze-01.json\"), \"utf8\")).grid;"
+    },
+    {
+      "line": 259,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const grid = JSON.parse(readFileSync(resolve(root, \"data/maps/maze-01.json\"), \"utf8\")).grid;"
+    },
+    {
+      "line": 309,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const grid = JSON.parse(readFileSync(resolve(root, \"data/maps/maze-01.json\"), \"utf8\")).grid;"
+    },
+    {
+      "line": 333,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const grid = JSON.parse(readFileSync(resolve(root, \"data/maps/maze-01.json\"), \"utf8\")).grid;"
+    }
+  ],
+  "limit": 200,
+  "limits": [],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "maze-01",
+  "refusal": null,
+  "returned": 9,
+  "root": "F:\\Documents\\brass-meridian",
+  "seconds": 0.028,
+  "skipped_by_extension": 47,
+  "skipped_by_size": 0,
+  "skipped_unreadable": 3,
+  "stopped_by": "none",
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian",
+  "truncated": false,
+  "visited_entries": 171
+}
