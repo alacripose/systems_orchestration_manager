@@ -28,6 +28,7 @@ const TEXT_TRUNC_BODY: [u8; 11] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00
 const TEXT_BITS_BODY: [u8; 14] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00\x00\x21\x00"
 const HARD_FWS: [u8; 87] = b"\x46\x57\x53\x09\x57\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x2a\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x78\x28\xff\x00\x10\x0d\xe0\x00\x01\xf4\x6d\x04\xb1\xf9\xc0\x0c\xd0\x19\xab\x7f\x33\x01\x86\xfb\x51\xf9\xc0\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
 const TIE_RGBA: [u8; 16] = b"\x64\x64\x64\x64\x6e\x6e\x6e\x6e\x50\x50\x50\x50\x5a\x5a\x5a\x5a"
+const BG_RGBA: [u8; 4] = b"\x10\x18\x20\xff"
 const ANGLE_FWS: [u8; 84] = b"\x46\x57\x53\x09\x54\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
 const CURVE_FWS: [u8; 93] = b"\x46\x57\x53\x09\x5d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x30\x08\x01\x00\x78\x00\x01\xf4\x00\x00\x03\xe8\x00\x01\x00\x50\xb4\x78\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x8f\xa0\x00\x01\xec\x00\x00\x7d\x0b\x7c\x18\x78\x30\xf0\x60\x1f\x43\xd8\x00\x0f\x06\x00\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
 const SCALED_ANGLE_FWS: [u8; 89] = b"\x46\x57\x53\x09\x59\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x90\x06\x06\x01\x00\x01\x00\xcc\x40\x00\x08\x00\x04\x40\xfa\x00\x7d\x00\x40\x00\x00\x00"
@@ -2383,6 +2384,40 @@ fn png_roundtrip(png: Vec<u8>, orig: [u8], px: u64, py: u64) -> PngRead {
     PngRead { ok: true, sig: true, crc: true, chunks: chunks, f0: f0, f1: f1, f2: f2, f3: f3, f4: f4, width: width, height: height, equal: equal, r: dec[pi].to_u64(), g: dec[pi + 1].to_u64(), b: dec[pi + 2].to_u64(), a: dec[pi + 3].to_u64() }
 }
 
+fn rotate90_cw(width: u64, height: u64, rgba: [u8]) -> Vec<u8> {
+    let out: Vec<u8> = Vec.new()
+    let dy: u64 = 0
+    while dy < width {
+        let dx: u64 = 0
+        while dx < height {
+            let sx = dy
+            let sy = height - 1 - dx
+            let si = (sy * width + sx) * 4
+            let c: u64 = 0
+            while c < 4 {
+                out.push(rgba[si + c])
+                c += 1
+            }
+            dx += 1
+        }
+        dy += 1
+    }
+    out
+}
+
+fn count_non_bg(rgba: [u8], pixels: u64, bg: [u8]) -> u64 {
+    let count: u64 = 0
+    let i: u64 = 0
+    while i < pixels {
+        let b = i * 4
+        if rgba[b] != bg[0] || rgba[b + 1] != bg[1] || rgba[b + 2] != bg[2] || rgba[b + 3] != bg[3] {
+            count += 1
+        }
+        i += 1
+    }
+    count
+}
+
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
     let stored = zlib(STORED, 1048576)
     let fixed = zlib(FIXED, 1048576)
@@ -2621,6 +2656,51 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError 
     let tieRead = png_roundtrip(tiePng, TIE_RGBA, 1, 1)
     let s52 = tiePick == 80 && tieByte == 10 && tieWrong == 246 && tieRead.ok && tieRead.equal == 16 && tieRead.r == 90 && tieRead.g == 90 && tieRead.b == 90 && tieRead.a == 90
     out.push("${status(s52)}      paeth-tie-row-picks-left                   left 80, above 110, above-left 100 -> predictor ${tiePick}, filtered byte ${tieByte}, wrong tie order would give ${tieWrong}, 2x2 round trip ${tieRead.equal} of 16, pixel 1,1 [${tieRead.r}, ${tieRead.g}, ${tieRead.b}, ${tieRead.a}]\n")
+    let r1 = rotate90_cw(320, 240, c0.pix)
+    let r2 = rotate90_cw(240, 320, r1)
+    let r3 = rotate90_cw(320, 240, r2)
+    let r4 = rotate90_cw(240, 320, r3)
+    let fourSame = same(r4, c0.pix)
+    let s53 = c0.ok && r1.len() == 307200 && r4.len() == c0.pix.len() && fourSame
+    out.push("${status(s53)}      rotate-four-times-returns-original         four rotations equal original bytes ${fourSame}, ${r4.len()} of ${c0.pix.len()} bytes, one rotation ${r1.len()} bytes\n")
+    let hr1 = rotate90_cw(hCan.width, hCan.height, hCan.pix)
+    let hrx = hCan.height - 1 - 50
+    let hry: u64 = 50
+    let hri = (hry * hCan.height + hrx) * 4
+    let hrr = hr1[hri].to_u64()
+    let hrg = hr1[hri + 1].to_u64()
+    let hrb = hr1[hri + 2].to_u64()
+    let hra = hr1[hri + 3].to_u64()
+    let s54 = hCan.ok && hcov == 19119 && hrx == 189 && hry == 50 && hrr == 59 && hrg == 46 && hrb == 34 && hra == 255
+    out.push("${status(s54)}      hard-pixel-half-coverage-after-rotation    coverage ${hcov}/81920 at 50,50 maps to ${hrx},${hry} pixel [${hrr}, ${hrg}, ${hrb}, ${hra}]\n")
+    let nonSrc = count_non_bg(c0.pix, 320 * 240, BG_RGBA)
+    let nonRot = count_non_bg(r1, 240 * 320, BG_RGBA)
+    let holes: u64 = 0
+    let dy: u64 = 0
+    while dy < 320 {
+        let dx: u64 = 0
+        while dx < 240 {
+            let di = (dy * 240 + dx) * 4
+            let si = ((240 - 1 - dx) * 320 + dy) * 4
+            if r1[di] != c0.pix[si] || r1[di + 1] != c0.pix[si + 1] || r1[di + 2] != c0.pix[si + 2] || r1[di + 3] != c0.pix[si + 3] {
+                holes += 1
+            }
+            dx += 1
+        }
+        dy += 1
+    }
+    let s55 = c0.ok && nonSrc > 0 && nonRot == nonSrc && holes == 0
+    out.push("${status(s55)}      rotated-frame-has-no-holes                 non-background before ${nonSrc}, after ${nonRot}, inverse-map mismatches ${holes}, background [16, 24, 32, 255]\n")
+    let rotPath = "probes/T-HESPER-0020/cell-frame-rotated.png"
+    let rotPng = png_encode(240, 320, r1)
+    let rotPngSha = sha256_hex(rotPng)
+    std.sys.Fs.write(rotPath, rotPng)?
+    let rotFile = std.sys.Fs.read(rotPath)?
+    let rotLen = rotFile.len()
+    let rotFileSha = sha256_hex(rotFile)
+    let rotRead = png_roundtrip(rotFile, r1, 100, 100)
+    let s56 = r1.len() == 307200 && rotLen > 0 && rotFileSha == rotPngSha && rotRead.ok && rotRead.sig && rotRead.crc && rotRead.width == 240 && rotRead.height == 320 && rotRead.equal == 307200
+    out.push("${status(s56)}      rotated-png-encodes-and-decodes            ${rotLen} bytes, sha256 ${rotFileSha}, ${rotRead.width}x${rotRead.height} decoded, ${rotRead.equal} of ${r1.len()} bytes equal, pixel [${rotRead.r}, ${rotRead.g}, ${rotRead.b}, ${rotRead.a}] at 100,100, filters ${rotRead.f0}/${rotRead.f1}/${rotRead.f2}/${rotRead.f3}/${rotRead.f4}\n")
     std.sys.Stdio.write_out(out)?
     0
 }
