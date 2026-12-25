@@ -1,0 +1,5 @@
+{
+  "detail": "git commit can write; the door runs read-only git subcommands",
+  "held": false,
+  "refusal": "run-script-subcommand-refused"
+}

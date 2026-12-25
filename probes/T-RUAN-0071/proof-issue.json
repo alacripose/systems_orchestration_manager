@@ -1,0 +1,12 @@
+{
+  "claim": "issue-create|alacripose/systems_orchestration_manager|T-RUAN-0071: Candidate digest refresh and swap refusal checks|T-RUAN-0071 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "6e642205d4b112a5e3bf2973a8fad1866ccf52b2ce09904ec85cc72104629764",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "f00ae6a5e99c5ffda748d1f22aca7fc515abbdb56923b1e38ff1e27952fdd5ed9138ae9a881f7f576911df6569c222ef2572c08e012375642101195ecdbc540a",
+    "28ec677180e4014884250bac02699fb070456168ad3b5f1f87809f839ea0f7cfb9c268b06fffc227b39d052a851f0bf8ff939fde051fe64f8daace7a54265004"
+  ]
+}

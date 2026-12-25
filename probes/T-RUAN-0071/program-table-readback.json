@@ -1,0 +1,18 @@
+{
+  "old_table_digest": "blake3:ea655eae7356500b397c5004ae171d609fe865bec5a41750107f21de4e79dd3a",
+  "new_table_digest": "blake3:ce615e1035b3feea6e161afc6499b32d9774692aaba7c991ccda2ae4bee19f25",
+  "office": {
+    "digest": "blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec",
+    "name": "candidate-devkit-example.exe",
+    "path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+    "project": "systems_orchestration_manager",
+    "purpose": "runs the candidate selftest through the door for T-RUAN-0064"
+  },
+  "branch": {
+    "digest": "blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec",
+    "name": "candidate-devkit-example.exe",
+    "path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+    "project": "systems_orchestration_manager",
+    "purpose": "runs the candidate selftest through the door for T-RUAN-0064"
+  }
+}

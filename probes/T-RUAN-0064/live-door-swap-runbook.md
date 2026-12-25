@@ -44,12 +44,15 @@ orchestration-devkit/target/release/devkit-example.exe install --source F:/agent
 
 Run these checks before any other work.
 
+The first refusal is `run-script-program-refused` for an undeclared program name. The second is `run-script-subcommand-refused` for a writing git subcommand. Run both checks first, before any other work.
+
 | Check | Command | Expected |
 | --- | --- | --- |
 | Installed hash | `orchestration-devkit/target/release/devkit-example.exe hash F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe` | `blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec` |
 | Declared selftest | `orchestration-devkit/target/release/devkit-example.exe run --program candidate-devkit-example.exe --ticket "$T" --env DEVKIT_ROOT=F:/Documents/systems_orchestration_manager --timeout-ms 120000 -- selftest` | `held` true, `exit` `0`, `341/341 held` |
 | Drift check | `orchestration-devkit/target/release/devkit-example.exe drift --check --path orchestration-devkit/devkit-marker.json --ticket "$T"` | `held` true with the signed marker |
 | Undeclared refusal | `orchestration-devkit/target/release/devkit-example.exe run --program undeclared-check.exe --ticket "$T" -- selftest` | `run-script-program-refused` |
+| Read-only git refusal | `orchestration-devkit/target/release/devkit-example.exe run --program git --ticket "$T" -- commit -m probe` | `run-script-subcommand-refused` |
 
 The rehearsal showed `drift-parent-changed` for the current held marker against the candidate source parent. The rehearsal used the earlier candidate, which `blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec` supersedes. Rollback on any failed check, and update the marker only under a ticket for Ala.
 
