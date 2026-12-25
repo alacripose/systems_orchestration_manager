@@ -52,8 +52,8 @@
     {
       "rel": "ticket-final-body.md",
       "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-final-body.md",
-      "digest": "blake3:358be56bde007501bcf22529ecfc46fc7393ee7e40ebeac9d552308dd17431b0",
-      "bytes": 9203
+      "digest": "blake3:7eeb92f6a1aaa550b4bf90b5443015189362ece4a6dcf3f34b6ecb71864946ee",
+      "bytes": 9185
     },
     {
       "rel": "ticket-gate-final.json",
@@ -64,13 +64,13 @@
     {
       "rel": "ticket-final-receipt.json",
       "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-final-receipt.json",
-      "digest": "blake3:a58f39f5a6cca562769d368ef63751610d31dd4e48977803842bafc51240fbd6",
+      "digest": "blake3:3400b49a8831a6bc2da98e53cd67e30fd2843c6c101140d28c735661981640cb",
       "bytes": 1788
     },
     {
       "rel": "ticket-final-digest.txt",
       "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-final-digest.txt",
-      "digest": "blake3:103d466ad707724a814c157b7e4a94bcedab7dbc6f8b55b58bc172db5aae51cd",
+      "digest": "blake3:ed897478f0de636f2332723d673cf7b0948c44a07399f181dd47a21045e14957",
       "bytes": 72
     },
     {
@@ -94,8 +94,8 @@
     {
       "rel": "ticket-final-body.md",
       "dest": "lives/hesper/tree/tickets/T-HESPER-0043.md",
-      "digest": "blake3:358be56bde007501bcf22529ecfc46fc7393ee7e40ebeac9d552308dd17431b0",
-      "bytes": 9203
+      "digest": "blake3:7eeb92f6a1aaa550b4bf90b5443015189362ece4a6dcf3f34b6ecb71864946ee",
+      "bytes": 9185
     }
   ]
 }
