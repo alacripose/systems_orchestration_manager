@@ -1,0 +1,13 @@
+{
+  "comments": [
+    {
+      "body_digest": "blake3:0e2621d83bbfd8a49cb499e1d4d3864f7a68e937795c2ba38f14076258d9a52b",
+      "comment_id": 8061724703,
+      "issue": "171",
+      "repo": "alacripose/systems_orchestration_manager",
+      "ticket": "T-RUAN-0072 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+      "url": "https://github.com/alacripose/systems_orchestration_manager/issues/171#issuecomment-8061724703"
+    }
+  ],
+  "schema": "popit.devkit-issue-comments/1"
+}

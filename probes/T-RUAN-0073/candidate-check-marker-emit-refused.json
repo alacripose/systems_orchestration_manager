@@ -1,0 +1,2 @@
+usage: devkit-example drift --emit --path <marker.json> --ticket <id> --key-a <seed> --key-b <seed>
+       devkit-example drift --check --path <marker.json> --ticket <id>

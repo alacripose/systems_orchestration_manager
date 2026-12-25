@@ -1,0 +1,9 @@
+{
+  "code": "git-add-failed",
+  "detail": "fatal: pathspec 'lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/verbs.rs' did not match any files",
+  "exit": 128,
+  "held": false,
+  "refusal": "git-add-failed",
+  "stderr": "fatal: pathspec 'lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/verbs.rs' did not match any files\n",
+  "stdout": ""
+}

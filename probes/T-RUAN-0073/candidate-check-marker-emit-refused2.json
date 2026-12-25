@@ -1,0 +1,10 @@
+{
+  "bytes": null,
+  "digest": null,
+  "door_digest": "blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5",
+  "held": false,
+  "parent_commit": "6967c2a617067a26631005609f5300f1c56e75bf",
+  "path": null,
+  "refusal": "agents-stale",
+  "source_digest": "blake3:47dd12d1a286987e6d5e6747f7b226f720bc75976d041051784b1c8cda1b17a3"
+}
