@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 174,
+  "files_walked": 1,
+  "prose_strings": 147,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 5",
+      "text": "Status: open. Opened 2026-12-25 by Hesper (she and her). Project: syst"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "be confirmed"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 12,
+      "rule": "passive-voice",
+      "text": "been attacked"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 47",
+      "text": "Buffy brief of 2026-12-25 for the first Blood slice on code, the proje"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 29",
+      "text": "Check free space through the door first and put the number in the tick"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 21",
+      "text": "Port it to Blood 0.0.22 under code, with code before the build, and re"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 31",
+      "text": "Prove the twin on at least 8 real inputs from the project plus edge ca"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 28",
+      "text": "Record ticket, gate digest and pin, authority lines ending at the push"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 25",
+      "text": "Act only through the door, own tools only for drafts under code, no te"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 12,
+      "rule": "paragraph-budget 11",
+      "text": "Buffy brief of 2026-12-25 for the first Blood slice on code, the proje"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 14,
+      "rule": "sentence-budget 83",
+      "text": "read code through the door read-only, measure free space before and af"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "code; the code root named by door code, read-only for source; code tre"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 15,
+      "rule": "sentence-budget 21",
+      "text": "code; the code root named by door code, read-only for source; code tre"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 16,
+      "rule": "sentence-budget 24",
+      "text": "code, code, code, code, code, code, code, code, code, code, code, code"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 17,
+      "rule": "no-semicolon",
+      "text": "to be read through the door after opening: code digest and root row fo"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 17,
+      "rule": "passive-voice",
+      "text": "be read"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-final-body.md",
+      "line": 17,
+      "rule": "sentence-budget 24",
+      "text": "to be read through the door after opening: code digest and root row fo"
+    }
+  ]
+}
