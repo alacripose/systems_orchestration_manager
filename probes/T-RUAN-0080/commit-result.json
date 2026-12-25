@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:500e29f9028bd3513995774aeb34ec27c2dc49cdb2ea00437cc3498a9f5eb726"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:33f4719a3a5454a67596834ae01ea62f6e2d70ebcdae3e636f5b9bd27de68b4e|T-RUAN-0080 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install f1d89f4] T-RUAN-0080 Put the route floor in one function\n 17 files changed, 393 insertions(+), 29 deletions(-)\n create mode 100644 probes/T-RUAN-0080/build-result-first.json\n create mode 100644 probes/T-RUAN-0080/build-result.json\n create mode 100644 probes/T-RUAN-0080/claim-gate-ticket.json\n create mode 100644 probes/T-RUAN-0080/gate-ticket-first.json\n create mode 100644 probes/T-RUAN-0080/gate-ticket-second.json\n create mode 100644 probes/T-RUAN-0080/gate-ticket.json\n create mode 100644 probes/T-RUAN-0080/marker-emit-result.json\n create mode 100644 probes/T-RUAN-0080/marker-replay-remove.json\n create mode 100644 probes/T-RUAN-0080/replay-candidate-result.json\n create mode 100644 probes/T-RUAN-0080/replay-fixture-remove.json\n create mode 100644 probes/T-RUAN-0080/replay-live-door-try.json\n create mode 100644 probes/T-RUAN-0080/selftest-after.json\n create mode 100644 probes/T-RUAN-0080/selftest-before.json\n create mode 100644 probes/T-RUAN-0080/selftest-counts.json\n create mode 100644 probes/T-RUAN-0080/source-digests.json\n create mode 100644 tickets/T-RUAN-0080.md",
+    "stdout_digest": "blake3:56835c695acb666edc369766f13371ca376dfeefa38a610dd26a0be2cb9ac92b"
+  },
+  "head": "f1d89f49bd794f6fdef232698576b004945524bb",
+  "held": true,
+  "message_digest": "blake3:33f4719a3a5454a67596834ae01ea62f6e2d70ebcdae3e636f5b9bd27de68b4e",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 17,
+  "ticket": "T-RUAN-0080 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "1c417b222676a065634588c259b3d5f40b5048c3f598cc18634ae12cfcfea338 signed by 2 distinct keys"
+}
