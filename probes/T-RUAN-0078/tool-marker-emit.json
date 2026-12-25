@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 0,
+  "held": true,
+  "program": "candidate-devkit-example.exe",
+  "refusal": null,
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"bytes\": 816,\n  \"digest\": \"blake3:254954c9b5f8dc60c8db302620d678bd3b8f2d9a6b8a20b94dc674766173e760\",\n  \"door_digest\": \"blake3:0f1c3a74f4aca75b24dfdac7ca7a5736589be1c54173aeb4d9db0d16f9dfb2ea\",\n  \"held\": true,\n  \"parent_commit\": \"78edd54680429c0ba1dba2a0f19c02d6b5a5b6ab\",\n  \"path\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0078\\\\tool-marker.json\",\n  \"refusal\": null,\n  \"source_digest\": \"blake3:b86a708885ebcbd1358e93cc2238d338f1c9c7a4facd17d08b69dddcdc40fcda\"\n}\n{\n  \"detail\": \"the parent commit, the door bytes and the source all match the marker\",\n  \"door_digest\": \"blake3:0f1c3a74f4aca75b24dfdac7ca7a5736589be1c54173aeb4d9db0d16f9dfb2ea\",\n  \"emitted_at\": \"2026-12-25T13:53:41Z\",\n  \"held\": true,\n  \"parent_commit\": \"78edd54680429c0ba1dba2a0f19c02d6b5a5b6ab\",\n  \"refusal\": null,\n  \"schema\": \"popit.door-drift/1\",\n  \"signers\": 2,\n  \"source_digest\": \"blake3:b86a708885ebcbd1358e93cc2238d338f1c9c7a4facd17d08b69dddcdc40fcda\"\n}\n",
+  "stdout_digest": "blake3:74726781e5cebf3f65710647c106e367baf073d4ba9cc3d0a7d3fe81423e973d",
+  "ticket": "T-RUAN-0078 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

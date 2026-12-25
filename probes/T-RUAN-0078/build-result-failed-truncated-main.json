@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 101,
+  "held": false,
+  "program": "cargo",
+  "refusal": "run-failed",
+  "resolved_program": "cargo",
+  "state": "failed",
+  "stderr": "   Compiling devkit-example v0.1.0 (F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit)\nerror: this file contains an unclosed delimiter\n    --> src\\main.rs:2003:79\n     |\n1084 | fn main() {\n     |           - unclosed delimiter\n...\n1128 |     match args.first().map(String::as_str) {\n     |                                            - unclosed delimiter\n...\n1754 |                 Some(\"swap\") => {\n     |                                 - this delimiter might not be properly closed...\n...\n1778 |         }\n     |         - ...as it matches this but it has different indentation\n...\n1996 |         Some(\"keygen\") => {\n     |                           - unclosed delimiter\n...\n2000 |             while let Some(argument) = rest.next() {\n     |                                                    - unclosed delimiter\n2001 |                 match argument.as_str() {\n     |                                         - unclosed delimiter\n2002 |                     \"--path\" => path = rest.next().cloned().unwrap_or_default(),\n2003 |                     \"--ticket\" => ticket = rest.next().cloned().unwrap_or_defa\n     |                                                                               ^\n\nerror: could not compile `devkit-example` (bin \"devkit-example\") due to 1 previous error\n",
+  "stderr_digest": "blake3:2ca02e8bd2acf8069a5cf4cbbb2f9aba0f2649116e0319da7c1840f0c98aeaff",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0078 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}
