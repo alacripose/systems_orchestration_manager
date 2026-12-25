@@ -59,6 +59,6 @@ No file in ala_civ_bots_prototype was changed. its main branch and tree were unt
 
 ## Result
 
-T-HESPER-0025 records 13 held breach rows, two door removals, route-absent row, corrected order file and Gaia first cut. The Blood cut is the new file blood/inflate/gaia.blood. existing T-HESPER-0024 inflate source and binary are unchanged. Code commit: PENDING.
+T-HESPER-0025 records 13 held breach rows, two door removals, route-absent row, corrected order file and Gaia first cut. The Blood cut is the new file blood/inflate/gaia.blood. existing T-HESPER-0024 inflate source and binary are unchanged. Code commit: ade8a352ff5f9ee2a421d63e010969ccda5ce305.
 
-Gate digest PENDING_GATE, pin PENDING_PIN. The authority row logs/authority/2026-12-25-hesper-order.jsonl records the final pushed head, ticket digest and pin. Ticket bodies do not carry the pushed head. Marlowe and Oriel check-ins refused lifestream-not-answering.
+Gate digest blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a, pin 3de8be73c521526792cc28bd4ebb726b8dbbe13e. The authority row logs/authority/2026-12-25-hesper-order.jsonl records the final pushed head, ticket digest and pin. Ticket bodies do not carry the pushed head. Marlowe and Oriel check-ins refused lifestream-not-answering.
