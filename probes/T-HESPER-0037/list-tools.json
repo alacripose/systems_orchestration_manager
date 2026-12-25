@@ -1,0 +1,80 @@
+{
+  "count": 14,
+  "digest": "blake3:50da8fa2a77ecc0d4fa973da55c6ff94b755764e82a3030177963f785577696d",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "__pycache__"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "cua_devkit"
+    },
+    {
+      "bytes": 63582,
+      "dir": false,
+      "name": "landing.py"
+    },
+    {
+      "bytes": 4158,
+      "dir": false,
+      "name": "prose_check.py"
+    },
+    {
+      "bytes": 289,
+      "dir": false,
+      "name": "prose_gate.py"
+    },
+    {
+      "bytes": 779,
+      "dir": false,
+      "name": "prose_site_hits.py"
+    },
+    {
+      "bytes": 343,
+      "dir": false,
+      "name": "pve_base64.py"
+    },
+    {
+      "bytes": 710,
+      "dir": false,
+      "name": "pve_build.py"
+    },
+    {
+      "bytes": 699,
+      "dir": false,
+      "name": "pve_deploy.py"
+    },
+    {
+      "bytes": 2052,
+      "dir": false,
+      "name": "read_aloud.py"
+    },
+    {
+      "bytes": 12646,
+      "dir": false,
+      "name": "secrets_gate.py"
+    },
+    {
+      "bytes": 4100,
+      "dir": false,
+      "name": "steam_login_watch.py"
+    },
+    {
+      "bytes": 4567,
+      "dir": false,
+      "name": "ticket.py"
+    },
+    {
+      "bytes": 1601,
+      "dir": false,
+      "name": "verify_live.py"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic\\tools",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

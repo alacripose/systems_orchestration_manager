@@ -1,0 +1,9 @@
+---------------
+File: D:\SteamLibrary\steamapps\common\Deadlock\game\citadel\pak01_dir.vpk:scripts\abilities.vdata_c
+Exception: System.IO.IOException: There is not enough space on the disk. : 'F:\Documents\deadlock-classic\artifacts\khsweep\game\scripts\abilities.vdata'.
+   at System.IO.RandomAccess.WriteAtOffset(SafeFileHandle handle, ReadOnlySpan`1 buffer, Int64 fileOffset)
+   at System.IO.File.WriteAllBytes(String path, ReadOnlySpan`1 bytes)
+   at CLI.Decompiler.DumpFile(String path, ReadOnlySpan`1 data) in /_/CLI/Decompiler.cs:line 2185
+   at CLI.Decompiler.DumpContentFile(String path, ContentFile contentFile, Boolean dumpSubFiles, Boolean singleFileOutput) in /_/CLI/Decompiler.cs:line 2091
+   at CLI.Decompiler.ProcessVPKEntries(String parentPath, Package package, GameFileLoader fileLoader, String type, Dictionary`2 manifestData) in /_/CLI/Decompiler.cs:line 2003
+
