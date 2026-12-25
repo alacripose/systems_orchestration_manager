@@ -37,7 +37,7 @@ Guard decision: the length 3 match with distance past 4096 guard is kept as `TOO
 
 ## Result
 
-T-HESPER-0024 extends `lives/hesper/tree/blood/inflate/main.blood` to `161751` bytes, digest `blake3:10f17ca208f3b0761377dd4952b31a3770836867a9cebbc1edbc8748d83e2296`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `657920` bytes, digest `blake3:98e4c1d23b2a41277d428f4dbd2513d3617ad6b653a727721bdb73f9ab6c085a`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+T-HESPER-0024 extends `lives/hesper/tree/blood/inflate/main.blood` to `161751` bytes, digest `blake3:10f17ca208f3b0761377dd4952b31a3770836867a9cebbc1edbc8748d83e2296`, and lands as code commit `80223cfe46e97ac626c2f18769c159fcbdefc516`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `657920` bytes, digest `blake3:98e4c1d23b2a41277d428f4dbd2513d3617ad6b653a727721bdb73f9ab6c085a`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
 
 One door run printed all eighty-five rows, exit 0. The capture `probes/T-HESPER-0024/blood-run-capture.txt` is `12304` bytes, digest `blake3:051c4e5514385a78e9da78ff41e7ea35102cab151426a5edd811535a196105c6`. Every row starts `held`. The first seventy-eight rows are unchanged. The seven new rows are:
 
@@ -67,12 +67,12 @@ The lazy fuzz verifier ran `probes/T-HESPER-0024/verify-lazy.js` on two bundles 
 
 Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-lazy.jsonl` records the final pushed head, ticket digest and pin. Ticket bodies do not carry the pushed head. Refusals this turn: Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
 
-Code commit: `PENDING`.
+Code commit: `80223cfe46e97ac626c2f18769c159fcbdefc516`.
 
 | Item | Value |
 |---|---|
 | Ticket for the lazy matching slice | `T-HESPER-0024` |
-| Code commit | `PENDING` |
+| Code commit | `80223cfe46e97ac626c2f18769c159fcbdefc516` |
 | Authority row | The authority row `logs/authority/2026-12-25-hesper-lazy.jsonl` records the final pushed head and the ticket digest and pin |
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
