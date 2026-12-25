@@ -11,19 +11,19 @@ Agents register read before the act: `agents=blake3:2304d724c50ae0b30cc0ab10b38e
 | 1. Ticket ID and project | `T-HESPER-0008`, `systems_orchestration_manager` |
 | 2. Owner instruction | Buffy brief of 2026-12-25: capture the real selftest output through the door for the sha256 rows, then plan the inflate slice read-only |
 | 3. Governing clause | contract revision 1.2 `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` clauses 16, 17, 18, 20 and 42 |
-| 4. Exact objective | Run the testport1 selftest through the door and keep its output as a receipt; then write the inflate slice plan: module, input, command, exact output, and the Blood match contract |
-| 5. Authorized roots | `F:/Documents/systems_orchestration_manager`, `C:/Users/ala/Documents/testport1` read-only for source; the door run builds into the ignored target folder |
+| 4. Exact objective | Run the testport1 selftest through the door and keep its output as a receipt. then write the inflate slice plan: module, input, command, exact output, and the Blood match contract |
+| 5. Authorized roots | `F:/Documents/systems_orchestration_manager`, `C:/Users/ala/Documents/testport1` read-only for source. the door run builds into the ignored target folder |
 | 6. Permitted tools | `read`, `list`, `search`, `hash`, `write`, `prove-write`, `record`, `gate`, `envelope`, `run`, `debian-read`, `debian-run`, `lifestream` |
-| 7. Source material | `src/inflate.rs` digest `blake3:6e57ee923c58a995e62a2606073d187fe183b8def2cfc47a3c28c5847f0374f2`; `src/selftest.rs` digest `blake3:6d5f07e03568c24e38af2a825398017a9b32f9ab73ebd9b572b95e4493d70b50`; captured output `probes/T-HESPER-0008/selftest-capture.txt` |
-| 8. Dependencies | the office cargo at `F:/Documents/systems_orchestration_manager/build/cargo.exe`; the testport1 git dependency from the tag resolves in the local cache |
+| 7. Source material | `src/inflate.rs` digest `blake3:6e57ee923c58a995e62a2606073d187fe183b8def2cfc47a3c28c5847f0374f2`. `src/selftest.rs` digest `blake3:6d5f07e03568c24e38af2a825398017a9b32f9ab73ebd9b572b95e4493d70b50`. captured output `probes/T-HESPER-0008/selftest-capture.txt` |
+| 8. Dependencies | the office cargo at `F:/Documents/systems_orchestration_manager/build/cargo.exe`. the testport1 git dependency from the tag resolves in the local cache |
 | 9. Expected changes | this ticket, the captured selftest output, its answer file, and authority rows |
-| 10. Acceptance criteria | the captured output is a real door run with command, exit, bytes and digest; the sha256 lines match byte for byte; the inflate plan names module, input, command, output and the Blood contract |
-| 11. Tests and probes | door `run` of cargo with `--capture-to`; door `run` of git status for the tree state |
+| 10. Acceptance criteria | the captured output is a real door run with command, exit, bytes and digest. the sha256 lines match byte for byte. the inflate plan names module, input, command, output and the Blood contract |
+| 11. Tests and probes | door `run` of cargo with `--capture-to`. door `run` of git status for the tree state |
 | 12. Evidence requirements | capture digest, door answer, ticket digest, gate digest |
-| 13. External side effects | testport1 target build output only; no branch and no commit |
+| 13. External side effects | testport1 target build output only. no branch and no commit |
 | 14. Required human approvals | none for this read-only plan and selftest run |
 | 15. Delegation permissions | none |
-| 16. Known risks and unresolved matters | the selftest build wrote into the ignored `target` folder of testport1; git status is unchanged; the Blood side still waits on Debian facts from T-HESPER-0006 |
+| 16. Known risks and unresolved matters | the selftest build wrote into the ignored `target` folder of testport1. git status is unchanged. the Blood side still waits on Debian facts from T-HESPER-0006 |
 | 17. Completion and refusal conditions | complete when the captured run and the inflate plan are in this ticket. Refuse any branch, commit or hand-copied tree in testport1. |
 
 ## Captured selftest run through the door
@@ -36,13 +36,13 @@ The door admitted the office cargo under `build/` as a build artifact for the `@
 
 The two sha256 lines, byte for byte, 121 bytes each plus the newline:
 
-`held      sha256-empty-vector                            e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+`held sha256-empty-vector e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
 
-`held      sha256-abc-vector                              ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`
+`held sha256-abc-vector ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`
 
 Their sha256 values are `141af9c0001ccd17b748fd2aa4b3eb3b9e67c1d3cd2065810177f7c259bb5560` and `6f99230d48c3819840c472e89f7571fa6b661e9dd2224552a9c8346fe720f5b8`. They match the lines derived in T-HESPER-0007 exactly. This receipt replaces the derived claim with a run.
 
-Two refusals and one tree check beside the run. The first try with the office ticket suffix refused `run-script-arg-outside-office`: `ticket-does-not-name-the-project: C:\Users\ala\Documents\testport1\Cargo.toml is under testport1, and the ticket names Some("systems_orchestration_manager")`. After the run, door `git -C C:/Users/ala/Documents/testport1 status --short` answered the same status as before: `A  AGENTS.md`, ` M README.md`, untracked `artifacts/`, `crates/`, `generated/`, `tickets/`, `tools/`. No tracked file changed and no branch or commit was made; the build wrote only into the ignored target folder.
+Two refusals and one tree check beside the run. The first try with the office ticket suffix refused `run-script-arg-outside-office`: `ticket-does-not-name-the-project: C:\Users\ala\Documents\testport1\Cargo.toml is under testport1, and the ticket names Some("systems_orchestration_manager")`. After the run, door `git -C C:/Users/ala/Documents/testport1 status --short` answered the same status as before: `A AGENTS.md`, ` M README.md`, untracked `artifacts/`, `crates/`, `generated/`, `tickets/`, `tools/`. No tracked file changed and no branch or commit was made. the build wrote only into the ignored target folder.
 
 ## Inflate slice plan (read-only)
 
@@ -54,27 +54,27 @@ Command that runs it today: the same door `run` of `cargo run --locked -- selfte
 
 Exact output today, quoted from the captured receipt. The five module rows are lines 3 to 7:
 
-`held      deflate-stored-block-round-trips               55 bytes out of 66 in`
+`held deflate-stored-block-round-trips 55 bytes out of 66 in`
 
-`held      deflate-fixed-huffman-round-trips              63 bytes, 0 input bytes above 225 take the 9-bit code`
+`held deflate-fixed-huffman-round-trips 63 bytes, 0 input bytes above 225 take the 9-bit code`
 
-`held      deflate-dynamic-huffman-round-trips            103 bytes with a declared table rather than the fixed one`
+`held deflate-dynamic-huffman-round-trips 103 bytes with a declared table rather than the fixed one`
 
-`held      zlib-adler-mismatch-is-refused                 Some("zlib-adler-mismatch: trailer 2d8b134e, output 2d8b13b1")`
+`held zlib-adler-mismatch-is-refused Some("zlib-adler-mismatch: trailer 2d8b134e, output 2d8b13b1")`
 
-`held      zlib-header-check-is-refused                   Some("zlib-header-check-failed")`
+`held zlib-header-check-is-refused Some("zlib-header-check-failed")`
 
 The two downstream rows that exercise the same decoder through SWF are lines 9 and 10:
 
-`held      swf-cws-inflates-with-the-fixed-table          133 of 151 bytes, 3 frames, 1 shape(s)`
+`held swf-cws-inflates-with-the-fixed-table 133 of 151 bytes, 3 frames, 1 shape(s)`
 
-`held      swf-cws-inflates-with-a-dynamic-table          133 of 190 bytes, 3 frames, 1 shape(s)`
+`held swf-cws-inflates-with-a-dynamic-table 133 of 190 bytes, 3 frames, 1 shape(s)`
 
 What a Blood build must print to match byte for byte. Given the same inputs, the Blood inflate slice must print the same five module rows, with the same spacing and the same text, ending in a newline. The two `swf-cws` rows belong to the later swf and synthetic slices and must match once those exist. The comparison uses the same source, flags, working path and environment on both sides, with the compiler version recorded beside each binary digest.
 
-What the Blood inflate must hold. RFC 1951 block types: stored with the LEN and NLEN check, fixed Huffman, and dynamic Huffman with HLIT, HDIST, HCLEN, the code-length order and the repeat codes 16, 17 and 18. Block type 3 is refused `deflate-block-type-refused`. A canonical Huffman table carries the Kraft check (`deflate-huffman-over-subscribed`), an invalid code is refused `deflate-code-invalid`, and a distance past the output start is refused `deflate-distance-refused`. The zlib wrapper requires at least six bytes, compression method 8, a header whose two bytes pass the mod 31 check, no preset dictionary, and an Adler-32 trailer equal to the output; the refusals are `zlib-truncated`, `zlib-compression-method-refused`, `zlib-header-check-failed`, `zlib-preset-dictionary-refused` and `zlib-adler-mismatch`. Truncated input is refused `deflate-truncated` or `zlib-truncated`. The output size limit is a caller parameter on `inflate_raw` and `zlib`; reaching the cap is refused `deflate-output-limit`, not a short output. Every bad stream fails by name and never returns a silent short output. The encoder side of the module (`encode::stored`, `encode::fixed_literals`, `encode::dynamic_literals` and `adler32`) is kept so the three block types are proved by round trip rather than by assertion.
+What the Blood inflate must hold. RFC 1951 block types: stored with the LEN and NLEN check, fixed Huffman, and dynamic Huffman with HLIT, HDIST, HCLEN, the code-length order and the repeat codes 16, 17 and 18. Block type 3 is refused `deflate-block-type-refused`. A canonical Huffman table carries the Kraft check (`deflate-huffman-over-subscribed`), an invalid code is refused `deflate-code-invalid`, and a distance past the output start is refused `deflate-distance-refused`. The zlib wrapper requires at least six bytes, compression method 8, a header whose two bytes pass the mod 31 check, no preset dictionary, and an Adler-32 trailer equal to the output. the refusals are `zlib-truncated`, `zlib-compression-method-refused`, `zlib-header-check-failed`, `zlib-preset-dictionary-refused` and `zlib-adler-mismatch`. Truncated input is refused `deflate-truncated` or `zlib-truncated`. The output size limit is a caller parameter on `inflate_raw` and `zlib`. reaching the cap is refused `deflate-output-limit`, not a short output. Every bad stream fails by name and never returns a silent short output. The encoder side of the module (`encode::stored`, `encode::fixed_literals`, `encode::dynamic_literals` and `adler32`) is kept so the three block types are proved by round trip rather than by assertion.
 
-Reference shapes to read before writing the port, as named in the brief: `tinf` (about 2 KB, plain C, RFC 1951), `uzlib` (built on tinf), and `zlib-deflate-nostdlib` (one `inflate.c`, no dependencies, with a stated return code for a bad stream). These were not fetched this turn; the list above comes from the module own doc and code.
+Reference shapes to read before writing the port, as named in the brief: `tinf` (about 2 KB, plain C, RFC 1951), `uzlib` (built on tinf), and `zlib-deflate-nostdlib` (one `inflate.c`, no dependencies, with a stated return code for a bad stream). These were not fetched this turn. the list above comes from the module own doc and code.
 
 ## Receipts under probes/T-HESPER-0008
 
@@ -84,7 +84,7 @@ Reference shapes to read before writing the port, as named in the brief: `tinf` 
 
 The first Blood crossing ran on this desktop and the five module rows match the captured receipt byte for byte. Branch `life/hesper` in worktree `lives/hesper/tree` holds `blood/inflate/main.blood` (15277 bytes, digest `blake3:71fe9c0127fbab4b90cb88bcef4b6777197bfa7181dc1225a85966f90974577e`) and `blood/inflate/package.blood` (72 bytes, digest `blake3:67837cdfb8cb88632bf5a697d69617fdc15805632e97dab65ef95ded9f418e5b`). Three byte-string constants hold the zlib streams copied from the selftest encode path and verified by length and Adler-32: stored 66 bytes, fixed 63 bytes, dynamic 103 bytes, decoded sample 55 bytes. The decoder covers stored, fixed Huffman and dynamic Huffman blocks, the header checks and the Adler-32 trailer check, and bad streams fail by name. The two CWS rows join the proof only when the `swf` and `synthetic` slices are ported.
 
-Build environment read from the machine first: `blood --version` printed `blood 0.0.22 (#bf91a928, store vintage #97d9c993)`; the LLVM compiler at `F:/agent_god_build/tools/llvm-21.1.8/bin/clang.exe` reports file version 21.1.8; the office build-env block names the MSVC and SDK library folders. The door-run command carried `BLOOD_CC` pointing at that clang, `BLOOD_OBJ_CACHE=0`, and scratch and home folders under `lives/hesper/build`. Blood printed `ok: built hesper_inflate.main -> .../inflate-blood.exe` with exit 0.
+Build environment read from the machine first: `blood --version` printed `blood 0.0.22 (#bf91a928, store vintage #97d9c993)`. the LLVM compiler at `F:/agent_god_build/tools/llvm-21.1.8/bin/clang.exe` reports file version 21.1.8. the office build-env block names the MSVC and SDK library folders. The door-run command carried `BLOOD_CC` pointing at that clang, `BLOOD_OBJ_CACHE=0`, and scratch and home folders under `lives/hesper/build`. Blood printed `ok: built hesper_inflate.main ->.../inflate-blood.exe` with exit 0.
 
 | Item | Value |
 |---|---|
@@ -99,15 +99,15 @@ Build environment read from the machine first: `blood --version` printed `blood 
 
 The five rows printed by the built binary:
 
-`held      deflate-stored-block-round-trips               55 bytes out of 66 in`
+`held deflate-stored-block-round-trips 55 bytes out of 66 in`
 
-`held      deflate-fixed-huffman-round-trips              63 bytes, 0 input bytes above 225 take the 9-bit code`
+`held deflate-fixed-huffman-round-trips 63 bytes, 0 input bytes above 225 take the 9-bit code`
 
-`held      deflate-dynamic-huffman-round-trips            103 bytes with a declared table rather than the fixed one`
+`held deflate-dynamic-huffman-round-trips 103 bytes with a declared table rather than the fixed one`
 
-`held      zlib-adler-mismatch-is-refused                 Some("zlib-adler-mismatch: trailer 2d8b134e, output 2d8b13b1")`
+`held zlib-adler-mismatch-is-refused Some("zlib-adler-mismatch: trailer 2d8b134e, output 2d8b13b1")`
 
-`held      zlib-header-check-is-refused                   Some("zlib-header-check-failed")`
+`held zlib-header-check-is-refused Some("zlib-header-check-failed")`
 
 The row comparison is a text comparison against the Rust selftest capture, not a same-source compiler comparison: the Blood program is new source, so the same-source rule does not apply, and the Blood version and Clang version sit beside the binary digest.
 
@@ -115,9 +115,9 @@ The row comparison is a text comparison against the Rust selftest capture, not a
 
 | Refusal | Where | Detail |
 |---|---|---|
-| `run-script-program-refused` | door `run` of `clang.exe --version` | the door does not run the compiler as a script program; the Clang version came from the `clang.exe` file version instead |
+| `run-script-program-refused` | door `run` of `clang.exe --version` | the door does not run the compiler as a script program. the Clang version came from the `clang.exe` file version instead |
 | `lifestream-not-answering` | check-ins to Marlowe and Oriel | `192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)` |
-| `run-script-subcommand-refused` | door `run` of `git push` | the `run` route refuses `git push` by design. The same commit was pushed through the door `push` route, which held; the heads are recorded in the authority rows under `logs/authority/` |
+| `run-script-subcommand-refused` | door `run` of `git push` | the `run` route refuses `git push` by design. The same commit was pushed through the door `push` route, which held. the authority row under `logs/authority/` records the head |
 
 ## Extended refusal rows and run (2026-12-25)
 
@@ -125,17 +125,17 @@ The second Blood run adds six refusal rows to the five-row set: bad Huffman code
 
 One door run printed all eleven rows, exit 0. The capture `probes/T-HESPER-0010/blood-run-capture.txt` is `1053` bytes, digest `blake3:0acbc77d7f7275ce4292312d500d93cc7c1a1e4f47e0eb5142219bbe7725e29b`. The old five rows match lines 3 to 7 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte, and the six new rows hold with the Rust refusal codes:
 
-`held      deflate-huffman-code-is-refused                Some("deflate-code-invalid")`
+`held deflate-huffman-code-is-refused Some("deflate-code-invalid")`
 
-`held      deflate-distance-is-refused                    Some("deflate-distance-refused")`
+`held deflate-distance-is-refused Some("deflate-distance-refused")`
 
-`held      deflate-truncated-stream-is-refused            Some("deflate-truncated")`
+`held deflate-truncated-stream-is-refused Some("deflate-truncated")`
 
-`held      zlib-compression-method-is-refused             Some("zlib-compression-method-refused")`
+`held zlib-compression-method-is-refused Some("zlib-compression-method-refused")`
 
-`held      zlib-preset-dictionary-is-refused              Some("zlib-preset-dictionary-refused")`
+`held zlib-preset-dictionary-is-refused Some("zlib-preset-dictionary-refused")`
 
-`held      deflate-output-limit-is-refused                Some("deflate-output-limit")`
+`held deflate-output-limit-is-refused Some("deflate-output-limit")`
 
 No bad stream returns a short silent output: a success prints `None` and marks the row `FAILED`. The comparison is behavior parity against the Rust capture, not a same-source compiler comparison. The Blood source is new code, so the same-source rule does not apply, and the Blood version and Clang version sit beside each binary digest.
 
@@ -144,7 +144,7 @@ No bad stream returns a short silent output: a success prints `None` and marks t
 | Code commit for the code and ticket run | `d3f5eba40ab55bb5b121a9413d9c381d1ca451d6` |
 | First code commit on branch `life/hesper` | `8e9c79127353b7568934b93f3ac2d0279add5f24` |
 | Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0010 --remote origin`, held with refspec `life/hesper:life/hesper` |
-| Refusals on the push route | the first attempt before ticket T-HESPER-0010 existed refused `gate-push-branch-unlisted`; the `run` route refuses `git push` with `run-script-subcommand-refused` |
+| Refusals on the push route | the first attempt before ticket T-HESPER-0010 existed refused `gate-push-branch-unlisted`. the `run` route refuses `git push` with `run-script-subcommand-refused` |
 | Ticket for the second run | `T-HESPER-0010` |
 
 
@@ -156,20 +156,20 @@ T-HESPER-0011 extends `lives/hesper/tree/blood/inflate/main.blood` to `27014` by
 
 One door run printed all thirteen rows, exit 0. The capture `probes/T-HESPER-0011/blood-run-capture.txt` is `1245` bytes, digest `blake3:44804320931afd705d0db71793be4b45cb62c6bdce3fb3bcb1f40b73f3010461`. Every row starts `held`. The eleven earlier rows are unchanged, and the two CWS rows are:
 
-`held      swf-cws-inflates-with-the-fixed-table          133 of 151 bytes, 3 frames, 1 shape(s)`
+`held swf-cws-inflates-with-the-fixed-table 133 of 151 bytes, 3 frames, 1 shape(s)`
 
-`held      swf-cws-inflates-with-a-dynamic-table          133 of 190 bytes, 3 frames, 1 shape(s)`
+`held swf-cws-inflates-with-a-dynamic-table 133 of 190 bytes, 3 frames, 1 shape(s)`
 
-These match lines 9 and 10 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte. The synthetic movie fixture is 141 bytes in FWS form with a 133-byte body, one `DefineShape3` and three `ShowFrame` tags; the Blood program holds it as a literal and builds both CWS movies with its own fixed and dynamic literal encoders, then opens each with a ported SWF header and tag walk. The comparison is behavior parity against the Rust capture, not a same-source compiler comparison.
+These match lines 9 and 10 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte. The synthetic movie fixture is 141 bytes in FWS form with a 133-byte body, one `DefineShape3` and three `ShowFrame` tags. the Blood program holds it as a literal and builds both CWS movies with its own fixed and dynamic literal encoders, then opens each with a ported SWF header and tag walk. The comparison is behavior parity against the Rust capture, not a same-source compiler comparison.
 
 | Item | Value |
 |---|---|
 | Ticket for the CWS slice | `T-HESPER-0011` |
 | Code commit | `29fe4829496696f79e28cd5847608c14b45d0aad` |
-| Authority row | recorded in the authority row `logs/authority/2026-12-25-hesper-swf-cws.jsonl` |
-| Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0011 --remote origin`, held with refspec `life/hesper:life/hesper`; heads are recorded in the authority rows |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-swf-cws.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0011 --remote origin`, held with refspec `life/hesper:life/hesper`. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
-| Refusals | Marlowe and Oriel check-ins refused `lifestream-not-answering`; commit proofs refused `life-receipt-not-this-life` once (claim trailing newline) and `git-add-failed` once (lane ticket not yet written) before the commit held |
+| Refusals | Marlowe and Oriel check-ins refused `lifestream-not-answering`. commit proofs refused `life-receipt-not-this-life` once (claim trailing newline) and `git-add-failed` once (lane ticket not yet written) before the commit held |
 
 
 ## Nineteen-row run with swf held rows, swf refusals and the library row (2026-12-25)
@@ -178,21 +178,21 @@ T-HESPER-0012 extends `lives/hesper/tree/blood/inflate/main.blood` to `30833` by
 
 One door run printed all nineteen rows, exit 0. The capture `probes/T-HESPER-0012/blood-run-capture.txt` is `1774` bytes, digest `blake3:9116de43d1c6af31d6c79620c2f35b1dafe7564b0db5b3a49fdd1c0e9e14d900`. Every row starts `held`. The first thirteen rows are unchanged. The six new rows are:
 
-`held      swf-fws-header-is-read                         none v9 320x240 at 24 fps, 3 declared frames`
+`held swf-fws-header-is-read none v9 320x240 at 24 fps, 3 declared frames`
 
-`held      swf-zws-is-refused-by-name                     Some("zws-not-played")`
+`held swf-zws-is-refused-by-name Some("zws-not-played")`
 
-`held      swf-signature-is-refused                       Some("swf-signature-refused")`
+`held swf-signature-is-refused Some("swf-signature-refused")`
 
-`held      swf-body-too-large-is-refused                  Some("swf-body-too-large")`
+`held swf-body-too-large-is-refused Some("swf-body-too-large")`
 
-`held      swf-truncated-body-is-refused                  Some("swf-truncated")`
+`held swf-truncated-body-is-refused Some("swf-truncated")`
 
-`held      swf-cws-std-deflate-reads-the-fixed-table      133 bytes equal the hand-written output`
+`held swf-cws-std-deflate-reads-the-fixed-table 133 bytes equal the hand-written output`
 
-The FWS header row, the fixed and dynamic CWS rows and the ZWS refusal row match lines 8 to 11 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte. The signature, body-too-large and truncation rows assert the exact refusal codes the Rust `swf::open` returns; no Rust selftest rows exist for them. The library row called `std.compress.deflate.inflate_zlib` on the fixed CWS zlib bytes and returned the same 133 bytes as the hand-written path. The 141-byte `PLAYABLE_FWS` literal comes from the Node port of `testport1/src/synthetic.rs` at `probes/T-HESPER-0011/gen-swf-fixture.js`. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
+The FWS header row, the fixed and dynamic CWS rows and the ZWS refusal row match lines 8 to 11 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte. The signature, body-too-large and truncation rows assert the exact refusal codes the Rust `swf::open` returns. no Rust selftest rows exist for them. The library row called `std.compress.deflate.inflate_zlib` on the fixed CWS zlib bytes and returned the same 133 bytes as the hand-written path. The 141-byte `PLAYABLE_FWS` literal comes from the Node port of `testport1/src/synthetic.rs` at `probes/T-HESPER-0011/gen-swf-fixture.js`. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
 
-The authority row `logs/authority/2026-12-25-hesper-swf-refusals.jsonl` records the head. Refusals this turn: load refused `run-failed` with `old_syntax` and then `unsupported_pattern`; Marlowe and Oriel check-ins at 08:03 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
+The authority row `logs/authority/2026-12-25-hesper-swf-refusals.jsonl` records the head. Refusals this turn: load refused `run-failed` with `old_syntax` and then `unsupported_pattern`. Marlowe and Oriel check-ins at 08:03 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector. T-HESPER-0004 carries that request.
 
 
 ## Twenty-five-row run closing the swf refusals (2026-12-25)
@@ -201,29 +201,29 @@ T-HESPER-0013 extends `lives/hesper/tree/blood/inflate/main.blood` to `36409` by
 
 One door run printed all twenty-five rows, exit 0. The capture `probes/T-HESPER-0013/blood-run-capture.txt` is `2294` bytes, digest `blake3:50296161f231204affb886752e07d5a9eb9b9c60fee108c2c0deb9091bcfeef3`. Every row starts `held`. The first nineteen rows are unchanged. The six new rows are:
 
-`held      swf-bad-body-is-refused                        Some("swf-body-refused")`
+`held swf-bad-body-is-refused Some("swf-body-refused")`
 
-`held      swf-reader-end-is-refused                      Some("reader-end")`
+`held swf-reader-end-is-refused Some("reader-end")`
 
-`held      swf-exports-truncated-is-refused               Some("exports-truncated")`
+`held swf-exports-truncated-is-refused Some("exports-truncated")`
 
-`held      swf-exports-id-truncated-is-refused            Some("exports-id-truncated")`
+`held swf-exports-id-truncated-is-refused Some("exports-id-truncated")`
 
-`held      swf-exports-name-unterminated-is-refused       Some("exports-name-unterminated")`
+`held swf-exports-name-unterminated-is-refused Some("exports-name-unterminated")`
 
-`held      swf-cws-std-deflate-refusal-is-named           ChecksumMismatch answers zlib-adler-mismatch`
+`held swf-cws-std-deflate-refusal-is-named ChecksumMismatch answers zlib-adler-mismatch`
 
-The library row called `std.compress.deflate.inflate_zlib` on the bad-Adler stream; `ChecksumMismatch` answers the hand-written refusal name `zlib-adler-mismatch`. The four Rust swf rows still match lines 8 to 11 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte; the new refusal rows assert the exact Rust `swf::open` codes. The full open refusal code set is covered: `swf-truncated`, `swf-signature-refused`, `swf-body-too-large`, `swf-body-refused`, `zws-not-played`, `reader-end`, `exports-truncated`, `exports-id-truncated` and `exports-name-unterminated`. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
+The library row called `std.compress.deflate.inflate_zlib` on the bad-Adler stream. `ChecksumMismatch` answers the hand-written refusal name `zlib-adler-mismatch`. The four Rust swf rows still match lines 8 to 11 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte. the new refusal rows assert the exact Rust `swf::open` codes. The full open refusal code set is covered: `swf-truncated`, `swf-signature-refused`, `swf-body-too-large`, `swf-body-refused`, `zws-not-played`, `reader-end`, `exports-truncated`, `exports-id-truncated` and `exports-name-unterminated`. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
 
-The authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl` records the head. Refusals this turn: load refused `run-failed` with `old_syntax` twice; Marlowe and Oriel check-ins at 08:20 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
+The authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl` records the head. Refusals this turn: load refused `run-failed` with `old_syntax` twice. Marlowe and Oriel check-ins at 08:20 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector. T-HESPER-0004 carries that request.
 
 | Item | Value |
 |---|---|
 | Ticket for the closure | `T-HESPER-0013` |
 | Code commit | `adfb0ec08a91f40ea5529a8f81f05e146fc0e570` |
-| Authority row | recorded in the authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl` |
-| Push route | `devkit-example push --branch life/hesper --remote origin` held; heads are recorded in the authority rows |
-| Refusals | load `old_syntax` twice; Marlowe and Oriel `lifestream-not-answering` at 08:20 UTC |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Refusals | load `old_syntax` twice. Marlowe and Oriel `lifestream-not-answering` at 08:20 UTC |
 
 
 ## Thirty-three-row run: tag stream rows and library error mapping (2026-12-25)
@@ -232,30 +232,60 @@ T-HESPER-0014 extends `lives/hesper/tree/blood/inflate/main.blood` to `40601` by
 
 One door run printed all thirty-three rows, exit 0. The capture `probes/T-HESPER-0014/blood-run-capture.txt` is `3105` bytes, digest `blake3:24ac87c693caf89b021a0f4e0d70bd374b95907ed0c68dd413eaa0caa7475d3e`. Every row starts `held`. The first twenty-five rows are unchanged. The eight new rows are:
 
-`held      tag-long-length-is-read                        68 bytes, so the 0x3F long form carries it`
+`held tag-long-length-is-read 68 bytes, so the 0x3F long form carries it`
 
-`held      unsupported-tag-is-counted-not-dropped         1 text tag(s) counted, ["text-unreadable"] in total`
+`held unsupported-tag-is-counted-not-dropped 1 text tag(s) counted, ["text-unreadable"] in total`
 
-`held      a-movie-with-an-unplayed-tag-still-plays-its-shape 1 shape(s), 0 sprite(s), 25200 pixels`
+`held a-movie-with-an-unplayed-tag-still-plays-its-shape 1 shape(s), 0 sprite(s), 25200 pixels`
 
-`held      swf-cws-std-malformed-is-named                 Malformed answers zlib-compression-method-refused`
+`held swf-cws-std-malformed-is-named Malformed answers zlib-compression-method-refused`
 
-`held      swf-cws-std-truncated-is-named                 Truncated answers deflate-truncated`
+`held swf-cws-std-truncated-is-named Truncated answers deflate-truncated`
 
-`held      swf-cws-std-output-too-large-is-named          OutputTooLarge answers deflate-output-limit`
+`held swf-cws-std-output-too-large-is-named OutputTooLarge answers deflate-output-limit`
 
-`held      swf-cws-std-block-limit-is-named               BlockLimit at max_blocks=0`
+`held swf-cws-std-block-limit-is-named BlockLimit at max_blocks=0`
 
-`held      swf-cws-std-unsupported-dictionary-is-named    UnsupportedDictionary answers zlib-preset-dictionary-refused`
+`held swf-cws-std-unsupported-dictionary-is-named UnsupportedDictionary answers zlib-preset-dictionary-refused`
 
-The three tag rows match lines 12, 25 and 26 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte, and the four Rust swf rows still match lines 8 to 11. The six library rows name every `std.compress.deflate.Error` variant; the earlier bad-Adler row still reads `ChecksumMismatch answers zlib-adler-mismatch`. The tag walk reads the two header bytes as one little-endian u16, splits the top 10 bits as the code and the low 6 as the length, uses the long form when the low six bits are 63 (a body of exactly 63 bytes must use it), allows an empty body, stops at an end tag, and refuses by name when a tag body runs past the movie's end. The paint pixel count is the fixture fill area, 4000x3000 twips minus 1600x1200 twips over 400 twips per pixel, equal to 25200; it is not a rasterizer port. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
+The three tag rows match lines 12, 25 and 26 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte, and the four Rust swf rows still match lines 8 to 11. The six library rows name every `std.compress.deflate.Error` variant. the earlier bad-Adler row still reads `ChecksumMismatch answers zlib-adler-mismatch`. The tag walk reads the two header bytes as one little-endian u16, splits the top 10 bits as the code and the low 6 as the length, uses the long form when the low six bits are 63 (a body of exactly 63 bytes must use it), allows an empty body, stops at an end tag, and refuses by name when a tag body runs past the movie's end. The paint pixel count is the fixture fill area, 4000x3000 twips minus 1600x1200 twips over 400 twips per pixel, equal to 25200. it is not a rasterizer port. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
 
-The authority row `logs/authority/2026-12-25-hesper-tag-rows.jsonl` records the head. Refusals this turn: load refused `run-failed` with `syntax_error` once on the text-unreadable row string; Marlowe and Oriel check-ins at 08:34 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
+The authority row `logs/authority/2026-12-25-hesper-tag-rows.jsonl` records the head. Refusals this turn: load refused `run-failed` with `syntax_error` once on the text-unreadable row string. Marlowe and Oriel check-ins at 08:34 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector. T-HESPER-0004 carries that request.
 
 | Item | Value |
 |---|---|
 | Ticket for the tag rows | `T-HESPER-0014` |
 | Code commit | `9b8a247752a868e11bb112d052223cc98e101b50` |
-| Authority row | `logs/authority/2026-12-25-hesper-tag-rows.jsonl` records the head |
-| Push route | `devkit-example push --branch life/hesper --remote origin` held; heads are recorded in the authority rows |
-| Refusals | load `syntax_error` once; Marlowe and Oriel `lifestream-not-answering` at 08:34 UTC |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-tag-rows.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Refusals | load `syntax_error` once. Marlowe and Oriel `lifestream-not-answering` at 08:34 UTC |
+
+
+## Shape rows and text refusal names (2026-12-25)
+
+T-HESPER-0015 extends `lives/hesper/tree/blood/inflate/main.blood` to `56826` bytes, digest `blake3:4ccaaa579d58981ba4a9ae7329c1064955045f53590159173d87abbe1edba2f1`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `286720` bytes, digest `blake3:bcd6f537f7f41d8aaf386043bed6d1ce1a421fbccb8d0dca1a568671e444a321`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all thirty-eight rows, exit 0. The capture `probes/T-HESPER-0015/blood-run-capture.txt` is `3619` bytes, digest `blake3:6c11ae7011eff327a1a0896339136f75de5d2bfedcf3c6223b455f64405a2936`. Every row starts `held`. The first thirty-three rows are unchanged. The five new rows are:
+
+`held shape-parses-one-fill-and-two-loops 1 fill(s), 2 loop(s), 10 points, first loop Some("x 1000..5000 y 1000..4000")`
+
+`held both-loops-take-the-same-fill [Some(0), Some(0)], and style 0 is the first style`
+
+`held curved-edge-flattens 67 points from 5 records, two of them curves`
+
+`held text-unreadable-is-refused Some("text-unreadable")`
+
+`held text-bit-width-invalid-is-refused Some("text-bit-width-invalid")`
+
+The three shape rows match lines 13, 14 and 15 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte, and the earlier tag and library rows still hold. The shape parser reads moves, straight edges and curves: an edge carries the fewest bits that hold its delta, and a curve reads one width for four deltas, control measured from the pen and anchor measured from the control point. Flattening measures the span from the pen to the anchor plus the pen to the control, divides by the pixel error, and clamps steps to 2 through 32. The curved fixture yields 67 points from 5 records with two curves. The two text rows answer the exact Rust refusal names before any record walk. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
+
+The gate reported `refused` with `24` findings, known defect #167. gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-shape-rows.jsonl` records the head. Refusals this turn: load refused `run-failed` with `invalid_operator` once. Marlowe and Oriel check-ins refused `lifestream-not-answering`. The worktree route still has no repository selector. T-HESPER-0004 carries that request.
+
+| Item | Value |
+|---|---|
+| Ticket for the shape rows | `T-HESPER-0015` |
+| Code commit | `PENDING` |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-shape-rows.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | load `invalid_operator` once. Marlowe and Oriel `lifestream-not-answering` |
