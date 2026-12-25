@@ -32,7 +32,7 @@ One angle only: 90 degrees clockwise. On the pixel grid, a source pixel `(x, y)`
 
 ## Result
 
-T-HESPER-0020 extends `lives/hesper/tree/blood/inflate/main.blood` to `101401` bytes, digest `blake3:742669c8e6c9c6522416c1ffc5292ffab8b39213d4b57e43b26efd13657fcd92`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `500736` bytes, digest `blake3:1a9cfccff96419561804971460375be617c09cd308b2cfc9d015f7b43dfea72a`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+T-HESPER-0020 extends `lives/hesper/tree/blood/inflate/main.blood` to `101401` bytes, digest `blake3:742669c8e6c9c6522416c1ffc5292ffab8b39213d4b57e43b26efd13657fcd92`, and lands as code commit `26efbef75b728fc8e53ce80c50189e2818b3c4d1`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `500736` bytes, digest `blake3:1a9cfccff96419561804971460375be617c09cd308b2cfc9d015f7b43dfea72a`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
 
 One door run printed all fifty-six rows, exit 0. The capture `probes/T-HESPER-0020/blood-run-capture.txt` is `6469` bytes, digest `blake3:765346176de2862faba57d3e098fa3dcc0c5dd935b385b44ada6669b4d2980c4`. Every row starts `held`. The first fifty-two rows are unchanged. The four new rows are:
 
@@ -52,12 +52,12 @@ The first run printed one FAILED row because the hard-pixel check expected x=49.
 
 Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. Refusals this turn: Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
 
-Code commit: `PENDING`. The authority row `logs/authority/2026-12-25-hesper-rotation.jsonl` records the head. Ticket bodies do not carry the pushed head.
+Code commit: `26efbef75b728fc8e53ce80c50189e2818b3c4d1`. The authority row `logs/authority/2026-12-25-hesper-rotation.jsonl` records the head. Ticket bodies do not carry the pushed head.
 
 | Item | Value |
 |---|---|
 | Ticket for the rotation slice | `T-HESPER-0020` |
-| Code commit | `PENDING` |
+| Code commit | `26efbef75b728fc8e53ce80c50189e2818b3c4d1` |
 | Authority row | The authority row `logs/authority/2026-12-25-hesper-rotation.jsonl` records the head |
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
