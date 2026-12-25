@@ -1,0 +1,5 @@
+oracle rows 38
+diff rows 38
+exact 37
+mismatches 1
+row 1: oracle `row real-axis_bridge ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 617869735f6272696467653a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74` diff `row real-axis_bridge ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 627869735f6272696467653a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74`

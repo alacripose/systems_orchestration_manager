@@ -1,0 +1,70 @@
+{
+  "count": 12,
+  "digest": "blake3:edd4f3722daa2718a4df8a85e0c9818c17a05963e54a8496994d4c00a289e6be",
+  "entries": [
+    {
+      "bytes": 1977,
+      "dir": false,
+      "name": "GATE-0043.md"
+    },
+    {
+      "bytes": 1667,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 4736,
+      "dir": false,
+      "name": "TICKET-0001-call-desk-line-integrity.md"
+    },
+    {
+      "bytes": 2462,
+      "dir": false,
+      "name": "TICKET-0002-call-desk-prose-by-the-program.md"
+    },
+    {
+      "bytes": 1950,
+      "dir": false,
+      "name": "TICKET-0003-tool-probes-read-a-popit-surface.md"
+    },
+    {
+      "bytes": 2113,
+      "dir": false,
+      "name": "TICKET-0004-the-desk-is-witnessed-not-described.md"
+    },
+    {
+      "bytes": 2543,
+      "dir": false,
+      "name": "TICKET-0005-debian-lane-civilian-autonomy.md"
+    },
+    {
+      "bytes": 4805,
+      "dir": false,
+      "name": "TICKET-0006-brief-civilian-planes.md"
+    },
+    {
+      "bytes": 3863,
+      "dir": false,
+      "name": "TICKET-0007-buttons-are-the-baseline.md"
+    },
+    {
+      "bytes": 7436,
+      "dir": false,
+      "name": "TICKET-0008-session-archive-and-evidence-are-desk-apps.md"
+    },
+    {
+      "bytes": 2084,
+      "dir": false,
+      "name": "TICKET-0009-composer-read-is-agent-initiated.md"
+    },
+    {
+      "bytes": 4779,
+      "dir": false,
+      "name": "TICKET-0010-prose-ratchet-repair-through-family-instruments.md"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\tickets",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}
