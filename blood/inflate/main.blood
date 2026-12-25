@@ -27,6 +27,7 @@ const WITH_CURVE_FWS: [u8; 96] = b"\x46\x57\x53\x09\x60\x00\x00\x00\x78\x00\x03\
 const TEXT_TRUNC_BODY: [u8; 11] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00"
 const TEXT_BITS_BODY: [u8; 14] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00\x00\x21\x00"
 const HARD_FWS: [u8; 87] = b"\x46\x57\x53\x09\x57\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x2a\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x78\x28\xff\x00\x10\x0d\xe0\x00\x01\xf4\x6d\x04\xb1\xf9\xc0\x0c\xd0\x19\xab\x7f\x33\x01\x86\xfb\x51\xf9\xc0\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
+const TIE_RGBA: [u8; 16] = b"\x64\x64\x64\x64\x6e\x6e\x6e\x6e\x50\x50\x50\x50\x5a\x5a\x5a\x5a"
 const ANGLE_FWS: [u8; 84] = b"\x46\x57\x53\x09\x54\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
 const CURVE_FWS: [u8; 93] = b"\x46\x57\x53\x09\x5d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x30\x08\x01\x00\x78\x00\x01\xf4\x00\x00\x03\xe8\x00\x01\x00\x50\xb4\x78\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x8f\xa0\x00\x01\xec\x00\x00\x7d\x0b\x7c\x18\x78\x30\xf0\x60\x1f\x43\xd8\x00\x0f\x06\x00\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
 const SCALED_ANGLE_FWS: [u8; 89] = b"\x46\x57\x53\x09\x59\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x90\x06\x06\x01\x00\x01\x00\xcc\x40\x00\x08\x00\x04\x40\xfa\x00\x7d\x00\x40\x00\x00\x00"
@@ -2095,16 +2096,75 @@ fn png_chunk(k0: u64, k1: u64, k2: u64, k3: u64, data: Vec<u8>) -> Vec<u8> {
     out
 }
 
+fn paeth_pick(left: u64, above: u64, upper_left: u64) -> u64 {
+    let a = left.to_i64()
+    let b = above.to_i64()
+    let c = upper_left.to_i64()
+    let p = a + b - c
+    let da = p - a
+    let pa = if da < 0 { -da } else { da }
+    let db = p - b
+    let pb = if db < 0 { -db } else { db }
+    let dc = p - c
+    let pc = if dc < 0 { -dc } else { dc }
+    if pa <= pb && pa <= pc {
+        left
+    } else if pb <= pc {
+        above
+    } else {
+        upper_left
+    }
+}
+
+fn png_filter_byte(filter: u64, row: u64, i: u64, width: u64, rgba: [u8]) -> u64 {
+    let stride = width * 4
+    let cur = rgba[row * stride + i].to_u64()
+    let left: u64 = if i >= 4 { rgba[row * stride + i - 4].to_u64() } else { 0 }
+    let above: u64 = if row > 0 { rgba[(row - 1) * stride + i].to_u64() } else { 0 }
+    let upper_left: u64 = if row > 0 && i >= 4 { rgba[(row - 1) * stride + i - 4].to_u64() } else { 0 }
+    if filter == 0 {
+        cur
+    } else if filter == 1 {
+        (cur + 256 - left) & 255
+    } else if filter == 2 {
+        (cur + 256 - above) & 255
+    } else if filter == 3 {
+        let avg = (left + above) / 2
+        (cur + 256 - avg) & 255
+    } else {
+        let pred = paeth_pick(left, above, upper_left)
+        (cur + 256 - pred) & 255
+    }
+}
+
 fn png_encode(width: u64, height: u64, rgba: [u8]) -> Vec<u8> {
     let raw: Vec<u8> = Vec.new()
+    let stride = width * 4
     let row: u64 = 0
     while row < height {
-        raw.push(0)
-        let start = row * width * 4
-        let i: u64 = 0
-        while i < width * 4 {
-            raw.push(rgba[start + i])
-            i += 1
+        let best_filter: u64 = 0
+        let best_sum: u64 = 1000000000
+        let f: u64 = 0
+        while f < 5 {
+            let sum: u64 = 0
+            let i: u64 = 0
+            while i < stride {
+                let v = png_filter_byte(f, row, i, width, rgba)
+                let mag = if v >= 128 { 256 - v } else { v }
+                sum += mag
+                i += 1
+            }
+            if sum < best_sum {
+                best_sum = sum
+                best_filter = f
+            }
+            f += 1
+        }
+        raw.push(best_filter.to_u8())
+        let j: u64 = 0
+        while j < stride {
+            raw.push(png_filter_byte(best_filter, row, j, width, rgba).to_u8())
+            j += 1
         }
         row += 1
     }
@@ -2175,6 +2235,14 @@ fn png_encode(width: u64, height: u64, rgba: [u8]) -> Vec<u8> {
 
 struct PngRead {
     ok: bool
+    sig: bool
+    crc: bool
+    chunks: u64
+    f0: u64
+    f1: u64
+    f2: u64
+    f3: u64
+    f4: u64
     width: u64
     height: u64
     equal: u64
@@ -2185,7 +2253,7 @@ struct PngRead {
 }
 
 fn png_bad_read() -> PngRead {
-    PngRead { ok: false, width: 0, height: 0, equal: 0, r: 0, g: 0, b: 0, a: 0 }
+    PngRead { ok: false, sig: false, crc: false, chunks: 0, f0: 0, f1: 0, f2: 0, f3: 0, f4: 0, width: 0, height: 0, equal: 0, r: 0, g: 0, b: 0, a: 0 }
 }
 
 fn png_roundtrip(png: Vec<u8>, orig: [u8], px: u64, py: u64) -> PngRead {
@@ -2200,6 +2268,7 @@ fn png_roundtrip(png: Vec<u8>, orig: [u8], px: u64, py: u64) -> PngRead {
     let height: u64 = 0
     let saw_header = false
     let idat: Vec<u8> = Vec.new()
+    let chunks: u64 = 0
     let done = false
     while !done && offset + 8 <= png.len() {
         let length = (png[offset].to_u64() << 24) | (png[offset + 1].to_u64() << 16) | (png[offset + 2].to_u64() << 8) | png[offset + 3].to_u64()
@@ -2222,6 +2291,7 @@ fn png_roundtrip(png: Vec<u8>, orig: [u8], px: u64, py: u64) -> PngRead {
         if claimed != crc32_chunk(k0, k1, k2, k3, data) {
             return png_bad_read()
         }
+        chunks += 1
         if k0 == 73 && k1 == 72 && k2 == 68 && k3 == 82 {
             if length < 13 {
                 return png_bad_read()
@@ -2251,35 +2321,69 @@ fn png_roundtrip(png: Vec<u8>, orig: [u8], px: u64, py: u64) -> PngRead {
     if !z.ok || z.out.len() != stride * height {
         return png_bad_read()
     }
-    let equal: u64 = 0
+    let w4 = width * 4
+    let dec: Vec<u8> = Vec.new()
+    let f0: u64 = 0
+    let f1: u64 = 0
+    let f2: u64 = 0
+    let f3: u64 = 0
+    let f4: u64 = 0
     let y: u64 = 0
     while y < height {
-        if z.out[y * stride].to_u64() != 0 {
+        let filter = z.out[y * stride].to_u64()
+        if filter > 4 {
             return png_bad_read()
         }
-        let x: u64 = 0
-        while x < width {
-            let ri = y * stride + 1 + x * 4
-            let oi = (y * width + x) * 4
-            let c: u64 = 0
-            while c < 4 {
-                if z.out[ri + c] == orig[oi + c] {
-                    equal += 1
-                }
-                c += 1
+        if filter == 0 {
+            f0 += 1
+        } else if filter == 1 {
+            f1 += 1
+        } else if filter == 2 {
+            f2 += 1
+        } else if filter == 3 {
+            f3 += 1
+        } else {
+            f4 += 1
+        }
+        let i: u64 = 0
+        while i < w4 {
+            let v = z.out[y * stride + 1 + i].to_u64()
+            let left: u64 = if i >= 4 { dec[y * w4 + i - 4].to_u64() } else { 0 }
+            let above: u64 = if y > 0 { dec[(y - 1) * w4 + i].to_u64() } else { 0 }
+            let upper_left: u64 = if y > 0 && i >= 4 { dec[(y - 1) * w4 + i - 4].to_u64() } else { 0 }
+            let pred: u64 = if filter == 0 {
+                0
+            } else if filter == 1 {
+                left
+            } else if filter == 2 {
+                above
+            } else if filter == 3 {
+                (left + above) / 2
+            } else {
+                paeth_pick(left, above, upper_left)
             }
-            x += 1
+            let outv = (v + pred) & 255
+            dec.push(outv.to_u8())
+            i += 1
         }
         y += 1
+    }
+    let equal: u64 = 0
+    let k: u64 = 0
+    while k < orig.len() && k < dec.len() {
+        if dec[k] == orig[k] {
+            equal += 1
+        }
+        k += 1
     }
     if py >= height || px >= width {
         return png_bad_read()
     }
-    let pi = py * stride + 1 + px * 4
-    PngRead { ok: true, width: width, height: height, equal: equal, r: z.out[pi].to_u64(), g: z.out[pi + 1].to_u64(), b: z.out[pi + 2].to_u64(), a: z.out[pi + 3].to_u64() }
+    let pi = (py * width + px) * 4
+    PngRead { ok: true, sig: true, crc: true, chunks: chunks, f0: f0, f1: f1, f2: f2, f3: f3, f4: f4, width: width, height: height, equal: equal, r: dec[pi].to_u64(), g: dec[pi + 1].to_u64(), b: dec[pi + 2].to_u64(), a: dec[pi + 3].to_u64() }
 }
 
-pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
     let stored = zlib(STORED, 1048576)
     let fixed = zlib(FIXED, 1048576)
     let dynamic = zlib(DYNAMIC, 1048576)
@@ -2498,6 +2602,25 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     let shaVector = sha256_hex(b"abc")
     let s48 = c0.ok && pngBytes.len() > 0 && pngSha.len() == 64 && shaVector == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" && pngRead.ok && pngRead.width == 320 && pngRead.height == 240 && pngRead.equal == 307200 && pngRead.r == 220 && pngRead.g == 60 && pngRead.b == 60 && pngRead.a == 255
     out.push("${status(s48)}      png-encodes-and-decodes-round-trip          ${pngBytes.len()} bytes, sha256 ${pngSha}, ${pngRead.width}x${pngRead.height} decoded, ${pngRead.equal} of ${c0.pix.len()} bytes equal, pixel [${pngRead.r}, ${pngRead.g}, ${pngRead.b}, ${pngRead.a}] at 100,100\n")
+    let pngPath = "probes/T-HESPER-0019/cell-frame.png"
+    std.sys.Fs.write(pngPath, pngBytes)?
+    let fileBytes = std.sys.Fs.read(pngPath)?
+    let fileLen = fileBytes.len()
+    let fileSha = sha256_hex(fileBytes)
+    let fileRead = png_roundtrip(fileBytes, c0.pix, 100, 100)
+    let s49 = c0.ok && fileRead.ok && fileRead.sig && fileRead.crc && fileRead.chunks >= 3
+    out.push("${status(s49)}      png-file-signature-and-chunk-crc            ${fileLen} bytes, sha256 ${fileSha}, eight signature bytes ${fileRead.sig}, ${fileRead.chunks} chunks crc ${fileRead.crc}\n")
+    let s50 = c0.ok && fileRead.ok && fileRead.width == 320 && fileRead.height == 240 && fileRead.equal == 307200 && fileRead.r == 220 && fileRead.g == 60 && fileRead.b == 60 && fileRead.a == 255
+    out.push("${status(s50)}      png-file-decodes-byte-for-byte              ${fileRead.width}x${fileRead.height} decoded, ${fileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${fileRead.r}, ${fileRead.g}, ${fileRead.b}, ${fileRead.a}] at 100,100, filters ${fileRead.f0}/${fileRead.f1}/${fileRead.f2}/${fileRead.f3}/${fileRead.f4}\n")
+    let s51 = hCan.ok && hcov == 19119 && h50.r == 59 && h50.g == 46 && h50.b == 34 && h50.a == 255 && h49.r == 200 && h49.g == 120 && h49.b == 40 && h51.r == 16 && h51.g == 24 && h51.b == 32
+    out.push("${status(s51)}      hard-pixel-half-coverage-holds              coverage ${hcov}/81920 at 50,50 pixel [${h50.r}, ${h50.g}, ${h50.b}, ${h50.a}], inside [${h49.r}, ${h49.g}, ${h49.b}, ${h49.a}], outside [${h51.r}, ${h51.g}, ${h51.b}, ${h51.a}]\n")
+    let tiePick = paeth_pick(80, 110, 100)
+    let tieByte = png_filter_byte(4, 1, 4, 2, TIE_RGBA)
+    let tieWrong: u64 = (90 + 256 - 100) & 255
+    let tiePng = png_encode(2, 2, TIE_RGBA)
+    let tieRead = png_roundtrip(tiePng, TIE_RGBA, 1, 1)
+    let s52 = tiePick == 80 && tieByte == 10 && tieWrong == 246 && tieRead.ok && tieRead.equal == 16 && tieRead.r == 90 && tieRead.g == 90 && tieRead.b == 90 && tieRead.a == 90
+    out.push("${status(s52)}      paeth-tie-row-picks-left                   left 80, above 110, above-left 100 -> predictor ${tiePick}, filtered byte ${tieByte}, wrong tie order would give ${tieWrong}, 2x2 round trip ${tieRead.equal} of 16, pixel 1,1 [${tieRead.r}, ${tieRead.g}, ${tieRead.b}, ${tieRead.a}]\n")
     std.sys.Stdio.write_out(out)?
     0
 }
