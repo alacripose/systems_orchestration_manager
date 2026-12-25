@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:dd57077df2da697884df4d74f95b314315eea8b31bc9ec911ed74d2090b4f23f"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:cc8bdf6140adbb1d7010794eb33234ff1112c2acc408650429959cb23a4d9c5f|T-RUAN-0081 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 8bb2bf6] T-RUAN-0080 Add the raw copy line for the prior ticket\n 1 file changed, 2 insertions(+)",
+    "stdout_digest": "blake3:86ef21a1059542cd103ffb9adc09af12088d3ff27a4d14d32656938ca5f7f725"
+  },
+  "head": "8bb2bf61f511150eb597a45cc1e8f28e2e479e52",
+  "held": true,
+  "message_digest": "blake3:cc8bdf6140adbb1d7010794eb33234ff1112c2acc408650429959cb23a4d9c5f",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 1,
+  "ticket": "T-RUAN-0081 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "f85a1cc1274d5d9cbc2466d66fb4f26d59c186174e5bdf1af9006f7b5190474d signed by 2 distinct keys"
+}
