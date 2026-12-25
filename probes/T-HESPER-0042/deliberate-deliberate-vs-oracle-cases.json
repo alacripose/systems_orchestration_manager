@@ -1,0 +1,13 @@
+{
+  "label": "deliberate-vs-oracle-cases",
+  "expected_file": "expected-cases.txt",
+  "port_file": "port-deliberate.out",
+  "rows": 186,
+  "mismatches": [
+    {
+      "row": 30,
+      "expected": "real-check-procedural-pass\tPASS",
+      "port": "real-check-procedural-pass\tREFUSE\tBareTokenRefused"
+    }
+  ]
+}
