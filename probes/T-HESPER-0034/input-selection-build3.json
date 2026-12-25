@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/input-selection-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/input_selection' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:24bc4aa90eedf6340f31b7566b8230b997e91e3f960d880fde2c4c9890a4910b",
+  "stdout": "ok: built hesper_input_selection.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-input-selection.exe\n",
+  "stdout_digest": "blake3:fe0806629f32edf0cac7318c69dca659a33ce4c74fa695164bae31a01c6882ba",
+  "ticket": "T-HESPER-0034 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
