@@ -1,0 +1,12 @@
+{
+  "claim": "remove|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0064\\probe-write-test.txt|blake3:5d8a583fc5861f86043796eefee5ce9e3c537b5f30f29431c0dd26c12a91a118|T-RUAN-0068 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "9ac3f884c134910c48b2402c4b01b898909c53a38c6ea97bdb03302ac0dd2f50",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "f7e62aa413ec843c8c1d268d93f9a2512b157b0d4ccc6759e2cc5f51579c68e2f0b642048538d2d09adc11560f10951f4704be6c60793b9a42ab3222ad687e07",
+    "371b41d0d015918bc0b52f3c30d46a54e078ac11d642bd14e20281187f2727dfa2b908a2513555462264326ae9f83fd056c9c1ceb59742e6a022f0a3dea11d02"
+  ]
+}
