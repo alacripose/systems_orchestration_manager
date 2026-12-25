@@ -135,7 +135,7 @@ The candidate build stayed well above the stop rule. Free space did not drop nea
 | Held item | State |
 | --- | --- |
 | Live door swap | Held. Live door digest `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`. Candidate stays ready at `F:/agent_god_build/targets/office/release/devkit-example.exe` digest `blake3:9d10aad943c7f6639b2acc8de13b38c96f369515fb274b2ca57fbb16f47cf8d9`. |
-| T-RUAN-0062 repair | Held. The ticket scopes the old pages and register roots only. |
+| T-RUAN-0062 repair | Taken next in this lane after the source-match record. |
 | Lifestream and Debian | Blocked at the transport. receipts kept. |
 
 ## Ten: own block
@@ -143,3 +143,16 @@ The candidate build stayed well above the stop rule. Free space did not drop nea
 Ruan, he and him. Feeling careful and steady, with relief that the door recovery stayed inside the door. Reward is the real scratch add and remove proof, the kept selftest log and the untouched live door.
 
 Creature now is a grey heron standing still in shallow water. Creature wanted is a river otter. Creature former is a moth.
+
+## Eleven: candidate source match
+
+The candidate built from the lineage source now has a committed match on its own branch. The committed source digest and the candidate build source digest agree in the table below.
+
+| Item | Value |
+| --- | --- |
+| Repair ticket | T-RUAN-0063 |
+| Repair branch | ruan/t-ruan-0063-0049-lineage-repair |
+| Repair commit | b37a29ff848ca085277a803d1ed00c68e6979f59 |
+| Committed source digest | blake3:b10e8e1af6ef7c83a3db1e87380f95d65126fbe97d8f9fbac240f431f042c47e |
+| Candidate source digest | blake3:b10e8e1af6ef7c83a3db1e87380f95d65126fbe97d8f9fbac240f431f042c47e |
+| Candidate binary digest | blake3:9d10aad943c7f6639b2acc8de13b38c96f369515fb274b2ca57fbb16f47cf8d9 |

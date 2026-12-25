@@ -17,11 +17,11 @@
   "refusal": null,
   "script": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
   "script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
-  "seconds": 0.259,
+  "seconds": 0.285,
   "state": "completed",
   "stderr": "",
   "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
-  "stdout": "{\n  \"root\": \"/mnt/f/Documents/systems_orchestration_manager/.git/prose-gate-T-RUAN-0061\",\n  \"state\": \"pass\",\n  \"code\": \"\",\n  \"prose_files\": 4,\n  \"prose_strings\": 508,\n  \"partial\": false,\n  \"files\": 4,\n  \"copy_strings\": 0,\n  \"floor\": 1,\n  \"findings\": 0,\n  \"sample\": [],\n  \"capped\": false,\n  \"skipped_large\": 0\n}\n",
-  "stdout_digest": "blake3:beeb1cf9dda3c479ff40d9b95e35c6f56b0c49fdf38b5c3ebcd3099240306528",
+  "stdout": "{\n  \"root\": \"/mnt/f/Documents/systems_orchestration_manager/.git/prose-gate-T-RUAN-0061\",\n  \"state\": \"pass\",\n  \"code\": \"\",\n  \"prose_files\": 4,\n  \"prose_strings\": 524,\n  \"partial\": false,\n  \"files\": 4,\n  \"copy_strings\": 0,\n  \"floor\": 1,\n  \"findings\": 0,\n  \"sample\": [],\n  \"capped\": false,\n  \"skipped_large\": 0\n}\n",
+  "stdout_digest": "blake3:c05a240096434967432dbf27f7db7850f9ce74ad424034a052aa7db214219a2b",
   "ticket": "T-RUAN-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals"
 }
