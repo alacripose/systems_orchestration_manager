@@ -1,0 +1,17 @@
+T-HESPER-0031 twin comparison
+target project: testport1 (swf-cell-runtime)
+target root: C:/Users/ala/Documents/testport1
+target module: src/inflate.rs blake3:6e57ee923c58a995e62a2606073d187fe183b8def2cfc47a3c28c5847f0374f2
+port module: lives/hesper/tree/blood/inflate_port/main.blood blake3:2b80713a7e6f0e23820d575670e2d8c59496ecf7b745715168d33660cd68c91c
+oracle rows: 26
+blood rows: 26
+exact rows: 26
+mismatches: 0
+oracle capture: probes/T-HESPER-0031/oracle-capture.txt blake3:bec37ffade51bdc378a5f8d2a878467ca7f6e2cb091c0975695f56bb4799268d
+blood capture: probes/T-HESPER-0031/inflate-run-capture.txt blake3:bec37ffade51bdc378a5f8d2a878467ca7f6e2cb091c0975695f56bb4799268d
+compression note: DEFLATE output bytes are not promised equal across zlib builds; every row compares the decode verdict, the exact decompressed plaintext bytes (outhex) and the exact error string, never compressed-byte equality.
+zlib version and level: Debian Python zlib 1.3.1 runtime 1.3.1; edge-large-4096, edge-large-over-limit and edge-python-level6-literal compressed at level 6. Project selftest streams use testport1's own inflate::encode; real AirLoader.swf stream is a real project input file.
+real inputs: 9 rows (stored, fixed, dynamic, corrupt-adler, header-check, synthetic fixed CWS, synthetic dynamic CWS, AirLoader CWS, raw stored)
+edge rows: 17 rows (empty zlib, short five bytes, bad method CM=9, header-check, preset dictionary, block type 3, stored length mismatch, output limit, truncated deflate, distance refused, bad Huffman, large 4096, large over limit 4095, raw empty, raw bad block type, raw truncated, Python level 6 literal)
+refusal names checked: zlib-truncated; zlib-compression-method-refused: CM = 9; zlib-header-check-failed; zlib-preset-dictionary-refused; zlib-adler-mismatch: trailer 2d8b134e, output 2d8b13b1; deflate-truncated; deflate-block-type-refused; deflate-stored-length-mismatch; deflate-code-invalid; deflate-output-limit; deflate-distance-refused
+real-world row: real-airloader-swf file inputs/AirLoader.swf 8995 bytes digest blake3:1521a1dd1b5e0fc1a9305df9a27b141a6bddf2406e7ee08c4d56ae86e4d4d1be; zlib body at offset 8 is 8987 bytes, input hex file digest blake3:b76179c3a567d8f2f929b96e3be5520c7c85d1a5321266470adfcd8e7589562a; original and port both output 13193 bytes, output hex file digest blake3:7115e9691d2c7b48a8552aeeaf2afb185c27e1829af3ff471eef744ec59e58e1, output raw sha256 d90dd30de280a5c4e0cc39cf832e2607328cd0e86d5b297a323d4fd551951c3b, exact bytes kept in probes/T-HESPER-0031/real-world-output.hex
