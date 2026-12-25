@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Program Files/GitHub CLI/gh.exe",
+  "exit": 0,
+  "held": true,
+  "program": "gh.exe",
+  "refusal": null,
+  "resolved_program": "C:/Program Files/GitHub CLI/gh.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"number\":106,\"state\":\"OPEN\",\"title\":\"T-SABLE-0002: legacy row cua_clientside_control page act\",\"url\":\"https://github.com/alacripose/systems_orchestration_manager/issues/106\"}\n",
+  "stdout_digest": "blake3:dcaa33469af5e94f3c2a6e189d8a3026442712c071970932c9f396272e9cee74",
+  "ticket": "T-SABLE-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,1 @@
+{"chat":"REFUSED unknown-subcommand","read_chat":"REFUSED flag-not-taken","detail":"Turn read refused: chat --id 8b49385a returned REFUSED unknown-subcommand; read --path ... --chat 8b49385a returned REFUSED flag-not-taken. All six rows stay unread."}

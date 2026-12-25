@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Program Files/GitHub CLI/gh.exe",
+  "exit": 0,
+  "held": true,
+  "program": "gh.exe",
+  "refusal": null,
+  "resolved_program": "C:/Program Files/GitHub CLI/gh.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"number\":1,\"state\":\"OPEN\",\"title\":\"Civilians World Model: exhaustive artifact index and generated page\",\"url\":\"https://github.com/alacripose/civilian-restore/issues/1\"}\n",
+  "stdout_digest": "blake3:e2842bbec4162071206eb8a5811d714fa2cbe5ec7c33f97e2cfa4006889b0609",
+  "ticket": "T-SABLE-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

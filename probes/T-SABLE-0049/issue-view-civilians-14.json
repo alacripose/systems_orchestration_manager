@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Program Files/GitHub CLI/gh.exe",
+  "exit": 0,
+  "held": true,
+  "program": "gh.exe",
+  "refusal": null,
+  "resolved_program": "C:/Program Files/GitHub CLI/gh.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"number\":14,\"state\":\"OPEN\",\"title\":\"T-SABLE-0005: legacy row Civilians game Phase 0\",\"url\":\"https://github.com/alacripose/civilians/issues/14\"}\n",
+  "stdout_digest": "blake3:aadd88225ea84f58bc53f0459cea902ae4739cb015e39e239a5c871a4185dded",
+  "ticket": "T-SABLE-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

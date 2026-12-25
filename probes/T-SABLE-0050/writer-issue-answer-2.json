@@ -1,0 +1,29 @@
+{
+  "port": 19321,
+  "requested_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+  "frame_keys": [
+    "body",
+    "digest",
+    "expires_ms",
+    "sequence",
+    "signatures",
+    "signers",
+    "started_ms"
+  ],
+  "session_id": null,
+  "ok": null,
+  "body": {
+    "declared": null,
+    "exit": 0,
+    "held": true,
+    "program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "refusal": null,
+    "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\build\\stream-gate-runner.exe",
+    "state": "completed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "{\"state\": \"pass\", \"changed\": false, \"before\": \"# T-SABLE-0050: Civilians first-person blockout legacy row\\n\\nThis issue records the unticketed legacy row for the Civilians first-person blockout, Claude Code twin, thread `8b49385a`, in `alacripose/civilians`.\\n\\nAla words, verbatim, from her routine of 2026-12-16 (year 2026):\\n\\n> \\\"there's plenty of old work left over that needs tickets\\\"\\n\\nEvery item a legacy thread left open gets recorded, then turned into a devkit ticket and a GitHub issue in the owning repo before any branch or commit. The tickets quote Ala's words from the thread. Sable is not Ala.\\n\\n## Legacy row\\n\\n| Item | Value |\\n|---|---|\\n| Row | 6 |\\n| Topic | Civilians first-person blockout (Claude Code twin, thread `8b49385a`) |\\n| Repo | `alacripose/civilians` |\\n| Turn ids | `8b49385a` |\\n| Owner verbatim | `unread` |\\n| Attribution record | `probes/T-SABLE-0035/blockout-threads-naming-record.md` |\\n| Open item | Attribution row recorded in `T-SABLE-0035`, no GitHub issue yet. |\\n| Done looks like | This issue is open in `alacripose/civilians`. Its number is recorded in `T-SABLE-0050`, the row is closed in `T-SABLE-0035`, and the T-SABLE-0049 record names this issue. |\\n\\n## Unread turn\\n\\nThe turn `8b49385a` is unread. The door has no chat or turn reader. `chat --id 8b49385a` returned `REFUSED unknown-subcommand`. `read --path... --chat 8b49385a` returned `REFUSED flag-not-taken`. Sable does not guess the owner words.\\n\\n## Links\\n\\n| Artifact | Path |\\n|---|---|\\n| Row ticket | `lives/sable/digest-chain-followup/tickets/T-SABLE-0050.md` |\\n| Attribution row | `lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md` |\\n| Lane ticket | `lives/sable/digest-chain-followup/tickets/T-SABLE-0049.md` |\\n| Branch | `sable/digest-chain-followup` |\\n\", \"after\": \"# T-SABLE-0050: Civilians first-person blockout legacy row\\n\\nThis issue records the unticketed legacy row for the Civilians first-person blockout, Claude Code twin, thread `8b49385a`, in `alacripose/civilians`.\\n\\nAla words, verbatim, from her routine of 2026-12-16 (year 2026):\\n\\n> \\\"there's plenty of old work left over that needs tickets\\\"\\n\\nEvery item a legacy thread left open gets recorded, then turned into a devkit ticket and a GitHub issue in the owning repo before any branch or commit. The tickets quote Ala's words from the thread. Sable is not Ala.\\n\\n## Legacy row\\n\\n| Item | Value |\\n|---|---|\\n| Row | 6 |\\n| Topic | Civilians first-person blockout (Claude Code twin, thread `8b49385a`) |\\n| Repo | `alacripose/civilians` |\\n| Turn ids | `8b49385a` |\\n| Owner verbatim | `unread` |\\n| Attribution record | `probes/T-SABLE-0035/blockout-threads-naming-record.md` |\\n| Open item | Attribution row recorded in `T-SABLE-0035`, no GitHub issue yet. |\\n| Done looks like | This issue is open in `alacripose/civilians`. Its number is recorded in `T-SABLE-0050`, the row is closed in `T-SABLE-0035`, and the T-SABLE-0049 record names this issue. |\\n\\n## Unread turn\\n\\nThe turn `8b49385a` is unread. The door has no chat or turn reader. `chat --id 8b49385a` returned `REFUSED unknown-subcommand`. `read --path... --chat 8b49385a` returned `REFUSED flag-not-taken`. Sable does not guess the owner words.\\n\\n## Links\\n\\n| Artifact | Path |\\n|---|---|\\n| Row ticket | `lives/sable/digest-chain-followup/tickets/T-SABLE-0050.md` |\\n| Attribution row | `lives/sable/digest-chain-followup/tickets/T-SABLE-0035.md` |\\n| Lane ticket | `lives/sable/digest-chain-followup/tickets/T-SABLE-0049.md` |\\n| Branch | `sable/digest-chain-followup` |\\n\", \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\", \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\", \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\"}\n",
+    "stdout_digest": "blake3:9b574ac2beb4e8db12c274a91eb40df9ffeaaf106dfe03e032872166a91aa4f9",
+    "ticket": "T-SABLE-0050 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+  }
+}

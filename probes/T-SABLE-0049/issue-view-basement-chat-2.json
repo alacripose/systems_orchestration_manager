@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Program Files/GitHub CLI/gh.exe",
+  "exit": 0,
+  "held": true,
+  "program": "gh.exe",
+  "refusal": null,
+  "resolved_program": "C:/Program Files/GitHub CLI/gh.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"number\":2,\"state\":\"OPEN\",\"title\":\"T-SABLE-0004: legacy row Basement Chat steer while Marlowe thinks\",\"url\":\"https://github.com/alacripose/basement-chat/issues/2\"}\n",
+  "stdout_digest": "blake3:7d66e7cae361476e630754bccb8fc87286ae7ff71c98d4cf06cf36b5c4595ea6",
+  "ticket": "T-SABLE-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

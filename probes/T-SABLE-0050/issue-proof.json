@@ -1,0 +1,12 @@
+{
+  "claim": "issue-create|alacripose/civilians|T-SABLE-0050: Civilians first-person blockout legacy row (thread 8b49385a)|T-SABLE-0050 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "f3206018c103bddb8d981488ec2c6403a67ac135e6f03b1709f870b30594259c",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "61765b3dece5264c87984a2cc3aa5ab66c44ac8e0d09b3d097126891a9f4fe80e0405062d2a21eb2b57775f5ab3b29f95d699741ad9b5d0999cb95b4bc1d9b02",
+    "903fce2e5edcb6765117ce2abad1c033dbe6dcacc41d884690f43f2b452a762f7d71ea4da5114ee189d68510357aefeeabeee62bf8296caf5f1add604c5b3701"
+  ]
+}

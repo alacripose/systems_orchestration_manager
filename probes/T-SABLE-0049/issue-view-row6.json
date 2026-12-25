@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Program Files/GitHub CLI/gh.exe",
+  "exit": 0,
+  "held": true,
+  "program": "gh.exe",
+  "refusal": null,
+  "resolved_program": "C:/Program Files/GitHub CLI/gh.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"number\":16,\"state\":\"OPEN\",\"title\":\"T-SABLE-0050: Civilians first-person blockout legacy row (thread 8b49385a)\",\"url\":\"https://github.com/alacripose/civilians/issues/16\"}\n",
+  "stdout_digest": "blake3:1421bca6c5da6d3dd2093851cb7c427f324dd91bd19544f80bcc8e13658e4139",
+  "ticket": "T-SABLE-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

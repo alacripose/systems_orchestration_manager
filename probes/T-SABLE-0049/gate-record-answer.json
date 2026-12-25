@@ -1,0 +1,29 @@
+{
+  "port": 19321,
+  "requested_program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+  "frame_keys": [
+    "body",
+    "digest",
+    "expires_ms",
+    "sequence",
+    "signatures",
+    "signers",
+    "started_ms"
+  ],
+  "session_id": null,
+  "ok": null,
+  "body": {
+    "declared": null,
+    "exit": 1,
+    "held": false,
+    "program": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
+    "refusal": "run-failed",
+    "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\build\\stream-gate-runner.exe",
+    "state": "failed",
+    "stderr": "",
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout": "{\n  \"state\": \"refused\",\n  \"findings\": 10,\n  \"files_walked\": 1,\n  \"prose_strings\": 164,\n  \"floor\": 1,\n  \"gate_digest\": \"blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a\",\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate_sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"unreadable\": [],\n  \"sample\": [\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 15,\n      \"rule\": \"paragraph-budget 4\",\n      \"text\": \"Sable used own tools and raw shell reads on family paths. Each act has\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 45,\n      \"rule\": \"paragraph-budget 4\",\n      \"text\": \"Page act short run misses 3000 ms target (floor 3391 ms). layered halo\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 46,\n      \"rule\": \"paragraph-budget 6\",\n      \"text\": \"Four partial projects. page not re-rendered. CI prose gate red at 1411\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 46,\n      \"rule\": \"paragraph-budget 5\",\n      \"text\": \"Page re-rendered with check. gate green. index signed. Debian rows rea\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 47,\n      \"rule\": \"paragraph-budget 5\",\n      \"text\": \"Image routing repaired by downscale. served page edited with code. tur\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 47,\n      \"rule\": \"paragraph-budget 4\",\n      \"text\": \"Served page goes through door. 8443 access works. manga bytes restored\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 48,\n      \"rule\": \"passive-voice\",\n      \"text\": \"be replaced\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 48,\n      \"rule\": \"paragraph-budget 4\",\n      \"text\": \"Last turn failed on provider 503 with code and code edits uncommitted.\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 48,\n      \"rule\": \"paragraph-budget 4\",\n      \"text\": \"Edits committed. live page clears prose gate. family controller replac\"\n    },\n    {\n      \"file\": \"/mnt/f/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup/probes/T-SABLE-0049/record.md\",\n      \"line\": 49,\n      \"rule\": \"paragraph-budget 4\",\n      \"text\": \"Probe temp on C: from unset TEMP/TMP. four gameplay faults unproven. r\"\n    }\n  ]\n}\n",
+    "stdout_digest": "blake3:85ae03471279dd2efce9c3e5e37058c3134427e27e97449d16ccfb8a4a4aafea",
+    "ticket": "T-SABLE-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+  }
+}

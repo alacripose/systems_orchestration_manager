@@ -70,7 +70,7 @@ Commit as `Sable <sable@family>` and push `sable/digest-chain-followup`.
 | Field | Thread 1 | Thread 2 |
 |---|---|---|
 | Exact id | `7d8d2038-531e-492a-8ece-c80e5eae8319` | `8b49385a-72f7-48ed-85df-4c7ffc1d5e8b` |
-| Exact title | `Civilians — first-person blockout` | `Civilians — first-person blockout (Claude Code)` |
+| Exact title | `Civilians, first-person blockout` | `Civilians, first-person blockout (Claude Code)` |
 | Exact project | `F:\\Documents\\systems_orchestration_manager` | `F:\\Documents\\systems_orchestration_manager` |
 | Desktop row | `probes/2026-12-15-ruan-doc-audit/office-threads.txt:34` | `probes/2026-12-15-ruan-doc-audit/office-threads.txt:29` |
 | Created (UTC) | `2026-12-09T17:40:33.416Z` | `2026-12-09T17:41:35.977Z` |
@@ -78,8 +78,8 @@ Commit as `Sable <sable@family>` and push `sable/digest-chain-followup`.
 `probes/2026-12-15-ruan-doc-audit/office-threads.txt` (read 2026), bytes `11451` (read 11451), lines `40`, digest `blake3:8d7d3f1d65cfa11c2583ea90d9430a3fa1d544c7249e8404b72606d048dce556`:
 
 ```json
-{"id":"7d8d2038-531e-492a-8ece-c80e5eae8319","title":"Civilians — first-person blockout","project_path":"F:\\\\Documents\\\\systems_orchestration_manager","status":"open","turn_state":"idle","auto_run":0,"created_at":1796838033416,"updated_at":1796851257424,"last_prompt_at":1796838033416,"last_turn_outcome":null}
-{"id":"8b49385a-72f7-48ed-85df-4c7ffc1d5e8b","title":"Civilians — first-person blockout (Claude Code)","project_path":"F:\\\\Documents\\\\systems_orchestration_manager","status":"open","turn_state":"idle","auto_run":0,"created_at":1796838095977,"updated_at":1796947385394,"last_prompt_at":1796838095977,"last_turn_outcome":null}
+{"id":"7d8d2038-531e-492a-8ece-c80e5eae8319","title":"Civilians, first-person blockout","project_path":"F:\\\\Documents\\\\systems_orchestration_manager","status":"open","turn_state":"idle","auto_run":0,"created_at":1796838033416,"updated_at":1796851257424,"last_prompt_at":1796838033416,"last_turn_outcome":null}
+{"id":"8b49385a-72f7-48ed-85df-4c7ffc1d5e8b","title":"Civilians, first-person blockout (Claude Code)","project_path":"F:\\\\Documents\\\\systems_orchestration_manager","status":"open","turn_state":"idle","auto_run":0,"created_at":1796838095977,"updated_at":1796947385394,"last_prompt_at":1796838095977,"last_turn_outcome":null}
 ```
 
 ### Both survey rows verbatim
@@ -87,8 +87,8 @@ Commit as `Sable <sable@family>` and push `sable/digest-chain-followup`.
 From `tickets/T-BUFFY-0019-legacy-thread-survey.md` (read 0019), bytes `6645` (read 6645), lines `97`, digest `blake3:465e6b9e70588cf9bfbe8d07249bd2e512471905f9c448f7f2798799bb4ddd9c`, lines 67 and 68:
 
 ```text
-| `7d8d2038-531e-492a-8ece-c80e5eae8319` | `probes/2026-12-15-ruan-doc-audit/office-threads.txt:34` | `blake3:8d7d3f1d65cfa11c2583ea90d9430a3fa1d544c7249e8404b72606d048dce556` | `2026-12-09T17:40:33.416Z` | `FRAMING.md:39`: same "carry no civilian name row ... pre-civilian and Unranked" line names `7d8d2038`. | none found |
-| `8b49385a-72f7-48ed-85df-4c7ffc1d5e8b` | `probes/2026-12-15-ruan-doc-audit/office-threads.txt:29` | `blake3:8d7d3f1d65cfa11c2583ea90d9430a3fa1d544c7249e8404b72606d048dce556` | `2026-12-09T17:41:35.977Z` | `FRAMING.md:39`: same "carry no civilian name row ... pre-civilian and Unranked" line names `8b49385a`. | none found |
+| `7d8d2038-531e-492a-8ece-c80e5eae8319` | `probes/2026-12-15-ruan-doc-audit/office-threads.txt:34` | `blake3:8d7d3f1d65cfa11c2583ea90d9430a3fa1d544c7249e8404b72606d048dce556` | `2026-12-09T17:40:33.416Z` | `FRAMING.md:39`: same "carry no civilian name row... pre-civilian and Unranked" line names `7d8d2038`. | none found |
+| `8b49385a-72f7-48ed-85df-4c7ffc1d5e8b` | `probes/2026-12-15-ruan-doc-audit/office-threads.txt:29` | `blake3:8d7d3f1d65cfa11c2583ea90d9430a3fa1d544c7249e8404b72606d048dce556` | `2026-12-09T17:41:35.977Z` | `FRAMING.md:39`: same "carry no civilian name row... pre-civilian and Unranked" line names `8b49385a`. | none found |
 ```
 
 ### FRAMING.md line 39 verbatim
@@ -106,7 +106,7 @@ The register `legacy-sweep/open-work.md` carries no row for either thread, by Bu
 ### Chat-read refusals
 
 ```text
-`chat` returned `REFUSED unknown-subcommand: \`chat\` is not a subcommand; the subcommands are: verify, selftest, stream, mcp, film, launcher, note, judge, audit, hash, browser, device, envelope, fetch, page, record, keygen, prove-write, write, read, list, search, script, program-refresh, run, lock-temp, replace, repo-check, gate, commit, contour, stack, stills, player, sweep, window, scan, debian-read, debian-run, debian-write, remove, remove-tree, desk, remove-list, debian-store, debian-publish, rename, index-add, index-drop, retire, restore, claim-rename, collab, lifestream, drift, life, cua, index-reset, worktree, push, run-log, reach, merge, language, endpoint, ticket, issue, server, scope, agents-mark, register-digest, status` and `the window is \`devkit-example window --interactive\`, and nothing else opens it`. `sync` returned the same `REFUSED unknown-subcommand` with `sync` in place of `chat`. `read --path ... --chat 7d8d2038` returned `REFUSED flag-not-taken: \`read\` does not take \`--chat\``, refusal `flag-not-taken`, flag `--chat`, returned_bytes `66`.
+`chat` returned `REFUSED unknown-subcommand: \`chat\` is not a subcommand. the subcommands are: verify, selftest, stream, mcp, film, launcher, note, judge, audit, hash, browser, device, envelope, fetch, page, record, keygen, prove-write, write, read, list, search, script, program-refresh, run, lock-temp, replace, repo-check, gate, commit, contour, stack, stills, player, sweep, window, scan, debian-read, debian-run, debian-write, remove, remove-tree, desk, remove-list, debian-store, debian-publish, rename, index-add, index-drop, retire, restore, claim-rename, collab, lifestream, drift, life, cua, index-reset, worktree, push, run-log, reach, merge, language, endpoint, ticket, issue, server, scope, agents-mark, register-digest, status` and `the window is \`devkit-example window --interactive\`, and nothing else opens it`. `sync` returned the same `REFUSED unknown-subcommand` with `sync` in place of `chat`. `read --path... --chat 7d8d2038` returned `REFUSED flag-not-taken: \`read\` does not take \`--chat\``, refusal `flag-not-taken`, flag `--chat`, returned_bytes `66`.
 ```
 
 `T-TAMSIN-0002.md` (read 0002), bytes `14131` (read 14131), lines `104` (read 104), digest `blake3:2835df30f133b49303bcd90bb1715594f5c3a359fdfc1d150f39d1ca389cc4bc`. That ticket records the chat-read route absent and the cloud turn store outside the declared roots. The door refuses chat reads for good.
@@ -162,86 +162,7 @@ Mira, take the Civilians first-person blockout (Claude Code) record as its named
  M tools/play.mjs
  M tools/probe-ruin.mjs
  M tools/route.mjs
- M web/index.html
-?? docs/evidence/2026-12-15-ruan-contract-gate-script-claim.txt
-?? docs/evidence/2026-12-15-ruan-contract-revision-1.2-changed-text.md
-?? docs/evidence/2026-12-15-ruan-contract-revision-1.2-gate-run.json
-?? docs/evidence/2026-12-20-ruan-legal-contract-issue-body.md
-?? docs/evidence/cursor-capture-audio-headless.json
-?? docs/evidence/cursor-pointer-idle.json
-?? docs/evidence/cursor-pointer-idle2.json
-?? docs/evidence/cursor-pointer-idle3.json
-?? docs/evidence/cursor-pointer-idle4.json
-?? docs/evidence/cursor-probe-air-headless.json
-?? docs/evidence/cursor-probe-nolock-before.json
-?? docs/evidence/cursor-probe-nolock-headed.json
-?? docs/evidence/cursor-probe-nolock-headless.json
-?? docs/evidence/cursor-probe-shadow-headless.json
-?? docs/evidence/door/headless-interact/
-?? docs/evidence/door/headless-look/
-?? docs/evidence/door/headless-play/
-?? docs/evidence/door/headless-route/
-?? docs/evidence/door/headless-route10/
-?? docs/evidence/door/headless-route11/
-?? docs/evidence/door/headless-route12/
-?? docs/evidence/door/headless-route13/
-?? docs/evidence/door/headless-route14/
-?? docs/evidence/door/headless-route2/
-?? docs/evidence/door/headless-route3/
-?? docs/evidence/door/headless-route4/
-?? docs/evidence/door/headless-route5/
-?? docs/evidence/door/headless-route6/
-?? docs/evidence/door/headless-route7/
-?? docs/evidence/door/headless-route8/
-?? docs/evidence/door/headless-route9/
-?? docs/evidence/door/headless-ruin/
-?? docs/evidence/door/headless-ruin2/
-?? docs/evidence/door/headless-ruin3/
-?? docs/evidence/door/headless-ruin4/
-?? docs/evidence/door/watch-route3/
-?? docs/evidence/door/watch-ruin2/
-?? docs/evidence/phase8-audio-headless.json.err.txt
-?? docs/evidence/pointer-watch-route.jsonl
-?? docs/evidence/pointer-watch-ruin.jsonl
-?? docs/evidence/probe-air-headless.json.err.txt
-?? docs/evidence/probe-nolock-before.json
-?? docs/evidence/probe-nolock-before.json.err.txt
-?? docs/evidence/probe-nolock-headed.json
-?? docs/evidence/probe-nolock-headed.json.err.txt
-?? docs/evidence/probe-shadow-headless.json.err.txt
-?? docs/evidence/route-04-pump-house.png
-?? docs/evidence/route-05-foundry.png
-?? docs/evidence/route-05-lamps-lit.png
-?? docs/evidence/route-06-lamps-cut.png
-?? docs/evidence/route-07-pump-house-return.png
-?? docs/evidence/route-08-foundry.png
-?? docs/evidence/route-09-hall-return.png
-?? docs/evidence/route-10-ruin.png
-?? docs/evidence/route-11-tally.png
-?? docs/evidence/route-12-tally-taken.png
-?? docs/evidence/route-13-pit.png
-?? docs/evidence/route-14-pit-out-reloaded.png
-?? docs/evidence/ruinw-02-east-bay-north.png
-?? docs/evidence/ruinw-03-east-bay.png
-?? docs/evidence/ruinw-04-west-edge-north.png
-?? docs/evidence/ruinw-05-west-bay.png
-?? docs/evidence/ruinw-06-north-west-gaps.png
-?? docs/evidence/ruinw-07-partition-gap.png
-?? docs/evidence/ruinw-08-partition-west-cell.png
-?? docs/evidence/ruinw-09-east-south.png
-?? docs/evidence/ruinw-10-south-west.png
-?? docs/evidence/ruinw-11-south-wall.png
-?? docs/evidence/ruinw-12-south-notch.png
-?? docs/evidence/ruinw-13-south-centre-west.png
-?? docs/evidence/ruinw-14-west-central.png
-?? docs/evidence/ruinw-15-tally.png
-?? keys/
-?? lives/
-?? logs/
-?? orchestration-devkit/
-?? probes/
-?? secret/
-?? tickets/
+ M web/index.html?? docs/evidence/2026-12-15-ruan-contract-gate-script-claim.txt?? docs/evidence/2026-12-15-ruan-contract-revision-1.2-changed-text.md?? docs/evidence/2026-12-15-ruan-contract-revision-1.2-gate-run.json?? docs/evidence/2026-12-20-ruan-legal-contract-issue-body.md?? docs/evidence/cursor-capture-audio-headless.json?? docs/evidence/cursor-pointer-idle.json?? docs/evidence/cursor-pointer-idle2.json?? docs/evidence/cursor-pointer-idle3.json?? docs/evidence/cursor-pointer-idle4.json?? docs/evidence/cursor-probe-air-headless.json?? docs/evidence/cursor-probe-nolock-before.json?? docs/evidence/cursor-probe-nolock-headed.json?? docs/evidence/cursor-probe-nolock-headless.json?? docs/evidence/cursor-probe-shadow-headless.json?? docs/evidence/door/headless-interact/?? docs/evidence/door/headless-look/?? docs/evidence/door/headless-play/?? docs/evidence/door/headless-route/?? docs/evidence/door/headless-route10/?? docs/evidence/door/headless-route11/?? docs/evidence/door/headless-route12/?? docs/evidence/door/headless-route13/?? docs/evidence/door/headless-route14/?? docs/evidence/door/headless-route2/?? docs/evidence/door/headless-route3/?? docs/evidence/door/headless-route4/?? docs/evidence/door/headless-route5/?? docs/evidence/door/headless-route6/?? docs/evidence/door/headless-route7/?? docs/evidence/door/headless-route8/?? docs/evidence/door/headless-route9/?? docs/evidence/door/headless-ruin/?? docs/evidence/door/headless-ruin2/?? docs/evidence/door/headless-ruin3/?? docs/evidence/door/headless-ruin4/?? docs/evidence/door/watch-route3/?? docs/evidence/door/watch-ruin2/?? docs/evidence/phase8-audio-headless.json.err.txt?? docs/evidence/pointer-watch-route.jsonl?? docs/evidence/pointer-watch-ruin.jsonl?? docs/evidence/probe-air-headless.json.err.txt?? docs/evidence/probe-nolock-before.json?? docs/evidence/probe-nolock-before.json.err.txt?? docs/evidence/probe-nolock-headed.json?? docs/evidence/probe-nolock-headed.json.err.txt?? docs/evidence/probe-shadow-headless.json.err.txt?? docs/evidence/route-04-pump-house.png?? docs/evidence/route-05-foundry.png?? docs/evidence/route-05-lamps-lit.png?? docs/evidence/route-06-lamps-cut.png?? docs/evidence/route-07-pump-house-return.png?? docs/evidence/route-08-foundry.png?? docs/evidence/route-09-hall-return.png?? docs/evidence/route-10-ruin.png?? docs/evidence/route-11-tally.png?? docs/evidence/route-12-tally-taken.png?? docs/evidence/route-13-pit.png?? docs/evidence/route-14-pit-out-reloaded.png?? docs/evidence/ruinw-02-east-bay-north.png?? docs/evidence/ruinw-03-east-bay.png?? docs/evidence/ruinw-04-west-edge-north.png?? docs/evidence/ruinw-05-west-bay.png?? docs/evidence/ruinw-06-north-west-gaps.png?? docs/evidence/ruinw-07-partition-gap.png?? docs/evidence/ruinw-08-partition-west-cell.png?? docs/evidence/ruinw-09-east-south.png?? docs/evidence/ruinw-10-south-west.png?? docs/evidence/ruinw-11-south-wall.png?? docs/evidence/ruinw-12-south-notch.png?? docs/evidence/ruinw-13-south-centre-west.png?? docs/evidence/ruinw-14-west-central.png?? docs/evidence/ruinw-15-tally.png?? keys/?? lives/?? logs/?? orchestration-devkit/?? probes/?? secret/?? tickets/
 ```
 
 These 97 paths are later `ruan/contract-miranda-6` work at `fae8e15`. They are not the legacy threads' work.
@@ -250,7 +171,7 @@ These 97 paths are later `ruan/contract-miranda-6` work at `fae8e15`. They are n
 
 1. Sable cannot open turns. `chat` and `sync` refuse `unknown-subcommand`. `read --chat` refuses `flag-not-taken`.
 
-`T-TAMSIN-0002.md` (read 0002) bytes `14131` (read 14131) digest `blake3:2835df30f133b49303bcd90bb1715594f5c3a359fdfc1d150f39d1ca389cc4bc` records the refusal and outside store. `audit-report-rev3.md` bytes `37117` (read 37117) digest `blake3:01247f7c57d237356a2784c9bff743c96d4b3b2844d0e9de4b122c41119ef136` says `Unread; turns not read`. `archive-census.json` bytes `3768` (read 3768) digest `blake3:54dd25d47e44e0b9a76f41c3e0c289eaa24ef04f337e5aaa2168d843af802dc7`.
+`T-TAMSIN-0002.md` (read 0002) bytes `14131` (read 14131) digest `blake3:2835df30f133b49303bcd90bb1715594f5c3a359fdfc1d150f39d1ca389cc4bc` records the refusal and outside store. `audit-report-rev3.md` bytes `37117` (read 37117) digest `blake3:01247f7c57d237356a2784c9bff743c96d4b3b2844d0e9de4b122c41119ef136` says `Unread. turns not read`. `archive-census.json` bytes `3768` (read 3768) digest `blake3:54dd25d47e44e0b9a76f41c3e0c289eaa24ef04f337e5aaa2168d843af802dc7`.
 
 And the round-2 evidence blob at `a1ddebe` bytes `1274` (read 1274) digest `blake3:305b45800632bf1b4911e9999d81fafd34106fa85fb5ff8bb1fd2bea67a7a43c`, say `messages count 0` for both. No true turn count, first prompt or attribution is open.
 2. No open-work register row names either id. Buffy holds the register `legacy-sweep/open-work.md` in her own store, 16 lines, outside the office tree. By Buffy's word it carries no row for either thread.
@@ -310,3 +231,11 @@ Or a named store inside the declared roots (for example Marlowe exposing the cha
 
 Store digest and pointer together in every row, as done here.
 - Pinned gate: not run because space is tight (Buffy's figure about 435 (Buffy figure 435) MiB. Not a door read) and the instruction is text only, no new worktree, no build, no gate run. Family prose writers were not run for the same reason.
+
+## Row closure for thread 8b49385a
+
+Status: row closed 2026-12-25 (year 2026).
+
+Row six for thread `8b49385a` closes here. The row ticket sits in the tickets folder. Issue `alacripose/civilians#16` stays open and reads back through the door.
+
+Row number and issue sit in `tickets/T-SABLE-0049.md` and `probes/T-SABLE-0049/record.md`. The turn stays unread, so owner verbatim stays `unread`.

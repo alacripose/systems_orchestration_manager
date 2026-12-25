@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Program Files/GitHub CLI/gh.exe",
+  "exit": 0,
+  "held": true,
+  "program": "gh.exe",
+  "refusal": null,
+  "resolved_program": "C:/Program Files/GitHub CLI/gh.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"number\":15,\"state\":\"OPEN\",\"title\":\"T-SABLE-0006: legacy row Civilians player controller and prose CUA\",\"url\":\"https://github.com/alacripose/civilians/issues/15\"}\n",
+  "stdout_digest": "blake3:f8361671bed54d760d86504f98e0f9c4e09853fb4a54a8d2352dccfa41e182b9",
+  "ticket": "T-SABLE-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
