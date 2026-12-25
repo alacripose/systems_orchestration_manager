@@ -1,0 +1,12 @@
+{
+  "claim": "issue-create|alacripose/systems_orchestration_manager|T-RUAN-0070: Repo selector for the door worktree add route|T-RUAN-0070 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "64fa732cfa573dfac2792e3297b557893be8bcbaecbc878d2f56f547ea04fb1c",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "57bc7f69aa272aced97eb0fc7a0f9cc0955f28cd2c54124e6ba0ab603b9c78bbe7c4e9c6df500236882ef93953eb8750370ebece657dd1ee01d6eb260a5e610a",
+    "683a4e858b6680739e8f4b2837abc987e8269f60dff4da3ed82226fb79ce57cd40b0f9855531cf3c85781181720c8943b32d7a6723aae2b84d14d1f18a318d06"
+  ]
+}
