@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-rcon"
+    entry: "hesper_rcon.main"
+}
