@@ -573,4 +573,4 @@ The first Blood cut from ala_civ_bots_prototype docs/GAIA.md (11523 bytes, blake
 
 Blood 0.0.22 with Clang 21.1.8 built lives/hesper/build/gaia-blood.exe (blake3:f113b8f6adf22e3851e5d276e06b9cccc5e84df7b4fd9d47b41e64021d563324), entry hesper_gaia.main. One door run printed four held rows and exit 0. capture probes/T-HESPER-0025/gaia-run-capture.txt is 881 bytes, blake3:c7f0e9bfec6720897c61a9a3ed9b46a8231a817b538af8ca41ee20c0da78aa35. No file in ala_civ_bots_prototype was changed. its main branch and tree were untouched.
 
-Code commit: PENDING. The authority row logs/authority/2026-12-25-hesper-order.jsonl records the final pushed head, ticket digest and pin. Marlowe and Oriel check-ins refused lifestream-not-answering.
+Code commit: ade8a352ff5f9ee2a421d63e010969ccda5ce305. The authority row logs/authority/2026-12-25-hesper-order.jsonl records the final pushed head, ticket digest and pin. Marlowe and Oriel check-ins refused lifestream-not-answering.
