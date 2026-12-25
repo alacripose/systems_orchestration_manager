@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:51559401deae7b012cab38f483f22ab76baa28a5e6fbe9fce53021b0341e8913"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:23e722abda8daeb0d7391b7dde3367d8a34c6b5373051698815ccb2f4524d5e7|T-RUAN-0079 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 9837bac] T-RUAN-0079 Add the route floor to the ticket window\n 33 files changed, 295 insertions(+), 9 deletions(-)\n create mode 100644 probes/T-RUAN-0079/breach-row-recorded.json\n create mode 100644 probes/T-RUAN-0079/build-result-refused-1.json\n create mode 100644 probes/T-RUAN-0079/build-result-refused-2.json\n create mode 100644 probes/T-RUAN-0079/build-result-refused-3.json\n create mode 100644 probes/T-RUAN-0079/build-result.json\n create mode 100644 probes/T-RUAN-0079/candidate-marker.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0078-replay-copy-ticket.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0078-replay-copy.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-badtext-ticket.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-badtext.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-full-ticket.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-full.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-no-table-ticket.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-no-table.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-only-read-ticket.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-only-read.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-unknown-ticket.json\n create mode 100644 probes/T-RUAN-0079/cases/T-RUAN-0079-case-unknown.json\n create mode 100644 probes/T-RUAN-0079/cases/held-T-RUAN-0078-replay-copy.json\n create mode 100644 probes/T-RUAN-0079/cases/held-T-RUAN-0079-case-badtext.json\n create mode 100644 probes/T-RUAN-0079/cases/held-T-RUAN-0079-case-full.json\n create mode 100644 probes/T-RUAN-0079/cases/held-T-RUAN-0079-case-no-table.json\n create mode 100644 probes/T-RUAN-0079/cases/held-T-RUAN-0079-case-only-read.json\n create mode 100644 probes/T-RUAN-0079/cases/held-T-RUAN-0079-case-unknown.json\n create mode 100644 probes/T-RUAN-0079/cases/remove-fixtures-result.json\n create mode 100644 probes/T-RUAN-0079/claim-gate-ticket.json\n create mode 100644 probes/T-RUAN-0079/drift-emit-result.json\n create mode 100644 probes/T-RUAN-0079/gate-ticket-refused-1.json\n create mode 100644 probes/T-RUAN-0079/gate-ticket.json\n create mode 100644 probes/T-RUAN-0079/source-digests.json\n create mode 100644 tickets/T-RUAN-0079.md",
+    "stdout_digest": "blake3:de9665d39dfd48c9d4d3071bc3493f00368a9c62a93286e37818ed37167d6348"
+  },
+  "head": "9837bacd626a63b2241aff833d17349278a4252f",
+  "held": true,
+  "message_digest": "blake3:23e722abda8daeb0d7391b7dde3367d8a34c6b5373051698815ccb2f4524d5e7",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 33,
+  "ticket": "T-RUAN-0079 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "861860fa883daa351431d9d65af0f2dda402b7c27db09da0d439d5e0f4545853 signed by 2 distinct keys"
+}
