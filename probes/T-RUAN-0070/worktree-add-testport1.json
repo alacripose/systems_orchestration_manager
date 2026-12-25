@@ -1,0 +1,34 @@
+{
+  "held": true,
+  "refusal": null,
+  "detail": "Already on 'hesper/t0100-subcell-coverage'\n",
+  "repo": "testport1",
+  "repo_root": "C:/Users/ala/Documents/testport1",
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/hesper/testport1-first-cut",
+  "branch": "hesper/t0100-subcell-coverage",
+  "head": "2bc057ce5e850d804b77b1acef04e92ea9fe1400",
+  "base": "HEAD",
+  "cleanup": null,
+  "steps": [
+    {
+      "ok": true,
+      "stderr": "Preparing worktree (new branch 'hesper/t0100-subcell-coverage')\n",
+      "step": "add-no-checkout"
+    },
+    {
+      "ok": true,
+      "stderr": "",
+      "step": "sparse-init"
+    },
+    {
+      "ok": true,
+      "stderr": "",
+      "step": "sparse-set"
+    },
+    {
+      "ok": true,
+      "stderr": "Already on 'hesper/t0100-subcell-coverage'\n",
+      "step": "checkout"
+    }
+  ]
+}
