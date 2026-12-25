@@ -425,3 +425,37 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | Marlowe and Oriel `lifestream-not-answering` |
+
+
+## Fixed Huffman block encoding and fixed-block PNG file (2026-12-25)
+
+T-HESPER-0021 extends `lives/hesper/tree/blood/inflate/main.blood` to `111844` bytes, digest `blake3:72421c5bf20f7bbe843a058a56955e1c8de234ef60a46033bad1e1f0ab4b6b82`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `540672` bytes, digest `blake3:809a77c9c8d1ca85431904abf51236e1f7c704e86cede334060a11337f153b76`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all sixty-three rows, exit 0. The capture `probes/T-HESPER-0021/blood-run-capture.txt` is `7639` bytes, digest `blake3:98ea1c7ee17cde3029aafc1480804ffe63fcf4e3ca38a9058f7ee8ce4d87f1f6`. Every row starts `held`. The first fifty-six rows are unchanged. The seven new rows are:
+
+`held fixed-block-header-reads-bfinal1-btype1 header bfinal 1 btype 1, first byte 3, zlib header 7841 mod 31 0`
+
+`held fixed-end-of-block-256-at-7-bits symbol 256 at 7 bits, empty fixed block ok true, 0 bytes out`
+
+`held fixed-literals-above-143-and-below-144 literal 47 at 8 bits, literal 144 at 9 bits, decoded [47, 144]`
+
+`held fixed-length-distance-pair-decodes-run length 30 symbol 271 extra 3 x2 bits, distance 5 symbol 4 extra 0 x1 bits, decoded 35 of 35 bytes equal true`
+
+`held fixed-frame-decodes-and-is-smaller fixed 307249 bytes < stored 307528 bytes, run 258 at raw 9 distance 4, sha256 0b18c543be91520af618b599c5790cccf29abbc9a1e7ce16737e31c5c2804d98, decoded 307200 of 307200 bytes, pixel [220, 60, 60, 255] at 100,100, filters 0/2/235/0/3`
+
+`held fixed-png-file-written-and-opens 307249 bytes, sha256 0b18c543be91520af618b599c5790cccf29abbc9a1e7ce16737e31c5c2804d98, signature true, crc true, 320x240 decoded, 307200 of 307200 bytes equal, pixel [220, 60, 60, 255] at 100,100`
+
+`held fixed-zlib-wrapper-and-adler-trailer header 120 1 mod 31 0, adler abc 024d0127, big-endian trailer 024d0127`
+
+The fixed block writes the header bits least significant bit first as BFINAL 1 and BTYPE 1, then symbols directly with no code table, Huffman codes most significant bit first and extra bits least significant bit first. Symbol 256 takes 7 bits. Literal 47 takes 8 bits and literal 144 takes 9 bits. The 35-byte run fixture uses length 30 symbol 271 with extra 3 in 2 bits and distance 5 symbol 4 with extra 0 in 1 bit, and decodes to all 35 bytes. The cell frame uses literals plus one pair for a run of 258 bytes at raw offset 9 with distance 4. the fixed PNG is 307249 bytes beside 307528 stored bytes, 279 bytes smaller. The real file `probes/T-HESPER-0021/cell-frame-fixed.png` is `307249` bytes, BLAKE3 `blake3:6880f1c2b4a002433ead57ae6eed9cba9a9a1201c1853856f93de9c4dd78f120`, SHA-256 `0b18c543be91520af618b599c5790cccf29abbc9a1e7ce16737e31c5c2804d98`, and the independent Node parse in `probes/T-HESPER-0021/verify-fixed.js` matches the stored frame and confirms the zlib header remainder 0, the big-endian Adler trailer `de140b7f`, BFINAL 1 and BTYPE 1. Dynamic Huffman blocks are a later ticket and are not started here.
+
+Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-fixed-huffman.jsonl` records the head. Refusals this turn: the first Blood build refused `run-failed` with `duplicate_definition` for `DIST_BASE` and `DIST_EXTRA`. the encoder now reuses the existing tables and the next build held. Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
+
+| Item | Value |
+|---|---|
+| Ticket for the fixed Huffman slice | `T-HESPER-0021` |
+| Code commit | `PENDING` |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-fixed-huffman.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | load `duplicate_definition` for `DIST_BASE` and `DIST_EXTRA` once, Marlowe and Oriel `lifestream-not-answering` |
