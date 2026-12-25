@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\orchestration-devkit\\scope\\programs.json|blake3:753d8e9c18ef30d31b427f2b50071b531778a5e2ec006a27b5308e0c9510dea5|T-RUAN-0071 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "e613ac52962bb6521118a26026ef1112be534e71e92f52952c4bb28152a7680c",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "2e427aa121488dbff3b4cb2506ec2a63cd381f6fb3d0dd344b69aab9a77f7a3589c83e7b8fae6543809fa2ebb1a927dd43ec7c4612ea41d612ad32257aa8b301",
+    "835a3a9d4fe239cf51ae8942268b106258171528f4913242300e65b699ecfc5d21eeea7a8e234ae6d54a9fcfef38ba85c6221c62f99a7bc9324a9db5f815a605"
+  ]
+}

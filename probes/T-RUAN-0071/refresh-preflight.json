@@ -1,0 +1,8 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\orchestration-devkit\\scope\\programs.json|blake3:753d8e9c18ef30d31b427f2b50071b531778a5e2ec006a27b5308e0c9510dea5|T-RUAN-0071 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "held": false,
+  "new_digest": "blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec",
+  "old_digest": "blake3:c188e03787aaef18abb4cd017e3a55cc63b3b2e53efe963a848d96a744556b2c",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\orchestration-devkit\\scope\\programs.json",
+  "refusal": "program-refresh-proof-absent"
+}
