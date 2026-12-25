@@ -1,0 +1,19 @@
+T-HESPER-0032 real-world row: real-ticket-0004
+
+Source project: openlock_modern at C:/Users/ala/Documents/openlock_modern
+Source path: tickets/TICKET-0004-secure-shell-fleet.md
+Source bytes: 4281
+Input digest: blake3:aceb2c3ab96546a9442ddf568163d3342912afcd5f2a30b425e5374d65011af2
+Fixture copy: probes/T-HESPER-0032/fixtures/real-ticket-0004/TICKET-0004-secure-shell-fleet.md
+Fixture digest matches source: yes
+Operation: tools/pack_vpk.py packs the one-file content directory into a Source VPK version 1 inline archive
+Original output: probes/T-HESPER-0032/oracle-outs/real-ticket-0004.vpk
+Blood output: probes/T-HESPER-0032/outs/real-ticket-0004.vpk
+Output bytes: 4349
+Output digest (blake3): blake3:bc65254543d492ac4e61389c2d19b5b0b222ddeec948c03bdece10c26863f4a9
+Output digest (sha256): f890a319c69d76b29bf5d4c047f23209000a607b7b44a7880ee8fe1ee7d2004a
+Original and Blood output bytes equal: yes
+Exact output bytes hex file: probes/T-HESPER-0032/real-world-output.hex
+Exact output bytes hex digest: blake3:0a7f0ca76c6faf53609e275dfbccb2ad21b74510513a4cef1f5011bbf2ab2203
+Output archive magic: 0x55AA1234, version 1, inline data
+Decompression or binary-base64 transport not used for this module; archive bytes are compared directly.
