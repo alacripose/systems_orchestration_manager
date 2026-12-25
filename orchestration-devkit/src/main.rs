@@ -512,7 +512,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 74] = [
+      const VERBS: [&str; 75] = ["oracle", 
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -4354,6 +4354,33 @@ fn main() {
         }
         // The scan row's own instrument, over another tree, so a second arm can be shown to fail it
         // without editing this source: `devkit-example scan --dir <tree>`.
+        Some("oracle") => {
+            let mut name = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut oracle_args: Vec<String> = Vec::new();
+            let mut rest = args.iter().skip(1);
+            let mut after_separator = false;
+            while let Some(word) = rest.next() {
+                if after_separator {
+                    oracle_args.push(word.to_string());
+                    continue;
+                }
+                match word.as_str() {
+                    "--" => after_separator = true,
+                    "--name" => name = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    _ => {
+                        eprintln!("usage: devkit-example oracle --name <declared> --ticket <id> --proof <envelope> -- <args...>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = routes::oracle_run(&name, &oracle_args, &ticket, &proof);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            if answer["held"].as_bool() != Some(true) { std::process::exit(1); }
+        }
         Some("scan") => {
             let dir = args
                 .iter()

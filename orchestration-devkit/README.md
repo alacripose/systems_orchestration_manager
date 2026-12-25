@@ -48,8 +48,8 @@ Those commands hold the teaching content.
 ## Build and run
 
 ```sh
-git clone https://github.com/alacripose/devkit-example
-cd devkit-example
+git clone https://github.com/alacripose/orchestration-devkit
+cd orchestration-devkit
 cargo build --release
 ```
 
