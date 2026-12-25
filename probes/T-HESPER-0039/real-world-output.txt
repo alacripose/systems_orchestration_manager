@@ -1,0 +1,1 @@
+row real-world-debian_view ok unavailable rc 1 args 1 stdout-kind bytes stdout-bytes 0 stderr 64656269616e5f766965773a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74

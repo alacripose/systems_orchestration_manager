@@ -1,0 +1,10 @@
+{
+  "bytes": 1239,
+  "content": "\"\"\"Fifth wiring pass: autology globs the kit's own modules; the turn passes no undeclared arg.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\n\nHERE = pathlib.Path(__file__).resolve().parent\n\n\ndef patch(path: pathlib.Path, edits: list[tuple[str, str]]) -> None:\n    text = path.read_text(encoding=\"utf-8\")\n    for anchor, replacement in edits:\n        if anchor in text:\n            text = text.replace(anchor, replacement, 1)\n        elif replacement in text:\n            print(f\"{path.name}: already applied\")\n        else:\n            raise SystemExit(f\"anchor-absent in {path.name}: {anchor[:70]!r}\")\n    path.write_text(text, encoding=\"utf-8\")\n    print(f\"{path.name}: patched\")\n\n\npatch(HERE / \"cua_devkit\" / \"ledger.py\", [\n    (\"        acted = acted or [\\\"ledger\\\", \\\"debian\\\", \\\"dispatch\\\", \\\"toolcalls\\\", \\\"reproduce\\\"]\",\n     \"        if acted is None:\\n\"\n     \"            acted = sorted(path.stem for path in (self.root / \\\"tools\\\" / \\\"cua_devkit\\\").glob(\\\"*.py\\\"))\"),\n])\n\npatch(HERE / \"run_popit_issue_codemode.py\", [\n    (\" {\\\"tool\\\": \\\"kit_autology\\\", \\\"args\\\": {\\\"units\\\": [\\\"ledger\\\", \\\"debian\\\", \\\"dispatch\\\", \\\"toolcalls\\\", \\\"reproduce\\\", \\\"harness\\\"]}},\",\n     \" {\\\"tool\\\": \\\"kit_autology\\\", \\\"args\\\": {}},\"),\n])\n",
+  "digest": "blake3:3d8f6a2985618efdca1b550eb785a1c7293b7a35730265beaf6bcc6efabf58e3",
+  "held": true,
+  "lines": 31,
+  "path": "F:\\Documents\\popit-shell\\tools\\apply_kit_edits_5.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

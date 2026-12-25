@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-posix-port"
+    entry: "hesper_posix_port.main"
+}

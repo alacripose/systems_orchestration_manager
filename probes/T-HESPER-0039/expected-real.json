@@ -1,0 +1,79 @@
+{
+  "axis_bridge": {
+    "module": "axis_bridge",
+    "binary": false,
+    "root_entry": "axis_bridge.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "axis_bridge.py call site return unavailable(\"axis_bridge\")"
+  },
+  "debian_view": {
+    "module": "debian_view",
+    "binary": true,
+    "root_entry": "debian_view.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "debian_view.py call site return unavailable(\"debian_view\", binary=binary)"
+  },
+  "debian_window": {
+    "module": "debian_window",
+    "binary": false,
+    "root_entry": "debian_window.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "debian_window.py call site return unavailable(\"debian_window\")"
+  },
+  "app_base": {
+    "module": "app_base",
+    "binary": false,
+    "root_entry": "app_base.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "real root module app_base.py"
+  },
+  "app_package": {
+    "module": "app_package",
+    "binary": false,
+    "root_entry": "app_package.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "real root module app_package.py"
+  },
+  "toast": {
+    "module": "toast",
+    "binary": false,
+    "root_entry": "toast.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "real root module toast.py"
+  },
+  "server": {
+    "module": "server",
+    "binary": false,
+    "root_entry": "server.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "real root module server.py"
+  },
+  "voice": {
+    "module": "voice",
+    "binary": false,
+    "root_entry": "voice.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "real root module voice.py"
+  },
+  "calls": {
+    "module": "calls",
+    "binary": false,
+    "root_entry": "calls.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "real root module calls.py"
+  },
+  "dialin": {
+    "module": "dialin",
+    "binary": false,
+    "root_entry": "dialin.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "real root module dialin.py"
+  },
+  "desktop": {
+    "module": "desktop",
+    "binary": false,
+    "root_entry": "desktop.py",
+    "root_list_digest": "blake3:f6d07d36b20965e9015db47df91aaf6f93a289de6795294ec0c49183ca704560",
+    "note": "real root module desktop.py"
+  }
+}

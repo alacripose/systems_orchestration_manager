@@ -1,0 +1,10 @@
+{
+  "bytes": 532,
+  "content": "{\n  \"apps\": {\n    \"dialin\": {\n      \"digest\": \"blake3:1da40af30d3b714076e4c52f90e1c2ef116546561fddca87b12e7eb47275f113\",\n      \"driver\": \"\",\n      \"identity\": \"app-dialin@1+blake3:1da40af30d3b714076e4c52f90e1c2ef116546561fddca87b12e7eb47275f113\",\n      \"package\": \"packages\\\\app-dialin@1\",\n      \"payload_digest\": \"blake3:585b3849155782057a540a7aa61992e480a26c6aa8983f1e464bfc6acbe821cf\",\n      \"published_at\": \"2026-11-25T22:13:59Z\",\n      \"revision\": 1,\n      \"ui_audit\": \"pending\"\n    }\n  },\n  \"schema\": \"popit.app-packages/2\"\n}\n",
+  "digest": "blake3:1f49a013685eaf6cffcc815334e558b75b5b2bd26d39ba229354e6465e158e90",
+  "held": true,
+  "lines": 15,
+  "path": "F:\\Documents\\popit-shell\\apps.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}
