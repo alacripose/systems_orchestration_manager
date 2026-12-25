@@ -495,3 +495,37 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | ticket-window-absent once on the opening draft, Marlowe and Oriel `lifestream-not-answering` |
+
+
+## Match finder and matched frame compression (2026-12-25)
+
+T-HESPER-0023 extends `lives/hesper/tree/blood/inflate/main.blood` to `143342` bytes, digest `blake3:313465ac0dcaa47188a8f0c2f06a20d970908d2dbf4ac94d562ee9b06fe6b25c`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `657920` bytes, digest `blake3:668b7e58a043da2aa16049e342cf3209b3827962775ff308ba21bcdded6138eb`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all seventy-eight rows, exit 0. The capture `probes/T-HESPER-0023/blood-run-capture.txt` is `10593` bytes, digest `blake3:d0abe1e1fa47325d33075219d81740ae89907d7ab20434a242fca19d14ac2650`. Every row starts `held`. The first seventy-one rows are unchanged. The seven new rows are:
+
+`held match-finder-config-and-stats good_match 8 nice_match 128 max_chain 128, matches 1210, literals 30, max match 258, chain steps 2631, chain cuts 1209`
+
+`held match-finder-tie-picks-nearest equal-length candidates at distance 4 and distance 8 exist, chosen len 3 dist 4, matches 2`
+
+`held match-length-distance-tables len 3 symbol 257, len 258 symbol 285 extra x0, len 30 symbol 271 extra 3 x2, dist 1 symbol 0, dist 5 symbol 4 extra 0 x1, dist 32768 symbol 29 extra 8191 x13`
+
+`held match-tokens-cover-the-frame covered 307440 of 307440 raw bytes, tokens 1240 = 1210 matches + 30 literals, bad bounds 0`
+
+`held match-dynamic-header-and-code-limits bfinal 1 btype 2, hlit 29 lit 286 expect 286, hdist 22 dist 23 expect 23, hclen 12 codes 16 expect 16, max len lit 5 dist 2 cl 3, repeats 16:0 17:6 18:8`
+
+`held match-frame-decodes-and-is-smaller zlib 1544 < one-pair 153625 < stored 307471 bytes, png 1601 < one-pair 153682 < stored 307528, raw equal true, matches 1210, literals 30, sha256 dba8bcb1cfa569e459c09d50e3b4d03eb3188ab6b0dfdf5282680c41c1f2f753, decoded 307200 of 307200 bytes, pixel [220, 60, 60, 255] at 100,100, filters 0/2/235/0/3`
+
+`held match-png-file-written-and-opens 1601 bytes, sha256 dba8bcb1cfa569e459c09d50e3b4d03eb3188ab6b0dfdf5282680c41c1f2f753, signature true, crc true, 320x240 decoded, 307200 of 307200 bytes equal, pixel [220, 60, 60, 255] at 100,100`
+
+The match finder uses a 32 KiB window, length 3 to 258 and distance 1 to 32768, a head table and previous table over a three-byte hash, and a newest-first chain walk with the tie rule that at equal length the newest and smallest-distance candidate wins. Named thresholds are `good_match` 8, `nice_match` 128 and `max_chain` 128, with a quarter chain cut after a long match and an early stop at the nice length. The hand-built case `ABCQABCZABC` chooses length 3 at distance 4 over the equal-length candidate at distance 8. The real matched file `probes/T-HESPER-0023/cell-frame-matched.png` is `1601` bytes, BLAKE3 `blake3:06f0e806c9351925effb35fb420cdffa6af9f298f96872fdb6b97c2a602059b0`, SHA-256 `dba8bcb1cfa569e459c09d50e3b4d03eb3188ab6b0dfdf5282680c41c1f2f753`. The matched zlib stream is 1544 bytes beside 153625 bytes for the one-pair dynamic block and 307471 bytes for the same raw rows as a stored block. the PNG is 1601 bytes beside 153682 and 307528 bytes. The independent spec decoder `probes/T-HESPER-0023/verify-matched.js` agrees on all 240 rows with 0 raw row mismatches and 0 pixel row mismatches.
+
+Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-matches.jsonl` records the final pushed head. Ticket bodies do not carry the pushed head. The office dynamic authority row was amended to name final pushed head `c582b2e7aa55a9aba514dc5dddce76cbc752cc79` and earlier head `0a5c6c68fbcfeadc1b7d9604dde3132e68b2d436` as row committed at. Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
+
+| Item | Value |
+|---|---|
+| Ticket for the match finder slice | `T-HESPER-0023` |
+| Code commit | `PENDING` |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-matches.jsonl` records the final pushed head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | Marlowe and Oriel `lifestream-not-answering` |
