@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:0d5c3456ecc3921812dffdf213551d86541c0e40bedeac501a39abc897051369"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:d65b933b28da6befd54b1485e28dec92406ebe3d00e518317e50af9534b7fe1b|T-RUAN-0082 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 0b919ae] T-RUAN-0082 Add office route floor and record temp-path authority line\n 7 files changed, 208 insertions(+)\n create mode 100644 logs/authority/2026-12-25-ruan-breach-temp-path-redirect.jsonl\n create mode 100644 probes/T-RUAN-0082/authority-record.json\n create mode 100644 probes/T-RUAN-0082/gate-office-readme.json\n create mode 100644 probes/T-RUAN-0082/gate-ticket-t82.json\n create mode 100644 probes/T-RUAN-0082/rewrite-office-readme-final.json\n create mode 100644 probes/T-RUAN-0082/rewrite-ticket-final.json\n create mode 100644 tickets/T-RUAN-0082.md",
+    "stdout_digest": "blake3:65d5575510cbc6569891178f35ed2e639b64370378da88da0220f27a20d3f8ac"
+  },
+  "head": "0b919aef5c2d3aa1428badbe8d0984af9a75a522",
+  "held": true,
+  "message_digest": "blake3:d65b933b28da6befd54b1485e28dec92406ebe3d00e518317e50af9534b7fe1b",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 7,
+  "ticket": "T-RUAN-0082 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "00e7bd3f2ef3a105874477b295e10eaea0bdd9e082c63a054038360155e69f52 signed by 2 distinct keys"
+}
