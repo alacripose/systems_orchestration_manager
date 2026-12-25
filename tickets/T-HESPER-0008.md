@@ -574,3 +574,19 @@ The first Blood cut from ala_civ_bots_prototype docs/GAIA.md (11523 bytes, blake
 Blood 0.0.22 with Clang 21.1.8 built lives/hesper/build/gaia-blood.exe (blake3:f113b8f6adf22e3851e5d276e06b9cccc5e84df7b4fd9d47b41e64021d563324), entry hesper_gaia.main. One door run printed four held rows and exit 0. capture probes/T-HESPER-0025/gaia-run-capture.txt is 881 bytes, blake3:c7f0e9bfec6720897c61a9a3ed9b46a8231a817b538af8ca41ee20c0da78aa35. No file in ala_civ_bots_prototype was changed. its main branch and tree were untouched.
 
 Code commit: ade8a352ff5f9ee2a421d63e010969ccda5ce305. The authority row logs/authority/2026-12-25-hesper-order.jsonl records the final pushed head, ticket digest and pin. Marlowe and Oriel check-ins refused lifestream-not-answering.
+
+## T-HESPER-0026: GAIA second cut (2026-12-25)
+
+T-HESPER-0026 reads `C:/Users/ala/Documents/ala_civ_bots_prototype/docs/GAIA.md` again through the door: 11523 bytes, `blake3:91cca37a3686781c7e5f4ca8d547ddff61b57f512f68db6589c6909620a71a0d`. The second cut is `lives/hesper/tree/blood/inflate/gaia.blood`: 9467 bytes, `blake3:1611fa517814f6ab3f7ec6b801001be32becf58e406c067807ef852eae8d45ab`.
+
+The ticket holds one mapping row per Blood field, with the source name in docs/GAIA.md and the section. The mapping keeps the first-cut field names and adds `is_vine` from section 6 rule 0144 and section 7 rule 0141. Absent rules and values are `not-found` rows: zero denominator refusal, axis bounds, interaction formula, fraction values, hard ceiling values, carrying capacity values, global entity ceiling value, separate non-deadly plant harm rule, code schema, practice vocabulary and technology nodes.
+
+The disposition enum `GaiaDispositionCase` names Hostility (tag 0), Redemption (tag 1), Appreciation (tag 2) and Unknown (tag 3). The three match functions name every case and carry no wildcard arm. Input `malice` maps to Unknown and the program refuses it by name with `disposition-unknown`. The failure text the program prints is `refused disposition-unknown: unknown disposition case is not a GaiaDispositionCase`.
+
+`gaia_can_harm` uses section 6 rules 0144 and 0146. The yes proof row allows oak with mass 1500 over citizen mass 1200. Refusal proof rows refuse sprout with `mass-too-low`, deadly-shrub with `mass-ceiling-exceeded`, and deadly-vine with `vine-cannot-bite`. The first-cut zero denominator refusal is removed because GAIA.md has no such rule.
+
+No type goes on the wire or gets hashed in this cut. The declared order for later encoding is in the ticket: enum tag order Hostility 0, Redemption 1, Appreciation 2, Unknown 3, then the 15 GaiaDisposition fields and the three GaiaAnswer fields.
+
+Blood 0.0.22 with Clang 21.1.8 built `lives/hesper/build/gaia-blood.exe` (`blake3:421b223f3d8e6abc094a8896659f62599d5576575a647d108c062a7e5975da13`), entry `hesper_gaia.main`. One door run exited 0 and printed eight held rows. Capture `probes/T-HESPER-0026/gaia-run-capture.txt` is 1589 bytes, `blake3:d1cadbae12cc993fb0339f1b119a8712856c5687c53abf11fd6fc3d59fcdebf6`. This slice changes no file in ala_civ_bots_prototype.
+
+The ticket goes through the family writer `lives/sable/build/stream-gate-runner.exe rewrite`, then the pinned gate. Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The gate returns refused with the normal counts for this slice, recorded in `probes/T-HESPER-0026/ticket-phase2-gate.json`, `probes/T-HESPER-0026/t0008-phase2-gate.json` and the authority row. Code commit: PENDING_CODE_COMMIT. The authority row `logs/authority/2026-12-25-hesper-gaia.jsonl` records the final pushed head, ticket digest and pin. Ticket bodies do not carry the pushed head. Marlowe and Oriel check-ins refused lifestream-not-answering.
