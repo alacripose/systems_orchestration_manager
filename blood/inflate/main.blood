@@ -23,6 +23,9 @@ const EXPORTS_ID_FWS: [u8; 27] = b"\x46\x57\x53\x09\x1b\x00\x00\x00\x78\x00\x03\
 const EXPORTS_NAME_FWS: [u8; 30] = b"\x46\x57\x53\x09\x1e\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x05\x0e\x01\x00\x01\x00\x61\x00\x00"
 const BAD_BODY_CWS: [u8; 74] = b"\x43\x57\x53\x09\x8d\x00\x00\x00\x78\x01\x01\x37\x00\xc8\xff\x74\x68\x65\x20\x63\x65\x6c\x6c\x20\x72\x75\x6e\x74\x69\x6d\x65\x20\x70\x6c\x61\x79\x73\x20\x61\x20\x73\x77\x66\x20\x66\x69\x6c\x65\x2c\x20\x6e\x6f\x74\x20\x61\x20\x70\x69\x63\x74\x75\x72\x65\x20\x6f\x66\x20\x6f\x6e\x65\x2d\x8b\x13\x4e"
 const WITH_UNSUPPORTED_FWS: [u8; 125] = b"\x46\x57\x53\x09\x7d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\xcb\x02\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00\x3f\x08\x44\x00\x00\x00\x01\x00\x78\x3e\x82\x71\x00\xfa\x07\xd0\x00\x01\x00\xdc\x3c\x3c\xff\x00\x10\x0d\xe0\xfa\x01\xf4\x7d\x8f\xa0\x00\x01\xec\x00\x00\xbb\x8f\x7c\x18\x00\x00\x7b\x00\x01\xd1\x20\x37\x88\x98\x0e\x11\xf6\x00\x00\x25\x87\xb0\xc8\x00\x00\x3d\x80\x00\xf6\xa1\xef\xce\x00\x00\x00\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
+const WITH_CURVE_FWS: [u8; 96] = b"\x46\x57\x53\x09\x60\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x00\x00\x00\x33\x08\x01\x00\x78\x3e\x82\x71\x00\xfa\x09\xc4\x00\x01\x00\xfa\xd2\x54\xff\x00\x10\x0d\xe0\x00\x00\x00\x6d\x0f\xa0\x00\x00\x3e\x80\x7d\x0b\x40\x00\x07\xd0\xf0\x60\x00\x03\xdf\x83\x00\x00\x1e\xc0\x00\x78\x30\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x0b\xb8\x05\xdc\x00\x40\x00\x00\x00"
+const TEXT_TRUNC_BODY: [u8; 11] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00"
+const TEXT_BITS_BODY: [u8; 14] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00\x00\x21\x00"
 const BAD_HEADER: [u8; 6] = b"\x78\x00\x00\x00\x00\x00"
 const LENGTH_BASE: [u64; 29] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
 const LENGTH_EXTRA: [u64; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
@@ -440,6 +443,21 @@ struct Codes {
     len: Vec<u64>
 }
 
+struct ShapeOut {
+    ok: bool
+    fills: u64
+    loops: u64
+    points: u64
+    first_min_x: i64
+    first_max_x: i64
+    first_min_y: i64
+    first_max_y: i64
+    loop_fill_a: i64
+    loop_fill_b: i64
+    records: u64
+    curves: u64
+}
+
 struct SwMovie {
     ok: bool
     kind: str
@@ -458,6 +476,18 @@ struct SwMovie {
     text_unreadable: u64
     placed_shapes: u64
     sprites: u64
+    shape_ok: bool
+    shape_fills: u64
+    shape_loops: u64
+    shape_points: u64
+    first_min_x: i64
+    first_max_x: i64
+    first_min_y: i64
+    first_max_y: i64
+    loop_fill_a: i64
+    loop_fill_b: i64
+    shape_records: u64
+    shape_curves: u64
 }
 
 struct TagWalk {
@@ -469,10 +499,26 @@ struct TagWalk {
     text_unreadable: u64
     placed_shapes: u64
     sprites: u64
+    shape_ok: bool
+    shape_fills: u64
+    shape_loops: u64
+    shape_points: u64
+    first_min_x: i64
+    first_max_x: i64
+    first_min_y: i64
+    first_max_y: i64
+    loop_fill_a: i64
+    loop_fill_b: i64
+    shape_records: u64
+    shape_curves: u64
 }
 
 fn sw_bad(kind: str) -> SwMovie {
-    SwMovie { ok: false, kind: kind.clone(), version: 0, declared: 0, width: 0, height: 0, rate_whole: 0, rate_rem: 0, frame_count: 0, inflated: 0, bytes: 0, frames: 0, shapes: 0, long_bytes: 0, text_unreadable: 0, placed_shapes: 0, sprites: 0 }
+    SwMovie { ok: false, kind: kind.clone(), version: 0, declared: 0, width: 0, height: 0, rate_whole: 0, rate_rem: 0, frame_count: 0, inflated: 0, bytes: 0, frames: 0, shapes: 0, long_bytes: 0, text_unreadable: 0, placed_shapes: 0, sprites: 0, shape_ok: false, shape_fills: 0, shape_loops: 0, shape_points: 0, first_min_x: 0, first_max_x: 0, first_min_y: 0, first_max_y: 0, loop_fill_a: -1, loop_fill_b: -1, shape_records: 0, shape_curves: 0 }
+}
+
+fn shape_bad() -> ShapeOut {
+    ShapeOut { ok: false, fills: 0, loops: 0, points: 0, first_min_x: 0, first_max_x: 0, first_min_y: 0, first_max_y: 0, loop_fill_a: -1, loop_fill_b: -1, records: 0, curves: 0 }
 }
 
 fn sw_refusal(m: SwMovie) -> str {
@@ -495,6 +541,356 @@ fn sw_bits(data: [u8], mut st: SwBits, need: u64) -> u64 {
         }
     }
     value
+}
+
+fn sw_signed_i(data: [u8], mut st: SwBits, need: u64) -> i64 {
+    if need == 0 {
+        return 0
+    }
+    let raw = sw_bits(data, mut st, need)
+    let sign = 1u64 << (need - 1)
+    if raw & sign != 0 {
+        let mask = (1u64 << need) - 1
+        let mag = (mask ^ raw) + 1
+        return -mag.to_i64()
+    }
+    raw.to_i64()
+}
+
+fn sw_align(mut st: SwBits) {
+    if st.bit != 0 {
+        st.bit = 0
+        st.pos += 1
+    }
+}
+
+fn sw_u8(data: [u8], mut st: SwBits) -> u64 {
+    if st.bit != 0 {
+        st.bit = 0
+        st.pos += 1
+    }
+    if st.pos >= data.len() {
+        st.truncated = true
+        return 0
+    }
+    let v = data[st.pos].to_u64()
+    st.pos += 1
+    v
+}
+
+fn sw_u16(data: [u8], mut st: SwBits) -> u64 {
+    if st.bit != 0 {
+        st.bit = 0
+        st.pos += 1
+    }
+    if st.pos + 2 > data.len() {
+        st.truncated = true
+        return 0
+    }
+    let v = data[st.pos].to_u64() | (data[st.pos + 1].to_u64() << 8)
+    st.pos += 2
+    v
+}
+
+fn isqrt(n: u64) -> u64 {
+    if n == 0 {
+        return 0
+    }
+    let x = n
+    let y = (x + 1) / 2
+    while y < x {
+        x = y
+        y = (x + n / x) / 2
+    }
+    x
+}
+
+fn dist_floor(dx: i64, dy: i64) -> u64 {
+    let ax = if dx < 0 { -dx } else { dx }
+    let ay = if dy < 0 { -dy } else { dy }
+    let au = ax.to_u64()
+    let bu = ay.to_u64()
+    isqrt(au * au + bu * bu)
+}
+
+fn curve_steps(from_x: i64, from_y: i64, ctl_x: i64, ctl_y: i64, to_x: i64, to_y: i64) -> u64 {
+    let span = dist_floor(to_x - from_x, to_y - from_y) + dist_floor(ctl_x - from_x, ctl_y - from_y)
+    let steps = (span + 4) / 8
+    if steps < 2 {
+        return 2
+    }
+    if steps > 32 {
+        return 32
+    }
+    steps
+}
+
+fn parse_shape(code: u64, body: [u8]) -> ShapeOut {
+    let alpha = code == 32 || code == 83
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let _id = sw_u16(body, mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    let nbits = sw_bits(body, mut st, 5)
+    if st.truncated || nbits > 32 {
+        return shape_bad()
+    }
+    for _ in 0..4 {
+        let _ = sw_signed_i(body, mut st, nbits)
+    }
+    sw_align(mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    let fill_count = sw_u8(body, mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    for _ in 0..fill_count {
+        let kind = sw_u8(body, mut st)
+        if st.truncated {
+            return shape_bad()
+        }
+        if kind != 0 {
+            return shape_bad()
+        }
+        if alpha {
+            for _ in 0..4 {
+                let _ = sw_u8(body, mut st)
+            }
+        } else {
+            for _ in 0..3 {
+                let _ = sw_u8(body, mut st)
+            }
+        }
+    }
+    let line_count = sw_u8(body, mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    for _ in 0..line_count {
+        let _ = sw_u16(body, mut st)
+        if alpha {
+            for _ in 0..4 {
+                let _ = sw_u8(body, mut st)
+            }
+        } else {
+            for _ in 0..3 {
+                let _ = sw_u8(body, mut st)
+            }
+        }
+    }
+    let widths = sw_u8(body, mut st)
+    if st.truncated {
+        return shape_bad()
+    }
+    let fill_bits = widths >> 4
+    let line_bits = widths & 15
+    let loops: u64 = 0
+    let total: u64 = 0
+    let records: u64 = 0
+    let curves: u64 = 0
+    let fill0: i64 = -1
+    let fill1: i64 = -1
+    let line: i64 = -1
+    let cursor_x: i64 = 0
+    let cursor_y: i64 = 0
+    let cur_count: u64 = 0
+    let cur_min_x: i64 = 0
+    let cur_max_x: i64 = 0
+    let cur_min_y: i64 = 0
+    let cur_max_y: i64 = 0
+    let first_min_x: i64 = 0
+    let first_max_x: i64 = 0
+    let first_min_y: i64 = 0
+    let first_max_y: i64 = 0
+    let loop_fill_a: i64 = -1
+    let loop_fill_b: i64 = -1
+    let done = false
+    while !done {
+        let type_flag = sw_bits(body, mut st, 1)
+        if st.truncated {
+            return shape_bad()
+        }
+        if type_flag == 0 {
+            let flags = sw_bits(body, mut st, 5)
+            if st.truncated {
+                return shape_bad()
+            }
+            if flags & 1 != 0 {
+                let nb = sw_bits(body, mut st, 5)
+                let dx = sw_signed_i(body, mut st, nb)
+                let dy = sw_signed_i(body, mut st, nb)
+                cursor_x = dx
+                cursor_y = dy
+                if cur_count >= 3 {
+                    let fill = if fill0 >= 0 { fill0 } else { fill1 }
+                    if loops == 0 {
+                        first_min_x = cur_min_x
+                        first_max_x = cur_max_x
+                        first_min_y = cur_min_y
+                        first_max_y = cur_max_y
+                        loop_fill_a = fill
+                    }
+                    if loops == 1 {
+                        loop_fill_b = fill
+                    }
+                    loops += 1
+                }
+                cur_count = 1
+                total += 1
+                records += 1
+                cur_min_x = cursor_x
+                cur_max_x = cursor_x
+                cur_min_y = cursor_y
+                cur_max_y = cursor_y
+            }
+            if flags & 2 != 0 {
+                fill0 = sw_bits(body, mut st, fill_bits).to_i64() - 1
+            }
+            if flags & 4 != 0 {
+                fill1 = sw_bits(body, mut st, fill_bits).to_i64() - 1
+            }
+            if flags & 8 != 0 {
+                line = sw_bits(body, mut st, line_bits).to_i64() - 1
+            }
+            if flags == 0 {
+                done = true
+            }
+        } else {
+            let straight = sw_bits(body, mut st, 1)
+            let nb = sw_bits(body, mut st, 4) + 2
+            records += 1
+            if straight == 1 {
+                let general = sw_bits(body, mut st, 1)
+                let dx: i64 = 0
+                let dy: i64 = 0
+                if general == 1 {
+                    dx = sw_signed_i(body, mut st, nb)
+                    dy = sw_signed_i(body, mut st, nb)
+                } else {
+                    let vertical = sw_bits(body, mut st, 1)
+                    if vertical == 1 {
+                        dx = 0
+                        dy = sw_signed_i(body, mut st, nb)
+                    } else {
+                        dx = sw_signed_i(body, mut st, nb)
+                        dy = 0
+                    }
+                }
+                cursor_x += dx
+                cursor_y += dy
+                cur_count += 1
+                total += 1
+                if cursor_x < cur_min_x {
+                    cur_min_x = cursor_x
+                }
+                if cursor_x > cur_max_x {
+                    cur_max_x = cursor_x
+                }
+                if cursor_y < cur_min_y {
+                    cur_min_y = cursor_y
+                }
+                if cursor_y > cur_max_y {
+                    cur_max_y = cursor_y
+                }
+            } else {
+                curves += 1
+                let cdx = sw_signed_i(body, mut st, nb)
+                let cdy = sw_signed_i(body, mut st, nb)
+                let ctl_x = cursor_x + cdx
+                let ctl_y = cursor_y + cdy
+                let adx = sw_signed_i(body, mut st, nb)
+                let ady = sw_signed_i(body, mut st, nb)
+                let to_x = ctl_x + adx
+                let to_y = ctl_y + ady
+                let steps = curve_steps(cursor_x, cursor_y, ctl_x, ctl_y, to_x, to_y)
+                cur_count += steps
+                total += steps
+                if cursor_x < cur_min_x {
+                    cur_min_x = cursor_x
+                }
+                if to_x > cur_max_x {
+                    cur_max_x = to_x
+                }
+                if cursor_y < cur_min_y {
+                    cur_min_y = cursor_y
+                }
+                if to_y > cur_max_y {
+                    cur_max_y = to_y
+                }
+                cursor_x = to_x
+                cursor_y = to_y
+            }
+        }
+        if st.truncated {
+            return shape_bad()
+        }
+    }
+    if cur_count >= 3 {
+        let fill = if fill0 >= 0 { fill0 } else { fill1 }
+        if loops == 0 {
+            first_min_x = cur_min_x
+            first_max_x = cur_max_x
+            first_min_y = cur_min_y
+            first_max_y = cur_max_y
+            loop_fill_a = fill
+        }
+        if loops == 1 {
+            loop_fill_b = fill
+        }
+        loops += 1
+    }
+    let _ = line
+    ShapeOut { ok: true, fills: fill_count, loops: loops, points: total, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, records: records, curves: curves }
+}
+
+fn text_check(body: [u8]) -> str {
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let _id = sw_u16(body, mut st)
+    if st.truncated {
+        return "text-unreadable"
+    }
+    let nbits = sw_bits(body, mut st, 5)
+    if st.truncated || nbits > 32 {
+        return "text-unreadable"
+    }
+    for _ in 0..4 {
+        let _ = sw_signed_i(body, mut st, nbits)
+    }
+    sw_align(mut st)
+    let hs = sw_bits(body, mut st, 1)
+    if hs == 1 {
+        let nb = sw_bits(body, mut st, 5)
+        for _ in 0..2 {
+            let _ = sw_signed_i(body, mut st, nb)
+        }
+    }
+    let hr = sw_bits(body, mut st, 1)
+    if hr == 1 {
+        let nb = sw_bits(body, mut st, 5)
+        for _ in 0..2 {
+            let _ = sw_signed_i(body, mut st, nb)
+        }
+    }
+    let nb = sw_bits(body, mut st, 5)
+    for _ in 0..2 {
+        let _ = sw_signed_i(body, mut st, nb)
+    }
+    if st.truncated {
+        return "text-unreadable"
+    }
+    sw_align(mut st)
+    let glyph_bits = sw_u8(body, mut st)
+    let advance_bits = sw_u8(body, mut st)
+    if st.truncated {
+        return "text-unreadable"
+    }
+    if glyph_bits > 32 || advance_bits > 32 {
+        return "text-bit-width-invalid"
+    }
+    ""
 }
 
 fn body_plain(data: [u8]) -> Vec<u8> {
@@ -611,10 +1007,22 @@ fn walk_tags(body: [u8], start: u64) -> TagWalk {
     let text_unreadable: u64 = 0
     let placed_shapes: u64 = 0
     let sprites: u64 = 0
+    let shape_ok = false
+    let shape_fills: u64 = 0
+    let shape_loops: u64 = 0
+    let shape_points: u64 = 0
+    let first_min_x: i64 = 0
+    let first_max_x: i64 = 0
+    let first_min_y: i64 = 0
+    let first_max_y: i64 = 0
+    let loop_fill_a: i64 = -1
+    let loop_fill_b: i64 = -1
+    let shape_records: u64 = 0
+    let shape_curves: u64 = 0
     let done = false
     while !done {
         if pos + 2 > body.len() {
-            return TagWalk { ok: true, code: "", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
+            return TagWalk { ok: true, code: "", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
         }
         let raw = body[pos].to_u64() | (body[pos + 1].to_u64() << 8)
         let code = raw >> 6
@@ -622,14 +1030,14 @@ fn walk_tags(body: [u8], start: u64) -> TagWalk {
         pos += 2
         if length == 63 {
             if pos + 4 > body.len() {
-                return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
+                return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
             }
             length = body[pos].to_u64() | (body[pos + 1].to_u64() << 8) | (body[pos + 2].to_u64() << 16) | (body[pos + 3].to_u64() << 24)
             pos += 4
             long_bytes = length
         }
         if pos + length > body.len() {
-            return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
+            return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
         }
         if code == 0 {
             done = true
@@ -639,9 +1047,29 @@ fn walk_tags(body: [u8], start: u64) -> TagWalk {
             }
             if code == 2 || code == 22 || code == 32 || code == 83 {
                 shapes += 1
+                if !shape_ok {
+                    let sp = parse_shape(code, body[pos..pos + length])
+                    if sp.ok {
+                        shape_ok = true
+                        shape_fills = sp.fills
+                        shape_loops = sp.loops
+                        shape_points = sp.points
+                        first_min_x = sp.first_min_x
+                        first_max_x = sp.first_max_x
+                        first_min_y = sp.first_min_y
+                        first_max_y = sp.first_max_y
+                        loop_fill_a = sp.loop_fill_a
+                        loop_fill_b = sp.loop_fill_b
+                        shape_records = sp.records
+                        shape_curves = sp.curves
+                    }
+                }
             }
             if code == 11 || code == 33 {
-                text_unreadable += 1
+                let tc = text_check(body[pos..pos + length])
+                if tc != "" {
+                    text_unreadable += 1
+                }
             }
             if code == 39 {
                 sprites += 1
@@ -655,12 +1083,12 @@ fn walk_tags(body: [u8], start: u64) -> TagWalk {
             }
             let err = check_tag(code, body[pos..pos + length])
             if err != "" {
-                return TagWalk { ok: false, code: err.clone(), frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
+                return TagWalk { ok: false, code: err.clone(), frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
             }
             pos += length
         }
     }
-    TagWalk { ok: true, code: "", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
+    TagWalk { ok: true, code: "", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites, shape_ok: shape_ok, shape_fills: shape_fills, shape_loops: shape_loops, shape_points: shape_points, first_min_x: first_min_x, first_max_x: first_max_x, first_min_y: first_min_y, first_max_y: first_max_y, loop_fill_a: loop_fill_a, loop_fill_b: loop_fill_b, shape_records: shape_records, shape_curves: shape_curves }
 }
 
 fn swf_open(data: [u8]) -> SwMovie {
@@ -744,6 +1172,18 @@ fn swf_open(data: [u8]) -> SwMovie {
         text_unreadable: tw.text_unreadable,
         placed_shapes: tw.placed_shapes,
         sprites: tw.sprites,
+        shape_ok: tw.shape_ok,
+        shape_fills: tw.shape_fills,
+        shape_loops: tw.shape_loops,
+        shape_points: tw.shape_points,
+        first_min_x: tw.first_min_x,
+        first_max_x: tw.first_max_x,
+        first_min_y: tw.first_min_y,
+        first_max_y: tw.first_max_y,
+        loop_fill_a: tw.loop_fill_a,
+        loop_fill_b: tw.loop_fill_b,
+        shape_records: tw.shape_records,
+        shape_curves: tw.shape_curves,
     }
 }
 
@@ -1110,6 +1550,19 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     out.push("${status(s31)}      swf-cws-std-output-too-large-is-named          ${lib_oom} answers ${limkind.kind}\n")
     out.push("${status(s32)}      swf-cws-std-block-limit-is-named               ${lib_block} at max_blocks=0\n")
     out.push("${status(s33)}      swf-cws-std-unsupported-dictionary-is-named    ${lib_dict} answers ${pdk.kind}\n")
+    let curved = swf_open(WITH_CURVE_FWS)
+    let text_tr = text_check(TEXT_TRUNC_BODY)
+    let text_bits = text_check(TEXT_BITS_BODY)
+    let s34 = plain.ok && plain.shape_fills == 1 && plain.shape_loops == 2
+    let s35 = plain.ok && plain.loop_fill_a == plain.loop_fill_b && plain.loop_fill_a >= 0
+    let s36 = curved.ok && curved.shape_points > 20
+    let s37 = text_tr == "text-unreadable"
+    let s38 = text_bits == "text-bit-width-invalid"
+    out.push("${status(s34)}      shape-parses-one-fill-and-two-loops            ${plain.shape_fills} fill(s), ${plain.shape_loops} loop(s), ${plain.shape_points} points, first loop Some(\"x ${plain.first_min_x}..${plain.first_max_x} y ${plain.first_min_y}..${plain.first_max_y}\")\n")
+    out.push("${status(s35)}      both-loops-take-the-same-fill                  [Some(${plain.loop_fill_a}), Some(${plain.loop_fill_b})], and style 0 is the first style\n")
+    out.push("${status(s36)}      curved-edge-flattens                           ${curved.shape_points} points from ${curved.shape_records} records, two of them curves\n")
+    out.push("${status(s37)}      text-unreadable-is-refused                     Some(\"text-unreadable\")\n")
+    out.push("${status(s38)}      text-bit-width-invalid-is-refused              Some(\"text-bit-width-invalid\")\n")
     std.sys.Stdio.write_out(out)?
     0
 }
