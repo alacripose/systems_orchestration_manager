@@ -512,7 +512,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 72] = [
+      const VERBS: [&str; 73] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -541,6 +541,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "server",
     "install",
     "recover",
+    "doctor",
     "scope",
     "agents-mark",
     "register-digest",
@@ -1040,6 +1041,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("issue-comment-check", &["--store", "--repo", "--issue", "--body", "--ticket", "--step", "--claim-token", "--comment-id", "--url"]),
     ("install", &["--source", "--target", "--ticket", "--proof", "--expect-digest"]),
     ("recover", &["--target", "--ticket", "--proof"]),
+    ("doctor", &["--target", "--ticket"]),
     ("list", &["--path", "--ticket", "--raw"]),
     ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
     ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
@@ -1799,6 +1801,25 @@ fn main() {
                 }
             }
             let answer = verbs::install(&source, &target, &ticket, &proof, &expect_digest);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("doctor") => {
+            let mut target = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--target" => target = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("doctor: unknown option {other}");
+                        eprintln!("usage: devkit-example doctor --target <path> --ticket <id>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = verbs::doctor(&target, &ticket);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }

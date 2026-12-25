@@ -141,3 +141,22 @@ A cut after the first rename leaves the target absent and the old bytes in `<tar
 A finished swap leaves the new door at the target and the stale backup beside it. The same route reports the stale copy and leaves the new door alone.
 
 The rehearsal receipts live in the `probes` folder for this ticket. The route restored a cut copy to `blake3:d96e3afe…` from the old door. The live door stayed at `blake3:d96e3afe…` and the swap still waits on the word from Ala.
+
+## Nine: read-only doctor check
+
+The `doctor` route takes one target path and a ticket. It changes nothing on disk. It reports whether the target and `.previous` backup are present.
+
+It gives each digest and the live door digest. It names the action `recover` would take for that state.
+
+Run `doctor --target <path> --ticket <id>` before any `recover` or `install` call. Run it after a cut or a finished swap to read the state first.
+
+| Doctor answer | Meaning |
+| --- | --- |
+| `restored-from-backup` | The target is absent and the backup is present. |
+| `stale-backup-left` | The target and backup are both present. |
+| `clean-noop` | The target is present and the backup is absent. |
+| `recover-source-absent` | The target and backup are both absent. |
+
+The route names each refusal. A missing ticket gives `doctor-ticket-missing`. A path outside the office root gives `doctor-target-out-of-scope`.
+
+A path that is not a readable file gives `doctor-path-unreachable`.

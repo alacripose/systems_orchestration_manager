@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 0,
+  "held": true,
+  "program": "candidate-devkit-example.exe",
+  "refusal": null,
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"action\": \"stale-backup-left\",\n  \"backup_digest\": \"blake3:d716e778b942dd69c4d6fb5b206c918236ef8234136ea34f5218faae76df6578\",\n  \"backup_path\": \"F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-finished/orchestration-devkit/target/release/door-throwaway.bin.previous\",\n  \"backup_present\": true,\n  \"changed\": false,\n  \"detail\": \"the target is present and the backup is stale; the target stayed untouched\",\n  \"held\": true,\n  \"live_door_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n  \"read_only\": true,\n  \"recover_held\": true,\n  \"recover_would_return\": \"stale-backup-left\",\n  \"refusal\": null,\n  \"route\": \"doctor\",\n  \"target\": \"F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-finished/orchestration-devkit/target/release/door-throwaway.bin\",\n  \"target_digest\": \"blake3:7b7bd3ed9a280d89bd230d8342b283fb80ce34bfa790757e3af05418c24f27dc\",\n  \"target_present\": true\n}\n",
+  "stdout_digest": "blake3:5901bcd5c176a864ce09a42616636150d2d4634e94dee332e2d41ec413cad076",
+  "ticket": "T-RUAN-0077 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

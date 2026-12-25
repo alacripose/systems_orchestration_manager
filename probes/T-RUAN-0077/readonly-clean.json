@@ -1,0 +1,11 @@
+{
+  "state": "clean",
+  "target": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-clean/orchestration-devkit/target/release/door-throwaway.bin",
+  "backup": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-clean/orchestration-devkit/target/release/door-throwaway.bin.previous",
+  "target_before": "blake3:56ddd3429ebef499a39e334c1f63c4d3d48363a1beb3864019dc79cb8ea2ea76",
+  "target_after": "blake3:56ddd3429ebef499a39e334c1f63c4d3d48363a1beb3864019dc79cb8ea2ea76",
+  "backup_before": "absent",
+  "backup_after": "absent",
+  "target_unchanged": true,
+  "backup_unchanged": true
+}
