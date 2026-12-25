@@ -1,0 +1,11 @@
+{
+  "code": "git-commit-failed",
+  "detail": "}   ]     }",
+  "exit": 1,
+  "held": false,
+  "refusal": "git-commit-failed",
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "staged": 35,
+  "stderr": "prose-checker-common: F:/Documents/systems_orchestration_manager/.git\nprose-checker-script: /mnt/f/Documents/systems_orchestration_manager/tools/prose_check.py\n{\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate\": \"/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py\",\n  \"sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"prose_files\": 3,\n  \"prose_strings\": 73,\n  \"unreadable\": [],\n  \"findings\": 1,\n  \"state\": \"refused\",\n  \"sample\": [\n    {\n      \"file\": \"probes/T-RUAN-0072/issue-body.md\",\n      \"line\": 3,\n      \"rule\": \"number-unsourced\",\n      \"text\": \"171\"\n    }\n  ]\n}\n",
+  "stdout": ""
+}

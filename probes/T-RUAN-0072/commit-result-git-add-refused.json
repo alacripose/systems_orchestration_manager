@@ -1,0 +1,9 @@
+{
+  "code": "git-add-failed",
+  "detail": "fatal: pathspec 'probes/T-RUAN-0072/commit-result-refused.json' did not match any files",
+  "exit": 128,
+  "held": false,
+  "refusal": "git-add-failed",
+  "stderr": "fatal: pathspec 'probes/T-RUAN-0072/commit-result-refused.json' did not match any files\n",
+  "stdout": ""
+}

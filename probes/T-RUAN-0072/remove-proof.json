@@ -1,0 +1,12 @@
+{
+  "claim": "remove-list|blake3:f6d96bc048f443c177bf510c3262f4a36aef0f4292710f3c6dbb24d2493f5637|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\probes\\T-RUAN-0072\\issue-body.md=blake3:9b98cee061a38eced44aa7544dcb7ed061bc499c37cda1ca9d57c8ff5ae029fb|T-RUAN-0072 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "digest": "6390b7e0d54599a60b831f009f2da5aa1d67a3cb5508dcd564188b1623bf46bf",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "4717f93645db46ea913d73b3f0dbf53c17f91568b42e9490c48741c5593bd5affa88464b7c6e90a2fa2820af94acafe45fa40f58ef1c1d787340f6290db2cf04",
+    "bcfa380ad0846bff3e3c6326b8016da1b16ad73814fc7496a3d9214f07ec0b6c87be6693a880c77c1c773fb62ec629ff5fc20cc7771cfa5269904969b27d360f"
+  ]
+}

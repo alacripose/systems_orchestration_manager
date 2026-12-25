@@ -1,0 +1,20 @@
+{
+  "count": 1,
+  "held": true,
+  "list": "probes/T-RUAN-0072/remove-list.txt",
+  "list_digest": "blake3:f6d96bc048f443c177bf510c3262f4a36aef0f4292710f3c6dbb24d2493f5637",
+  "receipt": {
+    "claim": "remove-list|blake3:f6d96bc048f443c177bf510c3262f4a36aef0f4292710f3c6dbb24d2493f5637|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\probes\\T-RUAN-0072\\issue-body.md=blake3:9b98cee061a38eced44aa7544dcb7ed061bc499c37cda1ca9d57c8ff5ae029fb|T-RUAN-0072 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "6390b7e0d54599a60b831f009f2da5aa1d67a3cb5508dcd564188b1623bf46bf signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "removed": [
+    {
+      "bytes": 371,
+      "digest": "blake3:9b98cee061a38eced44aa7544dcb7ed061bc499c37cda1ca9d57c8ff5ae029fb",
+      "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\probes\\T-RUAN-0072\\issue-body.md"
+    }
+  ],
+  "ticket": "T-RUAN-0072 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}
