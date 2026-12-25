@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:e8adf8bccff3407763653aaf52309293c3d25d63cfab7b0ff5b10a91f1cda38b"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:f1e043d5fe7b70a262d84df475c1b1027162f228a9999d46e749bb54ba878536|T-RUAN-0082 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 5af753b] T-RUAN-0082 Keep the commit receipt on branch\n 1 file changed, 25 insertions(+)\n create mode 100644 probes/T-RUAN-0082/commit-result-docs.json",
+    "stdout_digest": "blake3:abb15119ede7ff5ca7431533e45544bad287ae1b1165243ead5399ba4dd96f60"
+  },
+  "head": "5af753b9cc119e568f08f9d018b8e7513e59d8b1",
+  "held": true,
+  "message_digest": "blake3:f1e043d5fe7b70a262d84df475c1b1027162f228a9999d46e749bb54ba878536",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 1,
+  "ticket": "T-RUAN-0082 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "5094770e6b9a0ae059e816da118ba21bd7131d175cd45f456ab4541ce79a3dde signed by 2 distinct keys"
+}
