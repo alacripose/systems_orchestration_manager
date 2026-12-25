@@ -459,3 +459,39 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | load `duplicate_definition` for `DIST_BASE` and `DIST_EXTRA` once, Marlowe and Oriel `lifestream-not-answering` |
+
+
+## Dynamic Huffman block encoder (2026-12-25)
+
+T-HESPER-0022 extends `lives/hesper/tree/blood/inflate/main.blood` to `128498` bytes, digest `blake3:5add06ec3f2843af2ea4d3304c74b5ba7af06535aef8d1c3e0690c9041be209a`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `608256` bytes, digest `blake3:a558b10df1bc808574e520ea9a0e6f631ab2b3ccb93629de6b6315bc0497adf4`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all seventy-one rows, exit 0. The capture `probes/T-HESPER-0022/blood-run-capture.txt` is `9095` bytes, digest `blake3:2f8de4eb5b5a8887ea0a8b12e8e558dfd9da34206a9d510fd9ce836564379fdd`. Every row starts `held`. The first sixty-three rows are unchanged. The eight new rows are:
+
+`held dynamic-block-header-reads-bfinal1-btype2 header bfinal 1 btype 2, first byte 125, low three bits 5, zlib header 120 1 mod 31 0`
+
+`held dynamic-header-fields-and-code-limits hlit 15 lit 272 expect 272, hdist 4 dist 5 expect 5, hclen 14 codes 18 expect 18, max lit 3 dist 1 cl 3`
+
+`held dynamic-repeat-codes-16-17-18 repeat 16 1, repeat 17 1, repeat 18 4, fixture decoded 35 of 35 bytes equal true`
+
+`held dynamic-single-symbol-distance-code used distance symbol 4 length 1, unused dummy symbol 0 length 1, max lengths lit 3 dist 1 cl 3`
+
+`held dynamic-length-distance-pair-decodes-run length 30 symbol 271 extra 3 x2 bits, distance 5 symbol 4 extra 0 x1 bits, decoded 35 of 35 bytes equal true`
+
+`held dynamic-frame-decodes-and-is-smaller dynamic 153625 zlib bytes < stored 307471 zlib bytes for same raw, png 153682 < stored png 307528, run 258 at raw 9 distance 4, sha256 c60050aaadefdccd2c8d1670a951ef6e8d68837b3da59b6257ada32eea39631a, decoded 307200 of 307200 bytes, pixel [220, 60, 60, 255] at 100,100, filters 0/2/235/0/3`
+
+`held dynamic-png-file-written-and-opens 153682 bytes, sha256 c60050aaadefdccd2c8d1670a951ef6e8d68837b3da59b6257ada32eea39631a, signature true, crc true, 320x240 decoded, 307200 of 307200 bytes equal, pixel [220, 60, 60, 255] at 100,100`
+
+`held dynamic-stream-smaller-than-stored-block RUN_DATA 27 < stored 46 bytes, frame 153625 < stored 307471 bytes`
+
+The dynamic block writes BFINAL 1, BTYPE 2 least significant bit first with HLIT, HDIST and HCLEN header fields and code length code lengths in the fixed order. The code length code is canonical from its lengths and encodes the literal and distance code lengths with repeat codes 16, 17 and 18. extra bits go least significant bit first and code bits go most significant bit first. Every code length is at most 7 bits. A one-symbol distance code gets a length 1 dummy code not used. The fixture header reads HLIT 15, HDIST 4 and HCLEN 14 and uses repeat 16 once, repeat 17 once and repeat 18 four times. The fixture pair uses length 30 symbol 271 and distance 5 symbol 4 and decodes to all 35 bytes. The real file `probes/T-HESPER-0022/cell-frame-dynamic.png` is `153682` bytes, BLAKE3 `blake3:f38f00cbdd631e399ece48f6cd4c544b672fd77db58e6059565db8c251068cfb`, SHA-256 `c60050aaadefdccd2c8d1670a951ef6e8d68837b3da59b6257ada32eea39631a`. The dynamic zlib stream is 153625 bytes beside 307471 bytes for the same raw rows as a stored block, and the dynamic PNG is 153682 bytes beside 307528 bytes for the stored file. The independent spec decoder `probes/T-HESPER-0022/verify-dynamic.js` reads the dynamic stream without zlib and agrees with the Blood decoder on the raw bytes and pixels.
+
+Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-dynamic.jsonl` records the head. Ticket bodies do not carry the pushed head. The rotation and fixed Huffman authority rows were carried on `life/hesper` at hit `3528c74962791ee9a862f46bc572a8ca65288b51` before this slice started. Refusals this turn: the opening ticket draft prove-write refused `ticket-window-absent` once because the draft had no clause 17 table. Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
+
+| Item | Value |
+|---|---|
+| Ticket for the dynamic Huffman slice | `T-HESPER-0022` |
+| Code commit | `PENDING` |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-dynamic.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | ticket-window-absent once on the opening draft, Marlowe and Oriel `lifestream-not-answering` |
