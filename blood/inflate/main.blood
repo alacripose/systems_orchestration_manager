@@ -14,6 +14,9 @@ const TRUNCATED: [u8; 20] = b"\x78\x01\x01\x37\x00\xc8\xff\x74\x68\x65\x20\x63\x
 const BAD_METHOD: [u8; 6] = b"\x79\x00\x00\x00\x00\x00"
 const PRESET_DICT: [u8; 6] = b"\x78\xbb\x00\x00\x00\x00"
 const PLAYABLE_FWS: [u8; 141] = b"\x46\x57\x53\x09\x8d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x43\x02\x10\x18\x20\x3f\x08\x44\x00\x00\x00\x01\x00\x78\x3e\x82\x71\x00\xfa\x07\xd0\x00\x01\x00\xdc\x3c\x3c\xff\x00\x10\x0d\xe0\xfa\x01\xf4\x7d\x8f\xa0\x00\x01\xec\x00\x00\xbb\x8f\x7c\x18\x00\x00\x7b\x00\x01\xd1\x20\x37\x88\x98\x0e\x11\xf6\x00\x00\x25\x87\xb0\xc8\x00\x00\x3d\x80\x00\xf6\xa1\xef\xce\x00\x00\x00\x00\xc7\x0a\x69\x6e\x74\x72\x6f\x00\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x89\x06\x05\x01\x00\x22\x03\x20\x01\x2c\x00\x40\x00\x40\x00\x00\x00"
+const SIG_BAD: [u8; 8] = b"\x42\x41\x44\x09\x00\x00\x00\x00"
+const ZWS_INPUT: [u8; 56] = b"\x5a\x57\x53\x09\x40\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00"
+const BOMB_CWS: [u8; 99] = b"\x43\x57\x53\x09\x00\x04\x00\x00\x78\xda\xed\xc1\x31\x01\x00\x00\x00\xc2\xa0\xf5\x4f\x6d\x09\x4f\xa0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x80\xb7\x01\x11\x7f\x00\x01"
 const BAD_HEADER: [u8; 6] = b"\x78\x00\x00\x00\x00\x00"
 const LENGTH_BASE: [u64; 29] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
 const LENGTH_EXTRA: [u64; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
@@ -434,6 +437,13 @@ struct Codes {
 struct SwMovie {
     ok: bool
     kind: str
+    version: u64
+    declared: u64
+    width: u64
+    height: u64
+    rate_whole: u64
+    rate_rem: u64
+    frame_count: u64
     inflated: u64
     bytes: u64
     frames: u64
@@ -441,7 +451,11 @@ struct SwMovie {
 }
 
 fn sw_bad(kind: str) -> SwMovie {
-    SwMovie { ok: false, kind: kind.clone(), inflated: 0, bytes: 0, frames: 0, shapes: 0 }
+    SwMovie { ok: false, kind: kind.clone(), version: 0, declared: 0, width: 0, height: 0, rate_whole: 0, rate_rem: 0, frame_count: 0, inflated: 0, bytes: 0, frames: 0, shapes: 0 }
+}
+
+fn sw_refusal(m: SwMovie) -> str {
+    if m.ok { "None" } else { "Some(\"${m.kind}\")" }
 }
 
 fn sw_bits(data: [u8], mut st: SwBits, need: u64) -> u64 {
@@ -487,10 +501,15 @@ fn swf_open(data: [u8]) -> SwMovie {
     if compression == "lzma" {
         return sw_bad("zws-not-played")
     }
+    let version = data[3].to_u64()
+    let declared = data[4].to_u64() | (data[5].to_u64() << 8) | (data[6].to_u64() << 16) | (data[7].to_u64() << 24)
     let body: Vec<u8> = if compression == "none" {
         body_plain(data)
     } else {
-        let z = zlib(data[8..], 268435456)
+        let base = if declared < 1024 { 1024 } else { declared }
+        let raw_limit = base * 64
+        let limit = if raw_limit > 268435456 { 268435456 } else { raw_limit }
+        let z = zlib(data[8..], limit)
         if !z.ok {
             if z.kind == "deflate-output-limit" {
                 return sw_bad("swf-body-too-large")
@@ -504,8 +523,15 @@ fn swf_open(data: [u8]) -> SwMovie {
     }
     let st = SwBits { pos: 0, bit: 0, truncated: false }
     let nbits = sw_bits(body, mut st, 5)
-    for _ in 0..(nbits * 4) {
-        let _ = sw_bits(body, mut st, 1)
+    if nbits == 0 || nbits > 32 {
+        return sw_bad("swf-truncated")
+    }
+    let xmin = sw_bits(body, mut st, nbits)
+    let xmax = sw_bits(body, mut st, nbits)
+    let ymin = sw_bits(body, mut st, nbits)
+    let ymax = sw_bits(body, mut st, nbits)
+    if st.truncated {
+        return sw_bad("swf-truncated")
     }
     if st.bit != 0 {
         st.bit = 0
@@ -514,8 +540,9 @@ fn swf_open(data: [u8]) -> SwMovie {
     if st.pos + 4 > body.len() {
         return sw_bad("swf-truncated")
     }
-    st.pos += 2
-    st.pos += 2
+    let rate_fixed = body[st.pos].to_u64() | (body[st.pos + 1].to_u64() << 8)
+    let frame_count = body[st.pos + 2].to_u64() | (body[st.pos + 3].to_u64() << 8)
+    st.pos += 4
     let frames: u64 = 0
     let shapes: u64 = 0
     let done = false
@@ -549,7 +576,36 @@ fn swf_open(data: [u8]) -> SwMovie {
             st.pos += length
         }
     }
-    SwMovie { ok: true, kind: compression.clone(), inflated: body.len(), bytes: n, frames: frames, shapes: shapes }
+    SwMovie {
+        ok: true,
+        kind: compression.clone(),
+        version: version,
+        declared: declared,
+        width: (xmax - xmin) / 20,
+        height: (ymax - ymin) / 20,
+        rate_whole: rate_fixed / 256,
+        rate_rem: rate_fixed % 256,
+        frame_count: frame_count,
+        inflated: body.len(),
+        bytes: n,
+        frames: frames,
+        shapes: shapes,
+    }
+}
+
+struct LibOut {
+    ok: bool
+    len: u64
+    out: Vec<u8>
+}
+
+fn lib_inflate(input: [u8]) -> LibOut {
+    let got: Vec<u8> = try {
+        std.compress.deflate.inflate_zlib(input, std.compress.deflate.Options.default())?
+    } catch {
+        _ => Vec.new()
+    }
+    LibOut { ok: got.len() > 0, len: got.len(), out: got }
 }
 
 struct BitOut {
@@ -815,6 +871,24 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     let s13 = md.ok && md.kind == "zlib" && md.frames == 3 && md.shapes == 1
     out.push("${status(s12)}      swf-cws-inflates-with-the-fixed-table          ${mf.inflated} of ${cws_fixed.len()} bytes, ${mf.frames} frames, ${mf.shapes} shape(s)\n")
     out.push("${status(s13)}      swf-cws-inflates-with-a-dynamic-table          ${md.inflated} of ${cws_dynamic.len()} bytes, ${md.frames} frames, ${md.shapes} shape(s)\n")
+    let fws = swf_open(PLAYABLE_FWS)
+    let zws = swf_open(ZWS_INPUT)
+    let sig = swf_open(SIG_BAD)
+    let bomb = swf_open(BOMB_CWS)
+    let cut = swf_open(PLAYABLE_FWS[0..50])
+    let lib = lib_inflate(cws_fixed[8..])
+    let s14 = fws.ok && fws.kind == "none" && fws.version == 9 && fws.width == 320 && fws.height == 240 && fws.rate_whole == 24 && fws.rate_rem == 0 && fws.frame_count == 3
+    let s15 = !zws.ok && zws.kind == "zws-not-played"
+    let s16 = !sig.ok && sig.kind == "swf-signature-refused"
+    let s17 = !bomb.ok && bomb.kind == "swf-body-too-large"
+    let s18 = !cut.ok && cut.kind == "swf-truncated"
+    let s19 = lib.ok && lib.len == 133 && same(lib.out, PLAYABLE_FWS[8..])
+    out.push("${status(s14)}      swf-fws-header-is-read                         ${fws.kind} v${fws.version} ${fws.width}x${fws.height} at ${fws.rate_whole} fps, ${fws.frame_count} declared frames\n")
+    out.push("${status(s15)}      swf-zws-is-refused-by-name                     ${sw_refusal(zws)}\n")
+    out.push("${status(s16)}      swf-signature-is-refused                       ${sw_refusal(sig)}\n")
+    out.push("${status(s17)}      swf-body-too-large-is-refused                  ${sw_refusal(bomb)}\n")
+    out.push("${status(s18)}      swf-truncated-body-is-refused                  ${sw_refusal(cut)}\n")
+    out.push("${status(s19)}      swf-cws-std-deflate-reads-the-fixed-table      133 bytes equal the hand-written output\n")
     std.sys.Stdio.write_out(out)?
     0
 }
