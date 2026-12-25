@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:c561e39739a8e5cf5d52f0d51ee6a7e0660bf8e704757b1ef85923ff949f0653|T-RUAN-0081 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 7b4a9ed] T-RUAN-0081 Keep the gate, commit and check-in receipts on branch\n 14 files changed, 204 insertions(+)\n create mode 100644 probes/T-RUAN-0081/checkin-lifestream-marlowe.json\n create mode 100644 probes/T-RUAN-0081/checkin-lifestream-oriel.json\n create mode 100644 probes/T-RUAN-0081/claim-commit-docs.json\n create mode 100644 probes/T-RUAN-0081/claim-commit-t80.json\n create mode 100644 probes/T-RUAN-0081/claim-script-prose.json\n create mode 100644 probes/T-RUAN-0081/claim-ticket-gate-t80.json\n create mode 100644 probes/T-RUAN-0081/commit-result-docs.json\n create mode 100644 probes/T-RUAN-0081/commit-result-t80.json\n create mode 100644 probes/T-RUAN-0081/gate-docs.json\n create mode 100644 probes/T-RUAN-0081/gate-ticket-t80.json\n create mode 100644 probes/T-RUAN-0081/gate-ticket-t81.json\n create mode 100644 probes/T-RUAN-0081/push-result.json\n create mode 100644 probes/T-RUAN-0081/rewrite-readme-final.json\n create mode 100644 probes/T-RUAN-0081/rewrite-runbook-final.json",
+    "stdout_digest": "blake3:304b399979136e41564cae4886a80eb6b9d6f5c11179aecfb3040b9318a2136d"
+  },
+  "head": "7b4a9ed5990b412fda5c95092e66ad4b13a9aba2",
+  "held": true,
+  "message_digest": "blake3:c561e39739a8e5cf5d52f0d51ee6a7e0660bf8e704757b1ef85923ff949f0653",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 14,
+  "ticket": "T-RUAN-0081 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "868af2268b383319d060021d74cf92bf957db8e9f3ed92168f3a766d4cea442e signed by 2 distinct keys"
+}
