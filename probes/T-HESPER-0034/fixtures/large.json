@@ -1,0 +1,2011 @@
+{
+  "role": "large edge",
+  "rule": "max swing",
+  "metric": "tail_swing",
+  "candidates": 500,
+  "chosen": [
+    "c499"
+  ],
+  "all_candidates": [
+    {
+      "clip": "c0",
+      "swing": 0
+    },
+    {
+      "clip": "c1",
+      "swing": 0.1
+    },
+    {
+      "clip": "c2",
+      "swing": 0.2
+    },
+    {
+      "clip": "c3",
+      "swing": 0.3
+    },
+    {
+      "clip": "c4",
+      "swing": 0.4
+    },
+    {
+      "clip": "c5",
+      "swing": 0.5
+    },
+    {
+      "clip": "c6",
+      "swing": 0.6
+    },
+    {
+      "clip": "c7",
+      "swing": 0.7
+    },
+    {
+      "clip": "c8",
+      "swing": 0.8
+    },
+    {
+      "clip": "c9",
+      "swing": 0.9
+    },
+    {
+      "clip": "c10",
+      "swing": 1
+    },
+    {
+      "clip": "c11",
+      "swing": 1.1
+    },
+    {
+      "clip": "c12",
+      "swing": 1.2
+    },
+    {
+      "clip": "c13",
+      "swing": 1.3
+    },
+    {
+      "clip": "c14",
+      "swing": 1.4
+    },
+    {
+      "clip": "c15",
+      "swing": 1.5
+    },
+    {
+      "clip": "c16",
+      "swing": 1.6
+    },
+    {
+      "clip": "c17",
+      "swing": 1.7
+    },
+    {
+      "clip": "c18",
+      "swing": 1.8
+    },
+    {
+      "clip": "c19",
+      "swing": 1.9
+    },
+    {
+      "clip": "c20",
+      "swing": 2
+    },
+    {
+      "clip": "c21",
+      "swing": 2.1
+    },
+    {
+      "clip": "c22",
+      "swing": 2.2
+    },
+    {
+      "clip": "c23",
+      "swing": 2.3
+    },
+    {
+      "clip": "c24",
+      "swing": 2.4
+    },
+    {
+      "clip": "c25",
+      "swing": 2.5
+    },
+    {
+      "clip": "c26",
+      "swing": 2.6
+    },
+    {
+      "clip": "c27",
+      "swing": 2.7
+    },
+    {
+      "clip": "c28",
+      "swing": 2.8
+    },
+    {
+      "clip": "c29",
+      "swing": 2.9
+    },
+    {
+      "clip": "c30",
+      "swing": 3
+    },
+    {
+      "clip": "c31",
+      "swing": 3.1
+    },
+    {
+      "clip": "c32",
+      "swing": 3.2
+    },
+    {
+      "clip": "c33",
+      "swing": 3.3
+    },
+    {
+      "clip": "c34",
+      "swing": 3.4
+    },
+    {
+      "clip": "c35",
+      "swing": 3.5
+    },
+    {
+      "clip": "c36",
+      "swing": 3.6
+    },
+    {
+      "clip": "c37",
+      "swing": 3.7
+    },
+    {
+      "clip": "c38",
+      "swing": 3.8
+    },
+    {
+      "clip": "c39",
+      "swing": 3.9
+    },
+    {
+      "clip": "c40",
+      "swing": 4
+    },
+    {
+      "clip": "c41",
+      "swing": 4.1
+    },
+    {
+      "clip": "c42",
+      "swing": 4.2
+    },
+    {
+      "clip": "c43",
+      "swing": 4.3
+    },
+    {
+      "clip": "c44",
+      "swing": 4.4
+    },
+    {
+      "clip": "c45",
+      "swing": 4.5
+    },
+    {
+      "clip": "c46",
+      "swing": 4.6
+    },
+    {
+      "clip": "c47",
+      "swing": 4.7
+    },
+    {
+      "clip": "c48",
+      "swing": 4.8
+    },
+    {
+      "clip": "c49",
+      "swing": 4.9
+    },
+    {
+      "clip": "c50",
+      "swing": 5
+    },
+    {
+      "clip": "c51",
+      "swing": 5.1
+    },
+    {
+      "clip": "c52",
+      "swing": 5.2
+    },
+    {
+      "clip": "c53",
+      "swing": 5.3
+    },
+    {
+      "clip": "c54",
+      "swing": 5.4
+    },
+    {
+      "clip": "c55",
+      "swing": 5.5
+    },
+    {
+      "clip": "c56",
+      "swing": 5.6
+    },
+    {
+      "clip": "c57",
+      "swing": 5.7
+    },
+    {
+      "clip": "c58",
+      "swing": 5.8
+    },
+    {
+      "clip": "c59",
+      "swing": 5.9
+    },
+    {
+      "clip": "c60",
+      "swing": 6
+    },
+    {
+      "clip": "c61",
+      "swing": 6.1
+    },
+    {
+      "clip": "c62",
+      "swing": 6.2
+    },
+    {
+      "clip": "c63",
+      "swing": 6.3
+    },
+    {
+      "clip": "c64",
+      "swing": 6.4
+    },
+    {
+      "clip": "c65",
+      "swing": 6.5
+    },
+    {
+      "clip": "c66",
+      "swing": 6.6
+    },
+    {
+      "clip": "c67",
+      "swing": 6.7
+    },
+    {
+      "clip": "c68",
+      "swing": 6.8
+    },
+    {
+      "clip": "c69",
+      "swing": 6.9
+    },
+    {
+      "clip": "c70",
+      "swing": 7
+    },
+    {
+      "clip": "c71",
+      "swing": 7.1
+    },
+    {
+      "clip": "c72",
+      "swing": 7.2
+    },
+    {
+      "clip": "c73",
+      "swing": 7.3
+    },
+    {
+      "clip": "c74",
+      "swing": 7.4
+    },
+    {
+      "clip": "c75",
+      "swing": 7.5
+    },
+    {
+      "clip": "c76",
+      "swing": 7.6
+    },
+    {
+      "clip": "c77",
+      "swing": 7.7
+    },
+    {
+      "clip": "c78",
+      "swing": 7.8
+    },
+    {
+      "clip": "c79",
+      "swing": 7.9
+    },
+    {
+      "clip": "c80",
+      "swing": 8
+    },
+    {
+      "clip": "c81",
+      "swing": 8.1
+    },
+    {
+      "clip": "c82",
+      "swing": 8.2
+    },
+    {
+      "clip": "c83",
+      "swing": 8.3
+    },
+    {
+      "clip": "c84",
+      "swing": 8.4
+    },
+    {
+      "clip": "c85",
+      "swing": 8.5
+    },
+    {
+      "clip": "c86",
+      "swing": 8.6
+    },
+    {
+      "clip": "c87",
+      "swing": 8.7
+    },
+    {
+      "clip": "c88",
+      "swing": 8.8
+    },
+    {
+      "clip": "c89",
+      "swing": 8.9
+    },
+    {
+      "clip": "c90",
+      "swing": 9
+    },
+    {
+      "clip": "c91",
+      "swing": 9.1
+    },
+    {
+      "clip": "c92",
+      "swing": 9.2
+    },
+    {
+      "clip": "c93",
+      "swing": 9.3
+    },
+    {
+      "clip": "c94",
+      "swing": 9.4
+    },
+    {
+      "clip": "c95",
+      "swing": 9.5
+    },
+    {
+      "clip": "c96",
+      "swing": 9.6
+    },
+    {
+      "clip": "c97",
+      "swing": 9.7
+    },
+    {
+      "clip": "c98",
+      "swing": 9.8
+    },
+    {
+      "clip": "c99",
+      "swing": 9.9
+    },
+    {
+      "clip": "c100",
+      "swing": 10
+    },
+    {
+      "clip": "c101",
+      "swing": 10.1
+    },
+    {
+      "clip": "c102",
+      "swing": 10.2
+    },
+    {
+      "clip": "c103",
+      "swing": 10.3
+    },
+    {
+      "clip": "c104",
+      "swing": 10.4
+    },
+    {
+      "clip": "c105",
+      "swing": 10.5
+    },
+    {
+      "clip": "c106",
+      "swing": 10.6
+    },
+    {
+      "clip": "c107",
+      "swing": 10.7
+    },
+    {
+      "clip": "c108",
+      "swing": 10.8
+    },
+    {
+      "clip": "c109",
+      "swing": 10.9
+    },
+    {
+      "clip": "c110",
+      "swing": 11
+    },
+    {
+      "clip": "c111",
+      "swing": 11.1
+    },
+    {
+      "clip": "c112",
+      "swing": 11.2
+    },
+    {
+      "clip": "c113",
+      "swing": 11.3
+    },
+    {
+      "clip": "c114",
+      "swing": 11.4
+    },
+    {
+      "clip": "c115",
+      "swing": 11.5
+    },
+    {
+      "clip": "c116",
+      "swing": 11.6
+    },
+    {
+      "clip": "c117",
+      "swing": 11.7
+    },
+    {
+      "clip": "c118",
+      "swing": 11.8
+    },
+    {
+      "clip": "c119",
+      "swing": 11.9
+    },
+    {
+      "clip": "c120",
+      "swing": 12
+    },
+    {
+      "clip": "c121",
+      "swing": 12.1
+    },
+    {
+      "clip": "c122",
+      "swing": 12.2
+    },
+    {
+      "clip": "c123",
+      "swing": 12.3
+    },
+    {
+      "clip": "c124",
+      "swing": 12.4
+    },
+    {
+      "clip": "c125",
+      "swing": 12.5
+    },
+    {
+      "clip": "c126",
+      "swing": 12.6
+    },
+    {
+      "clip": "c127",
+      "swing": 12.7
+    },
+    {
+      "clip": "c128",
+      "swing": 12.8
+    },
+    {
+      "clip": "c129",
+      "swing": 12.9
+    },
+    {
+      "clip": "c130",
+      "swing": 13
+    },
+    {
+      "clip": "c131",
+      "swing": 13.1
+    },
+    {
+      "clip": "c132",
+      "swing": 13.2
+    },
+    {
+      "clip": "c133",
+      "swing": 13.3
+    },
+    {
+      "clip": "c134",
+      "swing": 13.4
+    },
+    {
+      "clip": "c135",
+      "swing": 13.5
+    },
+    {
+      "clip": "c136",
+      "swing": 13.6
+    },
+    {
+      "clip": "c137",
+      "swing": 13.7
+    },
+    {
+      "clip": "c138",
+      "swing": 13.8
+    },
+    {
+      "clip": "c139",
+      "swing": 13.9
+    },
+    {
+      "clip": "c140",
+      "swing": 14
+    },
+    {
+      "clip": "c141",
+      "swing": 14.1
+    },
+    {
+      "clip": "c142",
+      "swing": 14.2
+    },
+    {
+      "clip": "c143",
+      "swing": 14.3
+    },
+    {
+      "clip": "c144",
+      "swing": 14.4
+    },
+    {
+      "clip": "c145",
+      "swing": 14.5
+    },
+    {
+      "clip": "c146",
+      "swing": 14.6
+    },
+    {
+      "clip": "c147",
+      "swing": 14.7
+    },
+    {
+      "clip": "c148",
+      "swing": 14.8
+    },
+    {
+      "clip": "c149",
+      "swing": 14.9
+    },
+    {
+      "clip": "c150",
+      "swing": 15
+    },
+    {
+      "clip": "c151",
+      "swing": 15.1
+    },
+    {
+      "clip": "c152",
+      "swing": 15.2
+    },
+    {
+      "clip": "c153",
+      "swing": 15.3
+    },
+    {
+      "clip": "c154",
+      "swing": 15.4
+    },
+    {
+      "clip": "c155",
+      "swing": 15.5
+    },
+    {
+      "clip": "c156",
+      "swing": 15.6
+    },
+    {
+      "clip": "c157",
+      "swing": 15.7
+    },
+    {
+      "clip": "c158",
+      "swing": 15.8
+    },
+    {
+      "clip": "c159",
+      "swing": 15.9
+    },
+    {
+      "clip": "c160",
+      "swing": 16
+    },
+    {
+      "clip": "c161",
+      "swing": 16.1
+    },
+    {
+      "clip": "c162",
+      "swing": 16.2
+    },
+    {
+      "clip": "c163",
+      "swing": 16.3
+    },
+    {
+      "clip": "c164",
+      "swing": 16.4
+    },
+    {
+      "clip": "c165",
+      "swing": 16.5
+    },
+    {
+      "clip": "c166",
+      "swing": 16.6
+    },
+    {
+      "clip": "c167",
+      "swing": 16.7
+    },
+    {
+      "clip": "c168",
+      "swing": 16.8
+    },
+    {
+      "clip": "c169",
+      "swing": 16.9
+    },
+    {
+      "clip": "c170",
+      "swing": 17
+    },
+    {
+      "clip": "c171",
+      "swing": 17.1
+    },
+    {
+      "clip": "c172",
+      "swing": 17.2
+    },
+    {
+      "clip": "c173",
+      "swing": 17.3
+    },
+    {
+      "clip": "c174",
+      "swing": 17.4
+    },
+    {
+      "clip": "c175",
+      "swing": 17.5
+    },
+    {
+      "clip": "c176",
+      "swing": 17.6
+    },
+    {
+      "clip": "c177",
+      "swing": 17.7
+    },
+    {
+      "clip": "c178",
+      "swing": 17.8
+    },
+    {
+      "clip": "c179",
+      "swing": 17.9
+    },
+    {
+      "clip": "c180",
+      "swing": 18
+    },
+    {
+      "clip": "c181",
+      "swing": 18.1
+    },
+    {
+      "clip": "c182",
+      "swing": 18.2
+    },
+    {
+      "clip": "c183",
+      "swing": 18.3
+    },
+    {
+      "clip": "c184",
+      "swing": 18.4
+    },
+    {
+      "clip": "c185",
+      "swing": 18.5
+    },
+    {
+      "clip": "c186",
+      "swing": 18.6
+    },
+    {
+      "clip": "c187",
+      "swing": 18.7
+    },
+    {
+      "clip": "c188",
+      "swing": 18.8
+    },
+    {
+      "clip": "c189",
+      "swing": 18.9
+    },
+    {
+      "clip": "c190",
+      "swing": 19
+    },
+    {
+      "clip": "c191",
+      "swing": 19.1
+    },
+    {
+      "clip": "c192",
+      "swing": 19.2
+    },
+    {
+      "clip": "c193",
+      "swing": 19.3
+    },
+    {
+      "clip": "c194",
+      "swing": 19.4
+    },
+    {
+      "clip": "c195",
+      "swing": 19.5
+    },
+    {
+      "clip": "c196",
+      "swing": 19.6
+    },
+    {
+      "clip": "c197",
+      "swing": 19.7
+    },
+    {
+      "clip": "c198",
+      "swing": 19.8
+    },
+    {
+      "clip": "c199",
+      "swing": 19.9
+    },
+    {
+      "clip": "c200",
+      "swing": 20
+    },
+    {
+      "clip": "c201",
+      "swing": 20.1
+    },
+    {
+      "clip": "c202",
+      "swing": 20.2
+    },
+    {
+      "clip": "c203",
+      "swing": 20.3
+    },
+    {
+      "clip": "c204",
+      "swing": 20.4
+    },
+    {
+      "clip": "c205",
+      "swing": 20.5
+    },
+    {
+      "clip": "c206",
+      "swing": 20.6
+    },
+    {
+      "clip": "c207",
+      "swing": 20.7
+    },
+    {
+      "clip": "c208",
+      "swing": 20.8
+    },
+    {
+      "clip": "c209",
+      "swing": 20.9
+    },
+    {
+      "clip": "c210",
+      "swing": 21
+    },
+    {
+      "clip": "c211",
+      "swing": 21.1
+    },
+    {
+      "clip": "c212",
+      "swing": 21.2
+    },
+    {
+      "clip": "c213",
+      "swing": 21.3
+    },
+    {
+      "clip": "c214",
+      "swing": 21.4
+    },
+    {
+      "clip": "c215",
+      "swing": 21.5
+    },
+    {
+      "clip": "c216",
+      "swing": 21.6
+    },
+    {
+      "clip": "c217",
+      "swing": 21.7
+    },
+    {
+      "clip": "c218",
+      "swing": 21.8
+    },
+    {
+      "clip": "c219",
+      "swing": 21.9
+    },
+    {
+      "clip": "c220",
+      "swing": 22
+    },
+    {
+      "clip": "c221",
+      "swing": 22.1
+    },
+    {
+      "clip": "c222",
+      "swing": 22.2
+    },
+    {
+      "clip": "c223",
+      "swing": 22.3
+    },
+    {
+      "clip": "c224",
+      "swing": 22.4
+    },
+    {
+      "clip": "c225",
+      "swing": 22.5
+    },
+    {
+      "clip": "c226",
+      "swing": 22.6
+    },
+    {
+      "clip": "c227",
+      "swing": 22.7
+    },
+    {
+      "clip": "c228",
+      "swing": 22.8
+    },
+    {
+      "clip": "c229",
+      "swing": 22.9
+    },
+    {
+      "clip": "c230",
+      "swing": 23
+    },
+    {
+      "clip": "c231",
+      "swing": 23.1
+    },
+    {
+      "clip": "c232",
+      "swing": 23.2
+    },
+    {
+      "clip": "c233",
+      "swing": 23.3
+    },
+    {
+      "clip": "c234",
+      "swing": 23.4
+    },
+    {
+      "clip": "c235",
+      "swing": 23.5
+    },
+    {
+      "clip": "c236",
+      "swing": 23.6
+    },
+    {
+      "clip": "c237",
+      "swing": 23.7
+    },
+    {
+      "clip": "c238",
+      "swing": 23.8
+    },
+    {
+      "clip": "c239",
+      "swing": 23.9
+    },
+    {
+      "clip": "c240",
+      "swing": 24
+    },
+    {
+      "clip": "c241",
+      "swing": 24.1
+    },
+    {
+      "clip": "c242",
+      "swing": 24.2
+    },
+    {
+      "clip": "c243",
+      "swing": 24.3
+    },
+    {
+      "clip": "c244",
+      "swing": 24.4
+    },
+    {
+      "clip": "c245",
+      "swing": 24.5
+    },
+    {
+      "clip": "c246",
+      "swing": 24.6
+    },
+    {
+      "clip": "c247",
+      "swing": 24.7
+    },
+    {
+      "clip": "c248",
+      "swing": 24.8
+    },
+    {
+      "clip": "c249",
+      "swing": 24.9
+    },
+    {
+      "clip": "c250",
+      "swing": 25
+    },
+    {
+      "clip": "c251",
+      "swing": 25.1
+    },
+    {
+      "clip": "c252",
+      "swing": 25.2
+    },
+    {
+      "clip": "c253",
+      "swing": 25.3
+    },
+    {
+      "clip": "c254",
+      "swing": 25.4
+    },
+    {
+      "clip": "c255",
+      "swing": 25.5
+    },
+    {
+      "clip": "c256",
+      "swing": 25.6
+    },
+    {
+      "clip": "c257",
+      "swing": 25.7
+    },
+    {
+      "clip": "c258",
+      "swing": 25.8
+    },
+    {
+      "clip": "c259",
+      "swing": 25.9
+    },
+    {
+      "clip": "c260",
+      "swing": 26
+    },
+    {
+      "clip": "c261",
+      "swing": 26.1
+    },
+    {
+      "clip": "c262",
+      "swing": 26.2
+    },
+    {
+      "clip": "c263",
+      "swing": 26.3
+    },
+    {
+      "clip": "c264",
+      "swing": 26.4
+    },
+    {
+      "clip": "c265",
+      "swing": 26.5
+    },
+    {
+      "clip": "c266",
+      "swing": 26.6
+    },
+    {
+      "clip": "c267",
+      "swing": 26.7
+    },
+    {
+      "clip": "c268",
+      "swing": 26.8
+    },
+    {
+      "clip": "c269",
+      "swing": 26.9
+    },
+    {
+      "clip": "c270",
+      "swing": 27
+    },
+    {
+      "clip": "c271",
+      "swing": 27.1
+    },
+    {
+      "clip": "c272",
+      "swing": 27.2
+    },
+    {
+      "clip": "c273",
+      "swing": 27.3
+    },
+    {
+      "clip": "c274",
+      "swing": 27.4
+    },
+    {
+      "clip": "c275",
+      "swing": 27.5
+    },
+    {
+      "clip": "c276",
+      "swing": 27.6
+    },
+    {
+      "clip": "c277",
+      "swing": 27.7
+    },
+    {
+      "clip": "c278",
+      "swing": 27.8
+    },
+    {
+      "clip": "c279",
+      "swing": 27.9
+    },
+    {
+      "clip": "c280",
+      "swing": 28
+    },
+    {
+      "clip": "c281",
+      "swing": 28.1
+    },
+    {
+      "clip": "c282",
+      "swing": 28.2
+    },
+    {
+      "clip": "c283",
+      "swing": 28.3
+    },
+    {
+      "clip": "c284",
+      "swing": 28.4
+    },
+    {
+      "clip": "c285",
+      "swing": 28.5
+    },
+    {
+      "clip": "c286",
+      "swing": 28.6
+    },
+    {
+      "clip": "c287",
+      "swing": 28.7
+    },
+    {
+      "clip": "c288",
+      "swing": 28.8
+    },
+    {
+      "clip": "c289",
+      "swing": 28.9
+    },
+    {
+      "clip": "c290",
+      "swing": 29
+    },
+    {
+      "clip": "c291",
+      "swing": 29.1
+    },
+    {
+      "clip": "c292",
+      "swing": 29.2
+    },
+    {
+      "clip": "c293",
+      "swing": 29.3
+    },
+    {
+      "clip": "c294",
+      "swing": 29.4
+    },
+    {
+      "clip": "c295",
+      "swing": 29.5
+    },
+    {
+      "clip": "c296",
+      "swing": 29.6
+    },
+    {
+      "clip": "c297",
+      "swing": 29.7
+    },
+    {
+      "clip": "c298",
+      "swing": 29.8
+    },
+    {
+      "clip": "c299",
+      "swing": 29.9
+    },
+    {
+      "clip": "c300",
+      "swing": 30
+    },
+    {
+      "clip": "c301",
+      "swing": 30.1
+    },
+    {
+      "clip": "c302",
+      "swing": 30.2
+    },
+    {
+      "clip": "c303",
+      "swing": 30.3
+    },
+    {
+      "clip": "c304",
+      "swing": 30.4
+    },
+    {
+      "clip": "c305",
+      "swing": 30.5
+    },
+    {
+      "clip": "c306",
+      "swing": 30.6
+    },
+    {
+      "clip": "c307",
+      "swing": 30.7
+    },
+    {
+      "clip": "c308",
+      "swing": 30.8
+    },
+    {
+      "clip": "c309",
+      "swing": 30.9
+    },
+    {
+      "clip": "c310",
+      "swing": 31
+    },
+    {
+      "clip": "c311",
+      "swing": 31.1
+    },
+    {
+      "clip": "c312",
+      "swing": 31.2
+    },
+    {
+      "clip": "c313",
+      "swing": 31.3
+    },
+    {
+      "clip": "c314",
+      "swing": 31.4
+    },
+    {
+      "clip": "c315",
+      "swing": 31.5
+    },
+    {
+      "clip": "c316",
+      "swing": 31.6
+    },
+    {
+      "clip": "c317",
+      "swing": 31.7
+    },
+    {
+      "clip": "c318",
+      "swing": 31.8
+    },
+    {
+      "clip": "c319",
+      "swing": 31.9
+    },
+    {
+      "clip": "c320",
+      "swing": 32
+    },
+    {
+      "clip": "c321",
+      "swing": 32.1
+    },
+    {
+      "clip": "c322",
+      "swing": 32.2
+    },
+    {
+      "clip": "c323",
+      "swing": 32.3
+    },
+    {
+      "clip": "c324",
+      "swing": 32.4
+    },
+    {
+      "clip": "c325",
+      "swing": 32.5
+    },
+    {
+      "clip": "c326",
+      "swing": 32.6
+    },
+    {
+      "clip": "c327",
+      "swing": 32.7
+    },
+    {
+      "clip": "c328",
+      "swing": 32.8
+    },
+    {
+      "clip": "c329",
+      "swing": 32.9
+    },
+    {
+      "clip": "c330",
+      "swing": 33
+    },
+    {
+      "clip": "c331",
+      "swing": 33.1
+    },
+    {
+      "clip": "c332",
+      "swing": 33.2
+    },
+    {
+      "clip": "c333",
+      "swing": 33.3
+    },
+    {
+      "clip": "c334",
+      "swing": 33.4
+    },
+    {
+      "clip": "c335",
+      "swing": 33.5
+    },
+    {
+      "clip": "c336",
+      "swing": 33.6
+    },
+    {
+      "clip": "c337",
+      "swing": 33.7
+    },
+    {
+      "clip": "c338",
+      "swing": 33.8
+    },
+    {
+      "clip": "c339",
+      "swing": 33.9
+    },
+    {
+      "clip": "c340",
+      "swing": 34
+    },
+    {
+      "clip": "c341",
+      "swing": 34.1
+    },
+    {
+      "clip": "c342",
+      "swing": 34.2
+    },
+    {
+      "clip": "c343",
+      "swing": 34.3
+    },
+    {
+      "clip": "c344",
+      "swing": 34.4
+    },
+    {
+      "clip": "c345",
+      "swing": 34.5
+    },
+    {
+      "clip": "c346",
+      "swing": 34.6
+    },
+    {
+      "clip": "c347",
+      "swing": 34.7
+    },
+    {
+      "clip": "c348",
+      "swing": 34.8
+    },
+    {
+      "clip": "c349",
+      "swing": 34.9
+    },
+    {
+      "clip": "c350",
+      "swing": 35
+    },
+    {
+      "clip": "c351",
+      "swing": 35.1
+    },
+    {
+      "clip": "c352",
+      "swing": 35.2
+    },
+    {
+      "clip": "c353",
+      "swing": 35.3
+    },
+    {
+      "clip": "c354",
+      "swing": 35.4
+    },
+    {
+      "clip": "c355",
+      "swing": 35.5
+    },
+    {
+      "clip": "c356",
+      "swing": 35.6
+    },
+    {
+      "clip": "c357",
+      "swing": 35.7
+    },
+    {
+      "clip": "c358",
+      "swing": 35.8
+    },
+    {
+      "clip": "c359",
+      "swing": 35.9
+    },
+    {
+      "clip": "c360",
+      "swing": 36
+    },
+    {
+      "clip": "c361",
+      "swing": 36.1
+    },
+    {
+      "clip": "c362",
+      "swing": 36.2
+    },
+    {
+      "clip": "c363",
+      "swing": 36.3
+    },
+    {
+      "clip": "c364",
+      "swing": 36.4
+    },
+    {
+      "clip": "c365",
+      "swing": 36.5
+    },
+    {
+      "clip": "c366",
+      "swing": 36.6
+    },
+    {
+      "clip": "c367",
+      "swing": 36.7
+    },
+    {
+      "clip": "c368",
+      "swing": 36.8
+    },
+    {
+      "clip": "c369",
+      "swing": 36.9
+    },
+    {
+      "clip": "c370",
+      "swing": 37
+    },
+    {
+      "clip": "c371",
+      "swing": 37.1
+    },
+    {
+      "clip": "c372",
+      "swing": 37.2
+    },
+    {
+      "clip": "c373",
+      "swing": 37.3
+    },
+    {
+      "clip": "c374",
+      "swing": 37.4
+    },
+    {
+      "clip": "c375",
+      "swing": 37.5
+    },
+    {
+      "clip": "c376",
+      "swing": 37.6
+    },
+    {
+      "clip": "c377",
+      "swing": 37.7
+    },
+    {
+      "clip": "c378",
+      "swing": 37.8
+    },
+    {
+      "clip": "c379",
+      "swing": 37.9
+    },
+    {
+      "clip": "c380",
+      "swing": 38
+    },
+    {
+      "clip": "c381",
+      "swing": 38.1
+    },
+    {
+      "clip": "c382",
+      "swing": 38.2
+    },
+    {
+      "clip": "c383",
+      "swing": 38.3
+    },
+    {
+      "clip": "c384",
+      "swing": 38.4
+    },
+    {
+      "clip": "c385",
+      "swing": 38.5
+    },
+    {
+      "clip": "c386",
+      "swing": 38.6
+    },
+    {
+      "clip": "c387",
+      "swing": 38.7
+    },
+    {
+      "clip": "c388",
+      "swing": 38.8
+    },
+    {
+      "clip": "c389",
+      "swing": 38.9
+    },
+    {
+      "clip": "c390",
+      "swing": 39
+    },
+    {
+      "clip": "c391",
+      "swing": 39.1
+    },
+    {
+      "clip": "c392",
+      "swing": 39.2
+    },
+    {
+      "clip": "c393",
+      "swing": 39.3
+    },
+    {
+      "clip": "c394",
+      "swing": 39.4
+    },
+    {
+      "clip": "c395",
+      "swing": 39.5
+    },
+    {
+      "clip": "c396",
+      "swing": 39.6
+    },
+    {
+      "clip": "c397",
+      "swing": 39.7
+    },
+    {
+      "clip": "c398",
+      "swing": 39.8
+    },
+    {
+      "clip": "c399",
+      "swing": 39.9
+    },
+    {
+      "clip": "c400",
+      "swing": 40
+    },
+    {
+      "clip": "c401",
+      "swing": 40.1
+    },
+    {
+      "clip": "c402",
+      "swing": 40.2
+    },
+    {
+      "clip": "c403",
+      "swing": 40.3
+    },
+    {
+      "clip": "c404",
+      "swing": 40.4
+    },
+    {
+      "clip": "c405",
+      "swing": 40.5
+    },
+    {
+      "clip": "c406",
+      "swing": 40.6
+    },
+    {
+      "clip": "c407",
+      "swing": 40.7
+    },
+    {
+      "clip": "c408",
+      "swing": 40.8
+    },
+    {
+      "clip": "c409",
+      "swing": 40.9
+    },
+    {
+      "clip": "c410",
+      "swing": 41
+    },
+    {
+      "clip": "c411",
+      "swing": 41.1
+    },
+    {
+      "clip": "c412",
+      "swing": 41.2
+    },
+    {
+      "clip": "c413",
+      "swing": 41.3
+    },
+    {
+      "clip": "c414",
+      "swing": 41.4
+    },
+    {
+      "clip": "c415",
+      "swing": 41.5
+    },
+    {
+      "clip": "c416",
+      "swing": 41.6
+    },
+    {
+      "clip": "c417",
+      "swing": 41.7
+    },
+    {
+      "clip": "c418",
+      "swing": 41.8
+    },
+    {
+      "clip": "c419",
+      "swing": 41.9
+    },
+    {
+      "clip": "c420",
+      "swing": 42
+    },
+    {
+      "clip": "c421",
+      "swing": 42.1
+    },
+    {
+      "clip": "c422",
+      "swing": 42.2
+    },
+    {
+      "clip": "c423",
+      "swing": 42.3
+    },
+    {
+      "clip": "c424",
+      "swing": 42.4
+    },
+    {
+      "clip": "c425",
+      "swing": 42.5
+    },
+    {
+      "clip": "c426",
+      "swing": 42.6
+    },
+    {
+      "clip": "c427",
+      "swing": 42.7
+    },
+    {
+      "clip": "c428",
+      "swing": 42.8
+    },
+    {
+      "clip": "c429",
+      "swing": 42.9
+    },
+    {
+      "clip": "c430",
+      "swing": 43
+    },
+    {
+      "clip": "c431",
+      "swing": 43.1
+    },
+    {
+      "clip": "c432",
+      "swing": 43.2
+    },
+    {
+      "clip": "c433",
+      "swing": 43.3
+    },
+    {
+      "clip": "c434",
+      "swing": 43.4
+    },
+    {
+      "clip": "c435",
+      "swing": 43.5
+    },
+    {
+      "clip": "c436",
+      "swing": 43.6
+    },
+    {
+      "clip": "c437",
+      "swing": 43.7
+    },
+    {
+      "clip": "c438",
+      "swing": 43.8
+    },
+    {
+      "clip": "c439",
+      "swing": 43.9
+    },
+    {
+      "clip": "c440",
+      "swing": 44
+    },
+    {
+      "clip": "c441",
+      "swing": 44.1
+    },
+    {
+      "clip": "c442",
+      "swing": 44.2
+    },
+    {
+      "clip": "c443",
+      "swing": 44.3
+    },
+    {
+      "clip": "c444",
+      "swing": 44.4
+    },
+    {
+      "clip": "c445",
+      "swing": 44.5
+    },
+    {
+      "clip": "c446",
+      "swing": 44.6
+    },
+    {
+      "clip": "c447",
+      "swing": 44.7
+    },
+    {
+      "clip": "c448",
+      "swing": 44.8
+    },
+    {
+      "clip": "c449",
+      "swing": 44.9
+    },
+    {
+      "clip": "c450",
+      "swing": 45
+    },
+    {
+      "clip": "c451",
+      "swing": 45.1
+    },
+    {
+      "clip": "c452",
+      "swing": 45.2
+    },
+    {
+      "clip": "c453",
+      "swing": 45.3
+    },
+    {
+      "clip": "c454",
+      "swing": 45.4
+    },
+    {
+      "clip": "c455",
+      "swing": 45.5
+    },
+    {
+      "clip": "c456",
+      "swing": 45.6
+    },
+    {
+      "clip": "c457",
+      "swing": 45.7
+    },
+    {
+      "clip": "c458",
+      "swing": 45.8
+    },
+    {
+      "clip": "c459",
+      "swing": 45.9
+    },
+    {
+      "clip": "c460",
+      "swing": 46
+    },
+    {
+      "clip": "c461",
+      "swing": 46.1
+    },
+    {
+      "clip": "c462",
+      "swing": 46.2
+    },
+    {
+      "clip": "c463",
+      "swing": 46.3
+    },
+    {
+      "clip": "c464",
+      "swing": 46.4
+    },
+    {
+      "clip": "c465",
+      "swing": 46.5
+    },
+    {
+      "clip": "c466",
+      "swing": 46.6
+    },
+    {
+      "clip": "c467",
+      "swing": 46.7
+    },
+    {
+      "clip": "c468",
+      "swing": 46.8
+    },
+    {
+      "clip": "c469",
+      "swing": 46.9
+    },
+    {
+      "clip": "c470",
+      "swing": 47
+    },
+    {
+      "clip": "c471",
+      "swing": 47.1
+    },
+    {
+      "clip": "c472",
+      "swing": 47.2
+    },
+    {
+      "clip": "c473",
+      "swing": 47.3
+    },
+    {
+      "clip": "c474",
+      "swing": 47.4
+    },
+    {
+      "clip": "c475",
+      "swing": 47.5
+    },
+    {
+      "clip": "c476",
+      "swing": 47.6
+    },
+    {
+      "clip": "c477",
+      "swing": 47.7
+    },
+    {
+      "clip": "c478",
+      "swing": 47.8
+    },
+    {
+      "clip": "c479",
+      "swing": 47.9
+    },
+    {
+      "clip": "c480",
+      "swing": 48
+    },
+    {
+      "clip": "c481",
+      "swing": 48.1
+    },
+    {
+      "clip": "c482",
+      "swing": 48.2
+    },
+    {
+      "clip": "c483",
+      "swing": 48.3
+    },
+    {
+      "clip": "c484",
+      "swing": 48.4
+    },
+    {
+      "clip": "c485",
+      "swing": 48.5
+    },
+    {
+      "clip": "c486",
+      "swing": 48.6
+    },
+    {
+      "clip": "c487",
+      "swing": 48.7
+    },
+    {
+      "clip": "c488",
+      "swing": 48.8
+    },
+    {
+      "clip": "c489",
+      "swing": 48.9
+    },
+    {
+      "clip": "c490",
+      "swing": 49
+    },
+    {
+      "clip": "c491",
+      "swing": 49.1
+    },
+    {
+      "clip": "c492",
+      "swing": 49.2
+    },
+    {
+      "clip": "c493",
+      "swing": 49.3
+    },
+    {
+      "clip": "c494",
+      "swing": 49.4
+    },
+    {
+      "clip": "c495",
+      "swing": 49.5
+    },
+    {
+      "clip": "c496",
+      "swing": 49.6
+    },
+    {
+      "clip": "c497",
+      "swing": 49.7
+    },
+    {
+      "clip": "c498",
+      "swing": 49.8
+    },
+    {
+      "clip": "c499",
+      "swing": 49.9
+    }
+  ]
+}
