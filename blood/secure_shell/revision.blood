@@ -16,7 +16,9 @@ fn valid_rev(s: str) -> bool {
 }
 fn subject_of(s: str) -> str {
     if s.len() <= LIMIT { return s.clone() }
-    s[0..LIMIT].clone()
+    let out = s[0..LIMIT].clone()
+    out.push("…")
+    out
 }
 fn num(s: str) -> u64 {
     let v: u64 = 0
