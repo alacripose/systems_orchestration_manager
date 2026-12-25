@@ -26,6 +26,7 @@ const WITH_UNSUPPORTED_FWS: [u8; 125] = b"\x46\x57\x53\x09\x7d\x00\x00\x00\x78\x
 const WITH_CURVE_FWS: [u8; 96] = b"\x46\x57\x53\x09\x60\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x00\x00\x00\x33\x08\x01\x00\x78\x3e\x82\x71\x00\xfa\x09\xc4\x00\x01\x00\xfa\xd2\x54\xff\x00\x10\x0d\xe0\x00\x00\x00\x6d\x0f\xa0\x00\x00\x3e\x80\x7d\x0b\x40\x00\x07\xd0\xf0\x60\x00\x03\xdf\x83\x00\x00\x1e\xc0\x00\x78\x30\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x0b\xb8\x05\xdc\x00\x40\x00\x00\x00"
 const TEXT_TRUNC_BODY: [u8; 11] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00"
 const TEXT_BITS_BODY: [u8; 14] = b"\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00\x00\x21\x00"
+const HARD_FWS: [u8; 87] = b"\x46\x57\x53\x09\x57\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x2a\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x78\x28\xff\x00\x10\x0d\xe0\x00\x01\xf4\x6d\x04\xb1\xf9\xc0\x0c\xd0\x19\xab\x7f\x33\x01\x86\xfb\x51\xf9\xc0\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
 const ANGLE_FWS: [u8; 84] = b"\x46\x57\x53\x09\x54\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
 const CURVE_FWS: [u8; 93] = b"\x46\x57\x53\x09\x5d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x30\x08\x01\x00\x78\x00\x01\xf4\x00\x00\x03\xe8\x00\x01\x00\x50\xb4\x78\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x8f\xa0\x00\x01\xec\x00\x00\x7d\x0b\x7c\x18\x78\x30\xf0\x60\x1f\x43\xd8\x00\x0f\x06\x00\x00\x8b\x06\x02\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
 const SCALED_ANGLE_FWS: [u8; 89] = b"\x46\x57\x53\x09\x59\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\x43\x02\x10\x18\x20\x27\x08\x01\x00\x78\x00\x00\xfa\x00\x00\x03\xe8\x00\x01\x00\xc8\x64\x32\xff\x00\x10\x0d\xe0\x00\x00\x00\x7d\x87\xd0\x00\x01\xec\x00\x00\x7d\x0f\x7e\x0c\x3c\x18\x00\x90\x06\x06\x01\x00\x01\x00\xcc\x40\x00\x08\x00\x04\x40\xfa\x00\x7d\x00\x40\x00\x00\x00"
@@ -1960,6 +1961,324 @@ fn coverage_at(canvas: CanvasOut, x: u64, y: u64) -> u64 {
     canvas.cov[y * canvas.width + x]
 }
 
+const SHA_K: [u64; 64] = [1116352408, 1899447441, 3049323471, 3921009573, 961987163, 1508970993, 2453635748, 2870763221, 3624381080, 310598401, 607225278, 1426881987, 1925078388, 2162078206, 2614888103, 3248222580, 3835390401, 4022224774, 264347078, 604807628, 770255983, 1249150122, 1555081692, 1996064986, 2554220882, 2821834349, 2952996808, 3210313671, 3336571891, 3584528711, 113926993, 338241895, 666307205, 773529912, 1294757372, 1396182291, 1695183700, 1986661051, 2177026350, 2456956037, 2730485921, 2820302411, 3259730800, 3345764771, 3516065817, 3600352804, 4094571909, 275423344, 430227734, 506948616, 659060556, 883997877, 958139571, 1322822218, 1537002063, 1747873779, 1955562222, 2024104815, 2227730452, 2361852424, 2428436474, 2756734187, 3204031479, 3329325298]
+
+fn rotr32(v: u64, n: u64) -> u64 {
+    ((v >> n) | (v << (32 - n))) & 0xffffffff
+}
+
+fn sha256_hex(data: [u8]) -> str {
+    let padded: Vec<u8> = Vec.new()
+    for b in data {
+        padded.push(b)
+    }
+    padded.push(0x80)
+    while padded.len() % 64 != 56 {
+        padded.push(0)
+    }
+    let bitlen = data.len() * 8
+    for i in 0..8 {
+        padded.push(((bitlen >> (56 - i * 8)) & 255).to_u8())
+    }
+    let state: Vec<u64> = Vec.new()
+    state.push(0x6a09e667)
+    state.push(0xbb67ae85)
+    state.push(0x3c6ef372)
+    state.push(0xa54ff53a)
+    state.push(0x510e527f)
+    state.push(0x9b05688c)
+    state.push(0x1f83d9ab)
+    state.push(0x5be0cd19)
+    let words: Vec<u64> = Vec.new()
+    for _ in 0..64 {
+        words.push(0)
+    }
+    let off: u64 = 0
+    while off < padded.len() {
+        for i in 0..16 {
+            let j = off + i * 4
+            words[i] = (padded[j].to_u64() << 24) | (padded[j + 1].to_u64() << 16) | (padded[j + 2].to_u64() << 8) | padded[j + 3].to_u64()
+        }
+        for i in 16..64 {
+            let w15 = words[i - 15]
+            let s0 = rotr32(w15, 7) ^ rotr32(w15, 18) ^ (w15 >> 3)
+            let w2 = words[i - 2]
+            let s1 = rotr32(w2, 17) ^ rotr32(w2, 19) ^ (w2 >> 10)
+            words[i] = (words[i - 16] + s0 + words[i - 7] + s1) & 0xffffffff
+        }
+        let a = state[0]
+        let b = state[1]
+        let c = state[2]
+        let d = state[3]
+        let e = state[4]
+        let f = state[5]
+        let g = state[6]
+        let h = state[7]
+        for i in 0..64 {
+            let s1 = rotr32(e, 6) ^ rotr32(e, 11) ^ rotr32(e, 25)
+            let choice = (e & f) ^ ((0xffffffff ^ e) & g)
+            let temp1 = (h + s1 + choice + SHA_K[i] + words[i]) & 0xffffffff
+            let s0 = rotr32(a, 2) ^ rotr32(a, 13) ^ rotr32(a, 22)
+            let majority = (a & b) ^ (a & c) ^ (b & c)
+            let temp2 = (s0 + majority) & 0xffffffff
+            h = g
+            g = f
+            f = e
+            e = (d + temp1) & 0xffffffff
+            d = c
+            c = b
+            b = a
+            a = (temp1 + temp2) & 0xffffffff
+        }
+        state[0] = (state[0] + a) & 0xffffffff
+        state[1] = (state[1] + b) & 0xffffffff
+        state[2] = (state[2] + c) & 0xffffffff
+        state[3] = (state[3] + d) & 0xffffffff
+        state[4] = (state[4] + e) & 0xffffffff
+        state[5] = (state[5] + f) & 0xffffffff
+        state[6] = (state[6] + g) & 0xffffffff
+        state[7] = (state[7] + h) & 0xffffffff
+        off += 64
+    }
+    let out = ""
+    for i in 0..8 {
+        out.push_hex_u64(state[i], 8)
+    }
+    out
+}
+
+fn crc32_byte(crc: u64, byte: u64) -> u64 {
+    let c = (crc ^ byte) & 0xffffffff
+    let i: u64 = 0
+    while i < 8 {
+        if c & 1 != 0 {
+            c = ((c >> 1) ^ 0xEDB88320) & 0xffffffff
+        } else {
+            c = c >> 1
+        }
+        i += 1
+    }
+    c
+}
+
+fn crc32_chunk(k0: u64, k1: u64, k2: u64, k3: u64, data: Vec<u8>) -> u64 {
+    let crc: u64 = 0xffffffff
+    crc = crc32_byte(crc, k0)
+    crc = crc32_byte(crc, k1)
+    crc = crc32_byte(crc, k2)
+    crc = crc32_byte(crc, k3)
+    for b in data {
+        crc = crc32_byte(crc, b.to_u64())
+    }
+    crc ^ 0xffffffff
+}
+
+fn png_chunk(k0: u64, k1: u64, k2: u64, k3: u64, data: Vec<u8>) -> Vec<u8> {
+    let out: Vec<u8> = Vec.new()
+    let len = data.len()
+    out.push(((len >> 24) & 255).to_u8())
+    out.push(((len >> 16) & 255).to_u8())
+    out.push(((len >> 8) & 255).to_u8())
+    out.push((len & 255).to_u8())
+    out.push(k0.to_u8())
+    out.push(k1.to_u8())
+    out.push(k2.to_u8())
+    out.push(k3.to_u8())
+    for b in data {
+        out.push(b)
+    }
+    let crc = crc32_chunk(k0, k1, k2, k3, data)
+    out.push(((crc >> 24) & 255).to_u8())
+    out.push(((crc >> 16) & 255).to_u8())
+    out.push(((crc >> 8) & 255).to_u8())
+    out.push((crc & 255).to_u8())
+    out
+}
+
+fn png_encode(width: u64, height: u64, rgba: [u8]) -> Vec<u8> {
+    let raw: Vec<u8> = Vec.new()
+    let row: u64 = 0
+    while row < height {
+        raw.push(0)
+        let start = row * width * 4
+        let i: u64 = 0
+        while i < width * 4 {
+            raw.push(rgba[start + i])
+            i += 1
+        }
+        row += 1
+    }
+    let zl: Vec<u8> = Vec.new()
+    zl.push(0x78)
+    zl.push(0x01)
+    let offset: u64 = 0
+    while offset < raw.len() {
+        let remaining = raw.len() - offset
+        let length = if remaining > 65535 { 65535 } else { remaining }
+        let last: u64 = if offset + length >= raw.len() { 1 } else { 0 }
+        zl.push(last.to_u8())
+        zl.push((length & 255).to_u8())
+        zl.push(((length >> 8) & 255).to_u8())
+        let nlen = (65535 ^ length) & 65535
+        zl.push((nlen & 255).to_u8())
+        zl.push(((nlen >> 8) & 255).to_u8())
+        let i: u64 = 0
+        while i < length {
+            zl.push(raw[offset + i])
+            i += 1
+        }
+        offset += length
+    }
+    let ad = adler32(raw)
+    zl.push(((ad >> 24) & 255).to_u8())
+    zl.push(((ad >> 16) & 255).to_u8())
+    zl.push(((ad >> 8) & 255).to_u8())
+    zl.push((ad & 255).to_u8())
+    let header: Vec<u8> = Vec.new()
+    header.push(((width >> 24) & 255).to_u8())
+    header.push(((width >> 16) & 255).to_u8())
+    header.push(((width >> 8) & 255).to_u8())
+    header.push((width & 255).to_u8())
+    header.push(((height >> 24) & 255).to_u8())
+    header.push(((height >> 16) & 255).to_u8())
+    header.push(((height >> 8) & 255).to_u8())
+    header.push((height & 255).to_u8())
+    header.push(8)
+    header.push(6)
+    header.push(0)
+    header.push(0)
+    header.push(0)
+    let out: Vec<u8> = Vec.new()
+    out.push(0x89)
+    out.push(80)
+    out.push(78)
+    out.push(71)
+    out.push(13)
+    out.push(10)
+    out.push(26)
+    out.push(10)
+    let ihdr = png_chunk(73, 72, 68, 82, header)
+    for b in ihdr {
+        out.push(b)
+    }
+    let idat = png_chunk(73, 68, 65, 84, zl)
+    for b in idat {
+        out.push(b)
+    }
+    let iend_data: Vec<u8> = Vec.new()
+    let iend = png_chunk(73, 69, 78, 68, iend_data)
+    for b in iend {
+        out.push(b)
+    }
+    out
+}
+
+struct PngRead {
+    ok: bool
+    width: u64
+    height: u64
+    equal: u64
+    r: u64
+    g: u64
+    b: u64
+    a: u64
+}
+
+fn png_bad_read() -> PngRead {
+    PngRead { ok: false, width: 0, height: 0, equal: 0, r: 0, g: 0, b: 0, a: 0 }
+}
+
+fn png_roundtrip(png: Vec<u8>, orig: [u8], px: u64, py: u64) -> PngRead {
+    if png.len() < 8 {
+        return png_bad_read()
+    }
+    if png[0] != 0x89 || png[1] != 80 || png[2] != 78 || png[3] != 71 || png[4] != 13 || png[5] != 10 || png[6] != 26 || png[7] != 10 {
+        return png_bad_read()
+    }
+    let offset: u64 = 8
+    let width: u64 = 0
+    let height: u64 = 0
+    let saw_header = false
+    let idat: Vec<u8> = Vec.new()
+    let done = false
+    while !done && offset + 8 <= png.len() {
+        let length = (png[offset].to_u64() << 24) | (png[offset + 1].to_u64() << 16) | (png[offset + 2].to_u64() << 8) | png[offset + 3].to_u64()
+        let k0 = png[offset + 4].to_u64()
+        let k1 = png[offset + 5].to_u64()
+        let k2 = png[offset + 6].to_u64()
+        let k3 = png[offset + 7].to_u64()
+        let start = offset + 8
+        let end = start + length
+        if end + 4 > png.len() {
+            return png_bad_read()
+        }
+        let data: Vec<u8> = Vec.new()
+        let i: u64 = 0
+        while i < length {
+            data.push(png[start + i])
+            i += 1
+        }
+        let claimed = (png[end].to_u64() << 24) | (png[end + 1].to_u64() << 16) | (png[end + 2].to_u64() << 8) | png[end + 3].to_u64()
+        if claimed != crc32_chunk(k0, k1, k2, k3, data) {
+            return png_bad_read()
+        }
+        if k0 == 73 && k1 == 72 && k2 == 68 && k3 == 82 {
+            if length < 13 {
+                return png_bad_read()
+            }
+            width = (data[0].to_u64() << 24) | (data[1].to_u64() << 16) | (data[2].to_u64() << 8) | data[3].to_u64()
+            height = (data[4].to_u64() << 24) | (data[5].to_u64() << 16) | (data[6].to_u64() << 8) | data[7].to_u64()
+            if data[8].to_u64() != 8 || data[9].to_u64() != 6 || data[12].to_u64() != 0 {
+                return png_bad_read()
+            }
+            saw_header = true
+        }
+        if k0 == 73 && k1 == 68 && k2 == 65 && k3 == 84 {
+            for b in data {
+                idat.push(b)
+            }
+        }
+        if k0 == 73 && k1 == 69 && k2 == 78 && k3 == 68 {
+            done = true
+        }
+        offset = end + 4
+    }
+    if !saw_header || width == 0 || height == 0 {
+        return png_bad_read()
+    }
+    let stride = width * 4 + 1
+    let z = zlib(idat, stride * height + 16)
+    if !z.ok || z.out.len() != stride * height {
+        return png_bad_read()
+    }
+    let equal: u64 = 0
+    let y: u64 = 0
+    while y < height {
+        if z.out[y * stride].to_u64() != 0 {
+            return png_bad_read()
+        }
+        let x: u64 = 0
+        while x < width {
+            let ri = y * stride + 1 + x * 4
+            let oi = (y * width + x) * 4
+            let c: u64 = 0
+            while c < 4 {
+                if z.out[ri + c] == orig[oi + c] {
+                    equal += 1
+                }
+                c += 1
+            }
+            x += 1
+        }
+        y += 1
+    }
+    if py >= height || px >= width {
+        return png_bad_read()
+    }
+    let pi = py * stride + 1 + px * 4
+    PngRead { ok: true, width: width, height: height, equal: equal, r: z.out[pi].to_u64(), g: z.out[pi + 1].to_u64(), b: z.out[pi + 2].to_u64(), a: z.out[pi + 3].to_u64() }
+}
+
 pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     let stored = zlib(STORED, 1048576)
     let fixed = zlib(FIXED, 1048576)
@@ -2164,6 +2483,21 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     out.push("${status(s44)}      curved-edge-boundary-coverage                  coverage ${ccov}/81920 at 90,50 pixel [${c50.r}, ${c50.g}, ${c50.b}, ${c50.a}], inside [${cin.r}, ${cin.g}, ${cin.b}, ${cin.a}], outside [${cout.r}, ${cout.g}, ${cout.b}, ${cout.a}]\n")
     out.push("${status(s45)}      scaled-edge-keeps-the-same-coverage            coverage ${scov}/81920 at 110,110 pixel [${sa110.r}, ${sa110.g}, ${sa110.b}, ${sa110.a}]\n")
     out.push("${status(s46)}      placement-scale-and-translation-lands-on-pixels  [${s130.r}, ${s130.g}, ${s130.b}, ${s130.a}] at 130,130, [${s170.r}, ${s170.g}, ${s170.b}, ${s170.a}] at 170,160, [${s110.r}, ${s110.g}, ${s110.b}, ${s110.a}] at 110,110, ${sCan.painted} pixels painted\n")
+    let hInfo = plain_info(HARD_FWS)
+    let hShape = parse_shape_raster(32, HARD_FWS[(8 + hInfo.shape_pos)..(8 + hInfo.shape_pos + hInfo.shape_len)])
+    let hCan = paint_shape_cells(hInfo, hShape, 0)
+    let h50 = pixel_at(hCan, 50, 50)
+    let h49 = pixel_at(hCan, 49, 50)
+    let h51 = pixel_at(hCan, 50, 49)
+    let hcov = coverage_at(hCan, 50, 50)
+    let s47 = hCan.ok && hcov > 15000 && hcov < 25000 && h50.r == 59 && h50.g == 46 && h50.b == 34 && h50.a == 255 && h49.r == 200 && h49.g == 120 && h49.b == 40 && h51.r == 16 && h51.g == 24 && h51.b == 32
+    out.push("${status(s47)}      hard-pixel-two-curved-edges                  coverage ${hcov}/81920 at 50,50 pixel [${h50.r}, ${h50.g}, ${h50.b}, ${h50.a}], inside [${h49.r}, ${h49.g}, ${h49.b}, ${h49.a}], outside [${h51.r}, ${h51.g}, ${h51.b}, ${h51.a}]\n")
+    let pngBytes = png_encode(320, 240, c0.pix)
+    let pngSha = sha256_hex(pngBytes)
+    let pngRead = png_roundtrip(pngBytes, c0.pix, 100, 100)
+    let shaVector = sha256_hex(b"abc")
+    let s48 = c0.ok && pngBytes.len() > 0 && pngSha.len() == 64 && shaVector == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" && pngRead.ok && pngRead.width == 320 && pngRead.height == 240 && pngRead.equal == 307200 && pngRead.r == 220 && pngRead.g == 60 && pngRead.b == 60 && pngRead.a == 255
+    out.push("${status(s48)}      png-encodes-and-decodes-round-trip          ${pngBytes.len()} bytes, sha256 ${pngSha}, ${pngRead.width}x${pngRead.height} decoded, ${pngRead.equal} of ${c0.pix.len()} bytes equal, pixel [${pngRead.r}, ${pngRead.g}, ${pngRead.b}, ${pngRead.a}] at 100,100\n")
     std.sys.Stdio.write_out(out)?
     0
 }
