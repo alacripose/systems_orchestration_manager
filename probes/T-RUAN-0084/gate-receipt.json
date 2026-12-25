@@ -1,0 +1,11 @@
+{
+  "pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "script_claim_digest": "e5545f067b893833ea303cf3d9f376925ada65494aec5feca561d61073c308ba",
+  "stdout_digest": "blake3:9afa8e79938e023ed8ce55304681b7c066571d153d7b1addaff4260751a70139",
+  "state": "pass",
+  "prose_files": 1,
+  "prose_strings": 137,
+  "files": 1,
+  "findings": 0,
+  "ticket": "T-RUAN-0084"
+}

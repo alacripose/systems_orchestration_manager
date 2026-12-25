@@ -1,0 +1,9 @@
+{
+  "held": true,
+  "digest": "blake3:cb6867700110ba652ede4b1fa1b10e81eb41b7ab13b365b4a9f78f9b27e8c52b",
+  "door_digest": "blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d",
+  "source_digest": "blake3:b037a1a66553af5f29cc303d4efaed97e70c290961f189861f95d4ae568d6790",
+  "parent_commit": "1dee7217c42e87ac08ba65b7145b682b15d232cc",
+  "path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0084/candidate-marker.json",
+  "lane_only": true
+}
