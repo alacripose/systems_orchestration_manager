@@ -13,6 +13,7 @@ const BAD_DIST: [u8; 8] = b"\x78\x01\x03\x02\x2d\x8b\x13\xb1"
 const TRUNCATED: [u8; 20] = b"\x78\x01\x01\x37\x00\xc8\xff\x74\x68\x65\x20\x63\x65\x6c\x6c\x20\x72\x75\x6e\x74"
 const BAD_METHOD: [u8; 6] = b"\x79\x00\x00\x00\x00\x00"
 const PRESET_DICT: [u8; 6] = b"\x78\xbb\x00\x00\x00\x00"
+const PLAYABLE_FWS: [u8; 141] = b"\x46\x57\x53\x09\x8d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x43\x02\x10\x18\x20\x3f\x08\x44\x00\x00\x00\x01\x00\x78\x3e\x82\x71\x00\xfa\x07\xd0\x00\x01\x00\xdc\x3c\x3c\xff\x00\x10\x0d\xe0\xfa\x01\xf4\x7d\x8f\xa0\x00\x01\xec\x00\x00\xbb\x8f\x7c\x18\x00\x00\x7b\x00\x01\xd1\x20\x37\x88\x98\x0e\x11\xf6\x00\x00\x25\x87\xb0\xc8\x00\x00\x3d\x80\x00\xf6\xa1\xef\xce\x00\x00\x00\x00\xc7\x0a\x69\x6e\x74\x72\x6f\x00\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x89\x06\x05\x01\x00\x22\x03\x20\x01\x2c\x00\x40\x00\x40\x00\x00\x00"
 const BAD_HEADER: [u8; 6] = b"\x78\x00\x00\x00\x00\x00"
 const LENGTH_BASE: [u64; 29] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
 const LENGTH_EXTRA: [u64; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
@@ -418,6 +419,323 @@ fn count_above_225(bytes: [u8]) -> u64 {
     n
 }
 
+@derive(Copy)
+struct SwBits {
+    pos: u64
+    bit: u64
+    truncated: bool
+}
+
+struct Codes {
+    code: Vec<u64>
+    len: Vec<u64>
+}
+
+struct SwMovie {
+    ok: bool
+    kind: str
+    inflated: u64
+    bytes: u64
+    frames: u64
+    shapes: u64
+}
+
+fn sw_bad(kind: str) -> SwMovie {
+    SwMovie { ok: false, kind: kind.clone(), inflated: 0, bytes: 0, frames: 0, shapes: 0 }
+}
+
+fn sw_bits(data: [u8], mut st: SwBits, need: u64) -> u64 {
+    let value: u64 = 0
+    for _ in 0..need {
+        if st.pos >= data.len() {
+            st.truncated = true
+            return value
+        }
+        let b = (data[st.pos].to_u64() >> (7 - st.bit)) & 1
+        value = (value << 1) | b
+        st.bit += 1
+        if st.bit == 8 {
+            st.bit = 0
+            st.pos += 1
+        }
+    }
+    value
+}
+
+fn body_plain(data: [u8]) -> Vec<u8> {
+    let v: Vec<u8> = Vec.new()
+    for i in 8..data.len() {
+        v.push(data[i])
+    }
+    v
+}
+
+fn swf_open(data: [u8]) -> SwMovie {
+    let n = data.len()
+    if n < 8 {
+        return sw_bad("swf-truncated")
+    }
+    let compression = if data[0] == 'F' && data[1] == 'W' && data[2] == 'S' {
+        "none"
+    } else if data[0] == 'C' && data[1] == 'W' && data[2] == 'S' {
+        "zlib"
+    } else if data[0] == 'Z' && data[1] == 'W' && data[2] == 'S' {
+        "lzma"
+    } else {
+        return sw_bad("swf-signature-refused")
+    }
+    if compression == "lzma" {
+        return sw_bad("zws-not-played")
+    }
+    let body: Vec<u8> = if compression == "none" {
+        body_plain(data)
+    } else {
+        let z = zlib(data[8..], 268435456)
+        if !z.ok {
+            if z.kind == "deflate-output-limit" {
+                return sw_bad("swf-body-too-large")
+            }
+            return sw_bad("swf-body-refused")
+        }
+        z.out
+    }
+    if body.len() < 4 {
+        return sw_bad("swf-truncated")
+    }
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let nbits = sw_bits(body, mut st, 5)
+    for _ in 0..(nbits * 4) {
+        let _ = sw_bits(body, mut st, 1)
+    }
+    if st.bit != 0 {
+        st.bit = 0
+        st.pos += 1
+    }
+    if st.pos + 4 > body.len() {
+        return sw_bad("swf-truncated")
+    }
+    st.pos += 2
+    st.pos += 2
+    let frames: u64 = 0
+    let shapes: u64 = 0
+    let done = false
+    while !done {
+        if st.pos + 2 > body.len() {
+            return sw_bad("swf-truncated")
+        }
+        let raw = body[st.pos].to_u64() | (body[st.pos + 1].to_u64() << 8)
+        let code = raw >> 6
+        let length = raw & 63
+        st.pos += 2
+        if length == 63 {
+            if st.pos + 4 > body.len() {
+                return sw_bad("swf-truncated")
+            }
+            length = body[st.pos].to_u64() | (body[st.pos + 1].to_u64() << 8) | (body[st.pos + 2].to_u64() << 16) | (body[st.pos + 3].to_u64() << 24)
+            st.pos += 4
+        }
+        if code == 0 {
+            done = true
+        } else {
+            if st.pos + length > body.len() {
+                return sw_bad("swf-truncated")
+            }
+            if code == 1 {
+                frames += 1
+            }
+            if code == 2 || code == 22 || code == 32 || code == 83 {
+                shapes += 1
+            }
+            st.pos += length
+        }
+    }
+    SwMovie { ok: true, kind: compression.clone(), inflated: body.len(), bytes: n, frames: frames, shapes: shapes }
+}
+
+struct BitOut {
+    out: Vec<u8>
+    bit: u64
+    byte: u64
+}
+
+fn bw_new() -> BitOut {
+    BitOut { out: Vec.new(), bit: 0, byte: 0 }
+}
+
+fn bw_bits(mut w: BitOut, value: u64, count: u64) {
+    for i in 0..count {
+        let bit = (value >> i) & 1
+        w.byte |= bit << w.bit
+        w.bit += 1
+        if w.bit == 8 {
+            w.out.push(w.byte.to_u8())
+            w.bit = 0
+            w.byte = 0
+        }
+    }
+}
+
+fn bw_code(mut w: BitOut, code: u64, length: u64) {
+    let i = length
+    while i > 0 {
+        i -= 1
+        let bit = (code >> i) & 1
+        w.byte |= bit << w.bit
+        w.bit += 1
+        if w.bit == 8 {
+            w.out.push(w.byte.to_u8())
+            w.bit = 0
+            w.byte = 0
+        }
+    }
+}
+
+fn bw_finish(move w: BitOut) -> Vec<u8> {
+    if w.bit != 0 {
+        w.out.push(w.byte.to_u8())
+    }
+    w.out
+}
+
+fn canonical(lengths: [u64]) -> Codes {
+    let count = Vec.with_capacity<u64>(16)
+    for _ in 0..16 {
+        count.push(0)
+    }
+    for l in lengths {
+        if l > 0 {
+            count.items.set(l, count[l] + 1)
+        }
+    }
+    let next = Vec.with_capacity<u64>(16)
+    for _ in 0..16 {
+        next.push(0)
+    }
+    let code: u64 = 0
+    for len in 1..16 {
+        code = (code + count[len - 1]) << 1
+        next.items.set(len, code)
+    }
+    let codes = Vec.with_capacity<u64>(lengths.len())
+    let lens = Vec.with_capacity<u64>(lengths.len())
+    for _ in 0..lengths.len() {
+        codes.push(0)
+        lens.push(0)
+    }
+    for symbol in 0..lengths.len() {
+        let l = lengths[symbol]
+        if l > 0 {
+            codes.items.set(symbol, next[l])
+            lens.items.set(symbol, l)
+            next.items.set(l, next[l] + 1)
+        }
+    }
+    Codes { code: codes, len: lens }
+}
+
+fn fixed_literals(data: [u8]) -> Vec<u8> {
+    let lengths = Vec.with_capacity<u64>(288)
+    for i in 0..288 {
+        if i <= 143 {
+            lengths.push(8)
+        } else if i <= 255 {
+            lengths.push(9)
+        } else if i <= 279 {
+            lengths.push(7)
+        } else {
+            lengths.push(8)
+        }
+    }
+    let codes = canonical(lengths)
+    let w = bw_new()
+    bw_bits(mut w, 1, 1)
+    bw_bits(mut w, 1, 2)
+    for byte in data {
+        let s = byte.to_u64()
+        bw_code(mut w, codes.code[s], codes.len[s])
+    }
+    bw_code(mut w, codes.code[256], codes.len[256])
+    bw_finish(move w)
+}
+
+fn dynamic_literals(data: [u8]) -> Vec<u8> {
+    let lengths = Vec.with_capacity<u64>(286)
+    for i in 0..286 {
+        if i <= 225 {
+            lengths.push(8)
+        } else {
+            lengths.push(9)
+        }
+    }
+    let codes = canonical(lengths)
+    let al = Vec.with_capacity<u64>(19)
+    for _ in 0..19 {
+        al.push(0)
+    }
+    al.items.set(1, 2)
+    al.items.set(2, 2)
+    al.items.set(8, 2)
+    al.items.set(9, 3)
+    al.items.set(16, 3)
+    let ac = canonical(al)
+    let w = bw_new()
+    bw_bits(mut w, 1, 1)
+    bw_bits(mut w, 2, 2)
+    bw_bits(mut w, 285, 5)
+    bw_bits(mut w, 2, 5)
+    bw_bits(mut w, 15, 4)
+    for i in 0..19 {
+        let slot = ORDER[i]
+        bw_bits(mut w, al[slot], 3)
+    }
+    bw_code(mut w, ac.code[8], ac.len[8])
+    for _ in 0..37 {
+        bw_code(mut w, ac.code[16], ac.len[16])
+        bw_bits(mut w, 3, 2)
+    }
+    bw_code(mut w, ac.code[16], ac.len[16])
+    bw_bits(mut w, 0, 2)
+    bw_code(mut w, ac.code[9], ac.len[9])
+    for _ in 0..9 {
+        bw_code(mut w, ac.code[16], ac.len[16])
+        bw_bits(mut w, 3, 2)
+    }
+    bw_code(mut w, ac.code[16], ac.len[16])
+    bw_bits(mut w, 2, 2)
+    bw_code(mut w, ac.code[1], ac.len[1])
+    bw_code(mut w, ac.code[2], ac.len[2])
+    bw_code(mut w, ac.code[2], ac.len[2])
+    for byte in data {
+        let s = byte.to_u64()
+        bw_code(mut w, codes.code[s], codes.len[s])
+    }
+    bw_code(mut w, codes.code[256], codes.len[256])
+    bw_finish(move w)
+}
+
+fn make_cws(file: [u8], dynamic: bool) -> Vec<u8> {
+    let block = if dynamic { dynamic_literals(file[8..]) } else { fixed_literals(file[8..]) }
+    let out: Vec<u8> = Vec.new()
+    out.push('C')
+    out.push('W')
+    out.push('S')
+    out.push(file[3])
+    for i in 4..8 {
+        out.push(file[i])
+    }
+    out.push(0x78)
+    out.push(0x01)
+    for b in block {
+        out.push(b)
+    }
+    let a = adler32(file[8..])
+    out.push(((a >> 24) & 255).to_u8())
+    out.push(((a >> 16) & 255).to_u8())
+    out.push(((a >> 8) & 255).to_u8())
+    out.push((a & 255).to_u8())
+    out
+}
+
 fn err_shape(z: ZOut) -> str {
     if z.ok { "None" } else { "Some(\"${z.kind}\")" }
 }
@@ -489,6 +807,14 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     } else {
         out.push("${status(s11)}      deflate-output-limit-is-refused                ${err_shape(lim)}\n")
     }
+    let cws_fixed = make_cws(PLAYABLE_FWS, false)
+    let cws_dynamic = make_cws(PLAYABLE_FWS, true)
+    let mf = swf_open(cws_fixed)
+    let md = swf_open(cws_dynamic)
+    let s12 = mf.ok && mf.kind == "zlib" && mf.frames == 3 && mf.shapes == 1
+    let s13 = md.ok && md.kind == "zlib" && md.frames == 3 && md.shapes == 1
+    out.push("${status(s12)}      swf-cws-inflates-with-the-fixed-table          ${mf.inflated} of ${cws_fixed.len()} bytes, ${mf.frames} frames, ${mf.shapes} shape(s)\n")
+    out.push("${status(s13)}      swf-cws-inflates-with-a-dynamic-table          ${md.inflated} of ${cws_dynamic.len()} bytes, ${md.frames} frames, ${md.shapes} shape(s)\n")
     std.sys.Stdio.write_out(out)?
     0
 }
