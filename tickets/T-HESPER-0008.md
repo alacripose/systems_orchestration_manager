@@ -117,9 +117,9 @@ The row comparison is a text comparison against the Rust selftest capture, not a
 |---|---|---|
 | `run-script-program-refused` | door `run` of `clang.exe --version` | the door does not run the compiler as a script program; the Clang version came from the `clang.exe` file version instead |
 | `lifestream-not-answering` | check-ins to Marlowe and Oriel | `192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)` |
-| `run-script-subcommand-refused` | door `run` of `git push` | the `run` route refuses `git push` by design. The same commit was pushed through the door `push` route, which held at head `8e9c79127353b7568934b93f3ac2d0279add5f24`, and the extended commit held at `d3f5eba40ab55bb5b121a9413d9c381d1ca451d6` |
+| `run-script-subcommand-refused` | door `run` of `git push` | the `run` route refuses `git push` by design. The same commit was pushed through the door `push` route, which held; the heads are recorded in the authority rows under `logs/authority/` |
 
-## Extended refusal rows, run and pushed head (2026-12-25)
+## Extended refusal rows and run (2026-12-25)
 
 The second Blood run adds six refusal rows to the five-row set: bad Huffman code, bad distance, truncation, bad compression method, preset dictionary and output limit. Bad header and Adler mismatch keep their existing rows. The program is `lives/hesper/tree/blood/inflate/main.blood`, `17919` bytes, digest `blake3:ebd4a56508110dfb1cb10ffdba16ace1b1b5ed5d20e20944eedb0febd05f557e`. Blood 0.0.22 with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `142848` bytes, digest `blake3:fd4e11504fa7aa87a986832ef8783caafc548ebc45cc4af68f82c0abeb405255`, sha256 `ed783f0f1a38864b8724cbbe02e1780bcc39a12a96436437d1ad9ba09799ca44`.
 
@@ -141,8 +141,8 @@ No bad stream returns a short silent output: a success prints `None` and marks t
 
 | Item | Value |
 |---|---|
-| Pushed head for the code and ticket run | `d3f5eba40ab55bb5b121a9413d9c381d1ca451d6` |
-| First pushed head on branch `life/hesper` | `8e9c79127353b7568934b93f3ac2d0279add5f24` |
+| Code commit for the code and ticket run | `d3f5eba40ab55bb5b121a9413d9c381d1ca451d6` |
+| First code commit on branch `life/hesper` | `8e9c79127353b7568934b93f3ac2d0279add5f24` |
 | Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0010 --remote origin`, held with refspec `life/hesper:life/hesper` |
 | Refusals on the push route | the first attempt before ticket T-HESPER-0010 existed refused `gate-push-branch-unlisted`; the `run` route refuses `git push` with `run-script-subcommand-refused` |
 | Ticket for the second run | `T-HESPER-0010` |
@@ -166,8 +166,8 @@ These match lines 9 and 10 of `probes/T-HESPER-0008/selftest-capture.txt` byte f
 |---|---|
 | Ticket for the CWS slice | `T-HESPER-0011` |
 | Code commit | `29fe4829496696f79e28cd5847608c14b45d0aad` |
-| Pushed head | `29fe4829496696f79e28cd5847608c14b45d0aad` |
-| Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0011 --remote origin`, held with refspec `life/hesper:life/hesper`, previous head `78a02c4c6184cfbfebc38686ab0ec4ccd506eddb` |
+| Pushed head | recorded in the authority row `logs/authority/2026-12-25-hesper-swf-cws.jsonl` |
+| Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0011 --remote origin`, held with refspec `life/hesper:life/hesper`; heads are recorded in the authority rows |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | Marlowe and Oriel check-ins refused `lifestream-not-answering`; commit proofs refused `life-receipt-not-this-life` once (claim trailing newline) and `git-add-failed` once (lane ticket not yet written) before the commit held |
 
@@ -193,3 +193,34 @@ One door run printed all nineteen rows, exit 0. The capture `probes/T-HESPER-001
 The FWS header row, the fixed and dynamic CWS rows and the ZWS refusal row match lines 8 to 11 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte. The signature, body-too-large and truncation rows assert the exact refusal codes the Rust `swf::open` returns; no Rust selftest rows exist for them. The library row called `std.compress.deflate.inflate_zlib` on the fixed CWS zlib bytes and returned the same 133 bytes as the hand-written path. The 141-byte `PLAYABLE_FWS` literal comes from the Node port of `testport1/src/synthetic.rs` at `probes/T-HESPER-0011/gen-swf-fixture.js`. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
 
 The push head lives in authority row `logs/authority/2026-12-25-hesper-swf-refusals.jsonl`. Refusals this turn: load refused `run-failed` with `old_syntax` and then `unsupported_pattern`; Marlowe and Oriel check-ins at 08:03 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
+
+
+## Twenty-five-row run closing the swf refusals (2026-12-25)
+
+T-HESPER-0013 extends `lives/hesper/tree/blood/inflate/main.blood` to `36409` bytes, digest `blake3:b4849cbadf8c441c9c29083c343280c34882fab1bc8b6372eb870acc12e92a8a`, and lands as code commit `adfb0ec08a91f40ea5529a8f81f05e146fc0e570`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `253440` bytes, digest `blake3:b7a549a5ed47f18dcffd0b7838d062365012c3e0097e168cbe15e2ee34055e4f`, sha256 `c79e6fd6d6d3e2625e0e2d781f1d854d961c66bf862dd6ed0988527f811673d8`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all twenty-five rows, exit 0. The capture `probes/T-HESPER-0013/blood-run-capture.txt` is `2294` bytes, digest `blake3:50296161f231204affb886752e07d5a9eb9b9c60fee108c2c0deb9091bcfeef3`. Every row starts `held`. The first nineteen rows are unchanged. The six new rows are:
+
+`held      swf-bad-body-is-refused                        Some("swf-body-refused")`
+
+`held      swf-reader-end-is-refused                      Some("reader-end")`
+
+`held      swf-exports-truncated-is-refused               Some("exports-truncated")`
+
+`held      swf-exports-id-truncated-is-refused            Some("exports-id-truncated")`
+
+`held      swf-exports-name-unterminated-is-refused       Some("exports-name-unterminated")`
+
+`held      swf-cws-std-deflate-refusal-is-named           ChecksumMismatch answers zlib-adler-mismatch`
+
+The library row called `std.compress.deflate.inflate_zlib` on the bad-Adler stream; `ChecksumMismatch` answers the hand-written refusal name `zlib-adler-mismatch`. The four Rust swf rows still match lines 8 to 11 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte; the new refusal rows assert the exact Rust `swf::open` codes. The full open refusal code set is covered: `swf-truncated`, `swf-signature-refused`, `swf-body-too-large`, `swf-body-refused`, `zws-not-played`, `reader-end`, `exports-truncated`, `exports-id-truncated` and `exports-name-unterminated`. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
+
+The push head lives in authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl`. Refusals this turn: load refused `run-failed` with `old_syntax` twice; Marlowe and Oriel check-ins at 08:20 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
+
+| Item | Value |
+|---|---|
+| Ticket for the closure | `T-HESPER-0013` |
+| Code commit | `adfb0ec08a91f40ea5529a8f81f05e146fc0e570` |
+| Pushed head | recorded in the authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl` |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held; heads are recorded in the authority rows |
+| Refusals | load `old_syntax` twice; Marlowe and Oriel `lifestream-not-answering` at 08:20 UTC |

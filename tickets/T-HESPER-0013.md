@@ -39,7 +39,7 @@ In a SWF, `FileLength` counts the 8-byte header, so a CWS body must inflate to e
 The remaining `swf::open` refusal codes are `swf-body-refused`, `reader-end`, `exports-truncated`, `exports-id-truncated` and `exports-name-unterminated`; all five get rows. The library row calls `std.compress.deflate.inflate_zlib` on the bad-Adler stream and prints the std error name beside the hand-written refusal name, so the ticket records which std error answers `zlib-adler-mismatch`.
 ## Result
 
-Code commit: this commit lands `blood/inflate/main.blood` and this ticket body on `life/hesper`. The exact code commit hash is recorded in the follow-up ticket update. The push head is recorded in the authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl`, not in this ticket body.
+Code commit: `adfb0ec08a91f40ea5529a8f81f05e146fc0e570` on `life/hesper`, the commit that lands `blood/inflate/main.blood` and this ticket body. The push head is recorded in the authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl`, not in this ticket body.
 
 Worktree: the door worktree route still has no repository selector. `T-HESPER-0004`, owned by Ruan, carries that request; the slice stayed in the hesper lane `lives/hesper/tree` on branch `life/hesper`.
 
