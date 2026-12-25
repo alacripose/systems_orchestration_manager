@@ -293,7 +293,7 @@ The gate reported `refused` with `24` findings, known defect #167. gate digest `
 
 ## Cell rasterizer rows (2026-12-25)
 
-T-HESPER-0016 extends `lives/hesper/tree/blood/inflate/main.blood` to `74047` bytes, digest `blake3:c7a4536ba0c20dba484982dfcf61a3edba6880db6312dfc1b3b0cb8a0fed95eb`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `316928` bytes, digest `blake3:e6e81e8640d21461251b049e3e325b381d9f59cb04f510115f323cd006c18d9e`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+T-HESPER-0016 extends `lives/hesper/tree/blood/inflate/main.blood` to `74047` bytes, digest `blake3:c7a4536ba0c20dba484982dfcf61a3edba6880db6312dfc1b3b0cb8a0fed95eb`, and lands as code commit `7ea72a1fd1a709e0c590deff7d2de6ed4c10d76c`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `316928` bytes, digest `blake3:e6e81e8640d21461251b049e3e325b381d9f59cb04f510115f323cd006c18d9e`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
 
 One door run printed all forty-two rows, exit 0. The capture `probes/T-HESPER-0016/blood-run-capture.txt` is `4087` bytes, digest `blake3:b80268c948503d7a0ae0fad5f8bca5376d2fdd7f02209d899d5eb7127badac11`. Every row starts `held`. The first thirty-eight rows are unchanged. The four new rows are:
 
@@ -312,7 +312,7 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 | Item | Value |
 |---|---|
 | Ticket for the cell rows | `T-HESPER-0016` |
-| Code commit | `PENDING` |
+| Code commit | `7ea72a1fd1a709e0c590deff7d2de6ed4c10d76c` |
 | Authority row | The authority row `logs/authority/2026-12-25-hesper-cell-rows.jsonl` records the head |
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
