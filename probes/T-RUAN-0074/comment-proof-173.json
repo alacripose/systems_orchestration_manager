@@ -1,0 +1,12 @@
+{
+  "claim": "issue-comment|alacripose/systems_orchestration_manager|173|blake3:be6e49f34a4205461c3f2ba526a3991a3b68153f7f75d64b53ac559094e470da|T-RUAN-0074 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "fe81de64eec576fa9a55c5bfabcf240f4c19f6ed2eda93a4a41dbee20b38eab8",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "410150036e729aa8801cb8ecdb1c35df07d3acec720c2eefae5cf7208fa8fd7433e8f9fecfd25e6121809274f9fc3ce22b0e45b03d6738652320ab285bd3300d",
+    "bfb38e99f995de0b976e874739aed7e7b61b88b1e8d3ec5e8029626b65eaf3b69b9a7e918a2f77b3ae88844da4ed866490f6c28d2aa91892091e142480d70409"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "comments": [
+    {
+      "body_digest": "blake3:1aad964dd20cef310f0a020deb43536c8b1c0909a0d40bddaf9eed0217a9b5ae",
+      "claim_token": "claim-43747b85bc68d2f222d16964b00cdba4",
+      "claimed_at": "2026-12-25T10:14:37Z",
+      "comment_id": 1,
+      "issue": "173",
+      "repo": "alacripose/systems_orchestration_manager",
+      "status": "done",
+      "ticket": "T-RUAN-0074 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+      "url": "selftest://issue-comment/173#claim-43747b85bc68d2f222d16964b00cdba4"
+    }
+  ],
+  "schema": "popit.devkit-issue-comments/1"
+}

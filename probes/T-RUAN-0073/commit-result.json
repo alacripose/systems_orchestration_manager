@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:b5baa20ffee7b379b1e21e9e085388c5d888f7e1737cc93a2d7046826b222519"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:9584966c50f21e6f8dd1506381068e6dc7fd47b577d906ace4dc164c5572e3ed|T-RUAN-0073 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install 45a3668] Add write-ahead comment claim and commit receipts\n 36 files changed, 615 insertions(+), 15 deletions(-)\n create mode 100644 probes/T-RUAN-0072/commit-result.json\n create mode 100644 probes/T-RUAN-0072/push-result.json\n create mode 100644 probes/T-RUAN-0073/build-result.json\n create mode 100644 probes/T-RUAN-0073/candidate-check-marker-emit-refused.json\n create mode 100644 probes/T-RUAN-0073/candidate-check-marker-emit-refused2.json\n create mode 100644 probes/T-RUAN-0073/candidate-check-marker-emit.json\n create mode 100644 probes/T-RUAN-0073/candidate-check-marker.json\n create mode 100644 probes/T-RUAN-0073/checkin-lifestream-marlowe-refusal.json\n create mode 100644 probes/T-RUAN-0073/checkin-lifestream-oriel-refusal.json\n create mode 100644 probes/T-RUAN-0073/commit-result-git-add-refused.json\n create mode 100644 probes/T-RUAN-0073/commit-result-git-add-refused2.json\n create mode 100644 probes/T-RUAN-0073/fresh-comment-proof.json\n create mode 100644 probes/T-RUAN-0073/fresh-process-refusal.json\n create mode 100644 probes/T-RUAN-0073/gate-commit-message.json\n create mode 100644 probes/T-RUAN-0073/gate-final.json\n create mode 100644 probes/T-RUAN-0073/gate-runbook-ticket.json\n create mode 100644 probes/T-RUAN-0073/gate-ticket-0072-update.json\n create mode 100644 probes/T-RUAN-0073/gate-ticket-refused.json\n create mode 100644 probes/T-RUAN-0073/gate-ticket-refused2.json\n create mode 100644 probes/T-RUAN-0073/gate-ticket.json\n create mode 100644 probes/T-RUAN-0073/issue-body.md\n create mode 100644 probes/T-RUAN-0073/issue-result.json\n create mode 100644 probes/T-RUAN-0073/proof-commit.json\n create mode 100644 probes/T-RUAN-0073/proof-issue.json\n create mode 100644 probes/T-RUAN-0073/proof-script.json\n create mode 100644 probes/T-RUAN-0073/store-after-fresh.json\n create mode 100644 probes/T-RUAN-0073/store-readback.json\n create mode 100644 probes/T-RUAN-0073/writer-issue-body.json\n create mode 100644 probes/T-RUAN-0073/writer-ticket-0072.json\n create mode 100644 probes/T-RUAN-0073/writer-ticket-final.json\n create mode 100644 probes/T-RUAN-0073/writer-ticket.json\n create mode 100644 probes/github/issue-comments.json\n create mode 100644 tickets/T-RUAN-0073.md",
+    "stdout_digest": "blake3:d5819e6982cfbec9072e2a4b348400597e5093c2fa22b21539ae2d93c0c3a689"
+  },
+  "head": "45a3668fd18f631a7cfc84fe5b71cb2832553bb4",
+  "held": true,
+  "message_digest": "blake3:9584966c50f21e6f8dd1506381068e6dc7fd47b577d906ace4dc164c5572e3ed",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 36,
+  "ticket": "T-RUAN-0073 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "9493beefe65f90c67fe753979a64d2b69bcc970f478e6d0dc198ec5302539187 signed by 2 distinct keys"
+}
