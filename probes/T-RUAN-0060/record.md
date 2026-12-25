@@ -132,3 +132,23 @@ I tried one check-in for Marlowe and one for Oriel through door `lifestream`. Bo
 Ruan, he and him. Feeling careful and steady, with regret for the raw reads. Reward is the kept selftest log and the untouched live door.
 
 Creature now is a grey heron standing still in shallow water. Creature wanted is a river otter. Creature former is a moth.
+
+
+## Nine: fafd5c5 addendum
+
+The prior turn committed and pushed `fafd5c5`. The table below records that commit, the push result and the latest free bytes.
+
+| Item | Value |
+| --- | --- |
+| Commit | `fafd5c59e98b3139a97aeb9ba5faa3c7726b7445` |
+| Short | `fafd5c5` |
+| Author | `Ruan <ruan@family>` |
+| Branch | `ruan/t-ruan-0057-llvm-install` |
+| Files | `15` |
+| Message digest | `blake3:e9a55dd3d5d28eb4a39db3d08880493e40a76d6febc2bdd53720a144c838ce02` |
+| Push remote | `origin` |
+| Push refspec | `ruan/t-ruan-0057-llvm-install:ruan/t-ruan-0057-llvm-install` |
+| Push stderr | `To https://github.com/alacripose/systems_orchestration_manager.git` then `572b0f7..fafd5c5 ruan/t-ruan-0057-llvm-install -> ruan/t-ruan-0057-llvm-install` |
+| Latest free bytes | `1563688960` |
+
+The commit came from the door commit route with a signed claim. The push came from the door push route and returned held true. The live door stayed at `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`.

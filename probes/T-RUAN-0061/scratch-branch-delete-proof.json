@@ -1,0 +1,12 @@
+{
+  "claim": "branch-delete|F:/Documents/systems_orchestration_manager|ruan/t-ruan-0061-scratch-proof|69a5253a6161fb3c8a7354060e257bfee931b082|T-RUAN-0061 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "digest": "7842bd1c5dc47fac4234847e8fe7810c3c6faa8469490117440ab1318631652e",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b1b5887ef35f3d1f011e1404b849f1c92d9880d8d4690c95cf361ca8bab48e0197ade9cfd8d6e8747841c5cf0d1713db3e9c6d325fd6b742358fd1a9ec3ab401",
+    "663e262a61ec2fec922e22f4317f5758b1d638d361c8fd4b4b80d01a4636a933737faf566794b10841b44916468fc8b308992faccdb088979ef1137f9213520e"
+  ]
+}

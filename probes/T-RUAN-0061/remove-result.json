@@ -1,0 +1,12 @@
+{
+  "branch": "ruan/t-ruan-0061-scratch-proof",
+  "claim": "worktree-remove|F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0061-scratch-proof|ruan/t-ruan-0061-scratch-proof|69a5253a6161fb3c8a7354060e257bfee931b082|T-RUAN-0061 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "detail": "",
+  "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+  "held": true,
+  "refusal": null,
+  "removed": true,
+  "repo": "F:/Documents/systems_orchestration_manager",
+  "ticket": "T-RUAN-0061 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0061-scratch-proof"
+}
