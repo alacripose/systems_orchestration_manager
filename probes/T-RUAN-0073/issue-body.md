@@ -1,0 +1,1 @@
+The door issue-comment route now records a body digest claim before it posts a comment. A fresh process reads the store and refuses the same body with `issue-comment-duplicate`. The candidate carries this route change while the live door stays unchanged.
