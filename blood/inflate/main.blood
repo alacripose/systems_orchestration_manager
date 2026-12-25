@@ -2639,6 +2639,441 @@ fn png_encode_fixed(width: u64, height: u64, rgba: [u8], run_pos: u64, run_len: 
     out
 }
 
+
+struct DynHead {
+    bfinal: u64
+    btype: u64
+    hlit: u64
+    hdist: u64
+    hclen: u64
+    lit_count: u64
+    dist_count: u64
+    code_count: u64
+    first_byte: u64
+}
+
+struct DynTokens {
+    sym: Vec<u64>
+    extra: Vec<u64>
+    extra_bits: Vec<u64>
+    rep16: u64
+    rep17: u64
+    rep18: u64
+}
+
+fn zeros_vec(n: u64) -> Vec<u64> {
+    let v = Vec.with_capacity<u64>(n)
+    for _ in 0..n {
+        v.push(0)
+    }
+    v
+}
+
+fn vec_max(v: [u64]) -> u64 {
+    let m: u64 = 0
+    for x in v {
+        if x > m {
+            m = x
+        }
+    }
+    m
+}
+
+fn balanced_lengths(used: [u64], size: u64) -> Vec<u64> {
+    let lens = zeros_vec(size)
+    let n = used.len()
+    if n == 1 {
+        lens.items.set(used[0], 1)
+    } else if n > 1 {
+        let k: u64 = 0
+        let pow: u64 = 1
+        while pow * 2 <= n {
+            pow *= 2
+            k += 1
+        }
+        let short_count = pow * 2 - n
+        let long_count = 2 * n - pow * 2
+        let idx: u64 = 0
+        let i: u64 = 0
+        while i < short_count {
+            lens.items.set(used[idx], k)
+            idx += 1
+            i += 1
+        }
+        i = 0
+        while i < long_count {
+            lens.items.set(used[idx], k + 1)
+            idx += 1
+            i += 1
+        }
+    }
+    lens
+}
+
+fn collect_lit_used(data: [u8], run_len: u64, run_pos: u64) -> Vec<u64> {
+    let flags = zeros_vec(286)
+    let i: u64 = 0
+    while i < data.len() {
+        if run_len > 0 && i == run_pos {
+            let lc = len_code(run_len)
+            flags.items.set(lc.symbol, 1)
+            i += run_len
+        } else {
+            flags.items.set(data[i].to_u64(), 1)
+            i += 1
+        }
+    }
+    flags.items.set(256, 1)
+    let count: u64 = 0
+    for s in 0..286 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count == 1 {
+        let d: u64 = 0
+        while d < 286 && flags[d] != 0 {
+            d += 1
+        }
+        if d < 286 {
+            flags.items.set(d, 1)
+        }
+    }
+    let count_len: u64 = 286
+    while count_len > 257 && flags[count_len - 1] == 0 {
+        count_len -= 1
+    }
+    let used = Vec.new()
+    for s in 0..count_len {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    used
+}
+
+fn collect_dist_used(run_len: u64, run_dist: u64) -> Vec<u64> {
+    let flags = zeros_vec(30)
+    if run_len > 0 {
+        let dc = dist_code(run_dist)
+        flags.items.set(dc.symbol, 1)
+    }
+    let count: u64 = 0
+    for s in 0..30 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count <= 1 {
+        let need: u64 = 2 - count
+        let d: u64 = 0
+        let added: u64 = 0
+        while d < 30 && added < need {
+            if flags[d] == 0 {
+                flags.items.set(d, 1)
+                added += 1
+            }
+            d += 1
+        }
+    }
+    let count_len: u64 = 30
+    while count_len > 1 && flags[count_len - 1] == 0 {
+        count_len -= 1
+    }
+    let used = Vec.new()
+    for s in 0..count_len {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    used
+}
+
+fn dyn_tokens(lit: [u64], dist: [u64]) -> DynTokens {
+    let all = Vec.new()
+    for l in lit {
+        all.push(l)
+    }
+    for l in dist {
+        all.push(l)
+    }
+    let sym = Vec.new()
+    let extra = Vec.new()
+    let extra_bits = Vec.new()
+    let rep16: u64 = 0
+    let rep17: u64 = 0
+    let rep18: u64 = 0
+    let i: u64 = 0
+    while i < all.len() {
+        let cur = all[i]
+        if cur == 0 {
+            let j = i
+            while j < all.len() && all[j] == 0 {
+                j += 1
+            }
+            let c = j - i
+            while c > 0 {
+                if c >= 11 {
+                    let n = if c > 138 { 138 } else { c }
+                    sym.push(18)
+                    extra.push(n - 11)
+                    extra_bits.push(7)
+                    rep18 += 1
+                    c -= n
+                } else if c >= 3 {
+                    let n = if c > 10 { 10 } else { c }
+                    sym.push(17)
+                    extra.push(n - 3)
+                    extra_bits.push(3)
+                    rep17 += 1
+                    c -= n
+                } else {
+                    sym.push(0)
+                    extra.push(0)
+                    extra_bits.push(0)
+                    c -= 1
+                }
+            }
+            i = j
+        } else {
+            let j = i
+            while j < all.len() && all[j] == cur {
+                j += 1
+            }
+            let c = j - i
+            sym.push(cur)
+            extra.push(0)
+            extra_bits.push(0)
+            c -= 1
+            while c >= 3 {
+                let n = if c > 6 { 6 } else { c }
+                sym.push(16)
+                extra.push(n - 3)
+                extra_bits.push(2)
+                rep16 += 1
+                c -= n
+            }
+            while c > 0 {
+                sym.push(cur)
+                extra.push(0)
+                extra_bits.push(0)
+                c -= 1
+            }
+            i = j
+        }
+    }
+    DynTokens { sym: sym, extra: extra, extra_bits: extra_bits, rep16: rep16, rep17: rep17, rep18: rep18 }
+}
+
+fn dyn_cl_lengths(tokens: DynTokens) -> Vec<u64> {
+    let flags = zeros_vec(19)
+    let i: u64 = 0
+    while i < tokens.sym.len() {
+        flags.items.set(tokens.sym[i], 1)
+        i += 1
+    }
+    let count: u64 = 0
+    for s in 0..19 {
+        if flags[s] != 0 {
+            count += 1
+        }
+    }
+    if count == 1 {
+        let d: u64 = 0
+        while d < 19 && flags[d] != 0 {
+            d += 1
+        }
+        if d < 19 {
+            flags.items.set(d, 1)
+        }
+    }
+    let used = Vec.new()
+    for s in 0..19 {
+        if flags[s] != 0 {
+            used.push(s)
+        }
+    }
+    balanced_lengths(used, 19)
+}
+
+fn dyn_code_count(cl_len: [u64]) -> u64 {
+    let c: u64 = 19
+    while c > 4 && cl_len[ORDER[c - 1]] == 0 {
+        c -= 1
+    }
+    c
+}
+
+fn dyn_head(block: [u8]) -> DynHead {
+    let st = Bits { pos: 0, bit: 0, truncated: false }
+    let bfinal = bits(block, mut st, 1)
+    let btype = bits(block, mut st, 2)
+    let hlit = bits(block, mut st, 5)
+    let hdist = bits(block, mut st, 5)
+    let hclen = bits(block, mut st, 4)
+    DynHead {
+        bfinal: bfinal,
+        btype: btype,
+        hlit: hlit,
+        hdist: hdist,
+        hclen: hclen,
+        lit_count: hlit + 257,
+        dist_count: hdist + 1,
+        code_count: hclen + 4,
+        first_byte: block[0].to_u64()
+    }
+}
+
+fn dynamic_run_block(data: [u8], run_pos: u64, run_len: u64, run_dist: u64) -> Vec<u8> {
+    let lit_used = collect_lit_used(data, run_len, run_pos)
+    let lit_count = lit_used[lit_used.len() - 1] + 1
+    let lit_len = balanced_lengths(lit_used, lit_count)
+    let dist_used = collect_dist_used(run_len, run_dist)
+    let dist_count = dist_used[dist_used.len() - 1] + 1
+    let dist_len = balanced_lengths(dist_used, dist_count)
+    let tokens = dyn_tokens(lit_len, dist_len)
+    let cl_len = dyn_cl_lengths(tokens)
+    let code_count = dyn_code_count(cl_len)
+    let cl_codes = canonical(cl_len)
+    let lit_codes = canonical(lit_len)
+    let dist_codes = canonical(dist_len)
+    let w = bw_new()
+    bw_bits(mut w, 1, 1)
+    bw_bits(mut w, 2, 2)
+    bw_bits(mut w, lit_count - 257, 5)
+    bw_bits(mut w, dist_count - 1, 5)
+    bw_bits(mut w, code_count - 4, 4)
+    let ci: u64 = 0
+    while ci < code_count {
+        bw_bits(mut w, cl_len[ORDER[ci]], 3)
+        ci += 1
+    }
+    let ti: u64 = 0
+    while ti < tokens.sym.len() {
+        let ts = tokens.sym[ti]
+        bw_code(mut w, cl_codes.code[ts], cl_codes.len[ts])
+        if tokens.extra_bits[ti] > 0 {
+            bw_bits(mut w, tokens.extra[ti], tokens.extra_bits[ti])
+        }
+        ti += 1
+    }
+    let i: u64 = 0
+    while i < data.len() {
+        if run_len > 0 && i == run_pos {
+            let lc = len_code(run_len)
+            bw_code(mut w, lit_codes.code[lc.symbol], lit_codes.len[lc.symbol])
+            if lc.extra_bits > 0 {
+                bw_bits(mut w, lc.extra, lc.extra_bits)
+            }
+            let dc = dist_code(run_dist)
+            bw_code(mut w, dist_codes.code[dc.symbol], dist_codes.len[dc.symbol])
+            if dc.extra_bits > 0 {
+                bw_bits(mut w, dc.extra, dc.extra_bits)
+            }
+            i += run_len
+        } else {
+            let s = data[i].to_u64()
+            bw_code(mut w, lit_codes.code[s], lit_codes.len[s])
+            i += 1
+        }
+    }
+    bw_code(mut w, lit_codes.code[256], lit_codes.len[256])
+    bw_finish(move w)
+}
+
+fn dynamic_zlib_run(data: [u8], run_pos: u64, run_len: u64, run_dist: u64) -> Vec<u8> {
+    let block = dynamic_run_block(data, run_pos, run_len, run_dist)
+    zlib_from_block(data, block)
+}
+
+fn stored_zlib_raw(data: [u8]) -> Vec<u8> {
+    let out: Vec<u8> = Vec.new()
+    out.push(0x78)
+    out.push(0x01)
+    if data.len() == 0 {
+        out.push(1)
+        out.push(0)
+        out.push(0)
+        out.push(255)
+        out.push(255)
+    } else {
+        let i: u64 = 0
+        while i < data.len() {
+            let rem = data.len() - i
+            let n = if rem > 65535 { 65535 } else { rem }
+            let last = i + n >= data.len()
+            if last {
+                out.push(1)
+            } else {
+                out.push(0)
+            }
+            out.push((n & 255).to_u8())
+            out.push(((n >> 8) & 255).to_u8())
+            let nl = (n ^ 65535) & 65535
+            out.push((nl & 255).to_u8())
+            out.push(((nl >> 8) & 255).to_u8())
+            let k: u64 = 0
+            while k < n {
+                out.push(data[i + k])
+                k += 1
+            }
+            i += n
+        }
+    }
+    let ad = adler32(data)
+    out.push(((ad >> 24) & 255).to_u8())
+    out.push(((ad >> 16) & 255).to_u8())
+    out.push(((ad >> 8) & 255).to_u8())
+    out.push((ad & 255).to_u8())
+    out
+}
+
+fn png_with_zlib(width: u64, height: u64, zl: Vec<u8>) -> Vec<u8> {
+    let header: Vec<u8> = Vec.new()
+    header.push(((width >> 24) & 255).to_u8())
+    header.push(((width >> 16) & 255).to_u8())
+    header.push(((width >> 8) & 255).to_u8())
+    header.push((width & 255).to_u8())
+    header.push(((height >> 24) & 255).to_u8())
+    header.push(((height >> 16) & 255).to_u8())
+    header.push(((height >> 8) & 255).to_u8())
+    header.push((height & 255).to_u8())
+    header.push(8)
+    header.push(6)
+    header.push(0)
+    header.push(0)
+    header.push(0)
+    let out: Vec<u8> = Vec.new()
+    out.push(0x89)
+    out.push(80)
+    out.push(78)
+    out.push(71)
+    out.push(13)
+    out.push(10)
+    out.push(26)
+    out.push(10)
+    let ihdr = png_chunk(73, 72, 68, 82, header)
+    for b in ihdr {
+        out.push(b)
+    }
+    let idat = png_chunk(73, 68, 65, 84, zl)
+    for b in idat {
+        out.push(b)
+    }
+    let iend_data: Vec<u8> = Vec.new()
+    let iend = png_chunk(73, 69, 78, 68, iend_data)
+    for b in iend {
+        out.push(b)
+    }
+    out
+}
+
+fn png_encode_dynamic(width: u64, height: u64, rgba: [u8], run_pos: u64, run_len: u64, run_dist: u64) -> Vec<u8> {
+    let raw = png_raw_rows(width, height, rgba)
+    let zl = dynamic_zlib_run(raw, run_pos, run_len, run_dist)
+    png_with_zlib(width, height, zl)
+}
+
 pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError } {
     let stored = zlib(STORED, 1048576)
     let fixed = zlib(FIXED, 1048576)
@@ -2967,6 +3402,58 @@ pub fn main() -> u8 needs { std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError 
     let wrapClaim = (wrapZ[wrapZ.len() - 4].to_u64() << 24) | (wrapZ[wrapZ.len() - 3].to_u64() << 16) | (wrapZ[wrapZ.len() - 2].to_u64() << 8) | wrapZ[wrapZ.len() - 1].to_u64()
     let s63 = wrapZ[0].to_u64() == 0x78 && wrapZ[1].to_u64() == 0x01 && zlibDiv == 0 && wrapClaim == wrapAd
     out.push("${status(s63)}      fixed-zlib-wrapper-and-adler-trailer       header ${wrapZ[0]} ${wrapZ[1]} mod 31 ${zlibDiv}, adler abc ${hex8(wrapAd)}, big-endian trailer ${hex8(wrapClaim)}\n")
+
+    let runBlock = dynamic_run_block(RUN_DATA, 5, 30, 5)
+    let runHead = dyn_head(runBlock)
+    let runZ = dynamic_zlib_run(RUN_DATA, 5, 30, 5)
+    let runOut = zlib(runZ, 1024)
+    let runSame = runOut.ok && same(runOut.out, RUN_DATA)
+    let rz0 = runZ[0].to_u64()
+    let rz1 = runZ[1].to_u64()
+    let rzDiv = ((rz0 << 8) | rz1) % 31
+    let low3 = runHead.first_byte & 7
+    let s64 = runHead.bfinal == 1 && runHead.btype == 2 && low3 == 5 && rzDiv == 0
+    out.push("${status(s64)}      dynamic-block-header-reads-bfinal1-btype2  header bfinal ${runHead.bfinal} btype ${runHead.btype}, first byte ${runHead.first_byte}, low three bits ${low3}, zlib header ${rz0} ${rz1} mod 31 ${rzDiv}\n")
+    let runLitUsed = collect_lit_used(RUN_DATA, 30, 5)
+    let runLitCount = runLitUsed[runLitUsed.len() - 1] + 1
+    let runDistUsed = collect_dist_used(30, 5)
+    let runDistCount = runDistUsed[runDistUsed.len() - 1] + 1
+    let runLitLen = balanced_lengths(runLitUsed, runLitCount)
+    let runDistLen = balanced_lengths(runDistUsed, runDistCount)
+    let runTok = dyn_tokens(runLitLen, runDistLen)
+    let runClLen = dyn_cl_lengths(runTok)
+    let runCodeCount = dyn_code_count(runClLen)
+    let runMaxLit = vec_max(runLitLen)
+    let runMaxDist = vec_max(runDistLen)
+    let runMaxCl = vec_max(runClLen)
+    let s65 = runHead.hlit + 257 == runHead.lit_count && runHead.lit_count == runLitCount && runHead.hdist + 1 == runHead.dist_count && runHead.dist_count == runDistCount && runHead.code_count == runCodeCount && runMaxLit <= 7 && runMaxDist <= 7 && runMaxCl <= 7
+    out.push("${status(s65)}      dynamic-header-fields-and-code-limits  hlit ${runHead.hlit} lit ${runHead.lit_count} expect ${runLitCount}, hdist ${runHead.hdist} dist ${runHead.dist_count} expect ${runDistCount}, hclen ${runHead.hclen} codes ${runHead.code_count} expect ${runCodeCount}, max lit ${runMaxLit} dist ${runMaxDist} cl ${runMaxCl}\n")
+    let s66 = runTok.rep16 >= 1 && runTok.rep17 >= 1 && runTok.rep18 >= 1 && runSame
+    out.push("${status(s66)}      dynamic-repeat-codes-16-17-18               repeat 16 ${runTok.rep16}, repeat 17 ${runTok.rep17}, repeat 18 ${runTok.rep18}, fixture decoded ${runOut.out.len()} of ${RUN_DATA.len()} bytes equal ${runSame}\n")
+    let s67 = runDistLen.len() == 5 && runDistLen[0] == 1 && runDistLen[4] == 1 && runDistUsed.len() == 2 && runMaxLit <= 7 && runMaxDist <= 7 && runMaxCl <= 7
+    out.push("${status(s67)}      dynamic-single-symbol-distance-code         used distance symbol 4 length ${runDistLen[4]}, unused dummy symbol 0 length ${runDistLen[0]}, max lengths lit ${runMaxLit} dist ${runMaxDist} cl ${runMaxCl}\n")
+    let dLC = len_code(30)
+    let dDC = dist_code(5)
+    let s68 = runSame && dLC.symbol == 271 && dLC.extra == 3 && dLC.extra_bits == 2 && dDC.symbol == 4 && dDC.extra == 0 && dDC.extra_bits == 1
+    out.push("${status(s68)}      dynamic-length-distance-pair-decodes-run    length 30 symbol ${dLC.symbol} extra ${dLC.extra} x${dLC.extra_bits} bits, distance 5 symbol ${dDC.symbol} extra ${dDC.extra} x${dDC.extra_bits} bits, decoded ${runOut.out.len()} of ${RUN_DATA.len()} bytes equal ${runSame}\n")
+    let dynPng = png_encode_dynamic(320, 240, c0.pix, runHit.pos, runHit.len, runHit.dist)
+    let dynZ = dynamic_zlib_run(frameRaw, runHit.pos, runHit.len, runHit.dist)
+    let dynStoredZ = stored_zlib_raw(frameRaw)
+    let dynSha = sha256_hex(dynPng)
+    let dynRead = png_roundtrip(dynPng, c0.pix, 100, 100)
+    let s69 = c0.ok && runHit.ok && dynZ.len() < dynStoredZ.len() && dynPng.len() < pngBytes.len() && dynRead.ok && dynRead.sig && dynRead.crc && dynRead.width == 320 && dynRead.height == 240 && dynRead.equal == 307200 && dynRead.r == 220 && dynRead.g == 60 && dynRead.b == 60 && dynRead.a == 255
+    out.push("${status(s69)}      dynamic-frame-decodes-and-is-smaller         dynamic ${dynZ.len()} zlib bytes < stored ${dynStoredZ.len()} zlib bytes for same raw, png ${dynPng.len()} < stored png ${pngBytes.len()}, run ${runHit.len} at raw ${runHit.pos} distance ${runHit.dist}, sha256 ${dynSha}, decoded ${dynRead.equal} of 307200 bytes, pixel [${dynRead.r}, ${dynRead.g}, ${dynRead.b}, ${dynRead.a}] at 100,100, filters ${dynRead.f0}/${dynRead.f1}/${dynRead.f2}/${dynRead.f3}/${dynRead.f4}\n")
+    let dynPath = "probes/T-HESPER-0022/cell-frame-dynamic.png"
+    std.sys.Fs.write(dynPath, dynPng)?
+    let dynFile = std.sys.Fs.read(dynPath)?
+    let dynLen = dynFile.len()
+    let dynFileSha = sha256_hex(dynFile)
+    let dynFileRead = png_roundtrip(dynFile, c0.pix, 100, 100)
+    let s70 = dynLen > 0 && dynFileSha == dynSha && dynFileRead.ok && dynFileRead.sig && dynFileRead.crc && dynFileRead.width == 320 && dynFileRead.height == 240 && dynFileRead.equal == 307200
+    out.push("${status(s70)}      dynamic-png-file-written-and-opens           ${dynLen} bytes, sha256 ${dynFileSha}, signature ${dynFileRead.sig}, crc ${dynFileRead.crc}, ${dynFileRead.width}x${dynFileRead.height} decoded, ${dynFileRead.equal} of ${c0.pix.len()} bytes equal, pixel [${dynFileRead.r}, ${dynFileRead.g}, ${dynFileRead.b}, ${dynFileRead.a}] at 100,100\n")
+    let runStoredZ = stored_zlib_raw(RUN_DATA)
+    let s71 = runZ.len() < runStoredZ.len() && dynZ.len() < dynStoredZ.len()
+    out.push("${status(s71)}      dynamic-stream-smaller-than-stored-block     RUN_DATA ${runZ.len()} < stored ${runStoredZ.len()} bytes, frame ${dynZ.len()} < stored ${dynStoredZ.len()} bytes\n")
     std.sys.Stdio.write_out(out)?
     0
 }
