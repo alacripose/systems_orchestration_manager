@@ -1,0 +1,631 @@
+// hesper-format-id: T-HESPER-0040 Blood port of openlock src/Openlock/Shell/FormatId.cs
+// The shared format-id rule: Hash(family, preimage), Classify(declared, current),
+// Family, Suffix, IsNumeric, IsHashed, SameFamily, IsFamily.
+// openlock is read-only for this slice.
+
+namespace hesper_format_id
+
+fn hex_text(bytes: [u8]) -> str {
+    let digits = "0123456789abcdef"
+    let out = ""
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(digits[hi..hi + 1].clone())
+        out.push(digits[lo..lo + 1].clone())
+    }
+    out
+}
+
+fn valid_utf8(data: [u8]) -> bool {
+    let n = data.len()
+    let i: u64 = 0
+    while i < n {
+        let b = data[i]
+        if b < 0x80 {
+            i += 1
+            continue
+        }
+        if b >= 0xC2 && b <= 0xDF {
+            if i + 1 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            if c1 < 0x80 || c1 > 0xBF {
+                return false
+            }
+            i += 2
+            continue
+        }
+        if b == 0xE0 {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0xA0 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if (b >= 0xE1 && b <= 0xEC) || (b >= 0xEE && b <= 0xEF) {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0x80 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if b == 0xED {
+            if i + 2 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            if c1 < 0x80 || c1 > 0x9F || c2 < 0x80 || c2 > 0xBF {
+                return false
+            }
+            i += 3
+            continue
+        }
+        if b == 0xF0 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x90 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        if b >= 0xF1 && b <= 0xF3 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x80 || c1 > 0xBF || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        if b == 0xF4 {
+            if i + 3 >= n {
+                return false
+            }
+            let c1 = data[i + 1]
+            let c2 = data[i + 2]
+            let c3 = data[i + 3]
+            if c1 < 0x80 || c1 > 0x8F || c2 < 0x80 || c2 > 0xBF || c3 < 0x80 || c3 > 0xBF {
+                return false
+            }
+            i += 4
+            continue
+        }
+        return false
+    }
+    true
+}
+
+struct HexResult {
+    ok: bool
+    bytes: Vec<u8>
+    detail: str
+}
+
+fn hex_val(c: u8) -> u8 {
+    if c >= 48 && c <= 57 {
+        return c - 48
+    }
+    if c >= 97 && c <= 102 {
+        return c - 97 + 10
+    }
+    if c >= 65 && c <= 70 {
+        return c - 65 + 10
+    }
+    255
+}
+
+fn hex_bytes(text: str) -> HexResult {
+    let out = Vec.new<u8>()
+    if text.len() % 2 != 0 {
+        return HexResult { ok: false, bytes: out, detail: "odd hex length" }
+    }
+    let n = text.len() / 2
+    for i in 0..n {
+        let hi = hex_val(text.byte(i * 2))
+        let lo = hex_val(text.byte(i * 2 + 1))
+        if hi == 255 || lo == 255 {
+            return HexResult { ok: false, bytes: out, detail: "bad hex digit" }
+        }
+        out.push(hi * 16 + lo)
+    }
+    HexResult { ok: true, bytes: out, detail: "" }
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 124 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+fn bytes_equal(a: [u8], b: [u8]) -> bool {
+    if a.len() != b.len() {
+        return false
+    }
+    for i in 0..a.len() {
+        if a[i] != b[i] {
+            return false
+        }
+    }
+    true
+}
+
+fn slice_copy(data: [u8], start: u64, end: u64) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    for i in start..end {
+        out.push(data[i])
+    }
+    out
+}
+
+fn last_slash(id: [u8]) -> u64 {
+    let found = false
+    let at: u64 = 0
+    for i in 0..id.len() {
+        if id[i] == 47 {
+            at = i
+            found = true
+        }
+    }
+    if found {
+        return at + 1
+    }
+    0
+}
+
+fn family_of(id: [u8]) -> Vec<u8> {
+    let pos = last_slash(id)
+    if pos == 0 || pos == 1 {
+        return Vec.new<u8>()
+    }
+    slice_copy(id, 0, pos - 1)
+}
+
+fn suffix_of(id: [u8]) -> Vec<u8> {
+    let n = id.len()
+    let pos = last_slash(id)
+    if pos == 0 || pos == 1 || pos == n {
+        return Vec.new<u8>()
+    }
+    slice_copy(id, pos, n)
+}
+
+fn is_ascii_digit(c: u8) -> bool {
+    c >= 48 && c <= 57
+}
+
+fn is_hashed(id: [u8]) -> bool {
+    let n = id.len()
+    let pos = last_slash(id)
+    if pos == 0 || pos == 1 || pos == n {
+        return false
+    }
+    let suffix = slice_copy(id, pos, n)
+    if suffix.len() != 32 {
+        return false
+    }
+    for i in 0..suffix.len() {
+        let c = suffix[i]
+        let ok = is_ascii_digit(c) || (c >= 97 && c <= 102)
+        if !ok {
+            return false
+        }
+    }
+    true
+}
+
+fn is_numeric(id: [u8]) -> bool {
+    let n = id.len()
+    let pos = last_slash(id)
+    if pos == 0 || pos == 1 || pos == n {
+        return false
+    }
+    let family_len = pos - 1
+    let suffix_len = n - pos
+    if family_len == 0 || suffix_len == 0 {
+        return false
+    }
+    if is_hashed(id) {
+        return false
+    }
+    for i in pos..n {
+        if !is_ascii_digit(id[i]) {
+            return false
+        }
+    }
+    true
+}
+
+fn is_family(family: [u8]) -> bool {
+    let n = family.len()
+    if n == 0 {
+        return false
+    }
+    let start: u64 = 0
+    for i in 0..n + 1 {
+        let at_end = i == n
+        let dot = !at_end && family[i] == 46
+        if at_end || dot {
+            if i == start {
+                return false
+            }
+            let first = family[start]
+            if first < 97 || first > 122 {
+                return false
+            }
+            let prev_hyphen = false
+            for k in start..i {
+                let c = family[k]
+                let ok = (c >= 97 && c <= 122) || is_ascii_digit(c) || c == 45
+                if !ok {
+                    return false
+                }
+                if c == 45 {
+                    if prev_hyphen {
+                        return false
+                    }
+                }
+                prev_hyphen = c == 45
+            }
+            start = i + 1
+        }
+    }
+    true
+}
+
+fn same_family(left: [u8], right: [u8]) -> bool {
+    let a = family_of(left)
+    let b = family_of(right)
+    bytes_equal(a, b)
+}
+
+fn classify(declared: [u8], current: [u8]) -> str {
+    if bytes_equal(declared, current) {
+        return "Current"
+    }
+    if is_hashed(declared) {
+        return "Mismatch"
+    }
+    if is_numeric(declared) {
+        return "Legacy"
+    }
+    "NotFormat"
+}
+
+fn rotr(x: u32, n: u32) -> u32 {
+    (x >> n) | (x << (32 - n))
+}
+
+fn k_table() -> Vec<u32> {
+    let k = Vec.new<u32>()
+    k.push(0x428a2f98)
+    k.push(0x71374491)
+    k.push(0xb5c0fbcf)
+    k.push(0xe9b5dba5)
+    k.push(0x3956c25b)
+    k.push(0x59f111f1)
+    k.push(0x923f82a4)
+    k.push(0xab1c5ed5)
+    k.push(0xd807aa98)
+    k.push(0x12835b01)
+    k.push(0x243185be)
+    k.push(0x550c7dc3)
+    k.push(0x72be5d74)
+    k.push(0x80deb1fe)
+    k.push(0x9bdc06a7)
+    k.push(0xc19bf174)
+    k.push(0xe49b69c1)
+    k.push(0xefbe4786)
+    k.push(0x0fc19dc6)
+    k.push(0x240ca1cc)
+    k.push(0x2de92c6f)
+    k.push(0x4a7484aa)
+    k.push(0x5cb0a9dc)
+    k.push(0x76f988da)
+    k.push(0x983e5152)
+    k.push(0xa831c66d)
+    k.push(0xb00327c8)
+    k.push(0xbf597fc7)
+    k.push(0xc6e00bf3)
+    k.push(0xd5a79147)
+    k.push(0x06ca6351)
+    k.push(0x14292967)
+    k.push(0x27b70a85)
+    k.push(0x2e1b2138)
+    k.push(0x4d2c6dfc)
+    k.push(0x53380d13)
+    k.push(0x650a7354)
+    k.push(0x766a0abb)
+    k.push(0x81c2c92e)
+    k.push(0x92722c85)
+    k.push(0xa2bfe8a1)
+    k.push(0xa81a664b)
+    k.push(0xc24b8b70)
+    k.push(0xc76c51a3)
+    k.push(0xd192e819)
+    k.push(0xd6990624)
+    k.push(0xf40e3585)
+    k.push(0x106aa070)
+    k.push(0x19a4c116)
+    k.push(0x1e376c08)
+    k.push(0x2748774c)
+    k.push(0x34b0bcb5)
+    k.push(0x391c0cb3)
+    k.push(0x4ed8aa4a)
+    k.push(0x5b9cca4f)
+    k.push(0x682e6ff3)
+    k.push(0x748f82ee)
+    k.push(0x78a5636f)
+    k.push(0x84c87814)
+    k.push(0x8cc70208)
+    k.push(0x90befffa)
+    k.push(0xa4506ceb)
+    k.push(0xbef9a3f7)
+    k.push(0xc67178f2)
+    k
+}
+
+fn sha256(data: [u8]) -> Vec<u8> {
+    let p = Vec.new<u8>()
+    for i in 0..data.len() {
+        p.push(data[i])
+    }
+    p.push(128)
+    while p.len() % 64 != 56 {
+        p.push(0)
+    }
+    let bitlen: u64 = data.len() * 8
+    p.push(((bitlen >> 56) & 255).to_u8())
+    p.push(((bitlen >> 48) & 255).to_u8())
+    p.push(((bitlen >> 40) & 255).to_u8())
+    p.push(((bitlen >> 32) & 255).to_u8())
+    p.push(((bitlen >> 24) & 255).to_u8())
+    p.push(((bitlen >> 16) & 255).to_u8())
+    p.push(((bitlen >> 8) & 255).to_u8())
+    p.push((bitlen & 255).to_u8())
+    let state = Vec.new<u32>()
+    state.push(0x6a09e667)
+    state.push(0xbb67ae85)
+    state.push(0x3c6ef372)
+    state.push(0xa54ff53a)
+    state.push(0x510e527f)
+    state.push(0x9b05688c)
+    state.push(0x1f83d9ab)
+    state.push(0x5be0cd19)
+    let k = k_table()
+    let blocks = p.len() / 64
+    for bi in 0..blocks {
+        let base = bi * 64
+        let w = Vec.new<u32>()
+        for i in 0..16 {
+            let at = base + i * 4
+            let b0 = p[at].to_u32()
+            let b1 = p[at + 1].to_u32()
+            let b2 = p[at + 2].to_u32()
+            let b3 = p[at + 3].to_u32()
+            w.push((b0 << 24) | (b1 << 16) | (b2 << 8) | b3)
+        }
+        for i in 16..64 {
+            let x = w[i - 15]
+            let y = w[i - 2]
+            let s0 = rotr(x, 7) ^ rotr(x, 18) ^ (x >> 3)
+            let s1 = rotr(y, 17) ^ rotr(y, 19) ^ (y >> 10)
+            w.push(w[i - 16].wrapping_add(s0).wrapping_add(w[i - 7]).wrapping_add(s1))
+        }
+        let a: u32 = state[0]
+        let b: u32 = state[1]
+        let c: u32 = state[2]
+        let d: u32 = state[3]
+        let e: u32 = state[4]
+        let f: u32 = state[5]
+        let g: u32 = state[6]
+        let h: u32 = state[7]
+        for i in 0..64 {
+            let s1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)
+            let not_e: u32 = e ^ 0xffffffff
+            let ch = (e & f) ^ (not_e & g)
+            let s0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)
+            let maj = (a & b) ^ (a & c) ^ (b & c)
+            let temp1: u32 = h.wrapping_add(s1).wrapping_add(ch).wrapping_add(k[i]).wrapping_add(w[i])
+            let temp2: u32 = s0.wrapping_add(maj)
+            h = g
+            g = f
+            f = e
+            e = d.wrapping_add(temp1)
+            d = c
+            c = b
+            b = a
+            a = temp1.wrapping_add(temp2)
+        }
+        state.items.set(0, state[0].wrapping_add(a))
+        state.items.set(1, state[1].wrapping_add(b))
+        state.items.set(2, state[2].wrapping_add(c))
+        state.items.set(3, state[3].wrapping_add(d))
+        state.items.set(4, state[4].wrapping_add(e))
+        state.items.set(5, state[5].wrapping_add(f))
+        state.items.set(6, state[6].wrapping_add(g))
+        state.items.set(7, state[7].wrapping_add(h))
+    }
+    let out = Vec.new<u8>()
+    for i in 0..8 {
+        let word = state[i]
+        out.push(((word >> 24) & 255).to_u8())
+        out.push(((word >> 16) & 255).to_u8())
+        out.push(((word >> 8) & 255).to_u8())
+        out.push((word & 255).to_u8())
+    }
+    out
+}
+
+fn hash_id(family: [u8], preimage: [u8]) -> Vec<u8> {
+    let digest = sha256(preimage)
+    let id = Vec.new<u8>()
+    for i in 0..family.len() {
+        id.push(family[i])
+    }
+    id.push(47)
+    let digits = "0123456789abcdef"
+    for i in 0..16 {
+        let b = digest[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        id.push(digits.byte(hi))
+        id.push(digits.byte(lo))
+    }
+    id
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: hesper-format-id <cases-file>")
+        return 2
+    }
+    let text = std.sys.Fs.read_text(args[0].clone())?
+    let lines = lines_of(text)
+    let invalid_buf = std.bytes.Bytes.new()
+    invalid_buf.push_str("invalid utf-8 input")
+    let invalid_raw = invalid_buf.into_vec()
+    let invalid_hex = hex_text(invalid_raw)
+    let out = ""
+    for line in lines {
+        if line.len() == 0 {
+            continue
+        }
+        let parts = split_row(line)
+        let label = parts[0].clone()
+        let op = ""
+        if parts.len() > 1 {
+            op = parts[1].clone()
+        }
+        if op == "" {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 1\n")
+            continue
+        }
+        if parts.len() <= 2 {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 2\n")
+            continue
+        }
+        if op != "hash" && op != "classify" && op != "family" && op != "suffix" && op != "isnumeric" && op != "ishashed" && op != "isfamily" && op != "samefamily" {
+            out.push("row ${label} refused op ${op} code malformed-input detail unknown op ${op}\n")
+            continue
+        }
+        let h1 = hex_bytes(parts[2].clone())
+        if !h1.ok {
+            out.push("row ${label} refused op ${op} code malformed-input detail ${h1.detail}\n")
+            continue
+        }
+        if !valid_utf8(h1.bytes) {
+            out.push("row ${label} refused op ${op} code invalid-utf8 message ${invalid_hex}\n")
+            continue
+        }
+        let arg2 = Vec.new<u8>()
+        if op == "hash" || op == "classify" || op == "samefamily" {
+            if parts.len() <= 3 {
+                out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 3\n")
+                continue
+            }
+            let h2 = hex_bytes(parts[3].clone())
+            if !h2.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${h2.detail}\n")
+                continue
+            }
+            if !valid_utf8(h2.bytes) {
+                out.push("row ${label} refused op ${op} code invalid-utf8 message ${invalid_hex}\n")
+                continue
+            }
+            arg2 = h2.bytes
+        }
+        if op == "hash" {
+            let id = hash_id(h1.bytes, arg2)
+            out.push("row ${label} ok hash id ${hex_text(id)}\n")
+            continue
+        }
+        if op == "classify" {
+            let m = classify(h1.bytes, arg2)
+            out.push("row ${label} ok classify match ${m}\n")
+            continue
+        }
+        if op == "family" {
+            let f = family_of(h1.bytes)
+            out.push("row ${label} ok family out ${hex_text(f)}\n")
+            continue
+        }
+        if op == "suffix" {
+            let s = suffix_of(h1.bytes)
+            out.push("row ${label} ok suffix out ${hex_text(s)}\n")
+            continue
+        }
+        if op == "isnumeric" {
+            let v = if is_numeric(h1.bytes) { "true" } else { "false" }
+            out.push("row ${label} ok isnumeric out ${v}\n")
+            continue
+        }
+        if op == "ishashed" {
+            let v = if is_hashed(h1.bytes) { "true" } else { "false" }
+            out.push("row ${label} ok ishashed out ${v}\n")
+            continue
+        }
+        if op == "isfamily" {
+            let v = if is_family(h1.bytes) { "true" } else { "false" }
+            out.push("row ${label} ok isfamily out ${v}\n")
+            continue
+        }
+        let v = if same_family(h1.bytes, arg2) { "true" } else { "false" }
+        out.push("row ${label} ok samefamily out ${v}\n")
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

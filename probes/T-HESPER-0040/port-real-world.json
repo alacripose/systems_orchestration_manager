@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-format-id.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-format-id.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "row real-world-hash-shell-build ok hash id 6f70656e6c6f636b2e6275696c642f3766303038646136663561313935386130366333356134643336336166306537\n",
+  "stdout_digest": "blake3:1c39e8a3028cdd0adc42568db9544238b991131668bc03719eb03b304db10a0f",
+  "ticket": "T-HESPER-0040 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
