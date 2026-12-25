@@ -499,7 +499,7 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 
 ## Match finder and matched frame compression (2026-12-25)
 
-T-HESPER-0023 extends `lives/hesper/tree/blood/inflate/main.blood` to `143342` bytes, digest `blake3:313465ac0dcaa47188a8f0c2f06a20d970908d2dbf4ac94d562ee9b06fe6b25c`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `657920` bytes, digest `blake3:668b7e58a043da2aa16049e342cf3209b3827962775ff308ba21bcdded6138eb`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+T-HESPER-0023 extends `lives/hesper/tree/blood/inflate/main.blood` to `143342` bytes, digest `blake3:313465ac0dcaa47188a8f0c2f06a20d970908d2dbf4ac94d562ee9b06fe6b25c`, and lands as code commit `ba8300baf095862c54bc670bf0008813068b0f06`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `657920` bytes, digest `blake3:668b7e58a043da2aa16049e342cf3209b3827962775ff308ba21bcdded6138eb`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
 
 One door run printed all seventy-eight rows, exit 0. The capture `probes/T-HESPER-0023/blood-run-capture.txt` is `10593` bytes, digest `blake3:d0abe1e1fa47325d33075219d81740ae89907d7ab20434a242fca19d14ac2650`. Every row starts `held`. The first seventy-one rows are unchanged. The seven new rows are:
 
@@ -524,7 +524,7 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 | Item | Value |
 |---|---|
 | Ticket for the match finder slice | `T-HESPER-0023` |
-| Code commit | `PENDING` |
+| Code commit | `ba8300baf095862c54bc670bf0008813068b0f06` |
 | Authority row | The authority row `logs/authority/2026-12-25-hesper-matches.jsonl` records the final pushed head |
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |

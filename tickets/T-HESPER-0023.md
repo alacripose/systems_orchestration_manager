@@ -35,7 +35,7 @@ Named thresholds measured in the run: `good_match` is 8, `nice_match` is 128, an
 
 ## Result
 
-T-HESPER-0023 extends `lives/hesper/tree/blood/inflate/main.blood` to `143342` bytes, digest `blake3:313465ac0dcaa47188a8f0c2f06a20d970908d2dbf4ac94d562ee9b06fe6b25c`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `657920` bytes, digest `blake3:668b7e58a043da2aa16049e342cf3209b3827962775ff308ba21bcdded6138eb`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+T-HESPER-0023 extends `lives/hesper/tree/blood/inflate/main.blood` to `143342` bytes, digest `blake3:313465ac0dcaa47188a8f0c2f06a20d970908d2dbf4ac94d562ee9b06fe6b25c`, and lands as code commit `ba8300baf095862c54bc670bf0008813068b0f06`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `657920` bytes, digest `blake3:668b7e58a043da2aa16049e342cf3209b3827962775ff308ba21bcdded6138eb`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
 
 One door run printed all seventy-eight rows, exit 0. The capture `probes/T-HESPER-0023/blood-run-capture.txt` is `10593` bytes, digest `blake3:d0abe1e1fa47325d33075219d81740ae89907d7ab20434a242fca19d14ac2650`. Every row starts `held`. The first seventy-one rows are unchanged. The seven new rows are:
 
@@ -61,12 +61,12 @@ The real matched file `probes/T-HESPER-0023/cell-frame-matched.png` is `1601` by
 
 Before this slice the office dynamic authority row `logs/authority/2026-12-25-hesper-dynamic.jsonl` was amended through the door to name final pushed head `c582b2e7aa55a9aba514dc5dddce76cbc752cc79` as the head that holds the row, with `0a5c6c68fbcfeadc1b7d9604dde3132e68b2d436` kept as row committed at. its new digest is `blake3:2d2eaeddafb1295f867dea2917ac7a7f8a003be3b1f2185143433539c8bb127c`. The rotation and fixed Huffman rows were not rewritten. Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. Refusals this turn: Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
 
-Code commit: `PENDING`. The authority row `logs/authority/2026-12-25-hesper-matches.jsonl` records the final pushed head. Ticket bodies do not carry the pushed head.
+Code commit: `ba8300baf095862c54bc670bf0008813068b0f06`. The authority row `logs/authority/2026-12-25-hesper-matches.jsonl` records the final pushed head. Ticket bodies do not carry the pushed head.
 
 | Item | Value |
 |---|---|
 | Ticket for the match finder slice | `T-HESPER-0023` |
-| Code commit | `PENDING` |
+| Code commit | `ba8300baf095862c54bc670bf0008813068b0f06` |
 | Authority row | The authority row `logs/authority/2026-12-25-hesper-matches.jsonl` records the final pushed head |
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
