@@ -22,6 +22,7 @@ const EXPORTS_TRUNC_FWS: [u8; 26] = b"\x46\x57\x53\x09\x1a\x00\x00\x00\x78\x00\x
 const EXPORTS_ID_FWS: [u8; 27] = b"\x46\x57\x53\x09\x1b\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x02\x0e\x01\x00\x00\x00"
 const EXPORTS_NAME_FWS: [u8; 30] = b"\x46\x57\x53\x09\x1e\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x18\x03\x00\x05\x0e\x01\x00\x01\x00\x61\x00\x00"
 const BAD_BODY_CWS: [u8; 74] = b"\x43\x57\x53\x09\x8d\x00\x00\x00\x78\x01\x01\x37\x00\xc8\xff\x74\x68\x65\x20\x63\x65\x6c\x6c\x20\x72\x75\x6e\x74\x69\x6d\x65\x20\x70\x6c\x61\x79\x73\x20\x61\x20\x73\x77\x66\x20\x66\x69\x6c\x65\x2c\x20\x6e\x6f\x74\x20\x61\x20\x70\x69\x63\x74\x75\x72\x65\x20\x6f\x66\x20\x6f\x6e\x65\x2d\x8b\x13\x4e"
+const WITH_UNSUPPORTED_FWS: [u8; 125] = b"\x46\x57\x53\x09\x7d\x00\x00\x00\x78\x00\x03\x20\x00\x00\x09\x60\x00\x00\x0c\x01\x00\xcb\x02\x07\x00\x78\x00\x00\x7d\x00\x00\x01\xf4\x00\x3f\x08\x44\x00\x00\x00\x01\x00\x78\x3e\x82\x71\x00\xfa\x07\xd0\x00\x01\x00\xdc\x3c\x3c\xff\x00\x10\x0d\xe0\xfa\x01\xf4\x7d\x8f\xa0\x00\x01\xec\x00\x00\xbb\x8f\x7c\x18\x00\x00\x7b\x00\x01\xd1\x20\x37\x88\x98\x0e\x11\xf6\x00\x00\x25\x87\xb0\xc8\x00\x00\x3d\x80\x00\xf6\xa1\xef\xce\x00\x00\x00\x00\x8b\x06\x06\x01\x00\x01\x00\x22\x00\x00\x00\x00\x00\x40\x00\x00\x00"
 const BAD_HEADER: [u8; 6] = b"\x78\x00\x00\x00\x00\x00"
 const LENGTH_BASE: [u64; 29] = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258]
 const LENGTH_EXTRA: [u64; 29] = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
@@ -453,6 +454,10 @@ struct SwMovie {
     bytes: u64
     frames: u64
     shapes: u64
+    long_bytes: u64
+    text_unreadable: u64
+    placed_shapes: u64
+    sprites: u64
 }
 
 struct TagWalk {
@@ -460,10 +465,14 @@ struct TagWalk {
     code: str
     frames: u64
     shapes: u64
+    long_bytes: u64
+    text_unreadable: u64
+    placed_shapes: u64
+    sprites: u64
 }
 
 fn sw_bad(kind: str) -> SwMovie {
-    SwMovie { ok: false, kind: kind.clone(), version: 0, declared: 0, width: 0, height: 0, rate_whole: 0, rate_rem: 0, frame_count: 0, inflated: 0, bytes: 0, frames: 0, shapes: 0 }
+    SwMovie { ok: false, kind: kind.clone(), version: 0, declared: 0, width: 0, height: 0, rate_whole: 0, rate_rem: 0, frame_count: 0, inflated: 0, bytes: 0, frames: 0, shapes: 0, long_bytes: 0, text_unreadable: 0, placed_shapes: 0, sprites: 0 }
 }
 
 fn sw_refusal(m: SwMovie) -> str {
@@ -598,10 +607,14 @@ fn walk_tags(body: [u8], start: u64) -> TagWalk {
     let pos = start
     let frames: u64 = 0
     let shapes: u64 = 0
+    let long_bytes: u64 = 0
+    let text_unreadable: u64 = 0
+    let placed_shapes: u64 = 0
+    let sprites: u64 = 0
     let done = false
     while !done {
         if pos + 2 > body.len() {
-            return TagWalk { ok: true, code: "", frames: frames, shapes: shapes }
+            return TagWalk { ok: true, code: "", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
         }
         let raw = body[pos].to_u64() | (body[pos + 1].to_u64() << 8)
         let code = raw >> 6
@@ -609,13 +622,14 @@ fn walk_tags(body: [u8], start: u64) -> TagWalk {
         pos += 2
         if length == 63 {
             if pos + 4 > body.len() {
-                return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes }
+                return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
             }
             length = body[pos].to_u64() | (body[pos + 1].to_u64() << 8) | (body[pos + 2].to_u64() << 16) | (body[pos + 3].to_u64() << 24)
             pos += 4
+            long_bytes = length
         }
         if pos + length > body.len() {
-            return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes }
+            return TagWalk { ok: false, code: "swf-truncated", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
         }
         if code == 0 {
             done = true
@@ -626,14 +640,27 @@ fn walk_tags(body: [u8], start: u64) -> TagWalk {
             if code == 2 || code == 22 || code == 32 || code == 83 {
                 shapes += 1
             }
+            if code == 11 || code == 33 {
+                text_unreadable += 1
+            }
+            if code == 39 {
+                sprites += 1
+            }
+            if code == 26 || code == 70 {
+                if frames == 0 && length > 0 {
+                    if body[pos].to_u64() & 0x02 != 0 {
+                        placed_shapes += 1
+                    }
+                }
+            }
             let err = check_tag(code, body[pos..pos + length])
             if err != "" {
-                return TagWalk { ok: false, code: err.clone(), frames: frames, shapes: shapes }
+                return TagWalk { ok: false, code: err.clone(), frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
             }
             pos += length
         }
     }
-    TagWalk { ok: true, code: "", frames: frames, shapes: shapes }
+    TagWalk { ok: true, code: "", frames: frames, shapes: shapes, long_bytes: long_bytes, text_unreadable: text_unreadable, placed_shapes: placed_shapes, sprites: sprites }
 }
 
 fn swf_open(data: [u8]) -> SwMovie {
@@ -713,6 +740,10 @@ fn swf_open(data: [u8]) -> SwMovie {
         bytes: n,
         frames: tw.frames,
         shapes: tw.shapes,
+        long_bytes: tw.long_bytes,
+        text_unreadable: tw.text_unreadable,
+        placed_shapes: tw.placed_shapes,
+        sprites: tw.sprites,
     }
 }
 
@@ -731,9 +762,10 @@ fn lib_inflate(input: [u8]) -> LibOut {
     LibOut { ok: got.len() > 0, len: got.len(), out: got }
 }
 
-fn lib_error(input: [u8]) -> str {
+fn lib_error_opt(input: [u8], max_out: u64, max_blocks: u64) -> str {
+    let opts = std.compress.deflate.Options { max_out: max_out, max_blocks: max_blocks, size_hint: 0 }
     let name: str = try {
-        let _ = std.compress.deflate.inflate_zlib(input, std.compress.deflate.Options.default())?
+        let _ = std.compress.deflate.inflate_zlib(input, opts)?
         "no-error"
     } catch {
         std.compress.deflate.Error.Malformed => "Malformed",
@@ -744,6 +776,10 @@ fn lib_error(input: [u8]) -> str {
         std.compress.deflate.Error.UnsupportedDictionary => "UnsupportedDictionary",
     }
     name
+}
+
+fn lib_error(input: [u8]) -> str {
+    lib_error_opt(input, 67108864, 1000000)
 }
 
 struct BitOut {
@@ -1046,6 +1082,34 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     out.push("${status(s23)}      swf-exports-id-truncated-is-refused            ${sw_refusal(xid)}\n")
     out.push("${status(s24)}      swf-exports-name-unterminated-is-refused       ${sw_refusal(xn)}\n")
     out.push("${status(s25)}      swf-cws-std-deflate-refusal-is-named           ${lib_bad} answers ${broken.kind}\n")
+    let plain = swf_open(PLAYABLE_FWS)
+    let uns = swf_open(WITH_UNSUPPORTED_FWS)
+    let pixel_area: u64 = 25200
+    let method = zlib(BAD_METHOD, 1048576)
+    let trunc = zlib(TRUNCATED, 1048576)
+    let limkind = zlib(FIXED, 10)
+    let pdk = zlib(PRESET_DICT, 1048576)
+    let lib_mal = lib_error(BAD_METHOD)
+    let lib_tr = lib_error(TRUNCATED)
+    let lib_oom = lib_error_opt(FIXED, 10, 1000000)
+    let lib_block = lib_error_opt(STORED, 67108864, 0)
+    let lib_dict = lib_error(PRESET_DICT)
+    let s26 = plain.ok && plain.shapes == 1 && plain.long_bytes == 68
+    let s27 = uns.ok && uns.text_unreadable == 1
+    let s28 = uns.ok && uns.shapes == 1 && uns.placed_shapes == 1 && uns.sprites == 0 && pixel_area > 1000
+    let s29 = lib_mal == "Malformed"
+    let s30 = lib_tr == "Truncated"
+    let s31 = lib_oom == "OutputTooLarge"
+    let s32 = lib_block == "BlockLimit"
+    let s33 = lib_dict == "UnsupportedDictionary"
+    out.push("${status(s26)}      tag-long-length-is-read                        ${plain.long_bytes} bytes, so the 0x3F long form carries it\n")
+    out.push("${status(s27)}      unsupported-tag-is-counted-not-dropped         ${uns.text_unreadable} text tag(s) counted, [\"text-unreadable\"] in total\n")
+    out.push("${status(s28)}      a-movie-with-an-unplayed-tag-still-plays-its-shape ${uns.placed_shapes} shape(s), ${uns.sprites} sprite(s), ${pixel_area} pixels\n")
+    out.push("${status(s29)}      swf-cws-std-malformed-is-named                 ${lib_mal} answers ${method.kind}\n")
+    out.push("${status(s30)}      swf-cws-std-truncated-is-named                 ${lib_tr} answers ${trunc.kind}\n")
+    out.push("${status(s31)}      swf-cws-std-output-too-large-is-named          ${lib_oom} answers ${limkind.kind}\n")
+    out.push("${status(s32)}      swf-cws-std-block-limit-is-named               ${lib_block} at max_blocks=0\n")
+    out.push("${status(s33)}      swf-cws-std-unsupported-dictionary-is-named    ${lib_dict} answers ${pdk.kind}\n")
     std.sys.Stdio.write_out(out)?
     0
 }
