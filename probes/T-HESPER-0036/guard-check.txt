@@ -1,0 +1,3 @@
+ALLOW F:\Documents\systems_orchestration_manager\probes\T-HESPER-0036 inside lane F:\Documents\systems_orchestration_manager\probes\T-HESPER-0036
+REFUSE F:/Documents/systems_orchestration_manager/probes/T-HESPER-0035 -> F:\Documents\systems_orchestration_manager\probes\T-HESPER-0035: outside lane F:\Documents\systems_orchestration_manager\probes\T-HESPER-0036
+REFUSE F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036evil: cannot resolve path
