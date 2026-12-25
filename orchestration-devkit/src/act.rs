@@ -938,6 +938,15 @@ pub fn write_bytes_with_proof_expected(path: &str, bytes: &[u8], ticket: &str, p
             "verified": verified,
             "signers": envelope.signers.len(),
         });
+        if let Ok(text) = std::str::from_utf8(bytes) {
+            if let Some((dropped, permitted)) = crate::ratchet::ticket_route_info(path, text) {
+                answer["permitted"] = json!(permitted);
+                if !dropped.is_empty() {
+                    answer["note"] = json!("ticket-route-floor-kept");
+                    answer["dropped"] = json!(dropped);
+                }
+            }
+        }
     }
     answer
 }

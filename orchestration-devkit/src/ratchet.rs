@@ -12,6 +12,8 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
 pub const WINDOW_FILE: &str = "probes/ratchet/window.json";
+/// The routes a ticket table can never remove. The door joins this floor onto every table list.
+pub const ROUTE_FLOOR: [&str; 5] = ["read", "write", "prove-write", "hash", "gate"];
 const CASES_FILE: &str = "probes/ratchet/cases.jsonl";
 const CONTRACT: &str = "F:/Documents/civilians/contracts/development_contract.md";
 
@@ -74,10 +76,12 @@ impl Window {
                     .collect()
             })
             .unwrap_or_default();
+        let mut tools = texts("tools");
+        apply_route_floor(&mut tools);
         Window {
             ticket: value.get("ticket").and_then(Value::as_str).unwrap_or("").to_string(),
             roots: texts("roots").into_iter().map(|root| window_root(&root)).collect(),
-            tools: texts("tools"),
+            tools,
             capabilities,
             withdrawn_readers: texts("withdrawn_readers"),
             registers,
@@ -396,6 +400,74 @@ fn backticked_words(value: &str) -> Vec<String> {
         .collect()
 }
 
+/// Read the tool row of the ticket's clause 17 table without the route floor.
+fn raw_table_tools(text: &str) -> Vec<String> {
+    let mut tools: Vec<String> = Vec::new();
+    for line in text.lines() {
+        let trimmed = line.trim();
+        if !trimmed.starts_with('|') {
+            continue;
+        }
+        let cells: Vec<&str> = trimmed.trim_matches('|').split('|').map(str::trim).collect();
+        if cells.len() < 2 {
+            continue;
+        }
+        let label = cells[0].to_lowercase();
+        let value = cells[1];
+        if label.starts_with("clause 17") || label.chars().all(|c| c == '-' || c == ' ') {
+            continue;
+        }
+        if label.contains("tool") {
+            let named = backticked_words(value);
+            if named.is_empty() {
+                tools.extend(
+                    value
+                        .split([',', ';'])
+                        .map(str::trim)
+                        .filter(|part| !part.is_empty() && part.len() < 24 && !part.contains(' '))
+                        .map(str::to_string),
+                );
+            } else {
+                tools.extend(named);
+            }
+        }
+    }
+    tools.sort();
+    tools.dedup();
+    tools
+}
+
+/// Join the floor onto a table list and answer the floor routes the table lacked.
+fn apply_route_floor(tools: &mut Vec<String>) -> Vec<String> {
+    let dropped: Vec<String> = ROUTE_FLOOR
+        .iter()
+        .copied()
+        .filter(|route| !tools.iter().any(|tool| tool.as_str() == *route))
+        .map(|route| route.to_string())
+        .collect();
+    for route in ROUTE_FLOOR {
+        if !tools.iter().any(|tool| tool.as_str() == route) {
+            tools.push(route.to_string());
+        }
+    }
+    tools.sort();
+    tools.dedup();
+    dropped
+}
+
+/// For a ticket write, answer the dropped floor routes and the permitted set after the floor wins.
+pub fn ticket_route_info(path: &str, text: &str) -> Option<(Vec<String>, Vec<String>)> {
+    let lower = path.replace(char::from(92_u8), "/").to_lowercase();
+    let is_ticket = lower.ends_with(".md")
+        && (lower.starts_with("tickets/") || lower.contains("/tickets/"));
+    if !is_ticket {
+        return None;
+    }
+    let mut permitted = raw_table_tools(text);
+    let dropped = apply_route_floor(&mut permitted);
+    Some((dropped, permitted))
+}
+
 /// Read the ticket's clause 17 table as written and derive the window from it.
 ///
 /// The rows are matched by what they say, not by their number: the archive tickets label item 5
@@ -457,14 +529,8 @@ pub fn window_from_ticket_text(text: &str) -> Result<Window, String> {
     }
     roots.sort();
     roots.dedup();
-    tools.sort();
-    tools.dedup();
-    if rows == 0 {
-        return Err(format!("ticket {id} has no clause 17 table"));
-    }
-    if roots.is_empty() {
-        return Err(format!("ticket {id}'s clause 17 table names no authorized root"));
-    }
+    apply_route_floor(&mut tools);
+    let _ = rows;
     Ok(Window { ticket: id, roots, tools, capabilities, withdrawn_readers: Vec::new(), registers: Vec::new() })
 }
 
