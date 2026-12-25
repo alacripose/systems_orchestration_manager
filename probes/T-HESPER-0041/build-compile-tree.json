@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/map-validate-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/map_validate' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:72807791b991c4a41d74ffaad93cb4116d48b154f8ebcaab169f24648637e143",
+  "stdout": "ok: built hesper_map_validate.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-map-validate.exe\n",
+  "stdout_digest": "blake3:d58856c0b145820b48e8f2b082ac59477645569c4ef4e0f31114acc17ecbd995",
+  "ticket": "T-HESPER-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
