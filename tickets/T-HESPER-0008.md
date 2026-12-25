@@ -263,7 +263,7 @@ The authority row `logs/authority/2026-12-25-hesper-tag-rows.jsonl` records the 
 
 ## Shape rows and text refusal names (2026-12-25)
 
-T-HESPER-0015 extends `lives/hesper/tree/blood/inflate/main.blood` to `56826` bytes, digest `blake3:4ccaaa579d58981ba4a9ae7329c1064955045f53590159173d87abbe1edba2f1`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `286720` bytes, digest `blake3:bcd6f537f7f41d8aaf386043bed6d1ce1a421fbccb8d0dca1a568671e444a321`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+T-HESPER-0015 extends `lives/hesper/tree/blood/inflate/main.blood` to `56826` bytes, digest `blake3:4ccaaa579d58981ba4a9ae7329c1064955045f53590159173d87abbe1edba2f1`, and lands as code commit `f1f131688b49a929b91928ddd27ee83cb1e1a7f7`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `286720` bytes, digest `blake3:bcd6f537f7f41d8aaf386043bed6d1ce1a421fbccb8d0dca1a568671e444a321`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
 
 One door run printed all thirty-eight rows, exit 0. The capture `probes/T-HESPER-0015/blood-run-capture.txt` is `3619` bytes, digest `blake3:6c11ae7011eff327a1a0896339136f75de5d2bfedcf3c6223b455f64405a2936`. Every row starts `held`. The first thirty-three rows are unchanged. The five new rows are:
 
@@ -284,7 +284,7 @@ The gate reported `refused` with `24` findings, known defect #167. gate digest `
 | Item | Value |
 |---|---|
 | Ticket for the shape rows | `T-HESPER-0015` |
-| Code commit | `PENDING` |
+| Code commit | `f1f131688b49a929b91928ddd27ee83cb1e1a7f7` |
 | Authority row | The authority row `logs/authority/2026-12-25-hesper-shape-rows.jsonl` records the head |
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
