@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 101,
+  "held": false,
+  "program": "cargo",
+  "refusal": "run-failed",
+  "resolved_program": "cargo",
+  "state": "failed",
+  "stderr": "error: no example target named `devkit-example` in default-run packages\n",
+  "stderr_digest": "blake3:1865a51e4de16dcb4e5ba71c3bf7d0b9d7f55b2c798355922c03041575862fd2",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0080 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}
