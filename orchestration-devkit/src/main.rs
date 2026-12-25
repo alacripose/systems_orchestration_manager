@@ -396,10 +396,10 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 68] = [
+      const ARM_NAMES: [&str; 69] = [
     "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
-    "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
+    "index-drop", "index-reset", "issue", "issue-comment", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "read", "record", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
@@ -489,7 +489,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 68] = [
+      const VERBS: [&str; 69] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -513,6 +513,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // issue is made by the door rather than by a shell.
     "ticket",
     "issue",
+    "issue-comment",
     "server",
     "scope",
 ];
@@ -1633,6 +1634,32 @@ fn main() {
                 }
             }
             let answer = verbs::issue_create(&repo, &title, &body, &ticket, &proof);
+            println!("{}", answer);
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("issue-comment") => {
+            // One comment on an existing GitHub issue from a signed claim over the body digest.
+            let mut repo = String::new();
+            let mut issue = String::new();
+            let mut body = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--issue" => issue = rest.next().cloned().unwrap_or_default(),
+                    "--body" => body = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("issue-comment: unknown option {other}");
+                        eprintln!("usage: devkit-example issue-comment --repo <owner/name> --issue <number> --body <file> --ticket <id> --proof <envelope>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = verbs::issue_comment(&repo, &issue, &body, &ticket, &proof);
             println!("{}", answer);
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }

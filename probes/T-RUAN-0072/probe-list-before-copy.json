@@ -1,0 +1,160 @@
+{
+  "count": 30,
+  "digest": "blake3:cd1c73111e8039353826482b163f133a94163b403d69afc267811eb78d93470a",
+  "entries": [
+    {
+      "bytes": 2572,
+      "dir": false,
+      "name": "build-result-refused.json"
+    },
+    {
+      "bytes": 2562,
+      "dir": false,
+      "name": "build-result.json"
+    },
+    {
+      "bytes": 959,
+      "dir": false,
+      "name": "candidate-check-marker-emit.json"
+    },
+    {
+      "bytes": 816,
+      "dir": false,
+      "name": "candidate-check-marker.json"
+    },
+    {
+      "bytes": 211,
+      "dir": false,
+      "name": "checkin-lifestream-marlowe-refusal.json"
+    },
+    {
+      "bytes": 211,
+      "dir": false,
+      "name": "checkin-lifestream-oriel-refusal.json"
+    },
+    {
+      "bytes": 251,
+      "dir": false,
+      "name": "comment-claim.txt"
+    },
+    {
+      "bytes": 2519,
+      "dir": false,
+      "name": "gate-comment-body-pass.json"
+    },
+    {
+      "bytes": 2714,
+      "dir": false,
+      "name": "gate-comment-body.json"
+    },
+    {
+      "bytes": 2520,
+      "dir": false,
+      "name": "gate-final-pass.json"
+    },
+    {
+      "bytes": 3447,
+      "dir": false,
+      "name": "gate-final-refused.json"
+    },
+    {
+      "bytes": 2974,
+      "dir": false,
+      "name": "gate-final-refused2.json"
+    },
+    {
+      "bytes": 2704,
+      "dir": false,
+      "name": "gate-issue.json"
+    },
+    {
+      "bytes": 2520,
+      "dir": false,
+      "name": "gate-ticket-pass.json"
+    },
+    {
+      "bytes": 3196,
+      "dir": false,
+      "name": "gate-ticket.json"
+    },
+    {
+      "bytes": 371,
+      "dir": false,
+      "name": "issue-body.md"
+    },
+    {
+      "bytes": 237,
+      "dir": false,
+      "name": "issue-claim.txt"
+    },
+    {
+      "bytes": 73,
+      "dir": false,
+      "name": "issue-comment-body.md"
+    },
+    {
+      "bytes": 609,
+      "dir": false,
+      "name": "issue-comment-repeat-refusal.json"
+    },
+    {
+      "bytes": 789,
+      "dir": false,
+      "name": "issue-comment-result.json"
+    },
+    {
+      "bytes": 539,
+      "dir": false,
+      "name": "issue-comments-store-snapshot.json"
+    },
+    {
+      "bytes": 550,
+      "dir": false,
+      "name": "issue-result.json"
+    },
+    {
+      "bytes": 805,
+      "dir": false,
+      "name": "proof-comment.json"
+    },
+    {
+      "bytes": 791,
+      "dir": false,
+      "name": "proof-issue.json"
+    },
+    {
+      "bytes": 805,
+      "dir": false,
+      "name": "proof-script.json"
+    },
+    {
+      "bytes": 247,
+      "dir": false,
+      "name": "script-claim.txt"
+    },
+    {
+      "bytes": 2994,
+      "dir": false,
+      "name": "writer-issue-body.json"
+    },
+    {
+      "bytes": 2406,
+      "dir": false,
+      "name": "writer-issue-comment-body.json"
+    },
+    {
+      "bytes": 16612,
+      "dir": false,
+      "name": "writer-ticket-final.json"
+    },
+    {
+      "bytes": 12009,
+      "dir": false,
+      "name": "writer-ticket.json"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0072",
+  "refusal": null,
+  "ticket": "T-RUAN-0072 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
