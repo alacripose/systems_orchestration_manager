@@ -208,7 +208,7 @@
       "bytes": 50477568
     },
     {
-      "digest": "blake3:b1c2f02f3f70363ca43516a8db36992c640107f76816a96dad9fafa1ae851efb",
+      "digest": "blake3:c188e03787aaef18abb4cd017e3a55cc63b3b2e53efe963a848d96a744556b2c",
       "name": "candidate-devkit-example.exe",
       "path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
       "project": "systems_orchestration_manager",

@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/.git/prose-gate-T-RUAN-0065",
+      "host": "F:\\Documents\\systems_orchestration_manager\\.git\\prose-gate-T-RUAN-0065"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\prose-fundamentals\\\\tools\\\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals\",\n  \"digest\": \"0a99e42526d7d98d5e4794f45b2e622d1b182226c20b83e5f83c21ce934485c0\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"a1b777c031923922fc0886eabd8603e0aeb8e8d13308fd56124990347714ce64faf5034915f1a2fbd924ceba17708f999a1ca80023dc0c7bcb8b170c4a49f40e\",\n    \"92bf0a0f14f7191dd20805610b41393f8af0ad9351b49f7dddcfc3d67d4b7d5e2cd86cf2d4ca6f30ff941b6d259e4ff80d5d7242c0d0da60d7ff276a930cd601\"\n  ]\n}",
+    "signers": 2,
+    "verified": "0a99e42526d7d98d5e4794f45b2e622d1b182226c20b83e5f83c21ce934485c0 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "seconds": 0.294,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"root\": \"/mnt/f/Documents/systems_orchestration_manager/.git/prose-gate-T-RUAN-0065\",\n  \"state\": \"pass\",\n  \"code\": \"\",\n  \"prose_files\": 4,\n  \"prose_strings\": 166,\n  \"partial\": false,\n  \"files\": 4,\n  \"copy_strings\": 0,\n  \"floor\": 1,\n  \"findings\": 0,\n  \"sample\": [],\n  \"capped\": false,\n  \"skipped_large\": 0\n}\n",
+  "stdout_digest": "blake3:fa05c0e6e986211a188c9cf48d19cf5679ac78d9c2a5a701811dc10be33c2ce8",
+  "ticket": "T-RUAN-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals"
+}

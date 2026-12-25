@@ -819,8 +819,7 @@ fn door_root() -> std::path::PathBuf {
             }
         }
     }
-    let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
-    manifest.parent().map(|parent| parent.to_path_buf()).unwrap_or(manifest)
+    std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."))
 }
 
 fn guard_worktree(worktree: &str, ticket: &str) -> Result<String, serde_json::Value> {
