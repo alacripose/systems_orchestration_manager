@@ -529,3 +529,37 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | Marlowe and Oriel `lifestream-not-answering` |
+
+
+## Lazy matching and fuzzed independent decoder (2026-12-25)
+
+T-HESPER-0024 extends `lives/hesper/tree/blood/inflate/main.blood` to `161751` bytes, digest `blake3:10f17ca208f3b0761377dd4952b31a3770836867a9cebbc1edbc8748d83e2296`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `657920` bytes, digest `blake3:98e4c1d23b2a41277d428f4dbd2513d3617ad6b653a727721bdb73f9ab6c085a`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all eighty-five rows, exit 0. The capture `probes/T-HESPER-0024/blood-run-capture.txt` is `12304` bytes, digest `blake3:051c4e5514385a78e9da78ff41e7ea35102cab151426a5edd811535a196105c6`. Every row starts `held`. The first seventy-eight rows are unchanged. The seven new rows are:
+
+`held lazy-config-and-stats good_match 8 nice_match 128 max_chain 128 max_lazy_match 32 too_far 4096, matches 1210, literals 30, max match 258, chain steps 2631, chain cuts 1209, lazy ties 0, lazy replaces 0, lazy suppressed 1210, guard drops 0`
+
+`held lazy-tie-keeps-earlier-pending kept pending len 3 dist 7 over equal look-ahead len 3 dist 4, matches 1, lazy ties 1`
+
+`held lazy-longer-at-next-replaces-pending at pos 8 pending len 3 replaced by literal then len 4 dist 9, matches 1, literals 9`
+
+`held lazy-frame-decodes-and-size-compared lazy zlib 1544 vs greedy 1544 bytes, lazy png 1601 vs greedy 1601, greedy zlib 1544 threshold, raw equal true, matches 1210, literals 30, frame first change pos 0 pending 0 new 0 dist 0, sha256 dba8bcb1cfa569e459c09d50e3b4d03eb3188ab6b0dfdf5282680c41c1f2f753, decoded 307200 of 307200 bytes, pixel [220, 60, 60, 255] at 100,100, filters 0/2/235/0/3`
+
+`held lazy-png-file-written-and-opens 1601 bytes, sha256 dba8bcb1cfa569e459c09d50e3b4d03eb3188ab6b0dfdf5282680c41c1f2f753, signature true, crc true, 320x240 decoded, 307200 of 307200 bytes equal, pixel [220, 60, 60, 255] at 100,100`
+
+`held lazy-fuzz-valid-frames-roundtrip 205 frames generated and self round-tripped 205, lengths 0/1/2/3 true/true/true/true, repeated run 512 bytes true, bundle 214104 bytes sha256 940014dca1ed3474aedfd24ee02b63d3699c3722c57712a8f09fc445944e9899, readback equal true`
+
+`held lazy-fuzz-malformed-frames-written 26 malformed frames written, hand case truncated-one-byte, bundle 472 bytes sha256 0bb3b9a0bde5e36c8c537763f73579bb97a77c0fe7850b3131f07ed04753031f, readback equal true`
+
+Lazy matching uses one pending position, look-ahead one position and strict growth: a new match must be longer to replace pending, so ties keep the earlier pending match. Named thresholds are `good_match` 8, `nice_match` 128, `max_chain` 128 and `max_lazy_match` 32. The `TOO_FAR` 4096 guard for length 3 is kept with 0 drops. Lazy does not beat greedy on this frame: lazy zlib 1544 equals greedy 1544 and lazy PNG 1601 equals greedy 1601. All 1210 pending matches reached the suppression threshold, so the hand-built `BCZWABCQABCZW` case shows the changed decision at position 8, and `ABCQBCZABCZ` shows the equal-length tie keeping distance 7 over distance 4. The independent decoder `probes/T-HESPER-0024/verify-lazy.js` agrees on 240 rows with 0 raw and 0 pixel row mismatches. It held 205 of 205 valid fuzz frames and refused 26 of 26 malformed frames, with hand-made `truncated-one-byte` refused as `deflate-truncated`.
+
+Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-lazy.jsonl` records the final pushed head, ticket digest and pin. Ticket bodies do not carry the pushed head. Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
+
+| Item | Value |
+|---|---|
+| Ticket for the lazy matching slice | `T-HESPER-0024` |
+| Code commit | `PENDING` |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-lazy.jsonl` records the final pushed head and the ticket digest and pin |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | Marlowe and Oriel `lifestream-not-answering` |
