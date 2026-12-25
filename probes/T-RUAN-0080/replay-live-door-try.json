@@ -1,0 +1,15 @@
+{
+  "detail": "tool \"prove-write\" is not in the ticket's permitted tools: commit, drift, gate, hash, install, push, record, remove, run, search, write",
+  "field": "tools",
+  "held": false,
+  "measured_against": "ticket T-RUAN-0078 Temp-named root file and one-call swap route clause 17 item 6 (contract F:/Documents/civilians/contracts/development_contract.md line 365)",
+  "path": "F:/Documents/systems_orchestration_manager/tickets/T-RUAN-0078-replay-copy.md",
+  "refusal": "tool-not-permitted",
+  "register": {
+    "digest": "",
+    "path": "(no register row)",
+    "rule": "tool-window"
+  },
+  "signatures": 0,
+  "stage": "ratchet"
+}

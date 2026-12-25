@@ -1,0 +1,50 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 10792,
+  "digest": "blake3:0223c059c13a189b3410f88a63a9f882683b6d2fade321a17625055701569af7",
+  "dropped": [
+    "read",
+    "prove-write"
+  ],
+  "held": true,
+  "note": "ticket-route-floor-kept",
+  "path": "F:\\Documents\\systems_orchestration_manager\\tickets\\T-RUAN-0078-replay-copy.md",
+  "permitted": [
+    "commit",
+    "drift",
+    "gate",
+    "hash",
+    "install",
+    "prove-write",
+    "push",
+    "read",
+    "record",
+    "remove",
+    "run",
+    "search",
+    "write"
+  ],
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\tickets\\T-RUAN-0078-replay-copy.md|blake3:0223c059c13a189b3410f88a63a9f882683b6d2fade321a17625055701569af7|T-RUAN-0078-replay-copy agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\tickets\\\\T-RUAN-0078-replay-copy.md|blake3:0223c059c13a189b3410f88a63a9f882683b6d2fade321a17625055701569af7|T-RUAN-0078-replay-copy agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\"digest\":\"3cce946fee9b7e6c0b6fbabb2edb3fbd50e991c7179b55f0c5a3f8d2180bc989\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"de00761ac50b5431eeb58ce0baa4d1c43241da8fff8a5907b44611739d124c0bf85c21713e427fb7c416886f8d737650ae07868d1ebf8a0d52bcde68b184e208\",\"b4f324422c7516fc48758774f161fa97651eeb7f93d87cf6ca11c59053e04d58e295538472044de31e6c9de67b79a4029e599ba5e82715cd6f1b346b981ed50e\"]}",
+    "signers": 2,
+    "verified": "3cce946fee9b7e6c0b6fbabb2edb3fbd50e991c7179b55f0c5a3f8d2180bc989 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0078-replay-copy agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\tickets\\T-RUAN-0078-replay-copy.md|blake3:0223c059c13a189b3410f88a63a9f882683b6d2fade321a17625055701569af7|T-RUAN-0078-replay-copy agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "3cce946fee9b7e6c0b6fbabb2edb3fbd50e991c7179b55f0c5a3f8d2180bc989",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "de00761ac50b5431eeb58ce0baa4d1c43241da8fff8a5907b44611739d124c0bf85c21713e427fb7c416886f8d737650ae07868d1ebf8a0d52bcde68b184e208",
+    "b4f324422c7516fc48758774f161fa97651eeb7f93d87cf6ca11c59053e04d58e295538472044de31e6c9de67b79a4029e599ba5e82715cd6f1b346b981ed50e"
+  ]
+}
