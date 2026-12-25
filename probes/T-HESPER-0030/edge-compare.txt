@@ -1,0 +1,17 @@
+T-HESPER-0030 twin comparison
+target project: ala_civ_bots_prototype
+target root: C:/Users/ala/Documents/ala_civ_bots_prototype
+target module: scripts/rcon.py blake3:9b35cfa8cd7168b3b781726fe5319f5e563e9464a36f62cf335c6eddb05d174c
+port module: lives/hesper/tree/blood/rcon/main.blood blake3:8f0c18b23f4d74517d900d17526d516b94fdb455dbdb7216c991b5901d0d2318
+oracle rows: 26
+blood rows: 26
+exact rows: 26
+mismatches: 0
+oracle capture: probes/T-HESPER-0030/oracle-capture.txt blake3:34d5f93275584481639890657d687f1d6c97fd084a0596d472d484a594764713
+blood capture: probes/T-HESPER-0030/rcon-run-capture.txt blake3:34d5f93275584481639890657d687f1d6c97fd084a0596d472d484a594764713
+real inputs: 10 rows from scripts/save_storm.py and README.md commands
+edge rows: 5 send edges (empty, unicode, negative id, 4096 byte large, id overflow) and 11 decode edges (empty close, short header, short payload, zero length, negative length, minimal eight, drop two trailing bytes, valid body, invalid UTF-8, truncated UTF-8, 4096 byte large)
+project refusals: ConnectionError connection closed on empty close, short header and short payload; error unpack requires a buffer of 8 bytes on zero length and negative length; error range text on id overflow
+real-world row: real-world-save-storm request_id 11 kind 2 body ensouled save from scripts/save_storm.py send_packet(sock, 11, 2, "ensouled save"); original and port both give len 27 hex 170000000b00000002000000656e736f756c656420736176650000
+real-world input: probes/T-HESPER-0030/real-world-input.txt blake3:493f533be30767a3c9256aa1d70767f7cd982acf972bf3cee173443a88df0f03
+real-world output: probes/T-HESPER-0030/real-world-output.hex blake3:0238b1e9e442631bef9dd79caa6a73208c0e956ad880353858e639c962acf28e

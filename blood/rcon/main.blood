@@ -1,0 +1,197 @@
+namespace hesper_rcon
+
+struct RconAnswer { schema: str, state: str, allowed: bool, refusal: str, reason: str, bytes: Vec<u8>, rid: i64, kind: i64, body: str }
+
+const SCHEMA: str = "hesper.rcon-packet/1"
+const HELD: str = "held"
+const REFUSED: str = "refused"
+
+fn u64_text(n: u64) -> str {
+    let s = ""
+    std.text.push_u64(mut s, n)
+    s
+}
+fn i64_text(n: i64) -> str {
+    if n < 0 {
+        let s = "-"
+        std.text.push_u64(mut s, (-n).to_u64())
+        s
+    } else {
+        u64_text(n.to_u64())
+    }
+}
+fn hex_text(bytes: [u8]) -> str {
+    let hex = "0123456789abcdef"
+    let out = ""
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(hex[hi..hi + 1].clone())
+        out.push(hex[lo..lo + 1].clone())
+    }
+    out
+}
+fn hex_digit(c: u8) -> u64 {
+    if c >= 48 && c <= 57 { (c - 48).to_u64() }
+    else if c >= 97 && c <= 102 { (c - 97 + 10).to_u64() }
+    else if c >= 65 && c <= 70 { (c - 65 + 10).to_u64() }
+    else { 0 }
+}
+fn hex_to_vec(s: str) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    let i: u64 = 0
+    while i + 1 < s.len() {
+        let hi = hex_digit(s.byte(i))
+        let lo = hex_digit(s.byte(i + 1))
+        out.push((hi * 16 + lo).to_u8())
+        i += 2
+    }
+    out
+}
+fn le_u32(v: i64) -> u32 {
+    if v < 0 { (v + 4294967296).to_u64().to_u32() } else { v.to_u64().to_u32() }
+}
+fn le_i32(bytes: [u8], at: u64) -> i64 {
+    let u = bytes[at].to_u64() + bytes[at + 1].to_u64() * 256 + bytes[at + 2].to_u64() * 65536 + bytes[at + 3].to_u64() * 16777216
+    let v = u.to_i64()
+    if v >= 2147483648 { v - 4294967296 } else { v }
+}
+fn refused(refusal: str, reason: str) -> RconAnswer {
+    RconAnswer { schema: SCHEMA, state: REFUSED, allowed: false, refusal: refusal.clone(), reason: reason.clone(), bytes: Vec.new<u8>(), rid: 0, kind: 0, body: "" }
+}
+fn build_packet(rid: i64, kind: i64, body: str, zeros: bool) -> Vec<u8> {
+    let body_bytes = std.bytes.of_str(body.clone())
+    let data_len: u64 = 8 + body_bytes.len() + (if zeros { 2 } else { 0 })
+    let b = std.bytes.Bytes.new()
+    b.push_u32_le(data_len.to_u32())
+    b.push_u32_le(le_u32(rid))
+    b.push_u32_le(le_u32(kind))
+    b.push_str(body.clone())
+    if zeros {
+        b.push_byte(0)
+        b.push_byte(0)
+    }
+    std.bytes.Bytes.into_vec(b)
+}
+fn send_packet(rid: i64, kind: i64, body: str) -> RconAnswer {
+    if rid < -2147483648 || rid > 2147483647 || kind < -2147483648 || kind > 2147483647 {
+        return refused("error", "'i' format requires -2147483648 <= number <= 2147483647")
+    }
+    let bytes = build_packet(rid, kind, body.clone(), true)
+    RconAnswer { schema: SCHEMA, state: HELD, allowed: true, refusal: "none", reason: "", bytes: bytes, rid: rid, kind: kind, body: body.clone() }
+}
+fn read_packet(input: Vec<u8>) -> RconAnswer {
+    if input.len() < 4 {
+        return refused("ConnectionError", "connection closed by server")
+    }
+    let len = le_i32(input.clone(), 0)
+    if len < 0 {
+        return refused("error", "unpack requires a buffer of 8 bytes")
+    }
+    let ulen = len.to_u64()
+    if input.len() - 4 < ulen {
+        return refused("ConnectionError", "connection closed by server")
+    }
+    if ulen < 8 {
+        return refused("error", "unpack requires a buffer of 8 bytes")
+    }
+    let data = Vec.new<u8>()
+    let i: u64 = 4
+    while i < 4 + ulen {
+        data.push(input[i])
+        i += 1
+    }
+    let rid = le_i32(data.clone(), 0)
+    let kind = le_i32(data.clone(), 4)
+    let body_bytes = Vec.new<u8>()
+    if ulen > 10 {
+        let j: u64 = 8
+        while j < ulen - 2 {
+            body_bytes.push(data[j])
+            j += 1
+        }
+    }
+    let body = std.bytes.Bytes.from_vec(body_bytes).into_str_lossy()
+    RconAnswer { schema: SCHEMA, state: HELD, allowed: true, refusal: "none", reason: "", bytes: Vec.new<u8>(), rid: rid, kind: kind, body: body }
+}
+fn repeat_a(n: u64) -> str {
+    let s = ""
+    for _ in 0..n { s.push("a") }
+    s
+}
+fn row_send(label: str, rid: i64, kind: i64, body: str) -> str {
+    let ans = send_packet(rid, kind, body)
+    let out = "row "
+    out.push(label)
+    if ans.allowed {
+        out.push(" ok len ")
+        out.push(u64_text(ans.bytes.len()))
+        out.push(" hex ")
+        out.push(hex_text(ans.bytes.clone()))
+    } else {
+        out.push(" refused ")
+        out.push(ans.refusal)
+        out.push(" reason ")
+        out.push(ans.reason)
+    }
+    out.push("\n")
+    out
+}
+fn row_read(label: str, data: Vec<u8>) -> str {
+    let ans = read_packet(data)
+    let out = "row "
+    out.push(label)
+    if ans.allowed {
+        out.push(" ok rid ")
+        out.push(i64_text(ans.rid))
+        out.push(" kind ")
+        out.push(i64_text(ans.kind))
+        let encoded = std.bytes.of_str(ans.body.clone())
+        out.push(" bodylen ")
+        out.push(u64_text(encoded.len()))
+        out.push(" bodyhex ")
+        out.push(hex_text(encoded.clone()))
+    } else {
+        out.push(" refused ")
+        out.push(ans.refusal)
+        out.push(" reason ")
+        out.push(ans.reason)
+    }
+    out.push("\n")
+    out
+}
+fn real_rows() -> str {
+    let out = ""
+    out.push(row_send("real-world-save-storm", 11, 2, "ensouled save"))
+    out.push(row_send("real-ensouled-list", 2, 2, "ensouled list"))
+    out.push(row_send("real-ensouled-inspect-ash", 2, 2, "ensouled inspect Ash"))
+    out.push(row_send("real-ensouled-memory-ash", 2, 2, "ensouled memory Ash"))
+    out.push(row_send("real-ensouled-evidence-ash", 2, 2, "ensouled evidence Ash"))
+    out.push(row_send("real-ensouled-spawnplayer-ash", 2, 2, "ensouled spawnplayer Ash"))
+    out.push(row_send("real-ensouled-spawn-ash", 2, 2, "ensouled spawn Ash"))
+    out.push(row_send("real-ensouled-humanprobe", 2, 2, "ensouled humanprobe"))
+    out.push(row_send("real-ensouled-harness-status", 2, 2, "ensouled harness status"))
+    out.push(row_send("real-ensouled-harness-cancel", 2, 2, "ensouled harness cancel"))
+    out.push(row_send("edge-empty-body", 0, 0, ""))
+    out.push(row_send("edge-unicode-body", 7, 2, "café ☕"))
+    out.push(row_send("edge-negative-request-id", -1, 0, "x"))
+    out.push(row_send("edge-large-body", 8, 2, repeat_a(4096)))
+    out.push(row_send("edge-id-overflow", 2147483648, 2, "x"))
+    out.push(row_read("decode-empty-close", hex_to_vec("")))
+    out.push(row_read("decode-short-header", hex_to_vec("0400")))
+    out.push(row_read("decode-short-payload", hex_to_vec("0c00000001000000")))
+    out.push(row_read("decode-zero-length", hex_to_vec("00000000")))
+    out.push(row_read("decode-negative-length", hex_to_vec("ffffffff")))
+    out.push(row_read("decode-minimal-eight", hex_to_vec("080000000100000002000000")))
+    out.push(row_read("decode-strip-two", hex_to_vec("0c000000010000000200000061626364")))
+    out.push(row_read("decode-valid-body", hex_to_vec("0c00000002000000020000006f6b0000")))
+    out.push(row_read("decode-invalid-utf8", hex_to_vec("0b0000000100000002000000ff0000")))
+    out.push(row_read("decode-truncated-utf8", hex_to_vec("0b0000000100000002000000c30000")))
+    out.push(row_read("decode-large-body", build_packet(8, 2, repeat_a(4096), true)))
+    out
+}
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    std.sys.Stdio.write_out(real_rows())?
+    0
+}
