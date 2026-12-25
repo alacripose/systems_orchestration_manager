@@ -1,0 +1,10 @@
+{
+  "command": "worktree --add ... --repo no-such-repo --ticket T-RUAN-0070",
+  "exit": 1,
+  "answer": {
+    "detail": "repo no-such-repo is not declared in orchestration-devkit/scope/projects.json",
+    "held": false,
+    "refusal": "worktree-repo-unknown",
+    "repo": "no-such-repo"
+  }
+}
