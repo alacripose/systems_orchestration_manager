@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-blake3"
+    entry: "hesper_blake3.main"
+}
