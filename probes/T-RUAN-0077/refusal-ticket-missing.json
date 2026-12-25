@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 1,
+  "held": false,
+  "program": "candidate-devkit-example.exe",
+  "refusal": "run-failed",
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "failed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"held\": false,\n  \"reason\": \"a doctor call is a read and needs a ticket\",\n  \"refusal\": \"doctor-ticket-missing\",\n  \"subject\": \"ticket\"\n}\n",
+  "stdout_digest": "blake3:d04086b5bdcf0a632ec40ee47e51be92c90b7cdef9ef245795fcd0cdabb32904",
+  "ticket": "T-RUAN-0077 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

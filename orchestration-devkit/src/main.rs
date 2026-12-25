@@ -396,9 +396,9 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 72] = [
+      const ARM_NAMES: [&str; 73] = [
     "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
-    "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
+    "debian-store", "debian-write", "desk", "doctor", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "install", "issue", "issue-comment", "issue-comment-check", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "read", "record", "recover", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
@@ -489,7 +489,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 72] = [
+      const VERBS: [&str; 73] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -518,6 +518,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "server",
     "install",
     "recover",
+    "doctor",
     "scope",
 ];
 
@@ -1014,6 +1015,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("issue-comment-check", &["--store", "--repo", "--issue", "--body", "--ticket", "--step", "--claim-token", "--comment-id", "--url"]),
     ("install", &["--source", "--target", "--ticket", "--proof", "--expect-digest"]),
     ("recover", &["--target", "--ticket", "--proof"]),
+    ("doctor", &["--target", "--ticket"]),
     ("list", &["--path", "--ticket", "--raw"]),
     ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
 ];
@@ -1725,6 +1727,25 @@ fn main() {
                 }
             }
             let answer = verbs::install(&source, &target, &ticket, &proof, &expect_digest);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("doctor") => {
+            let mut target = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--target" => target = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("doctor: unknown option {other}");
+                        eprintln!("usage: devkit-example doctor --target <path> --ticket <id>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = verbs::doctor(&target, &ticket);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }

@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 0,
+  "held": true,
+  "program": "candidate-devkit-example.exe",
+  "refusal": null,
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"action\": \"clean-noop\",\n  \"backup_digest\": null,\n  \"backup_path\": \"F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-clean/orchestration-devkit/target/release/door-throwaway.bin.previous\",\n  \"backup_present\": false,\n  \"changed\": false,\n  \"detail\": \"clean state; target present and no backup; nothing to do\",\n  \"held\": true,\n  \"live_door_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n  \"read_only\": true,\n  \"recover_held\": true,\n  \"recover_would_return\": \"clean-noop\",\n  \"refusal\": null,\n  \"route\": \"doctor\",\n  \"target\": \"F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0076/rehearsal-clean/orchestration-devkit/target/release/door-throwaway.bin\",\n  \"target_digest\": \"blake3:56ddd3429ebef499a39e334c1f63c4d3d48363a1beb3864019dc79cb8ea2ea76\",\n  \"target_present\": true\n}\n",
+  "stdout_digest": "blake3:6d85027033df91557bd1c5f0bd0eb230140c96ddda5a430696f6877e325bcf12",
+  "ticket": "T-RUAN-0077 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

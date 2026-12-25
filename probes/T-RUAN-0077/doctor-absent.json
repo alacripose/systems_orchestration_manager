@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 0,
+  "held": true,
+  "program": "candidate-devkit-example.exe",
+  "refusal": null,
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"action\": \"recover-source-absent\",\n  \"backup_digest\": null,\n  \"backup_path\": \"F:/Documents/systems_orchestration_manager/probes/T-RUAN-0077/states/absent/orchestration-devkit/target/release/door-throwaway.bin.previous\",\n  \"backup_present\": false,\n  \"changed\": false,\n  \"detail\": \"the target and its deterministic backup are both absent\",\n  \"held\": true,\n  \"live_door_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n  \"read_only\": true,\n  \"recover_held\": false,\n  \"recover_would_return\": \"recover-source-absent\",\n  \"refusal\": null,\n  \"route\": \"doctor\",\n  \"target\": \"F:/Documents/systems_orchestration_manager/probes/T-RUAN-0077/states/absent/orchestration-devkit/target/release/door-throwaway.bin\",\n  \"target_digest\": null,\n  \"target_present\": false\n}\n",
+  "stdout_digest": "blake3:f798856e0dd75de55d08ef54d45f5506148bda4d4cbccf16cdb39445676ce98b",
+  "ticket": "T-RUAN-0077 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

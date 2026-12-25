@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 0,
+  "held": true,
+  "program": "candidate-devkit-example.exe",
+  "refusal": null,
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"action\": \"restored-from-backup\",\n  \"backup_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n  \"backup_path\": \"F:/Documents/systems_orchestration_manager/probes/T-RUAN-0077/states/cut/orchestration-devkit/target/release/door-throwaway.bin.previous\",\n  \"backup_present\": true,\n  \"changed\": false,\n  \"detail\": \"dry read: the backup would be renamed to the target\",\n  \"held\": true,\n  \"live_door_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n  \"read_only\": true,\n  \"recover_held\": true,\n  \"recover_would_return\": \"restored-from-backup\",\n  \"refusal\": null,\n  \"route\": \"doctor\",\n  \"target\": \"F:/Documents/systems_orchestration_manager/probes/T-RUAN-0077/states/cut/orchestration-devkit/target/release/door-throwaway.bin\",\n  \"target_digest\": null,\n  \"target_present\": false\n}\n",
+  "stdout_digest": "blake3:d7be48cdabee26b328e4a21227fc76734da285ae51e206dd8cd3494bf8ed3dff",
+  "ticket": "T-RUAN-0077 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
