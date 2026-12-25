@@ -1,0 +1,18 @@
+{
+  "detail": "installed byte-exact; previous file retained for restore",
+  "drift": {
+    "detail": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0078/candidate/orchestration-devkit/devkit-marker.json: The system cannot find the file specified. (os error 2)",
+    "held": false,
+    "refusal": "drift-marker-absent"
+  },
+  "held": true,
+  "installed_digest": "blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad",
+  "marker_digest": "absent",
+  "marker_path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0078/candidate/orchestration-devkit/devkit-marker.json",
+  "previous_path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0078/candidate/orchestration-devkit/target/release/devkit-example.exe.previous",
+  "refusal": null,
+  "restore_available": true,
+  "source": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "source_digest": "blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad",
+  "target": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0078/candidate/orchestration-devkit/target/release/devkit-example.exe"
+}

@@ -1,0 +1,13 @@
+{
+  "bytes": 34,
+  "digest": "blake3:a9b6959bd4f1c536bd37fb68501ed6d203b537a4b196161092af82089e63b0f7",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\target\\release\\swap-rehearsal-0078.exe.previous",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\target\\release\\swap-rehearsal-0078.exe.previous|blake3:a9b6959bd4f1c536bd37fb68501ed6d203b537a4b196161092af82089e63b0f7|T-RUAN-0078 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "ef79db2054514411a016d742c11a418636643a19051ece6e2da020cc46792636 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0078 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}

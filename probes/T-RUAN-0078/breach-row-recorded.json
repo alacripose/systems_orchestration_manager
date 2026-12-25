@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 2058,
+  "digest": "blake3:9434eda7881d06bf8780300e33152408abe19cdfd4f55f6fea9149a70ab8f07c",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-25-ruan-collision-171-shell-tail-temp-log.jsonl",
+  "refusal": null,
+  "ticket": "T-RUAN-0078 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

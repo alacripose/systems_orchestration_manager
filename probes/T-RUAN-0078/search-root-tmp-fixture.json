@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 0,
+  "held": true,
+  "program": "candidate-devkit-example.exe",
+  "refusal": null,
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"complete\": false,\n  \"count\": 0,\n  \"coverage\": [\n    \"skipped-by-size:201\",\n    \"skipped-by-extension:19129\",\n    \"unreadable:108\"\n  ],\n  \"deadline_seconds\": 300,\n  \"digest\": \"blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262\",\n  \"finished\": false,\n  \"from\": 0,\n  \"held\": true,\n  \"hits\": [],\n  \"limit\": 0,\n  \"limits\": [\n    \"time\"\n  ],\n  \"max_visited\": 500000,\n  \"offset\": 0,\n  \"pattern\": \"tmp-fixture\",\n  \"refusal\": null,\n  \"returned\": 0,\n  \"root\": \"F:\\\\Documents\\\\systems_orchestration_manager\",\n  \"seconds\": 300.452,\n  \"skipped_by_extension\": 19129,\n  \"skipped_by_size\": 201,\n  \"skipped_unreadable\": 108,\n  \"stopped_by\": \"time\",\n  \"ticket\": \"T-RUAN-0078 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"truncated\": true,\n  \"visited_entries\": 31132\n}\n",
+  "stdout_digest": "blake3:d9a5914204a4b616cd44c7c7f8e902b8f057fcdbce4d6ec54137e654c73f9cf9",
+  "ticket": "T-RUAN-0078 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,10 @@
+{
+  "installed_candidate": "blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad",
+  "preserved_source": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0078/candidate/orchestration-devkit/target/release/devkit-example.exe",
+  "preserved_source_digest": "blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad",
+  "candidate_drift_marker": "probes/T-RUAN-0077/candidate-marker.json",
+  "candidate_drift_marker_digest": "blake3:6dc33690de53293abc976a3008f1f33918b777f38567efff5c3c258c9e5a7593",
+  "checked_at_swap_time": true,
+  "swap_waits_on": "Ala word only",
+  "live_door_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372"
+}
