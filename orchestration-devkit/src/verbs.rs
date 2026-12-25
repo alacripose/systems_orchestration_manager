@@ -150,6 +150,255 @@ pub fn issue_create(repo: &str, title: &str, body_path: &str, ticket: &str, proo
 /// issue-comment --repo owner/name --issue number --body file --ticket id --proof envelope: one comment on an existing GitHub issue from a signed claim.
 ///
 /// Idempotent by body digest: the store at probes/github/issue-comments.json keeps each accepted body digest beside its comment id, and a second call with the same repo, issue and body digest refuses issue-comment-duplicate before any network request.
+///
+/// Crash-safe: the route writes a pending row with claimed_at (UTC RFC 3339 with a Z) and claim_token before the HTTP POST. A successful post marks that row done, keeps claimed_at, and carries the same claim_token back.
+fn comment_store_path() -> std::path::PathBuf {
+    if let Ok(custom) = std::env::var("DEVKIT_ISSUE_COMMENT_STORE") {
+        let trimmed = custom.trim();
+        if !trimmed.is_empty() {
+            if std::path::Path::new(trimmed).is_absolute() {
+                return std::path::PathBuf::from(trimmed);
+            }
+            return office_path(trimmed);
+        }
+    }
+    office_path("probes/github/issue-comments.json")
+}
+
+/// A throwaway store lives under the office probes folder and never replaces the real store.
+fn allowed_throwaway_store(path: &std::path::Path, real: &std::path::Path) -> bool {
+    let text = path.to_string_lossy().replace('\\', "/").to_lowercase();
+    let real_text = real.to_string_lossy().replace('\\', "/").to_lowercase();
+    let office = crate::act::office().replace('\\', "/").to_lowercase();
+    let probes = format!("{office}/probes/");
+    text.starts_with(&probes) && text.ends_with(".json") && text != real_text && !text.contains("..")
+}
+
+fn civil_from_days(days_since_epoch: i64) -> (i64, u32, u32) {
+    let z = days_since_epoch + 719_468;
+    let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1_460 + doe / 36_524 - doe / 146_096) / 365;
+    let mut year = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    if month <= 2 {
+        year += 1;
+    }
+    (year, month as u32, day as u32)
+}
+
+fn rfc3339_utc_now() -> String {
+    let seconds = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|elapsed| elapsed.as_secs())
+        .unwrap_or(0);
+    let days = (seconds / 86_400) as i64;
+    let rest = seconds % 86_400;
+    let (year, month, day) = civil_from_days(days);
+    format!("{year:04}-{month:02}-{day:02}T{:02}:{:02}:{:02}Z", rest / 3_600, (rest % 3_600) / 60, rest % 60)
+}
+
+fn rfc3339_utc_valid(text: &str) -> bool {
+    let bytes = text.as_bytes();
+    if bytes.len() != 20 {
+        return false;
+    }
+    if bytes[4] != b'-' || bytes[7] != b'-' || bytes[10] != b'T' || bytes[13] != b':' || bytes[16] != b':' || bytes[19] != b'Z' {
+        return false;
+    }
+    let number = |from: usize, to: usize| -> Option<u32> {
+        if !bytes[from..to].iter().all(|byte| byte.is_ascii_digit()) {
+            return None;
+        }
+        std::str::from_utf8(&bytes[from..to]).ok()?.parse::<u32>().ok()
+    };
+    let year = match number(0, 4) { Some(value) => value, None => return false };
+    let month = match number(5, 7) { Some(value) => value, None => return false };
+    let day = match number(8, 10) { Some(value) => value, None => return false };
+    let hour = match number(11, 13) { Some(value) => value, None => return false };
+    let minute = match number(14, 16) { Some(value) => value, None => return false };
+    let second = match number(17, 19) { Some(value) => value, None => return false };
+    if year < 1970 || !(1..=12).contains(&month) || hour > 23 || minute > 59 || second > 60 {
+        return false;
+    }
+    let leap = (year % 4 == 0 && year % 100 != 0) || year % 400 == 0;
+    let last_day = match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 => if leap { 29 } else { 28 },
+        _ => return false,
+    };
+    day >= 1 && day <= last_day
+}
+
+fn new_claim_token(repo: &str, issue: &str, body_digest: &str, ticket: &str, claimed_at: &str) -> String {
+    let nanos = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|elapsed| elapsed.as_nanos())
+        .unwrap_or(0);
+    let seed = format!("claim|{repo}|{issue}|{body_digest}|{ticket}|{claimed_at}|{nanos}|{}", std::process::id());
+    let hex = blake3::hash(seed.as_bytes()).to_hex().to_string();
+    format!("claim-{}", &hex[..32])
+}
+
+fn find_duplicate_row<'a>(store: &'a Value, repo: &str, issue: &str, body_digest: &str) -> Option<&'a Value> {
+    store.get("comments").and_then(Value::as_array).and_then(|rows| {
+        rows.iter().find(|row| {
+            row.get("repo").and_then(Value::as_str) == Some(repo)
+                && row.get("issue").and_then(Value::as_str) == Some(issue)
+                && row.get("body_digest").and_then(Value::as_str) == Some(body_digest)
+        })
+    })
+}
+
+fn duplicate_refusal(row: &Value, repo: &str, issue: &str, body_digest: &str, claim: &str) -> Value {
+    json!({
+        "held": false,
+        "refusal": "issue-comment-duplicate",
+        "repo": repo,
+        "issue": issue,
+        "body_digest": body_digest,
+        "existing_comment_id": row.get("comment_id").cloned().unwrap_or(Value::Null),
+        "existing_url": row.get("url").cloned().unwrap_or(Value::Null),
+        "existing_status": row.get("status").cloned().unwrap_or(json!("done")),
+        "existing_claimed_at": row.get("claimed_at").cloned().unwrap_or(Value::Null),
+        "claim": claim,
+    })
+}
+
+fn load_comment_store(store_path: &std::path::Path, claim: &str) -> Result<Value, Value> {
+    let mut store = match std::fs::read_to_string(store_path) {
+        Ok(text) => match serde_json::from_str::<Value>(&text) {
+            Ok(value) => value,
+            Err(error) => return Err(json!({ "held": false, "refusal": "issue-comment-store-unreadable", "path": store_path.to_string_lossy(), "detail": error.to_string(), "claim": claim })),
+        },
+        Err(_) => json!({ "schema": "popit.devkit-issue-comments/1", "comments": [] }),
+    };
+    if !store.get("comments").map(|value| value.is_array()).unwrap_or(false) {
+        store["comments"] = json!([]);
+    }
+    Ok(store)
+}
+
+fn save_comment_store(store_path: &std::path::Path, store: &Value, claim: &str, extra: &Value) -> Option<Value> {
+    if let Some(parent) = store_path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    if let Err(error) = std::fs::write(store_path, serde_json::to_string_pretty(store).unwrap_or_default() + "\n") {
+        let mut refusal = json!({ "held": false, "refusal": "issue-comment-store-not-written", "path": store_path.to_string_lossy(), "detail": error.to_string(), "claim": claim });
+        if let (Some(target), Some(extra_map)) = (refusal.as_object_mut(), extra.as_object()) {
+            for (key, value) in extra_map {
+                target.insert(key.clone(), value.clone());
+            }
+        }
+        return Some(refusal);
+    }
+    None
+}
+
+/// First half of the route: refuse a duplicate row, then write a pending claim row and stop.
+fn claim_pending(store_path: &std::path::Path, repo: &str, issue: &str, body_digest: &str, ticket: &str, claim: &str) -> Value {
+    let mut store = match load_comment_store(store_path, claim) {
+        Ok(store) => store,
+        Err(refusal) => return refusal,
+    };
+    if let Some(row) = find_duplicate_row(&store, repo, issue, body_digest) {
+        return duplicate_refusal(row, repo, issue, body_digest, claim);
+    }
+    let claimed_at = rfc3339_utc_now();
+    let claim_token = new_claim_token(repo, issue, body_digest, ticket, &claimed_at);
+    let pending = json!({
+        "repo": repo,
+        "issue": issue,
+        "body_digest": body_digest,
+        "status": "pending",
+        "claimed_at": claimed_at,
+        "claim_token": claim_token,
+        "ticket": ticket,
+    });
+    if let Some(rows) = store.get_mut("comments").and_then(Value::as_array_mut) {
+        rows.push(pending);
+    }
+    store["schema"] = json!("popit.devkit-issue-comments/1");
+    if let Some(refusal) = save_comment_store(store_path, &store, claim, &json!({ "body_digest": body_digest, "claimed_at": claimed_at, "claim_token": claim_token })) {
+        return refusal;
+    }
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "status": "pending",
+        "repo": repo,
+        "issue": issue,
+        "body_digest": body_digest,
+        "claimed_at": claimed_at,
+        "claim_token": claim_token,
+        "ticket": ticket,
+        "claim": claim,
+        "store": store_path.to_string_lossy(),
+    })
+}
+
+/// Second half: mark the pending row with this claim token done and keep claimed_at.
+fn mark_done(store_path: &std::path::Path, repo: &str, issue: &str, body_digest: &str, claim_token: &str, comment_id: u64, url: &Value, ticket: &str, claim: &str) -> Value {
+    let mut store = match load_comment_store(store_path, claim) {
+        Ok(store) => store,
+        Err(refusal) => return refusal,
+    };
+    let mut marked = false;
+    let mut claimed_at_preserved = false;
+    let mut claimed_at_seen = Value::Null;
+    let mut token_seen = false;
+    if let Some(rows) = store.get_mut("comments").and_then(Value::as_array_mut) {
+        if let Some(row) = rows.iter_mut().rev().find(|row| {
+            row.get("repo").and_then(Value::as_str) == Some(repo)
+                && row.get("issue").and_then(Value::as_str) == Some(issue)
+                && row.get("body_digest").and_then(Value::as_str) == Some(body_digest)
+                && row.get("claim_token").and_then(Value::as_str) == Some(claim_token)
+                && row.get("status").and_then(Value::as_str).unwrap_or("done") == "pending"
+        }) {
+            let before = row.get("claimed_at").cloned().unwrap_or(Value::Null);
+            let token_before = row.get("claim_token").cloned().unwrap_or(Value::Null);
+            row["comment_id"] = json!(comment_id);
+            row["url"] = url.clone();
+            row["status"] = json!("done");
+            claimed_at_seen = row.get("claimed_at").cloned().unwrap_or(Value::Null);
+            claimed_at_preserved = !before.is_null() && claimed_at_seen == before;
+            token_seen = token_before.as_str() == Some(claim_token) && row.get("claim_token").cloned().unwrap_or(Value::Null) == token_before;
+            marked = true;
+        }
+    }
+    if !marked {
+        return json!({ "held": false, "refusal": "issue-comment-claim-absent", "repo": repo, "issue": issue, "body_digest": body_digest, "claim_token": claim_token, "comment_id": comment_id, "url": url, "ticket": ticket, "claim": claim });
+    }
+    if !rfc3339_utc_valid(claimed_at_seen.as_str().unwrap_or("")) || !claimed_at_preserved || !token_seen {
+        return json!({ "held": false, "refusal": "issue-comment-claim-invalid", "repo": repo, "issue": issue, "body_digest": body_digest, "claim_token": claim_token, "claimed_at": claimed_at_seen, "claimed_at_preserved": claimed_at_preserved, "token_matches": token_seen, "ticket": ticket, "claim": claim });
+    }
+    store["schema"] = json!("popit.devkit-issue-comments/1");
+    if let Some(refusal) = save_comment_store(store_path, &store, claim, &json!({ "comment_id": comment_id, "body_digest": body_digest })) {
+        return refusal;
+    }
+    json!({
+        "held": true,
+        "refusal": Value::Null,
+        "status": "done",
+        "repo": repo,
+        "issue": issue,
+        "comment_id": comment_id,
+        "url": url,
+        "body_digest": body_digest,
+        "claimed_at": claimed_at_seen,
+        "claim_token": claim_token,
+        "token_matches": token_seen,
+        "claimed_at_preserved": claimed_at_preserved,
+        "ticket": ticket,
+        "claim": claim,
+        "store": store_path.to_string_lossy(),
+    })
+}
+
 pub fn issue_comment(repo: &str, issue: &str, body_path: &str, ticket: &str, proof: &str) -> Value {
     let body = match std::fs::read_to_string(office_path(body_path)) {
         Ok(body) => body,
@@ -174,56 +423,26 @@ pub fn issue_comment(repo: &str, issue: &str, body_path: &str, ticket: &str, pro
     if token.is_empty() {
         return json!({ "held": false, "refusal": "github-token-absent", "path": token_path.to_string_lossy() });
     }
-    let store_path = office_path("probes/github/issue-comments.json");
-    let mut store = match std::fs::read_to_string(&store_path) {
-        Ok(text) => match serde_json::from_str::<Value>(&text) {
-            Ok(value) => value,
-            Err(error) => return json!({ "held": false, "refusal": "issue-comment-store-unreadable", "path": store_path.to_string_lossy(), "detail": error.to_string(), "claim": claim }),
-        },
-        Err(_) => json!({ "schema": "popit.devkit-issue-comments/1", "comments": [] }),
-    };
-    if !store.get("comments").map(|value| value.is_array()).unwrap_or(false) {
-        store["comments"] = json!([]);
+    let real_store = office_path("probes/github/issue-comments.json");
+    let store_path = comment_store_path();
+    if std::env::var("DEVKIT_ISSUE_COMMENT_STORE").map(|value| !value.trim().is_empty()).unwrap_or(false)
+        && !allowed_throwaway_store(&store_path, &real_store)
+    {
+        return json!({ "held": false, "refusal": "issue-comment-store-refused", "path": store_path.to_string_lossy(), "claim": claim });
     }
-    if let Some(rows) = store.get("comments").and_then(Value::as_array) {
-        for row in rows {
-            let same = row.get("repo").and_then(Value::as_str) == Some(repo)
-                && row.get("issue").and_then(Value::as_str) == Some(issue)
-                && row.get("body_digest").and_then(Value::as_str) == Some(body_digest.as_str());
-            if same {
-                return json!({
-                    "held": false,
-                    "refusal": "issue-comment-duplicate",
-                    "repo": repo,
-                    "issue": issue,
-                    "body_digest": body_digest,
-                    "existing_comment_id": row.get("comment_id").cloned().unwrap_or(Value::Null),
-                    "existing_url": row.get("url").cloned().unwrap_or(Value::Null),
-                    "existing_status": row.get("status").cloned().unwrap_or(json!("done")),
-                    "claim": claim,
-                });
-            }
-        }
+    let claimed = claim_pending(&store_path, repo, issue, &body_digest, ticket, &claim);
+    if claimed["held"].as_bool() != Some(true) {
+        return claimed;
     }
-    let pending = json!({ "repo": repo, "issue": issue, "body_digest": body_digest, "status": "pending", "ticket": ticket });
-    if let Some(rows) = store.get_mut("comments").and_then(Value::as_array_mut) {
-        rows.push(pending);
-    }
-    store["schema"] = json!("popit.devkit-issue-comments/1");
-    if let Some(parent) = store_path.parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-    if let Err(error) = std::fs::write(&store_path, serde_json::to_string_pretty(&store).unwrap_or_default() + "
-") {
-        return json!({ "held": false, "refusal": "issue-comment-store-not-written", "path": store_path.to_string_lossy(), "detail": error.to_string(), "body_digest": body_digest, "claim": claim });
-    }
+    let claim_token = claimed["claim_token"].as_str().unwrap_or("").to_string();
+    let claimed_at = claimed["claimed_at"].as_str().unwrap_or("").to_string();
     let payload = json!({ "body": body });
     let payload_path = office_path("probes/github/issue-comment-payload.json");
     if let Some(parent) = payload_path.parent() {
         let _ = std::fs::create_dir_all(parent);
     }
     if let Err(error) = std::fs::write(&payload_path, payload.to_string()) {
-        return json!({ "held": false, "refusal": "issue-comment-payload-not-written", "detail": error.to_string(), "claim": claim });
+        return json!({ "held": false, "refusal": "issue-comment-payload-not-written", "detail": error.to_string(), "claim": claim, "claim_token": claim_token, "claimed_at": claimed_at });
     }
     let output = std::process::Command::new("curl")
         .args(["-sS", "--max-time", "40", "-X", "POST",
@@ -236,41 +455,127 @@ pub fn issue_comment(repo: &str, issue: &str, body_path: &str, ticket: &str, pro
         .output();
     let output = match output {
         Ok(output) => output,
-        Err(error) => return json!({ "held": false, "refusal": "github-request-failed", "claim": claim, "detail": error.to_string() }),
+        Err(error) => return json!({ "held": false, "refusal": "github-request-failed", "claim": claim, "detail": error.to_string(), "claim_token": claim_token, "claimed_at": claimed_at }),
     };
     let text = String::from_utf8_lossy(&output.stdout).to_string();
     let parsed: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
     let comment_id = match parsed.get("id").and_then(Value::as_u64) {
         Some(id) => id,
-        None => return json!({ "held": false, "refusal": "github-answer-not-a-comment", "repo": repo, "issue": issue, "body_digest": body_digest, "claim": claim, "answer": text.chars().take(400).collect::<String>() }),
+        None => return json!({ "held": false, "refusal": "github-answer-not-a-comment", "repo": repo, "issue": issue, "body_digest": body_digest, "claim": claim, "claim_token": claim_token, "claimed_at": claimed_at, "answer": text.chars().take(400).collect::<String>() }),
     };
     let url = parsed.get("html_url").cloned().unwrap_or(Value::Null);
-    let mut marked = false;
-    if let Some(rows) = store.get_mut("comments").and_then(Value::as_array_mut) {
-        if let Some(row) = rows.iter_mut().rev().find(|row| {
-            row.get("repo").and_then(Value::as_str) == Some(repo)
-                && row.get("issue").and_then(Value::as_str) == Some(issue)
-                && row.get("body_digest").and_then(Value::as_str) == Some(body_digest.as_str())
-                && row.get("comment_id").map(Value::is_null).unwrap_or(true)
-        }) {
-            row["comment_id"] = json!(comment_id);
-            row["url"] = url.clone();
-            row["status"] = json!("done");
-            marked = true;
+    let marked = mark_done(&store_path, repo, issue, &body_digest, &claim_token, comment_id, &url, ticket, &claim);
+    if marked["held"].as_bool() != Some(true) {
+        return marked;
+    }
+    json!({ "held": true, "refusal": Value::Null, "repo": repo, "issue": issue, "comment_id": comment_id, "url": url, "body_digest": body_digest, "status": "done", "claimed_at": claimed_at, "claim_token": claim_token, "ticket": ticket, "claim": claim, "store": store_path.to_string_lossy() })
+}
+
+/// issue-comment-check --store <throwaway.json> --repo owner/name --issue number --body file --ticket id [--step claim|verify|complete|all]:
+/// the route self-check against a throwaway store under the office probes folder.
+///
+/// `claim` writes the pending row and stops. `verify` reads the pending row back and proves the row is pending, claimed_at parses as RFC 3339, and a repeat refuses by name while the claim stays pending. `complete` marks the claim done and proves the done row carries the same claim_token. `all` runs the whole sequence in one process.
+pub fn issue_comment_check(store: &str, repo: &str, issue: &str, body_path: &str, ticket: &str, step: &str, claim_token: &str, comment_id: u64, url: &str) -> Value {
+    if ticket.trim().is_empty() {
+        return json!({ "held": false, "refusal": "act-not-ticketed: a self-check is an act and needs a ticket" });
+    }
+    if repo.is_empty() || !repo.contains('/') || repo.split('/').count() != 2 {
+        return json!({ "held": false, "refusal": "issue-repo-malformed", "repo": repo });
+    }
+    if issue.is_empty() || !issue.chars().all(|c| c.is_ascii_digit()) {
+        return json!({ "held": false, "refusal": "issue-number-malformed", "issue": issue });
+    }
+    let real_store = office_path("probes/github/issue-comments.json");
+    let store_path = if std::path::Path::new(store).is_absolute() {
+        std::path::PathBuf::from(store)
+    } else {
+        office_path(store)
+    };
+    if !allowed_throwaway_store(&store_path, &real_store) {
+        return json!({ "held": false, "refusal": "issue-comment-check-store-refused", "store": store_path.to_string_lossy(), "detail": "the self-check writes only to a throwaway store under the office probes folder, never the real store" });
+    }
+    let body = match std::fs::read_to_string(office_path(body_path)) {
+        Ok(body) => body,
+        Err(error) => return json!({ "held": false, "refusal": "issue-body-absent", "path": body_path, "detail": error.to_string() }),
+    };
+    let body_digest = format!("blake3:{}", blake3::hash(body.as_bytes()).to_hex());
+    let claim = format!("issue-comment-check|{repo}|{issue}|{body_digest}|{ticket}");
+    match step {
+        "claim" => claim_pending(&store_path, repo, issue, &body_digest, ticket, &claim),
+        "complete" | "done" => {
+            if claim_token.trim().is_empty() {
+                return json!({ "held": false, "refusal": "issue-comment-check-token-absent", "detail": "--claim-token is required to complete the claim" });
+            }
+            let target_url = if url.is_empty() {
+                json!(format!("selftest://issue-comment/{issue}#{claim_token}"))
+            } else {
+                json!(url)
+            };
+            mark_done(&store_path, repo, issue, &body_digest, claim_token, comment_id.max(1), &target_url, ticket, &claim)
         }
-        if !marked {
-            rows.push(json!({ "repo": repo, "issue": issue, "body_digest": body_digest, "comment_id": comment_id, "url": url.clone(), "status": "done", "ticket": ticket }));
+        "verify" => {
+            let store_value = match load_comment_store(&store_path, &claim) {
+                Ok(store) => store,
+                Err(refusal) => return refusal,
+            };
+            let row = store_value.get("comments").and_then(Value::as_array).and_then(|rows| {
+                rows.iter().rev().find(|row| {
+                    row.get("repo").and_then(Value::as_str) == Some(repo)
+                        && row.get("issue").and_then(Value::as_str) == Some(issue)
+                        && row.get("body_digest").and_then(Value::as_str) == Some(body_digest.as_str())
+                })
+            });
+            let row = match row {
+                Some(row) => row,
+                None => return json!({ "held": false, "refusal": "issue-comment-check-row-absent", "store": store_path.to_string_lossy() }),
+            };
+            let status = row.get("status").and_then(Value::as_str).unwrap_or("done").to_string();
+            let claimed_at = row.get("claimed_at").and_then(Value::as_str).unwrap_or("").to_string();
+            let pending = status == "pending";
+            let rfc = rfc3339_utc_valid(&claimed_at);
+            let duplicate = find_duplicate_row(&store_value, repo, issue, &body_digest).map(|found| duplicate_refusal(found, repo, issue, &body_digest, &claim));
+            let duplicate_name = duplicate.as_ref().and_then(|value| value.get("refusal")).and_then(Value::as_str).unwrap_or("").to_string();
+            let duplicate_status = duplicate.as_ref().and_then(|value| value.get("existing_status")).and_then(Value::as_str).unwrap_or("").to_string();
+            let refused_pending = duplicate_name == "issue-comment-duplicate" && duplicate_status == "pending";
+            let all_held = pending && rfc && refused_pending;
+            json!({ "held": all_held, "refusal": if all_held { Value::Null } else { json!("issue-comment-check-refused") }, "step": "verify", "store": store_path.to_string_lossy(), "status": status, "row_pending": pending, "claimed_at": claimed_at, "claimed_at_rfc3339": rfc, "claim_token": row.get("claim_token").cloned().unwrap_or(Value::Null), "duplicate_refusal": duplicate_name, "duplicate_existing_status": duplicate_status, "duplicate_refused_by_name": refused_pending, "ticket": ticket, "claim": claim })
+        }
+        _ => {
+            let claimed = claim_pending(&store_path, repo, issue, &body_digest, ticket, &claim);
+            if claimed["held"].as_bool() != Some(true) {
+                return claimed;
+            }
+            let token = claimed["claim_token"].as_str().unwrap_or("").to_string();
+            let claimed_at = claimed["claimed_at"].as_str().unwrap_or("").to_string();
+            let store_value = match load_comment_store(&store_path, &claim) {
+                Ok(store) => store,
+                Err(refusal) => return refusal,
+            };
+            let row = store_value.get("comments").and_then(Value::as_array).and_then(|rows| {
+                rows.iter().rev().find(|row| row.get("claim_token").and_then(Value::as_str) == Some(token.as_str()))
+            });
+            let (row_pending, readback_claimed_at, rfc) = match row {
+                Some(row) => {
+                    let value = row.get("claimed_at").and_then(Value::as_str).unwrap_or("").to_string();
+                    { let rfc_ok = rfc3339_utc_valid(&value); (row.get("status").and_then(Value::as_str) == Some("pending"), value, rfc_ok) }
+                }
+                None => (false, String::new(), false),
+            };
+            let duplicate = find_duplicate_row(&store_value, repo, issue, &body_digest).map(|found| duplicate_refusal(found, repo, issue, &body_digest, &claim));
+            let duplicate_name = duplicate.as_ref().and_then(|value| value.get("refusal")).and_then(Value::as_str).unwrap_or("").to_string();
+            let duplicate_status = duplicate.as_ref().and_then(|value| value.get("existing_status")).and_then(Value::as_str).unwrap_or("").to_string();
+            let duplicate_pending = duplicate_name == "issue-comment-duplicate" && duplicate_status == "pending";
+            let selftest_url = json!(format!("selftest://issue-comment/{issue}#{token}"));
+            let done = mark_done(&store_path, repo, issue, &body_digest, &token, comment_id.max(1), &selftest_url, ticket, &claim);
+            let done_held = done["held"].as_bool() == Some(true);
+            let done_status = done.get("status").and_then(Value::as_str) == Some("done");
+            let token_carried = done.get("claim_token").and_then(Value::as_str) == Some(token.as_str());
+            let claimed_at_preserved = done.get("claimed_at_preserved").and_then(Value::as_bool) == Some(true);
+            let claimed_at_same = done.get("claimed_at").and_then(Value::as_str) == Some(claimed_at.as_str());
+            let all_held = row_pending && rfc && duplicate_pending && done_held && done_status && token_carried && claimed_at_preserved && claimed_at_same;
+            json!({ "held": all_held, "refusal": if all_held { Value::Null } else { json!("issue-comment-check-refused") }, "step": "all", "store": store_path.to_string_lossy(), "repo": repo, "issue": issue, "body_digest": body_digest, "claim_token": token, "claimed_at": claimed_at, "row_pending": row_pending, "readback_claimed_at": readback_claimed_at, "claimed_at_rfc3339": rfc, "duplicate_refusal": duplicate_name, "duplicate_existing_status": duplicate_status, "duplicate_refused_by_name": duplicate_pending, "done_status": done.get("status").cloned().unwrap_or(Value::Null), "done_claim_token": done.get("claim_token").cloned().unwrap_or(Value::Null), "done_token_matches": token_carried, "claimed_at_preserved": claimed_at_preserved, "done_claimed_at": done.get("claimed_at").cloned().unwrap_or(Value::Null), "comment_id": done.get("comment_id").cloned().unwrap_or(Value::Null), "url": done.get("url").cloned().unwrap_or(Value::Null), "ticket": ticket, "claim": claim })
         }
     }
-    store["schema"] = json!("popit.devkit-issue-comments/1");
-    if let Some(parent) = store_path.parent() {
-        let _ = std::fs::create_dir_all(parent);
-    }
-    if let Err(error) = std::fs::write(&store_path, serde_json::to_string_pretty(&store).unwrap_or_default() + "
-") {
-        return json!({ "held": false, "refusal": "issue-comment-store-not-written", "path": store_path.to_string_lossy(), "detail": error.to_string(), "comment_id": comment_id, "url": url, "body_digest": body_digest, "claim": claim });
-    }
-    json!({ "held": true, "refusal": Value::Null, "repo": repo, "issue": issue, "comment_id": comment_id, "url": url, "body_digest": body_digest, "status": "done", "ticket": ticket, "claim": claim, "store": store_path.to_string_lossy() })
 }
 
 /// `server --start <name> --ticket <id> --proof <envelope>`: one declared family server, started by the door.
