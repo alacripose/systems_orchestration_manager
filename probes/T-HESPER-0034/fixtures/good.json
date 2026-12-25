@@ -1,0 +1,24 @@
+{
+  "role": "edge test",
+  "rule": "max swing",
+  "metric": "tail_swing",
+  "candidates": 3,
+  "chosen": [
+    "c2"
+  ],
+  "all_candidates": [
+    {
+      "clip": "c0",
+      "score": 0.0
+    },
+    {
+      "clip": "c1",
+      "score": 1.0
+    },
+    {
+      "clip": "c2",
+      "score": 2.0
+    }
+  ],
+  "pairs": 4
+}

@@ -1,0 +1,135 @@
+{
+  "schema": "hero-retarget-workbench.tail-audit/1",
+  "skeleton": "artifacts/skeleton/shiv_tailbones_release.dmx",
+  "model": "artifacts/ab/skel-ours/models/heroes_staging/shiv/shiv_tail15.dmx",
+  "chain_present": [
+    "tail_0",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "tail_5",
+    "tail_end"
+  ],
+  "chain_parents": {
+    "tail_0": "pelvis",
+    "tail_1": "tail_0",
+    "tail_2": "tail_1",
+    "tail_3": "tail_2",
+    "tail_4": "tail_3",
+    "tail_5": "tail_4",
+    "tail_end": "tail_5"
+  },
+  "chain_parenting_ok": true,
+  "chain_in_skeleton_order": [
+    "tail_0",
+    "tail_1",
+    "tail_2",
+    "tail_3",
+    "tail_4",
+    "tail_5",
+    "tail_end"
+  ],
+  "rest_vs_model": {
+    "tail_0": {
+      "distance": 0.0,
+      "angle": 0.0
+    },
+    "tail_1": {
+      "distance": 0.0,
+      "angle": 1.244
+    },
+    "tail_2": {
+      "distance": 0.0,
+      "angle": 0.0
+    },
+    "tail_3": {
+      "distance": 0.0,
+      "angle": 0.0
+    },
+    "tail_4": {
+      "distance": 0.0,
+      "angle": 1.122
+    },
+    "tail_5": {
+      "distance": 0.0,
+      "angle": 1.264
+    },
+    "tail_end": {
+      "distance": 0.0,
+      "angle": 0.0
+    }
+  },
+  "rest_worst_distance": 0.0,
+  "rest_worst_angle": 1.264,
+  "geometry": {
+    "mesh": "shiv_tail15",
+    "vertices": 1076,
+    "joints_in_mesh": 168,
+    "tail_vertices": {
+      "tail_0": 320,
+      "tail_1": 534,
+      "tail_2": 659,
+      "tail_3": 692,
+      "tail_4": 554,
+      "tail_5": 305,
+      "tail_end": 0
+    },
+    "tail_vertices_total": 3064
+  },
+  "modeldoc": null,
+  "clips_total": 2,
+  "clips_with_tail_channels": 2,
+  "variance_sampled": 2,
+  "variance_moving_clips": 2,
+  "variance_static_clips": [],
+  "variance_sample": {
+    "item_run_center.dmx": {
+      "tail_0.position": 1e-05,
+      "tail_0.orientation": 0.244446,
+      "tail_0.scale": 0.0,
+      "tail_1.position": 0.096473,
+      "tail_1.orientation": 0.11514,
+      "tail_1.scale": 0.0,
+      "tail_2.position": 0.356912,
+      "tail_2.orientation": 0.160924,
+      "tail_2.scale": 0.0,
+      "tail_3.position": 0.696381,
+      "tail_3.orientation": 0.159288,
+      "tail_3.scale": 0.0,
+      "tail_4.position": 1.271529,
+      "tail_4.orientation": 0.425932,
+      "tail_4.scale": 0.0,
+      "tail_5.position": 9e-06,
+      "tail_5.orientation": 0.145731,
+      "tail_5.scale": 0.0,
+      "tail_end.position": 1e-05,
+      "tail_end.orientation": 0.0,
+      "tail_end.scale": 0.0
+    },
+    "weapon_stand_idle.dmx": {
+      "tail_0.position": 1.5e-05,
+      "tail_0.orientation": 0.160896,
+      "tail_0.scale": 0.0,
+      "tail_1.position": 1.9e-05,
+      "tail_1.orientation": 0.138537,
+      "tail_1.scale": 0.0,
+      "tail_2.position": 1.7e-05,
+      "tail_2.orientation": 0.133601,
+      "tail_2.scale": 0.0,
+      "tail_3.position": 1.4e-05,
+      "tail_3.orientation": 0.131942,
+      "tail_3.scale": 0.0,
+      "tail_4.position": 1.1e-05,
+      "tail_4.orientation": 0.121347,
+      "tail_4.scale": 0.0,
+      "tail_5.position": 9e-06,
+      "tail_5.orientation": 0.338263,
+      "tail_5.scale": 0.0,
+      "tail_end.position": 6e-06,
+      "tail_end.orientation": 0.0,
+      "tail_end.scale": 0.0
+    }
+  },
+  "packed": {}
+}
