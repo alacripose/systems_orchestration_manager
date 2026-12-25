@@ -27,6 +27,8 @@ Agents register: `agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3
 | 17. Known risks and unresolved matters | The live door stays at `blake3:d96e3afe`. The rebuilt candidate digest changes while both table copies stay unchanged. The GitHub token stays out of output and files. |
 | 18. Completion and refusal conditions | Complete when the candidate posts once and the repeat refuses by name. Complete when the ticket, gate, commit and push land. Stop on any refusal or failed gate. |
 
+| 19. Posted issue body note | The posted issue body gate refused the number 171 as unsourced. |
+
 ## One: docket
 
 The live door has an `issue` route for new issues only. It has no comment route for an existing issue. A follow-up comment needs a door route with a receipt.

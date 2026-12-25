@@ -199,10 +199,23 @@ pub fn issue_comment(repo: &str, issue: &str, body_path: &str, ticket: &str, pro
                     "body_digest": body_digest,
                     "existing_comment_id": row.get("comment_id").cloned().unwrap_or(Value::Null),
                     "existing_url": row.get("url").cloned().unwrap_or(Value::Null),
+                    "existing_status": row.get("status").cloned().unwrap_or(json!("done")),
                     "claim": claim,
                 });
             }
         }
+    }
+    let pending = json!({ "repo": repo, "issue": issue, "body_digest": body_digest, "status": "pending", "ticket": ticket });
+    if let Some(rows) = store.get_mut("comments").and_then(Value::as_array_mut) {
+        rows.push(pending);
+    }
+    store["schema"] = json!("popit.devkit-issue-comments/1");
+    if let Some(parent) = store_path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    if let Err(error) = std::fs::write(&store_path, serde_json::to_string_pretty(&store).unwrap_or_default() + "
+") {
+        return json!({ "held": false, "refusal": "issue-comment-store-not-written", "path": store_path.to_string_lossy(), "detail": error.to_string(), "body_digest": body_digest, "claim": claim });
     }
     let payload = json!({ "body": body });
     let payload_path = office_path("probes/github/issue-comment-payload.json");
@@ -232,9 +245,22 @@ pub fn issue_comment(repo: &str, issue: &str, body_path: &str, ticket: &str, pro
         None => return json!({ "held": false, "refusal": "github-answer-not-a-comment", "repo": repo, "issue": issue, "body_digest": body_digest, "claim": claim, "answer": text.chars().take(400).collect::<String>() }),
     };
     let url = parsed.get("html_url").cloned().unwrap_or(Value::Null);
-    let row = json!({ "repo": repo, "issue": issue, "body_digest": body_digest, "comment_id": comment_id, "url": url.clone(), "ticket": ticket });
+    let mut marked = false;
     if let Some(rows) = store.get_mut("comments").and_then(Value::as_array_mut) {
-        rows.push(row);
+        if let Some(row) = rows.iter_mut().rev().find(|row| {
+            row.get("repo").and_then(Value::as_str) == Some(repo)
+                && row.get("issue").and_then(Value::as_str) == Some(issue)
+                && row.get("body_digest").and_then(Value::as_str) == Some(body_digest.as_str())
+                && row.get("comment_id").map(Value::is_null).unwrap_or(true)
+        }) {
+            row["comment_id"] = json!(comment_id);
+            row["url"] = url.clone();
+            row["status"] = json!("done");
+            marked = true;
+        }
+        if !marked {
+            rows.push(json!({ "repo": repo, "issue": issue, "body_digest": body_digest, "comment_id": comment_id, "url": url.clone(), "status": "done", "ticket": ticket }));
+        }
     }
     store["schema"] = json!("popit.devkit-issue-comments/1");
     if let Some(parent) = store_path.parent() {
@@ -244,7 +270,7 @@ pub fn issue_comment(repo: &str, issue: &str, body_path: &str, ticket: &str, pro
 ") {
         return json!({ "held": false, "refusal": "issue-comment-store-not-written", "path": store_path.to_string_lossy(), "detail": error.to_string(), "comment_id": comment_id, "url": url, "body_digest": body_digest, "claim": claim });
     }
-    json!({ "held": true, "refusal": Value::Null, "repo": repo, "issue": issue, "comment_id": comment_id, "url": url, "body_digest": body_digest, "ticket": ticket, "claim": claim, "store": store_path.to_string_lossy() })
+    json!({ "held": true, "refusal": Value::Null, "repo": repo, "issue": issue, "comment_id": comment_id, "url": url, "body_digest": body_digest, "status": "done", "ticket": ticket, "claim": claim, "store": store_path.to_string_lossy() })
 }
 
 /// `server --start <name> --ticket <id> --proof <envelope>`: one declared family server, started by the door.

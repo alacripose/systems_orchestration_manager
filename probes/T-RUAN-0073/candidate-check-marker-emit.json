@@ -1,0 +1,21 @@
+{
+  "bytes": 816,
+  "digest": "blake3:cd855271d6fe67aa1c38894726f995a7061fd3d5e199cb03578b6d3f05a3a66c",
+  "door_digest": "blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5",
+  "held": true,
+  "parent_commit": "6967c2a617067a26631005609f5300f1c56e75bf",
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0073\\candidate-check-marker.json",
+  "refusal": null,
+  "source_digest": "blake3:47dd12d1a286987e6d5e6747f7b226f720bc75976d041051784b1c8cda1b17a3"
+}
+{
+  "detail": "the parent commit, the door bytes and the source all match the marker",
+  "door_digest": "blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5",
+  "emitted_at": "2026-12-25T09:22:52Z",
+  "held": true,
+  "parent_commit": "6967c2a617067a26631005609f5300f1c56e75bf",
+  "refusal": null,
+  "schema": "popit.door-drift/1",
+  "signers": 2,
+  "source_digest": "blake3:47dd12d1a286987e6d5e6747f7b226f720bc75976d041051784b1c8cda1b17a3"
+}

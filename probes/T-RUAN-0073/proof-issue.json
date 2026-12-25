@@ -1,0 +1,12 @@
+{
+  "claim": "issue-create|alacripose/systems_orchestration_manager|T-RUAN-0073: Door issue-comment write-ahead claim and fresh-process duplicate proof|T-RUAN-0073 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "422421d48486a72baf1f52a4c68e6b7008dcba968f00558cecb0ae7f7b4e896e",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "4ce23db3706b90017ea7ed56fc0c1ff2ccece78771e1eadf90c76ce9568c7336a0e7b77a579a7622358fc4ae469d175bae6ab2e8ea53b5c0715ade23cf14c10d",
+    "6ad99c2cf1ff2514ee95c41db639341826b9e919da82fd93cb11d8bcd4f32f5fac7754e7184500927914bb7efc27ab0b51ac15cf5a637256574b68e13ae4f204"
+  ]
+}
