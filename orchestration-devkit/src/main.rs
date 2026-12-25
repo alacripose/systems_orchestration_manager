@@ -536,6 +536,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // issue is made by the door rather than by a shell.
     "ticket",
     "issue",
+    "issue-comment",
     "server",
     "scope",
     "agents-mark",
@@ -1708,6 +1709,32 @@ fn main() {
             }
             let answer = verbs::issue_create(&repo, &title, &body, &ticket, &proof);
             println!("{}", crate::answer_shape::compact(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("issue-comment") => {
+            // One comment on an existing GitHub issue from a signed claim over the body digest.
+            let mut repo = String::new();
+            let mut issue = String::new();
+            let mut body = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--issue" => issue = rest.next().cloned().unwrap_or_default(),
+                    "--body" => body = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("issue-comment: unknown option {other}");
+                        eprintln!("usage: devkit-example issue-comment --repo <owner/name> --issue <number> --body <file> --ticket <id> --proof <envelope>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = verbs::issue_comment(&repo, &issue, &body, &ticket, &proof);
+            println!("{}", answer);
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("server") => {

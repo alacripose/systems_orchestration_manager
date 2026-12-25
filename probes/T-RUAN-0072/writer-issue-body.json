@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0072/issue-body.md",
+      "host": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0072\\issue-body.md"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0072 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\prose-fundamentals\\\\tools\\\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0072 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals\",\n  \"digest\": \"a82962d5077406c783367f37aa353acb7de1dfea145aac2b857f06dd1d9c518d\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"e704f313b74adcec96fb36e9f953b0409892913f6103fbcb52aca09b91c113637036aa860acb245bd003e1a91ed87cdaaf762767f3a1032235ca30009ee78f07\",\n    \"fc99058f70b8512436c3b8fd94cbe7a98c7b6fd4aca31e88a944c2c8893b018cce49e8ffa8578c32577e0988091280b6973d8a24cdb70d51c09b11cda8ee6901\"\n  ]\n}",
+    "signers": 2,
+    "verified": "a82962d5077406c783367f37aa353acb7de1dfea145aac2b857f06dd1d9c518d signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "seconds": 0.324,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"before\": \"The door needs an issue-comment route with an idempotent body digest store. A repeat body digest refuses with `issue-comment-duplicate`. The live door stays unchanged while the candidate carries the new route.\\n\\nThe candidate posts one harmless line on issue 171 through the new route. Both program table copies stay unchanged. The branch carries the ticket and receipts.\\n\",\n  \"after\": \"The door needs an issue-comment route with an idempotent body digest store. A repeat body digest refuses with `issue-comment-duplicate`. The live door stays unchanged while the candidate carries the new route.\\n\\nThe candidate posts one harmless line on issue 171 through the new route. Both program table copies stay unchanged. The branch carries the ticket and receipts.\\n\",\n  \"changed\": false\n}\n",
+  "stdout_digest": "blake3:73754b21cbd3eb420f821645b01fff477c42fcdd9cdc959c48a1b7ba134af72b",
+  "ticket": "T-RUAN-0072 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals"
+}

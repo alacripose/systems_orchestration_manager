@@ -1,0 +1,12 @@
+{
+  "claim": "issue-create|alacripose/systems_orchestration_manager|T-RUAN-0072: Door issue-comment route with body digest receipt|T-RUAN-0072 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "ccf8e27e0024798a03964d113c3ec49a79e1cf659cae1eea04c97304049dc0d1",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "8e56e106fc7f3e9dcb62db7973bca128cf253da3576f6b7990d896d09a19f7bbbb996e81e70595dbe1ccad293734b158c3f9d32b62848e95718c0bab4e2d6804",
+    "cffdb1cc2e0461fd3d091482433696cedecbf442ea20fb4c782d83506c882dcf848460cccf891c874e6875c1383499fd7bbbc7432e6a913c9b581edae1d12000"
+  ]
+}

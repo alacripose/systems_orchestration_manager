@@ -147,6 +147,106 @@ pub fn issue_create(repo: &str, title: &str, body_path: &str, ticket: &str, proo
     }
 }
 
+/// issue-comment --repo owner/name --issue number --body file --ticket id --proof envelope: one comment on an existing GitHub issue from a signed claim.
+///
+/// Idempotent by body digest: the store at probes/github/issue-comments.json keeps each accepted body digest beside its comment id, and a second call with the same repo, issue and body digest refuses issue-comment-duplicate before any network request.
+pub fn issue_comment(repo: &str, issue: &str, body_path: &str, ticket: &str, proof: &str) -> Value {
+    let body = match std::fs::read_to_string(office_path(body_path)) {
+        Ok(body) => body,
+        Err(error) => return json!({ "held": false, "refusal": "issue-body-absent", "path": body_path, "detail": error.to_string() }),
+    };
+    let body_digest = format!("blake3:{}", blake3::hash(body.as_bytes()).to_hex());
+    let claim = format!("issue-comment|{repo}|{issue}|{body_digest}|{ticket}");
+    if let Some(refusal) = judge_proof(&claim, ticket, proof) {
+        return refusal;
+    }
+    if !repo.contains('/') || repo.split('/').count() != 2 {
+        return json!({ "held": false, "refusal": "issue-repo-malformed", "repo": repo, "claim": claim });
+    }
+    if issue.is_empty() || !issue.chars().all(|c| c.is_ascii_digit()) {
+        return json!({ "held": false, "refusal": "issue-number-malformed", "issue": issue, "claim": claim });
+    }
+    let token_path = office_path("secret/github.token");
+    let token = match std::fs::read_to_string(&token_path) {
+        Ok(token) => token.trim().to_string(),
+        Err(error) => return json!({ "held": false, "refusal": "github-token-absent", "path": token_path.to_string_lossy(), "detail": error.to_string() }),
+    };
+    if token.is_empty() {
+        return json!({ "held": false, "refusal": "github-token-absent", "path": token_path.to_string_lossy() });
+    }
+    let store_path = office_path("probes/github/issue-comments.json");
+    let mut store = match std::fs::read_to_string(&store_path) {
+        Ok(text) => match serde_json::from_str::<Value>(&text) {
+            Ok(value) => value,
+            Err(error) => return json!({ "held": false, "refusal": "issue-comment-store-unreadable", "path": store_path.to_string_lossy(), "detail": error.to_string(), "claim": claim }),
+        },
+        Err(_) => json!({ "schema": "popit.devkit-issue-comments/1", "comments": [] }),
+    };
+    if !store.get("comments").map(|value| value.is_array()).unwrap_or(false) {
+        store["comments"] = json!([]);
+    }
+    if let Some(rows) = store.get("comments").and_then(Value::as_array) {
+        for row in rows {
+            let same = row.get("repo").and_then(Value::as_str) == Some(repo)
+                && row.get("issue").and_then(Value::as_str) == Some(issue)
+                && row.get("body_digest").and_then(Value::as_str) == Some(body_digest.as_str());
+            if same {
+                return json!({
+                    "held": false,
+                    "refusal": "issue-comment-duplicate",
+                    "repo": repo,
+                    "issue": issue,
+                    "body_digest": body_digest,
+                    "existing_comment_id": row.get("comment_id").cloned().unwrap_or(Value::Null),
+                    "existing_url": row.get("url").cloned().unwrap_or(Value::Null),
+                    "claim": claim,
+                });
+            }
+        }
+    }
+    let payload = json!({ "body": body });
+    let payload_path = office_path("probes/github/issue-comment-payload.json");
+    if let Some(parent) = payload_path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    if let Err(error) = std::fs::write(&payload_path, payload.to_string()) {
+        return json!({ "held": false, "refusal": "issue-comment-payload-not-written", "detail": error.to_string(), "claim": claim });
+    }
+    let output = std::process::Command::new("curl")
+        .args(["-sS", "--max-time", "40", "-X", "POST",
+               "-H", "Accept: application/vnd.github+json",
+               "-H", &format!("Authorization: Bearer {token}"),
+               "-H", "X-GitHub-Api-Version: 2022-11-28",
+               "-H", "Content-Type: application/json",
+               "--data-binary", &format!("@{}", payload_path.to_string_lossy()),
+               &format!("https://api.github.com/repos/{repo}/issues/{issue}/comments")])
+        .output();
+    let output = match output {
+        Ok(output) => output,
+        Err(error) => return json!({ "held": false, "refusal": "github-request-failed", "claim": claim, "detail": error.to_string() }),
+    };
+    let text = String::from_utf8_lossy(&output.stdout).to_string();
+    let parsed: Value = serde_json::from_str(&text).unwrap_or(Value::Null);
+    let comment_id = match parsed.get("id").and_then(Value::as_u64) {
+        Some(id) => id,
+        None => return json!({ "held": false, "refusal": "github-answer-not-a-comment", "repo": repo, "issue": issue, "body_digest": body_digest, "claim": claim, "answer": text.chars().take(400).collect::<String>() }),
+    };
+    let url = parsed.get("html_url").cloned().unwrap_or(Value::Null);
+    let row = json!({ "repo": repo, "issue": issue, "body_digest": body_digest, "comment_id": comment_id, "url": url.clone(), "ticket": ticket });
+    if let Some(rows) = store.get_mut("comments").and_then(Value::as_array_mut) {
+        rows.push(row);
+    }
+    store["schema"] = json!("popit.devkit-issue-comments/1");
+    if let Some(parent) = store_path.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    if let Err(error) = std::fs::write(&store_path, serde_json::to_string_pretty(&store).unwrap_or_default() + "
+") {
+        return json!({ "held": false, "refusal": "issue-comment-store-not-written", "path": store_path.to_string_lossy(), "detail": error.to_string(), "comment_id": comment_id, "url": url, "body_digest": body_digest, "claim": claim });
+    }
+    json!({ "held": true, "refusal": Value::Null, "repo": repo, "issue": issue, "comment_id": comment_id, "url": url, "body_digest": body_digest, "ticket": ticket, "claim": claim, "store": store_path.to_string_lossy() })
+}
+
 /// `server --start <name> --ticket <id> --proof <envelope>`: one declared family server, started by the door.
 pub fn server_start(name: &str, ticket: &str, proof: &str) -> Value {
     let claim = format!("server-start|{name}|{ticket}");
