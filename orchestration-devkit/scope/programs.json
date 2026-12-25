@@ -206,6 +206,13 @@
       "project": "systems_orchestration_manager",
       "digest": "blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0",
       "bytes": 50477568
+    },
+    {
+      "digest": "blake3:b1c2f02f3f70363ca43516a8db36992c640107f76816a96dad9fafa1ae851efb",
+      "name": "candidate-devkit-example.exe",
+      "path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+      "project": "systems_orchestration_manager",
+      "purpose": "runs the candidate selftest through the door for T-RUAN-0064"
     }
   ],
   "schema": "popit.devkit-programs/1"
