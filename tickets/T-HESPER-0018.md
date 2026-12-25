@@ -42,12 +42,12 @@ The PNG writer encodes the 320 by 240 RGBA cell frame with a signature, an IHDR 
 
 Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. Refusals this turn: prove-write refused `ticket-window-absent` once before this ticket existed. Load refused `run-failed` with `untyped_literal` twice in one build. Door run refused `life-path-outside` once when `--life hesper` was passed with the binary under the build folder. Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
 
-Code commit: `PENDING`. The authority row `logs/authority/2026-12-25-hesper-png.jsonl` records the head. Ticket bodies do not carry the pushed head.
+Code commit: `b47878a0fbbc61993d1da9a6ce111a1ba50586cd`. The authority row `logs/authority/2026-12-25-hesper-png.jsonl` records the head. Ticket bodies do not carry the pushed head.
 
 | Item | Value |
 |---|---|
 | Ticket for the PNG slice | `T-HESPER-0018` |
-| Code commit | `PENDING` |
+| Code commit | `b47878a0fbbc61993d1da9a6ce111a1ba50586cd` |
 | Authority row | The authority row `logs/authority/2026-12-25-hesper-png.jsonl` records the head |
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
