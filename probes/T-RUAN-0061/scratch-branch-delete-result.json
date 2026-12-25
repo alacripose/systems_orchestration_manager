@@ -1,0 +1,13 @@
+{
+  "branch": "ruan/t-ruan-0061-scratch-proof",
+  "claim": "branch-delete|F:/Documents/systems_orchestration_manager|ruan/t-ruan-0061-scratch-proof|69a5253a6161fb3c8a7354060e257bfee931b082|T-RUAN-0061 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "branch-deleted",
+  "deleted": true,
+  "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+  "held": true,
+  "refusal": null,
+  "repo": "F:/Documents/systems_orchestration_manager",
+  "stderr": "",
+  "stdout": "Deleted branch ruan/t-ruan-0061-scratch-proof (was 69a5253).",
+  "ticket": "T-RUAN-0061 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}
