@@ -74,4 +74,6 @@ Sable's ticket now carries the branch-copy note. Its digest is `blake3:a6d5f2861
 
 The live door digest stays `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`.
 
-The authority log records the earlier shell reads of app data as rows under `logs/authority/`.
+The authority log records the earlier shell reads of app data as rows under `logs/authority/`. It holds breach and collision row pairs.
+
+The pinned gate passed with zero findings. The `gate-prose.json` file holds its receipt.
