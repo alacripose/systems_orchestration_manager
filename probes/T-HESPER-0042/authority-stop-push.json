@@ -1,0 +1,13 @@
+{
+  "branch": "life/hesper",
+  "head": "4480e66f41af5b6bb5d7f7bbd7ab0ebc69e7be97",
+  "held": true,
+  "refspec": "life/hesper:life/hesper",
+  "refusal": null,
+  "remote": "origin",
+  "stderr": "To F:/Documents/systems_orchestration_manager\n   3d36586..4480e66  life/hesper -> life/hesper\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-HESPER-0042 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/hesper/tree"
+}
