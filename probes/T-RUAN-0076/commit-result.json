@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:aaaec54759345eaf5aac810006e814bdb7a6ce4255c0abd06bbdf1522cf31a0b"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:27ca2cb2f6551b7277c352b8e3506af55b85d4c699dff2ccee1e616034bb117e|T-RUAN-0076 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install d897b8d] Add recovery route and stale-backup guard\n 23 files changed, 767 insertions(+), 5 deletions(-)\n create mode 100644 probes/T-RUAN-0074/commit-result-2b.json\n create mode 100644 probes/T-RUAN-0075/commit-result-2.json\n create mode 100644 probes/T-RUAN-0075/push-result.json\n create mode 100644 probes/T-RUAN-0076/build-result.json\n create mode 100644 probes/T-RUAN-0076/candidate-marker.json\n create mode 100644 probes/T-RUAN-0076/clean-restart-recover.json\n create mode 100644 probes/T-RUAN-0076/cut-after-first-rename-recover.json\n create mode 100644 probes/T-RUAN-0076/cut-index-add-receipt.json\n create mode 100644 probes/T-RUAN-0076/cut-prep-install-new-over-old.json\n create mode 100644 probes/T-RUAN-0076/cut-remove-new-target-receipt.json\n create mode 100644 probes/T-RUAN-0076/finished-swap-install-result.json\n create mode 100644 probes/T-RUAN-0076/finished-swap-recover.json\n create mode 100644 probes/T-RUAN-0076/gate-commit-message.json\n create mode 100644 probes/T-RUAN-0076/gate-runbook-0075.json\n create mode 100644 probes/T-RUAN-0076/gate-ticket.json\n create mode 100644 probes/T-RUAN-0076/old-door-install-result.json\n create mode 100644 probes/T-RUAN-0076/proof-script.json\n create mode 100644 probes/T-RUAN-0076/stale-backup-guard-install.json\n create mode 100644 tickets/T-RUAN-0076.md",
+    "stdout_digest": "blake3:7dca9132cda4c4c8f1b166f0140e361adeca0647c339c34533b58a5504453300"
+  },
+  "head": "d897b8d1b89794b40a03afe5ed6a30b284c83540",
+  "held": true,
+  "message_digest": "blake3:27ca2cb2f6551b7277c352b8e3506af55b85d4c699dff2ccee1e616034bb117e",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 23,
+  "ticket": "T-RUAN-0076 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "6355e6e04e0b6502511e9510af31d69c7a21ece9ffac567cc2cd1000ae4b331b signed by 2 distinct keys"
+}
