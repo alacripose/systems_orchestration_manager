@@ -1,0 +1,13 @@
+{
+  "bytes": 28,
+  "digest": "blake3:7b7bd3ed9a280d89bd230d8342b283fb80ce34bfa790757e3af05418c24f27dc",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\probes\\T-RUAN-0076\\rehearsal-cut\\orchestration-devkit\\target\\release\\door-throwaway.bin",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\probes\\T-RUAN-0076\\rehearsal-cut\\orchestration-devkit\\target\\release\\door-throwaway.bin|blake3:7b7bd3ed9a280d89bd230d8342b283fb80ce34bfa790757e3af05418c24f27dc|T-RUAN-0076 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "748db937e57f40dbca7cb558cef764dc47e6649ec1799c729aa472fc50601d36 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0076 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}
