@@ -1,0 +1,190 @@
+{
+  "count": 36,
+  "digest": "blake3:e8fc62a8dcb539c418d807d0cb45a575afb44e81f04eb3c632e6101e23a6ac46",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".cloud-attachments"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".freebuff"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".git"
+    },
+    {
+      "bytes": 513,
+      "dir": false,
+      "name": ".gitattributes"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".githooks"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".github"
+    },
+    {
+      "bytes": 1570,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".pytest_cache"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".tools"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".venv"
+    },
+    {
+      "bytes": 31365,
+      "dir": false,
+      "name": "AGENTS.md"
+    },
+    {
+      "bytes": 7752,
+      "dir": false,
+      "name": "DECISIONS.md"
+    },
+    {
+      "bytes": 1086,
+      "dir": false,
+      "name": "LICENSE"
+    },
+    {
+      "bytes": 8437,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "__pycache__"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "artifacts"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "build"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "classic"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "docs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "examples"
+    },
+    {
+      "bytes": 886,
+      "dir": false,
+      "name": "exceptions.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "native"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "payload"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "probes"
+    },
+    {
+      "bytes": 46,
+      "dir": false,
+      "name": "requirements.txt"
+    },
+    {
+      "bytes": 31,
+      "dir": false,
+      "name": "run.bat"
+    },
+    {
+      "bytes": 37,
+      "dir": false,
+      "name": "run.sh"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "runlogs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "schemas"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "scratch"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "site"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tests"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tickets"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tools"
+    },
+    {
+      "bytes": 2921,
+      "dir": false,
+      "name": "windows_connect.py"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

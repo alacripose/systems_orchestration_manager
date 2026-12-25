@@ -1,0 +1,62 @@
+{
+  "catalog": {
+    "path": "examples/catalog/catalog.json",
+    "digest": "blake3:1f7165dd0c639e5c1c92ec04e4937308e41dc039202199ae96bf8d91e6dfd13d",
+    "bytes": 226,
+    "copy": "inputs/examples_catalog_catalog.json"
+  },
+  "manifest": {
+    "path": "examples/payload/manifest.json",
+    "digest": "blake3:ffab0a891239f2e792923f8666db6bd699b2252e0568d733ad5ea80a94aacdc8",
+    "bytes": 164,
+    "copy": "inputs/examples_payload_manifest.json"
+  },
+  "requirements": {
+    "path": "requirements.txt",
+    "digest": "blake3:9a5c2b986a4663bd51d1e9afb9e51ba28c957db0546a9f8e38c565933be2f241",
+    "bytes": 46,
+    "copy": "inputs/requirements.txt"
+  },
+  "exceptions": {
+    "path": "exceptions.txt",
+    "digest": "blake3:1f659ff81ec0e299cfc9a3688e82f5fab50bab322015b44c6f7e66f5dd720f6f",
+    "bytes": 886,
+    "copy": "inputs/exceptions.txt"
+  },
+  "README": {
+    "path": "README.md",
+    "digest": "blake3:313e7ddd0b800147b42a0c375cef1fdb0d803ef9aa8ff47d6f7ac8463d17e121",
+    "bytes": 8437,
+    "copy": "inputs/README.md"
+  },
+  "LICENSE": {
+    "path": "LICENSE",
+    "digest": "blake3:6db3e3b14ee6d303526562b3ec6f3b68f6c74602afdc198f72379c20e148a656",
+    "bytes": 1086,
+    "copy": "inputs/LICENSE"
+  },
+  "vdf-src": {
+    "path": "classic/vdf.py",
+    "digest": "blake3:fc81b6144db7aed9cc1470ca55a8586d83c33274ad4e73dbdcd971adc07698ff",
+    "bytes": 1790,
+    "copy": "inputs/classic_vdf.py"
+  },
+  "test-vdf-src": {
+    "path": "tests/test_vdf.py",
+    "digest": "blake3:030590812706ac6e7ed71f2d79aaf040da73343fc7516043e5333acc572a11a2",
+    "bytes": 961,
+    "copy": "inputs/tests_test_vdf.py"
+  },
+  "payload-schema": {
+    "path": "schemas/payload.schema.json",
+    "digest": "blake3:89593d387a60bf207160528c0127679ffb0310c29e8d6c30f20a76cdb2c88812",
+    "bytes": 1066,
+    "copy": "inputs/schemas_payload.schema.json"
+  },
+  "catalog-schema": {
+    "path": "schemas/catalog.schema.json",
+    "digest": "blake3:8d0c105b851a4ffe3afda03b8dfda0ca5a3d61858680e65afa4cab484de63617",
+    "bytes": 2660,
+    "copy": "inputs/schemas_catalog.schema.json"
+  }
+}
