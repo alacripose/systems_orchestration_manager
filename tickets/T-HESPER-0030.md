@@ -80,3 +80,7 @@ Normal counts for this slice are in the gate receipt and the authority row `logs
 ## T-HESPER-0029 closing amendment continuity
 
 The T-HESPER-0029 standalone golden vector file `probes/T-HESPER-0029/golden-vectors.txt` digest `blake3:6bd519ba0f4b2e9475b6d79f61dfa3fca1280a3480d9631986ff4413f19eb7bf` is committed and pushed with its closing amendment on `life/hesper` at head `3cd85fdded5a84f524a08fc20bd8344ee19fc8b8`. Its vector commit is `63f657a50a9a76e7d694d376317e151c1d24c4fe` and its amendment commit is `3cd85fdded5a84f524a08fc20bd8344ee19fc8b8`. No count was re-litigated; the gate receipt is kept as recorded.
+
+## Code commit
+
+Code commit: 127a20d6139bc2a7c43cda1ad29872c62a39660b on life/hesper. Gate receipts probes/T-HESPER-0030/ticket-gate.json and probes/T-HESPER-0030/t0008-gate.json. Gate digest blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a, pin 3de8be73c521526792cc28bd4ebb726b8dbbe13e. Normal counts are in authority row logs/authority/2026-12-25-hesper-rcon.jsonl. T-HESPER-0029 closing amendment stays at pushed head 3cd85fdded5a84f524a08fc20bd8344ee19fc8b8.
