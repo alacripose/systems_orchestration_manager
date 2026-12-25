@@ -155,4 +155,7 @@ The candidate built from the lineage source now has a committed match on its own
 | Repair commit | b37a29ff848ca085277a803d1ed00c68e6979f59 |
 | Committed source digest | blake3:b10e8e1af6ef7c83a3db1e87380f95d65126fbe97d8f9fbac240f431f042c47e |
 | Candidate source digest | blake3:b10e8e1af6ef7c83a3db1e87380f95d65126fbe97d8f9fbac240f431f042c47e |
-| Candidate binary digest | blake3:9d10aad943c7f6639b2acc8de13b38c96f369515fb274b2ca57fbb16f47cf8d9 |
+| Historical candidate binary digest | `blake3:9d10aad943c7f6639b2acc8de13b38c96f369515fb274b2ca57fbb16f47cf8d9` |
+| Rebuilt current candidate binary digest | `blake3:b1c2f02f3f70363ca43516a8db36992c640107f76816a96dad9fafa1ae851efb` |
+
+The rebuilt candidate is the current candidate. The historical candidate stays recorded as the earlier lineage build.
