@@ -999,6 +999,118 @@ fn recover_core_for(target: &str, apply: bool) -> Value {
     })
 }
 
+pub fn swap(source: &str, target: &str, candidate: &str, ticket: &str, proof: &str) -> Value {
+    let source = if source.trim().is_empty() { "F:/agent_god_build/targets/office/release/devkit-example.exe" } else { source };
+    let target = if target.trim().is_empty() { "orchestration-devkit/target/release/devkit-example.exe" } else { target };
+    let claim = format!("swap|{source}|{target}|{candidate}|{ticket}");
+    if let Some(refusal) = judge_proof(&claim, ticket, proof) {
+        return refusal;
+    }
+    if candidate.trim().is_empty() || !candidate.starts_with("blake3:") {
+        return json!({ "held": false, "refusal": "swap-candidate-required", "route": "swap", "detail": "swap needs --candidate blake3:<digest>" });
+    }
+    let install_result = install_core_for(source, target, candidate, false, ticket);
+    if install_result["held"].as_bool() != Some(true) {
+        let mut out = install_result;
+        out["route"] = json!("swap");
+        out["phase"] = json!("install");
+        return out;
+    }
+    let target_path = if std::path::Path::new(target).is_absolute() {
+        std::path::PathBuf::from(target)
+    } else {
+        office_path(target)
+    };
+    let target_text = target_path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/");
+    let installed_digest = install_result.get("installed_digest").and_then(Value::as_str).unwrap_or("").to_string();
+    let marker_path = target_path.ancestors().skip(1)
+        .find(|part| part.file_name().map(|name| name == "orchestration-devkit").unwrap_or(false))
+        .map(|part| part.join("devkit-marker.json"))
+        .unwrap_or_else(|| office_path("orchestration-devkit/devkit-marker.json"));
+    let marker_text = marker_path.to_string_lossy().replace(std::path::MAIN_SEPARATOR, "/");
+    let drift = match std::process::Command::new(&target_path)
+        .arg("drift").arg("--check").arg("--path").arg(&marker_text).arg("--ticket").arg(ticket)
+        .env("GIT_TERMINAL_PROMPT", "0")
+        .output()
+    {
+        Ok(done) => {
+            let stdout = String::from_utf8_lossy(&done.stdout).to_string();
+            match serde_json::from_str::<Value>(&stdout) {
+                Ok(value) => value,
+                Err(error) => json!({ "held": false, "refusal": "swap-drift-unreadable", "detail": format!("installed binary drift answer was not JSON: {error}; stderr {}", String::from_utf8_lossy(&done.stderr).trim()) }),
+            }
+        }
+        Err(error) => json!({ "held": false, "refusal": "swap-drift-unreadable", "detail": format!("installed binary could not be run for drift check: {error}") }),
+    };
+    if drift["held"].as_bool() == Some(true) {
+        return json!({
+            "held": true,
+            "refusal": Value::Null,
+            "route": "swap",
+            "candidate_digest": candidate,
+            "source": source,
+            "target": target_text,
+            "installed_digest": installed_digest,
+            "drift": drift,
+            "drift_held": true,
+            "rolled_back": false,
+            "final_digest": installed_digest,
+            "detail": "candidate installed and the drift check held",
+        });
+    }
+    let previous_text = format!("{target_text}.previous");
+    let previous_path = std::path::PathBuf::from(&previous_text);
+    let previous_bytes = match std::fs::read(&previous_path) {
+        Ok(bytes) => bytes,
+        Err(error) => return json!({
+            "held": false, "refusal": "swap-rollback-source-absent", "route": "swap",
+            "candidate_digest": candidate, "installed_digest": installed_digest, "drift": drift, "rolled_back": false,
+            "detail": format!("drift refused and the previous file could not be read: {error}"),
+        }),
+    };
+    let previous_digest = install_digest(&previous_bytes);
+    let pending_rollback_text = format!("{target_text}.rollback");
+    let pending_rollback_path = std::path::PathBuf::from(&pending_rollback_text);
+    if let Err(error) = std::fs::write(&pending_rollback_path, &previous_bytes) {
+        return json!({ "held": false, "refusal": "swap-rollback-failed", "route": "swap", "candidate_digest": candidate, "installed_digest": installed_digest, "drift": drift, "rolled_back": false, "detail": format!("the rollback copy could not be written: {error}") });
+    }
+    let pending_bytes = std::fs::read(&pending_rollback_path).unwrap_or_default();
+    if install_digest(&pending_bytes) != previous_digest {
+        let _ = std::fs::remove_file(&pending_rollback_path);
+        return json!({ "held": false, "refusal": "swap-rollback-failed", "route": "swap", "candidate_digest": candidate, "installed_digest": installed_digest, "drift": drift, "rolled_back": false, "detail": "the rollback copy did not match the previous bytes" });
+    }
+    if let Err(error) = std::fs::remove_file(&target_path) {
+        let _ = std::fs::remove_file(&pending_rollback_path);
+        return json!({ "held": false, "refusal": "swap-rollback-failed", "route": "swap", "candidate_digest": candidate, "installed_digest": installed_digest, "drift": drift, "rolled_back": false, "detail": format!("the candidate could not be removed for rollback: {error}") });
+    }
+    if let Err(error) = std::fs::rename(&pending_rollback_path, &target_path) {
+        return json!({ "held": false, "refusal": "swap-rollback-failed", "route": "swap", "candidate_digest": candidate, "installed_digest": installed_digest, "drift": drift, "rolled_back": false, "detail": format!("the rollback rename failed: {error}") });
+    }
+    let final_digest = std::fs::read(&target_path).map(|bytes| install_digest(&bytes)).unwrap_or_else(|_| "unreadable".to_string());
+    let _ = std::fs::remove_file(&previous_path);
+    json!({
+        "held": false,
+        "refusal": "swap-drift-rolled-back",
+        "route": "swap",
+        "candidate_digest": candidate,
+        "source": source,
+        "target": target_text,
+        "installed_digest": installed_digest,
+        "drift": drift,
+        "drift_held": false,
+        "rolled_back": true,
+        "rollback": {
+            "held": final_digest == previous_digest,
+            "target_digest": final_digest,
+            "previous_digest": previous_digest,
+            "backup_present": false,
+            "detail": "drift refused; the previous bytes are back at the target and no backup remains",
+        },
+        "final_digest": final_digest,
+        "detail": "drift check refused; the candidate was rolled back to the previous bytes",
+    })
+}
+
 pub fn doctor(target: &str, ticket: &str) -> Value {
     if ticket.trim().is_empty() {
         return json!({

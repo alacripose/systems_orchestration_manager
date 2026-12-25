@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 1,
+  "held": false,
+  "program": "candidate-devkit-example.exe",
+  "refusal": "run-failed",
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "failed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"candidate_digest\": \"blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad\",\n  \"detail\": \"drift check refused; the candidate was rolled back to the previous bytes\",\n  \"drift\": {\n    \"carried\": \"b6f979aff5776a1cf559f095623d20c746e925a6\",\n    \"detail\": \"the marker carries b6f979aff5776a1cf559f095623d20c746e925a6 and this door is 78edd54680429c0ba1dba2a0f19c02d6b5a5b6ab\",\n    \"held\": false,\n    \"measured\": \"78edd54680429c0ba1dba2a0f19c02d6b5a5b6ab\",\n    \"refusal\": \"drift-parent-changed\"\n  },\n  \"drift_held\": false,\n  \"final_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n  \"held\": false,\n  \"installed_digest\": \"blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad\",\n  \"refusal\": \"swap-drift-rolled-back\",\n  \"rollback\": {\n    \"backup_present\": false,\n    \"detail\": \"drift refused; the previous bytes are back at the target and no backup remains\",\n    \"held\": true,\n    \"previous_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n    \"target_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\"\n  },\n  \"rolled_back\": true,\n  \"route\": \"swap\",\n  \"source\": \"F:/Documents/systems_orchestration_manager/probes/T-RUAN-0078/candidate/orchestration-devkit/target/release/devkit-example.exe\",\n  \"target\": \"F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/target/release/swap-rehearsal-0078.exe\"\n}\n",
+  "stdout_digest": "blake3:d8d75791b0f23ecb394dbc2bc1ee6c281b10dcf9845ef90f5061b42d1cd075e2",
+  "ticket": "T-RUAN-0078 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}

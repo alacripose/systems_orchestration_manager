@@ -2,7 +2,7 @@
 
 Hold the swap until Ala gives the word. The live door stays at `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` until Ala approves.
 
-The candidate moves as routes land. The swap installs whatever candidate is newest on the day. Candidate `blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5` supersedes candidate `blake3:a2cd8b01faebe039e9d88bf83ed6516c3844e67cc0b7078bb451f76bb2da3e0e` and earlier builds.
+The installed candidate is `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad`. The table below lists its source path and marker.
 
 ## One: before the swap
 
@@ -11,8 +11,8 @@ Hash both files through the live door, and check free space with `df -B1 /f`. St
 | Item | Path | Expected digest |
 | --- | --- | --- |
 | Live door | `orchestration-devkit/target/release/devkit-example.exe` | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
-| Candidate | `F:/agent_god_build/targets/office/release/devkit-example.exe` | `blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5` |
-| Candidate marker | `probes/T-RUAN-0073/candidate-check-marker.json` | `blake3:cd855271d6fe67aa1c38894726f995a7061fd3d5e199cb03578b6d3f05a3a66c` |
+| Candidate | `F:/Documents/systems_orchestration_manager/probes/T-RUAN-0078/candidate/orchestration-devkit/target/release/devkit-example.exe` | `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad` |
+| Candidate marker | `probes/T-RUAN-0077/candidate-marker.json` | `blake3:6dc33690de53293abc976a3008f1f33918b777f38567efff5c3c258c9e5a7593` |
 
 The live door carries the install route. The candidate lacks the install route, so rollback invokes the `.previous` binary. The marker state stays as signed in the held state.
 
@@ -23,13 +23,13 @@ Write the claim below through the door, and sign it with both release keys.
 | Claim item | Value |
 | --- | --- |
 | Claim text | See the claim block below. |
-| Expected source digest | `blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5` |
-| Expected installed digest | `blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5` |
+| Expected source digest | `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad` |
+| Expected installed digest | `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad` |
 | Expected previous path | `F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous` |
 | Expected restore flag | `true` |
 
 ```
-install|F:/agent_god_build/targets/office/release/devkit-example.exe|F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe|blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5|T-RUAN-0064 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager
+install|F:/Documents/systems_orchestration_manager/probes/T-RUAN-0078/candidate/orchestration-devkit/target/release/devkit-example.exe|F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe|blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad|T-RUAN-0064 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager
 ```
 
 Read the signed envelope through the door into a shell value, then run the live door install route. The route checks the pending copy hash before rename and keeps the old bytes in `.previous`.
@@ -37,7 +37,7 @@ Read the signed envelope through the door into a shell value, then run the live 
 ```
 T="T-RUAN-0064 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
 PROOF=$(orchestration-devkit/target/release/devkit-example.exe read --path probes/T-RUAN-0064/swap-proof.json --ticket "$T" --raw)
-orchestration-devkit/target/release/devkit-example.exe install --source F:/agent_god_build/targets/office/release/devkit-example.exe --target F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe --ticket "$T" --proof "$PROOF" --expect-digest blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5
+orchestration-devkit/target/release/devkit-example.exe install --source F:/Documents/systems_orchestration_manager/probes/T-RUAN-0078/candidate/orchestration-devkit/target/release/devkit-example.exe --target F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe --ticket "$T" --proof "$PROOF" --expect-digest blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad
 ```
 
 ## Three: check right after the swap
@@ -48,13 +48,13 @@ The first refusal is `run-script-program-refused` for an undeclared program name
 
 | Check | Command | Expected |
 | --- | --- | --- |
-| Installed hash | `orchestration-devkit/target/release/devkit-example.exe hash F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe` | `blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5` |
+| Installed hash | `orchestration-devkit/target/release/devkit-example.exe hash F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe` | `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad` |
 | Declared selftest | `orchestration-devkit/target/release/devkit-example.exe run --program candidate-devkit-example.exe --ticket "$T" --env DEVKIT_ROOT=F:/Documents/systems_orchestration_manager --timeout-ms 120000 -- selftest` | `held` true, `exit` `0`, `341/341 held` |
 | Drift check | `orchestration-devkit/target/release/devkit-example.exe drift --check --path orchestration-devkit/devkit-marker.json --ticket "$T"` | `held` true with the signed marker |
 | Undeclared refusal | `orchestration-devkit/target/release/devkit-example.exe run --program undeclared-check.exe --ticket "$T" -- selftest` | `run-script-program-refused` |
 | Read-only git refusal | `orchestration-devkit/target/release/devkit-example.exe run --program git --ticket "$T" -- commit -m probe` | `run-script-subcommand-refused` |
 
-The rehearsal showed `drift-parent-changed` for the current held marker against the candidate source parent. The rehearsal used the earlier candidate, which `blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5` supersedes. Rollback on any failed check, and update the marker only under a ticket for Ala.
+The rehearsal showed `drift-parent-changed` for the current held marker against the candidate source parent. The rehearsal used the earlier candidate, which `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad` supersedes. Rollback on any failed check, and update the marker only under a ticket for Ala.
 
 ## Four: rollback to blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372
 
@@ -84,7 +84,7 @@ Then hash the live door again and run the drift check. The live door digest must
 
 We rehearsed both steps on a copy under the lane target directory. The swap put candidate bytes on the copy, and the rollback put live door bytes back. The live door digest stayed unchanged.
 
-This rehearsal used the earlier candidate `blake3:b1c2f02f3f70363ca43516a8db36992c640107f76816a96dad9fafa1ae851efb`, which `blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5` supersedes.
+This rehearsal used the earlier candidate `blake3:b1c2f02f3f70363ca43516a8db36992c640107f76816a96dad9fafa1ae851efb`, which `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad` supersedes.
 
 | Rehearsal item | Value |
 | --- | --- |
@@ -98,10 +98,9 @@ This rehearsal used the earlier candidate `blake3:b1c2f02f3f70363ca43516a8db3699
 | Live door after rehearsal | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
 ## Six: newest candidate
 
-The newest candidate is `blake3:7a5188716ff5ef1df2f5b418a5b8cf63b5a306cbafe0d4d747a12b1236569001`. It supersedes candidate `blake3:ea11877ba61720d5c10f02031d89e11e5c562b1111cc94774a5b4180f26dd4f5`, which stays listed as the earlier candidate. Candidate `blake3:a2cd8b01faebe039e9d88bf83ed6516c3844e67cc0b7078bb451f76bb2da3e0e` stays listed as superseded.
+The installed candidate is `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad`. Earlier candidates stay listed with their receipts.
 
-The marker for the newest candidate sits at `probes/T-RUAN-0074/candidate-check-marker.json` with digest `blake3:8fb61afb6f60ae6bc4f77fc0923780648c5a6b97488d8cfcce0f5e70928d4ce7`. Ala still holds the swap word.
-The `T-RUAN-0074` ticket carries the self-check and comment receipts.
+The marker for the installed candidate is in the section One table. Ala still holds the swap word.
 
 ## Seven: recovery after a cut swap
 
@@ -160,3 +159,19 @@ Run `doctor --target <path> --ticket <id>` before any `recover` or `install` cal
 The route names each refusal. A missing ticket gives `doctor-ticket-missing`. A path outside the office root gives `doctor-target-out-of-scope`.
 
 A path that is not a readable file gives `doctor-path-unreachable`.
+
+## Ten: one-call swap route
+
+The `swap` route takes the candidate digest and performs the whole swap in one call. It checks the candidate digest again before install. It installs the candidate, runs the drift check and rolls back to `.previous` on failure.
+
+Use the installed candidate `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad` and the preserved source path below. Sign the claim `swap|<source>|<target>|<candidate>|<ticket>` with both release keys.
+
+| Item | Value |
+| --- | --- |
+| Route | `swap --candidate <digest> --source <path> --target <path> --ticket <id> --proof <envelope>` |
+| Installed candidate | `blake3:8f715608c2313e04e50d3e1dcd574fde3d1a8f09ae5696c387a9451d25b94cad` |
+| Preserved source | `probes/T-RUAN-0078/candidate/orchestration-devkit/target/release/devkit-example.exe` |
+| Candidate drift marker | `probes/T-RUAN-0077/candidate-marker.json` with digest `blake3:6dc33690de53293abc976a3008f1f33918b777f38567efff5c3c258c9e5a7593` |
+| Installed candidate marker | `probes/T-RUAN-0078/installed-candidate.json` |
+
+The swap still waits on Ala's word. The rehearsal proved install, drift refusal and rollback to `blake3:d96e3afe…`. The live door stayed at `blake3:d96e3afe…`.

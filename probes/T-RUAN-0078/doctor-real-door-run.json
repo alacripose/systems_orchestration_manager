@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 0,
+  "held": true,
+  "program": "candidate-devkit-example.exe",
+  "refusal": null,
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"action\": \"stale-backup-left\",\n  \"backup_digest\": \"blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59\",\n  \"backup_path\": \"F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous\",\n  \"backup_present\": true,\n  \"changed\": false,\n  \"detail\": \"the target is present and the backup is stale; the target stayed untouched\",\n  \"held\": true,\n  \"live_door_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n  \"read_only\": true,\n  \"recover_held\": true,\n  \"recover_would_return\": \"stale-backup-left\",\n  \"refusal\": null,\n  \"route\": \"doctor\",\n  \"target\": \"F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe\",\n  \"target_digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n  \"target_present\": true\n}\n",
+  "stdout_digest": "blake3:9172ef6863f84d3cad6dc94156132bc75f08b4739ac71665dd6b5101bb986323",
+  "ticket": "T-RUAN-0078 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

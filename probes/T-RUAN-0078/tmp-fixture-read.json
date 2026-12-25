@@ -1,0 +1,6 @@
+{
+  "detail": "The system cannot find the file specified. (os error 2)",
+  "held": false,
+  "path": "F:\\Documents\\systems_orchestration_manager\\.tmp-fixture.txt",
+  "refusal": "read-failed"
+}

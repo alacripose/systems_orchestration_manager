@@ -396,13 +396,13 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 73] = [
+      const ARM_NAMES: [&str; 74] = [
     "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "doctor", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "install", "issue", "issue-comment", "issue-comment-check", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "read", "record", "recover", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
-    "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
+    "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "swap", "ticket", "verify", "window", "worktree",
     "write",
 ];
 
@@ -489,7 +489,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 73] = [
+      const VERBS: [&str; 74] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -519,6 +519,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "install",
     "recover",
     "doctor",
+    "swap",
     "scope",
 ];
 
@@ -1016,6 +1017,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("install", &["--source", "--target", "--ticket", "--proof", "--expect-digest"]),
     ("recover", &["--target", "--ticket", "--proof"]),
     ("doctor", &["--target", "--ticket"]),
+    ("swap", &["--candidate", "--source", "--target", "--ticket", "--proof"]),
     ("list", &["--path", "--ticket", "--raw"]),
     ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
 ];
@@ -1746,6 +1748,31 @@ fn main() {
                 }
             }
             let answer = verbs::doctor(&target, &ticket);
+            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+                Some("swap") => {
+            let mut candidate = String::new();
+            let mut source = String::new();
+            let mut target = String::new();
+            let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(word) = rest.next() {
+                match word.as_str() {
+                    "--candidate" => candidate = rest.next().cloned().unwrap_or_default(),
+                    "--source" => source = rest.next().cloned().unwrap_or_default(),
+                    "--target" => target = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    other => {
+                        eprintln!("swap: unknown option {other}");
+                        eprintln!("usage: devkit-example swap --candidate <digest> [--source <path>] [--target <path>] --ticket <id> --proof <envelope>");
+                        std::process::exit(2);
+                    }
+                }
+            }
+            let answer = verbs::swap(&source, &target, &candidate, &ticket, &proof);
             println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }

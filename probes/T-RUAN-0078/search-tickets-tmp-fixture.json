@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 0,
+  "held": true,
+  "program": "candidate-devkit-example.exe",
+  "refusal": null,
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"complete\": true,\n  \"count\": 1,\n  \"coverage\": [],\n  \"deadline_seconds\": 60,\n  \"digest\": \"blake3:28fd480f5a376842f2b377b7b003329d509c7e7cf3b3ccc8354e911592b0c654\",\n  \"finished\": true,\n  \"from\": 0,\n  \"held\": true,\n  \"hits\": [\n    {\n      \"line\": 14,\n      \"path\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\tickets\\\\T-RUAN-0078.md\",\n      \"text\": \"| 4. Exact objective | Resolve `.tmp-fixture.txt` at the office root. Add one named swap route that takes a candidate digest. Prove it on a rehearsal copy with install, drift check and rollback. Run d\"\n    }\n  ],\n  \"limit\": 0,\n  \"limits\": [],\n  \"max_visited\": 100000,\n  \"offset\": 0,\n  \"pattern\": \"tmp-fixture\",\n  \"refusal\": null,\n  \"returned\": 1,\n  \"root\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\tickets\",\n  \"seconds\": 0.554,\n  \"skipped_by_extension\": 0,\n  \"skipped_by_size\": 0,\n  \"skipped_unreadable\": 0,\n  \"stopped_by\": \"none\",\n  \"ticket\": \"T-RUAN-0078 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"truncated\": false,\n  \"visited_entries\": 1758\n}\n",
+  "stdout_digest": "blake3:e43cea053c89139733835d1688b10aa271b7d3f1197b2c68aed7dd530acf5e1f",
+  "ticket": "T-RUAN-0078 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

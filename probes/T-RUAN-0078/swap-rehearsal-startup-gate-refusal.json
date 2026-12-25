@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 1,
+  "held": false,
+  "program": "candidate-devkit-example.exe",
+  "refusal": "run-failed",
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "failed",
+  "stderr": "REFUSED drift-parent-changed: the marker carries 9fbce180e6ec283a8d542a5a8973b6338b5b8308 and this door is 78edd54680429c0ba1dba2a0f19c02d6b5a5b6ab\n",
+  "stderr_digest": "blake3:fd2f1415938974c49eab075fab3c89f7bd524dc39c170dc2ff288ac3ea157173",
+  "stdout": "{\n  \"carried\": \"9fbce180e6ec283a8d542a5a8973b6338b5b8308\",\n  \"detail\": \"the marker carries 9fbce180e6ec283a8d542a5a8973b6338b5b8308 and this door is 78edd54680429c0ba1dba2a0f19c02d6b5a5b6ab\",\n  \"held\": false,\n  \"measured\": \"78edd54680429c0ba1dba2a0f19c02d6b5a5b6ab\",\n  \"refusal\": \"drift-parent-changed\"\n}\n",
+  "stdout_digest": "blake3:61465fc64c81d4de81473121c5c225e2af61eb33d4a2c8a3868f27efc8a46b33",
+  "ticket": "T-RUAN-0078 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}
