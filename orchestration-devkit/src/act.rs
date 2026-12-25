@@ -3118,6 +3118,10 @@ fn missing_roots(value: &Value) -> Vec<String> {
     let mut out: Vec<String> = Vec::new();
     if let Some(rows) = value.get("projects").and_then(Value::as_object) {
         for (name, row) in rows.iter() {
+            // A retired row keeps its old root and reason for the record; it no longer names a live root.
+            if row.get("state").and_then(Value::as_str) == Some("retired") {
+                continue;
+            }
             let root = row.get("root").and_then(Value::as_str).unwrap_or("");
             if root.is_empty() || !std::path::Path::new(root).is_dir() {
                 out.push(name.clone());
