@@ -1,0 +1,25 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:f2efd5b0df3a895666158fa133a4dcefb8855fb9d2e7d5e0e09067570e8a40cd"
+  },
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:20d84d98b401c8641de16ecba628585a2a98d73ce7a3b5177d26e154691977fc|T-RUAN-0081 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[ruan/t-ruan-0057-llvm-install b760b77] T-RUAN-0081 Write the route floor and swap runbook in the door documents\n 3 files changed, 272 insertions(+), 54 deletions(-)\n create mode 100644 probes/T-RUAN-0081/live-door-swap-runbook.md\n create mode 100644 tickets/T-RUAN-0081.md",
+    "stdout_digest": "blake3:a7b0e227c3e6a6f21051d3c6aa6c95505f785ee0faed507018bcc2ae2029d336"
+  },
+  "head": "b760b7774ee039d60433e4bfa352c1288c98b9d1",
+  "held": true,
+  "message_digest": "blake3:20d84d98b401c8641de16ecba628585a2a98d73ce7a3b5177d26e154691977fc",
+  "refusal": null,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+  "signers": 2,
+  "staged": 3,
+  "ticket": "T-RUAN-0081 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "22be9e2a78057c93381b0c05f23864fa5493dd574a80d7d91f30c62628936bc9 signed by 2 distinct keys"
+}
