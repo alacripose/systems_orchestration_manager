@@ -1,0 +1,18 @@
+T-HESPER-0035 twin comparison for shploingus-clean crates/voxel-work/src/budget.rs
+original copy digest blake3:0d223b094de6dbee44ecd84cb696c335d894abcf6bf3adb5769716a0bb80613b
+oracle driver digest blake3:2bafaaa3426e16bc5f864333d7cedea88338bcc816d1cfb8db51f56fe935fa84
+oracle stub digest blake3:1c6b7b1dbf303c4876353bb3b620b4469b7ac5a9a9997ce60dd100c929ab51db
+oracle binary digest blake3:5a985e71d3fb933d7100f7e7378d9fb947f7cdde37b0e87dc5269e00cf34435a
+blood main digest blake3:cda8ef48b4d911fcd52ceb063d1df69d78dc6f7da617e31ca93209ad1ee415cd
+blood package digest blake3:80df6f9815473372534ac19b143d4d4280032526e6ad4284f9c508e7b9fd155eb
+blood binary digest blake3:dedeac35917739f3b7f49690ad28b2129113ce7d5fe1df1d0bcc7eb8cec00a5f
+cases digest blake3:68739849fe5a5ff8ce37ea7a0a46f9a5366fbdd84628283786bca0b35d382f0d
+oracle capture digest blake3:620fa765c8d3052cae96108949616d2b2970e6623592649e76941b04a53c45b1
+blood capture digest blake3:620fa765c8d3052cae96108949616d2b2970e6623592649e76941b04a53c45b1
+oracle rows 48
+blood rows 48
+exact rows 48
+mismatches 0
+first compare before fix: 43 of 45 exact, mismatch on float presentation of fill 0 and 1 in Rust Display versus 0.0 and 1.0 in Blood shortest; drivers now both print Rust debug shortest form and the rerun is 48 of 48 exact
+float rows: fill zero, full, half, eighth, tenth (0.1), third (0.3333333333333333) and big 9007199254740992 of 9007199254740993 (1.0); both sides print shortest round-trip form, no tolerance, so an equal line means the same IEEE-754 double bits; no transcendental function is used, only integer to f64 conversion and one correctly rounded division
+deliberate failure proof: deliberate-diff-cases digest blake3:f2e3a64756754ac2ebf5ce95c77e2d297e3643c1a4d1ebb4ed1be898339f4dad changes row real-charge-900 from amount 900 to 901 on the Blood side only, capture digest blake3:10f5c5b10b75622daf40c1156b344c2a026bafffd716cfad021d10b71692506a, run receipt probes/T-HESPER-0035/deliberate-diff-run.json digest blake3:68cb68bd9a4b40a46ba2d8b2df34b8d535f7cf5fdd1823e52ace2583894f48cc; comparison sees 48 rows and 1 mismatch at row 3: oracle charged 900 free 100 against diff charged 901 free 99
