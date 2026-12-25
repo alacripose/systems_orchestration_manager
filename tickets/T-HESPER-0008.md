@@ -369,3 +369,31 @@ Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92
 | Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | prove-write `ticket-window-absent` once, load `untyped_literal` twice in one build, door run `life-path-outside` once, Marlowe and Oriel `lifestream-not-answering` |
+
+
+## Adaptive PNG row filters, Paeth tie order and real PNG file (2026-12-25)
+
+T-HESPER-0019 extends `lives/hesper/tree/blood/inflate/main.blood` to `97761` bytes, digest `blake3:1f00b21c5de19c47bac794b1761c7da6809be3fc039751717b58134ea63eca5a`, and lands as code commit `PENDING`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `477696` bytes, digest `blake3:b8bb32e55e87fcf76089e518a7b0f5dee25663e8c4145753026d06be866590e8`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all fifty-two rows, exit 0. The capture `probes/T-HESPER-0019/blood-run-capture.txt` is `5808` bytes, digest `blake3:3f9432ab1c9a2176a80ae55d16fb5c8339ea587c5c0497a396a0fcdedac36cf1`. Every row starts `held`. The first forty-seven rows are unchanged. Row 48 keeps its name and stays held, now through the adaptive encoder. The four new rows are:
+
+`held png-file-signature-and-chunk-crc 307528 bytes, sha256 aabc5c618f0d79949134ccc72e50dac8683b331c4b01f0c80c8e4ce98498d0ea, eight signature bytes true, 3 chunks crc true`
+
+`held png-file-decodes-byte-for-byte 320x240 decoded, 307200 of 307200 bytes equal, pixel [220, 60, 60, 255] at 100,100, filters 0/2/235/0/3`
+
+`held hard-pixel-half-coverage-holds coverage 19119/81920 at 50,50 pixel [59, 46, 34, 255], inside [200, 120, 40, 255], outside [16, 24, 32, 255]`
+
+`held paeth-tie-row-picks-left left 80, above 110, above-left 100 -> predictor 80, filtered byte 10, wrong tie order would give 246, 2x2 round trip 16 of 16, pixel 1,1 [90, 90, 90, 90]`
+
+The encoder tests every row with all five filters and keeps the smallest sum of absolute signed differences, with the lower filter number on a tie. The cell frame uses None 0, Sub 2, Up 235, Average 0 and Paeth 3. The Paeth predictor picks left when its distance is no larger than the other two, else above when no larger than above-left, else above-left. the tie row picks left 80 and writes filtered byte 10. The Blood program writes `probes/T-HESPER-0019/cell-frame.png`, `307528` bytes, BLAKE3 `blake3:25e84c843c35234336c31feac446328cdc5df24c4afa4204aaf9a1d166a24831`, SHA-256 `aabc5c618f0d79949134ccc72e50dac8683b331c4b01f0c80c8e4ce98498d0ea`, and reads it back with the eight signature bytes, all three chunk CRCs, and 307200 of 307200 equal bytes. The decoded pixel at 100,100 is [220, 60, 60, 255]. The hard pixel at 50,50 still reads coverage 19119 of 81920. Rotation waits for the next slice and is not started here.
+
+Gate digest `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`, pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`. The authority row `logs/authority/2026-12-25-hesper-png-filter.jsonl` records the head. Refusals this turn: prove-write refused `ticket-window-absent` once. Load refused `untyped_literal` once. Door `hash` refused `hash-unreadable` once. Marlowe and Oriel check-ins refused `lifestream-not-answering`. T-HESPER-0004 keeps the old note as history and has no new line because Ala has not swapped the door.
+
+| Item | Value |
+|---|---|
+| Ticket for the adaptive filter slice | `T-HESPER-0019` |
+| Code commit | `PENDING` |
+| Authority row | The authority row `logs/authority/2026-12-25-hesper-png-filter.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held. the authority row records the head |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | prove-write `ticket-window-absent` once, load `untyped_literal` once, hash `hash-unreadable` once, Marlowe and Oriel `lifestream-not-answering` |
