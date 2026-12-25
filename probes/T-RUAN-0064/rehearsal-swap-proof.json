@@ -1,0 +1,12 @@
+{
+  "claim": "install|F:/agent_god_build/targets/office/release/devkit-example.exe|F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/target/release/rollback-rehearsal.exe|blake3:b1c2f02f3f70363ca43516a8db36992c640107f76816a96dad9fafa1ae851efb|T-RUAN-0064 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "digest": "3030f4d5a62837788f920998ec0952f5aa5fb9948623e078d8272dbb580ed4fb",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "7967d2bd3aa5f6b0d2fa1c1d1ffbf1960d7ac5dabaab0fcfc1c95c3b69c9932a1ed434f61519d70df6eb4bfdf0f64fbdd8258597ca48bd0605038defddd8ef01",
+    "1a1573cb4231d01129edfecf97ed9f26613d7c51394617037ba49de5617f9608a7b0ca0bdbea1b2d97cc76a6c646c21cffd3bcc9df458748da61eee4d7b1aa0b"
+  ]
+}
