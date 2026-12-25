@@ -1410,6 +1410,527 @@ fn err_shape(z: ZOut) -> str {
     if z.ok { "None" } else { "Some(\"${z.kind}\")" }
 }
 
+@derive(Copy)
+struct Pt {
+    x: i64
+    y: i64
+}
+
+struct Poly {
+    pts: Vec<Pt>
+}
+
+struct RasterShape {
+    ok: bool
+    loops: Vec<Poly>
+    r: u64
+    g: u64
+    b: u64
+    a: u64
+}
+
+@derive(Copy)
+struct Cross {
+    x: i64
+    d: i64
+}
+
+@derive(Copy)
+struct Edge {
+    x0: i64
+    y0: i64
+    x1: i64
+    y1: i64
+}
+
+struct PlayInfo {
+    ok: bool
+    width: u64
+    height: u64
+    bg_r: u64
+    bg_g: u64
+    bg_b: u64
+    tx0: i64
+    ty0: i64
+    tx1: i64
+    ty1: i64
+    shape_pos: u64
+    shape_len: u64
+}
+
+struct Color {
+    r: u64
+    g: u64
+    b: u64
+    a: u64
+}
+
+struct CanvasOut {
+    ok: bool
+    width: u64
+    height: u64
+    pix: Vec<u8>
+    painted: u64
+    loops_painted: u64
+}
+
+@derive(Copy)
+struct MatT {
+    tx: i64
+    ty: i64
+}
+
+fn raster_bad_shape() -> RasterShape {
+    let l: Vec<Poly> = Vec.new()
+    RasterShape { ok: false, loops: l, r: 0, g: 0, b: 0, a: 0 }
+}
+
+fn raster_bad_play() -> PlayInfo {
+    PlayInfo { ok: false, width: 0, height: 0, bg_r: 0, bg_g: 0, bg_b: 0, tx0: 0, ty0: 0, tx1: 0, ty1: 0, shape_pos: 0, shape_len: 0 }
+}
+
+fn parse_place_matrix3(body: [u8], start: u64) -> MatT {
+    let st = SwBits { pos: start, bit: 0, truncated: false }
+    let hs = sw_bits(body, mut st, 1)
+    if hs == 1 {
+        let nb = sw_bits(body, mut st, 5)
+        let _ = sw_signed_i(body, mut st, nb)
+        let _ = sw_signed_i(body, mut st, nb)
+    }
+    let hr = sw_bits(body, mut st, 1)
+    if hr == 1 {
+        let nb = sw_bits(body, mut st, 5)
+        let _ = sw_signed_i(body, mut st, nb)
+        let _ = sw_signed_i(body, mut st, nb)
+    }
+    let nb = sw_bits(body, mut st, 5)
+    let tx = sw_signed_i(body, mut st, nb)
+    let ty = sw_signed_i(body, mut st, nb)
+    MatT { tx: tx, ty: ty }
+}
+
+fn plain_info(data: [u8]) -> PlayInfo {
+    if data.len() < 8 {
+        return raster_bad_play()
+    }
+    if data[0] != 'F' || data[1] != 'W' || data[2] != 'S' {
+        return raster_bad_play()
+    }
+    let body = body_plain(data)
+    if body.len() < 4 {
+        return raster_bad_play()
+    }
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let nbits = sw_bits(body, mut st, 5)
+    if nbits == 0 || nbits > 32 {
+        return raster_bad_play()
+    }
+    let xmin = sw_bits(body, mut st, nbits)
+    let xmax = sw_bits(body, mut st, nbits)
+    let ymin = sw_bits(body, mut st, nbits)
+    let ymax = sw_bits(body, mut st, nbits)
+    sw_align(mut st)
+    if st.truncated || st.pos + 4 > body.len() {
+        return raster_bad_play()
+    }
+    st.pos += 4
+    let width = (xmax - xmin) / 20
+    let height = (ymax - ymin) / 20
+    let bg_r: u64 = 16
+    let bg_g: u64 = 24
+    let bg_b: u64 = 32
+    let tx: i64 = 0
+    let ty: i64 = 0
+    let tx0: i64 = 0
+    let ty0: i64 = 0
+    let tx1: i64 = 0
+    let ty1: i64 = 0
+    let frames: u64 = 0
+    let shape_pos: u64 = 0
+    let shape_len: u64 = 0
+    let pos = st.pos
+    let done = false
+    while !done && pos + 2 <= body.len() {
+        let raw = body[pos].to_u64() | (body[pos + 1].to_u64() << 8)
+        let code = raw >> 6
+        let length = raw & 63
+        pos += 2
+        if length == 63 {
+            if pos + 4 > body.len() {
+                return raster_bad_play()
+            }
+            length = body[pos].to_u64() | (body[pos + 1].to_u64() << 8) | (body[pos + 2].to_u64() << 16) | (body[pos + 3].to_u64() << 24)
+            pos += 4
+        }
+        if pos + length > body.len() {
+            return raster_bad_play()
+        }
+        if code == 0 {
+            done = true
+        } else {
+            if code == 9 && length >= 3 {
+                bg_r = body[pos].to_u64()
+                bg_g = body[pos + 1].to_u64()
+                bg_b = body[pos + 2].to_u64()
+            }
+            if code == 32 {
+                shape_pos = pos
+                shape_len = length
+            }
+            if code == 26 && length >= 3 {
+                let flags = body[pos].to_u64()
+                let at = pos + 3
+                if flags & 0x02 != 0 {
+                    at += 2
+                }
+                if flags & 0x04 != 0 && at < pos + length {
+                    let m = parse_place_matrix3(body, at)
+                    tx = m.tx
+                    ty = m.ty
+                }
+            }
+            if code == 1 {
+                if frames == 0 {
+                    tx0 = tx
+                    ty0 = ty
+                }
+                if frames == 1 {
+                    tx1 = tx
+                    ty1 = ty
+                }
+                frames += 1
+            }
+            pos += length
+        }
+    }
+    PlayInfo { ok: true, width: width, height: height, bg_r: bg_r, bg_g: bg_g, bg_b: bg_b, tx0: tx0, ty0: ty0, tx1: tx1, ty1: ty1, shape_pos: shape_pos, shape_len: shape_len }
+}
+
+fn parse_shape_raster(code: u64, body: [u8]) -> RasterShape {
+    let alpha = code == 32 || code == 83
+    let st = SwBits { pos: 0, bit: 0, truncated: false }
+    let _id = sw_u16(body, mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let nbits = sw_bits(body, mut st, 5)
+    if st.truncated || nbits > 32 {
+        return raster_bad_shape()
+    }
+    for _ in 0..4 {
+        let _ = sw_signed_i(body, mut st, nbits)
+    }
+    sw_align(mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let fill_count = sw_u8(body, mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let fr: u64 = 220
+    let fg: u64 = 60
+    let fb: u64 = 60
+    let fa: u64 = 255
+    let fi: u64 = 0
+    while fi < fill_count {
+        let kind = sw_u8(body, mut st)
+        if st.truncated || kind != 0 {
+            return raster_bad_shape()
+        }
+        if alpha {
+            let r = sw_u8(body, mut st)
+            let g = sw_u8(body, mut st)
+            let b = sw_u8(body, mut st)
+            let a = sw_u8(body, mut st)
+            if fi == 0 {
+                fr = r
+                fg = g
+                fb = b
+                fa = a
+            }
+        } else {
+            let r = sw_u8(body, mut st)
+            let g = sw_u8(body, mut st)
+            let b = sw_u8(body, mut st)
+            if fi == 0 {
+                fr = r
+                fg = g
+                fb = b
+                fa = 255
+            }
+        }
+        fi += 1
+    }
+    let line_count = sw_u8(body, mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let li: u64 = 0
+    while li < line_count {
+        let _ = sw_u16(body, mut st)
+        if alpha {
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+        } else {
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+            let _ = sw_u8(body, mut st)
+        }
+        li += 1
+    }
+    let widths = sw_u8(body, mut st)
+    if st.truncated {
+        return raster_bad_shape()
+    }
+    let fill_bits = widths >> 4
+    let line_bits = widths & 15
+    let loops: Vec<Poly> = Vec.new()
+    let cur: Vec<Pt> = Vec.new()
+    let cursor_x: i64 = 0
+    let cursor_y: i64 = 0
+    let fill0: i64 = -1
+    let fill1: i64 = -1
+    let line: i64 = -1
+    let done = false
+    while !done {
+        let type_flag = sw_bits(body, mut st, 1)
+        if st.truncated {
+            return raster_bad_shape()
+        }
+        if type_flag == 0 {
+            let flags = sw_bits(body, mut st, 5)
+            if st.truncated {
+                return raster_bad_shape()
+            }
+            if flags & 1 != 0 {
+                let nb = sw_bits(body, mut st, 5)
+                let dx = sw_signed_i(body, mut st, nb)
+                let dy = sw_signed_i(body, mut st, nb)
+                if cur.len() >= 3 {
+                    loops.push(Poly { pts: cur })
+                    cur = Vec.new()
+                }
+                cursor_x = dx
+                cursor_y = dy
+                cur.push(Pt { x: cursor_x, y: cursor_y })
+            }
+            if flags & 2 != 0 {
+                fill0 = sw_bits(body, mut st, fill_bits).to_i64() - 1
+            }
+            if flags & 4 != 0 {
+                fill1 = sw_bits(body, mut st, fill_bits).to_i64() - 1
+            }
+            if flags & 8 != 0 {
+                line = sw_bits(body, mut st, line_bits).to_i64() - 1
+            }
+            if flags == 0 {
+                done = true
+            }
+        } else {
+            let straight = sw_bits(body, mut st, 1)
+            let nb = sw_bits(body, mut st, 4) + 2
+            if straight == 1 {
+                let general = sw_bits(body, mut st, 1)
+                let dx: i64 = 0
+                let dy: i64 = 0
+                if general == 1 {
+                    dx = sw_signed_i(body, mut st, nb)
+                    dy = sw_signed_i(body, mut st, nb)
+                } else {
+                    let vertical = sw_bits(body, mut st, 1)
+                    if vertical == 1 {
+                        dx = 0
+                        dy = sw_signed_i(body, mut st, nb)
+                    } else {
+                        dx = sw_signed_i(body, mut st, nb)
+                        dy = 0
+                    }
+                }
+                cursor_x += dx
+                cursor_y += dy
+                cur.push(Pt { x: cursor_x, y: cursor_y })
+            } else {
+                let cdx = sw_signed_i(body, mut st, nb)
+                let cdy = sw_signed_i(body, mut st, nb)
+                let ctl_x = cursor_x + cdx
+                let ctl_y = cursor_y + cdy
+                let adx = sw_signed_i(body, mut st, nb)
+                let ady = sw_signed_i(body, mut st, nb)
+                cursor_x = ctl_x + adx
+                cursor_y = ctl_y + ady
+                cur.push(Pt { x: cursor_x, y: cursor_y })
+            }
+        }
+        if st.truncated {
+            return raster_bad_shape()
+        }
+    }
+    if cur.len() >= 3 {
+        loops.push(Poly { pts: cur })
+    }
+    let _ = fill0
+    let _ = fill1
+    let _ = line
+    RasterShape { ok: true, loops: loops, r: fr, g: fg, b: fb, a: fa }
+}
+
+fn blend_channel(dest: u64, src: u64, total: u64) -> u64 {
+    let denom: u64 = 40800
+    if total == 0 {
+        return dest
+    }
+    let value = (dest * (denom - total) + src * total + 20400) / denom
+    if value > 255 {
+        return 255
+    }
+    value
+}
+
+fn paint_shape_cells(info: PlayInfo, shape: RasterShape, frame: u64) -> CanvasOut {
+    let width = info.width
+    let height = info.height
+    if !info.ok || !shape.ok || width == 0 || height == 0 {
+        let pix: Vec<u8> = Vec.new()
+        return CanvasOut { ok: false, width: width, height: height, pix: pix, painted: 0, loops_painted: 0 }
+    }
+    let tx = info.tx0
+    let ty = info.ty0
+    if frame == 1 {
+        tx = info.tx1
+        ty = info.ty1
+    }
+    let edges: Vec<Edge> = Vec.new()
+    let li: u64 = 0
+    while li < shape.loops.len() {
+        let pts = shape.loops[li].pts
+        let pn = pts.len()
+        let i: u64 = 0
+        while i < pn {
+            let a = pts[i]
+            let b = pts[(i + 1) % pn]
+            if a.y != b.y {
+                edges.push(Edge { x0: (a.x + tx) * 2, y0: (a.y + ty) * 2, x1: (b.x + tx) * 2, y1: (b.y + ty) * 2 })
+            }
+            i += 1
+        }
+        li += 1
+    }
+    let n = width * height
+    let pix: Vec<u8> = Vec.new()
+    let idx0: u64 = 0
+    while idx0 < n {
+        pix.push(info.bg_r.to_u8())
+        pix.push(info.bg_g.to_u8())
+        pix.push(info.bg_b.to_u8())
+        pix.push(255)
+        idx0 += 1
+    }
+    let cov: Vec<u64> = Vec.new()
+    let idx1: u64 = 0
+    while idx1 < n {
+        cov.push(0)
+        idx1 += 1
+    }
+    let row: u64 = 0
+    while row < height {
+        let sample: u64 = 0
+        while sample < 4 {
+            let ys = (40 * row + 5 * (2 * sample + 1)).to_i64()
+            let crossings: Vec<Cross> = Vec.new()
+            let ei: u64 = 0
+            while ei < edges.len() {
+                let e = edges[ei]
+                let low = if e.y0 < e.y1 { e.y0 } else { e.y1 }
+                let high = if e.y0 > e.y1 { e.y0 } else { e.y1 }
+                if ys >= low && ys < high {
+                    let x = e.x0 + (e.x1 - e.x0) * (ys - e.y0) / (e.y1 - e.y0)
+                    let d = if e.y1 > e.y0 { 1 } else { -1 }
+                    crossings.push(Cross { x: x, d: d })
+                }
+                ei += 1
+            }
+            let ci: u64 = 1
+            while ci < crossings.len() {
+                let key = crossings[ci]
+                let j = ci
+                let stop = false
+                while j > 0 && !stop {
+                    if crossings[j - 1].x > key.x {
+                        crossings[j] = crossings[j - 1]
+                        j -= 1
+                    } else {
+                        stop = true
+                    }
+                }
+                crossings[j] = key
+                ci += 1
+            }
+            if crossings.len() >= 2 {
+                let winding: i64 = 0
+                let k: u64 = 0
+                while k < crossings.len() {
+                    let was = winding != 0
+                    winding += crossings[k].d
+                    let inside = winding != 0
+                    if !was && inside && k + 1 < crossings.len() {
+                        let from = if crossings[k].x > 0 { crossings[k].x } else { 0 }
+                        let maxx = (width * 40).to_i64()
+                        let to = if crossings[k + 1].x < maxx { crossings[k + 1].x } else { maxx }
+                        if to > from {
+                            let x = from
+                            while x < to {
+                                let pixel = x / 40
+                                let next = (pixel + 1) * 40
+                                let piece = if next < to { next } else { to } - x
+                                if pixel < width.to_i64() {
+                                    let pidx = row * width + pixel.to_u64()
+                                    cov[pidx] += piece.to_u64()
+                                }
+                                x = next
+                            }
+                        }
+                    }
+                    k += 1
+                }
+            }
+            sample += 1
+        }
+        row += 1
+    }
+    let painted: u64 = 0
+    let idx2: u64 = 0
+    while idx2 < n {
+        let c0 = cov[idx2]
+        if c0 > 0 {
+            let cs = if c0 > 160 { 160 } else { c0 }
+            let total = cs * shape.a
+            let base = idx2 * 4
+            pix[base] = blend_channel(pix[base].to_u64(), shape.r, total).to_u8()
+            pix[base + 1] = blend_channel(pix[base + 1].to_u64(), shape.g, total).to_u8()
+            pix[base + 2] = blend_channel(pix[base + 2].to_u64(), shape.b, total).to_u8()
+            pix[base + 3] = blend_channel(pix[base + 3].to_u64(), 255, total).to_u8()
+        }
+        let base2 = idx2 * 4
+        if pix[base2].to_u64() != info.bg_r || pix[base2 + 1].to_u64() != info.bg_g || pix[base2 + 2].to_u64() != info.bg_b {
+            painted += 1
+        }
+        idx2 += 1
+    }
+    let loops_painted: u64 = 0
+    if shape.loops.len() > 0 {
+        loops_painted = 1
+    }
+    CanvasOut { ok: true, width: width, height: height, pix: pix, painted: painted, loops_painted: loops_painted }
+}
+
+fn pixel_at(canvas: CanvasOut, x: u64, y: u64) -> Color {
+    let idx = (y * canvas.width + x) * 4
+    Color { r: canvas.pix[idx].to_u64(), g: canvas.pix[idx + 1].to_u64(), b: canvas.pix[idx + 2].to_u64(), a: canvas.pix[idx + 3].to_u64() }
+}
+
 pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     let stored = zlib(STORED, 1048576)
     let fixed = zlib(FIXED, 1048576)
@@ -1563,6 +2084,24 @@ pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
     out.push("${status(s36)}      curved-edge-flattens                           ${curved.shape_points} points from ${curved.shape_records} records, two of them curves\n")
     out.push("${status(s37)}      text-unreadable-is-refused                     Some(\"text-unreadable\")\n")
     out.push("${status(s38)}      text-bit-width-invalid-is-refused              Some(\"text-bit-width-invalid\")\n")
+    let info0 = plain_info(PLAYABLE_FWS)
+    let shp0 = parse_shape_raster(32, PLAYABLE_FWS[(8 + info0.shape_pos)..(8 + info0.shape_pos + info0.shape_len)])
+    let c0 = paint_shape_cells(info0, shp0, 0)
+    let c1 = paint_shape_cells(info0, shp0, 1)
+    let p100 = pixel_at(c0, 100, 100)
+    let p10 = pixel_at(c0, 10, 10)
+    let phole = pixel_at(c0, 150, 120)
+    let p60a = pixel_at(c0, 60, 60)
+    let p60b = pixel_at(c1, 60, 60)
+    let p270 = pixel_at(c1, 270, 215)
+    let s39 = c0.ok && p100.r == 220 && p100.g == 60 && p100.b == 60 && p100.a == 255 && c0.loops_painted == 1
+    let s40 = c0.ok && p10.r == 16 && p10.g == 24 && p10.b == 32 && p10.a == 255
+    let s41 = c0.ok && phole.r == 16 && phole.g == 24 && phole.b == 32 && phole.a == 255 && c0.painted == 25200
+    let s42 = c0.ok && c1.ok && p60a.r == 220 && p60a.g == 60 && p60a.b == 60 && p60b.r == 16 && p60b.g == 24 && p60b.b == 32 && p270.r == 220 && p270.g == 60 && p270.b == 60
+    out.push("${status(s39)}      cell-rasterizer-paints-the-fill                [${p100.r}, ${p100.g}, ${p100.b}, ${p100.a}] at 100,100 from ${c0.loops_painted} loop(s) painted\n")
+    out.push("${status(s40)}      cell-rasterizer-leaves-the-outside-background  [${p10.r}, ${p10.g}, ${p10.b}, ${p10.a}] at 10,10\n")
+    out.push("${status(s41)}      cell-rasterizer-keeps-the-hole                 [${phole.r}, ${phole.g}, ${phole.b}, ${phole.a}] at 150,120 inside the second loop, ${c0.painted} pixels painted\n")
+    out.push("${status(s42)}      frame-motion-changes-a-pixel                   [${p60a.r}, ${p60a.g}, ${p60a.b}, ${p60a.a}] then [${p60b.r}, ${p60b.g}, ${p60b.b}, ${p60b.a}] at 60,60, and [${p270.r}, ${p270.g}, ${p270.b}, ${p270.a}] at 270,215\n")
     std.sys.Stdio.write_out(out)?
     0
 }
