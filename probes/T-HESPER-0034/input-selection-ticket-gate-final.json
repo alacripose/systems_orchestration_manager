@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 139,
+  "files_walked": 1,
+  "prose_strings": 107,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 3,
+      "rule": "paragraph-budget 5",
+      "text": "Status: open. Opened 2026-12-25 by Hesper (she and her). Project: syst"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 5,
+      "rule": "no-semicolon",
+      "text": "Agents register read before the act: agents=blake3:2304d724c50ae0b30cc"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Buffy brief of 2026-12-25 for the next oldest project code created 202"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 12,
+      "rule": "passive-voice",
+      "text": "is read"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 12,
+      "rule": "sentence-budget 216",
+      "text": "Buffy brief of 2026-12-25 for the next oldest project code created 202"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 14,
+      "rule": "sentence-budget 78",
+      "text": "read code through the door read-only, measure free space before and af"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "code; code read-only for source with no delete, clean or remove of any"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 15,
+      "rule": "sentence-budget 24",
+      "text": "code; code read-only for source with no delete, clean or remove of any"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 16,
+      "rule": "sentence-budget 24",
+      "text": "code, code, code, code, code, code, code, code, code, code, code, code"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 17,
+      "rule": "no-semicolon",
+      "text": "door code digest code has code root code; root list 273 entries digest"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 17,
+      "rule": "sentence-budget 30",
+      "text": "door code digest code has code root code; root list 273 entries digest"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 18,
+      "rule": "sentence-budget 25",
+      "text": "office door, Blood 0.0.22, Clang 21.1.8, one shared target dir, family"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 19,
+      "rule": "sentence-budget 28",
+      "text": "code and code, code, evidence files under code, this ticket, code date"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 20,
+      "rule": "no-semicolon",
+      "text": "root found from scope list without guessing; free space measured throu"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 20,
+      "rule": "sentence-budget 95",
+      "text": "root found from scope list without guessing; free space measured throu"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 20,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "tickets/T-HESPER-0034.md",
+      "line": 21,
+      "rule": "no-semicolon",
+      "text": "door read, list and hash; free space through door; Blood load, build a"
+    }
+  ]
+}
