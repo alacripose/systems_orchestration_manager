@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-maze"
+    entry: "hesper_maze.main"
+}

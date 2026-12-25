@@ -1,0 +1,10 @@
+{
+  "bytes": 414,
+  "content": "{\n  \"name\": \"Switchyard Maze 01\",\n  \"entry\": [16, 6],\n  \"core\": [0, 6],\n  \"grid\": [\n    \"#################\",\n    \"#.....#.....#...#\",\n    \"#.###.#.###.#.#.#\",\n    \"#.#...#...#...#.#\",\n    \"#.#.#####.###.#.#\",\n    \"#.#.......#...#.#\",\n    \".................\",\n    \"#.#.......#...#.#\",\n    \"#.#.#####.###.#.#\",\n    \"#.#...#...#...#.#\",\n    \"#.###.#.###.#.#.#\",\n    \"#.....#.....#...#\",\n    \"#################\"\n  ]\n}\n",
+  "digest": "blake3:0da8a9b294a2d3b323cf42681d2fc6d7792fefe5a194fe3debfeb5425435e2db",
+  "held": true,
+  "lines": 20,
+  "path": "F:\\Documents\\brass-meridian\\data\\maps\\maze-01.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

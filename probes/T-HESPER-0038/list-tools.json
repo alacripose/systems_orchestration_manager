@@ -1,0 +1,135 @@
+{
+  "count": 25,
+  "digest": "blake3:c1eed86bdad3e37e829ffd9f5256ab1a3c2a452667db042ccbac4c8ef2bd528d",
+  "entries": [
+    {
+      "bytes": 4017,
+      "dir": false,
+      "name": "build-far-wasm.mjs"
+    },
+    {
+      "bytes": 1366,
+      "dir": false,
+      "name": "build-wasm.mjs"
+    },
+    {
+      "bytes": 2094,
+      "dir": false,
+      "name": "delivery-scan.mjs"
+    },
+    {
+      "bytes": 2207,
+      "dir": false,
+      "name": "far-cells.mjs"
+    },
+    {
+      "bytes": 1539,
+      "dir": false,
+      "name": "far-sample.mjs"
+    },
+    {
+      "bytes": 2008,
+      "dir": false,
+      "name": "far-spread.mjs"
+    },
+    {
+      "bytes": 11504,
+      "dir": false,
+      "name": "gate.mjs"
+    },
+    {
+      "bytes": 3375,
+      "dir": false,
+      "name": "kit-write.mjs"
+    },
+    {
+      "bytes": 4137,
+      "dir": false,
+      "name": "ledger.mjs"
+    },
+    {
+      "bytes": 1170,
+      "dir": false,
+      "name": "maze.mjs"
+    },
+    {
+      "bytes": 22115,
+      "dir": false,
+      "name": "phase1-probe.mjs"
+    },
+    {
+      "bytes": 18808,
+      "dir": false,
+      "name": "probe.mjs"
+    },
+    {
+      "bytes": 4747,
+      "dir": false,
+      "name": "prose.mjs"
+    },
+    {
+      "bytes": 13916,
+      "dir": false,
+      "name": "questions-6.mjs"
+    },
+    {
+      "bytes": 1504,
+      "dir": false,
+      "name": "read_aloud.mjs"
+    },
+    {
+      "bytes": 14092,
+      "dir": false,
+      "name": "reconcile-6.mjs"
+    },
+    {
+      "bytes": 9312,
+      "dir": false,
+      "name": "redact_paths.py"
+    },
+    {
+      "bytes": 4110,
+      "dir": false,
+      "name": "reference-matrix.mjs"
+    },
+    {
+      "bytes": 755,
+      "dir": false,
+      "name": "release-notes.mjs"
+    },
+    {
+      "bytes": 1259,
+      "dir": false,
+      "name": "run-build.mjs"
+    },
+    {
+      "bytes": 883,
+      "dir": false,
+      "name": "run-rust-tests.mjs"
+    },
+    {
+      "bytes": 893,
+      "dir": false,
+      "name": "run-tests.mjs"
+    },
+    {
+      "bytes": 4405,
+      "dir": false,
+      "name": "scope.mjs"
+    },
+    {
+      "bytes": 12633,
+      "dir": false,
+      "name": "secrets_gate.py"
+    },
+    {
+      "bytes": 3018,
+      "dir": false,
+      "name": "status.mjs"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\tools",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}
