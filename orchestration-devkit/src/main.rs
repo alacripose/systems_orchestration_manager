@@ -932,6 +932,40 @@ fn all_exclude_patterns(excludes: &[String]) -> Vec<String> {
     patterns
 }
 
+/// Resolve one declared family project for worktree --add --repo. The name is read from
+/// scope/projects.json; an unknown name and a missing root are separate named refusals.
+fn worktree_repo(name: &str) -> Result<(String, std::path::PathBuf), serde_json::Value> {
+    let name = name.trim();
+    if name.is_empty() {
+        return Err(serde_json::json!({ "held": false, "refusal": "worktree-repo-name-required",
+            "detail": "--repo requires a declared project name" }));
+    }
+    let file = act::scope_file();
+    let text = std::fs::read_to_string(&file).map_err(|error| serde_json::json!({
+        "held": false, "refusal": "worktree-repo-scope-unreadable",
+        "detail": format!("{}: {error}", file.display()), "repo": name }))?;
+    let value: serde_json::Value = serde_json::from_str(&text).map_err(|error| serde_json::json!({
+        "held": false, "refusal": "worktree-repo-scope-unreadable",
+        "detail": format!("{}: {error}", file.display()), "repo": name }))?;
+    let projects = value.get("projects").and_then(|rows| rows.as_object())
+        .ok_or_else(|| serde_json::json!({ "held": false, "refusal": "worktree-repo-scope-unreadable",
+            "detail": format!("{} holds no projects object", act::SCOPE_FILE), "repo": name }))?;
+    let row = projects.get(name).ok_or_else(|| serde_json::json!({
+        "held": false, "refusal": "worktree-repo-unknown",
+        "detail": format!("repo {name} is not declared in {}", act::SCOPE_FILE),
+        "repo": name }))?;
+    let root_text = row.get("root").and_then(|value| value.as_str())
+        .ok_or_else(|| serde_json::json!({ "held": false, "refusal": "worktree-repo-absent",
+            "detail": format!("repo {name} has no declared root"), "repo": name }))?;
+    let root_path = std::path::PathBuf::from(root_text);
+    if !root_path.exists() || !root_path.join(".git").exists() {
+        return Err(serde_json::json!({ "held": false, "refusal": "worktree-repo-absent",
+            "detail": format!("repo {name} root {} is absent or holds no .git", root_text),
+            "repo": name, "repo_root": root_text.replace(std::path::MAIN_SEPARATOR, "/") }));
+    }
+    Ok((name.to_string(), root_path))
+}
+
 /// Whether a local branch exists. The route reads this before an add, so a failed checkout deletes
 /// only a branch that the route itself created.
 fn branch_exists(root: &std::path::Path, branch: &str) -> bool {
@@ -2732,6 +2766,8 @@ fn main() {
             let mut branch = String::new();
             let mut base = String::new();
             let mut use_branch = String::new();
+            let mut repo = String::new();
+            let mut repo_seen = false;
             let mut excludes: Vec<String> = Vec::new();
             let mut ticket = String::new();
             let mut rest = args.iter().skip(1);
@@ -2741,6 +2777,10 @@ fn main() {
                     "--remove" => remove = rest.next().cloned().unwrap_or_default(),
                     "--branch" => branch = rest.next().cloned().unwrap_or_default(),
                     "--base" => base = rest.next().cloned().unwrap_or_default(),
+                    "--repo" => {
+                        repo_seen = true;
+                        repo = rest.next().cloned().unwrap_or_default();
+                    }
                     "--use" => use_branch = rest.next().cloned().unwrap_or_default(),
                     // GATE-0043: the flag repeats. Each value is one pattern, and every pattern is one
                     // exclusion. The first version kept only the last value, so a second `--exclude`
@@ -2755,6 +2795,19 @@ fn main() {
                 }
             }
             let root = door_root();
+            let office_repo = root.file_name().map(|name| name.to_string_lossy().to_string())
+                .unwrap_or_else(|| "office".to_string());
+            let (repo_name, git_root) = if repo_seen {
+                match worktree_repo(&repo) {
+                    Ok(pair) => pair,
+                    Err(frame) => {
+                        println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
+                        std::process::exit(1);
+                    }
+                }
+            } else {
+                (office_repo, root.clone())
+            };
             if !use_branch.is_empty() {
                 let candidate = std::path::PathBuf::from(&add);
                 if add.is_empty() || !candidate.starts_with(root.join("lives")) || add.contains("..") {
@@ -2775,7 +2828,7 @@ fn main() {
                 // The branch is held when another worktree HEAD names it. The door git route refuses the
                 // worktree subcommand, so the list is read from the repository own bookkeeping files.
                 let mut here = String::new();
-                let bookkeeping = root.join(".git").join("worktrees");
+                let bookkeeping = git_root.join(".git").join("worktrees");
                 if let Ok(entries) = std::fs::read_dir(&bookkeeping) {
                     for entry in entries.flatten() {
                         let dir = entry.path();
@@ -2821,11 +2874,11 @@ fn main() {
                     }
                 }
                 let patterns = all_exclude_patterns(&excludes);
-                let existed = branch_exists(&root, &use_branch);
+                let existed = branch_exists(&git_root, &use_branch);
                 let mut steps: Vec<serde_json::Value> = Vec::new();
                 let mut cleanup = serde_json::Value::Null;
                 let made = std::process::Command::new("git")
-                    .arg("-C").arg(&root).arg("worktree").arg("add").arg("--no-checkout")
+                    .arg("-C").arg(&git_root).arg("worktree").arg("add").arg("--no-checkout")
                     .arg(&add).arg(&use_branch)
                     .output();
                 let made_ok = made.as_ref().map(|done| done.status.success()).unwrap_or(false);
@@ -2892,9 +2945,16 @@ fn main() {
                 let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
                     .unwrap_or_default();
                 if !ok {
-                    cleanup = cleanup_failed_worktree(&root, &add, &use_branch, !existed);
+                    cleanup = cleanup_failed_worktree(&git_root, &add, &use_branch, !existed);
                 }
+                let head = std::process::Command::new("git")
+                    .arg("-C").arg(&add).arg("rev-parse").arg("HEAD").output().ok()
+                    .and_then(|done| String::from_utf8(done.stdout).ok())
+                    .map(|text| text.trim().to_string()).unwrap_or_default();
                 let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": use_branch,
+                    "repo": repo_name.clone(),
+                    "repo_root": git_root.display().to_string().replace(std::path::MAIN_SEPARATOR, "/"),
+                    "head": head,
                     "used": ok, "excludes": patterns.join(","), "excluded_count": patterns.len(),
                     "steps": steps, "cleanup": cleanup,
                     "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
@@ -2912,23 +2972,23 @@ fn main() {
                     std::process::exit(1);
                 }
                 if branch.is_empty() || base.is_empty() {
-                    eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> --ticket <id>");
+                    eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> [--repo <name>] --ticket <id>");
                     std::process::exit(2);
                 }
                 // Ruling fourteen: a worktree may stand on main so the refusal can be proved there.
                 // Every plain add excludes the archive class and honors each exclude value, so the
                 // stale-branch failure of T-RUAN-0059 cannot repeat.
                 let patterns = all_exclude_patterns(&excludes);
-                let existed = branch_exists(&root, &branch);
+                let existed = branch_exists(&git_root, &branch);
                 let mut steps: Vec<serde_json::Value> = Vec::new();
                 let mut cleanup = serde_json::Value::Null;
                 let made = if branch == "main" {
                     std::process::Command::new("git")
-                        .arg("-C").arg(&root).arg("worktree").arg("add").arg("--no-checkout")
+                        .arg("-C").arg(&git_root).arg("worktree").arg("add").arg("--no-checkout")
                         .arg(&add).arg(&base).output()
                 } else {
                     std::process::Command::new("git")
-                        .arg("-C").arg(&root).arg("worktree").arg("add").arg("--no-checkout")
+                        .arg("-C").arg(&git_root).arg("worktree").arg("add").arg("--no-checkout")
                         .arg("-b").arg(&branch).arg(&add).arg(&base).output()
                 };
                 let made_ok = made.as_ref().map(|done| done.status.success()).unwrap_or(false);
@@ -2961,7 +3021,7 @@ fn main() {
                         for pattern in &patterns {
                             let still = worktree_path(&add, pattern);
                             if std::path::Path::new(&still).exists() {
-                                let cleaned = cleanup_failed_worktree(&root, &add, &branch, !existed);
+                                let cleaned = cleanup_failed_worktree(&git_root, &add, &branch, !existed);
                                 let frame = serde_json::json!({ "held": false,
                                     "refusal": "worktree-exclude-not-applied",
                                     "detail": format!("{pattern} was excluded and is still on disk at {still}"),
@@ -2979,10 +3039,17 @@ fn main() {
                 let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
                     .unwrap_or_default();
                 if !ok {
-                    cleanup = cleanup_failed_worktree(&root, &add, &branch, !existed);
+                    cleanup = cleanup_failed_worktree(&git_root, &add, &branch, !existed);
                 }
+                let head = std::process::Command::new("git")
+                    .arg("-C").arg(&add).arg("rev-parse").arg("HEAD").output().ok()
+                    .and_then(|done| String::from_utf8(done.stdout).ok())
+                    .map(|text| text.trim().to_string()).unwrap_or_default();
                 let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": branch,
-                    "base": base, "excludes": patterns.join(","), "excluded_count": patterns.len(),
+                    "base": base, "repo": repo_name.clone(),
+                    "repo_root": git_root.display().to_string().replace(std::path::MAIN_SEPARATOR, "/"),
+                    "head": head,
+                    "excludes": patterns.join(","), "excluded_count": patterns.len(),
                     "steps": steps, "cleanup": cleanup,
                     "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
                     "detail": stderr, "ticket": ticket });
@@ -3032,7 +3099,7 @@ fn main() {
                     std::process::exit(1);
                 }
             } else {
-                eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> --ticket <id> | --remove <path> --ticket <id>");
+                eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> [--repo <name>] --ticket <id> | --remove <path> --ticket <id>");
                 std::process::exit(2);
             }
         }
