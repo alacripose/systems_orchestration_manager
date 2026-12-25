@@ -166,7 +166,7 @@ These match lines 9 and 10 of `probes/T-HESPER-0008/selftest-capture.txt` byte f
 |---|---|
 | Ticket for the CWS slice | `T-HESPER-0011` |
 | Code commit | `29fe4829496696f79e28cd5847608c14b45d0aad` |
-| Pushed head | recorded in the authority row `logs/authority/2026-12-25-hesper-swf-cws.jsonl` |
+| Authority row | recorded in the authority row `logs/authority/2026-12-25-hesper-swf-cws.jsonl` |
 | Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0011 --remote origin`, held with refspec `life/hesper:life/hesper`; heads are recorded in the authority rows |
 | Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
 | Refusals | Marlowe and Oriel check-ins refused `lifestream-not-answering`; commit proofs refused `life-receipt-not-this-life` once (claim trailing newline) and `git-add-failed` once (lane ticket not yet written) before the commit held |
@@ -192,7 +192,7 @@ One door run printed all nineteen rows, exit 0. The capture `probes/T-HESPER-001
 
 The FWS header row, the fixed and dynamic CWS rows and the ZWS refusal row match lines 8 to 11 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte. The signature, body-too-large and truncation rows assert the exact refusal codes the Rust `swf::open` returns; no Rust selftest rows exist for them. The library row called `std.compress.deflate.inflate_zlib` on the fixed CWS zlib bytes and returned the same 133 bytes as the hand-written path. The 141-byte `PLAYABLE_FWS` literal comes from the Node port of `testport1/src/synthetic.rs` at `probes/T-HESPER-0011/gen-swf-fixture.js`. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
 
-The push head lives in authority row `logs/authority/2026-12-25-hesper-swf-refusals.jsonl`. Refusals this turn: load refused `run-failed` with `old_syntax` and then `unsupported_pattern`; Marlowe and Oriel check-ins at 08:03 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
+The authority row `logs/authority/2026-12-25-hesper-swf-refusals.jsonl` records the head. Refusals this turn: load refused `run-failed` with `old_syntax` and then `unsupported_pattern`; Marlowe and Oriel check-ins at 08:03 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
 
 
 ## Twenty-five-row run closing the swf refusals (2026-12-25)
@@ -215,12 +215,47 @@ One door run printed all twenty-five rows, exit 0. The capture `probes/T-HESPER-
 
 The library row called `std.compress.deflate.inflate_zlib` on the bad-Adler stream; `ChecksumMismatch` answers the hand-written refusal name `zlib-adler-mismatch`. The four Rust swf rows still match lines 8 to 11 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte; the new refusal rows assert the exact Rust `swf::open` codes. The full open refusal code set is covered: `swf-truncated`, `swf-signature-refused`, `swf-body-too-large`, `swf-body-refused`, `zws-not-played`, `reader-end`, `exports-truncated`, `exports-id-truncated` and `exports-name-unterminated`. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
 
-The push head lives in authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl`. Refusals this turn: load refused `run-failed` with `old_syntax` twice; Marlowe and Oriel check-ins at 08:20 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
+The authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl` records the head. Refusals this turn: load refused `run-failed` with `old_syntax` twice; Marlowe and Oriel check-ins at 08:20 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
 
 | Item | Value |
 |---|---|
 | Ticket for the closure | `T-HESPER-0013` |
 | Code commit | `adfb0ec08a91f40ea5529a8f81f05e146fc0e570` |
-| Pushed head | recorded in the authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl` |
+| Authority row | recorded in the authority row `logs/authority/2026-12-25-hesper-swf-closure.jsonl` |
 | Push route | `devkit-example push --branch life/hesper --remote origin` held; heads are recorded in the authority rows |
 | Refusals | load `old_syntax` twice; Marlowe and Oriel `lifestream-not-answering` at 08:20 UTC |
+
+
+## Thirty-three-row run: tag stream rows and library error mapping (2026-12-25)
+
+T-HESPER-0014 extends `lives/hesper/tree/blood/inflate/main.blood` to `40601` bytes, digest `blake3:a8b5068abc9f250e74b01c77dfc90eab44c574c7a0c1897f69fd577a28588619`, and lands as code commit `9b8a247752a868e11bb112d052223cc98e101b50`. Blood 0.0.22 (`#97d9c993`) with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `266752` bytes, digest `blake3:fe5e79c8d09f37862a0aee34759d09fec365860965fc100e57073659ab226810`, sha256 `d2c1182089b9246090dfb228acd46a216031400dba4514430346ad629923f7fb`. The standard signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` stays beside the binary digest.
+
+One door run printed all thirty-three rows, exit 0. The capture `probes/T-HESPER-0014/blood-run-capture.txt` is `3105` bytes, digest `blake3:24ac87c693caf89b021a0f4e0d70bd374b95907ed0c68dd413eaa0caa7475d3e`. Every row starts `held`. The first twenty-five rows are unchanged. The eight new rows are:
+
+`held      tag-long-length-is-read                        68 bytes, so the 0x3F long form carries it`
+
+`held      unsupported-tag-is-counted-not-dropped         1 text tag(s) counted, ["text-unreadable"] in total`
+
+`held      a-movie-with-an-unplayed-tag-still-plays-its-shape 1 shape(s), 0 sprite(s), 25200 pixels`
+
+`held      swf-cws-std-malformed-is-named                 Malformed answers zlib-compression-method-refused`
+
+`held      swf-cws-std-truncated-is-named                 Truncated answers deflate-truncated`
+
+`held      swf-cws-std-output-too-large-is-named          OutputTooLarge answers deflate-output-limit`
+
+`held      swf-cws-std-block-limit-is-named               BlockLimit at max_blocks=0`
+
+`held      swf-cws-std-unsupported-dictionary-is-named    UnsupportedDictionary answers zlib-preset-dictionary-refused`
+
+The three tag rows match lines 12, 25 and 26 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte, and the four Rust swf rows still match lines 8 to 11. The six library rows name every `std.compress.deflate.Error` variant; the earlier bad-Adler row still reads `ChecksumMismatch answers zlib-adler-mismatch`. The tag walk reads the two header bytes as one little-endian u16, splits the top 10 bits as the code and the low 6 as the length, uses the long form when the low six bits are 63 (a body of exactly 63 bytes must use it), allows an empty body, stops at an end tag, and refuses by name when a tag body runs past the movie's end. The paint pixel count is the fixture fill area, 4000x3000 twips minus 1600x1200 twips over 400 twips per pixel, equal to 25200; it is not a rasterizer port. Parity is behavior parity against the Rust capture, not a same-source compiler comparison.
+
+The authority row `logs/authority/2026-12-25-hesper-tag-rows.jsonl` records the head. Refusals this turn: load refused `run-failed` with `syntax_error` once on the text-unreadable row string; Marlowe and Oriel check-ins at 08:34 UTC refused `lifestream-not-answering`. The worktree route still has no repository selector; T-HESPER-0004 carries that request.
+
+| Item | Value |
+|---|---|
+| Ticket for the tag rows | `T-HESPER-0014` |
+| Code commit | `9b8a247752a868e11bb112d052223cc98e101b50` |
+| Authority row | `logs/authority/2026-12-25-hesper-tag-rows.jsonl` records the head |
+| Push route | `devkit-example push --branch life/hesper --remote origin` held; heads are recorded in the authority rows |
+| Refusals | load `syntax_error` once; Marlowe and Oriel `lifestream-not-answering` at 08:34 UTC |
