@@ -1,0 +1,10 @@
+{
+  "bytes": 569,
+  "content": "{\r\n  \"compilerOptions\": {\r\n    \"target\": \"ES2022\",\r\n    \"useDefineForClassFields\": true,\r\n    \"module\": \"ESNext\",\r\n    \"lib\": [\"ES2022\", \"DOM\", \"DOM.Iterable\"],\r\n    \"skipLibCheck\": true,\r\n    \"moduleResolution\": \"bundler\",\r\n    \"allowImportingTsExtensions\": true,\r\n    \"resolveJsonModule\": true,\r\n    \"isolatedModules\": true,\r\n    \"noEmit\": true,\r\n    \"strict\": true,\r\n    \"noUnusedLocals\": true,\r\n    \"noUnusedParameters\": true,\r\n    \"noFallthroughCasesInSwitch\": true,\r\n    \"types\": [\"vite/client\", \"node\"]\r\n  },\r\n  \"include\": [\"src\", \"tests\", \"vite.config.ts\"]\r\n}\r\n",
+  "digest": "blake3:f8643bd83d018b4ff804d4398523c7f9e7f6b29ab475d47efc9c1b339a5f6a75",
+  "held": true,
+  "lines": 20,
+  "path": "F:\\Documents\\brass-meridian\\tsconfig.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

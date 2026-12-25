@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 106,
+  "files_walked": 1,
+  "prose_strings": 115,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 5",
+      "text": "Status: done. Opened 2026-12-25 by Hesper (she and her). Project: syst"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 5,
+      "rule": "no-semicolon",
+      "text": "Agents register read before the act: agents=blake3:2304d724c50ae0b30cc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 5,
+      "rule": "sentence-budget 22",
+      "text": "Language file read digest code (2,952 bytes) read through the door wit"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "2,952"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Buffy brief of 2026-12-25, marked with the orange star, for the real-r"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "word: actually",
+      "text": "Buffy brief of 2026-12-25, marked with the orange star, for the real-r"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "phrase: the fact that",
+      "text": "Buffy brief of 2026-12-25, marked with the orange star, for the real-r"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "passive-voice",
+      "text": "was run"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "sentence-budget 29",
+      "text": "Buffy brief of 2026-12-25, marked with the orange star, for the real-r"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "sentence-budget 80",
+      "text": "Open the ticket first with its clause 17 table, and write one signed b"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "sentence-budget 19",
+      "text": "Measure free space first in the ticket, stop and record under 512 MB, "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "sentence-budget 24",
+      "text": "Read the module and its test through the door and list every refusal n"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "sentence-budget 34",
+      "text": "Prove the twin on at least 8 real inputs, every refusal name found as "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "sentence-budget 48",
+      "text": "A refusal is a contract and its exact text is the contract: one row pe"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "sentence-budget 27",
+      "text": "Real-world sanity check: one real map file that passes and one that re"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "sentence-budget 27",
+      "text": "Record ticket, gate digest and pin, authority lines ending at the push"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0041/maze-ticket-body.md",
+      "line": 12,
+      "rule": "sentence-budget 21",
+      "text": "Act only through the door; own tools touch only code, guard first, no "
+    }
+  ]
+}

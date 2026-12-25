@@ -1,0 +1,12 @@
+{
+  "label": "deliberate",
+  "oracle_file": "oracle-deliberate.out",
+  "oracle_digest": "blake3:1e22680849875640ca12e55e5fccdaf5be10052eec02e8da84c504b2112df52b",
+  "oracle_bytes": 20194,
+  "port_file": "port-deliberate.out",
+  "port_digest": "blake3:1e22680849875640ca12e55e5fccdaf5be10052eec02e8da84c504b2112df52b",
+  "port_bytes": 20194,
+  "rows": 110,
+  "exact_matches": 110,
+  "mismatches": []
+}
