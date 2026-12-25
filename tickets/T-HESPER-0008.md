@@ -146,3 +146,27 @@ No bad stream returns a short silent output: a success prints `None` and marks t
 | Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0010 --remote origin`, held with refspec `life/hesper:life/hesper` |
 | Refusals on the push route | the first attempt before ticket T-HESPER-0010 existed refused `gate-push-branch-unlisted`; the `run` route refuses `git push` with `run-script-subcommand-refused` |
 | Ticket for the second run | `T-HESPER-0010` |
+
+
+## Thirteen-row run with the CWS slice (2026-12-25)
+
+T-HESPER-0011 read the Blood 0.0.22 standard compression module through the signature file `share/blood/skill/std.sig`, 535865 bytes, digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0`, store vintage `#97d9c993`. The surface has three modules. `std.compress.deflate` covers raw DEFLATE and zlib with `inflate_raw`, `inflate_into`, `inflate_zlib`, `inflate_zlib_into`, `inflate_consumed`, `inflate_zlib_consumed`, `adler32`, `deflate`, `deflate_level`, `deflate_zlib` and `deflate_zlib_level`, with error enum `Malformed`, `Truncated`, `OutputTooLarge`, `ChecksumMismatch`, `BlockLimit`, `UnsupportedDictionary`. `std.compress.gzip` covers gzip with decompress, compress, level, streaming decoder and file reader. `std.compress.zstd` covers Zstandard frames with options, dictionaries and header inspection. It can read and write both forms in the rows, raw DEFLATE and zlib, but its writer exposes a compression level rather than a fixed-literal or dynamic-literal block choice, and its error enum does not carry the Rust refusal names. The decision recorded in T-HESPER-0011 is to keep the hand-written inflate and encoder so the two CWS rows reproduce the 151-byte and 190-byte synthetic fixtures beside the eleven proven refusal rows. The standard library version and signature digest are recorded beside the binary digest.
+
+T-HESPER-0011 extends `lives/hesper/tree/blood/inflate/main.blood` to `27014` bytes, digest `blake3:0c2508870ce236df7143c7d4117d27f6ee86462064ad33021111abcffd3f6b31`. Blood 0.0.22 with Clang 21.1.8 rebuilt `lives/hesper/build/inflate-blood.exe`, `162304` bytes, digest `blake3:18e976d88832ad80666674ef1442798102bba6da1b976c50bc5314e7ed10310c`, sha256 `fd478ffc0ae14e7b5b5aff2c2b983b908e0e6b4ce2cbe88e83bc7e82227f4b30`.
+
+One door run printed all thirteen rows, exit 0. The capture `probes/T-HESPER-0011/blood-run-capture.txt` is `1245` bytes, digest `blake3:44804320931afd705d0db71793be4b45cb62c6bdce3fb3bcb1f40b73f3010461`. Every row starts `held`. The eleven earlier rows are unchanged, and the two CWS rows are:
+
+`held      swf-cws-inflates-with-the-fixed-table          133 of 151 bytes, 3 frames, 1 shape(s)`
+
+`held      swf-cws-inflates-with-a-dynamic-table          133 of 190 bytes, 3 frames, 1 shape(s)`
+
+These match lines 9 and 10 of `probes/T-HESPER-0008/selftest-capture.txt` byte for byte. The synthetic movie fixture is 141 bytes in FWS form with a 133-byte body, one `DefineShape3` and three `ShowFrame` tags; the Blood program holds it as a literal and builds both CWS movies with its own fixed and dynamic literal encoders, then opens each with a ported SWF header and tag walk. The comparison is behavior parity against the Rust capture, not a same-source compiler comparison.
+
+| Item | Value |
+|---|---|
+| Ticket for the CWS slice | `T-HESPER-0011` |
+| Code commit | `29fe4829496696f79e28cd5847608c14b45d0aad` |
+| Pushed head | `29fe4829496696f79e28cd5847608c14b45d0aad` |
+| Push route | `devkit-example push --branch life/hesper --ticket T-HESPER-0011 --remote origin`, held with refspec `life/hesper:life/hesper`, previous head `78a02c4c6184cfbfebc38686ab0ec4ccd506eddb` |
+| Standard library version beside the digest | Blood 0.0.22, store vintage `#97d9c993`, std signature digest `blake3:fbdf5c4c5a2e4d571c29b0e6cfccb4919f281bce7b810ba3e16c35b414b75af0` |
+| Refusals | Marlowe and Oriel check-ins refused `lifestream-not-answering`; commit proofs refused `life-receipt-not-this-life` once (claim trailing newline) and `git-add-failed` once (lane ticket not yet written) before the commit held |

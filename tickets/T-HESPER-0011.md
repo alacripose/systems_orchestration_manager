@@ -69,4 +69,8 @@ Parity: behavior parity against the Rust capture `probes/T-HESPER-0008/selftest-
 
 Refusals recorded this turn: Marlowe check-in and Oriel check-in both refused `lifestream-not-answering`, detail `192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)`, at 07:55 UTC. The prior attempt in the 07:45 to 08:00 window was at 07:46 UTC, so this is the second attempt in that window; receipts are `probes/T-HESPER-0011/checkin-marlowe.json` and `probes/T-HESPER-0011/checkin-oriel.json`. No other refusal this turn. The missing worktree repository selector is a route shape, not a refusal.
 
-Pushed head: see the follow-up ticket update on `life/hesper`, which records the commit and pushed head from the push route.
+Commit: `29fe4829496696f79e28cd5847608c14b45d0aad` on `life/hesper`, author Hesper `hesper@family`, two files staged (`blood/inflate/main.blood` and `tickets/T-HESPER-0011.md`), message digest `blake3:217ebbabb3d0da275ec89edda65953b3ab32a22c43f6c33133c7dba2ce096614`.
+
+Pushed head: `29fe4829496696f79e28cd5847608c14b45d0aad`. The door push route `devkit-example push --branch life/hesper --ticket T-HESPER-0011 --remote origin` held with refspec `life/hesper:life/hesper` and stderr `To F:/Documents/systems_orchestration_manager 78a02c4..29fe482 life/hesper -> life/hesper`.
+
+Further refusals before that push: the first commit proof carried a trailing newline in its claim file and refused `life-receipt-not-this-life`; the second signed proof refused `git-add-failed` because `tickets/T-HESPER-0011.md` had not yet been written into the lane worktree; after the lane ticket write the commit and push held. This update is the follow-up commit that records the pushed head.
