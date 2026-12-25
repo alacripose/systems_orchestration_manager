@@ -1,0 +1,7 @@
+{
+  "source": "src/sim.ts",
+  "digest": "blake3:54609ce69eb6ee1117c5fccd60bd3303dc71245e3932a267dca1bee359826b79",
+  "bytes": 19984,
+  "GRID_W": 17,
+  "GRID_H": 13
+}

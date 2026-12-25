@@ -1,0 +1,50 @@
+{
+  "source": {
+    "path": "lives/hesper/tree/blood/map_validate/main.blood",
+    "digest": "blake3:c31500ba1d56d9affe5e8b26493be782d9e1dc04ce858508a2733933344be052",
+    "bytes": 34280
+  },
+  "package": {
+    "path": "lives/hesper/tree/blood/map_validate/package.blood",
+    "digest": "blake3:13115bc50367a057e08df457084afd03047f98c18f98fe6bc574980bc2109c59",
+    "bytes": 82
+  },
+  "binary": {
+    "path": "lives/hesper/build/hesper-map-validate.exe",
+    "digest": "blake3:2d17dd5bcd96ac8da97000550e1543a7c4fd0059ff4a1c0809a1743b764f6544",
+    "bytes": 206848
+  },
+  "compiler": "Blood 0.0.22 at probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "compiler_digest": "blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0",
+  "clang": "F:/agent_god_build/tools/llvm-21.1.8/bin/clang.exe",
+  "clang_digest": "blake3:8559e0dee86a171d102027b97192e7f620bc3de8eb4336c0c2eb2969bac19ae8",
+  "shared_target_dir": "lives/hesper/build/map-validate-db",
+  "load_command": [
+    "--db",
+    "F:/Documents/systems_orchestration_manager/lives/hesper/build/map-validate-db",
+    "load",
+    "F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/map_validate"
+  ],
+  "build_command": [
+    "--db",
+    "F:/Documents/systems_orchestration_manager/lives/hesper/build/map-validate-db",
+    "build",
+    "hesper_map_validate.main",
+    "-o",
+    "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-map-validate.exe",
+    "--release"
+  ],
+  "env": {
+    "BLOOD_CC": "F:/agent_god_build/tools/llvm-21.1.8/bin/clang.exe",
+    "BLOOD_OBJ_CACHE": "0",
+    "TMP": "probes/T-HESPER-0041/intermediate",
+    "TEMP": "probes/T-HESPER-0041/intermediate",
+    "TMPDIR": "probes/T-HESPER-0041/intermediate"
+  },
+  "load_before_build": true,
+  "small_profile": true,
+  "free_space_before_bytes": 1019822080,
+  "free_space_after_bytes": 1128591360,
+  "free_space_after_gib": 1.051,
+  "above_512mb": true
+}

@@ -1,0 +1,13 @@
+{
+  "label": "deliberate-vs-oracle-cases",
+  "expected_file": "oracle-cases.out",
+  "port_file": "port-deliberate.out",
+  "rows": 110,
+  "mismatches": [
+    {
+      "row": 11,
+      "expected": "row real-parse-real-pass-map ok parse ok true code map-ok count 6 message 4c616e7465726e204375742062792053776974636879617264205375727665793a203620706c6f74732e binary 424d4d500101060502050306020b090c090b0a map-schema 62726173732d6d6572696469616e2e6d61702f31 map-generator 1 map-name 4c616e7465726e20437574 map-author 5377697463687961726420537572766579 map-license 4d4954 map-seed 14 map-rubble 352c323b352c333b362c323b31312c393b31322c393b31312c3130",
+      "port": "row real-parse-real-pass-map ok parse ok false code map-json count 0 message 54686174207375727665792066696c65206973206e6f742076616c6964204a534f4e2e"
+    }
+  ]
+}
