@@ -1,0 +1,61 @@
+{
+  "ticket": "T-RUAN-0101",
+  "kind": "live-run-stop",
+  "run_start_utc": "2026-12-26T10:25:44Z",
+  "stop_step": "step 6 remove stale .previous through the live old door",
+  "stop_refusal": "drift-parent-changed",
+  "stop_answers": {
+    "remove_exit": 1,
+    "carried": "a708602b7991b7028e694c77f5edd6b9d7e1dc41",
+    "measured_by_old_door": "9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+    "detail": "the marker carries a708602b7991b7028e694c77f5edd6b9d7e1dc41 and this door is 9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+    "raw": "evidence/authority/T-RUAN-0101/step6-remove.json"
+  },
+  "staged_digests": {
+    "live_door": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "live_marker_before": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+    "candidate": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "previous": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59"
+  },
+  "swap_time_emit": {
+    "digest": "blake3:5f9d218f047f16340c490ce38007888c223dca00248692c7e5b147145ab8838b",
+    "bytes": 816,
+    "emitted_at": "2026-12-26T10:28:21Z",
+    "parent_commit": "a708602b7991b7028e694c77f5edd6b9d7e1dc41",
+    "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456",
+    "signers": 2,
+    "attempt1_refusal": "agents-stale on branch evidence path with root token"
+  },
+  "step4_marker_write": {
+    "exit": 0,
+    "attempts_used": 1,
+    "total_ms": 31,
+    "hash_first_match": true
+  },
+  "step5_pre_install": {
+    "candidate_check_exit": 0,
+    "candidate_check_held": true,
+    "candidate_normal_act_exit": 0
+  },
+  "stop_line_done": {
+    "live_marker_restored_digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+    "live_marker_restore_exit": 0,
+    "candidate_check_after_restore_exit": 1,
+    "candidate_check_after_restore_refusal": "drift-parent-changed",
+    "live_door_digest_after": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "previous_digest_after": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+    "prepared_rollback_digest_after": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "backup_digest_after": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+    "evidence_marker_copy_digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+    "kept_live_previous_digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+    "pending_absent": true,
+    "install_run": false,
+    "remove_run": false
+  },
+  "branch_head": "a708602b7991b7028e694c77f5edd6b9d7e1dc41",
+  "accepted_head_line": "26899c4a82ecbeb6dd983e46566ae7a7e26c6739",
+  "swap_marker_file_after_stop": "consumed by the step 4 writer move and the live marker restore; emit receipt and digest retained",
+  "refusal_row": "T-RUAN-0102 refusal row R1",
+  "held": false
+}
