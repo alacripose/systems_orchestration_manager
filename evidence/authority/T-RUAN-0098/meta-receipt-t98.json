@@ -1,0 +1,80 @@
+{
+  "addendum": {
+    "attempt_count": 2,
+    "bytes": 1672,
+    "crlf": 0,
+    "digest": "blake3:1a5cb5c85381c0b4a15b2b9bc58df5567d5dc47c89e3b37e03b0ddbe43026fbc",
+    "path": "probes/T-RUAN-0098/addendum-setup-path-mistakes-t98.jsonl",
+    "rows": 1,
+    "ticket": "T-RUAN-0098",
+    "valid_json": true
+  },
+  "checkins": [
+    {
+      "detail": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)",
+      "exact_refusal_text": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)",
+      "exit_code": 1,
+      "from": "ruan",
+      "held": false,
+      "raw_digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f",
+      "raw_receipt": "probes/T-RUAN-0098/checkin-marlowe-raw-t98.json",
+      "recorded": true,
+      "refusal": "lifestream-not-answering",
+      "retry": "none",
+      "ticket": "T-RUAN-0098",
+      "time_utc": "2026-12-26T07:17:02Z",
+      "to": "Marlowe"
+    },
+    {
+      "detail": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)",
+      "exact_refusal_text": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)",
+      "exit_code": 1,
+      "from": "ruan",
+      "held": false,
+      "raw_digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f",
+      "raw_receipt": "probes/T-RUAN-0098/checkin-oriel-raw-t98.json",
+      "recorded": true,
+      "refusal": "lifestream-not-answering",
+      "retry": "none",
+      "ticket": "T-RUAN-0098",
+      "time_utc": "2026-12-26T07:17:02Z",
+      "to": "Oriel"
+    }
+  ],
+  "held": true,
+  "live": {
+    "held": true,
+    "items": {
+      "live_door": {
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "expected": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "match": true,
+        "path": "probes/T-RUAN-0098/live-door-after-t98.txt",
+        "unchanged": true
+      },
+      "live_marker": {
+        "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+        "expected": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+        "match": true,
+        "path": "probes/T-RUAN-0098/live-marker-after-t98.txt",
+        "unchanged": true
+      },
+      "live_previous": {
+        "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+        "expected": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+        "match": true,
+        "path": "probes/T-RUAN-0098/live-previous-after-t98.txt",
+        "unchanged": true
+      }
+    },
+    "ticket": "T-RUAN-0098"
+  },
+  "operator": {
+    "copy_limit_present": true,
+    "hard_stop_present": true,
+    "held": true,
+    "operator_line_present": true,
+    "path": "probes/T-RUAN-0097/operator-page.md"
+  },
+  "ticket": "T-RUAN-0098"
+}

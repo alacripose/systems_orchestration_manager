@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0098\\debian_carrier_t98.py|blake3:9ad5b72f24a2d13092df9ede95e36f5c88be5537c29b9fd7accb225135e11a69|T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0098\\\\debian_carrier_t98.py|blake3:9ad5b72f24a2d13092df9ede95e36f5c88be5537c29b9fd7accb225135e11a69|T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"2f1ec633c1621312dd69281cc4ae2b340587ff169a122eeac71681dec1c1570b\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"dda8210d7863b1a67161bee950b519b9ab471b2d28a588dc54450af0dd483dd394ea1536450dcd601de534b801f1f92a4a1b3601b544579c1ae80b6eeb51010e\",\n    \"0db9209b09e22db4c90281c1552cae3be5981a2d5c863adcc33a55ab0860aac976c482adab91839c5075da874012ff284d7cb29c287885dfea8734ed10c6f207\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "2f1ec633c1621312dd69281cc4ae2b340587ff169a122eeac71681dec1c1570b signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0098\\debian_carrier_t98.py",
+  "script_digest": "blake3:9ad5b72f24a2d13092df9ede95e36f5c88be5537c29b9fd7accb225135e11a69",
+  "seconds": 0.152,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"carrier\": \"door script through WSL Debian python3\",\n  \"held\": true,\n  \"id\": \"debian\",\n  \"kernel_release\": \"6.18.33.2-microsoft-standard-WSL2\",\n  \"machine\": \"x86_64\",\n  \"os_release_bytes\": 286,\n  \"os_release_digest\": \"blake3:718b6f9482167fc8ab10b7b05007212a7a3e68401f1f2850aa90ebdf7cf87765\",\n  \"pretty_name\": \"Debian GNU/Linux 13 (trixie)\",\n  \"python_version\": \"3.13.5\",\n  \"source\": \"python platform and /etc/os-release\",\n  \"ticket\": \"T-RUAN-0098\",\n  \"version_id\": \"13\"\n}\n",
+  "stdout_digest": "blake3:bf108d5ada61a92593358c39b69550cf14cce831fab7c0756743fa5b81abee35",
+  "ticket": "T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

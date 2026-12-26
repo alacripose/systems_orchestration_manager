@@ -1,0 +1,78 @@
+{
+  "clean_marker_absent": true,
+  "clean_pending_absent": true,
+  "clean_previous_absent": true,
+  "copy_times_ms": {
+    "candidate_to_lane_source": 159.92,
+    "live_marker_to_wrong_marker": 10.17,
+    "live_to_clean_target": 142.478,
+    "live_to_wrong_target": 143.743
+  },
+  "files": {
+    "clean_target": {
+      "bytes": 7217664,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "hash_ms": 1.659,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe"
+    },
+    "live": {
+      "bytes": 7217664,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "hash_ms": 1.672,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+    },
+    "live_marker": {
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "hash_ms": 0.026,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json"
+    },
+    "live_previous": {
+      "bytes": 7207936,
+      "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+      "hash_ms": 1.738,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous"
+    },
+    "source": {
+      "bytes": 7539200,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "hash_ms": 1.707,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/source/rehearsal-candidate.exe"
+    },
+    "wrong_marker": {
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "hash_ms": 0.018,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong-old-live-marker.json"
+    },
+    "wrong_target": {
+      "bytes": 7217664,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "hash_ms": 1.673,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong/orchestration-devkit/target/release/rehearsal-door.exe"
+    }
+  },
+  "held": true,
+  "live_door": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+  "live_marker": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json",
+  "live_previous": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous",
+  "source_candidate": "/mnt/f/agent_god_build/targets/office/release/devkit-example.exe",
+  "ticket": "T-RUAN-0098",
+  "wrong_marker_absent": true,
+  "wrong_pending_absent": true,
+  "wrong_previous_absent": true
+}

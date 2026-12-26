@@ -1,0 +1,413 @@
+{
+  "accepted_head": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+  "baseline_ms": {
+    "clean_install_t97": 259,
+    "default_marker_refusal_clean_t97": 930,
+    "default_marker_refusal_stale_t97": 111,
+    "stale_refusal_t97": 100
+  },
+  "files_after": {
+    "clean_marker_beside": {
+      "exists": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/devkit-marker.json"
+    },
+    "clean_pending": {
+      "exists": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe.pending"
+    },
+    "clean_previous": {
+      "bytes": 7217664,
+      "crlf": 4046,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe.previous"
+    },
+    "clean_target": {
+      "bytes": 7539200,
+      "crlf": 85,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exists": true,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe"
+    },
+    "source": {
+      "bytes": 7539200,
+      "crlf": 85,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exists": true,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/source/rehearsal-candidate.exe"
+    },
+    "wrong_marker_beside": {
+      "exists": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong/orchestration-devkit/devkit-marker.json"
+    },
+    "wrong_marker_input": {
+      "bytes": 816,
+      "crlf": 0,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "exists": true,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong-old-live-marker.json"
+    },
+    "wrong_pending": {
+      "exists": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong/orchestration-devkit/target/release/rehearsal-door.exe.pending"
+    },
+    "wrong_previous": {
+      "exists": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong/orchestration-devkit/target/release/rehearsal-door.exe.previous"
+    },
+    "wrong_target": {
+      "bytes": 7217664,
+      "crlf": 4046,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong/orchestration-devkit/target/release/rehearsal-door.exe"
+    }
+  },
+  "held": true,
+  "markers": {
+    "difference_keys": [],
+    "differences": [],
+    "marker1": {
+      "bytes": 816,
+      "crlf": 0,
+      "digest": "blake3:0b927ca6f42e8d6310ee92c145d2e874a4519aadf3ef295e9909c5e587171686",
+      "exists": true,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/marker-accepted-head-0f6c9f07.json"
+    },
+    "marker1_fields": {
+      "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "emitted_at": "2026-12-26T07:13:32Z",
+      "parent_commit": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+      "schema": "popit.door-drift/1",
+      "signatures": [
+        "8d6a3087988169453cc7e7358639e6335adabc3b8eeee24079e132d1c50280d573437f056a49d0cf2709154cf00d553b9cefff505de3bb28d460379b0bbbde09",
+        "6e3f8484eb73a31e5a0fd090025b103d5b5cf57a26aac2beb2e25d2a3b9116953a3f9ee7f2ddffe0dd0ad863526cd5221e9031dddffde7f2d1a20e7f7983110d"
+      ],
+      "signed_claim_digest": "1bcbd15943ad77e781b0f3661ab1407bba1523db8f8ffce8d2683b47680ac3e1",
+      "signers": [
+        "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+        "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+      ],
+      "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+    },
+    "marker2": {
+      "bytes": 816,
+      "crlf": 0,
+      "digest": "blake3:0b927ca6f42e8d6310ee92c145d2e874a4519aadf3ef295e9909c5e587171686",
+      "exists": true,
+      "is_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/marker-accepted-head-0f6c9f07-repeat.json"
+    },
+    "marker2_fields": {
+      "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "emitted_at": "2026-12-26T07:13:32Z",
+      "parent_commit": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+      "schema": "popit.door-drift/1",
+      "signatures": [
+        "8d6a3087988169453cc7e7358639e6335adabc3b8eeee24079e132d1c50280d573437f056a49d0cf2709154cf00d553b9cefff505de3bb28d460379b0bbbde09",
+        "6e3f8484eb73a31e5a0fd090025b103d5b5cf57a26aac2beb2e25d2a3b9116953a3f9ee7f2ddffe0dd0ad863526cd5221e9031dddffde7f2d1a20e7f7983110d"
+      ],
+      "signed_claim_digest": "1bcbd15943ad77e781b0f3661ab1407bba1523db8f8ffce8d2683b47680ac3e1",
+      "signers": [
+        "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+        "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+      ],
+      "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+    },
+    "same_bytes": true,
+    "same_emitted_at": true,
+    "unchanged_fields": [
+      "door_digest",
+      "emitted_at",
+      "parent_commit",
+      "schema",
+      "signatures",
+      "signed_claim_digest",
+      "signers",
+      "source_digest"
+    ]
+  },
+  "runs": {
+    "install_clean": {
+      "command": "DEVKIT_MARKER=F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/marker-accepted-head-0f6c9f07.json F:/agent_god_build/targets/office/release/devkit-example.exe install --source F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/source/rehearsal-candidate.exe --target F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe --ticket 'T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --proof \"$(cat probes/T-RUAN-0098/proof-install-clean-t98.json)\" --expect-digest blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exit_code": 0,
+      "log_path": "probes/T-RUAN-0098/install-clean-run-t98.log",
+      "milliseconds": 304,
+      "stderr_bytes": 0,
+      "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "stderr_path": "probes/T-RUAN-0098/install-clean-stderr-t98.txt",
+      "stderr_text": "",
+      "stdout_bytes": 1069,
+      "stdout_digest": "blake3:f0cc4704685a33e27c8d02ce01f98036e936b7edebc7c53c1c149acf66dbfd1f",
+      "stdout_json": [
+        {
+          "detail": "installed byte-exact; previous file retained as a stale backup",
+          "held": true,
+          "installed_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+          "marker_digest": "absent",
+          "marker_path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/devkit-marker.json",
+          "previous_path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe.previous",
+          "refusal": null,
+          "restore_available": true,
+          "source": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/source/rehearsal-candidate.exe",
+          "source_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+          "target": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe",
+          "ticket": "T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+        }
+      ],
+      "stdout_path": "probes/T-RUAN-0098/install-clean-stdout-t98.json"
+    },
+    "install_wrong_marker": {
+      "command": "DEVKIT_MARKER=F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong-old-live-marker.json F:/agent_god_build/targets/office/release/devkit-example.exe install --source F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/source/rehearsal-candidate.exe --target F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong/orchestration-devkit/target/release/rehearsal-door.exe --ticket 'T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --proof \"$(cat probes/T-RUAN-0098/proof-install-wrong-t98.json)\" --expect-digest blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exit_code": 1,
+      "log_path": "probes/T-RUAN-0098/install-wrong-marker-run-t98.log",
+      "milliseconds": 133,
+      "stderr_bytes": 148,
+      "stderr_digest": "blake3:c262b743a7ebe07965a650122be4099bed462fa2d5cce677c81f169a473997c1",
+      "stderr_path": "probes/T-RUAN-0098/install-wrong-marker-stderr-t98.txt",
+      "stderr_text": "REFUSED drift-parent-changed: the marker carries 9fbce180e6ec283a8d542a5a8973b6338b5b8308 and this door is 0f6c9f07cd06aac9b32dae60f318debd87d8ff2f\n",
+      "stdout_bytes": 305,
+      "stdout_digest": "blake3:019750804fec81b36b9ee13bf8ad0c6069c73391220142cc1669cefbe3f52569",
+      "stdout_json": [
+        {
+          "carried": "9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+          "detail": "the marker carries 9fbce180e6ec283a8d542a5a8973b6338b5b8308 and this door is 0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+          "held": false,
+          "measured": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+          "refusal": "drift-parent-changed"
+        }
+      ],
+      "stdout_path": "probes/T-RUAN-0098/install-wrong-marker-stdout-t98.json"
+    },
+    "marker_check_1": {
+      "command": "F:/agent_god_build/targets/office/release/devkit-example.exe drift --check --path probes/T-RUAN-0098/rehearsal/marker-accepted-head-0f6c9f07.json --ticket 'T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager'",
+      "exit_code": 0,
+      "log_path": "probes/T-RUAN-0098/marker-check-1-run-t98.log",
+      "milliseconds": 115,
+      "stderr_bytes": 0,
+      "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "stderr_path": "probes/T-RUAN-0098/marker-check-1-stderr-t98.txt",
+      "stderr_text": "",
+      "stdout_bytes": 462,
+      "stdout_digest": "blake3:424efec20ad354df205a7aa7c25fa881bfeb2e3e08650d3e38e565c366f5e61a",
+      "stdout_json": [
+        {
+          "detail": "the parent commit, the door bytes and the source all match the marker",
+          "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+          "emitted_at": "2026-12-26T07:13:32Z",
+          "held": true,
+          "parent_commit": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+          "refusal": null,
+          "schema": "popit.door-drift/1",
+          "signers": 2,
+          "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+        }
+      ],
+      "stdout_path": "probes/T-RUAN-0098/marker-check-1-stdout-t98.json"
+    },
+    "marker_check_2": {
+      "command": "F:/agent_god_build/targets/office/release/devkit-example.exe drift --check --path probes/T-RUAN-0098/rehearsal/marker-accepted-head-0f6c9f07-repeat.json --ticket 'T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager'",
+      "exit_code": 0,
+      "log_path": "probes/T-RUAN-0098/marker-check-2-run-t98.log",
+      "milliseconds": 91,
+      "stderr_bytes": 0,
+      "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "stderr_path": "probes/T-RUAN-0098/marker-check-2-stderr-t98.txt",
+      "stderr_text": "",
+      "stdout_bytes": 462,
+      "stdout_digest": "blake3:424efec20ad354df205a7aa7c25fa881bfeb2e3e08650d3e38e565c366f5e61a",
+      "stdout_json": [
+        {
+          "detail": "the parent commit, the door bytes and the source all match the marker",
+          "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+          "emitted_at": "2026-12-26T07:13:32Z",
+          "held": true,
+          "parent_commit": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+          "refusal": null,
+          "schema": "popit.door-drift/1",
+          "signers": 2,
+          "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+        }
+      ],
+      "stdout_path": "probes/T-RUAN-0098/marker-check-2-stdout-t98.json"
+    },
+    "marker_emit_1": {
+      "command": "F:/agent_god_build/targets/office/release/devkit-example.exe drift --emit --path probes/T-RUAN-0098/rehearsal/marker-accepted-head-0f6c9f07.json --ticket 'T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --key-a keys/release-a.key --key-b keys/release-b.key",
+      "exit_code": 0,
+      "log_path": "probes/T-RUAN-0098/marker-emit-1-run-t98.log",
+      "milliseconds": 121,
+      "stderr_bytes": 0,
+      "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "stderr_path": "probes/T-RUAN-0098/marker-emit-1-stderr-t98.txt",
+      "stderr_text": "",
+      "stdout_bytes": 978,
+      "stdout_digest": "blake3:b88ce8890b039f1895b0873255e13080787ddd16cebee45671b9596ed1de9aa8",
+      "stdout_json": [
+        {
+          "bytes": 816,
+          "digest": "blake3:0b927ca6f42e8d6310ee92c145d2e874a4519aadf3ef295e9909c5e587171686",
+          "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+          "held": true,
+          "parent_commit": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+          "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0098\\rehearsal\\marker-accepted-head-0f6c9f07.json",
+          "refusal": null,
+          "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+        },
+        {
+          "detail": "the parent commit, the door bytes and the source all match the marker",
+          "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+          "emitted_at": "2026-12-26T07:13:32Z",
+          "held": true,
+          "parent_commit": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+          "refusal": null,
+          "schema": "popit.door-drift/1",
+          "signers": 2,
+          "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+        }
+      ],
+      "stdout_path": "probes/T-RUAN-0098/marker-emit-1-stdout-t98.json"
+    },
+    "marker_emit_2": {
+      "command": "F:/agent_god_build/targets/office/release/devkit-example.exe drift --emit --path probes/T-RUAN-0098/rehearsal/marker-accepted-head-0f6c9f07-repeat.json --ticket 'T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --key-a keys/release-a.key --key-b keys/release-b.key",
+      "exit_code": 0,
+      "log_path": "probes/T-RUAN-0098/marker-emit-2-run-t98.log",
+      "milliseconds": 103,
+      "stderr_bytes": 0,
+      "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "stderr_path": "probes/T-RUAN-0098/marker-emit-2-stderr-t98.txt",
+      "stderr_text": "",
+      "stdout_bytes": 985,
+      "stdout_digest": "blake3:d2bb076059c42882ac62973321e8bfeb36ef305634e528ad429101fe6c1caaf9",
+      "stdout_json": [
+        {
+          "bytes": 816,
+          "digest": "blake3:0b927ca6f42e8d6310ee92c145d2e874a4519aadf3ef295e9909c5e587171686",
+          "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+          "held": true,
+          "parent_commit": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+          "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0098\\rehearsal\\marker-accepted-head-0f6c9f07-repeat.json",
+          "refusal": null,
+          "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+        },
+        {
+          "detail": "the parent commit, the door bytes and the source all match the marker",
+          "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+          "emitted_at": "2026-12-26T07:13:32Z",
+          "held": true,
+          "parent_commit": "0f6c9f07cd06aac9b32dae60f318debd87d8ff2f",
+          "refusal": null,
+          "schema": "popit.door-drift/1",
+          "signers": 2,
+          "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+        }
+      ],
+      "stdout_path": "probes/T-RUAN-0098/marker-emit-2-stdout-t98.json"
+    }
+  },
+  "setup": {
+    "clean_marker_absent": true,
+    "clean_pending_absent": true,
+    "clean_previous_absent": true,
+    "copy_times_ms": {
+      "candidate_to_lane_source": 159.92,
+      "live_marker_to_wrong_marker": 10.17,
+      "live_to_clean_target": 142.478,
+      "live_to_wrong_target": 143.743
+    },
+    "files": {
+      "clean_target": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "hash_ms": 1.659,
+        "is_file": true,
+        "is_symlink": false,
+        "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe"
+      },
+      "live": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "hash_ms": 1.672,
+        "is_file": true,
+        "is_symlink": false,
+        "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+      },
+      "live_marker": {
+        "bytes": 816,
+        "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+        "hash_ms": 0.026,
+        "is_file": true,
+        "is_symlink": false,
+        "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json"
+      },
+      "live_previous": {
+        "bytes": 7207936,
+        "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+        "hash_ms": 1.738,
+        "is_file": true,
+        "is_symlink": false,
+        "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous"
+      },
+      "source": {
+        "bytes": 7539200,
+        "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "hash_ms": 1.707,
+        "is_file": true,
+        "is_symlink": false,
+        "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/source/rehearsal-candidate.exe"
+      },
+      "wrong_marker": {
+        "bytes": 816,
+        "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+        "hash_ms": 0.018,
+        "is_file": true,
+        "is_symlink": false,
+        "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong-old-live-marker.json"
+      },
+      "wrong_target": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "hash_ms": 1.673,
+        "is_file": true,
+        "is_symlink": false,
+        "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/wrong/orchestration-devkit/target/release/rehearsal-door.exe"
+      }
+    },
+    "held": true,
+    "live_door": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+    "live_marker": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json",
+    "live_previous": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous",
+    "source_candidate": "/mnt/f/agent_god_build/targets/office/release/devkit-example.exe",
+    "ticket": "T-RUAN-0098",
+    "wrong_marker_absent": true,
+    "wrong_pending_absent": true,
+    "wrong_previous_absent": true
+  },
+  "ticket": "T-RUAN-0098",
+  "timing_comparison_ms": {
+    "check1_ms": 115,
+    "check2_ms": 91,
+    "clean_install_delta": 45,
+    "clean_install_t97_baseline": 259,
+    "clean_install_t98": 304,
+    "default_marker_clean_t97_baseline": 930,
+    "default_marker_stale_t97_baseline": 111,
+    "emit1_ms": 121,
+    "emit2_ms": 103,
+    "stale_refusal_t97_baseline": 100,
+    "wrong_marker_refusal_delta_vs_stale": 33,
+    "wrong_marker_refusal_t98": 133
+  }
+}
