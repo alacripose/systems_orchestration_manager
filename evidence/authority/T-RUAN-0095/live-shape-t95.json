@@ -1,0 +1,25 @@
+{
+  "checked_with": "Python os.lstat through the door script route",
+  "door_script_command": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe script --file F:/Documents/systems_orchestration_manager/probes/T-RUAN-0095/inspect_live_t95.py --ticket 'T-RUAN-0095 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --proof F:/Documents/systems_orchestration_manager/probes/T-RUAN-0095/proof-inspect-t95.json -- F:/Documents/systems_orchestration_manager",
+  "exact_shape_command": "python3 -c \"import os,stat; p='F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe'; s=os.lstat(p); print('is_symlink='+str(stat.S_ISLNK(s.st_mode)), 'is_regular='+str(stat.S_ISREG(s.st_mode)), 'size='+str(s.st_size))\"",
+  "held": true,
+  "live_door": {
+    "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "is_directory": false,
+    "is_regular_file": true,
+    "is_symlink": false,
+    "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+    "readlink": null,
+    "size": 7217664
+  },
+  "live_marker": {
+    "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+    "is_regular_file": true,
+    "is_symlink": false,
+    "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json",
+    "size": 816
+  },
+  "shape_checked": true,
+  "shape_verdict": "regular file, not symlink",
+  "ticket": "T-RUAN-0095"
+}

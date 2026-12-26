@@ -1,0 +1,39 @@
+{
+  "checked_with": "Python os.lstat through the door script route",
+  "held": true,
+  "items": {
+    "live_door": {
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "is_regular_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+      "size": 7217664
+    },
+    "pending": {
+      "exists": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.pending"
+    },
+    "prepared_rollback": {
+      "exists": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.rollback-d96e3afe"
+    },
+    "previous": {
+      "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+      "exists": true,
+      "is_regular_file": true,
+      "is_symlink": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous",
+      "size": 7207936
+    },
+    "rollback_link": {
+      "exists": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.rollback-link"
+    }
+  },
+  "live_shape_regular_file": true,
+  "pending_present": false,
+  "prepared_rollback_present": false,
+  "stale_previous_present": true,
+  "ticket": "T-RUAN-0095"
+}
