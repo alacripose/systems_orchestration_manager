@@ -1,0 +1,13 @@
+{
+  "code": "ruan-program-refresh-proof-absent",
+  "refusal_code": "program-refresh-proof-absent",
+  "exact_claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\orchestration-devkit\\scope\\programs.json|blake3:b9914bc4cb32ebc237dcd73f5565d5215ed7f3686b9d257a572e3f7dfbb5e2a6|T-RUAN-0087 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "real_row_path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\orchestration-devkit\\scope\\programs.json",
+  "row_path": "logs/authority/2026-12-26-ruan-program-refresh-proof-absent.jsonl",
+  "row_digest": "blake3:5cfbfbbe39aecba5f36f1df9c814b3b95a4771121d91decfd355d5bf5907c00e",
+  "row_bytes": 2200,
+  "ticket": "T-RUAN-0087",
+  "record_ticket": "T-RUAN-0088",
+  "decision": "Signed the exact refresh claim with the governing agents digest and repeated program-refresh. The refresh closed at pushed head 93226e5d85d2191425559d0a093e3db754151b5a with gate pass at 0 findings. Kept the lane refusal receipts and the refresh receipt.",
+  "signed": true
+}

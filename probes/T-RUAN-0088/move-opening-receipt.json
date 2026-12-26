@@ -1,0 +1,12 @@
+{
+  "from": "probes/T-RUAN-0087",
+  "missing": [],
+  "moved": [
+    "open_t88.py",
+    "claim-open-t88.txt",
+    "proof-open-t88.json",
+    "ticket-opening-t88.md"
+  ],
+  "ticket": "T-RUAN-0088",
+  "to": "probes/T-RUAN-0088"
+}
