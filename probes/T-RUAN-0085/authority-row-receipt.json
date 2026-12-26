@@ -1,0 +1,10 @@
+{
+  "code": "ruan-breach-direct-candidate-after-refusal",
+  "schema": "popit.family-collision/1",
+  "row": "logs/authority/2026-12-25-ruan-breach-direct-candidate-after-refusal.jsonl",
+  "office_digest": "blake3:cfdf2540a27011c9cf7e035c85d3e8844e18382c7c76dd485a3708869501b593",
+  "office_bytes": 2272,
+  "branch_digest": "blake3:928bc7dbace6ad80bbda16f4fa43bc95e33ff9e774ce3b1d8fc37e76b4f5efff",
+  "branch_bytes": 2308,
+  "ticket": "T-RUAN-0085"
+}
