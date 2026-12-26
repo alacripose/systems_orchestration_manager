@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 45,
+  "files_walked": 1,
+  "prose_strings": 8,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 3,
+      "rule": "no-semicolon",
+      "text": "T-HESPER-0059 - read-only boundary survey; T-HESPER-0057 closed as blo"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 5,
+      "rule": "no-semicolon",
+      "text": "**Ticket:** T-HESPER-0059 final digest code, 15114 B; opening digest c"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "0059"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "15114"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "5,244"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "**Free space first through door:** 308,776,960 B = 0.288 GiB at 2026-1"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 29",
+      "text": "**Free space first through door:** 308,776,960 B = 0.288 GiB at 2026-1"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "* ="
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "308,776,960"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "288"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "140238"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "306,733,056"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "286"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "306,073,600"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "285"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 7,
+      "rule": "no-semicolon",
+      "text": "**Fixed list walk:** list-residents-src receipt code, content code, 12"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 7,
+      "rule": "sentence-budget 22",
+      "text": "Already ported before: axis.mjs (T42), corpus.mjs (shared), frame.mjs "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0059/t0008-section.md",
+      "line": 7,
+      "rule": "sentence-budget 36",
+      "text": "Remaining unported: **body.mjs** code blocked by code code and code co"
+    }
+  ]
+}
