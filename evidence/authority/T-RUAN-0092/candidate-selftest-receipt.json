@@ -1,0 +1,22 @@
+{
+  "ticket": "T-RUAN-0091",
+  "candidate_path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "candidate_digest": "blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d",
+  "candidate_bytes": 7532544,
+  "route": "run",
+  "program": "candidate-devkit-example.exe",
+  "args": ["selftest"],
+  "held": false,
+  "refusal": "run-failed",
+  "exit": 1,
+  "log_path": "probes/T-RUAN-0091/candidate-selftest.log",
+  "log_digest": "blake3:e896e76ba135b65f3387e447d53e05ec5596065200e29d8240ebc4563eb62cc1",
+  "log_bytes": 29401,
+  "held_rows": 236,
+  "total_rows": 264,
+  "refused_rows": 28,
+  "summary": "236/264 held, 28 refused",
+  "facts": "Door run executed candidate selftest and captured the full log. The candidate binary digest matches the registered candidate digest.",
+  "assessment": "The selftest does not pass for this candidate in this environment. 28 rows are refused.",
+  "decision": "Record the measured result as the candidate selftest record and do not swap the live door."
+}
