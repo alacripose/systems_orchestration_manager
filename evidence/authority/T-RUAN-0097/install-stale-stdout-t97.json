@@ -1,0 +1,9 @@
+{
+  "detail": "a stale backup exists beside the target; the swap did not start and the backup stayed untouched",
+  "held": false,
+  "previous_digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+  "previous_path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0097/rehearsal/stale/orchestration-devkit/target/release/rehearsal-door.exe.previous",
+  "refusal": "install-stale-backup",
+  "stale_backup": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0097/rehearsal/stale/orchestration-devkit/target/release/rehearsal-door.exe.previous",
+  "target": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0097/rehearsal/stale/orchestration-devkit/target/release/rehearsal-door.exe"
+}

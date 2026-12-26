@@ -1,0 +1,12 @@
+{
+  "ticket": "T-RUAN-0097",
+  "expected_live_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+  "actual_tampered_digest": "blake3:0f3fece7a40874d00fed7ede64e03695943b86f59c1eea81fb05ee776229118a",
+  "hash_command": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe hash F:/Documents/systems_orchestration_manager/probes/T-RUAN-0097/rehearsal/tamper/devkit-example.exe --ticket T-RUAN-0097 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "hash_exit_code": 0,
+  "compare_command": "[ \"blake3:0f3fece7a40874d00fed7ede64e03695943b86f59c1eea81fb05ee776229118a\" = \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\" ]",
+  "compare_exit_code": 1,
+  "match": false,
+  "refusal": "digest-mismatch",
+  "held": false
+}
