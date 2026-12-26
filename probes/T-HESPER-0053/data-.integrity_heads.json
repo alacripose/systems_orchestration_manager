@@ -1,0 +1,22 @@
+{
+  "version": 2,
+  "initialized": true,
+  "heads": {
+    "hesper": {
+      "head_seq": 5,
+      "head_hash": "eca2318eab6b4b6a2a2e65a124145a352b3a02174a75acdca01c185cf46de54f",
+      "algo": "sha256",
+      "key_fp": "",
+      "updated_at": "2026-12-26T10:37:21Z"
+    },
+    "marlowe": {
+      "head_seq": 4,
+      "head_hash": "a6e83e53f639ea8c5f3ab32c0d73b2cfeae8aac9e56b7a07877f53ca0ccde9b5",
+      "algo": "sha256",
+      "key_fp": "",
+      "updated_at": "2026-12-26T10:37:21Z"
+    }
+  },
+  "anchor_mac": "",
+  "key_fp": ""
+}
