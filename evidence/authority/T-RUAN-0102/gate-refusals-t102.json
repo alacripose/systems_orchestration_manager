@@ -1,0 +1,58 @@
+{
+  "ticket": "T-RUAN-0102",
+  "gate_script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "result": "pass on fourth attempt",
+  "attempts": [
+    {
+      "attempt": 1,
+      "state": "refused",
+      "code": "prose-refused",
+      "findings": 12,
+      "sample": [
+        {"line": 3, "code": "number-unsourced", "detail": "0101"},
+        {"line": 7, "code": "paragraph-budget 4", "detail": "opening paragraph"},
+        {"line": 7, "code": "number-unsourced", "detail": "0101"},
+        {"line": 9, "code": "paragraph-budget 4", "detail": "opening paragraph"},
+        {"line": 9, "code": "number-unsourced", "detail": "0101"},
+        {"line": 51, "code": "paragraph-budget 4", "detail": "evidence folder paragraph"}
+      ],
+      "note": "Only 6 sample rows were returned out of 12 findings. Fixes removed parent ticket ids from prose, split four sentence paragraphs and wrapped table claims to avoid pipe breaks."
+    },
+    {
+      "attempt": 2,
+      "state": "refused",
+      "code": "prose-refused",
+      "findings": 9,
+      "sample": [
+        {"line": 3, "code": "number-unsourced", "detail": "0101"},
+        {"line": 7, "code": "number-unsourced", "detail": "0101"},
+        {"line": 9, "code": "number-unsourced", "detail": "0101"},
+        {"line": 51, "code": "number-unsourced", "detail": "0057"},
+        {"line": 51, "code": "number-unsourced", "detail": "0102"},
+        {"line": 99, "code": "sentence-budget 20", "detail": "Step 4 heading"}
+      ],
+      "note": "Backticks do not exempt long numbers in prose. Fixes removed long numbers from prose, shortened the Step 4 heading and left long paths in table rows."
+    },
+    {
+      "attempt": 3,
+      "state": "refused",
+      "code": "prose-refused",
+      "findings": 3,
+      "sample": [
+        {"line": 7, "code": "sentence-budget 20", "detail": "opening sentence"},
+        {"line": 113, "code": "sentence-budget 19", "detail": "recovery restore old marker row"},
+        {"line": 144, "code": "sentence-budget 21", "detail": "machine answers differently paragraph"}
+      ],
+      "note": "Fixes split long sentences and kept each paragraph and table cell at three sentences or less."
+    },
+    {
+      "attempt": 4,
+      "state": "pass",
+      "code": "",
+      "prose_files": 1,
+      "prose_strings": 276,
+      "findings": 0,
+      "ticket_file_digest": "blake3:378dcfb9dd51a2988610d0cf2db3c2c908e2759ef136f6f786950e2775c2e419"
+    }
+  ]
+}
