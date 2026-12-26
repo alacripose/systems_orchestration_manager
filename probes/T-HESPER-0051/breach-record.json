@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 2552,
+  "digest": "blake3:04933720f366f899df50eae5e0c3270ee272115f3e48ebdd3cee6c50a8f44da6",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0051\\breach-heredoc.jsonl",
+  "refusal": null,
+  "ticket": "T-HESPER-0051 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,13 @@
+{
+  "label": "deliberate-vs-oracle-cases",
+  "expected_file": "expected-cases.txt",
+  "port_file": "port-deliberate.out",
+  "rows": 68,
+  "mismatches": [
+    {
+      "row": 1,
+      "expected": "1\tname\tR\toak_planks",
+      "port": "1\tname\tR\tstick"
+    }
+  ]
+}

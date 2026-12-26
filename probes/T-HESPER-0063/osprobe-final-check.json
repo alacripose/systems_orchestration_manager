@@ -1,0 +1,10 @@
+{
+  "method": "PowerShell Get-CimInstance Win32_Process Name=kiroku.exe + Get-Process WorkingSet64/PeakWorkingSet64/PrivateMemorySize64/Handles/Threads + Get-NetTCPConnection State Listen LocalPort 47731",
+  "checked_at_utc": "2026-12-26T13:24:09.5600098Z",
+  "kiroku_processes": [],
+  "listener_47731": [],
+  "kiroku_pids": [],
+  "listeners_owned_by_kiroku": [],
+  "label": "final-check",
+  "exit": 0
+}

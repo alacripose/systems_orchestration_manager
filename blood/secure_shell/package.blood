@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-secure-shell"
+    entry: "hesper_secure_shell.main"
+}

@@ -1,0 +1,130 @@
+{
+  "count": 24,
+  "digest": "blake3:673d5631f24fa1cdd4fce35c0d891f8d6ef2cfb5314bdea4c8dd363cb7a8ea5b",
+  "entries": [
+    {
+      "bytes": 273,
+      "dir": false,
+      "name": ".civilian-check.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".cloud-attachments"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".freebuff"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".git"
+    },
+    {
+      "bytes": 54,
+      "dir": false,
+      "name": ".gitattributes"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".githooks"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".github"
+    },
+    {
+      "bytes": 91,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 37315,
+      "dir": false,
+      "name": "AGENTS.md"
+    },
+    {
+      "bytes": 1437,
+      "dir": false,
+      "name": "BOOTSTRAP.md"
+    },
+    {
+      "bytes": 5864,
+      "dir": false,
+      "name": "CAMPAIGN.md"
+    },
+    {
+      "bytes": 12659,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "artifacts"
+    },
+    {
+      "bytes": 57744,
+      "dir": false,
+      "name": "audit-threads.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "docs"
+    },
+    {
+      "bytes": 34798,
+      "dir": false,
+      "name": "httpsgithub.comalacriposepopit-shellissues1.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "native"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "probes"
+    },
+    {
+      "bytes": 334,
+      "dir": false,
+      "name": "prose-baseline.json"
+    },
+    {
+      "bytes": 3601,
+      "dir": false,
+      "name": "restore-manifest.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "runlogs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tickets"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tools"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\civilian-restore",
+  "refusal": null,
+  "ticket": "T-HESPER-0036 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@civilian-restore"
+}

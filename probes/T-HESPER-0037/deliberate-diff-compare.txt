@@ -1,0 +1,5 @@
+oracle rows 45
+diff rows 45
+exact 44
+mismatches 1
+row 1: oracle `row real-catalog refused parse code malformed-input message 6578706563746564206b657920617420746f6b656e203136` diff `row real-catalog refused parse code malformed-input message 6578706563746564206b657920617420746f6b656e203135`

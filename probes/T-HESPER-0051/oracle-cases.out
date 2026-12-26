@@ -1,0 +1,21 @@
+r1	R	OK
+r2	R	OK
+r3	R	OK
+r4	R	OK
+r5	R	OK
+r6	R	OK
+f1	F	OK
+f2	F	OK
+f3	F	OK
+f4	F	OK
+f5	F	OK
+f6	F	OK
+f7	F	OK
+f8	F	OK
+f9	F	OK
+f10	F	OK
+f11	F	OK
+f12	F	OK
+f13	F	OK
+b1	B	THROW	mind <ROOT>/run/residents/bad/mind.json is unreadable: Expected property name or '}' in JSON at position 1 (line 1 column 2)
+b2	B	THROW	mind <ROOT>/run/residents/bad2/mind.json is unreadable: Unexpected end of JSON input

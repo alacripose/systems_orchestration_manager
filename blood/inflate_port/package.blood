@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-inflate-port"
+    entry: "hesper_inflate_port.main"
+}

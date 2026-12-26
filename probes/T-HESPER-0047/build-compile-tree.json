@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/pathfinder-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/pathfinder' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:369395e6d596314df514e5ed0dfe18fb688028b19bee6492682d4aac31d29db1",
+  "stdout": "ok: built hesper_pathfinder.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-pathfinder.exe\n",
+  "stdout_digest": "blake3:d80fccee544ffb05d3b7885b317e2a88575c0238efc28c7bbfec2b144828dc54",
+  "ticket": "T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

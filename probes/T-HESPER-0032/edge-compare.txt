@@ -1,0 +1,18 @@
+row real-root exact exit 0 outlen 40784 outsha256 90ba389b4c73f482ac593559f4d47426950fae30dcba46d103e1dc629fa8928d
+row real-tickets exact exit 0 outlen 12347 outsha256 ee19f6d92c3280efb8c67cbe79a01da85b9c43bb0d5e6eedad31fa5c448059c3
+row real-docs-ingest exact exit 0 outlen 2281 outsha256 3aa87fa10e2abc1f3caa1e0cb68ceebf1c3646cb0107b944b55609ecb2e85eed
+row real-proto exact exit 0 outlen 3126 outsha256 8e5d69d542de512ac3fe09c93a4dbe5211b8c49be3425bac0ec88ca0fc2bd8b8
+row real-todos exact exit 0 outlen 51467 outsha256 02918a63369423c20bb3a718db3b1fe4c5111e388d66395a7af7ee263e215d2d
+row real-agents exact exit 0 outlen 77294 outsha256 8e6f35f76267f82402d6d29bb3e0fb257b2ec074f2f19ebd91a03e4cd5276dbe
+row real-ticket-0001 exact exit 0 outlen 2783 outsha256 21cc7f14af0fd93716c9931f7f2442dfa77ba6d630a0abe05da109de2f97ce4e
+row real-ticket-0004 exact exit 0 outlen 4349 outsha256 f890a319c69d76b29bf5d4c047f23209000a607b7b44a7880ee8fe1ee7d2004a
+row edge-nested exact exit 0 outlen 265 outsha256 dcc0d2e56e458358b483f123c525a03885ad455a1a3f3f3d5c6b5a577ade4bd1
+row edge-multidir exact exit 0 outlen 171 outsha256 e3c738b61b86803086784172c1beac9f9435431ce442785a2c941a13fcdcbc3b
+row edge-binary-256 exact exit 0 outlen 300 outsha256 fa3d696bc240bab54ce7619b8f498e1490bee19e50f18bbea3335ab35c74b1e9
+row edge-empty-dir exact exit 1 outlen 0 outsha256 -
+row edge-not-a-dir exact exit 1 outlen 0 outsha256 -
+row edge-usage-none exact exit 2 outlen 0 outsha256 -
+row edge-usage-one exact exit 2 outlen 0 outsha256 -
+row edge-usage-three exact exit 2 outlen 0 outsha256 -
+normalization stdout and stderr replace the office root and the separate output folder label only; archive bytes are compared directly
+summary oracle_rows 16 blood_rows 16 exact 16 mismatches 0

@@ -1,0 +1,15 @@
+{
+  "changed_case": "r1",
+  "field": "now",
+  "before": "2026-12-26T00:00:00.000Z",
+  "after": "2026-12-26T00:00:01.000Z",
+  "expected_first_journal_line": "{\"schema\":\"ensouled.client/1\",\"body\":\"ash\",\"type\":\"session\",\"at\":\"2026-12-26T00:00:00.000Z\",\"reason\":\"spawn\",\"rendering\":{\"mode\":\"logical-headless\",\"position\":{\"x\":-40,\"y\":74,\"z\":36},\"yaw\":0,\"pitch\":0,\"dimension\":\"\",\"health\":null,\"food\":null,\"air\":null,\"held\":\"\",\"hotbar\":null,\"crosshair\":null,\"screen\":null,\"nearbyBlocks\":[],\"nearbyEntities\":[]}}",
+  "got_first_journal_line": "{\"schema\":\"ensouled.client/1\",\"body\":\"ash\",\"type\":\"session\",\"at\":\"2026-12-26T00:00:01.000Z\",\"reason\":\"spawn\",\"rendering\":{\"mode\":\"logical-headless\",\"position\":{\"x\":-40,\"y\":74,\"z\":36},\"yaw\":0,\"pitch\":0,\"dimension\":\"\",\"health\":null,\"food\":null,\"air\":null,\"held\":\"\",\"hotbar\":null,\"crosshair\":null,\"screen\":null,\"nearbyBlocks\":[],\"nearbyEntities\":[]}}",
+  "expected_at": "2026-12-26T00:00:00.000Z",
+  "got_at": "2026-12-26T00:00:01.000Z",
+  "journal_file_diff_caught": 1,
+  "status_rows_unchanged": true,
+  "oracle_file": "oracle-out/r1/residents/ash/ash.client.jsonl",
+  "port_file": "deliberate-out/r1/residents/ash/ash.client.jsonl",
+  "receipt_exit": 0
+}

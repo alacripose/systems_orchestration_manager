@@ -1,0 +1,9 @@
+{
+  "command": "devkit-example run --program F:/Documents/systems_orchestration_manager/probes/T-HESPER-0061/build/kiroku.exe --ticket T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager --timeout-ms 600000 -- daemon --data-dir F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-test --http 127.0.0.1:47731",
+  "dispatched_utc": "2026-12-26T12:43:33.574Z",
+  "returned_utc": "2026-12-26T12:46:29.508Z",
+  "elapsed_ms": 175934,
+  "exit": 0,
+  "stdout": "{\n  \"declared\": null,\n  \"exit\": 0,\n  \"held\": true,\n  \"program\": \"F:/Documents/systems_orchestration_manager/probes/T-HESPER-0061/build/kiroku.exe\",\n  \"refusal\": null,\n  \"resolved_program\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0061\\\\build\\\\kiroku.exe\",\n  \"state\": \"completed\",\n  \"stderr\": \"\",\n  \"stderr_digest\": \"blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262\",\n  \"stdout\": \"\",\n  \"stdout_digest\": \"blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262\",\n  \"ticket\": \"T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\"\n}\n",
+  "stderr": ""
+}

@@ -1,0 +1,12 @@
+const H = require('./door62.js');
+const fs = require('fs');
+const cp = require('child_process');
+const live = 'C:/Users/ala/.gemini/config/mcp_config.json';
+H.runScript(H.lane + '/free-space62.py', 'free-space-62-start', 'systems_orchestration_manager');
+H.doorRead(live, 'live-config-pre-read62', 'ala-gemini');
+H.doorList('C:/Users/ala/.gemini/config', 'live-config-dir-pre-list62', 'ala-gemini');
+const hr = cp.spawnSync(H.D, ['hash', live], { encoding: 'utf8' });
+fs.writeFileSync(H.lane + '/live-config-pre-hash62.json', JSON.stringify({ exit: hr.status, stdout: hr.stdout || '', stderr: hr.stderr || '' }, null, 2));
+console.log('live hash exit', hr.status, 'stdout', JSON.stringify((hr.stdout || '').trim()), 'stderr', (hr.stderr || '').slice(0, 200));
+H.doorRead('lives/hesper/tree/tickets/T-HESPER-0056.md', 'read-t56-plan62', 'systems_orchestration_manager');
+H.doorRead('lives/hesper/tree/tickets/T-HESPER-0061.md', 'read-t61-test62', 'systems_orchestration_manager');

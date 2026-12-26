@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-verbs"
+    entry: "hesper_verbs.main"
+}

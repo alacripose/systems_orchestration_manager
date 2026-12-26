@@ -1,0 +1,1 @@
+row real-selection-load-188 ok op load role tail-motion source clip per target clip | rule same-label when the source hero has the label, else the source clip with the highest measured tail_swing | metric tail_swing from tools/tail_swing_probe.py over the complete staged source set | candidates 188

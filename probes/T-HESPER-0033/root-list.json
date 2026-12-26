@@ -1,0 +1,210 @@
+{
+  "count": 40,
+  "digest": "blake3:4d1943ed1442f63c465a61fc04bcc19b4acd2aa8ad6a3d2a7113e64a0621d731",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".agents"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".freebuff"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".git"
+    },
+    {
+      "bytes": 456,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 52337,
+      "dir": false,
+      "name": "AGENTS.md"
+    },
+    {
+      "bytes": 9282,
+      "dir": false,
+      "name": "DECISIONS.md"
+    },
+    {
+      "bytes": 268,
+      "dir": false,
+      "name": "Goose Client.cmd"
+    },
+    {
+      "bytes": 271,
+      "dir": false,
+      "name": "Goose Server.cmd"
+    },
+    {
+      "bytes": 277,
+      "dir": false,
+      "name": "Play Deadlock.cmd"
+    },
+    {
+      "bytes": 275,
+      "dir": false,
+      "name": "Play Goose.cmd"
+    },
+    {
+      "bytes": 6808,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 29689,
+      "dir": false,
+      "name": "STATUS.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "abi"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "artifacts"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "build"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "corpus"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "docs"
+    },
+    {
+      "bytes": 25350,
+      "dir": false,
+      "name": "exceptions.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ledger"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "mc3"
+    },
+    {
+      "bytes": 61078,
+      "dir": false,
+      "name": "mod.obj"
+    },
+    {
+      "bytes": 32113,
+      "dir": false,
+      "name": "ncprobe.obj"
+    },
+    {
+      "bytes": 75629,
+      "dir": false,
+      "name": "openlock-popit-family.png"
+    },
+    {
+      "bytes": 54446,
+      "dir": false,
+      "name": "openlock-popit-witness.png"
+    },
+    {
+      "bytes": 107480,
+      "dir": false,
+      "name": "openlock-popit.png"
+    },
+    {
+      "bytes": 439,
+      "dir": false,
+      "name": "prose-baseline.json"
+    },
+    {
+      "bytes": 17,
+      "dir": false,
+      "name": "requirements.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "runtime"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "screenshots"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "src"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tests"
+    },
+    {
+      "bytes": 10190,
+      "dir": false,
+      "name": "ticket.obj"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tickets"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "toolchain"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tools"
+    },
+    {
+      "bytes": 37568,
+      "dir": false,
+      "name": "window-check.png"
+    },
+    {
+      "bytes": 133266,
+      "dir": false,
+      "name": "window-check2.png"
+    },
+    {
+      "bytes": 132334,
+      "dir": false,
+      "name": "window-walk.png"
+    },
+    {
+      "bytes": 173132,
+      "dir": false,
+      "name": "window-walk2.png"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\Documents\\db-mc-indev",
+  "refusal": null,
+  "ticket": "T-HESPER-0033 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@db-mc-indev"
+}

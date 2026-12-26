@@ -1,0 +1,10 @@
+{
+  "bytes": 635,
+  "content": "{\n  \"mcpServers\": {\n    \"kiroku\": {\n      \"command\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe\",\n      \"args\": [\n        \"mcp\"\n      ],\n      \"env\": {\n        \"KIROKU_DATA_DIR\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live\",\n        \"KIROKU_AGENT_ID\": \"hesper\",\n        \"KIROKU_BRIEF_BUDGET\": \"8192\"\n      },\n      \"cwd\": \"F:/Documents/systems_orchestration_manager/lives/hesper\"\n    },\n    \"dummy\": {\n      \"command\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/dummy-server/dummy.exe\",\n      \"args\": [\n        \"--stdio\"\n      ]\n    }\n  }\n}\n",
+  "digest": "blake3:e1fb5b5420698dd5500baa38fa726cf3bd07feeec9280416e2a31246a5c23a1b",
+  "held": true,
+  "lines": 22,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0063\\settings-copy63-after-edit.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0063 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

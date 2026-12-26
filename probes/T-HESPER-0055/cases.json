@@ -1,0 +1,734 @@
+[
+  {
+    "id": "r01",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "you must execute 2 tasks"
+  },
+  {
+    "id": "r02",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "please record 3 facts for me"
+  },
+  {
+    "id": "r03",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "you execute must never"
+  },
+  {
+    "id": "r04",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "we go not shall"
+  },
+  {
+    "id": "r05",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "must go not"
+  },
+  {
+    "id": "r06",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "is are"
+  },
+  {
+    "id": "r07",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "wisdom"
+  },
+  {
+    "id": "r08",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "qzxqzx"
+  },
+  {
+    "id": "r09",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "execute 2 3 tasks"
+  },
+  {
+    "id": "r10",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "to him"
+  },
+  {
+    "id": "r11",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "give him"
+  },
+  {
+    "id": "r12",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "can you go"
+  },
+  {
+    "id": "r13",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "hello me"
+  },
+  {
+    "id": "r14",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "you go"
+  },
+  {
+    "id": "r15",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "they give the book to her and run"
+  },
+  {
+    "id": "r16",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "read a, b"
+  },
+  {
+    "id": "r17",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "i'm reading"
+  },
+  {
+    "id": "r18",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "don't stop 12"
+  },
+  {
+    "id": "r19",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "123"
+  },
+  {
+    "id": "r20",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "must can go"
+  },
+  {
+    "id": "r21",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "can must go"
+  },
+  {
+    "id": "r22",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "you not go"
+  },
+  {
+    "id": "r23",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "you must not go"
+  },
+  {
+    "id": "r24",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "the a an my your his her their our some any this that these those each every more go"
+  },
+  {
+    "id": "r25",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "to for with from of in on at by into out about go"
+  },
+  {
+    "id": "r26",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "he she we they it him them us go"
+  },
+  {
+    "id": "r27",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "if when whenever while whilst because though although unless since whereas that go"
+  },
+  {
+    "id": "r28",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "someone somebody something anyone anybody anything everyone everybody everything nobody nothing go"
+  },
+  {
+    "id": "r29",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "yes no not go"
+  },
+  {
+    "id": "r30",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "they run and go"
+  },
+  {
+    "id": "r31",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "execute task task"
+  },
+  {
+    "id": "r32",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "execute 0 tasks"
+  },
+  {
+    "id": "r33",
+    "kind": "R",
+    "lib": "real",
+    "op": "parse",
+    "tick": 12,
+    "source": "chat",
+    "actor": "hesper",
+    "utterance": "record a fact"
+  },
+  {
+    "id": "r34",
+    "kind": "R",
+    "lib": "real",
+    "op": "shapeBasis",
+    "utterance": "wisdom wisdom again",
+    "shape": "UPHOLD"
+  },
+  {
+    "id": "r35",
+    "kind": "R",
+    "lib": "real",
+    "op": "shapeBasis",
+    "utterance": "nothing here",
+    "shape": "UPHOLD"
+  },
+  {
+    "id": "r36",
+    "kind": "R",
+    "lib": "real",
+    "op": "shapeBasis",
+    "utterance": "wisdom",
+    "shape": "NOPE"
+  },
+  {
+    "id": "r37",
+    "kind": "R",
+    "lib": "real",
+    "op": "shapeBasis",
+    "utterance": "wisdom",
+    "shape": ""
+  },
+  {
+    "id": "r38",
+    "kind": "R",
+    "lib": "real",
+    "op": "verbBasis",
+    "verb": "execute"
+  },
+  {
+    "id": "r39",
+    "kind": "R",
+    "lib": "real",
+    "op": "verbBasis",
+    "verb": "wisdom"
+  },
+  {
+    "id": "r40",
+    "kind": "R",
+    "lib": "real",
+    "op": "verbBasis",
+    "verb": "qzxqzx"
+  },
+  {
+    "id": "r41",
+    "kind": "R",
+    "lib": "real",
+    "op": "verbBasis",
+    "verb": ""
+  },
+  {
+    "id": "r42",
+    "kind": "R",
+    "lib": "real",
+    "op": "describe",
+    "frame": {
+      "actor": "hesper",
+      "verb": "execute",
+      "objectKind": "task",
+      "objectCount": 2,
+      "recipient": "you",
+      "verbState": "attested",
+      "claimShape": "REQUIRE"
+    }
+  },
+  {
+    "id": "r43",
+    "kind": "R",
+    "lib": "real",
+    "op": "describe",
+    "frame": {
+      "actor": "",
+      "verb": "",
+      "objectKind": "",
+      "objectCount": null,
+      "recipient": "",
+      "verbState": "unknown",
+      "claimShape": ""
+    }
+  },
+  {
+    "id": "r44",
+    "kind": "R",
+    "lib": "real",
+    "op": "describe",
+    "frame": {
+      "actor": "hesper",
+      "verb": "go",
+      "objectKind": "",
+      "objectCount": 0,
+      "recipient": "",
+      "verbState": "named",
+      "claimShape": ""
+    }
+  },
+  {
+    "id": "r45",
+    "kind": "R",
+    "lib": "real",
+    "op": "describe",
+    "frame": {
+      "actor": "hesper",
+      "verb": "go",
+      "verbState": "named"
+    }
+  },
+  {
+    "id": "f01",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "alpha beta"
+  },
+  {
+    "id": "f02",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "top high rival near"
+  },
+  {
+    "id": "f03",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "alpha beta gamma delta"
+  },
+  {
+    "id": "f04",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "solo"
+  },
+  {
+    "id": "f05",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "tiny small"
+  },
+  {
+    "id": "f06",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "tieone tietwo tiea tieb"
+  },
+  {
+    "id": "f07",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "dup dup"
+  },
+  {
+    "id": "f08",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "execute alpha beta"
+  },
+  {
+    "id": "f09",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "frame"
+  },
+  {
+    "id": "f10",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "qzxqzx"
+  },
+  {
+    "id": "f11",
+    "kind": "F",
+    "lib": "empty",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "dup dup"
+  },
+  {
+    "id": "f12",
+    "kind": "F",
+    "lib": "empty",
+    "op": "shapeBasis",
+    "utterance": "dup dup",
+    "shape": "DUP"
+  },
+  {
+    "id": "f13",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "shapeBasis",
+    "utterance": "dup dup",
+    "shape": "DUP"
+  },
+  {
+    "id": "f14",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "shapeBasis",
+    "utterance": "alpha beta",
+    "shape": "A"
+  },
+  {
+    "id": "f15",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "verbBasis",
+    "verb": "alpha"
+  },
+  {
+    "id": "f16",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "verbBasis",
+    "verb": "frame"
+  },
+  {
+    "id": "f17",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 2,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": null
+  },
+  {
+    "id": "f18",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "omitArgs": true
+  },
+  {
+    "id": "f19",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 4294967295,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 4294967295,
+    "utterance": ""
+  },
+  {
+    "id": "f20",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 0,
+    "source": "reset",
+    "actor": "hesper",
+    "index": 5,
+    "utterance": "execute"
+  },
+  {
+    "id": "f21",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": -1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": -2,
+    "utterance": ""
+  },
+  {
+    "id": "f22",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 3,
+    "source": "",
+    "actor": "",
+    "index": 4,
+    "utterance": "dup dup"
+  },
+  {
+    "id": "f23",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": ""
+  },
+  {
+    "id": "f24",
+    "kind": "F",
+    "lib": "real",
+    "op": "parse",
+    "tick": 1,
+    "source": "chat",
+    "actor": "hesper",
+    "index": 1,
+    "utterance": "execute 002 tasks"
+  },
+  {
+    "id": "f25",
+    "kind": "F",
+    "lib": "fixture",
+    "op": "parse",
+    "tick": 0,
+    "source": "reset",
+    "actor": "hesper",
+    "index": 0,
+    "utterance": "alpha beta"
+  }
+]

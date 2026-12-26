@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 33,
+  "files_walked": 1,
+  "prose_strings": 7,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "Ticket T-HESPER-0046 opened through the door first at digest blake3:67"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 4,
+      "rule": "sentence-budget 37",
+      "text": "Ticket T-HESPER-0046 opened through the door first at digest blake3:67"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 4,
+      "rule": "sentence-budget 36",
+      "text": "Chosen module ala_civ_bots_prototype tools/residents/src/verbs.mjs 3,9"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 4,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0046"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "6,787"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "6,872"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "3,915"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0001"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "Debian: WSL Debian carrier answered through the door script route: Deb"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 8,
+      "rule": "passive-voice",
+      "text": "is recorded"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 24",
+      "text": "Debian: WSL Debian carrier answered through the door script route: Deb"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 37",
+      "text": "Physical Debian host 192.168.0.15 did not answer: debian-read refused "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "192"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "168"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Oracle and Blood: unmodified verbs.mjs ran on WSL Debian node through "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 19",
+      "text": "Oracle and Blood: unmodified verbs.mjs ran on WSL Debian node through "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 29",
+      "text": "Blood port lives/hesper/tree/blood/verbs/main.blood digest blake3:0064"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 26",
+      "text": "Blood ran through door run: port-cases.out digest blake3:f7fb553835e8b"
+    }
+  ]
+}

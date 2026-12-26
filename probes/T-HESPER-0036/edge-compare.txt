@@ -1,0 +1,4 @@
+oracle rows 34
+blood rows 34
+exact 34
+mismatches 0

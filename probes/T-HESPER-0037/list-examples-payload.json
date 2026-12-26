@@ -1,0 +1,15 @@
+{
+  "count": 1,
+  "digest": "blake3:f8d67309fb4f544b4e1b73195632bf7a9e453a50c3eaf86a7359292bde23e8a0",
+  "entries": [
+    {
+      "bytes": 164,
+      "dir": false,
+      "name": "manifest.json"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic\\examples\\payload",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

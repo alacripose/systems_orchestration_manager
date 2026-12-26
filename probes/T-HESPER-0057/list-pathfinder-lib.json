@@ -1,0 +1,65 @@
+{
+  "count": 11,
+  "digest": "blake3:b422da8f43367e5bf0c98f8e23db2e8bfa86f82e79bf91fe4630df976b4a0ad2",
+  "entries": [
+    {
+      "bytes": 3713,
+      "dir": false,
+      "name": "astar.js"
+    },
+    {
+      "bytes": 12651,
+      "dir": false,
+      "name": "goals.js"
+    },
+    {
+      "bytes": 2036,
+      "dir": false,
+      "name": "goto.js"
+    },
+    {
+      "bytes": 2138,
+      "dir": false,
+      "name": "heap.js"
+    },
+    {
+      "bytes": 2458,
+      "dir": false,
+      "name": "interactable.json"
+    },
+    {
+      "bytes": 1050,
+      "dir": false,
+      "name": "lock.js"
+    },
+    {
+      "bytes": 437,
+      "dir": false,
+      "name": "move.js"
+    },
+    {
+      "bytes": 24387,
+      "dir": false,
+      "name": "movements.js"
+    },
+    {
+      "bytes": 471,
+      "dir": false,
+      "name": "passableEntities.json"
+    },
+    {
+      "bytes": 3962,
+      "dir": false,
+      "name": "physics.js"
+    },
+    {
+      "bytes": 864,
+      "dir": false,
+      "name": "shapes.js"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\residents\\node_modules\\mineflayer-pathfinder\\lib",
+  "refusal": null,
+  "ticket": "T-HESPER-0057 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}
