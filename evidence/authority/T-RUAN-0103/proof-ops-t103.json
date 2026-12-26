@@ -1,0 +1,12 @@
+{
+  "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0103\\t103_ops.py|blake3:a0527c2a61f8ba7293a6d3a9384492586b711d5a7ef769e7592d5549d9a19570|T-RUAN-0103 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "33789ab9c4b4f0d28b709fa454402bfd4f93f8a50bf8f3e1aead10de5231c0ad",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "2068c5bb65cea5f48ca0becb29e2acb7c688b132fc77313f2df3d165a68a27494529eb09689509c826fb665d6aa27faf8768392dcedf246a76b8f6a08a75120b",
+    "7f64722846ef9c04b13ec7d21cb40e25e1051e974df2cd59f8b702c66b31550ee2e77a790a91163028b9b43d60c1de3d4080b1e02bf9ff69ce315cb6dd330c0e"
+  ]
+}

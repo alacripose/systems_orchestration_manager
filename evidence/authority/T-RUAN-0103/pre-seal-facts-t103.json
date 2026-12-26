@@ -1,0 +1,15 @@
+{
+  "ticket": "T-RUAN-0103",
+  "recorded_at": "2026-12-26T10:53:00Z",
+  "drift_check_exit": 0,
+  "drift_check_held": true,
+  "drift_parent": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "live_door": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "live_marker": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+  "door_worktree_head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "tracked_status": "M tickets/T-RUAN-0102.md",
+  "tracked_changed_count": 1,
+  "amend_before_digest": "blake3:378dcfb9dd51a2988610d0cf2db3c2c908e2759ef136f6f786950e2775c2e419",
+  "amend_after_digest": "blake3:7f5c5f29cce38e3d7b10a05613142f2c534caefe03d812291e5cc72530afe400",
+  "pair_held_before_seal": true
+}

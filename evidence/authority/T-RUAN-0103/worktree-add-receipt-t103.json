@@ -1,0 +1,25 @@
+{
+  "ticket": "T-RUAN-0103",
+  "step": "2 sibling worktree add",
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/t102-receipts",
+  "branch": "ruan/t102-receipts",
+  "base": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "attempt_1": {
+    "command": "git worktree add -b ruan/t102-receipts <sibling path> 9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "result": "tool timeout during checkout at 60 seconds",
+    "state": "worktree registered locked initializing, branch at 9fcdbff, checkout partial, no commit",
+    "recovery_unlock_exit": 0,
+    "recovery_remove_force_exit": 0,
+    "branch_kept": "ruan/t102-receipts at 9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "door_head_unchanged": "9fcdbff807d78b67abc417f7608f6c997bb43be0"
+  },
+  "attempt_2": {
+    "command": "git worktree add <sibling path> ruan/t102-receipts",
+    "exit": 0,
+    "head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "branch": "ruan/t102-receipts",
+    "status": "clean",
+    "file_count": 5679
+  },
+  "door_worktree_head_after": "9fcdbff807d78b67abc417f7608f6c997bb43be0"
+}

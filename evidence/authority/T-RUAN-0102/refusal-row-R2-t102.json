@@ -1,0 +1,16 @@
+{
+  "row": "R2",
+  "ticket": "T-RUAN-0102",
+  "step": "3 install",
+  "route": "old door install",
+  "refusal": "envelope-malformed",
+  "detail": "expected value at line 1 column 1",
+  "cause": "The command passed the proof file path to --proof. The install route parses --proof as the envelope JSON text. The remove route reads the proof path. The ticket command line showed a path placeholder for install.",
+  "live_state_after_refusal": {
+    "live_door": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "live_marker": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+    "previous": "absent",
+    "pending": "absent"
+  },
+  "result": "Recorded as row R2. The live pair did not change. Ruan retries the same install route with the signed envelope JSON read from the proof file as the argument value."
+}

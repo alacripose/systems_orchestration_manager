@@ -1,0 +1,10 @@
+{
+  "after_digest": "blake3:7f5c5f29cce38e3d7b10a05613142f2c534caefe03d812291e5cc72530afe400",
+  "before_digest": "blake3:378dcfb9dd51a2988610d0cf2db3c2c908e2759ef136f6f786950e2775c2e419",
+  "bytes": 17728,
+  "held": true,
+  "match": true,
+  "source": "probes/T-RUAN-0103/gate-stage/T-RUAN-0102.md",
+  "target": "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0102.md",
+  "ticket": "T-RUAN-0103"
+}

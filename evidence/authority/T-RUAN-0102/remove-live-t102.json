@@ -1,0 +1,13 @@
+{
+  "bytes": 7207936,
+  "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\target\\release\\devkit-example.exe.previous",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\target\\release\\devkit-example.exe.previous|blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59|T-RUAN-0102 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "0ac079278b7a4e2e0281e786df6ba16fcd60b4f803a5a29586ae79f65b8348d3 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-RUAN-0102 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

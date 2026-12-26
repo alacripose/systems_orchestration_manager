@@ -1,0 +1,13 @@
+{
+  "ticket": "T-RUAN-0103",
+  "step": "3 seal commit",
+  "refusal": "foreign-paths-staged",
+  "detail": "the index holds staged paths this commit did not name; the session that staged them commits them",
+  "code": "foreign-paths-staged",
+  "cause": "The --stage arguments named folders. The door named the 32 files inside those folders as extra paths.",
+  "staged_count": 34,
+  "extra_count": 32,
+  "head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "held": false,
+  "result": "The second worktree holds only the intended seal files and no raw text notes. Ruan reruns the same signed commit with default staging."
+}

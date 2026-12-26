@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "bytes": 7335,
+      "crlf": 0,
+      "digest": "blake3:da7b3c80467bbc637fd591ed4721c4719d1657cef8456a9d4fb5b0f8ce3668eb",
+      "name": "T-RUAN-0103.md"
+    },
+    {
+      "bytes": 17728,
+      "crlf": 0,
+      "digest": "blake3:7f5c5f29cce38e3d7b10a05613142f2c534caefe03d812291e5cc72530afe400",
+      "name": "T-RUAN-0102.md"
+    }
+  ],
+  "held": true,
+  "stage": "probes/T-RUAN-0103/gate-stage",
+  "ticket": "T-RUAN-0103"
+}

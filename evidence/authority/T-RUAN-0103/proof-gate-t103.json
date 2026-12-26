@@ -1,0 +1,12 @@
+{
+  "claim": "script|F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0103 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals",
+  "digest": "93575e3cc93fed1bd0a9693bab8f0c1cbfb82d6982781d9b0acb2f9e53eda6d9",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "51d323f1d9a06060e114373662a4914ba352676b0dccdaf1ca06856b00ea5d118116bd29c0862535bb588941c13c508107824fe215f20cd643c510e3b55cc105",
+    "95beddfbddac681966fdaab953876934262b1404d3d28169db7436cebd745636826e3e3c77fed7cbecfbb1f170106f6d5c8ec21158ee8fc29fb756cd31f6c404"
+  ]
+}

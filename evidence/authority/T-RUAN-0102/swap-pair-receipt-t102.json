@@ -1,0 +1,21 @@
+{
+  "ticket": "T-RUAN-0102",
+  "recorded_at": "2026-12-26T10:45:36Z",
+  "live_door": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "live_marker": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+  "marker_parent": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "marker_door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "marker_source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456",
+  "marker_signers": 2,
+  "marker_emitted_at": "2026-12-26T10:45:00Z",
+  "previous_door": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+  "marker_backup": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+  "swap_marker_byte_copy": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+  "drift_check_exit": 0,
+  "drift_check_held": true,
+  "drift_check_detail": "the parent commit, the door bytes and the source all match the marker",
+  "normal_read_exit": 0,
+  "normal_read_path": "probes/T-RUAN-0102/final-ticket.md",
+  "pending": "absent",
+  "pair_proven": true
+}

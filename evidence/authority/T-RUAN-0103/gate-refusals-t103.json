@@ -1,0 +1,41 @@
+{
+  "ticket": "T-RUAN-0103",
+  "gate_script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "result": "pass on third attempt",
+  "attempts": [
+    {
+      "attempt": 1,
+      "state": "no-prose",
+      "code": "no-prose-surface",
+      "files": 0,
+      "note": "Root lane gate-stage files were untracked and the gate scans only tracked files under the office root. Ruan copied both staged files into the door worktree lane and reran."
+    },
+    {
+      "attempt": 2,
+      "state": "refused",
+      "code": "prose-refused",
+      "files": 2,
+      "findings": 1,
+      "sample": [
+        {
+          "file": "T-RUAN-0103.md",
+          "line": 27,
+          "code": "no-semicolon",
+          "detail": "table row raw text notes"
+        }
+      ],
+      "note": "Ruan replaced the semicolon with a full stop and reran stage."
+    },
+    {
+      "attempt": 3,
+      "state": "pass",
+      "code": "",
+      "prose_files": 2,
+      "prose_strings": 437,
+      "files": 2,
+      "findings": 0,
+      "digest_t_rUAN_0103": "blake3:da7b3c80467bbc637fd591ed4721c4719d1657cef8456a9d4fb5b0f8ce3668eb",
+      "digest_t_rUAN_0102_amended": "blake3:7f5c5f29cce38e3d7b10a05613142f2c534caefe03d812291e5cc72530afe400"
+    }
+  ]
+}

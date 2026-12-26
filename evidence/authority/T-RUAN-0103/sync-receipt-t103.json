@@ -1,0 +1,55 @@
+{
+  "all_match": true,
+  "all_no_crlf": true,
+  "amended_rows": [
+    {
+      "bytes": 17728,
+      "crlf": 0,
+      "digest": "blake3:7f5c5f29cce38e3d7b10a05613142f2c534caefe03d812291e5cc72530afe400",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0103/T-RUAN-0102-amended.md"
+    }
+  ],
+  "bytes": 7335,
+  "digest": "blake3:da7b3c80467bbc637fd591ed4721c4719d1657cef8456a9d4fb5b0f8ce3668eb",
+  "held": true,
+  "rows": [
+    {
+      "bytes": 7335,
+      "crlf": 0,
+      "digest": "blake3:da7b3c80467bbc637fd591ed4721c4719d1657cef8456a9d4fb5b0f8ce3668eb",
+      "match": true,
+      "path": "tickets/T-RUAN-0103.md"
+    },
+    {
+      "bytes": 7335,
+      "crlf": 0,
+      "digest": "blake3:da7b3c80467bbc637fd591ed4721c4719d1657cef8456a9d4fb5b0f8ce3668eb",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0103.md"
+    },
+    {
+      "bytes": 7335,
+      "crlf": 0,
+      "digest": "blake3:da7b3c80467bbc637fd591ed4721c4719d1657cef8456a9d4fb5b0f8ce3668eb",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0103/final-ticket.md"
+    },
+    {
+      "bytes": 7335,
+      "crlf": 0,
+      "digest": "blake3:da7b3c80467bbc637fd591ed4721c4719d1657cef8456a9d4fb5b0f8ce3668eb",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0103/gate-stage/T-RUAN-0103.md"
+    },
+    {
+      "bytes": 7335,
+      "crlf": 0,
+      "digest": "blake3:da7b3c80467bbc637fd591ed4721c4719d1657cef8456a9d4fb5b0f8ce3668eb",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0103/final-ticket.md"
+    }
+  ],
+  "source": "probes/T-RUAN-0103/final-ticket.md",
+  "ticket": "T-RUAN-0103"
+}

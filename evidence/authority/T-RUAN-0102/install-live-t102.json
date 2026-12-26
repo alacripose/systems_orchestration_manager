@@ -1,0 +1,20 @@
+{
+  "detail": "installed byte-exact; previous file retained for restore",
+  "drift": {
+    "carried": "9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+    "detail": "the marker carries 9fbce180e6ec283a8d542a5a8973b6338b5b8308 and this door is 9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "held": false,
+    "measured": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "refusal": "drift-parent-changed"
+  },
+  "held": true,
+  "installed_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "marker_digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+  "marker_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json",
+  "previous_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous",
+  "refusal": null,
+  "restore_available": true,
+  "source": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "source_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "target": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "install|F:/agent_god_build/targets/office/release/devkit-example.exe|F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe|blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f|T-RUAN-0102 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "dfd86d65a65e80450f8190935e9591dd97b552ba1266f7c50ed9b78e5b3167d8",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "353187c55f3e75801aaa43da292041ea0c1464a6611416585eff35890d679797c6a6b84dfdc3f2daa3e724c168e2e55d352fd36a44b6dfdc5118c43f71bf4302",
+    "bdc161178bf346cc911e7284d3dc03506371d4e2ebe1a69198cabd718216f847a12c51ef7d1d0f6cd2f904d23711aff618f30e6e1f8dbe400d1d5759d6df1f09"
+  ]
+}
