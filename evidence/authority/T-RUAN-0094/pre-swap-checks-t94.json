@@ -1,0 +1,76 @@
+{
+  "ticket": "T-RUAN-0094",
+  "stage": "pre-swap",
+  "live_changed": false,
+  "checks": [
+    {
+      "number": 1,
+      "name": "candidate help line",
+      "command": "run --program candidate-devkit-example.exe --ticket T-RUAN-0094 -- --help",
+      "exit": 0,
+      "held": true,
+      "expected": "exit 0, Usage line first, stderr empty",
+      "result": "exit 0, Usage line first, stderr empty, 741 bytes",
+      "stdout_digest": "blake3:982fb80e4a4492caf60a87b97fa631264973713ff9bff2d461ed273b3f79080f",
+      "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "proved_by": "program words plus captured door file on disk",
+      "evidence": "probes/T-RUAN-0094/pre-check-candidate-help.json"
+    },
+    {
+      "number": 2,
+      "name": "candidate hash of AGENTS.md",
+      "command": "run --program candidate-devkit-example.exe --ticket T-RUAN-0094 -- hash AGENTS.md",
+      "exit": 0,
+      "held": true,
+      "expected": "exit 0, blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756",
+      "result": "exit 0, blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756",
+      "stdout_digest": "blake3:5c45898dfa9013471d4085c73f16924060c0835c51f0078cef43b84f02abb305",
+      "proved_by": "program words plus captured door file on disk",
+      "evidence": "probes/T-RUAN-0094/pre-check-candidate-hash.json"
+    },
+    {
+      "number": 3,
+      "name": "candidate selftest",
+      "command": "run --program candidate-devkit-example.exe --ticket T-RUAN-0094 --env DEVKIT_ROOT=F:/Documents/systems_orchestration_manager --capture-to probes/T-RUAN-0094/pre-check-candidate-selftest.log -- selftest",
+      "exit": 0,
+      "held": true,
+      "expected": "exit 0, 346/346 held",
+      "result": "exit 0, 346/346 held, log 44479 bytes on disk",
+      "log_digest": "blake3:39c321ce5d512782c4c6748d05bae5c45311064690127fd6fad8619e17f790a3",
+      "proved_by": "captured log file on disk plus program words",
+      "evidence": "probes/T-RUAN-0094/pre-check-candidate-selftest.log"
+    },
+    {
+      "number": 4,
+      "name": "live door digest",
+      "command": "hash F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe --ticket T-RUAN-0094",
+      "exit": 0,
+      "expected": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "result": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "proved_by": "bytes on disk hashed by door",
+      "evidence": "probes/T-RUAN-0094/pre-check-live-door.txt"
+    },
+    {
+      "number": 5,
+      "name": "live marker digest",
+      "command": "hash F:/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json --ticket T-RUAN-0094",
+      "exit": 0,
+      "expected": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "result": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "proved_by": "bytes on disk hashed by door",
+      "evidence": "probes/T-RUAN-0094/pre-check-live-marker.txt"
+    },
+    {
+      "number": 6,
+      "name": "registered candidate digest",
+      "command": "read --path lives/ruan/t-ruan-0049-install-route/orchestration-devkit/scope/programs.json --ticket T-RUAN-0094",
+      "exit": 0,
+      "expected": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "result": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "proved_by": "real row file on disk read by door",
+      "evidence": "probes/T-RUAN-0094/pre-check-registered-candidate.json"
+    }
+  ],
+  "all_expected": true,
+  "held": true
+}

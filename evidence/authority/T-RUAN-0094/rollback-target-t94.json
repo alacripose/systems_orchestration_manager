@@ -1,0 +1,45 @@
+{
+  "ticket": "T-RUAN-0094",
+  "recorded_before_staging_checks": true,
+  "live_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+  "live_path_kind": "regular file, not symlink",
+  "live_is_symlink": false,
+  "live_symlink_target": null,
+  "live_symlink_found_in_checked_roots": false,
+  "checked_roots": [
+    "orchestration-devkit/target/release",
+    "orchestration-devkit",
+    "lives/ruan",
+    "F:/agent_god_build/lives"
+  ],
+  "rollback_target_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+  "rollback_target_bytes": 7217664,
+  "rollback_target_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+  "previous_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous",
+  "previous_bytes": 7207936,
+  "previous_digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+  "prepared_rollback_path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.rollback-d96e3afe",
+  "prepared_rollback_created_in_staging": false,
+  "candidate_path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "candidate_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "forward_symlink_swap_commands": [
+    "cp --preserve=mode F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.rollback-d96e3afe",
+    "ln -s F:/agent_god_build/targets/office/release/devkit-example.exe F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.next",
+    "mv -Tf F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.next F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+  ],
+  "exact_reverse_commands": [
+    "ln -s F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.rollback-d96e3afe F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.rollback-link",
+    "mv -Tf F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.rollback-link F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+  ],
+  "regular_file_reverse_command": "mv -Tf F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.rollback-d96e3afe F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+  "plain_overwrite_allowed": false,
+  "mv_T_required": true,
+  "rolled_back_digest_expected": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+  "evidence": [
+    "probes/T-RUAN-0094/live-symlink-receipt.json",
+    "probes/T-RUAN-0094/live-symlink-short.json",
+    "probes/T-RUAN-0094/pre-check-live-door.txt",
+    "probes/T-RUAN-0094/pre-check-live-previous.txt"
+  ],
+  "held": true
+}
