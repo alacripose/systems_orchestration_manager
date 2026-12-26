@@ -1,0 +1,14 @@
+{
+  "ticket": "T-RUAN-0088",
+  "gate_pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "gate_state": "pass",
+  "findings": 0,
+  "prose_files": 1,
+  "prose_strings": 286,
+  "gated_files": [
+    "probes/T-RUAN-0088/gate-stage/T-RUAN-0088.md"
+  ],
+  "gate_root": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0088/gate-stage",
+  "stdout_digest": "blake3:2db3c5f249aefa82df5923804573d79c745e3de2f5e1ec7cf42ccb2d8e045a0a",
+  "proof_digest": "34b8316f698edf30bccbd038dbbadeda30bddc1fb8da237ce96128cb11be3f02"
+}

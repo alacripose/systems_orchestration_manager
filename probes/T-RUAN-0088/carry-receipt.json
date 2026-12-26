@@ -1,0 +1,83 @@
+{
+  "copy_method": "door script write_receipts.py",
+  "counts": {
+    "T-RUAN-0086": 7,
+    "T-RUAN-0087": 8
+  },
+  "missing": {
+    "T-RUAN-0086": [],
+    "T-RUAN-0087": []
+  },
+  "ticket": "T-RUAN-0088",
+  "tickets": {
+    "T-RUAN-0086": {
+      "branch_lane": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0086",
+      "branch_receipts_after": [
+        "breach-row-receipt.json",
+        "carry-receipt.json",
+        "checkin-marlowe.json",
+        "checkin-oriel.json",
+        "commit-receipt-86.json",
+        "gate-receipt.json",
+        "push-receipt-86.json"
+      ],
+      "branch_receipts_before": [],
+      "copied": [
+        "breach-row-receipt.json",
+        "carry-receipt.json",
+        "checkin-marlowe.json",
+        "checkin-oriel.json",
+        "commit-receipt-86.json",
+        "gate-receipt.json",
+        "push-receipt-86.json"
+      ],
+      "office_lane": "probes/T-RUAN-0086",
+      "office_receipts": [
+        "breach-row-receipt.json",
+        "carry-receipt.json",
+        "checkin-marlowe.json",
+        "checkin-oriel.json",
+        "commit-receipt-86.json",
+        "gate-receipt.json",
+        "push-receipt-86.json"
+      ]
+    },
+    "T-RUAN-0087": {
+      "branch_lane": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0087",
+      "branch_receipts_after": [
+        "checkin-marlowe.json",
+        "checkin-oriel.json",
+        "commit-receipt-87.json",
+        "gate-receipt.json",
+        "program-refresh-receipt.json",
+        "push-receipt-87.json",
+        "refusal-agents-stale.json",
+        "refusal-proof-absent.json"
+      ],
+      "branch_receipts_before": [],
+      "copied": [
+        "checkin-marlowe.json",
+        "checkin-oriel.json",
+        "commit-receipt-87.json",
+        "gate-receipt.json",
+        "program-refresh-receipt.json",
+        "push-receipt-87.json",
+        "refusal-agents-stale.json",
+        "refusal-proof-absent.json"
+      ],
+      "office_lane": "probes/T-RUAN-0087",
+      "office_receipts": [
+        "checkin-marlowe.json",
+        "checkin-oriel.json",
+        "commit-receipt-87.json",
+        "gate-receipt.json",
+        "program-refresh-receipt.json",
+        "push-receipt-87.json",
+        "refusal-agents-stale.json",
+        "refusal-proof-absent.json"
+      ]
+    }
+  },
+  "total_copied": 15,
+  "total_planned": 15
+}
