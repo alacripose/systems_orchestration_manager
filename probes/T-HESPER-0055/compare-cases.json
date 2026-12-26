@@ -1,0 +1,647 @@
+{
+  "summary": {
+    "cases": 70,
+    "rows": 70,
+    "rows_exact": 70,
+    "real_R": 45,
+    "edge_F": 25,
+    "refusal_B": 0,
+    "oracle_lines": 70,
+    "port_lines": 70,
+    "diffs": 0,
+    "exit": 0,
+    "held": true
+  },
+  "rows": [
+    {
+      "id": "r01",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r01\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"tasks\",\"objectCount\":2,\"recipient\":\"you\",\"modality\":\"must\",\"claimShape\":\"REQUIRE\",\"residue\":[\"must\"],\"utterance\":\"you must execute 2 tasks\"}",
+      "port": "r01\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"tasks\",\"objectCount\":2,\"recipient\":\"you\",\"modality\":\"must\",\"claimShape\":\"REQUIRE\",\"residue\":[\"must\"],\"utterance\":\"you must execute 2 tasks\"}"
+    },
+    {
+      "id": "r02",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r02\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"record\",\"verbState\":\"attested\",\"objectKind\":\"facts\",\"objectCount\":3,\"recipient\":\"me\",\"modality\":\"may\",\"claimShape\":\"\",\"residue\":[\"please\",\"for\"],\"utterance\":\"please record 3 facts for me\"}",
+      "port": "r02\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"record\",\"verbState\":\"attested\",\"objectKind\":\"facts\",\"objectCount\":3,\"recipient\":\"me\",\"modality\":\"may\",\"claimShape\":\"\",\"residue\":[\"please\",\"for\"],\"utterance\":\"please record 3 facts for me\"}"
+    },
+    {
+      "id": "r03",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r03\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"must never\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"must\",\"claimShape\":\"REQUIRE\",\"residue\":[],\"utterance\":\"you execute must never\"}",
+      "port": "r03\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"must never\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"must\",\"claimShape\":\"REQUIRE\",\"residue\":[],\"utterance\":\"you execute must never\"}"
+    },
+    {
+      "id": "r04",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r04\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"not shall\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"must\",\"claimShape\":\"FORBID\",\"residue\":[],\"utterance\":\"we go not shall\"}",
+      "port": "r04\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"not shall\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"must\",\"claimShape\":\"FORBID\",\"residue\":[],\"utterance\":\"we go not shall\"}"
+    },
+    {
+      "id": "r05",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r05\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"not\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"must\",\"claimShape\":\"\",\"residue\":[\"must\"],\"utterance\":\"must go not\"}",
+      "port": "r05\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"not\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"must\",\"claimShape\":\"\",\"residue\":[\"must\"],\"utterance\":\"must go not\"}"
+    },
+    {
+      "id": "r06",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r06\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"is\",\"verbState\":\"named\",\"objectKind\":\"are\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"is are\"}",
+      "port": "r06\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"is\",\"verbState\":\"named\",\"objectKind\":\"are\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"is are\"}"
+    },
+    {
+      "id": "r07",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r07\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"wisdom\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"wisdom\"}",
+      "port": "r07\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"wisdom\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"wisdom\"}"
+    },
+    {
+      "id": "r08",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r08\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"qzxqzx\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"qzxqzx\"}",
+      "port": "r08\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"qzxqzx\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"qzxqzx\"}"
+    },
+    {
+      "id": "r09",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r09\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"3 tasks\",\"objectCount\":2,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"execute 2 3 tasks\"}",
+      "port": "r09\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"3 tasks\",\"objectCount\":2,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"execute 2 3 tasks\"}"
+    },
+    {
+      "id": "r10",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r10\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"him\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"to\"],\"utterance\":\"to him\"}",
+      "port": "r10\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"him\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"to\"],\"utterance\":\"to him\"}"
+    },
+    {
+      "id": "r11",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r11\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"give\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"him\"],\"utterance\":\"give him\"}",
+      "port": "r11\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"give\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"him\"],\"utterance\":\"give him\"}"
+    },
+    {
+      "id": "r12",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r12\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"may\",\"claimShape\":\"FORBID\",\"residue\":[\"can\"],\"utterance\":\"can you go\"}",
+      "port": "r12\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"may\",\"claimShape\":\"FORBID\",\"residue\":[\"can\"],\"utterance\":\"can you go\"}"
+    },
+    {
+      "id": "r13",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r13\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"hello\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"me\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"hello me\"}",
+      "port": "r13\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"hello\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"me\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"hello me\"}"
+    },
+    {
+      "id": "r14",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r14\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"\",\"claimShape\":\"FORBID\",\"residue\":[],\"utterance\":\"you go\"}",
+      "port": "r14\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"\",\"claimShape\":\"FORBID\",\"residue\":[],\"utterance\":\"you go\"}"
+    },
+    {
+      "id": "r15",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r15\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"give\",\"verbState\":\"named\",\"objectKind\":\"book\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"the\",\"to\",\"her\",\"and\",\"run\"],\"utterance\":\"they give the book to her and run\"}",
+      "port": "r15\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"give\",\"verbState\":\"named\",\"objectKind\":\"book\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"the\",\"to\",\"her\",\"and\",\"run\"],\"utterance\":\"they give the book to her and run\"}"
+    },
+    {
+      "id": "r16",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r16\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"read\",\"verbState\":\"named\",\"objectKind\":\"b\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"a\"],\"utterance\":\"read a, b\"}",
+      "port": "r16\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"read\",\"verbState\":\"named\",\"objectKind\":\"b\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"a\"],\"utterance\":\"read a, b\"}"
+    },
+    {
+      "id": "r17",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r17\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"i'm\",\"verbState\":\"named\",\"objectKind\":\"reading\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"i'm reading\"}",
+      "port": "r17\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"i'm\",\"verbState\":\"named\",\"objectKind\":\"reading\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"i'm reading\"}"
+    },
+    {
+      "id": "r18",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r18\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"don't\",\"verbState\":\"named\",\"objectKind\":\"stop\",\"objectCount\":12,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"don't stop 12\"}",
+      "port": "r18\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"don't\",\"verbState\":\"named\",\"objectKind\":\"stop\",\"objectCount\":12,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"don't stop 12\"}"
+    },
+    {
+      "id": "r19",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r19\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"123\"],\"utterance\":\"123\"}",
+      "port": "r19\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"123\"],\"utterance\":\"123\"}"
+    },
+    {
+      "id": "r20",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r20\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"must\",\"claimShape\":\"\",\"residue\":[\"must\",\"can\"],\"utterance\":\"must can go\"}",
+      "port": "r20\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"must\",\"claimShape\":\"\",\"residue\":[\"must\",\"can\"],\"utterance\":\"must can go\"}"
+    },
+    {
+      "id": "r21",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r21\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"may\",\"claimShape\":\"\",\"residue\":[\"can\",\"must\"],\"utterance\":\"can must go\"}",
+      "port": "r21\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"may\",\"claimShape\":\"\",\"residue\":[\"can\",\"must\"],\"utterance\":\"can must go\"}"
+    },
+    {
+      "id": "r22",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r22\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"may\",\"claimShape\":\"FORBID\",\"residue\":[\"not\"],\"utterance\":\"you not go\"}",
+      "port": "r22\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"may\",\"claimShape\":\"FORBID\",\"residue\":[\"not\"],\"utterance\":\"you not go\"}"
+    },
+    {
+      "id": "r23",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r23\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"must\",\"claimShape\":\"\",\"residue\":[\"must\",\"not\"],\"utterance\":\"you must not go\"}",
+      "port": "r23\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"you\",\"modality\":\"must\",\"claimShape\":\"\",\"residue\":[\"must\",\"not\"],\"utterance\":\"you must not go\"}"
+    },
+    {
+      "id": "r24",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r24\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"FORBID\",\"residue\":[\"the\",\"a\",\"an\",\"my\",\"your\",\"his\",\"her\",\"their\",\"our\",\"some\",\"any\",\"this\",\"that\",\"these\",\"those\",\"each\",\"every\",\"more\"],\"utterance\":\"the a an my your his her their our some any this that these those each every more go\"}",
+      "port": "r24\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"FORBID\",\"residue\":[\"the\",\"a\",\"an\",\"my\",\"your\",\"his\",\"her\",\"their\",\"our\",\"some\",\"any\",\"this\",\"that\",\"these\",\"those\",\"each\",\"every\",\"more\"],\"utterance\":\"the a an my your his her their our some any this that these those each every more go\"}"
+    },
+    {
+      "id": "r25",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r25\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"FORBID\",\"residue\":[\"to\",\"for\",\"with\",\"from\",\"of\",\"in\",\"on\",\"at\",\"by\",\"into\",\"out\",\"about\"],\"utterance\":\"to for with from of in on at by into out about go\"}",
+      "port": "r25\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"FORBID\",\"residue\":[\"to\",\"for\",\"with\",\"from\",\"of\",\"in\",\"on\",\"at\",\"by\",\"into\",\"out\",\"about\"],\"utterance\":\"to for with from of in on at by into out about go\"}"
+    },
+    {
+      "id": "r26",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r26\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"she\",\"we\",\"they\",\"it\",\"him\",\"them\",\"us\"],\"utterance\":\"he she we they it him them us go\"}",
+      "port": "r26\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"she\",\"we\",\"they\",\"it\",\"him\",\"them\",\"us\"],\"utterance\":\"he she we they it him them us go\"}"
+    },
+    {
+      "id": "r27",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r27\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"WHEN\",\"residue\":[\"if\",\"when\",\"whenever\",\"while\",\"whilst\",\"because\",\"though\",\"although\",\"unless\",\"since\",\"whereas\",\"that\"],\"utterance\":\"if when whenever while whilst because though although unless since whereas that go\"}",
+      "port": "r27\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"WHEN\",\"residue\":[\"if\",\"when\",\"whenever\",\"while\",\"whilst\",\"because\",\"though\",\"although\",\"unless\",\"since\",\"whereas\",\"that\"],\"utterance\":\"if when whenever while whilst because though although unless since whereas that go\"}"
+    },
+    {
+      "id": "r28",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r28\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"someone\",\"somebody\",\"something\",\"anyone\",\"anybody\",\"anything\",\"everyone\",\"everybody\",\"everything\",\"nobody\",\"nothing\"],\"utterance\":\"someone somebody something anyone anybody anything everyone everybody everything nobody nothing go\"}",
+      "port": "r28\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"someone\",\"somebody\",\"something\",\"anyone\",\"anybody\",\"anything\",\"everyone\",\"everybody\",\"everything\",\"nobody\",\"nothing\"],\"utterance\":\"someone somebody something anyone anybody anything everyone everybody everything nobody nothing go\"}"
+    },
+    {
+      "id": "r29",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r29\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"may\",\"claimShape\":\"FORBID\",\"residue\":[\"yes\",\"no\",\"not\"],\"utterance\":\"yes no not go\"}",
+      "port": "r29\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"go\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"may\",\"claimShape\":\"FORBID\",\"residue\":[\"yes\",\"no\",\"not\"],\"utterance\":\"yes no not go\"}"
+    },
+    {
+      "id": "r30",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r30\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"run\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"and\",\"go\"],\"utterance\":\"they run and go\"}",
+      "port": "r30\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"run\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"and\",\"go\"],\"utterance\":\"they run and go\"}"
+    },
+    {
+      "id": "r31",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r31\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"task task\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"execute task task\"}",
+      "port": "r31\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"task task\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"execute task task\"}"
+    },
+    {
+      "id": "r32",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r32\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"tasks\",\"objectCount\":0,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"execute 0 tasks\"}",
+      "port": "r32\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"tasks\",\"objectCount\":0,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"execute 0 tasks\"}"
+    },
+    {
+      "id": "r33",
+      "kind": "R",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r33\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"record\",\"verbState\":\"attested\",\"objectKind\":\"fact\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"a\"],\"utterance\":\"record a fact\"}",
+      "port": "r33\tR\tparse\t{\"frameId\":\"frame:12:0\",\"tick\":12,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"record\",\"verbState\":\"attested\",\"objectKind\":\"fact\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"a\"],\"utterance\":\"record a fact\"}"
+    },
+    {
+      "id": "r34",
+      "kind": "R",
+      "op": "shapeBasis",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r34\tR\tshapeBasis\t\"cues:wisdom\"",
+      "port": "r34\tR\tshapeBasis\t\"cues:wisdom\""
+    },
+    {
+      "id": "r35",
+      "kind": "R",
+      "op": "shapeBasis",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r35\tR\tshapeBasis\t\"none\"",
+      "port": "r35\tR\tshapeBasis\t\"none\""
+    },
+    {
+      "id": "r36",
+      "kind": "R",
+      "op": "shapeBasis",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r36\tR\tshapeBasis\t\"none\"",
+      "port": "r36\tR\tshapeBasis\t\"none\""
+    },
+    {
+      "id": "r37",
+      "kind": "R",
+      "op": "shapeBasis",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r37\tR\tshapeBasis\t\"none\"",
+      "port": "r37\tR\tshapeBasis\t\"none\""
+    },
+    {
+      "id": "r38",
+      "kind": "R",
+      "op": "verbBasis",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r38\tR\tverbBasis\t\"baseline\"",
+      "port": "r38\tR\tverbBasis\t\"baseline\""
+    },
+    {
+      "id": "r39",
+      "kind": "R",
+      "op": "verbBasis",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r39\tR\tverbBasis\t\"lexicon:927\"",
+      "port": "r39\tR\tverbBasis\t\"lexicon:927\""
+    },
+    {
+      "id": "r40",
+      "kind": "R",
+      "op": "verbBasis",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r40\tR\tverbBasis\t\"unattested\"",
+      "port": "r40\tR\tverbBasis\t\"unattested\""
+    },
+    {
+      "id": "r41",
+      "kind": "R",
+      "op": "verbBasis",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r41\tR\tverbBasis\t\"none\"",
+      "port": "r41\tR\tverbBasis\t\"none\""
+    },
+    {
+      "id": "r42",
+      "kind": "R",
+      "op": "describe",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r42\tR\tdescribe\t\"hesper execute task x2 -> you [attested, REQUIRE]\"",
+      "port": "r42\tR\tdescribe\t\"hesper execute task x2 -> you [attested, REQUIRE]\""
+    },
+    {
+      "id": "r43",
+      "kind": "R",
+      "op": "describe",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r43\tR\tdescribe\t\"someone (no verb) [unknown]\"",
+      "port": "r43\tR\tdescribe\t\"someone (no verb) [unknown]\""
+    },
+    {
+      "id": "r44",
+      "kind": "R",
+      "op": "describe",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r44\tR\tdescribe\t\"hesper go x0 [named]\"",
+      "port": "r44\tR\tdescribe\t\"hesper go x0 [named]\""
+    },
+    {
+      "id": "r45",
+      "kind": "R",
+      "op": "describe",
+      "lib": "real",
+      "exact": true,
+      "oracle": "r45\tR\tdescribe\t\"hesper go [named]\"",
+      "port": "r45\tR\tdescribe\t\"hesper go [named]\""
+    },
+    {
+      "id": "f01",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f01\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"alpha\",\"verbState\":\"named\",\"objectKind\":\"beta\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"A\",\"residue\":[],\"utterance\":\"alpha beta\"}",
+      "port": "f01\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"alpha\",\"verbState\":\"named\",\"objectKind\":\"beta\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"A\",\"residue\":[],\"utterance\":\"alpha beta\"}"
+    },
+    {
+      "id": "f02",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f02\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"top\",\"verbState\":\"named\",\"objectKind\":\"high rival near\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"TOP\",\"residue\":[],\"utterance\":\"top high rival near\"}",
+      "port": "f02\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"top\",\"verbState\":\"named\",\"objectKind\":\"high rival near\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"TOP\",\"residue\":[],\"utterance\":\"top high rival near\"}"
+    },
+    {
+      "id": "f03",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f03\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"alpha\",\"verbState\":\"named\",\"objectKind\":\"beta gamma delta\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"alpha beta gamma delta\"}",
+      "port": "f03\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"alpha\",\"verbState\":\"named\",\"objectKind\":\"beta gamma delta\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"alpha beta gamma delta\"}"
+    },
+    {
+      "id": "f04",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f04\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"solo\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"solo\"}",
+      "port": "f04\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"solo\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"solo\"}"
+    },
+    {
+      "id": "f05",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f05\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"tiny\",\"verbState\":\"unknown\",\"objectKind\":\"small\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"tiny small\"}",
+      "port": "f05\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"tiny\",\"verbState\":\"unknown\",\"objectKind\":\"small\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"tiny small\"}"
+    },
+    {
+      "id": "f06",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f06\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"tieone\",\"verbState\":\"unknown\",\"objectKind\":\"tietwo tiea tieb\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"tieone tietwo tiea tieb\"}",
+      "port": "f06\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"tieone\",\"verbState\":\"unknown\",\"objectKind\":\"tietwo tiea tieb\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"tieone tietwo tiea tieb\"}"
+    },
+    {
+      "id": "f07",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f07\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"dup\",\"verbState\":\"named\",\"objectKind\":\"dup\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"DUP\",\"residue\":[],\"utterance\":\"dup dup\"}",
+      "port": "f07\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"dup\",\"verbState\":\"named\",\"objectKind\":\"dup\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"DUP\",\"residue\":[],\"utterance\":\"dup dup\"}"
+    },
+    {
+      "id": "f08",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f08\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"alpha beta\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"A\",\"residue\":[],\"utterance\":\"execute alpha beta\"}",
+      "port": "f08\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"alpha beta\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"A\",\"residue\":[],\"utterance\":\"execute alpha beta\"}"
+    },
+    {
+      "id": "f09",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f09\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"frame\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"frame\"}",
+      "port": "f09\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"frame\",\"verbState\":\"named\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"frame\"}"
+    },
+    {
+      "id": "f10",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f10\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"qzxqzx\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"qzxqzx\"}",
+      "port": "f10\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"qzxqzx\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"qzxqzx\"}"
+    },
+    {
+      "id": "f11",
+      "kind": "F",
+      "op": "parse",
+      "lib": "empty",
+      "exact": true,
+      "oracle": "f11\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"dup\",\"verbState\":\"unknown\",\"objectKind\":\"dup\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"dup dup\"}",
+      "port": "f11\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"dup\",\"verbState\":\"unknown\",\"objectKind\":\"dup\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"dup dup\"}"
+    },
+    {
+      "id": "f12",
+      "kind": "F",
+      "op": "shapeBasis",
+      "lib": "empty",
+      "exact": true,
+      "oracle": "f12\tF\tshapeBasis\t\"none\"",
+      "port": "f12\tF\tshapeBasis\t\"none\""
+    },
+    {
+      "id": "f13",
+      "kind": "F",
+      "op": "shapeBasis",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f13\tF\tshapeBasis\t\"cues:dup\"",
+      "port": "f13\tF\tshapeBasis\t\"cues:dup\""
+    },
+    {
+      "id": "f14",
+      "kind": "F",
+      "op": "shapeBasis",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f14\tF\tshapeBasis\t\"cues:alpha,beta\"",
+      "port": "f14\tF\tshapeBasis\t\"cues:alpha,beta\""
+    },
+    {
+      "id": "f15",
+      "kind": "F",
+      "op": "verbBasis",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f15\tF\tverbBasis\t\"lexicon:3\"",
+      "port": "f15\tF\tverbBasis\t\"lexicon:3\""
+    },
+    {
+      "id": "f16",
+      "kind": "F",
+      "op": "verbBasis",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f16\tF\tverbBasis\t\"lexicon:7\"",
+      "port": "f16\tF\tverbBasis\t\"lexicon:7\""
+    },
+    {
+      "id": "f17",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f17\tF\tparse\t{\"frameId\":\"frame:2:0\",\"tick\":2,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}",
+      "port": "f17\tF\tparse\t{\"frameId\":\"frame:2:0\",\"tick\":2,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}"
+    },
+    {
+      "id": "f18",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f18\tF\tparse\t{\"frameId\":\"frame:0:0\",\"tick\":0,\"source\":\"chat\",\"actor\":\"\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}",
+      "port": "f18\tF\tparse\t{\"frameId\":\"frame:0:0\",\"tick\":0,\"source\":\"chat\",\"actor\":\"\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}"
+    },
+    {
+      "id": "f19",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f19\tF\tparse\t{\"frameId\":\"frame:4294967295:4294967295\",\"tick\":4294967295,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}",
+      "port": "f19\tF\tparse\t{\"frameId\":\"frame:4294967295:4294967295\",\"tick\":4294967295,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}"
+    },
+    {
+      "id": "f20",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f20\tF\tparse\t{\"frameId\":\"frame:0:5\",\"tick\":0,\"source\":\"reset\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"execute\"}",
+      "port": "f20\tF\tparse\t{\"frameId\":\"frame:0:5\",\"tick\":0,\"source\":\"reset\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[],\"utterance\":\"execute\"}"
+    },
+    {
+      "id": "f21",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f21\tF\tparse\t{\"frameId\":\"frame:-1:-2\",\"tick\":-1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}",
+      "port": "f21\tF\tparse\t{\"frameId\":\"frame:-1:-2\",\"tick\":-1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}"
+    },
+    {
+      "id": "f22",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f22\tF\tparse\t{\"frameId\":\"frame:3:4\",\"tick\":3,\"source\":\"\",\"actor\":\"\",\"verb\":\"dup\",\"verbState\":\"named\",\"objectKind\":\"dup\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"DUP\",\"residue\":[],\"utterance\":\"dup dup\"}",
+      "port": "f22\tF\tparse\t{\"frameId\":\"frame:3:4\",\"tick\":3,\"source\":\"\",\"actor\":\"\",\"verb\":\"dup\",\"verbState\":\"named\",\"objectKind\":\"dup\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"DUP\",\"residue\":[],\"utterance\":\"dup dup\"}"
+    },
+    {
+      "id": "f23",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f23\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}",
+      "port": "f23\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"\",\"verbState\":\"unknown\",\"objectKind\":\"\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":[],\"residue\":\"\"}"
+    },
+    {
+      "id": "f24",
+      "kind": "F",
+      "op": "parse",
+      "lib": "real",
+      "exact": true,
+      "oracle": "f24\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"tasks\",\"objectCount\":2,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"002\"],\"utterance\":\"execute 002 tasks\"}",
+      "port": "f24\tF\tparse\t{\"frameId\":\"frame:1:1\",\"tick\":1,\"source\":\"chat\",\"actor\":\"hesper\",\"verb\":\"execute\",\"verbState\":\"attested\",\"objectKind\":\"tasks\",\"objectCount\":2,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"\",\"residue\":[\"002\"],\"utterance\":\"execute 002 tasks\"}"
+    },
+    {
+      "id": "f25",
+      "kind": "F",
+      "op": "parse",
+      "lib": "fixture",
+      "exact": true,
+      "oracle": "f25\tF\tparse\t{\"frameId\":\"frame:0:0\",\"tick\":0,\"source\":\"reset\",\"actor\":\"hesper\",\"verb\":\"alpha\",\"verbState\":\"named\",\"objectKind\":\"beta\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"A\",\"residue\":[],\"utterance\":\"alpha beta\"}",
+      "port": "f25\tF\tparse\t{\"frameId\":\"frame:0:0\",\"tick\":0,\"source\":\"reset\",\"actor\":\"hesper\",\"verb\":\"alpha\",\"verbState\":\"named\",\"objectKind\":\"beta\",\"objectCount\":null,\"recipient\":\"\",\"modality\":\"\",\"claimShape\":\"A\",\"residue\":[],\"utterance\":\"alpha beta\"}"
+    }
+  ]
+}

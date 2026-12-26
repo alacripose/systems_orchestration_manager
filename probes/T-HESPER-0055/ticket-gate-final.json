@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 107,
+  "files_walked": 1,
+  "prose_strings": 68,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 1,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 4",
+      "text": "Status: final. Opened 2026-12-26 by Hesper (she/her). Project: systems"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 5,
+      "rule": "no-semicolon",
+      "text": "Ticket first through door prove-write: opening digest blake3:ea42aedd4"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 5,
+      "rule": "sentence-budget 29",
+      "text": "Registers read under this ticket: contract blake3:ac4a8497980eeeb4cd27"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 5,
+      "rule": "sentence-budget 19",
+      "text": "Fixed list read list-residents-src receipt digest blake3:af7a15581fcd1"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "@"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "4414"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "451"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "6250"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 11,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0054 at 71930ec8: fram"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 26",
+      "text": "Same proof shape: old module unmodified on carrier, Blood port, same c"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 12,
+      "rule": "paragraph-budget 7",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0054 at 71930ec8: fram"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 14,
+      "rule": "sentence-budget 56",
+      "text": "read contract, language, own AGENTS and frame.mjs through door, compar"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 14,
+      "rule": "read-aloud: spacing",
+      "text": "' ,'"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "code; lane code; tree code through door for blood/frame, build/hesper-"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 15,
+      "rule": "sentence-budget 21",
+      "text": "code; lane code; tree code through door for blood/frame, build/hesper-"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0055/ticket-final-body.md",
+      "line": 15,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    }
+  ]
+}
