@@ -1,0 +1,11 @@
+{
+  "appended_line": "Branch: `rook/hypergrill-1-2` at head `69a5253a6161fb3c8a7354060e257bfee931b082`.\n",
+  "changes": "code ticks around the project name and semicolons changed to commas or periods",
+  "new_bytes": 1873,
+  "new_digest": "blake3:83a2e1433de93d346e48ddbe04ea9d4bfe3ca995f6a46c5b1b36653829bc8132",
+  "original_bytes": 1788,
+  "original_digest": "blake3:58b4c0bc98e22e4e08f64aa7489fe0ce05911f40d88633b7c623508ccfaf81bd",
+  "rook_path": "tickets/T-ROOK-0001.md",
+  "ticket": "T-RUAN-0112",
+  "words_equal_except_new_line": true
+}

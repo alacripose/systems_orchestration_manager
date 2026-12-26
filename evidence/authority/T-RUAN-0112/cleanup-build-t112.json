@@ -1,0 +1,15 @@
+{
+  "cleanup_ticket": "T-RUAN-0114",
+  "deleted": 0,
+  "earlier_rows": 27,
+  "remove_when_space_needs_it": 6,
+  "rows": 28,
+  "shared_rows": 1,
+  "shared_target": {
+    "bytes": 7571456,
+    "digest": "blake3:d207eaa8464491259fde2e072ba52a3d2a41189d2865161732eb2200fcfb7975",
+    "exists": true,
+    "path": "F:/agent_god_build/targets/office/release/devkit-example.exe"
+  },
+  "ticket": "T-RUAN-0112"
+}

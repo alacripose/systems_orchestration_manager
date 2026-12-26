@@ -1,0 +1,82 @@
+{
+  "cleanup": {
+    "cleanup_ticket": "T-RUAN-0114",
+    "deleted": 0,
+    "earlier_rows": 27,
+    "remove_when_space_needs_it": 6,
+    "rows": 28,
+    "shared_rows": 1,
+    "shared_target": {
+      "bytes": 7571456,
+      "digest": "blake3:d207eaa8464491259fde2e072ba52a3d2a41189d2865161732eb2200fcfb7975",
+      "exists": true,
+      "path": "F:/agent_god_build/targets/office/release/devkit-example.exe"
+    },
+    "ticket": "T-RUAN-0112"
+  },
+  "rook": {
+    "appended_line": "Branch: `rook/hypergrill-1-2` at head `69a5253a6161fb3c8a7354060e257bfee931b082`.\n",
+    "changes": "code ticks around the project name and semicolons changed to commas or periods",
+    "new_bytes": 1873,
+    "new_digest": "blake3:83a2e1433de93d346e48ddbe04ea9d4bfe3ca995f6a46c5b1b36653829bc8132",
+    "original_bytes": 1788,
+    "original_digest": "blake3:58b4c0bc98e22e4e08f64aa7489fe0ce05911f40d88633b7c623508ccfaf81bd",
+    "rook_path": "tickets/T-ROOK-0001.md",
+    "ticket": "T-RUAN-0112",
+    "words_equal_except_new_line": true
+  },
+  "rows": [
+    {
+      "name": "T-RUAN-0113",
+      "rows": [
+        {
+          "bytes": 1559,
+          "digest": "blake3:10676e5b095a76404df08a93a3073d546599addafa1eb8fda283252a9d654ff9",
+          "match": true,
+          "path": "probes/T-RUAN-0112/T-RUAN-0113.md"
+        },
+        {
+          "bytes": 1559,
+          "digest": "blake3:10676e5b095a76404df08a93a3073d546599addafa1eb8fda283252a9d654ff9",
+          "match": true,
+          "path": "probes/T-RUAN-0112/gate-stage/T-RUAN-0113.md"
+        }
+      ]
+    },
+    {
+      "name": "T-RUAN-0114",
+      "rows": [
+        {
+          "bytes": 7108,
+          "digest": "blake3:43490682b8f2057f9fcb31d398e1ee340b76a32814e4f737d3be5b3b59393d5b",
+          "match": true,
+          "path": "probes/T-RUAN-0112/T-RUAN-0114.md"
+        },
+        {
+          "bytes": 7108,
+          "digest": "blake3:43490682b8f2057f9fcb31d398e1ee340b76a32814e4f737d3be5b3b59393d5b",
+          "match": true,
+          "path": "probes/T-RUAN-0112/gate-stage/T-RUAN-0114.md"
+        }
+      ]
+    },
+    {
+      "name": "T-ROOK-0001",
+      "rows": [
+        {
+          "bytes": 1873,
+          "digest": "blake3:83a2e1433de93d346e48ddbe04ea9d4bfe3ca995f6a46c5b1b36653829bc8132",
+          "match": true,
+          "path": "probes/T-RUAN-0112/T-ROOK-0001.md"
+        },
+        {
+          "bytes": 1873,
+          "digest": "blake3:83a2e1433de93d346e48ddbe04ea9d4bfe3ca995f6a46c5b1b36653829bc8132",
+          "match": true,
+          "path": "probes/T-RUAN-0112/gate-stage/T-ROOK-0001.md"
+        }
+      ]
+    }
+  ],
+  "ticket": "T-RUAN-0112"
+}
