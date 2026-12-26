@@ -1,0 +1,15 @@
+{
+  "head": "93226e5d85d2191425559d0a093e3db754151b5a",
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "staged": 2,
+  "held": true,
+  "code": "commit-carried",
+  "message": "Refresh the candidate digest in the real scope programs register and pin the permit list before and after.",
+  "stdout_digest": "blake3:23945f60be6d991400a4fd49abe1ee9be19fe50b161e18493c823301831cf07a",
+  "proof_digest": "717ea265471de9c5be420381ea0417aa5a1640b02b99ced10faf41a8e18fe35e",
+  "files": [
+    "probes/T-RUAN-0087/gate-stage/T-RUAN-0087.md",
+    "tickets/T-RUAN-0087.md"
+  ]
+}
