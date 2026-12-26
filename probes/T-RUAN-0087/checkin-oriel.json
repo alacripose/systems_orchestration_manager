@@ -1,0 +1,10 @@
+{
+  "ticket": "T-RUAN-0087",
+  "route": "lifestream",
+  "to": "oriel",
+  "as": "ruan",
+  "say": "T-RUAN-0087 check-in: candidate digest refreshed in the real row file, permit pins match, gate pass, commit and push next.",
+  "held": false,
+  "refusal": "lifestream-not-answering",
+  "detail": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)"
+}

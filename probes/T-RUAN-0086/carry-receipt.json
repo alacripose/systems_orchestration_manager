@@ -1,0 +1,37 @@
+{
+  "branch_lane": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0085",
+  "branch_only_after": [],
+  "branch_receipts_after": [
+    "authority-row-receipt.json",
+    "checkin-marlowe.json",
+    "checkin-oriel.json",
+    "commit-receipt-85.json",
+    "control-argv-count-receipt.json",
+    "gate-receipt.json",
+    "push-receipt-85.json"
+  ],
+  "branch_receipts_before": [
+    "authority-row-receipt.json",
+    "checkin-marlowe.json",
+    "checkin-oriel.json",
+    "control-argv-count-receipt.json",
+    "gate-receipt.json"
+  ],
+  "bytes_equal": true,
+  "copied": [
+    "commit-receipt-85.json",
+    "push-receipt-85.json"
+  ],
+  "copy_method": "door script carry_t85_receipts.py",
+  "office_lane": "probes/T-RUAN-0085",
+  "office_only_after": [],
+  "office_receipts": [
+    "authority-row-receipt.json",
+    "checkin-marlowe.json",
+    "checkin-oriel.json",
+    "commit-receipt-85.json",
+    "control-argv-count-receipt.json",
+    "gate-receipt.json",
+    "push-receipt-85.json"
+  ]
+}
