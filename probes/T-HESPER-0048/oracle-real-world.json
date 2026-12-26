@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/real-world-input.txt",
+      "host": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0048\\real-world-input.txt"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0048\\oracle-wrap.py|blake3:b90f09ba7b8a7511ef62520ec7eb9f141fb61341023faa33b4a92c504b2a2a26|T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0048\\\\oracle-wrap.py|blake3:b90f09ba7b8a7511ef62520ec7eb9f141fb61341023faa33b4a92c504b2a2a26|T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"dd40f313d8039dd6e51f51ef280ea49e7596f21688d530f44f5669c1ef49b40c\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"c80eb3bd69c330ea5537a26b5ff030bb04b2f4f3a68e02a0272fb9bd30c9123b714f873bca8ae659a12692d9870cae62ed7db83b005fb87c312dcf2e8b004800\",\n    \"4aba97152a83c5cdc48ed180dd1c50a8d5595b884dca146a63f204e72d340a278df832eeb24dd5126a4705dc8260e83707a6f546b7e8fa5fc70ca7bdfbc9e209\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "dd40f313d8039dd6e51f51ef280ea49e7596f21688d530f44f5669c1ef49b40c signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0048\\oracle-wrap.py",
+  "script_digest": "blake3:b90f09ba7b8a7511ef62520ec7eb9f141fb61341023faa33b4a92c504b2a2a26",
+  "seconds": 1.537,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "1\trecipesFor\tR\t23:4:false:110x1;23:4:false:144x1;23:4:false:123x1;23:4:false:133x1\n2\trecipesFor\tR\t269:4:false:762x1,807x1;269:4:false:763x1,807x1\n3\tcraftableNow\tR\t23:4:false:110x1\n4\tcraftable\tR\ttrue\n5\tcraftable\tR\tfalse\n6\tblockFor\tR\t13\n7\tname\tR\toak_planks\n8\titem\tR\t23\n",
+  "stdout_digest": "blake3:498c46f7b22d61ccd6dc63fcabf6fc124cb16db9957ca1a368e9353d64ff55f7",
+  "ticket": "T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

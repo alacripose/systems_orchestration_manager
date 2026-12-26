@@ -1,0 +1,6797 @@
+# RecipeIndex mcData export surface: R real minecraft-data 1.20.1, F fixture
+I	R	0	air
+I	R	1	stone
+I	R	2	granite
+I	R	3	polished_granite
+I	R	4	diorite
+I	R	5	polished_diorite
+I	R	6	andesite
+I	R	7	polished_andesite
+I	R	8	deepslate
+I	R	9	cobbled_deepslate
+I	R	10	polished_deepslate
+I	R	11	calcite
+I	R	12	tuff
+I	R	13	dripstone_block
+I	R	14	grass_block
+I	R	15	dirt
+I	R	16	coarse_dirt
+I	R	17	podzol
+I	R	18	rooted_dirt
+I	R	19	mud
+I	R	20	crimson_nylium
+I	R	21	warped_nylium
+I	R	22	cobblestone
+I	R	23	oak_planks
+I	R	24	spruce_planks
+I	R	25	birch_planks
+I	R	26	jungle_planks
+I	R	27	acacia_planks
+I	R	28	cherry_planks
+I	R	29	dark_oak_planks
+I	R	30	mangrove_planks
+I	R	31	bamboo_planks
+I	R	32	crimson_planks
+I	R	33	warped_planks
+I	R	34	bamboo_mosaic
+I	R	35	oak_sapling
+I	R	36	spruce_sapling
+I	R	37	birch_sapling
+I	R	38	jungle_sapling
+I	R	39	acacia_sapling
+I	R	40	cherry_sapling
+I	R	41	dark_oak_sapling
+I	R	42	mangrove_propagule
+I	R	43	bedrock
+I	R	44	sand
+I	R	45	suspicious_sand
+I	R	46	suspicious_gravel
+I	R	47	red_sand
+I	R	48	gravel
+I	R	49	coal_ore
+I	R	50	deepslate_coal_ore
+I	R	51	iron_ore
+I	R	52	deepslate_iron_ore
+I	R	53	copper_ore
+I	R	54	deepslate_copper_ore
+I	R	55	gold_ore
+I	R	56	deepslate_gold_ore
+I	R	57	redstone_ore
+I	R	58	deepslate_redstone_ore
+I	R	59	emerald_ore
+I	R	60	deepslate_emerald_ore
+I	R	61	lapis_ore
+I	R	62	deepslate_lapis_ore
+I	R	63	diamond_ore
+I	R	64	deepslate_diamond_ore
+I	R	65	nether_gold_ore
+I	R	66	nether_quartz_ore
+I	R	67	ancient_debris
+I	R	68	coal_block
+I	R	69	raw_iron_block
+I	R	70	raw_copper_block
+I	R	71	raw_gold_block
+I	R	72	amethyst_block
+I	R	73	budding_amethyst
+I	R	74	iron_block
+I	R	75	copper_block
+I	R	76	gold_block
+I	R	77	diamond_block
+I	R	78	netherite_block
+I	R	79	exposed_copper
+I	R	80	weathered_copper
+I	R	81	oxidized_copper
+I	R	82	cut_copper
+I	R	83	exposed_cut_copper
+I	R	84	weathered_cut_copper
+I	R	85	oxidized_cut_copper
+I	R	86	cut_copper_stairs
+I	R	87	exposed_cut_copper_stairs
+I	R	88	weathered_cut_copper_stairs
+I	R	89	oxidized_cut_copper_stairs
+I	R	90	cut_copper_slab
+I	R	91	exposed_cut_copper_slab
+I	R	92	weathered_cut_copper_slab
+I	R	93	oxidized_cut_copper_slab
+I	R	94	waxed_copper_block
+I	R	95	waxed_exposed_copper
+I	R	96	waxed_weathered_copper
+I	R	97	waxed_oxidized_copper
+I	R	98	waxed_cut_copper
+I	R	99	waxed_exposed_cut_copper
+I	R	100	waxed_weathered_cut_copper
+I	R	101	waxed_oxidized_cut_copper
+I	R	102	waxed_cut_copper_stairs
+I	R	103	waxed_exposed_cut_copper_stairs
+I	R	104	waxed_weathered_cut_copper_stairs
+I	R	105	waxed_oxidized_cut_copper_stairs
+I	R	106	waxed_cut_copper_slab
+I	R	107	waxed_exposed_cut_copper_slab
+I	R	108	waxed_weathered_cut_copper_slab
+I	R	109	waxed_oxidized_cut_copper_slab
+I	R	110	oak_log
+I	R	111	spruce_log
+I	R	112	birch_log
+I	R	113	jungle_log
+I	R	114	acacia_log
+I	R	115	cherry_log
+I	R	116	dark_oak_log
+I	R	117	mangrove_log
+I	R	118	mangrove_roots
+I	R	119	muddy_mangrove_roots
+I	R	120	crimson_stem
+I	R	121	warped_stem
+I	R	122	bamboo_block
+I	R	123	stripped_oak_log
+I	R	124	stripped_spruce_log
+I	R	125	stripped_birch_log
+I	R	126	stripped_jungle_log
+I	R	127	stripped_acacia_log
+I	R	128	stripped_cherry_log
+I	R	129	stripped_dark_oak_log
+I	R	130	stripped_mangrove_log
+I	R	131	stripped_crimson_stem
+I	R	132	stripped_warped_stem
+I	R	133	stripped_oak_wood
+I	R	134	stripped_spruce_wood
+I	R	135	stripped_birch_wood
+I	R	136	stripped_jungle_wood
+I	R	137	stripped_acacia_wood
+I	R	138	stripped_cherry_wood
+I	R	139	stripped_dark_oak_wood
+I	R	140	stripped_mangrove_wood
+I	R	141	stripped_crimson_hyphae
+I	R	142	stripped_warped_hyphae
+I	R	143	stripped_bamboo_block
+I	R	144	oak_wood
+I	R	145	spruce_wood
+I	R	146	birch_wood
+I	R	147	jungle_wood
+I	R	148	acacia_wood
+I	R	149	cherry_wood
+I	R	150	dark_oak_wood
+I	R	151	mangrove_wood
+I	R	152	crimson_hyphae
+I	R	153	warped_hyphae
+I	R	154	oak_leaves
+I	R	155	spruce_leaves
+I	R	156	birch_leaves
+I	R	157	jungle_leaves
+I	R	158	acacia_leaves
+I	R	159	cherry_leaves
+I	R	160	dark_oak_leaves
+I	R	161	mangrove_leaves
+I	R	162	azalea_leaves
+I	R	163	flowering_azalea_leaves
+I	R	164	sponge
+I	R	165	wet_sponge
+I	R	166	glass
+I	R	167	tinted_glass
+I	R	168	lapis_block
+I	R	169	sandstone
+I	R	170	chiseled_sandstone
+I	R	171	cut_sandstone
+I	R	172	cobweb
+I	R	173	grass
+I	R	174	fern
+I	R	175	azalea
+I	R	176	flowering_azalea
+I	R	177	dead_bush
+I	R	178	seagrass
+I	R	179	sea_pickle
+I	R	180	white_wool
+I	R	181	orange_wool
+I	R	182	magenta_wool
+I	R	183	light_blue_wool
+I	R	184	yellow_wool
+I	R	185	lime_wool
+I	R	186	pink_wool
+I	R	187	gray_wool
+I	R	188	light_gray_wool
+I	R	189	cyan_wool
+I	R	190	purple_wool
+I	R	191	blue_wool
+I	R	192	brown_wool
+I	R	193	green_wool
+I	R	194	red_wool
+I	R	195	black_wool
+I	R	196	dandelion
+I	R	197	poppy
+I	R	198	blue_orchid
+I	R	199	allium
+I	R	200	azure_bluet
+I	R	201	red_tulip
+I	R	202	orange_tulip
+I	R	203	white_tulip
+I	R	204	pink_tulip
+I	R	205	oxeye_daisy
+I	R	206	cornflower
+I	R	207	lily_of_the_valley
+I	R	208	wither_rose
+I	R	209	torchflower
+I	R	210	pitcher_plant
+I	R	211	spore_blossom
+I	R	212	brown_mushroom
+I	R	213	red_mushroom
+I	R	214	crimson_fungus
+I	R	215	warped_fungus
+I	R	216	crimson_roots
+I	R	217	warped_roots
+I	R	218	nether_sprouts
+I	R	219	weeping_vines
+I	R	220	twisting_vines
+I	R	221	sugar_cane
+I	R	222	kelp
+I	R	223	moss_carpet
+I	R	224	pink_petals
+I	R	225	moss_block
+I	R	226	hanging_roots
+I	R	227	big_dripleaf
+I	R	228	small_dripleaf
+I	R	229	bamboo
+I	R	230	oak_slab
+I	R	231	spruce_slab
+I	R	232	birch_slab
+I	R	233	jungle_slab
+I	R	234	acacia_slab
+I	R	235	cherry_slab
+I	R	236	dark_oak_slab
+I	R	237	mangrove_slab
+I	R	238	bamboo_slab
+I	R	239	bamboo_mosaic_slab
+I	R	240	crimson_slab
+I	R	241	warped_slab
+I	R	242	stone_slab
+I	R	243	smooth_stone_slab
+I	R	244	sandstone_slab
+I	R	245	cut_sandstone_slab
+I	R	246	petrified_oak_slab
+I	R	247	cobblestone_slab
+I	R	248	brick_slab
+I	R	249	stone_brick_slab
+I	R	250	mud_brick_slab
+I	R	251	nether_brick_slab
+I	R	252	quartz_slab
+I	R	253	red_sandstone_slab
+I	R	254	cut_red_sandstone_slab
+I	R	255	purpur_slab
+I	R	256	prismarine_slab
+I	R	257	prismarine_brick_slab
+I	R	258	dark_prismarine_slab
+I	R	259	smooth_quartz
+I	R	260	smooth_red_sandstone
+I	R	261	smooth_sandstone
+I	R	262	smooth_stone
+I	R	263	bricks
+I	R	264	bookshelf
+I	R	265	chiseled_bookshelf
+I	R	266	decorated_pot
+I	R	267	mossy_cobblestone
+I	R	268	obsidian
+I	R	269	torch
+I	R	270	end_rod
+I	R	271	chorus_plant
+I	R	272	chorus_flower
+I	R	273	purpur_block
+I	R	274	purpur_pillar
+I	R	275	purpur_stairs
+I	R	276	spawner
+I	R	277	chest
+I	R	278	crafting_table
+I	R	279	farmland
+I	R	280	furnace
+I	R	281	ladder
+I	R	282	cobblestone_stairs
+I	R	283	snow
+I	R	284	ice
+I	R	285	snow_block
+I	R	286	cactus
+I	R	287	clay
+I	R	288	jukebox
+I	R	289	oak_fence
+I	R	290	spruce_fence
+I	R	291	birch_fence
+I	R	292	jungle_fence
+I	R	293	acacia_fence
+I	R	294	cherry_fence
+I	R	295	dark_oak_fence
+I	R	296	mangrove_fence
+I	R	297	bamboo_fence
+I	R	298	crimson_fence
+I	R	299	warped_fence
+I	R	300	pumpkin
+I	R	301	carved_pumpkin
+I	R	302	jack_o_lantern
+I	R	303	netherrack
+I	R	304	soul_sand
+I	R	305	soul_soil
+I	R	306	basalt
+I	R	307	polished_basalt
+I	R	308	smooth_basalt
+I	R	309	soul_torch
+I	R	310	glowstone
+I	R	311	infested_stone
+I	R	312	infested_cobblestone
+I	R	313	infested_stone_bricks
+I	R	314	infested_mossy_stone_bricks
+I	R	315	infested_cracked_stone_bricks
+I	R	316	infested_chiseled_stone_bricks
+I	R	317	infested_deepslate
+I	R	318	stone_bricks
+I	R	319	mossy_stone_bricks
+I	R	320	cracked_stone_bricks
+I	R	321	chiseled_stone_bricks
+I	R	322	packed_mud
+I	R	323	mud_bricks
+I	R	324	deepslate_bricks
+I	R	325	cracked_deepslate_bricks
+I	R	326	deepslate_tiles
+I	R	327	cracked_deepslate_tiles
+I	R	328	chiseled_deepslate
+I	R	329	reinforced_deepslate
+I	R	330	brown_mushroom_block
+I	R	331	red_mushroom_block
+I	R	332	mushroom_stem
+I	R	333	iron_bars
+I	R	334	chain
+I	R	335	glass_pane
+I	R	336	melon
+I	R	337	vine
+I	R	338	glow_lichen
+I	R	339	brick_stairs
+I	R	340	stone_brick_stairs
+I	R	341	mud_brick_stairs
+I	R	342	mycelium
+I	R	343	lily_pad
+I	R	344	nether_bricks
+I	R	345	cracked_nether_bricks
+I	R	346	chiseled_nether_bricks
+I	R	347	nether_brick_fence
+I	R	348	nether_brick_stairs
+I	R	349	sculk
+I	R	350	sculk_vein
+I	R	351	sculk_catalyst
+I	R	352	sculk_shrieker
+I	R	353	enchanting_table
+I	R	354	end_portal_frame
+I	R	355	end_stone
+I	R	356	end_stone_bricks
+I	R	357	dragon_egg
+I	R	358	sandstone_stairs
+I	R	359	ender_chest
+I	R	360	emerald_block
+I	R	361	oak_stairs
+I	R	362	spruce_stairs
+I	R	363	birch_stairs
+I	R	364	jungle_stairs
+I	R	365	acacia_stairs
+I	R	366	cherry_stairs
+I	R	367	dark_oak_stairs
+I	R	368	mangrove_stairs
+I	R	369	bamboo_stairs
+I	R	370	bamboo_mosaic_stairs
+I	R	371	crimson_stairs
+I	R	372	warped_stairs
+I	R	373	command_block
+I	R	374	beacon
+I	R	375	cobblestone_wall
+I	R	376	mossy_cobblestone_wall
+I	R	377	brick_wall
+I	R	378	prismarine_wall
+I	R	379	red_sandstone_wall
+I	R	380	mossy_stone_brick_wall
+I	R	381	granite_wall
+I	R	382	stone_brick_wall
+I	R	383	mud_brick_wall
+I	R	384	nether_brick_wall
+I	R	385	andesite_wall
+I	R	386	red_nether_brick_wall
+I	R	387	sandstone_wall
+I	R	388	end_stone_brick_wall
+I	R	389	diorite_wall
+I	R	390	blackstone_wall
+I	R	391	polished_blackstone_wall
+I	R	392	polished_blackstone_brick_wall
+I	R	393	cobbled_deepslate_wall
+I	R	394	polished_deepslate_wall
+I	R	395	deepslate_brick_wall
+I	R	396	deepslate_tile_wall
+I	R	397	anvil
+I	R	398	chipped_anvil
+I	R	399	damaged_anvil
+I	R	400	chiseled_quartz_block
+I	R	401	quartz_block
+I	R	402	quartz_bricks
+I	R	403	quartz_pillar
+I	R	404	quartz_stairs
+I	R	405	white_terracotta
+I	R	406	orange_terracotta
+I	R	407	magenta_terracotta
+I	R	408	light_blue_terracotta
+I	R	409	yellow_terracotta
+I	R	410	lime_terracotta
+I	R	411	pink_terracotta
+I	R	412	gray_terracotta
+I	R	413	light_gray_terracotta
+I	R	414	cyan_terracotta
+I	R	415	purple_terracotta
+I	R	416	blue_terracotta
+I	R	417	brown_terracotta
+I	R	418	green_terracotta
+I	R	419	red_terracotta
+I	R	420	black_terracotta
+I	R	421	barrier
+I	R	422	light
+I	R	423	hay_block
+I	R	424	white_carpet
+I	R	425	orange_carpet
+I	R	426	magenta_carpet
+I	R	427	light_blue_carpet
+I	R	428	yellow_carpet
+I	R	429	lime_carpet
+I	R	430	pink_carpet
+I	R	431	gray_carpet
+I	R	432	light_gray_carpet
+I	R	433	cyan_carpet
+I	R	434	purple_carpet
+I	R	435	blue_carpet
+I	R	436	brown_carpet
+I	R	437	green_carpet
+I	R	438	red_carpet
+I	R	439	black_carpet
+I	R	440	terracotta
+I	R	441	packed_ice
+I	R	442	dirt_path
+I	R	443	sunflower
+I	R	444	lilac
+I	R	445	rose_bush
+I	R	446	peony
+I	R	447	tall_grass
+I	R	448	large_fern
+I	R	449	white_stained_glass
+I	R	450	orange_stained_glass
+I	R	451	magenta_stained_glass
+I	R	452	light_blue_stained_glass
+I	R	453	yellow_stained_glass
+I	R	454	lime_stained_glass
+I	R	455	pink_stained_glass
+I	R	456	gray_stained_glass
+I	R	457	light_gray_stained_glass
+I	R	458	cyan_stained_glass
+I	R	459	purple_stained_glass
+I	R	460	blue_stained_glass
+I	R	461	brown_stained_glass
+I	R	462	green_stained_glass
+I	R	463	red_stained_glass
+I	R	464	black_stained_glass
+I	R	465	white_stained_glass_pane
+I	R	466	orange_stained_glass_pane
+I	R	467	magenta_stained_glass_pane
+I	R	468	light_blue_stained_glass_pane
+I	R	469	yellow_stained_glass_pane
+I	R	470	lime_stained_glass_pane
+I	R	471	pink_stained_glass_pane
+I	R	472	gray_stained_glass_pane
+I	R	473	light_gray_stained_glass_pane
+I	R	474	cyan_stained_glass_pane
+I	R	475	purple_stained_glass_pane
+I	R	476	blue_stained_glass_pane
+I	R	477	brown_stained_glass_pane
+I	R	478	green_stained_glass_pane
+I	R	479	red_stained_glass_pane
+I	R	480	black_stained_glass_pane
+I	R	481	prismarine
+I	R	482	prismarine_bricks
+I	R	483	dark_prismarine
+I	R	484	prismarine_stairs
+I	R	485	prismarine_brick_stairs
+I	R	486	dark_prismarine_stairs
+I	R	487	sea_lantern
+I	R	488	red_sandstone
+I	R	489	chiseled_red_sandstone
+I	R	490	cut_red_sandstone
+I	R	491	red_sandstone_stairs
+I	R	492	repeating_command_block
+I	R	493	chain_command_block
+I	R	494	magma_block
+I	R	495	nether_wart_block
+I	R	496	warped_wart_block
+I	R	497	red_nether_bricks
+I	R	498	bone_block
+I	R	499	structure_void
+I	R	500	shulker_box
+I	R	501	white_shulker_box
+I	R	502	orange_shulker_box
+I	R	503	magenta_shulker_box
+I	R	504	light_blue_shulker_box
+I	R	505	yellow_shulker_box
+I	R	506	lime_shulker_box
+I	R	507	pink_shulker_box
+I	R	508	gray_shulker_box
+I	R	509	light_gray_shulker_box
+I	R	510	cyan_shulker_box
+I	R	511	purple_shulker_box
+I	R	512	blue_shulker_box
+I	R	513	brown_shulker_box
+I	R	514	green_shulker_box
+I	R	515	red_shulker_box
+I	R	516	black_shulker_box
+I	R	517	white_glazed_terracotta
+I	R	518	orange_glazed_terracotta
+I	R	519	magenta_glazed_terracotta
+I	R	520	light_blue_glazed_terracotta
+I	R	521	yellow_glazed_terracotta
+I	R	522	lime_glazed_terracotta
+I	R	523	pink_glazed_terracotta
+I	R	524	gray_glazed_terracotta
+I	R	525	light_gray_glazed_terracotta
+I	R	526	cyan_glazed_terracotta
+I	R	527	purple_glazed_terracotta
+I	R	528	blue_glazed_terracotta
+I	R	529	brown_glazed_terracotta
+I	R	530	green_glazed_terracotta
+I	R	531	red_glazed_terracotta
+I	R	532	black_glazed_terracotta
+I	R	533	white_concrete
+I	R	534	orange_concrete
+I	R	535	magenta_concrete
+I	R	536	light_blue_concrete
+I	R	537	yellow_concrete
+I	R	538	lime_concrete
+I	R	539	pink_concrete
+I	R	540	gray_concrete
+I	R	541	light_gray_concrete
+I	R	542	cyan_concrete
+I	R	543	purple_concrete
+I	R	544	blue_concrete
+I	R	545	brown_concrete
+I	R	546	green_concrete
+I	R	547	red_concrete
+I	R	548	black_concrete
+I	R	549	white_concrete_powder
+I	R	550	orange_concrete_powder
+I	R	551	magenta_concrete_powder
+I	R	552	light_blue_concrete_powder
+I	R	553	yellow_concrete_powder
+I	R	554	lime_concrete_powder
+I	R	555	pink_concrete_powder
+I	R	556	gray_concrete_powder
+I	R	557	light_gray_concrete_powder
+I	R	558	cyan_concrete_powder
+I	R	559	purple_concrete_powder
+I	R	560	blue_concrete_powder
+I	R	561	brown_concrete_powder
+I	R	562	green_concrete_powder
+I	R	563	red_concrete_powder
+I	R	564	black_concrete_powder
+I	R	565	turtle_egg
+I	R	566	sniffer_egg
+I	R	567	dead_tube_coral_block
+I	R	568	dead_brain_coral_block
+I	R	569	dead_bubble_coral_block
+I	R	570	dead_fire_coral_block
+I	R	571	dead_horn_coral_block
+I	R	572	tube_coral_block
+I	R	573	brain_coral_block
+I	R	574	bubble_coral_block
+I	R	575	fire_coral_block
+I	R	576	horn_coral_block
+I	R	577	tube_coral
+I	R	578	brain_coral
+I	R	579	bubble_coral
+I	R	580	fire_coral
+I	R	581	horn_coral
+I	R	582	dead_brain_coral
+I	R	583	dead_bubble_coral
+I	R	584	dead_fire_coral
+I	R	585	dead_horn_coral
+I	R	586	dead_tube_coral
+I	R	587	tube_coral_fan
+I	R	588	brain_coral_fan
+I	R	589	bubble_coral_fan
+I	R	590	fire_coral_fan
+I	R	591	horn_coral_fan
+I	R	592	dead_tube_coral_fan
+I	R	593	dead_brain_coral_fan
+I	R	594	dead_bubble_coral_fan
+I	R	595	dead_fire_coral_fan
+I	R	596	dead_horn_coral_fan
+I	R	597	blue_ice
+I	R	598	conduit
+I	R	599	polished_granite_stairs
+I	R	600	smooth_red_sandstone_stairs
+I	R	601	mossy_stone_brick_stairs
+I	R	602	polished_diorite_stairs
+I	R	603	mossy_cobblestone_stairs
+I	R	604	end_stone_brick_stairs
+I	R	605	stone_stairs
+I	R	606	smooth_sandstone_stairs
+I	R	607	smooth_quartz_stairs
+I	R	608	granite_stairs
+I	R	609	andesite_stairs
+I	R	610	red_nether_brick_stairs
+I	R	611	polished_andesite_stairs
+I	R	612	diorite_stairs
+I	R	613	cobbled_deepslate_stairs
+I	R	614	polished_deepslate_stairs
+I	R	615	deepslate_brick_stairs
+I	R	616	deepslate_tile_stairs
+I	R	617	polished_granite_slab
+I	R	618	smooth_red_sandstone_slab
+I	R	619	mossy_stone_brick_slab
+I	R	620	polished_diorite_slab
+I	R	621	mossy_cobblestone_slab
+I	R	622	end_stone_brick_slab
+I	R	623	smooth_sandstone_slab
+I	R	624	smooth_quartz_slab
+I	R	625	granite_slab
+I	R	626	andesite_slab
+I	R	627	red_nether_brick_slab
+I	R	628	polished_andesite_slab
+I	R	629	diorite_slab
+I	R	630	cobbled_deepslate_slab
+I	R	631	polished_deepslate_slab
+I	R	632	deepslate_brick_slab
+I	R	633	deepslate_tile_slab
+I	R	634	scaffolding
+I	R	635	redstone
+I	R	636	redstone_torch
+I	R	637	redstone_block
+I	R	638	repeater
+I	R	639	comparator
+I	R	640	piston
+I	R	641	sticky_piston
+I	R	642	slime_block
+I	R	643	honey_block
+I	R	644	observer
+I	R	645	hopper
+I	R	646	dispenser
+I	R	647	dropper
+I	R	648	lectern
+I	R	649	target
+I	R	650	lever
+I	R	651	lightning_rod
+I	R	652	daylight_detector
+I	R	653	sculk_sensor
+I	R	654	calibrated_sculk_sensor
+I	R	655	tripwire_hook
+I	R	656	trapped_chest
+I	R	657	tnt
+I	R	658	redstone_lamp
+I	R	659	note_block
+I	R	660	stone_button
+I	R	661	polished_blackstone_button
+I	R	662	oak_button
+I	R	663	spruce_button
+I	R	664	birch_button
+I	R	665	jungle_button
+I	R	666	acacia_button
+I	R	667	cherry_button
+I	R	668	dark_oak_button
+I	R	669	mangrove_button
+I	R	670	bamboo_button
+I	R	671	crimson_button
+I	R	672	warped_button
+I	R	673	stone_pressure_plate
+I	R	674	polished_blackstone_pressure_plate
+I	R	675	light_weighted_pressure_plate
+I	R	676	heavy_weighted_pressure_plate
+I	R	677	oak_pressure_plate
+I	R	678	spruce_pressure_plate
+I	R	679	birch_pressure_plate
+I	R	680	jungle_pressure_plate
+I	R	681	acacia_pressure_plate
+I	R	682	cherry_pressure_plate
+I	R	683	dark_oak_pressure_plate
+I	R	684	mangrove_pressure_plate
+I	R	685	bamboo_pressure_plate
+I	R	686	crimson_pressure_plate
+I	R	687	warped_pressure_plate
+I	R	688	iron_door
+I	R	689	oak_door
+I	R	690	spruce_door
+I	R	691	birch_door
+I	R	692	jungle_door
+I	R	693	acacia_door
+I	R	694	cherry_door
+I	R	695	dark_oak_door
+I	R	696	mangrove_door
+I	R	697	bamboo_door
+I	R	698	crimson_door
+I	R	699	warped_door
+I	R	700	iron_trapdoor
+I	R	701	oak_trapdoor
+I	R	702	spruce_trapdoor
+I	R	703	birch_trapdoor
+I	R	704	jungle_trapdoor
+I	R	705	acacia_trapdoor
+I	R	706	cherry_trapdoor
+I	R	707	dark_oak_trapdoor
+I	R	708	mangrove_trapdoor
+I	R	709	bamboo_trapdoor
+I	R	710	crimson_trapdoor
+I	R	711	warped_trapdoor
+I	R	712	oak_fence_gate
+I	R	713	spruce_fence_gate
+I	R	714	birch_fence_gate
+I	R	715	jungle_fence_gate
+I	R	716	acacia_fence_gate
+I	R	717	cherry_fence_gate
+I	R	718	dark_oak_fence_gate
+I	R	719	mangrove_fence_gate
+I	R	720	bamboo_fence_gate
+I	R	721	crimson_fence_gate
+I	R	722	warped_fence_gate
+I	R	723	powered_rail
+I	R	724	detector_rail
+I	R	725	rail
+I	R	726	activator_rail
+I	R	727	saddle
+I	R	728	minecart
+I	R	729	chest_minecart
+I	R	730	furnace_minecart
+I	R	731	tnt_minecart
+I	R	732	hopper_minecart
+I	R	733	carrot_on_a_stick
+I	R	734	warped_fungus_on_a_stick
+I	R	735	elytra
+I	R	736	oak_boat
+I	R	737	oak_chest_boat
+I	R	738	spruce_boat
+I	R	739	spruce_chest_boat
+I	R	740	birch_boat
+I	R	741	birch_chest_boat
+I	R	742	jungle_boat
+I	R	743	jungle_chest_boat
+I	R	744	acacia_boat
+I	R	745	acacia_chest_boat
+I	R	746	cherry_boat
+I	R	747	cherry_chest_boat
+I	R	748	dark_oak_boat
+I	R	749	dark_oak_chest_boat
+I	R	750	mangrove_boat
+I	R	751	mangrove_chest_boat
+I	R	752	bamboo_raft
+I	R	753	bamboo_chest_raft
+I	R	754	structure_block
+I	R	755	jigsaw
+I	R	756	turtle_helmet
+I	R	757	scute
+I	R	758	flint_and_steel
+I	R	759	apple
+I	R	760	bow
+I	R	761	arrow
+I	R	762	coal
+I	R	763	charcoal
+I	R	764	diamond
+I	R	765	emerald
+I	R	766	lapis_lazuli
+I	R	767	quartz
+I	R	768	amethyst_shard
+I	R	769	raw_iron
+I	R	770	iron_ingot
+I	R	771	raw_copper
+I	R	772	copper_ingot
+I	R	773	raw_gold
+I	R	774	gold_ingot
+I	R	775	netherite_ingot
+I	R	776	netherite_scrap
+I	R	777	wooden_sword
+I	R	778	wooden_shovel
+I	R	779	wooden_pickaxe
+I	R	780	wooden_axe
+I	R	781	wooden_hoe
+I	R	782	stone_sword
+I	R	783	stone_shovel
+I	R	784	stone_pickaxe
+I	R	785	stone_axe
+I	R	786	stone_hoe
+I	R	787	golden_sword
+I	R	788	golden_shovel
+I	R	789	golden_pickaxe
+I	R	790	golden_axe
+I	R	791	golden_hoe
+I	R	792	iron_sword
+I	R	793	iron_shovel
+I	R	794	iron_pickaxe
+I	R	795	iron_axe
+I	R	796	iron_hoe
+I	R	797	diamond_sword
+I	R	798	diamond_shovel
+I	R	799	diamond_pickaxe
+I	R	800	diamond_axe
+I	R	801	diamond_hoe
+I	R	802	netherite_sword
+I	R	803	netherite_shovel
+I	R	804	netherite_pickaxe
+I	R	805	netherite_axe
+I	R	806	netherite_hoe
+I	R	807	stick
+I	R	808	bowl
+I	R	809	mushroom_stew
+I	R	810	string
+I	R	811	feather
+I	R	812	gunpowder
+I	R	813	wheat_seeds
+I	R	814	wheat
+I	R	815	bread
+I	R	816	leather_helmet
+I	R	817	leather_chestplate
+I	R	818	leather_leggings
+I	R	819	leather_boots
+I	R	820	chainmail_helmet
+I	R	821	chainmail_chestplate
+I	R	822	chainmail_leggings
+I	R	823	chainmail_boots
+I	R	824	iron_helmet
+I	R	825	iron_chestplate
+I	R	826	iron_leggings
+I	R	827	iron_boots
+I	R	828	diamond_helmet
+I	R	829	diamond_chestplate
+I	R	830	diamond_leggings
+I	R	831	diamond_boots
+I	R	832	golden_helmet
+I	R	833	golden_chestplate
+I	R	834	golden_leggings
+I	R	835	golden_boots
+I	R	836	netherite_helmet
+I	R	837	netherite_chestplate
+I	R	838	netherite_leggings
+I	R	839	netherite_boots
+I	R	840	flint
+I	R	841	porkchop
+I	R	842	cooked_porkchop
+I	R	843	painting
+I	R	844	golden_apple
+I	R	845	enchanted_golden_apple
+I	R	846	oak_sign
+I	R	847	spruce_sign
+I	R	848	birch_sign
+I	R	849	jungle_sign
+I	R	850	acacia_sign
+I	R	851	cherry_sign
+I	R	852	dark_oak_sign
+I	R	853	mangrove_sign
+I	R	854	bamboo_sign
+I	R	855	crimson_sign
+I	R	856	warped_sign
+I	R	857	oak_hanging_sign
+I	R	858	spruce_hanging_sign
+I	R	859	birch_hanging_sign
+I	R	860	jungle_hanging_sign
+I	R	861	acacia_hanging_sign
+I	R	862	cherry_hanging_sign
+I	R	863	dark_oak_hanging_sign
+I	R	864	mangrove_hanging_sign
+I	R	865	bamboo_hanging_sign
+I	R	866	crimson_hanging_sign
+I	R	867	warped_hanging_sign
+I	R	868	bucket
+I	R	869	water_bucket
+I	R	870	lava_bucket
+I	R	871	powder_snow_bucket
+I	R	872	snowball
+I	R	873	leather
+I	R	874	milk_bucket
+I	R	875	pufferfish_bucket
+I	R	876	salmon_bucket
+I	R	877	cod_bucket
+I	R	878	tropical_fish_bucket
+I	R	879	axolotl_bucket
+I	R	880	tadpole_bucket
+I	R	881	brick
+I	R	882	clay_ball
+I	R	883	dried_kelp_block
+I	R	884	paper
+I	R	885	book
+I	R	886	slime_ball
+I	R	887	egg
+I	R	888	compass
+I	R	889	recovery_compass
+I	R	890	bundle
+I	R	891	fishing_rod
+I	R	892	clock
+I	R	893	spyglass
+I	R	894	glowstone_dust
+I	R	895	cod
+I	R	896	salmon
+I	R	897	tropical_fish
+I	R	898	pufferfish
+I	R	899	cooked_cod
+I	R	900	cooked_salmon
+I	R	901	ink_sac
+I	R	902	glow_ink_sac
+I	R	903	cocoa_beans
+I	R	904	white_dye
+I	R	905	orange_dye
+I	R	906	magenta_dye
+I	R	907	light_blue_dye
+I	R	908	yellow_dye
+I	R	909	lime_dye
+I	R	910	pink_dye
+I	R	911	gray_dye
+I	R	912	light_gray_dye
+I	R	913	cyan_dye
+I	R	914	purple_dye
+I	R	915	blue_dye
+I	R	916	brown_dye
+I	R	917	green_dye
+I	R	918	red_dye
+I	R	919	black_dye
+I	R	920	bone_meal
+I	R	921	bone
+I	R	922	sugar
+I	R	923	cake
+I	R	924	white_bed
+I	R	925	orange_bed
+I	R	926	magenta_bed
+I	R	927	light_blue_bed
+I	R	928	yellow_bed
+I	R	929	lime_bed
+I	R	930	pink_bed
+I	R	931	gray_bed
+I	R	932	light_gray_bed
+I	R	933	cyan_bed
+I	R	934	purple_bed
+I	R	935	blue_bed
+I	R	936	brown_bed
+I	R	937	green_bed
+I	R	938	red_bed
+I	R	939	black_bed
+I	R	940	cookie
+I	R	941	filled_map
+I	R	942	shears
+I	R	943	melon_slice
+I	R	944	dried_kelp
+I	R	945	pumpkin_seeds
+I	R	946	melon_seeds
+I	R	947	beef
+I	R	948	cooked_beef
+I	R	949	chicken
+I	R	950	cooked_chicken
+I	R	951	rotten_flesh
+I	R	952	ender_pearl
+I	R	953	blaze_rod
+I	R	954	ghast_tear
+I	R	955	gold_nugget
+I	R	956	nether_wart
+I	R	957	potion
+I	R	958	glass_bottle
+I	R	959	spider_eye
+I	R	960	fermented_spider_eye
+I	R	961	blaze_powder
+I	R	962	magma_cream
+I	R	963	brewing_stand
+I	R	964	cauldron
+I	R	965	ender_eye
+I	R	966	glistering_melon_slice
+I	R	967	allay_spawn_egg
+I	R	968	axolotl_spawn_egg
+I	R	969	bat_spawn_egg
+I	R	970	bee_spawn_egg
+I	R	971	blaze_spawn_egg
+I	R	972	cat_spawn_egg
+I	R	973	camel_spawn_egg
+I	R	974	cave_spider_spawn_egg
+I	R	975	chicken_spawn_egg
+I	R	976	cod_spawn_egg
+I	R	977	cow_spawn_egg
+I	R	978	creeper_spawn_egg
+I	R	979	dolphin_spawn_egg
+I	R	980	donkey_spawn_egg
+I	R	981	drowned_spawn_egg
+I	R	982	elder_guardian_spawn_egg
+I	R	983	ender_dragon_spawn_egg
+I	R	984	enderman_spawn_egg
+I	R	985	endermite_spawn_egg
+I	R	986	evoker_spawn_egg
+I	R	987	fox_spawn_egg
+I	R	988	frog_spawn_egg
+I	R	989	ghast_spawn_egg
+I	R	990	glow_squid_spawn_egg
+I	R	991	goat_spawn_egg
+I	R	992	guardian_spawn_egg
+I	R	993	hoglin_spawn_egg
+I	R	994	horse_spawn_egg
+I	R	995	husk_spawn_egg
+I	R	996	iron_golem_spawn_egg
+I	R	997	llama_spawn_egg
+I	R	998	magma_cube_spawn_egg
+I	R	999	mooshroom_spawn_egg
+I	R	1000	mule_spawn_egg
+I	R	1001	ocelot_spawn_egg
+I	R	1002	panda_spawn_egg
+I	R	1003	parrot_spawn_egg
+I	R	1004	phantom_spawn_egg
+I	R	1005	pig_spawn_egg
+I	R	1006	piglin_spawn_egg
+I	R	1007	piglin_brute_spawn_egg
+I	R	1008	pillager_spawn_egg
+I	R	1009	polar_bear_spawn_egg
+I	R	1010	pufferfish_spawn_egg
+I	R	1011	rabbit_spawn_egg
+I	R	1012	ravager_spawn_egg
+I	R	1013	salmon_spawn_egg
+I	R	1014	sheep_spawn_egg
+I	R	1015	shulker_spawn_egg
+I	R	1016	silverfish_spawn_egg
+I	R	1017	skeleton_spawn_egg
+I	R	1018	skeleton_horse_spawn_egg
+I	R	1019	slime_spawn_egg
+I	R	1020	sniffer_spawn_egg
+I	R	1021	snow_golem_spawn_egg
+I	R	1022	spider_spawn_egg
+I	R	1023	squid_spawn_egg
+I	R	1024	stray_spawn_egg
+I	R	1025	strider_spawn_egg
+I	R	1026	tadpole_spawn_egg
+I	R	1027	trader_llama_spawn_egg
+I	R	1028	tropical_fish_spawn_egg
+I	R	1029	turtle_spawn_egg
+I	R	1030	vex_spawn_egg
+I	R	1031	villager_spawn_egg
+I	R	1032	vindicator_spawn_egg
+I	R	1033	wandering_trader_spawn_egg
+I	R	1034	warden_spawn_egg
+I	R	1035	witch_spawn_egg
+I	R	1036	wither_spawn_egg
+I	R	1037	wither_skeleton_spawn_egg
+I	R	1038	wolf_spawn_egg
+I	R	1039	zoglin_spawn_egg
+I	R	1040	zombie_spawn_egg
+I	R	1041	zombie_horse_spawn_egg
+I	R	1042	zombie_villager_spawn_egg
+I	R	1043	zombified_piglin_spawn_egg
+I	R	1044	experience_bottle
+I	R	1045	fire_charge
+I	R	1046	writable_book
+I	R	1047	written_book
+I	R	1048	item_frame
+I	R	1049	glow_item_frame
+I	R	1050	flower_pot
+I	R	1051	carrot
+I	R	1052	potato
+I	R	1053	baked_potato
+I	R	1054	poisonous_potato
+I	R	1055	map
+I	R	1056	golden_carrot
+I	R	1057	skeleton_skull
+I	R	1058	wither_skeleton_skull
+I	R	1059	player_head
+I	R	1060	zombie_head
+I	R	1061	creeper_head
+I	R	1062	dragon_head
+I	R	1063	piglin_head
+I	R	1064	nether_star
+I	R	1065	pumpkin_pie
+I	R	1066	firework_rocket
+I	R	1067	firework_star
+I	R	1068	enchanted_book
+I	R	1069	nether_brick
+I	R	1070	prismarine_shard
+I	R	1071	prismarine_crystals
+I	R	1072	rabbit
+I	R	1073	cooked_rabbit
+I	R	1074	rabbit_stew
+I	R	1075	rabbit_foot
+I	R	1076	rabbit_hide
+I	R	1077	armor_stand
+I	R	1078	iron_horse_armor
+I	R	1079	golden_horse_armor
+I	R	1080	diamond_horse_armor
+I	R	1081	leather_horse_armor
+I	R	1082	lead
+I	R	1083	name_tag
+I	R	1084	command_block_minecart
+I	R	1085	mutton
+I	R	1086	cooked_mutton
+I	R	1087	white_banner
+I	R	1088	orange_banner
+I	R	1089	magenta_banner
+I	R	1090	light_blue_banner
+I	R	1091	yellow_banner
+I	R	1092	lime_banner
+I	R	1093	pink_banner
+I	R	1094	gray_banner
+I	R	1095	light_gray_banner
+I	R	1096	cyan_banner
+I	R	1097	purple_banner
+I	R	1098	blue_banner
+I	R	1099	brown_banner
+I	R	1100	green_banner
+I	R	1101	red_banner
+I	R	1102	black_banner
+I	R	1103	end_crystal
+I	R	1104	chorus_fruit
+I	R	1105	popped_chorus_fruit
+I	R	1106	torchflower_seeds
+I	R	1107	pitcher_pod
+I	R	1108	beetroot
+I	R	1109	beetroot_seeds
+I	R	1110	beetroot_soup
+I	R	1111	dragon_breath
+I	R	1112	splash_potion
+I	R	1113	spectral_arrow
+I	R	1114	tipped_arrow
+I	R	1115	lingering_potion
+I	R	1116	shield
+I	R	1117	totem_of_undying
+I	R	1118	shulker_shell
+I	R	1119	iron_nugget
+I	R	1120	knowledge_book
+I	R	1121	debug_stick
+I	R	1122	music_disc_13
+I	R	1123	music_disc_cat
+I	R	1124	music_disc_blocks
+I	R	1125	music_disc_chirp
+I	R	1126	music_disc_far
+I	R	1127	music_disc_mall
+I	R	1128	music_disc_mellohi
+I	R	1129	music_disc_stal
+I	R	1130	music_disc_strad
+I	R	1131	music_disc_ward
+I	R	1132	music_disc_11
+I	R	1133	music_disc_wait
+I	R	1134	music_disc_otherside
+I	R	1135	music_disc_relic
+I	R	1136	music_disc_5
+I	R	1137	music_disc_pigstep
+I	R	1138	disc_fragment_5
+I	R	1139	trident
+I	R	1140	phantom_membrane
+I	R	1141	nautilus_shell
+I	R	1142	heart_of_the_sea
+I	R	1143	crossbow
+I	R	1144	suspicious_stew
+I	R	1145	loom
+I	R	1146	flower_banner_pattern
+I	R	1147	creeper_banner_pattern
+I	R	1148	skull_banner_pattern
+I	R	1149	mojang_banner_pattern
+I	R	1150	globe_banner_pattern
+I	R	1151	piglin_banner_pattern
+I	R	1152	goat_horn
+I	R	1153	composter
+I	R	1154	barrel
+I	R	1155	smoker
+I	R	1156	blast_furnace
+I	R	1157	cartography_table
+I	R	1158	fletching_table
+I	R	1159	grindstone
+I	R	1160	smithing_table
+I	R	1161	stonecutter
+I	R	1162	bell
+I	R	1163	lantern
+I	R	1164	soul_lantern
+I	R	1165	sweet_berries
+I	R	1166	glow_berries
+I	R	1167	campfire
+I	R	1168	soul_campfire
+I	R	1169	shroomlight
+I	R	1170	honeycomb
+I	R	1171	bee_nest
+I	R	1172	beehive
+I	R	1173	honey_bottle
+I	R	1174	honeycomb_block
+I	R	1175	lodestone
+I	R	1176	crying_obsidian
+I	R	1177	blackstone
+I	R	1178	blackstone_slab
+I	R	1179	blackstone_stairs
+I	R	1180	gilded_blackstone
+I	R	1181	polished_blackstone
+I	R	1182	polished_blackstone_slab
+I	R	1183	polished_blackstone_stairs
+I	R	1184	chiseled_polished_blackstone
+I	R	1185	polished_blackstone_bricks
+I	R	1186	polished_blackstone_brick_slab
+I	R	1187	polished_blackstone_brick_stairs
+I	R	1188	cracked_polished_blackstone_bricks
+I	R	1189	respawn_anchor
+I	R	1190	candle
+I	R	1191	white_candle
+I	R	1192	orange_candle
+I	R	1193	magenta_candle
+I	R	1194	light_blue_candle
+I	R	1195	yellow_candle
+I	R	1196	lime_candle
+I	R	1197	pink_candle
+I	R	1198	gray_candle
+I	R	1199	light_gray_candle
+I	R	1200	cyan_candle
+I	R	1201	purple_candle
+I	R	1202	blue_candle
+I	R	1203	brown_candle
+I	R	1204	green_candle
+I	R	1205	red_candle
+I	R	1206	black_candle
+I	R	1207	small_amethyst_bud
+I	R	1208	medium_amethyst_bud
+I	R	1209	large_amethyst_bud
+I	R	1210	amethyst_cluster
+I	R	1211	pointed_dripstone
+I	R	1212	ochre_froglight
+I	R	1213	verdant_froglight
+I	R	1214	pearlescent_froglight
+I	R	1215	frogspawn
+I	R	1216	echo_shard
+I	R	1217	brush
+I	R	1218	netherite_upgrade_smithing_template
+I	R	1219	sentry_armor_trim_smithing_template
+I	R	1220	dune_armor_trim_smithing_template
+I	R	1221	coast_armor_trim_smithing_template
+I	R	1222	wild_armor_trim_smithing_template
+I	R	1223	ward_armor_trim_smithing_template
+I	R	1224	eye_armor_trim_smithing_template
+I	R	1225	vex_armor_trim_smithing_template
+I	R	1226	tide_armor_trim_smithing_template
+I	R	1227	snout_armor_trim_smithing_template
+I	R	1228	rib_armor_trim_smithing_template
+I	R	1229	spire_armor_trim_smithing_template
+I	R	1230	wayfinder_armor_trim_smithing_template
+I	R	1231	shaper_armor_trim_smithing_template
+I	R	1232	silence_armor_trim_smithing_template
+I	R	1233	raiser_armor_trim_smithing_template
+I	R	1234	host_armor_trim_smithing_template
+I	R	1235	angler_pottery_sherd
+I	R	1236	archer_pottery_sherd
+I	R	1237	arms_up_pottery_sherd
+I	R	1238	blade_pottery_sherd
+I	R	1239	brewer_pottery_sherd
+I	R	1240	burn_pottery_sherd
+I	R	1241	danger_pottery_sherd
+I	R	1242	explorer_pottery_sherd
+I	R	1243	friend_pottery_sherd
+I	R	1244	heart_pottery_sherd
+I	R	1245	heartbreak_pottery_sherd
+I	R	1246	howl_pottery_sherd
+I	R	1247	miner_pottery_sherd
+I	R	1248	mourner_pottery_sherd
+I	R	1249	plenty_pottery_sherd
+I	R	1250	prize_pottery_sherd
+I	R	1251	sheaf_pottery_sherd
+I	R	1252	shelter_pottery_sherd
+I	R	1253	skull_pottery_sherd
+I	R	1254	snort_pottery_sherd
+N	R	air	0
+N	R	stone	1
+N	R	granite	2
+N	R	polished_granite	3
+N	R	diorite	4
+N	R	polished_diorite	5
+N	R	andesite	6
+N	R	polished_andesite	7
+N	R	deepslate	8
+N	R	cobbled_deepslate	9
+N	R	polished_deepslate	10
+N	R	calcite	11
+N	R	tuff	12
+N	R	dripstone_block	13
+N	R	grass_block	14
+N	R	dirt	15
+N	R	coarse_dirt	16
+N	R	podzol	17
+N	R	rooted_dirt	18
+N	R	mud	19
+N	R	crimson_nylium	20
+N	R	warped_nylium	21
+N	R	cobblestone	22
+N	R	oak_planks	23
+N	R	spruce_planks	24
+N	R	birch_planks	25
+N	R	jungle_planks	26
+N	R	acacia_planks	27
+N	R	cherry_planks	28
+N	R	dark_oak_planks	29
+N	R	mangrove_planks	30
+N	R	bamboo_planks	31
+N	R	crimson_planks	32
+N	R	warped_planks	33
+N	R	bamboo_mosaic	34
+N	R	oak_sapling	35
+N	R	spruce_sapling	36
+N	R	birch_sapling	37
+N	R	jungle_sapling	38
+N	R	acacia_sapling	39
+N	R	cherry_sapling	40
+N	R	dark_oak_sapling	41
+N	R	mangrove_propagule	42
+N	R	bedrock	43
+N	R	sand	44
+N	R	suspicious_sand	45
+N	R	suspicious_gravel	46
+N	R	red_sand	47
+N	R	gravel	48
+N	R	coal_ore	49
+N	R	deepslate_coal_ore	50
+N	R	iron_ore	51
+N	R	deepslate_iron_ore	52
+N	R	copper_ore	53
+N	R	deepslate_copper_ore	54
+N	R	gold_ore	55
+N	R	deepslate_gold_ore	56
+N	R	redstone_ore	57
+N	R	deepslate_redstone_ore	58
+N	R	emerald_ore	59
+N	R	deepslate_emerald_ore	60
+N	R	lapis_ore	61
+N	R	deepslate_lapis_ore	62
+N	R	diamond_ore	63
+N	R	deepslate_diamond_ore	64
+N	R	nether_gold_ore	65
+N	R	nether_quartz_ore	66
+N	R	ancient_debris	67
+N	R	coal_block	68
+N	R	raw_iron_block	69
+N	R	raw_copper_block	70
+N	R	raw_gold_block	71
+N	R	amethyst_block	72
+N	R	budding_amethyst	73
+N	R	iron_block	74
+N	R	copper_block	75
+N	R	gold_block	76
+N	R	diamond_block	77
+N	R	netherite_block	78
+N	R	exposed_copper	79
+N	R	weathered_copper	80
+N	R	oxidized_copper	81
+N	R	cut_copper	82
+N	R	exposed_cut_copper	83
+N	R	weathered_cut_copper	84
+N	R	oxidized_cut_copper	85
+N	R	cut_copper_stairs	86
+N	R	exposed_cut_copper_stairs	87
+N	R	weathered_cut_copper_stairs	88
+N	R	oxidized_cut_copper_stairs	89
+N	R	cut_copper_slab	90
+N	R	exposed_cut_copper_slab	91
+N	R	weathered_cut_copper_slab	92
+N	R	oxidized_cut_copper_slab	93
+N	R	waxed_copper_block	94
+N	R	waxed_exposed_copper	95
+N	R	waxed_weathered_copper	96
+N	R	waxed_oxidized_copper	97
+N	R	waxed_cut_copper	98
+N	R	waxed_exposed_cut_copper	99
+N	R	waxed_weathered_cut_copper	100
+N	R	waxed_oxidized_cut_copper	101
+N	R	waxed_cut_copper_stairs	102
+N	R	waxed_exposed_cut_copper_stairs	103
+N	R	waxed_weathered_cut_copper_stairs	104
+N	R	waxed_oxidized_cut_copper_stairs	105
+N	R	waxed_cut_copper_slab	106
+N	R	waxed_exposed_cut_copper_slab	107
+N	R	waxed_weathered_cut_copper_slab	108
+N	R	waxed_oxidized_cut_copper_slab	109
+N	R	oak_log	110
+N	R	spruce_log	111
+N	R	birch_log	112
+N	R	jungle_log	113
+N	R	acacia_log	114
+N	R	cherry_log	115
+N	R	dark_oak_log	116
+N	R	mangrove_log	117
+N	R	mangrove_roots	118
+N	R	muddy_mangrove_roots	119
+N	R	crimson_stem	120
+N	R	warped_stem	121
+N	R	bamboo_block	122
+N	R	stripped_oak_log	123
+N	R	stripped_spruce_log	124
+N	R	stripped_birch_log	125
+N	R	stripped_jungle_log	126
+N	R	stripped_acacia_log	127
+N	R	stripped_cherry_log	128
+N	R	stripped_dark_oak_log	129
+N	R	stripped_mangrove_log	130
+N	R	stripped_crimson_stem	131
+N	R	stripped_warped_stem	132
+N	R	stripped_oak_wood	133
+N	R	stripped_spruce_wood	134
+N	R	stripped_birch_wood	135
+N	R	stripped_jungle_wood	136
+N	R	stripped_acacia_wood	137
+N	R	stripped_cherry_wood	138
+N	R	stripped_dark_oak_wood	139
+N	R	stripped_mangrove_wood	140
+N	R	stripped_crimson_hyphae	141
+N	R	stripped_warped_hyphae	142
+N	R	stripped_bamboo_block	143
+N	R	oak_wood	144
+N	R	spruce_wood	145
+N	R	birch_wood	146
+N	R	jungle_wood	147
+N	R	acacia_wood	148
+N	R	cherry_wood	149
+N	R	dark_oak_wood	150
+N	R	mangrove_wood	151
+N	R	crimson_hyphae	152
+N	R	warped_hyphae	153
+N	R	oak_leaves	154
+N	R	spruce_leaves	155
+N	R	birch_leaves	156
+N	R	jungle_leaves	157
+N	R	acacia_leaves	158
+N	R	cherry_leaves	159
+N	R	dark_oak_leaves	160
+N	R	mangrove_leaves	161
+N	R	azalea_leaves	162
+N	R	flowering_azalea_leaves	163
+N	R	sponge	164
+N	R	wet_sponge	165
+N	R	glass	166
+N	R	tinted_glass	167
+N	R	lapis_block	168
+N	R	sandstone	169
+N	R	chiseled_sandstone	170
+N	R	cut_sandstone	171
+N	R	cobweb	172
+N	R	grass	173
+N	R	fern	174
+N	R	azalea	175
+N	R	flowering_azalea	176
+N	R	dead_bush	177
+N	R	seagrass	178
+N	R	sea_pickle	179
+N	R	white_wool	180
+N	R	orange_wool	181
+N	R	magenta_wool	182
+N	R	light_blue_wool	183
+N	R	yellow_wool	184
+N	R	lime_wool	185
+N	R	pink_wool	186
+N	R	gray_wool	187
+N	R	light_gray_wool	188
+N	R	cyan_wool	189
+N	R	purple_wool	190
+N	R	blue_wool	191
+N	R	brown_wool	192
+N	R	green_wool	193
+N	R	red_wool	194
+N	R	black_wool	195
+N	R	dandelion	196
+N	R	poppy	197
+N	R	blue_orchid	198
+N	R	allium	199
+N	R	azure_bluet	200
+N	R	red_tulip	201
+N	R	orange_tulip	202
+N	R	white_tulip	203
+N	R	pink_tulip	204
+N	R	oxeye_daisy	205
+N	R	cornflower	206
+N	R	lily_of_the_valley	207
+N	R	wither_rose	208
+N	R	torchflower	209
+N	R	pitcher_plant	210
+N	R	spore_blossom	211
+N	R	brown_mushroom	212
+N	R	red_mushroom	213
+N	R	crimson_fungus	214
+N	R	warped_fungus	215
+N	R	crimson_roots	216
+N	R	warped_roots	217
+N	R	nether_sprouts	218
+N	R	weeping_vines	219
+N	R	twisting_vines	220
+N	R	sugar_cane	221
+N	R	kelp	222
+N	R	moss_carpet	223
+N	R	pink_petals	224
+N	R	moss_block	225
+N	R	hanging_roots	226
+N	R	big_dripleaf	227
+N	R	small_dripleaf	228
+N	R	bamboo	229
+N	R	oak_slab	230
+N	R	spruce_slab	231
+N	R	birch_slab	232
+N	R	jungle_slab	233
+N	R	acacia_slab	234
+N	R	cherry_slab	235
+N	R	dark_oak_slab	236
+N	R	mangrove_slab	237
+N	R	bamboo_slab	238
+N	R	bamboo_mosaic_slab	239
+N	R	crimson_slab	240
+N	R	warped_slab	241
+N	R	stone_slab	242
+N	R	smooth_stone_slab	243
+N	R	sandstone_slab	244
+N	R	cut_sandstone_slab	245
+N	R	petrified_oak_slab	246
+N	R	cobblestone_slab	247
+N	R	brick_slab	248
+N	R	stone_brick_slab	249
+N	R	mud_brick_slab	250
+N	R	nether_brick_slab	251
+N	R	quartz_slab	252
+N	R	red_sandstone_slab	253
+N	R	cut_red_sandstone_slab	254
+N	R	purpur_slab	255
+N	R	prismarine_slab	256
+N	R	prismarine_brick_slab	257
+N	R	dark_prismarine_slab	258
+N	R	smooth_quartz	259
+N	R	smooth_red_sandstone	260
+N	R	smooth_sandstone	261
+N	R	smooth_stone	262
+N	R	bricks	263
+N	R	bookshelf	264
+N	R	chiseled_bookshelf	265
+N	R	decorated_pot	266
+N	R	mossy_cobblestone	267
+N	R	obsidian	268
+N	R	torch	269
+N	R	end_rod	270
+N	R	chorus_plant	271
+N	R	chorus_flower	272
+N	R	purpur_block	273
+N	R	purpur_pillar	274
+N	R	purpur_stairs	275
+N	R	spawner	276
+N	R	chest	277
+N	R	crafting_table	278
+N	R	farmland	279
+N	R	furnace	280
+N	R	ladder	281
+N	R	cobblestone_stairs	282
+N	R	snow	283
+N	R	ice	284
+N	R	snow_block	285
+N	R	cactus	286
+N	R	clay	287
+N	R	jukebox	288
+N	R	oak_fence	289
+N	R	spruce_fence	290
+N	R	birch_fence	291
+N	R	jungle_fence	292
+N	R	acacia_fence	293
+N	R	cherry_fence	294
+N	R	dark_oak_fence	295
+N	R	mangrove_fence	296
+N	R	bamboo_fence	297
+N	R	crimson_fence	298
+N	R	warped_fence	299
+N	R	pumpkin	300
+N	R	carved_pumpkin	301
+N	R	jack_o_lantern	302
+N	R	netherrack	303
+N	R	soul_sand	304
+N	R	soul_soil	305
+N	R	basalt	306
+N	R	polished_basalt	307
+N	R	smooth_basalt	308
+N	R	soul_torch	309
+N	R	glowstone	310
+N	R	infested_stone	311
+N	R	infested_cobblestone	312
+N	R	infested_stone_bricks	313
+N	R	infested_mossy_stone_bricks	314
+N	R	infested_cracked_stone_bricks	315
+N	R	infested_chiseled_stone_bricks	316
+N	R	infested_deepslate	317
+N	R	stone_bricks	318
+N	R	mossy_stone_bricks	319
+N	R	cracked_stone_bricks	320
+N	R	chiseled_stone_bricks	321
+N	R	packed_mud	322
+N	R	mud_bricks	323
+N	R	deepslate_bricks	324
+N	R	cracked_deepslate_bricks	325
+N	R	deepslate_tiles	326
+N	R	cracked_deepslate_tiles	327
+N	R	chiseled_deepslate	328
+N	R	reinforced_deepslate	329
+N	R	brown_mushroom_block	330
+N	R	red_mushroom_block	331
+N	R	mushroom_stem	332
+N	R	iron_bars	333
+N	R	chain	334
+N	R	glass_pane	335
+N	R	melon	336
+N	R	vine	337
+N	R	glow_lichen	338
+N	R	brick_stairs	339
+N	R	stone_brick_stairs	340
+N	R	mud_brick_stairs	341
+N	R	mycelium	342
+N	R	lily_pad	343
+N	R	nether_bricks	344
+N	R	cracked_nether_bricks	345
+N	R	chiseled_nether_bricks	346
+N	R	nether_brick_fence	347
+N	R	nether_brick_stairs	348
+N	R	sculk	349
+N	R	sculk_vein	350
+N	R	sculk_catalyst	351
+N	R	sculk_shrieker	352
+N	R	enchanting_table	353
+N	R	end_portal_frame	354
+N	R	end_stone	355
+N	R	end_stone_bricks	356
+N	R	dragon_egg	357
+N	R	sandstone_stairs	358
+N	R	ender_chest	359
+N	R	emerald_block	360
+N	R	oak_stairs	361
+N	R	spruce_stairs	362
+N	R	birch_stairs	363
+N	R	jungle_stairs	364
+N	R	acacia_stairs	365
+N	R	cherry_stairs	366
+N	R	dark_oak_stairs	367
+N	R	mangrove_stairs	368
+N	R	bamboo_stairs	369
+N	R	bamboo_mosaic_stairs	370
+N	R	crimson_stairs	371
+N	R	warped_stairs	372
+N	R	command_block	373
+N	R	beacon	374
+N	R	cobblestone_wall	375
+N	R	mossy_cobblestone_wall	376
+N	R	brick_wall	377
+N	R	prismarine_wall	378
+N	R	red_sandstone_wall	379
+N	R	mossy_stone_brick_wall	380
+N	R	granite_wall	381
+N	R	stone_brick_wall	382
+N	R	mud_brick_wall	383
+N	R	nether_brick_wall	384
+N	R	andesite_wall	385
+N	R	red_nether_brick_wall	386
+N	R	sandstone_wall	387
+N	R	end_stone_brick_wall	388
+N	R	diorite_wall	389
+N	R	blackstone_wall	390
+N	R	polished_blackstone_wall	391
+N	R	polished_blackstone_brick_wall	392
+N	R	cobbled_deepslate_wall	393
+N	R	polished_deepslate_wall	394
+N	R	deepslate_brick_wall	395
+N	R	deepslate_tile_wall	396
+N	R	anvil	397
+N	R	chipped_anvil	398
+N	R	damaged_anvil	399
+N	R	chiseled_quartz_block	400
+N	R	quartz_block	401
+N	R	quartz_bricks	402
+N	R	quartz_pillar	403
+N	R	quartz_stairs	404
+N	R	white_terracotta	405
+N	R	orange_terracotta	406
+N	R	magenta_terracotta	407
+N	R	light_blue_terracotta	408
+N	R	yellow_terracotta	409
+N	R	lime_terracotta	410
+N	R	pink_terracotta	411
+N	R	gray_terracotta	412
+N	R	light_gray_terracotta	413
+N	R	cyan_terracotta	414
+N	R	purple_terracotta	415
+N	R	blue_terracotta	416
+N	R	brown_terracotta	417
+N	R	green_terracotta	418
+N	R	red_terracotta	419
+N	R	black_terracotta	420
+N	R	barrier	421
+N	R	light	422
+N	R	hay_block	423
+N	R	white_carpet	424
+N	R	orange_carpet	425
+N	R	magenta_carpet	426
+N	R	light_blue_carpet	427
+N	R	yellow_carpet	428
+N	R	lime_carpet	429
+N	R	pink_carpet	430
+N	R	gray_carpet	431
+N	R	light_gray_carpet	432
+N	R	cyan_carpet	433
+N	R	purple_carpet	434
+N	R	blue_carpet	435
+N	R	brown_carpet	436
+N	R	green_carpet	437
+N	R	red_carpet	438
+N	R	black_carpet	439
+N	R	terracotta	440
+N	R	packed_ice	441
+N	R	dirt_path	442
+N	R	sunflower	443
+N	R	lilac	444
+N	R	rose_bush	445
+N	R	peony	446
+N	R	tall_grass	447
+N	R	large_fern	448
+N	R	white_stained_glass	449
+N	R	orange_stained_glass	450
+N	R	magenta_stained_glass	451
+N	R	light_blue_stained_glass	452
+N	R	yellow_stained_glass	453
+N	R	lime_stained_glass	454
+N	R	pink_stained_glass	455
+N	R	gray_stained_glass	456
+N	R	light_gray_stained_glass	457
+N	R	cyan_stained_glass	458
+N	R	purple_stained_glass	459
+N	R	blue_stained_glass	460
+N	R	brown_stained_glass	461
+N	R	green_stained_glass	462
+N	R	red_stained_glass	463
+N	R	black_stained_glass	464
+N	R	white_stained_glass_pane	465
+N	R	orange_stained_glass_pane	466
+N	R	magenta_stained_glass_pane	467
+N	R	light_blue_stained_glass_pane	468
+N	R	yellow_stained_glass_pane	469
+N	R	lime_stained_glass_pane	470
+N	R	pink_stained_glass_pane	471
+N	R	gray_stained_glass_pane	472
+N	R	light_gray_stained_glass_pane	473
+N	R	cyan_stained_glass_pane	474
+N	R	purple_stained_glass_pane	475
+N	R	blue_stained_glass_pane	476
+N	R	brown_stained_glass_pane	477
+N	R	green_stained_glass_pane	478
+N	R	red_stained_glass_pane	479
+N	R	black_stained_glass_pane	480
+N	R	prismarine	481
+N	R	prismarine_bricks	482
+N	R	dark_prismarine	483
+N	R	prismarine_stairs	484
+N	R	prismarine_brick_stairs	485
+N	R	dark_prismarine_stairs	486
+N	R	sea_lantern	487
+N	R	red_sandstone	488
+N	R	chiseled_red_sandstone	489
+N	R	cut_red_sandstone	490
+N	R	red_sandstone_stairs	491
+N	R	repeating_command_block	492
+N	R	chain_command_block	493
+N	R	magma_block	494
+N	R	nether_wart_block	495
+N	R	warped_wart_block	496
+N	R	red_nether_bricks	497
+N	R	bone_block	498
+N	R	structure_void	499
+N	R	shulker_box	500
+N	R	white_shulker_box	501
+N	R	orange_shulker_box	502
+N	R	magenta_shulker_box	503
+N	R	light_blue_shulker_box	504
+N	R	yellow_shulker_box	505
+N	R	lime_shulker_box	506
+N	R	pink_shulker_box	507
+N	R	gray_shulker_box	508
+N	R	light_gray_shulker_box	509
+N	R	cyan_shulker_box	510
+N	R	purple_shulker_box	511
+N	R	blue_shulker_box	512
+N	R	brown_shulker_box	513
+N	R	green_shulker_box	514
+N	R	red_shulker_box	515
+N	R	black_shulker_box	516
+N	R	white_glazed_terracotta	517
+N	R	orange_glazed_terracotta	518
+N	R	magenta_glazed_terracotta	519
+N	R	light_blue_glazed_terracotta	520
+N	R	yellow_glazed_terracotta	521
+N	R	lime_glazed_terracotta	522
+N	R	pink_glazed_terracotta	523
+N	R	gray_glazed_terracotta	524
+N	R	light_gray_glazed_terracotta	525
+N	R	cyan_glazed_terracotta	526
+N	R	purple_glazed_terracotta	527
+N	R	blue_glazed_terracotta	528
+N	R	brown_glazed_terracotta	529
+N	R	green_glazed_terracotta	530
+N	R	red_glazed_terracotta	531
+N	R	black_glazed_terracotta	532
+N	R	white_concrete	533
+N	R	orange_concrete	534
+N	R	magenta_concrete	535
+N	R	light_blue_concrete	536
+N	R	yellow_concrete	537
+N	R	lime_concrete	538
+N	R	pink_concrete	539
+N	R	gray_concrete	540
+N	R	light_gray_concrete	541
+N	R	cyan_concrete	542
+N	R	purple_concrete	543
+N	R	blue_concrete	544
+N	R	brown_concrete	545
+N	R	green_concrete	546
+N	R	red_concrete	547
+N	R	black_concrete	548
+N	R	white_concrete_powder	549
+N	R	orange_concrete_powder	550
+N	R	magenta_concrete_powder	551
+N	R	light_blue_concrete_powder	552
+N	R	yellow_concrete_powder	553
+N	R	lime_concrete_powder	554
+N	R	pink_concrete_powder	555
+N	R	gray_concrete_powder	556
+N	R	light_gray_concrete_powder	557
+N	R	cyan_concrete_powder	558
+N	R	purple_concrete_powder	559
+N	R	blue_concrete_powder	560
+N	R	brown_concrete_powder	561
+N	R	green_concrete_powder	562
+N	R	red_concrete_powder	563
+N	R	black_concrete_powder	564
+N	R	turtle_egg	565
+N	R	sniffer_egg	566
+N	R	dead_tube_coral_block	567
+N	R	dead_brain_coral_block	568
+N	R	dead_bubble_coral_block	569
+N	R	dead_fire_coral_block	570
+N	R	dead_horn_coral_block	571
+N	R	tube_coral_block	572
+N	R	brain_coral_block	573
+N	R	bubble_coral_block	574
+N	R	fire_coral_block	575
+N	R	horn_coral_block	576
+N	R	tube_coral	577
+N	R	brain_coral	578
+N	R	bubble_coral	579
+N	R	fire_coral	580
+N	R	horn_coral	581
+N	R	dead_brain_coral	582
+N	R	dead_bubble_coral	583
+N	R	dead_fire_coral	584
+N	R	dead_horn_coral	585
+N	R	dead_tube_coral	586
+N	R	tube_coral_fan	587
+N	R	brain_coral_fan	588
+N	R	bubble_coral_fan	589
+N	R	fire_coral_fan	590
+N	R	horn_coral_fan	591
+N	R	dead_tube_coral_fan	592
+N	R	dead_brain_coral_fan	593
+N	R	dead_bubble_coral_fan	594
+N	R	dead_fire_coral_fan	595
+N	R	dead_horn_coral_fan	596
+N	R	blue_ice	597
+N	R	conduit	598
+N	R	polished_granite_stairs	599
+N	R	smooth_red_sandstone_stairs	600
+N	R	mossy_stone_brick_stairs	601
+N	R	polished_diorite_stairs	602
+N	R	mossy_cobblestone_stairs	603
+N	R	end_stone_brick_stairs	604
+N	R	stone_stairs	605
+N	R	smooth_sandstone_stairs	606
+N	R	smooth_quartz_stairs	607
+N	R	granite_stairs	608
+N	R	andesite_stairs	609
+N	R	red_nether_brick_stairs	610
+N	R	polished_andesite_stairs	611
+N	R	diorite_stairs	612
+N	R	cobbled_deepslate_stairs	613
+N	R	polished_deepslate_stairs	614
+N	R	deepslate_brick_stairs	615
+N	R	deepslate_tile_stairs	616
+N	R	polished_granite_slab	617
+N	R	smooth_red_sandstone_slab	618
+N	R	mossy_stone_brick_slab	619
+N	R	polished_diorite_slab	620
+N	R	mossy_cobblestone_slab	621
+N	R	end_stone_brick_slab	622
+N	R	smooth_sandstone_slab	623
+N	R	smooth_quartz_slab	624
+N	R	granite_slab	625
+N	R	andesite_slab	626
+N	R	red_nether_brick_slab	627
+N	R	polished_andesite_slab	628
+N	R	diorite_slab	629
+N	R	cobbled_deepslate_slab	630
+N	R	polished_deepslate_slab	631
+N	R	deepslate_brick_slab	632
+N	R	deepslate_tile_slab	633
+N	R	scaffolding	634
+N	R	redstone	635
+N	R	redstone_torch	636
+N	R	redstone_block	637
+N	R	repeater	638
+N	R	comparator	639
+N	R	piston	640
+N	R	sticky_piston	641
+N	R	slime_block	642
+N	R	honey_block	643
+N	R	observer	644
+N	R	hopper	645
+N	R	dispenser	646
+N	R	dropper	647
+N	R	lectern	648
+N	R	target	649
+N	R	lever	650
+N	R	lightning_rod	651
+N	R	daylight_detector	652
+N	R	sculk_sensor	653
+N	R	calibrated_sculk_sensor	654
+N	R	tripwire_hook	655
+N	R	trapped_chest	656
+N	R	tnt	657
+N	R	redstone_lamp	658
+N	R	note_block	659
+N	R	stone_button	660
+N	R	polished_blackstone_button	661
+N	R	oak_button	662
+N	R	spruce_button	663
+N	R	birch_button	664
+N	R	jungle_button	665
+N	R	acacia_button	666
+N	R	cherry_button	667
+N	R	dark_oak_button	668
+N	R	mangrove_button	669
+N	R	bamboo_button	670
+N	R	crimson_button	671
+N	R	warped_button	672
+N	R	stone_pressure_plate	673
+N	R	polished_blackstone_pressure_plate	674
+N	R	light_weighted_pressure_plate	675
+N	R	heavy_weighted_pressure_plate	676
+N	R	oak_pressure_plate	677
+N	R	spruce_pressure_plate	678
+N	R	birch_pressure_plate	679
+N	R	jungle_pressure_plate	680
+N	R	acacia_pressure_plate	681
+N	R	cherry_pressure_plate	682
+N	R	dark_oak_pressure_plate	683
+N	R	mangrove_pressure_plate	684
+N	R	bamboo_pressure_plate	685
+N	R	crimson_pressure_plate	686
+N	R	warped_pressure_plate	687
+N	R	iron_door	688
+N	R	oak_door	689
+N	R	spruce_door	690
+N	R	birch_door	691
+N	R	jungle_door	692
+N	R	acacia_door	693
+N	R	cherry_door	694
+N	R	dark_oak_door	695
+N	R	mangrove_door	696
+N	R	bamboo_door	697
+N	R	crimson_door	698
+N	R	warped_door	699
+N	R	iron_trapdoor	700
+N	R	oak_trapdoor	701
+N	R	spruce_trapdoor	702
+N	R	birch_trapdoor	703
+N	R	jungle_trapdoor	704
+N	R	acacia_trapdoor	705
+N	R	cherry_trapdoor	706
+N	R	dark_oak_trapdoor	707
+N	R	mangrove_trapdoor	708
+N	R	bamboo_trapdoor	709
+N	R	crimson_trapdoor	710
+N	R	warped_trapdoor	711
+N	R	oak_fence_gate	712
+N	R	spruce_fence_gate	713
+N	R	birch_fence_gate	714
+N	R	jungle_fence_gate	715
+N	R	acacia_fence_gate	716
+N	R	cherry_fence_gate	717
+N	R	dark_oak_fence_gate	718
+N	R	mangrove_fence_gate	719
+N	R	bamboo_fence_gate	720
+N	R	crimson_fence_gate	721
+N	R	warped_fence_gate	722
+N	R	powered_rail	723
+N	R	detector_rail	724
+N	R	rail	725
+N	R	activator_rail	726
+N	R	saddle	727
+N	R	minecart	728
+N	R	chest_minecart	729
+N	R	furnace_minecart	730
+N	R	tnt_minecart	731
+N	R	hopper_minecart	732
+N	R	carrot_on_a_stick	733
+N	R	warped_fungus_on_a_stick	734
+N	R	elytra	735
+N	R	oak_boat	736
+N	R	oak_chest_boat	737
+N	R	spruce_boat	738
+N	R	spruce_chest_boat	739
+N	R	birch_boat	740
+N	R	birch_chest_boat	741
+N	R	jungle_boat	742
+N	R	jungle_chest_boat	743
+N	R	acacia_boat	744
+N	R	acacia_chest_boat	745
+N	R	cherry_boat	746
+N	R	cherry_chest_boat	747
+N	R	dark_oak_boat	748
+N	R	dark_oak_chest_boat	749
+N	R	mangrove_boat	750
+N	R	mangrove_chest_boat	751
+N	R	bamboo_raft	752
+N	R	bamboo_chest_raft	753
+N	R	structure_block	754
+N	R	jigsaw	755
+N	R	turtle_helmet	756
+N	R	scute	757
+N	R	flint_and_steel	758
+N	R	apple	759
+N	R	bow	760
+N	R	arrow	761
+N	R	coal	762
+N	R	charcoal	763
+N	R	diamond	764
+N	R	emerald	765
+N	R	lapis_lazuli	766
+N	R	quartz	767
+N	R	amethyst_shard	768
+N	R	raw_iron	769
+N	R	iron_ingot	770
+N	R	raw_copper	771
+N	R	copper_ingot	772
+N	R	raw_gold	773
+N	R	gold_ingot	774
+N	R	netherite_ingot	775
+N	R	netherite_scrap	776
+N	R	wooden_sword	777
+N	R	wooden_shovel	778
+N	R	wooden_pickaxe	779
+N	R	wooden_axe	780
+N	R	wooden_hoe	781
+N	R	stone_sword	782
+N	R	stone_shovel	783
+N	R	stone_pickaxe	784
+N	R	stone_axe	785
+N	R	stone_hoe	786
+N	R	golden_sword	787
+N	R	golden_shovel	788
+N	R	golden_pickaxe	789
+N	R	golden_axe	790
+N	R	golden_hoe	791
+N	R	iron_sword	792
+N	R	iron_shovel	793
+N	R	iron_pickaxe	794
+N	R	iron_axe	795
+N	R	iron_hoe	796
+N	R	diamond_sword	797
+N	R	diamond_shovel	798
+N	R	diamond_pickaxe	799
+N	R	diamond_axe	800
+N	R	diamond_hoe	801
+N	R	netherite_sword	802
+N	R	netherite_shovel	803
+N	R	netherite_pickaxe	804
+N	R	netherite_axe	805
+N	R	netherite_hoe	806
+N	R	stick	807
+N	R	bowl	808
+N	R	mushroom_stew	809
+N	R	string	810
+N	R	feather	811
+N	R	gunpowder	812
+N	R	wheat_seeds	813
+N	R	wheat	814
+N	R	bread	815
+N	R	leather_helmet	816
+N	R	leather_chestplate	817
+N	R	leather_leggings	818
+N	R	leather_boots	819
+N	R	chainmail_helmet	820
+N	R	chainmail_chestplate	821
+N	R	chainmail_leggings	822
+N	R	chainmail_boots	823
+N	R	iron_helmet	824
+N	R	iron_chestplate	825
+N	R	iron_leggings	826
+N	R	iron_boots	827
+N	R	diamond_helmet	828
+N	R	diamond_chestplate	829
+N	R	diamond_leggings	830
+N	R	diamond_boots	831
+N	R	golden_helmet	832
+N	R	golden_chestplate	833
+N	R	golden_leggings	834
+N	R	golden_boots	835
+N	R	netherite_helmet	836
+N	R	netherite_chestplate	837
+N	R	netherite_leggings	838
+N	R	netherite_boots	839
+N	R	flint	840
+N	R	porkchop	841
+N	R	cooked_porkchop	842
+N	R	painting	843
+N	R	golden_apple	844
+N	R	enchanted_golden_apple	845
+N	R	oak_sign	846
+N	R	spruce_sign	847
+N	R	birch_sign	848
+N	R	jungle_sign	849
+N	R	acacia_sign	850
+N	R	cherry_sign	851
+N	R	dark_oak_sign	852
+N	R	mangrove_sign	853
+N	R	bamboo_sign	854
+N	R	crimson_sign	855
+N	R	warped_sign	856
+N	R	oak_hanging_sign	857
+N	R	spruce_hanging_sign	858
+N	R	birch_hanging_sign	859
+N	R	jungle_hanging_sign	860
+N	R	acacia_hanging_sign	861
+N	R	cherry_hanging_sign	862
+N	R	dark_oak_hanging_sign	863
+N	R	mangrove_hanging_sign	864
+N	R	bamboo_hanging_sign	865
+N	R	crimson_hanging_sign	866
+N	R	warped_hanging_sign	867
+N	R	bucket	868
+N	R	water_bucket	869
+N	R	lava_bucket	870
+N	R	powder_snow_bucket	871
+N	R	snowball	872
+N	R	leather	873
+N	R	milk_bucket	874
+N	R	pufferfish_bucket	875
+N	R	salmon_bucket	876
+N	R	cod_bucket	877
+N	R	tropical_fish_bucket	878
+N	R	axolotl_bucket	879
+N	R	tadpole_bucket	880
+N	R	brick	881
+N	R	clay_ball	882
+N	R	dried_kelp_block	883
+N	R	paper	884
+N	R	book	885
+N	R	slime_ball	886
+N	R	egg	887
+N	R	compass	888
+N	R	recovery_compass	889
+N	R	bundle	890
+N	R	fishing_rod	891
+N	R	clock	892
+N	R	spyglass	893
+N	R	glowstone_dust	894
+N	R	cod	895
+N	R	salmon	896
+N	R	tropical_fish	897
+N	R	pufferfish	898
+N	R	cooked_cod	899
+N	R	cooked_salmon	900
+N	R	ink_sac	901
+N	R	glow_ink_sac	902
+N	R	cocoa_beans	903
+N	R	white_dye	904
+N	R	orange_dye	905
+N	R	magenta_dye	906
+N	R	light_blue_dye	907
+N	R	yellow_dye	908
+N	R	lime_dye	909
+N	R	pink_dye	910
+N	R	gray_dye	911
+N	R	light_gray_dye	912
+N	R	cyan_dye	913
+N	R	purple_dye	914
+N	R	blue_dye	915
+N	R	brown_dye	916
+N	R	green_dye	917
+N	R	red_dye	918
+N	R	black_dye	919
+N	R	bone_meal	920
+N	R	bone	921
+N	R	sugar	922
+N	R	cake	923
+N	R	white_bed	924
+N	R	orange_bed	925
+N	R	magenta_bed	926
+N	R	light_blue_bed	927
+N	R	yellow_bed	928
+N	R	lime_bed	929
+N	R	pink_bed	930
+N	R	gray_bed	931
+N	R	light_gray_bed	932
+N	R	cyan_bed	933
+N	R	purple_bed	934
+N	R	blue_bed	935
+N	R	brown_bed	936
+N	R	green_bed	937
+N	R	red_bed	938
+N	R	black_bed	939
+N	R	cookie	940
+N	R	filled_map	941
+N	R	shears	942
+N	R	melon_slice	943
+N	R	dried_kelp	944
+N	R	pumpkin_seeds	945
+N	R	melon_seeds	946
+N	R	beef	947
+N	R	cooked_beef	948
+N	R	chicken	949
+N	R	cooked_chicken	950
+N	R	rotten_flesh	951
+N	R	ender_pearl	952
+N	R	blaze_rod	953
+N	R	ghast_tear	954
+N	R	gold_nugget	955
+N	R	nether_wart	956
+N	R	potion	957
+N	R	glass_bottle	958
+N	R	spider_eye	959
+N	R	fermented_spider_eye	960
+N	R	blaze_powder	961
+N	R	magma_cream	962
+N	R	brewing_stand	963
+N	R	cauldron	964
+N	R	ender_eye	965
+N	R	glistering_melon_slice	966
+N	R	allay_spawn_egg	967
+N	R	axolotl_spawn_egg	968
+N	R	bat_spawn_egg	969
+N	R	bee_spawn_egg	970
+N	R	blaze_spawn_egg	971
+N	R	cat_spawn_egg	972
+N	R	camel_spawn_egg	973
+N	R	cave_spider_spawn_egg	974
+N	R	chicken_spawn_egg	975
+N	R	cod_spawn_egg	976
+N	R	cow_spawn_egg	977
+N	R	creeper_spawn_egg	978
+N	R	dolphin_spawn_egg	979
+N	R	donkey_spawn_egg	980
+N	R	drowned_spawn_egg	981
+N	R	elder_guardian_spawn_egg	982
+N	R	ender_dragon_spawn_egg	983
+N	R	enderman_spawn_egg	984
+N	R	endermite_spawn_egg	985
+N	R	evoker_spawn_egg	986
+N	R	fox_spawn_egg	987
+N	R	frog_spawn_egg	988
+N	R	ghast_spawn_egg	989
+N	R	glow_squid_spawn_egg	990
+N	R	goat_spawn_egg	991
+N	R	guardian_spawn_egg	992
+N	R	hoglin_spawn_egg	993
+N	R	horse_spawn_egg	994
+N	R	husk_spawn_egg	995
+N	R	iron_golem_spawn_egg	996
+N	R	llama_spawn_egg	997
+N	R	magma_cube_spawn_egg	998
+N	R	mooshroom_spawn_egg	999
+N	R	mule_spawn_egg	1000
+N	R	ocelot_spawn_egg	1001
+N	R	panda_spawn_egg	1002
+N	R	parrot_spawn_egg	1003
+N	R	phantom_spawn_egg	1004
+N	R	pig_spawn_egg	1005
+N	R	piglin_spawn_egg	1006
+N	R	piglin_brute_spawn_egg	1007
+N	R	pillager_spawn_egg	1008
+N	R	polar_bear_spawn_egg	1009
+N	R	pufferfish_spawn_egg	1010
+N	R	rabbit_spawn_egg	1011
+N	R	ravager_spawn_egg	1012
+N	R	salmon_spawn_egg	1013
+N	R	sheep_spawn_egg	1014
+N	R	shulker_spawn_egg	1015
+N	R	silverfish_spawn_egg	1016
+N	R	skeleton_spawn_egg	1017
+N	R	skeleton_horse_spawn_egg	1018
+N	R	slime_spawn_egg	1019
+N	R	sniffer_spawn_egg	1020
+N	R	snow_golem_spawn_egg	1021
+N	R	spider_spawn_egg	1022
+N	R	squid_spawn_egg	1023
+N	R	stray_spawn_egg	1024
+N	R	strider_spawn_egg	1025
+N	R	tadpole_spawn_egg	1026
+N	R	trader_llama_spawn_egg	1027
+N	R	tropical_fish_spawn_egg	1028
+N	R	turtle_spawn_egg	1029
+N	R	vex_spawn_egg	1030
+N	R	villager_spawn_egg	1031
+N	R	vindicator_spawn_egg	1032
+N	R	wandering_trader_spawn_egg	1033
+N	R	warden_spawn_egg	1034
+N	R	witch_spawn_egg	1035
+N	R	wither_spawn_egg	1036
+N	R	wither_skeleton_spawn_egg	1037
+N	R	wolf_spawn_egg	1038
+N	R	zoglin_spawn_egg	1039
+N	R	zombie_spawn_egg	1040
+N	R	zombie_horse_spawn_egg	1041
+N	R	zombie_villager_spawn_egg	1042
+N	R	zombified_piglin_spawn_egg	1043
+N	R	experience_bottle	1044
+N	R	fire_charge	1045
+N	R	writable_book	1046
+N	R	written_book	1047
+N	R	item_frame	1048
+N	R	glow_item_frame	1049
+N	R	flower_pot	1050
+N	R	carrot	1051
+N	R	potato	1052
+N	R	baked_potato	1053
+N	R	poisonous_potato	1054
+N	R	map	1055
+N	R	golden_carrot	1056
+N	R	skeleton_skull	1057
+N	R	wither_skeleton_skull	1058
+N	R	player_head	1059
+N	R	zombie_head	1060
+N	R	creeper_head	1061
+N	R	dragon_head	1062
+N	R	piglin_head	1063
+N	R	nether_star	1064
+N	R	pumpkin_pie	1065
+N	R	firework_rocket	1066
+N	R	firework_star	1067
+N	R	enchanted_book	1068
+N	R	nether_brick	1069
+N	R	prismarine_shard	1070
+N	R	prismarine_crystals	1071
+N	R	rabbit	1072
+N	R	cooked_rabbit	1073
+N	R	rabbit_stew	1074
+N	R	rabbit_foot	1075
+N	R	rabbit_hide	1076
+N	R	armor_stand	1077
+N	R	iron_horse_armor	1078
+N	R	golden_horse_armor	1079
+N	R	diamond_horse_armor	1080
+N	R	leather_horse_armor	1081
+N	R	lead	1082
+N	R	name_tag	1083
+N	R	command_block_minecart	1084
+N	R	mutton	1085
+N	R	cooked_mutton	1086
+N	R	white_banner	1087
+N	R	orange_banner	1088
+N	R	magenta_banner	1089
+N	R	light_blue_banner	1090
+N	R	yellow_banner	1091
+N	R	lime_banner	1092
+N	R	pink_banner	1093
+N	R	gray_banner	1094
+N	R	light_gray_banner	1095
+N	R	cyan_banner	1096
+N	R	purple_banner	1097
+N	R	blue_banner	1098
+N	R	brown_banner	1099
+N	R	green_banner	1100
+N	R	red_banner	1101
+N	R	black_banner	1102
+N	R	end_crystal	1103
+N	R	chorus_fruit	1104
+N	R	popped_chorus_fruit	1105
+N	R	torchflower_seeds	1106
+N	R	pitcher_pod	1107
+N	R	beetroot	1108
+N	R	beetroot_seeds	1109
+N	R	beetroot_soup	1110
+N	R	dragon_breath	1111
+N	R	splash_potion	1112
+N	R	spectral_arrow	1113
+N	R	tipped_arrow	1114
+N	R	lingering_potion	1115
+N	R	shield	1116
+N	R	totem_of_undying	1117
+N	R	shulker_shell	1118
+N	R	iron_nugget	1119
+N	R	knowledge_book	1120
+N	R	debug_stick	1121
+N	R	music_disc_13	1122
+N	R	music_disc_cat	1123
+N	R	music_disc_blocks	1124
+N	R	music_disc_chirp	1125
+N	R	music_disc_far	1126
+N	R	music_disc_mall	1127
+N	R	music_disc_mellohi	1128
+N	R	music_disc_stal	1129
+N	R	music_disc_strad	1130
+N	R	music_disc_ward	1131
+N	R	music_disc_11	1132
+N	R	music_disc_wait	1133
+N	R	music_disc_otherside	1134
+N	R	music_disc_relic	1135
+N	R	music_disc_5	1136
+N	R	music_disc_pigstep	1137
+N	R	disc_fragment_5	1138
+N	R	trident	1139
+N	R	phantom_membrane	1140
+N	R	nautilus_shell	1141
+N	R	heart_of_the_sea	1142
+N	R	crossbow	1143
+N	R	suspicious_stew	1144
+N	R	loom	1145
+N	R	flower_banner_pattern	1146
+N	R	creeper_banner_pattern	1147
+N	R	skull_banner_pattern	1148
+N	R	mojang_banner_pattern	1149
+N	R	globe_banner_pattern	1150
+N	R	piglin_banner_pattern	1151
+N	R	goat_horn	1152
+N	R	composter	1153
+N	R	barrel	1154
+N	R	smoker	1155
+N	R	blast_furnace	1156
+N	R	cartography_table	1157
+N	R	fletching_table	1158
+N	R	grindstone	1159
+N	R	smithing_table	1160
+N	R	stonecutter	1161
+N	R	bell	1162
+N	R	lantern	1163
+N	R	soul_lantern	1164
+N	R	sweet_berries	1165
+N	R	glow_berries	1166
+N	R	campfire	1167
+N	R	soul_campfire	1168
+N	R	shroomlight	1169
+N	R	honeycomb	1170
+N	R	bee_nest	1171
+N	R	beehive	1172
+N	R	honey_bottle	1173
+N	R	honeycomb_block	1174
+N	R	lodestone	1175
+N	R	crying_obsidian	1176
+N	R	blackstone	1177
+N	R	blackstone_slab	1178
+N	R	blackstone_stairs	1179
+N	R	gilded_blackstone	1180
+N	R	polished_blackstone	1181
+N	R	polished_blackstone_slab	1182
+N	R	polished_blackstone_stairs	1183
+N	R	chiseled_polished_blackstone	1184
+N	R	polished_blackstone_bricks	1185
+N	R	polished_blackstone_brick_slab	1186
+N	R	polished_blackstone_brick_stairs	1187
+N	R	cracked_polished_blackstone_bricks	1188
+N	R	respawn_anchor	1189
+N	R	candle	1190
+N	R	white_candle	1191
+N	R	orange_candle	1192
+N	R	magenta_candle	1193
+N	R	light_blue_candle	1194
+N	R	yellow_candle	1195
+N	R	lime_candle	1196
+N	R	pink_candle	1197
+N	R	gray_candle	1198
+N	R	light_gray_candle	1199
+N	R	cyan_candle	1200
+N	R	purple_candle	1201
+N	R	blue_candle	1202
+N	R	brown_candle	1203
+N	R	green_candle	1204
+N	R	red_candle	1205
+N	R	black_candle	1206
+N	R	small_amethyst_bud	1207
+N	R	medium_amethyst_bud	1208
+N	R	large_amethyst_bud	1209
+N	R	amethyst_cluster	1210
+N	R	pointed_dripstone	1211
+N	R	ochre_froglight	1212
+N	R	verdant_froglight	1213
+N	R	pearlescent_froglight	1214
+N	R	frogspawn	1215
+N	R	echo_shard	1216
+N	R	brush	1217
+N	R	netherite_upgrade_smithing_template	1218
+N	R	sentry_armor_trim_smithing_template	1219
+N	R	dune_armor_trim_smithing_template	1220
+N	R	coast_armor_trim_smithing_template	1221
+N	R	wild_armor_trim_smithing_template	1222
+N	R	ward_armor_trim_smithing_template	1223
+N	R	eye_armor_trim_smithing_template	1224
+N	R	vex_armor_trim_smithing_template	1225
+N	R	tide_armor_trim_smithing_template	1226
+N	R	snout_armor_trim_smithing_template	1227
+N	R	rib_armor_trim_smithing_template	1228
+N	R	spire_armor_trim_smithing_template	1229
+N	R	wayfinder_armor_trim_smithing_template	1230
+N	R	shaper_armor_trim_smithing_template	1231
+N	R	silence_armor_trim_smithing_template	1232
+N	R	raiser_armor_trim_smithing_template	1233
+N	R	host_armor_trim_smithing_template	1234
+N	R	angler_pottery_sherd	1235
+N	R	archer_pottery_sherd	1236
+N	R	arms_up_pottery_sherd	1237
+N	R	blade_pottery_sherd	1238
+N	R	brewer_pottery_sherd	1239
+N	R	burn_pottery_sherd	1240
+N	R	danger_pottery_sherd	1241
+N	R	explorer_pottery_sherd	1242
+N	R	friend_pottery_sherd	1243
+N	R	heart_pottery_sherd	1244
+N	R	heartbreak_pottery_sherd	1245
+N	R	howl_pottery_sherd	1246
+N	R	miner_pottery_sherd	1247
+N	R	mourner_pottery_sherd	1248
+N	R	plenty_pottery_sherd	1249
+N	R	prize_pottery_sherd	1250
+N	R	sheaf_pottery_sherd	1251
+N	R	shelter_pottery_sherd	1252
+N	R	skull_pottery_sherd	1253
+N	R	snort_pottery_sherd	1254
+B	R	air	0
+B	R	stone	1
+B	R	granite	2
+B	R	polished_granite	3
+B	R	diorite	4
+B	R	polished_diorite	5
+B	R	andesite	6
+B	R	polished_andesite	7
+B	R	grass_block	8
+B	R	dirt	9
+B	R	coarse_dirt	10
+B	R	podzol	11
+B	R	cobblestone	12
+B	R	oak_planks	13
+B	R	spruce_planks	14
+B	R	birch_planks	15
+B	R	jungle_planks	16
+B	R	acacia_planks	17
+B	R	cherry_planks	18
+B	R	dark_oak_planks	19
+B	R	mangrove_planks	20
+B	R	bamboo_planks	21
+B	R	bamboo_mosaic	22
+B	R	oak_sapling	23
+B	R	spruce_sapling	24
+B	R	birch_sapling	25
+B	R	jungle_sapling	26
+B	R	acacia_sapling	27
+B	R	cherry_sapling	28
+B	R	dark_oak_sapling	29
+B	R	mangrove_propagule	30
+B	R	bedrock	31
+B	R	water	32
+B	R	lava	33
+B	R	sand	34
+B	R	suspicious_sand	35
+B	R	red_sand	36
+B	R	gravel	37
+B	R	suspicious_gravel	38
+B	R	gold_ore	39
+B	R	deepslate_gold_ore	40
+B	R	iron_ore	41
+B	R	deepslate_iron_ore	42
+B	R	coal_ore	43
+B	R	deepslate_coal_ore	44
+B	R	nether_gold_ore	45
+B	R	oak_log	46
+B	R	spruce_log	47
+B	R	birch_log	48
+B	R	jungle_log	49
+B	R	acacia_log	50
+B	R	cherry_log	51
+B	R	dark_oak_log	52
+B	R	mangrove_log	53
+B	R	mangrove_roots	54
+B	R	muddy_mangrove_roots	55
+B	R	bamboo_block	56
+B	R	stripped_spruce_log	57
+B	R	stripped_birch_log	58
+B	R	stripped_jungle_log	59
+B	R	stripped_acacia_log	60
+B	R	stripped_cherry_log	61
+B	R	stripped_dark_oak_log	62
+B	R	stripped_oak_log	63
+B	R	stripped_mangrove_log	64
+B	R	stripped_bamboo_block	65
+B	R	oak_wood	66
+B	R	spruce_wood	67
+B	R	birch_wood	68
+B	R	jungle_wood	69
+B	R	acacia_wood	70
+B	R	cherry_wood	71
+B	R	dark_oak_wood	72
+B	R	mangrove_wood	73
+B	R	stripped_oak_wood	74
+B	R	stripped_spruce_wood	75
+B	R	stripped_birch_wood	76
+B	R	stripped_jungle_wood	77
+B	R	stripped_acacia_wood	78
+B	R	stripped_cherry_wood	79
+B	R	stripped_dark_oak_wood	80
+B	R	stripped_mangrove_wood	81
+B	R	oak_leaves	82
+B	R	spruce_leaves	83
+B	R	birch_leaves	84
+B	R	jungle_leaves	85
+B	R	acacia_leaves	86
+B	R	cherry_leaves	87
+B	R	dark_oak_leaves	88
+B	R	mangrove_leaves	89
+B	R	azalea_leaves	90
+B	R	flowering_azalea_leaves	91
+B	R	sponge	92
+B	R	wet_sponge	93
+B	R	glass	94
+B	R	lapis_ore	95
+B	R	deepslate_lapis_ore	96
+B	R	lapis_block	97
+B	R	dispenser	98
+B	R	sandstone	99
+B	R	chiseled_sandstone	100
+B	R	cut_sandstone	101
+B	R	note_block	102
+B	R	white_bed	103
+B	R	orange_bed	104
+B	R	magenta_bed	105
+B	R	light_blue_bed	106
+B	R	yellow_bed	107
+B	R	lime_bed	108
+B	R	pink_bed	109
+B	R	gray_bed	110
+B	R	light_gray_bed	111
+B	R	cyan_bed	112
+B	R	purple_bed	113
+B	R	blue_bed	114
+B	R	brown_bed	115
+B	R	green_bed	116
+B	R	red_bed	117
+B	R	black_bed	118
+B	R	powered_rail	119
+B	R	detector_rail	120
+B	R	sticky_piston	121
+B	R	cobweb	122
+B	R	grass	123
+B	R	fern	124
+B	R	dead_bush	125
+B	R	seagrass	126
+B	R	tall_seagrass	127
+B	R	piston	128
+B	R	piston_head	129
+B	R	white_wool	130
+B	R	orange_wool	131
+B	R	magenta_wool	132
+B	R	light_blue_wool	133
+B	R	yellow_wool	134
+B	R	lime_wool	135
+B	R	pink_wool	136
+B	R	gray_wool	137
+B	R	light_gray_wool	138
+B	R	cyan_wool	139
+B	R	purple_wool	140
+B	R	blue_wool	141
+B	R	brown_wool	142
+B	R	green_wool	143
+B	R	red_wool	144
+B	R	black_wool	145
+B	R	moving_piston	146
+B	R	dandelion	147
+B	R	torchflower	148
+B	R	poppy	149
+B	R	blue_orchid	150
+B	R	allium	151
+B	R	azure_bluet	152
+B	R	red_tulip	153
+B	R	orange_tulip	154
+B	R	white_tulip	155
+B	R	pink_tulip	156
+B	R	oxeye_daisy	157
+B	R	cornflower	158
+B	R	wither_rose	159
+B	R	lily_of_the_valley	160
+B	R	brown_mushroom	161
+B	R	red_mushroom	162
+B	R	gold_block	163
+B	R	iron_block	164
+B	R	bricks	165
+B	R	tnt	166
+B	R	bookshelf	167
+B	R	chiseled_bookshelf	168
+B	R	mossy_cobblestone	169
+B	R	obsidian	170
+B	R	torch	171
+B	R	wall_torch	172
+B	R	fire	173
+B	R	soul_fire	174
+B	R	spawner	175
+B	R	oak_stairs	176
+B	R	chest	177
+B	R	redstone_wire	178
+B	R	diamond_ore	179
+B	R	deepslate_diamond_ore	180
+B	R	diamond_block	181
+B	R	crafting_table	182
+B	R	wheat	183
+B	R	farmland	184
+B	R	furnace	185
+B	R	oak_sign	186
+B	R	spruce_sign	187
+B	R	birch_sign	188
+B	R	acacia_sign	189
+B	R	cherry_sign	190
+B	R	jungle_sign	191
+B	R	dark_oak_sign	192
+B	R	mangrove_sign	193
+B	R	bamboo_sign	194
+B	R	oak_door	195
+B	R	ladder	196
+B	R	rail	197
+B	R	cobblestone_stairs	198
+B	R	oak_wall_sign	199
+B	R	spruce_wall_sign	200
+B	R	birch_wall_sign	201
+B	R	acacia_wall_sign	202
+B	R	cherry_wall_sign	203
+B	R	jungle_wall_sign	204
+B	R	dark_oak_wall_sign	205
+B	R	mangrove_wall_sign	206
+B	R	bamboo_wall_sign	207
+B	R	oak_hanging_sign	208
+B	R	spruce_hanging_sign	209
+B	R	birch_hanging_sign	210
+B	R	acacia_hanging_sign	211
+B	R	cherry_hanging_sign	212
+B	R	jungle_hanging_sign	213
+B	R	dark_oak_hanging_sign	214
+B	R	crimson_hanging_sign	215
+B	R	warped_hanging_sign	216
+B	R	mangrove_hanging_sign	217
+B	R	bamboo_hanging_sign	218
+B	R	oak_wall_hanging_sign	219
+B	R	spruce_wall_hanging_sign	220
+B	R	birch_wall_hanging_sign	221
+B	R	acacia_wall_hanging_sign	222
+B	R	cherry_wall_hanging_sign	223
+B	R	jungle_wall_hanging_sign	224
+B	R	dark_oak_wall_hanging_sign	225
+B	R	mangrove_wall_hanging_sign	226
+B	R	crimson_wall_hanging_sign	227
+B	R	warped_wall_hanging_sign	228
+B	R	bamboo_wall_hanging_sign	229
+B	R	lever	230
+B	R	stone_pressure_plate	231
+B	R	iron_door	232
+B	R	oak_pressure_plate	233
+B	R	spruce_pressure_plate	234
+B	R	birch_pressure_plate	235
+B	R	jungle_pressure_plate	236
+B	R	acacia_pressure_plate	237
+B	R	cherry_pressure_plate	238
+B	R	dark_oak_pressure_plate	239
+B	R	mangrove_pressure_plate	240
+B	R	bamboo_pressure_plate	241
+B	R	redstone_ore	242
+B	R	deepslate_redstone_ore	243
+B	R	redstone_torch	244
+B	R	redstone_wall_torch	245
+B	R	stone_button	246
+B	R	snow	247
+B	R	ice	248
+B	R	snow_block	249
+B	R	cactus	250
+B	R	clay	251
+B	R	sugar_cane	252
+B	R	jukebox	253
+B	R	oak_fence	254
+B	R	pumpkin	255
+B	R	netherrack	256
+B	R	soul_sand	257
+B	R	soul_soil	258
+B	R	basalt	259
+B	R	polished_basalt	260
+B	R	soul_torch	261
+B	R	soul_wall_torch	262
+B	R	glowstone	263
+B	R	nether_portal	264
+B	R	carved_pumpkin	265
+B	R	jack_o_lantern	266
+B	R	cake	267
+B	R	repeater	268
+B	R	white_stained_glass	269
+B	R	orange_stained_glass	270
+B	R	magenta_stained_glass	271
+B	R	light_blue_stained_glass	272
+B	R	yellow_stained_glass	273
+B	R	lime_stained_glass	274
+B	R	pink_stained_glass	275
+B	R	gray_stained_glass	276
+B	R	light_gray_stained_glass	277
+B	R	cyan_stained_glass	278
+B	R	purple_stained_glass	279
+B	R	blue_stained_glass	280
+B	R	brown_stained_glass	281
+B	R	green_stained_glass	282
+B	R	red_stained_glass	283
+B	R	black_stained_glass	284
+B	R	oak_trapdoor	285
+B	R	spruce_trapdoor	286
+B	R	birch_trapdoor	287
+B	R	jungle_trapdoor	288
+B	R	acacia_trapdoor	289
+B	R	cherry_trapdoor	290
+B	R	dark_oak_trapdoor	291
+B	R	mangrove_trapdoor	292
+B	R	bamboo_trapdoor	293
+B	R	stone_bricks	294
+B	R	mossy_stone_bricks	295
+B	R	cracked_stone_bricks	296
+B	R	chiseled_stone_bricks	297
+B	R	packed_mud	298
+B	R	mud_bricks	299
+B	R	infested_stone	300
+B	R	infested_cobblestone	301
+B	R	infested_stone_bricks	302
+B	R	infested_mossy_stone_bricks	303
+B	R	infested_cracked_stone_bricks	304
+B	R	infested_chiseled_stone_bricks	305
+B	R	brown_mushroom_block	306
+B	R	red_mushroom_block	307
+B	R	mushroom_stem	308
+B	R	iron_bars	309
+B	R	chain	310
+B	R	glass_pane	311
+B	R	melon	312
+B	R	attached_pumpkin_stem	313
+B	R	attached_melon_stem	314
+B	R	pumpkin_stem	315
+B	R	melon_stem	316
+B	R	vine	317
+B	R	glow_lichen	318
+B	R	oak_fence_gate	319
+B	R	brick_stairs	320
+B	R	stone_brick_stairs	321
+B	R	mud_brick_stairs	322
+B	R	mycelium	323
+B	R	lily_pad	324
+B	R	nether_bricks	325
+B	R	nether_brick_fence	326
+B	R	nether_brick_stairs	327
+B	R	nether_wart	328
+B	R	enchanting_table	329
+B	R	brewing_stand	330
+B	R	cauldron	331
+B	R	water_cauldron	332
+B	R	lava_cauldron	333
+B	R	powder_snow_cauldron	334
+B	R	end_portal	335
+B	R	end_portal_frame	336
+B	R	end_stone	337
+B	R	dragon_egg	338
+B	R	redstone_lamp	339
+B	R	cocoa	340
+B	R	sandstone_stairs	341
+B	R	emerald_ore	342
+B	R	deepslate_emerald_ore	343
+B	R	ender_chest	344
+B	R	tripwire_hook	345
+B	R	tripwire	346
+B	R	emerald_block	347
+B	R	spruce_stairs	348
+B	R	birch_stairs	349
+B	R	jungle_stairs	350
+B	R	command_block	351
+B	R	beacon	352
+B	R	cobblestone_wall	353
+B	R	mossy_cobblestone_wall	354
+B	R	flower_pot	355
+B	R	potted_torchflower	356
+B	R	potted_oak_sapling	357
+B	R	potted_spruce_sapling	358
+B	R	potted_birch_sapling	359
+B	R	potted_jungle_sapling	360
+B	R	potted_acacia_sapling	361
+B	R	potted_cherry_sapling	362
+B	R	potted_dark_oak_sapling	363
+B	R	potted_mangrove_propagule	364
+B	R	potted_fern	365
+B	R	potted_dandelion	366
+B	R	potted_poppy	367
+B	R	potted_blue_orchid	368
+B	R	potted_allium	369
+B	R	potted_azure_bluet	370
+B	R	potted_red_tulip	371
+B	R	potted_orange_tulip	372
+B	R	potted_white_tulip	373
+B	R	potted_pink_tulip	374
+B	R	potted_oxeye_daisy	375
+B	R	potted_cornflower	376
+B	R	potted_lily_of_the_valley	377
+B	R	potted_wither_rose	378
+B	R	potted_red_mushroom	379
+B	R	potted_brown_mushroom	380
+B	R	potted_dead_bush	381
+B	R	potted_cactus	382
+B	R	carrots	383
+B	R	potatoes	384
+B	R	oak_button	385
+B	R	spruce_button	386
+B	R	birch_button	387
+B	R	jungle_button	388
+B	R	acacia_button	389
+B	R	cherry_button	390
+B	R	dark_oak_button	391
+B	R	mangrove_button	392
+B	R	bamboo_button	393
+B	R	skeleton_skull	394
+B	R	skeleton_wall_skull	395
+B	R	wither_skeleton_skull	396
+B	R	wither_skeleton_wall_skull	397
+B	R	zombie_head	398
+B	R	zombie_wall_head	399
+B	R	player_head	400
+B	R	player_wall_head	401
+B	R	creeper_head	402
+B	R	creeper_wall_head	403
+B	R	dragon_head	404
+B	R	dragon_wall_head	405
+B	R	piglin_head	406
+B	R	piglin_wall_head	407
+B	R	anvil	408
+B	R	chipped_anvil	409
+B	R	damaged_anvil	410
+B	R	trapped_chest	411
+B	R	light_weighted_pressure_plate	412
+B	R	heavy_weighted_pressure_plate	413
+B	R	comparator	414
+B	R	daylight_detector	415
+B	R	redstone_block	416
+B	R	nether_quartz_ore	417
+B	R	hopper	418
+B	R	quartz_block	419
+B	R	chiseled_quartz_block	420
+B	R	quartz_pillar	421
+B	R	quartz_stairs	422
+B	R	activator_rail	423
+B	R	dropper	424
+B	R	white_terracotta	425
+B	R	orange_terracotta	426
+B	R	magenta_terracotta	427
+B	R	light_blue_terracotta	428
+B	R	yellow_terracotta	429
+B	R	lime_terracotta	430
+B	R	pink_terracotta	431
+B	R	gray_terracotta	432
+B	R	light_gray_terracotta	433
+B	R	cyan_terracotta	434
+B	R	purple_terracotta	435
+B	R	blue_terracotta	436
+B	R	brown_terracotta	437
+B	R	green_terracotta	438
+B	R	red_terracotta	439
+B	R	black_terracotta	440
+B	R	white_stained_glass_pane	441
+B	R	orange_stained_glass_pane	442
+B	R	magenta_stained_glass_pane	443
+B	R	light_blue_stained_glass_pane	444
+B	R	yellow_stained_glass_pane	445
+B	R	lime_stained_glass_pane	446
+B	R	pink_stained_glass_pane	447
+B	R	gray_stained_glass_pane	448
+B	R	light_gray_stained_glass_pane	449
+B	R	cyan_stained_glass_pane	450
+B	R	purple_stained_glass_pane	451
+B	R	blue_stained_glass_pane	452
+B	R	brown_stained_glass_pane	453
+B	R	green_stained_glass_pane	454
+B	R	red_stained_glass_pane	455
+B	R	black_stained_glass_pane	456
+B	R	acacia_stairs	457
+B	R	cherry_stairs	458
+B	R	dark_oak_stairs	459
+B	R	mangrove_stairs	460
+B	R	bamboo_stairs	461
+B	R	bamboo_mosaic_stairs	462
+B	R	slime_block	463
+B	R	barrier	464
+B	R	light	465
+B	R	iron_trapdoor	466
+B	R	prismarine	467
+B	R	prismarine_bricks	468
+B	R	dark_prismarine	469
+B	R	prismarine_stairs	470
+B	R	prismarine_brick_stairs	471
+B	R	dark_prismarine_stairs	472
+B	R	prismarine_slab	473
+B	R	prismarine_brick_slab	474
+B	R	dark_prismarine_slab	475
+B	R	sea_lantern	476
+B	R	hay_block	477
+B	R	white_carpet	478
+B	R	orange_carpet	479
+B	R	magenta_carpet	480
+B	R	light_blue_carpet	481
+B	R	yellow_carpet	482
+B	R	lime_carpet	483
+B	R	pink_carpet	484
+B	R	gray_carpet	485
+B	R	light_gray_carpet	486
+B	R	cyan_carpet	487
+B	R	purple_carpet	488
+B	R	blue_carpet	489
+B	R	brown_carpet	490
+B	R	green_carpet	491
+B	R	red_carpet	492
+B	R	black_carpet	493
+B	R	terracotta	494
+B	R	coal_block	495
+B	R	packed_ice	496
+B	R	sunflower	497
+B	R	lilac	498
+B	R	rose_bush	499
+B	R	peony	500
+B	R	tall_grass	501
+B	R	large_fern	502
+B	R	white_banner	503
+B	R	orange_banner	504
+B	R	magenta_banner	505
+B	R	light_blue_banner	506
+B	R	yellow_banner	507
+B	R	lime_banner	508
+B	R	pink_banner	509
+B	R	gray_banner	510
+B	R	light_gray_banner	511
+B	R	cyan_banner	512
+B	R	purple_banner	513
+B	R	blue_banner	514
+B	R	brown_banner	515
+B	R	green_banner	516
+B	R	red_banner	517
+B	R	black_banner	518
+B	R	white_wall_banner	519
+B	R	orange_wall_banner	520
+B	R	magenta_wall_banner	521
+B	R	light_blue_wall_banner	522
+B	R	yellow_wall_banner	523
+B	R	lime_wall_banner	524
+B	R	pink_wall_banner	525
+B	R	gray_wall_banner	526
+B	R	light_gray_wall_banner	527
+B	R	cyan_wall_banner	528
+B	R	purple_wall_banner	529
+B	R	blue_wall_banner	530
+B	R	brown_wall_banner	531
+B	R	green_wall_banner	532
+B	R	red_wall_banner	533
+B	R	black_wall_banner	534
+B	R	red_sandstone	535
+B	R	chiseled_red_sandstone	536
+B	R	cut_red_sandstone	537
+B	R	red_sandstone_stairs	538
+B	R	oak_slab	539
+B	R	spruce_slab	540
+B	R	birch_slab	541
+B	R	jungle_slab	542
+B	R	acacia_slab	543
+B	R	cherry_slab	544
+B	R	dark_oak_slab	545
+B	R	mangrove_slab	546
+B	R	bamboo_slab	547
+B	R	bamboo_mosaic_slab	548
+B	R	stone_slab	549
+B	R	smooth_stone_slab	550
+B	R	sandstone_slab	551
+B	R	cut_sandstone_slab	552
+B	R	petrified_oak_slab	553
+B	R	cobblestone_slab	554
+B	R	brick_slab	555
+B	R	stone_brick_slab	556
+B	R	mud_brick_slab	557
+B	R	nether_brick_slab	558
+B	R	quartz_slab	559
+B	R	red_sandstone_slab	560
+B	R	cut_red_sandstone_slab	561
+B	R	purpur_slab	562
+B	R	smooth_stone	563
+B	R	smooth_sandstone	564
+B	R	smooth_quartz	565
+B	R	smooth_red_sandstone	566
+B	R	spruce_fence_gate	567
+B	R	birch_fence_gate	568
+B	R	jungle_fence_gate	569
+B	R	acacia_fence_gate	570
+B	R	cherry_fence_gate	571
+B	R	dark_oak_fence_gate	572
+B	R	mangrove_fence_gate	573
+B	R	bamboo_fence_gate	574
+B	R	spruce_fence	575
+B	R	birch_fence	576
+B	R	jungle_fence	577
+B	R	acacia_fence	578
+B	R	cherry_fence	579
+B	R	dark_oak_fence	580
+B	R	mangrove_fence	581
+B	R	bamboo_fence	582
+B	R	spruce_door	583
+B	R	birch_door	584
+B	R	jungle_door	585
+B	R	acacia_door	586
+B	R	cherry_door	587
+B	R	dark_oak_door	588
+B	R	mangrove_door	589
+B	R	bamboo_door	590
+B	R	end_rod	591
+B	R	chorus_plant	592
+B	R	chorus_flower	593
+B	R	purpur_block	594
+B	R	purpur_pillar	595
+B	R	purpur_stairs	596
+B	R	end_stone_bricks	597
+B	R	torchflower_crop	598
+B	R	pitcher_crop	599
+B	R	pitcher_plant	600
+B	R	beetroots	601
+B	R	dirt_path	602
+B	R	end_gateway	603
+B	R	repeating_command_block	604
+B	R	chain_command_block	605
+B	R	frosted_ice	606
+B	R	magma_block	607
+B	R	nether_wart_block	608
+B	R	red_nether_bricks	609
+B	R	bone_block	610
+B	R	structure_void	611
+B	R	observer	612
+B	R	shulker_box	613
+B	R	white_shulker_box	614
+B	R	orange_shulker_box	615
+B	R	magenta_shulker_box	616
+B	R	light_blue_shulker_box	617
+B	R	yellow_shulker_box	618
+B	R	lime_shulker_box	619
+B	R	pink_shulker_box	620
+B	R	gray_shulker_box	621
+B	R	light_gray_shulker_box	622
+B	R	cyan_shulker_box	623
+B	R	purple_shulker_box	624
+B	R	blue_shulker_box	625
+B	R	brown_shulker_box	626
+B	R	green_shulker_box	627
+B	R	red_shulker_box	628
+B	R	black_shulker_box	629
+B	R	white_glazed_terracotta	630
+B	R	orange_glazed_terracotta	631
+B	R	magenta_glazed_terracotta	632
+B	R	light_blue_glazed_terracotta	633
+B	R	yellow_glazed_terracotta	634
+B	R	lime_glazed_terracotta	635
+B	R	pink_glazed_terracotta	636
+B	R	gray_glazed_terracotta	637
+B	R	light_gray_glazed_terracotta	638
+B	R	cyan_glazed_terracotta	639
+B	R	purple_glazed_terracotta	640
+B	R	blue_glazed_terracotta	641
+B	R	brown_glazed_terracotta	642
+B	R	green_glazed_terracotta	643
+B	R	red_glazed_terracotta	644
+B	R	black_glazed_terracotta	645
+B	R	white_concrete	646
+B	R	orange_concrete	647
+B	R	magenta_concrete	648
+B	R	light_blue_concrete	649
+B	R	yellow_concrete	650
+B	R	lime_concrete	651
+B	R	pink_concrete	652
+B	R	gray_concrete	653
+B	R	light_gray_concrete	654
+B	R	cyan_concrete	655
+B	R	purple_concrete	656
+B	R	blue_concrete	657
+B	R	brown_concrete	658
+B	R	green_concrete	659
+B	R	red_concrete	660
+B	R	black_concrete	661
+B	R	white_concrete_powder	662
+B	R	orange_concrete_powder	663
+B	R	magenta_concrete_powder	664
+B	R	light_blue_concrete_powder	665
+B	R	yellow_concrete_powder	666
+B	R	lime_concrete_powder	667
+B	R	pink_concrete_powder	668
+B	R	gray_concrete_powder	669
+B	R	light_gray_concrete_powder	670
+B	R	cyan_concrete_powder	671
+B	R	purple_concrete_powder	672
+B	R	blue_concrete_powder	673
+B	R	brown_concrete_powder	674
+B	R	green_concrete_powder	675
+B	R	red_concrete_powder	676
+B	R	black_concrete_powder	677
+B	R	kelp	678
+B	R	kelp_plant	679
+B	R	dried_kelp_block	680
+B	R	turtle_egg	681
+B	R	sniffer_egg	682
+B	R	dead_tube_coral_block	683
+B	R	dead_brain_coral_block	684
+B	R	dead_bubble_coral_block	685
+B	R	dead_fire_coral_block	686
+B	R	dead_horn_coral_block	687
+B	R	tube_coral_block	688
+B	R	brain_coral_block	689
+B	R	bubble_coral_block	690
+B	R	fire_coral_block	691
+B	R	horn_coral_block	692
+B	R	dead_tube_coral	693
+B	R	dead_brain_coral	694
+B	R	dead_bubble_coral	695
+B	R	dead_fire_coral	696
+B	R	dead_horn_coral	697
+B	R	tube_coral	698
+B	R	brain_coral	699
+B	R	bubble_coral	700
+B	R	fire_coral	701
+B	R	horn_coral	702
+B	R	dead_tube_coral_fan	703
+B	R	dead_brain_coral_fan	704
+B	R	dead_bubble_coral_fan	705
+B	R	dead_fire_coral_fan	706
+B	R	dead_horn_coral_fan	707
+B	R	tube_coral_fan	708
+B	R	brain_coral_fan	709
+B	R	bubble_coral_fan	710
+B	R	fire_coral_fan	711
+B	R	horn_coral_fan	712
+B	R	dead_tube_coral_wall_fan	713
+B	R	dead_brain_coral_wall_fan	714
+B	R	dead_bubble_coral_wall_fan	715
+B	R	dead_fire_coral_wall_fan	716
+B	R	dead_horn_coral_wall_fan	717
+B	R	tube_coral_wall_fan	718
+B	R	brain_coral_wall_fan	719
+B	R	bubble_coral_wall_fan	720
+B	R	fire_coral_wall_fan	721
+B	R	horn_coral_wall_fan	722
+B	R	sea_pickle	723
+B	R	blue_ice	724
+B	R	conduit	725
+B	R	bamboo_sapling	726
+B	R	bamboo	727
+B	R	potted_bamboo	728
+B	R	void_air	729
+B	R	cave_air	730
+B	R	bubble_column	731
+B	R	polished_granite_stairs	732
+B	R	smooth_red_sandstone_stairs	733
+B	R	mossy_stone_brick_stairs	734
+B	R	polished_diorite_stairs	735
+B	R	mossy_cobblestone_stairs	736
+B	R	end_stone_brick_stairs	737
+B	R	stone_stairs	738
+B	R	smooth_sandstone_stairs	739
+B	R	smooth_quartz_stairs	740
+B	R	granite_stairs	741
+B	R	andesite_stairs	742
+B	R	red_nether_brick_stairs	743
+B	R	polished_andesite_stairs	744
+B	R	diorite_stairs	745
+B	R	polished_granite_slab	746
+B	R	smooth_red_sandstone_slab	747
+B	R	mossy_stone_brick_slab	748
+B	R	polished_diorite_slab	749
+B	R	mossy_cobblestone_slab	750
+B	R	end_stone_brick_slab	751
+B	R	smooth_sandstone_slab	752
+B	R	smooth_quartz_slab	753
+B	R	granite_slab	754
+B	R	andesite_slab	755
+B	R	red_nether_brick_slab	756
+B	R	polished_andesite_slab	757
+B	R	diorite_slab	758
+B	R	brick_wall	759
+B	R	prismarine_wall	760
+B	R	red_sandstone_wall	761
+B	R	mossy_stone_brick_wall	762
+B	R	granite_wall	763
+B	R	stone_brick_wall	764
+B	R	mud_brick_wall	765
+B	R	nether_brick_wall	766
+B	R	andesite_wall	767
+B	R	red_nether_brick_wall	768
+B	R	sandstone_wall	769
+B	R	end_stone_brick_wall	770
+B	R	diorite_wall	771
+B	R	scaffolding	772
+B	R	loom	773
+B	R	barrel	774
+B	R	smoker	775
+B	R	blast_furnace	776
+B	R	cartography_table	777
+B	R	fletching_table	778
+B	R	grindstone	779
+B	R	lectern	780
+B	R	smithing_table	781
+B	R	stonecutter	782
+B	R	bell	783
+B	R	lantern	784
+B	R	soul_lantern	785
+B	R	campfire	786
+B	R	soul_campfire	787
+B	R	sweet_berry_bush	788
+B	R	warped_stem	789
+B	R	stripped_warped_stem	790
+B	R	warped_hyphae	791
+B	R	stripped_warped_hyphae	792
+B	R	warped_nylium	793
+B	R	warped_fungus	794
+B	R	warped_wart_block	795
+B	R	warped_roots	796
+B	R	nether_sprouts	797
+B	R	crimson_stem	798
+B	R	stripped_crimson_stem	799
+B	R	crimson_hyphae	800
+B	R	stripped_crimson_hyphae	801
+B	R	crimson_nylium	802
+B	R	crimson_fungus	803
+B	R	shroomlight	804
+B	R	weeping_vines	805
+B	R	weeping_vines_plant	806
+B	R	twisting_vines	807
+B	R	twisting_vines_plant	808
+B	R	crimson_roots	809
+B	R	crimson_planks	810
+B	R	warped_planks	811
+B	R	crimson_slab	812
+B	R	warped_slab	813
+B	R	crimson_pressure_plate	814
+B	R	warped_pressure_plate	815
+B	R	crimson_fence	816
+B	R	warped_fence	817
+B	R	crimson_trapdoor	818
+B	R	warped_trapdoor	819
+B	R	crimson_fence_gate	820
+B	R	warped_fence_gate	821
+B	R	crimson_stairs	822
+B	R	warped_stairs	823
+B	R	crimson_button	824
+B	R	warped_button	825
+B	R	crimson_door	826
+B	R	warped_door	827
+B	R	crimson_sign	828
+B	R	warped_sign	829
+B	R	crimson_wall_sign	830
+B	R	warped_wall_sign	831
+B	R	structure_block	832
+B	R	jigsaw	833
+B	R	composter	834
+B	R	target	835
+B	R	bee_nest	836
+B	R	beehive	837
+B	R	honey_block	838
+B	R	honeycomb_block	839
+B	R	netherite_block	840
+B	R	ancient_debris	841
+B	R	crying_obsidian	842
+B	R	respawn_anchor	843
+B	R	potted_crimson_fungus	844
+B	R	potted_warped_fungus	845
+B	R	potted_crimson_roots	846
+B	R	potted_warped_roots	847
+B	R	lodestone	848
+B	R	blackstone	849
+B	R	blackstone_stairs	850
+B	R	blackstone_wall	851
+B	R	blackstone_slab	852
+B	R	polished_blackstone	853
+B	R	polished_blackstone_bricks	854
+B	R	cracked_polished_blackstone_bricks	855
+B	R	chiseled_polished_blackstone	856
+B	R	polished_blackstone_brick_slab	857
+B	R	polished_blackstone_brick_stairs	858
+B	R	polished_blackstone_brick_wall	859
+B	R	gilded_blackstone	860
+B	R	polished_blackstone_stairs	861
+B	R	polished_blackstone_slab	862
+B	R	polished_blackstone_pressure_plate	863
+B	R	polished_blackstone_button	864
+B	R	polished_blackstone_wall	865
+B	R	chiseled_nether_bricks	866
+B	R	cracked_nether_bricks	867
+B	R	quartz_bricks	868
+B	R	candle	869
+B	R	white_candle	870
+B	R	orange_candle	871
+B	R	magenta_candle	872
+B	R	light_blue_candle	873
+B	R	yellow_candle	874
+B	R	lime_candle	875
+B	R	pink_candle	876
+B	R	gray_candle	877
+B	R	light_gray_candle	878
+B	R	cyan_candle	879
+B	R	purple_candle	880
+B	R	blue_candle	881
+B	R	brown_candle	882
+B	R	green_candle	883
+B	R	red_candle	884
+B	R	black_candle	885
+B	R	candle_cake	886
+B	R	white_candle_cake	887
+B	R	orange_candle_cake	888
+B	R	magenta_candle_cake	889
+B	R	light_blue_candle_cake	890
+B	R	yellow_candle_cake	891
+B	R	lime_candle_cake	892
+B	R	pink_candle_cake	893
+B	R	gray_candle_cake	894
+B	R	light_gray_candle_cake	895
+B	R	cyan_candle_cake	896
+B	R	purple_candle_cake	897
+B	R	blue_candle_cake	898
+B	R	brown_candle_cake	899
+B	R	green_candle_cake	900
+B	R	red_candle_cake	901
+B	R	black_candle_cake	902
+B	R	amethyst_block	903
+B	R	budding_amethyst	904
+B	R	amethyst_cluster	905
+B	R	large_amethyst_bud	906
+B	R	medium_amethyst_bud	907
+B	R	small_amethyst_bud	908
+B	R	tuff	909
+B	R	calcite	910
+B	R	tinted_glass	911
+B	R	powder_snow	912
+B	R	sculk_sensor	913
+B	R	calibrated_sculk_sensor	914
+B	R	sculk	915
+B	R	sculk_vein	916
+B	R	sculk_catalyst	917
+B	R	sculk_shrieker	918
+B	R	oxidized_copper	919
+B	R	weathered_copper	920
+B	R	exposed_copper	921
+B	R	copper_block	922
+B	R	copper_ore	923
+B	R	deepslate_copper_ore	924
+B	R	oxidized_cut_copper	925
+B	R	weathered_cut_copper	926
+B	R	exposed_cut_copper	927
+B	R	cut_copper	928
+B	R	oxidized_cut_copper_stairs	929
+B	R	weathered_cut_copper_stairs	930
+B	R	exposed_cut_copper_stairs	931
+B	R	cut_copper_stairs	932
+B	R	oxidized_cut_copper_slab	933
+B	R	weathered_cut_copper_slab	934
+B	R	exposed_cut_copper_slab	935
+B	R	cut_copper_slab	936
+B	R	waxed_copper_block	937
+B	R	waxed_weathered_copper	938
+B	R	waxed_exposed_copper	939
+B	R	waxed_oxidized_copper	940
+B	R	waxed_oxidized_cut_copper	941
+B	R	waxed_weathered_cut_copper	942
+B	R	waxed_exposed_cut_copper	943
+B	R	waxed_cut_copper	944
+B	R	waxed_oxidized_cut_copper_stairs	945
+B	R	waxed_weathered_cut_copper_stairs	946
+B	R	waxed_exposed_cut_copper_stairs	947
+B	R	waxed_cut_copper_stairs	948
+B	R	waxed_oxidized_cut_copper_slab	949
+B	R	waxed_weathered_cut_copper_slab	950
+B	R	waxed_exposed_cut_copper_slab	951
+B	R	waxed_cut_copper_slab	952
+B	R	lightning_rod	953
+B	R	pointed_dripstone	954
+B	R	dripstone_block	955
+B	R	cave_vines	956
+B	R	cave_vines_plant	957
+B	R	spore_blossom	958
+B	R	azalea	959
+B	R	flowering_azalea	960
+B	R	moss_carpet	961
+B	R	pink_petals	962
+B	R	moss_block	963
+B	R	big_dripleaf	964
+B	R	big_dripleaf_stem	965
+B	R	small_dripleaf	966
+B	R	hanging_roots	967
+B	R	rooted_dirt	968
+B	R	mud	969
+B	R	deepslate	970
+B	R	cobbled_deepslate	971
+B	R	cobbled_deepslate_stairs	972
+B	R	cobbled_deepslate_slab	973
+B	R	cobbled_deepslate_wall	974
+B	R	polished_deepslate	975
+B	R	polished_deepslate_stairs	976
+B	R	polished_deepslate_slab	977
+B	R	polished_deepslate_wall	978
+B	R	deepslate_tiles	979
+B	R	deepslate_tile_stairs	980
+B	R	deepslate_tile_slab	981
+B	R	deepslate_tile_wall	982
+B	R	deepslate_bricks	983
+B	R	deepslate_brick_stairs	984
+B	R	deepslate_brick_slab	985
+B	R	deepslate_brick_wall	986
+B	R	chiseled_deepslate	987
+B	R	cracked_deepslate_bricks	988
+B	R	cracked_deepslate_tiles	989
+B	R	infested_deepslate	990
+B	R	smooth_basalt	991
+B	R	raw_iron_block	992
+B	R	raw_copper_block	993
+B	R	raw_gold_block	994
+B	R	potted_azalea_bush	995
+B	R	potted_flowering_azalea_bush	996
+B	R	ochre_froglight	997
+B	R	verdant_froglight	998
+B	R	pearlescent_froglight	999
+B	R	frogspawn	1000
+B	R	reinforced_deepslate	1001
+B	R	decorated_pot	1002
+O	R	759
+O	R	809
+O	R	815
+O	R	841
+O	R	842
+O	R	844
+O	R	845
+O	R	895
+O	R	896
+O	R	897
+O	R	898
+O	R	899
+O	R	900
+O	R	940
+O	R	943
+O	R	944
+O	R	947
+O	R	948
+O	R	949
+O	R	950
+O	R	951
+O	R	959
+O	R	1051
+O	R	1052
+O	R	1053
+O	R	1054
+O	R	1056
+O	R	1065
+O	R	1072
+O	R	1073
+O	R	1074
+O	R	1085
+O	R	1086
+O	R	1104
+O	R	1108
+O	R	1110
+O	R	1144
+O	R	1165
+O	R	1166
+O	R	1173
+R	R	2	1
+V	R	0	1	L	4,767
+R	R	3	1
+V	R	0	4	S	2,2/2,2
+R	R	4	1
+V	R	0	2	S	22,767/767,22
+R	R	5	1
+V	R	0	4	S	4,4/4,4
+R	R	6	1
+V	R	0	2	L	4,22
+R	R	7	1
+V	R	0	4	S	6,6/6,6
+R	R	10	1
+V	R	0	4	S	9,9/9,9
+R	R	13	1
+V	R	0	1	S	1211,1211/1211,1211
+R	R	16	1
+V	R	0	4	S	15,48/48,15
+R	R	23	4
+V	R	0	4	L	110
+V	R	1	4	L	144
+V	R	2	4	L	123
+V	R	3	4	L	133
+R	R	24	4
+V	R	0	4	L	111
+V	R	1	4	L	145
+V	R	2	4	L	124
+V	R	3	4	L	134
+R	R	25	4
+V	R	0	4	L	112
+V	R	1	4	L	146
+V	R	2	4	L	125
+V	R	3	4	L	135
+R	R	26	4
+V	R	0	4	L	113
+V	R	1	4	L	147
+V	R	2	4	L	126
+V	R	3	4	L	136
+R	R	27	4
+V	R	0	4	L	114
+V	R	1	4	L	148
+V	R	2	4	L	127
+V	R	3	4	L	137
+R	R	28	4
+V	R	0	4	L	115
+V	R	1	4	L	149
+V	R	2	4	L	128
+V	R	3	4	L	138
+R	R	29	4
+V	R	0	4	L	116
+V	R	1	4	L	150
+V	R	2	4	L	129
+V	R	3	4	L	139
+R	R	30	4
+V	R	0	4	L	117
+V	R	1	4	L	151
+V	R	2	4	L	130
+V	R	3	4	L	140
+R	R	31	2
+V	R	0	2	L	122
+V	R	1	2	L	143
+R	R	32	4
+V	R	0	4	L	120
+V	R	1	4	L	131
+V	R	2	4	L	152
+V	R	3	4	L	141
+R	R	33	4
+V	R	0	4	L	121
+V	R	1	4	L	132
+V	R	2	4	L	153
+V	R	3	4	L	142
+R	R	34	1
+V	R	0	1	S	238/238
+R	R	68	1
+V	R	0	1	S	762,762,762/762,762,762/762,762,762
+R	R	69	1
+V	R	0	1	S	769,769,769/769,769,769/769,769,769
+R	R	70	1
+V	R	0	1	S	771,771,771/771,771,771/771,771,771
+R	R	71	1
+V	R	0	1	S	773,773,773/773,773,773/773,773,773
+R	R	72	1
+V	R	0	1	S	768,768/768,768
+R	R	74	1
+V	R	0	1	S	770,770,770/770,770,770/770,770,770
+R	R	75	1
+V	R	0	1	S	772,772,772/772,772,772/772,772,772
+R	R	76	1
+V	R	0	1	S	774,774,774/774,774,774/774,774,774
+R	R	77	1
+V	R	0	1	S	764,764,764/764,764,764/764,764,764
+R	R	78	1
+V	R	0	1	S	775,775,775/775,775,775/775,775,775
+R	R	82	1
+V	R	0	4	S	75,75/75,75
+R	R	83	1
+V	R	0	4	S	79,79/79,79
+R	R	84	1
+V	R	0	4	S	80,80/80,80
+R	R	85	1
+V	R	0	4	S	81,81/81,81
+R	R	86	1
+V	R	0	4	S	82,,/82,82,/82,82,82
+R	R	87	1
+V	R	0	4	S	83,,/83,83,/83,83,83
+R	R	88	1
+V	R	0	4	S	84,,/84,84,/84,84,84
+R	R	89	1
+V	R	0	4	S	85,,/85,85,/85,85,85
+R	R	90	1
+V	R	0	6	S	82,82,82
+R	R	91	1
+V	R	0	6	S	83,83,83
+R	R	92	1
+V	R	0	6	S	84,84,84
+R	R	93	1
+V	R	0	6	S	85,85,85
+R	R	94	1
+V	R	0	1	L	75,1170
+R	R	95	1
+V	R	0	1	L	79,1170
+R	R	96	1
+V	R	0	1	L	80,1170
+R	R	97	1
+V	R	0	1	L	81,1170
+R	R	98	2
+V	R	0	4	S	94,94/94,94
+V	R	1	1	L	82,1170
+R	R	99	2
+V	R	0	4	S	95,95/95,95
+V	R	1	1	L	83,1170
+R	R	100	2
+V	R	0	4	S	96,96/96,96
+V	R	1	1	L	84,1170
+R	R	101	2
+V	R	0	4	S	97,97/97,97
+V	R	1	1	L	85,1170
+R	R	102	2
+V	R	0	4	S	98,,/98,98,/98,98,98
+V	R	1	1	L	86,1170
+R	R	103	2
+V	R	0	4	S	99,,/99,99,/99,99,99
+V	R	1	1	L	87,1170
+R	R	104	2
+V	R	0	4	S	100,,/100,100,/100,100,100
+V	R	1	1	L	88,1170
+R	R	105	2
+V	R	0	4	S	101,,/101,101,/101,101,101
+V	R	1	1	L	89,1170
+R	R	106	2
+V	R	0	6	S	98,98,98
+V	R	1	1	L	90,1170
+R	R	107	2
+V	R	0	6	S	99,99,99
+V	R	1	1	L	91,1170
+R	R	108	2
+V	R	0	6	S	100,100,100
+V	R	1	1	L	92,1170
+R	R	109	2
+V	R	0	6	S	101,101,101
+V	R	1	1	L	93,1170
+R	R	119	1
+V	R	0	1	L	19,118
+R	R	122	1
+V	R	0	1	L	229,229,229,229,229,229,229,229,229
+R	R	133	1
+V	R	0	3	S	123,123/123,123
+R	R	134	1
+V	R	0	3	S	124,124/124,124
+R	R	135	1
+V	R	0	3	S	125,125/125,125
+R	R	136	1
+V	R	0	3	S	126,126/126,126
+R	R	137	1
+V	R	0	3	S	127,127/127,127
+R	R	138	1
+V	R	0	3	S	128,128/128,128
+R	R	139	1
+V	R	0	3	S	129,129/129,129
+R	R	140	1
+V	R	0	3	S	130,130/130,130
+R	R	141	1
+V	R	0	3	S	131,131/131,131
+R	R	142	1
+V	R	0	3	S	132,132/132,132
+R	R	144	1
+V	R	0	3	S	110,110/110,110
+R	R	145	1
+V	R	0	3	S	111,111/111,111
+R	R	146	1
+V	R	0	3	S	112,112/112,112
+R	R	147	1
+V	R	0	3	S	113,113/113,113
+R	R	148	1
+V	R	0	3	S	114,114/114,114
+R	R	149	1
+V	R	0	3	S	115,115/115,115
+R	R	150	1
+V	R	0	3	S	116,116/116,116
+R	R	151	1
+V	R	0	3	S	117,117/117,117
+R	R	152	1
+V	R	0	3	S	120,120/120,120
+R	R	153	1
+V	R	0	3	S	121,121/121,121
+R	R	167	1
+V	R	0	2	S	,768,/768,166,768/,768,
+R	R	168	1
+V	R	0	1	S	766,766,766/766,766,766/766,766,766
+R	R	169	1
+V	R	0	1	S	44,44/44,44
+R	R	170	1
+V	R	0	1	S	244/244
+R	R	171	1
+V	R	0	4	S	169,169/169,169
+R	R	180	16
+V	R	0	1	L	904,195
+V	R	1	1	L	904,191
+V	R	2	1	L	904,192
+V	R	3	1	L	904,189
+V	R	4	1	L	904,187
+V	R	5	1	L	904,193
+V	R	6	1	L	904,183
+V	R	7	1	L	904,188
+V	R	8	1	L	904,185
+V	R	9	1	L	904,182
+V	R	10	1	L	904,181
+V	R	11	1	L	904,186
+V	R	12	1	L	904,190
+V	R	13	1	L	904,194
+V	R	14	1	L	904,184
+V	R	15	1	S	810,810/810,810
+R	R	181	15
+V	R	0	1	L	905,195
+V	R	1	1	L	905,191
+V	R	2	1	L	905,192
+V	R	3	1	L	905,189
+V	R	4	1	L	905,187
+V	R	5	1	L	905,193
+V	R	6	1	L	905,183
+V	R	7	1	L	905,188
+V	R	8	1	L	905,185
+V	R	9	1	L	905,182
+V	R	10	1	L	905,186
+V	R	11	1	L	905,190
+V	R	12	1	L	905,194
+V	R	13	1	L	905,184
+V	R	14	1	L	905,180
+R	R	182	15
+V	R	0	1	L	906,195
+V	R	1	1	L	906,191
+V	R	2	1	L	906,192
+V	R	3	1	L	906,189
+V	R	4	1	L	906,187
+V	R	5	1	L	906,193
+V	R	6	1	L	906,183
+V	R	7	1	L	906,188
+V	R	8	1	L	906,185
+V	R	9	1	L	906,181
+V	R	10	1	L	906,186
+V	R	11	1	L	906,190
+V	R	12	1	L	906,194
+V	R	13	1	L	906,184
+V	R	14	1	L	906,180
+R	R	183	15
+V	R	0	1	L	907,195
+V	R	1	1	L	907,191
+V	R	2	1	L	907,192
+V	R	3	1	L	907,189
+V	R	4	1	L	907,187
+V	R	5	1	L	907,193
+V	R	6	1	L	907,188
+V	R	7	1	L	907,185
+V	R	8	1	L	907,182
+V	R	9	1	L	907,181
+V	R	10	1	L	907,186
+V	R	11	1	L	907,190
+V	R	12	1	L	907,194
+V	R	13	1	L	907,184
+V	R	14	1	L	907,180
+R	R	184	15
+V	R	0	1	L	908,195
+V	R	1	1	L	908,191
+V	R	2	1	L	908,192
+V	R	3	1	L	908,189
+V	R	4	1	L	908,187
+V	R	5	1	L	908,193
+V	R	6	1	L	908,183
+V	R	7	1	L	908,188
+V	R	8	1	L	908,185
+V	R	9	1	L	908,182
+V	R	10	1	L	908,181
+V	R	11	1	L	908,186
+V	R	12	1	L	908,190
+V	R	13	1	L	908,194
+V	R	14	1	L	908,180
+R	R	185	15
+V	R	0	1	L	909,195
+V	R	1	1	L	909,191
+V	R	2	1	L	909,192
+V	R	3	1	L	909,189
+V	R	4	1	L	909,187
+V	R	5	1	L	909,193
+V	R	6	1	L	909,183
+V	R	7	1	L	909,188
+V	R	8	1	L	909,182
+V	R	9	1	L	909,181
+V	R	10	1	L	909,186
+V	R	11	1	L	909,190
+V	R	12	1	L	909,194
+V	R	13	1	L	909,184
+V	R	14	1	L	909,180
+R	R	186	15
+V	R	0	1	L	910,195
+V	R	1	1	L	910,191
+V	R	2	1	L	910,192
+V	R	3	1	L	910,189
+V	R	4	1	L	910,187
+V	R	5	1	L	910,193
+V	R	6	1	L	910,183
+V	R	7	1	L	910,188
+V	R	8	1	L	910,185
+V	R	9	1	L	910,182
+V	R	10	1	L	910,181
+V	R	11	1	L	910,190
+V	R	12	1	L	910,194
+V	R	13	1	L	910,184
+V	R	14	1	L	910,180
+R	R	187	15
+V	R	0	1	L	911,195
+V	R	1	1	L	911,191
+V	R	2	1	L	911,192
+V	R	3	1	L	911,189
+V	R	4	1	L	911,193
+V	R	5	1	L	911,183
+V	R	6	1	L	911,188
+V	R	7	1	L	911,185
+V	R	8	1	L	911,182
+V	R	9	1	L	911,181
+V	R	10	1	L	911,186
+V	R	11	1	L	911,190
+V	R	12	1	L	911,194
+V	R	13	1	L	911,184
+V	R	14	1	L	911,180
+R	R	188	15
+V	R	0	1	L	912,195
+V	R	1	1	L	912,191
+V	R	2	1	L	912,192
+V	R	3	1	L	912,189
+V	R	4	1	L	912,187
+V	R	5	1	L	912,193
+V	R	6	1	L	912,183
+V	R	7	1	L	912,185
+V	R	8	1	L	912,182
+V	R	9	1	L	912,181
+V	R	10	1	L	912,186
+V	R	11	1	L	912,190
+V	R	12	1	L	912,194
+V	R	13	1	L	912,184
+V	R	14	1	L	912,180
+R	R	189	15
+V	R	0	1	L	913,195
+V	R	1	1	L	913,191
+V	R	2	1	L	913,192
+V	R	3	1	L	913,187
+V	R	4	1	L	913,193
+V	R	5	1	L	913,183
+V	R	6	1	L	913,188
+V	R	7	1	L	913,185
+V	R	8	1	L	913,182
+V	R	9	1	L	913,181
+V	R	10	1	L	913,186
+V	R	11	1	L	913,190
+V	R	12	1	L	913,194
+V	R	13	1	L	913,184
+V	R	14	1	L	913,180
+R	R	190	15
+V	R	0	1	L	914,195
+V	R	1	1	L	914,191
+V	R	2	1	L	914,192
+V	R	3	1	L	914,189
+V	R	4	1	L	914,187
+V	R	5	1	L	914,193
+V	R	6	1	L	914,183
+V	R	7	1	L	914,188
+V	R	8	1	L	914,185
+V	R	9	1	L	914,182
+V	R	10	1	L	914,181
+V	R	11	1	L	914,186
+V	R	12	1	L	914,194
+V	R	13	1	L	914,184
+V	R	14	1	L	914,180
+R	R	191	15
+V	R	0	1	L	915,195
+V	R	1	1	L	915,192
+V	R	2	1	L	915,189
+V	R	3	1	L	915,187
+V	R	4	1	L	915,193
+V	R	5	1	L	915,183
+V	R	6	1	L	915,188
+V	R	7	1	L	915,185
+V	R	8	1	L	915,182
+V	R	9	1	L	915,181
+V	R	10	1	L	915,186
+V	R	11	1	L	915,190
+V	R	12	1	L	915,194
+V	R	13	1	L	915,184
+V	R	14	1	L	915,180
+R	R	192	15
+V	R	0	1	L	916,195
+V	R	1	1	L	916,191
+V	R	2	1	L	916,189
+V	R	3	1	L	916,187
+V	R	4	1	L	916,193
+V	R	5	1	L	916,183
+V	R	6	1	L	916,188
+V	R	7	1	L	916,185
+V	R	8	1	L	916,182
+V	R	9	1	L	916,181
+V	R	10	1	L	916,186
+V	R	11	1	L	916,190
+V	R	12	1	L	916,194
+V	R	13	1	L	916,184
+V	R	14	1	L	916,180
+R	R	193	15
+V	R	0	1	L	917,195
+V	R	1	1	L	917,191
+V	R	2	1	L	917,192
+V	R	3	1	L	917,189
+V	R	4	1	L	917,187
+V	R	5	1	L	917,183
+V	R	6	1	L	917,188
+V	R	7	1	L	917,185
+V	R	8	1	L	917,182
+V	R	9	1	L	917,181
+V	R	10	1	L	917,186
+V	R	11	1	L	917,190
+V	R	12	1	L	917,194
+V	R	13	1	L	917,184
+V	R	14	1	L	917,180
+R	R	194	15
+V	R	0	1	L	918,195
+V	R	1	1	L	918,191
+V	R	2	1	L	918,192
+V	R	3	1	L	918,189
+V	R	4	1	L	918,187
+V	R	5	1	L	918,193
+V	R	6	1	L	918,183
+V	R	7	1	L	918,188
+V	R	8	1	L	918,185
+V	R	9	1	L	918,182
+V	R	10	1	L	918,181
+V	R	11	1	L	918,186
+V	R	12	1	L	918,190
+V	R	13	1	L	918,184
+V	R	14	1	L	918,180
+R	R	195	15
+V	R	0	1	L	919,191
+V	R	1	1	L	919,192
+V	R	2	1	L	919,189
+V	R	3	1	L	919,187
+V	R	4	1	L	919,193
+V	R	5	1	L	919,183
+V	R	6	1	L	919,188
+V	R	7	1	L	919,185
+V	R	8	1	L	919,182
+V	R	9	1	L	919,181
+V	R	10	1	L	919,186
+V	R	11	1	L	919,190
+V	R	12	1	L	919,194
+V	R	13	1	L	919,184
+V	R	14	1	L	919,180
+R	R	223	1
+V	R	0	3	S	225,225
+R	R	230	1
+V	R	0	6	S	23,23,23
+R	R	231	1
+V	R	0	6	S	24,24,24
+R	R	232	1
+V	R	0	6	S	25,25,25
+R	R	233	1
+V	R	0	6	S	26,26,26
+R	R	234	1
+V	R	0	6	S	27,27,27
+R	R	235	1
+V	R	0	6	S	28,28,28
+R	R	236	1
+V	R	0	6	S	29,29,29
+R	R	237	1
+V	R	0	6	S	30,30,30
+R	R	238	1
+V	R	0	6	S	31,31,31
+R	R	239	1
+V	R	0	6	S	34,34,34
+R	R	240	1
+V	R	0	6	S	32,32,32
+R	R	241	1
+V	R	0	6	S	33,33,33
+R	R	242	1
+V	R	0	6	S	1,1,1
+R	R	243	1
+V	R	0	6	S	262,262,262
+R	R	244	2
+V	R	0	6	S	169,169,169
+V	R	1	6	S	170,170,170
+R	R	245	1
+V	R	0	6	S	171,171,171
+R	R	247	1
+V	R	0	6	S	22,22,22
+R	R	248	1
+V	R	0	6	S	263,263,263
+R	R	249	1
+V	R	0	6	S	318,318,318
+R	R	250	1
+V	R	0	6	S	323,323,323
+R	R	251	1
+V	R	0	6	S	344,344,344
+R	R	252	3
+V	R	0	6	S	400,400,400
+V	R	1	6	S	401,401,401
+V	R	2	6	S	403,403,403
+R	R	253	2
+V	R	0	6	S	488,488,488
+V	R	1	6	S	489,489,489
+R	R	254	1
+V	R	0	6	S	490,490,490
+R	R	255	2
+V	R	0	6	S	273,273,273
+V	R	1	6	S	274,274,274
+R	R	256	1
+V	R	0	6	S	481,481,481
+R	R	257	1
+V	R	0	6	S	482,482,482
+R	R	258	1
+V	R	0	6	S	483,483,483
+R	R	263	1
+V	R	0	1	S	881,881/881,881
+R	R	264	11
+V	R	0	1	S	23,23,23/885,885,885/23,23,23
+V	R	1	1	S	24,24,24/885,885,885/24,24,24
+V	R	2	1	S	25,25,25/885,885,885/25,25,25
+V	R	3	1	S	26,26,26/885,885,885/26,26,26
+V	R	4	1	S	27,27,27/885,885,885/27,27,27
+V	R	5	1	S	29,29,29/885,885,885/29,29,29
+V	R	6	1	S	32,32,32/885,885,885/32,32,32
+V	R	7	1	S	33,33,33/885,885,885/33,33,33
+V	R	8	1	S	30,30,30/885,885,885/30,30,30
+V	R	9	1	S	31,31,31/885,885,885/31,31,31
+V	R	10	1	S	28,28,28/885,885,885/28,28,28
+R	R	265	121
+V	R	0	1	S	23,23,23/230,230,230/23,23,23
+V	R	1	1	S	23,23,23/231,231,231/23,23,23
+V	R	2	1	S	23,23,23/232,232,232/23,23,23
+V	R	3	1	S	23,23,23/233,233,233/23,23,23
+V	R	4	1	S	23,23,23/234,234,234/23,23,23
+V	R	5	1	S	23,23,23/236,236,236/23,23,23
+V	R	6	1	S	23,23,23/240,240,240/23,23,23
+V	R	7	1	S	23,23,23/241,241,241/23,23,23
+V	R	8	1	S	23,23,23/237,237,237/23,23,23
+V	R	9	1	S	23,23,23/238,238,238/23,23,23
+V	R	10	1	S	23,23,23/235,235,235/23,23,23
+V	R	11	1	S	24,24,24/230,230,230/24,24,24
+V	R	12	1	S	24,24,24/231,231,231/24,24,24
+V	R	13	1	S	24,24,24/232,232,232/24,24,24
+V	R	14	1	S	24,24,24/233,233,233/24,24,24
+V	R	15	1	S	24,24,24/234,234,234/24,24,24
+V	R	16	1	S	24,24,24/236,236,236/24,24,24
+V	R	17	1	S	24,24,24/240,240,240/24,24,24
+V	R	18	1	S	24,24,24/241,241,241/24,24,24
+V	R	19	1	S	24,24,24/237,237,237/24,24,24
+V	R	20	1	S	24,24,24/238,238,238/24,24,24
+V	R	21	1	S	24,24,24/235,235,235/24,24,24
+V	R	22	1	S	25,25,25/230,230,230/25,25,25
+V	R	23	1	S	25,25,25/231,231,231/25,25,25
+V	R	24	1	S	25,25,25/232,232,232/25,25,25
+V	R	25	1	S	25,25,25/233,233,233/25,25,25
+V	R	26	1	S	25,25,25/234,234,234/25,25,25
+V	R	27	1	S	25,25,25/236,236,236/25,25,25
+V	R	28	1	S	25,25,25/240,240,240/25,25,25
+V	R	29	1	S	25,25,25/241,241,241/25,25,25
+V	R	30	1	S	25,25,25/237,237,237/25,25,25
+V	R	31	1	S	25,25,25/238,238,238/25,25,25
+V	R	32	1	S	25,25,25/235,235,235/25,25,25
+V	R	33	1	S	26,26,26/230,230,230/26,26,26
+V	R	34	1	S	26,26,26/231,231,231/26,26,26
+V	R	35	1	S	26,26,26/232,232,232/26,26,26
+V	R	36	1	S	26,26,26/233,233,233/26,26,26
+V	R	37	1	S	26,26,26/234,234,234/26,26,26
+V	R	38	1	S	26,26,26/236,236,236/26,26,26
+V	R	39	1	S	26,26,26/240,240,240/26,26,26
+V	R	40	1	S	26,26,26/241,241,241/26,26,26
+V	R	41	1	S	26,26,26/237,237,237/26,26,26
+V	R	42	1	S	26,26,26/238,238,238/26,26,26
+V	R	43	1	S	26,26,26/235,235,235/26,26,26
+V	R	44	1	S	27,27,27/230,230,230/27,27,27
+V	R	45	1	S	27,27,27/231,231,231/27,27,27
+V	R	46	1	S	27,27,27/232,232,232/27,27,27
+V	R	47	1	S	27,27,27/233,233,233/27,27,27
+V	R	48	1	S	27,27,27/234,234,234/27,27,27
+V	R	49	1	S	27,27,27/236,236,236/27,27,27
+V	R	50	1	S	27,27,27/240,240,240/27,27,27
+V	R	51	1	S	27,27,27/241,241,241/27,27,27
+V	R	52	1	S	27,27,27/237,237,237/27,27,27
+V	R	53	1	S	27,27,27/238,238,238/27,27,27
+V	R	54	1	S	27,27,27/235,235,235/27,27,27
+V	R	55	1	S	29,29,29/230,230,230/29,29,29
+V	R	56	1	S	29,29,29/231,231,231/29,29,29
+V	R	57	1	S	29,29,29/232,232,232/29,29,29
+V	R	58	1	S	29,29,29/233,233,233/29,29,29
+V	R	59	1	S	29,29,29/234,234,234/29,29,29
+V	R	60	1	S	29,29,29/236,236,236/29,29,29
+V	R	61	1	S	29,29,29/240,240,240/29,29,29
+V	R	62	1	S	29,29,29/241,241,241/29,29,29
+V	R	63	1	S	29,29,29/237,237,237/29,29,29
+V	R	64	1	S	29,29,29/238,238,238/29,29,29
+V	R	65	1	S	29,29,29/235,235,235/29,29,29
+V	R	66	1	S	32,32,32/230,230,230/32,32,32
+V	R	67	1	S	32,32,32/231,231,231/32,32,32
+V	R	68	1	S	32,32,32/232,232,232/32,32,32
+V	R	69	1	S	32,32,32/233,233,233/32,32,32
+V	R	70	1	S	32,32,32/234,234,234/32,32,32
+V	R	71	1	S	32,32,32/236,236,236/32,32,32
+V	R	72	1	S	32,32,32/240,240,240/32,32,32
+V	R	73	1	S	32,32,32/241,241,241/32,32,32
+V	R	74	1	S	32,32,32/237,237,237/32,32,32
+V	R	75	1	S	32,32,32/238,238,238/32,32,32
+V	R	76	1	S	32,32,32/235,235,235/32,32,32
+V	R	77	1	S	33,33,33/230,230,230/33,33,33
+V	R	78	1	S	33,33,33/231,231,231/33,33,33
+V	R	79	1	S	33,33,33/232,232,232/33,33,33
+V	R	80	1	S	33,33,33/233,233,233/33,33,33
+V	R	81	1	S	33,33,33/234,234,234/33,33,33
+V	R	82	1	S	33,33,33/236,236,236/33,33,33
+V	R	83	1	S	33,33,33/240,240,240/33,33,33
+V	R	84	1	S	33,33,33/241,241,241/33,33,33
+V	R	85	1	S	33,33,33/237,237,237/33,33,33
+V	R	86	1	S	33,33,33/238,238,238/33,33,33
+V	R	87	1	S	33,33,33/235,235,235/33,33,33
+V	R	88	1	S	30,30,30/230,230,230/30,30,30
+V	R	89	1	S	30,30,30/231,231,231/30,30,30
+V	R	90	1	S	30,30,30/232,232,232/30,30,30
+V	R	91	1	S	30,30,30/233,233,233/30,30,30
+V	R	92	1	S	30,30,30/234,234,234/30,30,30
+V	R	93	1	S	30,30,30/236,236,236/30,30,30
+V	R	94	1	S	30,30,30/240,240,240/30,30,30
+V	R	95	1	S	30,30,30/241,241,241/30,30,30
+V	R	96	1	S	30,30,30/237,237,237/30,30,30
+V	R	97	1	S	30,30,30/238,238,238/30,30,30
+V	R	98	1	S	30,30,30/235,235,235/30,30,30
+V	R	99	1	S	31,31,31/230,230,230/31,31,31
+V	R	100	1	S	31,31,31/231,231,231/31,31,31
+V	R	101	1	S	31,31,31/232,232,232/31,31,31
+V	R	102	1	S	31,31,31/233,233,233/31,31,31
+V	R	103	1	S	31,31,31/234,234,234/31,31,31
+V	R	104	1	S	31,31,31/236,236,236/31,31,31
+V	R	105	1	S	31,31,31/240,240,240/31,31,31
+V	R	106	1	S	31,31,31/241,241,241/31,31,31
+V	R	107	1	S	31,31,31/237,237,237/31,31,31
+V	R	108	1	S	31,31,31/238,238,238/31,31,31
+V	R	109	1	S	31,31,31/235,235,235/31,31,31
+V	R	110	1	S	28,28,28/230,230,230/28,28,28
+V	R	111	1	S	28,28,28/231,231,231/28,28,28
+V	R	112	1	S	28,28,28/232,232,232/28,28,28
+V	R	113	1	S	28,28,28/233,233,233/28,28,28
+V	R	114	1	S	28,28,28/234,234,234/28,28,28
+V	R	115	1	S	28,28,28/236,236,236/28,28,28
+V	R	116	1	S	28,28,28/240,240,240/28,28,28
+V	R	117	1	S	28,28,28/241,241,241/28,28,28
+V	R	118	1	S	28,28,28/237,237,237/28,28,28
+V	R	119	1	S	28,28,28/238,238,238/28,28,28
+V	R	120	1	S	28,28,28/235,235,235/28,28,28
+R	R	266	1
+V	R	0	1	S	,881,/881,,881/,881,
+R	R	267	2
+V	R	0	1	L	22,225
+V	R	1	1	L	22,337
+R	R	269	2
+V	R	0	4	S	762/807
+V	R	1	4	S	763/807
+R	R	270	1
+V	R	0	4	S	953/1105
+R	R	273	1
+V	R	0	4	S	1105,1105/1105,1105
+R	R	274	1
+V	R	0	1	S	255/255
+R	R	275	2
+V	R	0	4	S	273,,/273,273,/273,273,273
+V	R	1	4	S	274,,/274,274,/274,274,274
+R	R	277	11
+V	R	0	1	S	23,23,23/23,,23/23,23,23
+V	R	1	1	S	24,24,24/24,,24/24,24,24
+V	R	2	1	S	25,25,25/25,,25/25,25,25
+V	R	3	1	S	26,26,26/26,,26/26,26,26
+V	R	4	1	S	27,27,27/27,,27/27,27,27
+V	R	5	1	S	29,29,29/29,,29/29,29,29
+V	R	6	1	S	32,32,32/32,,32/32,32,32
+V	R	7	1	S	33,33,33/33,,33/33,33,33
+V	R	8	1	S	30,30,30/30,,30/30,30,30
+V	R	9	1	S	31,31,31/31,,31/31,31,31
+V	R	10	1	S	28,28,28/28,,28/28,28,28
+R	R	278	11
+V	R	0	1	S	23,23/23,23
+V	R	1	1	S	24,24/24,24
+V	R	2	1	S	25,25/25,25
+V	R	3	1	S	26,26/26,26
+V	R	4	1	S	27,27/27,27
+V	R	5	1	S	29,29/29,29
+V	R	6	1	S	32,32/32,32
+V	R	7	1	S	33,33/33,33
+V	R	8	1	S	30,30/30,30
+V	R	9	1	S	31,31/31,31
+V	R	10	1	S	28,28/28,28
+R	R	280	3
+V	R	0	1	S	22,22,22/22,,22/22,22,22
+V	R	1	1	S	1177,1177,1177/1177,,1177/1177,1177,1177
+V	R	2	1	S	9,9,9/9,,9/9,9,9
+R	R	281	1
+V	R	0	3	S	807,,807/807,807,807/807,,807
+R	R	282	1
+V	R	0	4	S	22,,/22,22,/22,22,22
+R	R	283	1
+V	R	0	6	S	285,285,285
+R	R	285	1
+V	R	0	1	S	872,872/872,872
+R	R	287	1
+V	R	0	1	S	882,882/882,882
+R	R	288	11
+V	R	0	1	S	23,23,23/23,764,23/23,23,23
+V	R	1	1	S	24,24,24/24,764,24/24,24,24
+V	R	2	1	S	25,25,25/25,764,25/25,25,25
+V	R	3	1	S	26,26,26/26,764,26/26,26,26
+V	R	4	1	S	27,27,27/27,764,27/27,27,27
+V	R	5	1	S	29,29,29/29,764,29/29,29,29
+V	R	6	1	S	32,32,32/32,764,32/32,32,32
+V	R	7	1	S	33,33,33/33,764,33/33,33,33
+V	R	8	1	S	30,30,30/30,764,30/30,30,30
+V	R	9	1	S	31,31,31/31,764,31/31,31,31
+V	R	10	1	S	28,28,28/28,764,28/28,28,28
+R	R	289	1
+V	R	0	3	S	23,807,23/23,807,23
+R	R	290	1
+V	R	0	3	S	24,807,24/24,807,24
+R	R	291	1
+V	R	0	3	S	25,807,25/25,807,25
+R	R	292	1
+V	R	0	3	S	26,807,26/26,807,26
+R	R	293	1
+V	R	0	3	S	27,807,27/27,807,27
+R	R	294	1
+V	R	0	3	S	28,807,28/28,807,28
+R	R	295	1
+V	R	0	3	S	29,807,29/29,807,29
+R	R	296	1
+V	R	0	3	S	30,807,30/30,807,30
+R	R	297	1
+V	R	0	3	S	31,807,31/31,807,31
+R	R	298	1
+V	R	0	3	S	32,807,32/32,807,32
+R	R	299	1
+V	R	0	3	S	33,807,33/33,807,33
+R	R	302	1
+V	R	0	1	S	301/269
+R	R	307	1
+V	R	0	4	S	306,306/306,306
+R	R	309	4
+V	R	0	4	S	762/807/304
+V	R	1	4	S	763/807/304
+V	R	2	4	S	762/807/305
+V	R	3	4	S	763/807/305
+R	R	310	1
+V	R	0	1	S	894,894/894,894
+R	R	318	1
+V	R	0	4	S	1,1/1,1
+R	R	319	2
+V	R	0	1	L	318,225
+V	R	1	1	L	318,337
+R	R	321	1
+V	R	0	1	S	249/249
+R	R	322	1
+V	R	0	1	L	19,814
+R	R	323	1
+V	R	0	4	S	322,322/322,322
+R	R	324	1
+V	R	0	4	S	10,10/10,10
+R	R	326	1
+V	R	0	4	S	324,324/324,324
+R	R	328	1
+V	R	0	1	S	630/630
+R	R	333	1
+V	R	0	16	S	770,770,770/770,770,770
+R	R	334	1
+V	R	0	1	S	1119/770/1119
+R	R	335	1
+V	R	0	16	S	166,166,166/166,166,166
+R	R	336	1
+V	R	0	1	L	943,943,943,943,943,943,943,943,943
+R	R	339	1
+V	R	0	4	S	263,,/263,263,/263,263,263
+R	R	340	1
+V	R	0	4	S	318,,/318,318,/318,318,318
+R	R	341	1
+V	R	0	4	S	323,,/323,323,/323,323,323
+R	R	344	1
+V	R	0	1	S	1069,1069/1069,1069
+R	R	346	1
+V	R	0	1	S	251/251
+R	R	347	1
+V	R	0	6	S	344,1069,344/344,1069,344
+R	R	348	1
+V	R	0	4	S	344,,/344,344,/344,344,344
+R	R	353	1
+V	R	0	1	S	,885,/764,268,764/268,268,268
+R	R	356	1
+V	R	0	4	S	355,355/355,355
+R	R	358	3
+V	R	0	4	S	169,,/169,169,/169,169,169
+V	R	1	4	S	170,,/170,170,/170,170,170
+V	R	2	4	S	171,,/171,171,/171,171,171
+R	R	359	1
+V	R	0	1	S	268,268,268/268,965,268/268,268,268
+R	R	360	1
+V	R	0	1	S	765,765,765/765,765,765/765,765,765
+R	R	361	1
+V	R	0	4	S	23,,/23,23,/23,23,23
+R	R	362	1
+V	R	0	4	S	24,,/24,24,/24,24,24
+R	R	363	1
+V	R	0	4	S	25,,/25,25,/25,25,25
+R	R	364	1
+V	R	0	4	S	26,,/26,26,/26,26,26
+R	R	365	1
+V	R	0	4	S	27,,/27,27,/27,27,27
+R	R	366	1
+V	R	0	4	S	28,,/28,28,/28,28,28
+R	R	367	1
+V	R	0	4	S	29,,/29,29,/29,29,29
+R	R	368	1
+V	R	0	4	S	30,,/30,30,/30,30,30
+R	R	369	1
+V	R	0	4	S	31,,/31,31,/31,31,31
+R	R	370	1
+V	R	0	4	S	34,,/34,34,/34,34,34
+R	R	371	1
+V	R	0	4	S	32,,/32,32,/32,32,32
+R	R	372	1
+V	R	0	4	S	33,,/33,33,/33,33,33
+R	R	374	1
+V	R	0	1	S	166,166,166/166,1064,166/268,268,268
+R	R	375	1
+V	R	0	6	S	22,22,22/22,22,22
+R	R	376	1
+V	R	0	6	S	267,267,267/267,267,267
+R	R	377	1
+V	R	0	6	S	263,263,263/263,263,263
+R	R	378	1
+V	R	0	6	S	481,481,481/481,481,481
+R	R	379	1
+V	R	0	6	S	488,488,488/488,488,488
+R	R	380	1
+V	R	0	6	S	319,319,319/319,319,319
+R	R	381	1
+V	R	0	6	S	2,2,2/2,2,2
+R	R	382	1
+V	R	0	6	S	318,318,318/318,318,318
+R	R	383	1
+V	R	0	6	S	323,323,323/323,323,323
+R	R	384	1
+V	R	0	6	S	344,344,344/344,344,344
+R	R	385	1
+V	R	0	6	S	6,6,6/6,6,6
+R	R	386	1
+V	R	0	6	S	497,497,497/497,497,497
+R	R	387	1
+V	R	0	6	S	169,169,169/169,169,169
+R	R	388	1
+V	R	0	6	S	356,356,356/356,356,356
+R	R	389	1
+V	R	0	6	S	4,4,4/4,4,4
+R	R	390	1
+V	R	0	6	S	1177,1177,1177/1177,1177,1177
+R	R	391	1
+V	R	0	6	S	1181,1181,1181/1181,1181,1181
+R	R	392	1
+V	R	0	6	S	1185,1185,1185/1185,1185,1185
+R	R	393	1
+V	R	0	6	S	9,9,9/9,9,9
+R	R	394	1
+V	R	0	6	S	10,10,10/10,10,10
+R	R	395	1
+V	R	0	6	S	324,324,324/324,324,324
+R	R	396	1
+V	R	0	6	S	326,326,326/326,326,326
+R	R	397	1
+V	R	0	1	S	74,74,74/,770,/770,770,770
+R	R	400	1
+V	R	0	1	S	252/252
+R	R	401	1
+V	R	0	1	S	767,767/767,767
+R	R	402	1
+V	R	0	4	S	401,401/401,401
+R	R	403	1
+V	R	0	2	S	401/401
+R	R	404	3
+V	R	0	4	S	400,,/400,400,/400,400,400
+V	R	1	4	S	401,,/401,401,/401,401,401
+V	R	2	4	S	403,,/403,403,/403,403,403
+R	R	405	1
+V	R	0	8	S	440,440,440/440,904,440/440,440,440
+R	R	406	1
+V	R	0	8	S	440,440,440/440,905,440/440,440,440
+R	R	407	1
+V	R	0	8	S	440,440,440/440,906,440/440,440,440
+R	R	408	1
+V	R	0	8	S	440,440,440/440,907,440/440,440,440
+R	R	409	1
+V	R	0	8	S	440,440,440/440,908,440/440,440,440
+R	R	410	1
+V	R	0	8	S	440,440,440/440,909,440/440,440,440
+R	R	411	1
+V	R	0	8	S	440,440,440/440,910,440/440,440,440
+R	R	412	1
+V	R	0	8	S	440,440,440/440,911,440/440,440,440
+R	R	413	1
+V	R	0	8	S	440,440,440/440,912,440/440,440,440
+R	R	414	1
+V	R	0	8	S	440,440,440/440,913,440/440,440,440
+R	R	415	1
+V	R	0	8	S	440,440,440/440,914,440/440,440,440
+R	R	416	1
+V	R	0	8	S	440,440,440/440,915,440/440,440,440
+R	R	417	1
+V	R	0	8	S	440,440,440/440,916,440/440,440,440
+R	R	418	1
+V	R	0	8	S	440,440,440/440,917,440/440,440,440
+R	R	419	1
+V	R	0	8	S	440,440,440/440,918,440/440,440,440
+R	R	420	1
+V	R	0	8	S	440,440,440/440,919,440/440,440,440
+R	R	423	1
+V	R	0	1	L	814,814,814,814,814,814,814,814,814
+R	R	424	16
+V	R	0	1	L	904,439
+V	R	1	1	L	904,435
+V	R	2	1	L	904,436
+V	R	3	1	L	904,433
+V	R	4	1	L	904,431
+V	R	5	1	L	904,437
+V	R	6	1	L	904,427
+V	R	7	1	L	904,432
+V	R	8	1	L	904,429
+V	R	9	1	L	904,426
+V	R	10	1	L	904,425
+V	R	11	1	L	904,430
+V	R	12	1	L	904,434
+V	R	13	1	L	904,438
+V	R	14	1	L	904,428
+V	R	15	3	S	180,180
+R	R	425	16
+V	R	0	1	L	905,439
+V	R	1	1	L	905,435
+V	R	2	1	L	905,436
+V	R	3	1	L	905,433
+V	R	4	1	L	905,431
+V	R	5	1	L	905,437
+V	R	6	1	L	905,427
+V	R	7	1	L	905,432
+V	R	8	1	L	905,429
+V	R	9	1	L	905,426
+V	R	10	1	L	905,430
+V	R	11	1	L	905,434
+V	R	12	1	L	905,438
+V	R	13	1	L	905,428
+V	R	14	1	L	905,424
+V	R	15	3	S	181,181
+R	R	426	16
+V	R	0	1	L	906,439
+V	R	1	1	L	906,435
+V	R	2	1	L	906,436
+V	R	3	1	L	906,433
+V	R	4	1	L	906,431
+V	R	5	1	L	906,437
+V	R	6	1	L	906,427
+V	R	7	1	L	906,432
+V	R	8	1	L	906,429
+V	R	9	1	L	906,425
+V	R	10	1	L	906,430
+V	R	11	1	L	906,434
+V	R	12	1	L	906,438
+V	R	13	1	L	906,428
+V	R	14	1	L	906,424
+V	R	15	3	S	182,182
+R	R	427	16
+V	R	0	1	L	907,439
+V	R	1	1	L	907,435
+V	R	2	1	L	907,436
+V	R	3	1	L	907,433
+V	R	4	1	L	907,431
+V	R	5	1	L	907,437
+V	R	6	1	L	907,432
+V	R	7	1	L	907,429
+V	R	8	1	L	907,426
+V	R	9	1	L	907,425
+V	R	10	1	L	907,430
+V	R	11	1	L	907,434
+V	R	12	1	L	907,438
+V	R	13	1	L	907,428
+V	R	14	1	L	907,424
+V	R	15	3	S	183,183
+R	R	428	16
+V	R	0	1	L	908,439
+V	R	1	1	L	908,435
+V	R	2	1	L	908,436
+V	R	3	1	L	908,433
+V	R	4	1	L	908,431
+V	R	5	1	L	908,437
+V	R	6	1	L	908,427
+V	R	7	1	L	908,432
+V	R	8	1	L	908,429
+V	R	9	1	L	908,426
+V	R	10	1	L	908,425
+V	R	11	1	L	908,430
+V	R	12	1	L	908,434
+V	R	13	1	L	908,438
+V	R	14	1	L	908,424
+V	R	15	3	S	184,184
+R	R	429	16
+V	R	0	1	L	909,439
+V	R	1	1	L	909,435
+V	R	2	1	L	909,436
+V	R	3	1	L	909,433
+V	R	4	1	L	909,431
+V	R	5	1	L	909,437
+V	R	6	1	L	909,427
+V	R	7	1	L	909,432
+V	R	8	1	L	909,426
+V	R	9	1	L	909,425
+V	R	10	1	L	909,430
+V	R	11	1	L	909,434
+V	R	12	1	L	909,438
+V	R	13	1	L	909,428
+V	R	14	1	L	909,424
+V	R	15	3	S	185,185
+R	R	430	16
+V	R	0	1	L	910,439
+V	R	1	1	L	910,435
+V	R	2	1	L	910,436
+V	R	3	1	L	910,433
+V	R	4	1	L	910,431
+V	R	5	1	L	910,437
+V	R	6	1	L	910,427
+V	R	7	1	L	910,432
+V	R	8	1	L	910,429
+V	R	9	1	L	910,426
+V	R	10	1	L	910,425
+V	R	11	1	L	910,434
+V	R	12	1	L	910,438
+V	R	13	1	L	910,428
+V	R	14	1	L	910,424
+V	R	15	3	S	186,186
+R	R	431	16
+V	R	0	1	L	911,439
+V	R	1	1	L	911,435
+V	R	2	1	L	911,436
+V	R	3	1	L	911,433
+V	R	4	1	L	911,437
+V	R	5	1	L	911,427
+V	R	6	1	L	911,432
+V	R	7	1	L	911,429
+V	R	8	1	L	911,426
+V	R	9	1	L	911,425
+V	R	10	1	L	911,430
+V	R	11	1	L	911,434
+V	R	12	1	L	911,438
+V	R	13	1	L	911,428
+V	R	14	1	L	911,424
+V	R	15	3	S	187,187
+R	R	432	16
+V	R	0	1	L	912,439
+V	R	1	1	L	912,435
+V	R	2	1	L	912,436
+V	R	3	1	L	912,433
+V	R	4	1	L	912,431
+V	R	5	1	L	912,437
+V	R	6	1	L	912,427
+V	R	7	1	L	912,429
+V	R	8	1	L	912,426
+V	R	9	1	L	912,425
+V	R	10	1	L	912,430
+V	R	11	1	L	912,434
+V	R	12	1	L	912,438
+V	R	13	1	L	912,428
+V	R	14	1	L	912,424
+V	R	15	3	S	188,188
+R	R	433	16
+V	R	0	3	S	189,189
+V	R	1	1	L	913,439
+V	R	2	1	L	913,435
+V	R	3	1	L	913,436
+V	R	4	1	L	913,431
+V	R	5	1	L	913,437
+V	R	6	1	L	913,427
+V	R	7	1	L	913,432
+V	R	8	1	L	913,429
+V	R	9	1	L	913,426
+V	R	10	1	L	913,425
+V	R	11	1	L	913,430
+V	R	12	1	L	913,434
+V	R	13	1	L	913,438
+V	R	14	1	L	913,428
+V	R	15	1	L	913,424
+R	R	434	16
+V	R	0	1	L	914,439
+V	R	1	1	L	914,435
+V	R	2	1	L	914,436
+V	R	3	1	L	914,433
+V	R	4	1	L	914,431
+V	R	5	1	L	914,437
+V	R	6	1	L	914,427
+V	R	7	1	L	914,432
+V	R	8	1	L	914,429
+V	R	9	1	L	914,426
+V	R	10	1	L	914,425
+V	R	11	1	L	914,430
+V	R	12	1	L	914,438
+V	R	13	1	L	914,428
+V	R	14	1	L	914,424
+V	R	15	3	S	190,190
+R	R	435	16
+V	R	0	3	S	191,191
+V	R	1	1	L	915,439
+V	R	2	1	L	915,436
+V	R	3	1	L	915,433
+V	R	4	1	L	915,431
+V	R	5	1	L	915,437
+V	R	6	1	L	915,427
+V	R	7	1	L	915,432
+V	R	8	1	L	915,429
+V	R	9	1	L	915,426
+V	R	10	1	L	915,425
+V	R	11	1	L	915,430
+V	R	12	1	L	915,434
+V	R	13	1	L	915,438
+V	R	14	1	L	915,428
+V	R	15	1	L	915,424
+R	R	436	16
+V	R	0	3	S	192,192
+V	R	1	1	L	916,439
+V	R	2	1	L	916,435
+V	R	3	1	L	916,433
+V	R	4	1	L	916,431
+V	R	5	1	L	916,437
+V	R	6	1	L	916,427
+V	R	7	1	L	916,432
+V	R	8	1	L	916,429
+V	R	9	1	L	916,426
+V	R	10	1	L	916,425
+V	R	11	1	L	916,430
+V	R	12	1	L	916,434
+V	R	13	1	L	916,438
+V	R	14	1	L	916,428
+V	R	15	1	L	916,424
+R	R	437	16
+V	R	0	1	L	917,439
+V	R	1	1	L	917,435
+V	R	2	1	L	917,436
+V	R	3	1	L	917,433
+V	R	4	1	L	917,431
+V	R	5	1	L	917,427
+V	R	6	1	L	917,432
+V	R	7	1	L	917,429
+V	R	8	1	L	917,426
+V	R	9	1	L	917,425
+V	R	10	1	L	917,430
+V	R	11	1	L	917,434
+V	R	12	1	L	917,438
+V	R	13	1	L	917,428
+V	R	14	1	L	917,424
+V	R	15	3	S	193,193
+R	R	438	16
+V	R	0	1	L	918,439
+V	R	1	1	L	918,435
+V	R	2	1	L	918,436
+V	R	3	1	L	918,433
+V	R	4	1	L	918,431
+V	R	5	1	L	918,437
+V	R	6	1	L	918,427
+V	R	7	1	L	918,432
+V	R	8	1	L	918,429
+V	R	9	1	L	918,426
+V	R	10	1	L	918,425
+V	R	11	1	L	918,430
+V	R	12	1	L	918,434
+V	R	13	1	L	918,428
+V	R	14	1	L	918,424
+V	R	15	3	S	194,194
+R	R	439	16
+V	R	0	3	S	195,195
+V	R	1	1	L	919,435
+V	R	2	1	L	919,436
+V	R	3	1	L	919,433
+V	R	4	1	L	919,431
+V	R	5	1	L	919,437
+V	R	6	1	L	919,427
+V	R	7	1	L	919,432
+V	R	8	1	L	919,429
+V	R	9	1	L	919,426
+V	R	10	1	L	919,425
+V	R	11	1	L	919,430
+V	R	12	1	L	919,434
+V	R	13	1	L	919,438
+V	R	14	1	L	919,428
+V	R	15	1	L	919,424
+R	R	441	1
+V	R	0	1	L	284,284,284,284,284,284,284,284,284
+R	R	449	1
+V	R	0	8	S	166,166,166/166,904,166/166,166,166
+R	R	450	1
+V	R	0	8	S	166,166,166/166,905,166/166,166,166
+R	R	451	1
+V	R	0	8	S	166,166,166/166,906,166/166,166,166
+R	R	452	1
+V	R	0	8	S	166,166,166/166,907,166/166,166,166
+R	R	453	1
+V	R	0	8	S	166,166,166/166,908,166/166,166,166
+R	R	454	1
+V	R	0	8	S	166,166,166/166,909,166/166,166,166
+R	R	455	1
+V	R	0	8	S	166,166,166/166,910,166/166,166,166
+R	R	456	1
+V	R	0	8	S	166,166,166/166,911,166/166,166,166
+R	R	457	1
+V	R	0	8	S	166,166,166/166,912,166/166,166,166
+R	R	458	1
+V	R	0	8	S	166,166,166/166,913,166/166,166,166
+R	R	459	1
+V	R	0	8	S	166,166,166/166,914,166/166,166,166
+R	R	460	1
+V	R	0	8	S	166,166,166/166,915,166/166,166,166
+R	R	461	1
+V	R	0	8	S	166,166,166/166,916,166/166,166,166
+R	R	462	1
+V	R	0	8	S	166,166,166/166,917,166/166,166,166
+R	R	463	1
+V	R	0	8	S	166,166,166/166,918,166/166,166,166
+R	R	464	1
+V	R	0	8	S	166,166,166/166,919,166/166,166,166
+R	R	465	2
+V	R	0	16	S	449,449,449/449,449,449
+V	R	1	8	S	335,335,335/335,904,335/335,335,335
+R	R	466	2
+V	R	0	16	S	450,450,450/450,450,450
+V	R	1	8	S	335,335,335/335,905,335/335,335,335
+R	R	467	2
+V	R	0	16	S	451,451,451/451,451,451
+V	R	1	8	S	335,335,335/335,906,335/335,335,335
+R	R	468	2
+V	R	0	16	S	452,452,452/452,452,452
+V	R	1	8	S	335,335,335/335,907,335/335,335,335
+R	R	469	2
+V	R	0	16	S	453,453,453/453,453,453
+V	R	1	8	S	335,335,335/335,908,335/335,335,335
+R	R	470	2
+V	R	0	16	S	454,454,454/454,454,454
+V	R	1	8	S	335,335,335/335,909,335/335,335,335
+R	R	471	2
+V	R	0	16	S	455,455,455/455,455,455
+V	R	1	8	S	335,335,335/335,910,335/335,335,335
+R	R	472	2
+V	R	0	16	S	456,456,456/456,456,456
+V	R	1	8	S	335,335,335/335,911,335/335,335,335
+R	R	473	2
+V	R	0	16	S	457,457,457/457,457,457
+V	R	1	8	S	335,335,335/335,912,335/335,335,335
+R	R	474	2
+V	R	0	16	S	458,458,458/458,458,458
+V	R	1	8	S	335,335,335/335,913,335/335,335,335
+R	R	475	2
+V	R	0	16	S	459,459,459/459,459,459
+V	R	1	8	S	335,335,335/335,914,335/335,335,335
+R	R	476	2
+V	R	0	16	S	460,460,460/460,460,460
+V	R	1	8	S	335,335,335/335,915,335/335,335,335
+R	R	477	2
+V	R	0	16	S	461,461,461/461,461,461
+V	R	1	8	S	335,335,335/335,916,335/335,335,335
+R	R	478	2
+V	R	0	16	S	462,462,462/462,462,462
+V	R	1	8	S	335,335,335/335,917,335/335,335,335
+R	R	479	2
+V	R	0	16	S	463,463,463/463,463,463
+V	R	1	8	S	335,335,335/335,918,335/335,335,335
+R	R	480	2
+V	R	0	16	S	464,464,464/464,464,464
+V	R	1	8	S	335,335,335/335,919,335/335,335,335
+R	R	481	1
+V	R	0	1	S	1070,1070/1070,1070
+R	R	482	1
+V	R	0	1	L	1070,1070,1070,1070,1070,1070,1070,1070,1070
+R	R	483	1
+V	R	0	1	S	1070,1070,1070/1070,919,1070/1070,1070,1070
+R	R	484	1
+V	R	0	4	S	481,,/481,481,/481,481,481
+R	R	485	1
+V	R	0	4	S	482,,/482,482,/482,482,482
+R	R	486	1
+V	R	0	4	S	483,,/483,483,/483,483,483
+R	R	487	1
+V	R	0	1	S	1070,1071,1070/1071,1071,1071/1070,1071,1070
+R	R	488	1
+V	R	0	1	S	47,47/47,47
+R	R	489	1
+V	R	0	1	S	253/253
+R	R	490	1
+V	R	0	4	S	488,488/488,488
+R	R	491	3
+V	R	0	4	S	488,,/488,488,/488,488,488
+V	R	1	4	S	489,,/489,489,/489,489,489
+V	R	2	4	S	490,,/490,490,/490,490,490
+R	R	494	1
+V	R	0	1	S	962,962/962,962
+R	R	495	1
+V	R	0	1	L	956,956,956,956,956,956,956,956,956
+R	R	497	1
+V	R	0	1	S	1069,956/956,1069
+R	R	498	1
+V	R	0	1	S	920,920,920/920,920,920/920,920,920
+R	R	500	1
+V	R	0	1	S	1118/277/1118
+R	R	549	1
+V	R	0	8	L	904,44,44,44,44,48,48,48,48
+R	R	550	1
+V	R	0	8	L	905,44,44,44,44,48,48,48,48
+R	R	551	1
+V	R	0	8	L	906,44,44,44,44,48,48,48,48
+R	R	552	1
+V	R	0	8	L	907,44,44,44,44,48,48,48,48
+R	R	553	1
+V	R	0	8	L	908,44,44,44,44,48,48,48,48
+R	R	554	1
+V	R	0	8	L	909,44,44,44,44,48,48,48,48
+R	R	555	1
+V	R	0	8	L	910,44,44,44,44,48,48,48,48
+R	R	556	1
+V	R	0	8	L	911,44,44,44,44,48,48,48,48
+R	R	557	1
+V	R	0	8	L	912,44,44,44,44,48,48,48,48
+R	R	558	1
+V	R	0	8	L	913,44,44,44,44,48,48,48,48
+R	R	559	1
+V	R	0	8	L	914,44,44,44,44,48,48,48,48
+R	R	560	1
+V	R	0	8	L	915,44,44,44,44,48,48,48,48
+R	R	561	1
+V	R	0	8	L	916,44,44,44,44,48,48,48,48
+R	R	562	1
+V	R	0	8	L	917,44,44,44,44,48,48,48,48
+R	R	563	1
+V	R	0	8	L	918,44,44,44,44,48,48,48,48
+R	R	564	1
+V	R	0	8	L	919,44,44,44,44,48,48,48,48
+R	R	597	1
+V	R	0	1	L	441,441,441,441,441,441,441,441,441
+R	R	598	1
+V	R	0	1	S	1141,1141,1141/1141,1142,1141/1141,1141,1141
+R	R	599	1
+V	R	0	4	S	3,,/3,3,/3,3,3
+R	R	600	1
+V	R	0	4	S	260,,/260,260,/260,260,260
+R	R	601	1
+V	R	0	4	S	319,,/319,319,/319,319,319
+R	R	602	1
+V	R	0	4	S	5,,/5,5,/5,5,5
+R	R	603	1
+V	R	0	4	S	267,,/267,267,/267,267,267
+R	R	604	1
+V	R	0	4	S	356,,/356,356,/356,356,356
+R	R	605	1
+V	R	0	4	S	1,,/1,1,/1,1,1
+R	R	606	1
+V	R	0	4	S	261,,/261,261,/261,261,261
+R	R	607	1
+V	R	0	4	S	259,,/259,259,/259,259,259
+R	R	608	1
+V	R	0	4	S	2,,/2,2,/2,2,2
+R	R	609	1
+V	R	0	4	S	6,,/6,6,/6,6,6
+R	R	610	1
+V	R	0	4	S	497,,/497,497,/497,497,497
+R	R	611	1
+V	R	0	4	S	7,,/7,7,/7,7,7
+R	R	612	1
+V	R	0	4	S	4,,/4,4,/4,4,4
+R	R	613	1
+V	R	0	4	S	9,,/9,9,/9,9,9
+R	R	614	1
+V	R	0	4	S	10,,/10,10,/10,10,10
+R	R	615	1
+V	R	0	4	S	324,,/324,324,/324,324,324
+R	R	616	1
+V	R	0	4	S	326,,/326,326,/326,326,326
+R	R	617	1
+V	R	0	6	S	3,3,3
+R	R	618	1
+V	R	0	6	S	260,260,260
+R	R	619	1
+V	R	0	6	S	319,319,319
+R	R	620	1
+V	R	0	6	S	5,5,5
+R	R	621	1
+V	R	0	6	S	267,267,267
+R	R	622	1
+V	R	0	6	S	356,356,356
+R	R	623	1
+V	R	0	6	S	261,261,261
+R	R	624	1
+V	R	0	6	S	259,259,259
+R	R	625	1
+V	R	0	6	S	2,2,2
+R	R	626	1
+V	R	0	6	S	6,6,6
+R	R	627	1
+V	R	0	6	S	497,497,497
+R	R	628	1
+V	R	0	6	S	7,7,7
+R	R	629	1
+V	R	0	6	S	4,4,4
+R	R	630	1
+V	R	0	6	S	9,9,9
+R	R	631	1
+V	R	0	6	S	10,10,10
+R	R	632	1
+V	R	0	6	S	324,324,324
+R	R	633	1
+V	R	0	6	S	326,326,326
+R	R	634	1
+V	R	0	6	S	229,810,229/229,,229/229,,229
+R	R	635	1
+V	R	0	9	L	637
+R	R	636	1
+V	R	0	1	S	635/807
+R	R	637	1
+V	R	0	1	S	635,635,635/635,635,635/635,635,635
+R	R	638	1
+V	R	0	1	S	636,635,636/1,1,1
+R	R	639	1
+V	R	0	1	S	,636,/636,767,636/1,1,1
+R	R	640	11
+V	R	0	1	S	23,23,23/22,770,22/22,635,22
+V	R	1	1	S	24,24,24/22,770,22/22,635,22
+V	R	2	1	S	25,25,25/22,770,22/22,635,22
+V	R	3	1	S	26,26,26/22,770,22/22,635,22
+V	R	4	1	S	27,27,27/22,770,22/22,635,22
+V	R	5	1	S	29,29,29/22,770,22/22,635,22
+V	R	6	1	S	32,32,32/22,770,22/22,635,22
+V	R	7	1	S	33,33,33/22,770,22/22,635,22
+V	R	8	1	S	30,30,30/22,770,22/22,635,22
+V	R	9	1	S	31,31,31/22,770,22/22,635,22
+V	R	10	1	S	28,28,28/22,770,22/22,635,22
+R	R	641	1
+V	R	0	1	S	886/640
+R	R	642	1
+V	R	0	1	S	886,886,886/886,886,886/886,886,886
+R	R	643	1
+V	R	0	1	S	1173,1173/1173,1173
+R	R	644	1
+V	R	0	1	S	22,22,22/635,635,767/22,22,22
+R	R	645	1
+V	R	0	1	S	770,,770/770,277,770/,770,
+R	R	646	1
+V	R	0	1	S	22,22,22/22,760,22/22,635,22
+R	R	647	1
+V	R	0	1	S	22,22,22/22,,22/22,635,22
+R	R	648	11
+V	R	0	1	S	230,230,230/,264,/,230,
+V	R	1	1	S	231,231,231/,264,/,231,
+V	R	2	1	S	232,232,232/,264,/,232,
+V	R	3	1	S	233,233,233/,264,/,233,
+V	R	4	1	S	234,234,234/,264,/,234,
+V	R	5	1	S	236,236,236/,264,/,236,
+V	R	6	1	S	240,240,240/,264,/,240,
+V	R	7	1	S	241,241,241/,264,/,241,
+V	R	8	1	S	237,237,237/,264,/,237,
+V	R	9	1	S	238,238,238/,264,/,238,
+V	R	10	1	S	235,235,235/,264,/,235,
+R	R	649	1
+V	R	0	1	S	,635,/635,423,635/,635,
+R	R	650	1
+V	R	0	1	S	807/22
+R	R	651	1
+V	R	0	1	S	772/772/772
+R	R	652	11
+V	R	0	1	S	166,166,166/767,767,767/230,230,230
+V	R	1	1	S	166,166,166/767,767,767/231,231,231
+V	R	2	1	S	166,166,166/767,767,767/232,232,232
+V	R	3	1	S	166,166,166/767,767,767/233,233,233
+V	R	4	1	S	166,166,166/767,767,767/234,234,234
+V	R	5	1	S	166,166,166/767,767,767/236,236,236
+V	R	6	1	S	166,166,166/767,767,767/240,240,240
+V	R	7	1	S	166,166,166/767,767,767/241,241,241
+V	R	8	1	S	166,166,166/767,767,767/237,237,237
+V	R	9	1	S	166,166,166/767,767,767/238,238,238
+V	R	10	1	S	166,166,166/767,767,767/235,235,235
+R	R	654	1
+V	R	0	1	S	,768,/768,653,768
+R	R	655	11
+V	R	0	2	S	770/807/23
+V	R	1	2	S	770/807/24
+V	R	2	2	S	770/807/25
+V	R	3	2	S	770/807/26
+V	R	4	2	S	770/807/27
+V	R	5	2	S	770/807/29
+V	R	6	2	S	770/807/32
+V	R	7	2	S	770/807/33
+V	R	8	2	S	770/807/30
+V	R	9	2	S	770/807/31
+V	R	10	2	S	770/807/28
+R	R	656	1
+V	R	0	1	L	277,655
+R	R	657	2
+V	R	0	1	S	812,44,812/44,812,44/812,44,812
+V	R	1	1	S	812,47,812/47,812,47/812,47,812
+R	R	658	1
+V	R	0	1	S	,635,/635,310,635/,635,
+R	R	659	11
+V	R	0	1	S	23,23,23/23,635,23/23,23,23
+V	R	1	1	S	24,24,24/24,635,24/24,24,24
+V	R	2	1	S	25,25,25/25,635,25/25,25,25
+V	R	3	1	S	26,26,26/26,635,26/26,26,26
+V	R	4	1	S	27,27,27/27,635,27/27,27,27
+V	R	5	1	S	29,29,29/29,635,29/29,29,29
+V	R	6	1	S	32,32,32/32,635,32/32,32,32
+V	R	7	1	S	33,33,33/33,635,33/33,33,33
+V	R	8	1	S	30,30,30/30,635,30/30,30,30
+V	R	9	1	S	31,31,31/31,635,31/31,31,31
+V	R	10	1	S	28,28,28/28,635,28/28,28,28
+R	R	660	1
+V	R	0	1	L	1
+R	R	661	1
+V	R	0	1	L	1181
+R	R	662	1
+V	R	0	1	L	23
+R	R	663	1
+V	R	0	1	L	24
+R	R	664	1
+V	R	0	1	L	25
+R	R	665	1
+V	R	0	1	L	26
+R	R	666	1
+V	R	0	1	L	27
+R	R	667	1
+V	R	0	1	L	28
+R	R	668	1
+V	R	0	1	L	29
+R	R	669	1
+V	R	0	1	L	30
+R	R	670	1
+V	R	0	1	L	31
+R	R	671	1
+V	R	0	1	L	32
+R	R	672	1
+V	R	0	1	L	33
+R	R	673	1
+V	R	0	1	S	1,1
+R	R	674	1
+V	R	0	1	S	1181,1181
+R	R	675	1
+V	R	0	1	S	774,774
+R	R	676	1
+V	R	0	1	S	770,770
+R	R	677	1
+V	R	0	1	S	23,23
+R	R	678	1
+V	R	0	1	S	24,24
+R	R	679	1
+V	R	0	1	S	25,25
+R	R	680	1
+V	R	0	1	S	26,26
+R	R	681	1
+V	R	0	1	S	27,27
+R	R	682	1
+V	R	0	1	S	28,28
+R	R	683	1
+V	R	0	1	S	29,29
+R	R	684	1
+V	R	0	1	S	30,30
+R	R	685	1
+V	R	0	1	S	31,31
+R	R	686	1
+V	R	0	1	S	32,32
+R	R	687	1
+V	R	0	1	S	33,33
+R	R	688	1
+V	R	0	3	S	770,770/770,770/770,770
+R	R	689	1
+V	R	0	3	S	23,23/23,23/23,23
+R	R	690	1
+V	R	0	3	S	24,24/24,24/24,24
+R	R	691	1
+V	R	0	3	S	25,25/25,25/25,25
+R	R	692	1
+V	R	0	3	S	26,26/26,26/26,26
+R	R	693	1
+V	R	0	3	S	27,27/27,27/27,27
+R	R	694	1
+V	R	0	3	S	28,28/28,28/28,28
+R	R	695	1
+V	R	0	3	S	29,29/29,29/29,29
+R	R	696	1
+V	R	0	3	S	30,30/30,30/30,30
+R	R	697	1
+V	R	0	3	S	31,31/31,31/31,31
+R	R	698	1
+V	R	0	3	S	32,32/32,32/32,32
+R	R	699	1
+V	R	0	3	S	33,33/33,33/33,33
+R	R	700	1
+V	R	0	1	S	770,770/770,770
+R	R	701	1
+V	R	0	2	S	23,23,23/23,23,23
+R	R	702	1
+V	R	0	2	S	24,24,24/24,24,24
+R	R	703	1
+V	R	0	2	S	25,25,25/25,25,25
+R	R	704	1
+V	R	0	2	S	26,26,26/26,26,26
+R	R	705	1
+V	R	0	2	S	27,27,27/27,27,27
+R	R	706	1
+V	R	0	2	S	28,28,28/28,28,28
+R	R	707	1
+V	R	0	2	S	29,29,29/29,29,29
+R	R	708	1
+V	R	0	2	S	30,30,30/30,30,30
+R	R	709	1
+V	R	0	2	S	31,31,31/31,31,31
+R	R	710	1
+V	R	0	2	S	32,32,32/32,32,32
+R	R	711	1
+V	R	0	2	S	33,33,33/33,33,33
+R	R	712	1
+V	R	0	1	S	807,23,807/807,23,807
+R	R	713	1
+V	R	0	1	S	807,24,807/807,24,807
+R	R	714	1
+V	R	0	1	S	807,25,807/807,25,807
+R	R	715	1
+V	R	0	1	S	807,26,807/807,26,807
+R	R	716	1
+V	R	0	1	S	807,27,807/807,27,807
+R	R	717	1
+V	R	0	1	S	807,28,807/807,28,807
+R	R	718	1
+V	R	0	1	S	807,29,807/807,29,807
+R	R	719	1
+V	R	0	1	S	807,30,807/807,30,807
+R	R	720	1
+V	R	0	1	S	807,31,807/807,31,807
+R	R	721	1
+V	R	0	1	S	807,32,807/807,32,807
+R	R	722	1
+V	R	0	1	S	807,33,807/807,33,807
+R	R	723	1
+V	R	0	6	S	774,,774/774,807,774/774,635,774
+R	R	724	1
+V	R	0	6	S	770,,770/770,673,770/770,635,770
+R	R	725	1
+V	R	0	16	S	770,,770/770,807,770/770,,770
+R	R	726	1
+V	R	0	6	S	770,807,770/770,636,770/770,807,770
+R	R	728	1
+V	R	0	1	S	770,,770/770,770,770
+R	R	729	1
+V	R	0	1	L	277,728
+R	R	730	1
+V	R	0	1	L	280,728
+R	R	731	1
+V	R	0	1	L	657,728
+R	R	732	1
+V	R	0	1	L	645,728
+R	R	733	1
+V	R	0	1	S	891,/,1051
+R	R	734	1
+V	R	0	1	S	891,/,215
+R	R	736	1
+V	R	0	1	S	23,,23/23,23,23
+R	R	737	1
+V	R	0	1	L	277,736
+R	R	738	1
+V	R	0	1	S	24,,24/24,24,24
+R	R	739	1
+V	R	0	1	L	277,738
+R	R	740	1
+V	R	0	1	S	25,,25/25,25,25
+R	R	741	1
+V	R	0	1	L	277,740
+R	R	742	1
+V	R	0	1	S	26,,26/26,26,26
+R	R	743	1
+V	R	0	1	L	277,742
+R	R	744	1
+V	R	0	1	S	27,,27/27,27,27
+R	R	745	1
+V	R	0	1	L	277,744
+R	R	746	1
+V	R	0	1	S	28,,28/28,28,28
+R	R	747	1
+V	R	0	1	L	277,746
+R	R	748	1
+V	R	0	1	S	29,,29/29,29,29
+R	R	749	1
+V	R	0	1	L	277,748
+R	R	750	1
+V	R	0	1	S	30,,30/30,30,30
+R	R	751	1
+V	R	0	1	L	277,750
+R	R	752	1
+V	R	0	1	S	31,,31/31,31,31
+R	R	753	1
+V	R	0	1	L	277,752
+R	R	756	1
+V	R	0	1	S	757,757,757/757,,757
+R	R	758	1
+V	R	0	1	L	770,840
+R	R	760	1
+V	R	0	1	S	,807,810/807,,810/,807,810
+R	R	761	1
+V	R	0	4	S	840/807/811
+R	R	762	1
+V	R	0	9	L	68
+R	R	764	1
+V	R	0	9	L	77
+R	R	765	1
+V	R	0	9	L	360
+R	R	766	1
+V	R	0	9	L	168
+R	R	769	1
+V	R	0	9	L	69
+R	R	770	2
+V	R	0	9	L	74
+V	R	1	1	S	1119,1119,1119/1119,1119,1119/1119,1119,1119
+R	R	771	1
+V	R	0	9	L	70
+R	R	772	2
+V	R	0	9	L	75
+V	R	1	9	L	94
+R	R	773	1
+V	R	0	9	L	71
+R	R	774	2
+V	R	0	9	L	76
+V	R	1	1	S	955,955,955/955,955,955/955,955,955
+R	R	775	2
+V	R	0	1	L	776,776,776,776,774,774,774,774
+V	R	1	9	L	78
+R	R	777	11
+V	R	0	1	S	23/23/807
+V	R	1	1	S	24/24/807
+V	R	2	1	S	25/25/807
+V	R	3	1	S	26/26/807
+V	R	4	1	S	27/27/807
+V	R	5	1	S	29/29/807
+V	R	6	1	S	32/32/807
+V	R	7	1	S	33/33/807
+V	R	8	1	S	30/30/807
+V	R	9	1	S	31/31/807
+V	R	10	1	S	28/28/807
+R	R	778	11
+V	R	0	1	S	23/807/807
+V	R	1	1	S	24/807/807
+V	R	2	1	S	25/807/807
+V	R	3	1	S	26/807/807
+V	R	4	1	S	27/807/807
+V	R	5	1	S	29/807/807
+V	R	6	1	S	32/807/807
+V	R	7	1	S	33/807/807
+V	R	8	1	S	30/807/807
+V	R	9	1	S	31/807/807
+V	R	10	1	S	28/807/807
+R	R	779	11
+V	R	0	1	S	23,23,23/,807,/,807,
+V	R	1	1	S	24,24,24/,807,/,807,
+V	R	2	1	S	25,25,25/,807,/,807,
+V	R	3	1	S	26,26,26/,807,/,807,
+V	R	4	1	S	27,27,27/,807,/,807,
+V	R	5	1	S	29,29,29/,807,/,807,
+V	R	6	1	S	32,32,32/,807,/,807,
+V	R	7	1	S	33,33,33/,807,/,807,
+V	R	8	1	S	30,30,30/,807,/,807,
+V	R	9	1	S	31,31,31/,807,/,807,
+V	R	10	1	S	28,28,28/,807,/,807,
+R	R	780	11
+V	R	0	1	S	23,23/23,807/,807
+V	R	1	1	S	24,24/24,807/,807
+V	R	2	1	S	25,25/25,807/,807
+V	R	3	1	S	26,26/26,807/,807
+V	R	4	1	S	27,27/27,807/,807
+V	R	5	1	S	29,29/29,807/,807
+V	R	6	1	S	32,32/32,807/,807
+V	R	7	1	S	33,33/33,807/,807
+V	R	8	1	S	30,30/30,807/,807
+V	R	9	1	S	31,31/31,807/,807
+V	R	10	1	S	28,28/28,807/,807
+R	R	781	11
+V	R	0	1	S	23,23/,807/,807
+V	R	1	1	S	24,24/,807/,807
+V	R	2	1	S	25,25/,807/,807
+V	R	3	1	S	26,26/,807/,807
+V	R	4	1	S	27,27/,807/,807
+V	R	5	1	S	29,29/,807/,807
+V	R	6	1	S	32,32/,807/,807
+V	R	7	1	S	33,33/,807/,807
+V	R	8	1	S	30,30/,807/,807
+V	R	9	1	S	31,31/,807/,807
+V	R	10	1	S	28,28/,807/,807
+R	R	782	3
+V	R	0	1	S	22/22/807
+V	R	1	1	S	1177/1177/807
+V	R	2	1	S	9/9/807
+R	R	783	3
+V	R	0	1	S	22/807/807
+V	R	1	1	S	1177/807/807
+V	R	2	1	S	9/807/807
+R	R	784	3
+V	R	0	1	S	22,22,22/,807,/,807,
+V	R	1	1	S	1177,1177,1177/,807,/,807,
+V	R	2	1	S	9,9,9/,807,/,807,
+R	R	785	3
+V	R	0	1	S	22,22/22,807/,807
+V	R	1	1	S	1177,1177/1177,807/,807
+V	R	2	1	S	9,9/9,807/,807
+R	R	786	3
+V	R	0	1	S	22,22/,807/,807
+V	R	1	1	S	1177,1177/,807/,807
+V	R	2	1	S	9,9/,807/,807
+R	R	787	1
+V	R	0	1	S	774/774/807
+R	R	788	1
+V	R	0	1	S	774/807/807
+R	R	789	1
+V	R	0	1	S	774,774,774/,807,/,807,
+R	R	790	1
+V	R	0	1	S	774,774/774,807/,807
+R	R	791	1
+V	R	0	1	S	774,774/,807/,807
+R	R	792	1
+V	R	0	1	S	770/770/807
+R	R	793	1
+V	R	0	1	S	770/807/807
+R	R	794	1
+V	R	0	1	S	770,770,770/,807,/,807,
+R	R	795	1
+V	R	0	1	S	770,770/770,807/,807
+R	R	796	1
+V	R	0	1	S	770,770/,807/,807
+R	R	797	1
+V	R	0	1	S	764/764/807
+R	R	798	1
+V	R	0	1	S	764/807/807
+R	R	799	1
+V	R	0	1	S	764,764,764/,807,/,807,
+R	R	800	1
+V	R	0	1	S	764,764/764,807/,807
+R	R	801	1
+V	R	0	1	S	764,764/,807/,807
+R	R	807	12
+V	R	0	4	S	23/23
+V	R	1	4	S	24/24
+V	R	2	4	S	25/25
+V	R	3	4	S	26/26
+V	R	4	4	S	27/27
+V	R	5	4	S	29/29
+V	R	6	4	S	32/32
+V	R	7	4	S	33/33
+V	R	8	4	S	30/30
+V	R	9	4	S	31/31
+V	R	10	4	S	28/28
+V	R	11	1	S	229/229
+R	R	808	11
+V	R	0	4	S	23,,23/,23,
+V	R	1	4	S	24,,24/,24,
+V	R	2	4	S	25,,25/,25,
+V	R	3	4	S	26,,26/,26,
+V	R	4	4	S	27,,27/,27,
+V	R	5	4	S	29,,29/,29,
+V	R	6	4	S	32,,32/,32,
+V	R	7	4	S	33,,33/,33,
+V	R	8	4	S	30,,30/,30,
+V	R	9	4	S	31,,31/,31,
+V	R	10	4	S	28,,28/,28,
+R	R	809	1
+V	R	0	1	L	212,213,808
+R	R	814	1
+V	R	0	9	L	423
+R	R	815	1
+V	R	0	1	S	814,814,814
+R	R	816	1
+V	R	0	1	S	873,873,873/873,,873
+R	R	817	1
+V	R	0	1	S	873,,873/873,873,873/873,873,873
+R	R	818	1
+V	R	0	1	S	873,873,873/873,,873/873,,873
+R	R	819	1
+V	R	0	1	S	873,,873/873,,873
+R	R	824	1
+V	R	0	1	S	770,770,770/770,,770
+R	R	825	1
+V	R	0	1	S	770,,770/770,770,770/770,770,770
+R	R	826	1
+V	R	0	1	S	770,770,770/770,,770/770,,770
+R	R	827	1
+V	R	0	1	S	770,,770/770,,770
+R	R	828	1
+V	R	0	1	S	764,764,764/764,,764
+R	R	829	1
+V	R	0	1	S	764,,764/764,764,764/764,764,764
+R	R	830	1
+V	R	0	1	S	764,764,764/764,,764/764,,764
+R	R	831	1
+V	R	0	1	S	764,,764/764,,764
+R	R	832	1
+V	R	0	1	S	774,774,774/774,,774
+R	R	833	1
+V	R	0	1	S	774,,774/774,774,774/774,774,774
+R	R	834	1
+V	R	0	1	S	774,774,774/774,,774/774,,774
+R	R	835	1
+V	R	0	1	S	774,,774/774,,774
+R	R	843	16
+V	R	0	1	S	807,807,807/807,180,807/807,807,807
+V	R	1	1	S	807,807,807/807,181,807/807,807,807
+V	R	2	1	S	807,807,807/807,182,807/807,807,807
+V	R	3	1	S	807,807,807/807,183,807/807,807,807
+V	R	4	1	S	807,807,807/807,184,807/807,807,807
+V	R	5	1	S	807,807,807/807,185,807/807,807,807
+V	R	6	1	S	807,807,807/807,186,807/807,807,807
+V	R	7	1	S	807,807,807/807,187,807/807,807,807
+V	R	8	1	S	807,807,807/807,188,807/807,807,807
+V	R	9	1	S	807,807,807/807,189,807/807,807,807
+V	R	10	1	S	807,807,807/807,190,807/807,807,807
+V	R	11	1	S	807,807,807/807,191,807/807,807,807
+V	R	12	1	S	807,807,807/807,192,807/807,807,807
+V	R	13	1	S	807,807,807/807,193,807/807,807,807
+V	R	14	1	S	807,807,807/807,194,807/807,807,807
+V	R	15	1	S	807,807,807/807,195,807/807,807,807
+R	R	844	1
+V	R	0	1	S	774,774,774/774,759,774/774,774,774
+R	R	846	1
+V	R	0	3	S	23,23,23/23,23,23/,807,
+R	R	847	1
+V	R	0	3	S	24,24,24/24,24,24/,807,
+R	R	848	1
+V	R	0	3	S	25,25,25/25,25,25/,807,
+R	R	849	1
+V	R	0	3	S	26,26,26/26,26,26/,807,
+R	R	850	1
+V	R	0	3	S	27,27,27/27,27,27/,807,
+R	R	851	1
+V	R	0	3	S	28,28,28/28,28,28/,807,
+R	R	852	1
+V	R	0	3	S	29,29,29/29,29,29/,807,
+R	R	853	1
+V	R	0	3	S	30,30,30/30,30,30/,807,
+R	R	854	1
+V	R	0	3	S	31,31,31/31,31,31/,807,
+R	R	855	1
+V	R	0	3	S	32,32,32/32,32,32/,807,
+R	R	856	1
+V	R	0	3	S	33,33,33/33,33,33/,807,
+R	R	857	1
+V	R	0	6	S	334,,334/123,123,123/123,123,123
+R	R	858	1
+V	R	0	6	S	334,,334/124,124,124/124,124,124
+R	R	859	1
+V	R	0	6	S	334,,334/125,125,125/125,125,125
+R	R	860	1
+V	R	0	6	S	334,,334/126,126,126/126,126,126
+R	R	861	1
+V	R	0	6	S	334,,334/127,127,127/127,127,127
+R	R	862	1
+V	R	0	6	S	334,,334/128,128,128/128,128,128
+R	R	863	1
+V	R	0	6	S	334,,334/129,129,129/129,129,129
+R	R	864	1
+V	R	0	6	S	334,,334/130,130,130/130,130,130
+R	R	865	1
+V	R	0	6	S	334,,334/143,143,143/143,143,143
+R	R	866	1
+V	R	0	6	S	334,,334/131,131,131/131,131,131
+R	R	867	1
+V	R	0	6	S	334,,334/132,132,132/132,132,132
+R	R	868	1
+V	R	0	1	S	770,,770/,770,
+R	R	873	1
+V	R	0	1	S	1076,1076/1076,1076
+R	R	883	1
+V	R	0	1	S	944,944,944/944,944,944/944,944,944
+R	R	884	1
+V	R	0	3	S	221,221,221
+R	R	885	1
+V	R	0	1	L	884,884,884,873
+R	R	886	1
+V	R	0	9	L	642
+R	R	888	1
+V	R	0	1	S	,770,/770,635,770/,770,
+R	R	889	1
+V	R	0	1	S	1216,1216,1216/1216,888,1216/1216,1216,1216
+R	R	891	1
+V	R	0	1	S	,,807/,807,810/807,,810
+R	R	892	1
+V	R	0	1	S	,774,/774,635,774/,774,
+R	R	893	1
+V	R	0	1	S	,768,/,772,/,772,
+R	R	904	2
+V	R	0	1	L	920
+V	R	1	1	L	207
+R	R	905	3
+V	R	0	1	L	202
+V	R	1	2	L	918,908
+V	R	2	1	L	209
+R	R	906	5
+V	R	0	1	L	199
+V	R	1	3	L	915,918,910
+V	R	2	4	L	915,918,918,904
+V	R	3	2	L	444
+V	R	4	2	L	914,910
+R	R	907	2
+V	R	0	1	L	198
+V	R	1	2	L	915,904
+R	R	908	2
+V	R	0	1	L	196
+V	R	1	2	L	443
+R	R	909	1
+V	R	0	2	L	917,904
+R	R	910	4
+V	R	0	2	L	446
+V	R	1	1	L	224
+V	R	2	1	L	204
+V	R	3	2	L	918,904
+R	R	911	1
+V	R	0	2	L	919,904
+R	R	912	5
+V	R	0	1	L	200
+V	R	1	3	L	919,904,904
+V	R	2	2	L	911,904
+V	R	3	1	L	205
+V	R	4	1	L	203
+R	R	913	2
+V	R	0	2	L	915,917
+V	R	1	2	L	210
+R	R	914	1
+V	R	0	2	L	915,918
+R	R	915	2
+V	R	0	1	L	766
+V	R	1	1	L	206
+R	R	916	1
+V	R	0	1	L	903
+R	R	918	4
+V	R	0	1	L	1108
+V	R	1	1	L	197
+V	R	2	2	L	445
+V	R	3	1	L	201
+R	R	919	2
+V	R	0	1	L	901
+V	R	1	1	L	208
+R	R	920	2
+V	R	0	3	L	921
+V	R	1	9	L	498
+R	R	922	2
+V	R	0	3	L	1173
+V	R	1	1	L	221
+R	R	923	1
+V	R	0	1	S	874,874,874/922,887,922/814,814,814
+R	R	924	26
+V	R	0	1	L	904,939
+V	R	1	1	L	904,935
+V	R	2	1	L	904,936
+V	R	3	1	L	904,933
+V	R	4	1	L	904,931
+V	R	5	1	L	904,937
+V	R	6	1	L	904,927
+V	R	7	1	L	904,932
+V	R	8	1	L	904,929
+V	R	9	1	L	904,926
+V	R	10	1	L	904,925
+V	R	11	1	L	904,930
+V	R	12	1	L	904,934
+V	R	13	1	L	904,938
+V	R	14	1	L	904,928
+V	R	15	1	S	180,180,180/23,23,23
+V	R	16	1	S	180,180,180/24,24,24
+V	R	17	1	S	180,180,180/25,25,25
+V	R	18	1	S	180,180,180/26,26,26
+V	R	19	1	S	180,180,180/27,27,27
+V	R	20	1	S	180,180,180/29,29,29
+V	R	21	1	S	180,180,180/32,32,32
+V	R	22	1	S	180,180,180/33,33,33
+V	R	23	1	S	180,180,180/30,30,30
+V	R	24	1	S	180,180,180/31,31,31
+V	R	25	1	S	180,180,180/28,28,28
+R	R	925	26
+V	R	0	1	L	905,939
+V	R	1	1	L	905,935
+V	R	2	1	L	905,936
+V	R	3	1	L	905,933
+V	R	4	1	L	905,931
+V	R	5	1	L	905,937
+V	R	6	1	L	905,927
+V	R	7	1	L	905,932
+V	R	8	1	L	905,929
+V	R	9	1	L	905,926
+V	R	10	1	L	905,930
+V	R	11	1	L	905,934
+V	R	12	1	L	905,938
+V	R	13	1	L	905,928
+V	R	14	1	L	905,924
+V	R	15	1	S	181,181,181/23,23,23
+V	R	16	1	S	181,181,181/24,24,24
+V	R	17	1	S	181,181,181/25,25,25
+V	R	18	1	S	181,181,181/26,26,26
+V	R	19	1	S	181,181,181/27,27,27
+V	R	20	1	S	181,181,181/29,29,29
+V	R	21	1	S	181,181,181/32,32,32
+V	R	22	1	S	181,181,181/33,33,33
+V	R	23	1	S	181,181,181/30,30,30
+V	R	24	1	S	181,181,181/31,31,31
+V	R	25	1	S	181,181,181/28,28,28
+R	R	926	26
+V	R	0	1	L	906,939
+V	R	1	1	L	906,935
+V	R	2	1	L	906,936
+V	R	3	1	L	906,933
+V	R	4	1	L	906,931
+V	R	5	1	L	906,937
+V	R	6	1	L	906,927
+V	R	7	1	L	906,932
+V	R	8	1	L	906,929
+V	R	9	1	L	906,925
+V	R	10	1	L	906,930
+V	R	11	1	L	906,934
+V	R	12	1	L	906,938
+V	R	13	1	L	906,928
+V	R	14	1	L	906,924
+V	R	15	1	S	182,182,182/23,23,23
+V	R	16	1	S	182,182,182/24,24,24
+V	R	17	1	S	182,182,182/25,25,25
+V	R	18	1	S	182,182,182/26,26,26
+V	R	19	1	S	182,182,182/27,27,27
+V	R	20	1	S	182,182,182/29,29,29
+V	R	21	1	S	182,182,182/32,32,32
+V	R	22	1	S	182,182,182/33,33,33
+V	R	23	1	S	182,182,182/30,30,30
+V	R	24	1	S	182,182,182/31,31,31
+V	R	25	1	S	182,182,182/28,28,28
+R	R	927	26
+V	R	0	1	L	907,939
+V	R	1	1	L	907,935
+V	R	2	1	L	907,936
+V	R	3	1	L	907,933
+V	R	4	1	L	907,931
+V	R	5	1	L	907,937
+V	R	6	1	L	907,932
+V	R	7	1	L	907,929
+V	R	8	1	L	907,926
+V	R	9	1	L	907,925
+V	R	10	1	L	907,930
+V	R	11	1	L	907,934
+V	R	12	1	L	907,938
+V	R	13	1	L	907,928
+V	R	14	1	L	907,924
+V	R	15	1	S	183,183,183/23,23,23
+V	R	16	1	S	183,183,183/24,24,24
+V	R	17	1	S	183,183,183/25,25,25
+V	R	18	1	S	183,183,183/26,26,26
+V	R	19	1	S	183,183,183/27,27,27
+V	R	20	1	S	183,183,183/29,29,29
+V	R	21	1	S	183,183,183/32,32,32
+V	R	22	1	S	183,183,183/33,33,33
+V	R	23	1	S	183,183,183/30,30,30
+V	R	24	1	S	183,183,183/31,31,31
+V	R	25	1	S	183,183,183/28,28,28
+R	R	928	26
+V	R	0	1	L	908,939
+V	R	1	1	L	908,935
+V	R	2	1	L	908,936
+V	R	3	1	L	908,933
+V	R	4	1	L	908,931
+V	R	5	1	L	908,937
+V	R	6	1	L	908,927
+V	R	7	1	L	908,932
+V	R	8	1	L	908,929
+V	R	9	1	L	908,926
+V	R	10	1	L	908,925
+V	R	11	1	L	908,930
+V	R	12	1	L	908,934
+V	R	13	1	L	908,938
+V	R	14	1	L	908,924
+V	R	15	1	S	184,184,184/23,23,23
+V	R	16	1	S	184,184,184/24,24,24
+V	R	17	1	S	184,184,184/25,25,25
+V	R	18	1	S	184,184,184/26,26,26
+V	R	19	1	S	184,184,184/27,27,27
+V	R	20	1	S	184,184,184/29,29,29
+V	R	21	1	S	184,184,184/32,32,32
+V	R	22	1	S	184,184,184/33,33,33
+V	R	23	1	S	184,184,184/30,30,30
+V	R	24	1	S	184,184,184/31,31,31
+V	R	25	1	S	184,184,184/28,28,28
+R	R	929	26
+V	R	0	1	L	909,939
+V	R	1	1	L	909,935
+V	R	2	1	L	909,936
+V	R	3	1	L	909,933
+V	R	4	1	L	909,931
+V	R	5	1	L	909,937
+V	R	6	1	L	909,927
+V	R	7	1	L	909,932
+V	R	8	1	L	909,926
+V	R	9	1	L	909,925
+V	R	10	1	L	909,930
+V	R	11	1	L	909,934
+V	R	12	1	L	909,938
+V	R	13	1	L	909,928
+V	R	14	1	L	909,924
+V	R	15	1	S	185,185,185/23,23,23
+V	R	16	1	S	185,185,185/24,24,24
+V	R	17	1	S	185,185,185/25,25,25
+V	R	18	1	S	185,185,185/26,26,26
+V	R	19	1	S	185,185,185/27,27,27
+V	R	20	1	S	185,185,185/29,29,29
+V	R	21	1	S	185,185,185/32,32,32
+V	R	22	1	S	185,185,185/33,33,33
+V	R	23	1	S	185,185,185/30,30,30
+V	R	24	1	S	185,185,185/31,31,31
+V	R	25	1	S	185,185,185/28,28,28
+R	R	930	26
+V	R	0	1	L	910,939
+V	R	1	1	L	910,935
+V	R	2	1	L	910,936
+V	R	3	1	L	910,933
+V	R	4	1	L	910,931
+V	R	5	1	L	910,937
+V	R	6	1	L	910,927
+V	R	7	1	L	910,932
+V	R	8	1	L	910,929
+V	R	9	1	L	910,926
+V	R	10	1	L	910,925
+V	R	11	1	L	910,934
+V	R	12	1	L	910,938
+V	R	13	1	L	910,928
+V	R	14	1	L	910,924
+V	R	15	1	S	186,186,186/23,23,23
+V	R	16	1	S	186,186,186/24,24,24
+V	R	17	1	S	186,186,186/25,25,25
+V	R	18	1	S	186,186,186/26,26,26
+V	R	19	1	S	186,186,186/27,27,27
+V	R	20	1	S	186,186,186/29,29,29
+V	R	21	1	S	186,186,186/32,32,32
+V	R	22	1	S	186,186,186/33,33,33
+V	R	23	1	S	186,186,186/30,30,30
+V	R	24	1	S	186,186,186/31,31,31
+V	R	25	1	S	186,186,186/28,28,28
+R	R	931	26
+V	R	0	1	L	911,939
+V	R	1	1	L	911,935
+V	R	2	1	L	911,936
+V	R	3	1	L	911,933
+V	R	4	1	L	911,937
+V	R	5	1	L	911,927
+V	R	6	1	L	911,932
+V	R	7	1	L	911,929
+V	R	8	1	L	911,926
+V	R	9	1	L	911,925
+V	R	10	1	L	911,930
+V	R	11	1	L	911,934
+V	R	12	1	L	911,938
+V	R	13	1	L	911,928
+V	R	14	1	L	911,924
+V	R	15	1	S	187,187,187/23,23,23
+V	R	16	1	S	187,187,187/24,24,24
+V	R	17	1	S	187,187,187/25,25,25
+V	R	18	1	S	187,187,187/26,26,26
+V	R	19	1	S	187,187,187/27,27,27
+V	R	20	1	S	187,187,187/29,29,29
+V	R	21	1	S	187,187,187/32,32,32
+V	R	22	1	S	187,187,187/33,33,33
+V	R	23	1	S	187,187,187/30,30,30
+V	R	24	1	S	187,187,187/31,31,31
+V	R	25	1	S	187,187,187/28,28,28
+R	R	932	26
+V	R	0	1	L	912,939
+V	R	1	1	L	912,935
+V	R	2	1	L	912,936
+V	R	3	1	L	912,933
+V	R	4	1	L	912,931
+V	R	5	1	L	912,937
+V	R	6	1	L	912,927
+V	R	7	1	L	912,929
+V	R	8	1	L	912,926
+V	R	9	1	L	912,925
+V	R	10	1	L	912,930
+V	R	11	1	L	912,934
+V	R	12	1	L	912,938
+V	R	13	1	L	912,928
+V	R	14	1	L	912,924
+V	R	15	1	S	188,188,188/23,23,23
+V	R	16	1	S	188,188,188/24,24,24
+V	R	17	1	S	188,188,188/25,25,25
+V	R	18	1	S	188,188,188/26,26,26
+V	R	19	1	S	188,188,188/27,27,27
+V	R	20	1	S	188,188,188/29,29,29
+V	R	21	1	S	188,188,188/32,32,32
+V	R	22	1	S	188,188,188/33,33,33
+V	R	23	1	S	188,188,188/30,30,30
+V	R	24	1	S	188,188,188/31,31,31
+V	R	25	1	S	188,188,188/28,28,28
+R	R	933	26
+V	R	0	1	S	189,189,189/23,23,23
+V	R	1	1	S	189,189,189/24,24,24
+V	R	2	1	S	189,189,189/25,25,25
+V	R	3	1	S	189,189,189/26,26,26
+V	R	4	1	S	189,189,189/27,27,27
+V	R	5	1	S	189,189,189/29,29,29
+V	R	6	1	S	189,189,189/32,32,32
+V	R	7	1	S	189,189,189/33,33,33
+V	R	8	1	S	189,189,189/30,30,30
+V	R	9	1	S	189,189,189/31,31,31
+V	R	10	1	S	189,189,189/28,28,28
+V	R	11	1	L	913,939
+V	R	12	1	L	913,935
+V	R	13	1	L	913,936
+V	R	14	1	L	913,931
+V	R	15	1	L	913,937
+V	R	16	1	L	913,927
+V	R	17	1	L	913,932
+V	R	18	1	L	913,929
+V	R	19	1	L	913,926
+V	R	20	1	L	913,925
+V	R	21	1	L	913,930
+V	R	22	1	L	913,934
+V	R	23	1	L	913,938
+V	R	24	1	L	913,928
+V	R	25	1	L	913,924
+R	R	934	26
+V	R	0	1	L	914,939
+V	R	1	1	L	914,935
+V	R	2	1	L	914,936
+V	R	3	1	L	914,933
+V	R	4	1	L	914,931
+V	R	5	1	L	914,937
+V	R	6	1	L	914,927
+V	R	7	1	L	914,932
+V	R	8	1	L	914,929
+V	R	9	1	L	914,926
+V	R	10	1	L	914,925
+V	R	11	1	L	914,930
+V	R	12	1	L	914,938
+V	R	13	1	L	914,928
+V	R	14	1	L	914,924
+V	R	15	1	S	190,190,190/23,23,23
+V	R	16	1	S	190,190,190/24,24,24
+V	R	17	1	S	190,190,190/25,25,25
+V	R	18	1	S	190,190,190/26,26,26
+V	R	19	1	S	190,190,190/27,27,27
+V	R	20	1	S	190,190,190/29,29,29
+V	R	21	1	S	190,190,190/32,32,32
+V	R	22	1	S	190,190,190/33,33,33
+V	R	23	1	S	190,190,190/30,30,30
+V	R	24	1	S	190,190,190/31,31,31
+V	R	25	1	S	190,190,190/28,28,28
+R	R	935	26
+V	R	0	1	S	191,191,191/23,23,23
+V	R	1	1	S	191,191,191/24,24,24
+V	R	2	1	S	191,191,191/25,25,25
+V	R	3	1	S	191,191,191/26,26,26
+V	R	4	1	S	191,191,191/27,27,27
+V	R	5	1	S	191,191,191/29,29,29
+V	R	6	1	S	191,191,191/32,32,32
+V	R	7	1	S	191,191,191/33,33,33
+V	R	8	1	S	191,191,191/30,30,30
+V	R	9	1	S	191,191,191/31,31,31
+V	R	10	1	S	191,191,191/28,28,28
+V	R	11	1	L	915,939
+V	R	12	1	L	915,936
+V	R	13	1	L	915,933
+V	R	14	1	L	915,931
+V	R	15	1	L	915,937
+V	R	16	1	L	915,927
+V	R	17	1	L	915,932
+V	R	18	1	L	915,929
+V	R	19	1	L	915,926
+V	R	20	1	L	915,925
+V	R	21	1	L	915,930
+V	R	22	1	L	915,934
+V	R	23	1	L	915,938
+V	R	24	1	L	915,928
+V	R	25	1	L	915,924
+R	R	936	26
+V	R	0	1	S	192,192,192/23,23,23
+V	R	1	1	S	192,192,192/24,24,24
+V	R	2	1	S	192,192,192/25,25,25
+V	R	3	1	S	192,192,192/26,26,26
+V	R	4	1	S	192,192,192/27,27,27
+V	R	5	1	S	192,192,192/29,29,29
+V	R	6	1	S	192,192,192/32,32,32
+V	R	7	1	S	192,192,192/33,33,33
+V	R	8	1	S	192,192,192/30,30,30
+V	R	9	1	S	192,192,192/31,31,31
+V	R	10	1	S	192,192,192/28,28,28
+V	R	11	1	L	916,939
+V	R	12	1	L	916,935
+V	R	13	1	L	916,933
+V	R	14	1	L	916,931
+V	R	15	1	L	916,937
+V	R	16	1	L	916,927
+V	R	17	1	L	916,932
+V	R	18	1	L	916,929
+V	R	19	1	L	916,926
+V	R	20	1	L	916,925
+V	R	21	1	L	916,930
+V	R	22	1	L	916,934
+V	R	23	1	L	916,938
+V	R	24	1	L	916,928
+V	R	25	1	L	916,924
+R	R	937	26
+V	R	0	1	L	917,939
+V	R	1	1	L	917,935
+V	R	2	1	L	917,936
+V	R	3	1	L	917,933
+V	R	4	1	L	917,931
+V	R	5	1	L	917,927
+V	R	6	1	L	917,932
+V	R	7	1	L	917,929
+V	R	8	1	L	917,926
+V	R	9	1	L	917,925
+V	R	10	1	L	917,930
+V	R	11	1	L	917,934
+V	R	12	1	L	917,938
+V	R	13	1	L	917,928
+V	R	14	1	L	917,924
+V	R	15	1	S	193,193,193/23,23,23
+V	R	16	1	S	193,193,193/24,24,24
+V	R	17	1	S	193,193,193/25,25,25
+V	R	18	1	S	193,193,193/26,26,26
+V	R	19	1	S	193,193,193/27,27,27
+V	R	20	1	S	193,193,193/29,29,29
+V	R	21	1	S	193,193,193/32,32,32
+V	R	22	1	S	193,193,193/33,33,33
+V	R	23	1	S	193,193,193/30,30,30
+V	R	24	1	S	193,193,193/31,31,31
+V	R	25	1	S	193,193,193/28,28,28
+R	R	938	26
+V	R	0	1	L	918,939
+V	R	1	1	L	918,935
+V	R	2	1	L	918,936
+V	R	3	1	L	918,933
+V	R	4	1	L	918,931
+V	R	5	1	L	918,937
+V	R	6	1	L	918,927
+V	R	7	1	L	918,932
+V	R	8	1	L	918,929
+V	R	9	1	L	918,926
+V	R	10	1	L	918,925
+V	R	11	1	L	918,930
+V	R	12	1	L	918,934
+V	R	13	1	L	918,928
+V	R	14	1	L	918,924
+V	R	15	1	S	194,194,194/23,23,23
+V	R	16	1	S	194,194,194/24,24,24
+V	R	17	1	S	194,194,194/25,25,25
+V	R	18	1	S	194,194,194/26,26,26
+V	R	19	1	S	194,194,194/27,27,27
+V	R	20	1	S	194,194,194/29,29,29
+V	R	21	1	S	194,194,194/32,32,32
+V	R	22	1	S	194,194,194/33,33,33
+V	R	23	1	S	194,194,194/30,30,30
+V	R	24	1	S	194,194,194/31,31,31
+V	R	25	1	S	194,194,194/28,28,28
+R	R	939	26
+V	R	0	1	S	195,195,195/23,23,23
+V	R	1	1	S	195,195,195/24,24,24
+V	R	2	1	S	195,195,195/25,25,25
+V	R	3	1	S	195,195,195/26,26,26
+V	R	4	1	S	195,195,195/27,27,27
+V	R	5	1	S	195,195,195/29,29,29
+V	R	6	1	S	195,195,195/32,32,32
+V	R	7	1	S	195,195,195/33,33,33
+V	R	8	1	S	195,195,195/30,30,30
+V	R	9	1	S	195,195,195/31,31,31
+V	R	10	1	S	195,195,195/28,28,28
+V	R	11	1	L	919,935
+V	R	12	1	L	919,936
+V	R	13	1	L	919,933
+V	R	14	1	L	919,931
+V	R	15	1	L	919,937
+V	R	16	1	L	919,927
+V	R	17	1	L	919,932
+V	R	18	1	L	919,929
+V	R	19	1	L	919,926
+V	R	20	1	L	919,925
+V	R	21	1	L	919,930
+V	R	22	1	L	919,934
+V	R	23	1	L	919,938
+V	R	24	1	L	919,928
+V	R	25	1	L	919,924
+R	R	940	1
+V	R	0	8	S	814,903,814
+R	R	942	1
+V	R	0	1	S	,770/770,
+R	R	944	1
+V	R	0	9	L	883
+R	R	945	1
+V	R	0	4	L	300
+R	R	946	1
+V	R	0	1	L	943
+R	R	955	1
+V	R	0	9	L	774
+R	R	958	1
+V	R	0	3	S	166,,166/,166,
+R	R	960	1
+V	R	0	1	L	959,212,922
+R	R	961	1
+V	R	0	2	L	953
+R	R	962	1
+V	R	0	1	L	961,886
+R	R	963	3
+V	R	0	1	S	,953,/22,22,22
+V	R	1	1	S	,953,/1177,1177,1177
+V	R	2	1	S	,953,/9,9,9
+R	R	964	1
+V	R	0	1	S	770,,770/770,,770/770,770,770
+R	R	965	1
+V	R	0	1	L	952,961
+R	R	966	1
+V	R	0	1	S	955,955,955/955,943,955/955,955,955
+R	R	1045	2
+V	R	0	3	L	812,961,762
+V	R	1	3	L	812,961,763
+R	R	1046	1
+V	R	0	1	L	885,901,811
+R	R	1048	1
+V	R	0	1	S	807,807,807/807,873,807/807,807,807
+R	R	1049	1
+V	R	0	1	L	1048,902
+R	R	1050	1
+V	R	0	1	S	881,,881/,881,
+R	R	1055	1
+V	R	0	1	S	884,884,884/884,888,884/884,884,884
+R	R	1056	1
+V	R	0	1	S	955,955,955/955,1051,955/955,955,955
+R	R	1065	1
+V	R	0	1	L	300,922,887
+R	R	1066	1
+V	R	0	3	L	812,884
+R	R	1074	2
+V	R	0	1	L	1053,1073,808,1051,212
+V	R	1	1	L	1053,1073,808,1051,213
+R	R	1077	1
+V	R	0	1	S	807,807,807/,807,/807,243,807
+R	R	1081	1
+V	R	0	1	S	873,,873/873,873,873/873,,873
+R	R	1082	1
+V	R	0	2	S	810,810,/810,886,/,,810
+R	R	1087	1
+V	R	0	1	S	180,180,180/180,180,180/,807,
+R	R	1088	1
+V	R	0	1	S	181,181,181/181,181,181/,807,
+R	R	1089	1
+V	R	0	1	S	182,182,182/182,182,182/,807,
+R	R	1090	1
+V	R	0	1	S	183,183,183/183,183,183/,807,
+R	R	1091	1
+V	R	0	1	S	184,184,184/184,184,184/,807,
+R	R	1092	1
+V	R	0	1	S	185,185,185/185,185,185/,807,
+R	R	1093	1
+V	R	0	1	S	186,186,186/186,186,186/,807,
+R	R	1094	1
+V	R	0	1	S	187,187,187/187,187,187/,807,
+R	R	1095	1
+V	R	0	1	S	188,188,188/188,188,188/,807,
+R	R	1096	1
+V	R	0	1	S	189,189,189/189,189,189/,807,
+R	R	1097	1
+V	R	0	1	S	190,190,190/190,190,190/,807,
+R	R	1098	1
+V	R	0	1	S	191,191,191/191,191,191/,807,
+R	R	1099	1
+V	R	0	1	S	192,192,192/192,192,192/,807,
+R	R	1100	1
+V	R	0	1	S	193,193,193/193,193,193/,807,
+R	R	1101	1
+V	R	0	1	S	194,194,194/194,194,194/,807,
+R	R	1102	1
+V	R	0	1	S	195,195,195/195,195,195/,807,
+R	R	1103	1
+V	R	0	1	S	166,166,166/166,965,166/166,954,166
+R	R	1110	1
+V	R	0	1	L	808,1108,1108,1108,1108,1108,1108
+R	R	1113	1
+V	R	0	2	S	,894,/894,761,894/,894,
+R	R	1116	11
+V	R	0	1	S	23,770,23/23,23,23/,23,
+V	R	1	1	S	24,770,24/24,24,24/,24,
+V	R	2	1	S	25,770,25/25,25,25/,25,
+V	R	3	1	S	26,770,26/26,26,26/,26,
+V	R	4	1	S	27,770,27/27,27,27/,27,
+V	R	5	1	S	29,770,29/29,29,29/,29,
+V	R	6	1	S	32,770,32/32,32,32/,32,
+V	R	7	1	S	33,770,33/33,33,33/,33,
+V	R	8	1	S	30,770,30/30,30,30/,30,
+V	R	9	1	S	31,770,31/31,31,31/,31,
+V	R	10	1	S	28,770,28/28,28,28/,28,
+R	R	1119	1
+V	R	0	9	L	770
+R	R	1136	1
+V	R	0	1	L	1138,1138,1138,1138,1138,1138,1138,1138,1138
+R	R	1143	1
+V	R	0	1	S	807,770,807/810,655,810/,807,
+R	R	1145	11
+V	R	0	1	S	810,810/23,23
+V	R	1	1	S	810,810/24,24
+V	R	2	1	S	810,810/25,25
+V	R	3	1	S	810,810/26,26
+V	R	4	1	S	810,810/27,27
+V	R	5	1	S	810,810/29,29
+V	R	6	1	S	810,810/32,32
+V	R	7	1	S	810,810/33,33
+V	R	8	1	S	810,810/30,30
+V	R	9	1	S	810,810/31,31
+V	R	10	1	S	810,810/28,28
+R	R	1146	1
+V	R	0	1	L	884,205
+R	R	1147	1
+V	R	0	1	L	884,1061
+R	R	1148	1
+V	R	0	1	L	884,1058
+R	R	1149	1
+V	R	0	1	L	884,845
+R	R	1153	11
+V	R	0	1	S	230,,230/230,,230/230,230,230
+V	R	1	1	S	231,,231/231,,231/231,231,231
+V	R	2	1	S	232,,232/232,,232/232,232,232
+V	R	3	1	S	233,,233/233,,233/233,233,233
+V	R	4	1	S	234,,234/234,,234/234,234,234
+V	R	5	1	S	236,,236/236,,236/236,236,236
+V	R	6	1	S	240,,240/240,,240/240,240,240
+V	R	7	1	S	241,,241/241,,241/241,241,241
+V	R	8	1	S	237,,237/237,,237/237,237,237
+V	R	9	1	S	238,,238/238,,238/238,238,238
+V	R	10	1	S	235,,235/235,,235/235,235,235
+R	R	1154	121
+V	R	0	1	S	23,230,23/23,,23/23,230,23
+V	R	1	1	S	23,231,23/23,,23/23,231,23
+V	R	2	1	S	23,232,23/23,,23/23,232,23
+V	R	3	1	S	23,233,23/23,,23/23,233,23
+V	R	4	1	S	23,234,23/23,,23/23,234,23
+V	R	5	1	S	23,236,23/23,,23/23,236,23
+V	R	6	1	S	23,240,23/23,,23/23,240,23
+V	R	7	1	S	23,241,23/23,,23/23,241,23
+V	R	8	1	S	23,237,23/23,,23/23,237,23
+V	R	9	1	S	23,238,23/23,,23/23,238,23
+V	R	10	1	S	23,235,23/23,,23/23,235,23
+V	R	11	1	S	24,230,24/24,,24/24,230,24
+V	R	12	1	S	24,231,24/24,,24/24,231,24
+V	R	13	1	S	24,232,24/24,,24/24,232,24
+V	R	14	1	S	24,233,24/24,,24/24,233,24
+V	R	15	1	S	24,234,24/24,,24/24,234,24
+V	R	16	1	S	24,236,24/24,,24/24,236,24
+V	R	17	1	S	24,240,24/24,,24/24,240,24
+V	R	18	1	S	24,241,24/24,,24/24,241,24
+V	R	19	1	S	24,237,24/24,,24/24,237,24
+V	R	20	1	S	24,238,24/24,,24/24,238,24
+V	R	21	1	S	24,235,24/24,,24/24,235,24
+V	R	22	1	S	25,230,25/25,,25/25,230,25
+V	R	23	1	S	25,231,25/25,,25/25,231,25
+V	R	24	1	S	25,232,25/25,,25/25,232,25
+V	R	25	1	S	25,233,25/25,,25/25,233,25
+V	R	26	1	S	25,234,25/25,,25/25,234,25
+V	R	27	1	S	25,236,25/25,,25/25,236,25
+V	R	28	1	S	25,240,25/25,,25/25,240,25
+V	R	29	1	S	25,241,25/25,,25/25,241,25
+V	R	30	1	S	25,237,25/25,,25/25,237,25
+V	R	31	1	S	25,238,25/25,,25/25,238,25
+V	R	32	1	S	25,235,25/25,,25/25,235,25
+V	R	33	1	S	26,230,26/26,,26/26,230,26
+V	R	34	1	S	26,231,26/26,,26/26,231,26
+V	R	35	1	S	26,232,26/26,,26/26,232,26
+V	R	36	1	S	26,233,26/26,,26/26,233,26
+V	R	37	1	S	26,234,26/26,,26/26,234,26
+V	R	38	1	S	26,236,26/26,,26/26,236,26
+V	R	39	1	S	26,240,26/26,,26/26,240,26
+V	R	40	1	S	26,241,26/26,,26/26,241,26
+V	R	41	1	S	26,237,26/26,,26/26,237,26
+V	R	42	1	S	26,238,26/26,,26/26,238,26
+V	R	43	1	S	26,235,26/26,,26/26,235,26
+V	R	44	1	S	27,230,27/27,,27/27,230,27
+V	R	45	1	S	27,231,27/27,,27/27,231,27
+V	R	46	1	S	27,232,27/27,,27/27,232,27
+V	R	47	1	S	27,233,27/27,,27/27,233,27
+V	R	48	1	S	27,234,27/27,,27/27,234,27
+V	R	49	1	S	27,236,27/27,,27/27,236,27
+V	R	50	1	S	27,240,27/27,,27/27,240,27
+V	R	51	1	S	27,241,27/27,,27/27,241,27
+V	R	52	1	S	27,237,27/27,,27/27,237,27
+V	R	53	1	S	27,238,27/27,,27/27,238,27
+V	R	54	1	S	27,235,27/27,,27/27,235,27
+V	R	55	1	S	29,230,29/29,,29/29,230,29
+V	R	56	1	S	29,231,29/29,,29/29,231,29
+V	R	57	1	S	29,232,29/29,,29/29,232,29
+V	R	58	1	S	29,233,29/29,,29/29,233,29
+V	R	59	1	S	29,234,29/29,,29/29,234,29
+V	R	60	1	S	29,236,29/29,,29/29,236,29
+V	R	61	1	S	29,240,29/29,,29/29,240,29
+V	R	62	1	S	29,241,29/29,,29/29,241,29
+V	R	63	1	S	29,237,29/29,,29/29,237,29
+V	R	64	1	S	29,238,29/29,,29/29,238,29
+V	R	65	1	S	29,235,29/29,,29/29,235,29
+V	R	66	1	S	32,230,32/32,,32/32,230,32
+V	R	67	1	S	32,231,32/32,,32/32,231,32
+V	R	68	1	S	32,232,32/32,,32/32,232,32
+V	R	69	1	S	32,233,32/32,,32/32,233,32
+V	R	70	1	S	32,234,32/32,,32/32,234,32
+V	R	71	1	S	32,236,32/32,,32/32,236,32
+V	R	72	1	S	32,240,32/32,,32/32,240,32
+V	R	73	1	S	32,241,32/32,,32/32,241,32
+V	R	74	1	S	32,237,32/32,,32/32,237,32
+V	R	75	1	S	32,238,32/32,,32/32,238,32
+V	R	76	1	S	32,235,32/32,,32/32,235,32
+V	R	77	1	S	33,230,33/33,,33/33,230,33
+V	R	78	1	S	33,231,33/33,,33/33,231,33
+V	R	79	1	S	33,232,33/33,,33/33,232,33
+V	R	80	1	S	33,233,33/33,,33/33,233,33
+V	R	81	1	S	33,234,33/33,,33/33,234,33
+V	R	82	1	S	33,236,33/33,,33/33,236,33
+V	R	83	1	S	33,240,33/33,,33/33,240,33
+V	R	84	1	S	33,241,33/33,,33/33,241,33
+V	R	85	1	S	33,237,33/33,,33/33,237,33
+V	R	86	1	S	33,238,33/33,,33/33,238,33
+V	R	87	1	S	33,235,33/33,,33/33,235,33
+V	R	88	1	S	30,230,30/30,,30/30,230,30
+V	R	89	1	S	30,231,30/30,,30/30,231,30
+V	R	90	1	S	30,232,30/30,,30/30,232,30
+V	R	91	1	S	30,233,30/30,,30/30,233,30
+V	R	92	1	S	30,234,30/30,,30/30,234,30
+V	R	93	1	S	30,236,30/30,,30/30,236,30
+V	R	94	1	S	30,240,30/30,,30/30,240,30
+V	R	95	1	S	30,241,30/30,,30/30,241,30
+V	R	96	1	S	30,237,30/30,,30/30,237,30
+V	R	97	1	S	30,238,30/30,,30/30,238,30
+V	R	98	1	S	30,235,30/30,,30/30,235,30
+V	R	99	1	S	31,230,31/31,,31/31,230,31
+V	R	100	1	S	31,231,31/31,,31/31,231,31
+V	R	101	1	S	31,232,31/31,,31/31,232,31
+V	R	102	1	S	31,233,31/31,,31/31,233,31
+V	R	103	1	S	31,234,31/31,,31/31,234,31
+V	R	104	1	S	31,236,31/31,,31/31,236,31
+V	R	105	1	S	31,240,31/31,,31/31,240,31
+V	R	106	1	S	31,241,31/31,,31/31,241,31
+V	R	107	1	S	31,237,31/31,,31/31,237,31
+V	R	108	1	S	31,238,31/31,,31/31,238,31
+V	R	109	1	S	31,235,31/31,,31/31,235,31
+V	R	110	1	S	28,230,28/28,,28/28,230,28
+V	R	111	1	S	28,231,28/28,,28/28,231,28
+V	R	112	1	S	28,232,28/28,,28/28,232,28
+V	R	113	1	S	28,233,28/28,,28/28,233,28
+V	R	114	1	S	28,234,28/28,,28/28,234,28
+V	R	115	1	S	28,236,28/28,,28/28,236,28
+V	R	116	1	S	28,240,28/28,,28/28,240,28
+V	R	117	1	S	28,241,28/28,,28/28,241,28
+V	R	118	1	S	28,237,28/28,,28/28,237,28
+V	R	119	1	S	28,238,28/28,,28/28,238,28
+V	R	120	1	S	28,235,28/28,,28/28,235,28
+R	R	1155	40
+V	R	0	1	S	,116,/116,280,116/,116,
+V	R	1	1	S	,150,/150,280,150/,150,
+V	R	2	1	S	,129,/129,280,129/,129,
+V	R	3	1	S	,139,/139,280,139/,139,
+V	R	4	1	S	,110,/110,280,110/,110,
+V	R	5	1	S	,144,/144,280,144/,144,
+V	R	6	1	S	,123,/123,280,123/,123,
+V	R	7	1	S	,133,/133,280,133/,133,
+V	R	8	1	S	,114,/114,280,114/,114,
+V	R	9	1	S	,148,/148,280,148/,148,
+V	R	10	1	S	,127,/127,280,127/,127,
+V	R	11	1	S	,137,/137,280,137/,137,
+V	R	12	1	S	,112,/112,280,112/,112,
+V	R	13	1	S	,146,/146,280,146/,146,
+V	R	14	1	S	,125,/125,280,125/,125,
+V	R	15	1	S	,135,/135,280,135/,135,
+V	R	16	1	S	,113,/113,280,113/,113,
+V	R	17	1	S	,147,/147,280,147/,147,
+V	R	18	1	S	,126,/126,280,126/,126,
+V	R	19	1	S	,136,/136,280,136/,136,
+V	R	20	1	S	,111,/111,280,111/,111,
+V	R	21	1	S	,145,/145,280,145/,145,
+V	R	22	1	S	,124,/124,280,124/,124,
+V	R	23	1	S	,134,/134,280,134/,134,
+V	R	24	1	S	,117,/117,280,117/,117,
+V	R	25	1	S	,151,/151,280,151/,151,
+V	R	26	1	S	,130,/130,280,130/,130,
+V	R	27	1	S	,140,/140,280,140/,140,
+V	R	28	1	S	,115,/115,280,115/,115,
+V	R	29	1	S	,149,/149,280,149/,149,
+V	R	30	1	S	,128,/128,280,128/,128,
+V	R	31	1	S	,138,/138,280,138/,138,
+V	R	32	1	S	,120,/120,280,120/,120,
+V	R	33	1	S	,131,/131,280,131/,131,
+V	R	34	1	S	,152,/152,280,152/,152,
+V	R	35	1	S	,141,/141,280,141/,141,
+V	R	36	1	S	,121,/121,280,121/,121,
+V	R	37	1	S	,132,/132,280,132/,132,
+V	R	38	1	S	,153,/153,280,153/,153,
+V	R	39	1	S	,142,/142,280,142/,142,
+R	R	1156	1
+V	R	0	1	S	770,770,770/770,280,770/262,262,262
+R	R	1157	11
+V	R	0	1	S	884,884/23,23/23,23
+V	R	1	1	S	884,884/24,24/24,24
+V	R	2	1	S	884,884/25,25/25,25
+V	R	3	1	S	884,884/26,26/26,26
+V	R	4	1	S	884,884/27,27/27,27
+V	R	5	1	S	884,884/29,29/29,29
+V	R	6	1	S	884,884/32,32/32,32
+V	R	7	1	S	884,884/33,33/33,33
+V	R	8	1	S	884,884/30,30/30,30
+V	R	9	1	S	884,884/31,31/31,31
+V	R	10	1	S	884,884/28,28/28,28
+R	R	1158	11
+V	R	0	1	S	840,840/23,23/23,23
+V	R	1	1	S	840,840/24,24/24,24
+V	R	2	1	S	840,840/25,25/25,25
+V	R	3	1	S	840,840/26,26/26,26
+V	R	4	1	S	840,840/27,27/27,27
+V	R	5	1	S	840,840/29,29/29,29
+V	R	6	1	S	840,840/32,32/32,32
+V	R	7	1	S	840,840/33,33/33,33
+V	R	8	1	S	840,840/30,30/30,30
+V	R	9	1	S	840,840/31,31/31,31
+V	R	10	1	S	840,840/28,28/28,28
+R	R	1159	11
+V	R	0	1	S	807,242,807/23,,23
+V	R	1	1	S	807,242,807/24,,24
+V	R	2	1	S	807,242,807/25,,25
+V	R	3	1	S	807,242,807/26,,26
+V	R	4	1	S	807,242,807/27,,27
+V	R	5	1	S	807,242,807/29,,29
+V	R	6	1	S	807,242,807/32,,32
+V	R	7	1	S	807,242,807/33,,33
+V	R	8	1	S	807,242,807/30,,30
+V	R	9	1	S	807,242,807/31,,31
+V	R	10	1	S	807,242,807/28,,28
+R	R	1160	11
+V	R	0	1	S	770,770/23,23/23,23
+V	R	1	1	S	770,770/24,24/24,24
+V	R	2	1	S	770,770/25,25/25,25
+V	R	3	1	S	770,770/26,26/26,26
+V	R	4	1	S	770,770/27,27/27,27
+V	R	5	1	S	770,770/29,29/29,29
+V	R	6	1	S	770,770/32,32/32,32
+V	R	7	1	S	770,770/33,33/33,33
+V	R	8	1	S	770,770/30,30/30,30
+V	R	9	1	S	770,770/31,31/31,31
+V	R	10	1	S	770,770/28,28/28,28
+R	R	1161	1
+V	R	0	1	S	,770,/1,1,1
+R	R	1163	1
+V	R	0	1	S	1119,1119,1119/1119,269,1119/1119,1119,1119
+R	R	1164	1
+V	R	0	1	S	1119,1119,1119/1119,309,1119/1119,1119,1119
+R	R	1167	80
+V	R	0	1	S	,807,/807,762,807/116,116,116
+V	R	1	1	S	,807,/807,762,807/150,150,150
+V	R	2	1	S	,807,/807,762,807/129,129,129
+V	R	3	1	S	,807,/807,762,807/139,139,139
+V	R	4	1	S	,807,/807,762,807/110,110,110
+V	R	5	1	S	,807,/807,762,807/144,144,144
+V	R	6	1	S	,807,/807,762,807/123,123,123
+V	R	7	1	S	,807,/807,762,807/133,133,133
+V	R	8	1	S	,807,/807,762,807/114,114,114
+V	R	9	1	S	,807,/807,762,807/148,148,148
+V	R	10	1	S	,807,/807,762,807/127,127,127
+V	R	11	1	S	,807,/807,762,807/137,137,137
+V	R	12	1	S	,807,/807,762,807/112,112,112
+V	R	13	1	S	,807,/807,762,807/146,146,146
+V	R	14	1	S	,807,/807,762,807/125,125,125
+V	R	15	1	S	,807,/807,762,807/135,135,135
+V	R	16	1	S	,807,/807,762,807/113,113,113
+V	R	17	1	S	,807,/807,762,807/147,147,147
+V	R	18	1	S	,807,/807,762,807/126,126,126
+V	R	19	1	S	,807,/807,762,807/136,136,136
+V	R	20	1	S	,807,/807,762,807/111,111,111
+V	R	21	1	S	,807,/807,762,807/145,145,145
+V	R	22	1	S	,807,/807,762,807/124,124,124
+V	R	23	1	S	,807,/807,762,807/134,134,134
+V	R	24	1	S	,807,/807,762,807/117,117,117
+V	R	25	1	S	,807,/807,762,807/151,151,151
+V	R	26	1	S	,807,/807,762,807/130,130,130
+V	R	27	1	S	,807,/807,762,807/140,140,140
+V	R	28	1	S	,807,/807,762,807/115,115,115
+V	R	29	1	S	,807,/807,762,807/149,149,149
+V	R	30	1	S	,807,/807,762,807/128,128,128
+V	R	31	1	S	,807,/807,762,807/138,138,138
+V	R	32	1	S	,807,/807,762,807/120,120,120
+V	R	33	1	S	,807,/807,762,807/131,131,131
+V	R	34	1	S	,807,/807,762,807/152,152,152
+V	R	35	1	S	,807,/807,762,807/141,141,141
+V	R	36	1	S	,807,/807,762,807/121,121,121
+V	R	37	1	S	,807,/807,762,807/132,132,132
+V	R	38	1	S	,807,/807,762,807/153,153,153
+V	R	39	1	S	,807,/807,762,807/142,142,142
+V	R	40	1	S	,807,/807,763,807/116,116,116
+V	R	41	1	S	,807,/807,763,807/150,150,150
+V	R	42	1	S	,807,/807,763,807/129,129,129
+V	R	43	1	S	,807,/807,763,807/139,139,139
+V	R	44	1	S	,807,/807,763,807/110,110,110
+V	R	45	1	S	,807,/807,763,807/144,144,144
+V	R	46	1	S	,807,/807,763,807/123,123,123
+V	R	47	1	S	,807,/807,763,807/133,133,133
+V	R	48	1	S	,807,/807,763,807/114,114,114
+V	R	49	1	S	,807,/807,763,807/148,148,148
+V	R	50	1	S	,807,/807,763,807/127,127,127
+V	R	51	1	S	,807,/807,763,807/137,137,137
+V	R	52	1	S	,807,/807,763,807/112,112,112
+V	R	53	1	S	,807,/807,763,807/146,146,146
+V	R	54	1	S	,807,/807,763,807/125,125,125
+V	R	55	1	S	,807,/807,763,807/135,135,135
+V	R	56	1	S	,807,/807,763,807/113,113,113
+V	R	57	1	S	,807,/807,763,807/147,147,147
+V	R	58	1	S	,807,/807,763,807/126,126,126
+V	R	59	1	S	,807,/807,763,807/136,136,136
+V	R	60	1	S	,807,/807,763,807/111,111,111
+V	R	61	1	S	,807,/807,763,807/145,145,145
+V	R	62	1	S	,807,/807,763,807/124,124,124
+V	R	63	1	S	,807,/807,763,807/134,134,134
+V	R	64	1	S	,807,/807,763,807/117,117,117
+V	R	65	1	S	,807,/807,763,807/151,151,151
+V	R	66	1	S	,807,/807,763,807/130,130,130
+V	R	67	1	S	,807,/807,763,807/140,140,140
+V	R	68	1	S	,807,/807,763,807/115,115,115
+V	R	69	1	S	,807,/807,763,807/149,149,149
+V	R	70	1	S	,807,/807,763,807/128,128,128
+V	R	71	1	S	,807,/807,763,807/138,138,138
+V	R	72	1	S	,807,/807,763,807/120,120,120
+V	R	73	1	S	,807,/807,763,807/131,131,131
+V	R	74	1	S	,807,/807,763,807/152,152,152
+V	R	75	1	S	,807,/807,763,807/141,141,141
+V	R	76	1	S	,807,/807,763,807/121,121,121
+V	R	77	1	S	,807,/807,763,807/132,132,132
+V	R	78	1	S	,807,/807,763,807/153,153,153
+V	R	79	1	S	,807,/807,763,807/142,142,142
+R	R	1168	80
+V	R	0	1	S	,807,/807,304,807/116,116,116
+V	R	1	1	S	,807,/807,304,807/150,150,150
+V	R	2	1	S	,807,/807,304,807/129,129,129
+V	R	3	1	S	,807,/807,304,807/139,139,139
+V	R	4	1	S	,807,/807,304,807/110,110,110
+V	R	5	1	S	,807,/807,304,807/144,144,144
+V	R	6	1	S	,807,/807,304,807/123,123,123
+V	R	7	1	S	,807,/807,304,807/133,133,133
+V	R	8	1	S	,807,/807,304,807/114,114,114
+V	R	9	1	S	,807,/807,304,807/148,148,148
+V	R	10	1	S	,807,/807,304,807/127,127,127
+V	R	11	1	S	,807,/807,304,807/137,137,137
+V	R	12	1	S	,807,/807,304,807/112,112,112
+V	R	13	1	S	,807,/807,304,807/146,146,146
+V	R	14	1	S	,807,/807,304,807/125,125,125
+V	R	15	1	S	,807,/807,304,807/135,135,135
+V	R	16	1	S	,807,/807,304,807/113,113,113
+V	R	17	1	S	,807,/807,304,807/147,147,147
+V	R	18	1	S	,807,/807,304,807/126,126,126
+V	R	19	1	S	,807,/807,304,807/136,136,136
+V	R	20	1	S	,807,/807,304,807/111,111,111
+V	R	21	1	S	,807,/807,304,807/145,145,145
+V	R	22	1	S	,807,/807,304,807/124,124,124
+V	R	23	1	S	,807,/807,304,807/134,134,134
+V	R	24	1	S	,807,/807,304,807/117,117,117
+V	R	25	1	S	,807,/807,304,807/151,151,151
+V	R	26	1	S	,807,/807,304,807/130,130,130
+V	R	27	1	S	,807,/807,304,807/140,140,140
+V	R	28	1	S	,807,/807,304,807/115,115,115
+V	R	29	1	S	,807,/807,304,807/149,149,149
+V	R	30	1	S	,807,/807,304,807/128,128,128
+V	R	31	1	S	,807,/807,304,807/138,138,138
+V	R	32	1	S	,807,/807,304,807/120,120,120
+V	R	33	1	S	,807,/807,304,807/131,131,131
+V	R	34	1	S	,807,/807,304,807/152,152,152
+V	R	35	1	S	,807,/807,304,807/141,141,141
+V	R	36	1	S	,807,/807,304,807/121,121,121
+V	R	37	1	S	,807,/807,304,807/132,132,132
+V	R	38	1	S	,807,/807,304,807/153,153,153
+V	R	39	1	S	,807,/807,304,807/142,142,142
+V	R	40	1	S	,807,/807,305,807/116,116,116
+V	R	41	1	S	,807,/807,305,807/150,150,150
+V	R	42	1	S	,807,/807,305,807/129,129,129
+V	R	43	1	S	,807,/807,305,807/139,139,139
+V	R	44	1	S	,807,/807,305,807/110,110,110
+V	R	45	1	S	,807,/807,305,807/144,144,144
+V	R	46	1	S	,807,/807,305,807/123,123,123
+V	R	47	1	S	,807,/807,305,807/133,133,133
+V	R	48	1	S	,807,/807,305,807/114,114,114
+V	R	49	1	S	,807,/807,305,807/148,148,148
+V	R	50	1	S	,807,/807,305,807/127,127,127
+V	R	51	1	S	,807,/807,305,807/137,137,137
+V	R	52	1	S	,807,/807,305,807/112,112,112
+V	R	53	1	S	,807,/807,305,807/146,146,146
+V	R	54	1	S	,807,/807,305,807/125,125,125
+V	R	55	1	S	,807,/807,305,807/135,135,135
+V	R	56	1	S	,807,/807,305,807/113,113,113
+V	R	57	1	S	,807,/807,305,807/147,147,147
+V	R	58	1	S	,807,/807,305,807/126,126,126
+V	R	59	1	S	,807,/807,305,807/136,136,136
+V	R	60	1	S	,807,/807,305,807/111,111,111
+V	R	61	1	S	,807,/807,305,807/145,145,145
+V	R	62	1	S	,807,/807,305,807/124,124,124
+V	R	63	1	S	,807,/807,305,807/134,134,134
+V	R	64	1	S	,807,/807,305,807/117,117,117
+V	R	65	1	S	,807,/807,305,807/151,151,151
+V	R	66	1	S	,807,/807,305,807/130,130,130
+V	R	67	1	S	,807,/807,305,807/140,140,140
+V	R	68	1	S	,807,/807,305,807/115,115,115
+V	R	69	1	S	,807,/807,305,807/149,149,149
+V	R	70	1	S	,807,/807,305,807/128,128,128
+V	R	71	1	S	,807,/807,305,807/138,138,138
+V	R	72	1	S	,807,/807,305,807/120,120,120
+V	R	73	1	S	,807,/807,305,807/131,131,131
+V	R	74	1	S	,807,/807,305,807/152,152,152
+V	R	75	1	S	,807,/807,305,807/141,141,141
+V	R	76	1	S	,807,/807,305,807/121,121,121
+V	R	77	1	S	,807,/807,305,807/132,132,132
+V	R	78	1	S	,807,/807,305,807/153,153,153
+V	R	79	1	S	,807,/807,305,807/142,142,142
+R	R	1172	11
+V	R	0	1	S	23,23,23/1170,1170,1170/23,23,23
+V	R	1	1	S	24,24,24/1170,1170,1170/24,24,24
+V	R	2	1	S	25,25,25/1170,1170,1170/25,25,25
+V	R	3	1	S	26,26,26/1170,1170,1170/26,26,26
+V	R	4	1	S	27,27,27/1170,1170,1170/27,27,27
+V	R	5	1	S	29,29,29/1170,1170,1170/29,29,29
+V	R	6	1	S	32,32,32/1170,1170,1170/32,32,32
+V	R	7	1	S	33,33,33/1170,1170,1170/33,33,33
+V	R	8	1	S	30,30,30/1170,1170,1170/30,30,30
+V	R	9	1	S	31,31,31/1170,1170,1170/31,31,31
+V	R	10	1	S	28,28,28/1170,1170,1170/28,28,28
+R	R	1173	1
+V	R	0	4	L	643,958,958,958,958
+R	R	1174	1
+V	R	0	1	S	1170,1170/1170,1170
+R	R	1175	1
+V	R	0	1	S	321,321,321/321,775,321/321,321,321
+R	R	1178	1
+V	R	0	6	S	1177,1177,1177
+R	R	1179	1
+V	R	0	4	S	1177,,/1177,1177,/1177,1177,1177
+R	R	1181	1
+V	R	0	4	S	1177,1177/1177,1177
+R	R	1182	1
+V	R	0	6	S	1181,1181,1181
+R	R	1183	1
+V	R	0	4	S	1181,,/1181,1181,/1181,1181,1181
+R	R	1184	1
+V	R	0	1	S	1182/1182
+R	R	1185	1
+V	R	0	4	S	1181,1181/1181,1181
+R	R	1186	1
+V	R	0	6	S	1185,1185,1185
+R	R	1187	1
+V	R	0	4	S	1185,,/1185,1185,/1185,1185,1185
+R	R	1189	1
+V	R	0	1	S	1176,1176,1176/310,310,310/1176,1176,1176
+R	R	1190	1
+V	R	0	1	S	810/1170
+R	R	1191	1
+V	R	0	1	L	1190,904
+R	R	1192	1
+V	R	0	1	L	1190,905
+R	R	1193	1
+V	R	0	1	L	1190,906
+R	R	1194	1
+V	R	0	1	L	1190,907
+R	R	1195	1
+V	R	0	1	L	1190,908
+R	R	1196	1
+V	R	0	1	L	1190,909
+R	R	1197	1
+V	R	0	1	L	1190,910
+R	R	1198	1
+V	R	0	1	L	1190,911
+R	R	1199	1
+V	R	0	1	L	1190,912
+R	R	1200	1
+V	R	0	1	L	1190,913
+R	R	1201	1
+V	R	0	1	L	1190,914
+R	R	1202	1
+V	R	0	1	L	1190,915
+R	R	1203	1
+V	R	0	1	L	1190,916
+R	R	1204	1
+V	R	0	1	L	1190,917
+R	R	1205	1
+V	R	0	1	L	1190,918
+R	R	1206	1
+V	R	0	1	L	1190,919
+R	R	1217	1
+V	R	0	1	S	811/772/807
+R	R	1218	1
+V	R	0	2	S	764,1218,764/764,303,764/764,764,764
+R	R	1219	1
+V	R	0	2	S	764,1219,764/764,22,764/764,764,764
+R	R	1220	1
+V	R	0	2	S	764,1220,764/764,169,764/764,764,764
+R	R	1221	1
+V	R	0	2	S	764,1221,764/764,22,764/764,764,764
+R	R	1222	1
+V	R	0	2	S	764,1222,764/764,267,764/764,764,764
+R	R	1223	1
+V	R	0	2	S	764,1223,764/764,9,764/764,764,764
+R	R	1224	1
+V	R	0	2	S	764,1224,764/764,355,764/764,764,764
+R	R	1225	1
+V	R	0	2	S	764,1225,764/764,22,764/764,764,764
+R	R	1226	1
+V	R	0	2	S	764,1226,764/764,481,764/764,764,764
+R	R	1227	1
+V	R	0	2	S	764,1227,764/764,1177,764/764,764,764
+R	R	1228	1
+V	R	0	2	S	764,1228,764/764,303,764/764,764,764
+R	R	1229	1
+V	R	0	2	S	764,1229,764/764,273,764/764,764,764
+R	R	1230	1
+V	R	0	2	S	764,1230,764/764,440,764/764,764,764
+R	R	1231	1
+V	R	0	2	S	764,1231,764/764,440,764/764,764,764
+R	R	1232	1
+V	R	0	2	S	764,1232,764/764,9,764/764,764,764
+R	R	1233	1
+V	R	0	2	S	764,1233,764/764,440,764/764,764,764
+R	R	1234	1
+V	R	0	2	S	764,1234,764/764,440,764/764,764,764
+I	F	0	zero
+I	F	1	log
+I	F	2	plank
+I	F	3	stick
+I	F	4	table
+I	F	5	pick
+I	F	6	deep
+I	F	7	stone
+I	F	8	eight
+I	F	9	nine
+I	F	10	plankblock
+I	F	20	c20
+I	F	21	c21
+I	F	22	c22
+I	F	23	c23
+I	F	24	c24
+I	F	25	c25
+I	F	26	c26
+I	F	30	cyc30
+I	F	31	cyc31
+I	F	32	both32
+I	F	33	both33
+N	F	zero	0
+N	F	log	1
+N	F	plank	2
+N	F	stick	3
+N	F	table	4
+N	F	pick	5
+N	F	deep	6
+N	F	stone	7
+N	F	eight	8
+N	F	nine	9
+N	F	plankblock	10
+N	F	c20	20
+N	F	c21	21
+N	F	c22	22
+N	F	c23	23
+N	F	c24	24
+N	F	c25	25
+N	F	c26	26
+N	F	cyc30	30
+N	F	cyc31	31
+N	F	both32	32
+N	F	both33	33
+B	F	log	100
+B	F	plank	101
+B	F	table	102
+B	F	stone	103
+B	F	eight	108
+O	F	7
+O	F	3
+O	F	2
+R	F	0	1
+V	F	0	2	L	7
+R	F	2	9
+V	F	0	4	S	1
+V	F	1	-	L	1,1,
+V	F	2	6	S	1,1,1
+V	F	3	1	S	1/1/1
+V	F	4	1	L	1,1,1,1,1
+V	F	5	1	L	1,1,1,1
+V	F	6	-	S	
+V	F	7	-	L	
+V	F	8	9	S	1,,1/,1,
+R	F	4	2
+V	F	0	1	S	2,2,2,2
+V	F	1	1	L	2,2,2,2
+R	F	5	1
+V	F	0	1	S	2,2,2/,3,/,3,
+R	F	6	1
+V	F	0	0	L	2,2
+R	F	7	1
+V	F	0	-	L	3,3,3,3,3
+R	F	8	1
+V	F	0	1	L	7
+R	F	9	1
+V	F	0	1	L	7
+R	F	20	1
+V	F	0	-	L	1
+R	F	21	1
+V	F	0	-	L	20
+R	F	22	1
+V	F	0	-	L	21
+R	F	23	1
+V	F	0	-	L	22
+R	F	24	1
+V	F	0	-	L	23
+R	F	25	1
+V	F	0	-	L	24
+R	F	26	1
+V	F	0	-	L	25
+R	F	27	1
+V	F	0	-	L	
+R	F	30	1
+V	F	0	-	L	31
+R	F	31	1
+V	F	0	-	L	30
+R	F	32	1
+V	F	0	-	S	3
+R	F	8x	1
+V	F	0	2	L	7,7
+R	F	9x	1
+V	F	0	-	L	7,7
+R	F	abc	1
+V	F	0	1	L	7

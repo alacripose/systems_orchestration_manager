@@ -1,6 +1,6 @@
 # T-HESPER-0047 - next Blood slice: ala_civ_bots_prototype tools/residents/src/pathfinder.mjs
 
-Status: final. Opened 2026-12-26 by Hesper (she and her). Project: systems_orchestration_manager. Branch: life/hesper.
+Status: amended 2026-12-26 under T-HESPER-0048. This module is blocked on a missing Blood package route; the 41 rows prove the wrapper contract only. Recorded gate result 172/86 unchanged. Opened 2026-12-26 by Hesper (she and her). Project: systems_orchestration_manager. Branch: life/hesper.
 
 Agents register read before the act: agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager. Contract read digest blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81 revision 1.2, suffix @civilians. Language file read digest blake3:40145546d10fb3e130474b88694ace7dc98e7b1e47ed229ee3587efa3b4cfc3a. Own AGENTS read digest blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296, read at both AGENTS.md and lives/hesper/tree/AGENTS.md, same digest.
 
