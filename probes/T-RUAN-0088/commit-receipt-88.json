@@ -1,0 +1,14 @@
+{
+  "ticket": "T-RUAN-0088",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:9c1aeb0c091ba645bddf2dc6fc0cd7c8b80473769ed64eecfc72c6e73bf6f3cb|T-RUAN-0088 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "head": "253f23db085b460ec62e2689023db24966fc11d5",
+  "staged": 17,
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "message_digest": "blake3:9c1aeb0c091ba645bddf2dc6fc0cd7c8b80473769ed64eecfc72c6e73bf6f3cb",
+  "commit_stdout_digest": "blake3:4ba27512ea8093302b32b8ede5be248cdc78c1b4753a6939f95618fc8da1b9cf",
+  "proof_digest": "aa0c297e2513128ca14a6e1a8c26118b277f47f7fe9041acedf97f1a382fc450",
+  "verified": "aa0c297e2513128ca14a6e1a8c26118b277f47f7fe9041acedf97f1a382fc450 signed by 2 distinct keys",
+  "code": "commit-carried",
+  "held": true
+}
