@@ -1,0 +1,10 @@
+{
+  "bytes": 186368,
+  "detail": "the file is not valid UTF-8; use --encoding base64",
+  "digest": "blake3:60278074328af840c9e1a0468f6d477e55b457a7311af920b04b7c63c7709c13",
+  "encoding": "utf8",
+  "held": false,
+  "honest_route": "--encoding base64",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-recipes.exe",
+  "refusal": "read-binary-refused"
+}
