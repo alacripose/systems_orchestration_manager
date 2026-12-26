@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0052/oracle-out",
+      "host": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0052\\oracle-out"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0052\\oracle-wrap.py|blake3:3c40a3ff7308e549f1f87db7c8b73fbb7ecced99b88bc8210deccfcacf858ff4|T-HESPER-0052 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0052\\\\oracle-wrap.py|blake3:3c40a3ff7308e549f1f87db7c8b73fbb7ecced99b88bc8210deccfcacf858ff4|T-HESPER-0052 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"fb7ab1fb254e09f35e82edbd9f2a871a445087b438d18be44eb74e5f54f8a933\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"521e81a8030d74ed1515b5571ae69073311c57bce99fe8cef28cc1754f2939495048b9de8f37065c5a1ccc7f3f7a783e8e1731b7f154fb7e86b701f20c7dab01\",\n    \"ba1b25a17bec9bdb9c302e3141e9a48dde71a951158758e52440fe1afe855a3573537a26cd7e47a7f63ab93c298392c6d1b729f7c1c8fbec4c3e1b0de4dd4f0c\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "fb7ab1fb254e09f35e82edbd9f2a871a445087b438d18be44eb74e5f54f8a933 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0052\\oracle-wrap.py",
+  "script_digest": "blake3:3c40a3ff7308e549f1f87db7c8b73fbb7ecced99b88bc8210deccfcacf858ff4",
+  "seconds": 0.464,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "r1\tR\tOK\nr2\tR\tOK\nr3\tR\tOK\nf1\tF\tOK\nf2\tF\tOK\nf3\tF\tOK\nf4\tF\tOK\nf5\tF\tOK\nf6\tF\tOK\nf7\tF\tOK\nf8\tF\tOK\nf9\tF\tOK\nf10\tF\tOK\nf11\tF\tOK\nf12\tF\tOK\nf13\tF\tOK",
+  "stdout_digest": "blake3:d41a3eab62141d092e89807e4c09bae6f4ae5a84efeb472cc894f1e4986655bc",
+  "ticket": "T-HESPER-0052 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
