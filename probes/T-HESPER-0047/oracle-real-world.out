@@ -1,0 +1,6 @@
+1	names	R	Movements,goals,pathfinder
+2	desc	R	function:Movements:1
+3	desc	R	object:Goal|GoalBlock|GoalBreakBlock|GoalCompositeAll|GoalCompositeAny|GoalFollow|GoalGetToBlock|GoalInvert|GoalLookAtBlock|GoalNear|GoalNearXZ|GoalPlaceBlock|GoalXZ|GoalY
+4	desc	R	function:inject:1
+5	has	R	true
+6	has	R	false

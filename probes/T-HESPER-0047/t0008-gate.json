@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 33,
+  "files_walked": 1,
+  "prose_strings": 7,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "Ticket T-HESPER-0047 opened through the door first at digest blake3:8f"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 4,
+      "rule": "sentence-budget 25",
+      "text": "Chosen ala_civ_bots_prototype tools/residents/src/pathfinder.mjs 267 b"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 4,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "5,856"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "Registers read through the door under T-HESPER-0047: contract revision"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 20",
+      "text": "Registers read through the door under T-HESPER-0047: contract revision"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "0047"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "Finding: the 267 byte module is a CommonJS interop wrapper importing m"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 8,
+      "rule": "passive-voice",
+      "text": "is recorded"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 35",
+      "text": "The old module runs unmodified on WSL Debian node v22.23.4 through the"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 22",
+      "text": "Blood has no CommonJS or npm package import route for mineflayer-pathf"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 22",
+      "text": "The Blood slice ports the wrapper own contract over a manifest capture"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 8,
+      "rule": "paragraph-budget 4",
+      "text": "Finding: the 267 byte module is a CommonJS interop wrapper importing m"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "267"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "583"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 20",
+      "text": "Blood port lives/hesper/tree/blood/pathfinder/main.blood digest blake3"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 31",
+      "text": "Port output equals oracle byte for byte 41/41 exact (real 12/12, edge "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 10,
+      "rule": "number-unsourced",
+      "text": "5,292"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/t0008-section.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Debian: WSL Debian carrier answered again (Debian GNU/Linux 13 trixie,"
+    }
+  ]
+}
