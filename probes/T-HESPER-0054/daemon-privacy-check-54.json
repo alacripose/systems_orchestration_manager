@@ -1,0 +1,9 @@
+{
+  "marlowe_boot_contains_private_token": false,
+  "marlowe_boot_contains_private_id": false,
+  "marlowe_timeline_contains_private_token": false,
+  "marlowe_timeline_contains_private_id": false,
+  "hesper_boot_contains_private_token": false,
+  "hesper_boot_contains_private_id": true,
+  "marlowe_search_private_count_line": "{\"author_filter\":null,\"caller_agent\":\"marlowe\",\"category_filter\":null,\"count\":0,\"hits\":[],\"mode\":\"fts\",\"query\":\"sealed-otter-054\",\"thread_kind_filter\":null}"
+}
