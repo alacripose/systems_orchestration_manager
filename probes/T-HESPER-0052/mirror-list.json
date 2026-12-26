@@ -1,0 +1,399 @@
+{
+  "ticket": "T-HESPER-0052",
+  "mirror": "lives/hesper/tree/probes/T-HESPER-0052",
+  "files": [
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-contract.json",
+      "digest": "blake3:428eb198480cad0d32dfa96ba87d06ed0e2c426a01a524e326ad53dc63429e1a",
+      "bytes": 89672
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-contract.claim.txt",
+      "digest": "blake3:451af3cb1d0508b07f254bf6b8652174afb598152028a58590a682b411f1e6cf",
+      "bytes": 301
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-contract.proof.json",
+      "digest": "blake3:68bcc151c1d94ed830fd21022583f478e3e55017a2e77a1538e04b7ca4debaa0",
+      "bytes": 864
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-language.json",
+      "digest": "blake3:c46246d8ce38ce870c0c9817d4c6a2c793df2d8c77558e3f7ffb00061a2fbf2b",
+      "bytes": 3446
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-language.claim.txt",
+      "digest": "blake3:a706ecff6fe2c23bf778ac3d8ed81cd965f2bc4575d2bb450880e99f6dab937f",
+      "bytes": 301
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-language.proof.json",
+      "digest": "blake3:aa813780414ca93135bdd01990da64fdfb711615973f12178e55f3635015c569",
+      "bytes": 864
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-agents.json",
+      "digest": "blake3:4d37672843568e7996f4decf8d0a5c1772cac31f44a75ca2e447038f6454fb5e",
+      "bytes": 57431
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-agents.claim.txt",
+      "digest": "blake3:225675822a36443ac92f3861631183fdbc5b5395f18c28ed057a21fe3ea1bb4d",
+      "bytes": 299
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-agents.proof.json",
+      "digest": "blake3:6399f22dea841ef2ad3b0a4c91d0e61bc1d0fc716d9321f45c3b897c97b00c7c",
+      "bytes": 862
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-list.json",
+      "digest": "blake3:af7a15581fcd196517f735b469bc911595a441206be0ac15aaa4e18e36df1d9c",
+      "bytes": 1352
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-list.claim.txt",
+      "digest": "blake3:b9683a99e8662e2b90c270a04e760d0df526ee87c989720313a91b359b7ce6bb",
+      "bytes": 297
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-list.proof.json",
+      "digest": "blake3:6333722dffd143e59b191df459c28dd086b898993f1d4728dfa3891ba7a83c36",
+      "bytes": 860
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-observation.json",
+      "digest": "blake3:6cbd40e2d3153e6e869cdd1110f5eb0a18340a1a3d43620b3708833a2f6d0b24",
+      "bytes": 6215
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-observation.claim.txt",
+      "digest": "blake3:f16e795a1c05c6d3968bb7414b0ef83c576464881fc3e7d31769bad052880769",
+      "bytes": 304
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-observation.proof.json",
+      "digest": "blake3:75351dba0d000d5af2c33daf9ce799eee1a28eaaf9d07343852d0778a283bb41",
+      "bytes": 867
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-ticket-open.json",
+      "digest": "blake3:28b6f0434758c79d360f0766152b1bf74fa2c132e7622a404906e275c8a53276",
+      "bytes": 6512
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-ticket-open.claim.txt",
+      "digest": "blake3:2ec52f38930b987f5e12ce723bfcce29aedbcbd3bd1db1d95fd920747a55d6a8",
+      "bytes": 304
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-ticket-open.proof.json",
+      "digest": "blake3:91fedcc9cc62d637a077906c03d2a93ba3ddc4431a1b04f3dee89d420f82ba66",
+      "bytes": 867
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/ticket-final-body.md",
+      "digest": "blake3:e567a0e29fe50b889e1d9cb9dcdbe9b029784a15ff8bfd4ab572c97e81aa9770",
+      "bytes": 17596
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/ticket-gate-final.json",
+      "digest": "blake3:6c645c33bf77b951a9d98f0a6695a1dea13c60ec768da322f6dfd5b6a55baddc",
+      "bytes": 4809
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/ticket-final-receipt.json",
+      "digest": "blake3:1fb686a5b10ede69193aff564950903893b7fe82d0d3d9df58e77ad04519b717",
+      "bytes": 1789
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-ticket-open.json",
+      "digest": "blake3:28b6f0434758c79d360f0766152b1bf74fa2c132e7622a404906e275c8a53276",
+      "bytes": 6512
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/scope-list.json",
+      "digest": "blake3:766450b85dea02952290d81b0a995c07ddd5ffb955775d39aeb0afdc9db4ea55",
+      "bytes": 152
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-observation.json",
+      "digest": "blake3:6cbd40e2d3153e6e869cdd1110f5eb0a18340a1a3d43620b3708833a2f6d0b24",
+      "bytes": 6215
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/reads-observation.mjs",
+      "digest": "blake3:98fa99adfc6793f9c353550f0fd97c6dcfe4706a25ac847244cb5b3168ed44cb",
+      "bytes": 5041
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/oracle-driver.mjs",
+      "digest": "blake3:b3e0c9630e98442fb167b18e4fb550b694067683d6f23e0c4ddabfa054597ec0",
+      "bytes": 3587
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/oracle-wrap.py",
+      "digest": "blake3:3c40a3ff7308e549f1f87db7c8b73fbb7ecced99b88bc8210deccfcacf858ff4",
+      "bytes": 559
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/gen-cases.js",
+      "digest": "blake3:684f837a122690dc4bce329754ef61ae7331ac3da49658a0d713bce334077dcb",
+      "bytes": 8581
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/setup-sandbox.js",
+      "digest": "blake3:c01d71a19f5c867ade9e44f732b8e5bffd88ae994f7c13b1eca6d8be5cb10399",
+      "bytes": 1235
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/cases.json",
+      "digest": "blake3:7b8d9c3a3ffe44dd2374f85cde31e1f73d888bed895e86104a9e6c658a701e26",
+      "bytes": 27678
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/deliberate-cases.json",
+      "digest": "blake3:1cdaba78a6d44feb652ee7536d35dbbaeb73899f7079b4792d84321168d92715",
+      "bytes": 27678
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/oracle-run.json",
+      "digest": "blake3:711298df301d505dfb4caa062fedd513c7dbb7c6ba1d0403a9ff4ecee8f7b1f4",
+      "bytes": 2454
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/oracle-out-oracle-rows.txt",
+      "digest": "blake3:d41a3eab62141d092e89807e4c09bae6f4ae5a84efeb472cc894f1e4986655bc",
+      "bytes": 131
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/port-main.blood",
+      "digest": "blake3:8e9a5678a67b385928c835688864a7d284bd9ee9ca4778d137652c643323d302",
+      "bytes": 22524
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/port-package.blood",
+      "digest": "blake3:74228f4a46b454f66cebe7fee299842ee7562118481862e32c1472f1a321177e",
+      "bytes": 80
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/port-cases.out",
+      "digest": "blake3:d41a3eab62141d092e89807e4c09bae6f4ae5a84efeb472cc894f1e4986655bc",
+      "bytes": 131
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/port-run.json",
+      "digest": "blake3:3e5d2c6ab285cfa1cceb7e57353ec21dbac77f0d1863813e90606bf041329a9f",
+      "bytes": 848
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/port-deliberate.out",
+      "digest": "blake3:d41a3eab62141d092e89807e4c09bae6f4ae5a84efeb472cc894f1e4986655bc",
+      "bytes": 131
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/compare-cases.json",
+      "digest": "blake3:e86f7c8d6ac060d31ba189c900897b370cd1059b284668d9ed6fb2556b59d573",
+      "bytes": 5716
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/deliberate-deliberate-vs-oracle.json",
+      "digest": "blake3:af54998e054ec797119f750afa2850c1f1c4289ed11e0dfa6687004f3f31f698",
+      "bytes": 1314
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/build-load-tree.json",
+      "digest": "blake3:b210dd16224047be882b08af5848b1704802a37d4fb0225498417d553a6eb1c1",
+      "bytes": 765
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/build-compile-tree.json",
+      "digest": "blake3:705d02afe3962b2bfdaa1d14858c9730cd74a2f9bf1a5fa8581aa3c03b29c750",
+      "bytes": 1183
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/write-tree-main-blood.json",
+      "digest": "blake3:2e3c10290101b6d85805c198efba96c31ae17a0693b5e24a86904a70ba1c3494",
+      "bytes": 1971
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/write-tree-package-blood.json",
+      "digest": "blake3:340b6c1017f0be355fa8cde7f84c8b9f750a869840204e00d745e25788d23f51",
+      "bytes": 1977
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/sparse-add.json",
+      "digest": "blake3:beb0c17477e4c534be305097d618efc317d1f624a9c7cb01c2752b34912bd30d",
+      "bytes": 6764
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/setup-port.js",
+      "digest": "blake3:f073f43ff8eb00d8a90e3d9814f3ed759817d9754949b81b2f2826e6d3a34bfd",
+      "bytes": 2530
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/step6-run-compare.js",
+      "digest": "blake3:d9776db84420270a8d5649b27eac98b511213a401443658c2338033feb7db2c9",
+      "bytes": 2848
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/step6b-deliberate.js",
+      "digest": "blake3:9f3c818f5db18c8ef86c9c7c774d24aac31954ec7bab82e011fa1fdb39223c9d",
+      "bytes": 2060
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/step7-debian-authority.js",
+      "digest": "blake3:4e64dedcd428282209fde5a23a786cb54902f3a11ffe2285e1c46bf1741bd1dc",
+      "bytes": 7189
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/step8-final-ticket.js",
+      "digest": "blake3:4466cb21153601b2139adb785a07a2951066a8d20b02a1ea294cbe424c27c420",
+      "bytes": 16056
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/fix-authority.js",
+      "digest": "blake3:8a9c5f2dfb5975020f38d6500422b47987ced42bd5aa630f8c5ec393ac364355",
+      "bytes": 1222
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-domain-snapshot.json",
+      "digest": "blake3:a4bb59e192d63681ec5e24597831b705c1168ce8cfdfb30e9cd8ea12f8324c69",
+      "bytes": 69034
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-vec3-package.json",
+      "digest": "blake3:cfa004511dda460c77b5a732bc95f488f20200f5e96bda28b5f5552b84ed3246",
+      "bytes": 1382
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-vec3-index.json",
+      "digest": "blake3:57184300f39c63a46bc9b14185b24dd08854a242dba87f4aad91a66cfb115e44",
+      "bytes": 6098
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-vec3-wrapper.json",
+      "digest": "blake3:96e25b07899cf833381414d0879193a2266cb36e6436689c452bac608e996347",
+      "bytes": 498
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/free-space-before.json",
+      "digest": "blake3:104a713fae96a8ece29f50b5a79657a1165d17c7497f8c1c127f2204c1ebfb0b",
+      "bytes": 2844
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/free-space-after.json",
+      "digest": "blake3:7aaac16795dfa72be088faff2bf608af514d3d2c4547fdd79990ecfc11881331",
+      "bytes": 2223
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/wsl-carrier.json",
+      "digest": "blake3:64b483767810db4da911897c6293878e64028b301116d02598700a45f98ad510",
+      "bytes": 2931
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/wsl-carrier.py",
+      "digest": "blake3:81c8174d241ab3a9433b71139268d04776e1fe2ba518a5ad866c0bd5f2a72713",
+      "bytes": 770
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/free-space.py",
+      "digest": "blake3:8ebf0936e268cecc124c55a5f0b98fba07baeab74eac94407cf2a5c579d2c1cc",
+      "bytes": 332
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/debian-read-os-release.json",
+      "digest": "blake3:143ed7cc8862021d98f01a420e87b387e3a5cbc77a4296f9742fc9c9ce7c2eef",
+      "bytes": 151
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/debian-run-true.json",
+      "digest": "blake3:25879bb39b4ecbe6de061c585a62dbf937d9dfe88f6c10da0ca5066bb1830e2b",
+      "bytes": 837
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/debian-run-java.json",
+      "digest": "blake3:3022888a4eb1d41ace03818e7bdab5e333c48fe02cd2e3aa421a57c9a7b97bfc",
+      "bytes": 870
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/checkin-marlowe.json",
+      "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f",
+      "bytes": 212
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/checkin-oriel.json",
+      "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f",
+      "bytes": 212
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/checkin2-marlowe.json",
+      "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f",
+      "bytes": 212
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/checkin2-oriel.json",
+      "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f",
+      "bytes": 212
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-debian-host.json",
+      "digest": "blake3:7fc155d29b7c33a42cdd881225e728bbcfad1065c5a696b3d23c6e1f88d760ac",
+      "bytes": 378
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/authority-fixed-write.json",
+      "digest": "blake3:c564d8fb1aed37929ab59ca8ee65b3ea1af8a615a97622ebe529d6b785d90816",
+      "bytes": 1964
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-authority-old.json",
+      "digest": "blake3:74391f428eb322c039afc8790bf41a1786ec147b1b3c2596e267cfdcf9272e30",
+      "bytes": 5899
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/t0008-gate.json",
+      "digest": "blake3:eb9313390ab1323054d8f8d647161240e53cf24c1134ad5be74faefa8b1b976c",
+      "bytes": 4899
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/t0008-section.md",
+      "digest": "blake3:fbb3637db173319f3f36d0c706cf187b9a1029dc5aaaddfb04ab9d28dfdedf97",
+      "bytes": 3828
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/door.js",
+      "digest": "blake3:6e707c6931abf9779fcb4235049a2879323ce71058ce8595f4aae49a39f30f51",
+      "bytes": 4245
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/git-sparse.py",
+      "digest": "blake3:102059ad7843ba50228a28ce8cba36b52e0105fc3aff002715d916b223edd62a",
+      "bytes": 368
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-residents-package.json",
+      "digest": "blake3:5149ac98224767c4dbc229e57610b860924f0b0274ed7fe68c9b7eb07e2429ff",
+      "bytes": 803
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/read-domain.json",
+      "digest": "blake3:72e07dfd72f30db76b6ef87b5e0474be0484b0a6d1324c0725e13a62ee517b65",
+      "bytes": 212
+    },
+    {
+      "path": "lives/hesper/tree/probes/T-HESPER-0052/list-run.json",
+      "digest": "blake3:21be1e8126e7f97ae7de0baa7b36809a4223c3f3a9d561af7d77a85a64856f8a",
+      "bytes": 111
+    },
+    {
+      "path": "lives/hesper/tree/tickets/T-HESPER-0052.md",
+      "digest": "blake3:e567a0e29fe50b889e1d9cb9dcdbe9b029784a15ff8bfd4ab572c97e81aa9770",
+      "bytes": 17596
+    }
+  ],
+  "count": 78,
+  "total_bytes": 490065,
+  "note": "small source, case and receipt files only; no lexicon or binary copy"
+}
