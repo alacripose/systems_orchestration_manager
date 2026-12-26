@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 40,
+  "files_walked": 1,
+  "prose_strings": 9,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "52506"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "4360"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "Scope-list read of the office root: refused this turn, receipt scope-l"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 6,
+      "rule": "passive-voice",
+      "text": "is denied"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "Breach row for T-HESPER-0049 recorded through the door first under thi"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 8,
+      "rule": "word: harness",
+      "text": "Breach row for T-HESPER-0049 recorded through the door first under thi"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 36",
+      "text": "Row says a node net.createServer listen named pipe path resolved by th"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "perception.mjs has own logic: perceive(bot, mc, recipes), dropOf, isHo"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 35",
+      "text": "perception.mjs has own logic: perceive(bot, mc, recipes), dropOf, isHo"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 10,
+      "rule": "number-unsourced",
+      "text": "22892"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Oracle on WSL Debian carrier (PRETTY_NAME=\"Debian GNU/Linux 13 (trixie"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 12,
+      "rule": "sentence-budget 19",
+      "text": "Oracle on WSL Debian carrier (PRETTY_NAME=\"Debian GNU/Linux 13 (trixie"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 12,
+      "rule": "paragraph-budget 6",
+      "text": "Oracle on WSL Debian carrier (PRETTY_NAME=\"Debian GNU/Linux 13 (trixie"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 12,
+      "rule": "read-aloud: symbol",
+      "text": "= _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 12,
+      "rule": "number-unsourced",
+      "text": "3369"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 12,
+      "rule": "number-unsourced",
+      "text": "6001"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 12,
+      "rule": "number-unsourced",
+      "text": "6000"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 14,
+      "rule": "no-semicolon",
+      "text": "Not observable in this harness and said in the ticket: water or lava b"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 14,
+      "rule": "word: harness",
+      "text": "Not observable in this harness and said in the ticket: water or lava b"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/t0008-section.md",
+      "line": 14,
+      "rule": "sentence-budget 35",
+      "text": "Not observable in this harness and said in the ticket: water or lava b"
+    }
+  ]
+}
