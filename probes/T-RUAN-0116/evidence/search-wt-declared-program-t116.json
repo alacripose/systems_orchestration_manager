@@ -1,0 +1,38 @@
+{
+  "complete": true,
+  "count": 2,
+  "coverage": [],
+  "deadline_seconds": 8,
+  "digest": "blake3:e358d46a566d2a2d9c7bfe3bd74cb0b26fe7a885218fad633a6164761e3b2bcf",
+  "finished": true,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 2409,
+      "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\src\\act.rs",
+      "text": "fn declared_program(program: &str, ticket: &str) -> Result<Option<String>, String> {"
+    },
+    {
+      "line": 2449,
+      "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\src\\act.rs",
+      "text": "let declared = match declared_program(program, ticket) {"
+    }
+  ],
+  "limit": 200,
+  "limits": [],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "declared_program",
+  "refusal": null,
+  "returned": 2,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\src",
+  "seconds": 0.048,
+  "skipped_by_extension": 0,
+  "skipped_by_size": 0,
+  "skipped_unreadable": 0,
+  "stopped_by": "none",
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "truncated": false,
+  "visited_entries": 49
+}

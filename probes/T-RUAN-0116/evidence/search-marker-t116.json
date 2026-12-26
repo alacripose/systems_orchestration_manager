@@ -1,0 +1,8 @@
+REFUSED drift-source-changed: the marker carries blake3:05251abbe8c73170755666543ad197465f256a5a5b1345239e8c19e7a3e545d9 and this door is blake3:f27800e8a82fbbc77b59c418cbfb04bfa66601c5369c7b1cfd2764560426a3c5
+{
+  "carried": "blake3:05251abbe8c73170755666543ad197465f256a5a5b1345239e8c19e7a3e545d9",
+  "detail": "the marker carries blake3:05251abbe8c73170755666543ad197465f256a5a5b1345239e8c19e7a3e545d9 and this door is blake3:f27800e8a82fbbc77b59c418cbfb04bfa66601c5369c7b1cfd2764560426a3c5",
+  "held": false,
+  "measured": "blake3:f27800e8a82fbbc77b59c418cbfb04bfa66601c5369c7b1cfd2764560426a3c5",
+  "refusal": "drift-source-changed"
+}

@@ -1,0 +1,34 @@
+{
+  "held": true,
+  "rows": [
+    {
+      "bytes": 299008,
+      "digest": "blake3:0962a12b1b09930c4235be9fd9c59b8073e3e250a90117d1c859c5611660bf62",
+      "held": true,
+      "name": "wevtutil.exe",
+      "sha256": "3c4c4fe2fc5590a6af5e5f73b7277da8785695e6a131d255943a88e43cdd2a6a",
+      "windows_path": "C:/Windows/System32/wevtutil.exe",
+      "wsl_path": "/mnt/c/Windows/System32/wevtutil.exe"
+    },
+    {
+      "bytes": 110592,
+      "digest": "blake3:0147fd7554ef9ce113fd6baa6e1fe7e4c1f3cafd09d0fccc1035baea1a1cf248",
+      "held": true,
+      "name": "reg.exe",
+      "sha256": "ef37663b44ac66920c6f33694deea01acb78ae3f3012884819373fa04c3eb5f0",
+      "windows_path": "C:/Windows/System32/reg.exe",
+      "wsl_path": "/mnt/c/Windows/System32/reg.exe"
+    },
+    {
+      "bytes": 131072,
+      "digest": "blake3:ec4a7bd45e9b98834737bb78c98e4b3499b28f2f6b1473bf37771c27e2ee9261",
+      "held": true,
+      "name": "powercfg.exe",
+      "sha256": "055efb734b833b26d9f4db96fcc9a98cfa46060cbf23429cb07334eeee32a477",
+      "windows_path": "C:/Windows/System32/powercfg.exe",
+      "wsl_path": "/mnt/c/Windows/System32/powercfg.exe"
+    }
+  ],
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-26T22:17:42Z"
+}

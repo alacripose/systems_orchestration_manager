@@ -201,11 +201,11 @@
       "purpose": "reads the pull request the gate judges"
     },
     {
+      "bytes": 50477568,
+      "digest": "blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0",
       "name": "blood",
       "path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
-      "project": "systems_orchestration_manager",
-      "digest": "blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0",
-      "bytes": 50477568
+      "project": "systems_orchestration_manager"
     },
     {
       "digest": "blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec",
@@ -213,6 +213,30 @@
       "path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
       "project": "systems_orchestration_manager",
       "purpose": "runs the candidate selftest through the door for T-RUAN-0064"
+    },
+    {
+      "bytes": 299008,
+      "digest": "blake3:0962a12b1b09930c4235be9fd9c59b8073e3e250a90117d1c859c5611660bf62",
+      "name": "wevtutil.exe",
+      "path": "C:/Windows/System32/wevtutil.exe",
+      "project": "systems_orchestration_manager",
+      "purpose": "reads event logs for ticket T-RUAN-0116"
+    },
+    {
+      "bytes": 110592,
+      "digest": "blake3:0147fd7554ef9ce113fd6baa6e1fe7e4c1f3cafd09d0fccc1035baea1a1cf248",
+      "name": "reg.exe",
+      "path": "C:/Windows/System32/reg.exe",
+      "project": "systems_orchestration_manager",
+      "purpose": "reads desktop values and policy for ticket T-RUAN-0116"
+    },
+    {
+      "bytes": 131072,
+      "digest": "blake3:ec4a7bd45e9b98834737bb78c98e4b3499b28f2f6b1473bf37771c27e2ee9261",
+      "name": "powercfg.exe",
+      "path": "C:/Windows/System32/powercfg.exe",
+      "project": "systems_orchestration_manager",
+      "purpose": "reads power schemes and timeouts for ticket T-RUAN-0116"
     }
   ],
   "schema": "popit.devkit-programs/1"

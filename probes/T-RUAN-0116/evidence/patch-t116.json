@@ -1,0 +1,18 @@
+{
+  "held": true,
+  "programs": {
+    "after_digest": "blake3:67f4184520e741b86cc3a0e665b66858e71ba80e687173dc9e7995a4fba72171",
+    "before_digest": "blake3:ce615e1035b3feea6e161afc6499b32d9774692aaba7c991ccda2ae4bee19f25",
+    "count_after": 34,
+    "count_before": 31,
+    "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/scope/programs.json"
+  },
+  "source": {
+    "after_digest": "blake3:2d8d0c55de4792b07c45f50fb930cb16b8e680fdcaff0e62c2842b88e0e682af",
+    "before_digest": "blake3:e8157868a9d5847ed46ecc7cf0c23b31d8834ca6d045c185f97ff45612d0a696",
+    "bytes": 155766,
+    "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/act.rs"
+  },
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-26T22:23:49Z"
+}

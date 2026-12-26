@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0116\\t116_ops.py|blake3:0101fd9a13c0f618e3f3fd503b520b603601bd71f141b85e757612b668c821a1|T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0116\\\\t116_ops.py|blake3:0101fd9a13c0f618e3f3fd503b520b603601bd71f141b85e757612b668c821a1|T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"cf72951f0cdfc49ff8ff88e27e3a742a4e8da46fbc43432f3094737259055fae\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"9523c51fe83fb3e37de19ab03b771dda7418021b3d98bd26fa59b95a466d5108e5b39f15df75d583aa87ab7062207b38d581a03d3fc5b55435ed567fc5d6130a\",\n    \"5b4b175050a7d87719ed8700d3403fd3f67ff26f003e54ec1fed18c0ec02d5b0b4a8189bcc2a2d410e58aad577a62a11cf8ebfd56a9e9dc07894375d2bc4ca01\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "cf72951f0cdfc49ff8ff88e27e3a742a4e8da46fbc43432f3094737259055fae signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0116\\t116_ops.py",
+  "script_digest": "blake3:0101fd9a13c0f618e3f3fd503b520b603601bd71f141b85e757612b668c821a1",
+  "seconds": 0.142,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"held\": true,\n  \"rows\": [\n    {\n      \"bytes\": 299008,\n      \"digest\": \"blake3:0962a12b1b09930c4235be9fd9c59b8073e3e250a90117d1c859c5611660bf62\",\n      \"held\": true,\n      \"name\": \"wevtutil.exe\",\n      \"sha256\": \"3c4c4fe2fc5590a6af5e5f73b7277da8785695e6a131d255943a88e43cdd2a6a\",\n      \"windows_path\": \"C:/Windows/System32/wevtutil.exe\",\n      \"wsl_path\": \"/mnt/c/Windows/System32/wevtutil.exe\"\n    },\n    {\n      \"bytes\": 110592,\n      \"digest\": \"blake3:0147fd7554ef9ce113fd6baa6e1fe7e4c1f3cafd09d0fccc1035baea1a1cf248\",\n      \"held\": true,\n      \"name\": \"reg.exe\",\n      \"sha256\": \"ef37663b44ac66920c6f33694deea01acb78ae3f3012884819373fa04c3eb5f0\",\n      \"windows_path\": \"C:/Windows/System32/reg.exe\",\n      \"wsl_path\": \"/mnt/c/Windows/System32/reg.exe\"\n    },\n    {\n      \"bytes\": 131072,\n      \"digest\": \"blake3:ec4a7bd45e9b98834737bb78c98e4b3499b28f2f6b1473bf37771c27e2ee9261\",\n      \"held\": true,\n      \"name\": \"powercfg.exe\",\n      \"sha256\": \"055efb734b833b26d9f4db96fcc9a98cfa46060cbf23429cb07334eeee32a477\",\n      \"windows_path\": \"C:/Windows/System32/powercfg.exe\",\n      \"wsl_path\": \"/mnt/c/Windows/System32/powercfg.exe\"\n    }\n  ],\n  \"ticket\": \"T-RUAN-0116\",\n  \"time_utc\": \"2026-12-26T22:17:42Z\"\n}\n",
+  "stdout_digest": "blake3:3d21f00d8fce27029caad6a508a679c31e50c1caf49817fb29b50127c803f1c2",
+  "ticket": "T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

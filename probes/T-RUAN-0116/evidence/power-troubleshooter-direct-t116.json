@@ -1,0 +1,8 @@
+{
+  "bytes": 0,
+  "capture": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0116/evidence/power-troubleshooter-direct-raw-t116.txt",
+  "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "exit": 15007,
+  "held": false,
+  "refusal": "run-failed"
+}

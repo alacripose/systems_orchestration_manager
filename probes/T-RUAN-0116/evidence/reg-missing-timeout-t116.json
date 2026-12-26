@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Windows/System32/reg.exe",
+  "exit": 1,
+  "held": false,
+  "program": "C:/Windows/System32/reg.exe",
+  "refusal": "run-failed",
+  "resolved_program": "C:/Windows/System32/reg.exe",
+  "state": "failed",
+  "stderr": "ERROR: The system was unable to find the specified registry key or value.\r\n",
+  "stderr_digest": "blake3:6fd14b28aca162249256ffcab6e45d3a8831a65c0ed1074f03114adaabcbc27a",
+  "stdout": "\r\n\r\n",
+  "stdout_digest": "blake3:6032333addde166aaefa50c9cab2f2fe4eeb1e0545ad160ac06e0de8822ebc09",
+  "ticket": "T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

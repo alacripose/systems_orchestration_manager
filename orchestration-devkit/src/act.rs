@@ -2586,6 +2586,9 @@ pub fn run_with_timeout_page(program: &str, args: &[String], ticket: &str, timeo
         .and_then(|name| name.to_str())
         .unwrap_or(program)
         .to_lowercase();
+    if let Some(refusal) = windows_read_only_refusal(&base, args) {
+        return json!({ "held": false, "refusal": refusal });
+    }
     // The build driver is on this list because a kit that can write a project but not build it cannot tell a
     // working project from a plausible one, and the alternative measured on 2026-12-14 was a build run by the
     // shell with a loose .cargo/config.toml steering it. The declared-digest guard below still applies to every
@@ -2730,8 +2733,13 @@ pub fn run_with_timeout_page(program: &str, args: &[String], ticket: &str, timeo
                 }
             }
         }
-        if argument.contains('/') || argument.contains('\\')
-            || argument.starts_with('.') || Path::new(argument).is_absolute() {
+        let windows_style_flag = matches!(base.as_str(),
+            "wevtutil" | "wevtutil.exe" | "reg" | "reg.exe" | "powercfg" | "powercfg.exe")
+            && argument.starts_with('/')
+            && !argument[1..].contains('/')
+            && !argument[1..].contains('\\');
+        if !windows_style_flag && (argument.contains('/') || argument.contains('\\')
+            || argument.starts_with('.') || Path::new(argument).is_absolute()) {
             fragments.push(argument);
         }
         for fragment in fragments {

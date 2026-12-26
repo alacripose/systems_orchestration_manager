@@ -1,0 +1,45 @@
+{
+  "complete": true,
+  "count": 3,
+  "coverage": [
+    "skipped-by-extension:26"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:66b3b1ce56c97381c2bd2025972b164548923e111617b7a5c2e66b41eefa6040",
+  "finished": true,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 2327,
+      "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\src\\act.rs",
+      "text": "return office_kit.join(\"scope\").join(\"programs.json\");"
+    },
+    {
+      "line": 2329,
+      "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\src\\act.rs",
+      "text": "root.join(\"scope\").join(\"programs.json\")"
+    },
+    {
+      "line": 2404,
+      "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit\\src\\act.rs",
+      "text": "// A program a project declares in `orchestration-devkit/scope/programs.json` is runnable for that project only,"
+    }
+  ],
+  "limit": 200,
+  "limits": [],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "programs.json",
+  "refusal": null,
+  "returned": 3,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit",
+  "seconds": 4.392,
+  "skipped_by_extension": 26,
+  "skipped_by_size": 0,
+  "skipped_unreadable": 0,
+  "stopped_by": "none",
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "truncated": false,
+  "visited_entries": 330
+}

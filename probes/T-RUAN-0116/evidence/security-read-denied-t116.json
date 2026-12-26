@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Windows/System32/wevtutil.exe",
+  "exit": 5,
+  "held": false,
+  "program": "C:/Windows/System32/wevtutil.exe",
+  "refusal": "run-failed",
+  "resolved_program": "C:/Windows/System32/wevtutil.exe",
+  "state": "failed",
+  "stderr": "Access is denied.\r\n\nFailed to open event query.\r\nAccess is denied.\r\n",
+  "stderr_digest": "blake3:d7a2d6facd30dcadb65022215404895a9e1d862aaba2ca5d7d2aaa14f075a32a",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
