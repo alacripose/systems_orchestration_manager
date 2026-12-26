@@ -1,0 +1,22 @@
+{
+  "gate_safe_json": {
+    "branch_copy": "lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0093/live-door-unknown-refusal.json",
+    "bytes": 2017,
+    "crlf": 0,
+    "digest": "blake3:5e5d1229f339e4a500b44a39f6d3ee1da3256b559f47ce7a620983410f987605",
+    "lane_path": "probes/T-RUAN-0094/live-door-unknown-refusal.json",
+    "match": true,
+    "semicolons": 0
+  },
+  "held": true,
+  "raw": {
+    "raw_stays_in_lane_only": true,
+    "stderr_bytes": 789,
+    "stderr_digest": "blake3:412644c2e692b51ecde49df3764591d42379251dc4d85f6eae27e83451e72fb5",
+    "stderr_lane_path": "probes/T-RUAN-0093/live-door-unknown-stderr.txt",
+    "stdout_bytes": 0,
+    "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stdout_lane_path": "probes/T-RUAN-0093/live-door-unknown-stdout.txt"
+  },
+  "ticket": "T-RUAN-0094"
+}

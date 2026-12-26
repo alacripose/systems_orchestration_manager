@@ -1,0 +1,22 @@
+{
+  "read_only": true,
+  "roots": [
+    {
+      "dirs_walked": 1,
+      "exists": true,
+      "root": "/mnt/f/agent_god_build/lives"
+    },
+    {
+      "dirs_walked": 121,
+      "exists": true,
+      "root": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan"
+    },
+    {
+      "dirs_walked": 31,
+      "exists": true,
+      "root": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit"
+    }
+  ],
+  "symlinks": [],
+  "ticket": "T-RUAN-0094"
+}

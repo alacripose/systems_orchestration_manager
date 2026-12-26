@@ -111,6 +111,7 @@ Ruan read the live door, live marker and candidate binary through the door. The 
 | Fresh candidate help check | `probes/T-RUAN-0093/candidate-help-full.json` | `1383` | `blake3:7089651fd43193db9e2d7234a2f96ad33df33032a9dbca173851b3fe9f20d73e` | present, `run --program candidate-devkit-example.exe -- --help` exit `0` with `Usage:` on standard output |
 | Fresh candidate selftest receipt | `probes/T-RUAN-0093/candidate-selftest-receipt.json` | `225` | `blake3:61a76c386454cb47a1a8c290bc0f2c1385ba646c2c59128838b3fc348834586e` | present, exit `0`, `346/346 held` |
 | Candidate help selftest log | `probes/T-RUAN-0093/candidate-selftest-devkitroot.log` | `44479` | `blake3:9774e94eb56d3de040741b0de680f93a028186ba382573c1fb07f17529b7618b` | present, `346/346 held` with `DEVKIT_ROOT` |
+| T93 help check row beside selftest | `probes/T-RUAN-0093/candidate-help-full.json` | `1383` | `blake3:7089651fd43193db9e2d7234a2f96ad33df33032a9dbca173851b3fe9f20d73e` | present, exit `0`, `Usage:` on standard output, stderr empty |
 
 | Old digest row | Facts | Assessment | Decision |
 | --- | --- | --- | --- |
