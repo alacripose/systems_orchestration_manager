@@ -1,0 +1,67 @@
+{
+  "ticket": "T-RUAN-0095",
+  "live_door": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+  "live_door_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+  "door_has_live_program_replace_route": true,
+  "route_that_replaces_live_program": "install",
+  "install": {
+    "exists_on_live_door": true,
+    "probe_command": "devkit-example install --bogus --ticket T-RUAN-0095",
+    "probe_exit": 2,
+    "probe_refusal": "flag-not-taken",
+    "probe_evidence": "probes/T-RUAN-0095/door-install-usage-t95.json",
+    "flags": ["--source", "--target", "--ticket", "--proof", "--expect-digest"],
+    "flags_source": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/main.rs lines 1745 to 1768 and line 1048",
+    "claim_format": "install|{source}|{target}|{expect_digest}|{ticket}",
+    "mechanics": "Writes source bytes to {target}.pending in the same directory. Reads pending back and requires its digest to equal the source digest. Renames target to {target}.previous. Renames pending over target in one step. The live path stays a regular file.",
+    "mechanics_evidence": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/verbs.rs lines 688 to 848",
+    "stale_backup_rule": "Refuses install-stale-backup when {target}.previous exists and leaves target untouched.",
+    "stale_backup_evidence": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/verbs.rs lines 716 to 733"
+  },
+  "swap": {
+    "exists_on_live_door": false,
+    "probe_command": "devkit-example swap --bogus --ticket T-RUAN-0095",
+    "probe_exit": 1,
+    "probe_refusal": "unknown-subcommand",
+    "probe_evidence": "probes/T-RUAN-0095/live-door-swap-probe-t95.json",
+    "rule": "Do not use swap. The live door does not answer swap."
+  },
+  "remove": {
+    "exists_on_live_door": true,
+    "probe_command": "devkit-example remove --bogus --ticket T-RUAN-0095",
+    "probe_exit": 2,
+    "probe_evidence": "probes/T-RUAN-0095/live-door-remove-probe-t95.json",
+    "usage": "usage: devkit-example remove --path <file> --ticket <id> --proof <envelope>",
+    "claim_format": "remove|{absolute path}|{digest}|{ticket}",
+    "claim_evidence": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/act.rs lines 953 to 960"
+  },
+  "live_door_subcommand_list": ["verify", "branch-delete", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device", "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp", "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan", "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish", "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream", "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "merge", "language", "endpoint", "ticket", "issue", "install", "server", "scope"],
+  "live_door_subcommand_list_evidence": "probes/T-RUAN-0095/live-door-swap-probe-t95.json",
+  "stale_previous": {
+    "exists": true,
+    "is_regular_file": true,
+    "is_symlink": false,
+    "bytes": 7207936,
+    "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+    "evidence": "probes/T-RUAN-0095/backups-shape-t95.json"
+  },
+  "unmet_conditions": [
+    {
+      "name": "stale previous backup blocks install route",
+      "binary_pass": "devkit-example.exe.previous is absent before forward install",
+      "current_value": "present, regular file, 7207936 bytes, blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+      "owner": "Ruan after Ala word",
+      "backup": "Ala",
+      "planned_resolution": "After the prepared rollback copy is verified, remove the stale file through the door remove route with a dual-signed remove claim. Never remove it by hand."
+    },
+    {
+      "name": "Ala approval absent",
+      "binary_pass": "Ala gives the one word for execution",
+      "current_value": "approval absent, staging only",
+      "owner": "Ala",
+      "backup": "none, Ala alone decides",
+      "planned_resolution": "Wait for Ala's one word. No live move before it."
+    }
+  ],
+  "held": true
+}
