@@ -1,0 +1,25 @@
+{
+  "address": "192.168.0.2:8842",
+  "claim": "lifestream|Hesper|logs/authority/2026-12-24-hesper-name-row.jsonl|blake3:a15a75e260383f6d82a435fc1e895f1314704ce2612e664bcccc585884f8760e|T-HESPER-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "detail": "Hesper posted on lifestream over TLS",
+  "envelope_digest": "dac0ea3d597292f7e4dee14190e45554d946df23e763530abea9c047c35b692f",
+  "frame_verified": "ae476aec506fe027cebf3be0807eb322512bdac5c3c6ac1aed28a5cc5154d07a signed by 2 distinct keys",
+  "held": true,
+  "member": "hesper",
+  "message_digest": "blake3:a15a75e260383f6d82a435fc1e895f1314704ce2612e664bcccc585884f8760e",
+  "name": "Hesper",
+  "reply_frame_digest": "blake3:ba526a122ee6908e09dc8d5953ad48051ee17ac7cd5d2a23a8d2388d13ea8097",
+  "roster_row": "logs/authority/2026-12-24-hesper-name-row.jsonl",
+  "route": "lifestream",
+  "signatures": [
+    "686bdea445e7b4df11e08fb2ebf1794c3f78fe3504f2b1fd5b1dfddd7a65c3ed5000d35069483e64af1a996b92b4ba261d51b4c206b539fb48c249a097add302",
+    "5d3867fcf189c9982fd5ce953351f6abe6d3bf3c0366d42e2ea09e2e2f28815b3f04c6f2d371f292753e11aa4b2b1c60ef42625ab6623ecb6494c77bd0f8b60b"
+  ],
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "ticket": "T-HESPER-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "tls": true,
+  "to": "oriel"
+}
