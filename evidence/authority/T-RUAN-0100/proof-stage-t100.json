@@ -1,0 +1,12 @@
+{
+  "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\stage_t100_gate.py|blake3:ad585dc236a6f4289395f06ab0867119fc5422a4a4e783967126f745f3aeda7d|T-RUAN-0100 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "8d40c2b5c9f7bedd73e7f7b82b32b3c86a632c273e82179c05a14164bcc1731e",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "99bf994014a2dbb1490cddd48027b6f8bbeb7b5b1313e2a813c7960110d5950f2f93815d790ba89130bdb4021c24b66db892c5ae72d1c3eb9e211d0f92ac2909",
+    "e6348f767be96989c5e82f45541eb21edf2548446c1be7a34127a5dc5eb0a819e855325b70018423275295a6ff04affd8bbe7bff1f91a4a5f8b819a64c0fc001"
+  ]
+}

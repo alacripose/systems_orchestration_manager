@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\collect_t100.py|blake3:5e1c74643ce7ec311974a97476a10ad2bd5707e47816d92c34a1b4c13206cb7c|T-RUAN-0100 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0100\\\\collect_t100.py|blake3:5e1c74643ce7ec311974a97476a10ad2bd5707e47816d92c34a1b4c13206cb7c|T-RUAN-0100 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"5329a002c81b6801937118be2069b5f4ec5a30038a37d1bff7a415a7fcf71907\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"b68f6b4a6e28c3239283b9ee2192e558f25b0209d28e6924fb59e9c4bd5c90524b34693877436f3ba1b87cbeca9f2e880c7350f60affaf13755b48990eba5e0a\",\n    \"2747f836b0b24ee50d29b8ec7a9b5bd853cae5791cbf1ea2b17bd15f57c1ba66080d7b8b36ee4d77921f1b4d1f7ee2a0c9711a16a66a1004f74a22ced92e0d0f\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "5329a002c81b6801937118be2069b5f4ec5a30038a37d1bff7a415a7fcf71907 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\collect_t100.py",
+  "script_digest": "blake3:5e1c74643ce7ec311974a97476a10ad2bd5707e47816d92c34a1b4c13206cb7c",
+  "seconds": 0.174,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"diff_fields\": {\n    \"emitted_at\": true,\n    \"signatures\": true,\n    \"signed_claim_digest\": true\n  },\n  \"emit_digest\": \"blake3:228c797be468bc6ad35728fc8a6c96f1d6fd2b43e65580a296e638721fe3b030\",\n  \"held\": true,\n  \"repeat_digest\": \"blake3:a1a00c072c6cc843273bcf4371899b605d060fedc33590fc0ecbf670d0073371\",\n  \"retry\": {\n    \"attempt1\": {\n      \"note\": \"long hold cleared at attempt 8 because writer process startup consumed part of the hold before the first attempt\",\n      \"receipt\": \"probes/T-RUAN-0100/retry-window-receipt-t100-attempt1.json\"\n    },\n    \"long\": {\n      \"attempts_used\": 8,\n      \"backup_unchanged\": true,\n      \"error\": \"Access is denied\",\n      \"held\": false,\n      \"helper_exit_code\": 0,\n      \"helper_still_running_after_window\": true,\n      \"hold_ms\": 1000,\n      \"ready_ms\": 166,\n      \"refusal\": \"marker-write-window-expired\",\n      \"restore_after_release\": {\n        \"error\": null,\n        \"ok\": true\n      },\n      \"source_still_new_after_fail\": true,\n      \"stopped_by_name\": true,\n      \"target_restored_old\": true,\n      \"target_still_old_after_fail\": true,\n      \"total_ms\": 781,\n      \"win32_error\": 5,\n      \"writer_exit_code\": 5\n    },\n    \"method\": \"Win32 MoveFileExW with MOVEFILE_REPLACE_EXISTING; target held with FileShare.Read\",\n    \"short\": {\n      \"attempts_used\": 5,\n      \"backup_unchanged\": true,\n      \"cleared_inside_window\": true,\n      \"helper_exit_code\": 0,\n      \"hold_ms\": 400,\n      \"ready_ms\": 179,\n      \"source_was_moved\": true,\n      \"target_equals_new\": true,\n      \"total_ms\": 449,\n      \"writer_exit_code\": 0\n    },\n    \"verdict\": {\n      \"held\": true,\n      \"long_stopped_by_name\": true,\n      \"long_target_restored_old\": true,\n      \"short_cleared\": true\n    },\n    \"window\": {\n      \"max_attempts\": 8,\n      \"total_window_ms\": 800,\n      \"wait_ms\": 100\n    }\n  },\n  \"same_fields\": {\n    \"door_digest\": true,\n    \"parent_commit\": true,\n    \"schema\": true,\n    \"signers\": true,\n    \"source_digest\": true\n  },\n  \"swap_held\": true,\n  \"verdicts\": {\n    \"retry_window\": \"held\",\n    \"swap_procedure\": \"held\"\n  }\n}\n",
+  "stdout_digest": "blake3:95b4335b83bacc7efb30e3106c3d4ee3f40c6045accff8337feec7b55c988e25",
+  "ticket": "T-RUAN-0100 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
