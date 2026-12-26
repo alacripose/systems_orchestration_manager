@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 0,
+  "held": true,
+  "program": "candidate-devkit-example.exe",
+  "refusal": null,
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756\n",
+  "stdout_digest": "blake3:5c45898dfa9013471d4085c73f16924060c0835c51f0078cef43b84f02abb305",
+  "ticket": "T-RUAN-0093 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,95 @@
+{
+  "ticket": "T-RUAN-0092",
+  "candidate_path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "candidate_digest": "blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d",
+  "note": "These are findings about the candidate, not held selftest rows.",
+  "commands": [
+    {
+      "name": "help flag",
+      "route": "run --program candidate-devkit-example.exe -- --help",
+      "exit": 1,
+      "held": false,
+      "refusal": "run-failed",
+      "stdout_bytes": 0,
+      "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "stderr_start": "REFUSED unknown-subcommand: --help is not a subcommand",
+      "evidence": "probes/T-RUAN-0091/candidate-help-full.json",
+      "capture": "probes/T-RUAN-0091/candidate-help.log"
+    },
+    {
+      "name": "unknown verb",
+      "route": "run --program candidate-devkit-example.exe -- frobnicate",
+      "exit": 1,
+      "held": false,
+      "refusal": "run-failed",
+      "stdout_bytes": 0,
+      "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "evidence": "probes/T-RUAN-0091/candidate-unknown-verb.log"
+    },
+    {
+      "name": "hash help flag",
+      "route": "run --program candidate-devkit-example.exe -- hash --help",
+      "exit": 2,
+      "held": false,
+      "refusal": "run-failed",
+      "stdout_bytes": 0,
+      "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "evidence": "probes/T-RUAN-0091/candidate-hash-help.log"
+    },
+    {
+      "name": "selftest single row with shell timeout",
+      "route": "timeout 25 env DEVKIT_ROOT=F:/Documents/systems_orchestration_manager run --program candidate-devkit-example.exe -- selftest --only commit-identity-uses",
+      "exit": 124,
+      "held": false,
+      "refusal": "timeout",
+      "stdout_bytes": 0,
+      "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "evidence": "probes/T-RUAN-0091/candidate-only-identity.log",
+      "note": "Door process killed by shell timeout with exit 124. A second single row run also ended exit 124."
+    },
+    {
+      "name": "contour with default office root",
+      "route": "run --program candidate-devkit-example.exe -- contour",
+      "exit": 1,
+      "held": false,
+      "refusal": "run-failed",
+      "stdout_bytes": 167,
+      "stdout_digest": "blake3:374e8ad0eb690c74edf32017d7e29791f47c24fdb9aefacb145fd05dca1fe46b",
+      "stdout_refusal": "drift-marker-absent",
+      "stdout_detail": "F:/agent_god_build\\\\devkit-marker.json: The system cannot find the file specified. (os error 2)",
+      "evidence": "probes/T-RUAN-0091/candidate-contour.log"
+    },
+    {
+      "name": "stack with default office root",
+      "route": "run --program candidate-devkit-example.exe -- stack",
+      "exit": 1,
+      "held": false,
+      "refusal": "run-failed",
+      "stdout_bytes": 167,
+      "stdout_digest": "blake3:374e8ad0eb690c74edf32017d7e29791f47c24fdb9aefacb145fd05dca1fe46b",
+      "stdout_refusal": "drift-marker-absent",
+      "stdout_detail": "F:/agent_god_build\\\\devkit-marker.json: The system cannot find the file specified. (os error 2)",
+      "evidence": "probes/T-RUAN-0091/candidate-stack.log"
+    },
+    {
+      "name": "harmless hash",
+      "route": "run --program candidate-devkit-example.exe -- hash AGENTS.md",
+      "exit": 0,
+      "held": true,
+      "refusal": null,
+      "stdout": "blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756",
+      "evidence": "probes/T-RUAN-0091/candidate-hash-full.json"
+    },
+    {
+      "name": "fresh selftest with DEVKIT_ROOT",
+      "route": "run --program candidate-devkit-example.exe -- selftest",
+      "exit": 0,
+      "held": true,
+      "refusal": null,
+      "stdout_bytes": 44467,
+      "stdout_digest": "blake3:43d707d293de429d6c7de39d97ac7632de859b20d9a05cbf2ab4760c5efa4bc4",
+      "summary": "346/346 held",
+      "evidence": "probes/T-RUAN-0091/candidate-selftest-devkitroot.log"
+    }
+  ]
+}

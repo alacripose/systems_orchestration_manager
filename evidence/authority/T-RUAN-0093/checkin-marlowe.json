@@ -1,0 +1,10 @@
+{
+  "ticket": "T-RUAN-0093",
+  "checkin": "marlowe",
+  "time_utc": "2026-12-26T05:14:28Z",
+  "route": "lifestream",
+  "say": "T-RUAN-0093 check-in: candidate help line built and checked, selftest holds 346/346, evidence copied, readiness line updated.",
+  "held": false,
+  "refusal": "lifestream-not-answering",
+  "detail": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)"
+}

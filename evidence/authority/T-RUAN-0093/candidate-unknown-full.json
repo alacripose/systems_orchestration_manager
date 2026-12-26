@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 1,
+  "held": false,
+  "program": "candidate-devkit-example.exe",
+  "refusal": "run-failed",
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "failed",
+  "stderr": "REFUSED unknown-subcommand: `frobnicate` is not a subcommand; the subcommands are: oracle, verify, selftest, stream, mcp, film, launcher, note, judge, audit, hash, browser, device, envelope, fetch, page, record, keygen, prove-write, write, read, list, search, script, program-refresh, run, lock-temp, replace, repo-check, gate, commit, contour, stack, stills, player, sweep, window, scan, debian-read, debian-run, debian-write, remove, remove-tree, desk, remove-list, debian-store, debian-publish, rename, index-add, index-drop, retire, restore, claim-rename, collab, lifestream, drift, life, cua, index-reset, worktree, push, run-log, merge, language, endpoint, ticket, issue, issue-comment, issue-comment-check, server, install, recover, doctor, swap, scope, help\n  the window is `devkit-example window --interactive`, and nothing else opens it\n",
+  "stderr_digest": "blake3:18da61ede243f4962da0ca18922fe136038981976fac58827068734a3c996a12",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0093 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

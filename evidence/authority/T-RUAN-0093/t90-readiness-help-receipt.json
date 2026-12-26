@@ -1,0 +1,20 @@
+{
+  "candidate_bytes": 7539200,
+  "candidate_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "exact_help_command_in_readiness_line": true,
+  "held": true,
+  "help_condition_met": true,
+  "old_candidate_digest": "blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d",
+  "old_candidate_digest_row_kept": true,
+  "old_runbook_readme_digest_row_kept": true,
+  "staging_bytes": 22393,
+  "staging_crlf": 0,
+  "staging_digest": "blake3:690f45ebcc85d750832847d887c520f4fef4439d8a35b46bc39d49b71a90ab4c",
+  "staging_paths": [
+    "probes/T-RUAN-0090/final-ticket.md",
+    "tickets/T-RUAN-0090.md",
+    "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0090.md",
+    "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0090/gate-stage/T-RUAN-0090.md"
+  ],
+  "ticket": "T-RUAN-0093"
+}

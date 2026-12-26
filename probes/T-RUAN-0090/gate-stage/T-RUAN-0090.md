@@ -100,18 +100,22 @@ Ruan read the live door, live marker and candidate binary through the door. The 
 | Live marker door field | `orchestration-devkit/devkit-marker.json` | `816` | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` | matches live door |
 | Live marker source field | `orchestration-devkit/devkit-marker.json` | `816` | `blake3:bf29278ea7a30a839addf5febda7dfed892127573abb021c0f6532dc8debb097` | live marker record |
 | Live marker parent commit | `orchestration-devkit/devkit-marker.json` | `816` | `9fbce180e6ec283a8d542a5a8973b6338b5b8308` | live marker record |
-| Staged candidate | `F:/agent_god_build/targets/office/release/devkit-example.exe` | `7532544` | `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` | staged candidate |
-| Registered candidate digest | `probes/T-RUAN-0087/program-refresh-receipt.json` | `1570` | `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` | matched |
+| Staged candidate | `F:/agent_god_build/targets/office/release/devkit-example.exe` | `7539200` | `blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f` | staged candidate after help build |
+| Registered candidate digest | `probes/T-RUAN-0093/program-refresh-receipt.json` | `1497` | `blake3:a7ccd6fc53561fa7ebd454d0db19b508fa0a320c37f5329d4888ecfd9ea15c73` | matched new candidate |
 | Old runbook candidate record | `probes/T-RUAN-0081/live-door-swap-runbook.md` | `6216` | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` | mismatched old record, reference `T-RUAN-0091` |
 | Old README candidate record | `orchestration-devkit/README.md` | `7547` | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` | mismatched old record, reference `T-RUAN-0091` |
 | Current runbook candidate record | `probes/T-RUAN-0081/live-door-swap-runbook.md` | `6313` | `blake3:9343c95d12afe62745e94995a9030d892a699fc83c162d24ae43a8a21e465273` | refreshed by `T-RUAN-0091` |
 | Current README candidate record | `orchestration-devkit/README.md` | `7684` | `blake3:897ebe8c0d00b6807abd177f7b4a5d518157a5b4b93864c0be5322ea97cb7452` | refreshed by `T-RUAN-0091` |
 | Candidate selftest record | `probes/T-RUAN-0091/candidate-selftest-receipt.json` | `1023` | `blake3:391852a6080626782d059e19f18eb19d1cd36d8d467a77c2d15321202991b82c` | present, `236/264 held, 28 refused` |
 | Fresh candidate selftest record | `probes/T-RUAN-0091/candidate-selftest-devkitroot.log` | `44467` | `blake3:43d707d293de429d6c7de39d97ac7632de859b20d9a05cbf2ab4760c5efa4bc4` | present, `346/346 held` with `DEVKIT_ROOT` |
+| Fresh candidate help check | `probes/T-RUAN-0093/candidate-help-full.json` | `1383` | `blake3:7089651fd43193db9e2d7234a2f96ad33df33032a9dbca173851b3fe9f20d73e` | present, `run --program candidate-devkit-example.exe -- --help` exit `0` with `Usage:` on standard output |
+| Fresh candidate selftest receipt | `probes/T-RUAN-0093/candidate-selftest-receipt.json` | `225` | `blake3:61a76c386454cb47a1a8c290bc0f2c1385ba646c2c59128838b3fc348834586e` | present, exit `0`, `346/346 held` |
+| Candidate help selftest log | `probes/T-RUAN-0093/candidate-selftest-devkitroot.log` | `44479` | `blake3:9774e94eb56d3de040741b0de680f93a028186ba382573c1fb07f17529b7618b` | present, `346/346 held` with `DEVKIT_ROOT` |
 
 | Old digest row | Facts | Assessment | Decision |
 | --- | --- | --- | --- |
 | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` | Earlier runbook and README recorded this digest for an older candidate build. | Recorded digest differs from current registered candidate `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d`. The old record stays visible as a mismatched row. | Refresh runbook and README in follow-up ticket `T-RUAN-0091`. |
+| `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` | Earlier staged candidate and earlier records recorded this digest. | Recorded digest differs from new candidate `blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f`. The old record stays visible as a mismatched row. | Refresh candidate and readiness in `T-RUAN-0093`. |
 
 | Fixed staging record | Value | Set by |
 | --- | --- | --- |
@@ -122,23 +126,25 @@ Ruan marks each stage with its own state. Approval is not execution. An old rece
 | Stage | State | Condition | Evidence | Owner who must act |
 | --- | --- | --- | --- | --- |
 | Registration | matched | Measured candidate digest matches the registered digest in the real row file receipt. | `probes/T-RUAN-0090/live-state-before.json`, `probes/T-RUAN-0087/program-refresh-receipt.json` | none |
-| Readiness | mismatched | Runbook and README record the current candidate digest. Fresh selftest holds `346/346` with `DEVKIT_ROOT`, while plain `--help` refuses `unknown-subcommand` and prints no usage line. No fresh marker exists for the current candidate. | table above, runbook, README, `probes/T-RUAN-0091/candidate-help-full.json` | operator and Ala |
+| Readiness | mismatched | Runbook and README record the older candidate digest. Fresh selftest holds `346/346` with `DEVKIT_ROOT`, and plain `--help` exits `0` with a `Usage:` line. No fresh marker exists for the current candidate. | table above, runbook, README, `probes/T-RUAN-0093/candidate-help-full.json` | operator and Ala |
 | Approval | pending | Ala has not given the word. This ticket stages only. | Buffy instruction of `2026-12-26` | Ala |
 | Execution | pending | Execution waits for the Ala word. Approval is not execution. | `probes/T-RUAN-0090/final-ticket.md` | operator after Ala word |
 | Delivery | pending | Delivery waits for execution and the recorded swap receipt. | `probes/T-RUAN-0090/final-ticket.md` | operator after Ala word |
 
-| Unmet condition | State | Owner who must act |
+| Readiness condition | State | Owner who must act |
 | --- | --- | --- |
-| Fresh selftest holds `346/346` with `DEVKIT_ROOT`. The one condition still open is that the candidate cannot answer a plain `--help` usage line. | mismatched | operator before approval |
+| Plain `--help` prints a `Usage:` line and exits `0`. The usage-line condition is met. | met | none |
 | No fresh candidate marker exists from the final accepted head | pending | operator after Ala word |
 | Ala word for swap not given | pending | Ala |
 | Live marker still names live door `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` | pending | operator after Ala word |
 
 ## Readiness line for Ala
 
-Ruan wrote the swap readiness line for Ala. The fresh selftest holds every row with `DEVKIT_ROOT` set to `F:/Documents/systems_orchestration_manager`. A plain `--help` on the candidate refuses `unknown-subcommand` and prints no usage line.
+Ruan wrote the swap readiness line for Ala. The fresh selftest holds every row with `DEVKIT_ROOT` set to `F:/Documents/systems_orchestration_manager`. The candidate answers `candidate-devkit-example.exe --help` with `Usage:` on standard output and exit `0`.
 
-The one condition still open is that the candidate cannot answer a usage line. Ruan recommends no swap word until the candidate answers `--help` with a usage line. Ala alone gives the swap word.
+The usage-line condition is met. Ruan keeps the old candidate digest as a mismatched row with its reason. The remaining readiness items are a fresh marker and the older runbook and README digest.
+
+Ala alone gives the swap word.
 
 The operator runs the steps in table order. Each step has its own check before the act and its own rollback. The approval stage precedes every execution step.
 
