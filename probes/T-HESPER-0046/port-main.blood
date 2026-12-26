@@ -1,0 +1,598 @@
+// hesper-verbs: T-HESPER-0046 Blood port of ala_civ_bots_prototype tools/residents/src/verbs.mjs
+// Pure package API: VerbLibrary (size, count, isVerb, attests, wordsOf, verbFor, phrase,
+// basis, unattested, unattestedWords) over prose_verbs.tsv and prose_lexicon.tsv.
+// Refusals are contracts: exact missing-corpus message and check order. Target repo read-only.
+
+namespace hesper_verbs
+
+fn str_bytes(s: str) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    for i in 0..s.len() {
+        out.push(s.byte(i))
+    }
+    out
+}
+
+fn as_bytes(s: str) -> Vec<u8> {
+    let b = std.bytes.Bytes.new()
+    b.push_str(s)
+    b.into_vec()
+}
+
+fn bytes_text(move b: Vec<u8>) -> str {
+    std.bytes.Bytes.from_vec(b).into_str_lossy()
+}
+
+fn hex_val(c: u8) -> u8 {
+    if c >= 48 && c <= 57 { return c - 48 }
+    if c >= 97 && c <= 102 { return c - 97 + 10 }
+    if c >= 65 && c <= 70 { return c - 65 + 10 }
+    255
+}
+
+fn hex_text(bytes: [u8]) -> str {
+    let digits = "0123456789abcdef"
+    let out = ""
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(digits[hi..hi + 1].clone())
+        out.push(digits[lo..lo + 1].clone())
+    }
+    out
+}
+
+fn hex_bytes(text: str) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    if text.len() % 2 != 0 {
+        return out
+    }
+    let n = text.len() / 2
+    for i in 0..n {
+        let hi = hex_val(text.byte(i * 2))
+        let lo = hex_val(text.byte(i * 2 + 1))
+        if hi != 255 && lo != 255 {
+            out.push(hi * 16 + lo)
+        }
+    }
+    out
+}
+
+// Field decode: "~" is null, "-" or "" is empty string, else hex UTF-8.
+// String(x ?? "") means null and "" both arrive as "".
+fn dec(f: str) -> str {
+    if f == "~" || f == "" || f == "-" {
+        return ""
+    }
+    bytes_text(hex_bytes(f))
+}
+
+// JavaScript String.prototype.trim whitespace: ASCII ws plus U+00A0, U+1680,
+// U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF.
+fn ws_len_at(s: str, i: u64) -> u64 {
+    let n = s.len()
+    if i >= n { return 0 }
+    let c = s.byte(i)
+    if c == 9 || c == 10 || c == 11 || c == 12 || c == 13 || c == 32 { return 1 }
+    if c == 194 && i + 1 < n && s.byte(i + 1) == 160 { return 2 }
+    if c == 225 && i + 2 < n && s.byte(i + 1) == 154 && s.byte(i + 2) == 128 { return 3 }
+    if c == 226 && i + 2 < n {
+        let b1 = s.byte(i + 1)
+        let b2 = s.byte(i + 2)
+        if b1 == 128 && b2 >= 128 && b2 <= 138 { return 3 }
+        if b1 == 128 && (b2 == 168 || b2 == 169 || b2 == 175) { return 3 }
+        if b1 == 129 && b2 == 159 { return 3 }
+    }
+    if c == 227 && i + 2 < n && s.byte(i + 1) == 128 && s.byte(i + 2) == 128 { return 3 }
+    if c == 239 && i + 2 < n && s.byte(i + 1) == 187 && s.byte(i + 2) == 191 { return 3 }
+    0
+}
+
+fn trim_ws(s: str) -> str {
+    let n = s.len()
+    let start: u64 = 0
+    while start < n {
+        let w = ws_len_at(s, start)
+        if w == 0 { break }
+        start += w
+    }
+    let end = start
+    let i = start
+    while i < n {
+        let w = ws_len_at(s, i)
+        if w > 0 {
+            i += w
+        } else {
+            i += 1
+            end = i
+        }
+    }
+    s[start..end].clone()
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 9 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+fn is_digit(c: u8) -> bool {
+    c >= 48 && c <= 57
+}
+
+fn is_lower(c: u8) -> bool {
+    c >= 97 && c <= 122
+}
+
+// JS String.prototype.toLowerCase for the slice this port proves: ASCII A-Z,
+// Latin-1 U+00C0..U+00DE (not U+00D7), and U+0130 -> "i" + U+0307.
+// Other scripts' uppercase letters are copied unchanged and are not covered by rows.
+fn lower_js(s: str) -> str {
+    let out = Vec.new<u8>()
+    let n = s.len()
+    let i: u64 = 0
+    while i < n {
+        let c = s.byte(i)
+        if c >= 65 && c <= 90 {
+            out.push(c + 32)
+            i += 1
+            continue
+        }
+        if c == 195 && i + 1 < n {
+            let b = s.byte(i + 1)
+            if b >= 128 && b <= 158 && b != 151 {
+                out.push(195)
+                out.push(b + 32)
+                i += 2
+                continue
+            }
+        }
+        if c == 196 && i + 1 < n && s.byte(i + 1) == 176 {
+            out.push(105)
+            out.push(204)
+            out.push(135)
+            i += 2
+            continue
+        }
+        out.push(c)
+        i += 1
+    }
+    bytes_text(out)
+}
+
+fn starts_hash(line: str) -> bool {
+    line.len() > 0 && line.byte(0) == 35
+}
+
+struct IntRes {
+    ok: bool
+    value: i64
+}
+
+// JS Number.parseInt(field, 10): skip leading whitespace, optional sign, decimal digits,
+// stop at the first non-digit; no digits is NaN. Counts beyond i64 range are treated as
+// non-finite and skipped; real corpus counts fit.
+fn parse_int_js(raw: str) -> IntRes {
+    let n = raw.len()
+    let i: u64 = 0
+    while i < n {
+        let w = ws_len_at(raw, i)
+        if w == 0 { break }
+        i += w
+    }
+    let neg = false
+    if i < n && raw.byte(i) == 45 {
+        neg = true
+        i += 1
+    } else if i < n && raw.byte(i) == 43 {
+        i += 1
+    }
+    if i >= n || !is_digit(raw.byte(i)) {
+        return IntRes { ok: false, value: 0 }
+    }
+    let value: i64 = 0
+    let overflow = false
+    while i < n && is_digit(raw.byte(i)) {
+        let d = (raw.byte(i) - 48).to_i64()
+        if value > 922337203685477580 {
+            overflow = true
+        } else {
+            value = value * 10 + d
+            if value < 0 {
+                overflow = true
+            }
+        }
+        i += 1
+    }
+    if overflow {
+        return IntRes { ok: false, value: 0 }
+    }
+    if neg {
+        value = -value
+    }
+    IntRes { ok: true, value: value }
+}
+
+fn map_get(keys: Vec<str>, vals: Vec<i64>, key: str) -> i64 {
+    for i in 0..keys.len() {
+        if keys[i] == key {
+            return vals[i]
+        }
+    }
+    0
+}
+
+struct Library {
+    verb_keys: Vec<str>
+    verb_vals: Vec<i64>
+    word_keys: Vec<str>
+    word_vals: Vec<i64>
+}
+
+struct LoadRes {
+    ok: bool
+    lib: Library
+    missing: str
+}
+
+struct ReadRes {
+    ok: bool
+    text: str
+}
+
+fn empty_library() -> Library {
+    Library {
+        verb_keys: Vec.new<str>()
+        verb_vals: Vec.new<i64>()
+        word_keys: Vec.new<str>()
+        word_vals: Vec.new<i64>()
+    }
+}
+
+fn read_text_ok(path: str) -> ReadRes needs { std.sys.Fs } {
+    let res = try {
+        let text = std.sys.Fs.read_text(path.clone())?
+        ReadRes { ok: true, text: text }
+    } catch {
+        std.sys.IoError { .. } => ReadRes { ok: false, text: "" },
+        std.Malformed { .. } => ReadRes { ok: false, text: "" }
+    }
+    res
+}
+
+fn fill_map(mut keys: Vec<str>, mut vals: Vec<i64>, text: str) {
+    for raw_line in lines_of(text) {
+        let line = trim_ws(raw_line)
+        if line.len() == 0 || starts_hash(line) {
+            continue
+        }
+        let parts = split_row(line)
+        let key = parts[0].clone()
+        if key.len() == 0 {
+            continue
+        }
+        let cfield = ""
+        if parts.len() >= 2 {
+            cfield = parts[1].clone()
+        }
+        let parsed = parse_int_js(cfield)
+        if !parsed.ok {
+            continue
+        }
+        let found: i64 = -1
+        for i in 0..keys.len() {
+            if keys[i] == key {
+                found = i.to_i64()
+                break
+            }
+        }
+        if found >= 0 {
+            vals[found.to_u64()] = parsed.value
+        } else {
+            keys.push(key.clone())
+            vals.push(parsed.value)
+        }
+    }
+}
+
+fn load_library(dir: str) -> LoadRes needs { std.sys.Fs } {
+    let vpath = "${dir}/prose_verbs.tsv"
+    let vr = read_text_ok(vpath.clone())
+    if !vr.ok {
+        return LoadRes { ok: false, lib: empty_library(), missing: vpath }
+    }
+    let lpath = "${dir}/prose_lexicon.tsv"
+    let lr = read_text_ok(lpath.clone())
+    if !lr.ok {
+        return LoadRes { ok: false, lib: empty_library(), missing: lpath }
+    }
+    let verb_keys = Vec.new<str>()
+    let verb_vals = Vec.new<i64>()
+    let word_keys = Vec.new<str>()
+    let word_vals = Vec.new<i64>()
+    fill_map(mut verb_keys, mut verb_vals, vr.text.clone())
+    fill_map(mut word_keys, mut word_vals, lr.text.clone())
+    LoadRes {
+        ok: true
+        lib: Library { verb_keys: verb_keys, verb_vals: verb_vals, word_keys: word_keys, word_vals: word_vals }
+        missing: ""
+    }
+}
+
+// VerbLibrary.size()
+fn lib_size(lib: Library) -> i64 {
+    lib.verb_keys.len().to_i64()
+}
+
+fn lib_count(lib: Library, word: str) -> i64 {
+    map_get(lib.verb_keys, lib.verb_vals, lower_js(word))
+}
+
+fn lib_is_verb(lib: Library, word: str) -> bool {
+    lib_count(lib, word) > 0
+}
+
+fn lib_attests(lib: Library, word: str) -> bool {
+    map_get(lib.word_keys, lib.word_vals, lower_js(word)) > 0
+}
+
+// String(skillId ?? "").toLowerCase().split(/[^a-z]+/).filter(Boolean)
+fn words_of(skill_id: str) -> Vec<str> {
+    let low = lower_js(skill_id)
+    let out = Vec.new<str>()
+    let n = low.len()
+    let i: u64 = 0
+    while i < n {
+        if is_lower(low.byte(i)) {
+            let start = i
+            while i < n && is_lower(low.byte(i)) {
+                i += 1
+            }
+            out.push(low[start..i].clone())
+        } else {
+            i += 1
+        }
+    }
+    out
+}
+
+fn join_words(words: Vec<str>, sep: str) -> str {
+    let out = ""
+    for i in 0..words.len() {
+        if i > 0 { out.push(sep.clone()) }
+        out.push(words[i].clone())
+    }
+    out
+}
+
+// VerbLibrary.verbFor(skillId)
+fn verb_for(lib: Library, skill_id: str) -> str {
+    let best = ""
+    let best_count: i64 = 0
+    for word in words_of(skill_id) {
+        let count = lib_count(lib, word.clone())
+        if count > best_count {
+            best = word.clone()
+            best_count = count
+        }
+    }
+    best
+}
+
+// VerbLibrary.phrase(skillId)
+fn phrase_of(lib: Library, skill_id: str) -> str {
+    let words = words_of(skill_id)
+    let verb = verb_for(lib, skill_id)
+    if verb.len() == 0 {
+        return join_words(words, " ")
+    }
+    let out = verb.clone()
+    for word in words {
+        if word != verb {
+            out.push(" ")
+            out.push(word.clone())
+        }
+    }
+    out
+}
+
+// VerbLibrary.basis(skillId)
+fn basis_of(lib: Library, skill_id: str) -> str {
+    let verb = verb_for(lib, skill_id)
+    if verb.len() == 0 {
+        return "unattested"
+    }
+    "lexicon:${lib_count(lib, verb)}"
+}
+
+// TOKEN = /[a-z]+(?:'[a-z]+)?|\d+/g on the lowercased text.
+fn tokens_of(text: str) -> Vec<str> {
+    let low = lower_js(text)
+    let out = Vec.new<str>()
+    let n = low.len()
+    let i: u64 = 0
+    while i < n {
+        let c = low.byte(i)
+        if is_lower(c) {
+            let start = i
+            while i < n && is_lower(low.byte(i)) {
+                i += 1
+            }
+            if i + 1 < n && low.byte(i) == 39 && is_lower(low.byte(i + 1)) {
+                i += 1
+                while i < n && is_lower(low.byte(i)) {
+                    i += 1
+                }
+            }
+            out.push(low[start..i].clone())
+        } else if is_digit(c) {
+            let start = i
+            while i < n && is_digit(low.byte(i)) {
+                i += 1
+            }
+            out.push(low[start..i].clone())
+        } else {
+            i += 1
+        }
+    }
+    out
+}
+
+fn token_is_number(token: str) -> bool {
+    if token.len() == 0 { return false }
+    for i in 0..token.len() {
+        if !is_digit(token.byte(i)) {
+            return false
+        }
+    }
+    true
+}
+
+// VerbLibrary.unattested(text)
+fn unattested_of(lib: Library, text: str) -> Vec<str> {
+    let missing = Vec.new<str>()
+    for token in tokens_of(text) {
+        if token_is_number(token.clone()) || lib_attests(lib, token.clone()) {
+            continue
+        }
+        let seen = false
+        for i in 0..missing.len() {
+            if missing[i] == token {
+                seen = true
+                break
+            }
+        }
+        if !seen {
+            missing.push(token.clone())
+        }
+    }
+    missing
+}
+
+// VerbLibrary.unattestedWords(text)
+fn unattested_words_of(lib: Library, text: str) -> Vec<str> {
+    let missing = Vec.new<str>()
+    for token in tokens_of(text) {
+        if token_is_number(token.clone()) || lib_attests(lib, token.clone()) {
+            continue
+        }
+        missing.push(token.clone())
+    }
+    missing
+}
+
+fn list_field(list: Vec<str>) -> str {
+    let joined = join_words(list, ",")
+    if joined.len() == 0 {
+        return "~"
+    }
+    hex_text(str_bytes(joined))
+}
+
+fn hex_field(s: str) -> str {
+    if s.len() == 0 {
+        return "~"
+    }
+    hex_text(str_bytes(s))
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 3 {
+        std.sys.Stdio.eprintln("usage: hesper-verbs <resources-dir> <fixture-dir> <cases-file>")
+        return 2
+    }
+    let real_res = load_library(args[0].clone())
+    let fixture_res = load_library(args[1].clone())
+    let missing_res = load_library("missing-dir")
+    let text = std.sys.Fs.read_text(args[2].clone())?
+    let out = ""
+    for line in lines_of(text) {
+        if line.len() == 0 { continue }
+        let f = split_row(line)
+        let id = f[0].clone()
+        let op = f[1].clone()
+        let lid = f[2].clone()
+        let f3 = ""
+        if f.len() > 3 {
+            f3 = f[3].clone()
+        }
+        let res = real_res
+        if lid == "F1" {
+            res = fixture_res
+        } else if lid == "M" {
+            res = missing_res
+        }
+        if !res.ok {
+            out.push("${id}\t${op}\t${lid}\terr\tcompiled corpus missing: ${res.missing}\n")
+            continue
+        }
+        let lib = res.lib
+        if op == "size" {
+            out.push("${id}\t${op}\t${lid}\t${lib_size(lib)}\n")
+        } else if op == "count" {
+            out.push("${id}\t${op}\t${lid}\t${lib_count(lib, dec(f3.clone()))}\n")
+        } else if op == "isVerb" {
+            let b = lib_is_verb(lib, dec(f3.clone()))
+            if b {
+                out.push("${id}\t${op}\t${lid}\ttrue\n")
+            } else {
+                out.push("${id}\t${op}\t${lid}\tfalse\n")
+            }
+        } else if op == "attests" {
+            let b = lib_attests(lib, dec(f3.clone()))
+            if b {
+                out.push("${id}\t${op}\t${lid}\ttrue\n")
+            } else {
+                out.push("${id}\t${op}\t${lid}\tfalse\n")
+            }
+        } else if op == "wordsOf" {
+            out.push("${id}\t${op}\t${lid}\t${list_field(words_of(dec(f3.clone())))}\n")
+        } else if op == "verbFor" {
+            out.push("${id}\t${op}\t${lid}\t${hex_field(verb_for(lib, dec(f3.clone())))}\n")
+        } else if op == "phrase" {
+            out.push("${id}\t${op}\t${lid}\t${hex_field(phrase_of(lib, dec(f3.clone())))}\n")
+        } else if op == "basis" {
+            out.push("${id}\t${op}\t${lid}\t${basis_of(lib, dec(f3.clone()))}\n")
+        } else if op == "unattested" {
+            out.push("${id}\t${op}\t${lid}\t${list_field(unattested_of(lib, dec(f3.clone())))}\n")
+        } else if op == "unattestedWords" {
+            out.push("${id}\t${op}\t${lid}\t${list_field(unattested_words_of(lib, dec(f3.clone())))}\n")
+        } else {
+            out.push("${id}\t${op}\t${lid}\tunknown-op\n")
+        }
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

@@ -1,0 +1,18 @@
+{
+  "label": "deliberate-vs-oracle-cases",
+  "oracle_file": "oracle-cases.out",
+  "oracle_digest": "blake3:f7fb553835e8bfbb841e7bb96960320df2d3e3d8343368626134996db5dd126a",
+  "oracle_bytes": 1914,
+  "port_file": "port-deliberate.out",
+  "port_digest": "blake3:de7aeb322d0978a0b2c8b9eab7a503f0e62bc1a6d14cc6f92b9ce0620a808641",
+  "port_bytes": 1912,
+  "rows": 95,
+  "exact_matches": 94,
+  "mismatches": [
+    {
+      "row": 3,
+      "oracle": "3\tcount\tL\t906",
+      "port": "3\tcount\tL\t0"
+    }
+  ]
+}
