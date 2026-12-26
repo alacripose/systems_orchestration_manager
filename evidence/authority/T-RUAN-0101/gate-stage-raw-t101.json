@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0101\\stage_t101_gate.py|blake3:fda147f70ed72d3b7c34e2dc25e337a670d7cf5e7085b3d0770da45cbf2ddb6e|T-RUAN-0101 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0101\\\\stage_t101_gate.py|blake3:fda147f70ed72d3b7c34e2dc25e337a670d7cf5e7085b3d0770da45cbf2ddb6e|T-RUAN-0101 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"e15f37173936bc95fbafecc9da2d19d7f9743cacf14f3721fe482ddca336dba1\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"95f1b6967f956c2ee994a97aebc178b2d6d32c3b9b097475d8aeba01c290b04c533da22ebded6979739de28ec5da26851fd0381664a8378b1ccc9d059c535802\",\n    \"54dd6710037c52a857bb3c6436a7fa36373c0a31da768a1feea5a5e68f11611d00651de06db695e4581cf72362a2e18f667ea4645d2130148427300074f1c003\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "e15f37173936bc95fbafecc9da2d19d7f9743cacf14f3721fe482ddca336dba1 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0101\\stage_t101_gate.py",
+  "script_digest": "blake3:fda147f70ed72d3b7c34e2dc25e337a670d7cf5e7085b3d0770da45cbf2ddb6e",
+  "seconds": 0.176,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"files\": [\n    {\n      \"bytes\": 28002,\n      \"crlf\": 0,\n      \"digest\": \"blake3:8826a9ab6b68251c90cc6c2f97843becf070cfb401487b04b9862164c56bb6da\",\n      \"match\": true,\n      \"name\": \"T-RUAN-0101.md\"\n    }\n  ],\n  \"held\": true,\n  \"stage\": \"lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0101/gate-stage\",\n  \"ticket\": \"T-RUAN-0101\"\n}\n",
+  "stdout_digest": "blake3:16269874bbc6f392fef9ec426f1317fae60071eccec337f901e7775ad3f9c0ff",
+  "ticket": "T-RUAN-0101 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

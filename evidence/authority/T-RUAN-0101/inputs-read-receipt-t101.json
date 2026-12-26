@@ -1,0 +1,179 @@
+{
+  "accepted_parent_head": "6ae67c4a6434bc4766eb5b5f428ebc6eb740dadf",
+  "current_check": {
+    "binary": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+    "exit": 1,
+    "exit_file": "probes/T-RUAN-0101/current-check-exit-t101.txt",
+    "stderr": "",
+    "stdout": "{\n  \"carried\": \"9fbce180e6ec283a8d542a5a8973b6338b5b8308\",\n  \"detail\": \"the marker carries 9fbce180e6ec283a8d542a5a8973b6338b5b8308 and this door is 6ae67c4a6434bc4766eb5b5f428ebc6eb740dadf\",\n  \"held\": false,\n  \"measured\": \"6ae67c4a6434bc4766eb5b5f428ebc6eb740dadf\",\n  \"refusal\": \"drift-parent-changed\"\n}",
+    "stdout_file": "probes/T-RUAN-0101/current-check-stdout-t101.txt"
+  },
+  "free_space": {
+    "free_bytes": 1717350400,
+    "free_gib": 1.599,
+    "path": "/mnt/f/Documents/systems_orchestration_manager",
+    "total_bytes": 249304182784,
+    "used_bytes": 247586832384
+  },
+  "live_marker_fields": {
+    "door_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "emitted_at": "2026-12-25T04:01:43Z",
+    "parent_commit": "9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+    "schema": "popit.door-drift/1",
+    "signed_claim_digest": "f7d0220521f0b4527e1516a2f77b45bd1ab15cbfe144b1d9101bbbd6878ea247",
+    "signers": [
+      "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+      "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+    ],
+    "source_digest": "blake3:bf29278ea7a30a839addf5febda7dfed892127573abb021c0f6532dc8debb097"
+  },
+  "operator_page_digest": "blake3:edf3153330ed80bef0ea6003fa0adc2c08e602b852ba38dc267009e69f4bba05",
+  "reads": [
+    {
+      "bytes": 85367,
+      "crlf": 1965,
+      "digest": "blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81",
+      "exists": true,
+      "name": "contract",
+      "path": "/mnt/f/Documents/civilians/contracts/development_contract.md",
+      "read": true
+    },
+    {
+      "bytes": 56377,
+      "crlf": 0,
+      "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+      "exists": true,
+      "name": "agents_root",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/AGENTS.md",
+      "read": true
+    },
+    {
+      "bytes": 2952,
+      "crlf": 0,
+      "digest": "blake3:40145546d10fb3e130474b88694ace7dc98e7b1e47ed229ee3587efa3b4cfc3a",
+      "exists": true,
+      "name": "agent_language",
+      "path": "/mnt/c/Users/ala/Documents/shploingus-clean/AGENT-language.md",
+      "read": true
+    },
+    {
+      "bytes": 55845,
+      "crlf": 571,
+      "digest": "blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4",
+      "exists": true,
+      "name": "agents_branch",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/AGENTS.md",
+      "read": true
+    },
+    {
+      "bytes": 21730,
+      "crlf": 0,
+      "digest": "blake3:d0788599b7734e9d9df03e42ca9db1fd33ad617ae109044c1a9647b62f95cd0b",
+      "exists": true,
+      "name": "t100_final_ticket",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0100/final-ticket.md",
+      "read": true
+    },
+    {
+      "bytes": 7425,
+      "crlf": 0,
+      "digest": "blake3:1f6574ffac04e1d14afe71c1434c8ee7b89d6f859fb3b6fb2aaf2cd1ab9ecd13",
+      "exists": true,
+      "name": "t100_commit_receipt",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0100/commit-receipt-100.json",
+      "read": true
+    },
+    {
+      "bytes": 746,
+      "crlf": 0,
+      "digest": "blake3:bb70857484a661a3b64816b3f8840c6068c26d7097a9f0b465f9574ec1db87e9",
+      "exists": true,
+      "name": "t100_push_receipt",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0100/push-receipt-100.json",
+      "read": true
+    },
+    {
+      "bytes": 6493,
+      "crlf": 0,
+      "digest": "blake3:edf3153330ed80bef0ea6003fa0adc2c08e602b852ba38dc267009e69f4bba05",
+      "exists": true,
+      "name": "operator_page",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 6493,
+      "crlf": 0,
+      "digest": "blake3:edf3153330ed80bef0ea6003fa0adc2c08e602b852ba38dc267009e69f4bba05",
+      "exists": true,
+      "name": "operator_page_branch",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 6493,
+      "crlf": 0,
+      "digest": "blake3:edf3153330ed80bef0ea6003fa0adc2c08e602b852ba38dc267009e69f4bba05",
+      "exists": true,
+      "name": "operator_page_gate_stage",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/gate-stage/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 6493,
+      "crlf": 0,
+      "digest": "blake3:edf3153330ed80bef0ea6003fa0adc2c08e602b852ba38dc267009e69f4bba05",
+      "exists": true,
+      "name": "operator_page_evidence",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0097/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 816,
+      "crlf": 0,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "exists": true,
+      "name": "live_marker",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json",
+      "read": true
+    },
+    {
+      "bytes": 7217664,
+      "crlf": 4046,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "name": "live_door",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+      "read": true
+    },
+    {
+      "bytes": 7207936,
+      "crlf": 4042,
+      "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+      "exists": true,
+      "name": "live_previous",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous",
+      "read": true
+    },
+    {
+      "bytes": 7539200,
+      "crlf": 85,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exists": true,
+      "name": "candidate_door",
+      "path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+      "read": true
+    },
+    {
+      "bytes": null,
+      "crlf": null,
+      "digest": null,
+      "exists": false,
+      "name": "live_backup",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json.rollback-95d7259a",
+      "read": true
+    }
+  ],
+  "t100_pushed_head": "6ae67c4a6434bc4766eb5b5f428ebc6eb740dadf",
+  "ticket": "T-RUAN-0101"
+}
