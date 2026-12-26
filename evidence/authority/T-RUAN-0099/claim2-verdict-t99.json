@@ -1,0 +1,34 @@
+{
+  "claim": "rename-retry-backoff",
+  "held": true,
+  "receipt_digest": "blake3:d08c69c9f5ccca4ec863023ffe34d1ab8fc13d9fd2672c8da2721f4557918500",
+  "receipt_path": "probes/T-RUAN-0099/rename-retry-receipt-t99.json",
+  "summary": {
+    "control_replace_ok_ms": 7,
+    "long_after_release_ok": true,
+    "long_exact_error": "Access is denied",
+    "long_exact_error_code": 5,
+    "long_hold_ms": 1000,
+    "long_short_window_all_refused": true,
+    "replace_after_exit_ms": 1,
+    "running_exe_rename_ok": true,
+    "running_exe_replace_error": {
+      "message": "Access is denied",
+      "ms": 0,
+      "ok": false,
+      "running_after_attempt": true,
+      "running_before": true,
+      "source_exists_after_failure": true,
+      "target_exists_after_failure": true,
+      "type": "Win32Exception",
+      "win32_error": 5
+    },
+    "transient_first_error": "Access is denied",
+    "transient_first_error_code": 5,
+    "transient_hold_ms": 400,
+    "transient_success_attempt": 6,
+    "transient_total_ms": 547
+  },
+  "ticket": "T-RUAN-0099",
+  "verdict": "held"
+}

@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\fix_operator_t99.py|blake3:d4193dace57d772f70ca8f682088ae39da194ca4cd34eb7ea0784c39619daece|T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0099\\\\fix_operator_t99.py|blake3:d4193dace57d772f70ca8f682088ae39da194ca4cd34eb7ea0784c39619daece|T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"90f0d9acdcbae6d273b19c7b0cc7cc536f76d386738d7cd3b317631fd279ec6f\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"52c69b6e10862344aa46057715e6a9e6c670d43ae76002bc5c24e2a52101eefe2d20367f309787d2b8147cc1104169c080ea4e80ab9fa63cb28220b4eeaa610d\",\n    \"448b62f8625022999b4a78d1c752d3d4a7a34d7746a22521973698cdcc22a9afa89cede1eb0dcf30443c221057f02f2d6abcf56572c31e12519753f52c198905\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "90f0d9acdcbae6d273b19c7b0cc7cc536f76d386738d7cd3b317631fd279ec6f signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\fix_operator_t99.py",
+  "script_digest": "blake3:d4193dace57d772f70ca8f682088ae39da194ca4cd34eb7ea0784c39619daece",
+  "seconds": 0.169,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"after_bytes\": 5266,\n  \"after_crlf\": 0,\n  \"after_digest\": \"blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143\",\n  \"all_match\": true,\n  \"all_no_crlf\": true,\n  \"before_digest\": \"blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b\",\n  \"held\": true,\n  \"reason\": \"shorten step 7 prose to satisfy the pinned family prose gate\",\n  \"rows\": [\n    {\n      \"before_digest\": \"blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b\",\n      \"bytes\": 5266,\n      \"crlf\": 0,\n      \"digest\": \"blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143\",\n      \"match\": true,\n      \"path\": \"probes/T-RUAN-0097/operator-page.md\"\n    },\n    {\n      \"before_digest\": \"blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b\",\n      \"bytes\": 5266,\n      \"crlf\": 0,\n      \"digest\": \"blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143\",\n      \"match\": true,\n      \"path\": \"lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/operator-page.md\"\n    },\n    {\n      \"before_digest\": \"blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b\",\n      \"bytes\": 5266,\n      \"crlf\": 0,\n      \"digest\": \"blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143\",\n      \"match\": true,\n      \"path\": \"lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/gate-stage/operator-page.md\"\n    },\n    {\n      \"before_digest\": \"blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b\",\n      \"bytes\": 5266,\n      \"crlf\": 0,\n      \"digest\": \"blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143\",\n      \"match\": true,\n      \"path\": \"lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0097/operator-page.md\"\n    }\n  ],\n  \"source\": \"probes/T-RUAN-0099/operator-page-t99.md\",\n  \"ticket\": \"T-RUAN-0099\"\n}\n",
+  "stdout_digest": "blake3:c92d9385e05f49e35d277c3ea7244fbce412eb332ac00c4301de831c2068ed05",
+  "ticket": "T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,46 @@
+{
+  "after_bytes": 5266,
+  "after_crlf": 0,
+  "after_digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+  "all_match": true,
+  "all_no_crlf": true,
+  "before_digest": "blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b",
+  "held": true,
+  "reason": "shorten step 7 prose to satisfy the pinned family prose gate",
+  "rows": [
+    {
+      "before_digest": "blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b",
+      "bytes": 5266,
+      "crlf": 0,
+      "digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+      "match": true,
+      "path": "probes/T-RUAN-0097/operator-page.md"
+    },
+    {
+      "before_digest": "blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b",
+      "bytes": 5266,
+      "crlf": 0,
+      "digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/operator-page.md"
+    },
+    {
+      "before_digest": "blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b",
+      "bytes": 5266,
+      "crlf": 0,
+      "digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/gate-stage/operator-page.md"
+    },
+    {
+      "before_digest": "blake3:62043081862b3bd8ac643944c9b5a1fbfbe8cce14fc3cdb1f7d32343e5e6bc2b",
+      "bytes": 5266,
+      "crlf": 0,
+      "digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0097/operator-page.md"
+    }
+  ],
+  "source": "probes/T-RUAN-0099/operator-page-t99.md",
+  "ticket": "T-RUAN-0099"
+}

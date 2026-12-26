@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\claim3_staged_digest_t99.py|blake3:cb42db4193fb96a4191997fd0ee75e94411619521295ec272b2dd3c2c24ef800|T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0099\\\\claim3_staged_digest_t99.py|blake3:cb42db4193fb96a4191997fd0ee75e94411619521295ec272b2dd3c2c24ef800|T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"c5fd0c3c912edb30e061253ed6c3728049a5cdafb6b4d542613a92844af100e8\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"c6c7416bc81707c3a027ee1b493ef99d95c89113219bebefceec9763226f3d5fb2ccdf88a5c11fe163df712e1edfe39c20f6f852e38b82db2a147bc2363e5807\",\n    \"976e9b7eb344936ea745382012cbe696f262f15f02dd85f1c976b882394009428c915a58f9f918437d43a3aff2e064cfa44fe5fe2aeb4105e88aec77ad998f09\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "c5fd0c3c912edb30e061253ed6c3728049a5cdafb6b4d542613a92844af100e8 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\claim3_staged_digest_t99.py",
+  "script_digest": "blake3:cb42db4193fb96a4191997fd0ee75e94411619521295ec272b2dd3c2c24ef800",
+  "seconds": 2.093,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"after_close\": {\n    \"bytes\": 7539200,\n    \"digest\": \"blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f\",\n    \"equals_source\": true,\n    \"matches_expected\": true\n  },\n  \"after_close_ms\": 1.467,\n  \"claim\": \"staged-digest-after-close\",\n  \"early\": {\n    \"bytes\": 3769600,\n    \"digest\": \"blake3:992ccdad9097b0624e4e09ce32248dbdddeb7d682a125b5eeaf9cda07f97635b\",\n    \"matches_expected\": false,\n    \"taken_while_write_handle_open\": true\n  },\n  \"expected_digest\": \"blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f\",\n  \"held\": true,\n  \"later_mutated_source\": {\n    \"changed_offset\": 100,\n    \"differs_from_staged_after\": true,\n    \"digest_after\": \"blake3:d5952a1d8ceb581d6d27f2b70276d48bd759fbae02e0f883044ee5ee035c54b6\",\n    \"digest_before\": \"blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f\",\n    \"new_byte\": 33,\n    \"old_byte\": 32,\n    \"path\": \"/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/source-later-mutated.exe\",\n    \"staged_matches_expected_after_source_mutation\": true\n  },\n  \"source\": {\n    \"digest\": \"blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f\",\n    \"matches_expected\": true\n  },\n  \"source_path\": \"/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/source.exe\",\n  \"staged_bytes\": 7539200,\n  \"staged_is_regular\": true,\n  \"staged_is_symlink\": false,\n  \"staged_path\": \"/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/staged/orchestration-devkit/target/release/rehearsal-door.exe\",\n  \"ticket\": \"T-RUAN-0099\",\n  \"write_total_ms\": 1040.584,\n  \"wrong_source\": {\n    \"differs_from_staged\": true,\n    \"digest\": \"blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372\",\n    \"matches_expected\": false,\n    \"path\": \"/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/source-wrong.exe\"\n  }\n}\n",
+  "stdout_digest": "blake3:7e368351044bf1b5d42a84cea7cf4478057e6576ff8e6b15271da4dfd62d2156",
+  "ticket": "T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
