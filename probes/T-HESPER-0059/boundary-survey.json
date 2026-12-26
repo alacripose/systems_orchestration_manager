@@ -1,0 +1,115 @@
+{
+  "axis.mjs": {
+    "bytes": 16357,
+    "digest": "blake3:7b3aabc9a8e5edde1616f6a5d40cbd640c46b13b455081ea7083749274c93250",
+    "imports": [
+      "import fs from \"node:fs\";",
+      "import crypto from \"node:crypto\";"
+    ],
+    "dynamicOrRequire": []
+  },
+  "body.mjs": {
+    "bytes": 11728,
+    "digest": "blake3:7a836d22695eb9f5c8d508022ab50a1b563d72d18a885434f5de480d28ee6ddc",
+    "imports": [
+      "import Vec3 from \"vec3\";",
+      "import { goals } from \"./pathfinder.mjs\";"
+    ],
+    "dynamicOrRequire": []
+  },
+  "corpus.mjs": {
+    "bytes": 4273,
+    "digest": "blake3:b4e87a1c124ff24bc396522f31593230f6cf51f3f3a26feef7245f46bc330e47",
+    "imports": [
+      "import fs from \"node:fs\";",
+      "import path from \"node:path\";",
+      "import { fileURLToPath } from \"node:url\";"
+    ],
+    "dynamicOrRequire": []
+  },
+  "frame.mjs": {
+    "bytes": 6250,
+    "digest": "blake3:1bd307cb2dac375e6ab09960e7d69cc59df8de063774981cde43a64a49d84be7",
+    "imports": [
+      "import { corpus } from \"./corpus.mjs\";"
+    ],
+    "dynamicOrRequire": []
+  },
+  "main.mjs": {
+    "bytes": 21399,
+    "digest": "blake3:33644d9d3a1ba04a2cb14bde746de32b2d6da16b09b063ffe0ddd1c6e47f7190",
+    "imports": [
+      "import fs from \"node:fs\";",
+      "import path from \"node:path\";",
+      "import { fileURLToPath } from \"node:url\";",
+      "import mineflayer from \"mineflayer\";",
+      "import mcDataFactory from \"minecraft-data\";",
+      "import Vec3 from \"vec3\";",
+      "import { ClientObservation } from \"./observation.mjs\";",
+      "import { Movements, goals, pathfinder } from \"./pathfinder.mjs\";",
+      "import toolModule from \"mineflayer-tool\";",
+      "import { DecisionStream } from \"./axis.mjs\";",
+      "import { verbs } from \"./verbs.mjs\";"
+    ],
+    "dynamicOrRequire": []
+  },
+  "observation.mjs": {
+    "bytes": 5041,
+    "digest": "blake3:98fa99adfc6793f9c353550f0fd97c6dcfe4706a25ac847244cb5b3168ed44cb",
+    "imports": [
+      "import fs from \"node:fs\";",
+      "import path from \"node:path\";",
+      "import Vec3 from \"vec3\";"
+    ],
+    "dynamicOrRequire": []
+  },
+  "pathfinder.mjs": {
+    "bytes": 267,
+    "digest": "blake3:0c8257a50b4bfa09da2579a638613c5f6ff10d638295b0728ea213e17febbca2",
+    "imports": [
+      "import pkg from \"mineflayer-pathfinder\";"
+    ],
+    "dynamicOrRequire": []
+  },
+  "perception.mjs": {
+    "bytes": 4360,
+    "digest": "blake3:e5c73ccc8a2958a98ccff55533b30fb7f228ae4e8852d25e9819fe1a382d0d18",
+    "imports": [],
+    "dynamicOrRequire": []
+  },
+  "recipes.mjs": {
+    "bytes": 3340,
+    "digest": "blake3:13c4d8429dd6d538a342cf84f318db0ef77d0061de7d20e008d64f3a35850653",
+    "imports": [],
+    "dynamicOrRequire": []
+  },
+  "say.mjs": {
+    "bytes": 1172,
+    "digest": "blake3:34183010126a593145cf49d800ad377b97bc3a479b2e17dd0396259edbf23e0b",
+    "imports": [
+      "import mineflayer from \"mineflayer\";"
+    ],
+    "dynamicOrRequire": []
+  },
+  "store.mjs": {
+    "bytes": 4560,
+    "digest": "blake3:0a7eea6ef2fe43e06230dbbdb0df710a41476bb9c3f8d3d68f2ad2b897db7ee0",
+    "imports": [
+      "import crypto from \"node:crypto\";",
+      "import fs from \"node:fs\";",
+      "import path from \"node:path\";",
+      "import { PROJECT_ROOT } from \"./corpus.mjs\";"
+    ],
+    "dynamicOrRequire": []
+  },
+  "verbs.mjs": {
+    "bytes": 3915,
+    "digest": "blake3:0b6bbce358f302194e35921818e429e775328e84e29ed004881445af77e5c5e4",
+    "imports": [
+      "import fs from \"node:fs\";",
+      "import path from \"node:path\";",
+      "import { fileURLToPath } from \"node:url\";"
+    ],
+    "dynamicOrRequire": []
+  }
+}
