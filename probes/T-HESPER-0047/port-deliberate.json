@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-pathfinder.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-pathfinder.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "1\tnames\tR\tMovements,goals,pathfinder\n2\thas\tR\ttrue\n3\thas\tR\ttrue\n4\thas\tR\ttrue\n5\thas\tR\tfalse\n6\thas\tR\tfalse\n7\tdesc\tR\tobject:Goal|GoalBlock|GoalBreakBlock|GoalCompositeAll|GoalCompositeAny|GoalFollow|GoalGetToBlock|GoalInvert|GoalLookAtBlock|GoalNear|GoalNearXZ|GoalPlaceBlock|GoalXZ|GoalY\n8\tdesc\tR\tobject:Goal|GoalBlock|GoalBreakBlock|GoalCompositeAll|GoalCompositeAny|GoalFollow|GoalGetToBlock|GoalInvert|GoalLookAtBlock|GoalNear|GoalNearXZ|GoalPlaceBlock|GoalXZ|GoalY\n9\tdesc\tR\tfunction:inject:1\n10\tdesc\tR\tundefined\n11\tdesc\tR\tundefined\n12\tdesc\tR\tundefined\n13\tnames\tA\tMovements,goals,pathfinder\n14\thas\tA\ttrue\n15\thas\tA\ttrue\n16\thas\tA\ttrue\n17\thas\tA\tfalse\n18\tdesc\tA\tfunction:Movements:1\n19\tdesc\tA\tobject:Goal|GoalBlock|GoalFollow|GoalNear\n20\tdesc\tA\tfunction:inject:1\n21\tdesc\tA\tundefined\n22\tnames\tB\tMovements,goals,pathfinder\n23\thas\tB\ttrue\n24\thas\tB\ttrue\n25\thas\tB\ttrue\n26\thas\tB\tfalse\n27\tdesc\tB\tfunction:Movements:2\n28\tdesc\tB\tnull\n29\tdesc\tB\tundefined\n30\tdesc\tB\tundefined\n31\tnames\tC\tMovements,goals,pathfinder\n32\thas\tC\ttrue\n33\thas\tC\ttrue\n34\thas\tC\ttrue\n35\thas\tC\tfalse\n36\tdesc\tC\tstring:\"m\"\n37\tdesc\tC\tboolean:false\n38\tdesc\tC\tnumber:7\n39\tdesc\tC\tundefined\n40\tdesc\tC\tundefined\n41\thas\tC\tfalse\n",
+  "stdout_digest": "blake3:992f1b2e61ef5c6d5e08de46d31c3a9a6b271e2fb313c6edec95f26848fd37b1",
+  "ticket": "T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

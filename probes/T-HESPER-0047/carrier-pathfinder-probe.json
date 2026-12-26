@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\carrier-pathfinder-probe.py|blake3:bc25864f9b00029a11fe0fa4595f890bd2d59fb50e975abd8f419ef47341e4c3|T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0047\\\\carrier-pathfinder-probe.py|blake3:bc25864f9b00029a11fe0fa4595f890bd2d59fb50e975abd8f419ef47341e4c3|T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"576fb1f057ddbd5dec1c94c8ba983550cef4ac29b90f0093d0ae48dfb08908d5\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"25f1a5b82b883d1bfcb2edbf59a3b5a954353fce0ba80adcb8a2aea2fabeb524cfdb74791b8c9b14fe06bcc76268ab4bca44755b85d6dcd4efd4e9053a72b403\",\n    \"70f130255f6d4f4f7753e0de7447308b8b0d0329f49316504e07bfbaba956fff9aa4c84161d5759908434bdf900bed55c911469a9d5844e01254e0c30e261b0c\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "576fb1f057ddbd5dec1c94c8ba983550cef4ac29b90f0093d0ae48dfb08908d5 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\carrier-pathfinder-probe.py",
+  "script_digest": "blake3:bc25864f9b00029a11fe0fa4595f890bd2d59fb50e975abd8f419ef47341e4c3",
+  "seconds": 5.442,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n \"probe\": \"import unmodified pathfinder.mjs in place on WSL Debian node\",\n \"wsl_mnt_c_exists\": true,\n \"project_root_exists\": true,\n \"module_exists\": true,\n \"node_modules_exists\": false,\n \"pkg_exists\": false,\n \"residents_node_modules_exists\": true,\n \"node_stdout\": \"{\\\"ok\\\":true,\\\"keys\\\":[\\\"Movements\\\",\\\"goals\\\",\\\"pathfinder\\\"]}\",\n \"node_stderr\": \"\",\n \"node_exit\": 0\n}\n",
+  "stdout_digest": "blake3:6b34c78a36f832d2a66f4b12e9868520754abd3e550ed40bc0d3138aec623197",
+  "ticket": "T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
