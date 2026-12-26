@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/corpus-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/store' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:de371a316ce9924f999f3fc9c9e52b102c651cd64c455542b27f80f844853abc",
+  "stdout": "ok: built hesper_store.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-store.exe\n",
+  "stdout_digest": "blake3:989fdb6e9eb6b70adfdac87ffcf8769a856ea5cf22a93cf4a81958d37fdd3bac",
+  "ticket": "T-HESPER-0051 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

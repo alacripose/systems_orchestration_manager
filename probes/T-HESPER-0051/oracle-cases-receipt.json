@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0051\\oracle-wrap.py|blake3:a88c34303e838e16e285b33df5e90cb06ca7704264f85d96f2801e2fef0dcc34|T-HESPER-0051 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0051\\\\oracle-wrap.py|blake3:a88c34303e838e16e285b33df5e90cb06ca7704264f85d96f2801e2fef0dcc34|T-HESPER-0051 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"bd55e3722bfc5bf963e8debc23b5050227ea9b435de4819f847e84d89637abe0\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"f09a036a92faaca4eb1b1f478aa43e0948aa65b85f8e15ab879b477dd3efde4a79188b90df24d7c2a08a8a4f1fe44d61c68175419f42c835a3c4c40fd8276600\",\n    \"d79b4e9145fd986ad82c164e427b499ab153e272108fed4a8ecdf037bcb8c32614ecd5a4ccbbc0b02bbacec77706cd8d48ad48c69ab6cb4a565ebbb15bd3a20c\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "bd55e3722bfc5bf963e8debc23b5050227ea9b435de4819f847e84d89637abe0 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0051\\oracle-wrap.py",
+  "script_digest": "blake3:a88c34303e838e16e285b33df5e90cb06ca7704264f85d96f2801e2fef0dcc34",
+  "seconds": 4.215,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "r1\tR\tOK\nr2\tR\tOK\nr3\tR\tOK\nr4\tR\tOK\nr5\tR\tOK\nr6\tR\tOK\nf1\tF\tOK\nf2\tF\tOK\nf3\tF\tOK\nf4\tF\tOK\nf5\tF\tOK\nf6\tF\tOK\nf7\tF\tOK\nf8\tF\tOK\nf9\tF\tOK\nf10\tF\tOK\nf11\tF\tOK\nf12\tF\tOK\nf13\tF\tOK\nb1\tB\tTHROW\tmind <ROOT>/run/residents/bad/mind.json is unreadable: Expected property name or '}' in JSON at position 1 (line 1 column 2)\nb2\tB\tTHROW\tmind <ROOT>/run/residents/bad2/mind.json is unreadable: Unexpected end of JSON input\n",
+  "stdout_digest": "blake3:609a4baf736242252c63093a4aba3f201c8a6f852d907fdee902ea8ec1b35e59",
+  "ticket": "T-HESPER-0051 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
