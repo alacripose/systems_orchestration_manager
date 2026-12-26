@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-recipes.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-recipes.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "1\trecipesFor\tR\t23:4:false:110x1;23:4:false:144x1;23:4:false:123x1;23:4:false:133x1\n2\trecipesFor\tR\t269:4:false:762x1,807x1;269:4:false:763x1,807x1\n3\tcraftableNow\tR\t23:4:false:110x1\n4\tcraftable\tR\ttrue\n5\tcraftable\tR\tfalse\n6\tblockFor\tR\t13\n7\tname\tR\toak_planks\n8\titem\tR\t23\n",
+  "stdout_digest": "blake3:498c46f7b22d61ccd6dc63fcabf6fc124cb16db9957ca1a368e9353d64ff55f7",
+  "ticket": "T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
