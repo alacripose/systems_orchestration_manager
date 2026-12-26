@@ -1,0 +1,107 @@
+{
+  "ticket": "T-RUAN-0104",
+  "recorded_before_act": true,
+  "decision_words": ["remove", "retain as recovery state", "retain as evidence"],
+  "rows": [
+    {
+      "item": "orchestration-devkit/target/release/devkit-example.exe.previous",
+      "bytes": 7217664,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "decision": "retain as recovery state",
+      "reason": "old door backup"
+    },
+    {
+      "item": "orchestration-devkit/target/release/devkit-example.exe.rollback-d96e3afe",
+      "bytes": 7217664,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "decision": "retain as recovery state",
+      "reason": "door rollback copy"
+    },
+    {
+      "item": "orchestration-devkit/devkit-marker.json.rollback-95d7259a",
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "decision": "retain as recovery state",
+      "reason": "marker rollback backup beside live marker"
+    },
+    {
+      "item": "orchestration-devkit/devkit-marker.json.before-2026-12-16-swap",
+      "bytes": 816,
+      "digest": "blake3:2ed4508cf5b5b7865e2a4f68403e9777ac1d885b4c09f720e221a37be5629d9d",
+      "decision": "retain as recovery state",
+      "reason": "marker swap backup beside live marker"
+    },
+    {
+      "item": "orchestration-devkit/devkit-marker.json.before-2026-12-17-tamsin-identity-swap",
+      "bytes": 816,
+      "digest": "blake3:b1371534aad197d61cd893b407e5501ba0d60f246f7c4a243a2c7e6fbfee77ea",
+      "decision": "retain as recovery state",
+      "reason": "marker swap backup beside live marker"
+    },
+    {
+      "item": "orchestration-devkit/devkit-marker.json.pending",
+      "bytes": 816,
+      "digest": "blake3:410c22e11acdf0653a2df64a970443448e2ed46b635fd42405c6f2882b39315f",
+      "decision": "retain as evidence",
+      "reason": "signed marker object, not empty, emitted 2026-12-24T13:28:03Z, parent 94762e401b5295a393dea30f086657b92030d6b2"
+    },
+    {
+      "item": "orchestration-devkit/devkit-marker.next.json",
+      "bytes": 816,
+      "digest": "blake3:510313c5531d7e86e748af6822f129c848d32f4028b0fd1dc1adecb5166e9b92",
+      "decision": "retain as evidence",
+      "reason": "signed marker object, emitted 2026-12-21T09:08:48Z, parent a231bf5d40cd9a956eae778c654b918d1235032a, no match in current receipts"
+    },
+    {
+      "item": "orchestration-devkit/devkit-marker.json",
+      "bytes": 816,
+      "digest": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+      "decision": "retain as evidence",
+      "reason": "live marker, protected from touch"
+    },
+    {
+      "item": "orchestration-devkit/target/release/devkit-example.exe",
+      "bytes": 7217664,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "decision": "retain as evidence",
+      "reason": "live door, protected from touch"
+    },
+    {
+      "item": ".git/worktrees/T-PERRIN-0016/gitdir",
+      "bytes": 85,
+      "digest": "blake3:82639937a28f3e66a947a763c9c600fa7c8d20d628c7c947e4e8c39c4c6f4806",
+      "decision": "retain as evidence",
+      "reason": "stale registration for missing folder lives/perrin/worktrees/T-PERRIN-0016, locked initializing with zero byte index.lock, outside Ruan lane so no touch"
+    }
+  ],
+  "absent_checked": [
+    {
+      "item": "orchestration-devkit/target/release/devkit-example.exe.pending",
+      "present": false,
+      "decision": "retain as evidence",
+      "reason": "absent, no remove row"
+    }
+  ],
+  "writer_source_check": {
+    "found_leftover": false,
+    "checked_live": "orchestration-devkit",
+    "checked_evidence": [
+      "probes/T-RUAN-0102",
+      "probes/T-RUAN-0103",
+      "probes/T-RUAN-0104",
+      "lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0102",
+      "lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0103"
+    ],
+    "note": "Only evidence copies swap-marker-before-write-copy.json and swap-marker-emit-receipt.json remain in the T-RUAN-0102 evidence lane."
+  },
+  "stale_worktree_scan": {
+    "missing_found": [
+      "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016"
+    ],
+    "ruan_lane_stale": [],
+    "action": "none, outside Ruan lane"
+  },
+  "remove_count": 0,
+  "retain_recovery_count": 5,
+  "retain_evidence_count": 5
+}

@@ -1,0 +1,11 @@
+{
+  "ticket": "T-RUAN-0103",
+  "path": "F:/Documents/systems_orchestration_manager/lives/ruan/t102-receipts",
+  "remove_exit": 0,
+  "folder_present": false,
+  "branch_present": true,
+  "branch": "ruan/t102-receipts",
+  "branch_head_local": "eeb1eb33127f6da80dba0f1aadf181b448743be2",
+  "door_worktree_head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "door_worktree_tracked_status": "M tickets/T-RUAN-0102.md"
+}

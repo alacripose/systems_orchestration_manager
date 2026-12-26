@@ -1,0 +1,20 @@
+{
+  "ticket": "T-RUAN-0103",
+  "recorded_at": "2026-12-26T10:59:36Z",
+  "seal_branch": "ruan/t102-receipts",
+  "seal_branch_head": "eeb1eb33127f6da80dba0f1aadf181b448743be2",
+  "seal_push_held": true,
+  "second_worktree_folder": "removed",
+  "door_worktree_head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "door_worktree_tracked_status": "M tickets/T-RUAN-0102.md",
+  "door_worktree_untracked_evidence_kept": true,
+  "door_worktree_evidence_copy": "lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0102/",
+  "seal_branch_evidence_copy": "evidence/authority/T-RUAN-0102/ on ruan/t102-receipts",
+  "drift_check_exit": 0,
+  "drift_check_held": true,
+  "drift_parent": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "live_door": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "live_marker": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+  "pair_held_after_push": true,
+  "cleanup": "none, waits for its own ticket"
+}

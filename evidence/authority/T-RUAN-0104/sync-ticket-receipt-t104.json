@@ -1,0 +1,38 @@
+{
+  "all_match": true,
+  "bytes": 6551,
+  "digest": "blake3:956919498cfbed59157a474f13906541afe6cb50dcc15e96a04ea1a6e02d462c",
+  "held": true,
+  "rows": [
+    {
+      "bytes": 6551,
+      "crlf": 0,
+      "digest": "blake3:956919498cfbed59157a474f13906541afe6cb50dcc15e96a04ea1a6e02d462c",
+      "match": true,
+      "path": "tickets/T-RUAN-0104.md"
+    },
+    {
+      "bytes": 6551,
+      "crlf": 0,
+      "digest": "blake3:956919498cfbed59157a474f13906541afe6cb50dcc15e96a04ea1a6e02d462c",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0104.md"
+    },
+    {
+      "bytes": 6551,
+      "crlf": 0,
+      "digest": "blake3:956919498cfbed59157a474f13906541afe6cb50dcc15e96a04ea1a6e02d462c",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0104/final-ticket.md"
+    },
+    {
+      "bytes": 6551,
+      "crlf": 0,
+      "digest": "blake3:956919498cfbed59157a474f13906541afe6cb50dcc15e96a04ea1a6e02d462c",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0104/final-ticket.md"
+    }
+  ],
+  "source": "probes/T-RUAN-0104/final-ticket.md",
+  "ticket": "T-RUAN-0104"
+}

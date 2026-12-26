@@ -1,0 +1,36 @@
+{
+  "ticket": "T-RUAN-0104",
+  "gate_script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "attempts": [
+    {
+      "attempt": 1,
+      "date": "2026-12-26",
+      "state": "refused",
+      "code": "prose-refused",
+      "files": 1,
+      "prose_strings": 106,
+      "findings": 6,
+      "sample": [
+        {"file": "T-RUAN-0104.md", "line": 17, "code": "paragraph-budget 6", "detail": "pre-seal proof paragraph held six sentences"},
+        {"file": "T-RUAN-0104.md", "line": 21, "code": "paragraph-budget 4", "detail": "second seal commit paragraph held four sentences"},
+        {"file": "T-RUAN-0104.md", "line": 21, "code": "number-unsourced", "detail": "0103"},
+        {"file": "T-RUAN-0104.md", "line": 21, "code": "number-unsourced", "detail": "0104"},
+        {"file": "T-RUAN-0104.md", "line": 59, "code": "paragraph-budget 5", "detail": "cleanup notes paragraph held five sentences"},
+        {"file": "T-RUAN-0104.md", "line": 65, "code": "number-unsourced", "detail": "0104"}
+      ],
+      "note": "Ruan split long paragraphs and removed unmatched ticket numbers from prose. Ticket tables keep the full ticket identifiers."
+    },
+    {
+      "attempt": 2,
+      "date": "2026-12-26",
+      "state": "pass",
+      "code": "",
+      "files": 1,
+      "prose_files": 1,
+      "prose_strings": 109,
+      "findings": 0,
+      "digest_t_rUAN_0104": "blake3:956919498cfbed59157a474f13906541afe6cb50dcc15e96a04ea1a6e02d462c",
+      "stdout_digest": "blake3:c1b4621b58a2039a9352dab1807342ad99188a5befea7448a9187573fc9cc36c"
+    }
+  ]
+}

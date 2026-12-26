@@ -1,0 +1,20 @@
+{
+  "ticket": "T-RUAN-0103",
+  "branch": "ruan/t102-receipts",
+  "head": "eeb1eb33127f6da80dba0f1aadf181b448743be2",
+  "parent": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "staged": 35,
+  "files_changed": 35,
+  "message_digest": "blake3:7d4f038778f195c4b46f1062f3a0c2fd860c32fb3748de4752926cabec65467d",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t102-receipts|blake3:7d4f038778f195c4b46f1062f3a0c2fd860c32fb3748de4752926cabec65467d|T-RUAN-0103 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "verified": "ad7c02c16bbd1a831b977308a87d55ab35056c096351dddc535a15d2c8672102 signed by 2 distinct keys",
+  "signers": 2,
+  "stdout_digest": "blake3:c4570f9647d3a82987957e24403bf61125bf6c62427cee32002d44981cdcd30b",
+  "commit_subject": "T-RUAN-0103 seal T-RUAN-0102 receipts on ruan/t102-receipts",
+  "held": true,
+  "refusal": null,
+  "raw_text_notes_included": false,
+  "note": "The seal branch carries the T-102 JSON and MD receipts plus the T-103 records. Raw text notes stay only in the door worktree evidence copy."
+}

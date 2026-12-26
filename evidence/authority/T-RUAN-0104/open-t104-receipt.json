@@ -1,0 +1,11 @@
+{
+  "held": true,
+  "lane": "probes/T-RUAN-0104",
+  "opening_body": "probes/T-RUAN-0104/t104-ticket-opening.md",
+  "opening_body_bytes": 181,
+  "ticket": "T-RUAN-0104",
+  "written": [
+    "tickets/T-RUAN-0104.md",
+    "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0104.md"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "branch": "ruan/t102-receipts",
+  "head": "eeb1eb33127f6da80dba0f1aadf181b448743be2",
+  "held": true,
+  "refspec": "ruan/t102-receipts:ruan/t102-receipts",
+  "refusal": null,
+  "remote": "origin",
+  "stderr": "remote: \nremote: Create a pull request for 'ruan/t102-receipts' on GitHub by visiting:        \nremote:      https://github.com/alacripose/systems_orchestration_manager/pull/new/ruan/t102-receipts        \nremote: \nTo https://github.com/alacripose/systems_orchestration_manager.git\n * [new branch]      ruan/t102-receipts -> ruan/t102-receipts\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0103 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t102-receipts"
+}
