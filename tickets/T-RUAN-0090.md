@@ -107,6 +107,7 @@ Ruan read the live door, live marker and candidate binary through the door. The 
 | Current runbook candidate record | `probes/T-RUAN-0081/live-door-swap-runbook.md` | `6313` | `blake3:9343c95d12afe62745e94995a9030d892a699fc83c162d24ae43a8a21e465273` | refreshed by `T-RUAN-0091` |
 | Current README candidate record | `orchestration-devkit/README.md` | `7684` | `blake3:897ebe8c0d00b6807abd177f7b4a5d518157a5b4b93864c0be5322ea97cb7452` | refreshed by `T-RUAN-0091` |
 | Candidate selftest record | `probes/T-RUAN-0091/candidate-selftest-receipt.json` | `1023` | `blake3:391852a6080626782d059e19f18eb19d1cd36d8d467a77c2d15321202991b82c` | present, `236/264 held, 28 refused` |
+| Fresh candidate selftest record | `probes/T-RUAN-0091/candidate-selftest-devkitroot.log` | `44467` | `blake3:43d707d293de429d6c7de39d97ac7632de859b20d9a05cbf2ab4760c5efa4bc4` | present, `346/346 held` with `DEVKIT_ROOT` |
 
 | Old digest row | Facts | Assessment | Decision |
 | --- | --- | --- | --- |
@@ -121,17 +122,23 @@ Ruan marks each stage with its own state. Approval is not execution. An old rece
 | Stage | State | Condition | Evidence | Owner who must act |
 | --- | --- | --- | --- | --- |
 | Registration | matched | Measured candidate digest matches the registered digest in the real row file receipt. | `probes/T-RUAN-0090/live-state-before.json`, `probes/T-RUAN-0087/program-refresh-receipt.json` | none |
-| Readiness | mismatched | Runbook and README record the current candidate digest. The selftest record exists with `236/264 held` and `28` refused rows. No fresh marker exists for the current candidate. | table above, runbook, README, `probes/T-RUAN-0091/candidate-selftest-receipt.json` | operator and Ala |
+| Readiness | mismatched | Runbook and README record the current candidate digest. Fresh selftest holds `346/346` with `DEVKIT_ROOT`, while plain run refuses `28` rows. No fresh marker exists for the current candidate. | table above, runbook, README, `probes/T-RUAN-0091/candidate-selftest-devkitroot.log` | operator and Ala |
 | Approval | pending | Ala has not given the word. This ticket stages only. | Buffy instruction of `2026-12-26` | Ala |
 | Execution | pending | Execution waits for the Ala word. Approval is not execution. | `probes/T-RUAN-0090/final-ticket.md` | operator after Ala word |
 | Delivery | pending | Delivery waits for execution and the recorded swap receipt. | `probes/T-RUAN-0090/final-ticket.md` | operator after Ala word |
 
 | Unmet condition | State | Owner who must act |
 | --- | --- | --- |
-| Selftest for current candidate `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` is not clean: record shows `236/264 held` and `28` refused rows. | mismatched | operator before approval |
+| Candidate selftest holds `346/346` with `DEVKIT_ROOT` and refuses `28` rows on a plain run. The one condition still open is the candidate office root default. | mismatched | operator before approval |
 | No fresh candidate marker exists from the final accepted head | pending | operator after Ala word |
 | Ala word for swap not given | pending | Ala |
 | Live marker still names live door `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` | pending | operator after Ala word |
+
+## Readiness line for Ala
+
+Ruan wrote the swap readiness line for Ala. The candidate selftest holds every row with `DEVKIT_ROOT` set to `F:/Documents/systems_orchestration_manager`. A plain door run leaves refused rows on the build-office path.
+
+The one condition still open is the candidate office root default. Ruan recommends no swap word until the door sets `DEVKIT_ROOT` or the candidate resolves the office root itself.
 
 The operator runs the steps in table order. Each step has its own check before the act and its own rollback. The approval stage precedes every execution step.
 
