@@ -1,0 +1,89 @@
+{
+  "live_path": "C:/Users/ala/.gemini/config/mcp_config.json",
+  "pre_change": {
+    "bytes": 0,
+    "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "read_refusal": "content-absent"
+  },
+  "backup": {
+    "path": "probes/T-HESPER-0062/backup/mcp_config.pre",
+    "bytes": 0,
+    "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+  },
+  "content_file": "probes/T-HESPER-0062/live-new-content.json",
+  "wired_initial": {
+    "write": {
+      "held": true,
+      "digest": "blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29",
+      "bytes": 378
+    },
+    "read_held": true,
+    "digest": "blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29",
+    "bytes": 378,
+    "validation": {
+      "valid_json": true,
+      "top_keys": [
+        "mcpServers"
+      ],
+      "has_mcpServers_kiroku": true,
+      "kiroku_keys": [
+        "command",
+        "args",
+        "env"
+      ],
+      "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+      "args": [
+        "mcp"
+      ],
+      "env_keys": [
+        "KIROKU_DATA_DIR",
+        "KIROKU_AGENT_ID",
+        "KIROKU_BRIEF_BUDGET"
+      ],
+      "env": {
+        "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+        "KIROKU_AGENT_ID": "hesper",
+        "KIROKU_BRIEF_BUDGET": "8192"
+      },
+      "serverUrl_absent": true,
+      "only_one_transport": true
+    }
+  },
+  "rollback": {
+    "write": {
+      "held": true,
+      "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "bytes": 0
+    },
+    "read_refusal": "content-absent",
+    "read_bytes": 0,
+    "hash": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "matches_pre_exactly": true
+  },
+  "wired_final": {
+    "write": {
+      "held": true,
+      "digest": "blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29",
+      "bytes": 378
+    },
+    "read_held": true,
+    "digest": "blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29",
+    "bytes": 378,
+    "validation": {
+      "valid_json": true,
+      "top_keys": [
+        "mcpServers"
+      ],
+      "has_mcpServers_kiroku": true,
+      "env": {
+        "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+        "KIROKU_AGENT_ID": "hesper",
+        "KIROKU_BRIEF_BUDGET": "8192"
+      },
+      "args": [
+        "mcp"
+      ],
+      "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "count": 5,
+  "digest": "blake3:296dafe51424c5dc2590d83b0792bb6eaa1a44118e8b6ccfa467027d63f594a3",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": ".migrated"
+    },
+    {
+      "bytes": 123,
+      "dir": false,
+      "name": "config.json"
+    },
+    {
+      "bytes": 378,
+      "dir": false,
+      "name": "mcp_config.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "projects"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "sidecars"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\.gemini\\config",
+  "refusal": null,
+  "ticket": "T-HESPER-0062 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini"
+}
