@@ -102,23 +102,33 @@ Ruan read the live door, live marker and candidate binary through the door. The 
 | Live marker parent commit | `orchestration-devkit/devkit-marker.json` | `816` | `9fbce180e6ec283a8d542a5a8973b6338b5b8308` | live marker record |
 | Staged candidate | `F:/agent_god_build/targets/office/release/devkit-example.exe` | `7532544` | `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` | staged candidate |
 | Registered candidate digest | `probes/T-RUAN-0087/program-refresh-receipt.json` | `1570` | `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` | matched |
-| Old runbook candidate record | `probes/T-RUAN-0081/live-door-swap-runbook.md` | `6216` | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` | mismatched old record |
-| Old README candidate record | `orchestration-devkit/README.md` | `7547` | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` | mismatched old record |
+| Old runbook candidate record | `probes/T-RUAN-0081/live-door-swap-runbook.md` | `6216` | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` | mismatched old record, reference `T-RUAN-0091` |
+| Old README candidate record | `orchestration-devkit/README.md` | `7547` | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` | mismatched old record, reference `T-RUAN-0091` |
+| Current runbook candidate record | `probes/T-RUAN-0081/live-door-swap-runbook.md` | `6313` | `blake3:9343c95d12afe62745e94995a9030d892a699fc83c162d24ae43a8a21e465273` | refreshed by `T-RUAN-0091` |
+| Current README candidate record | `orchestration-devkit/README.md` | `7684` | `blake3:897ebe8c0d00b6807abd177f7b4a5d518157a5b4b93864c0be5322ea97cb7452` | refreshed by `T-RUAN-0091` |
+| Candidate selftest record | `probes/T-RUAN-0091/candidate-selftest-receipt.json` | `1023` | `blake3:391852a6080626782d059e19f18eb19d1cd36d8d467a77c2d15321202991b82c` | present, `236/264 held, 28 refused` |
+
+| Old digest row | Facts | Assessment | Decision |
+| --- | --- | --- | --- |
+| `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` | Earlier runbook and README recorded this digest for an older candidate build. | Recorded digest differs from current registered candidate `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d`. The old record stays visible as a mismatched row. | Refresh runbook and README in follow-up ticket `T-RUAN-0091`. |
+
+| Fixed staging record | Value | Set by |
+| --- | --- | --- |
+| Marker path | `probes/T-RUAN-0090/swap-marker-<head>.json` | `T-RUAN-0091` before swap |
 
 Ruan marks each stage with its own state. Approval is not execution. An old receipt answers only an old question.
 
 | Stage | State | Condition | Evidence | Owner who must act |
 | --- | --- | --- | --- | --- |
 | Registration | matched | Measured candidate digest matches the registered digest in the real row file receipt. | `probes/T-RUAN-0090/live-state-before.json`, `probes/T-RUAN-0087/program-refresh-receipt.json` | none |
-| Readiness | mismatched | Runbook and README record another candidate digest. No selftest record exists for the current candidate. No fresh marker exists for the current candidate. | table above, runbook, README | Ala and operator |
+| Readiness | mismatched | Runbook and README record the current candidate digest. The selftest record exists with `236/264 held` and `28` refused rows. No fresh marker exists for the current candidate. | table above, runbook, README, `probes/T-RUAN-0091/candidate-selftest-receipt.json` | operator and Ala |
 | Approval | pending | Ala has not given the word. This ticket stages only. | Buffy instruction of `2026-12-26` | Ala |
 | Execution | pending | Execution waits for the Ala word. Approval is not execution. | `probes/T-RUAN-0090/final-ticket.md` | operator after Ala word |
 | Delivery | pending | Delivery waits for execution and the recorded swap receipt. | `probes/T-RUAN-0090/final-ticket.md` | operator after Ala word |
 
 | Unmet condition | State | Owner who must act |
 | --- | --- | --- |
-| Runbook and README candidate record names `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a`, not current `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` | mismatched | Ala |
-| No selftest record exists for current candidate `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d`. Old `346/346` count belongs to old candidate. | pending | operator before approval |
+| Selftest for current candidate `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` is not clean: record shows `236/264 held` and `28` refused rows. | mismatched | operator before approval |
 | No fresh candidate marker exists from the final accepted head | pending | operator after Ala word |
 | Ala word for swap not given | pending | Ala |
 | Live marker still names live door `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` | pending | operator after Ala word |
@@ -198,7 +208,7 @@ Ruan gates this ticket on the branch gate-stage copy. The gate receipt records t
 | Debian carrier | WSL Debian python3 through door script |
 | Live door | untouched |
 | Live marker | untouched |
-| Office README | untouched |
+| Office README | refreshed by `T-RUAN-0091` |
 | Routes | unchanged |
 
-Ruan stops at staging. Ruan leaves the live door, live marker, office README and routes unchanged. Ala alone approves and orders the live door swap.
+Ruan stops at staging and leaves the live door, live marker and routes unchanged. The follow-up ticket refreshes the runbook, README and selftest record inside its own scope. Ala alone approves and orders the live door swap.

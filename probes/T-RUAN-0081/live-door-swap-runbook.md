@@ -11,11 +11,12 @@ Use the fixed records below for this candidate.
 | Superseded reference | `probes/T-RUAN-0064/live-door-swap-runbook.md` |
 | Accepted T80 branch head | `0a42046246d34a9c474a826390ff2809d1a23e45` |
 | Candidate source commit | `f1d89f49bd794f6fdef232698576b004945524bb` |
-| Candidate digest | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` |
+| Candidate digest | `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` |
 | Live door digest before swap | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
 | Builder program | `cargo` through door `run --program cargo` |
 | Builder inputs | `Cargo.toml` and `Cargo.lock` in the devkit directory, `--release`, `--bin devkit-example`, `CARGO_TARGET_DIR=F:/agent_god_build/targets/office`, and `TMP` and `TEMP` at `lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/target/selftest` |
-| Candidate selftest | `346/346 held` |
+| Candidate selftest | `236/264 held, 28 refused` |
+| Candidate selftest record | `probes/T-RUAN-0091/candidate-selftest-receipt.json` |
 | Floor rows | `route-floor-badtext`, `route-floor-only-read`, `route-floor-no-table`, `route-floor-full`, `route-floor-unknown` |
 
 Every record names the artifact digest and the source commit. A branch name or a file name can point at different bytes later and is not an identity.
@@ -59,11 +60,11 @@ A marker that names an older commit is a true statement about an older build. `d
 4. Swap the candidate into the live door with the install route. Sign the claim below with both release keys and save the signed envelope as proof. Set `T` to the swap ticket stamp and run the install command.
 
 ```text
-install|F:/agent_god_build/targets/office/release/devkit-example.exe|F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe|blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a|$T
+install|F:/agent_god_build/targets/office/release/devkit-example.exe|F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe|blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d|$T
 ```
 
 ```sh
-orchestration-devkit/target/release/devkit-example.exe install --source F:/agent_god_build/targets/office/release/devkit-example.exe --target F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe --ticket "$T" --proof "$PROOF" --expect-digest blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a
+orchestration-devkit/target/release/devkit-example.exe install --source F:/agent_god_build/targets/office/release/devkit-example.exe --target F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe --ticket "$T" --proof "$PROOF" --expect-digest blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d
 ```
 
 Require `held` true and `restore_available` true. The old bytes stay in the previous file beside the live door.
