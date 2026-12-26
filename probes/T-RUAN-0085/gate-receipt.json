@@ -1,0 +1,14 @@
+{
+  "pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "gate_state": "pass",
+  "findings": 0,
+  "prose_files": 3,
+  "prose_strings": 330,
+  "gated_files": [
+    "probes/T-RUAN-0085/live-swap-readiness.md",
+    "tickets/T-RUAN-0084.md",
+    "tickets/T-RUAN-0085.md"
+  ],
+  "stdout_digest": "blake3:e7c6b8eff22fbe850ad26547f1ce3944a6de20343a08ce056262f26b1dc0b9e2",
+  "proof_digest": "edab4061895ba91d56f7aa91f228f8c1c606c7e5549fb0cfa7ee4b7af1087f27"
+}

@@ -1,0 +1,13 @@
+{
+  "token": "T-RUAN-0084 x' y",
+  "token_bytes_utf8": 16,
+  "old_command": "set -- --ticket T-RUAN-0084 x' y; shift; printf 'token_count=%s\\n' \"$#\"; printf 'token=<%s>\\n' \"$1\"",
+  "old_exit": 2,
+  "old_stdout": "",
+  "old_stderr": "/bin/sh: 1: Syntax error: Unterminated quoted string\n",
+  "new_command": "set -- --ticket 'T-RUAN-0084 x'\\'' y'; shift; printf 'token_count=%s\\n' \"$#\"; printf 'token_bytes=%s\\n' \"$(printf '%s' \"$1\" | wc -c | tr -d ' ')\"; printf 'token=<%s>\\n' \"$1\"",
+  "new_exit": 0,
+  "new_stdout": "token_count=1\ntoken_bytes=16\ntoken=<T-RUAN-0084 x' y>\n",
+  "new_stderr": "",
+  "door_script_stdout_digest": "blake3:ae49caa8bbc60e8d9fbad1689ea8582b1329c11e660a5a89c051b1ab54940c55"
+}

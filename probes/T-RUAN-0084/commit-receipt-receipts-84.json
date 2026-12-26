@@ -1,0 +1,13 @@
+{
+  "head": "ed31dd4677952a8f354e0d1eda55cbc3b2713894",
+  "branch": "ruan/t-ruan-0057-llvm-install",
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "staged": 15,
+  "message_digest": "blake3:bf3c7b5092cd21ccc2bd478e9e58f75e413305c5134d8873b86f5e2e481a1511",
+  "stdout_digest": "blake3:b3afe670a78ce8cbade1ddfbe1eb3ed9251bb510bf8cafc86b6e92f61f4ad21a",
+  "code": "commit-carried",
+  "held": true,
+  "follow_up_for": "office probe receipts",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:bf3c7b5092cd21ccc2bd478e9e58f75e413305c5134d8873b86f5e2e481a1511|T-RUAN-0084 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager"
+}

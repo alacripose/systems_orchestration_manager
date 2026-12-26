@@ -100,3 +100,5 @@ The oracle decides a FormatId hash over Hesper's input file named in the table. 
 Ruan writes this prose first. The pinned gate runs on this ticket with pin `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a`. The gate receipt lives in the probe lane.
 
 Commit and push use identity `Ruan <ruan@family>`. The branch push includes a follow-up commit for the office probe receipts. All receipts live in the probe lane.
+
+Breach row: `ruan-breach-direct-candidate-after-refusal`, office digest `blake3:cfdf2540a27011c9cf7e035c85d3e8844e18382c7c76dd485a3708869501b593`, branch digest `blake3:928bc7dbace6ad80bbda16f4fa43bc95e33ff9e774ce3b1d8fc37e76b4f5efff`.
