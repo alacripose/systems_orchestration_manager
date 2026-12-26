@@ -1,0 +1,24 @@
+{
+  "head": "9d99122493dcc8b4d148e2e8491edac000137044",
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "staged": 11,
+  "held": true,
+  "code": "commit-carried",
+  "message": "Record the signed breach row and the T-RUAN-0084 receipts so the office lane holds no receipt the branch lacks.",
+  "stdout_digest": "blake3:8bc402a79fac030f72e36d91d381ba844d6a305a7104d42e52ec6ce3f732f608",
+  "proof_digest": "ae3ec92cb72067209e191545046cc56446343397ac3e8a84d99f58da305a71d1",
+  "files": [
+    "logs/authority/2026-12-25-ruan-breach-direct-candidate-after-refusal.jsonl",
+    "probes/T-RUAN-0084/checkin-marlowe.json",
+    "probes/T-RUAN-0084/checkin-oriel.json",
+    "probes/T-RUAN-0084/commit-receipt-84.json",
+    "probes/T-RUAN-0084/commit-receipt-receipts-84.json",
+    "probes/T-RUAN-0084/push-receipt-84.json",
+    "probes/T-RUAN-0085/authority-row-receipt.json",
+    "probes/T-RUAN-0085/control-argv-count-receipt.json",
+    "probes/T-RUAN-0085/gate-receipt.json",
+    "tickets/T-RUAN-0085.md",
+    "tickets/T-RUAN-0084.md"
+  ]
+}
