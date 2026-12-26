@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0053/build/kiroku.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0053\\build\\kiroku.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "[\n  {\n    \"item_type\": \"episode\",\n    \"item_id\": \"ep-2026-12-26-hesper-private-b53661\",\n    \"score\": 0.047131,\n    \"fts_rank\": 1,\n    \"vec_rank\": null,\n    \"vec_similarity\": null,\n    \"date\": \"2026-12-26\",\n    \"title\": \"Daemon trial: Hesper private sealed note\",\n    \"snippet\": \"T-HESPER-0054 shared daemon trial: Hesper wrote a private memo with the token sealed-otter-054. This is a test record, not a family record.\",\n    \"author_agent\": \"hesper\",\n    \"perspective\": \"self\",\n    \"metadata\": {\n      \"author_agent\": \"hesper\",\n      \"category\": \"self_model\",\n      \"discreet\": false,\n      \"mood\": null,\n      \"occurred_at\": \"2026-12-26T10:51:54Z\",\n      \"people\": [],\n      \"pinned\": false,\n      \"projects\": [\n        \"systems_orchestration_manager\"\n      ],\n      \"reconstructed\": false,\n      \"significance\": \"low\",\n      \"tags\": [\n        \"kiroku-daemon-trial\",\n        \"t054\"\n      ],\n      \"thread_id\": null,\n      \"visibility\": \"private\"\n    }\n  }\n]\n",
+  "stdout_digest": "blake3:38b3d2a805eb777fe7bbcbc1870fa75cc8f0acee6cdef41f632d4692cccb9ad4",
+  "ticket": "T-HESPER-0054 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

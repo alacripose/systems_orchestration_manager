@@ -1,0 +1,45 @@
+{
+  "route": "write empty sentinel file <lane>/data/.daemon.stop, then poll process and port",
+  "pids_before": [
+    8072
+  ],
+  "elapsed_ms": 943,
+  "polls": 1,
+  "stop_file_still_exists": false,
+  "after_processes": [],
+  "after_port47731": [],
+  "after_listeners": [],
+  "after_data_lock_files": [
+    {
+      "rel": ".backup.lock",
+      "bytes": 0
+    },
+    {
+      "rel": ".daemon.lock",
+      "bytes": 0
+    },
+    {
+      "rel": ".http_token",
+      "bytes": 65
+    },
+    {
+      "rel": ".integrity_heads.lock",
+      "bytes": 0
+    },
+    {
+      "rel": ".restore.lock",
+      "bytes": 0
+    },
+    {
+      "rel": "kiroku.db-wal",
+      "bytes": 160712
+    }
+  ],
+  "data_bytes": null,
+  "firewallWindows": [],
+  "firewallKiroku": [],
+  "firewallRuleCountBefore": 886,
+  "firewallRuleCountAfter": 886,
+  "firewallWindowsBefore": [],
+  "firewallKirokuBefore": []
+}
