@@ -1,0 +1,689 @@
+// hesper-store: T-HESPER-0051 Blood port of ala_civ_bots_prototype tools/residents/src/store.mjs
+// Memory: read/adopt/save/journal/episode/commitment/closeCommitment plus itemForKind, driven by
+// shared cases with deterministic clock and uuid. Target repo read-only.
+
+namespace hesper_store
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 { end -= 1 }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 { end -= 1 }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_ch(line: str, sep: u8) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == sep {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+fn si64(s: str) -> i64 {
+    let n = s.len()
+    let i: u64 = 0
+    let neg = false
+    if i < n && s.byte(i) == 45 { neg = true; i += 1 }
+    let v: i64 = 0
+    while i < n && s.byte(i) >= 48 && s.byte(i) <= 57 {
+        v = v * 10 + (s.byte(i) - 48).to_i64()
+        i += 1
+    }
+    if neg { 0 - v } else { v }
+}
+
+fn sf64(s: str) -> f64 {
+    let n = s.len()
+    let i: u64 = 0
+    let neg = false
+    if i < n && s.byte(i) == 45 { neg = true; i += 1 }
+    let v: f64 = 0.0
+    while i < n && s.byte(i) >= 48 && s.byte(i) <= 57 {
+        v = v * 10.0 + (s.byte(i) - 48).to_f64()
+        i += 1
+    }
+    if i < n && s.byte(i) == 46 {
+        i += 1
+        let scale: f64 = 0.1
+        while i < n && s.byte(i) >= 48 && s.byte(i) <= 57 {
+            v = v + (s.byte(i) - 48).to_f64() * scale
+            scale = scale * 0.1
+            i += 1
+        }
+    }
+    if neg { 0.0 - v } else { v }
+}
+
+fn fmt_num(v: f64) -> str {
+    if v != v { return "NaN" }
+    if v == 0.0 { return "0" }
+    let iv = v.to_i64()
+    if iv.to_f64() == v { return "${iv}" }
+    "${v}"
+}
+
+fn lower_ascii(s: str) -> str {
+    let out = Vec.new<u8>()
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c >= 65 && c <= 90 { out.push(c + 32) } else { out.push(c) }
+    }
+    std.bytes.Bytes.from_vec(out).into_str_lossy()
+}
+
+fn js_str(s: str) -> str {
+    let out = "\""
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c == 34 {
+            out.push("\\\"")
+        } else if c == 92 {
+            out.push("\\\\")
+        } else if c == 10 {
+            out.push("\\n")
+        } else if c == 13 {
+            out.push("\\r")
+        } else if c == 9 {
+            out.push("\\t")
+        } else if c == 8 {
+            out.push("\\b")
+        } else if c == 12 {
+            out.push("\\f")
+        } else if c < 32 {
+            let hex = "0123456789abcdef"
+            let hi = (c / 16).to_u64()
+            let lo = (c % 16).to_u64()
+            out.push("\\u00")
+            out.push(hex[hi..hi + 1].clone())
+            out.push(hex[lo..lo + 1].clone())
+        } else {
+            out.push(s[i..i + 1].clone())
+        }
+    }
+    out.push("\"")
+    out
+}
+
+// JSON helpers over std.json.Value
+fn jget(v: std.json.Value, key: str) -> std.json.Value {
+    let r = try { v.get(key.clone())? } catch { _ => std.json.Value.Null }
+    r
+}
+
+fn jstr(v: std.json.Value) -> str {
+    v.as_str() ?? ""
+}
+
+fn jhas(v: std.json.Value) -> bool {
+    !v.is_null()
+}
+
+fn ji64(v: std.json.Value) -> i64 {
+    let n = v.as_i64() ?? 0
+    n
+}
+
+fn jnum(v: std.json.Value) -> f64 {
+    v.as_f64() ?? 0.0
+}
+
+fn jarr_get(v: std.json.Value, i: u64) -> std.json.Value {
+    let r = try { v.at(i)? } catch { _ => std.json.Value.Null }
+    r
+}
+
+fn jlen(v: std.json.Value) -> u64 {
+    if v.is_array() { v.len() } else { 0 }
+}
+
+struct OptStr { has: bool, val: str }
+struct OptNum { has: bool, x: f64, y: f64, z: f64 }
+struct OptAdopt { has: bool, source: str, c_has: bool, commitment: str, from: str }
+struct OptCommit { has: bool, id: str, item_id: i64, item_name: str, count: i64, r_has: bool, recipient: str, due_tick: i64, source: str }
+struct Ep { tick: i64, kind: str, text: str }
+
+struct Mind {
+    schema: i64
+    name: str
+    agent: OptStr
+    home: OptNum
+    born: i64
+    adopted: OptAdopt
+    decisions: i64
+    completed: i64
+    failed: i64
+    fatigue: i64
+    comm: OptCommit
+    episodes: Vec<Ep>
+}
+
+struct McItem { key: str, id: i64, name: str }
+struct Commitment {
+    cid: str
+    agent: str
+    name: str
+    kind: str
+    count: i64
+    due_tick: i64
+    source: str
+    opened_tick: i64
+    state: str
+}
+struct HomeBase { name: str, owner: str, x: f64, y: f64, z: f64 }
+
+struct Case {
+    id: str
+    kind: str
+    name: str
+    now: str
+    uuid: str
+    mc: Vec<McItem>
+    ops: Vec<str>
+}
+
+fn none_str() -> OptStr { OptStr { has: false, val: "" } }
+fn none_num() -> OptNum { OptNum { has: false, x: 0.0, y: 0.0, z: 0.0 } }
+fn none_adopt() -> OptAdopt { OptAdopt { has: false, source: "", c_has: false, commitment: "", from: "" } }
+fn none_commit() -> OptCommit { OptCommit { has: false, id: "", item_id: 0, item_name: "", count: 0, r_has: false, recipient: "", due_tick: 0, source: "" } }
+
+fn default_mind(name: str) -> Mind {
+    Mind {
+        schema: 1, name: name.clone(), agent: none_str(), home: none_num(), born: 0, adopted: none_adopt(),
+        decisions: 0, completed: 0, failed: 0, fatigue: 0, comm: none_commit(), episodes: Vec.new<Ep>()
+    }
+}
+
+fn read_episodes(v: std.json.Value) -> Vec<Ep> {
+    let out = Vec.new<Ep>()
+    let n = jlen(v)
+    for i in 0..n {
+        let e = jarr_get(v, i)
+        out.push(Ep { tick: ji64(jget(e, "tick")), kind: jstr(jget(e, "kind")), text: jstr(jget(e, "text")) })
+    }
+    out
+}
+
+fn parse_mind(text: str, name: str) -> Mind {
+    let v = try { std.json.Value.parse(text.clone())? } catch { std.json.Bad { .. } => std.json.Value.Null }
+    let m = default_mind(name.clone())
+    m.schema = ji64(jget(v, "schema"))
+    m.name = jstr(jget(v, "name"))
+    let ag = jget(v, "agentId")
+    if jhas(ag) { m.agent = OptStr { has: true, val: jstr(ag) } }
+    let home = jget(v, "home")
+    if jhas(home) {
+        m.home = OptNum { has: true, x: jnum(jget(home, "x")), y: jnum(jget(home, "y")), z: jnum(jget(home, "z")) }
+    }
+    m.born = ji64(jget(v, "bornTick"))
+    let ad = jget(v, "adopted")
+    if jhas(ad) {
+        let cc = jget(ad, "commitment")
+        m.adopted = OptAdopt { has: true, source: jstr(jget(ad, "source")), c_has: jhas(cc), commitment: jstr(cc), from: jstr(jget(ad, "from")) }
+    }
+    let stats = jget(v, "stats")
+    m.decisions = ji64(jget(stats, "decisions"))
+    m.completed = ji64(jget(stats, "completed"))
+    m.failed = ji64(jget(stats, "failed"))
+    m.fatigue = ji64(jget(v, "fatigue"))
+    let cm = jget(v, "commitment")
+    if jhas(cm) {
+        let rec = jget(cm, "recipient")
+        m.comm = OptCommit {
+            has: true, id: jstr(jget(cm, "id")), item_id: ji64(jget(cm, "itemId")), item_name: jstr(jget(cm, "itemName")),
+            count: ji64(jget(cm, "count")), r_has: jhas(rec), recipient: jstr(rec), due_tick: ji64(jget(cm, "dueTick")), source: jstr(jget(cm, "source"))
+        }
+    }
+    m.episodes = read_episodes(jget(v, "episodes"))
+    m
+}
+
+fn commit_json(c: OptCommit) -> str {
+    let out = "{\n"
+    out.push("    \"id\": ${js_str(c.id.clone())},\n")
+    out.push("    \"itemId\": ${c.item_id},\n")
+    out.push("    \"itemName\": ${js_str(c.item_name.clone())},\n")
+    out.push("    \"count\": ${c.count},\n")
+    if c.r_has {
+        out.push("    \"recipient\": ${js_str(c.recipient.clone())},\n")
+    } else {
+        out.push("    \"recipient\": null,\n")
+    }
+    out.push("    \"dueTick\": ${c.due_tick},\n")
+    out.push("    \"source\": ${js_str(c.source.clone())}\n")
+    out.push("  }")
+    out
+}
+
+fn commit_compact(c: OptCommit) -> str {
+    let out = "{\"id\":${js_str(c.id.clone())},\"itemId\":${c.item_id},\"itemName\":${js_str(c.item_name.clone())},\"count\":${c.count},\"recipient\":"
+    if c.r_has { out.push(js_str(c.recipient.clone())) } else { out.push("null") }
+    out.push(",\"dueTick\":${c.due_tick},\"source\":${js_str(c.source.clone())}}")
+    out
+}
+
+// JSON.stringify(data, null, 2) with the module's field order.
+fn mind_text(m: Mind) -> str {
+    let out = "{\n"
+    out.push("  \"schema\": ${m.schema},\n")
+    out.push("  \"name\": ${js_str(m.name.clone())},\n")
+    if m.agent.has {
+        out.push("  \"agentId\": ${js_str(m.agent.val.clone())},\n")
+    } else {
+        out.push("  \"agentId\": null,\n")
+    }
+    if m.home.has {
+        out.push("  \"home\": {\n    \"x\": ${fmt_num(m.home.x)},\n    \"y\": ${fmt_num(m.home.y)},\n    \"z\": ${fmt_num(m.home.z)}\n  },\n")
+    } else {
+        out.push("  \"home\": null,\n")
+    }
+    out.push("  \"bornTick\": ${m.born},\n")
+    if m.adopted.has {
+        out.push("  \"adopted\": {\n")
+        out.push("    \"source\": ${js_str(m.adopted.source.clone())},\n")
+        if m.adopted.c_has {
+            out.push("    \"commitment\": ${js_str(m.adopted.commitment.clone())},\n")
+        } else {
+            out.push("    \"commitment\": null,\n")
+        }
+        out.push("    \"from\": ${js_str(m.adopted.from.clone())}\n")
+        out.push("  },\n")
+    } else {
+        out.push("  \"adopted\": null,\n")
+    }
+    out.push("  \"stats\": {\n    \"decisions\": ${m.decisions},\n    \"completed\": ${m.completed},\n    \"failed\": ${m.failed}\n  },\n")
+    out.push("  \"fatigue\": ${m.fatigue},\n")
+    if m.comm.has {
+        out.push("  \"commitment\": ${commit_json(m.comm)},\n")
+    } else {
+        out.push("  \"commitment\": null,\n")
+    }
+    out.push("  \"seen\": {},\n")
+    out.push("  \"failures\": {},\n")
+    if m.episodes.len() == 0 {
+        out.push("  \"episodes\": [],\n")
+    } else {
+        out.push("  \"episodes\": [\n")
+        for i in 0..m.episodes.len() {
+            let e = m.episodes[i]
+            out.push("    {\n      \"tick\": ${e.tick},\n      \"kind\": ${js_str(e.kind.clone())},\n      \"text\": ${js_str(e.text.clone())}\n    }")
+            if i + 1 < m.episodes.len() { out.push(",\n") } else { out.push("\n") }
+        }
+        out.push("  ],\n")
+    }
+    out.push("  \"lastFrame\": null\n")
+    out.push("}")
+    out
+}
+
+fn exists(path: str) -> bool needs { std.sys.Fs } {
+    let r = try { std.sys.Fs.exists(path.clone())? } catch { _ => false }
+    r
+}
+
+fn read_ok(path: str) -> str needs { std.sys.Fs } {
+    let r = try { std.sys.Fs.read_text(path.clone())? } catch { _ => "" }
+    r
+}
+
+fn parse_json_opt(path: str) -> std.json.Value needs { std.sys.Fs } {
+    let got = try {
+        let text = std.sys.Fs.read_text(path.clone())?
+        std.json.Value.parse(text)?
+    } catch { _ => std.json.Value.Null }
+    got
+}
+
+fn write_all_now(path: str, text: str) needs { std.sys.Fs } {
+    let r = try { std.sys.write_text(path.clone(), text.clone())? } catch { _ => () }
+    r
+}
+
+fn make_dirs(path: str) needs { std.sys.Fs } {
+    let r = try { std.sys.Fs.make_dir_all(path.clone())? } catch { _ => () }
+    r
+}
+
+struct Loc { dir: str, file: str, journal: str, root: str }
+
+fn loc_of(base: str, c: Case) -> Loc {
+    let root = "${base}/${c.id}"
+    let dir = "${root}/run/residents/${lower_ascii(c.name.clone())}"
+    Loc { dir: dir.clone(), file: "${dir}/mind.json", journal: "${dir}/journal.jsonl", root: root }
+}
+
+fn save_mind(l: Loc, m: Mind) needs { std.sys.Fs } {
+    make_dirs(l.dir.clone())
+    let tmp = "${l.file}.tmp"
+    write_all_now(tmp.clone(), mind_text(m))
+    let r = try { std.sys.Fs.rename(tmp.clone(), l.file.clone())? } catch { _ => () }
+    r
+}
+
+fn journal_line(l: Loc, row: str) needs { std.sys.Fs } {
+    make_dirs(l.dir.clone())
+    let old = ""
+    if exists(l.journal.clone()) {
+        old = read_ok(l.journal.clone())
+    }
+    write_all_now(l.journal.clone(), "${old}${row}\n")
+}
+
+fn journal_episode(l: Loc, now: str, kind: str, text: str, tick: i64) needs { std.sys.Fs } {
+    let row = "{\"at\":${js_str(now.clone())},\"kind\":\"episode\",\"episode\":${js_str(kind.clone())},\"text\":${js_str(text.clone())},\"tick\":${tick}}"
+    journal_line(l, row)
+}
+
+fn journal_commit(l: Loc, now: str, c: OptCommit) needs { std.sys.Fs } {
+    let row = "{\"at\":${js_str(now.clone())},\"kind\":\"commitment\",\"commitment\":${commit_compact(c)}}"
+    journal_line(l, row)
+}
+
+fn journal_closed(l: Loc, now: str, c: OptCommit, why: str) needs { std.sys.Fs } {
+    let row = "{\"at\":${js_str(now.clone())},\"kind\":\"commitment-closed\",\"commitment\":${commit_compact(c)},\"why\":${js_str(why.clone())}}"
+    journal_line(l, row)
+}
+
+fn item_for_kind(kind: str, mc: Vec<McItem>) -> OptStr {
+    let want = ""
+    if kind == "LOGS" { want = "oak_log" }
+    else if kind == "PLANKS" { want = "oak_planks" }
+    else if kind == "STONE" { want = "cobblestone" }
+    else if kind == "BREAD" { want = "bread" }
+    else if kind == "APPLE" { want = "apple" }
+    else if kind == "DIRT" { want = "dirt" }
+    if want.len() == 0 {
+        return OptStr { has: false, val: "" }
+    }
+    for i in 0..mc.len() {
+        if mc[i].key == want {
+            return OptStr { has: true, val: "${mc[i].id}|${mc[i].name}" }
+        }
+    }
+    OptStr { has: false, val: "" }
+}
+
+fn get_commitments(work: std.json.Value) -> Vec<Commitment> {
+    let out = Vec.new<Commitment>()
+    let arr = jget(work, "commitments")
+    let n = jlen(arr)
+    for i in 0..n {
+        let r = jarr_get(arr, i)
+        out.push(Commitment {
+            cid: jstr(jget(r, "commitment_id")), agent: jstr(jget(r, "agent_id")), name: jstr(jget(r, "name")),
+            kind: jstr(jget(r, "kind")), count: ji64(jget(r, "count")), due_tick: ji64(jget(r, "due_tick")),
+            source: jstr(jget(r, "source")), opened_tick: ji64(jget(r, "opened_tick")), state: jstr(jget(r, "state"))
+        })
+    }
+    out
+}
+
+fn get_homebases(domain: std.json.Value) -> Vec<HomeBase> {
+    let out = Vec.new<HomeBase>()
+    let arr = jget(domain, "homebases")
+    let n = jlen(arr)
+    for i in 0..n {
+        let r = jarr_get(arr, i)
+        out.push(HomeBase {
+            name: jstr(jget(r, "name")), owner: jstr(jget(r, "owner_agent_id")),
+            x: jnum(jget(r, "x")), y: jnum(jget(r, "y")), z: jnum(jget(r, "z"))
+        })
+    }
+    out
+}
+
+// returns THROW message or empty
+fn run_ops(base: str, c: Case) -> str needs { std.sys.Fs } {
+    let l = loc_of(base.clone(), c.clone())
+    let m = default_mind(c.name.clone())
+    if exists(l.file.clone()) {
+        let text = read_ok(l.file.clone())
+        let got = try {
+            let v = std.json.Value.parse(text)?
+            let ok = true
+            ok = true
+            // parsed; convert below
+            v
+        } catch { _ => std.json.Value.Null }
+        if got.is_null() {
+            let off = base.len() + 1 + c.id.len()
+            let shown = "<ROOT>${l.file[off..l.file.len()].clone()}"
+            return "mind ${shown} is unreadable: json parse failed"
+        }
+        m = parse_mind(read_ok(l.file.clone()), c.name.clone())
+    }
+    for oi in 0..c.ops.len() {
+        let op = c.ops[oi].clone()
+        if op.len() >= 3 && op[0..3] == "OP " {
+            let p = split_ch(op[3..op.len()].clone(), 124)
+            let what = p[0].clone()
+            if what == "ADOPT" {
+                if !m.agent.has {
+                    let work = parse_json_opt("${l.root}/run/world/ensouled/work.json")
+                    let domain = parse_json_opt("${l.root}/run/world/ensouled/domain.json")
+                    let cs = Vec.new<Commitment>()
+                    let all = get_commitments(work)
+                    let low_name = lower_ascii(c.name.clone())
+                    for i in 0..all.len() {
+                        if lower_ascii(all[i].name.clone()) == low_name {
+                            cs.push(all[i].clone())
+                        }
+                    }
+                    // stable sort by opened_tick asc
+                    let n = cs.len()
+                    if n > 1 {
+                        for i in 1..n {
+                            let key = Commitment { cid: cs[i].cid.clone(), agent: cs[i].agent.clone(), name: cs[i].name.clone(), kind: cs[i].kind.clone(), count: cs[i].count, due_tick: cs[i].due_tick, source: cs[i].source.clone(), opened_tick: cs[i].opened_tick, state: cs[i].state.clone() }
+                            let j = i
+                            while j > 0 && cs[j - 1].opened_tick > key.opened_tick {
+                                cs[j] = Commitment { cid: cs[j - 1].cid.clone(), agent: cs[j - 1].agent.clone(), name: cs[j - 1].name.clone(), kind: cs[j - 1].kind.clone(), count: cs[j - 1].count, due_tick: cs[j - 1].due_tick, source: cs[j - 1].source.clone(), opened_tick: cs[j - 1].opened_tick, state: cs[j - 1].state.clone() }
+                                j -= 1
+                            }
+                            cs[j] = key
+                        }
+                    }
+                    let has_latest = false
+                    let latest_agent = none_str()
+                    let latest_cid = none_str()
+                    if cs.len() > 0 {
+                        has_latest = true
+                        let last = cs[cs.len() - 1]
+                        if last.agent.len() > 0 {
+                            latest_agent = OptStr { has: true, val: last.agent.clone() }
+                        }
+                        if last.cid.len() > 0 {
+                            latest_cid = OptStr { has: true, val: last.cid.clone() }
+                        }
+                    }
+                    let aid = latest_agent.clone()
+                    if !aid.has {
+                        aid = OptStr { has: true, val: "agent:${c.uuid}" }
+                    }
+                    m.agent = aid.clone()
+                    // base: owner match first, else name lower match
+                    let hbs = get_homebases(domain)
+                    let base_i: i64 = -1
+                    if latest_agent.has {
+                        for i in 0..hbs.len() {
+                            if base_i < 0 && hbs[i].owner == latest_agent.val {
+                                base_i = i.to_i64()
+                            }
+                        }
+                    }
+                    if base_i < 0 {
+                        for i in 0..hbs.len() {
+                            if base_i < 0 && lower_ascii(hbs[i].name.clone()) == low_name {
+                                base_i = i.to_i64()
+                            }
+                        }
+                    }
+                    if base_i >= 0 {
+                        let b = hbs[base_i.to_u64()]
+                        m.home = OptNum { has: true, x: b.x, y: b.y, z: b.z }
+                    } else {
+                        m.home = none_num()
+                    }
+                    if has_latest {
+                        m.adopted = OptAdopt { has: true, source: "run/world/ensouled/work.json".clone(), c_has: latest_cid.has, commitment: latest_cid.val.clone(), from: "jvm".clone() }
+                    } else {
+                        m.adopted = OptAdopt { has: true, source: "minted".clone(), c_has: false, commitment: "", from: "external".clone() }
+                    }
+                    let open_i: i64 = -1
+                    for i in 0..cs.len() {
+                        if cs[i].state == "OPEN" {
+                            open_i = i.to_i64()
+                        }
+                    }
+                    if open_i >= 0 {
+                        let opn = cs[open_i.to_u64()]
+                        let it = item_for_kind(opn.kind.clone(), c.mc.clone())
+                        if it.has {
+                            let fi = split_ch(it.val.clone(), 124)
+                            m.comm = OptCommit {
+                                has: true, id: opn.cid.clone(), item_id: si64(fi[0].clone()), item_name: fi[1].clone(),
+                                count: opn.count, r_has: false, recipient: "", due_tick: opn.due_tick, source: opn.source.clone()
+                            }
+                        }
+                    }
+                    save_mind(l.clone(), m.clone())
+                }
+            } else if what == "EPISODE" {
+                let tick = si64(p[3].clone())
+                m.episodes.push(Ep { tick: tick, kind: p[1].clone(), text: p[2].clone() })
+                if m.episodes.len() > 240 {
+                    let drop_n = m.episodes.len() - 240
+                    let kept = Vec.new<Ep>()
+                    for i in 0..m.episodes.len() {
+                        if i >= drop_n {
+                            kept.push(Ep { tick: m.episodes[i].tick, kind: m.episodes[i].kind.clone(), text: m.episodes[i].text.clone() })
+                        }
+                    }
+                    m.episodes = kept
+                }
+                journal_episode(l.clone(), c.now.clone(), p[1].clone(), p[2].clone(), tick)
+            } else if what == "COMMIT" {
+                let nc = OptCommit {
+                    has: true, id: p[1].clone(), item_id: si64(p[2].clone()), item_name: p[3].clone(),
+                    count: si64(p[4].clone()), r_has: p[5] != "-", recipient: if p[5] == "-" { "".clone() } else { p[5].clone() },
+                    due_tick: si64(p[6].clone()), source: p[7].clone()
+                }
+                m.comm = nc.clone()
+                journal_commit(l.clone(), c.now.clone(), nc.clone())
+                save_mind(l.clone(), m.clone())
+            } else if what == "CLOSE" {
+                if m.comm.has {
+                    let old = m.comm.clone()
+                    journal_closed(l.clone(), c.now.clone(), old, p[1].clone())
+                    m.comm = none_commit()
+                    save_mind(l.clone(), m.clone())
+                }
+            }
+        }
+    }
+    ""
+}
+
+fn empty_case() -> Case {
+    Case { id: "".clone(), kind: "".clone(), name: "".clone(), now: "".clone(), uuid: "".clone(), mc: Vec.new<McItem>(), ops: Vec.new<str>() }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 2 {
+        std.sys.Stdio.eprintln("usage: hesper-store <base-dir> <cases-file>")
+        return 2
+    }
+    let base = args[0].clone()
+    let text = std.sys.Fs.read_text(args[1].clone())?
+    let out = ""
+    let c = empty_case()
+    let active = false
+    let first = true
+    for line in lines_of(text) {
+        if line.len() == 0 { continue }
+        if line.len() > 5 && line[0..5] == "CASE " {
+            if active && !first { out.push("\n") }
+            first = false
+            c = empty_case()
+            active = true
+            let cp = split_ch(line[5..line.len()].clone(), 124)
+            c.id = cp[0].clone()
+            c.kind = cp[1].clone()
+            continue
+        }
+        let sp: i64 = -1
+        for i in 0..line.len() {
+            if line.byte(i) == 32 { sp = i.to_i64(); break }
+        }
+        let tag = if sp < 0 { line.clone() } else { line[0..sp.to_u64()].clone() }
+        let rest = if sp < 0 { "" } else { line[(sp.to_u64() + 1)..line.len()].clone() }
+        if tag == "NAME" {
+            c.name = rest.clone()
+        } else if tag == "NOW" {
+            c.now = rest.clone()
+        } else if tag == "UUID" {
+            c.uuid = rest.clone()
+        } else if tag == "MC" {
+            let f = split_ch(rest.clone(), 124)
+            c.mc.push(McItem { key: f[0].clone(), id: si64(f[1].clone()), name: f[2].clone() })
+        } else if tag == "OP" {
+            c.ops.push(rest.clone())
+        }
+    }
+    // process cases sequentially: re-parse from cases_text using a second pass
+    let cases = Vec.new<Case>()
+    for line in lines_of(std.sys.Fs.read_text(args[1].clone())?) {
+        if line.len() == 0 { continue }
+        if line.len() > 5 && line[0..5] == "CASE " {
+            cases.push(empty_case())
+            let cp = split_ch(line[5..line.len()].clone(), 124)
+            let idx = cases.len() - 1
+            cases[idx].id = cp[0].clone()
+            cases[idx].kind = cp[1].clone()
+            continue
+        }
+        if cases.len() == 0 { continue }
+        let idx = cases.len() - 1
+        let sp: i64 = -1
+        for i in 0..line.len() {
+            if line.byte(i) == 32 { sp = i.to_i64(); break }
+        }
+        let tag = if sp < 0 { line.clone() } else { line[0..sp.to_u64()].clone() }
+        let rest = if sp < 0 { "" } else { line[(sp.to_u64() + 1)..line.len()].clone() }
+        if tag == "NAME" { cases[idx].name = rest.clone() }
+        else if tag == "NOW" { cases[idx].now = rest.clone() }
+        else if tag == "UUID" { cases[idx].uuid = rest.clone() }
+        else if tag == "MC" {
+            let f = split_ch(rest.clone(), 124)
+            cases[idx].mc.push(McItem { key: f[0].clone(), id: si64(f[1].clone()), name: f[2].clone() })
+        } else if tag == "OP" { cases[idx].ops.push("OP ${rest.clone()}") }
+    }
+    for i in 0..cases.len() {
+        let c = cases[i]
+        let err = run_ops(base.clone(), c.clone())
+        if i > 0 { out.push("\n") }
+        if err.len() > 0 {
+            out.push("${c.id}\t${c.kind}\tTHROW\t${err}")
+        } else {
+            out.push("${c.id}\t${c.kind}\tOK")
+        }
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

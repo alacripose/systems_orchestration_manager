@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 39,
+  "files_walked": 1,
+  "prose_strings": 8,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "Opened through door first: tickets/T-HESPER-0051.md opening digest bla"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 4,
+      "rule": "passive-voice",
+      "text": "is recorded"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 4,
+      "rule": "sentence-budget 25",
+      "text": "Registers read: contract blake3:ac4a8497980eeeb4cd2729784f65b8a3853363"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0051"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "42922"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 22",
+      "text": "T-HESPER-0049 ticket got one pointer line through a signed door write "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "0050"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "Own collision row recorded through door first: probes/T-HESPER-0051/br"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 8,
+      "rule": "no-meta",
+      "text": "This section"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 27",
+      "text": "Two shell heredocs wrote lane files contrary to the no-heredoc rule; o"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "0051"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "store.mjs digest blake3:0a7eea6ef2fe43e06230dbbdb0df710a41476bb9c3f8d3"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 23",
+      "text": "store.mjs digest blake3:0a7eea6ef2fe43e06230dbbdb0df710a41476bb9c3f8d3"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 27",
+      "text": "Oracle ran unmodified module bytes in lane sandbox on WSL carrier (PRE"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 22",
+      "text": "cases.txt blake3:07f9cc18afa5da5393d284ce5a534c61fe5b9534ad72890b6681d"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 10,
+      "rule": "paragraph-budget 4",
+      "text": "store.mjs digest blake3:0a7eea6ef2fe43e06230dbbdb0df710a41476bb9c3f8d3"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 10,
+      "rule": "read-aloud: symbol",
+      "text": "= _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 10,
+      "rule": "number-unsourced",
+      "text": "4560"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Run: status rows 21, 19 exact (R 6/6, F 13/13, B 2/2); refusal message"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0051/t0008-section.md",
+      "line": 12,
+      "rule": "sentence-budget 27",
+      "text": "Run: status rows 21, 19 exact (R 6/6, F 13/13, B 2/2); refusal message"
+    }
+  ]
+}
