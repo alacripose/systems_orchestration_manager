@@ -1,0 +1,100 @@
+{
+  "launch_shape": {
+    "exe": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+    "args": [
+      "mcp"
+    ],
+    "config_env_keys": [
+      "KIROKU_DATA_DIR",
+      "KIROKU_AGENT_ID",
+      "KIROKU_BRIEF_BUDGET"
+    ],
+    "config_env": {
+      "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+      "KIROKU_AGENT_ID": "hesper",
+      "KIROKU_BRIEF_BUDGET": "8192"
+    },
+    "isolation_env_keys": [
+      "HOME",
+      "USERPROFILE",
+      "LOCALAPPDATA",
+      "APPDATA",
+      "TMP",
+      "TEMP",
+      "TMPDIR"
+    ],
+    "isolation_env": {
+      "HOME": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0064/envhome",
+      "USERPROFILE": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0064/envhome",
+      "LOCALAPPDATA": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0064/envhome/AppData/Local",
+      "APPDATA": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0064/envhome/AppData/Roaming",
+      "TMP": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0064/envscratch",
+      "TEMP": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0064/envscratch",
+      "TMPDIR": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0064/envscratch"
+    },
+    "cwd": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0064",
+    "command_absolute": true,
+    "note": "process env is ambient + isolation + exact three config values; the three launch values equal the live settings file env"
+  },
+  "started_utc": "2026-12-26T21:24:18.928Z",
+  "log": [
+    {
+      "tool": "kiroku_search",
+      "args": {
+        "query": "live-hesper-amber-063",
+        "agent_id": "hesper",
+        "mode": "fts",
+        "limit": 5
+      },
+      "ok": true,
+      "error": null,
+      "isError": false,
+      "text": "{\"author_filter\":null,\"caller_agent\":\"hesper\",\"category_filter\":null,\"count\":1,\"hits\":[{\"author_agent\":\"hesper\",\"date\":\"2026-12-26\",\"fts_rank\":1,\"item_id\":\"ep-2026-12-26-hesper-private-192fe8\",\"item_type\":\"episode\",\"metadata\":{\"author_agent\":\"hesper\",\"category\":\"self_model\",\"discreet\":false,\"mood\":null,\"occurred_at\":\"2026-12-26T13:20:51Z\",\"people\":[],\"pinned\":false,\"projects\":[\"systems_orchestration_manager\"],\"reconstructed\":false,\"significance\":\"low\",\"tags\":[\"kiroku-t063\",\"data-live\"],\"thread_id\":null,\"visibility\":\"private\"},\"perspective\":\"self\",\"score\":0.047131,\"snippet\":\"T-HESPER-0063 data-live launch test. Hesper private note. Text: The amber feather waits beside the quiet door. Token live-hesper-amber-063. Not a real family record.\",\"title\":\"T063 live Hesper note: amber\",\"vec_rank\":null,\"vec_similarity\":null}],\"mode\":\"fts\",\"query\":\"live-hesper-amber-063\",\"thread_kind_filter\":null}",
+      "jsonrpc_id": 3
+    }
+  ],
+  "assertions": {
+    "initialize_server_name_kiroku": true,
+    "initialize_version_1_4_12": true,
+    "tools_count_11": true,
+    "search_ok": true,
+    "search_finds_hesper_fixture": true
+  },
+  "failure": null,
+  "initialize": {
+    "serverInfo": {
+      "name": "kiroku",
+      "version": "1.4.12"
+    },
+    "protocolVersion": "2024-11-05",
+    "capabilities": {
+      "tools": {
+        "listChanged": false
+      }
+    }
+  },
+  "tools_list": {
+    "count": 11,
+    "names": [
+      "kiroku_boot",
+      "kiroku_timeline",
+      "kiroku_search",
+      "kiroku_read",
+      "kiroku_record",
+      "kiroku_fact_set",
+      "kiroku_consolidate",
+      "kiroku_core_update",
+      "kiroku_amend",
+      "kiroku_agents",
+      "kiroku_pending"
+    ]
+  },
+  "search_result": "{\"author_filter\":null,\"caller_agent\":\"hesper\",\"category_filter\":null,\"count\":1,\"hits\":[{\"author_agent\":\"hesper\",\"date\":\"2026-12-26\",\"fts_rank\":1,\"item_id\":\"ep-2026-12-26-hesper-private-192fe8\",\"item_type\":\"episode\",\"metadata\":{\"author_agent\":\"hesper\",\"category\":\"self_model\",\"discreet\":false,\"mood\":null,\"occurred_at\":\"2026-12-26T13:20:51Z\",\"people\":[],\"pinned\":false,\"projects\":[\"systems_orchestration_manager\"],\"reconstructed\":false,\"significance\":\"low\",\"tags\":[\"kiroku-t063\",\"data-live\"],\"thread_id\":null,\"visibility\":\"private\"},\"perspective\":\"self\",\"score\":0.047131,\"snippet\":\"T-HESPER-0063 data-live launch test. Hesper private note. Text: The amber feather waits beside the quiet door. Token live-hesper-amber-063. Not a real family record.\",\"title\":\"T063 live Hesper note: amber\",\"vec_rank\":null,\"vec_similarity\":null}],\"mode\":\"fts\",\"query\":\"live-hesper-amber-063\",\"thread_kind_filter\":null}",
+  "ended_utc": "2026-12-26T21:24:19.930Z",
+  "stderr": "",
+  "child_exit": {
+    "code": 0,
+    "signal": null,
+    "ended_after_close_utc": "2026-12-26T21:24:22.935Z"
+  }
+}
