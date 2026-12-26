@@ -1,0 +1,6 @@
+{
+  "detail": "The system cannot find the path specified. (os error 3)",
+  "held": false,
+  "path": "F:\\Documents\\systems_orchestration_manager\\run\\world\\ensouled\\domain.json",
+  "refusal": "read-failed"
+}

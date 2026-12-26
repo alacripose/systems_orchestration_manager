@@ -1,0 +1,10 @@
+{
+  "bytes": 355,
+  "content": "{\n  \"name\": \"ensouled-resident\",\n  \"private\": true,\n  \"version\": \"0.1.0\",\n  \"description\": \"A non-JVM resident: perception, needs, work and speech for a network bot.\",\n  \"type\": \"module\",\n  \"dependencies\": {\n    \"mineflayer\": \"^4.20.1\",\n    \"mineflayer-collectblock\": \"^1.6.0\",\n    \"mineflayer-pathfinder\": \"^2.4.5\",\n    \"mineflayer-tool\": \"^1.2.0\"\n  }\n}\n",
+  "digest": "blake3:e4b9a0dc86a4b1f25a5d56b8edc9135dc2690095154b28b55ec61a090edf8349",
+  "held": true,
+  "lines": 13,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\residents\\package.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0052 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}
