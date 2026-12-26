@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 218,
+  "files_walked": 1,
+  "prose_strings": 96,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 9,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0062 at 2f94fd11. Init"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "passive-voice",
+      "text": "be restarted"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "sentence-budget 28",
+      "text": "Read live settings through door and confirm one mcpServers.kiroku entr"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "sentence-budget 26",
+      "text": "Read exact command and env from the file, then start kiroku through th"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "sentence-budget 42",
+      "text": "Prove full round trip through that launch shape: write one note under "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "sentence-budget 23",
+      "text": "Stop cleanly with sentinel and record stop time; prove no kiroku proce"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "sentence-budget 19",
+      "text": "Prove data survives stop: read notes back after fresh start, with dige"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "sentence-budget 25",
+      "text": "Do other-entry survival test on lane copy: add one dummy server entry "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "sentence-budget 25",
+      "text": "Write one short section for Ala: exact steps to turn setting off, exac"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "sentence-budget 57",
+      "text": "Rules: stdio server proved by initialize, tools/list, one tools/call o"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "sentence-budget 19",
+      "text": "Record ask row for Ala with exact IDE check steps; open later ticket r"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "paragraph-budget 18",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0062 at 2f94fd11. Init"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 10,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "verify live settings; initialize data-live FTS-only; prove stdio launc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 12,
+      "rule": "sentence-budget 43",
+      "text": "verify live settings; initialize data-live FTS-only; prove stdio launc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 13,
+      "rule": "no-semicolon",
+      "text": "\\code; lane \\code; data dir \\code; backup copy \\code; tree \\code throu"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0063/report.md",
+      "line": 13,
+      "rule": "sentence-budget 31",
+      "text": "\\code; lane \\code; data dir \\code; backup copy \\code; tree \\code throu"
+    }
+  ]
+}
