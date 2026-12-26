@@ -1,0 +1,1 @@
+write|F:\Documents\systems_orchestration_manager\lives\hesper\tree\probes\T-HESPER-0049\read-contract.json|blake3:bc2fb00a8b0ed681f3d5746a50b4788787f560c5901abf3ac8040b8069871710|T-HESPER-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager

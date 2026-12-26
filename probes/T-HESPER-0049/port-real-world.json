@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-corpus.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-corpus.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "1\tcount\tR\t2451\n2\tattests\tR\ttrue\n3\tprefer\tR\ttake:2708\n4\tpair\tR\tRECORD|Fact|HOLDS|66689\n5\tprocedure\tR\tEXECUTE|Procedure|DO|14\n6\ttokens\tR\ttake,the,stone\n7\tsalience\tR\t9.559611771016192\n8\tunattested\tR\tqwertyuiop\n9\tclassify\tR\ttask1|RECORD|Fact|HOLDS|the stone is here\n10\tcompose\tR\tr1: RECORD [the stone is here]\n",
+  "stdout_digest": "blake3:9041c1bfc7c100754352f478f2c7cc4c90e7b6e5cd24a9e7bce6b39adb3648cd",
+  "ticket": "T-HESPER-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

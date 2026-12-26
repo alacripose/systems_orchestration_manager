@@ -1,0 +1,6 @@
+# fixture cues for T-HESPER-0049
+EXECUTE	cue1	1.5
+EXECUTE	cue2	abc
+RECORD	cue1
+WAIT	cue3	-2.5
+bad
