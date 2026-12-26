@@ -3978,6 +3978,7 @@ fn main() {
             let mut ticket = String::new();
             let mut key_a_path = String::new();
             let mut key_b_path = String::new();
+            let mut accepted_head = String::new();
             let mut emit = false;
             let mut check = false;
             let mut rest = args.iter().skip(1);
@@ -3989,11 +3990,12 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--key-a" => key_a_path = rest.next().cloned().unwrap_or_default(),
                     "--key-b" => key_b_path = rest.next().cloned().unwrap_or_default(),
+                    "--accepted-head" => accepted_head = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
             if (!emit && !check) || path.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example drift --emit --path <marker.json> --ticket <id> --key-a <seed> --key-b <seed>\n       devkit-example drift --check --path <marker.json> --ticket <id>");
+                eprintln!("usage: devkit-example drift --emit --path <marker.json> --ticket <id> --key-a <seed> --key-b <seed> [--accepted-head <sha>]\n       devkit-example drift --check --path <marker.json> --ticket <id>");
                 std::process::exit(2);
             }
             // The door that is running now: its own bytes, its own source and its own parent commit. All
@@ -4006,8 +4008,9 @@ fn main() {
             let source_root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
             let source_now = drift::source_digest(&source_root)
                 .unwrap_or_else(|code| code.as_str().to_string());
-            let repo_now = match drift::repo_root(std::path::Path::new(env!("CARGO_MANIFEST_DIR"))) {
-                Some(root) => drift::head_commit(&root).unwrap_or_else(|code| code),
+            let repo_path = drift::repo_root(std::path::Path::new(env!("CARGO_MANIFEST_DIR")));
+            let repo_now = match &repo_path {
+                Some(root) => drift::head_commit(root).unwrap_or_else(|code| code),
                 None => "drift-git-unreadable: no .git above the source".to_string(),
             };
             if emit {
@@ -4023,7 +4026,21 @@ fn main() {
                     eprintln!("REFUSED {code}: key-b");
                     std::process::exit(2);
                 });
-                let text = drift::build(&repo_now, &door_now, &source_now, &utc_now_iso(), &key_a, &key_b);
+                let accepted = if accepted_head.is_empty() { repo_now.clone() } else { accepted_head.clone() };
+                if accepted.len() < 40 || !accepted.chars().all(|c| c.is_ascii_hexdigit()) {
+                    eprintln!("REFUSED drift-accepted-head-malformed: the accepted head is not a commit id");
+                    std::process::exit(2);
+                }
+                if accepted != repo_now {
+                    let contained = repo_path.as_deref()
+                        .map(|root| drift::branch_contains(root, &accepted, &repo_now))
+                        .unwrap_or(false);
+                    if !contained {
+                        eprintln!("REFUSED drift-accepted-head-lost: accepted head {accepted} is not contained in branch head {repo_now}");
+                        std::process::exit(2);
+                    }
+                }
+                let text = drift::build_with_accepted(&repo_now, &accepted, &door_now, &source_now, &utc_now_iso(), &key_a, &key_b);
                 let written = act::write(&path, &text, &act::stamp(&ticket, &path));
                 println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                     "held": written["held"],
@@ -4032,6 +4049,7 @@ fn main() {
                     "bytes": written["bytes"],
                     "digest": written["digest"],
                     "parent_commit": repo_now,
+                    "accepted_head_commit": accepted,
                     "door_digest": door_now,
                     "source_digest": source_now,
                 })));
