@@ -1,0 +1,11 @@
+{
+  "method": "PowerShell Get-CimInstance Win32_Process Name=kiroku.exe and Antigravity/language_server/agentapi processes + Get-Process WorkingSet64/PeakWorkingSet64/PrivateMemorySize64/Handles/Threads + Get-NetTCPConnection State Listen LocalPort 47717",
+  "checked_at_utc": "2026-12-26T21:48:12.9789341Z",
+  "kiroku_processes": [],
+  "listener_47717": [],
+  "kiroku_pids": [],
+  "listeners_owned_by_kiroku": [],
+  "antigravity_processes": [],
+  "label": "afterstop65",
+  "exit": 0
+}

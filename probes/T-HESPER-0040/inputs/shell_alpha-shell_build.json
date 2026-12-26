@@ -1,0 +1,31 @@
+{
+    "format":  "openlock.build/c0fe71e57305319a492946bbe18ea9dd",
+    "grade":  "dev",
+    "stage":  "compile",
+    "state":  "failed",
+    "startedAt":  "2026-11-22 04:36:14",
+    "updatedAt":  "2026-11-22 04:37:03",
+    "finishedAt":  "",
+    "vpk":  "dist/openlock_ui/pak01_dir.vpk",
+    "vpkBytes":  0,
+    "resources":  27,
+    "path":  "citadel/addons/mods/pak01_dir.vpk",
+    "stages":  [
+                   {
+                       "name":  "prepare",
+                       "state":  "ok",
+                       "startedAt":  "04:36:14",
+                       "finishedAt":  "04:36:44"
+                   },
+                   {
+                       "name":  "compile",
+                       "state":  "failed",
+                       "startedAt":  "04:36:44",
+                       "finishedAt":  "04:37:03"
+                   }
+               ],
+    "message":  "-Live is only valid for the CSDK10 tools tree; a game install is a packed archive.",
+    "packages":  [
+
+                 ]
+}

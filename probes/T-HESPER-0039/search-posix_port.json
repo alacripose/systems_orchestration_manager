@@ -1,0 +1,74 @@
+{
+  "complete": false,
+  "count": 8,
+  "coverage": [
+    "skipped-by-size:50",
+    "skipped-by-extension:3276",
+    "unreadable:321"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:3ae267de3e7c23ea0b4494e924f5ec1a785fd023b1be062cfbc9803d1f7b2ff8",
+  "finished": false,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 14,
+      "path": "F:\\Documents\\popit-shell\\axis_bridge.py",
+      "text": "from posix_port import POSIX, WINDOWLESS, unavailable  # noqa: E402  (the desk's Win32 surface)"
+    },
+    {
+      "line": 23,
+      "path": "F:\\Documents\\popit-shell\\bridge.py",
+      "text": "from posix_port import WINDOWLESS  # noqa: E402  (the desk's Win32 kwargs)"
+    },
+    {
+      "line": 13,
+      "path": "F:\\Documents\\popit-shell\\calls.py",
+      "text": "from posix_port import WINDOWLESS  # noqa: E402  (the desk's Win32 kwargs)"
+    },
+    {
+      "line": 10,
+      "path": "F:\\Documents\\popit-shell\\debian_view.py",
+      "text": "from posix_port import POSIX, WINDOWLESS, unavailable  # noqa: E402  (the desk's Win32 surface)"
+    },
+    {
+      "line": 10,
+      "path": "F:\\Documents\\popit-shell\\debian_window.py",
+      "text": "from posix_port import POSIX, WINDOWLESS, unavailable  # noqa: E402  (the desk's Win32 surface)"
+    },
+    {
+      "line": 22,
+      "path": "F:\\Documents\\popit-shell\\envelope.py",
+      "text": "from posix_port import WINDOWLESS  # noqa: E402  (the desk's Win32 kwargs)"
+    },
+    {
+      "line": 292,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\toast\\served-reads.jsonl",
+      "text": "{\"at\": \"2026-12-01T08:54:17+00:00\", \"file\": \"posix_port.py\"}"
+    },
+    {
+      "line": 1299,
+      "path": "F:\\Documents\\popit-shell\\runlogs\\toast\\served-reads.jsonl",
+      "text": "{\"at\": \"2026-12-01T16:31:37+00:00\", \"file\": \"posix_port.py\"}"
+    }
+  ],
+  "limit": 200,
+  "limits": [
+    "time"
+  ],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "posix_port",
+  "refusal": null,
+  "returned": 8,
+  "root": "F:\\Documents\\popit-shell",
+  "seconds": 8.018,
+  "skipped_by_extension": 3276,
+  "skipped_by_size": 50,
+  "skipped_unreadable": 321,
+  "stopped_by": "time",
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell",
+  "truncated": true,
+  "visited_entries": 4707
+}

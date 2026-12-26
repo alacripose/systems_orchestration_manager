@@ -1,0 +1,17 @@
+{
+  "command": "C:/Users/ala/AppData/Local/Programs/antigravity/resources/bin/language_server.exe",
+  "args": [
+    "agentapi",
+    "new-conversation",
+    "--title=T-HESPER-0065 kiroku host load",
+    "T-HESPER-0065 proof session. First list the MCP servers and tools available to you, and name whether kiroku appears. Then call the kiroku MCP tool kiroku_search with query \"live-hesper-amber-063\", agent_id \"hesper\", mode \"fts\", limit 5, and report its exact answer. Do not modify any files or memory. Keep the reply short."
+  ],
+  "started_utc": "2026-12-26T21:44:17.699Z",
+  "ended_utc": "2026-12-26T21:44:17.789Z",
+  "elapsed_ms": 89,
+  "exit": 1,
+  "signal": null,
+  "error": null,
+  "stdout": "{\n  \"error\": \"ANTIGRAVITY_LS_ADDRESS is not set\"\n}\n",
+  "stderr": ""
+}

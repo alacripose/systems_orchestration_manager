@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 198,
+  "files_walked": 1,
+  "prose_strings": 82,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 1,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 4",
+      "text": "Status: final. Opened 2026-12-26 by Hesper (she and her). Project: sys"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 5,
+      "rule": "paragraph-budget 4",
+      "text": "Agents register read before the act: agents=blake3:2304d724c50ae0b30cc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 7,
+      "rule": "paragraph-budget 4",
+      "text": "Ordering rule: open T-HESPER-0046 through the door first. Make the lan"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "passive-voice",
+      "text": "is ported"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "passive-voice",
+      "text": "were blocked"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 29",
+      "text": "Why it is next: my own corrected start-order inventory probes/T-HESPER"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 40",
+      "text": "In my module inventory read again this turn, probes/T-HESPER-0042/list"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 23",
+      "text": "Smaller rejected: pathfinder.mjs 267 bytes wraps mineflayer-pathfinder"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "paragraph-budget 6",
+      "text": "Chosen: ala_civ_bots_prototype/tools/residents/src/verbs.mjs, 3,915 by"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "number-unsourced",
+      "text": "3,915"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "number-unsourced",
+      "text": "0001"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "number-unsourced",
+      "text": "267"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "number-unsourced",
+      "text": "1,172"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 11,
+      "rule": "number-unsourced",
+      "text": "3,340"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0046/ticket-final-body.md",
+      "line": 17,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    }
+  ]
+}

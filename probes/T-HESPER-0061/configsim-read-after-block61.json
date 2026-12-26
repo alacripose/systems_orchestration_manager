@@ -1,0 +1,10 @@
+{
+  "bytes": 394,
+  "content": "{\n  \"mcpServers\": {\n    \"kiroku\": {\n      \"command\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe\",\n      \"args\": [\n        \"mcp\"\n      ],\n      \"env\": {\n        \"KIROKU_DATA_DIR\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-test\",\n        \"KIROKU_AGENT_ID\": \"hesper\",\n        \"KIROKU_BRIEF_BUDGET\": \"8192\"\n      }\n    }\n  }\n}\n",
+  "digest": "blake3:cefc2004042dd439490f2e23cfeae383376f2510ed91052e26320bb03c50c68f",
+  "held": true,
+  "lines": 15,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0061\\config-sim\\mcp_config.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

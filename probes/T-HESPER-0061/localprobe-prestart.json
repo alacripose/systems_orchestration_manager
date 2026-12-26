@@ -1,0 +1,15 @@
+{
+  "label": "prestart",
+  "method": "Windows PowerShell Get-Process kiroku / Get-NetTCPConnection via lane script localprobe61.js (same OS query method as T54 daemon-state.ps1)",
+  "exit": 0,
+  "stderr": "",
+  "result": {
+    "port47731": [],
+    "firewallKiroku": [],
+    "listeners": [],
+    "firewallWindows": [],
+    "firewallRuleCount": 886,
+    "time": "2026-12-26T05:42:16.4813889-07:00",
+    "kiroku": []
+  }
+}

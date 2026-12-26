@@ -1,0 +1,180 @@
+// hesper-pathfinder: T-HESPER-0047 Blood port of ala_civ_bots_prototype tools/residents/src/pathfinder.mjs
+// The 267 byte module is one CommonJS interop wrapper: it takes the default export object of the
+// npm package mineflayer-pathfinder and re-exports exactly three names, Movements, goals and
+// pathfinder. Blood has no CommonJS/npm package import route, so this slice ports the wrapper's
+// own contract over a captured package export-surface manifest (lib, key, descriptor):
+// export names in destructuring order, has checks limited to those three names, and descriptor
+// lookup with undefined for names the wrapper does not export or the package does not supply.
+// The mineflayer-pathfinder package itself is not ported and is not mocked.
+
+namespace hesper_pathfinder
+
+fn hex_val(c: u8) -> u8 {
+    if c >= 48 && c <= 57 { return c - 48 }
+    if c >= 97 && c <= 102 { return c - 97 + 10 }
+    if c >= 65 && c <= 70 { return c - 65 + 10 }
+    255
+}
+
+fn hex_text(bytes: [u8]) -> str {
+    let digits = "0123456789abcdef"
+    let out = ""
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(digits[hi..hi + 1].clone())
+        out.push(digits[lo..lo + 1].clone())
+    }
+    out
+}
+
+fn hex_bytes(text: str) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    if text.len() % 2 != 0 {
+        return out
+    }
+    let n = text.len() / 2
+    for i in 0..n {
+        let hi = hex_val(text.byte(i * 2))
+        let lo = hex_val(text.byte(i * 2 + 1))
+        if hi != 255 && lo != 255 {
+            out.push(hi * 16 + lo)
+        }
+    }
+    out
+}
+
+fn bytes_text(move b: Vec<u8>) -> str {
+    std.bytes.Bytes.from_vec(b).into_str_lossy()
+}
+
+// Case arg field: "-" or empty is ""; else hex UTF-8.
+fn dec(f: str) -> str {
+    if f == "-" || f == "" {
+        return ""
+    }
+    bytes_text(hex_bytes(f))
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 9 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+// The three names the wrapper destructures out of the package default export, in source order.
+fn is_export(name: str) -> bool {
+    name == "Movements" || name == "goals" || name == "pathfinder"
+}
+
+fn export_names() -> str {
+    "Movements,goals,pathfinder"
+}
+
+struct Manifest {
+    libs: Vec<str>
+    keys: Vec<str>
+    descs: Vec<str>
+}
+
+fn load_manifest(text: str) -> Manifest {
+    let libs = Vec.new<str>()
+    let keys = Vec.new<str>()
+    let descs = Vec.new<str>()
+    for line in lines_of(text) {
+        if line.len() == 0 || line.byte(0) == 35 {
+            continue
+        }
+        let f = split_row(line)
+        if f.len() < 3 {
+            continue
+        }
+        libs.push(f[0].clone())
+        keys.push(f[1].clone())
+        descs.push(f[2].clone())
+    }
+    Manifest { libs: libs, keys: keys, descs: descs }
+}
+
+fn lookup(m: Manifest, lib: str, key: str) -> str {
+    for i in 0..m.libs.len() {
+        if m.libs[i] == lib && m.keys[i] == key {
+            return m.descs[i].clone()
+        }
+    }
+    "undefined"
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 2 {
+        std.sys.Stdio.eprintln("usage: hesper-pathfinder <manifest.tsv> <cases-file>")
+        return 2
+    }
+    let manifest_text = std.sys.Fs.read_text(args[0].clone())?
+    let cases_text = std.sys.Fs.read_text(args[1].clone())?
+    let manifest = load_manifest(manifest_text)
+    let out = ""
+    for line in lines_of(cases_text) {
+        if line.len() == 0 { continue }
+        let f = split_row(line)
+        let id = f[0].clone()
+        let op = f[1].clone()
+        let lib = f[2].clone()
+        let f3 = ""
+        if f.len() > 3 {
+            f3 = f[3].clone()
+        }
+        let arg = dec(f3.clone())
+        if op == "names" {
+            out.push("${id}\t${op}\t${lib}\t${export_names()}\n")
+        } else if op == "has" {
+            if is_export(arg) {
+                out.push("${id}\t${op}\t${lib}\ttrue\n")
+            } else {
+                out.push("${id}\t${op}\t${lib}\tfalse\n")
+            }
+        } else if op == "desc" {
+            if is_export(arg) {
+                out.push("${id}\t${op}\t${lib}\t${lookup(manifest, lib.clone(), arg.clone())}\n")
+            } else {
+                out.push("${id}\t${op}\t${lib}\tundefined\n")
+            }
+        } else {
+            out.push("${id}\t${op}\t${lib}\tunknown-op\n")
+        }
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

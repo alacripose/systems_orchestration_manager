@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0053/build/kiroku.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0053\\build\\kiroku.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "Run stdio MCP server (connects to shared local daemon by default; pass `--remote` for Streamable HTTP bridge)\n\nUsage: kiroku.exe mcp [OPTIONS]\n\nOptions:\n      --data-dir <DATA_DIR>  Override data directory (default: KIROKU_DATA_DIR or ~/.local/share/kiroku)\n      --standalone           Run in standalone in-process mode without connecting to the shared daemon\n      --agent <AGENT>        Override caller agent_id (default: KIROKU_AGENT_ID or 'default')\n      --remote <REMOTE>      Connect to a remote or local Kiroku Streamable HTTP daemon URL (e.g. `http://100.x.y.z:47717/mcp`; also `KIROKU_REMOTE_URL`)\n      --token <TOKEN>        Bearer token for `--remote` (or set `KIROKU_REMOTE_TOKEN` / `KIROKU_HTTP_TOKEN` / local `.http_token`)\n      --allow-insecure-http  Allow cleartext `http://` to non-loopback `--remote` URLs (NOT recommended; use HTTPS, Tailscale HTTPS, or SSH tunneling)\n  -h, --help                 Print help\n",
+  "stdout_digest": "blake3:d33ebe935f1d7dfe41d1e1f45804aaa7bc4cdc8b269e54ea445d377d424eb714",
+  "ticket": "T-HESPER-0053 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

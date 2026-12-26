@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-pathfinder"
+    entry: "hesper_pathfinder.main"
+}

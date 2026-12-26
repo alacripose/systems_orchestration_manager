@@ -1,0 +1,22 @@
+{
+  "label": "cases",
+  "oracle_file": "oracle-cases.out",
+  "oracle_digest": "blake3:609a4baf736242252c63093a4aba3f201c8a6f852d907fdee902ea8ec1b35e59",
+  "oracle_bytes": 388,
+  "port_file": "port-cases.out",
+  "port_digest": "blake3:93dd984e39c493e5aa73a9b45724d7d509937e7bf490d737ca2b970a32368d9f",
+  "port_bytes": 344,
+  "rows": 21,
+  "exact_matches": 19,
+  "row_mismatches": [],
+  "tolerance_named": "refusal rows B: text after \" is unreadable:\" is JSON parser wording, not compared across engines; prefix including file path compared byte for byte",
+  "real_R_total": 6,
+  "real_R_exact": 6,
+  "edge_F_total": 13,
+  "edge_F_exact": 13,
+  "refusal_B_total": 2,
+  "refusal_B_exact": 2,
+  "files_compared": 55,
+  "files_exact": 55,
+  "file_diffs": []
+}

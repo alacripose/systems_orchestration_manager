@@ -1,0 +1,15 @@
+{
+  "count": 1,
+  "digest": "blake3:da43971b7acc23250e14dc49b3191ec8b50e20349a1cd7069e922bc88c155810",
+  "entries": [
+    {
+      "bytes": 18515968,
+      "dir": false,
+      "name": "kiroku.exe"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku",
+  "refusal": null,
+  "ticket": "T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

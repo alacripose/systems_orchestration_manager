@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0061\\step6-download61.py|blake3:572975f5f71a6481b7d4668dffa64960b17f40c2330e0f672157a2f788729ac7|T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0061\\\\step6-download61.py|blake3:572975f5f71a6481b7d4668dffa64960b17f40c2330e0f672157a2f788729ac7|T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"67c322ef5e8ff2331f734f2cf2c95cf866645fcc6f5e0c60eb46f5b43ed85999\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"e06b0a6528c95d807f035156bfb8b44e086b73c4e956f26eaa40219a2d02de2092e379b899cf866a339ff58566881b89e47d8242d996d12519a45504a3603003\",\n    \"fc8e8dd51bebd69c26f73f2793e65f08dbc8a3ec91987543e443d2b2db8196c6d8037d5b6e0597db9e4a8813a3531e6c054501916dd1c1c3d6ec5cb453334107\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "67c322ef5e8ff2331f734f2cf2c95cf866645fcc6f5e0c60eb46f5b43ed85999 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0061\\step6-download61.py",
+  "script_digest": "blake3:572975f5f71a6481b7d4668dffa64960b17f40c2330e0f672157a2f788729ac7",
+  "seconds": 1.396,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"url\": \"https://github.com/GBMilady/kiroku/releases/download/v1.4.12/kiroku-v1.4.12-x86_64-pc-windows-msvc.zip\",\n  \"archive_path\": \"/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/dist/kiroku-v1.4.12-x86_64-pc-windows-msvc.zip\",\n  \"archive_bytes\": 7042710,\n  \"archive_sha256\": \"a4eea70276dd01f67ad5a4cb80c001e0db3d54da44232480f1677075aa3335a7\",\n  \"archive_sha256_ok\": true,\n  \"archive_entries\": [\n    \"kiroku-v1.4.12-x86_64-pc-windows-msvc/skills/\",\n    \"kiroku-v1.4.12-x86_64-pc-windows-msvc/BOOTSTRAP.md\",\n    \"kiroku-v1.4.12-x86_64-pc-windows-msvc/CHANGELOG.md\",\n    \"kiroku-v1.4.12-x86_64-pc-windows-msvc/kiroku.exe\",\n    \"kiroku-v1.4.12-x86_64-pc-windows-msvc/LICENSE-APACHE\",\n    \"kiroku-v1.4.12-x86_64-pc-windows-msvc/LICENSE-MIT\",\n    \"kiroku-v1.4.12-x86_64-pc-windows-msvc/README.md\",\n    \"kiroku-v1.4.12-x86_64-pc-windows-msvc/UPGRADING.md\",\n    \"kiroku-v1.4.12-x86_64-pc-windows-msvc/skills/kiroku/SKILL.md\"\n  ],\n  \"exe_member\": \"kiroku-v1.4.12-x86_64-pc-windows-msvc/kiroku.exe\",\n  \"exe_path\": \"/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/build/kiroku.exe\",\n  \"exe_bytes\": 18515968,\n  \"exe_sha256\": \"c5a10113d1860e83319e1d842350fdc49460d7f89214773e3efac173bee0cda8\",\n  \"exe_sha256_ok\": true,\n  \"exe_sha256_expected\": \"c5a10113d1860e83319e1d842350fdc49460d7f89214773e3efac173bee0cda8\",\n  \"archive_removed\": true,\n  \"dist_exists\": false,\n  \"ok\": true\n}\n",
+  "stdout_digest": "blake3:48f3ccc566e768dc07d8a35fbfb66b35d7c6a696a557c87946bddfc019a7ea8e",
+  "ticket": "T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

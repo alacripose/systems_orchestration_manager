@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 878,
+  "files_walked": 1,
+  "prose_strings": 533,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 1,
+      "rule": "number-unsourced",
+      "text": "101337"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 1,
+      "rule": "number-unsourced",
+      "text": "96197"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 5,
+      "rule": "paragraph-budget 4",
+      "text": "Status: open. Opened 2026-12-25 by Hesper (she and her), the family pr"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 14,
+      "rule": "sentence-budget 22",
+      "text": "Buffy brief of 2026-12-25: capture the real selftest output through th"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 28,
+      "rule": "passive-voice",
+      "text": "is unchanged"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 33,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 35,
+      "rule": "number-unsourced",
+      "text": "600000"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 37,
+      "rule": "sentence-budget 19",
+      "text": "The door admitted the office cargo under code as a build artifact for "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 37,
+      "rule": "paragraph-budget 4",
+      "text": "The door admitted the office cargo under code as a build artifact for "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 37,
+      "rule": "number-unsourced",
+      "text": "3470"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 39,
+      "rule": "number-unsourced",
+      "text": "121"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 45,
+      "rule": "number-unsourced",
+      "text": "0007"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 47,
+      "rule": "passive-voice",
+      "text": "was made"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 47,
+      "rule": "sentence-budget 19",
+      "text": "After the run, door code answered the same status as before: code, cod"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 47,
+      "rule": "paragraph-budget 5",
+      "text": "Two refusals and one tree check beside the run. The first try with the"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 51,
+      "rule": "sentence-budget 29",
+      "text": "It is the next slice because it is the riskiest leaf: std-only, no tre"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 51,
+      "rule": "paragraph-budget 4",
+      "text": "Module: code in code. Size 21819 bytes, 620 lines. Digest code. It is "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0036/t0008-final-body.md",
+      "line": 51,
+      "rule": "number-unsourced",
+      "text": "21819"
+    }
+  ]
+}

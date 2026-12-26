@@ -1,0 +1,10 @@
+{
+  "bytes": 226,
+  "content": "{\n  \"schema\": \"deadlock-classic.catalog/1\",\n  \"source\": {\n    \"build\": \"may-2024\",\n    \"captured\": \"2026-11-28\",\n    \"provenance\": \"Owner extraction pending\"\n  },\n  \"lanes\": 4,\n  \"heroes\": [],\n  \"items\": [],\n  \"balance\": {}\n}\n",
+  "digest": "blake3:1f7165dd0c639e5c1c92ec04e4937308e41dc039202199ae96bf8d91e6dfd13d",
+  "held": true,
+  "lines": 12,
+  "path": "F:\\Documents\\deadlock-classic\\examples\\catalog\\catalog.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

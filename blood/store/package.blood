@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-store"
+    entry: "hesper_store.main"
+}

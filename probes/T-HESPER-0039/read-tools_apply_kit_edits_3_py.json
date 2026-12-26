@@ -1,0 +1,10 @@
+{
+  "bytes": 1040,
+  "content": "\"\"\"Third wiring pass: one canonical JSON form for the package-facts digest.\"\"\"\nfrom __future__ import annotations\n\nimport pathlib\n\nHERE = pathlib.Path(__file__).resolve().parent\npath = HERE / \"popit_package_facts.py\"\ntext = path.read_text(encoding=\"utf-8\")\nanchor = (\"    facts[\\\"digest\\\"] = digest_bytes(json.dumps(body, sort_keys=True,\\n\"\n          \"                                             separators=(\\\",\\\", \\\":\\\")).encode(\\\"utf-8\\\"))\")\nreplacement = (\"    facts[\\\"digest\\\"] = digest_bytes(json.dumps(body, sort_keys=True,\\n\"\n               \"                                             separators=(\\\",\\\", \\\":\\\"),\\n\"\n               \"                                             ensure_ascii=False).encode(\\\"utf-8\\\"))\")\nif anchor not in text:\n    if replacement in text:\n        print(\"popit_package_facts.py: already applied\")\n    else:\n        raise SystemExit(\"anchor-absent in popit_package_facts.py\")\nelse:\n    path.write_text(text.replace(anchor, replacement, 1), encoding=\"utf-8\")\n    print(\"popit_package_facts.py: patched\")\n",
+  "digest": "blake3:d03e2fcaf9273813f5017cca59bc2c075f23a6954fd27281bfb0254fc58523c1",
+  "held": true,
+  "lines": 21,
+  "path": "F:\\Documents\\popit-shell\\tools\\apply_kit_edits_3.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

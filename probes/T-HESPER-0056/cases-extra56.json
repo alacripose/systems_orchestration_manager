@@ -1,0 +1,9 @@
+[
+  {
+    "id": "b01",
+    "kind": "B",
+    "lib": "real",
+    "op": "module-load",
+    "missing": "src/main/resources/ensouled (absent in missing-corpus sandbox; first read prose_lexicon.tsv throws)"
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0047/oracle/capture.mjs",
+      "host": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\oracle\\capture.mjs"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\oracle-wrap.py|blake3:8415724427f1868276cb4884429a1b1166c4446178e454506673c3ced6dcc71f|T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0047\\\\oracle-wrap.py|blake3:8415724427f1868276cb4884429a1b1166c4446178e454506673c3ced6dcc71f|T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"2e1339d291aea3a14adcd2ec4e6d2cd269ee11b9a19a64c485a119da74181c5e\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"ddb7a0c7b04d5523f2b35a2080c37e4d37a5bb2fda9c2a397bcaa2a3a837d046878e9badaa3e6de1b859e151a9743f84562e75b2b2ced07d9daf000c90b85500\",\n    \"c2b9e60f9b696651326960591db362ed31580c253fab707e3ba452f657faf7c8b84c36e9aa8a857fdc48fff0f6e8c5ca11f2846335f953815679bd142f951a09\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "2e1339d291aea3a14adcd2ec4e6d2cd269ee11b9a19a64c485a119da74181c5e signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\oracle-wrap.py",
+  "script_digest": "blake3:8415724427f1868276cb4884429a1b1166c4446178e454506673c3ced6dcc71f",
+  "seconds": 5.634,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "# pathfinder package export surface manifest, captured from live CommonJS default exports\nR\tMovements\tfunction:Movements:1\nR\tgoals\tobject:Goal|GoalBlock|GoalBreakBlock|GoalCompositeAll|GoalCompositeAny|GoalFollow|GoalGetToBlock|GoalInvert|GoalLookAtBlock|GoalNear|GoalNearXZ|GoalPlaceBlock|GoalXZ|GoalY\nR\tpathfinder\tfunction:inject:1\nA\tMovements\tfunction:Movements:1\nA\tgoals\tobject:Goal|GoalBlock|GoalFollow|GoalNear\nA\tpathfinder\tfunction:inject:1\nB\tMovements\tfunction:Movements:2\nB\textraTool\tnumber:42\nB\tgoals\tnull\nC\tMovements\tstring:\"m\"\nC\tgoals\tboolean:false\nC\tpathfinder\tnumber:7\n",
+  "stdout_digest": "blake3:1dbc23839b2902d55505f0ddedba84942e4a122c56f7fcc696dc8dbff1ed3a66",
+  "ticket": "T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

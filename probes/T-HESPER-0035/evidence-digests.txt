@@ -1,0 +1,42 @@
+T-HESPER-0035 evidence digests, 2026-12-25
+ticket office tickets/T-HESPER-0035.md blake3:dc6b274de2f1fa0a3ca072bd24af2145b2d5fc0f931644b37fbb836e38d0b760
+tracker office tickets/T-HESPER-0008.md blake3:b8fdf9a579f2a04b2da449295fcf6367ccfef145d0b23cc91f6579834a4cbcc6
+ticket gate probes/T-HESPER-0035/budget-ticket-gate.json blake3:e14049662482157bdaa7bd0364862e11c583b370dc34c28978802ffa763a22af
+tracker gate probes/T-HESPER-0035/budget-t0008-gate.json blake3:2ecf7d08d30118ddad1301831bbc09e6a0bfe912bb6cef7fd0e5f0566e7a362f
+door read act.rs probes/T-HESPER-0035/door-read-act.json blake3:b9a1727604ee1a70f7119ce8e1e5cd68f310b2b0d6593709642a9c2a5f0bc90a
+door read main.rs probes/T-HESPER-0035/door-read-main.json blake3:35474a13d5ee7f71e28781d5adcc5ab0093c3c7279ba194a12e4ae178ef1854d
+door read mcp.rs probes/T-HESPER-0035/door-read-mcp.json blake3:c778ced37d9bab796dffc4b36c79851a69c133c1836abec4ef6c62fcc05fb138
+breach row 01 logs/authority/2026-12-25-hesper-t0035-breach-01.jsonl blake3:cf11192ca9d446b13907cb3ddfb8b08cbd455d9deedeba71031415c5e86dac81
+breach row 02 logs/authority/2026-12-25-hesper-t0035-breach-02.jsonl blake3:7f6ad92d3e2c7521d02b09f992186eb9b0e57a334ff8211632555936074f6cae
+breach row 03 logs/authority/2026-12-25-hesper-t0035-breach-03.jsonl blake3:d8fdbf6b6d40bf9076084ac53a9f8b1ebc4e15ab807bdbdb1f479df4d15733b6
+breach row 04 logs/authority/2026-12-25-hesper-t0035-breach-04.jsonl blake3:ebf55061efb66f2bd1ec85b201ab3dc379b7873c6ab4a220eddc84299e4279df
+breach row 05 logs/authority/2026-12-25-hesper-t0035-breach-05.jsonl blake3:7f4f343f08c71e31ecf380187c20ddb9de0ae561c43208e7345d484545cef642
+breach row 06 logs/authority/2026-12-25-hesper-t0035-breach-06.jsonl blake3:1a5ee52bfea85d03971ee8e1a6dcff62fafd0e1eb6badb9eade563d906177195
+free space before probes/T-HESPER-0035/free-space-before.json blake3:ad824e60e127794e946467296c3c03f4f62577f26f18400cf5593e312fb04f0f
+free space after probes/T-HESPER-0035/free-space-after.json blake3:55c499fbb147d61fb7ccad5e300c311249da69514c26d291da05dfc6ae85b5c3
+original budget.rs probes/T-HESPER-0035/orig/budget.rs blake3:0d223b094de6dbee44ecd84cb696c335d894abcf6bf3adb5769716a0bb80613b
+oracle driver probes/T-HESPER-0035/orig/driver.rs blake3:2bafaaa3426e16bc5f864333d7cedea88338bcc816d1cfb8db51f56fe935fa84
+oracle stub probes/T-HESPER-0035/orig/voxel_model_stub.rs blake3:1c6b7b1dbf303c4876353bb3b620b4469b7ac5a9a9997ce60dd100c929ab51db
+oracle compile probes/T-HESPER-0035/oracle-compile.json blake3:fe703837e87cd04d2d4ab085cf649cf860cb6a4b93153a565b11137c2abc3205
+oracle binary probes/T-HESPER-0035/build/budget-oracle.exe blake3:5a985e71d3fb933d7100f7e7378d9fb947f7cdde37b0e87dc5269e00cf34435a
+oracle run 48 probes/T-HESPER-0035/oracle-run2.json blake3:f83f28df443285b7ab605b11f6afd1b78a589f94ff621fe72fe11a7ed9534f56
+blood load probes/T-HESPER-0035/budget-load2.json blake3:f9c31c0504d061e7cc86257542e7b953720f3e3192cd660eaa4b0716b7e5e8a5
+blood build probes/T-HESPER-0035/budget-build2.json blake3:5a96671f43d436698633857ca67c5a3eab0b52c1841f12022fdfbfb40960bfdb
+blood binary lives/hesper/build/hesper-budget.exe blake3:dedeac35917739f3b7f49690ad28b2129113ce7d5fe1df1d0bcc7eb8cec00a5f
+blood run 48 probes/T-HESPER-0035/budget-run2.json blake3:b56cb2de991aec27508c4c095ee440e770be1f6a527afff86c2659b2e56717b8
+blood main lives/hesper/tree/blood/budget/main.blood blake3:cda8ef48b4d911fcd52ceb063d1df69d78dc6f7da617e31ca93209ad1ee415cd
+blood package lives/hesper/tree/blood/budget/package.blood blake3:80df6f9815473372534ac19b143d4d4280032526e6ad4284f9c508e7b9fd155eb
+cases 48 probes/T-HESPER-0035/cases.txt blake3:68739849fe5a5ff8ce37ea7a0a46f9a5366fbdd84628283786bca0b35d382f0d
+oracle capture 48 probes/T-HESPER-0035/oracle-capture2.txt blake3:620fa765c8d3052cae96108949616d2b2970e6623592649e76941b04a53c45b1
+blood capture 48 probes/T-HESPER-0035/blood-capture2.txt blake3:620fa765c8d3052cae96108949616d2b2970e6623592649e76941b04a53c45b1
+compare probes/T-HESPER-0035/edge-compare.txt blake3:70c3c7ae2c12f9614420034a12a83e0b797d503aac1ca1e3db9d3ca55a1eedab
+deliberate diff cases probes/T-HESPER-0035/deliberate-diff-cases.txt blake3:f2e3a64756754ac2ebf5ce95c77e2d297e3643c1a4d1ebb4ed1be898339f4dad
+deliberate diff run probes/T-HESPER-0035/deliberate-diff-run.json blake3:68cb68bd9a4b40a46ba2d8b2df34b8d535f7cf5fdd1823e52ace2583894f48cc
+deliberate diff capture probes/T-HESPER-0035/deliberate-diff-capture.txt blake3:10f5c5b10b75622daf40c1156b344c2a026bafffd716cfad021d10b71692506a
+real world input probes/T-HESPER-0035/real-world-input.txt blake3:5e2a4d0ce9175319c5415abc97a6f9f3bf21702c57d702bc329dc2d3a2dbc190
+real world output probes/T-HESPER-0035/real-world-output.txt blake3:e0378d5bad89c8d2685dd850351d5c1585dc48a09002a16d21e82657bd652c39
+real world hex probes/T-HESPER-0035/real-world-output.hex blake3:7b88905197bd9712501b65f1cc0ab65b4951a965ba2daef0da4d4014664e8007
+real world run probes/T-HESPER-0035/real-world-run.json blake3:d980d596ebc4e5e910c811c9e15bd59822a99d400bb66f70693a557068be9630
+office only checkin Marlowe probes/T-HESPER-0035/checkin-marlowe.json blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f
+office only checkin Oriel probes/T-HESPER-0035/checkin-oriel.json blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f
+lane mirror carries evidence files of record only; breach rows, check-in refusal receipts and door read receipts stay in the office; gate receipts are carried in the lane mirror.

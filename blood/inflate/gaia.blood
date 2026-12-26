@@ -1,0 +1,211 @@
+// hesper-gaia - second Blood cut from ala_civ_bots_prototype docs/GAIA.md.
+// GAIA.md is a design record, not authority. Field names are a declared mapping.
+// Source digest blake3:91cca37a3686781c7e5f4ca8d547ddff61b57f512f68db6589c6909620a71a0d.
+// No type in this file is sent on the wire or hashed in this cut.
+
+namespace hesper_gaia
+
+const GAIA_SESSION_ID: str = "HG-20260925-MODDING-LEDGER-TECH"
+const GAIA_SESSION_DATE: str = "2026-09-25"
+const GAIA_AUTHORITY: str = "design-record-not-authority"
+const GAIA_RULESET: str = "gaia-ruleset-second-cut-01"
+
+struct GaiaDisposition {
+    species_id: str
+    claim_id: str
+    region_id: str
+    hostility: u64
+    redemption: u64
+    appreciation: u64
+    conserved_mass: u64
+    hard_mass_ceiling: u64
+    carrying_capacity: u64
+    global_entity_ceiling: u64
+    mass_fraction_num: u64
+    mass_fraction_den: u64
+    ruleset_identity: str
+    cadence_tick: u64
+    is_vine: bool
+}
+
+struct GaiaAnswer {
+    allowed: bool
+    refusal: str
+    reason: str
+}
+
+// Every disposition case from GAIA section 4 plus the named unknown refusal case.
+// Variant order is the tag order if this enum is ever encoded: Hostility 0,
+// Redemption 1, Appreciation 2, Unknown 3.
+@derive(Copy, Eq)
+enum GaiaDispositionCase {
+    Hostility,
+    Redemption,
+    Appreciation,
+    Unknown
+}
+
+fn status(ok: bool) -> str {
+    if ok { "held" } else { "FAILED" }
+}
+
+fn disposition_from_name(name: str) -> GaiaDispositionCase {
+    if name == "Hostility" { return .Hostility }
+    if name == "Redemption" { return .Redemption }
+    if name == "Appreciation" { return .Appreciation }
+    return .Unknown
+}
+
+fn disposition_case_tag(kind: GaiaDispositionCase) -> u64 {
+    match kind {
+        .Hostility => 0,
+        .Redemption => 1,
+        .Appreciation => 2,
+        .Unknown => 3
+    }
+}
+
+fn disposition_case_name(kind: GaiaDispositionCase) -> str {
+    match kind {
+        .Hostility => "Hostility",
+        .Redemption => "Redemption",
+        .Appreciation => "Appreciation",
+        .Unknown => "unknown-disposition"
+    }
+}
+
+// Every disposition case is named in this match. There is no wildcard arm.
+// GAIA section 4 rule 0130 gives three coupled axes: Hostility, Redemption, Appreciation.
+// The Unknown case is refused by name; it is not a GAIA disposition case.
+fn disposition_answer_case(kind: GaiaDispositionCase) -> GaiaAnswer {
+    match kind {
+        .Hostility => GaiaAnswer { allowed: true, refusal: "none", reason: "GAIA section 4 rule 0130: Hostility is a disposition axis" },
+        .Redemption => GaiaAnswer { allowed: true, refusal: "none", reason: "GAIA section 4 rule 0130: Redemption is a disposition axis" },
+        .Appreciation => GaiaAnswer { allowed: true, refusal: "none", reason: "GAIA section 4 rule 0130: Appreciation is a disposition axis" },
+        .Unknown => GaiaAnswer { allowed: false, refusal: "disposition-unknown", reason: "refused disposition-unknown: unknown disposition case is not a GaiaDispositionCase" }
+    }
+}
+
+// GAIA section 6 rules 0144 and 0146.
+// Rule 0144: vines cannot bite.
+// Rule 0146: a plant can harm a citizen when its conserved mass exceeds a declared
+// fraction of the citizen conserved mass. Each species declares a hard mass ceiling
+// above which it cannot grow.
+fn gaia_can_harm(entry: GaiaDisposition, citizen_mass: u64) -> GaiaAnswer {
+    if entry.is_vine {
+        return GaiaAnswer { allowed: false, refusal: "vine-cannot-bite", reason: "GAIA section 6 rule 0144: vines cannot bite" }
+    }
+    if entry.conserved_mass > entry.hard_mass_ceiling {
+        return GaiaAnswer { allowed: false, refusal: "mass-ceiling-exceeded", reason: "GAIA section 6 rule 0146: species mass above hard mass ceiling" }
+    }
+    if entry.conserved_mass * entry.mass_fraction_den > citizen_mass * entry.mass_fraction_num {
+        return GaiaAnswer { allowed: true, refusal: "none", reason: "GAIA section 6 rule 0146: plant conserved mass exceeds declared fraction of citizen conserved mass" }
+    }
+    return GaiaAnswer { allowed: false, refusal: "mass-too-low", reason: "GAIA section 6 rule 0146: plant conserved mass not above declared fraction of citizen conserved mass" }
+}
+
+fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let oak = GaiaDisposition {
+        species_id: "oak",
+        claim_id: "this-oak-is-protected",
+        region_id: "settlement-north",
+        hostility: 10,
+        redemption: 80,
+        appreciation: 60,
+        conserved_mass: 1500,
+        hard_mass_ceiling: 2000,
+        carrying_capacity: 50,
+        global_entity_ceiling: 100000,
+        mass_fraction_num: 1,
+        mass_fraction_den: 1,
+        ruleset_identity: GAIA_RULESET,
+        cadence_tick: 120,
+        is_vine: false
+    }
+    let harm = gaia_can_harm(oak, 1200)
+
+    let heavy = GaiaDisposition {
+        species_id: "deadly-shrub",
+        claim_id: "claim-none",
+        region_id: "settlement-north",
+        hostility: 90,
+        redemption: 10,
+        appreciation: 5,
+        conserved_mass: 2500,
+        hard_mass_ceiling: 2000,
+        carrying_capacity: 50,
+        global_entity_ceiling: 100000,
+        mass_fraction_num: 1,
+        mass_fraction_den: 1,
+        ruleset_identity: GAIA_RULESET,
+        cadence_tick: 120,
+        is_vine: false
+    }
+    let ceiling = gaia_can_harm(heavy, 1200)
+
+    let weak = GaiaDisposition {
+        species_id: "sprout",
+        claim_id: "claim-none",
+        region_id: "settlement-north",
+        hostility: 5,
+        redemption: 90,
+        appreciation: 70,
+        conserved_mass: 400,
+        hard_mass_ceiling: 2000,
+        carrying_capacity: 50,
+        global_entity_ceiling: 100000,
+        mass_fraction_num: 1,
+        mass_fraction_den: 1,
+        ruleset_identity: GAIA_RULESET,
+        cadence_tick: 120,
+        is_vine: false
+    }
+    let low = gaia_can_harm(weak, 1200)
+
+    let vine = GaiaDisposition {
+        species_id: "deadly-vine",
+        claim_id: "claim-none",
+        region_id: "settlement-north",
+        hostility: 90,
+        redemption: 10,
+        appreciation: 5,
+        conserved_mass: 2500,
+        hard_mass_ceiling: 2000,
+        carrying_capacity: 50,
+        global_entity_ceiling: 100000,
+        mass_fraction_num: 1,
+        mass_fraction_den: 1,
+        ruleset_identity: GAIA_RULESET,
+        cadence_tick: 120,
+        is_vine: true
+    }
+    let bite = gaia_can_harm(vine, 1200)
+
+    let dh = disposition_answer_case(GaiaDispositionCase.Hostility)
+    let dr = disposition_answer_case(GaiaDispositionCase.Redemption)
+    let da = disposition_answer_case(GaiaDispositionCase.Appreciation)
+    let du = disposition_answer_case(GaiaDispositionCase.Unknown)
+    let from_malice = disposition_from_name("malice")
+    let unknown = disposition_answer_case(from_malice)
+
+    let s1 = harm.allowed && harm.refusal == "none"
+    let s2 = !ceiling.allowed && ceiling.refusal == "mass-ceiling-exceeded"
+    let s3 = !low.allowed && low.refusal == "mass-too-low"
+    let s4 = !bite.allowed && bite.refusal == "vine-cannot-bite"
+    let s5 = dh.allowed && dr.allowed && da.allowed && !du.allowed && du.refusal == "disposition-unknown"
+    let s6 = !unknown.allowed && unknown.refusal == "disposition-unknown" && disposition_case_name(from_malice) == "unknown-disposition"
+    let s7 = unknown.reason == "refused disposition-unknown: unknown disposition case is not a GaiaDispositionCase"
+    let s8 = GAIA_SESSION_ID == "HG-20260925-MODDING-LEDGER-TECH" && GAIA_SESSION_DATE == "2026-09-25" && GAIA_AUTHORITY == "design-record-not-authority"
+
+    let out = ""
+    out.push("${status(s1)}      gaia-second-cut-can-harm-yes            species ${oak.species_id} claim ${oak.claim_id} region ${oak.region_id} mass 1500 citizen 1200 fraction 1/1 allowed ${harm.allowed} refusal ${harm.refusal}, reason ${harm.reason}\n")
+    out.push("${status(s3)}      gaia-second-cut-can-harm-refused        species ${weak.species_id} mass 400 citizen 1200 fraction 1/1 allowed ${low.allowed} refusal ${low.refusal}, reason ${low.reason}\n")
+    out.push("${status(s2)}      gaia-second-cut-ceiling-refused         species ${heavy.species_id} mass 2500 ceiling 2000 allowed ${ceiling.allowed} refusal ${ceiling.refusal}, reason ${ceiling.reason}\n")
+    out.push("${status(s4)}      gaia-second-cut-vine-refused            species ${vine.species_id} is_vine ${vine.is_vine} allowed ${bite.allowed} refusal ${bite.refusal}, reason ${bite.reason}\n")
+    out.push("${status(s5)}      gaia-second-cut-disposition-cases       Hostility tag ${disposition_case_tag(GaiaDispositionCase.Hostility)} allowed ${dh.allowed}, Redemption tag ${disposition_case_tag(GaiaDispositionCase.Redemption)} allowed ${dr.allowed}, Appreciation tag ${disposition_case_tag(GaiaDispositionCase.Appreciation)} allowed ${da.allowed}, Unknown tag ${disposition_case_tag(GaiaDispositionCase.Unknown)} allowed ${du.allowed} refusal ${du.refusal}\n")
+    out.push("${status(s6)}      gaia-second-cut-unknown-refusal         input malice maps to ${disposition_case_name(from_malice)} allowed ${unknown.allowed} refusal ${unknown.refusal}\n")
+    out.push("${status(s7)}      gaia-second-cut-unknown-failure-text    ${unknown.reason}\n")
+    out.push("${status(s8)}      gaia-second-cut-doc-fields              session ${GAIA_SESSION_ID} date ${GAIA_SESSION_DATE} authority ${GAIA_AUTHORITY} ruleset ${oak.ruleset_identity} fields 15 wire false hashed false\n")
+    std.sys.Stdio.write_out(out)?
+    0
+}

@@ -1,0 +1,145 @@
+{
+  "count": 27,
+  "digest": "blake3:44dcfac3c0ae27f28593d44452f2d169c56f29b9351b536858703598f152da51",
+  "entries": [
+    {
+      "bytes": 338,
+      "dir": false,
+      "name": "__init__.py"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "__pycache__"
+    },
+    {
+      "bytes": 6533,
+      "dir": false,
+      "name": "test_bots.py"
+    },
+    {
+      "bytes": 3779,
+      "dir": false,
+      "name": "test_catalog.py"
+    },
+    {
+      "bytes": 5723,
+      "dir": false,
+      "name": "test_chatbridge.py"
+    },
+    {
+      "bytes": 8399,
+      "dir": false,
+      "name": "test_civilian.py"
+    },
+    {
+      "bytes": 2839,
+      "dir": false,
+      "name": "test_cli.py"
+    },
+    {
+      "bytes": 6522,
+      "dir": false,
+      "name": "test_comeback.py"
+    },
+    {
+      "bytes": 7344,
+      "dir": false,
+      "name": "test_csdk.py"
+    },
+    {
+      "bytes": 31387,
+      "dir": false,
+      "name": "test_data.py"
+    },
+    {
+      "bytes": 6841,
+      "dir": false,
+      "name": "test_diff.py"
+    },
+    {
+      "bytes": 10857,
+      "dir": false,
+      "name": "test_items.py"
+    },
+    {
+      "bytes": 3905,
+      "dir": false,
+      "name": "test_localization.py"
+    },
+    {
+      "bytes": 9768,
+      "dir": false,
+      "name": "test_match.py"
+    },
+    {
+      "bytes": 8491,
+      "dir": false,
+      "name": "test_matchstream.py"
+    },
+    {
+      "bytes": 2693,
+      "dir": false,
+      "name": "test_package.py"
+    },
+    {
+      "bytes": 1067,
+      "dir": false,
+      "name": "test_panorama.py"
+    },
+    {
+      "bytes": 6702,
+      "dir": false,
+      "name": "test_payload.py"
+    },
+    {
+      "bytes": 1274,
+      "dir": false,
+      "name": "test_proton.py"
+    },
+    {
+      "bytes": 4731,
+      "dir": false,
+      "name": "test_pve.py"
+    },
+    {
+      "bytes": 6635,
+      "dir": false,
+      "name": "test_reference_shape.py"
+    },
+    {
+      "bytes": 1911,
+      "dir": false,
+      "name": "test_server_body.py"
+    },
+    {
+      "bytes": 3178,
+      "dir": false,
+      "name": "test_steam.py"
+    },
+    {
+      "bytes": 1835,
+      "dir": false,
+      "name": "test_tooltip_js.py"
+    },
+    {
+      "bytes": 961,
+      "dir": false,
+      "name": "test_vdf.py"
+    },
+    {
+      "bytes": 3856,
+      "dir": false,
+      "name": "test_vpk.py"
+    },
+    {
+      "bytes": 23470,
+      "dir": false,
+      "name": "tooltip_harness.js"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic\\tests",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

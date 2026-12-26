@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 39,
+  "files_walked": 1,
+  "prose_strings": 8,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "Ticket T-HESPER-0048 opened through the door first at digest blake3:a8"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 4,
+      "rule": "passive-voice",
+      "text": "is blocked"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 4,
+      "rule": "sentence-budget 71",
+      "text": "Part A done: one breach row recorded through the door for the T-HESPER"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "6,653"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "4,467"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "25,091"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "172"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 20",
+      "text": "Registers read through the door under T-HESPER-0048: contract revision"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "0048"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "say.mjs 1,172 bytes digest blake3:34183010126a593145cf49d800ad377b97bc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 44",
+      "text": "say.mjs 1,172 bytes digest blake3:34183010126a593145cf49d800ad377b97bc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 8,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "1,172"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "111"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "recipes.mjs 3,340 bytes digest blake3:13c4d8429dd6d538a342cf84f318db0e"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 21",
+      "text": "recipes.mjs 3,340 bytes digest blake3:13c4d8429dd6d538a342cf84f318db0e"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 27",
+      "text": "Real input: project installed minecraft-data 1.20.1 (729 recipe entrie"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 10,
+      "rule": "number-unsourced",
+      "text": "3,340"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 10,
+      "rule": "number-unsourced",
+      "text": "729"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0048/t0008-section.md",
+      "line": 10,
+      "rule": "number-unsourced",
+      "text": "936"
+    }
+  ]
+}

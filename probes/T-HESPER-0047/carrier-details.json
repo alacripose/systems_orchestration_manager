@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\carrier-details.py|blake3:3b2dd3e3f48536fcca566fdda20410828612f617aa272fc6a6efe6c5ce472e7a|T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0047\\\\carrier-details.py|blake3:3b2dd3e3f48536fcca566fdda20410828612f617aa272fc6a6efe6c5ce472e7a|T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"a75447444abce4f8f0d3325f5a8842a5a42d974a1d9213ed04e7088462ec3a2f\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"f3fa65e4c8c1bc33c7d9e916456c9269c1cf3f18dcd7de2dafd51fe1fbd715b159a8d79c61f640d00c991b136d910ebbb1be809b3a517f6dc0094ecc721d1d0b\",\n    \"81674f259ac56d7115dc133494cef0a57fce38c110d5618b6210fb52808a5c3f4bbfc4b39e2b330e5b1e45e146278496f0b57a6c855e14372c3ce5a0d04fb202\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "a75447444abce4f8f0d3325f5a8842a5a42d974a1d9213ed04e7088462ec3a2f signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0047\\carrier-details.py",
+  "script_digest": "blake3:3b2dd3e3f48536fcca566fdda20410828612f617aa272fc6a6efe6c5ce472e7a",
+  "seconds": 5.607,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n \"module_keys\": [\n  \"Movements\",\n  \"goals\",\n  \"pathfinder\"\n ],\n \"exports\": {\n  \"Movements\": {\n   \"t\": \"function\",\n   \"name\": \"Movements\",\n   \"length\": 1\n  },\n  \"goals\": {\n   \"t\": \"object\",\n   \"keys\": [\n    \"Goal\",\n    \"GoalBlock\",\n    \"GoalBreakBlock\",\n    \"GoalCompositeAll\",\n    \"GoalCompositeAny\",\n    \"GoalFollow\",\n    \"GoalGetToBlock\",\n    \"GoalInvert\",\n    \"GoalLookAtBlock\",\n    \"GoalNear\",\n    \"GoalNearXZ\",\n    \"GoalPlaceBlock\",\n    \"GoalXZ\",\n    \"GoalY\"\n   ]\n  },\n  \"pathfinder\": {\n   \"t\": \"function\",\n   \"name\": \"inject\",\n   \"length\": 1\n  }\n },\n \"pkg_import_ok\": true,\n \"pkg_default_keys\": [\n  \"Movements\",\n  \"goals\",\n  \"pathfinder\"\n ]\n}\n\n",
+  "stdout_digest": "blake3:dcca8bb28b6b4688e26c0f50c81fdf57f7b02dac0a8437278a6cdb52f812b4df",
+  "ticket": "T-HESPER-0047 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

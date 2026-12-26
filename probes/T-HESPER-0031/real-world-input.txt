@@ -1,0 +1,10 @@
+real project file: C:/Users/ala/Documents/testport1/inputs/AirLoader.swf
+file size: 8995 bytes
+file digest: blake3:1521a1dd1b5e0fc1a9305df9a27b141a6bddf2406e7ee08c4d56ae86e4d4d1be
+header: 4357530d91330000 (CWS version 13, declared uncompressed length 13201)
+zlib body: offset 8, 8987 bytes
+zlib body hex file: probes/T-HESPER-0031/real-world-input-zlib.hex blake3:b76179c3a567d8f2f929b96e3be5520c7c85d1a5321266470adfcd8e7589562a
+decoded output: 13193 bytes
+decoded output hex file: probes/T-HESPER-0031/real-world-output.hex blake3:7115e9691d2c7b48a8552aeeaf2afb185c27e1829af3ff471eef744ec59e58e1
+decoded output raw sha256: d90dd30de280a5c4e0cc39cf832e2607328cd0e86d5b297a323d4fd551951c3b
+port comparison row: probes/T-HESPER-0031/oracle-capture.txt and inflate-run-capture.txt both have row real-airloader-swf ok mode zlib outlen 13193 with the same outhex

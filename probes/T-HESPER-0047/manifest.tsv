@@ -1,0 +1,13 @@
+# pathfinder package export surface manifest, captured from live CommonJS default exports
+R	Movements	function:Movements:1
+R	goals	object:Goal|GoalBlock|GoalBreakBlock|GoalCompositeAll|GoalCompositeAny|GoalFollow|GoalGetToBlock|GoalInvert|GoalLookAtBlock|GoalNear|GoalNearXZ|GoalPlaceBlock|GoalXZ|GoalY
+R	pathfinder	function:inject:1
+A	Movements	function:Movements:1
+A	goals	object:Goal|GoalBlock|GoalFollow|GoalNear
+A	pathfinder	function:inject:1
+B	Movements	function:Movements:2
+B	extraTool	number:42
+B	goals	null
+C	Movements	string:"m"
+C	goals	boolean:false
+C	pathfinder	number:7
