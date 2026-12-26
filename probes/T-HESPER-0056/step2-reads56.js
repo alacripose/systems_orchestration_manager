@@ -1,0 +1,16 @@
+const H = require('./door56.js');
+H.doorRead('tickets/T-HESPER-0056.md', 'read-ticket-open', 'systems_orchestration_manager');
+H.doorRead('F:/Documents/civilians/contracts/development_contract.md', 'contract-read', 'civilians');
+H.doorRead('C:/Users/ala/Documents/shploingus-clean/AGENT-language.md', 'agent-language-read', 'shploingus-clean');
+H.doorRead(H.root + '/AGENTS.md', 'own-agents-read', 'systems_orchestration_manager');
+H.doorRead(H.root + '/lives/hesper/tree/AGENTS.md', 'own-hesper-agents-read', 'systems_orchestration_manager');
+H.doorRead('.', 'scope-list', 'systems_orchestration_manager');
+H.doorRead('tickets/T-HESPER-0053.md', 'read-t53-ticket', 'systems_orchestration_manager');
+H.doorRead('tickets/T-HESPER-0054.md', 'read-t54-ticket', 'systems_orchestration_manager');
+H.doorRead('probes/T-HESPER-0053/trial-clean-check.json', 'read-t53-clean', 'systems_orchestration_manager');
+H.doorRead('probes/T-HESPER-0053/daemon-stop-54.json', 'read-t54-stop', 'systems_orchestration_manager');
+H.doorRead('probes/T-HESPER-0053/daemon-two-clients-log.json', 'read-t54-clients', 'systems_orchestration_manager');
+H.doorRead('probes/T-HESPER-0053/daemon-state-after-stop-54.json', 'read-t54-after', 'systems_orchestration_manager');
+H.doorRead('probes/T-HESPER-0053/removed-lane-files-54.json', 'read-t54-removed', 'systems_orchestration_manager');
+H.doorRead('probes/T-HESPER-0053/data/config.toml', 'read-t54-config', 'systems_orchestration_manager');
+H.doorRead('probes/T-HESPER-0053/report', 'skip-report', 'systems_orchestration_manager');
