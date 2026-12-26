@@ -1,0 +1,39 @@
+{
+  "ticket": "T-RUAN-0108",
+  "seal": {
+    "branch": "ruan/t102-receipts",
+    "before": "1e9a0845646bc23b1ef9be4050f4431e8972f1ca",
+    "commit_exit": 0,
+    "commit_head": "ef0077bb6ea747089a5a1818bd2179293f28d2ea",
+    "commit_parent": "1e9a0845646bc23b1ef9be4050f4431e8972f1ca",
+    "commit_tree": "ddcb703d668c2bb42487b97cacc55902b477e609",
+    "branch_ref_after_commit": "ef0077bb6ea747089a5a1818bd2179293f28d2ea",
+    "author": "Ruan <ruan@family>",
+    "message": "T-RUAN-0108 seal door batch receipts T-RUAN-0105 to T-RUAN-0108",
+    "first_attempt_hook_exit": 1,
+    "first_attempt_hook_findings": 15,
+    "raw_text_disposition": "excluded from seal branch, kept in door worktree copy",
+    "commit_time": "2026-12-26T12:22:58Z to 2026-12-26T12:23:05Z",
+    "hook_setting": "core.hooksPath=.githooks in F:/Documents/systems_orchestration_manager/.git/worktrees/t102-receipts/config.worktree"
+  },
+  "push": {
+    "route": "door push",
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "remote": "origin",
+    "refspec": "ruan/t102-receipts:ruan/t102-receipts",
+    "head": "ef0077bb6ea747089a5a1818bd2179293f28d2ea",
+    "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stderr": "To https://github.com/alacripose/systems_orchestration_manager.git\n   1e9a084..ef0077b  ruan/t102-receipts -> ruan/t102-receipts\n",
+    "push_time": "2026-12-26T12:23:22Z to 2026-12-26T12:23:25Z",
+    "remote_ref_after": "ef0077bb6ea747089a5a1818bd2179293f28d2ea"
+  },
+  "worktree_remove": {
+    "exit": 0,
+    "time": "2026-12-26T12:23:39Z to 2026-12-26T12:23:42Z",
+    "free_before": 236101632,
+    "free_after": 1395298304,
+    "branch_ref_after": "ef0077bb6ea747089a5a1818bd2179293f28d2ea"
+  }
+}

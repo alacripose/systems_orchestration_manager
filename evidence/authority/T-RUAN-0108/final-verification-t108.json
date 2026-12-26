@@ -1,0 +1,47 @@
+{
+  "ticket": "T-RUAN-0108",
+  "recorded_at": "2026-12-26T12:23:43Z",
+  "live_pair": {
+    "drift_exit": 0,
+    "held": true,
+    "door_digest": "blake3:d207eaa8464491259fde2e072ba52a3d2a41189d2865161732eb2200fcfb7975",
+    "marker_digest": "blake3:959c199e7f57a9b22c234430a9111c950ca84612d9e666fbdf551f9a1d67c75e",
+    "accepted_head_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "parent_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "source_digest": "blake3:05251abbe8c73170755666543ad197465f256a5a5b1345239e8c19e7a3e545d9",
+    "aside_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "receipt": "evidence/authority/T-RUAN-0108/live-final-drift-t108.json"
+  },
+  "worktree": {
+    "head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "tracked_modified": [
+      "orchestration-devkit/src/drift.rs",
+      "orchestration-devkit/src/main.rs",
+      "orchestration-devkit/src/marker.rs",
+      "tickets/T-RUAN-0102.md"
+    ]
+  },
+  "seal_branch": {
+    "name": "ruan/t102-receipts",
+    "local_ref": "ef0077bb6ea747089a5a1818bd2179293f28d2ea",
+    "remote_ref": "ef0077bb6ea747089a5a1818bd2179293f28d2ea",
+    "worktree_exists": false
+  },
+  "free_space": {
+    "value": 1395298304,
+    "time": "2026-12-26T12:23:43Z",
+    "used": 247908884480
+  },
+  "gate": {
+    "pass": true,
+    "prose_strings": 308,
+    "findings": 0,
+    "stdout_digest": "blake3:a1ddbed83df669e949f7604c355ea7ba5298fb3d4964f90702c7481260e8a4fb",
+    "ticket_digest": "blake3:4fd75e4ef24d3d103291b3d5ac15855e088881b70700d1bea1e49cd7086ddb25"
+  },
+  "checkin": {
+    "time": "2026-12-26T12:15:41Z",
+    "marlowe": "lifestream-not-answering exit 1 count 1",
+    "oriel": "lifestream-not-answering exit 1 count 1"
+  }
+}
