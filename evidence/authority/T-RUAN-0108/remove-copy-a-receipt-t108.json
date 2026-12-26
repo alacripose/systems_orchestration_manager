@@ -1,0 +1,10 @@
+{
+  "absent_after": true,
+  "copy_path": "probes/T-RUAN-0107/proof/copy-a",
+  "file_count": 5710,
+  "head": "4d42f9f23ba5d3563ffb1b53e45c894af42fc817",
+  "held": true,
+  "inventory": "probes/T-RUAN-0108/copy-a-inventory-t108.json",
+  "ticket": "T-RUAN-0108",
+  "total_bytes": 488333201
+}

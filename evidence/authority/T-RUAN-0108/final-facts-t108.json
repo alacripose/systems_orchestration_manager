@@ -1,0 +1,102 @@
+{
+  "ticket": "T-RUAN-0108",
+  "proof_ticket": "T-RUAN-0107",
+  "recorded_at": "2026-12-26T12:20:00Z",
+  "copy_reclaim": {
+    "path": "probes/T-RUAN-0107/proof/copy-a",
+    "head": "4d42f9f23ba5d3563ffb1b53e45c894af42fc817",
+    "file_count": 5710,
+    "total_bytes": 488333201,
+    "inventory_digest": "blake3:9742163cc812dea87567496befec0640f07cd66e4aa1713cf2aa499d4c7a6556",
+    "free_before_time": "2026-12-26T12:08:18Z",
+    "free_before_available": 305217536,
+    "free_after_time": "2026-12-26T12:09:10Z",
+    "free_after_available": 1455992832,
+    "bytes_freed": 1150775296,
+    "absent_after": true
+  },
+  "build": {
+    "earlier_proof_door": "blake3:a5e0bc34412fc79b5d1822c806c8f7d2c48b4c0814a088a038c7a62c25e8c90d",
+    "earlier_proof_door_path": "probes\\T-RUAN-0107\\proof\\copy-a",
+    "new_door": "blake3:d207eaa8464491259fde2e072ba52a3d2a41189d2865161732eb2200fcfb7975",
+    "build_exit": 0,
+    "build_log_digest": "blake3:ae026df44460e8327f5ad4eaf80e561e17e663b6a0b3de0d481cce9c5b9bbab4",
+    "source_digest": "blake3:05251abbe8c73170755666543ad197465f256a5a5b1345239e8c19e7a3e545d9"
+  },
+  "live_pair_before": {
+    "time": "2026-12-26T12:10:07Z",
+    "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "marker_digest": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+    "parent_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "held": true,
+    "free_available": 1446215680
+  },
+  "live_pair_after": {
+    "time": "2026-12-26T12:15:17Z",
+    "door_digest": "blake3:d207eaa8464491259fde2e072ba52a3d2a41189d2865161732eb2200fcfb7975",
+    "marker_digest": "blake3:959c199e7f57a9b22c234430a9111c950ca84612d9e666fbdf551f9a1d67c75e",
+    "accepted_head_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "parent_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "source_digest": "blake3:05251abbe8c73170755666543ad197465f256a5a5b1345239e8c19e7a3e545d9",
+    "held": true,
+    "aside_path": "orchestration-devkit/target/release/devkit-example.pre-t108.exe",
+    "aside_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f"
+  },
+  "refusal_copy": {
+    "broken_digest": "blake3:deef17c955f4056b6a81526c40380f0e3b76066c41e0f8026c458061d0029a06",
+    "exit": 1,
+    "refusal": "drift-marker-unsigned",
+    "detail": "the marker's own envelope refuses: signature-invalid",
+    "live_marker_unchanged": true
+  },
+  "rollback": {
+    "old_door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "old_marker_digest": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+    "old_check_exit": 0,
+    "old_held": true,
+    "old_answer_diff_exit": 0,
+    "new_door_digest": "blake3:d207eaa8464491259fde2e072ba52a3d2a41189d2865161732eb2200fcfb7975",
+    "new_marker_digest": "blake3:959c199e7f57a9b22c234430a9111c950ca84612d9e666fbdf551f9a1d67c75e",
+    "new_check_exit": 0,
+    "new_held": true,
+    "new_answer_diff_exit": 0
+  },
+  "door_refusals": [
+    { "name": "drift-source-changed", "count": 2, "where": "script calls during the patched-source window before the new marker" },
+    { "name": "script-failed", "count": 1, "where": "prose gate refused run before the passing run" }
+  ],
+  "door_refusal_count": 3,
+  "checkin": {
+    "time": "2026-12-26T12:15:41Z",
+    "marlowe": "lifestream-not-answering exit 1 count 1",
+    "oriel": "lifestream-not-answering exit 1 count 1",
+    "endpoint": "192.168.0.2:8842 os error 10061"
+  },
+  "gate": {
+    "script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+    "exit": 0,
+    "state": "pass",
+    "files": 1,
+    "prose_strings": 308,
+    "findings": 0,
+    "stdout_digest": "blake3:a1ddbed83df669e949f7604c355ea7ba5298fb3d4964f90702c7481260e8a4fb",
+    "ticket_digest": "blake3:4fd75e4ef24d3d103291b3d5ac15855e088881b70700d1bea1e49cd7086ddb25",
+    "receipt": "evidence/authority/T-RUAN-0108/gate-raw-t108.json"
+  },
+  "worktree": {
+    "head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "tracked_modified": [
+      "orchestration-devkit/src/drift.rs",
+      "orchestration-devkit/src/marker.rs",
+      "orchestration-devkit/src/main.rs",
+      "tickets/T-RUAN-0102.md"
+    ]
+  },
+  "seal": {
+    "branch": "ruan/t102-receipts",
+    "before": "1e9a0845646bc23b1ef9be4050f4431e8972f1ca",
+    "first_commit_hook_refusal": "exit 1, 15 prose findings on raw text notes",
+    "raw_text_disposition": "excluded from seal branch, kept in door worktree copy",
+    "merge": false
+  }
+}

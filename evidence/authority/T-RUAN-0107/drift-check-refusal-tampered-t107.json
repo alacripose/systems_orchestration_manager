@@ -1,0 +1,5 @@
+{
+  "detail": "the marker's own envelope refuses: signature-invalid",
+  "held": false,
+  "refusal": "drift-marker-unsigned"
+}

@@ -1,0 +1,9 @@
+{
+  "bytes": 7571456,
+  "digest": "blake3:d207eaa8464491259fde2e072ba52a3d2a41189d2865161732eb2200fcfb7975",
+  "dst": "probes/T-RUAN-0108/kept/new-door-live-t108.exe",
+  "held": true,
+  "match": true,
+  "src": "orchestration-devkit/target/release/devkit-example.exe",
+  "ticket": "T-RUAN-0108"
+}

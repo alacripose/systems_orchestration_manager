@@ -1,0 +1,9 @@
+{
+  "bytes": 816,
+  "digest": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+  "dst": "probes/T-RUAN-0108/kept/old-marker-t108.json",
+  "held": true,
+  "match": true,
+  "src": "orchestration-devkit/devkit-marker.json",
+  "ticket": "T-RUAN-0108"
+}

@@ -1,0 +1,28 @@
+{
+  "held": true,
+  "rows": [
+    {
+      "after": "blake3:369d479c5faae50d62ac1654b74b34d88f9824542d97f9463eac4168ce5b720b",
+      "before": "blake3:b5d1e488d7e6f65e46aa724fc2ed4dcfe416d347658f4745e0789d1adb6b40b6",
+      "file": "drift.rs",
+      "match": true,
+      "source": "probes/T-RUAN-0107/patch/src/drift.rs"
+    },
+    {
+      "after": "blake3:5c796f4bac4582c30b8d962084151564ba395fb4ad6b0576934b251f71ed165c",
+      "before": "blake3:bb52b3d97df7387fdda89a51297d181bd2f36fa25392f92b2ab5067b19bef556",
+      "file": "marker.rs",
+      "match": true,
+      "source": "probes/T-RUAN-0107/patch/src/marker.rs"
+    },
+    {
+      "after": "blake3:afa1588ba819d0a98328c41d33aa8ec6fc4fb02b9981c01f8ce76cbca595c07e",
+      "before": "blake3:94830052e30865fe40e6e7d6e0717778bff164efbacf4bd900f2951374774745",
+      "file": "main.rs",
+      "match": true,
+      "source": "probes/T-RUAN-0107/patch/src/main.rs"
+    }
+  ],
+  "ticket": "T-RUAN-0108",
+  "which": "old"
+}

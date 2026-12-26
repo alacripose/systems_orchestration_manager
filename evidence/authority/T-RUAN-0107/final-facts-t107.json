@@ -1,0 +1,144 @@
+{
+  "ticket": "T-RUAN-0107",
+  "recorded_at": "2026-12-26T11:58:59Z",
+  "ticket_digest": "blake3:c1f5ad315b17fe9ad166b7a7485774cc2ccac7dbd9bf9c0666606e5bf133d6a1",
+  "gate": {
+    "script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+    "exit": 0,
+    "state": "pass",
+    "files": 1,
+    "prose_strings": 207,
+    "findings": 0,
+    "stdout_digest": "blake3:1c9aac2d481184587120d29fb7d7cea701c3bc3b5d47a4a8b2b7522b0b93896c",
+    "receipt": "evidence/authority/T-RUAN-0107/gate-raw-t107.json"
+  },
+  "approved_source": "T-RUAN-0106",
+  "no_live_swap": true,
+  "no_seal": true,
+  "no_push": true,
+  "live_door": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "live_marker": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+  "live_pair_pre": {
+    "exit": 0,
+    "held": true,
+    "parent": "9fcdbff807d78b67abc417f7608f6c997bb43be0"
+  },
+  "live_pair_final": {
+    "exit": 0,
+    "held": true,
+    "parent": "9fcdbff807d78b67abc417f7608f6c997bb43be0"
+  },
+  "door_worktree_head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "door_worktree_tracked_status": "M tickets/T-RUAN-0102.md",
+  "seal_branch": "ruan/t102-receipts",
+  "seal_branch_head": "1e9a0845646bc23b1ef9be4050f4431e8972f1ca",
+  "patch": {
+    "path": "probes/T-RUAN-0107/option-b.patch",
+    "digest": "blake3:fed375ca3ef78f1f35b9e0010c86e881fdbe7b8d4c04a6e14ef7958e07715ea3",
+    "bytes": 21477,
+    "files": ["drift.rs", "marker.rs", "main.rs"]
+  },
+  "build": {
+    "exit": 0,
+    "log_digest": "blake3:31f11cf4773dca7f841cb56fd3e27800a2e273af37dfb13d23fb77841f38a08b",
+    "shared_target_dir": "F:/agent_god_build/targets/office",
+    "profile_vars": {
+      "CARGO_PROFILE_RELEASE_DEBUG": "0",
+      "CARGO_PROFILE_RELEASE_STRIP": "symbols",
+      "CARGO_PROFILE_RELEASE_INCREMENTAL": "false"
+    },
+    "new_door": "probes/T-RUAN-0107/proof/new-door.exe",
+    "new_door_digest": "blake3:a5e0bc34412fc79b5d1822c806c8f7d2c48b4c0814a088a038c7a62c25e8c90d",
+    "source_digest": "blake3:6ae6932c06a80cbc62bacc06fdc0f231404e2bfc74ce0ebe7e460d9744cf5787"
+  },
+  "copy_a": {
+    "path": "probes/T-RUAN-0107/proof/copy-a",
+    "clone_head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "marker_digest": "blake3:7d80429a2fa6a7da2b94905f0887424d34b1f0c4afbde89eaaa97c090532130d",
+    "accepted_head_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "precommit_check": {
+      "exit": 0,
+      "held": true
+    },
+    "commit": {
+      "exit": 0,
+      "parent_before": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+      "tree_before": "44d340577bd72cadb7b8e9e7a6d73fe93bb018db",
+      "new_head": "4d42f9f23ba5d3563ffb1b53e45c894af42fc817",
+      "new_tree": "675e4d36ab8cea8027ad71419bcd3b9366a0702b",
+      "branch_ref": "refs/heads/ruan/t-ruan-0057-llvm-install",
+      "branch_ref_after": "4d42f9f23ba5d3563ffb1b53e45c894af42fc817",
+      "hook_line": "prose-gate-evidence-exempt: gate, hook and evidence only",
+      "local_config_file": "probes/T-RUAN-0107/proof/copy-a/.git/config",
+      "core_hooks_path": ".githooks"
+    },
+    "postcommit_check": {
+      "exit": 0,
+      "held": true,
+      "accepted_head_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+      "branch_head": "4d42f9f23ba5d3563ffb1b53e45c894af42fc817"
+    }
+  },
+  "refusal_proof": {
+    "tampered_accepted_head": {
+      "exit": 1,
+      "refusal": "drift-marker-unsigned",
+      "detail": "the marker's own envelope refuses: signature-invalid"
+    },
+    "branch_ref_moved_back": {
+      "exit": 1,
+      "refusal": "drift-accepted-head-lost",
+      "carried": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+      "measured": "02e347f75786fdcb7d5412b2126f339ba6e0e094"
+    },
+    "restored_ref_check": {
+      "exit": 0,
+      "held": true
+    }
+  },
+  "rollback": {
+    "kept_old_door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "restored_old_door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "live_door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "kept_old_marker_digest": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+    "restored_old_marker_digest": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+    "live_marker_digest": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+    "old_door_check_exit": 0,
+    "old_door_check_held": true,
+    "answer_matches_pre_check": true
+  },
+  "free_space_after": {
+    "recorded_at": "2026-12-26T11:58:59Z",
+    "filesystem": "F:",
+    "df_total_bytes": 249304182784,
+    "df_used_bytes": 248994979840,
+    "df_available_bytes": 309202944,
+    "df_use_percent": "100%"
+  },
+  "free_space_delta_available_bytes": -1272201216,
+  "door_refusals": [
+    { "name": "agents-stale", "count": 1, "where": "first new marker emit with root register token over copy worktree path" },
+    { "name": "script-failed", "count": 4, "where": "prose gate refused runs before the final pass: no-prose once and prose-refused three times" }
+  ],
+  "door_refusal_count": 5,
+  "checkins": {
+    "time_utc": "2026-12-26T11:52:38Z",
+    "marlowe": "lifestream-not-answering exit 1",
+    "oriel": "lifestream-not-answering exit 1",
+    "detail": "192.168.0.2:8842 connection refused, os error 10061"
+  },
+  "what_this_piece_does_not_prove": [
+    "that the live swap or a new live marker has run",
+    "that any receipt is sealed or pushed",
+    "that a future commit in a worktree with a different hook path behaves the same",
+    "that the copy clone is a standalone object store without the main alternates file"
+  ],
+  "what_could_move": [
+    "door worktree head 9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "tracked dirty file tickets/T-RUAN-0102.md",
+    "live door and live marker files",
+    "free space on F:",
+    "lifestream service at 192.168.0.2:8842",
+    "branch refs and untracked tickets and evidence in the door worktree"
+  ]
+}

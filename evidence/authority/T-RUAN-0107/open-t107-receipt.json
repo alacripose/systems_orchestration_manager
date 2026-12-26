@@ -1,0 +1,23 @@
+{
+  "held": true,
+  "lane": "probes/T-RUAN-0107",
+  "opening_body": "probes/T-RUAN-0107/t107-ticket-opening.md",
+  "opening_body_bytes": 1266,
+  "rows": [
+    {
+      "bytes": 1266,
+      "crlf": 0,
+      "digest": "blake3:15b9275a56d63f3dd6919846406c055e5a1921bb406ebda923e5dd14c6f1a31f",
+      "match": true,
+      "path": "tickets/T-RUAN-0107.md"
+    },
+    {
+      "bytes": 1266,
+      "crlf": 0,
+      "digest": "blake3:15b9275a56d63f3dd6919846406c055e5a1921bb406ebda923e5dd14c6f1a31f",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0107.md"
+    }
+  ],
+  "ticket": "T-RUAN-0107"
+}

@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0108\\t108_ops.py|blake3:fb824d4f376c84574544ec828b4050e3ce699f153a7abba37d11779db560d22f|T-RUAN-0108 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0108\\\\t108_ops.py|blake3:fb824d4f376c84574544ec828b4050e3ce699f153a7abba37d11779db560d22f|T-RUAN-0108 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"a42929ef101a78bd0641f571038a64589ca4bb9182e64058fb50d63eb185c0ba\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"a1aa389bc6f0d7a48d43a0663efbbd4fd10d1a855a6a0e7986fff081dbaed0a60af718648f40b6e13a236e22e0059c7f01a691ae02bc08a0a41cf73becb5670f\",\n    \"e7ea23140f975cb108c5495018046c1a82b7557f6876aeff86321a464045408a5e2e469b8c9049d52f4fd2004f3836373975185c2f0d4243008eb963b1b0090c\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "a42929ef101a78bd0641f571038a64589ca4bb9182e64058fb50d63eb185c0ba signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0108\\t108_ops.py",
+  "script_digest": "blake3:fb824d4f376c84574544ec828b4050e3ce699f153a7abba37d11779db560d22f",
+  "seconds": 50.938,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"absent_after\": true,\n  \"copy_path\": \"probes/T-RUAN-0107/proof/copy-a\",\n  \"file_count\": 5710,\n  \"head\": \"4d42f9f23ba5d3563ffb1b53e45c894af42fc817\",\n  \"held\": true,\n  \"inventory\": \"probes/T-RUAN-0108/copy-a-inventory-t108.json\",\n  \"ticket\": \"T-RUAN-0108\",\n  \"total_bytes\": 488333201\n}\n",
+  "stdout_digest": "blake3:3f65c163967fb37fbc3666eba41e2d695cb16f0c80c013eb2e5372bd5d0b6605",
+  "ticket": "T-RUAN-0108 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

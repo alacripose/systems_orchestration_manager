@@ -1,0 +1,24 @@
+{
+  "accepted_head_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "bytes": 882,
+  "digest": "blake3:7d80429a2fa6a7da2b94905f0887424d34b1f0c4afbde89eaaa97c090532130d",
+  "door_digest": "blake3:a5e0bc34412fc79b5d1822c806c8f7d2c48b4c0814a088a038c7a62c25e8c90d",
+  "held": true,
+  "parent_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0107\\proof\\copy-a\\orchestration-devkit\\devkit-marker.json",
+  "refusal": null,
+  "source_digest": "blake3:6ae6932c06a80cbc62bacc06fdc0f231404e2bfc74ce0ebe7e460d9744cf5787"
+}
+{
+  "accepted_head_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "branch_head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "detail": "the accepted head is contained in the branch head, and the door bytes and the source match the marker",
+  "door_digest": "blake3:a5e0bc34412fc79b5d1822c806c8f7d2c48b4c0814a088a038c7a62c25e8c90d",
+  "emitted_at": "2026-12-26T11:50:44Z",
+  "held": true,
+  "parent_commit": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "refusal": null,
+  "schema": "popit.door-drift/1",
+  "signers": 2,
+  "source_digest": "blake3:6ae6932c06a80cbc62bacc06fdc0f231404e2bfc74ce0ebe7e460d9744cf5787"
+}

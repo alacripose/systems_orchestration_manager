@@ -1,0 +1,6 @@
+{
+  "detail": "192.168.0.2:8842: Connection refused (os error 10061)",
+  "held": false,
+  "refusal": "lifestream-not-answering",
+  "route": "lifestream"
+}

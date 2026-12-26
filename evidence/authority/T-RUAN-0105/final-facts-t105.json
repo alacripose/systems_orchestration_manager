@@ -1,0 +1,79 @@
+{
+  "ticket": "T-RUAN-0105",
+  "recorded_at": "2026-12-26T11:16:40Z",
+  "tickets": {
+    "T-RUAN-0105": "blake3:5cf0535c1acae65d6efbcaa004f207a11350661b411c26a0a62c2d341bfdce2b",
+    "T-RUAN-0106": "blake3:3e5ff8fa16f3a57e1bf4881cc0b599ff2742395cacccc4ccd688252b71f2ec8e",
+    "T-RUAN-0104_before": "blake3:956919498cfbed59157a474f13906541afe6cb50dcc15e96a04ea1a6e02d462c",
+    "T-RUAN-0104_after": "blake3:e9b221106cc169c2a4b6b3a44a2b2d3f69c7d96d6ddefab567a3838731df1174"
+  },
+  "gate_pass": {
+    "exit": 0,
+    "state": "pass",
+    "files": 3,
+    "prose_strings": 163,
+    "findings": 0,
+    "stdout_digest": "blake3:9dd94f24d1a9e6bd2ed7d684d119565fea1b3803a135ecc7b0b79adae6813c45"
+  },
+  "proposal_ticket": "T-RUAN-0106",
+  "design_note_moved_whole": true,
+  "design_note_removed_from_T_RUAN_0104": true,
+  "T_RUAN_0104_pointer_line_added": true,
+  "T_RUAN_0104_perrin_line_added": true,
+  "sealed_this_turn": false,
+  "commit_this_turn": false,
+  "push_this_turn": false,
+  "no_code_this_turn": true,
+  "no_live_change_this_turn": true,
+  "seal_branch": "ruan/t102-receipts",
+  "seal_branch_head": "1e9a0845646bc23b1ef9be4050f4431e8972f1ca",
+  "door_worktree_head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "door_worktree_tracked_status": "M tickets/T-RUAN-0102.md",
+  "pair_pre": {
+    "exit": 0,
+    "held": true,
+    "parent": "9fcdbff807d78b67abc417f7608f6c997bb43be0"
+  },
+  "pair_final": {
+    "exit": 0,
+    "held": true,
+    "parent": "9fcdbff807d78b67abc417f7608f6c997bb43be0"
+  },
+  "live_door": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "live_marker": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+  "free_space_before": {
+    "df_total_bytes": 249304182784,
+    "df_used_bytes": 247695388672,
+    "df_available_bytes": 1608794112,
+    "df_use_percent": "100%"
+  },
+  "free_space_after": {
+    "df_total_bytes": 249304182784,
+    "df_used_bytes": 247698477056,
+    "df_available_bytes": 1605705728,
+    "df_use_percent": "100%"
+  },
+  "free_space_delta_available_bytes": -3088384,
+  "checkins": {
+    "time_utc": "2026-12-26T11:16:40Z",
+    "marlowe": "lifestream-not-answering exit 1",
+    "oriel": "lifestream-not-answering exit 1"
+  },
+  "refusals_recorded": [
+    "Marlowe and Oriel checkins lifestream-not-answering"
+  ],
+  "what_this_piece_does_not_prove": [
+    "that the old T-104 copies outside tickets/T-RUAN-0104.md now carry the pointer lines",
+    "that any branch or evidence copy of T-104 is sealed with the added lines",
+    "that the proposal T-RUAN-0106 has approval or an implementation plan",
+    "that the pair survives a future door worktree commit"
+  ],
+  "what_could_move": [
+    "door worktree head 9fcdbff807d78b67abc417f7608f6c997bb43be0",
+    "tracked dirty file tickets/T-RUAN-0102.md",
+    "untracked door worktree T-105/T-106 tickets and evidence copies",
+    "T-104 copies in probes and evidence and on branch ruan/t102-receipts still carry the old digest",
+    "live door and live marker files",
+    "lifestream service at 192.168.0.2:8842"
+  ]
+}

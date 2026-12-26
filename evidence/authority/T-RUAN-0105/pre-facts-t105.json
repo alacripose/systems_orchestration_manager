@@ -1,0 +1,20 @@
+{
+  "ticket": "T-RUAN-0105",
+  "recorded_at": "2026-12-26T11:15:14Z",
+  "drift_check_exit": 0,
+  "drift_check_held": true,
+  "drift_parent": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "live_door": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "live_marker": "blake3:eca7c2d9b65ebc5f2778ec785247a1fa5ada4ee4562dc06323ae357e8407ffdd",
+  "door_worktree_head": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "door_worktree_tracked_status": "M tickets/T-RUAN-0102.md",
+  "seal_branch": "ruan/t102-receipts",
+  "seal_branch_head": "1e9a0845646bc23b1ef9be4050f4431e8972f1ca",
+  "free_space_before": {
+    "filesystem": "F:",
+    "df_total_bytes": 249304182784,
+    "df_used_bytes": 247695388672,
+    "df_available_bytes": 1608794112,
+    "df_use_percent": "100%"
+  }
+}

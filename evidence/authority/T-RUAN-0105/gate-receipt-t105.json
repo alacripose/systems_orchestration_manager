@@ -1,0 +1,19 @@
+{
+  "ticket": "T-RUAN-0105",
+  "gate_script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "gate_digest": "blake3:0ca1c22635c1ed2b62f4b8c28a6c95304e2bbb745f082fcb7feb7a6985d03ab2",
+  "exit": 0,
+  "state": "pass",
+  "code": "",
+  "files": 3,
+  "prose_files": 3,
+  "prose_strings": 163,
+  "findings": 0,
+  "stdout_digest": "blake3:9dd94f24d1a9e6bd2ed7d684d119565fea1b3803a135ecc7b0b79adae6813c45",
+  "pins": {
+    "T-RUAN-0105.md": "blake3:5cf0535c1acae65d6efbcaa004f207a11350661b411c26a0a62c2d341bfdce2b",
+    "T-RUAN-0106.md": "blake3:3e5ff8fa16f3a57e1bf4881cc0b599ff2742395cacccc4ccd688252b71f2ec8e",
+    "T-RUAN-0104.md": "blake3:e9b221106cc169c2a4b6b3a44a2b2d3f69c7d96d6ddefab567a3838731df1174"
+  },
+  "refusals": []
+}

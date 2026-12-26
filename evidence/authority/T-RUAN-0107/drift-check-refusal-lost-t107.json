@@ -1,0 +1,8 @@
+{
+  "branch_head": "02e347f75786fdcb7d5412b2126f339ba6e0e094",
+  "carried": "9fcdbff807d78b67abc417f7608f6c997bb43be0",
+  "detail": "the marker carries accepted head 9fcdbff807d78b67abc417f7608f6c997bb43be0 and branch head 02e347f75786fdcb7d5412b2126f339ba6e0e094 does not contain it",
+  "held": false,
+  "measured": "02e347f75786fdcb7d5412b2126f339ba6e0e094",
+  "refusal": "drift-accepted-head-lost"
+}

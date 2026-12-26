@@ -1,0 +1,9 @@
+{
+  "bytes": 7539200,
+  "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "dst": "probes/T-RUAN-0108/kept/live-door-before-t108.exe",
+  "held": true,
+  "match": true,
+  "src": "orchestration-devkit/target/release/devkit-example.exe",
+  "ticket": "T-RUAN-0108"
+}
