@@ -1,0 +1,1 @@
+write|C:\Users\ala\.gemini\config\mcp_config.json|blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29|T-HESPER-0062 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini

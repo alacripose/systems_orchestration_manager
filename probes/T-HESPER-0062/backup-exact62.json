@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0062\\backup62.py|blake3:c488a69634fa809595140bd0c53a2797a675b49fa8b38c5334d6ef6dda676e56|T-HESPER-0062 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0062\\\\backup62.py|blake3:c488a69634fa809595140bd0c53a2797a675b49fa8b38c5334d6ef6dda676e56|T-HESPER-0062 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini\",\n  \"digest\": \"9fe000cc53b780a444751c7ccfc463d8849fbaac3fccf81aabe98ab5474b6880\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"2c35a3f99be96e5112077f6175468ee670e18d116fd856aa9afeb91d3526617879e6ad95188666f3aa9b9005c740e03d75a20688582369197063b8903010050e\",\n    \"efb623b8864bb3033857c69cd0c2b23f67abbe1b9e33a579e9e2c1a40302bef42c1557505e989640a176ce3e525741386addedbfb109bd2f288de3f250692b09\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "9fe000cc53b780a444751c7ccfc463d8849fbaac3fccf81aabe98ab5474b6880 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0062\\backup62.py",
+  "script_digest": "blake3:c488a69634fa809595140bd0c53a2797a675b49fa8b38c5334d6ef6dda676e56",
+  "seconds": 0.122,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\"source\": \"/mnt/c/Users/ala/.gemini/config/mcp_config.json\", \"backup\": \"/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0062/backup/mcp_config.pre\", \"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\", \"hex\": \"\"}\n",
+  "stdout_digest": "blake3:0c2e63e29003140250e3a3dd59c8dbf8c76791be4b408a83c4a97f6893737db1",
+  "ticket": "T-HESPER-0062 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini"
+}
