@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0111\\t111_ops.py|blake3:cb64b07eb0a351f43e308cb6659e4413eb800a5eb4decd80543e5e581c471741|T-RUAN-0111 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0111\\\\t111_ops.py|blake3:cb64b07eb0a351f43e308cb6659e4413eb800a5eb4decd80543e5e581c471741|T-RUAN-0111 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"c01ed3719daf526a22293fd9ec9cafca72e28d5a213029d48e4c6a6136f0ecd4\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"2715e1e0075a19eb6cd8146958c0621a15358e08ecf56ba39061f4bfd4ea90dd415ec8492f8ead369f65b2c4143b91547d13b2af82c321777ddbe1e87b4b630e\",\n    \"62dbcbd64e8638c4f5c61a5ff64de98acfdfe671b6d672cc967ddfc55c40184fb9ba4b5eaa137754e9c1d6eb4fd831b3c1caed14619e68829d14bbeaa1b18707\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "c01ed3719daf526a22293fd9ec9cafca72e28d5a213029d48e4c6a6136f0ecd4 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0111\\t111_ops.py",
+  "script_digest": "blake3:cb64b07eb0a351f43e308cb6659e4413eb800a5eb4decd80543e5e581c471741",
+  "seconds": 0.194,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"ticket\": \"T-RUAN-0111\",\n  \"ticket_bytes\": 178209,\n  \"ticket_digest\": \"blake3:99ba127f733a1e48e9e2ad5b77f15c7f3b46dd0380dfa47a4e0263c339920d7d\",\n  \"pr_count\": 74,\n  \"gap_count\": 21,\n  \"verdict_counts\": {\n    \"no\": 20,\n    \"yes\": 115,\n    \"unknown\": 1\n  },\n  \"disposition_counts\": {\n    \"keep as history\": 6,\n    \"needs a ticket\": 3,\n    \"superseded\": 12\n  }\n}\n",
+  "stdout_digest": "blake3:6b9c95448c9ea4a8a40a88055fa9eee2e5d7ebae96e62dcd70d68aa700c6be5b",
+  "ticket": "T-RUAN-0111 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

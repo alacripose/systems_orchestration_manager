@@ -1,0 +1,84 @@
+{
+  "ticket": "T-RUAN-0111",
+  "source_ticket": "T-RUAN-0110",
+  "audit_time": "2026-12-26T13:06:11Z",
+  "root": "F:/Documents/systems_orchestration_manager",
+  "main_branch": "main",
+  "branch_count": 136,
+  "worktree_count": 45,
+  "worktree_branch_count": 45,
+  "shared_folders": {},
+  "ticket_file_count": 1811,
+  "archive_ticket_file_count": 1397,
+  "verdict_counts": {"yes": 115, "no": 20, "unknown": 1},
+  "gap_count": 21,
+  "disposition_counts": {"keep as history": 6, "needs a ticket": 3, "superseded": 12},
+  "gap_names": [
+    "basement-chat-publish",
+    "ember/t-ember-0017",
+    "family/lattice-office",
+    "fix/basement-chat-user-input",
+    "fwca-001-a",
+    "life/nell",
+    "life/orla",
+    "life/orla-office",
+    "life/perrin-ticket-0016",
+    "life/perrin-ticket-0016-open",
+    "life/tamsin",
+    "life/wren-0010",
+    "nell/T-NELL-0001",
+    "orla/asks-who-holds-the-checkout",
+    "orla/refusal-word-only",
+    "orla/t-nell-0001-window",
+    "rook/hypergrill-1-2",
+    "ruan/run-visible-cut",
+    "ruan/stream-across-machines",
+    "ruan/t41-fixture-locked",
+    "sbox-mount-probe"
+  ],
+  "pull_requests": {
+    "route": "door run --program gh -- pr list --repo alacripose/systems_orchestration_manager --state all --limit 100 --json number,state,headRefName,baseRefName,title",
+    "door_exit": 0,
+    "count": 74,
+    "states": {"OPEN": 26, "MERGED": 47, "CLOSED": 1},
+    "numbers": [168, 162, 160, 157, 156, 130, 129, 128, 127, 126, 125, 124, 123, 122, 121, 120, 119, 118, 117, 116, 115, 114, 113, 112, 111, 110, 107, 103, 101, 100, 99, 97, 95, 89, 86, 83, 80, 78, 77, 74, 72, 70, 69, 68, 65, 61, 60, 59, 58, 57, 47, 45, 28, 27, 26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 7, 6],
+    "raw_stdout_digest": "blake3:27161fb9ef7d0b8be48e90cde04237f6a7f0173849c972d843602720b874e834"
+  },
+  "checkin": {
+    "time": "2026-12-26T13:09:48Z",
+    "marlowe": "lifestream-not-answering exit 1 count 1",
+    "oriel": "lifestream-not-answering exit 1 count 1",
+    "endpoint": "192.168.0.2:8842 os error 10061"
+  },
+  "door_refusals": [
+    {"call": "first gate call", "refusal": "script-failed", "gate_state": "project-unreached", "cause": "gate stage folder absent"},
+    {"call": "second gate call", "refusal": "script-failed", "gate_state": "refused", "findings": 3, "cause": "two semicolons in one table cell and one four-sentence paragraph"},
+    {"call": "first commit call", "refusal": "git-commit-failed", "hook_findings": 14, "cause": "claim text files and opening ticket in the staged set"}
+  ],
+  "door_refusal_count": 3,
+  "gate": {
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "state": "pass",
+    "prose_files": 2,
+    "prose_strings": 6757,
+    "findings": 0,
+    "stdout_digest": "blake3:865b8cd784c88ef8ec7b129cb765acda585c06ef9edb50b75c76499f83af6e27"
+  },
+  "ticket_digest": "blake3:7ee22401f3d904cf5c7c9c41c99b6b1c1a4736e9be39aa90ca572b8c8ddbc7fb",
+  "free_space": [
+    {"time": "2026-12-26T12:57:05Z", "available": 1316016128, "step": "before audit and door pull request route"},
+    {"time": "2026-12-26T13:07:50Z", "available": 1302110208, "step": "after first report"},
+    {"time": "2026-12-26T13:09:52Z", "available": 1295790080, "step": "after check-in"},
+    {"time": "2026-12-26T13:11:00Z", "available": 1295138816, "step": "before second report"},
+    {"time": "2026-12-26T13:13:46Z", "available": 1269481472, "step": "before final report"}
+  ],
+  "read_only": {
+    "merged": 0,
+    "deleted_branches": 0,
+    "changed_refs": 0,
+    "commit_branch": "ruan/t-ruan-0057-llvm-install",
+    "push_branch": "ruan/t-ruan-0057-llvm-install"
+  }
+}
