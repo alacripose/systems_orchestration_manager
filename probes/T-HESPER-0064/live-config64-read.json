@@ -1,0 +1,10 @@
+{
+  "bytes": 378,
+  "content": "{\n  \"mcpServers\": {\n    \"kiroku\": {\n      \"command\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe\",\n      \"args\": [\"mcp\"],\n      \"env\": {\n        \"KIROKU_DATA_DIR\": \"F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live\",\n        \"KIROKU_AGENT_ID\": \"hesper\",\n        \"KIROKU_BRIEF_BUDGET\": \"8192\"\n      }\n    }\n  }\n}\n",
+  "digest": "blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29",
+  "held": true,
+  "lines": 13,
+  "path": "C:\\Users\\ala\\.gemini\\config\\mcp_config.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0064 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini"
+}
