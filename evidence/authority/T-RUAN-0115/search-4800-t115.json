@@ -1,0 +1,38 @@
+{
+  "complete": false,
+  "count": 1,
+  "coverage": [
+    "skipped-by-size:2",
+    "skipped-by-extension:213"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:3f21d602d71b9975d45754329a06ae87360965cc262577436699c7850aa329dc",
+  "finished": false,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 10,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.work\\buffy-skydive-mcp\\cp7-envelope.json",
+      "text": "\"525781f466ab192af58a6a249820f764e8af458f694b077934171601fe0e97f8a235df31e25f6be3059d4b4e369be5cdd4c802e25805bae99e48002affcd820c\""
+    }
+  ],
+  "limit": 200,
+  "limits": [
+    "time"
+  ],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "4800",
+  "refusal": null,
+  "returned": 1,
+  "root": "F:\\Documents\\systems_orchestration_manager",
+  "seconds": 8.365,
+  "skipped_by_extension": 213,
+  "skipped_by_size": 2,
+  "skipped_unreadable": 0,
+  "stopped_by": "time",
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "truncated": true,
+  "visited_entries": 664
+}

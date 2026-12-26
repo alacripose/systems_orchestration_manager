@@ -1,0 +1,10 @@
+{
+  "bytes": 1146,
+  "content": "#!/bin/sh\r\n# The Debian harness reaches the owner's Windows machine through a reverse tunnel: this script runs\r\n# inside the desktop's WSL as root and forwards this WSL's own sshd (port 2222) back to the Debian\r\n# host's loopback. From there the harness's `desktop` tool has the drives at /mnt/c, /mnt/d, /mnt/f\r\n# and Windows programs through cmd.exe / powershell.exe.\r\n#\r\n# Usage, inside WSL as root:  sh desktop-bridge.sh <debian-host>\r\n# It is idempotent: a tunnel that is already up is left alone.\r\nset -eu\r\nHOST=${1:?usage: desktop-bridge.sh <debian-host>}\r\n\r\nif pgrep -f \"ssh -f -N\" >/dev/null 2>&1; then\r\n    echo \"tunnel already up\"\r\n    exit 0\r\nfi\r\n\r\n/usr/sbin/sshd 2>/dev/null || true\r\nnohup ssh -f -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o StrictHostKeyChecking=accept-new \\\r\n    -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=30 \\\r\n    -R 2222:127.0.0.1:2222 -i /root/m0/id_ed25519 \"root@$HOST\" >/root/tunnel.log 2>&1\r\nsleep 1\r\nif pgrep -f \"ssh -f -N\" >/dev/null 2>&1; then\r\n    echo \"tunnel up: $HOST loopback 2222 -> this WSL\"\r\nelse\r\n    echo \"tunnel failed\"\r\n    cat /root/tunnel.log 2>/dev/null\r\n    exit 1\r\nfi\r\n",
+  "digest": "blake3:944bb44ad0d6c883d2b6b374870ca217bd27c45f2ff085f2bddc6d638f09196e",
+  "held": true,
+  "lines": 28,
+  "path": "F:\\Documents\\systems_orchestration_manager\\.publish\\fbdh-accounts\\deploy\\desktop-bridge.sh",
+  "refusal": null,
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

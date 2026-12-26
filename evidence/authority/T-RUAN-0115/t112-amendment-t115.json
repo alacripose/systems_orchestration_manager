@@ -1,0 +1,43 @@
+{
+  "after_bytes": 8956,
+  "after_digest": "blake3:3a61cf26e82251e09ddd68268afb86db5e19b254771a1b8a78f032ec4570e726",
+  "before_bytes": 8338,
+  "before_digest": "blake3:0dd60b9913a29b18776a68da195888d570985f87844e8b283a98be271acfed35",
+  "pr_rows": [
+    {
+      "branch": "emb/gate-0002",
+      "commits": 4,
+      "pr": 25,
+      "state": "OPEN"
+    },
+    {
+      "branch": "emb/read-0007",
+      "commits": 27,
+      "pr": 28,
+      "state": "OPEN"
+    }
+  ],
+  "rook_line": "| Read disagreement | Two reads disagreed: Buffy said absent and this piece measured `69a5253a6161fb3c8a7354060e257bfee931b082` present. |",
+  "rows": [
+    {
+      "bytes": 8956,
+      "digest": "blake3:3a61cf26e82251e09ddd68268afb86db5e19b254771a1b8a78f032ec4570e726",
+      "match": true,
+      "path": "tickets/T-RUAN-0112.md"
+    },
+    {
+      "bytes": 8956,
+      "digest": "blake3:3a61cf26e82251e09ddd68268afb86db5e19b254771a1b8a78f032ec4570e726",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0112.md"
+    },
+    {
+      "bytes": 8956,
+      "digest": "blake3:3a61cf26e82251e09ddd68268afb86db5e19b254771a1b8a78f032ec4570e726",
+      "match": true,
+      "path": "probes/T-RUAN-0115/gate-stage/T-RUAN-0112.md"
+    }
+  ],
+  "target": "tickets/T-RUAN-0112.md",
+  "ticket": "T-RUAN-0115"
+}

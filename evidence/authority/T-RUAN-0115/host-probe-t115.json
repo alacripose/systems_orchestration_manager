@@ -1,0 +1,5 @@
+{
+  "detail": "powershell.exe is a shell; this runner runs programs",
+  "held": false,
+  "refusal": "python-shell-refused"
+}

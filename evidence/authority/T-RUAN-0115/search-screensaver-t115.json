@@ -1,0 +1,32 @@
+{
+  "complete": false,
+  "count": 0,
+  "coverage": [
+    "skipped-by-size:2",
+    "skipped-by-extension:74"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "finished": false,
+  "from": 0,
+  "held": true,
+  "hits": [],
+  "limit": 200,
+  "limits": [
+    "time"
+  ],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "ScreenSaveActive",
+  "refusal": null,
+  "returned": 0,
+  "root": "F:\\Documents\\systems_orchestration_manager",
+  "seconds": 8.346,
+  "skipped_by_extension": 74,
+  "skipped_by_size": 2,
+  "skipped_unreadable": 0,
+  "stopped_by": "time",
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "truncated": true,
+  "visited_entries": 340
+}
