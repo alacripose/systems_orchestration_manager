@@ -1,0 +1,903 @@
+// hesper-frame: T-HESPER-0055 Blood port of ala_civ_bots_prototype tools/residents/src/frame.mjs
+// Frame grammar and claim shape scoring over the real corpus TSVs. The oracle runs unmodified
+// frame.mjs + corpus.mjs; this port reads real/fixture/empty resource sets and shared cases.
+
+namespace hesper_frame
+
+fn det_list() -> str { "the a an my your his her their our some any this that these those each every more" }
+fn prep_list() -> str { "to for with from of in on at by into out about" }
+fn pron_list() -> str { "i you he she we they it me him them us" }
+fn must_list() -> str { "must shall will should ought gotta" }
+fn may_list() -> str { "can may could might would do does did please" }
+fn sub_list() -> str { "if when whenever while whilst because though although unless since whereas that" }
+fn indef_list() -> str { "someone somebody something anyone anybody anything everyone everybody everything nobody nothing" }
+
+fn is_space(c: u8) -> bool {
+    c == 32 || c == 9 || c == 10 || c == 11 || c == 12 || c == 13
+}
+
+fn is_digit(c: u8) -> bool {
+    c >= 48 && c <= 57
+}
+
+fn is_alpha_low(c: u8) -> bool {
+    c >= 97 && c <= 122
+}
+
+fn ascii_lower(s: str) -> str {
+    let out = Vec.new<u8>()
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c >= 65 && c <= 90 {
+            out.push(c + 32)
+        } else {
+            out.push(c)
+        }
+    }
+    std.bytes.Bytes.from_vec(out).into_str_lossy()
+}
+
+fn ascii_upper(s: str) -> str {
+    let out = Vec.new<u8>()
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c >= 97 && c <= 122 {
+            out.push(c - 32)
+        } else {
+            out.push(c)
+        }
+    }
+    std.bytes.Bytes.from_vec(out).into_str_lossy()
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn trim_ws(s: str) -> str {
+    let n = s.len()
+    let start: u64 = 0
+    while start < n && is_space(s.byte(start)) {
+        start += 1
+    }
+    let end = start
+    let i = start
+    while i < n {
+        if is_space(s.byte(i)) {
+            i += 1
+        } else {
+            i += 1
+            end = i
+        }
+    }
+    s[start..end].clone()
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 9 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+fn starts_hash(line: str) -> bool {
+    line.len() > 0 && line.byte(0) == 35
+}
+
+fn read_text_ok(path: str) -> StrRes needs { std.sys.Fs } {
+    let r = try {
+        let t = std.sys.Fs.read_text(path.clone())?
+        StrRes { ok: true, text: t }
+    } catch {
+        std.sys.IoError { .. } => StrRes { ok: false, text: "" },
+        std.Malformed { .. } => StrRes { ok: false, text: "" }
+    }
+    r
+}
+
+struct StrRes {
+    ok: bool
+    text: str
+}
+
+struct IntRes {
+    ok: bool
+    value: i64
+}
+
+fn parse_int_js(raw: str) -> IntRes {
+    let n = raw.len()
+    let i: u64 = 0
+    while i < n && is_space(raw.byte(i)) {
+        i += 1
+    }
+    let neg = false
+    if i < n && raw.byte(i) == 45 {
+        neg = true
+        i += 1
+    } else if i < n && raw.byte(i) == 43 {
+        i += 1
+    }
+    if i >= n || !is_digit(raw.byte(i)) {
+        return IntRes { ok: false, value: 0 }
+    }
+    let value: i64 = 0
+    let overflow = false
+    while i < n && is_digit(raw.byte(i)) {
+        let d = (raw.byte(i) - 48).to_i64()
+        if value > 922337203685477580 {
+            overflow = true
+        } else {
+            value = value * 10 + d
+            if value < 0 {
+                overflow = true
+            }
+        }
+        i += 1
+    }
+    if overflow {
+        return IntRes { ok: false, value: 0 }
+    }
+    if neg {
+        value = -value
+    }
+    IntRes { ok: true, value: value }
+}
+
+fn parse_float_simple(raw: str) -> f64 {
+    let n = raw.len()
+    let i: u64 = 0
+    while i < n && is_space(raw.byte(i)) {
+        i += 1
+    }
+    let neg = false
+    if i < n && raw.byte(i) == 45 {
+        neg = true
+        i += 1
+    } else if i < n && raw.byte(i) == 43 {
+        i += 1
+    }
+    let mant: f64 = 0.0
+    let frac: i64 = 0
+    let dot = false
+    while i < n {
+        let c = raw.byte(i)
+        if c == 46 {
+            dot = true
+        } else if is_digit(c) {
+            mant = mant * 10.0 + (c - 48).to_f64()
+            if dot { frac += 1 }
+        } else {
+            break
+        }
+        i += 1
+    }
+    let div: f64 = 1.0
+    for k in 0..frac.to_u64() {
+        div = div * 10.0
+    }
+    let v = mant / div
+    if neg { 0.0 - v } else { v }
+}
+
+fn json_escape(s: str) -> str {
+    let out = Vec.new<u8>()
+    out.push(34)
+    let hex = "0123456789abcdef"
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c == 34 {
+            out.push(92)
+            out.push(34)
+        } else if c == 92 {
+            out.push(92)
+            out.push(92)
+        } else if c == 10 {
+            out.push(92)
+            out.push(110)
+        } else if c == 13 {
+            out.push(92)
+            out.push(114)
+        } else if c == 9 {
+            out.push(92)
+            out.push(116)
+        } else if c == 8 {
+            out.push(92)
+            out.push(98)
+        } else if c == 12 {
+            out.push(92)
+            out.push(102)
+        } else if c < 32 {
+            let hi = (c / 16).to_u64()
+            let lo = (c % 16).to_u64()
+            out.push(92)
+            out.push(117)
+            out.push(48)
+            out.push(48)
+            out.push(hex.byte(hi))
+            out.push(hex.byte(lo))
+        } else {
+            out.push(c)
+        }
+    }
+    out.push(34)
+    std.bytes.Bytes.from_vec(out).into_str_lossy()
+}
+
+struct ShapeCues {
+    name: str
+    words: Vec<str>
+    lifts: Vec<f64>
+}
+
+struct Corpus {
+    lex_keys: Vec<str>
+    lex_vals: Vec<i64>
+    base_keys: Vec<str>
+    cues: Vec<ShapeCues>
+}
+
+struct LoadRes {
+    ok: bool
+    corpus: Corpus
+    err: str
+}
+
+fn empty_corpus() -> Corpus {
+    Corpus { lex_keys: Vec.new<str>(), lex_vals: Vec.new<i64>(), base_keys: Vec.new<str>(), cues: Vec.new<ShapeCues>() }
+}
+
+fn fill_lexicon(mut c: Corpus, text: str) {
+    for raw_line in lines_of(text) {
+        let line = trim_ws(raw_line)
+        if line.len() == 0 || starts_hash(line) { continue }
+        let parts = split_row(line)
+        if parts.len() >= 2 {
+            let p = parse_int_js(parts[1].clone())
+            let found: i64 = -1
+            for i in 0..c.lex_keys.len() {
+                if c.lex_keys[i] == parts[0] { found = i.to_i64(); break }
+            }
+            if p.ok {
+                if found >= 0 {
+                    c.lex_vals[found.to_u64()] = p.value
+                } else {
+                    c.lex_keys.push(parts[0].clone())
+                    c.lex_vals.push(p.value)
+                }
+            }
+        }
+    }
+}
+
+fn fill_baseline(mut c: Corpus, text: str) {
+    for raw_line in lines_of(text) {
+        let line = trim_ws(raw_line)
+        if line.len() == 0 || starts_hash(line) { continue }
+        let parts = split_row(line)
+        if parts.len() >= 4 {
+            let found = false
+            for i in 0..c.base_keys.len() {
+                if c.base_keys[i] == parts[0] { found = true; break }
+            }
+            if !found { c.base_keys.push(parts[0].clone()) }
+        }
+    }
+}
+
+fn fill_cues(mut c: Corpus, text: str) {
+    for raw_line in lines_of(text) {
+        let line = trim_ws(raw_line)
+        if line.len() == 0 || starts_hash(line) { continue }
+        let parts = split_row(line)
+        if parts.len() >= 2 {
+            let lift: f64 = if parts.len() > 2 { parse_float_simple(parts[2].clone()) } else { 1.0 }
+            let found_shape: i64 = -1
+            for i in 0..c.cues.len() {
+                if c.cues[i].name == parts[0] { found_shape = i.to_i64(); break }
+            }
+            if found_shape < 0 {
+                let words = Vec.new<str>()
+                words.push(parts[1].clone())
+                let lifts = Vec.new<f64>()
+                lifts.push(lift)
+                c.cues.push(ShapeCues { name: parts[0].clone(), words: words, lifts: lifts })
+            } else {
+                let si = found_shape.to_u64()
+                let found_w: i64 = -1
+                for i in 0..c.cues[si].words.len() {
+                    if c.cues[si].words[i] == parts[1] { found_w = i.to_i64(); break }
+                }
+                if found_w >= 0 {
+                    c.cues[si].lifts[found_w.to_u64()] = lift
+                } else {
+                    c.cues[si].words.push(parts[1].clone())
+                    c.cues[si].lifts.push(lift)
+                }
+            }
+        }
+    }
+}
+
+fn load_corpus(dir: str) -> LoadRes needs { std.sys.Fs } {
+    let lex = read_text_ok("${dir}/prose_lexicon.tsv")
+    let base = read_text_ok("${dir}/prose_baseline.tsv")
+    let cues = read_text_ok("${dir}/prose_cues.tsv")
+    if !lex.ok {
+        return LoadRes { ok: false, corpus: empty_corpus(), err: "corpus file missing: ${dir}/prose_lexicon.tsv" }
+    }
+    if !base.ok {
+        return LoadRes { ok: false, corpus: empty_corpus(), err: "corpus file missing: ${dir}/prose_baseline.tsv" }
+    }
+    if !cues.ok {
+        return LoadRes { ok: false, corpus: empty_corpus(), err: "corpus file missing: ${dir}/prose_cues.tsv" }
+    }
+    let c = empty_corpus()
+    fill_lexicon(mut c, lex.text.clone())
+    fill_baseline(mut c, base.text.clone())
+    fill_cues(mut c, cues.text.clone())
+    let has_execute = false
+    for i in 0..c.base_keys.len() {
+        if c.base_keys[i] == "EXECUTE" { has_execute = true; break }
+    }
+    if !has_execute {
+        return LoadRes { ok: false, corpus: c, err: "corpus has no EXECUTE procedure shape; a task cannot be stated" }
+    }
+    LoadRes { ok: true, corpus: c, err: "" }
+}
+
+fn count_of(c: Corpus, word: str) -> i64 {
+    let low = ascii_lower(word)
+    for i in 0..c.lex_keys.len() {
+        if c.lex_keys[i] == low {
+            return c.lex_vals[i]
+        }
+    }
+    0
+}
+
+fn has_pair(c: Corpus, verb: str) -> bool {
+    let up = ascii_upper(verb)
+    for i in 0..c.base_keys.len() {
+        if c.base_keys[i] == up {
+            return true
+        }
+    }
+    false
+}
+
+fn cue_lift(sc: ShapeCues, word: str) -> LiftRes {
+    for i in 0..sc.words.len() {
+        if sc.words[i] == word {
+            return LiftRes { found: true, value: sc.lifts[i].clone() }
+        }
+    }
+    LiftRes { found: false, value: 0.0 }
+}
+
+struct LiftRes {
+    found: bool
+    value: f64
+}
+
+fn split_sep(line: str, sep: u8) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == sep {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+fn in_list(list: str, token: str) -> bool {
+    if token.len() == 0 { return false }
+    let words = split_sep(list, 32)
+    for i in 0..words.len() {
+        if words[i] == token { return true }
+    }
+    false
+}
+
+fn all_digits(t: str) -> bool {
+    if t.len() == 0 { return false }
+    for i in 0..t.len() {
+        if !is_digit(t.byte(i)) { return false }
+    }
+    true
+}
+
+fn tokens_of(text: str) -> Vec<str> {
+    let low = ascii_lower(text)
+    let out = Vec.new<str>()
+    let n = low.len()
+    let i: u64 = 0
+    while i < n {
+        let c = low.byte(i)
+        if is_alpha_low(c) {
+            let start = i
+            while i < n && is_alpha_low(low.byte(i)) {
+                i += 1
+            }
+            if i + 1 < n && low.byte(i) == 39 && is_alpha_low(low.byte(i + 1)) {
+                i += 1
+                while i < n && is_alpha_low(low.byte(i)) {
+                    i += 1
+                }
+            }
+            out.push(low[start..i].clone())
+        } else if is_digit(c) {
+            let start = i
+            while i < n && is_digit(low.byte(i)) {
+                i += 1
+            }
+            out.push(low[start..i].clone())
+        } else {
+            i += 1
+        }
+    }
+    out
+}
+
+fn contains_token(tokens: Vec<str>, token: str) -> bool {
+    for i in 0..tokens.len() {
+        if tokens[i] == token { return true }
+    }
+    false
+}
+
+fn remove_one(list: Vec<str>, value: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    let removed = false
+    for i in 0..list.len() {
+        if !removed && value.len() > 0 && list[i] == value {
+            removed = true
+            continue
+        }
+        out.push(list[i].clone())
+    }
+    out
+}
+
+struct RecipRes {
+    recipient: str
+    found: bool
+}
+
+fn recipient_of(tokens: Vec<str>, subject: str) -> str {
+    if tokens.len() > 1 {
+        let i: u64 = 0
+        while i + 1 < tokens.len() {
+            if (tokens[i] == "to" || tokens[i] == "for") && in_list(pron_list(), tokens[i + 1].clone()) {
+                return tokens[i + 1].clone()
+            }
+            i += 1
+        }
+    }
+    if contains_token(tokens.clone(), "me") {
+        return "me"
+    }
+    if subject == "you" {
+        return "you"
+    }
+    if tokens.len() > 1 && (in_list(may_list(), tokens[0].clone()) || in_list(must_list(), tokens[0].clone())) && in_list(pron_list(), tokens[1].clone()) {
+        return tokens[1].clone()
+    }
+    ""
+}
+
+struct ShapeRes {
+    shape: str
+}
+
+fn claim_shape(c: Corpus, tokens: Vec<str>) -> str {
+    if c.cues.len() == 0 { return "" }
+    let ev = Vec.new<f64>()
+    for i in 0..c.cues.len() { ev.push(0.0) }
+    let matched = Vec.new<i64>()
+    for i in 0..c.cues.len() { matched.push(0) }
+    let seen = Vec.new<bool>()
+    for i in 0..c.cues.len() { seen.push(false) }
+    let order = Vec.new<u64>()
+    let any = false
+    for ti in 0..tokens.len() {
+        let token = tokens[ti].clone()
+        for si in 0..c.cues.len() {
+            let gl = cue_lift(c.cues[si].clone(), token.clone())
+            if gl.found {
+                any = true
+                ev[si] = ev[si] + gl.value
+                matched[si] = matched[si] + 1
+                if !seen[si] {
+                    seen[si] = true
+                    order.push(si)
+                }
+            }
+        }
+    }
+    if !any { return "" }
+    // stable descending insertion sort over evidence order
+    let ranked = Vec.new<u64>()
+    for i in 0..order.len() { ranked.push(order[i]) }
+    for i in 1..ranked.len() {
+        let key = ranked[i]
+        let j = i
+        while j > 0 && ev[ranked[j - 1]] < ev[key] {
+            ranked[j] = ranked[j - 1]
+            j -= 1
+        }
+        ranked[j] = key
+    }
+    let best_i = ranked[0]
+    let score = ev[best_i]
+    if matched[best_i] < 2 || score < 12.0 {
+        return ""
+    }
+    let second: f64 = if ranked.len() > 1 { ev[ranked[1]] } else { 0.0 }
+    if second > 0.0 && score < second * 1.5 {
+        return ""
+    }
+    c.cues[best_i].name.clone()
+}
+
+fn shape_basis(c: Corpus, utterance: str, shape: str) -> str {
+    if shape.len() == 0 { return "none" }
+    let found: i64 = -1
+    for i in 0..c.cues.len() {
+        if c.cues[i].name == shape { found = i.to_i64(); break }
+    }
+    if found < 0 { return "none" }
+    let sc = c.cues[found.to_u64()].clone()
+    let toks = tokens_of(utterance)
+    let matched = Vec.new<str>()
+    for ti in 0..toks.len() {
+        let token = toks[ti].clone()
+        let gl = cue_lift(sc.clone(), token.clone())
+        if gl.found {
+            let exists = false
+            for mi in 0..matched.len() {
+                if matched[mi] == token { exists = true; break }
+            }
+            if !exists { matched.push(token) }
+        }
+    }
+    if matched.len() == 0 { return "none" }
+    let out = "cues:"
+    for i in 0..matched.len() {
+        if i > 0 { out.push(",") }
+        out.push(matched[i].clone())
+    }
+    out
+}
+
+fn verb_basis(c: Corpus, verb: str) -> str {
+    if verb.len() == 0 { return "none" }
+    if has_pair(c.clone(), verb.clone()) { return "baseline" }
+    let n = count_of(c, verb)
+    if n > 0 { return "lexicon:${n}" }
+    "unattested"
+}
+
+fn join_space(items: Vec<str>) -> str {
+    let out = ""
+    for i in 0..items.len() {
+        if i > 0 { out.push(" ") }
+        out.push(items[i].clone())
+    }
+    out
+}
+
+struct Frame {
+    frameId: str
+    early: bool
+    tick: i64
+    source: str
+    actor: str
+    verb: str
+    verbState: str
+    objectKind: str
+    has_count: bool
+    objectCount: i64
+    recipient: str
+    modality: str
+    claimShape: str
+    residue: Vec<str>
+    utterance: str
+}
+
+fn frame_json(f: Frame) -> str {
+    let out = "{\"frameId\":${json_escape(f.frameId.clone())},\"tick\":${f.tick},\"source\":${json_escape(f.source.clone())},\"actor\":${json_escape(f.actor.clone())},\"verb\":${json_escape(f.verb.clone())},\"verbState\":${json_escape(f.verbState.clone())},\"objectKind\":${json_escape(f.objectKind.clone())},\"objectCount\":"
+    if f.has_count {
+        out.push("${f.objectCount}")
+    } else {
+        out.push("null")
+    }
+    out.push(",\"recipient\":${json_escape(f.recipient.clone())},\"modality\":${json_escape(f.modality.clone())},")
+    if f.early {
+        // frame.mjs early return has one extra "" argument: frameId, tick, source, actor, verb, verbState,
+        // objectKind, null, recipient, modality="", claimShape=[], residue=text, utterance=undefined.
+        // JSON.stringify omits utterance; port preserves the original shape byte for byte.
+        out.push("\"claimShape\":[],\"residue\":${json_escape(f.utterance.clone())}}")
+        return out
+    }
+    out.push("\"claimShape\":${json_escape(f.claimShape.clone())},\"residue\":[")
+    for i in 0..f.residue.len() {
+        if i > 0 { out.push(",") }
+        out.push(json_escape(f.residue[i].clone()))
+    }
+    out.push("],\"utterance\":${json_escape(f.utterance.clone())}}")
+    out
+}
+
+fn parse_frame(c: Corpus, tick: i64, source: str, actor: str, utterance: str, index: i64) -> Frame {
+    let text = utterance.clone()
+    let tokens = tokens_of(text.clone())
+    let mut_res = Vec.new<str>()
+    for i in 0..tokens.len() { mut_res.push(tokens[i].clone()) }
+    let frame_id = "frame:${tick}:${index}"
+    if tokens.len() == 0 {
+        return Frame { frameId: frame_id, early: true, tick: tick, source: source.clone(), actor: actor.clone(), verb: "", verbState: "unknown", objectKind: "", has_count: false, objectCount: 0, recipient: "", modality: "", claimShape: "", residue: Vec.new<str>(), utterance: text.clone() }
+    }
+    let subject = if in_list(pron_list(), tokens[0].clone()) { tokens[0].clone() } else { "" }
+    if subject.len() > 0 {
+        mut_res = remove_one(mut_res.clone(), subject.clone())
+    }
+    let modality = ""
+    if modality.len() == 0 {
+        let found = false
+        for i in 0..tokens.len() {
+            if in_list(must_list(), tokens[i].clone()) {
+                modality = "must"
+                found = true
+                break
+            }
+            if in_list(may_list(), tokens[i].clone()) {
+                modality = "may"
+                found = true
+                break
+            }
+        }
+    }
+    if contains_token(tokens.clone(), "not") {
+        if modality.len() == 0 { modality = "may" }
+    }
+    let verb = ""
+    let verb_at: i64 = -1
+    for i in 0..tokens.len() {
+        let token = tokens[i].clone()
+        let skip = in_list(det_list(), token.clone()) || in_list(prep_list(), token.clone()) || in_list(pron_list(), token.clone()) || all_digits(token.clone()) || in_list(must_list(), token.clone()) || in_list(may_list(), token.clone()) || token == "not" || token == "yes" || token == "no" || in_list(sub_list(), token.clone()) || in_list(indef_list(), token.clone())
+        if skip { continue }
+        verb = token
+        verb_at = i.to_i64()
+        break
+    }
+    let verb_state = "unknown"
+    if verb.len() > 0 {
+        if has_pair(c.clone(), verb.clone()) {
+            verb_state = "attested"
+        } else {
+            let cn = count_of(c.clone(), verb.clone())
+            if cn > 0 { verb_state = "named" }
+        }
+    }
+    let has_count = false
+    let count_val: i64 = 0
+    let object_words = Vec.new<str>()
+    if verb_at >= 0 {
+        let va = verb_at.to_u64()
+        let mut_stop = tokens.len()
+        let i: u64 = va + 1
+        while i < tokens.len() {
+            if tokens[i] == "and" || tokens[i] == "," {
+                mut_stop = i
+                break
+            }
+            i += 1
+        }
+        let j: u64 = va + 1
+        while j < mut_stop {
+            let token = tokens[j].clone()
+            if all_digits(token.clone()) && !has_count {
+                let p = parse_int_js(token.clone())
+                if p.ok {
+                    count_val = p.value
+                    has_count = true
+                } else {
+                    count_val = 0
+                    has_count = true
+                }
+                j += 1
+                continue
+            }
+            let skip = in_list(det_list(), token.clone()) || in_list(prep_list(), token.clone()) || in_list(pron_list(), token.clone())
+            if skip {
+                j += 1
+                continue
+            }
+            object_words.push(token)
+            j += 1
+        }
+        mut_res = remove_one(mut_res.clone(), verb.clone())
+        if has_count {
+            mut_res = remove_one(mut_res.clone(), "${count_val}")
+        }
+        for k in 0..object_words.len() {
+            mut_res = remove_one(mut_res.clone(), object_words[k].clone())
+        }
+    }
+    let recipient = recipient_of(tokens.clone(), subject.clone())
+    if recipient.len() > 0 {
+        mut_res = remove_one(mut_res.clone(), recipient.clone())
+    }
+    let shape = claim_shape(c, tokens.clone())
+    Frame {
+        frameId: frame_id, early: false, tick: tick, source: source.clone(), actor: actor.clone(), verb: verb.clone(), verbState: verb_state.clone(),
+        objectKind: join_space(object_words.clone()), has_count: has_count, objectCount: count_val,
+        recipient: recipient.clone(), modality: modality.clone(), claimShape: shape.clone(), residue: mut_res, utterance: text.clone()
+    }
+}
+
+fn describe_frame(actor: str, verb: str, object_kind: str, count_has: bool, count_null: bool, count_val: i64, recipient: str, verb_state: str, claim_shape: str) -> str {
+    let parts = Vec.new<str>()
+    if actor.len() > 0 { parts.push(actor.clone()) } else { parts.push("someone") }
+    if verb.len() > 0 { parts.push(verb.clone()) } else { parts.push("(no verb)") }
+    if object_kind.len() > 0 { parts.push(object_kind.clone()) }
+    if count_has && !count_null { parts.push("x${count_val}") }
+    if recipient.len() > 0 { parts.push("-> ${recipient}") }
+    let tail = "[${verb_state}"
+    if claim_shape.len() > 0 {
+        tail.push(", ")
+        tail.push(claim_shape.clone())
+    }
+    tail.push("]")
+    parts.push(tail)
+    join_space(parts)
+}
+
+fn jget(v: std.json.Value, key: str) -> std.json.Value {
+    let r = try { v.get(key.clone())? } catch { _ => std.json.Value.Null }
+    r
+}
+
+fn jhas_key(v: std.json.Value, key: str) -> bool {
+    let r = try { let x = v.get(key.clone())?; true } catch { _ => false }
+    r
+}
+
+fn jstr(v: std.json.Value) -> str {
+    v.as_str() ?? ""
+}
+
+fn jnum(v: std.json.Value) -> f64 {
+    if v.is_null() { return 0.0 }
+    let s = v.as_str() ?? ""
+    if s.len() == 0 {
+        let x = v.as_f64() ?? 0.0
+        return x
+    }
+    parse_float_simple(s)
+}
+
+fn jarr_get(v: std.json.Value, i: u64) -> std.json.Value {
+    let r = try { v.at(i)? } catch { _ => std.json.Value.Null }
+    r
+}
+
+fn jlen(v: std.json.Value) -> u64 {
+    if v.is_array() { v.len() } else { 0 }
+}
+
+fn pick_corpus(real: LoadRes, fixture: LoadRes, empty: LoadRes, lib: str) -> Corpus {
+    if lib == "fixture" {
+        fixture.corpus.clone()
+    } else if lib == "empty" {
+        empty.corpus.clone()
+    } else {
+        real.corpus.clone()
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let args = std.os.args()
+    if args.len() != 2 {
+        std.sys.Stdio.eprintln("usage: hesper-frame <cases.json> <resources-base>")
+        return 2
+    }
+    let text = std.sys.Fs.read_text(args[0].clone())?
+    let v = std.json.Value.parse(text)?
+    let base = args[1].clone()
+    let real = load_corpus("${base}/real")
+    let fixture = load_corpus("${base}/fixture")
+    let empty = load_corpus("${base}/empty")
+    let out = ""
+    let n = jlen(v.clone())
+    for i in 0..n {
+        let c = jarr_get(v.clone(), i)
+        let id = jstr(jget(c.clone(), "id"))
+        let kind = jstr(jget(c.clone(), "kind"))
+        let op = jstr(jget(c.clone(), "op"))
+        let lib = jstr(jget(c.clone(), "lib"))
+        let corp = pick_corpus(real.clone(), fixture.clone(), empty.clone(), lib.clone())
+        let val = "unknown-op"
+        if op == "parse" {
+            let omit = false
+            if jhas_key(c.clone(), "omitArgs") {
+                let bv = jget(c.clone(), "omitArgs")
+                omit = bv.as_bool() ?? false
+            }
+            let tick: i64 = 0
+            let source = "chat"
+            let actor = ""
+            let utterance = ""
+            let index: i64 = 0
+            if !omit {
+                if jhas_key(c.clone(), "tick") { tick = jnum(jget(c.clone(), "tick")).to_i64() }
+                if jhas_key(c.clone(), "source") {
+                    let sv = jget(c.clone(), "source")
+                    if !sv.is_null() { source = jstr(sv) }
+                }
+                if jhas_key(c.clone(), "actor") {
+                    let av = jget(c.clone(), "actor")
+                    if !av.is_null() { actor = jstr(av) }
+                }
+                if jhas_key(c.clone(), "utterance") {
+                    let uv = jget(c.clone(), "utterance")
+                    if uv.is_null() { utterance = "" } else { utterance = jstr(uv) }
+                }
+                if jhas_key(c.clone(), "index") { index = jnum(jget(c.clone(), "index")).to_i64() }
+            }
+            let f = parse_frame(corp, tick, source, actor, utterance, index)
+            val = frame_json(f)
+        } else if op == "shapeBasis" {
+            let ut = jstr(jget(c.clone(), "utterance"))
+            let sh = jstr(jget(c.clone(), "shape"))
+            val = json_escape(shape_basis(corp, ut, sh))
+        } else if op == "verbBasis" {
+            let vb = jstr(jget(c.clone(), "verb"))
+            val = json_escape(verb_basis(corp, vb))
+        } else if op == "describe" {
+            let fr = jget(c.clone(), "frame")
+            let actor = jstr(jget(fr.clone(), "actor"))
+            let verb = jstr(jget(fr.clone(), "verb"))
+            let object_kind = jstr(jget(fr.clone(), "objectKind"))
+            let count_has = jhas_key(fr.clone(), "objectCount")
+            let count_null = jget(fr.clone(), "objectCount").is_null()
+            let count_val = jnum(jget(fr.clone(), "objectCount")).to_i64()
+            let recipient = jstr(jget(fr.clone(), "recipient"))
+            let verb_state = jstr(jget(fr.clone(), "verbState"))
+            let claim_shape_v = jstr(jget(fr.clone(), "claimShape"))
+            val = json_escape(describe_frame(actor, verb, object_kind, count_has, count_null, count_val, recipient, verb_state, claim_shape_v))
+        }
+        out.push("${id}\t${kind}\t${op}\t${val}\n")
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}
