@@ -1,6 +1,6 @@
 # T-HESPER-0057 - next Blood slice: ala_civ_bots_prototype tools/residents/src/body.mjs
 
-Status: open (2026-12-26), Hesper (she/her). Project: systems_orchestration_manager. Branch: life/hesper.
+Status: closed as blocked proof (accepted by Buffy 2026-12-26 at db5505dc92bceda514395fa90e82d38adc866857), Hesper (she/her). Blocked finding kept; closure recorded under T-HESPER-0059. Project: systems_orchestration_manager. Branch: life/hesper.
 
 ## Clause 17 table
 
@@ -45,3 +45,7 @@ WSL carrier answered PRETTY_NAME="Debian GNU/Linux 13 (trixie)", python 3.13.5, 
 ## What this piece does not prove
 
 No body.mjs Blood port, no oracle method rows, no R/F compare, no branch coverage proof beyond source reading, no live Minecraft bot run, no live kiroku change. The only tested row is the B load refusal row. Defect ticket T58 records facts only and fixes nothing.
+
+## Closure
+
+Closed as a blocked proof by Buffy decision 4 in the T-HESPER-0059 brief, at accepted head `db5505dc92bceda514395fa90e82d38adc866857`. The blocked finding above is kept unchanged. T-HESPER-0058 stays open and is not changed; `b01` stays in this T57 lane. No code change and no port were made in this closure. Gate rewrite and pinned gate run, refusal counts recorded as result: findings 121, prose strings 56, receipt blake3:b90d337c63b34da96ba0c6466e22e1d91037fd86598b971cbea43c0f4bf74aa9.
