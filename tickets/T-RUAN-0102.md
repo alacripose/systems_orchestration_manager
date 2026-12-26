@@ -26,13 +26,16 @@ Ruan opened this ticket through the door and read the contract, language file an
 | Writer script | `probes/T-RUAN-0100/write_marker_window_t100.ps1`, retry window `8` attempts, `100` ms wait, `800` ms total |
 | Build | none, not needed for this ticket |
 
-### Refusal row carried from `T-RUAN-0101`
+### Refusal rows carried in this ticket
 
 | Row | Ticket | Step | Route | Refusal | Carried | Measured | Result |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | R1 | `T-RUAN-0101` | `6` remove | old door remove | `drift-parent-changed` | `a708602b7991b7028e694c77f5edd6b9d7e1dc41` | `9fbce180e6ec283a8d542a5a8973b6338b5b8308` | Stop line restored old marker and kept old door. |
+| R2 | `T-RUAN-0102` | `3` install | old door install | `envelope-malformed` | proof path | inline envelope JSON | Live pair unchanged. Ruan retried the same route with inline envelope JSON. |
 
 The old door checks the marker parent against its own parent commit. The new marker carried `a708602b…`, so the old door refused its own acts. The corrected order keeps the old marker live through step 2 and step 3.
+
+Row R2 records the first install call. It passed the proof file path and the route read that path as envelope text. The live pair did not change before the retry.
 
 ### Staged live values
 
@@ -157,4 +160,4 @@ Ruan gates this ticket with the pinned family prose gate. Ruan commits as `Ruan 
 | Merge | none |
 | Cleanup | none, waits for its own ticket and Ala's decision |
 
-The parent refusal stays in row R1. The parent stop record carries its pointer line. This ticket holds the corrected order and runs on Buffy's decision alone.
+The parent refusal stays in row R1 and the install format refusal stays in row R2. The parent stop record carries its pointer line. This ticket holds the corrected order and runs on Buffy's decision alone.
