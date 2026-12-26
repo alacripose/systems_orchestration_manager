@@ -1,0 +1,100 @@
+{
+    "ticket":  "T-RUAN-0099",
+    "claim":  "rename-retry-backoff",
+    "tests":  {
+                  "running_exe_rename":  {
+                                             "running_before":  true,
+                                             "ok":  true,
+                                             "error":  null,
+                                             "running_after":  true,
+                                             "target_exists_after":  true
+                                         },
+                  "running_exe_overwrite":  {
+                                                "ok":  false,
+                                                "ms":  9,
+                                                "error":  {
+                                                              "type":  "System.IO.IOException",
+                                                              "message":  "Cannot create a file when that file already exists.\r\n",
+                                                              "hresult":  "0x800700B7"
+                                                          },
+                                                "running_before":  true,
+                                                "running_after_attempt":  true,
+                                                "target_exists_after_failure":  true
+                                            },
+                  "running_process":  {
+                                          "exited_within_wait":  false,
+                                          "exit_code":  -1
+                                      },
+                  "running_exe_retry_after_exit":  {
+                                                       "ok":  true,
+                                                       "ms":  2,
+                                                       "error":  null
+                                                   },
+                  "transient_handle_retry":  {
+                                                 "hold_ms":  400,
+                                                 "attempts":  [
+                                                                  {
+                                                                      "ok":  true,
+                                                                      "ms":  1,
+                                                                      "error":  null,
+                                                                      "attempt":  1,
+                                                                      "elapsed_ms":  3
+                                                                  }
+                                                              ],
+                                                 "first_error":  null,
+                                                 "success":  true,
+                                                 "success_attempt":  1,
+                                                 "total_ms":  4,
+                                                 "helper_exit_code":  0
+                                             },
+                  "long_handle_retry":  {
+                                            "hold_ms":  1000,
+                                            "short_window_attempts":  [
+                                                                          {
+                                                                              "ok":  true,
+                                                                              "ms":  2,
+                                                                              "error":  null,
+                                                                              "attempt":  1,
+                                                                              "elapsed_ms":  2
+                                                                          },
+                                                                          {
+                                                                              "ok":  false,
+                                                                              "ms":  1,
+                                                                              "error":  {
+                                                                                            "type":  "System.Management.Automation.PSInvalidOperationException",
+                                                                                            "message":  "Cannot move item because the item at \u0027F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\rehearsal\\claim2\\long-new.exe\u0027 does not exist.",
+                                                                                            "hresult":  "0x80131509"
+                                                                                        },
+                                                                              "attempt":  2,
+                                                                              "elapsed_ms":  130
+                                                                          },
+                                                                          {
+                                                                              "ok":  false,
+                                                                              "ms":  0,
+                                                                              "error":  {
+                                                                                            "type":  "System.Management.Automation.PSInvalidOperationException",
+                                                                                            "message":  "Cannot move item because the item at \u0027F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\rehearsal\\claim2\\long-new.exe\u0027 does not exist.",
+                                                                                            "hresult":  "0x80131509"
+                                                                                        },
+                                                                              "attempt":  3,
+                                                                              "elapsed_ms":  237
+                                                                          }
+                                                                      ],
+                                            "short_window_all_refused":  false,
+                                            "exact_error_when_not_cleared":  null,
+                                            "after_release":  {
+                                                                  "ok":  false,
+                                                                  "ms":  0,
+                                                                  "error":  {
+                                                                                "type":  "System.Management.Automation.PSInvalidOperationException",
+                                                                                "message":  "Cannot move item because the item at \u0027F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\rehearsal\\claim2\\long-new.exe\u0027 does not exist.",
+                                                                                "hresult":  "0x80131509"
+                                                                            }
+                                                              },
+                                            "total_ms":  1351,
+                                            "helper_exit_code":  0
+                                        }
+              },
+    "completed":  true,
+    "held_test_ran":  true
+}

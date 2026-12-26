@@ -1,0 +1,12 @@
+{
+  "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\debian_carrier_t99.py|blake3:18aa5afa3acbb760fced594da5491286846cb60868bd3638b505049e86e9dc56|T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "404405a85a0e0f9fa88d69742dd04a8479ea005b80ccbf14b2f4a053793e72b6",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "18ef2f608ac98db0ed9c7abbd84df268e8e0511391a89f18d6b2c6c58fde5eb976b4071b336deadb74a80e1205e54e712037532c160ceaea30502dccfd135809",
+    "417f09861630117b3d09bf4b113acef36718237bcea5f9783cd55520a7ddad0cc9d80c41dbe840f0d44423a6e5a61a2c70c2f0683975f9858a07772fc166f804"
+  ]
+}

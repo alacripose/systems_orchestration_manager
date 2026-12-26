@@ -1,0 +1,94 @@
+{
+  "bytes": 816,
+  "check": {
+    "command": "F:/agent_god_build/targets/office/release/devkit-example.exe drift --check --path probes/T-RUAN-0099/rehearsal/marker-current-accepted-head-602b7635.json --ticket 'T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager'",
+    "exit_code": 0,
+    "milliseconds": 101,
+    "stderr_bytes": 0,
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stderr_path": "probes/T-RUAN-0099/marker-check-stderr-t99.txt",
+    "stderr_text": "",
+    "stdout_bytes": 462,
+    "stdout_digest": "blake3:18d8d6c7e6ca3bccce0372f0fd444e409c011d153b57f98117587fb52bb4d2de",
+    "stdout_json": [
+      {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "emitted_at": "2026-12-26T07:29:08Z",
+        "held": true,
+        "parent_commit": "602b7635a335ba62c660e962c61b7fbc8464c01b",
+        "refusal": null,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+      }
+    ],
+    "stdout_path": "probes/T-RUAN-0099/marker-check-stdout-t99.json"
+  },
+  "digest": "blake3:86b2bde89990548fb9c507b5390538fe3ce6e95b7305c6805872eb640f076e76",
+  "emit": {
+    "command": "F:/agent_god_build/targets/office/release/devkit-example.exe drift --emit --path probes/T-RUAN-0099/rehearsal/marker-current-accepted-head-602b7635.json --ticket 'T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --key-a keys/release-a.key --key-b keys/release-b.key",
+    "exit_code": 0,
+    "milliseconds": 125,
+    "stderr_bytes": 0,
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stderr_path": "probes/T-RUAN-0099/marker-emit-stderr-t99.txt",
+    "stderr_text": "",
+    "stdout_bytes": 986,
+    "stdout_digest": "blake3:7907b9ccc0acc22436192f5222a33a8dc488c2b1b815556f6cae8e7f547ba58b",
+    "stdout_json": [
+      {
+        "bytes": 816,
+        "digest": "blake3:86b2bde89990548fb9c507b5390538fe3ce6e95b7305c6805872eb640f076e76",
+        "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "held": true,
+        "parent_commit": "602b7635a335ba62c660e962c61b7fbc8464c01b",
+        "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\rehearsal\\marker-current-accepted-head-602b7635.json",
+        "refusal": null,
+        "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+      },
+      {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "emitted_at": "2026-12-26T07:29:08Z",
+        "held": true,
+        "parent_commit": "602b7635a335ba62c660e962c61b7fbc8464c01b",
+        "refusal": null,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+      }
+    ],
+    "stdout_path": "probes/T-RUAN-0099/marker-emit-stdout-t99.json"
+  },
+  "fields": {
+    "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "emitted_at": "2026-12-26T07:29:08Z",
+    "parent_commit": "602b7635a335ba62c660e962c61b7fbc8464c01b",
+    "schema": "popit.door-drift/1",
+    "signatures": [
+      "1f844a4333d7bc15a4010aa117de705aeb6498524d6a87946a2a3d602278c34f924cc1f053c6be5da77661bd53aab4d4fc9f9f439a240db0cd55b788d12dc108",
+      "c347757504f9108df297d52b9a893882ea8ac206145428662fd65378cb9b5463fa7716911560af51600d0ffcd47d0af033dd750620f5070cefdae78ff7b6300f"
+    ],
+    "signed_claim_digest": "1db447229e04f935135f173bf265fbfd4dd86c2af6ae4dcdbc07eb0b0e05102c",
+    "signers": [
+      "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+      "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+    ],
+    "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+  },
+  "marker_for_head": "602b7635a335ba62c660e962c61b7fbc8464c01b",
+  "path": "probes/T-RUAN-0099/rehearsal/marker-current-accepted-head-602b7635.json",
+  "shape": {
+    "bytes": 816,
+    "dev": 77,
+    "digest": "blake3:86b2bde89990548fb9c507b5390538fe3ce6e95b7305c6805872eb640f076e76",
+    "exists": true,
+    "ino": 1125899907547587,
+    "is_file": true,
+    "is_symlink": false,
+    "nlink": 1,
+    "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/marker-current-accepted-head-602b7635.json"
+  },
+  "ticket": "T-RUAN-0099"
+}

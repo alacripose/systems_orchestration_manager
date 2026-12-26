@@ -1,0 +1,45 @@
+{
+  "after_close": {
+    "bytes": 7539200,
+    "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "equals_source": true,
+    "matches_expected": true
+  },
+  "after_close_ms": 1.467,
+  "claim": "staged-digest-after-close",
+  "early": {
+    "bytes": 3769600,
+    "digest": "blake3:992ccdad9097b0624e4e09ce32248dbdddeb7d682a125b5eeaf9cda07f97635b",
+    "matches_expected": false,
+    "taken_while_write_handle_open": true
+  },
+  "expected_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "held": true,
+  "later_mutated_source": {
+    "changed_offset": 100,
+    "differs_from_staged_after": true,
+    "digest_after": "blake3:d5952a1d8ceb581d6d27f2b70276d48bd759fbae02e0f883044ee5ee035c54b6",
+    "digest_before": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "new_byte": 33,
+    "old_byte": 32,
+    "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/source-later-mutated.exe",
+    "staged_matches_expected_after_source_mutation": true
+  },
+  "source": {
+    "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "matches_expected": true
+  },
+  "source_path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/source.exe",
+  "staged_bytes": 7539200,
+  "staged_is_regular": true,
+  "staged_is_symlink": false,
+  "staged_path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/staged/orchestration-devkit/target/release/rehearsal-door.exe",
+  "ticket": "T-RUAN-0099",
+  "write_total_ms": 1040.584,
+  "wrong_source": {
+    "differs_from_staged": true,
+    "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "matches_expected": false,
+    "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/source-wrong.exe"
+  }
+}

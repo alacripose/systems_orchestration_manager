@@ -1,0 +1,21 @@
+{
+  "files": [
+    {
+      "bytes": 27374,
+      "crlf": 0,
+      "digest": "blake3:3106409e140b17dc662bb6ce8b2a4498dd1a9d5bb45a66b2d2d0edaba04a20dd",
+      "match": true,
+      "name": "T-RUAN-0099.md"
+    },
+    {
+      "bytes": 5266,
+      "crlf": 0,
+      "digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+      "match": true,
+      "name": "operator-page.md"
+    }
+  ],
+  "held": true,
+  "stage": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0099/gate-stage",
+  "ticket": "T-RUAN-0099"
+}

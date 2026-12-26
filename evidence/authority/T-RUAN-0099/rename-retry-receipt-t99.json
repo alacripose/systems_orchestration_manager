@@ -1,0 +1,155 @@
+{
+    "ticket":  "T-RUAN-0099",
+    "claim":  "rename-retry-backoff",
+    "method":  "Win32 MoveFileExW with MOVEFILE_REPLACE_EXISTING (flag 1); Rename-Item for same-directory rename; file handle held with FileShare.Read",
+    "tests":  {
+                  "control_replace_without_hold":  {
+                                                       "ok":  true,
+                                                       "ms":  7,
+                                                       "win32_error":  0,
+                                                       "message":  null,
+                                                       "type":  null
+                                                   },
+                  "running_exe_rename":  {
+                                             "running_before":  true,
+                                             "ok":  true,
+                                             "error":  null,
+                                             "running_after":  true,
+                                             "target_exists_after":  true
+                                         },
+                  "running_exe_replace":  {
+                                              "ok":  false,
+                                              "ms":  0,
+                                              "win32_error":  5,
+                                              "message":  "Access is denied",
+                                              "type":  "Win32Exception",
+                                              "running_before":  true,
+                                              "running_after_attempt":  true,
+                                              "target_exists_after_failure":  true,
+                                              "source_exists_after_failure":  true
+                                          },
+                  "running_process":  {
+                                          "stopped_for_test":  true,
+                                          "exit_code":  -1
+                                      },
+                  "running_exe_replace_after_exit":  {
+                                                         "ok":  true,
+                                                         "ms":  1,
+                                                         "win32_error":  0,
+                                                         "message":  null,
+                                                         "type":  null
+                                                     },
+                  "transient_handle_retry":  {
+                                                 "hold_ms":  400,
+                                                 "ready_ms":  393,
+                                                 "attempts":  [
+                                                                  {
+                                                                      "ok":  false,
+                                                                      "ms":  0,
+                                                                      "win32_error":  5,
+                                                                      "message":  "Access is denied",
+                                                                      "type":  "Win32Exception",
+                                                                      "attempt":  1,
+                                                                      "elapsed_ms":  3
+                                                                  },
+                                                                  {
+                                                                      "ok":  false,
+                                                                      "ms":  0,
+                                                                      "win32_error":  5,
+                                                                      "message":  "Access is denied",
+                                                                      "type":  "Win32Exception",
+                                                                      "attempt":  2,
+                                                                      "elapsed_ms":  108
+                                                                  },
+                                                                  {
+                                                                      "ok":  false,
+                                                                      "ms":  0,
+                                                                      "win32_error":  5,
+                                                                      "message":  "Access is denied",
+                                                                      "type":  "Win32Exception",
+                                                                      "attempt":  3,
+                                                                      "elapsed_ms":  217
+                                                                  },
+                                                                  {
+                                                                      "ok":  false,
+                                                                      "ms":  0,
+                                                                      "win32_error":  5,
+                                                                      "message":  "Access is denied",
+                                                                      "type":  "Win32Exception",
+                                                                      "attempt":  4,
+                                                                      "elapsed_ms":  327
+                                                                  },
+                                                                  {
+                                                                      "ok":  false,
+                                                                      "ms":  0,
+                                                                      "win32_error":  5,
+                                                                      "message":  "Access is denied",
+                                                                      "type":  "Win32Exception",
+                                                                      "attempt":  5,
+                                                                      "elapsed_ms":  437
+                                                                  },
+                                                                  {
+                                                                      "ok":  true,
+                                                                      "ms":  1,
+                                                                      "win32_error":  0,
+                                                                      "message":  null,
+                                                                      "type":  null,
+                                                                      "attempt":  6,
+                                                                      "elapsed_ms":  547
+                                                                  }
+                                                              ],
+                                                 "first_error":  "Access is denied",
+                                                 "first_error_code":  5,
+                                                 "success":  true,
+                                                 "success_attempt":  6,
+                                                 "total_ms":  547,
+                                                 "helper_exit_code":  0
+                                             },
+                  "long_handle_retry":  {
+                                            "hold_ms":  1000,
+                                            "ready_ms":  370,
+                                            "short_window_attempts":  [
+                                                                          {
+                                                                              "ok":  false,
+                                                                              "ms":  0,
+                                                                              "win32_error":  5,
+                                                                              "message":  "Access is denied",
+                                                                              "type":  "Win32Exception",
+                                                                              "attempt":  1,
+                                                                              "elapsed_ms":  0
+                                                                          },
+                                                                          {
+                                                                              "ok":  false,
+                                                                              "ms":  0,
+                                                                              "win32_error":  5,
+                                                                              "message":  "Access is denied",
+                                                                              "type":  "Win32Exception",
+                                                                              "attempt":  2,
+                                                                              "elapsed_ms":  109
+                                                                          },
+                                                                          {
+                                                                              "ok":  false,
+                                                                              "ms":  0,
+                                                                              "win32_error":  5,
+                                                                              "message":  "Access is denied",
+                                                                              "type":  "Win32Exception",
+                                                                              "attempt":  3,
+                                                                              "elapsed_ms":  221
+                                                                          }
+                                                                      ],
+                                            "short_window_all_refused":  true,
+                                            "exact_error_when_not_cleared":  "Access is denied",
+                                            "exact_error_code_when_not_cleared":  5,
+                                            "after_release":  {
+                                                                  "ok":  true,
+                                                                  "ms":  0,
+                                                                  "win32_error":  0,
+                                                                  "message":  null,
+                                                                  "type":  null
+                                                              },
+                                            "total_ms":  1093,
+                                            "helper_exit_code":  0
+                                        }
+              },
+    "completed":  true
+}
