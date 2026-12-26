@@ -1,0 +1,15 @@
+{
+  "count": 1,
+  "digest": "blake3:2fd23466cfaa242834b12643bce7f6ee186298c93de6259b28b0f0f07d4b173f",
+  "entries": [
+    {
+      "bytes": 1517,
+      "dir": false,
+      "name": "0001-nested-lifetimes-and-idempotent-commands.md"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\contract\\adr",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

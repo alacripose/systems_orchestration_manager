@@ -1,0 +1,10 @@
+{
+  "bytes": 691,
+  "content": "from __future__ import annotations\n\nimport json\nimport sys\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parents[1]\nsys.path.insert(0, str(ROOT))\n\nfrom tools.cua_devkit.debian import Debian\nfrom tools.cua_devkit.ledger import Ledger\n\n\ndef main() -> int:\n    if len(sys.argv) < 2:\n        print(\"usage: python tools/kit_carry.py <ticket> [command]\")\n        return 2\n    ticket = sys.argv[1]\n    command = sys.argv[2] if len(sys.argv) > 2 else \"hostname\"\n    result = Debian(Ledger(ROOT)).run(command, ticket=ticket)\n    print(json.dumps(result, indent=2)[-4000:])\n    return 0 if result.get(\"state\") == \"executed\" else 1\n\n\nif __name__ == \"__main__\":\n    raise SystemExit(main())\n",
+  "digest": "blake3:d54ef3c856e6744dea88c5e609a0fdcaeecb8b4309328fb4fa2a592b77ed1500",
+  "held": true,
+  "lines": 26,
+  "path": "F:\\Documents\\popit-shell\\tools\\kit_carry.py",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

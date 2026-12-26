@@ -1,0 +1,25 @@
+{
+  "count": 3,
+  "digest": "blake3:0a85f6a7221e5dccf72059bf747bf0d621faadafcd4963931da6e801e3310bf2",
+  "entries": [
+    {
+      "bytes": 4276,
+      "dir": false,
+      "name": "manifest.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "panorama"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "resource"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic\\payload",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

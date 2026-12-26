@@ -1,0 +1,101 @@
+{
+  "mirror_root": "lives/hesper/tree/probes/T-HESPER-0043",
+  "files": [
+    {
+      "rel": "breach-t0042-direct-read.jsonl",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/breach-t0042-direct-read.jsonl",
+      "digest": "blake3:4a4b8fc40d0860ccd5f5008bb1e7a3999930c7c83202c7321fd195fe71ab9048",
+      "bytes": 3029
+    },
+    {
+      "rel": "breach-record.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/breach-record.json",
+      "digest": "blake3:b59a8c285b9c7d0dde85781c713cda65190a75e5776ef43cd60435f3616962ed",
+      "bytes": 571
+    },
+    {
+      "rel": "read-breach-row.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/read-breach-row.json",
+      "digest": "blake3:d7076b5091417e8413674d63088ecaf14431e8196093d55bce3458fcebc7b1be",
+      "bytes": 3516
+    },
+    {
+      "rel": "ticket-open-body.md",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-open-body.md",
+      "digest": "blake3:cc01ba332bbf1fc3c5668bf5fac237df85db3e11152a67816b65fe51adc0ae2d",
+      "bytes": 4893
+    },
+    {
+      "rel": "ticket-open-gate.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-open-gate.json",
+      "digest": "blake3:c527ff9c6215ddcedc597eb67eab5e9e24ff0c328979c67ab496459212d8619d",
+      "bytes": 4593
+    },
+    {
+      "rel": "ticket-open-receipt.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-open-receipt.json",
+      "digest": "blake3:c65f186846b17e3f3b4bee8b6732c2b7f5bd9c6dfa9ee32be0933053b6943d06",
+      "bytes": 1788
+    },
+    {
+      "rel": "ticket-open-digest.txt",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-open-digest.txt",
+      "digest": "blake3:6821fdf69ff24cc1446dda0d085a04b175b50258762f0ca12a68043694f6e514",
+      "bytes": 72
+    },
+    {
+      "rel": "read-p41-breach-t0040.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/read-p41-breach-t0040.json",
+      "digest": "blake3:231501bdb4c9d292310a90cf3415e5a9b2c81291407893c0184755544d35bf20",
+      "bytes": 3512
+    },
+    {
+      "rel": "ticket-final-body.md",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-final-body.md",
+      "digest": "blake3:7eeb92f6a1aaa550b4bf90b5443015189362ece4a6dcf3f34b6ecb71864946ee",
+      "bytes": 9185
+    },
+    {
+      "rel": "ticket-gate-final.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-gate-final.json",
+      "digest": "blake3:94d42d7bd7685c38b5b74973357e20d05ded75ab5830acf1b7acdb2c5bae2347",
+      "bytes": 4944
+    },
+    {
+      "rel": "ticket-final-receipt.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-final-receipt.json",
+      "digest": "blake3:3400b49a8831a6bc2da98e53cd67e30fd2843c6c101140d28c735661981640cb",
+      "bytes": 1788
+    },
+    {
+      "rel": "ticket-final-digest.txt",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/ticket-final-digest.txt",
+      "digest": "blake3:ed897478f0de636f2332723d673cf7b0948c44a07399f181dd47a21045e14957",
+      "bytes": 72
+    },
+    {
+      "rel": "checkin-marlowe.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/checkin-marlowe.json",
+      "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f",
+      "bytes": 212
+    },
+    {
+      "rel": "checkin-oriel.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/checkin-oriel.json",
+      "digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f",
+      "bytes": 212
+    },
+    {
+      "rel": "sparse-add.json",
+      "dest": "lives/hesper/tree/probes/T-HESPER-0043/sparse-add.json",
+      "digest": "blake3:55291ecc8ee675ff86d862d9df01f43b0261cd9eb29eaee82d25144ff8c3c10c",
+      "bytes": 6464
+    },
+    {
+      "rel": "ticket-final-body.md",
+      "dest": "lives/hesper/tree/tickets/T-HESPER-0043.md",
+      "digest": "blake3:7eeb92f6a1aaa550b4bf90b5443015189362ece4a6dcf3f34b6ecb71864946ee",
+      "bytes": 9185
+    }
+  ]
+}

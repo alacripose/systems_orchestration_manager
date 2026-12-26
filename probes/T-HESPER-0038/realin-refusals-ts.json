@@ -1,0 +1,10 @@
+{
+  "bytes": 1044,
+  "content": "// Named refusals. Each one came from a real failure or a real exploit.\n// Adding an id here without documenting it in docs/REFUSALS.md fails the gate.\n\nexport const REFUSALS = {\n  sealed: \"place-sealed\",\n  budget: \"place-budget\",\n  occupied: \"place-occupied\",\n  save: \"save-rejected\",\n  maxed: \"ui-maxed\",\n  prose: \"prose-overflow\",\n  secret: \"secret-in-repo\",\n  snapshot: \"snapshot-drift\",\n  weaken: \"test-weakened\",\n  mapSealed: \"map-sealed\",\n  mapBudget: \"map-budget\",\n  mapAuthor: \"map-author\",\n  mapGenerator: \"map-generator\",\n  mapJson: \"map-json\",\n  contractBusy: \"contract-busy\",\n  contractFee: \"contract-fee\",\n  lineEmpty: \"line-empty\",\n  lineBlocked: \"line-blocked\",\n  offlineCap: \"offline-capped\",\n  seasonMs: \"season-real-ms\",\n  streamEpoch: \"stream-epoch-load\",\n  idleClock: \"idle-clock-stop\",\n  seamClamp: \"seam-clamp\",\n  chunkId: \"chunk-iteration-id\",\n  chunkSkirt: \"chunk-seam-gap\",\n  saveTail: \"save-tail-offset\",\n  release: \"release-unverified\",\n} as const;\n\nexport type RefusalId = (typeof REFUSALS)[keyof typeof REFUSALS];\n",
+  "digest": "blake3:72577b7210e87cb067bcface3a0683d3961cbe496d4b5e6eba0323d3ed045f1f",
+  "held": true,
+  "lines": 34,
+  "path": "F:\\Documents\\brass-meridian\\src\\refusals.ts",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

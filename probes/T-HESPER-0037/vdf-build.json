@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/vdf-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/vdf' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:b2f76935eb5f329609e11536a80be1807149953722a1e0cd66a2717c1da2a5f9",
+  "stdout": "ok: built hesper_vdf.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-vdf.exe\n",
+  "stdout_digest": "blake3:1c5f83835f91dc779b8df5bdbc5af668837e24e610cbee636654b7fcfbb8f913",
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

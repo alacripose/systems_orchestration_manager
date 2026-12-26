@@ -1,0 +1,37 @@
+{
+  "before": {
+    "digest": "blake3:7bbed588804f41f23418dd6e3c62a1963af1bbdbe7ae98f1ed81584b12dbc7a6",
+    "bytes": 8089
+  },
+  "checks_before": {
+    "has_bind_47731": true,
+    "backend_none": true,
+    "watcher_false": false,
+    "sleep_false": false,
+    "backup_false": false,
+    "updates_off": true,
+    "autosync_off": true
+  },
+  "patch_rules": [
+    "http.bind 127.0.0.1:47731 -> 127.0.0.1:47717"
+  ],
+  "write": {
+    "held": true,
+    "digest": "blake3:d11032b4486184d0b5f3e94ca8c09694dfe941f8365aaf727ec39c11df0e5322",
+    "bytes": 8089
+  },
+  "after": {
+    "held": true,
+    "digest": "blake3:d11032b4486184d0b5f3e94ca8c09694dfe941f8365aaf727ec39c11df0e5322",
+    "bytes": 8089,
+    "checked_at_utc": "2026-12-26T21:23:43.424Z"
+  },
+  "local_file": "probes/T-HESPER-0064/data-live-config64-patched.toml",
+  "expected_flags": {
+    "bind_47717": true,
+    "bind_47731_absent": true,
+    "backend_none": true,
+    "updates_off": true,
+    "autosync_off": true
+  }
+}

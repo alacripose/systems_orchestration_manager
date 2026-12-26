@@ -1,0 +1,10 @@
+1	count	R	2451
+2	attests	R	true
+3	prefer	R	take:2708
+4	pair	R	RECORD|Fact|HOLDS|66689
+5	procedure	R	EXECUTE|Procedure|DO|14
+6	tokens	R	take,the,stone
+7	salience	R	9.559611771016192
+8	unattested	R	qwertyuiop
+9	classify	R	task1|RECORD|Fact|HOLDS|the stone is here
+10	compose	R	r1: RECORD [the stone is here]

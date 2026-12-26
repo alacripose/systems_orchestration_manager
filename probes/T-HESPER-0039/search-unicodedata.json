@@ -1,0 +1,53 @@
+{
+  "complete": false,
+  "count": 4,
+  "coverage": [
+    "skipped-by-size:30",
+    "skipped-by-extension:688"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:2080f49079a59aafbd00b1000e8fc4f3e55e18c229f686fdf73eff2da8f65f30",
+  "finished": false,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 24,
+      "path": "F:\\Documents\\popit-shell\\calls.py",
+      "text": "import unicodedata"
+    },
+    {
+      "line": 97,
+      "path": "F:\\Documents\\popit-shell\\calls.py",
+      "text": "folded = unicodedata.normalize(\"NFKD\", str(name or \"\")).encode(\"ascii\", \"ignore\").decode()"
+    },
+    {
+      "line": 23,
+      "path": "F:\\Documents\\popit-shell\\dialin.py",
+      "text": "import unicodedata"
+    },
+    {
+      "line": 91,
+      "path": "F:\\Documents\\popit-shell\\dialin.py",
+      "text": "folded = unicodedata.normalize(\"NFKD\", str(name or \"\")).encode(\"ascii\", \"ignore\").decode()"
+    }
+  ],
+  "limit": 200,
+  "limits": [
+    "time"
+  ],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "unicodedata",
+  "refusal": null,
+  "returned": 4,
+  "root": "F:\\Documents\\popit-shell",
+  "seconds": 8.011,
+  "skipped_by_extension": 688,
+  "skipped_by_size": 30,
+  "skipped_unreadable": 0,
+  "stopped_by": "time",
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell",
+  "truncated": true,
+  "visited_entries": 1898
+}

@@ -1,0 +1,10 @@
+
+
+## T-HESPER-0060 - regression sweep over accepted Blood ports: all nine still matching
+
+- **Ticket:** final digest `blake3:29dabb9ce3af926bb04325c169328ae9a70a30a266ee8d959fb9858782fbd462`, 16862 B; opening `blake3:97f3938288688f912a8315ead49adfcbcade9ffd9042618215dc1f69f6ee2f90`, 4,492 B. Branch `life/hesper`; commit/push follows.
+- **Free space first through door:** 1,404,440,576 B = 1.308 GiB at 2026-12-26T12:19:25Z; close 1,382,567,936 B = 1.288 GiB at 12:29:14Z. No build required or done.
+- **Sweep result:** still matching 9, source moved 0, port regression 0, cannot run 0. All nine built binaries ran through door without rebuild on accepted case sets: axis 186/186; verbs 95/95; pathfinder 41/41; recipes 68/68; corpus 133/133; perception 20/20; store 19 byte exact + 2 B named tolerance = 21/21; observation 16/16; frame 70/70. All source digests accepted = current. Binaries read through door returned read-binary-refused with digest and bytes, then ran exit 0 held true. Whole table with digests and read times is in the ticket; read-log.json kept.
+- **Store setup note:** accepted fixture root staged through door from T-HESPER-0051 fixtures; empty-root first try gave b1/b2 OK and was replaced by the correct fixture-layout rerun, which matched accepted output. Not a port regression.
+- **Pathfinder note (Buffy decision 3):** T-HESPER-0047 pathfinder.mjs stays accepted history; its source import mineflayer-pathfinder is blocked now; see T-HESPER-0059 boundary survey.
+- **Lifestream:** Marlowe/Oriel refused lifestream-not-answering both rounds (4 refusals); no Debian claim; no build; no fix; no live kiroku change. Authority row `logs/authority/2026-12-26-hesper-port-regression-sweep.jsonl` receipt `blake3:9ff98b50c62747bf59f794d3003770d7aa3dac2eb4456b9ea21b638f38605641`. Gate T60 findings 141, prose 142, receipt `blake3:c42450a0ec5d19debc9dc631b2e1b3cca498f3000492cd9fce4a2be8ccb31cce`. Tracker section gate: findings 36, prose 7, receipt blake3:7598c1c7fac0cb6d96c564b79c176d82cc21f71d47082ce331dc1b00c6bdfb4e. Mirror lean under `probes/T-HESPER-0060/`; commit as Hesper <hesper@family>, push `life/hesper`, never merge.

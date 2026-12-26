@@ -1,0 +1,195 @@
+{
+  "count": 37,
+  "digest": "blake3:1edfc24cc156ce1c6284cca8723605ceca0eff7932b51725f3167f19a3282295",
+  "entries": [
+    {
+      "bytes": 22,
+      "dir": false,
+      "name": "__init__.py"
+    },
+    {
+      "bytes": 48,
+      "dir": false,
+      "name": "__main__.py"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "__pycache__"
+    },
+    {
+      "bytes": 3941,
+      "dir": false,
+      "name": "blake3_pure.py"
+    },
+    {
+      "bytes": 7049,
+      "dir": false,
+      "name": "botfleet.py"
+    },
+    {
+      "bytes": 29825,
+      "dir": false,
+      "name": "bots.py"
+    },
+    {
+      "bytes": 8810,
+      "dir": false,
+      "name": "catalog.py"
+    },
+    {
+      "bytes": 2951,
+      "dir": false,
+      "name": "chatbridge.py"
+    },
+    {
+      "bytes": 2575,
+      "dir": false,
+      "name": "chatlog.py"
+    },
+    {
+      "bytes": 15867,
+      "dir": false,
+      "name": "civilian.py"
+    },
+    {
+      "bytes": 41010,
+      "dir": false,
+      "name": "cli.py"
+    },
+    {
+      "bytes": 6342,
+      "dir": false,
+      "name": "comeback.py"
+    },
+    {
+      "bytes": 12616,
+      "dir": false,
+      "name": "components.py"
+    },
+    {
+      "bytes": 833,
+      "dir": false,
+      "name": "config.py"
+    },
+    {
+      "bytes": 6290,
+      "dir": false,
+      "name": "csdk.py"
+    },
+    {
+      "bytes": 42971,
+      "dir": false,
+      "name": "data.py"
+    },
+    {
+      "bytes": 2931,
+      "dir": false,
+      "name": "devkit.py"
+    },
+    {
+      "bytes": 9444,
+      "dir": false,
+      "name": "diff.py"
+    },
+    {
+      "bytes": 301,
+      "dir": false,
+      "name": "errors.py"
+    },
+    {
+      "bytes": 19895,
+      "dir": false,
+      "name": "items.py"
+    },
+    {
+      "bytes": 5903,
+      "dir": false,
+      "name": "localization.py"
+    },
+    {
+      "bytes": 6496,
+      "dir": false,
+      "name": "match.py"
+    },
+    {
+      "bytes": 26880,
+      "dir": false,
+      "name": "matchstream.py"
+    },
+    {
+      "bytes": 3533,
+      "dir": false,
+      "name": "package.py"
+    },
+    {
+      "bytes": 4125,
+      "dir": false,
+      "name": "panorama.py"
+    },
+    {
+      "bytes": 12477,
+      "dir": false,
+      "name": "payload.py"
+    },
+    {
+      "bytes": 3761,
+      "dir": false,
+      "name": "pve.py"
+    },
+    {
+      "bytes": 5221,
+      "dir": false,
+      "name": "pve_director.py"
+    },
+    {
+      "bytes": 1334,
+      "dir": false,
+      "name": "pve_keys.py"
+    },
+    {
+      "bytes": 4850,
+      "dir": false,
+      "name": "relay.py"
+    },
+    {
+      "bytes": 2762,
+      "dir": false,
+      "name": "server_body.py"
+    },
+    {
+      "bytes": 41611,
+      "dir": false,
+      "name": "session.py"
+    },
+    {
+      "bytes": 7125,
+      "dir": false,
+      "name": "signing.py"
+    },
+    {
+      "bytes": 5839,
+      "dir": false,
+      "name": "steam.py"
+    },
+    {
+      "bytes": 13694,
+      "dir": false,
+      "name": "ui.py"
+    },
+    {
+      "bytes": 1790,
+      "dir": false,
+      "name": "vdf.py"
+    },
+    {
+      "bytes": 3498,
+      "dir": false,
+      "name": "vpk.py"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic\\classic",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

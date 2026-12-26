@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 34,
+  "files_walked": 1,
+  "prose_strings": 39,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 9,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0063 at cb87342e1b4dd2"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 10,
+      "rule": "sentence-budget 33",
+      "text": "Change kiroku data-live config default port to 47717 through door with"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 10,
+      "rule": "sentence-budget 27",
+      "text": "Write README beside kept 0-byte backup at lives/hesper/kiroku-wiring/m"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 10,
+      "rule": "sentence-budget 28",
+      "text": "State once that binary 1.4.12 carries kiroku issue #24 fix and record "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 10,
+      "rule": "paragraph-budget 12",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0063 at cb87342e1b4dd2"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 10,
+      "rule": "read-aloud: symbol",
+      "text": "# _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 10,
+      "rule": "read-aloud: spacing",
+      "text": "' .'"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "open ticket pointing at T-HESPER-0063; read config and registers throu"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 12,
+      "rule": "sentence-budget 59",
+      "text": "open ticket pointing at T-HESPER-0063; read config and registers throu"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 12,
+      "rule": "read-aloud: symbol",
+      "text": "#"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 13,
+      "rule": "no-semicolon",
+      "text": "code; lane code; data dir code; README dir code; tree code through doo"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 13,
+      "rule": "sentence-budget 31",
+      "text": "code; lane code; data dir code; README dir code; tree code through doo"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 14,
+      "rule": "no-semicolon",
+      "text": "door read/list/hash/write/prove-write/record/envelope/ticket/commit/pu"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "contract revision 1.2; language file; own AGENTS; T-HESPER-0063 accept"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 15,
+      "rule": "sentence-budget 24",
+      "text": "contract revision 1.2; language file; own AGENTS; T-HESPER-0063 accept"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 16,
+      "rule": "no-semicolon",
+      "text": "door; accepted life/hesper head cb87342e; data-live config; installed "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0064/open-ticket-64.md",
+      "line": 17,
+      "rule": "no-semicolon",
+      "text": "root and tree tickets/T-HESPER-0064.md; lane probes/T-HESPER-0064/; da"
+    }
+  ]
+}

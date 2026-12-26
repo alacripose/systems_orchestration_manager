@@ -1,0 +1,12 @@
+{
+  "lane_backup": "probes/T-HESPER-0063/backup/mcp_config.pre",
+  "lane_backup_bytes": 0,
+  "lane_backup_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "lane_backup_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "permanent_path": "lives/hesper/kiroku-wiring/mcp_config.pre",
+  "permanent_write_held": true,
+  "permanent_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "permanent_hash": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "permanent_bytes": 0,
+  "source_backup": "probes/T-HESPER-0062/backup/mcp_config.pre"
+}

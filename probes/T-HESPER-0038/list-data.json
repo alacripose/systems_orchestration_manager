@@ -1,0 +1,15 @@
+{
+  "count": 1,
+  "digest": "blake3:46190a26f20717de10cf5b567d2b21af73f574588eb9e036c8014cf02341df18",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "maps"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\data",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

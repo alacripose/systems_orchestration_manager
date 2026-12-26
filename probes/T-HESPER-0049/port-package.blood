@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-corpus"
+    entry: "hesper_corpus.main"
+}

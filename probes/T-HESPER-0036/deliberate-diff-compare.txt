@@ -1,0 +1,5 @@
+oracle rows 34
+diff rows 34
+exact 33
+mismatches 1
+row 2: oracle `row real-README ok op hex bytes 12659 blake3 518a03559aab725db6ef1f2b8416a6fdf10c36d54d40a509bc12e96ec4c960f7` diff `row real-README ok op hex bytes 12659 blake3 61197f99697ecc8e62aae886de9b9ad13b984b456ed57fba10a7ed333de75df4`

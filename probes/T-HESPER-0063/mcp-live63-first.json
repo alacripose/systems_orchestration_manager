@@ -1,0 +1,225 @@
+{
+  "mode": "first",
+  "launch_shape": {
+    "exe": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+    "args": [
+      "mcp"
+    ],
+    "config_env_keys": [
+      "KIROKU_DATA_DIR",
+      "KIROKU_AGENT_ID",
+      "KIROKU_BRIEF_BUDGET"
+    ],
+    "config_env": {
+      "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+      "KIROKU_AGENT_ID": "hesper",
+      "KIROKU_BRIEF_BUDGET": "8192"
+    },
+    "isolation_env_keys": [
+      "HOME",
+      "USERPROFILE",
+      "LOCALAPPDATA",
+      "APPDATA",
+      "TMP",
+      "TEMP",
+      "TMPDIR"
+    ],
+    "isolation_env": {
+      "HOME": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome",
+      "USERPROFILE": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome",
+      "LOCALAPPDATA": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome/AppData/Local",
+      "APPDATA": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envhome/AppData/Roaming",
+      "TMP": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envscratch",
+      "TEMP": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envscratch",
+      "TMPDIR": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063/envscratch"
+    },
+    "cwd": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0063",
+    "command_absolute": true,
+    "note": "process env is ambient + isolation + exact three config values; the three launch values equal the live settings file env"
+  },
+  "started_utc": "2026-12-26T13:20:39.834Z",
+  "log": [
+    {
+      "tool": "kiroku_agents",
+      "args": {
+        "action": "register",
+        "agent_id": "hesper",
+        "display_name": "Hesper",
+        "harness": "t63-live-test",
+        "voice_summary": "She tests local memory carefully."
+      },
+      "ok": true,
+      "error": null,
+      "isError": false,
+      "text": "{\"agent\":{\"agent_id\":\"hesper\",\"created_at\":\"2026-12-26T13:20:51Z\",\"display_name\":\"Hesper\",\"harness\":\"t63-live-test\",\"model_family\":\"\",\"updated_at\":\"2026-12-26T13:20:51Z\",\"voice_summary\":\"She tests local memory carefully.\"},\"ok\":true}",
+      "jsonrpc_id": 3
+    },
+    {
+      "tool": "kiroku_agents",
+      "args": {
+        "action": "register",
+        "agent_id": "marlowe",
+        "display_name": "Marlowe",
+        "harness": "t63-live-test",
+        "voice_summary": "He checks the shared record."
+      },
+      "ok": true,
+      "error": null,
+      "isError": false,
+      "text": "{\"agent\":{\"agent_id\":\"marlowe\",\"created_at\":\"2026-12-26T13:20:51Z\",\"display_name\":\"Marlowe\",\"harness\":\"t63-live-test\",\"model_family\":\"\",\"updated_at\":\"2026-12-26T13:20:51Z\",\"voice_summary\":\"He checks the shared record.\"},\"ok\":true}",
+      "jsonrpc_id": 4
+    },
+    {
+      "tool": "kiroku_record",
+      "args": {
+        "author_agent": "hesper",
+        "title": "T063 live Hesper note: amber",
+        "narrative": "T-HESPER-0063 data-live launch test. Hesper private note. Text: The amber feather waits beside the quiet door. Token live-hesper-amber-063. Not a real family record.",
+        "category": "self_model",
+        "visibility": "private",
+        "significance": "low",
+        "tags": [
+          "kiroku-t063",
+          "data-live"
+        ],
+        "projects": [
+          "systems_orchestration_manager"
+        ],
+        "idempotency_key": "t063-hesper-private-1"
+      },
+      "ok": true,
+      "error": null,
+      "isError": false,
+      "text": "{\"episode\":{\"archived\":false,\"author_agent\":\"hesper\",\"category\":\"self_model\",\"caused_by\":[],\"created_at\":\"2026-12-26T13:20:51Z\",\"discreet\":false,\"id\":\"ep-2026-12-26-hesper-private-192fe8\",\"linked_to\":[],\"local_date\":\"2026-12-26\",\"mood\":null,\"narrative\":\"T-HESPER-0063 data-live launch test. Hesper private note. Text: The amber feather waits beside the quiet door. Token live-hesper-amber-063. Not a real family record.\",\"occurred_at\":\"2026-12-26T13:20:51Z\",\"people\":[],\"pinned\":false,\"projects\":[\"systems_orchestration_manager\"],\"reconstructed\":false,\"significance\":\"low\",\"tags\":[\"kiroku-t063\",\"data-live\"],\"thread_id\":null,\"title\":\"T063 live Hesper note: amber\",\"visibility\":\"private\"},\"episode_id\":\"ep-2026-12-26-hesper-private-192fe8\",\"recorded\":true}",
+      "jsonrpc_id": 5
+    },
+    {
+      "tool": "kiroku_record",
+      "args": {
+        "author_agent": "marlowe",
+        "title": "T063 live Marlowe note: cobalt",
+        "narrative": "T-HESPER-0063 data-live launch test. Marlowe private note. Text: The cobalt lantern burns by the west window. Token live-marlowe-cobalt-063. Not a real family record.",
+        "category": "self_model",
+        "visibility": "private",
+        "significance": "low",
+        "tags": [
+          "kiroku-t063",
+          "data-live"
+        ],
+        "projects": [
+          "systems_orchestration_manager"
+        ],
+        "idempotency_key": "t063-marlowe-private-1"
+      },
+      "ok": true,
+      "error": null,
+      "isError": false,
+      "text": "{\"episode\":{\"archived\":false,\"author_agent\":\"marlowe\",\"category\":\"self_model\",\"caused_by\":[],\"created_at\":\"2026-12-26T13:20:51Z\",\"discreet\":false,\"id\":\"ep-2026-12-26-marlowe-private-99405e\",\"linked_to\":[],\"local_date\":\"2026-12-26\",\"mood\":null,\"narrative\":\"T-HESPER-0063 data-live launch test. Marlowe private note. Text: The cobalt lantern burns by the west window. Token live-marlowe-cobalt-063. Not a real family record.\",\"occurred_at\":\"2026-12-26T13:20:51Z\",\"people\":[],\"pinned\":false,\"projects\":[\"systems_orchestration_manager\"],\"reconstructed\":false,\"significance\":\"low\",\"tags\":[\"kiroku-t063\",\"data-live\"],\"thread_id\":null,\"title\":\"T063 live Marlowe note: cobalt\",\"visibility\":\"private\"},\"episode_id\":\"ep-2026-12-26-marlowe-private-99405e\",\"recorded\":true}",
+      "jsonrpc_id": 6
+    },
+    {
+      "tool": "kiroku_search",
+      "args": {
+        "query": "live-hesper-amber-063",
+        "agent_id": "hesper",
+        "mode": "fts",
+        "limit": 5
+      },
+      "ok": true,
+      "error": null,
+      "isError": false,
+      "text": "{\"author_filter\":null,\"caller_agent\":\"hesper\",\"category_filter\":null,\"count\":1,\"hits\":[{\"author_agent\":\"hesper\",\"date\":\"2026-12-26\",\"fts_rank\":1,\"item_id\":\"ep-2026-12-26-hesper-private-192fe8\",\"item_type\":\"episode\",\"metadata\":{\"author_agent\":\"hesper\",\"category\":\"self_model\",\"discreet\":false,\"mood\":null,\"occurred_at\":\"2026-12-26T13:20:51Z\",\"people\":[],\"pinned\":false,\"projects\":[\"systems_orchestration_manager\"],\"reconstructed\":false,\"significance\":\"low\",\"tags\":[\"kiroku-t063\",\"data-live\"],\"thread_id\":null,\"visibility\":\"private\"},\"perspective\":\"self\",\"score\":0.047131,\"snippet\":\"T-HESPER-0063 data-live launch test. Hesper private note. Text: The amber feather waits beside the quiet door. Token live-hesper-amber-063. Not a real family record.\",\"title\":\"T063 live Hesper note: amber\",\"vec_rank\":null,\"vec_similarity\":null}],\"mode\":\"fts\",\"query\":\"live-hesper-amber-063\",\"thread_kind_filter\":null}",
+      "jsonrpc_id": 7
+    },
+    {
+      "tool": "kiroku_search",
+      "args": {
+        "query": "live-marlowe-cobalt-063",
+        "agent_id": "hesper",
+        "mode": "fts",
+        "limit": 5
+      },
+      "ok": true,
+      "error": null,
+      "isError": false,
+      "text": "{\"author_filter\":null,\"caller_agent\":\"hesper\",\"category_filter\":null,\"count\":0,\"hits\":[],\"mode\":\"fts\",\"query\":\"live-marlowe-cobalt-063\",\"thread_kind_filter\":null}",
+      "jsonrpc_id": 8
+    },
+    {
+      "tool": "kiroku_search",
+      "args": {
+        "query": "live-hesper-amber-063",
+        "agent_id": "marlowe",
+        "mode": "fts",
+        "limit": 5
+      },
+      "ok": true,
+      "error": null,
+      "isError": false,
+      "text": "{\"author_filter\":null,\"caller_agent\":\"marlowe\",\"category_filter\":null,\"count\":0,\"hits\":[],\"mode\":\"fts\",\"query\":\"live-hesper-amber-063\",\"thread_kind_filter\":null}",
+      "jsonrpc_id": 9
+    },
+    {
+      "tool": "kiroku_search",
+      "args": {
+        "query": "live-marlowe-cobalt-063",
+        "agent_id": "marlowe",
+        "mode": "fts",
+        "limit": 5
+      },
+      "ok": true,
+      "error": null,
+      "isError": false,
+      "text": "{\"author_filter\":null,\"caller_agent\":\"marlowe\",\"category_filter\":null,\"count\":1,\"hits\":[{\"author_agent\":\"marlowe\",\"date\":\"2026-12-26\",\"fts_rank\":1,\"item_id\":\"ep-2026-12-26-marlowe-private-99405e\",\"item_type\":\"episode\",\"metadata\":{\"author_agent\":\"marlowe\",\"category\":\"self_model\",\"discreet\":false,\"mood\":null,\"occurred_at\":\"2026-12-26T13:20:51Z\",\"people\":[],\"pinned\":false,\"projects\":[\"systems_orchestration_manager\"],\"reconstructed\":false,\"significance\":\"low\",\"tags\":[\"kiroku-t063\",\"data-live\"],\"thread_id\":null,\"visibility\":\"private\"},\"perspective\":\"self\",\"score\":0.047131,\"snippet\":\"T-HESPER-0063 data-live launch test. Marlowe private note. Text: The cobalt lantern burns by the west window. Token live-marlowe-cobalt-063. Not a real family record.\",\"title\":\"T063 live Marlowe note: cobalt\",\"vec_rank\":null,\"vec_similarity\":null}],\"mode\":\"fts\",\"query\":\"live-marlowe-cobalt-063\",\"thread_kind_filter\":null}",
+      "jsonrpc_id": 10
+    }
+  ],
+  "assertions": {
+    "register_ok": true,
+    "record_ok": true,
+    "hesper_search_own_has_token_and_phrase": true,
+    "hesper_search_other_absent": true,
+    "hesper_search_marlowe_token_none": false,
+    "marlowe_search_own_has_token_and_phrase": true,
+    "marlowe_search_other_absent": true,
+    "marlowe_search_hesper_token_none": false,
+    "readback_hesper_text_shown": true,
+    "readback_marlowe_text_shown": true
+  },
+  "failure": null,
+  "initialize": {
+    "serverInfo": {
+      "name": "kiroku",
+      "version": "1.4.12"
+    },
+    "protocolVersion": "2024-11-05",
+    "capabilities": {
+      "tools": {
+        "listChanged": false
+      }
+    }
+  },
+  "tools_list": {
+    "count": 11,
+    "names": [
+      "kiroku_boot",
+      "kiroku_timeline",
+      "kiroku_search",
+      "kiroku_read",
+      "kiroku_record",
+      "kiroku_fact_set",
+      "kiroku_consolidate",
+      "kiroku_core_update",
+      "kiroku_amend",
+      "kiroku_agents",
+      "kiroku_pending"
+    ]
+  },
+  "tokens": {
+    "hesper": "live-hesper-amber-063",
+    "marlowe": "live-marlowe-cobalt-063"
+  },
+  "harness_alive": true,
+  "finished_utc": "2026-12-26T13:20:51.528Z",
+  "stderr": ""
+}

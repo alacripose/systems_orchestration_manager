@@ -1,0 +1,10 @@
+{
+  "bytes": 272,
+  "content": "{\n  \"commit\": \"01839e9e0f70aed1063bacac7213b76ad4629d62\",\n  \"pushed_head\": \"01839e9e0f70aed1063bacac7213b76ad4629d62\",\n  \"msg_digest\": \"blake3:51bd1fd8a9282525c0a9fe76ce127683b64bb703e6a5e6083a7601b3e94b8e67\",\n  \"refspec\": \"life/hesper:life/hesper\",\n  \"staged_count\": 17\n}",
+  "digest": "blake3:c0e09308dbb057eb76f00a7c945636b0def54aeae0c77425bfc557872ebeaa88",
+  "held": true,
+  "lines": 7,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0043\\final-head.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

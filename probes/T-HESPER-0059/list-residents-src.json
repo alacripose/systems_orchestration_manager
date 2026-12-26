@@ -1,0 +1,70 @@
+{
+  "count": 12,
+  "digest": "blake3:94cc404150a1e098501e5ae8ef4b40abee00b12e4cd3a9b9ab3a485640ac0d96",
+  "entries": [
+    {
+      "bytes": 16357,
+      "dir": false,
+      "name": "axis.mjs"
+    },
+    {
+      "bytes": 11728,
+      "dir": false,
+      "name": "body.mjs"
+    },
+    {
+      "bytes": 4273,
+      "dir": false,
+      "name": "corpus.mjs"
+    },
+    {
+      "bytes": 6250,
+      "dir": false,
+      "name": "frame.mjs"
+    },
+    {
+      "bytes": 21399,
+      "dir": false,
+      "name": "main.mjs"
+    },
+    {
+      "bytes": 5041,
+      "dir": false,
+      "name": "observation.mjs"
+    },
+    {
+      "bytes": 267,
+      "dir": false,
+      "name": "pathfinder.mjs"
+    },
+    {
+      "bytes": 4360,
+      "dir": false,
+      "name": "perception.mjs"
+    },
+    {
+      "bytes": 3340,
+      "dir": false,
+      "name": "recipes.mjs"
+    },
+    {
+      "bytes": 1172,
+      "dir": false,
+      "name": "say.mjs"
+    },
+    {
+      "bytes": 4560,
+      "dir": false,
+      "name": "store.mjs"
+    },
+    {
+      "bytes": 3915,
+      "dir": false,
+      "name": "verbs.mjs"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\residents\\src",
+  "refusal": null,
+  "ticket": "T-HESPER-0059 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}

@@ -1,0 +1,105 @@
+{
+  "count": 19,
+  "digest": "blake3:df2479101cfa2f501916c1ef74eb33dc8970e1f04aaf2f139d25cdbc3eae5d9c",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".git"
+    },
+    {
+      "bytes": 82,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": ".nojekyll"
+    },
+    {
+      "bytes": 4989,
+      "dir": false,
+      "name": "ENVELOPE.md"
+    },
+    {
+      "bytes": 8250,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "__pycache__"
+    },
+    {
+      "bytes": 18487,
+      "dir": false,
+      "name": "app.js"
+    },
+    {
+      "bytes": 12644,
+      "dir": false,
+      "name": "contour.js"
+    },
+    {
+      "bytes": 659,
+      "dir": false,
+      "name": "contour.json"
+    },
+    {
+      "bytes": 19658,
+      "dir": false,
+      "name": "envelope.py"
+    },
+    {
+      "bytes": 9315,
+      "dir": false,
+      "name": "index.html"
+    },
+    {
+      "bytes": 447,
+      "dir": false,
+      "name": "manifest.webmanifest"
+    },
+    {
+      "bytes": 7532,
+      "dir": false,
+      "name": "popit-icon-512.png"
+    },
+    {
+      "bytes": 7949,
+      "dir": false,
+      "name": "ring.js"
+    },
+    {
+      "bytes": 882,
+      "dir": false,
+      "name": "runlogs-remote.log"
+    },
+    {
+      "bytes": 2036,
+      "dir": false,
+      "name": "runlogs-serve.log"
+    },
+    {
+      "bytes": 10100,
+      "dir": false,
+      "name": "serve.py"
+    },
+    {
+      "bytes": 10813,
+      "dir": false,
+      "name": "styles.css"
+    },
+    {
+      "bytes": 1222,
+      "dir": false,
+      "name": "sw.js"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\call-client",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

@@ -1,0 +1,760 @@
+// hesper-axis-gate: T-HESPER-0042 Blood port of ala_civ_bots_prototype tools/residents/src/axis.mjs
+// Pure package API: splitToken, checkToken, readDecision, readTicket, framedDigest, frameReading.
+// Refusals are contracts: exact code, exact detail text and check order. Target repo read-only.
+
+namespace hesper_axis_gate
+
+fn str_bytes(s: str) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    for i in 0..s.len() {
+        out.push(s.byte(i))
+    }
+    out
+}
+
+fn as_bytes(s: str) -> Vec<u8> {
+    let b = std.bytes.Bytes.new()
+    b.push_str(s)
+    b.into_vec()
+}
+
+fn bytes_text(move b: Vec<u8>) -> str {
+    std.bytes.Bytes.from_vec(b).into_str_lossy()
+}
+
+fn hex_val(c: u8) -> u8 {
+    if c >= 48 && c <= 57 { return c - 48 }
+    if c >= 97 && c <= 102 { return c - 97 + 10 }
+    if c >= 65 && c <= 70 { return c - 65 + 10 }
+    255
+}
+
+fn hex_text(bytes: [u8]) -> str {
+    let digits = "0123456789abcdef"
+    let out = ""
+    for i in 0..bytes.len() {
+        let b = bytes[i]
+        let hi = (b / 16).to_u64()
+        let lo = (b % 16).to_u64()
+        out.push(digits[hi..hi + 1].clone())
+        out.push(digits[lo..lo + 1].clone())
+    }
+    out
+}
+
+fn hex_bytes(text: str) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    if text.len() % 2 != 0 {
+        return out
+    }
+    let n = text.len() / 2
+    for i in 0..n {
+        let hi = hex_val(text.byte(i * 2))
+        let lo = hex_val(text.byte(i * 2 + 1))
+        if hi != 255 && lo != 255 {
+            out.push(hi * 16 + lo)
+        }
+    }
+    out
+}
+
+// Field decode: "~" is null/absent, "" or "-" is empty string, else hex UTF-8.
+fn dec(f: str) -> str {
+    if f == "~" || f == "" || f == "-" {
+        return ""
+    }
+    bytes_text(hex_bytes(f))
+}
+
+fn is_absent(f: str) -> bool {
+    f == "~"
+}
+
+// JavaScript String.prototype.trim whitespace: ASCII ws plus U+00A0, U+1680,
+// U+2000..U+200A, U+2028, U+2029, U+202F, U+205F, U+3000, U+FEFF.
+fn ws_len_at(s: str, i: u64) -> u64 {
+    let n = s.len()
+    if i >= n { return 0 }
+    let c = s.byte(i)
+    if c == 9 || c == 10 || c == 11 || c == 12 || c == 13 || c == 32 { return 1 }
+    if c == 194 && i + 1 < n && s.byte(i + 1) == 160 { return 2 }
+    if c == 225 && i + 2 < n && s.byte(i + 1) == 154 && s.byte(i + 2) == 128 { return 3 }
+    if c == 226 && i + 2 < n {
+        let b1 = s.byte(i + 1)
+        let b2 = s.byte(i + 2)
+        if b1 == 128 && b2 >= 128 && b2 <= 138 { return 3 }
+        if b1 == 128 && (b2 == 168 || b2 == 169 || b2 == 175) { return 3 }
+        if b1 == 129 && b2 == 159 { return 3 }
+    }
+    if c == 227 && i + 2 < n && s.byte(i + 1) == 128 && s.byte(i + 2) == 128 { return 3 }
+    if c == 239 && i + 2 < n && s.byte(i + 1) == 187 && s.byte(i + 2) == 191 { return 3 }
+    0
+}
+
+fn trim_ws(s: str) -> str {
+    let n = s.len()
+    let start: u64 = 0
+    while start < n {
+        let w = ws_len_at(s, start)
+        if w == 0 { break }
+        start += w
+    }
+    let end = start
+    let i = start
+    while i < n {
+        let w = ws_len_at(s, i)
+        if w > 0 {
+            i += w
+        } else {
+            i += 1
+            end = i
+        }
+    }
+    s[start..end].clone()
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 9 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+fn is_digit(c: u8) -> bool {
+    c >= 48 && c <= 57
+}
+
+// JS Number(...) for the numeric text forms this slice proves: integers, 007, 7.0, 4.5, 7.0, " 7 ", -1, x.
+struct NumInfo {
+    valid: bool
+    integer: bool
+    value: i64
+    text: str
+}
+
+fn num_parse(raw: str) -> NumInfo {
+    let s = trim_ws(raw)
+    if s.len() == 0 {
+        return NumInfo { valid: true, integer: true, value: 0, text: "0" }
+    }
+    let neg = false
+    let at: u64 = 0
+    if s.byte(0) == 45 {
+        neg = true
+        at = 1
+    } else if s.byte(0) == 43 {
+        at = 1
+    }
+    if at >= s.len() {
+        return NumInfo { valid: false, integer: false, value: 0, text: "NaN" }
+    }
+    let digits: i64 = 0
+    let count: u64 = 0
+    let frac_nonzero = false
+    let saw_dot = false
+    let saw_digit = false
+    while at < s.len() {
+        let c = s.byte(at)
+        if is_digit(c) {
+            saw_digit = true
+            if !saw_dot {
+                digits = digits * 10 + (c - 48).to_i64()
+                count += 1
+            } else if c != 48 {
+                frac_nonzero = true
+            }
+            at += 1
+            continue
+        }
+        if c == 46 && !saw_dot {
+            saw_dot = true
+            at += 1
+            continue
+        }
+        return NumInfo { valid: false, integer: false, value: 0, text: "NaN" }
+    }
+    if !saw_digit {
+        return NumInfo { valid: false, integer: false, value: 0, text: "NaN" }
+    }
+    if neg {
+        digits = -digits
+    }
+    if !saw_dot || !frac_nonzero {
+        return NumInfo { valid: true, integer: true, value: digits, text: "${digits}" }
+    }
+    let sign = ""
+    if neg { sign = "-" }
+    return NumInfo { valid: true, integer: false, value: 0, text: "${sign}${s}" }
+}
+
+fn num_or_nan(f: str) -> NumInfo {
+    if is_absent(f) {
+        return NumInfo { valid: false, integer: false, value: 0, text: "NaN" }
+    }
+    num_parse(dec(f))
+}
+
+fn coord_text(info: NumInfo) -> str {
+    if info.valid { return info.text.clone() }
+    "null"
+}
+
+// splitToken
+struct Split {
+    ok: bool
+    ladder: str
+    value: str
+}
+
+fn split_token(token: str) -> Split {
+    let text = trim_ws(token)
+    let n = text.len()
+    let at = n
+    for i in 0..n {
+        if text.byte(i) == 32 {
+            at = i
+            break
+        }
+    }
+    if at == n {
+        return Split { ok: false, ladder: "", value: "" }
+    }
+    Split { ok: true, ladder: text[0..at].clone(), value: text[at + 1..n].clone() }
+}
+
+// coverage: ladders and their member sets
+struct Coverage {
+    ladders: Vec<str>
+    sets: Vec<Vec<str>>
+}
+
+fn csv_split(s: str) -> Vec<str> {
+    let out = Vec.new<str>()
+    if s.len() == 0 {
+        return out
+    }
+    let start: u64 = 0
+    for i in 0..s.len() {
+        if s.byte(i) == 44 {
+            out.push(s[start..i].clone())
+            start = i + 1
+        }
+    }
+    out.push(s[start..s.len()].clone())
+    out
+}
+
+fn parse_coverage(spec: str) -> Coverage {
+    let cov = Coverage { ladders: Vec.new<str>(), sets: Vec.new<Vec<str>>() }
+    if spec.len() == 0 {
+        return cov
+    }
+    let start: u64 = 0
+    let n = spec.len()
+    while start <= n {
+        let end = n
+        for i in start..n {
+            if spec.byte(i) == 59 {
+                end = i
+                break
+            }
+        }
+        let part = spec[start..end].clone()
+        let eq = part.len()
+        for i in 0..part.len() {
+            if part.byte(i) == 61 {
+                eq = i
+                break
+            }
+        }
+        if eq < part.len() {
+            let ladder = part[0..eq].clone()
+            let rest = part[eq + 1..part.len()].clone()
+            cov.ladders.push(ladder)
+            cov.sets.push(csv_split(rest))
+        }
+        if end == n { break }
+        start = end + 1
+    }
+    cov
+}
+
+fn in_vec(v: Vec<str>, value: str) -> bool {
+    for x in v {
+        if x == value { return true }
+    }
+    false
+}
+
+fn cov_has_ladder(cov: Coverage, ladder: str) -> bool {
+    in_vec(cov.ladders.clone(), ladder)
+}
+
+fn cov_has_value(cov: Coverage, ladder: str, value: str) -> bool {
+    for i in 0..cov.ladders.len() {
+        if cov.ladders[i] == ladder {
+            if in_vec(cov.sets[i].clone(), value) { return true }
+            return false
+        }
+    }
+    false
+}
+
+fn check_token(cov: Coverage, ladder: str, token: str) -> str {
+    let sp = split_token(token)
+    if !sp.ok { return "BareTokenRefused" }
+    if !cov_has_ladder(cov.clone(), sp.ladder.clone()) { return "UncoveredAxis" }
+    if sp.ladder != ladder { return "AxisInterchangeRefused" }
+    if !cov_has_value(cov.clone(), sp.ladder.clone(), sp.value.clone()) { return "UncoveredAxis" }
+    ""
+}
+
+// framedDigest: domain "planet-artifact-v1", LE u16 schema 1, LE u64 length, bytes
+fn framed_digest(data_bytes: Vec<u8>) -> str {
+    let buf = str_bytes("planet-artifact-v1")
+    buf.push(1)
+    buf.push(0)
+    let len = data_bytes.len()
+    for i in 0..8 {
+        let shift = i * 8
+        let byte = ((len >> shift) & 255).to_u8()
+        buf.push(byte)
+    }
+    for i in 0..data_bytes.len() {
+        buf.push(data_bytes[i])
+    }
+    let digest = std.crypto.sha256(buf)
+    "sha256:${std.enc.hex_32(digest)}"
+}
+
+fn without_last(v: Vec<str>) -> Vec<str> {
+    let out = Vec.new<str>()
+    for i in 0..v.len() {
+        if i + 1 < v.len() { out.push(v[i].clone()) }
+    }
+    out
+}
+
+fn join_plus(v: Vec<str>) -> str {
+    if v.len() == 0 { return "NONE" }
+    let out = ""
+    for i in 0..v.len() {
+        if i > 0 { out.push("+") }
+        out.push(v[i].clone())
+    }
+    out
+}
+
+fn join_comma(v: Vec<str>) -> str {
+    let out = ""
+    for i in 0..v.len() {
+        if i > 0 { out.push(",") }
+        out.push(v[i].clone())
+    }
+    out
+}
+
+fn join_tab(v: Vec<str>) -> str {
+    let out = ""
+    for i in 0..v.len() {
+        if i > 0 { out.push("\t") }
+        out.push(v[i].clone())
+    }
+    out
+}
+
+fn bool_text(b: bool) -> str {
+    if b { "true" } else { "false" }
+}
+
+struct Target {
+    present: bool
+    valid: bool
+    x: str
+    y: str
+    z: str
+}
+
+fn target_json(t: Target) -> str {
+    if !t.present { return "null" }
+    "{\"x\":${t.x},\"y\":${t.y},\"z\":${t.z}}"
+}
+
+fn target_csv(t: Target) -> str {
+    if !t.present { return "null" }
+    "${t.x},${t.y},${t.z}"
+}
+
+fn read_decision(f: Vec<str>) -> str {
+    let format = dec(f[2].clone())
+    let token = dec(f[3].clone())
+    let establishment = dec(f[4].clone())
+    let witness_raw = dec(f[5].clone())
+    let admitted_raw = dec(f[6].clone())
+    let checked_raw = dec(f[7].clone())
+    let art_present = !is_absent(f[8].clone())
+    let art_bytes = dec(f[8].clone())
+    let dig_present = !is_absent(f[9].clone())
+    let art_digest = dec(f[9].clone())
+    let tick = num_or_nan(f[10].clone())
+    let skill = dec(f[11].clone())
+    let subject = dec(f[12].clone())
+    let verb = dec(f[13].clone())
+    let verb_basis = dec(f[14].clone())
+    let target_block = dec(f[15].clone())
+    let target_present_raw = f[16].clone()
+    let tx = num_or_nan(f[17].clone())
+    let ty = num_or_nan(f[18].clone())
+    let tz = num_or_nan(f[19].clone())
+    let message_id = dec(f[20].clone())
+    let cov_null = f[22].clone() == "1"
+    let cov = parse_coverage(dec(f[21].clone()))
+    let refusals = Vec.new<str>()
+    if format != "civilian.decision/1" {
+        refusals.push("FormatRefused")
+    }
+    if cov_null || cov.ladders.len() == 0 {
+        refusals.push("UncoveredAxis")
+    } else {
+        let gate = check_token(cov.clone(), "procedural_gate", token.clone())
+        if gate.len() > 0 { refusals.push(gate) }
+        let est = check_token(cov.clone(), "establishment", establishment.clone())
+        if est.len() > 0 { refusals.push(est) }
+    }
+    let witness = trim_ws(witness_raw)
+    let checked = checked_raw == "true"
+    if witness.len() == 0 || !checked {
+        refusals.push("UncheckedReading")
+    }
+    let digest_ok = false
+    if art_present && dig_present {
+        digest_ok = framed_digest(as_bytes(art_bytes)) == art_digest
+    }
+    if !digest_ok {
+        refusals.push("DigestMismatch")
+    }
+    let admitted = admitted_raw == "true"
+    let target = Target { present: false, valid: false, x: "null", y: "null", z: "null" }
+    if target_present_raw == "1" && tx.valid && ty.valid && tz.valid {
+        target = Target { present: true, valid: true, x: tx.text.clone(), y: ty.text.clone(), z: tz.text.clone() }
+    }
+    let stands = admitted && refusals.len() == 0
+    let fields = Vec.new<str>()
+    fields.push("READ")
+    fields.push(message_id)
+    fields.push(tick.text.clone())
+    fields.push(skill)
+    fields.push(subject)
+    fields.push(verb)
+    fields.push(verb_basis)
+    fields.push(target_csv(target))
+    fields.push(target_block)
+    fields.push(token)
+    fields.push(establishment)
+    fields.push(bool_text(admitted))
+    fields.push(bool_text(witness.len() > 0 && checked))
+    fields.push(witness)
+    fields.push(bool_text(digest_ok))
+    fields.push(join_plus(refusals))
+    fields.push(bool_text(stands))
+    join_tab(fields)
+}
+
+fn held_witness_prefix(w: str) -> bool {
+    let at: u64 = 0
+    if w.len() >= 5 && w.byte(0) == 104 && w.byte(1) == 101 && w.byte(2) == 108 && w.byte(3) == 100 && w.byte(4) == 32 {
+        at = 5
+    } else if w.len() >= 7 && w.byte(0) == 112 && w.byte(1) == 108 && w.byte(2) == 97 && w.byte(3) == 99 && w.byte(4) == 101 && w.byte(5) == 100 && w.byte(6) == 32 {
+        at = 7
+    } else {
+        return false
+    }
+    let d1: u64 = 0
+    while at < w.len() && is_digit(w.byte(at)) {
+        d1 += 1
+        at += 1
+    }
+    if d1 == 0 { return false }
+    if at >= w.len() || w.byte(at) != 47 { return false }
+    at += 1
+    let d2: u64 = 0
+    while at < w.len() && is_digit(w.byte(at)) {
+        d2 += 1
+        at += 1
+    }
+    d2 > 0
+}
+
+fn read_ticket(f: Vec<str>) -> str {
+    let format = dec(f[2].clone())
+    let state = dec(f[3].clone())
+    let witness = trim_ws(dec(f[4].clone()))
+    let declared = NumInfo { valid: true, integer: true, value: -1, text: "-1" }
+    let used = NumInfo { valid: true, integer: true, value: -1, text: "-1" }
+    if !is_absent(f[5].clone()) {
+        declared = num_or_nan(f[5].clone())
+        used = num_or_nan(f[6].clone())
+    }
+    let ticket = dec(f[7].clone())
+    let commitment = dec(f[8].clone())
+    let presenter = dec(f[9].clone())
+    let art_present = !is_absent(f[10].clone())
+    let art = dec(f[10].clone())
+    let dig_present = !is_absent(f[11].clone())
+    let digest = dec(f[11].clone())
+    let ev_count = num_parse(f[12].clone()).value
+    let evidence = Vec.new<str>()
+    if ev_count > 0 {
+        let c: i64 = 0
+        let i: u64 = 13
+        while c < ev_count && i < f.len() {
+            evidence.push(dec(f[i].clone()))
+            c += 1
+            i += 1
+        }
+    }
+    let refusals = Vec.new<str>()
+    if format != "civilian.ticket/1" {
+        refusals.push("FormatRefused")
+    }
+    let state_ok = state == "OPEN" || state == "HELD" || state == "ABSENT" || state == "REFUSED"
+    if !state_ok {
+        refusals.push("TicketStateRefused")
+    }
+    let cells_ok = declared.valid && declared.integer && used.valid && used.integer && declared.value >= 1 && used.value >= 0 && used.value <= declared.value
+    if !cells_ok {
+        refusals.push("CellBudgetRefused")
+    }
+    if witness.len() == 0 && state != "OPEN" {
+        refusals.push("UncheckedReading")
+    }
+    if state == "HELD" && !held_witness_prefix(witness.clone()) {
+        refusals.push("CompletionByDeclaration")
+    }
+    let digest_ok = false
+    if art_present && dig_present {
+        digest_ok = framed_digest(as_bytes(art)) == digest
+    }
+    if !digest_ok {
+        refusals.push("DigestMismatch")
+    }
+    let stands = refusals.len() == 0 && (state == "OPEN" || state == "HELD")
+    let fields = Vec.new<str>()
+    fields.push("TICKET")
+    fields.push(ticket)
+    fields.push(commitment)
+    fields.push(presenter)
+    fields.push(state)
+    fields.push(declared.text.clone())
+    fields.push(used.text.clone())
+    fields.push(witness)
+    fields.push(join_comma(evidence))
+    fields.push(bool_text(digest_ok))
+    fields.push(join_plus(refusals))
+    fields.push(bool_text(stands))
+    join_tab(fields)
+}
+
+struct Entry {
+    id: str
+    skill: str
+    verb: str
+    verb_basis: str
+    token: str
+    target_block: str
+    target: Target
+}
+
+fn entries_for(entries: Vec<Entry>, id: str) -> Vec<Entry> {
+    let out = Vec.new<Entry>()
+    for i in 0..entries.len() {
+        if entries[i].id == id {
+            out.push(entries[i].clone())
+        }
+    }
+    out
+}
+
+fn carried_skip(carried: str) -> bool {
+    carried.len() == 0
+}
+
+fn entries_match(command: Vec<str>, target_present_raw: str, tx: NumInfo, ty: NumInfo, tz: NumInfo, e: Entry) -> bool {
+    let skill = dec(command[5].clone())
+    let verb = dec(command[6].clone())
+    let verb_basis = dec(command[7].clone())
+    let token = dec(command[8].clone())
+    if !carried_skip(skill) && skill != e.skill { return false }
+    if !carried_skip(verb) && verb != e.verb { return false }
+    if !carried_skip(verb_basis) && verb_basis != e.verb_basis { return false }
+    if !carried_skip(token) && token != e.token { return false }
+    if target_present_raw == "1" {
+        if !e.target.present { return false }
+        if !tx.valid || !ty.valid || !tz.valid || !e.target.valid { return false }
+        if tx.text != e.target.x || ty.text != e.target.y || tz.text != e.target.z { return false }
+    }
+    let target_block = dec(command[13].clone())
+    if target_block.len() > 0 {
+        if e.target_block.len() == 0 || target_block != e.target_block { return false }
+    }
+    true
+}
+
+fn read_frame(f: Vec<str>) -> str {
+    let command_present = f[2].clone() == "1"
+    let kind = dec(f[3].clone())
+    if !command_present || kind == "Cancel" {
+        return join_tab(vec_of("FRAME", "true", "cancel", "~", "~", "~"))
+    }
+    let decision = dec(f[4].clone())
+    if decision.len() == 0 {
+        return join_tab(vec_of("FRAME", "false", "decision_missing", "the motor frame names no AXIS decision", "~", "~"))
+    }
+    let target_present_raw = f[9].clone()
+    let tx = num_or_nan(f[10].clone())
+    let ty = num_or_nan(f[11].clone())
+    let tz = num_or_nan(f[12].clone())
+    let ct = Target { present: target_present_raw == "1", valid: tx.valid && ty.valid && tz.valid, x: coord_text(tx.clone()), y: coord_text(ty.clone()), z: coord_text(tz.clone()) }
+    let entry_count = num_parse(f[14].clone()).value
+    let entries = Vec.new<Entry>()
+    let at: u64 = 15
+    let c: i64 = 0
+    while c < entry_count && at + 9 < f.len() {
+        let ep = f[at + 6].clone() == "1"
+        let ex = num_or_nan(f[at + 7].clone())
+        let ey = num_or_nan(f[at + 8].clone())
+        let ez = num_or_nan(f[at + 9].clone())
+        let et = Target { present: ep, valid: ex.valid && ey.valid && ez.valid, x: coord_text(ex.clone()), y: coord_text(ey.clone()), z: coord_text(ez.clone()) }
+        entries.push(Entry {
+            id: dec(f[at].clone()),
+            skill: dec(f[at + 1].clone()),
+            verb: dec(f[at + 2].clone()),
+            verb_basis: dec(f[at + 3].clone()),
+            token: dec(f[at + 4].clone()),
+            target_block: dec(f[at + 5].clone()),
+            target: et,
+        })
+        at += 10
+        c += 1
+    }
+    let cands = entries_for(entries.clone(), decision.clone())
+    if cands.len() == 0 {
+        return join_tab(vec_of("FRAME", "false", "decision_unread", "no standing AXIS package ${decision} has been read", "~", "~"))
+    }
+    for i in 0..cands.len() {
+        if entries_match(f.clone(), target_present_raw.clone(), tx.clone(), ty.clone(), tz.clone(), cands[i].clone()) {
+            return join_tab(vec_of("FRAME", "true", "matched", "~", cands[i].token.clone(), cands[i].skill.clone()))
+        }
+    }
+    let reading = cands[0].clone()
+    let skill = dec(f[5].clone())
+    let verb = dec(f[6].clone())
+    let verb_basis = dec(f[7].clone())
+    let token = dec(f[8].clone())
+    if !carried_skip(skill) && skill != reading.skill {
+        return join_tab(vec_of("FRAME", "false", "decision_mismatch", "frame skill=\"${skill}\" but package says \"${reading.skill}\"", reading.token.clone(), reading.skill.clone()))
+    }
+    if !carried_skip(verb) && verb != reading.verb {
+        return join_tab(vec_of("FRAME", "false", "decision_mismatch", "frame verb=\"${verb}\" but package says \"${reading.verb}\"", reading.token.clone(), reading.skill.clone()))
+    }
+    if !carried_skip(verb_basis) && verb_basis != reading.verb_basis {
+        return join_tab(vec_of("FRAME", "false", "decision_mismatch", "frame verb_basis=\"${verb_basis}\" but package says \"${reading.verb_basis}\"", reading.token.clone(), reading.skill.clone()))
+    }
+    if !carried_skip(token) && token != reading.token {
+        return join_tab(vec_of("FRAME", "false", "decision_mismatch", "frame token=\"${token}\" but package says \"${reading.token}\"", reading.token.clone(), reading.skill.clone()))
+    }
+    if target_present_raw == "1" {
+        let same = reading.target.present && reading.target.valid && ct.valid && tx.text == reading.target.x && ty.text == reading.target.y && tz.text == reading.target.z
+        if !same {
+            return join_tab(vec_of("FRAME", "false", "decision_mismatch", "frame target=${target_json(ct.clone())} but package says ${target_json(reading.target.clone())}", reading.token.clone(), reading.skill.clone()))
+        }
+    }
+    let target_block = dec(f[13].clone())
+    if target_block.len() > 0 && target_block != reading.target_block {
+        return join_tab(vec_of("FRAME", "false", "decision_mismatch", "frame target_block=\"${target_block}\" but package says \"${reading.target_block}\"", reading.token.clone(), reading.skill.clone()))
+    }
+    join_tab(vec_of("FRAME", "false", "decision_mismatch", "frame does not match any standing package ${decision}", reading.token.clone(), reading.skill.clone()))
+}
+
+fn vec_of(a: str, b: str, c: str, d: str, e: str, g: str) -> Vec<str> {
+    let v = Vec.new<str>()
+    v.push(a.clone())
+    v.push(b.clone())
+    v.push(c.clone())
+    v.push(d.clone())
+    v.push(e.clone())
+    v.push(g.clone())
+    v
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: hesper-axis-gate <cases-file>")
+        return 2
+    }
+    let text = std.sys.Fs.read_text(args[0].clone())?
+    let lines = lines_of(text)
+    let out = ""
+    for line in lines {
+        if line.len() == 0 { continue }
+        let f = split_row(line)
+        let id = f[0].clone()
+        let op = f[1].clone()
+        if op == "split" {
+            let sp = split_token(dec(f[2].clone()))
+            if sp.ok {
+                out.push("${id}\tSPLIT\t${sp.ladder}\t${sp.value}\n")
+            } else {
+                out.push("${id}\tNULL\n")
+            }
+        } else if op == "check" {
+            let cov = parse_coverage(dec(f[2].clone()))
+            let code = check_token(cov, dec(f[3].clone()), dec(f[4].clone()))
+            if code.len() > 0 {
+                out.push("${id}\tREFUSE\t${code}\n")
+            } else {
+                out.push("${id}\tPASS\n")
+            }
+        } else if op == "digest" {
+            out.push("${id}\tDIGEST\t${framed_digest(as_bytes(dec(f[2].clone())))}\n")
+        } else if op == "rd" {
+            out.push("${id}\t${read_decision(f.clone())}\n")
+        } else if op == "rt" {
+            out.push("${id}\t${read_ticket(f.clone())}\n")
+        } else if op == "fr" {
+            out.push("${id}\t${read_frame(f.clone())}\n")
+        }
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-posix-port.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-posix-port.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "row real-world-debian_view ok unavailable rc 1 args 1 stdout-kind bytes stdout-bytes 0 stderr 64656269616e5f766965773a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74\n",
+  "stdout_digest": "blake3:4065ad0b4f49ad3e3e29e0dfb723d335f326cd6103b245773f2747484a770f80",
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

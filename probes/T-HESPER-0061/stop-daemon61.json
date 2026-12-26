@@ -1,0 +1,29 @@
+{
+  "route": "door write empty .daemon.stop sentinel inside data-test, then poll process and listener state",
+  "started_utc": "2026-12-26T12:46:29.290Z",
+  "sentinel_write_utc": "2026-12-26T12:46:29.408Z",
+  "stopped_observed_utc": "2026-12-26T12:46:30.254Z",
+  "start_to_stopped_ms": 964,
+  "sentinel_write_ms": 118,
+  "polls": 1,
+  "last_state": "0,0",
+  "sentinel_write": {
+    "agents": {
+      "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+      "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+    },
+    "bytes": 0,
+    "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "held": true,
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\data-test\\.daemon.stop",
+    "receipt": {
+      "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\data-test\\.daemon.stop|blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262|T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+      "proof": "{\n  \"claim\": \"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\hesper\\\\tools\\\\kiroku\\\\data-test\\\\.daemon.stop|blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262|T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"f0a5066974a507b85d9b2f18e7c654a9730997e4a792c70fbffce458a489c52e\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"1535c9c50301b5c4c3628ae11d819d7f0b85817c61cd257347689a78051d2f14a15d1a35494b54fed586eca77ef5923595550a6aa46c68652c3eff7ddf14050d\",\n    \"ed2af4681f19abcb5a65447fd1df2982f59ce0b6a5727a00fd5e503c053ca354814291d9c7f91c3f6d5b8def5614e1415c2ee28c65b50e01c7f31e8521440c06\"\n  ]\n}\n",
+      "signers": 2,
+      "verified": "f0a5066974a507b85d9b2f18e7c654a9730997e4a792c70fbffce458a489c52e signed by 2 distinct keys"
+    },
+    "refusal": null,
+    "ticket": "T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+  },
+  "stop_file_exists_after": false
+}

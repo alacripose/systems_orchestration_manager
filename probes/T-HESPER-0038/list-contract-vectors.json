@@ -1,0 +1,80 @@
+{
+  "count": 14,
+  "digest": "blake3:ec0b5d13307b28026c2b5d62c763d36c18ad2344578bc9f45615c13cdbe20897",
+  "entries": [
+    {
+      "bytes": 4894,
+      "dir": false,
+      "name": "01-family-map.svg"
+    },
+    {
+      "bytes": 4122,
+      "dir": false,
+      "name": "02-cell-interline-topology.svg"
+    },
+    {
+      "bytes": 4606,
+      "dir": false,
+      "name": "03-restore-pipeline.svg"
+    },
+    {
+      "bytes": 3777,
+      "dir": false,
+      "name": "04-legacy-migration.svg"
+    },
+    {
+      "bytes": 2877,
+      "dir": false,
+      "name": "05-ui-ownership-layers.svg"
+    },
+    {
+      "bytes": 5343,
+      "dir": false,
+      "name": "06-pod-planet-journey.svg"
+    },
+    {
+      "bytes": 2823,
+      "dir": false,
+      "name": "07-string-stage-parallax.svg"
+    },
+    {
+      "bytes": 5016,
+      "dir": false,
+      "name": "08-popit-context-rail.svg"
+    },
+    {
+      "bytes": 4972,
+      "dir": false,
+      "name": "09-score-bubble-chain.svg"
+    },
+    {
+      "bytes": 3714,
+      "dir": false,
+      "name": "10-confluent-geography.svg"
+    },
+    {
+      "bytes": 2721,
+      "dir": false,
+      "name": "11-survey-institution.svg"
+    },
+    {
+      "bytes": 24029,
+      "dir": false,
+      "name": "12-music-transition.svg"
+    },
+    {
+      "bytes": 4102,
+      "dir": false,
+      "name": "13-taskbar-ownership.svg"
+    },
+    {
+      "bytes": 2274,
+      "dir": false,
+      "name": "14-one-wing-symbol.svg"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\contract\\vectors",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

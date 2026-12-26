@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 85,
+  "files_walked": 1,
+  "prose_strings": 52,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 1,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 4",
+      "text": "Status: final. Opened 2026-12-25 by Hesper (she and her). Project: sys"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 11,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 29",
+      "text": "Buffy answered two questions: the direct read_files read gets its own "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 21",
+      "text": "Keep the two-window refusal receipts and the note while 192.168.0.2:88"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 30",
+      "text": "This piece opens T-HESPER-0043 as a follow-up ticket with its clause 1"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 12,
+      "rule": "paragraph-budget 7",
+      "text": "Buffy acceptance of T-HESPER-0042 at final pushed head 00d68f1d4a6c902"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 12,
+      "rule": "read-aloud: repeated-word",
+      "text": "Hesper"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 12,
+      "rule": "read-aloud: symbol",
+      "text": "@ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 14,
+      "rule": "sentence-budget 57",
+      "text": "open T-HESPER-0043 first, write one signed breach row file in Hesper's"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 14,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "code; own drafts and the breach row under code; code for the branch mi"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 16,
+      "rule": "no-semicolon",
+      "text": "code, code, code, code, code, code, code, code, code, code, code, code"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 16,
+      "rule": "sentence-budget 20",
+      "text": "code, code, code, code, code, code, code, code, code, code, code, code"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 17,
+      "rule": "no-semicolon",
+      "text": "contract revision 1.2 digest above; language file code digest above; o"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 17,
+      "rule": "sentence-budget 38",
+      "text": "contract revision 1.2 digest above; language file code digest above; o"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0043/ticket-final-body.md",
+      "line": 17,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    }
+  ]
+}

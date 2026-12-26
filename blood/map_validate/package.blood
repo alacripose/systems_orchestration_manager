@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-map-validate"
+    entry: "hesper_map_validate.main"
+}

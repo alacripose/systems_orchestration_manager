@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/formats-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/formats' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:2b8773502508cd7b4511657014ffbc32de31535416f8bb0a6c03f1ba848c678b",
+  "stdout": "ok: built hesper_formats.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-formats.exe\n",
+  "stdout_digest": "blake3:d63e0e48a04d01585189ce81dbf6e13e49b8e98ed9e1acedf9960930e52f026e",
+  "ticket": "T-HESPER-0033 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

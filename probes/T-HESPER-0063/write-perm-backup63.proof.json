@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\kiroku-wiring\\mcp_config.pre|blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262|T-HESPER-0063 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "c56d07ab253e67dc0a52796db3176b426e80989e4889fab81f11023acdcb9023",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "13d3e511747c291b60fcb9edcbdafdb2fb3a3d9b5b039bd5f5cc6249d25253cfef0305a15cb9b3ee85b4af9c180dfb1f2a6e20f74c97b88c17478f96885a2409",
+    "bf4ab5fd22cf6d3b78b52a2da0726cc52dc72ee37bff3fdf9fb11551d6d77b637aabc8db61a0c3218ab5d24eff35dd41261a247b89deb660ccd81d63e0027a04"
+  ]
+}

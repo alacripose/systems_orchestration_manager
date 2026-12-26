@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\probes\\T-HESPER-0054\\read-contract-54.json|blake3:3a47d4ae0327510c74eb6f015ac16cf742b34fc7e1c69259d2a3fc1aa4ae93e1|T-HESPER-0054 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "42f712b9fe90670af530ff5eb96a8699732825b77b48b1e13de1e7fc5ca8b14a",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "3b0ea751476b8dedfb8c763bdab45fb875f67bbc918ff20b1f1fae43dd6ef6c57b3b44ac95dfd0fc8f5d000268b0209b8bab17e524964738ecad1592414e2b06",
+    "0283b8fb904918762e9590a374df19b00cc6377a06b1ffc5b94d0eea8897d0f2a80c0ca69d9f3aa404413feacccb24b43bfa0ecc455bfe9072edc0ca25fdb306"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "bytes": 68,
+  "content": "Package {\n    name: \"hesper-frame\"\n    entry: \"hesper_frame.main\"\n}\n",
+  "digest": "blake3:196f8475ac88582390c3460536653f04d02ab219c83ecc0b63373c76ffbc386f",
+  "held": true,
+  "lines": 4,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\blood\\frame\\package.blood",
+  "refusal": null,
+  "ticket": "T-HESPER-0057 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

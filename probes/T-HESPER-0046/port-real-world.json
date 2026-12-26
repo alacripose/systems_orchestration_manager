@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-verbs.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-verbs.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "1\tverbFor\tL\t68617276657374\n2\tphrase\tL\t686172766573742074726565\n3\tbasis\tL\tlexicon:4\n4\tattests\tL\ttrue\n5\tcount\tL\t4\n6\tunattested\tL\t~\n",
+  "stdout_digest": "blake3:b41bce045d6dc762aa3bc1615be012d9cf0f1e6dac8d40cade2789806ab9a9b5",
+  "ticket": "T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

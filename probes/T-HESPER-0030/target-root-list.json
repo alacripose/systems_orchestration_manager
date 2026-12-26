@@ -1,0 +1,265 @@
+{
+  "count": 51,
+  "digest": "blake3:3c44b17f23c1357160d601124101e8c31cd4ee9b094ed1fcb11185d4f281a570",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".build-logs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".cloud-attachments"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".freebuff"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".git"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".github"
+    },
+    {
+      "bytes": 398,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".gradle"
+    },
+    {
+      "bytes": 35032,
+      "dir": false,
+      "name": "AGENTS.md"
+    },
+    {
+      "bytes": 21156,
+      "dir": false,
+      "name": "AGENTS_DO_NOT_IGNORE.txt"
+    },
+    {
+      "bytes": 52648,
+      "dir": false,
+      "name": "CHECKPOINT.md"
+    },
+    {
+      "bytes": 3342,
+      "dir": false,
+      "name": "CONTEXT.md"
+    },
+    {
+      "bytes": 24915,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "artifacts"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "build"
+    },
+    {
+      "bytes": 16634,
+      "dir": false,
+      "name": "build.gradle"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "docs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "gradle"
+    },
+    {
+      "bytes": 1204,
+      "dir": false,
+      "name": "gradle.properties"
+    },
+    {
+      "bytes": 8618,
+      "dir": false,
+      "name": "gradlew"
+    },
+    {
+      "bytes": 2896,
+      "dir": false,
+      "name": "gradlew.bat"
+    },
+    {
+      "bytes": 85799,
+      "dir": false,
+      "name": "hs_err_pid10860.log"
+    },
+    {
+      "bytes": 87748,
+      "dir": false,
+      "name": "hs_err_pid12784.log"
+    },
+    {
+      "bytes": 42694,
+      "dir": false,
+      "name": "hs_err_pid13684.log"
+    },
+    {
+      "bytes": 106118,
+      "dir": false,
+      "name": "hs_err_pid14464.log"
+    },
+    {
+      "bytes": 155115,
+      "dir": false,
+      "name": "hs_err_pid15544.log"
+    },
+    {
+      "bytes": 126508,
+      "dir": false,
+      "name": "hs_err_pid17200.log"
+    },
+    {
+      "bytes": 148174,
+      "dir": false,
+      "name": "hs_err_pid2064.log"
+    },
+    {
+      "bytes": 107061,
+      "dir": false,
+      "name": "hs_err_pid21152.log"
+    },
+    {
+      "bytes": 163673,
+      "dir": false,
+      "name": "hs_err_pid22060.log"
+    },
+    {
+      "bytes": 42696,
+      "dir": false,
+      "name": "hs_err_pid23992.log"
+    },
+    {
+      "bytes": 185437,
+      "dir": false,
+      "name": "hs_err_pid2528.log"
+    },
+    {
+      "bytes": 112270,
+      "dir": false,
+      "name": "hs_err_pid28112.log"
+    },
+    {
+      "bytes": 42695,
+      "dir": false,
+      "name": "hs_err_pid28696.log"
+    },
+    {
+      "bytes": 258918,
+      "dir": false,
+      "name": "hs_err_pid29472.log"
+    },
+    {
+      "bytes": 42694,
+      "dir": false,
+      "name": "hs_err_pid30672.log"
+    },
+    {
+      "bytes": 85328,
+      "dir": false,
+      "name": "hs_err_pid8928.log"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "packages"
+    },
+    {
+      "bytes": 653847,
+      "dir": false,
+      "name": "replay_pid10860.log"
+    },
+    {
+      "bytes": 509735,
+      "dir": false,
+      "name": "replay_pid12784.log"
+    },
+    {
+      "bytes": 477033,
+      "dir": false,
+      "name": "replay_pid21152.log"
+    },
+    {
+      "bytes": 2187560,
+      "dir": false,
+      "name": "replay_pid2528.log"
+    },
+    {
+      "bytes": 421364,
+      "dir": false,
+      "name": "replay_pid28472.log"
+    },
+    {
+      "bytes": 2077870,
+      "dir": false,
+      "name": "replay_pid29472.log"
+    },
+    {
+      "bytes": 1396160,
+      "dir": false,
+      "name": "replay_pid412.log"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "run"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "runlogs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "scripts"
+    },
+    {
+      "bytes": 183,
+      "dir": false,
+      "name": "settings.gradle"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "src"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tools"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype",
+  "refusal": null,
+  "ticket": "T-HESPER-0030 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}

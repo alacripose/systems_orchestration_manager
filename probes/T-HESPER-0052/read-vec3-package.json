@@ -1,0 +1,10 @@
+{
+  "bytes": 821,
+  "content": "{\n  \"name\": \"vec3\",\n  \"version\": \"0.1.10\",\n  \"description\": \"3d vector math with good unit tests\",\n  \"main\": \"index.js\",\n  \"types\": \"index.d.ts\",\n  \"scripts\": {\n    \"test\": \"npm run test-js && npm run test-types\",\n    \"test-js\": \"mocha --reporter spec\",\n    \"test-types\": \"tsd\",\n    \"pretest\": \"npm run lint\",\n    \"lint\": \"standard\",\n    \"fix\": \"standard --fix\"\n  },\n  \"keywords\": [\n    \"point\"\n  ],\n  \"exports\": {\n    \"types\": \"./index.d.ts\",\n    \"require\": \"./index.js\",\n    \"import\": \"./wrapper.mjs\"\n  },\n  \"author\": \"Andrew Kelley\",\n  \"license\": \"BSD\",\n  \"devDependencies\": {\n    \"mocha\": \"^10.0.0\",\n    \"standard\": \"^17.0.0\",\n    \"tsd\": \"^0.25.0\"\n  },\n  \"dependencies\": {},\n  \"tsd\": {\n    \"directory\": \"test\"\n  },\n  \"repository\": {\n    \"type\": \"git\",\n    \"url\": \"https://github.com/PrismarineJS/node-vec3.git\"\n  }\n}\n",
+  "digest": "blake3:333e9f00d602ee28fa60d729b68223ac1a3dc521a2cec99457f444c15e8a6a2c",
+  "held": true,
+  "lines": 38,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\residents\\node_modules\\vec3\\package.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0052 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}

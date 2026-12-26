@@ -1,0 +1,38 @@
+row real-axis_bridge ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 627869735f6272696467653a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-debian_view ok unavailable rc 1 args 1 stdout-kind bytes stdout-bytes 0 stderr 64656269616e5f766965773a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-debian_window ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 64656269616e5f77696e646f773a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-app_base ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 6170705f626173653a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-app_package ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 6170705f7061636b6167653a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-toast ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 746f6173743a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-server ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 7365727665723a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-voice ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 766f6963653a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-calls ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 63616c6c733a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-dialin ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 6469616c696e3a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row real-desktop ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 6465736b746f703a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-empty-module-false ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 3a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-empty-module-true ok unavailable rc 1 args 1 stdout-kind bytes stdout-bytes 0 stderr 3a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-plain ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 706c61696e3a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-dotted ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 746f6f6c732e676174653a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-spaces ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 74776f20776f7264733a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-colon ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 613a623a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-newline ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 6c696e65310a6c696e65323a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-tab ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 6109623a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-latin1 ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 636166c3a93a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-han ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr e5bc80e585b33a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-emoji ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr f09f98803a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-combining ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 65cc813a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-long-300 ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 6161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161616161613a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-percent-format ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 313030257325647b7d3a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-nul-byte ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 6100623a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-quotes ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 61226227633a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-backslash ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 615c623a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row edge-extra-field-ignored ok unavailable rc 1 args 1 stdout-kind text stdout-bytes 0 stderr 65787472613a2077736c2d7472616e73706f72742d69732d7468652d77696e646f77732d636c69656e74
+row invalid-utf8-grid refused op unavailable code invalid-utf8 message 696e76616c6964207574662d3820696e707574
+row invalid-utf8-overlong refused op unavailable code invalid-utf8 message 696e76616c6964207574662d3820696e707574
+row malformed-missing-op refused op  code malformed-input detail missing field arg 1
+row malformed-unknown-op refused op frobnicate code malformed-input detail unknown op frobnicate
+row malformed-missing-arg refused op unavailable code malformed-input detail missing field arg 2
+row malformed-missing-flag refused op unavailable code malformed-input detail missing field arg 3
+row malformed-bad-hex refused op unavailable code malformed-input detail bad hex digit
+row malformed-odd-hex refused op unavailable code malformed-input detail odd hex length
+row malformed-bad-flag refused op unavailable code malformed-input detail invalid binary flag 2

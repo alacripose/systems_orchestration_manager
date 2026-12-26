@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 144,
+  "files_walked": 1,
+  "prose_strings": 64,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 5",
+      "text": "Status: final. Opened 2026-12-26 by Hesper (she/her). Project: systems"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "0053"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 5,
+      "rule": "no-semicolon",
+      "text": "Ticket first through door prove-write: opening digest blake3:8d2a7eb50"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "was used"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "was written"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 5,
+      "rule": "sentence-budget 29",
+      "text": "Registers read under this ticket: contract blake3:ac4a8497980eeeb4cd27"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 5,
+      "rule": "sentence-budget 22",
+      "text": "No shell heredoc or shell text block was used; every file was written "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "@"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "4490"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "519"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 11,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "Buffy brief 2026-12-26: same binary 1.4.12, same lane, full-text only;"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 12,
+      "rule": "sentence-budget 101",
+      "text": "Buffy brief 2026-12-26: same binary 1.4.12, same lane, full-text only;"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 14,
+      "rule": "sentence-budget 31",
+      "text": "contained shared-daemon trial on loopback proving one daemon, two conc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "code; same lane code per Buffy answer 6 (binary build/kiroku.exe, arch"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 15,
+      "rule": "sentence-budget 25",
+      "text": "code; same lane code per Buffy answer 6 (binary build/kiroku.exe, arch"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 16,
+      "rule": "no-semicolon",
+      "text": "door read, hash, write, prove-write, record, envelope, ticket, commit,"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-54-final-body.md",
+      "line": 16,
+      "rule": "sentence-budget 31",
+      "text": "door read, hash, write, prove-write, record, envelope, ticket, commit,"
+    }
+  ]
+}
