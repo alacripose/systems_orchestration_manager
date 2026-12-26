@@ -1,0 +1,10 @@
+{
+  "ticket": "T-RUAN-0094",
+  "checkin": "marlowe",
+  "time_utc": "2026-12-26T05:39:06Z",
+  "route": "lifestream",
+  "say": "T-RUAN-0094 check-in: live swap staged with four stages, rollback target, pre-swap checks and post-swap checks, no live change.",
+  "held": false,
+  "refusal": "lifestream-not-answering",
+  "detail": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)"
+}

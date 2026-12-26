@@ -1,0 +1,12 @@
+{
+  "ticket": "T-RUAN-0094",
+  "source": "lives/ruan/t-ruan-0049-install-route/orchestration-devkit/scope/programs.json",
+  "read_exit": 0,
+  "program": "candidate-devkit-example.exe",
+  "candidate_path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "registered_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "candidate_disk_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "matched": true,
+  "held": true,
+  "evidence": "probes/T-RUAN-0094/pre-check-programs-raw.json"
+}

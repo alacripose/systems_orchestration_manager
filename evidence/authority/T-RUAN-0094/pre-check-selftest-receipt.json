@@ -1,0 +1,8 @@
+{
+  "bytes": 44479,
+  "capture": "probes/T-RUAN-0094/pre-check-candidate-selftest.log",
+  "digest": "blake3:39c321ce5d512782c4c6748d05bae5c45311064690127fd6fad8619e17f790a3",
+  "exit": 0,
+  "held": true,
+  "refusal": null
+}

@@ -1,0 +1,42 @@
+{
+  "added_row": "| T93 help check row beside selftest | `probes/T-RUAN-0093/candidate-help-full.json` | `1383` | `blake3:7089651fd43193db9e2d7234a2f96ad33df33032a9dbca173851b3fe9f20d73e` | present, exit `0`, `Usage:` on standard output, stderr empty |",
+  "after_bytes": 22628,
+  "after_crlf": 0,
+  "after_digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+  "all_match": true,
+  "before_bytes": 22393,
+  "before_digest": "blake3:690f45ebcc85d750832847d887c520f4fef4439d8a35b46bc39d49b71a90ab4c",
+  "held": true,
+  "staging_source": "probes/T-RUAN-0090/final-ticket.md",
+  "targets": [
+    {
+      "bytes": 22628,
+      "crlf": 0,
+      "digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+      "match": true,
+      "path": "probes/T-RUAN-0090/final-ticket.md"
+    },
+    {
+      "bytes": 22628,
+      "crlf": 0,
+      "digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+      "match": true,
+      "path": "tickets/T-RUAN-0090.md"
+    },
+    {
+      "bytes": 22628,
+      "crlf": 0,
+      "digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0090.md"
+    },
+    {
+      "bytes": 22628,
+      "crlf": 0,
+      "digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0090/gate-stage/T-RUAN-0090.md"
+    }
+  ],
+  "ticket": "T-RUAN-0094"
+}

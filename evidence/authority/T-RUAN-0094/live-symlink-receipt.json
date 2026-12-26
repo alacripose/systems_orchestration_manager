@@ -1,0 +1,31 @@
+{
+  "items": {
+    "candidate": {
+      "bytes": 7539200,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "is_symlink": false,
+      "link_target": null,
+      "lstat_mode": "0o777",
+      "path": "/mnt/f/agent_god_build/targets/office/release/devkit-example.exe"
+    },
+    "live_door": {
+      "bytes": 7217664,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "is_symlink": false,
+      "link_target": null,
+      "lstat_mode": "0o777",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+    },
+    "live_marker": {
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "is_symlink": false,
+      "link_target": null,
+      "lstat_mode": "0o777",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json"
+    }
+  },
+  "read_only": true,
+  "release_symlinks": [],
+  "ticket": "T-RUAN-0094"
+}
