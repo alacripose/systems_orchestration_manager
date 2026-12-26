@@ -1,0 +1,133 @@
+1	count	R	2451
+2	count	R	2451
+3	count	R	2451
+4	count	R	20
+5	count	R	8
+6	count	R	489
+7	attests	R	true
+8	attests	R	true
+9	attests	R	true
+10	attests	R	false
+11	prefer	R	take:2708
+12	prefer	R	nonexistent:20
+13	prefer	R	world:64089
+14	prefer	R	walk:2451
+15	prefer	R	hello:489
+16	prefer	R	chop:8
+17	prefer	R	null
+18	pair	R	EXECUTE|Procedure|DO|14
+19	pair	R	RECORD|Fact|HOLDS|66689
+20	pair	R	RECORD|Fact|HOLDS|66689
+21	pair	R	WHEN|Condition|IF-THEN|2461
+22	pair	R	null
+23	pair	R	ALLOW|Permission|MAY|1154
+24	procedure	R	EXECUTE|Procedure|DO|14
+25	tokens	R	hello,world,42,don't,stop
+26	tokens	R	~
+27	tokens	R	a,1,b,2,33,it's
+28	tokens	R	mixed,case,words
+29	tokens	R	~
+30	salience	R	8.631224507801473
+31	salience	R	9.559611771016192
+32	salience	R	2.1972245773362196
+33	salience	R	0
+34	salience	R	0
+35	salience	R	0
+36	unattested	R	~
+37	unattested	R	~
+38	unattested	R	qwertyuiop
+39	unattested	R	~
+40	unattested	R	~
+41	unattested	R	zzzz,notaword
+42	classify	R	task1|RECORD|Fact|HOLDS|the stone is here
+43	classify	R	ref|EXECUTE|Procedure|DO|dig it
+44	classify	R	plan|WHEN|Condition|IF-THEN|it rains
+45	classify	R	null
+46	classify	R	null
+47	classify	R	null
+48	classify	R	null
+49	classify	R	r1|RECORD|Fact|HOLDS|
+50	classify	R	r1|RECORD|Fact|HOLDS|a [b]
+51	classify	R	null
+52	classify	R	null
+53	classify	R	null
+54	compose	R	r1: RECORD [the stone is here]
+55	compose	R	null
+56	compose	R	null
+57	compose	R	null
+58	compose	R	null
+59	compose	R	null
+60	compose	R	null
+61	compose	R	task 1: WHEN [rain falls]
+62	compose	R	r1: EXECUTE [  spaced  ]
+63	compose	R	r1: RECORD [x]
+64	count	F	5
+65	count	F	5
+66	count	F	9
+67	count	F	0
+68	count	F	0
+69	count	F	-3
+70	count	F	7
+71	count	F	4
+72	count	F	0
+73	count	F	0
+74	attests	F	true
+75	attests	F	false
+76	attests	F	false
+77	attests	F	false
+78	prefer	F	null
+79	prefer	F	beta:12
+80	prefer	F	beta:12
+81	prefer	F	alpha:5
+82	prefer	F	zeta:7
+83	prefer	F	null
+84	prefer	F	beta:12
+85	pair	F	EXECUTE|Procedure|DO|14
+86	pair	F	RECORD|Fact|HOLDS|0
+87	pair	F	WAIT|Condition|IF-THEN|7
+88	pair	F	LOW|Kind|Mod|-5
+89	pair	F	ONLYTHREE|Kind|Mod|3
+90	pair	F	null
+91	procedure	F	EXECUTE|Procedure|DO|14
+92	tokens	F	hello,world,42,don't,stop
+93	tokens	F	~
+94	tokens	F	a,1,b,2,33,it's
+95	tokens	F	mixed,case,words
+96	tokens	F	don,t
+97	tokens	F	123,abc
+98	tokens	F	under,score
+99	tokens	F	trailing
+100	salience	F	2.178354413344796
+101	salience	F	0
+102	salience	F	NaN
+103	salience	F	0
+104	salience	F	0
+105	unattested	F	~
+106	unattested	F	zzz,gamma
+107	unattested	F	missing,word
+108	unattested	F	~
+109	unattested	F	delta
+110	classify	F	r1|EXECUTE|Procedure|DO|do it
+111	classify	F	ref|RECORD|Fact|HOLDS|x
+112	classify	F	null
+113	classify	F	r1|WAIT|Condition|IF-THEN|
+114	classify	F	r1|LOW|Kind|Mod|-5
+115	classify	F	r1|ONLYTHREE|Kind|Mod|a
+116	classify	F	null
+117	classify	F	r1|RECORD|Fact|HOLDS|a [b]
+118	classify	F	null
+119	classify	F	null
+120	classify	F	null
+121	classify	F	null
+122	compose	F	r1: EXECUTE [do it]
+123	compose	F	null
+124	compose	F	null
+125	compose	F	null
+126	compose	F	null
+127	compose	F	r1: WAIT [  spaced  ]
+128	compose	F	ref 1: ONLYTHREE [x y]
+129	compose	F	null
+130	count	B	err:corpus has no EXECUTE procedure shape; a task cannot be stated
+131	count	L	err:corpus file missing: fixture-onlylex/prose_baseline.tsv
+132	count	C	err:corpus file missing: fixture-missingcues/prose_cues.tsv
+133	count	M	err:corpus file missing: missing-resources/prose_lexicon.tsv

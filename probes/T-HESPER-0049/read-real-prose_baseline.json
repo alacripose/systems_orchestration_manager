@@ -1,0 +1,10 @@
+{
+  "bytes": 585,
+  "content": "# Prose-logic baseline, compiled by tools/prose_compile.py — do not hand-edit.\r\n# source: <home>\\Documents\\agent_god_files\\prose_logic\r\n# claims read: 121501 · corpus digest: 26bdd141152396c5\r\n# Each row is one verb the corpus uses, with the atom kind and modality the corpus\r\n# assigns it. This table is the vocabulary sentences here may be composed of.\r\nALLOW\tPermission\tMAY\t1154\r\nDEFINE\tDefinition\tIS\t19720\r\nEXECUTE\tProcedure\tDO\t14\r\nFORBID\tProhibition\tMUST-NOT\t382\r\nRECORD\tFact\tHOLDS\t66689\r\nREQUIRE\tObligation\tMUST\t2377\r\nUPHOLD\tPrinciple\tHOLDS\t1187\r\nWHEN\tCondition\tIF-THEN\t2461\r\n",
+  "digest": "blake3:1e93422468e255ded14e590d6e48dce4c3f5812aa944f96b038e4b0843c91561",
+  "held": true,
+  "lines": 13,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\src\\main\\resources\\ensouled\\prose_baseline.tsv",
+  "refusal": null,
+  "ticket": "T-HESPER-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}

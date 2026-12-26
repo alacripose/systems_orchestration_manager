@@ -1,4 +1,4 @@
-# T-HESPER-0047 - next Blood slice: ala_civ_bots_prototype tools/residents/src/pathfinder.mjs
+# T-HESPER-0047 - next Blood slice: ala_civ_bots_prototype tools/residents/src/pathfinder.mjs blocked on a missing Blood package route (wrapper contract only)
 
 Status: amended 2026-12-26 under T-HESPER-0048. This module is blocked on a missing Blood package route; the 41 rows prove the wrapper contract only. Recorded gate result 172/86 unchanged. Opened 2026-12-26 by Hesper (she and her). Project: systems_orchestration_manager. Branch: life/hesper.
 

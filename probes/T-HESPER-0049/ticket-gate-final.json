@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 288,
+  "files_walked": 1,
+  "prose_strings": 102,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 1,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 4",
+      "text": "Status: final. Opened 2026-12-26 by Hesper (she and her). Project: sys"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 5,
+      "rule": "paragraph-budget 4",
+      "text": "Agents register read before the act: agents=blake3:2304d724c50ae0b30cc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 7,
+      "rule": "paragraph-budget 4",
+      "text": "Ordering rule: open T-HESPER-0049 through the door first. Make the lan"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 11,
+      "rule": "passive-voice",
+      "text": "was accepted"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 11,
+      "rule": "passive-voice",
+      "text": "were read"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 11,
+      "rule": "passive-voice",
+      "text": "was written"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 31",
+      "text": "It is next on the fixed list order Buffy gave: say.mjs stays in the li"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 35",
+      "text": "The module has own logic in export class Corpus, no npm package import"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 11,
+      "rule": "paragraph-budget 5",
+      "text": "Chosen: ala_civ_bots_prototype tools/residents/src/corpus.mjs, 4273 by"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 11,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 11,
+      "rule": "number-unsourced",
+      "text": "4273"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 11,
+      "rule": "number-unsourced",
+      "text": "0048"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 17,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 18,
+      "rule": "sentence-budget 30",
+      "text": "Same proof shape as recipes: old module unmodified on the carrier, Blo"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 18,
+      "rule": "sentence-budget 21",
+      "text": "If it needs a live game session or wraps an outside package, record bl"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/ticket-final-body.md",
+      "line": 18,
+      "rule": "sentence-budget 20",
+      "text": "Also amend T-0047 title line to carry blocked and keep root and tree-t"
+    }
+  ]
+}
