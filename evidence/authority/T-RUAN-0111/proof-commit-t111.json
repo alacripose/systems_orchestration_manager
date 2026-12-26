@@ -1,0 +1,12 @@
+{
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:24dabc80f323bf1d23edfd84e5994808caf7445bf1da5e6123d715e1d7084d1a|T-RUAN-0111 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "fae652d90f22b4518c71bda6db048ef8047b4c1eb0e6c2441c8818c00eb4e0c7",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "585c6e63635b6fa35966900140060533cf42be1b714c8346a17277781445a356617976b0ed0abc3fb1ef9bd1e4ac8a4449ed657eb8cb364eca51c234946fc606",
+    "c9cb7a98afd25fbaec4aefff0c63ab33ab8dac83c8bdd3ba5d4445b0397881be6c1bdb4baf8b806bc502f0a01b7bf31d88dd54021bf5cc94713e6f701b2d5904"
+  ]
+}
