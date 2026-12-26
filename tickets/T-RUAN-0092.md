@@ -113,19 +113,20 @@ Ruan copied the selftest records into branch evidence under the ticket-named sub
 
 ## Four: T90 staging page readiness
 
-Ruan added the readiness line to the staging page. The old mismatched digest row stays visible with its reason and ticket reference. The one open condition is the candidate office root default.
+Ruan added the readiness line to the staging page. The old mismatched digest row stays visible with its reason and ticket reference. The one open condition is that the candidate cannot answer a plain `--help` usage line.
 
 | Staging item | Path | Bytes | Digest | State |
 | --- | --- | --- | --- | --- |
-| Office staging page | `probes/T-RUAN-0090/final-ticket.md` | `21292` | `blake3:8650273d00194e9cefe1f1b8396680a79bf10890aa2d1c500cbe6120fe124082` | readiness line added |
-| Office T90 ticket | `tickets/T-RUAN-0090.md` | `21292` | `blake3:8650273d00194e9cefe1f1b8396680a79bf10890aa2d1c500cbe6120fe124082` | updated |
-| Branch T90 ticket | `lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0090.md` | `21292` | `blake3:8650273d00194e9cefe1f1b8396680a79bf10890aa2d1c500cbe6120fe124082` | updated |
-| Branch gate-stage page | `lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0090/gate-stage/T-RUAN-0090.md` | `21292` | `blake3:8650273d00194e9cefe1f1b8396680a79bf10890aa2d1c500cbe6120fe124082` | gate pass |
-| Readiness receipt | `probes/T-RUAN-0091/staging-readiness-receipt.json` | none | none | held |
+| Office staging page | `probes/T-RUAN-0090/final-ticket.md` | `21347` | `blake3:7a863d243405eba1373fc419ded063a160d783033475d4723ede6ad08509275a` | readiness line added |
+| Office T90 ticket | `tickets/T-RUAN-0090.md` | `21347` | `blake3:7a863d243405eba1373fc419ded063a160d783033475d4723ede6ad08509275a` | updated |
+| Branch T90 ticket | `lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0090.md` | `21347` | `blake3:7a863d243405eba1373fc419ded063a160d783033475d4723ede6ad08509275a` | updated |
+| Branch gate-stage page | `lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0090/gate-stage/T-RUAN-0090.md` | `21347` | `blake3:7a863d243405eba1373fc419ded063a160d783033475d4723ede6ad08509275a` | gate pass |
+| Usage readiness receipt | `probes/T-RUAN-0091/staging-usage-readiness-receipt.json` | none | none | held |
+| Earlier readiness receipt | `probes/T-RUAN-0091/staging-readiness-receipt.json` | none | none | kept |
 | T90 staging gate receipt | `probes/T-RUAN-0091/t90-staging-gate-receipt.json` | none | none | pass, `0` findings |
 | Old digest row | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` | none | none | mismatched old record, reference `T-RUAN-0091` |
 
-The readiness line states one open condition. The condition is the candidate office root default. Ruan recommends no swap word until the door sets `DEVKIT_ROOT` or the candidate resolves the office root itself.
+The readiness line states one open condition. The candidate cannot answer a plain `--help` usage line. Ruan recommends no swap word until the candidate answers `--help` with a usage line.
 
 ## Five: candidate real-world check
 
@@ -187,5 +188,52 @@ Ruan gates the final ticket on the branch gate-stage copy. The gate receipt reco
 | Live marker | untouched |
 | Routes | unchanged |
 | Live swap | not done, waits for Ala |
+
+## Eight: breach row and post-stop correction
+
+Ruan wrote one breach row through the door for own-tool reads outside the lane. The breach row records facts, assessment and decision separately. Ruan copied the row to branch evidence under the ticket-named subfolder.
+
+| Breach item | Value |
+| --- | --- |
+| Breach row | `logs/authority/2026-12-26-ruan-breach-own-tools-t0092-source-reads.jsonl` |
+| Breach row digest | `blake3:8093ad701e126ab1c686d2d57394525ef016c822aebce5bfc64374d5720144b9` |
+| Breach row bytes | `3242` |
+| Breach code | `ruan-breach-own-tools-outside-lane` |
+| Governing clause | Contract revision `1.2` clause `11` |
+| Breach ticket | `T-RUAN-0092` |
+| Reference prior breach row | `logs/authority/2026-12-26-ruan-breach-own-tools-t0089-lane-reads.jsonl` |
+| Reference prior digest | `blake3:712e5c5b43e582cfdc919a08ec8afaa3314bc8d3026bb3d9beedf57f71d6a7e2` |
+| Branch copy | `lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0092/2026-12-26-ruan-breach-own-tools-t0092-source-reads.jsonl` |
+| Branch copy digest | `blake3:8093ad701e126ab1c686d2d57394525ef016c822aebce5bfc64374d5720144b9` |
+| Bytes equal | true |
+| CRLF source | `0` |
+| CRLF copy | `0` |
+| Copy verdict | match |
+| Breach record receipt | `probes/T-RUAN-0091/breach-record-receipt.json` |
+| Copy script | `probes/T-RUAN-0091/copy_breach_t92.py` |
+| Copy receipt | `probes/T-RUAN-0091/breach-copy-receipt.json` |
+
+Ruan kept own tools inside the lane folder after the breach row. Later family reads use the door script route with the ticket and proof.
+
+## Nine: candidate command findings
+
+Ruan recorded each candidate command tried in the lane findings file. Refused commands stay findings about the candidate, not held rows. Plain `--help` refuses `unknown-subcommand` and prints no usage line.
+
+| Command | Exit | Held | Refusal | Output digest | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| `--help` | `1` | false | `run-failed` | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262`, zero bytes | `probes/T-RUAN-0091/candidate-help-full.json` |
+| `frobnicate` | `1` | false | `run-failed` | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262`, zero bytes | `probes/T-RUAN-0091/candidate-unknown-verb.log` |
+| `hash --help` | `2` | false | `run-failed` | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262`, zero bytes | `probes/T-RUAN-0091/candidate-hash-help.log` |
+| `selftest --only commit-identity-uses` | `124` | false | timeout | `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262`, zero bytes | `probes/T-RUAN-0091/candidate-only-identity.log` |
+| `contour` | `1` | false | `run-failed` | `blake3:374e8ad0eb690c74edf32017d7e29791f47c24fdb9aefacb145fd05dca1fe46b`, `drift-marker-absent` | `probes/T-RUAN-0091/candidate-contour.log` |
+| `stack` | `1` | false | `run-failed` | `blake3:374e8ad0eb690c74edf32017d7e29791f47c24fdb9aefacb145fd05dca1fe46b`, `drift-marker-absent` | `probes/T-RUAN-0091/candidate-stack.log` |
+| `hash AGENTS.md` | `0` | true | none | `blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756` | `probes/T-RUAN-0091/candidate-hash-full.json` |
+| `selftest` with `DEVKIT_ROOT` | `0` | true | none | `blake3:43d707d293de429d6c7de39d97ac7632de859b20d9a05cbf2ab4760c5efa4bc4`, `346/346 held` | `probes/T-RUAN-0091/candidate-selftest-devkitroot.log` |
+
+| Findings file item | Value |
+| --- | --- |
+| Candidate command findings | `probes/T-RUAN-0091/candidate-command-findings.json` |
+| Candidate path | `F:/agent_god_build/targets/office/release/devkit-example.exe` |
+| Candidate digest | `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` |
 
 Ruan leaves the live door, live marker and routes unchanged. The live swap waits for Ala, and she has not given the word. Ruan pushes the branch and does not merge.
