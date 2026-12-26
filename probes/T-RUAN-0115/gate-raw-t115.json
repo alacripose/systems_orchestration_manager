@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0115/gate-stage",
+      "host": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\probes\\T-RUAN-0115\\gate-stage"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\prose-fundamentals\\\\tools\\\\family_prose_gate.py|blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a|T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals\",\n  \"digest\": \"ac3c499d7a95a31e9a67d82eba04e0b6761ffa0a50448094e3d635c822f5fb38\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"3a221483fcc07a3c485c865b8977787a8d964a9969a1d67ada1916560f560f94d9f50e85bf44b764ffd53c908851bcce488c1da808c86e4f139a71ec5948bb0a\",\n    \"592a32f19f3bd055a7bbf7722a195b5a16bd489b24348ef2c240444d2d39900a202c57e40340eb1909772afe8cc2388b82a22182eb4b56c93dd23327e7f5210e\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "ac3c499d7a95a31e9a67d82eba04e0b6761ffa0a50448094e3d635c822f5fb38 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\prose-fundamentals\\tools\\family_prose_gate.py",
+  "script_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "seconds": 0.415,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"root\": \"/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0115/gate-stage\",\n  \"state\": \"pass\",\n  \"code\": \"\",\n  \"prose_files\": 3,\n  \"prose_strings\": 555,\n  \"partial\": false,\n  \"files\": 3,\n  \"copy_strings\": 0,\n  \"floor\": 1,\n  \"findings\": 0,\n  \"sample\": [],\n  \"capped\": false,\n  \"skipped_large\": 0\n}\n",
+  "stdout_digest": "blake3:0c398eb58bd3e2583d0c3369c8bda7380a3e9c6215359ca01bab7689c3177764",
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@prose-fundamentals"
+}

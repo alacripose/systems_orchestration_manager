@@ -1,0 +1,88 @@
+{
+  "complete": false,
+  "count": 11,
+  "coverage": [
+    "skipped-by-size:4",
+    "skipped-by-extension:678"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:9f4e9f1587dcdfd415b2c80656fe7e21c14d61525714fb214e004813f60bc331",
+  "finished": false,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 10,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.publish\\fbdh-accounts\\deploy\\README.md",
+      "text": "cmd.exe / powershell.exe"
+    },
+    {
+      "line": 5,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.publish\\fbdh-accounts\\deploy\\desktop-bridge.sh",
+      "text": "# and Windows programs through cmd.exe / powershell.exe."
+    },
+    {
+      "line": 8,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.publish\\fbdh-accounts\\deploy\\desktop-resolve.ps1",
+      "text": "#   powershell.exe -NoProfile -ExecutionPolicy Bypass -File desktop-resolve.ps1"
+    },
+    {
+      "line": 3,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.publish\\fbdh-accounts\\deploy\\desktop-revert.ps1",
+      "text": "#   powershell.exe -NoProfile -ExecutionPolicy Bypass -File desktop-revert.ps1"
+    },
+    {
+      "line": 7,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.publish\\fbdh-accounts\\deploy\\desktop-trust.ps1",
+      "text": "#   powershell.exe -NoProfile -ExecutionPolicy Bypass -File desktop-trust.ps1"
+    },
+    {
+      "line": 1851,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.publish\\fbdh-accounts\\server\\posix\\basement_chat_posix.cpp",
+      "text": "\"/mnt/d and /mnt/f, and Windows programs run from it (cmd.exe /c, powershell.exe -NoProfile -Command). \""
+    },
+    {
+      "line": 1862,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.publish\\fbdh-accounts\\server\\posix\\basement_chat_posix.cpp",
+      "text": "\"/mnt/f and where powershell.exe and cmd.exe are available. \""
+    },
+    {
+      "line": 3817,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.work\\buffy-enrichment\\basement_chat_posix_enriched.cpp",
+      "text": "\"/mnt/d and /mnt/f, and Windows programs run from it (cmd.exe /c, powershell.exe -NoProfile -Command). \""
+    },
+    {
+      "line": 3828,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.work\\buffy-enrichment\\basement_chat_posix_enriched.cpp",
+      "text": "\"/mnt/f and where powershell.exe and cmd.exe are available. \""
+    },
+    {
+      "line": 3817,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.work\\buffy-phone-repair\\live.cpp",
+      "text": "\"/mnt/d and /mnt/f, and Windows programs run from it (cmd.exe /c, powershell.exe -NoProfile -Command). \""
+    },
+    {
+      "line": 3828,
+      "path": "F:\\Documents\\systems_orchestration_manager\\.work\\buffy-phone-repair\\live.cpp",
+      "text": "\"/mnt/f and where powershell.exe and cmd.exe are available. \""
+    }
+  ],
+  "limit": 200,
+  "limits": [
+    "time"
+  ],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "powershell.exe",
+  "refusal": null,
+  "returned": 11,
+  "root": "F:\\Documents\\systems_orchestration_manager",
+  "seconds": 8.045,
+  "skipped_by_extension": 678,
+  "skipped_by_size": 4,
+  "skipped_unreadable": 0,
+  "stopped_by": "time",
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "truncated": true,
+  "visited_entries": 1032
+}

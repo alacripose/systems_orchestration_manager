@@ -1,0 +1,22 @@
+{
+  "ticket": "T-RUAN-0115",
+  "door_refusal_count": 14,
+  "failed_route_count": 1,
+  "rows": [
+    {"attempt": "door read contract with office ticket", "count": 1, "result": "ticket-does-not-name-the-project"},
+    {"attempt": "door run --program powershell.exe", "count": 1, "result": "python-shell-refused"},
+    {"attempt": "door run --program wevtutil.exe", "count": 1, "result": "run-script-program-refused"},
+    {"attempt": "door run --program reg.exe", "count": 1, "result": "run-script-program-refused"},
+    {"attempt": "door run --program powercfg.exe", "count": 1, "result": "run-script-program-refused"},
+    {"attempt": "door script probe run one", "count": 1, "result": "script-failed: script import error"},
+    {"attempt": "door script probe run two", "count": 1, "result": "script-failed: PermissionError on hive stat"},
+    {"attempt": "door run --program gh with commits field", "count": 1, "result": "run-failed: GraphQL node limit"},
+    {"attempt": "door read Security log path", "count": 1, "result": "scope-out"},
+    {"attempt": "door read NTUSER hive path", "count": 1, "result": "scope-out"},
+    {"attempt": "door debian-run first call", "count": 1, "result": "debian-program-refused: Git Bash path rewrite"},
+    {"attempt": "door debian-read call", "count": 1, "result": "debian-transport-failed: no route to host"},
+    {"attempt": "gate call without proof file", "count": 1, "result": "envelope-absent: proof file missing"},
+    {"attempt": "gate trial one", "count": 1, "result": "script-failed: 5 prose findings"},
+    {"attempt": "door debian-run rerun", "count": 1, "result": "held true: remote exit 255, no route to host", "door_refusal": false}
+  ]
+}

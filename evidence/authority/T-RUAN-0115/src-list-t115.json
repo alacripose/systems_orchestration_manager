@@ -1,0 +1,225 @@
+{
+  "count": 43,
+  "digest": "blake3:96880ed21d42aae0948fb5c758a4b2dcbbf6a852f8562d291ac1e253c804ad53",
+  "entries": [
+    {
+      "bytes": 102220,
+      "dir": false,
+      "name": "act.rs"
+    },
+    {
+      "bytes": 24534,
+      "dir": false,
+      "name": "agents.rs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "bin"
+    },
+    {
+      "bytes": 9808,
+      "dir": false,
+      "name": "chat.rs"
+    },
+    {
+      "bytes": 12071,
+      "dir": false,
+      "name": "contour.rs"
+    },
+    {
+      "bytes": 8856,
+      "dir": false,
+      "name": "cua.rs"
+    },
+    {
+      "bytes": 9305,
+      "dir": false,
+      "name": "cursor.rs"
+    },
+    {
+      "bytes": 13349,
+      "dir": false,
+      "name": "debian.rs"
+    },
+    {
+      "bytes": 6256,
+      "dir": false,
+      "name": "debian_run.rs"
+    },
+    {
+      "bytes": 18976,
+      "dir": false,
+      "name": "debian_store.rs"
+    },
+    {
+      "bytes": 10322,
+      "dir": false,
+      "name": "desk.rs"
+    },
+    {
+      "bytes": 9189,
+      "dir": false,
+      "name": "dialog.rs"
+    },
+    {
+      "bytes": 14477,
+      "dir": false,
+      "name": "drift.rs"
+    },
+    {
+      "bytes": 8018,
+      "dir": false,
+      "name": "envelope.rs"
+    },
+    {
+      "bytes": 16178,
+      "dir": false,
+      "name": "gate.rs"
+    },
+    {
+      "bytes": 3838,
+      "dir": false,
+      "name": "life.rs"
+    },
+    {
+      "bytes": 3562,
+      "dir": false,
+      "name": "life_check.rs"
+    },
+    {
+      "bytes": 15783,
+      "dir": false,
+      "name": "life_more.rs"
+    },
+    {
+      "bytes": 10994,
+      "dir": false,
+      "name": "life_open.rs"
+    },
+    {
+      "bytes": 4727,
+      "dir": false,
+      "name": "life_parts.rs"
+    },
+    {
+      "bytes": 1726,
+      "dir": false,
+      "name": "life_size.rs"
+    },
+    {
+      "bytes": 119265,
+      "dir": false,
+      "name": "main.rs"
+    },
+    {
+      "bytes": 5984,
+      "dir": false,
+      "name": "manifest.rs"
+    },
+    {
+      "bytes": 3924,
+      "dir": false,
+      "name": "marker.rs"
+    },
+    {
+      "bytes": 91853,
+      "dir": false,
+      "name": "mcp.rs"
+    },
+    {
+      "bytes": 5588,
+      "dir": false,
+      "name": "merge_gate.rs"
+    },
+    {
+      "bytes": 44795,
+      "dir": false,
+      "name": "minimal_click_test.rs"
+    },
+    {
+      "bytes": 2706,
+      "dir": false,
+      "name": "nvbridge.rs"
+    },
+    {
+      "bytes": 15622,
+      "dir": false,
+      "name": "pad.rs"
+    },
+    {
+      "bytes": 58617,
+      "dir": false,
+      "name": "page.rs"
+    },
+    {
+      "bytes": 71668,
+      "dir": false,
+      "name": "player.rs"
+    },
+    {
+      "bytes": 910,
+      "dir": false,
+      "name": "player_click_tests.rs"
+    },
+    {
+      "bytes": 28901,
+      "dir": false,
+      "name": "ratchet.rs"
+    },
+    {
+      "bytes": 7037,
+      "dir": false,
+      "name": "stack.rs"
+    },
+    {
+      "bytes": 29396,
+      "dir": false,
+      "name": "stream.rs"
+    },
+    {
+      "bytes": 9692,
+      "dir": false,
+      "name": "suite.rs"
+    },
+    {
+      "bytes": 11559,
+      "dir": false,
+      "name": "surface.rs"
+    },
+    {
+      "bytes": 65990,
+      "dir": false,
+      "name": "sweep.rs"
+    },
+    {
+      "bytes": 11703,
+      "dir": false,
+      "name": "tempguard.rs"
+    },
+    {
+      "bytes": 8925,
+      "dir": false,
+      "name": "tls.rs"
+    },
+    {
+      "bytes": 2790,
+      "dir": false,
+      "name": "transport.rs"
+    },
+    {
+      "bytes": 5284,
+      "dir": false,
+      "name": "tree_remove.rs"
+    },
+    {
+      "bytes": 17849,
+      "dir": false,
+      "name": "world.rs"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\src",
+  "refusal": null,
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

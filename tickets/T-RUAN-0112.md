@@ -42,6 +42,7 @@ Ruan added one branch line to the canonical Rook ticket. Every existing word rem
 | Existing words unchanged | true |
 | Punctuation repair | code ticks around the project name and semicolons changed to commas or periods |
 | Other Rook ticket file | `tickets/T-ROOK-0001-hypergrill-revision-1-2.md` left unchanged |
+| Read disagreement | Two reads disagreed: Buffy said absent and this piece measured `69a5253a6161fb3c8a7354060e257bfee931b082` present. |
 
 ## Step 3: cleanup ticket with all kept rows
 
@@ -94,6 +95,16 @@ Seventeen gap branches remain in the snapshot. Each row names one remaining gap 
 | `ruan/stream-across-machines` | superseded | Superseded work stays history and this piece changed no ticket for it. |
 | `ruan/t41-fixture-locked` | superseded | Superseded work stays history and this piece changed no ticket for it. |
 | `sbox-mount-probe` | superseded | Superseded work stays history and this piece changed no ticket for it. |
+
+
+## Open pull request rows
+
+The branch audit found two old pull requests that are not duplicates. Table rows record them as open rows. Ruan changed no branch and merged nothing.
+
+| Branch | Pull request | State | Commits main never got | Note |
+| --- | --- | --- | --- | --- |
+| `emb/gate-0002` | `25` | `OPEN` | `4` | Not a duplicate. Holds four commits main never got. |
+| `emb/read-0007` | `28` | `OPEN` | `27` | Not a duplicate. Holds twenty-seven commits main never got. |
 
 ## Step 5: bounds, check-in and commit
 

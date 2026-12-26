@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/which desktop|T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "cb21a18834f900eb5d1ca1c4de0456f02e862de35e68e35961eefbd51133e5d2",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "6b5b044e9888dfb4db0ffb2d88bb07ee6ec8fb01097447e0397e00ac32a16d0309c61bd361e967e3d056a7c44a2e4f23bc0eac92b1082243d4fd102c33dfb904",
+    "1aa69ab915370ee192108f9b76a7650135d54589d1de24afd276d64b2616512dab1138ea283ed786cd13b9dd1831daa6609755fcd2d41ce613fcc93b24810506"
+  ]
+}
