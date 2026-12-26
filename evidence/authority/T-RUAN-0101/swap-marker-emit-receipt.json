@@ -1,0 +1,21 @@
+{
+  "bytes": 816,
+  "digest": "blake3:5f9d218f047f16340c490ce38007888c223dca00248692c7e5b147145ab8838b",
+  "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "held": true,
+  "parent_commit": "a708602b7991b7028e694c77f5edd6b9d7e1dc41",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\evidence\\authority\\T-RUAN-0101\\swap-marker-for-accepted-head.json",
+  "refusal": null,
+  "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+}
+{
+  "detail": "the parent commit, the door bytes and the source all match the marker",
+  "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "emitted_at": "2026-12-26T10:28:21Z",
+  "held": true,
+  "parent_commit": "a708602b7991b7028e694c77f5edd6b9d7e1dc41",
+  "refusal": null,
+  "schema": "popit.door-drift/1",
+  "signers": 2,
+  "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+}
