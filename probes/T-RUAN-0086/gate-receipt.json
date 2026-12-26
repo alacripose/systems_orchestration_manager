@@ -1,0 +1,12 @@
+{
+  "pin": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "gate_state": "pass",
+  "findings": 0,
+  "prose_files": 1,
+  "prose_strings": 168,
+  "gated_files": [
+    "probes/T-RUAN-0086/gate-stage/T-RUAN-0086.md"
+  ],
+  "stdout_digest": "blake3:fa446eafc81c0d3e911ad28084bb0fafb37719a44cfe1fa99f9a72d7ccde0be0",
+  "proof_digest": "58c19c24208bc96b799768e2580c37d57ccb16eb5e8c00f8fd1d744e65cffe04"
+}

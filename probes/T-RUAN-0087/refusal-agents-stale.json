@@ -1,0 +1,10 @@
+{
+  "attempt": "program-refresh with ticket carrying blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+  "held": false,
+  "refusal": "agents-stale",
+  "detail": "the ticket carries blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296, F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\AGENTS.md carries blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4",
+  "old_digest": "blake3:0f1c3a74f4aca75b24dfdac7ca7a5736589be1c54173aeb4d9db0d16f9dfb2ea",
+  "new_digest": "blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d",
+  "program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "ticket": "T-RUAN-0087"
+}

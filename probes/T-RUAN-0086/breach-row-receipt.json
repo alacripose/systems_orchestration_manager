@@ -1,0 +1,15 @@
+{
+  "code": "ruan-breach-own-tools-outside-lane",
+  "contract_clause": "Contract revision 1.2 clause 11, Read operations are controlled operations.",
+  "acts": [
+    "own list_directory on probes/T-RUAN-0085 listed the T85 lane",
+    "own list_directory on probes listed the probes folder",
+    "own read_files read probes/T-RUAN-0085/sync_branch_t85.py",
+    "own read_files read probes/T-RUAN-0085/open_t85.py"
+  ],
+  "ticket": "T-RUAN-0086",
+  "row_path": "logs/authority/2026-12-26-ruan-breach-own-tools-outside-lane.jsonl",
+  "row_digest": "blake3:1824c97ea86ef982311ffdaae69e31383aed82064d83e514b3532fd46ae2c284",
+  "row_bytes": 1940,
+  "signed": true
+}

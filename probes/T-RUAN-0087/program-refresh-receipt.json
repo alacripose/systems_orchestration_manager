@@ -1,0 +1,23 @@
+{
+  "held": true,
+  "refusal": null,
+  "route": "program-refresh",
+  "program": "candidate-devkit-example.exe",
+  "program_path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\orchestration-devkit\\scope\\programs.json",
+  "old_digest": "blake3:0f1c3a74f4aca75b24dfdac7ca7a5736589be1c54173aeb4d9db0d16f9dfb2ea",
+  "new_digest": "blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d",
+  "bytes": 3322,
+  "digest": "blake3:b9914bc4cb32ebc237dcd73f5565d5215ed7f3686b9d257a572e3f7dfbb5e2a6",
+  "agents": {
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\AGENTS.md",
+    "digest": "blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4"
+  },
+  "ticket": "T-RUAN-0087 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0049-install-route\\orchestration-devkit\\scope\\programs.json|blake3:b9914bc4cb32ebc237dcd73f5565d5215ed7f3686b9d257a572e3f7dfbb5e2a6|T-RUAN-0087 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+    "proof": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0087/proof-refresh-real.json",
+    "signers": 2,
+    "verified": "bd592ca0e8ec2240409eab090857e1fbace6cf84f340d386fed11f15be913284 signed by 2 distinct keys"
+  }
+}

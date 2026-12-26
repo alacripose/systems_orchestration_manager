@@ -1,0 +1,18 @@
+{
+  "head": "88ed4f99ed1f3aaad2b6ef1b36e4cd96fbd5a015",
+  "author": "Ruan",
+  "author_email": "ruan@family",
+  "staged": 5,
+  "held": true,
+  "code": "commit-carried",
+  "message": "Carry every T-RUAN-0085 receipt into the branch and record the lane breach method fix.",
+  "stdout_digest": "blake3:a882e3d9ac248964bf2a2ad9e1fd8e9c8b813e6d00d47149b0c504ef300a5303",
+  "proof_digest": "0d9f263863c998ea2ce06af0bf1584e7e6f7a38c50984ecaf71f0a1e33d6a8a4",
+  "files": [
+    "probes/T-RUAN-0085/checkin-marlowe.json",
+    "probes/T-RUAN-0085/checkin-oriel.json",
+    "probes/T-RUAN-0085/commit-receipt-85.json",
+    "probes/T-RUAN-0085/push-receipt-85.json",
+    "tickets/T-RUAN-0086.md"
+  ]
+}
