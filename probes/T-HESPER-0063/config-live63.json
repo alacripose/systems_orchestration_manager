@@ -1,0 +1,38 @@
+{
+  "before": {
+    "digest": "blake3:b451afd272a65e9169e074cd3509835e60c27bdfc3927e9e39e46e12922bf4a1",
+    "bytes": 8087
+  },
+  "checks_after_init": {
+    "has_check_enabled_true": true,
+    "has_auto_sync_true": true,
+    "has_bind_47717": true,
+    "backend_none": true,
+    "watcher_false": false,
+    "sleep_false": false,
+    "backup_false": false
+  },
+  "patch_rules": [
+    "updates.check_enabled true -> false",
+    "updates.auto_sync_harnesses true -> false",
+    "http.bind 127.0.0.1:47717 -> 127.0.0.1:47731"
+  ],
+  "write": {
+    "held": true,
+    "digest": "blake3:7bbed588804f41f23418dd6e3c62a1963af1bbdbe7ae98f1ed81584b12dbc7a6",
+    "bytes": 8089
+  },
+  "after": {
+    "held": true,
+    "digest": "blake3:7bbed588804f41f23418dd6e3c62a1963af1bbdbe7ae98f1ed81584b12dbc7a6",
+    "bytes": 8089,
+    "checked_at_utc": "2026-12-26T13:19:51.632Z"
+  },
+  "local_file": "probes/T-HESPER-0063/data-live-config63-patched.toml",
+  "expected_flags": {
+    "check_enabled_false": true,
+    "auto_sync_false": true,
+    "bind_47731": true,
+    "backend_none": true
+  }
+}

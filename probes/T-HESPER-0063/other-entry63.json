@@ -1,0 +1,99 @@
+{
+  "test": "other-entry survival on a lane copy only, live settings not changed",
+  "live_settings_digest_read": "blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29",
+  "original_copy": {
+    "path": "probes/T-HESPER-0063/settings-copy63-original.json",
+    "bytes": 394,
+    "sha256": "eeb93c9ec4941fdba66cb99eb90ccb07d9a85124feed7e884505ceea3569e4b9",
+    "content": {
+      "mcpServers": {
+        "kiroku": {
+          "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+          "args": [
+            "mcp"
+          ],
+          "env": {
+            "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+            "KIROKU_AGENT_ID": "hesper",
+            "KIROKU_BRIEF_BUDGET": "8192"
+          }
+        }
+      }
+    }
+  },
+  "with_dummy_copy": {
+    "path": "probes/T-HESPER-0063/settings-copy63-with-dummy.json",
+    "bytes": 563,
+    "sha256": "ae432513b3b72ab555c0a7bf29484e412568ae4d40eab5b2da2904589d9b793b"
+  },
+  "after_edit_copy": {
+    "path": "probes/T-HESPER-0063/settings-copy63-after-edit.json",
+    "bytes": 635,
+    "sha256": "33771407fcac4644fd2cfd6455db01d81bc7ae33b1e9d13d1fad831e4fbc30ea",
+    "door_read_held": true,
+    "door_read_digest": "blake3:e1fb5b5420698dd5500baa38fa726cf3bd07feeec9280416e2a31246a5c23a1b",
+    "door_read_bytes": 635
+  },
+  "dummy_before": {
+    "value": {
+      "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/dummy-server/dummy.exe",
+      "args": [
+        "--stdio"
+      ]
+    },
+    "keys": [
+      "command",
+      "args"
+    ],
+    "sha256": "7b9f5a92960a221713bc36ab343fac8fb7ae202009289cc742258cd8a4281993",
+    "blake3": "blake3:869e8690f4c32b35cf93882109e733a1a28f543f2481105f88e699cccf87734a",
+    "bytes": 117
+  },
+  "dummy_after": {
+    "value": {
+      "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/dummy-server/dummy.exe",
+      "args": [
+        "--stdio"
+      ]
+    },
+    "keys": [
+      "command",
+      "args"
+    ],
+    "sha256": "7b9f5a92960a221713bc36ab343fac8fb7ae202009289cc742258cd8a4281993",
+    "blake3": "blake3:869e8690f4c32b35cf93882109e733a1a28f543f2481105f88e699cccf87734a",
+    "bytes": 117
+  },
+  "dummy_keys_both_present": true,
+  "dummy_digest_same": true,
+  "dummy_deep_equal": true,
+  "kiroku_edit": {
+    "before": {
+      "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+        "KIROKU_AGENT_ID": "hesper",
+        "KIROKU_BRIEF_BUDGET": "8192"
+      }
+    },
+    "after": {
+      "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+      "args": [
+        "mcp"
+      ],
+      "env": {
+        "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+        "KIROKU_AGENT_ID": "hesper",
+        "KIROKU_BRIEF_BUDGET": "8192"
+      },
+      "cwd": "F:/Documents/systems_orchestration_manager/lives/hesper"
+    },
+    "changed": true,
+    "edit": "added cwd F:/Documents/systems_orchestration_manager/lives/hesper to mcpServers.kiroku"
+  },
+  "door_read_dummy_survives": true,
+  "pass": true
+}
