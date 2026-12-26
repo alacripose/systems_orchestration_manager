@@ -1,0 +1,580 @@
+// hesper-recipes: T-HESPER-0048 Blood port of ala_civ_bots_prototype tools/residents/src/recipes.mjs
+// RecipeIndex over mcData: index build from recipes (ingredient counts, table rule, result count
+// default, result-id replacement), item/name/blockFor lookups, recipesFor, craftableNow and
+// recursive craftable with depth limit 5. The module takes mcData as a parameter, so its logic
+// runs in isolation. Real input: the project's installed minecraft-data 1.20.1 serialized to
+// data.tsv. Edge input: crafted fixture mcData. Target repo is read-only.
+
+namespace hesper_recipes
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_ch(s: str, sep: u8) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..s.len() {
+        if s.byte(i) == sep {
+            parts.push(s[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(s[start..s.len()].clone())
+    parts
+}
+
+fn is_digit(c: u8) -> bool {
+    c >= 48 && c <= 57
+}
+
+struct IntRes {
+    ok: bool
+    value: i64
+}
+
+// JS Number.parseInt(text, 10): optional sign, decimal digits, stop at first non-digit,
+// no digits is NaN. Data fields are clean ASCII and fit i64.
+fn parse_int_js(raw: str) -> IntRes {
+    let n = raw.len()
+    let i: u64 = 0
+    while i < n && (raw.byte(i) == 32 || raw.byte(i) == 9) {
+        i += 1
+    }
+    let neg = false
+    if i < n && raw.byte(i) == 45 {
+        neg = true
+        i += 1
+    } else if i < n && raw.byte(i) == 43 {
+        i += 1
+    }
+    if i >= n || !is_digit(raw.byte(i)) {
+        return IntRes { ok: false, value: 0 }
+    }
+    let value: i64 = 0
+    while i < n && is_digit(raw.byte(i)) {
+        value = value * 10 + (raw.byte(i) - 48).to_i64()
+        i += 1
+    }
+    if neg {
+        value = -value
+    }
+    IntRes { ok: true, value: value }
+}
+
+fn hex_val(c: u8) -> u8 {
+    if c >= 48 && c <= 57 { return c - 48 }
+    if c >= 97 && c <= 102 { return c - 97 + 10 }
+    if c >= 65 && c <= 70 { return c - 65 + 10 }
+    255
+}
+
+fn hex_bytes(text: str) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    if text.len() % 2 != 0 {
+        return out
+    }
+    let n = text.len() / 2
+    for i in 0..n {
+        let hi = hex_val(text.byte(i * 2))
+        let lo = hex_val(text.byte(i * 2 + 1))
+        if hi != 255 && lo != 255 {
+            out.push(hi * 16 + lo)
+        }
+    }
+    out
+}
+
+fn bytes_text(move b: Vec<u8>) -> str {
+    std.bytes.Bytes.from_vec(b).into_str_lossy()
+}
+
+fn dec(f: str) -> str {
+    if f == "-" || f == "" {
+        return ""
+    }
+    bytes_text(hex_bytes(f))
+}
+
+struct RecipeRow {
+    result_id: i64
+    result_count: i64
+    table: bool
+    ing_keys: Vec<i64>
+    ing_counts: Vec<i64>
+}
+
+struct Group {
+    result_id: i64
+    rows: Vec<RecipeRow>
+}
+
+struct Index {
+    item_ids: Vec<i64>
+    item_names: Vec<str>
+    name_keys: Vec<str>
+    name_ids: Vec<i64>
+    block_keys: Vec<str>
+    block_ids: Vec<i64>
+    groups: Vec<Group>
+}
+
+struct VariantRaw {
+    rc: str
+    kind: str
+    data: str
+}
+
+struct RowRes {
+    ok: bool
+    row: RecipeRow
+}
+
+fn empty_row() -> RecipeRow {
+    RecipeRow { result_id: 0, result_count: 0, table: false, ing_keys: Vec.new<i64>(), ing_counts: Vec.new<i64>() }
+}
+
+fn add_count(mut keys: Vec<i64>, mut vals: Vec<i64>, id: i64, n: i64) {
+    for i in 0..keys.len() {
+        if keys[i] == id {
+            vals[i] = vals[i] + n
+            return
+        }
+    }
+    keys.push(id)
+    vals.push(n)
+}
+
+fn parse_variant(v: VariantRaw) -> RowRes {
+    let rc: i64 = 1
+    if v.rc != "-" {
+        let pr = parse_int_js(v.rc.clone())
+        if pr.ok {
+            rc = pr.value
+        }
+    }
+    let keys = Vec.new<i64>()
+    let counts = Vec.new<i64>()
+    if v.kind == "S" {
+        let rows = split_ch(v.data.clone(), 47)
+        let width: i64 = 0
+        let height: i64 = rows.len().to_i64()
+        for ri in 0..rows.len() {
+            let cells = split_ch(rows[ri].clone(), 44)
+            if cells.len().to_i64() > width {
+                width = cells.len().to_i64()
+            }
+            for ci in 0..cells.len() {
+                if cells[ci].len() == 0 {
+                    continue
+                }
+                let p = parse_int_js(cells[ci].clone())
+                if p.ok {
+                    add_count(mut keys, mut counts, p.value, 1)
+                }
+            }
+        }
+        if keys.len() == 0 {
+            return RowRes { ok: false, row: empty_row() }
+        }
+        let table = width > 2 || height > 2
+        return RowRes { ok: true, row: RecipeRow { result_id: 0, result_count: rc, table: table, ing_keys: keys, ing_counts: counts } }
+    }
+    if v.kind == "L" {
+        let cells = split_ch(v.data.clone(), 44)
+        for ci in 0..cells.len() {
+            if cells[ci].len() == 0 {
+                continue
+            }
+            let p = parse_int_js(cells[ci].clone())
+            if p.ok {
+                add_count(mut keys, mut counts, p.value, 1)
+            }
+        }
+        if keys.len() == 0 {
+            return RowRes { ok: false, row: empty_row() }
+        }
+        let total: i64 = 0
+        for i in 0..counts.len() {
+            total = total + counts[i]
+        }
+        let table = total > 4
+        return RowRes { ok: true, row: RecipeRow { result_id: 0, result_count: rc, table: table, ing_keys: keys, ing_counts: counts } }
+    }
+    RowRes { ok: false, row: empty_row() }
+}
+
+fn find_group(groups: Vec<Group>, result_id: i64) -> i64 {
+    for i in 0..groups.len() {
+        if groups[i].result_id == result_id {
+            return i.to_i64()
+        }
+    }
+    -1
+}
+
+fn finish_entry(mut groups: Vec<Group>, key: str, variants: Vec<VariantRaw>) {
+    let kr = parse_int_js(key.clone())
+    if !kr.ok {
+        return
+    }
+    let result_id = kr.value
+    let rows = Vec.new<RecipeRow>()
+    for i in 0..variants.len() {
+        let vr = parse_variant(variants[i].clone())
+        if vr.ok {
+            let row = vr.row
+            row.result_id = result_id
+            rows.push(row)
+        }
+    }
+    if rows.len() == 0 {
+        return
+    }
+    let gi = find_group(groups, result_id)
+    if gi >= 0 {
+        let idx = gi.to_u64()
+        groups[idx].rows = rows
+    } else {
+        groups.push(Group { result_id: result_id, rows: rows })
+    }
+}
+
+fn load_index(text: str, want: str) -> Index {
+    let item_ids = Vec.new<i64>()
+    let item_names = Vec.new<str>()
+    let name_keys = Vec.new<str>()
+    let name_ids = Vec.new<i64>()
+    let block_keys = Vec.new<str>()
+    let block_ids = Vec.new<i64>()
+    let groups = Vec.new<Group>()
+    let has_cur = false
+    let cur_lib = ""
+    let cur_key = ""
+    let cur_variants = Vec.new<VariantRaw>()
+    for line in lines_of(text) {
+        if line.len() == 0 || line.byte(0) == 35 {
+            continue
+        }
+        let f = split_ch(line, 9)
+        if f.len() < 2 {
+            continue
+        }
+        let kind = f[0].clone()
+        let lib = f[1].clone()
+        if kind == "V" {
+            if has_cur && cur_lib == want && lib == want && f.len() >= 6 {
+                cur_variants.push(VariantRaw { rc: f[3].clone(), kind: f[4].clone(), data: f[5].clone() })
+            }
+            continue
+        }
+        if has_cur && cur_lib == want {
+            finish_entry(mut groups, cur_key.clone(), cur_variants)
+            has_cur = false
+            cur_variants = Vec.new<VariantRaw>()
+        }
+        if kind == "R" && f.len() >= 3 {
+            has_cur = true
+            cur_lib = lib.clone()
+            cur_key = f[2].clone()
+            cur_variants = Vec.new<VariantRaw>()
+            continue
+        }
+        if lib != want {
+            continue
+        }
+        if kind == "I" && f.len() >= 4 {
+            let p = parse_int_js(f[2].clone())
+            if p.ok {
+                item_ids.push(p.value)
+                item_names.push(f[3].clone())
+            }
+        } else if kind == "N" && f.len() >= 4 {
+            let p = parse_int_js(f[3].clone())
+            if p.ok {
+                name_keys.push(f[2].clone())
+                name_ids.push(p.value)
+            }
+        } else if kind == "B" && f.len() >= 4 {
+            let p = parse_int_js(f[3].clone())
+            if p.ok {
+                block_keys.push(f[2].clone())
+                block_ids.push(p.value)
+            }
+        }
+    }
+    if has_cur && cur_lib == want {
+        finish_entry(mut groups, cur_key.clone(), cur_variants)
+    }
+    Index {
+        item_ids: item_ids
+        item_names: item_names
+        name_keys: name_keys
+        name_ids: name_ids
+        block_keys: block_keys
+        block_ids: block_ids
+        groups: groups
+    }
+}
+
+// RecipeIndex.name(id): item name from items[id], else "item:<id>"
+fn idx_name(ix: Index, id: i64) -> str {
+    for i in 0..ix.item_ids.len() {
+        if ix.item_ids[i] == id {
+            return ix.item_names[i].clone()
+        }
+    }
+    "item:${id}"
+}
+
+// RecipeIndex.item(name): itemsByName[name] ?? null (returned as the item id)
+fn idx_item(ix: Index, name: str) -> i64 {
+    for i in 0..ix.name_keys.len() {
+        if ix.name_keys[i] == name {
+            return ix.name_ids[i]
+        }
+    }
+    -999999
+}
+
+// RecipeIndex.blockFor(id): blocksByName[name(id)] ?? null (returned as the block id)
+fn idx_block_for(ix: Index, id: i64) -> i64 {
+    let nm = idx_name(ix, id)
+    for i in 0..ix.block_keys.len() {
+        if ix.block_keys[i] == nm {
+            return ix.block_ids[i]
+        }
+    }
+    -999999
+}
+
+fn count_get(keys: Vec<i64>, vals: Vec<i64>, key: i64) -> i64 {
+    for i in 0..keys.len() {
+        if keys[i] == key {
+            return vals[i]
+        }
+    }
+    0
+}
+
+struct Counts {
+    keys: Vec<i64>
+    vals: Vec<i64>
+}
+
+fn parse_counts(s: str) -> Counts {
+    let keys = Vec.new<i64>()
+    let vals = Vec.new<i64>()
+    if s.len() == 0 {
+        return Counts { keys: keys, vals: vals }
+    }
+    let parts = split_ch(s.clone(), 44)
+    for i in 0..parts.len() {
+        let kv = split_ch(parts[i].clone(), 58)
+        if kv.len() >= 2 {
+            let pk = parse_int_js(kv[0].clone())
+            let pv = parse_int_js(kv[1].clone())
+            if pk.ok && pv.ok {
+                keys.push(pk.value)
+                vals.push(pv.value)
+            }
+        }
+    }
+    Counts { keys: keys, vals: vals }
+}
+
+fn row_summary(ix: Index, g: u64, r: u64) -> str {
+    let out = "${ix.groups[g].rows[r].result_id}:${ix.groups[g].rows[r].result_count}:"
+    if ix.groups[g].rows[r].table {
+        out.push("true:")
+    } else {
+        out.push("false:")
+    }
+    for k in 0..ix.groups[g].rows[r].ing_keys.len() {
+        if k > 0 {
+            out.push(",")
+        }
+        out.push("${ix.groups[g].rows[r].ing_keys[k]}x${ix.groups[g].rows[r].ing_counts[k]}")
+    }
+    out
+}
+
+// RecipeIndex.recipesFor(id)
+fn recipes_for(ix: Index, id: i64) -> str {
+    let gi = find_group(ix.groups, id)
+    if gi < 0 {
+        return "~"
+    }
+    let g = gi.to_u64()
+    let out = ""
+    for r in 0..ix.groups[g].rows.len() {
+        if r > 0 {
+            out.push(";")
+        }
+        out.push(row_summary(ix, g, r))
+    }
+    if out.len() == 0 {
+        return "~"
+    }
+    out
+}
+
+// RecipeIndex.craftableNow(id, counts): first recipe whose every ingredient count is met
+fn craftable_now(ix: Index, id: i64, ck: Vec<i64>, cv: Vec<i64>) -> str {
+    let gi = find_group(ix.groups, id)
+    if gi < 0 {
+        return "null"
+    }
+    let g = gi.to_u64()
+    for r in 0..ix.groups[g].rows.len() {
+        let ru = r
+        let ok = true
+        for k in 0..ix.groups[g].rows[ru].ing_keys.len() {
+            let key = ix.groups[g].rows[ru].ing_keys[k]
+            let need = ix.groups[g].rows[ru].ing_counts[k]
+            if count_get(ck, cv, key) < need {
+                ok = false
+                break
+            }
+        }
+        if ok {
+            return row_summary(ix, g, ru)
+        }
+    }
+    "null"
+}
+
+// RecipeIndex.craftable(id, counts, depth=0): counts has id, or some recipe resolves all
+// ingredients (in counts or recursively craftable) within depth <= 5.
+fn craftable(ix: Index, item_id: i64, ck: Vec<i64>, cv: Vec<i64>, depth: i64) -> bool {
+    if depth > 5 {
+        return false
+    }
+    if count_get(ck, cv, item_id) > 0 {
+        return true
+    }
+    let gi = find_group(ix.groups, item_id)
+    if gi < 0 {
+        return false
+    }
+    let g = gi.to_u64()
+    for r in 0..ix.groups[g].rows.len() {
+        let ru = r
+        let ok = true
+        for k in 0..ix.groups[g].rows[ru].ing_keys.len() {
+            let key = ix.groups[g].rows[ru].ing_keys[k]
+            let need = ix.groups[g].rows[ru].ing_counts[k]
+            if count_get(ck, cv, key) < need {
+                if !craftable(ix, key, ck, cv, depth + 1) {
+                    ok = false
+                    break
+                }
+            }
+        }
+        if ok {
+            return true
+        }
+    }
+    false
+}
+
+fn run_case(ix: Index, id: str, lib: str, op: str, a1: str, a2: str) -> str {
+    let value = "unknown-op"
+    if op == "name" {
+        let p = parse_int_js(a1.clone())
+        let n: i64 = 0
+        if p.ok { n = p.value }
+        value = idx_name(ix, n)
+    } else if op == "item" {
+        let r = idx_item(ix, dec(a1.clone()))
+        if r == -999999 {
+            value = "null"
+        } else {
+            value = "${r}"
+        }
+    } else if op == "blockFor" {
+        let p = parse_int_js(a1.clone())
+        let n: i64 = 0
+        if p.ok { n = p.value }
+        let r = idx_block_for(ix, n)
+        if r == -999999 {
+            value = "null"
+        } else {
+            value = "${r}"
+        }
+    } else if op == "recipesFor" {
+        let p = parse_int_js(a1.clone())
+        let n: i64 = 0
+        if p.ok { n = p.value }
+        value = recipes_for(ix, n)
+    } else if op == "craftableNow" {
+        let p = parse_int_js(a1.clone())
+        let n: i64 = 0
+        if p.ok { n = p.value }
+        let c = parse_counts(dec(a2.clone()))
+        value = craftable_now(ix, n, c.keys, c.vals)
+    } else if op == "craftable" {
+        let p = parse_int_js(a1.clone())
+        let n: i64 = 0
+        if p.ok { n = p.value }
+        let c = parse_counts(dec(a2.clone()))
+        let b = craftable(ix, n, c.keys, c.vals, 0)
+        if b {
+            value = "true"
+        } else {
+            value = "false"
+        }
+    }
+    "${id}\t${op}\t${lib}\t${value}\n"
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 2 {
+        std.sys.Stdio.eprintln("usage: hesper-recipes <data.tsv> <cases-file>")
+        return 2
+    }
+    let data_text = std.sys.Fs.read_text(args[0].clone())?
+    let ix_r = load_index(data_text.clone(), "R")
+    let ix_f = load_index(data_text.clone(), "F")
+    let cases_text = std.sys.Fs.read_text(args[1].clone())?
+    let out = ""
+    for line in lines_of(cases_text) {
+        if line.len() == 0 { continue }
+        let f = split_ch(line, 9)
+        if f.len() < 3 { continue }
+        let id = f[0].clone()
+        let lib = f[1].clone()
+        let op = f[2].clone()
+        let a1 = ""
+        let a2 = ""
+        if f.len() > 3 { a1 = f[3].clone() }
+        if f.len() > 4 { a2 = f[4].clone() }
+        if lib == "F" {
+            out.push(run_case(ix_f, id, lib, op, a1, a2))
+        } else {
+            out.push(run_case(ix_r, id, lib, op, a1, a2))
+        }
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

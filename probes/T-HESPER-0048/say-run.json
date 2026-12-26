@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0048\\say-run.py|blake3:f59572ffdaf3744535383da3d45e95a73f3e8c004a00fe8b921631f3a12f95d0|T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0048\\\\say-run.py|blake3:f59572ffdaf3744535383da3d45e95a73f3e8c004a00fe8b921631f3a12f95d0|T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"da55734b6709df4387faa552e03fd803595d785e87b6b2d87c4b27b7e2b242e3\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"71a6b4cbc88c66308a212ce7bc2f5ea97789a299c052ad566dcc49716a8e80fa699c578d946dc91fa8f29b618544c11724e2c20109e8647692ef13536697cc07\",\n    \"418bf1e79c4c36f651259461f0a6e0fc3f0477c25988377dd63b0f27554aa742e748abd6efb205ed7fb546daca6986879ad52ee4e9fcede90bff01dd0a0f120f\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "da55734b6709df4387faa552e03fd803595d785e87b6b2d87c4b27b7e2b242e3 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0048\\say-run.py",
+  "script_digest": "blake3:f59572ffdaf3744535383da3d45e95a73f3e8c004a00fe8b921631f3a12f95d0",
+  "seconds": 11.1,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n \"probe\": \"run unmodified say.mjs on WSL Debian node\",\n \"cwd\": \"/mnt/c/Users/ala/Documents/ala_civ_bots_prototype/tools/residents\",\n \"exit\": 0,\n \"stdout\": \"Error: connect ECONNREFUSED 127.0.0.1:25565\\n    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1638:16) {\\n  errno: -111,\\n  code: 'ECONNREFUSED',\\n  syscall: 'connect',\\n  address: '127.0.0.1',\\n  port: 25565\\n}\\n\",\n \"stderr\": \"[say] error connect ECONNREFUSED 127.0.0.1:25565\\n\"\n}\n",
+  "stdout_digest": "blake3:1c627aab66d7bd9e0ba16f6acca5648a7f649ae846dfd5de16fef0ebd9a58633",
+  "ticket": "T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
