@@ -1,0 +1,10 @@
+{
+  "bytes": 78,
+  "content": "import mod from './index.js'\n\nexport default mod\nexport const Vec3 = mod.Vec3\n",
+  "digest": "blake3:2c9a944a94b833100997eb99282e7112447fcda0bede3c19e229e36f8ef944cb",
+  "held": true,
+  "lines": 4,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\residents\\node_modules\\vec3\\wrapper.mjs",
+  "refusal": null,
+  "ticket": "T-HESPER-0057 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}
