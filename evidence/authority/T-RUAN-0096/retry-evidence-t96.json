@@ -1,0 +1,175 @@
+{
+  "evidence": [
+    {
+      "bytes": 580,
+      "digest": "blake3:d37ca5f2c90f2b1972c383aa670a9bfdd6e2c2d80c3f296281d417c23a3e97bb",
+      "exists": true,
+      "json": {
+        "code": "git-commit-failed",
+        "detail": "prose-checker-script: /mnt/f/Documents/systems_orchestration_manager/tools/prose_check.py prose-checker-common: F:/Documents/systems_orchestration_manager/.git",
+        "exit": 1,
+        "held": false,
+        "refusal": "git-commit-failed",
+        "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+        "staged": 28,
+        "stderr": "prose-checker-common: F:/Documents/systems_orchestration_manager/.git\nprose-checker-script: /mnt/f/Documents/systems_orchestration_manager/tools/prose_check.py\n",
+        "stdout": ""
+      },
+      "mtime_utc": "2026-12-26T06:14:46Z",
+      "path": "probes/T-RUAN-0095/commit-receipt-95.json"
+    },
+    {
+      "bytes": 580,
+      "digest": "blake3:d37ca5f2c90f2b1972c383aa670a9bfdd6e2c2d80c3f296281d417c23a3e97bb",
+      "exists": true,
+      "json": {
+        "code": "git-commit-failed",
+        "detail": "prose-checker-script: /mnt/f/Documents/systems_orchestration_manager/tools/prose_check.py prose-checker-common: F:/Documents/systems_orchestration_manager/.git",
+        "exit": 1,
+        "held": false,
+        "refusal": "git-commit-failed",
+        "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+        "staged": 28,
+        "stderr": "prose-checker-common: F:/Documents/systems_orchestration_manager/.git\nprose-checker-script: /mnt/f/Documents/systems_orchestration_manager/tools/prose_check.py\n",
+        "stdout": ""
+      },
+      "mtime_utc": "2026-12-26T06:15:39Z",
+      "path": "probes/T-RUAN-0095/commit-receipt-95-retry1.json"
+    },
+    {
+      "bytes": 1841,
+      "digest": "blake3:5035558bd56a9185989175b265628739ee0b6b28b7d534875af0dadbb7a39e71",
+      "exists": true,
+      "json": {
+        "code": "git-commit-failed",
+        "detail": "\u0000 \u0000E\u0000r\u0000r\u0000o\u0000r\u0000 \u0000c\u0000o\u0000d\u0000e\u0000:\u0000 \u0000W\u0000s\u0000l\u0000/\u0000S\u0000e\u0000r\u0000v\u0000i\u0000c\u0000e\u0000/\u00000\u0000x\u00008\u00000\u00000\u00007\u00002\u00007\u00004\u00006\u0000\r\u0000 A\u0000n\u0000 \u0000e\u0000x\u0000i\u0000s\u0000t\u0000i\u0000n\u0000g\u0000 \u0000c\u0000o\u0000n\u0000n\u0000e\u0000c\u0000t\u0000i\u0000o\u0000n\u0000 \u0000w\u0000a\u0000s\u0000 \u0000f\u0000o\u0000r\u0000c\u0000i\u0000b\u0000l\u0000y\u0000 \u0000c\u0000l\u0000o\u0000s\u0000e\u0000d\u0000 \u0000b\u0000y\u0000 \u0000t\u0000h\u0000e\u0000 \u0000r\u0000e\u0000m\u0000o\u0000t\u0000e\u0000 \u0000h\u0000o\u0000s\u0000t\u0000.\u0000 \u0000\r\u0000",
+        "exit": 1,
+        "held": false,
+        "refusal": "git-commit-failed",
+        "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+        "staged": 28,
+        "stderr": "prose-checker-common: F:/Documents/systems_orchestration_manager/.git\nprose-checker-script: /mnt/f/Documents/systems_orchestration_manager/tools/prose_check.py\nA\u0000n\u0000 \u0000e\u0000x\u0000i\u0000s\u0000t\u0000i\u0000n\u0000g\u0000 \u0000c\u0000o\u0000n\u0000n\u0000e\u0000c\u0000t\u0000i\u0000o\u0000n\u0000 \u0000w\u0000a\u0000s\u0000 \u0000f\u0000o\u0000r\u0000c\u0000i\u0000b\u0000l\u0000y\u0000 \u0000c\u0000l\u0000o\u0000s\u0000e\u0000d\u0000 \u0000b\u0000y\u0000 \u0000t\u0000h\u0000e\u0000 \u0000r\u0000e\u0000m\u0000o\u0000t\u0000e\u0000 \u0000h\u0000o\u0000s\u0000t\u0000.\u0000 \u0000\r\u0000\n\u0000E\u0000r\u0000r\u0000o\u0000r\u0000 \u0000c\u0000o\u0000d\u0000e\u0000:\u0000 \u0000W\u0000s\u0000l\u0000/\u0000S\u0000e\u0000r\u0000v\u0000i\u0000c\u0000e\u0000/\u00000\u0000x\u00008\u00000\u00000\u00007\u00002\u00007\u00004\u00006\u0000\r\u0000\n\u0000",
+        "stdout": ""
+      },
+      "mtime_utc": "2026-12-26T06:20:14Z",
+      "path": "probes/T-RUAN-0095/commit-receipt-95-retry2.json"
+    },
+    {
+      "bytes": 2013,
+      "digest": "blake3:d0b0d25fa8a0fbc77330aba055fe58c7fcf9db1766653f838ed67dd1631ff9b6",
+      "exists": true,
+      "json": {
+        "code": "git-commit-failed",
+        "detail": "\u0000 \u0000E\u0000r\u0000r\u0000o\u0000r\u0000 \u0000c\u0000o\u0000d\u0000e\u0000:\u0000 \u0000W\u0000s\u0000l\u0000/\u0000S\u0000e\u0000r\u0000v\u0000i\u0000c\u0000e\u0000/\u00000\u0000x\u00008\u00000\u00000\u00007\u00002\u00007\u00004\u00006\u0000\r\u0000 A\u0000n\u0000 \u0000e\u0000x\u0000i\u0000s\u0000t\u0000i\u0000n\u0000g\u0000 \u0000c\u0000o\u0000n\u0000n\u0000e\u0000c\u0000t\u0000i\u0000o\u0000n\u0000 \u0000w\u0000a\u0000s\u0000 \u0000f\u0000o\u0000r\u0000c\u0000i\u0000b\u0000l\u0000y\u0000 \u0000c\u0000l\u0000o\u0000s\u0000e\u0000d\u0000 \u0000b\u0000y\u0000 \u0000t\u0000h\u0000e\u0000 \u0000r\u0000e\u0000m\u0000o\u0000t\u0000e\u0000 \u0000h\u0000o\u0000s\u0000t\u0000.\u0000 \u0000\r\u0000",
+        "exit": 1,
+        "held": false,
+        "refusal": "git-commit-failed",
+        "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+        "staged": 28,
+        "stderr": ".githooks/pre-commit: line 26: warning: command substitution: ignored null byte in input\nprose-checker-common: F:/Documents/systems_orchestration_manager/.git\nprose-checker-script: Catastrophic failure \nError code: Wsl/Service/E_UNEXPECTED\n.githooks/pre-commit: line 32: warning: command substitution: ignored null byte in input\nA\u0000n\u0000 \u0000e\u0000x\u0000i\u0000s\u0000t\u0000i\u0000n\u0000g\u0000 \u0000c\u0000o\u0000n\u0000n\u0000e\u0000c\u0000t\u0000i\u0000o\u0000n\u0000 \u0000w\u0000a\u0000s\u0000 \u0000f\u0000o\u0000r\u0000c\u0000i\u0000b\u0000l\u0000y\u0000 \u0000c\u0000l\u0000o\u0000s\u0000e\u0000d\u0000 \u0000b\u0000y\u0000 \u0000t\u0000h\u0000e\u0000 \u0000r\u0000e\u0000m\u0000o\u0000t\u0000e\u0000 \u0000h\u0000o\u0000s\u0000t\u0000.\u0000 \u0000\r\u0000\n\u0000E\u0000r\u0000r\u0000o\u0000r\u0000 \u0000c\u0000o\u0000d\u0000e\u0000:\u0000 \u0000W\u0000s\u0000l\u0000/\u0000S\u0000e\u0000r\u0000v\u0000i\u0000c\u0000e\u0000/\u00000\u0000x\u00008\u00000\u00000\u00007\u00002\u00007\u00004\u00006\u0000\r\u0000\n\u0000",
+        "stdout": ""
+      },
+      "mtime_utc": "2026-12-26T06:21:44Z",
+      "path": "probes/T-RUAN-0095/commit-receipt-95-retry3.json"
+    },
+    {
+      "bytes": 3447,
+      "digest": "blake3:45a81dec74838ca6a493e8b43480c5a50c27766f6d24a34f4f9cf1aa03fb354d",
+      "exists": true,
+      "json": {
+        "add": {
+          "exit": 0,
+          "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+        },
+        "author": "Ruan",
+        "author_email": "ruan@family",
+        "author_row": "",
+        "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:2d70affe9a0819e40474ec557fe6188b6c4940dc26d4a33d02eaa18a5fd0eeed|T-RUAN-0095 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+        "code": "commit-carried",
+        "commit": {
+          "exit": 0,
+          "stdout": "[ruan/t-ruan-0057-llvm-install fbbf3a3] T-RUAN-0095 correct the swap runbook for a regular live file\n 28 files changed, 1839 insertions(+), 4 deletions(-)\n create mode 100644 evidence/authority/T-RUAN-0095/anomaly-row-2026-12-26-t94-commit.jsonl\n create mode 100644 evidence/authority/T-RUAN-0095/backups-shape-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/checkin-marlowe-raw.json\n create mode 100644 evidence/authority/T-RUAN-0095/checkin-marlowe.json\n create mode 100644 evidence/authority/T-RUAN-0095/checkin-oriel-raw.json\n create mode 100644 evidence/authority/T-RUAN-0095/checkin-oriel.json\n create mode 100644 evidence/authority/T-RUAN-0095/debian-carrier-receipt-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/door-install-usage-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/door-route-check-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/inspect_backups_t95.py\n create mode 100644 evidence/authority/T-RUAN-0095/inspect_live_t95.py\n create mode 100644 evidence/authority/T-RUAN-0095/live-door-remove-probe-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/live-door-swap-probe-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/live-door-swap-runbook-staged.md\n create mode 100644 evidence/authority/T-RUAN-0095/live-shape-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/pre-check-candidate-hash-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/pre-check-candidate-help-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/pre-check-candidate-selftest-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/pre-check-candidate-selftest-t95.log\n create mode 100644 evidence/authority/T-RUAN-0095/pre-check-live-door-t95.txt\n create mode 100644 evidence/authority/T-RUAN-0095/pre-check-live-marker-t95.txt\n create mode 100644 evidence/authority/T-RUAN-0095/pre-check-programs-raw-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/pre-check-registered-candidate-t95.json\n create mode 100644 evidence/authority/T-RUAN-0095/t90-rollback-row-receipt-t95.json\n create mode 100644 probes/T-RUAN-0095/gate-stage/T-RUAN-0095.md\n create mode 100644 tickets/T-RUAN-0095.md",
+          "stdout_digest": "blake3:8bc63fb8ccb8ae2bd988794db03c630d8c0dbc6afd994385055fe850e3c2c49c"
+        },
+        "head": "fbbf3a3f1dacc0f79af318fc18e6ac5199f25abf",
+        "held": true,
+        "message_digest": "blake3:2d70affe9a0819e40474ec557fe6188b6c4940dc26d4a33d02eaa18a5fd0eeed",
+        "refusal": null,
+        "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+        "signers": 2,
+        "staged": 28,
+        "ticket": "T-RUAN-0095 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+        "verified": "207e02167b948da933ebd47604e0cde7e81c2e2640be55f03b610b1b206ac502 signed by 2 distinct keys"
+      },
+      "mtime_utc": "2026-12-26T06:22:16Z",
+      "path": "probes/T-RUAN-0095/commit-receipt-95-retry4.json"
+    },
+    {
+      "bytes": 979,
+      "digest": "blake3:b7c7bc2ec337ccc42a3c83e88dc0b0676630daf33e5ebbfe24eca23c067ca7ad",
+      "exists": true,
+      "json": {
+        "code": "git-commit-failed",
+        "detail": "fatal: Out of memory, malloc failed (tried to allocate 1048576 bytes) }   \"sample\": []",
+        "exit": 128,
+        "held": false,
+        "refusal": "git-commit-failed",
+        "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install",
+        "staged": 22,
+        "stderr": "prose-checker-common: F:/Documents/systems_orchestration_manager/.git\nprose-checker-script: /mnt/f/Documents/systems_orchestration_manager/tools/prose_check.py\n{\n  \"pin\": \"3de8be73c521526792cc28bd4ebb726b8dbbe13e\",\n  \"gate\": \"/mnt/f/Documents/prose-fundamentals/tools/family_prose_gate.py\",\n  \"sha256\": \"9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921\",\n  \"prose_files\": 5,\n  \"prose_strings\": 2421,\n  \"unreadable\": [],\n  \"findings\": 0,\n  \"state\": \"pass\",\n  \"sample\": []\n}\nfatal: Out of memory, malloc failed (tried to allocate 1048576 bytes)\n",
+        "stdout": "[ruan/t-ruan-0057-llvm-install "
+      },
+      "mtime_utc": "2026-12-26T05:43:32Z",
+      "path": "probes/T-RUAN-0094/commit-receipt-94.json"
+    },
+    {
+      "bytes": 832,
+      "digest": "blake3:3517596e6f2cab6d524a7b8237bdccbb883e8d80c49ac8dfcafd7a37b52d8eca",
+      "exists": true,
+      "json": {
+        "author": "Ruan",
+        "author_email": "ruan@family",
+        "commit_created": true,
+        "door_commit_detail": "out of memory while git printed its result after the prose check passed",
+        "door_commit_exit": 1,
+        "door_commit_receipt": "probes/T-RUAN-0094/commit-receipt-94.json",
+        "door_commit_refusal": "git-commit-failed",
+        "door_prose_check_findings": 0,
+        "door_prose_check_state": "pass",
+        "files_changed": 22,
+        "head": "e0560662fabdd70a672dc0c7b3b05e480e6e496a",
+        "held": true,
+        "message_digest": "blake3:2c2663f51fedd3362dace391f6cfa964f9686dbbaa2660e104880b74cd378c78",
+        "parent": "de1c55b006ce5a332154c5631806730e6e963a72",
+        "push_held": true,
+        "push_receipt": "probes/T-RUAN-0094/push-receipt-94.json",
+        "remote_head": "e0560662fabdd70a672dc0c7b3b05e480e6e496a",
+        "ticket": "T-RUAN-0094",
+        "worktree_clean": true
+      },
+      "mtime_utc": "2026-12-26T05:44:51Z",
+      "path": "probes/T-RUAN-0094/commit-verification-t94.json"
+    },
+    {
+      "bytes": 746,
+      "digest": "blake3:67cd7e4e8aa84fb4eafd85da9a68831d5b6673f0b28e3d69d2f5d78ce5dd595b",
+      "exists": true,
+      "json": {
+        "branch": "ruan/t-ruan-0057-llvm-install",
+        "head": "e0560662fabdd70a672dc0c7b3b05e480e6e496a",
+        "held": true,
+        "refspec": "ruan/t-ruan-0057-llvm-install:ruan/t-ruan-0057-llvm-install",
+        "refusal": null,
+        "remote": "origin",
+        "stderr": "To https://github.com/alacripose/systems_orchestration_manager.git\n   de1c55b..e056066  ruan/t-ruan-0057-llvm-install -> ruan/t-ruan-0057-llvm-install\n",
+        "stdout": "",
+        "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+        "ticket": "T-RUAN-0094 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+        "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install"
+      },
+      "mtime_utc": "2026-12-26T05:44:23Z",
+      "path": "probes/T-RUAN-0094/push-receipt-94.json"
+    }
+  ],
+  "ticket": "T-RUAN-0096"
+}

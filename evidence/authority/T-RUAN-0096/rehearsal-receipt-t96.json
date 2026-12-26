@@ -1,0 +1,282 @@
+{
+  "candidate_before": {
+    "bytes": 7539200,
+    "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "is_regular_file": true,
+    "is_symlink": false
+  },
+  "forward": {
+    "forward_candidate_proof": {
+      "copy_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "equal": true,
+      "source_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f"
+    },
+    "forward_copy_candidate": {
+      "bytes": 7539200,
+      "destination": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/forward/devkit-example.exe.candidate",
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "shape": {
+        "bytes": 7539200,
+        "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "source": "/mnt/f/agent_god_build/targets/office/release/devkit-example.exe"
+    },
+    "forward_copy_live": {
+      "bytes": 7217664,
+      "destination": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/forward/devkit-example.exe",
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "shape": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "source": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+    },
+    "forward_keep_prepared_rollback": {
+      "bytes": 7217664,
+      "destination": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/forward/devkit-example.exe.rollback-d96e3afe",
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "shape": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "source": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/forward/devkit-example.exe"
+    },
+    "forward_move": {
+      "command": [
+        "mv",
+        "-Tf",
+        "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/forward/devkit-example.exe.candidate",
+        "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/forward/devkit-example.exe"
+      ],
+      "elapsed_ms": 15.562,
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "forward_prepared_proof": {
+      "copy_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "equal": true,
+      "recorded_live_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372"
+    },
+    "forward_result": {
+      "candidate_path_absent": true,
+      "digest_equals_candidate": true,
+      "live_path_after": {
+        "bytes": 7539200,
+        "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "prepared_rollback_after": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "shape_regular_not_symlink": true
+    },
+    "rollback_r1": {
+      "action": "blake3 digest proof over the prepared rollback copy",
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "digest_equals_live": true,
+      "elapsed_ms": 39.574,
+      "exit": 0,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/forward/devkit-example.exe.rollback-d96e3afe"
+    },
+    "rollback_r2": {
+      "command": [
+        "mv",
+        "-Tf",
+        "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/forward/devkit-example.exe.rollback-d96e3afe",
+        "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/forward/devkit-example.exe"
+      ],
+      "elapsed_ms": 14.866,
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "rollback_result": {
+      "bytes_equal_live": true,
+      "digest_equals_live": true,
+      "live_path_after": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "prepared_path_absent": true,
+      "shape_regular_not_symlink": true,
+      "total_elapsed_ms": 54.44
+    }
+  },
+  "held": true,
+  "live_after": {
+    "bytes": 7217664,
+    "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "is_regular_file": true,
+    "is_symlink": false
+  },
+  "live_before": {
+    "bytes": 7217664,
+    "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "is_regular_file": true,
+    "is_symlink": false
+  },
+  "live_unchanged": true,
+  "marker_after": {
+    "bytes": 816,
+    "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943"
+  },
+  "marker_before": {
+    "bytes": 816,
+    "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943"
+  },
+  "marker_unchanged": true,
+  "previous_after": {
+    "bytes": 7207936,
+    "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+    "is_regular_file": true,
+    "is_symlink": false
+  },
+  "previous_before": {
+    "bytes": 7207936,
+    "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+    "is_regular_file": true,
+    "is_symlink": false
+  },
+  "previous_unchanged": true,
+  "rehearsal_root": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal",
+  "stale": {
+    "stale_after_forward": {
+      "digest_equals_candidate": true,
+      "kept_digest_equals_recorded_previous": true,
+      "kept_older_door": {
+        "bytes": 7207936,
+        "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "kept_older_door_exists": true,
+      "live_path_after": {
+        "bytes": 7539200,
+        "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "prepared_digest_equals_live": true,
+      "prepared_rollback_after": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "previous_name_exists_after": false,
+      "shape_regular_not_symlink": true
+    },
+    "stale_before_remove": {
+      "previous": {
+        "bytes": 7207936,
+        "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "previous_exists": true
+    },
+    "stale_copy_candidate": {
+      "bytes": 7539200,
+      "destination": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/stale/devkit-example.exe.candidate",
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "shape": {
+        "bytes": 7539200,
+        "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "source": "/mnt/f/agent_god_build/targets/office/release/devkit-example.exe"
+    },
+    "stale_copy_live": {
+      "bytes": 7217664,
+      "destination": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/stale/devkit-example.exe",
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "shape": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "source": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+    },
+    "stale_copy_older_door_to_kept": {
+      "bytes": 7207936,
+      "destination": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/stale/kept-previous-old-door",
+      "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+      "shape": {
+        "bytes": 7207936,
+        "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "source": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous"
+    },
+    "stale_copy_older_door_to_previous_name": {
+      "bytes": 7207936,
+      "destination": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/stale/devkit-example.exe.previous",
+      "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+      "shape": {
+        "bytes": 7207936,
+        "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "source": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe.previous"
+    },
+    "stale_forward_move": {
+      "command": [
+        "mv",
+        "-Tf",
+        "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/stale/devkit-example.exe.candidate",
+        "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/stale/devkit-example.exe"
+      ],
+      "elapsed_ms": 15.163,
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "stale_keep_prepared_rollback": {
+      "bytes": 7217664,
+      "destination": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/stale/devkit-example.exe.rollback-d96e3afe",
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "shape": {
+        "bytes": 7217664,
+        "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+        "is_regular_file": true,
+        "is_symlink": false
+      },
+      "source": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/stale/devkit-example.exe"
+    },
+    "stale_prepared_proof": {
+      "copy_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "equal": true,
+      "recorded_live_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372"
+    },
+    "stale_remove": {
+      "command": [
+        "rm",
+        "--",
+        "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearsal/stale/devkit-example.exe.previous"
+      ],
+      "elapsed_ms": 9.945,
+      "exit": 0,
+      "previous_exists_after": false,
+      "stderr": "",
+      "stdout": ""
+    }
+  },
+  "ticket": "T-RUAN-0096"
+}
