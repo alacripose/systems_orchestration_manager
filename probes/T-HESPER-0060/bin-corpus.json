@@ -1,0 +1,10 @@
+{
+  "bytes": 243200,
+  "detail": "the file is not valid UTF-8; use --encoding base64",
+  "digest": "blake3:3d72d222a915d415895ec63cc3d7b0bf77210c9d264c34a7dca32a7d7ecb6d96",
+  "encoding": "utf8",
+  "held": false,
+  "honest_route": "--encoding base64",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-corpus.exe",
+  "refusal": "read-binary-refused"
+}

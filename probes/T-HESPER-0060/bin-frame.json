@@ -1,0 +1,10 @@
+{
+  "bytes": 312832,
+  "detail": "the file is not valid UTF-8; use --encoding base64",
+  "digest": "blake3:cb5ee32f6bb5d83cab0340d99343362e15e0196c2a36af85fbbf0c3b05a22605",
+  "encoding": "utf8",
+  "held": false,
+  "honest_route": "--encoding base64",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-frame.exe",
+  "refusal": "read-binary-refused"
+}

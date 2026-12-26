@@ -1,0 +1,10 @@
+{
+  "bytes": 257024,
+  "detail": "the file is not valid UTF-8; use --encoding base64",
+  "digest": "blake3:f5796a46ff12d9a855f47411fbecf3050f6df897aee6a2eee401468e9e95f440",
+  "encoding": "utf8",
+  "held": false,
+  "honest_route": "--encoding base64",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-perception.exe",
+  "refusal": "read-binary-refused"
+}
