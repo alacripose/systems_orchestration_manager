@@ -1,0 +1,27 @@
+{
+  "held": true,
+  "items": {
+    "live_door": {
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "expected": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "match": true,
+      "path": "probes/T-RUAN-0098/live-door-after-t98.txt",
+      "unchanged": true
+    },
+    "live_marker": {
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "expected": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "match": true,
+      "path": "probes/T-RUAN-0098/live-marker-after-t98.txt",
+      "unchanged": true
+    },
+    "live_previous": {
+      "digest": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+      "expected": "blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59",
+      "match": true,
+      "path": "probes/T-RUAN-0098/live-previous-after-t98.txt",
+      "unchanged": true
+    }
+  },
+  "ticket": "T-RUAN-0098"
+}

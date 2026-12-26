@@ -1,0 +1,15 @@
+{
+  "detail": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)",
+  "exact_refusal_text": "192.168.0.2:8842: No connection could be made because the target machine actively refused it. (os error 10061)",
+  "exit_code": 1,
+  "from": "ruan",
+  "held": false,
+  "raw_digest": "blake3:559a1aef8815cef78afa4a1e57251589f681da53ad1188c94fccdeed666c625f",
+  "raw_receipt": "probes/T-RUAN-0098/checkin-oriel-raw-t98.json",
+  "recorded": true,
+  "refusal": "lifestream-not-answering",
+  "retry": "none",
+  "ticket": "T-RUAN-0098",
+  "time_utc": "2026-12-26T07:17:02Z",
+  "to": "Oriel"
+}

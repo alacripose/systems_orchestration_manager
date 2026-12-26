@@ -1,0 +1,10 @@
+{
+  "attempt_count": 2,
+  "bytes": 1672,
+  "crlf": 0,
+  "digest": "blake3:1a5cb5c85381c0b4a15b2b9bc58df5567d5dc47c89e3b37e03b0ddbe43026fbc",
+  "path": "probes/T-RUAN-0098/addendum-setup-path-mistakes-t98.jsonl",
+  "rows": 1,
+  "ticket": "T-RUAN-0098",
+  "valid_json": true
+}
