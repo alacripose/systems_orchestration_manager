@@ -1,0 +1,14 @@
+{
+  "declared": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "exit": 2,
+  "held": false,
+  "program": "candidate-devkit-example.exe",
+  "refusal": "run-failed",
+  "resolved_program": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "state": "failed",
+  "stderr": "error: unknown subcommand: `frobnicate`\n",
+  "stderr_digest": "blake3:a0bcbfa0350ce7fe8a52a4b698433ba75e83f6d4ac795b6c387f00901836e852",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0093 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

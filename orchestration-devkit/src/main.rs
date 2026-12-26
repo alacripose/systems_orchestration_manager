@@ -396,7 +396,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 75] = ["oracle", 
+      const ARM_NAMES: [&str; 76] = ["oracle", 
     "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "doctor", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "install", "issue", "issue-comment", "issue-comment-check", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
@@ -404,6 +404,7 @@ pub(crate) fn utc_now_iso() -> String {
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "swap", "ticket", "verify", "window", "worktree",
     "write",
+    "help",
 ];
 
 // A check that can be skipped is a check that will be skipped, so the disagreement is a compile error. The const
@@ -489,7 +490,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 75] = ["oracle", 
+      const VERBS: [&str; 76] = ["oracle", 
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -521,6 +522,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "doctor",
     "swap",
     "scope",
+    "help",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -534,6 +536,36 @@ fn refuse_unknown_subcommand(word: Option<&str>) -> ! {
     eprintln!("REFUSED unknown-subcommand: {said}; the subcommands are: {}", VERBS.join(", "));
     eprintln!("  the window is `devkit-example window --interactive`, and nothing else opens it");
     std::process::exit(1);
+}
+
+/// Print one usage line and the subcommand list a person can read.
+fn print_usage(word: Option<&str>) -> ! {
+    match word {
+        Some(name) => println!("Usage: devkit-example {name} [options]"),
+        None => println!("Usage: devkit-example <subcommand> [options]"),
+    }
+    println!("Subcommands: {}", VERBS.join(", "));
+    std::process::exit(0);
+}
+
+/// Answer a help request before the flag rule, the marker gate or any dispatch runs.
+fn help_request(args: &[String]) -> Option<Option<&str>> {
+    if let Some(last) = args.last() {
+        if last == "-h" || last == "--help" {
+            return Some(None);
+        }
+    }
+    match args.first().map(String::as_str) {
+        Some("help") => match args.get(1) {
+            None => Some(None),
+            Some(word) if VERBS.contains(&word.as_str()) => Some(Some(word.as_str())),
+            Some(word) => {
+                eprintln!("error: unknown subcommand: `{word}`");
+                std::process::exit(2);
+            }
+        },
+        _ => None,
+    }
 }
 
 /// The window-door rows for `selftest`: one source scan and three real runs of this binary.
@@ -1090,6 +1122,10 @@ fn main() {
     // **An unknown word is not an act.** The marker gate refuses a stale door before any act is dispatched.
     // A word this binary does not answer is not an act, so its refusal is `unknown-subcommand` and it comes
     // before the gate. Otherwise a stale marker renames the refusal and the unknown word goes unmeasured.
+    if let Some(word) = help_request(&args) {
+        print_usage(word);
+    }
+
     match args.first().map(String::as_str) {
         Some(word) if !VERBS.contains(&word) => refuse_unknown_subcommand(Some(word)),
         None => refuse_unknown_subcommand(None),
@@ -4205,6 +4241,8 @@ fn main() {
                 std::process::exit(2);
             }
         }
+        // A help request is answered before this dispatch; this arm keeps the name list honest.
+        Some("help") => print_usage(None),
         // An unknown word is refused by name and never falls through to the window. The match has no `_` arm.
         other => refuse_unknown_subcommand(other),
     }

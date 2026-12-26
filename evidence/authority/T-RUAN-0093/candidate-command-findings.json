@@ -1,0 +1,132 @@
+{
+  "ticket": "T-RUAN-0093",
+  "candidate_path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
+  "candidate_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "candidate_bytes": 7539200,
+  "note": "These are findings about the candidate, not held selftest rows.",
+  "commands": [
+    {
+      "name": "help flag",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 -- --help",
+      "exit": 0,
+      "held": true,
+      "refusal": null,
+      "stdout_bytes": 741,
+      "stdout_digest": "blake3:982fb80e4a4492caf60a87b97fa631264973713ff9bff2d461ed273b3f79080f",
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "stdout_first_line": "Usage: devkit-example <subcommand> [options]",
+      "evidence": "probes/T-RUAN-0093/candidate-help-full.json"
+    },
+    {
+      "name": "short help flag",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 -- -h",
+      "exit": 0,
+      "held": true,
+      "refusal": null,
+      "stdout_bytes": 741,
+      "stdout_digest": "blake3:982fb80e4a4492caf60a87b97fa631264973713ff9bff2d461ed273b3f79080f",
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "stdout_first_line": "Usage: devkit-example <subcommand> [options]",
+      "evidence": "probes/T-RUAN-0093/candidate-h-short-full.json"
+    },
+    {
+      "name": "help verb",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 -- help",
+      "exit": 0,
+      "held": true,
+      "refusal": null,
+      "stdout_bytes": 741,
+      "stdout_digest": "blake3:982fb80e4a4492caf60a87b97fa631264973713ff9bff2d461ed273b3f79080f",
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "stdout_first_line": "Usage: devkit-example <subcommand> [options]",
+      "evidence": "probes/T-RUAN-0093/candidate-help-verb-full.json"
+    },
+    {
+      "name": "help for subcommand",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 -- help hash",
+      "exit": 0,
+      "held": true,
+      "refusal": null,
+      "stdout_bytes": 733,
+      "stdout_digest": "blake3:439c3654c8ce19e486e5c9348a054ab132499151f9b3c765da03412c3b5574b5",
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "stdout_first_line": "Usage: devkit-example hash [options]",
+      "evidence": "probes/T-RUAN-0093/candidate-help-hash-full.json"
+    },
+    {
+      "name": "help flag after subcommand",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 -- hash --help",
+      "exit": 0,
+      "held": true,
+      "refusal": null,
+      "stdout_bytes": 741,
+      "stdout_digest": "blake3:982fb80e4a4492caf60a87b97fa631264973713ff9bff2d461ed273b3f79080f",
+      "stderr_bytes": 0,
+      "stderr_empty": true,
+      "stdout_first_line": "Usage: devkit-example <subcommand> [options]",
+      "evidence": "probes/T-RUAN-0093/candidate-hash-help-full.json"
+    },
+    {
+      "name": "help for unknown subcommand",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 -- help frobnicate",
+      "exit": 2,
+      "held": false,
+      "refusal": "run-failed",
+      "stdout_bytes": 0,
+      "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "stderr_digest": "blake3:a0bcbfa0350ce7fe8a52a4b698433ba75e83f6d4ac795b6c387f00901836e852",
+      "stderr_first_line": "error: unknown subcommand: `frobnicate`",
+      "evidence": "probes/T-RUAN-0093/candidate-help-unknown-full.json"
+    },
+    {
+      "name": "hash check",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 -- hash AGENTS.md",
+      "exit": 0,
+      "held": true,
+      "refusal": null,
+      "stdout": "blake3:f61f1c47f71af7445715680ba60b54b53ad944e6f89183e39ee2974cf9630756",
+      "stdout_digest": "blake3:5c45898dfa9013471d4085c73f16924060c0835c51f0078cef43b84f02abb305",
+      "stderr_bytes": 0,
+      "evidence": "probes/T-RUAN-0093/candidate-hash-full.json"
+    },
+    {
+      "name": "unknown subcommand",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 -- frobnicate",
+      "exit": 1,
+      "held": false,
+      "refusal": "run-failed",
+      "stdout_bytes": 0,
+      "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "stderr_digest": "blake3:18da61ede243f4962da0ca18922fe136038981976fac58827068734a3c996a12",
+      "stderr_first_line": "REFUSED unknown-subcommand: `frobnicate` is not a subcommand; the subcommands are: ...",
+      "evidence": "probes/T-RUAN-0093/candidate-unknown-full.json"
+    },
+    {
+      "name": "fresh selftest with DEVKIT_ROOT",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 --env DEVKIT_ROOT=F:/Documents/systems_orchestration_manager --capture-to probes/T-RUAN-0093/candidate-selftest-devkitroot.log -- selftest",
+      "exit": 0,
+      "held": true,
+      "refusal": null,
+      "stdout_bytes": 44479,
+      "stdout_digest": "blake3:9774e94eb56d3de040741b0de680f93a028186ba382573c1fb07f17529b7618b",
+      "summary": "346/346 held",
+      "evidence": "probes/T-RUAN-0093/candidate-selftest-devkitroot.log"
+    }
+  ],
+  "precondition_findings": [
+    {
+      "name": "candidate help before program refresh",
+      "route": "run --program candidate-devkit-example.exe --ticket T-RUAN-0093 -- --help",
+      "exit": 1,
+      "held": false,
+      "refusal": "program-digest-mismatch",
+      "detail": "old registered digest blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d, new candidate digest blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "resolution": "program-refresh with ticket and proof updated the registered digest",
+      "evidence": "probes/T-RUAN-0093/program-refresh-receipt.json"
+    }
+  ]
+}
