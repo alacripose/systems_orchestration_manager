@@ -1,5 +1,7 @@
 # T-RUAN-0101: live execution ticket
 
+**Accepted head:** `26899c4a82ecbeb6dd983e46566ae7a7e26c6739`.
+
 **Run line:** This ticket runs only on Ala's one word. The page keeps its hard stop before step 5 until she gives it.
 
 ## One: what this ticket is
