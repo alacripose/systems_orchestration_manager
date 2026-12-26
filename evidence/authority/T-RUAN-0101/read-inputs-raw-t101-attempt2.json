@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 1,
+  "held": false,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0101\\read_t101_inputs.py|blake3:0121309f0a34350c7ed1493d790f514257c79e3efe462ded6e3c859220be2b93|T-RUAN-0101 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0101\\\\read_t101_inputs.py|blake3:0121309f0a34350c7ed1493d790f514257c79e3efe462ded6e3c859220be2b93|T-RUAN-0101 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"faf6ce04d78691b04140545d8eb09003c35363c7b6d4c3a87d393c4c8384f7ac\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"5b6af0a0d5aa159fecbb91cafe8eeb462123aac243b36c45f17aaa8a9aa957babcbfdddcc05ea0ebe7ce9208a31b95cc3088ceb65fd73d38ce47b42dce9efd03\",\n    \"06dfea0d8ea1b3a65760cec8f4ee35537d3cd171a71c4e5ca51fa9aafd955a600d8cf80150ed0f45403bcec4a6fb15377543d4a7aa8886045c849ac0ea42680b\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "faf6ce04d78691b04140545d8eb09003c35363c7b6d4c3a87d393c4c8384f7ac signed by 2 distinct keys"
+  },
+  "refusal": "script-failed",
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0101\\read_t101_inputs.py",
+  "script_digest": "blake3:0121309f0a34350c7ed1493d790f514257c79e3efe462ded6e3c859220be2b93",
+  "seconds": 0.343,
+  "state": "failed",
+  "stderr": "Traceback (most recent call last):\n  File \"/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0101/read_t101_inputs.py\", line 66, in <module>\n    check = subprocess.run(\n        [str(candidate), \"drift\", \"--check\", \"--path\", str(live_marker), \"--ticket\", ticket],\n    ...<2 lines>...\n        cwd=str(base),\n    )\n  File \"/usr/lib/python3.13/subprocess.py\", line 554, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1039, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1972, in _execute_child\n    raise child_exception_type(errno_num, err_msg, err_filename)\nOSError: [Errno 8] Exec format error: '/mnt/f/agent_god_build/targets/office/release/devkit-example.exe'\n",
+  "stderr_digest": "blake3:6ded0e084c071c49f53b58ca6e1f85e5003e338986a61a8f423abff9b9b1ef75",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0101 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

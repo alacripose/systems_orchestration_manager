@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 1,
+  "held": false,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0101\\read_t101_inputs.py|blake3:5bfdc2d7dd8885a1d1c576ff7c0e5ec3a2e1fb0890dfbef29f69938bea086fdb|T-RUAN-0101 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0101\\\\read_t101_inputs.py|blake3:5bfdc2d7dd8885a1d1c576ff7c0e5ec3a2e1fb0890dfbef29f69938bea086fdb|T-RUAN-0101 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"13e01afaad0ddfb97ddd70b5985ad1568c38fa3915be85999724f239b871ed48\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"ecbdb1a9b2cecfb41f0b3747a8fb7b3577e3fc9aa1eacf69c4c60422fee6198601b0d1f779a811cea226582c56ef054b42df3881f01b292a520ae8128743860e\",\n    \"86444b4a360f722592e311ac473bda1dfb7b8322720d57d0b0992f56d96eb2e21f3f5593949c638f2c6fc001e47b0feeb652cc93cf6276986e9aac047d33ae0b\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "13e01afaad0ddfb97ddd70b5985ad1568c38fa3915be85999724f239b871ed48 signed by 2 distinct keys"
+  },
+  "refusal": "script-failed",
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0101\\read_t101_inputs.py",
+  "script_digest": "blake3:5bfdc2d7dd8885a1d1c576ff7c0e5ec3a2e1fb0890dfbef29f69938bea086fdb",
+  "seconds": 0.288,
+  "state": "failed",
+  "stderr": "Traceback (most recent call last):\n  File \"/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0101/read_t101_inputs.py\", line 65, in <module>\n    check = subprocess.run(\n        [str(candidate), \"drift\", \"--check\", \"--path\", str(live_marker), \"--ticket\", ticket],\n        capture_output=True,\n        text=True,\n    )\n  File \"/usr/lib/python3.13/subprocess.py\", line 554, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1039, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1857, in _execute_child\n    self._posix_spawn(args, executable, env, restore_signals, close_fds,\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                      p2cread, p2cwrite,\n                      ^^^^^^^^^^^^^^^^^^\n                      c2pread, c2pwrite,\n                      ^^^^^^^^^^^^^^^^^^\n                      errread, errwrite)\n                      ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1801, in _posix_spawn\n    self.pid = os.posix_spawn(executable, args, env, **kwargs)\n               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: 'F:/agent_god_build/targets/office/release/devkit-example.exe'\n",
+  "stderr_digest": "blake3:b2e3cc47724b504994ffb784ea084499bef609d9d775ecddc2d402a29d6ce053",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0101 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
