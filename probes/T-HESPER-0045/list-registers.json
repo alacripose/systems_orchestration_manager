@@ -1,0 +1,20 @@
+{
+  "count": 2,
+  "digest": "blake3:ef92f83a91b8f36e4deadd6656ada0a3c59bafd4062c2aa9e6996ad4472c86c6",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "legacy-civilians-documentation"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "skills-inventory"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\registers",
+  "refusal": null,
+  "ticket": "T-HESPER-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
