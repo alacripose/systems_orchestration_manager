@@ -1,0 +1,1725 @@
+{
+  "count": 343,
+  "digest": "blake3:03335bc9bf099130a8cd9de3396a7b6521532aaf49cfbc78c0c11d4a42b72522",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "agent-language-read.err"
+    },
+    {
+      "bytes": 3446,
+      "dir": false,
+      "name": "agent-language-read.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "authority-fixed-write.err"
+    },
+    {
+      "bytes": 1964,
+      "dir": false,
+      "name": "authority-fixed-write.json"
+    },
+    {
+      "bytes": 5415,
+      "dir": false,
+      "name": "authority-fixed.jsonl"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "authority-record.err"
+    },
+    {
+      "bytes": 576,
+      "dir": false,
+      "name": "authority-record.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "build-compile-tree.err"
+    },
+    {
+      "bytes": 1183,
+      "dir": false,
+      "name": "build-compile-tree.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "build-load-tree.err"
+    },
+    {
+      "bytes": 765,
+      "dir": false,
+      "name": "build-load-tree.json"
+    },
+    {
+      "bytes": 27678,
+      "dir": false,
+      "name": "cases.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "checkin-marlowe.err"
+    },
+    {
+      "bytes": 212,
+      "dir": false,
+      "name": "checkin-marlowe.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "checkin-oriel.err"
+    },
+    {
+      "bytes": 212,
+      "dir": false,
+      "name": "checkin-oriel.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "checkin2-marlowe.err"
+    },
+    {
+      "bytes": 212,
+      "dir": false,
+      "name": "checkin2-marlowe.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "checkin2-oriel.err"
+    },
+    {
+      "bytes": 212,
+      "dir": false,
+      "name": "checkin2-oriel.json"
+    },
+    {
+      "bytes": 169,
+      "dir": false,
+      "name": "claim-debian-run.txt"
+    },
+    {
+      "bytes": 279,
+      "dir": false,
+      "name": "claim-script.txt"
+    },
+    {
+      "bytes": 299,
+      "dir": false,
+      "name": "claim-write.txt"
+    },
+    {
+      "bytes": 3809,
+      "dir": false,
+      "name": "code-stage-list.json"
+    },
+    {
+      "bytes": 262,
+      "dir": false,
+      "name": "commit-claim.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "commit-code.err"
+    },
+    {
+      "bytes": 6243,
+      "dir": false,
+      "name": "commit-code.json"
+    },
+    {
+      "bytes": 776,
+      "dir": false,
+      "name": "commit-msg.txt"
+    },
+    {
+      "bytes": 5716,
+      "dir": false,
+      "name": "compare-cases.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "contract-read.err"
+    },
+    {
+      "bytes": 89672,
+      "dir": false,
+      "name": "contract-read.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "debian-read-os-release.err"
+    },
+    {
+      "bytes": 151,
+      "dir": false,
+      "name": "debian-read-os-release.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "debian-run-java.err"
+    },
+    {
+      "bytes": 870,
+      "dir": false,
+      "name": "debian-run-java.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "debian-run-true.err"
+    },
+    {
+      "bytes": 837,
+      "dir": false,
+      "name": "debian-run-true.json"
+    },
+    {
+      "bytes": 27678,
+      "dir": false,
+      "name": "deliberate-cases.json"
+    },
+    {
+      "bytes": 1314,
+      "dir": false,
+      "name": "deliberate-deliberate-vs-oracle.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "deliberate-out"
+    },
+    {
+      "bytes": 4245,
+      "dir": false,
+      "name": "door.js"
+    },
+    {
+      "bytes": 272,
+      "dir": false,
+      "name": "final-head.json"
+    },
+    {
+      "bytes": 1222,
+      "dir": false,
+      "name": "fix-authority.js"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "free-space-after.err"
+    },
+    {
+      "bytes": 2223,
+      "dir": false,
+      "name": "free-space-after.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "free-space-before.err"
+    },
+    {
+      "bytes": 2844,
+      "dir": false,
+      "name": "free-space-before.json"
+    },
+    {
+      "bytes": 332,
+      "dir": false,
+      "name": "free-space.py"
+    },
+    {
+      "bytes": 8581,
+      "dir": false,
+      "name": "gen-cases.js"
+    },
+    {
+      "bytes": 368,
+      "dir": false,
+      "name": "git-sparse.py"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "intermediate"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "list-residents-root.err"
+    },
+    {
+      "bytes": 1382,
+      "dir": false,
+      "name": "list-residents-root.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "list-residents-src.err"
+    },
+    {
+      "bytes": 1352,
+      "dir": false,
+      "name": "list-residents-src.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "list-run-residents.err"
+    },
+    {
+      "bytes": 122,
+      "dir": false,
+      "name": "list-run-residents.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "list-run.err"
+    },
+    {
+      "bytes": 111,
+      "dir": false,
+      "name": "list-run.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "list-vec3.err"
+    },
+    {
+      "bytes": 1098,
+      "dir": false,
+      "name": "list-vec3.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "list-world-ensouled.err"
+    },
+    {
+      "bytes": 128,
+      "dir": false,
+      "name": "list-world-ensouled.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-authority-fixed-write.json.err"
+    },
+    {
+      "bytes": 2027,
+      "dir": false,
+      "name": "mirror-authority-fixed-write.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-build-compile-tree.json.err"
+    },
+    {
+      "bytes": 2018,
+      "dir": false,
+      "name": "mirror-build-compile-tree.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-build-load-tree.json.err"
+    },
+    {
+      "bytes": 2008,
+      "dir": false,
+      "name": "mirror-build-load-tree.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-cases.json.err"
+    },
+    {
+      "bytes": 1980,
+      "dir": false,
+      "name": "mirror-cases.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-checkin-marlowe.json.err"
+    },
+    {
+      "bytes": 2008,
+      "dir": false,
+      "name": "mirror-checkin-marlowe.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-checkin-oriel.json.err"
+    },
+    {
+      "bytes": 2002,
+      "dir": false,
+      "name": "mirror-checkin-oriel.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-checkin2-marlowe.json.err"
+    },
+    {
+      "bytes": 2011,
+      "dir": false,
+      "name": "mirror-checkin2-marlowe.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-checkin2-oriel.json.err"
+    },
+    {
+      "bytes": 2005,
+      "dir": false,
+      "name": "mirror-checkin2-oriel.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-compare-cases.json.err"
+    },
+    {
+      "bytes": 2003,
+      "dir": false,
+      "name": "mirror-compare-cases.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-debian-read-os-release.json.err"
+    },
+    {
+      "bytes": 2029,
+      "dir": false,
+      "name": "mirror-debian-read-os-release.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-debian-run-java.json.err"
+    },
+    {
+      "bytes": 2008,
+      "dir": false,
+      "name": "mirror-debian-run-java.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-debian-run-true.json.err"
+    },
+    {
+      "bytes": 2008,
+      "dir": false,
+      "name": "mirror-debian-run-true.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-deliberate-cases.json.err"
+    },
+    {
+      "bytes": 2013,
+      "dir": false,
+      "name": "mirror-deliberate-cases.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-deliberate-deliberate-vs-oracle.json.err"
+    },
+    {
+      "bytes": 2057,
+      "dir": false,
+      "name": "mirror-deliberate-deliberate-vs-oracle.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-door.js.err"
+    },
+    {
+      "bytes": 1970,
+      "dir": false,
+      "name": "mirror-door.js.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-fix-authority.js.err"
+    },
+    {
+      "bytes": 1997,
+      "dir": false,
+      "name": "mirror-fix-authority.js.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-free-space-after.json.err"
+    },
+    {
+      "bytes": 2012,
+      "dir": false,
+      "name": "mirror-free-space-after.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-free-space-before.json.err"
+    },
+    {
+      "bytes": 2015,
+      "dir": false,
+      "name": "mirror-free-space-before.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-free-space.py.err"
+    },
+    {
+      "bytes": 1987,
+      "dir": false,
+      "name": "mirror-free-space.py.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-gen-cases.js.err"
+    },
+    {
+      "bytes": 1985,
+      "dir": false,
+      "name": "mirror-gen-cases.js.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-git-sparse.py.err"
+    },
+    {
+      "bytes": 1987,
+      "dir": false,
+      "name": "mirror-git-sparse.py.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-list-run.json.err"
+    },
+    {
+      "bytes": 1987,
+      "dir": false,
+      "name": "mirror-list-run.json.json"
+    },
+    {
+      "bytes": 15842,
+      "dir": false,
+      "name": "mirror-list.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-mirror-list.json.err"
+    },
+    {
+      "bytes": 1998,
+      "dir": false,
+      "name": "mirror-mirror-list.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-oracle-driver.mjs.err"
+    },
+    {
+      "bytes": 2000,
+      "dir": false,
+      "name": "mirror-oracle-driver.mjs.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-oracle-out-oracle-rows.txt.err"
+    },
+    {
+      "bytes": 2026,
+      "dir": false,
+      "name": "mirror-oracle-out-oracle-rows.txt.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-oracle-run.json.err"
+    },
+    {
+      "bytes": 1994,
+      "dir": false,
+      "name": "mirror-oracle-run.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-oracle-wrap.py.err"
+    },
+    {
+      "bytes": 1990,
+      "dir": false,
+      "name": "mirror-oracle-wrap.py.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-port-cases.out.err"
+    },
+    {
+      "bytes": 1990,
+      "dir": false,
+      "name": "mirror-port-cases.out.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-port-deliberate.out.err"
+    },
+    {
+      "bytes": 2005,
+      "dir": false,
+      "name": "mirror-port-deliberate.out.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-port-main.blood.err"
+    },
+    {
+      "bytes": 1995,
+      "dir": false,
+      "name": "mirror-port-main.blood.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-port-package.blood.err"
+    },
+    {
+      "bytes": 2001,
+      "dir": false,
+      "name": "mirror-port-package.blood.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-port-run.json.err"
+    },
+    {
+      "bytes": 1987,
+      "dir": false,
+      "name": "mirror-port-run.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-agents.claim.txt.err"
+    },
+    {
+      "bytes": 2011,
+      "dir": false,
+      "name": "mirror-read-agents.claim.txt.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-agents.json.err"
+    },
+    {
+      "bytes": 1998,
+      "dir": false,
+      "name": "mirror-read-agents.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-agents.proof.json.err"
+    },
+    {
+      "bytes": 2014,
+      "dir": false,
+      "name": "mirror-read-agents.proof.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-authority-old.json.err"
+    },
+    {
+      "bytes": 2018,
+      "dir": false,
+      "name": "mirror-read-authority-old.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-contract.claim.txt.err"
+    },
+    {
+      "bytes": 2017,
+      "dir": false,
+      "name": "mirror-read-contract.claim.txt.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-contract.json.err"
+    },
+    {
+      "bytes": 2004,
+      "dir": false,
+      "name": "mirror-read-contract.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-contract.proof.json.err"
+    },
+    {
+      "bytes": 2020,
+      "dir": false,
+      "name": "mirror-read-contract.proof.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-debian-host.json.err"
+    },
+    {
+      "bytes": 2011,
+      "dir": false,
+      "name": "mirror-read-debian-host.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-domain-snapshot.json.err"
+    },
+    {
+      "bytes": 2025,
+      "dir": false,
+      "name": "mirror-read-domain-snapshot.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-domain.json.err"
+    },
+    {
+      "bytes": 1996,
+      "dir": false,
+      "name": "mirror-read-domain.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-language.claim.txt.err"
+    },
+    {
+      "bytes": 2017,
+      "dir": false,
+      "name": "mirror-read-language.claim.txt.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-language.json.err"
+    },
+    {
+      "bytes": 2003,
+      "dir": false,
+      "name": "mirror-read-language.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-language.proof.json.err"
+    },
+    {
+      "bytes": 2020,
+      "dir": false,
+      "name": "mirror-read-language.proof.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-list.claim.txt.err"
+    },
+    {
+      "bytes": 2005,
+      "dir": false,
+      "name": "mirror-read-list.claim.txt.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-list.json.err"
+    },
+    {
+      "bytes": 1991,
+      "dir": false,
+      "name": "mirror-read-list.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-list.proof.json.err"
+    },
+    {
+      "bytes": 2008,
+      "dir": false,
+      "name": "mirror-read-list.proof.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-observation.claim.txt.err"
+    },
+    {
+      "bytes": 2026,
+      "dir": false,
+      "name": "mirror-read-observation.claim.txt.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-observation.json.err"
+    },
+    {
+      "bytes": 2012,
+      "dir": false,
+      "name": "mirror-read-observation.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-observation.proof.json.err"
+    },
+    {
+      "bytes": 2029,
+      "dir": false,
+      "name": "mirror-read-observation.proof.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-residents-package.json.err"
+    },
+    {
+      "bytes": 2029,
+      "dir": false,
+      "name": "mirror-read-residents-package.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-ticket-open.claim.txt.err"
+    },
+    {
+      "bytes": 2026,
+      "dir": false,
+      "name": "mirror-read-ticket-open.claim.txt.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-ticket-open.json.err"
+    },
+    {
+      "bytes": 2012,
+      "dir": false,
+      "name": "mirror-read-ticket-open.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-ticket-open.proof.json.err"
+    },
+    {
+      "bytes": 2029,
+      "dir": false,
+      "name": "mirror-read-ticket-open.proof.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-vec3-index.json.err"
+    },
+    {
+      "bytes": 2009,
+      "dir": false,
+      "name": "mirror-read-vec3-index.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-vec3-package.json.err"
+    },
+    {
+      "bytes": 2015,
+      "dir": false,
+      "name": "mirror-read-vec3-package.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-read-vec3-wrapper.json.err"
+    },
+    {
+      "bytes": 2014,
+      "dir": false,
+      "name": "mirror-read-vec3-wrapper.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-reads-observation.mjs.err"
+    },
+    {
+      "bytes": 2012,
+      "dir": false,
+      "name": "mirror-reads-observation.mjs.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-scope-list.json.err"
+    },
+    {
+      "bytes": 1993,
+      "dir": false,
+      "name": "mirror-scope-list.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-setup-port.js.err"
+    },
+    {
+      "bytes": 1988,
+      "dir": false,
+      "name": "mirror-setup-port.js.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-setup-sandbox.js.err"
+    },
+    {
+      "bytes": 1997,
+      "dir": false,
+      "name": "mirror-setup-sandbox.js.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-sparse-add.json.err"
+    },
+    {
+      "bytes": 1994,
+      "dir": false,
+      "name": "mirror-sparse-add.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-step6-run-compare.js.err"
+    },
+    {
+      "bytes": 2009,
+      "dir": false,
+      "name": "mirror-step6-run-compare.js.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-step6b-deliberate.js.err"
+    },
+    {
+      "bytes": 2009,
+      "dir": false,
+      "name": "mirror-step6b-deliberate.js.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-step7-debian-authority.js.err"
+    },
+    {
+      "bytes": 2024,
+      "dir": false,
+      "name": "mirror-step7-debian-authority.js.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-step8-final-ticket.js.err"
+    },
+    {
+      "bytes": 2013,
+      "dir": false,
+      "name": "mirror-step8-final-ticket.js.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-t0008-gate.json.err"
+    },
+    {
+      "bytes": 1994,
+      "dir": false,
+      "name": "mirror-t0008-gate.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-t0008-section.md.err"
+    },
+    {
+      "bytes": 1997,
+      "dir": false,
+      "name": "mirror-t0008-section.md.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-ticket-final-body.md.err"
+    },
+    {
+      "bytes": 2010,
+      "dir": false,
+      "name": "mirror-ticket-final-body.md.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-ticket-final-receipt.json.err"
+    },
+    {
+      "bytes": 2024,
+      "dir": false,
+      "name": "mirror-ticket-final-receipt.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-ticket-gate-final.json.err"
+    },
+    {
+      "bytes": 2015,
+      "dir": false,
+      "name": "mirror-ticket-gate-final.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-tree-ticket.err"
+    },
+    {
+      "bytes": 1954,
+      "dir": false,
+      "name": "mirror-tree-ticket.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-write-tree-main-blood.json.err"
+    },
+    {
+      "bytes": 2027,
+      "dir": false,
+      "name": "mirror-write-tree-main-blood.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-write-tree-package-blood.json.err"
+    },
+    {
+      "bytes": 2036,
+      "dir": false,
+      "name": "mirror-write-tree-package-blood.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-wsl-carrier.json.err"
+    },
+    {
+      "bytes": 1997,
+      "dir": false,
+      "name": "mirror-wsl-carrier.json.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "mirror-wsl-carrier.py.err"
+    },
+    {
+      "bytes": 1990,
+      "dir": false,
+      "name": "mirror-wsl-carrier.py.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "oracle"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "oracle-out"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "oracle-run.err"
+    },
+    {
+      "bytes": 2454,
+      "dir": false,
+      "name": "oracle-run.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "oracle-sandbox"
+    },
+    {
+      "bytes": 559,
+      "dir": false,
+      "name": "oracle-wrap.py"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "own-agents-read.err"
+    },
+    {
+      "bytes": 57431,
+      "dir": false,
+      "name": "own-agents-read.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "own-hesper-agents-read.err"
+    },
+    {
+      "bytes": 57452,
+      "dir": false,
+      "name": "own-hesper-agents-read.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "port"
+    },
+    {
+      "bytes": 131,
+      "dir": false,
+      "name": "port-cases.out"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "port-deliberate.err"
+    },
+    {
+      "bytes": 848,
+      "dir": false,
+      "name": "port-deliberate.json"
+    },
+    {
+      "bytes": 131,
+      "dir": false,
+      "name": "port-deliberate.out"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "port-out"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "port-run.err"
+    },
+    {
+      "bytes": 848,
+      "dir": false,
+      "name": "port-run.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-breach.err"
+    },
+    {
+      "bytes": 3029,
+      "dir": false,
+      "name": "prev-breach.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-build.err"
+    },
+    {
+      "bytes": 2448,
+      "dir": false,
+      "name": "prev-build.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-compare.err"
+    },
+    {
+      "bytes": 4895,
+      "dir": false,
+      "name": "prev-compare.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-driver.err"
+    },
+    {
+      "bytes": 3785,
+      "dir": false,
+      "name": "prev-driver.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-freespace.err"
+    },
+    {
+      "bytes": 769,
+      "dir": false,
+      "name": "prev-freespace.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-gen.err"
+    },
+    {
+      "bytes": 8927,
+      "dir": false,
+      "name": "prev-gen.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-main.err"
+    },
+    {
+      "bytes": 27268,
+      "dir": false,
+      "name": "prev-main.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-oracle-wrap.err"
+    },
+    {
+      "bytes": 995,
+      "dir": false,
+      "name": "prev-oracle-wrap.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-package.err"
+    },
+    {
+      "bytes": 493,
+      "dir": false,
+      "name": "prev-package.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-read-domain.err"
+    },
+    {
+      "bytes": 69034,
+      "dir": false,
+      "name": "prev-read-domain.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-read-work.err"
+    },
+    {
+      "bytes": 363256,
+      "dir": false,
+      "name": "prev-read-work.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-step7.err"
+    },
+    {
+      "bytes": 9501,
+      "dir": false,
+      "name": "prev-step7.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "prev-wslcarrier.err"
+    },
+    {
+      "bytes": 1237,
+      "dir": false,
+      "name": "prev-wslcarrier.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "push-code.err"
+    },
+    {
+      "bytes": 619,
+      "dir": false,
+      "name": "push-code.json"
+    },
+    {
+      "bytes": 299,
+      "dir": false,
+      "name": "read-agents.claim.txt"
+    },
+    {
+      "bytes": 862,
+      "dir": false,
+      "name": "read-agents.proof.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-authority-old.err"
+    },
+    {
+      "bytes": 5899,
+      "dir": false,
+      "name": "read-authority-old.json"
+    },
+    {
+      "bytes": 301,
+      "dir": false,
+      "name": "read-contract.claim.txt"
+    },
+    {
+      "bytes": 864,
+      "dir": false,
+      "name": "read-contract.proof.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-debian-host.err"
+    },
+    {
+      "bytes": 378,
+      "dir": false,
+      "name": "read-debian-host.json"
+    },
+    {
+      "bytes": 69034,
+      "dir": false,
+      "name": "read-domain-snapshot.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-domain.err"
+    },
+    {
+      "bytes": 212,
+      "dir": false,
+      "name": "read-domain.json"
+    },
+    {
+      "bytes": 301,
+      "dir": false,
+      "name": "read-language.claim.txt"
+    },
+    {
+      "bytes": 864,
+      "dir": false,
+      "name": "read-language.proof.json"
+    },
+    {
+      "bytes": 297,
+      "dir": false,
+      "name": "read-list.claim.txt"
+    },
+    {
+      "bytes": 860,
+      "dir": false,
+      "name": "read-list.proof.json"
+    },
+    {
+      "bytes": 304,
+      "dir": false,
+      "name": "read-observation.claim.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-observation.err"
+    },
+    {
+      "bytes": 6215,
+      "dir": false,
+      "name": "read-observation.json"
+    },
+    {
+      "bytes": 867,
+      "dir": false,
+      "name": "read-observation.proof.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-package-lock.err"
+    },
+    {
+      "bytes": 43472,
+      "dir": false,
+      "name": "read-package-lock.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-perception.err"
+    },
+    {
+      "bytes": 5209,
+      "dir": false,
+      "name": "read-perception.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-residents-package.err"
+    },
+    {
+      "bytes": 803,
+      "dir": false,
+      "name": "read-residents-package.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-say.err"
+    },
+    {
+      "bytes": 1657,
+      "dir": false,
+      "name": "read-say.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-t50-ticket.err"
+    },
+    {
+      "bytes": 54848,
+      "dir": false,
+      "name": "read-t50-ticket.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-t51-ticket.err"
+    },
+    {
+      "bytes": 45304,
+      "dir": false,
+      "name": "read-t51-ticket.json"
+    },
+    {
+      "bytes": 304,
+      "dir": false,
+      "name": "read-ticket-open.claim.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-ticket-open.err"
+    },
+    {
+      "bytes": 6512,
+      "dir": false,
+      "name": "read-ticket-open.json"
+    },
+    {
+      "bytes": 867,
+      "dir": false,
+      "name": "read-ticket-open.proof.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-tracker-final.err"
+    },
+    {
+      "bytes": 180681,
+      "dir": false,
+      "name": "read-tracker-final.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-vec3-index.err"
+    },
+    {
+      "bytes": 6098,
+      "dir": false,
+      "name": "read-vec3-index.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-vec3-package.err"
+    },
+    {
+      "bytes": 1382,
+      "dir": false,
+      "name": "read-vec3-package.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "read-vec3-wrapper.err"
+    },
+    {
+      "bytes": 498,
+      "dir": false,
+      "name": "read-vec3-wrapper.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "reads"
+    },
+    {
+      "bytes": 4397,
+      "dir": false,
+      "name": "refs-compare.js"
+    },
+    {
+      "bytes": 3286,
+      "dir": false,
+      "name": "refs-driver.mjs"
+    },
+    {
+      "bytes": 8329,
+      "dir": false,
+      "name": "refs-gen.js"
+    },
+    {
+      "bytes": 25466,
+      "dir": false,
+      "name": "refs-main.blood"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "scope-list.err"
+    },
+    {
+      "bytes": 152,
+      "dir": false,
+      "name": "scope-list.json"
+    },
+    {
+      "bytes": 2530,
+      "dir": false,
+      "name": "setup-port.js"
+    },
+    {
+      "bytes": 1235,
+      "dir": false,
+      "name": "setup-sandbox.js"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "sparse-add.err"
+    },
+    {
+      "bytes": 6764,
+      "dir": false,
+      "name": "sparse-add.json"
+    },
+    {
+      "bytes": 1553,
+      "dir": false,
+      "name": "step1-reads.js"
+    },
+    {
+      "bytes": 2848,
+      "dir": false,
+      "name": "step6-run-compare.js"
+    },
+    {
+      "bytes": 2060,
+      "dir": false,
+      "name": "step6b-deliberate.js"
+    },
+    {
+      "bytes": 7189,
+      "dir": false,
+      "name": "step7-debian-authority.js"
+    },
+    {
+      "bytes": 16056,
+      "dir": false,
+      "name": "step8-final-ticket.js"
+    },
+    {
+      "bytes": 12489,
+      "dir": false,
+      "name": "step9-close.js"
+    },
+    {
+      "bytes": 183097,
+      "dir": false,
+      "name": "t0008-body.md"
+    },
+    {
+      "bytes": 4899,
+      "dir": false,
+      "name": "t0008-gate.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "t0008-receipt.err"
+    },
+    {
+      "bytes": 1955,
+      "dir": false,
+      "name": "t0008-receipt.json"
+    },
+    {
+      "bytes": 3828,
+      "dir": false,
+      "name": "t0008-section.md"
+    },
+    {
+      "bytes": 17596,
+      "dir": false,
+      "name": "ticket-final-body.md"
+    },
+    {
+      "bytes": 268,
+      "dir": false,
+      "name": "ticket-final-claim.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "ticket-final-receipt.err"
+    },
+    {
+      "bytes": 1789,
+      "dir": false,
+      "name": "ticket-final-receipt.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "ticket-final-rewrite.err"
+    },
+    {
+      "bytes": 36913,
+      "dir": false,
+      "name": "ticket-final-rewrite.log"
+    },
+    {
+      "bytes": 4809,
+      "dir": false,
+      "name": "ticket-gate-final.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "write-tree-main-blood.err"
+    },
+    {
+      "bytes": 1971,
+      "dir": false,
+      "name": "write-tree-main-blood.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "write-tree-package-blood.err"
+    },
+    {
+      "bytes": 1977,
+      "dir": false,
+      "name": "write-tree-package-blood.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "wsl-carrier.err"
+    },
+    {
+      "bytes": 2931,
+      "dir": false,
+      "name": "wsl-carrier.json"
+    },
+    {
+      "bytes": 770,
+      "dir": false,
+      "name": "wsl-carrier.py"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0052",
+  "refusal": null,
+  "ticket": "T-HESPER-0055 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

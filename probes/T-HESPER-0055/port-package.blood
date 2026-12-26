@@ -1,0 +1,4 @@
+Package {
+    name: "hesper-frame"
+    entry: "hesper_frame.main"
+}

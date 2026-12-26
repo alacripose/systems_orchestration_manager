@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/bin/true"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/true|T-HESPER-0055 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "exit": 255,
+  "held": true,
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2932,
+  "refusal": null,
+  "stderr": "ssh: connect to host 192.168.0.15 port 22: No route to host\r\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-HESPER-0055 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "verified": "d48f19ff78f18cd2a96d2b0573add762e8978e4af8fb9e1987df11794a915070 signed by 2 distinct keys"
+}
