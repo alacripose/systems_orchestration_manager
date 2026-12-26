@@ -1,0 +1,124 @@
+{
+  "copy_times_ms": {
+    "candidate_to_claim2_held": 1296.895,
+    "candidate_to_claim2_new": 390.115,
+    "candidate_to_claim3_source": 126.51,
+    "candidate_to_source": 175.321,
+    "live_to_claim1_target": 137.487,
+    "live_to_claim3_wrong": 129.246
+  },
+  "files": {
+    "claim1_link_before": {
+      "bytes": 7217664,
+      "dev": 77,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "ino": 9288674232156600,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 2,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe.rollback-hardlink"
+    },
+    "claim1_target_before": {
+      "bytes": 7217664,
+      "dev": 77,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "ino": 9288674232156600,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 2,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe"
+    },
+    "claim2_held_before": {
+      "bytes": 7539200,
+      "dev": 77,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exists": true,
+      "ino": 844424930836921,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 1,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim2/held.exe"
+    },
+    "claim2_new_before": {
+      "bytes": 7539200,
+      "dev": 77,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exists": true,
+      "ino": 6192449488339387,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 1,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim2/new.exe"
+    },
+    "claim3_source_before": {
+      "bytes": 7539200,
+      "dev": 77,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exists": true,
+      "ino": 844424930836925,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 1,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/source.exe"
+    },
+    "claim3_wrong_before": {
+      "bytes": 7217664,
+      "dev": 77,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "ino": 844424930836926,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 1,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim3/source-wrong.exe"
+    },
+    "live_door": {
+      "bytes": 7217664,
+      "dev": 77,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "ino": 13792273859495477,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 1,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe"
+    },
+    "live_marker": {
+      "bytes": 816,
+      "dev": 77,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "exists": true,
+      "ino": 1407374885916280,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 1,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json"
+    },
+    "source": {
+      "bytes": 7539200,
+      "dev": 77,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exists": true,
+      "ino": 1125899907547574,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 1,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/source/rehearsal-candidate.exe"
+    }
+  },
+  "hardlink_create": {
+    "attempted": true,
+    "exit": 0,
+    "link_ms": 3.711,
+    "nlink_link": 2,
+    "nlink_target": 2,
+    "refusal": null,
+    "same_dev": true,
+    "same_digest": true,
+    "same_ino": true
+  },
+  "held": true,
+  "ticket": "T-RUAN-0099"
+}

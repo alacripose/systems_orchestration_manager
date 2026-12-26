@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 1,
+  "held": false,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\collect_t99.py|blake3:23e5b45b85a4e2a8197478b1d3671ceda5b60e739ab29f71149635cdadfec0fd|T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0099\\\\collect_t99.py|blake3:23e5b45b85a4e2a8197478b1d3671ceda5b60e739ab29f71149635cdadfec0fd|T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"349c0e259a407490531f799feeffa2f4b7d5635fc589e8eb464f28a30f11093f\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"fa2ea15fd3e2fd6bec437a3873d1c0a8ab634667af64930da23f70ad9132290ad956c549896d59ada79ab0cb8cc432bd511795ba645dbddc7b3bc7af85bd0c0f\",\n    \"658b133e7e40449e89a0b55ee21108ed76ad7aa373ad38bad897691b7a6f53f97a769f6d532a6803d69c0db4f61f3364681bca1a59e2b0998aca98e609d0e20a\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "349c0e259a407490531f799feeffa2f4b7d5635fc589e8eb464f28a30f11093f signed by 2 distinct keys"
+  },
+  "refusal": "script-failed",
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0099\\collect_t99.py",
+  "script_digest": "blake3:23e5b45b85a4e2a8197478b1d3671ceda5b60e739ab29f71149635cdadfec0fd",
+  "seconds": 0.432,
+  "state": "failed",
+  "stderr": "Traceback (most recent call last):\n  File \"/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/collect_t99.py\", line 163, in <module>\n    emitter = read_run(\"marker-emit\")\n  File \"/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/collect_t99.py\", line 45, in read_run\n    \"stdout_json\": json.loads(data.decode(\"utf-8\")),\n                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/json/__init__.py\", line 346, in loads\n    return _default_decoder.decode(s)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/usr/lib/python3.13/json/decoder.py\", line 348, in decode\n    raise JSONDecodeError(\"Extra data\", s, end)\njson.decoder.JSONDecodeError: Extra data: line 11 column 1 (char 524)\n",
+  "stderr_digest": "blake3:083e96462eb38b5efaf98fcb0f30021ef1493cc003d77d90a5747c3f8cf0227e",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

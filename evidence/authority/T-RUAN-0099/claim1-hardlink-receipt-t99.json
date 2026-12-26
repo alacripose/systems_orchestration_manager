@@ -1,0 +1,111 @@
+{
+  "after": {
+    "link": {
+      "bytes": 7217664,
+      "dev": 77,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "ino": 9288674232156600,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 2,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe.rollback-hardlink"
+    },
+    "link_inode_unchanged": true,
+    "link_matches_previous_inode": true,
+    "pending": {
+      "exists": false,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe.pending"
+    },
+    "previous": {
+      "bytes": 7217664,
+      "dev": 77,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "ino": 9288674232156600,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 2,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe.previous"
+    },
+    "target": {
+      "bytes": 7539200,
+      "dev": 77,
+      "digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "exists": true,
+      "ino": 1407374884258254,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 1,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe"
+    },
+    "target_inode_changed": true
+  },
+  "before": {
+    "hardlink_create": {
+      "attempted": true,
+      "exit": 0,
+      "link_ms": 3.711,
+      "nlink_link": 2,
+      "nlink_target": 2,
+      "refusal": null,
+      "same_dev": true,
+      "same_digest": true,
+      "same_ino": true
+    },
+    "link": {
+      "bytes": 7217664,
+      "dev": 77,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "ino": 9288674232156600,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 2,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe.rollback-hardlink"
+    },
+    "target": {
+      "bytes": 7217664,
+      "dev": 77,
+      "digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+      "exists": true,
+      "ino": 9288674232156600,
+      "is_file": true,
+      "is_symlink": false,
+      "nlink": 2,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe"
+    }
+  },
+  "claim": "hard-link-rollback",
+  "held": true,
+  "install": {
+    "command": "DEVKIT_MARKER=F:/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/marker-current-accepted-head-602b7635.json F:/agent_god_build/targets/office/release/devkit-example.exe install --source F:/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/source/rehearsal-candidate.exe --target F:/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe --ticket 'T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --proof \"$(cat probes/T-RUAN-0099/proof-install-claim1-t99.json)\" --expect-digest blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+    "exit_code": 0,
+    "milliseconds": 310,
+    "stderr_bytes": 0,
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "stderr_path": "probes/T-RUAN-0099/claim1-install-stderr-t99.txt",
+    "stderr_text": "",
+    "stdout_bytes": 1072,
+    "stdout_digest": "blake3:be37fcd0792d3ea7f1343a15a7b617f2f4079667584e8c4a2f397050dbc4c8c0",
+    "stdout_json": [
+      {
+        "detail": "installed byte-exact; previous file retained as a stale backup",
+        "held": true,
+        "installed_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "marker_digest": "absent",
+        "marker_path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/devkit-marker.json",
+        "previous_path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe.previous",
+        "refusal": null,
+        "restore_available": true,
+        "source": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/source/rehearsal-candidate.exe",
+        "source_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "target": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0099/rehearsal/claim1/orchestration-devkit/target/release/rehearsal-door.exe",
+        "ticket": "T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+      }
+    ],
+    "stdout_path": "probes/T-RUAN-0099/claim1-install-stdout-t99.json"
+  },
+  "ticket": "T-RUAN-0099",
+  "verdict": "held"
+}
