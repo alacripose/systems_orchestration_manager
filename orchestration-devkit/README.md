@@ -14,13 +14,15 @@ The one function that owns this rule is `permitted_routes` in `src/ratchet.rs`. 
 
 Those rows are `route-floor-badtext`, `route-floor-only-read`, `route-floor-no-table`, `route-floor-full` and `route-floor-unknown`.
 
-The live door at `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` does not carry the floor yet. The floor sits in the candidate at `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a`. The swap waits for Ala.
+The live door at `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` does not carry the floor yet. The floor sits in the candidate at `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d`. The swap waits for Ala.
 
 | Record | Value |
 | --- | --- |
 | Swap runbook | `../probes/T-RUAN-0081/live-door-swap-runbook.md` |
-| Candidate digest | `blake3:8d60e0406b326a96195bdd42338c9a778beb5f8455232b8fae6fc1b4323da98a` |
+| Candidate digest | `blake3:293509cffa4fbc069e47d6abffc20f81d0df196752c5546e83900f6d05a8b44d` |
 | Live door digest | `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` |
+| Candidate selftest | `236/264 held, 28 refused` |
+| Candidate selftest record | `probes/T-RUAN-0091/candidate-selftest-receipt.json` |
 
 ## Install, through WSL
 
