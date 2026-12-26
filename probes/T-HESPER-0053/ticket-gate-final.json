@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 142,
+  "files_walked": 1,
+  "prose_strings": 66,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 4",
+      "text": "Status: final. Opened 2026-12-26 by Hesper (she and her). Project: sys"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 5,
+      "rule": "paragraph-budget 5",
+      "text": "Agents register read before act: agents=blake3:2304d724c50ae0b30cc0ab1"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 7,
+      "rule": "no-semicolon",
+      "text": "Ordering: ticket opened first through door prove-write digest blake3:c"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 7,
+      "rule": "passive-voice",
+      "text": "were used"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 7,
+      "rule": "passive-voice",
+      "text": "was written"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 7,
+      "rule": "sentence-budget 20",
+      "text": "Ordering: ticket opened first through door prove-write digest blake3:c"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 7,
+      "rule": "sentence-budget 26",
+      "text": "No shell heredoc and no shell text block were used this turn; every fi"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 7,
+      "rule": "number-unsourced",
+      "text": "6741"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 7,
+      "rule": "number-unsourced",
+      "text": "0053"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 13,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 14,
+      "rule": "no-semicolon",
+      "text": "Buffy brief 2026-12-26, Ala said yes for setup read and desktop trial "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 14,
+      "rule": "sentence-budget 56",
+      "text": "Read README, BOOTSTRAP, SECURITY and newest release notes; download li"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 14,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 16,
+      "rule": "sentence-budget 27",
+      "text": "bounded local trial of newest kiroku light Windows binary entirely ins"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 17,
+      "rule": "no-semicolon",
+      "text": "code; code lane only for archive, binary, data, config, temp and test "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 17,
+      "rule": "sentence-budget 27",
+      "text": "code; code lane only for archive, binary, data, config, temp and test "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0053/ticket-final-body.md",
+      "line": 18,
+      "rule": "no-semicolon",
+      "text": "door read, list, hash, write, prove-write, record, envelope, ticket, c"
+    }
+  ]
+}
