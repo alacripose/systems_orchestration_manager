@@ -1,0 +1,41 @@
+{
+  "method": "PowerShell Get-CimInstance Win32_Process Name=kiroku.exe and Antigravity/language_server/agentapi processes + Get-Process WorkingSet64/PeakWorkingSet64/PrivateMemorySize64/Handles/Threads + Get-NetTCPConnection State Listen LocalPort 47717",
+  "checked_at_utc": "2026-12-26T21:48:10.2290620Z",
+  "kiroku_processes": [
+    {
+      "pid": 14540,
+      "name": "kiroku.exe",
+      "command_line": "\"F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\kiroku.exe\" --data-dir F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live daemon",
+      "executable_path": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\kiroku.exe",
+      "creation_date": "/Date(1798321514231)/",
+      "working_set_bytes": 10645504,
+      "peak_working_set_bytes": 10874880,
+      "private_memory_bytes": 1957888,
+      "handles": 115,
+      "threads": 5,
+      "start_time": "2026-12-26T21:45:14.2312097Z"
+    }
+  ],
+  "listener_47717": [
+    {
+      "local_address": "127.0.0.1",
+      "local_port": 47717,
+      "owning_process": 14540,
+      "state": 2
+    }
+  ],
+  "kiroku_pids": [
+    14540
+  ],
+  "listeners_owned_by_kiroku": [
+    {
+      "local_address": "127.0.0.1",
+      "local_port": 47717,
+      "owning_process": 14540,
+      "state": 2
+    }
+  ],
+  "antigravity_processes": [],
+  "label": "before-cleanup65",
+  "exit": 0
+}
