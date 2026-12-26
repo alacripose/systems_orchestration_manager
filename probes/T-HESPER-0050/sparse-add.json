@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0050\\git-sparse.py|blake3:aaf078ad11007a92171a00faeff011baac8b79f8ca1a6d0c007c028f562af3eb|T-HESPER-0050 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0050\\\\git-sparse.py|blake3:aaf078ad11007a92171a00faeff011baac8b79f8ca1a6d0c007c028f562af3eb|T-HESPER-0050 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"c13d0d615aa90fc0b46a4688f19441b5db77c43be14b66a25771ab95c7d235cf\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"e65754b300d8011e79cdad324a1646ac83b104cf8fb05d0233604cf49168820207ffc07d20eaf2b9195674ccd86f683c3b812278421573f79610312180aab306\",\n    \"dc0c633d587b1b4b43b84252dd3d40da34263367859d54806b96a6c2a709d7594d30bc4820b2826d605233b7f5ed2fb6d03efee918211466c4243a8b8b9f0a08\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "c13d0d615aa90fc0b46a4688f19441b5db77c43be14b66a25771ab95c7d235cf signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0050\\git-sparse.py",
+  "script_digest": "blake3:aaf078ad11007a92171a00faeff011baac8b79f8ca1a6d0c007c028f562af3eb",
+  "seconds": 33.935,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "sparse blood/perception exit 0\nsparse probes/T-HESPER-0050 exit 0\n",
+  "stdout_digest": "blake3:4f20b4ad40a62b014c49b71d22ca67db756e10dff22774394857c0eb60ce4be6",
+  "ticket": "T-HESPER-0050 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
