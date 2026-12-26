@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 210,
+  "files_walked": 1,
+  "prose_strings": 77,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 9,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 10,
+      "rule": "no-semicolon",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0060 at 71e85877. Firs"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 10,
+      "rule": "passive-voice",
+      "text": "is named"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 10,
+      "rule": "sentence-budget 19",
+      "text": "Install light kiroku v1.4.12 binary into lives/hesper/tools/kiroku/ th"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 10,
+      "rule": "sentence-budget 24",
+      "text": "Measure memory use from OS with number/method/time; disk bytes added t"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 10,
+      "rule": "sentence-budget 23",
+      "text": "Simulate config change on lane copy of empty mcp_config.json: write mc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 10,
+      "rule": "sentence-budget 39",
+      "text": "Rules: setting read at start proved by starting process twice up/down;"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 10,
+      "rule": "paragraph-budget 16",
+      "text": "Buffy brief 2026-12-26 after accepting T-HESPER-0060 at 71e85877. Firs"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 10,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 12,
+      "rule": "no-semicolon",
+      "text": "install kiroku v1.4.12 through door; test lane FTS-only daemon, memory"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 12,
+      "rule": "sentence-budget 36",
+      "text": "install kiroku v1.4.12 through door; test lane FTS-only daemon, memory"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 13,
+      "rule": "no-semicolon",
+      "text": "code; lane code; tree code through door for tools, data-test, tickets,"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 13,
+      "rule": "sentence-budget 23",
+      "text": "code; lane code; tree code through door for tools, data-test, tickets,"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 14,
+      "rule": "no-semicolon",
+      "text": "door read/list/hash/write/prove-write/record/envelope/ticket/commit/pu"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 15,
+      "rule": "no-semicolon",
+      "text": "contract revision 1.2; language file; own AGENTS; T-HESPER-0056 plan; "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 15,
+      "rule": "sentence-budget 22",
+      "text": "contract revision 1.2; language file; own AGENTS; T-HESPER-0056 plan; "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 15,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0061/report.md",
+      "line": 16,
+      "rule": "no-semicolon",
+      "text": "door; prose writer/gate; kiroku binary; OS memory measurement tools; f"
+    }
+  ]
+}

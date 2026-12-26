@@ -1,0 +1,10 @@
+const H = require('./door61.js');
+const fs = require('fs');
+const j = JSON.parse(fs.readFileSync(H.lane + '/read-config61-after-init.json'));
+let c = j.content;
+if (!c.includes('check_enabled = true') || !c.includes('auto_sync_harnesses = true') || !c.includes('bind = "127.0.0.1:47717"')) throw new Error('expected config keys not found');
+c = c.replace('check_enabled = true', 'check_enabled = false').replace('auto_sync_harnesses = true', 'auto_sync_harnesses = false').replace('bind = "127.0.0.1:47717"', 'bind = "127.0.0.1:47731"');
+const out = H.lane + '/config61-patched.toml';
+fs.writeFileSync(out, c);
+H.doorWrite(out, H.root + '/lives/hesper/tools/kiroku/data-test/config.toml', 'write-config61-patched', 'systems_orchestration_manager', j.digest, null, 'write-config61');
+H.doorRead(H.root + '/lives/hesper/tools/kiroku/data-test/config.toml', 'read-config61-patched', 'systems_orchestration_manager');

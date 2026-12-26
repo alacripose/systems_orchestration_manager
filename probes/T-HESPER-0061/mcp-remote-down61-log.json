@@ -1,0 +1,27 @@
+{
+  "mode": "remote-down",
+  "agent": "hesper",
+  "exe": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+  "args": [
+    "mcp",
+    "--remote",
+    "http://127.0.0.1:47731/mcp"
+  ],
+  "env_keys": [
+    "KIROKU_DATA_DIR",
+    "KIROKU_AGENT_ID",
+    "KIROKU_BRIEF_BUDGET",
+    "KIROKU_NO_UPDATE_CHECK"
+  ],
+  "started_utc": "2026-12-26T12:47:45.533Z",
+  "log": [],
+  "harness_alive": true,
+  "failure": {
+    "name": "kiroku_tool_unavailable",
+    "detail": "timeout id 1 initialize",
+    "stderr": "Error: HTTP endpoint http://127.0.0.1:47731/mcp failed mutual HMAC /health authentication; refusing to connect\n"
+  },
+  "harness_fallback": "local harness task completed without kiroku: t061-fallback-ok",
+  "finished_utc": "2026-12-26T12:47:53.535Z",
+  "stderr": "Error: HTTP endpoint http://127.0.0.1:47731/mcp failed mutual HMAC /health authentication; refusing to connect\n"
+}
