@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tree\\probes\\T-HESPER-0045\\read-p44-breach-row.json|blake3:f2547a3678ad5ea6290efd55971ed0a2ec27b001696783e277ad49eea0890c82|T-HESPER-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "e5b8281f667a921c634d5d91633988dca0c2e4273203d68eb0209afa042f5493",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "d9b4dbd6eebc732dd6e33b20f8b3dcfa60e7f65b765815e798498a25a16b646dc88149fceea0977bae8850ebe5b7d034b7b97c0d8edf99fbd5a1d0f8b2bf0902",
+    "c88a58838434594dacfa9f7bff415c9c993a5e4ee49011a673a25e3129bee2b775ef9c0e8022b6707f5d642f087737b35a55c441fd2a0b6b6d4bd57d5204c20e"
+  ]
+}
