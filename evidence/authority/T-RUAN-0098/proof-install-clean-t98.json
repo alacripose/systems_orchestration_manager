@@ -1,0 +1,12 @@
+{
+  "claim": "install|F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/source/rehearsal-candidate.exe|F:/Documents/systems_orchestration_manager/probes/T-RUAN-0098/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe|blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f|T-RUAN-0098 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "62319a624749ba747811ccaff1fd2bdd254ec74ead91d84fba0d1a238146f024",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "8776e6c8c2c5fa771a5537d24f3484c27e36c41182ea2a285de6936c59e09673c80924c8cb137873c10a394c12e50bfa670900984372dff5c4f0b3e5638c3503",
+    "d9047b43e353f4acb9e4524dcf944f731591886ddbb683e3ea4bacac6d2206df72acc1792d6d7214c0086ce20b8648adbbd0376bed7dfde0dc6caef926856903"
+  ]
+}

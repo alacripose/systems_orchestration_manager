@@ -1,0 +1,175 @@
+{
+  "reads": [
+    {
+      "bytes": 85367,
+      "crlf": 1965,
+      "digest": "blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81",
+      "mtime_utc": "2026-12-15T19:17:59Z",
+      "name": "contract",
+      "path": "/mnt/f/Documents/civilians/contracts/development_contract.md",
+      "read": true
+    },
+    {
+      "bytes": 56377,
+      "crlf": 0,
+      "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+      "mtime_utc": "2026-12-23T18:41:42Z",
+      "name": "agents_root",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/AGENTS.md",
+      "read": true
+    },
+    {
+      "bytes": 2952,
+      "crlf": 0,
+      "digest": "blake3:40145546d10fb3e130474b88694ace7dc98e7b1e47ed229ee3587efa3b4cfc3a",
+      "mtime_utc": "2026-12-12T07:54:54Z",
+      "name": "agent_language",
+      "path": "/mnt/c/Users/ala/Documents/shploingus-clean/AGENT-language.md",
+      "read": true
+    },
+    {
+      "bytes": 55845,
+      "crlf": 571,
+      "digest": "blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4",
+      "mtime_utc": "2026-12-24T19:26:03Z",
+      "name": "agents_branch",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/AGENTS.md",
+      "read": true
+    },
+    {
+      "bytes": 3929,
+      "crlf": 0,
+      "digest": "blake3:172c7fda2b1645e9e5bfc4fb435f800e62250d757a31011a0c5462512e015ce6",
+      "mtime_utc": "2026-12-26T07:00:58Z",
+      "name": "t97_operator_page",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 3929,
+      "crlf": 0,
+      "digest": "blake3:172c7fda2b1645e9e5bfc4fb435f800e62250d757a31011a0c5462512e015ce6",
+      "mtime_utc": "2026-12-26T07:04:44Z",
+      "name": "t97_operator_branch",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 3929,
+      "crlf": 0,
+      "digest": "blake3:172c7fda2b1645e9e5bfc4fb435f800e62250d757a31011a0c5462512e015ce6",
+      "mtime_utc": "2026-12-26T07:04:44Z",
+      "name": "t97_operator_gate_stage",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/gate-stage/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 12492,
+      "crlf": 0,
+      "digest": "blake3:b149c53add8a99b5f5e108283cc60f42df8f4c76db2420cd04d72488ebf6af1a",
+      "mtime_utc": "2026-12-26T07:04:31Z",
+      "name": "t97_final_ticket",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/final-ticket.md",
+      "read": true
+    },
+    {
+      "bytes": 38746,
+      "crlf": 0,
+      "digest": "blake3:b25954ead831cade848a12b3426cd212b83889a83c069b3051e158493633ebc4",
+      "mtime_utc": "2026-12-26T06:57:15Z",
+      "name": "t95_runbook",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0095/final-ticket.md",
+      "read": true
+    },
+    {
+      "bytes": 38746,
+      "crlf": 0,
+      "digest": "blake3:b25954ead831cade848a12b3426cd212b83889a83c069b3051e158493633ebc4",
+      "mtime_utc": "2026-12-26T06:57:16Z",
+      "name": "t95_runbook_branch",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0095.md",
+      "read": true
+    },
+    {
+      "bytes": 38746,
+      "crlf": 0,
+      "digest": "blake3:b25954ead831cade848a12b3426cd212b83889a83c069b3051e158493633ebc4",
+      "mtime_utc": "2026-12-26T06:57:16Z",
+      "name": "t95_runbook_gate_stage",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0095/gate-stage/T-RUAN-0095.md",
+      "read": true
+    },
+    {
+      "bytes": 2929,
+      "crlf": 0,
+      "digest": "blake3:3d7a42e0935f54d046c3b09208b563478180fa48a5c9b7ac261416ff18bcdb2a",
+      "mtime_utc": "2026-12-26T06:45:16Z",
+      "name": "t97_attempt1",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/setup-install-raw-t97-attempt1.json",
+      "read": true
+    },
+    {
+      "bytes": 2915,
+      "crlf": 0,
+      "digest": "blake3:21fd3aec51815fe9b130935bc4fbd891f9e9abae4dfd53df55b4452b4621f2bc",
+      "mtime_utc": "2026-12-26T06:45:32Z",
+      "name": "t97_attempt2",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/setup-install-raw-t97-attempt2.json",
+      "read": true
+    },
+    {
+      "bytes": 4344,
+      "crlf": 0,
+      "digest": "blake3:834ce6fc644c7ddf4aa1a55fef1ec6899224c51042b83fe700b40893eb4e71c7",
+      "mtime_utc": "2026-12-26T06:52:31Z",
+      "name": "t97_anomaly_rows",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/anomaly-rows-2026-12-26-t97.jsonl",
+      "read": true
+    },
+    {
+      "bytes": 4890,
+      "crlf": 0,
+      "digest": "blake3:6cc1ad90ea85e4a71f08459e4c3c2224c4b13b26f3fdd7cfe2534db4031c697d",
+      "mtime_utc": "2026-12-26T07:05:03Z",
+      "name": "t97_commit_receipt",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/commit-receipt-97.json",
+      "read": true
+    },
+    {
+      "bytes": 746,
+      "crlf": 0,
+      "digest": "blake3:73d50dca54991ecd144d12e4b2fad23c13b92d75f774a7a4bdfbd04ae41aa076",
+      "mtime_utc": "2026-12-26T07:05:16Z",
+      "name": "t97_push_receipt",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/push-receipt-97.json",
+      "read": true
+    }
+  ],
+  "setup_path_refusals": [
+    {
+      "digest": "blake3:3d7a42e0935f54d046c3b09208b563478180fa48a5c9b7ac261416ff18bcdb2a",
+      "exact_last_stderr": "FileNotFoundError: [Errno 2] No such file or directory: '/mnt/f/Documents/agent_god_build/targets/office/release/devkit-example.exe'",
+      "exit": 1,
+      "mtime_utc": "2026-12-26T06:45:16Z",
+      "name": "t97_attempt1",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/setup-install-raw-t97-attempt1.json",
+      "refusal": "script-failed",
+      "script_digest": "blake3:e82b06fe7572eba33e1ec6225a4b62024be2ebb05de53b2a0e2c729d32700fd0",
+      "seconds": 0.208,
+      "stderr_digest": "blake3:14f13332753a3641de34ef4d7615e4661086f811e99dbbea2dafae73f98b1071"
+    },
+    {
+      "digest": "blake3:21fd3aec51815fe9b130935bc4fbd891f9e9abae4dfd53df55b4452b4621f2bc",
+      "exact_last_stderr": "FileNotFoundError: [Errno 2] No such file or directory: 'F:/agent_god_build/targets/office/release/devkit-example.exe'",
+      "exit": 1,
+      "mtime_utc": "2026-12-26T06:45:32Z",
+      "name": "t97_attempt2",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/setup-install-raw-t97-attempt2.json",
+      "refusal": "script-failed",
+      "script_digest": "blake3:7aefc3f9bdc4242d8b8815e00c2f2a1d8b7d87c9eb43b84a43f1e938e4a8ea78",
+      "seconds": 0.176,
+      "stderr_digest": "blake3:c59b168aa9db59d4eb99667911fafe33d5d45bdd682109af518cb7d780c3c055"
+    }
+  ],
+  "ticket": "T-RUAN-0098"
+}
