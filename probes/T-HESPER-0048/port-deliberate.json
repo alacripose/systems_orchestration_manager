@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-recipes.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-recipes.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "1\tname\tR\tstick\n2\tname\tR\ttorch\n3\tname\tR\titem:99999\n4\tname\tR\tair\n5\titem\tR\t23\n6\titem\tR\tnull\n7\tblockFor\tR\t13\n8\tblockFor\tR\tnull\n9\tblockFor\tR\t182\n10\trecipesFor\tR\t23:4:false:110x1;23:4:false:144x1;23:4:false:123x1;23:4:false:133x1\n11\trecipesFor\tR\t269:4:false:762x1,807x1;269:4:false:763x1,807x1\n12\trecipesFor\tR\t689:3:true:23x6\n13\trecipesFor\tR\t~\n14\tcraftableNow\tR\t23:4:false:110x1\n15\tcraftableNow\tR\tnull\n16\tcraftableNow\tR\t280:1:true:22x8\n17\tcraftableNow\tR\t815:1:true:814x3\n18\tcraftableNow\tR\tnull\n19\tcraftableNow\tR\tnull\n20\tcraftable\tR\ttrue\n21\tcraftable\tR\tfalse\n22\tcraftable\tR\ttrue\n23\tcraftable\tR\ttrue\n24\tcraftable\tR\ttrue\n25\tcraftable\tR\tfalse\n26\tname\tF\tzero\n27\tname\tF\tlog\n28\tname\tF\tplankblock\n29\tname\tF\titem:999\n30\tname\tF\tstick\n31\titem\tF\t1\n32\titem\tF\t3\n33\titem\tF\tnull\n34\tblockFor\tF\t100\n35\tblockFor\tF\t101\n36\tblockFor\tF\tnull\n37\tblockFor\tF\tnull\n38\trecipesFor\tF\t0:2:false:7x1\n39\trecipesFor\tF\t2:4:false:1x1;2:1:false:1x2;2:6:true:1x3;2:1:true:1x3;2:1:true:1x5;2:1:false:1x4;2:9:true:1x3\n40\trecipesFor\tF\t4:1:true:2x4;4:1:false:2x4\n41\trecipesFor\tF\t5:1:true:2x3,3x2\n42\trecipesFor\tF\t6:0:false:2x2\n43\trecipesFor\tF\t8:2:false:7x2\n44\trecipesFor\tF\t9:1:false:7x2\n45\trecipesFor\tF\t~\n46\trecipesFor\tF\t32:1:false:3x1\n47\trecipesFor\tF\t30:1:false:31x1\n48\tcraftableNow\tF\t2:4:false:1x1\n49\tcraftableNow\tF\tnull\n50\tcraftableNow\tF\t4:1:true:2x4\n51\tcraftableNow\tF\t5:1:true:2x3,3x2\n52\tcraftableNow\tF\tnull\n53\tcraftableNow\tF\t6:0:false:2x2\n54\tcraftableNow\tF\t0:2:false:7x1\n55\tcraftableNow\tF\tnull\n56\tcraftableNow\tF\t8:2:false:7x2\n57\tcraftableNow\tF\tnull\n58\tcraftableNow\tF\tnull\n59\tcraftable\tF\ttrue\n60\tcraftable\tF\tfalse\n61\tcraftable\tF\ttrue\n62\tcraftable\tF\tfalse\n63\tcraftable\tF\tfalse\n64\tcraftable\tF\ttrue\n65\tcraftable\tF\ttrue\n66\tcraftable\tF\ttrue\n67\tcraftable\tF\ttrue\n68\tcraftableNow\tF\t32:1:false:3x1\n",
+  "stdout_digest": "blake3:7d08af726a9c6e358c4081453125b1c021c49431fc09dd248cefb8fcbfc69f32",
+  "ticket": "T-HESPER-0048 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

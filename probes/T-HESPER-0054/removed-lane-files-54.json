@@ -1,0 +1,197 @@
+{
+  "time": "2026-12-26T10:54:18.385Z",
+  "precheck_process_and_port": "0,0",
+  "targets": [
+    {
+      "rel": "build/kiroku.exe",
+      "existed": true,
+      "removed": true,
+      "items": [
+        {
+          "rel": "build/kiroku.exe",
+          "kind": "file",
+          "bytes": 18515968,
+          "sha256": "c5a10113d1860e83319e1d842350fdc49460d7f89214773e3efac173bee0cda8",
+          "blake3": "blake3:109bfbf4a75c20b6e3d5a76e91f95f002c2c5b111179cf2cfb1699d7cba2d313"
+        }
+      ]
+    },
+    {
+      "rel": "dist/kiroku-v1.4.12-x86_64-pc-windows-msvc.zip",
+      "existed": true,
+      "removed": true,
+      "items": [
+        {
+          "rel": "dist/kiroku-v1.4.12-x86_64-pc-windows-msvc.zip",
+          "kind": "file",
+          "bytes": 7042710,
+          "sha256": "a4eea70276dd01f67ad5a4cb80c001e0db3d54da44232480f1677075aa3335a7",
+          "blake3": "blake3:7ec7c9cfe42b014412134a13fcc8e6b723d770b9d304a8bca330046b97c48d94"
+        }
+      ]
+    },
+    {
+      "rel": "dist/kiroku",
+      "existed": true,
+      "removed": true,
+      "items": [
+        {
+          "rel": "dist/kiroku",
+          "kind": "dir"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc",
+          "kind": "dir"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/BOOTSTRAP.md",
+          "kind": "file",
+          "bytes": 42983,
+          "sha256": "f8c673c6fc32ff2c3aeaa2ad2ef15f4c20c2e13ce5dd4ba285627315d617285f",
+          "blake3": "blake3:a50166711e1389cf1bdda533d34898bdd85106e8406343dca5ee0a70170e9b4f"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/CHANGELOG.md",
+          "kind": "file",
+          "bytes": 70994,
+          "sha256": "dd75cd30230a8547fdf03098345dd9cfeb46ab89b1a4baa969dcf2409813c1cf",
+          "blake3": "blake3:5c88be03b897f8b361e059fc8432730c35caa324c61ec25262c0256d250725dc"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/kiroku.exe",
+          "kind": "file",
+          "bytes": 18515968,
+          "sha256": "c5a10113d1860e83319e1d842350fdc49460d7f89214773e3efac173bee0cda8",
+          "blake3": "blake3:109bfbf4a75c20b6e3d5a76e91f95f002c2c5b111179cf2cfb1699d7cba2d313"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/LICENSE-APACHE",
+          "kind": "file",
+          "bytes": 11560,
+          "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+          "blake3": "blake3:56d01dbc3e7fd656bee3aa33048b76cf49097b326a0b1831dce9af5b9d1ce709"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/LICENSE-MIT",
+          "kind": "file",
+          "bytes": 1097,
+          "sha256": "b6bb3e74b0fb9462c400ce2026815e2aad4bc9bd1db2cd0c60f4c530ca3e4efc",
+          "blake3": "blake3:27dc3279e220ef5008d2bfd9d94e32ca639817319ddcbf465886c6e500cf1a36"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/README.md",
+          "kind": "file",
+          "bytes": 39011,
+          "sha256": "f662b6345008fdd040c2ab60d94b4e580e4ca345e51e9ef83b1e8501ab36b592",
+          "blake3": "blake3:11ca46522700a19e25832e1668cd87d8bbf381712f970c8fdd627e23eea3c753"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/skills",
+          "kind": "dir"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/skills/kiroku",
+          "kind": "dir"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/skills/kiroku/SKILL.md",
+          "kind": "file",
+          "bytes": 19672,
+          "sha256": "1b08d4dc74f0624fa3792963ea29c29797db43d2487504907d1928770843c37a",
+          "blake3": "blake3:30773a90b692bdc5c96b1162e45eaf33b47682388487874858369b6494602017"
+        },
+        {
+          "rel": "dist/kiroku/kiroku-v1.4.12-x86_64-pc-windows-msvc/UPGRADING.md",
+          "kind": "file",
+          "bytes": 18611,
+          "sha256": "39c4c82ccdc9e7b1a7599828b124f1b0d292c76295fcbabc6823373a9314cee2",
+          "blake3": "blake3:ee407991c0a7c4faead2276ad1c4c29ff890cd2918713896e2ec57b94e9f11bb"
+        }
+      ]
+    }
+  ],
+  "after_exists": [
+    {
+      "rel": "build/kiroku.exe",
+      "exists": false
+    },
+    {
+      "rel": "dist/kiroku-v1.4.12-x86_64-pc-windows-msvc.zip",
+      "exists": false
+    },
+    {
+      "rel": "dist/kiroku",
+      "exists": false
+    }
+  ],
+  "data_during_bytes": 532730,
+  "data_during_files": 20,
+  "data_after_bytes": 532691,
+  "data_after_files": 16,
+  "data_files_after": [
+    {
+      "rel": ".backup.lock",
+      "bytes": 0
+    },
+    {
+      "rel": ".boot_seen_versions.json",
+      "bytes": 47
+    },
+    {
+      "rel": ".daemon.lock",
+      "bytes": 0
+    },
+    {
+      "rel": ".http_token",
+      "bytes": 65
+    },
+    {
+      "rel": ".integrity_heads.json",
+      "bytes": 531
+    },
+    {
+      "rel": ".integrity_heads.lock",
+      "bytes": 0
+    },
+    {
+      "rel": ".restore.lock",
+      "bytes": 0
+    },
+    {
+      "rel": "config.toml",
+      "bytes": 8090
+    },
+    {
+      "rel": "kiroku.db",
+      "bytes": 327680
+    },
+    {
+      "rel": "kiroku.db-shm",
+      "bytes": 32768
+    },
+    {
+      "rel": "kiroku.db-wal",
+      "bytes": 160712
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/hesper/ep-2026-12-26-hesper-private-b53661.md",
+      "bytes": 576
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/hesper/ep-2026-12-26-hesper-private-e0d997.md",
+      "bytes": 542
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/hesper/ep-2026-12-26-hesper-trial-note-search-token-740ffb.md",
+      "bytes": 560
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/marlowe/ep-2026-12-26-marlowe-daemon-trial-marlowe-sha-497154.md",
+      "bytes": 582
+    },
+    {
+      "rel": "markdown/episodes/2026-12-26/marlowe/ep-2026-12-26-marlowe-trial-note-marlowe-share-e77b6e.md",
+      "bytes": 538
+    }
+  ]
+}

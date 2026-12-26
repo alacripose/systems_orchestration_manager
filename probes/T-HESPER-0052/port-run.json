@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-observation.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\build\\hesper-observation.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "r1\tR\tOK\nr2\tR\tOK\nr3\tR\tOK\nf1\tF\tOK\nf2\tF\tOK\nf3\tF\tOK\nf4\tF\tOK\nf5\tF\tOK\nf6\tF\tOK\nf7\tF\tOK\nf8\tF\tOK\nf9\tF\tOK\nf10\tF\tOK\nf11\tF\tOK\nf12\tF\tOK\nf13\tF\tOK",
+  "stdout_digest": "blake3:d41a3eab62141d092e89807e4c09bae6f4ae5a84efeb472cc894f1e4986655bc",
+  "ticket": "T-HESPER-0052 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

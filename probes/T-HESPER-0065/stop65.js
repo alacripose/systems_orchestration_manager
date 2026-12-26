@@ -1,0 +1,30 @@
+const H = require('./door65.js');
+const fs = require('fs');
+const cp = require('child_process');
+const label = process.argv[2] || 'stop1';
+const data = H.root + '/lives/hesper/tools/kiroku/data-live';
+const empty = H.lane + '/empty-sentinel65.bin';
+fs.writeFileSync(empty, Buffer.alloc(0));
+const t0 = new Date();
+const ms0 = Date.now();
+const w = H.doorWrite(empty, data + '/.daemon.stop', 'stop-sentinel65-' + label, 'systems_orchestration_manager', null, null, 'stop-sentinel65-' + label);
+const wMs = Date.now();
+let polls = 0, last = '';
+while (Date.now() - ms0 < 30000) {
+  polls++;
+  const r = cp.spawnSync('powershell.exe', ['-NoProfile', '-Command', "$p=@(Get-Process kiroku -ErrorAction SilentlyContinue).Count; $c=@(Get-NetTCPConnection -LocalPort 47717 -State Listen -ErrorAction SilentlyContinue).Count; Write-Output \"$p,$c\""], { encoding: 'utf8', timeout: 15000 });
+  last = (r.stdout || '').trim();
+  if (last === '0,0') break;
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
+}
+const ms1 = Date.now();
+const listAfter = H.doorList(data, 'data-live-list65-' + label + '-after', 'systems_orchestration_manager');
+const entries = listAfter.entries || [];
+const stopPresent = entries.some(e => e.name === '.daemon.stop');
+const receipt = { label, route: 'door write empty .daemon.stop sentinel inside data-live, then poll process and listener state', started_utc: t0.toISOString(), sentinel_write_held: w.held, sentinel_write_utc: new Date(wMs).toISOString(), stopped_observed_utc: new Date(ms1).toISOString(), start_to_stopped_ms: ms1 - ms0, sentinel_write_ms: wMs - ms0, polls, last_state: last, stop_file_exists_after: stopPresent, data_live_entries_after: entries };
+fs.writeFileSync(H.lane + '/stop65-' + label + '.json', JSON.stringify(receipt, null, 2));
+console.log(JSON.stringify(receipt, null, 2));
+H.runScript(H.lane + '/probe-data65.py', 'data-live-probe65-after-' + label, 'systems_orchestration_manager');
+const pr = JSON.parse(fs.readFileSync(H.lane + '/data-live-probe65-after-' + label + '.json', 'utf8'));
+fs.writeFileSync(H.lane + '/data-live-after-' + label + '65.json', JSON.stringify(JSON.parse(pr.stdout || '{}'), null, 2));
+if (!w.held || last !== '0,0') process.exit(1);

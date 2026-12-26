@@ -1,0 +1,460 @@
+{
+  "count": 90,
+  "digest": "blake3:0223f1f5a99e5129c0950d89c9049d95387fa9fbc6ce76814b5757b27edfe2a0",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".bin"
+    },
+    {
+      "bytes": 39015,
+      "dir": false,
+      "name": ".package-lock.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "@azure"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "@types"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "@xboxreplay"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "abort-controller"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "aes-js"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ajv"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "asn1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "base64-js"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "buffer"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "buffer-equal"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "buffer-equal-constant-time"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "commander"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "debug"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "discontinuous-range"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ecdsa-sig-formatter"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "endian-toggle"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "event-target-shim"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "events"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "fast-deep-equal"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "fast-json-stable-stringify"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ieee754"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "json-schema-traverse"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "jsonwebtoken"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "jwa"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "jws"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lodash.includes"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lodash.isboolean"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lodash.isinteger"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lodash.isnumber"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lodash.isplainobject"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lodash.isstring"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lodash.merge"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lodash.once"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "lodash.reduce"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "macaddress"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "minecraft-data"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "minecraft-folder-path"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "minecraft-protocol"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "mineflayer"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "mineflayer-collectblock"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "mineflayer-pathfinder"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "mineflayer-tool"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "mojangson"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "moo"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ms"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "nearley"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "node-fetch"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "node-rsa"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-auth"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-biome"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-block"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-chat"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-chunk"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-entity"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-item"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-nbt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-physics"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-realms"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-recipe"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-registry"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-windows"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "prismarine-world"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "process"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "protodef"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "protodef-validator"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "punycode"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "railroad-diagrams"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "randexp"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "readable-stream"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ret"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "rxjs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "safe-buffer"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "semver"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "smart-buffer"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "string_decoder"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tr46"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tslib"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "typed-emitter"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "uint4"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "undici-types"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "uri-js"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "uuid"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "uuid-1345"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "vec3"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "webidl-conversions"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "whatwg-url"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "xxhash-wasm"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "yggdrasil"
+    }
+  ],
+  "held": true,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\residents\\node_modules",
+  "refusal": null,
+  "ticket": "T-HESPER-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}

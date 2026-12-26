@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:/Documents/systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 378,
+  "digest": "blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29",
+  "held": true,
+  "path": "C:\\Users\\ala\\.gemini\\config\\mcp_config.json",
+  "receipt": {
+    "claim": "write|C:\\Users\\ala\\.gemini\\config\\mcp_config.json|blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29|T-HESPER-0062 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini",
+    "proof": "{\n  \"claim\": \"write|C:\\\\Users\\\\ala\\\\.gemini\\\\config\\\\mcp_config.json|blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29|T-HESPER-0062 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini\",\n  \"digest\": \"9158b9953a1a4f4769262b6a1dfdfd1f238da8f9f9a8424e341b33c50d72e731\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"952b2385c947939ac20959ed9840623c9e95d3783016cbf55d1a150b31e674250dfe19cac6e7caf38f27625944395bbf308eec0e069eb6f20b62536f65b96700\",\n    \"c3e8aeb4cddd9d7dbd0ebae616a4148ac0e922d7feaf281aa4ed3d14d31a4fe8dccafc8b2c1ad04ca3ba18f6312d6a1837b6b0e5ff728d88fb135398b2580205\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "9158b9953a1a4f4769262b6a1dfdfd1f238da8f9f9a8424e341b33c50d72e731 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-HESPER-0062 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala-gemini"
+}

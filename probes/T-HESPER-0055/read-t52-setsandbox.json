@@ -1,0 +1,10 @@
+{
+  "bytes": 1235,
+  "content": "const fs = require('fs');\nconst H = require('./door.js');\nconst root = H.root, lane = H.lane;\nfs.mkdirSync(lane + '/oracle-sandbox/node_modules/vec3', { recursive: true });\nconst sandbox = lane + '/oracle-sandbox';\nfunction content(name) {\n  const j = JSON.parse(fs.readFileSync(lane + '/' + name + '.json', 'utf8'));\n  if (!j.held) throw new Error('read not held ' + name + ' ' + j.refusal);\n  return j.content;\n}\nfs.writeFileSync(sandbox + '/observation.mjs', content('read-observation'));\nfs.writeFileSync(sandbox + '/oracle-driver.mjs', fs.readFileSync(lane + '/oracle/driver.mjs'));\nfs.writeFileSync(sandbox + '/node_modules/vec3/package.json', content('read-vec3-package'));\nfs.writeFileSync(sandbox + '/node_modules/vec3/index.js', content('read-vec3-index'));\nfs.writeFileSync(sandbox + '/node_modules/vec3/wrapper.mjs', content('read-vec3-wrapper'));\nfs.writeFileSync(sandbox + '/cases.json', fs.readFileSync(lane + '/cases.json'));\n// fresh output dirs\nfor (const d of ['oracle-out', 'port-out']) {\n  fs.rmSync(lane + '/' + d, { recursive: true, force: true });\n  fs.mkdirSync(lane + '/' + d, { recursive: true });\n}\nconsole.log('sandbox ready', H.hash(sandbox + '/observation.mjs'), H.hash(sandbox + '/oracle/driver.mjs'));\n",
+  "digest": "blake3:c01d71a19f5c867ade9e44f732b8e5bffd88ae994f7c13b1eca6d8be5cb10399",
+  "held": true,
+  "lines": 22,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0052\\setup-sandbox.js",
+  "refusal": null,
+  "ticket": "T-HESPER-0055 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

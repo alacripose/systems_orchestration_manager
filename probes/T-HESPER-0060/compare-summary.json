@@ -1,0 +1,309 @@
+{
+  "generated_utc": "2026-12-26T12:28:24.991Z",
+  "ports": {
+    "axis": {
+      "binary": {
+        "held": false,
+        "refusal": "read-binary-refused",
+        "digest": "blake3:cb52899322eed379dc31516c87029bcb0fb289041b826594f752cf2a51cd54dc",
+        "bytes": 260608,
+        "read_receipt_time_utc": "2026-12-26T12:25:17.610Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "stdout_chars": 19412,
+        "stderr": ""
+      },
+      "current_output": {
+        "sha256": "71855be977824ef1f98809e9bcdabf0d43f22b16c10796770b5ca8dd5f80302e",
+        "chars": 19412
+      },
+      "accepted": {
+        "file": "data-axis-oracle_cases_out.json",
+        "rows": 186
+      },
+      "compare": {
+        "rows": 186,
+        "exact": 186,
+        "diffs": []
+      },
+      "byte_equal_accepted_oracle": true
+    },
+    "corpus": {
+      "binary": {
+        "held": false,
+        "refusal": "read-binary-refused",
+        "digest": "blake3:3d72d222a915d415895ec63cc3d7b0bf77210c9d264c34a7dca32a7d7ecb6d96",
+        "bytes": 243200,
+        "read_receipt_time_utc": "2026-12-26T12:25:17.664Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "stdout_chars": 3375,
+        "stderr": ""
+      },
+      "current_output": {
+        "sha256": "edb1d2895ee1c33d65fb08495072a9e90239c9a197659e13071ac4a380aff883",
+        "chars": 3375
+      },
+      "accepted": {
+        "file": "data-corpus-oracle_cases_out.json",
+        "rows": 133
+      },
+      "compare": {
+        "rows": 133,
+        "exact": 133,
+        "diffs": []
+      },
+      "byte_equal_accepted_oracle": true
+    },
+    "frame": {
+      "binary": {
+        "held": false,
+        "refusal": "read-binary-refused",
+        "digest": "blake3:cb5ee32f6bb5d83cab0340d99343362e15e0196c2a36af85fbbf0c3b05a22605",
+        "bytes": 312832,
+        "read_receipt_time_utc": "2026-12-26T12:25:17.715Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "stdout_chars": 13995,
+        "stderr": ""
+      },
+      "current_output": {
+        "sha256": "9409aec9ea02635212aed9ea6715051eb8ac00dc6215a1c2acf55d2659bcd107",
+        "chars": 13995
+      },
+      "accepted": {
+        "file": "data-frame-compare_cases_json.json rows[].oracle",
+        "rows": 70,
+        "accepted_summary": {
+          "cases": 70,
+          "rows": 70,
+          "rows_exact": 70,
+          "real_R": 45,
+          "edge_F": 25,
+          "refusal_B": 0,
+          "oracle_lines": 70,
+          "port_lines": 70,
+          "diffs": 0,
+          "exit": 0,
+          "held": true
+        }
+      },
+      "compare": {
+        "rows": 70,
+        "exact": 70,
+        "diffs": []
+      },
+      "full_stdout_vs_accepted_oracle_run": true,
+      "accepted_stdout_digest": "blake3:834ed8f17913d0e60851c852aaa0bd93d8c0691ae3bca1b4a70028ec9bf48ee0"
+    },
+    "observation": {
+      "binary": {
+        "held": false,
+        "refusal": "read-binary-refused",
+        "digest": "blake3:cec58edc7f8cdf208483e3afa4cb43a38bfda8d4ea7df2fd77a23911148fd980",
+        "bytes": 430592,
+        "read_receipt_time_utc": "2026-12-26T12:25:17.768Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "stdout_chars": 131,
+        "stderr": ""
+      },
+      "current_output": {
+        "sha256": "fa4ef0e2f42e7ce05fd5adca780deeb03132d13cde9811ef1420497b5ba5e84f",
+        "chars": 131
+      },
+      "accepted": {
+        "file": "data-observation-oracle_out_oracle_rows_txt.json",
+        "rows": 16
+      },
+      "compare": {
+        "rows": 16,
+        "exact": 16,
+        "diffs": []
+      },
+      "accepted_compare_summary": {
+        "cases": 16,
+        "rows": 16,
+        "rows_exact": 16,
+        "real_R": 3,
+        "edge_F": 13,
+        "refusal_B": 0,
+        "files_compared": 16,
+        "files_exact": 16
+      }
+    },
+    "pathfinder": {
+      "binary": {
+        "held": false,
+        "refusal": "read-binary-refused",
+        "digest": "blake3:b456588bf010824974e2e55945c9ebecb33d2b0dc5995ea1f35d8ad513730d2c",
+        "bytes": 168960,
+        "read_receipt_time_utc": "2026-12-26T12:25:17.875Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "stdout_chars": 1023,
+        "stderr": ""
+      },
+      "current_output": {
+        "sha256": "c717afdea84dde7dd86b63770bbe1dc13364e5b51216df070e899c23ee1beb0f",
+        "chars": 1023
+      },
+      "accepted": {
+        "file": "data-pathfinder-oracle_cases_out.json",
+        "rows": 41
+      },
+      "compare": {
+        "rows": 41,
+        "exact": 41,
+        "diffs": []
+      },
+      "byte_equal_accepted_oracle": true
+    },
+    "perception": {
+      "binary": {
+        "held": false,
+        "refusal": "read-binary-refused",
+        "digest": "blake3:f5796a46ff12d9a855f47411fbecf3050f6df897aee6a2eee401468e9e95f440",
+        "bytes": 257024,
+        "read_receipt_time_utc": "2026-12-26T12:25:17.926Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "stdout_chars": 3369,
+        "stderr": ""
+      },
+      "current_output": {
+        "sha256": "62c84a97d308bbf8a01aaa730f5bf77f68ebd8a9c7a2b52f9e643701161247b3",
+        "chars": 3369
+      },
+      "accepted": {
+        "file": "data-perception-oracle_cases_out.json",
+        "rows": 20
+      },
+      "compare": {
+        "rows": 20,
+        "exact": 20,
+        "diffs": []
+      },
+      "byte_equal_accepted_oracle": true
+    },
+    "recipes": {
+      "binary": {
+        "held": false,
+        "refusal": "read-binary-refused",
+        "digest": "blake3:60278074328af840c9e1a0468f6d477e55b457a7311af920b04b7c63c7709c13",
+        "bytes": 186368,
+        "read_receipt_time_utc": "2026-12-26T12:25:18.012Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "stdout_chars": 1748,
+        "stderr": ""
+      },
+      "current_output": {
+        "sha256": "e215f79511656c211a2fe0b21e9c1cedfc1635ae2336e921380c458a31a7e0f1",
+        "chars": 1748
+      },
+      "accepted": {
+        "file": "data-recipes-oracle_cases_out.json",
+        "rows": 68
+      },
+      "compare": {
+        "rows": 68,
+        "exact": 68,
+        "diffs": []
+      },
+      "byte_equal_accepted_oracle": true
+    },
+    "store": {
+      "binary": {
+        "held": false,
+        "refusal": "read-binary-refused",
+        "digest": "blake3:320efb7a8ecd2f555c9245e962f910d68e147f79ae779a511a60f7d7c351d668",
+        "bytes": 411648,
+        "read_receipt_time_utc": "2026-12-26T12:25:18.066Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "stdout_chars": 191,
+        "stderr": ""
+      },
+      "current_output": {
+        "sha256": "2978267a4b2a8df11017a7703fdf703d88ef91402e0b34bbd10594d94fa35ced",
+        "chars": 344
+      },
+      "accepted": {
+        "file": "data-store-oracle_cases_out.json",
+        "rows": 21
+      },
+      "compare": {
+        "rows": 21,
+        "exact": 19,
+        "tolerance_matched": 2,
+        "diffs": [],
+        "tolerance": "B refusal rows: text after \" is unreadable:\" differs by engine; prefix including file path compared byte for byte"
+      },
+      "byte_equal_accepted_port_output": true
+    },
+    "verbs": {
+      "binary": {
+        "held": false,
+        "refusal": "read-binary-refused",
+        "digest": "blake3:05f0b0888c1772e2ced3f228fa1b3494edbdc0b6952f8a81fb942e37156fccd6",
+        "bytes": 199680,
+        "read_receipt_time_utc": "2026-12-26T12:25:18.195Z"
+      },
+      "run": {
+        "exit": 0,
+        "held": true,
+        "state": "completed",
+        "refusal": null,
+        "stdout_chars": 1914,
+        "stderr": ""
+      },
+      "current_output": {
+        "sha256": "6f4e883c17857d839cd7d6ca6099d6148f97cfe64cce0ecf2f5f22b6f1a4fe04",
+        "chars": 1914
+      },
+      "accepted": {
+        "file": "data-verbs-oracle_cases_out.json",
+        "rows": 95
+      },
+      "compare": {
+        "rows": 95,
+        "exact": 95,
+        "diffs": []
+      },
+      "byte_equal_accepted_oracle": true
+    }
+  }
+}

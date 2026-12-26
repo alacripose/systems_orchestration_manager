@@ -1,0 +1,7 @@
+{
+  "source": "data/maps/maze-01.json",
+  "file_digest": "blake3:0da8a9b294a2d3b323cf42681d2fc6d7792fefe5a194fe3debfeb5425435e2db",
+  "file_bytes": 414,
+  "grid_rows": 13,
+  "grid_text_bytes": 233
+}

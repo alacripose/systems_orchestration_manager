@@ -1,0 +1,35 @@
+{
+  "t57_tree_digest": "blake3:e2f427816062056f627ea3731460f68be9d1dad74ebee80a6a51cf59ed6194b9",
+  "t57_tree_bytes": 14210,
+  "t57_gate": {
+    "findings": 121,
+    "prose": 56,
+    "receipt": "blake3:b90d337c63b34da96ba0c6466e22e1d91037fd86598b971cbea43c0f4bf74aa9"
+  },
+  "t59_digest": "blake3:5c1687a15d8c45e08688b8ef562d59a52bd713136a19dad2577c3569b0723b90",
+  "t59_bytes": 15114,
+  "t59_gate": {
+    "findings": 132,
+    "prose": 126,
+    "receipt": "blake3:c540717358add08ea28c412770114cad42584c62dec6bba61fbcd17002835eda",
+    "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+    "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
+  },
+  "auth59": "blake3:9b537cd49ed018b4ae1532425386f9cc710cb9fa0a91b78003b320b441c4f239",
+  "free": {
+    "free_bytes": 308776960,
+    "free_gib": 0.288,
+    "mount": "/mnt/f",
+    "time_utc": "2026-12-26T12:00:31.140238+00:00",
+    "total_bytes": 249304182784,
+    "used_bytes": 248995405824
+  },
+  "free_close": {
+    "free_bytes": 306073600,
+    "free_gib": 0.285,
+    "mount": "/mnt/f",
+    "time_utc": "2026-12-26T12:06:15.309025+00:00",
+    "total_bytes": 249304182784,
+    "used_bytes": 248998109184
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "label": "deliberate-vs-oracle-cases",
+  "expected_file": "expected-cases.txt",
+  "port_file": "port-deliberate.out",
+  "rows": 41,
+  "mismatches": [
+    {
+      "row": 7,
+      "expected": "7\tdesc\tR\tfunction:Movements:1",
+      "port": "7\tdesc\tR\tobject:Goal|GoalBlock|GoalBreakBlock|GoalCompositeAll|GoalCompositeAny|GoalFollow|GoalGetToBlock|GoalInvert|GoalLookAtBlock|GoalNear|GoalNearXZ|GoalPlaceBlock|GoalXZ|GoalY"
+    }
+  ]
+}

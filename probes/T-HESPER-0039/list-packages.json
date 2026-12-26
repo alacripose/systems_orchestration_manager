@@ -1,0 +1,20 @@
+{
+  "count": 2,
+  "digest": "blake3:5f5cea1c18d8869bb701b2e6a5de2c72f9a960115da3b765ec96ba6288a3fafd",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "app-dialin@1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "popit-settings@1"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\popit-shell\\packages",
+  "refusal": null,
+  "ticket": "T-HESPER-0039 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@popit-shell"
+}

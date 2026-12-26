@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0053/build/kiroku.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0053\\build\\kiroku.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "kiroku 1.4.12\n",
+  "stdout_digest": "blake3:4db0a13c0282690551fe039241789fca5f4a28669c266d1dba0b66a49df839d0",
+  "ticket": "T-HESPER-0053 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

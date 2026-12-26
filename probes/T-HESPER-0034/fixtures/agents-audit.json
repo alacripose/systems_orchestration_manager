@@ -1,0 +1,80 @@
+{
+  "at": "2026-12-01T15:46:35+00:00",
+  "subject": {
+    "path": "AGENTS.md",
+    "digest": "63a0dcb44fadf0e2af1f2ea4e55807b78bba62ef5aaaee3489874de18baae0a6",
+    "lines": 318
+  },
+  "index": {
+    "path": "AGENTS-INDEX.md",
+    "digest": "69152b903bb7be140857107bf0ec2b966d01e31f0327a6f0414f35f9374cd550"
+  },
+  "tool": {
+    "path": "tools/agents_audit.py",
+    "digest": "d985e1ce0bd1518963fa454cea3cd0f18f28107462f246fb1634601cd68a250c"
+  },
+  "facts": {
+    "lines": 318,
+    "sections": 6,
+    "duplicates": [],
+    "dead_citations": [],
+    "narrative_sections": [],
+    "current_state": {
+      "sections": [
+        "Current state"
+      ],
+      "early": [
+        "Current state"
+      ],
+      "first_after_fixture": "Current state",
+      "first_is_current": true,
+      "installed_named_within_150_lines": true,
+      "digest_named_within_150_lines": true
+    }
+  },
+  "checks": [
+    {
+      "name": "A7 owner addressed, not gendered",
+      "pass": true,
+      "detail": "0 sentences gender the owner"
+    },
+    {
+      "name": "A1 one copy of a rule",
+      "pass": true,
+      "detail": "0 duplicated line runs"
+    },
+    {
+      "name": "A2 current state first",
+      "pass": true,
+      "detail": "early sections ['Current state'], first after fixture 'Current state', installed named True"
+    },
+    {
+      "name": "A3 evidence path exists",
+      "pass": true,
+      "detail": "0 unregistered dead citations"
+    },
+    {
+      "name": "A5 bounded cost",
+      "pass": true,
+      "detail": "0 sections over 60 lines with no refusal or receipt"
+    },
+    {
+      "name": "A9 harness boundary recorded",
+      "pass": true,
+      "detail": "1 section(s) quote the harness line, 1 say it is non-authoritative"
+    },
+    {
+      "name": "A6 index current",
+      "pass": true,
+      "detail": "index matches the file"
+    },
+    {
+      "name": "A7 rule shape",
+      "pass": true,
+      "detail": "318 lines of 600, 4 dated sections in file, log present"
+    }
+  ],
+  "render": "not-implemented",
+  "note": "A mechanical pass over the file's information handling is not a reading of the game or a witness of anything in it.",
+  "digest": "d8b7e0eff38a6ba7d0dfcc8aae5a6333c40a677d6138620be0097bd0db9b2e31"
+}

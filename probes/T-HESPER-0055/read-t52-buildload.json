@@ -1,0 +1,10 @@
+{
+  "bytes": 765,
+  "content": "{\n  \"declared\": \"F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe\",\n  \"exit\": 0,\n  \"held\": true,\n  \"program\": \"F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe\",\n  \"refusal\": null,\n  \"resolved_program\": \"F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe\",\n  \"state\": \"completed\",\n  \"stderr\": \"\",\n  \"stderr_digest\": \"blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262\",\n  \"stdout\": \"ok: load\\n\",\n  \"stdout_digest\": \"blake3:7c7e87127242e92b67a27f950688a62307c977c3b6e7ba7d7af79c2eb8404294\",\n  \"ticket\": \"T-HESPER-0052 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\"\n}\n",
+  "digest": "blake3:b210dd16224047be882b08af5848b1704802a37d4fb0225498417d553a6eb1c1",
+  "held": true,
+  "lines": 14,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0052\\build-load-tree.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0055 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

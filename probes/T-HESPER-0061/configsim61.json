@@ -1,0 +1,41 @@
+{
+  "real_config_touched": false,
+  "copy": {
+    "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "bytes": 0,
+    "content_absent": true
+  },
+  "write_block": {
+    "digest": "blake3:cefc2004042dd439490f2e23cfeae383376f2510ed91052e26320bb03c50c68f",
+    "bytes": 394
+  },
+  "validation": {
+    "valid_json": true,
+    "has_mcpServers_kiroku": true,
+    "command": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe",
+    "args": [
+      "mcp"
+    ],
+    "env": {
+      "KIROKU_DATA_DIR": "F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-test",
+      "KIROKU_AGENT_ID": "hesper",
+      "KIROKU_BRIEF_BUDGET": "8192"
+    },
+    "keys": [
+      "command",
+      "args",
+      "env"
+    ]
+  },
+  "rollback": {
+    "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "bytes": 0
+  },
+  "restored": {
+    "size_on_disk": 0,
+    "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "content_absent": true,
+    "exact_empty_digest": true
+  },
+  "empty_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+}

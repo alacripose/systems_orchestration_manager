@@ -1,0 +1,38 @@
+office port draft main.blood blake3:daec2bf9bb6b36f159a366d893729c81fa5e1afd9003a08c8c1e6968a680359f 9980 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/drafts/main.blood
+office port draft package.blood blake3:dbb88f4e5206281750a819c8e90543397ebfc4d6f8e64833593b2ffd850f44f1 70 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/drafts/package.blood
+lane port main.blood blake3:daec2bf9bb6b36f159a366d893729c81fa5e1afd9003a08c8c1e6968a680359f 9980 F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/blake3/main.blood
+lane port package.blood blake3:dbb88f4e5206281750a819c8e90543397ebfc4d6f8e64833593b2ffd850f44f1 70 F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/blake3/package.blood
+built binary hesper-blake3.exe blake3:1a971e4fbf4b2ac75a84672123a611b95e32e9a6074a5bd11be07a94631ae59c 186368 F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-blake3.exe
+original module copy orig/blake3_pure.py blake3:44aea0242cc232a66fdadff6f0c0a1a45bebee69a99e50fb0bb4a26bbffb9c68 4073 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/orig/blake3_pure.py
+oracle driver blake3:b5f1ae6b22aec954becf4d07c6d17d0f7d625da1695c397cc8b8f124a26bc870 2431 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/oracle/blake3_oracle.py
+cases.txt blake3:d6eea72fb1ed72a6ac8e4f092b9298174173705a2695d4c03c32fe060952d194 221824 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/cases.txt
+deliberate-diff-cases.txt blake3:2e036f5d62c2b988fa8e0127e2a2b67dcbfa4747663cd5cbbf3e9f8676dba1ae 221824 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/deliberate-diff-cases.txt
+oracle capture blake3:c34c753b6bfc4bde14d604a3b66058fae14193328e9eb86dae2c29228cdbf7fe 3601 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/oracle-capture.txt
+blood capture blake3:c34c753b6bfc4bde14d604a3b66058fae14193328e9eb86dae2c29228cdbf7fe 3601 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/blood-capture.txt
+edge-compare.txt blake3:2183279ae69532845d05a9589a1d07059a6406f42ea0cba25adb17ca6345c7da 51 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/edge-compare.txt
+deliberate-diff-capture.txt blake3:61d688c4f52255a3c6a163b2280c9651b01caab2390d9e06370d309ae6ea6232 3601 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/deliberate-diff-capture.txt
+deliberate-diff-compare.txt blake3:66913ebb60eb68b61b2cd01a2f26d70928034f32e0cbd649936f913cd191d8ee 293 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/deliberate-diff-compare.txt
+real-world-input.txt blake3:ed7c9f2cb398d3aa010fdeaefbf8babc6beb9a0de78fccf7d253d6975b5fba42 7229 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/real-world-input.txt
+real-world-output.txt blake3:c49c4e8e90d8dfbe3750dd37d3a8711dd1940f44ccb29b4d4ebd1f4667816296 119 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/real-world-output.txt
+real-world-output.hex blake3:e70e0a640dc3c8eacf79b3ec0e7a0fa3ad10c4396b206bf7bf1cc37c1083ce37 239 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/real-world-output.hex
+real-world-oracle-output.txt blake3:c49c4e8e90d8dfbe3750dd37d3a8711dd1940f44ccb29b4d4ebd1f4667816296 119 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/real-world-oracle-output.txt
+real-input-check.txt blake3:4e7f32e703a3949545f20d43ba494dd6781924a7d37e6d0db1ee6f722278e665 1903 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/real-input-check.txt
+inputs/restore-manifest.json blake3:1c9c70bd7b67875d25c5a472662049fbf86a5981c3361acddef9f6ef2d7c41b8 3601 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/inputs/restore-manifest.json
+oracle run receipt blake3:460f3235828bfada1e9d58eeb8dc8db1ba12efa773697d0ef59df1b1cc1eadef 5735 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/oracle-run.json
+blood run receipt blake3:febcff5d8a264095496fb674f49ac63229f35cd9799a8f65eec86ce52c67ec32 4295 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/blake3-run.json
+deliberate diff run receipt blake3:91569fa6041166bb8fceae763948213197c34fdf794a705175660c880b55df97 4295 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/deliberate-diff-run.json
+real-world run receipt blake3:434ee6cad42302705a7b46522b76eef8ce724db0eb746952ce9d10171fa0e0fd 780 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/real-world-run.json
+load receipt blake3:24a7c8c29a068e82f6d3acedabd413efd77761a4ef672816e52dc2edc528b8cc 765 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/blake3-load.json
+build receipt blake3:78bb552115ccb839572489ce37b58e09bd52e6719e4824535998d0647a9f45cc 1168 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/blake3-build.json
+free-space-before.json blake3:6bcfbdb4b96f3aa96ad014d225eebb0a8beb7bc5309cc8907508a89a9a13d4ab 2223 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/free-space-before.json
+free-space-after.json blake3:33d978e3fbf38f3de4ff73794a6c63ccbcd071b0f96ce946fc80b65433c6ff77 2221 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/free-space-after.json
+free-space.py blake3:a0d1dc591ff5cc69fbca89896263435c779c7ae96eaacb1cc92cf4a11c9342fd 322 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/free-space.py
+contract-read.json blake3:8a37598ebf2953796cb684dd71d37b870854ddb6e232d551a6b2789c07a83597 89672 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/contract-read.json
+own-agents-read.json blake3:06c990f81f47a1e299d0eaa51b0240270d183d3f51b575747bd691b112a7f83e 57431 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/own-agents-read.json
+shploingus-agent-language-read.json blake3:4b65bf67c66c20c7dd11074af612e57af24c7648650552b6b2a2ccd68c40eef9 3446 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/shploingus-agent-language-read.json
+agent-language-read.json blake3:df1094cbe630a8dfe001312e6b7372a66582143f27dc109618bc6cbc1c1a4b9b 183 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/agent-language-read.json
+scope-list.json blake3:6ae17a2c1b64a3df196530a84c03a5d6bb37af214485093957889a686200b70a 5680 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/scope-list.json
+root-list.json blake3:384f109b7087354e8e258cd69aa21ae3bcbabb390e8265ea965ea47410f18b70 2262 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/root-list.json
+ticket-amended-body.md blake3:627675bef9ba29f6d7e724d7aa06769f0e438437a456bd80bbc74a81da37468d 17121 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/ticket-amended-body.md
+blake3-ticket-gate.json blake3:9a749c9111cb8a84524357ca89291c6e586588e09e5dfc72f50c945a8c32b82f 5199 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/blake3-ticket-gate.json
+path-guard.js blake3:51256f795e6f9786fc808c6ebd17895837bc20f7eac6a7ac7005b96cd9521347 1069 F:/Documents/systems_orchestration_manager/probes/T-HESPER-0036/path-guard.js

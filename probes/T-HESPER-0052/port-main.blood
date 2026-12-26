@@ -1,0 +1,597 @@
+// hesper-observation: T-HESPER-0052 Blood port of ala_civ_bots_prototype tools/residents/src/observation.mjs
+// ClientObservation: session/startFrame/finishFrame/chat/said/sound/append plus render helpers.
+// Driven by shared cases with deterministic clock; target repo read-only.
+
+namespace hesper_observation
+
+fn js_str(s: str) -> str {
+    let out = Vec.new<u8>()
+    out.push(34)
+    let hex = "0123456789abcdef"
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c == 34 {
+            out.push(92)
+            out.push(34)
+        } else if c == 92 {
+            out.push(92)
+            out.push(92)
+        } else if c == 10 {
+            out.push(92)
+            out.push(110)
+        } else if c == 13 {
+            out.push(92)
+            out.push(114)
+        } else if c == 9 {
+            out.push(92)
+            out.push(116)
+        } else if c == 8 {
+            out.push(92)
+            out.push(98)
+        } else if c == 12 {
+            out.push(92)
+            out.push(102)
+        } else if c < 32 {
+            let hi = (c / 16).to_u64()
+            let lo = (c % 16).to_u64()
+            out.push(92)
+            out.push(117)
+            out.push(48)
+            out.push(48)
+            out.push(hex.byte(hi))
+            out.push(hex.byte(lo))
+        } else {
+            out.push(c)
+        }
+    }
+    out.push(34)
+    std.bytes.Bytes.from_vec(out).into_str_lossy()
+}
+
+fn fmt_num(v: f64) -> str {
+    if v != v { return "null" }
+    if v == 0.0 { return "0" }
+    let iv = v.to_i64()
+    if iv.to_f64() == v { return "${iv}" }
+    "${v}"
+}
+
+fn floor_js(v: f64) -> i64 {
+    let t = v.to_i64()
+    if t.to_f64() > v { t - 1 } else { t }
+}
+
+fn sqrt_js(x: f64) -> f64 {
+    if x <= 0.0 { return 0.0 }
+    let g = x
+    if g < 1.0 { g = 1.0 }
+    for i in 0..60 {
+        g = (g + x / g) * 0.5
+    }
+    g
+}
+
+fn round3(v: f64) -> f64 {
+    let neg = v < 0.0
+    let a = if neg { 0.0 - v } else { v }
+    let scaled = (a * 1000.0 + 0.5 - 0.000000001).to_i64()
+    if scaled == 0 { return 0.0 }
+    let r = scaled.to_f64() / 1000.0
+    if neg { 0.0 - r } else { r }
+}
+
+fn jget(v: std.json.Value, key: str) -> std.json.Value {
+    let r = try { v.get(key.clone())? } catch { _ => std.json.Value.Null }
+    r
+}
+
+fn jhas_key(v: std.json.Value, key: str) -> bool {
+    let r = try { let x = v.get(key.clone())?; true } catch { _ => false }
+    r
+}
+
+fn jstr(v: std.json.Value) -> str {
+    v.as_str() ?? ""
+}
+
+fn jnum(v: std.json.Value) -> f64 {
+    if v.is_null() { return 0.0 }
+    let s = v.as_str() ?? ""
+    if s.len() == 0 {
+        let x = v.as_f64() ?? 0.0
+        return x
+    }
+    sf64(s)
+}
+
+fn sf64(s: str) -> f64 {
+    let n = s.len()
+    let i: u64 = 0
+    let neg = false
+    if i < n && s.byte(i) == 45 { neg = true; i += 1 }
+    let mant: f64 = 0.0
+    let frac: i64 = 0
+    let dot = false
+    while i < n {
+        let c = s.byte(i)
+        if c == 46 {
+            dot = true
+        } else if c >= 48 && c <= 57 {
+            mant = mant * 10.0 + (c - 48).to_f64()
+            if dot { frac += 1 }
+        } else {
+            break
+        }
+        i += 1
+    }
+    let div: f64 = 1.0
+    for k in 0..frac.to_u64() {
+        div = div * 10.0
+    }
+    let v = mant / div
+    if neg { 0.0 - v } else { v }
+}
+
+fn jnum_or(v: std.json.Value, key: str) -> f64 {
+    jnum(jget(v, key))
+}
+
+fn jarr_get(v: std.json.Value, i: u64) -> std.json.Value {
+    let r = try { v.at(i)? } catch { _ => std.json.Value.Null }
+    r
+}
+
+fn jlen(v: std.json.Value) -> u64 {
+    if v.is_array() { v.len() } else { 0 }
+}
+
+fn split_ch(line: str, sep: u8) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == sep {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+struct BlockDef { x: i64, y: i64, z: i64, name: str }
+struct EntDef {
+    pos_has: bool, px: f64, py: f64, pz: f64,
+    name_has: bool, name: str, user_has: bool, user: str, type_has: bool, typ: str
+}
+struct Event {
+    op: str, text: str, id: str, kind: str, reason: str, has_reason: bool,
+    sound: str, skind: str, sound_id: f64, category: str,
+    volume: f64, pitch: f64, username: str, message: str,
+    has_pos: bool, px: f64, py: f64, pz: f64,
+    msg_pos: str, throw_to_string: bool,
+    status_has: bool, status_null: bool, status: str,
+    code_has: bool, code_null: bool, code: f64,
+    detail_has: bool, detail_null: bool, detail: str
+}
+struct Case {
+    id: str, kind: str, name: str, directory: str, now: str,
+    ent_has: bool, ent_pos_has: bool, ex: f64, ey: f64, ez: f64,
+    yaw_has: bool, yaw: f64, pitch_has: bool, pitch: f64,
+    dimension: str,
+    health_has: bool, health: f64, food_has: bool, food: f64, air_has: bool, air: f64,
+    held_has: bool, held: str, hotbar_has: bool, hotbar: f64,
+    blocks: Vec<BlockDef>,
+    cur_has: bool, cur_name: str, cur_pos_has: bool, cx: f64, cy: f64, cz: f64,
+    win_has: bool, win_title: str, win_slots: i64,
+    entities: Vec<EntDef>, events: Vec<Event>
+}
+
+fn parse_ent(v: std.json.Value) -> EntDef {
+    let pos = jget(v, "position")
+    let pos_has = v.is_null() == false && pos.is_array() == true
+    let name_present = jhas_key(v, "name")
+    let user_present = jhas_key(v, "username")
+    let type_present = jhas_key(v, "type")
+    EntDef {
+        pos_has: pos_has,
+        px: if pos_has { jnum(jarr_get(pos.clone(), 0)) } else { 0.0 },
+        py: if pos_has { jnum(jarr_get(pos.clone(), 1)) } else { 0.0 },
+        pz: if pos_has { jnum(jarr_get(pos.clone(), 2)) } else { 0.0 },
+        name_has: name_present && !jget(v, "name").is_null(),
+        name: jstr(jget(v, "name")),
+        user_has: user_present && !jget(v, "username").is_null(),
+        user: jstr(jget(v, "username")),
+        type_has: type_present && !jget(v, "type").is_null(),
+        typ: jstr(jget(v, "type"))
+    }
+}
+
+fn parse_event(v: std.json.Value) -> Event {
+    let op = jstr(jget(v, "op"))
+    let pos = jget(v, "position")
+    let has_pos = pos.is_array()
+    let sound_v = jget(v, "soundId")
+    let sound_str = sound_v.as_str() ?? ""
+    let sound_id = if sound_str.len() > 0 { sf64(sound_str.clone()) } else { sound_v.as_f64() ?? 0.0 }
+    let msgpos = ""
+    let mpv = jget(v, "position")
+    if op == "emitMessage" && !mpv.is_null() {
+        msgpos = fmt_num(jnum(mpv.clone()))
+    }
+    let status_present = jhas_key(v, "status")
+    let code_present = jhas_key(v, "code")
+    let detail_present = jhas_key(v, "detail")
+    Event {
+        op: op,
+        text: jstr(jget(v, "text")),
+        id: jstr(jget(v, "id")),
+        kind: jstr(jget(v, "kind")),
+        reason: jstr(jget(v, "reason")),
+        has_reason: jhas_key(v, "reason"),
+        sound: jstr(jget(v, "sound")),
+        skind: jstr(jget(v, "skind")),
+        sound_id: sound_id,
+        category: jstr(jget(v, "category")),
+        volume: jnum_or(v, "volume"),
+        pitch: jnum_or(v, "pitch"),
+        username: jstr(jget(v, "username")),
+        message: jstr(jget(v, "message")),
+        has_pos: has_pos,
+        px: if has_pos { jnum(jarr_get(pos.clone(), 0)) } else { 0.0 },
+        py: if has_pos { jnum(jarr_get(pos.clone(), 1)) } else { 0.0 },
+        pz: if has_pos { jnum(jarr_get(pos.clone(), 2)) } else { 0.0 },
+        msg_pos: msgpos,
+        throw_to_string: jget(v, "throwToString").as_bool() ?? false,
+        status_has: status_present,
+        status_null: jget(v, "status").is_null(),
+        status: jstr(jget(v, "status")),
+        code_has: code_present,
+        code_null: jget(v, "code").is_null(),
+        code: jnum(jget(v, "code")),
+        detail_has: detail_present,
+        detail_null: jget(v, "detail").is_null(),
+        detail: jstr(jget(v, "detail"))
+    }
+}
+
+fn parse_case(v: std.json.Value) -> Case {
+    let bot = jget(v, "bot")
+    let ent = jget(bot, "entity")
+    let ent_has = !ent.is_null()
+    let ent_pos = jget(ent, "position")
+    let ent_pos_has = ent_has && ent_pos.is_array()
+    let yaw_v = jget(ent, "yaw")
+    let pitch_v = jget(ent, "pitch")
+    let game = jget(bot, "game")
+    let dim = ""
+    if !game.is_null() {
+        let dv = jget(game, "dimension")
+        if !dv.is_null() { dim = jstr(dv) } else { dim = "" }
+    }
+    let health_v = jget(bot, "health")
+    let food_v = jget(bot, "food")
+    let air_v = jget(bot, "air")
+    let held_v = jget(bot, "heldItem")
+    let held_has = !held_v.is_null() && jhas_key(held_v, "name") && !jget(held_v, "name").is_null()
+    let hot_v = jget(bot, "quickBarSlot")
+    let blocks_v = jget(bot, "blocks")
+    let blocks = Vec.new<BlockDef>()
+    for i in 0..jlen(blocks_v) {
+        let b = jarr_get(blocks_v.clone(), i)
+        blocks.push(BlockDef { x: jnum(jget(b, "x")).to_i64(), y: jnum(jget(b, "y")).to_i64(), z: jnum(jget(b, "z")).to_i64(), name: jstr(jget(b, "name")) })
+    }
+    let cur = jget(bot, "cursor")
+    let cur_has = !cur.is_null()
+    let cpos = jget(cur, "position")
+    let cpos_has = cur_has && cpos.is_array()
+    let win = jget(bot, "window")
+    let win_has = !win.is_null()
+    let wtitle = jget(win, "title")
+    let wslots = jget(win, "slots")
+    let ents_v = jget(bot, "entities")
+    let ents = Vec.new<EntDef>()
+    for i in 0..jlen(ents_v) {
+        ents.push(parse_ent(jarr_get(ents_v.clone(), i)))
+    }
+    let evs_v = jget(v, "events")
+    let evs = Vec.new<Event>()
+    for i in 0..jlen(evs_v) {
+        evs.push(parse_event(jarr_get(evs_v.clone(), i)))
+    }
+    Case {
+        id: jstr(jget(v, "id")), kind: jstr(jget(v, "kind")), name: jstr(jget(v, "name")),
+        directory: jstr(jget(v, "directory")), now: jstr(jget(v, "now")),
+        ent_has: ent_has, ent_pos_has: ent_pos_has,
+        ex: if ent_pos_has { jnum(jarr_get(ent_pos.clone(), 0)) } else { 0.0 },
+        ey: if ent_pos_has { jnum(jarr_get(ent_pos.clone(), 1)) } else { 0.0 },
+        ez: if ent_pos_has { jnum(jarr_get(ent_pos.clone(), 2)) } else { 0.0 },
+        yaw_has: ent_has && !yaw_v.is_null(), yaw: jnum(yaw_v),
+        pitch_has: ent_has && !pitch_v.is_null(), pitch: jnum(pitch_v),
+        dimension: dim,
+        health_has: !health_v.is_null(), health: jnum(health_v),
+        food_has: !food_v.is_null(), food: jnum(food_v),
+        air_has: !air_v.is_null(), air: jnum(air_v),
+        held_has: held_has, held: jstr(jget(held_v, "name")),
+        hotbar_has: !hot_v.is_null(), hotbar: jnum(hot_v),
+        blocks: blocks,
+        cur_has: cur_has, cur_name: jstr(jget(cur, "name")), cur_pos_has: cpos_has,
+        cx: if cpos_has { jnum(jarr_get(cpos.clone(), 0)) } else { 0.0 },
+        cy: if cpos_has { jnum(jarr_get(cpos.clone(), 1)) } else { 0.0 },
+        cz: if cpos_has { jnum(jarr_get(cpos.clone(), 2)) } else { 0.0 },
+        win_has: win_has,
+        win_title: if win_has && !wtitle.is_null() { jstr(wtitle) } else { "" },
+        win_slots: if win_has && wslots.is_array() { jlen(wslots).to_i64() } else { 0 },
+        entities: ents, events: evs
+    }
+}
+
+fn point_str(has: bool, x: f64, y: f64, z: f64) -> str {
+    if !has { return "null" }
+    "{\"x\":${fmt_num(round3(x.clone()))},\"y\":${fmt_num(round3(y.clone()))},\"z\":${fmt_num(round3(z.clone()))}}"
+}
+
+fn render_str(c: Case) -> str {
+    let out = "{\"mode\":\"logical-headless\",\"position\":"
+    let pos_ok = c.ent_has && c.ent_pos_has
+    out.push(point_str(pos_ok, c.ex.clone(), c.ey.clone(), c.ez.clone()))
+    out.push(",\"yaw\":")
+    if c.ent_has && c.yaw_has { out.push(fmt_num(round3(c.yaw.clone()))) } else { out.push("null") }
+    out.push(",\"pitch\":")
+    if c.ent_has && c.pitch_has { out.push(fmt_num(round3(c.pitch.clone()))) } else { out.push("null") }
+    out.push(",\"dimension\":${js_str(c.dimension.clone())}")
+    out.push(",\"health\":")
+    if c.health_has { out.push(fmt_num(c.health.clone())) } else { out.push("null") }
+    out.push(",\"food\":")
+    if c.food_has { out.push(fmt_num(c.food.clone())) } else { out.push("null") }
+    out.push(",\"air\":")
+    if c.air_has { out.push(fmt_num(c.air.clone())) } else { out.push("null") }
+    let held_s = if c.held_has { c.held.clone() } else { "" }
+    out.push(",\"held\":${js_str(held_s)}")
+    out.push(",\"hotbar\":")
+    if c.hotbar_has { out.push(fmt_num(c.hotbar.clone())) } else { out.push("null") }
+    out.push(",\"crosshair\":")
+    if c.cur_has {
+        out.push("{\"name\":${js_str(c.cur_name.clone())},\"position\":")
+        out.push(point_str(c.cur_pos_has, c.cx.clone(), c.cy.clone(), c.cz.clone()))
+        out.push("}")
+    } else { out.push("null") }
+    out.push(",\"screen\":")
+    if c.win_has {
+        out.push("{\"title\":${js_str(c.win_title.clone())},\"slots\":${c.win_slots}}")
+    } else { out.push("null") }
+    out.push(",\"nearbyBlocks\":[")
+    let first = true
+    if pos_ok {
+        let bx = floor_js(c.ex.clone())
+        let by = floor_js(c.ey.clone())
+        let bz = floor_js(c.ez.clone())
+        let count: u64 = 0
+        for dxi in 0..5 {
+            let dx = dxi.to_i64() - 2
+            for dyi in 0..4 {
+                let dy = dyi.to_i64() - 1
+                for dzi in 0..5 {
+                    let dz = dzi.to_i64() - 2
+                    if count < 36 {
+                        let wx = bx + dx
+                        let wy = by + dy
+                        let wz = bz + dz
+                        for bi in 0..c.blocks.len() {
+                            let b = c.blocks[bi].clone()
+                            if b.x == wx && b.y == wy && b.z == wz {
+                                if b.name != "air" && b.name != "cave_air" {
+                                    if !first { out.push(",") }
+                                    first = false
+                                    out.push("{\"x\":${wx},\"y\":${wy},\"z\":${wz},\"block\":${js_str(b.name.clone())}}")
+                                    count += 1
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    out.push("],\"nearbyEntities\":[")
+    // build candidate list with stable sort by distance (null -> 0)
+    let names = Vec.new<str>()
+    let dhas = Vec.new<bool>()
+    let dists = Vec.new<f64>()
+    let pxs = Vec.new<f64>()
+    let pys = Vec.new<f64>()
+    let pzs = Vec.new<f64>()
+    for i in 0..c.entities.len() {
+        let e = c.entities[i].clone()
+        if e.pos_has {
+            let nm = if e.name_has { e.name.clone() } else if e.user_has { e.user.clone() } else if e.type_has { e.typ.clone() } else { "unknown" }
+            let dh = pos_ok
+            let d = 0.0
+            if pos_ok {
+                let ddx = e.px.clone() - c.ex.clone()
+                let ddy = e.py.clone() - c.ey.clone()
+                let ddz = e.pz.clone() - c.ez.clone()
+                d = sqrt_js(ddx * ddx + ddy * ddy + ddz * ddz)
+            }
+            names.push(nm)
+            dhas.push(dh)
+            dists.push(d)
+            pxs.push(e.px.clone())
+            pys.push(e.py.clone())
+            pzs.push(e.pz.clone())
+        }
+    }
+    let n = names.len()
+    for i in 1..n {
+        let kn = names[i].clone()
+        let kh = dhas[i]
+        let kd = dists[i]
+        let kx = pxs[i]
+        let ky = pys[i]
+        let kz = pzs[i]
+        let key = if kh { kd } else { 0.0 }
+        let j = i
+        while j > 0 {
+            let pkey = if dhas[j - 1] { dists[j - 1] } else { 0.0 }
+            if pkey <= key { break }
+            names[j] = names[j - 1].clone()
+            dhas[j] = dhas[j - 1]
+            dists[j] = dists[j - 1]
+            pxs[j] = pxs[j - 1]
+            pys[j] = pys[j - 1]
+            pzs[j] = pzs[j - 1]
+            j -= 1
+        }
+        names[j] = kn
+        dhas[j] = kh
+        dists[j] = kd
+        pxs[j] = kx
+        pys[j] = ky
+        pzs[j] = kz
+    }
+    let lim = if n > 12 { 12 } else { n }
+    let ef = true
+    for i in 0..lim {
+        if !ef { out.push(",") }
+        ef = false
+        out.push("{\"name\":${js_str(names[i].clone())},\"distance\":")
+        if dhas[i] { out.push(fmt_num(round3(dists[i].clone()))) } else { out.push("null") }
+        out.push(",\"position\":${point_str(true, pxs[i].clone(), pys[i].clone(), pzs[i].clone())}}")
+    }
+    out.push("]}")
+    out
+}
+
+fn exists(path: str) -> bool needs { std.sys.Fs } {
+    let r = try { std.sys.Fs.exists(path.clone())? } catch { _ => false }
+    r
+}
+
+fn read_ok(path: str) -> str needs { std.sys.Fs } {
+    let r = try { std.sys.Fs.read_text(path.clone())? } catch { _ => "" }
+    r
+}
+
+fn write_all_now(path: str, text: str) needs { std.sys.Fs } {
+    let r = try { std.sys.write_text(path.clone(), text.clone())? } catch { _ => () }
+    r
+}
+
+fn make_dirs(path: str) needs { std.sys.Fs } {
+    let r = try { std.sys.Fs.make_dir_all(path.clone())? } catch { _ => () }
+    r
+}
+
+fn append_row(base: str, c: Case, typ: str, extra: str) needs { std.sys.Fs } {
+    let dir = "${base}/${c.id}/${c.directory}"
+    let file = "${dir}/${c.name}.client.jsonl"
+    make_dirs(dir)
+    let old = ""
+    if exists(file.clone()) { old = read_ok(file.clone()) }
+    let row = "{\"schema\":\"ensouled.client/1\",\"body\":${js_str(c.name.clone())},\"type\":${js_str(typ.clone())},\"at\":${js_str(c.now.clone())}${extra.clone()}}\n"
+    write_all_now(file, "${old}${row}")
+}
+
+fn sound_body(ev: Event, cmd: str) -> str {
+    if ev.skind == "named" {
+        let pos = point_str(ev.has_pos, ev.px.clone(), ev.py.clone(), ev.pz.clone())
+        "{\"kind\":\"named\",\"sound\":${js_str(ev.sound.clone())},\"position\":${pos},\"volume\":${fmt_num(ev.volume.clone())},\"pitch\":${fmt_num(ev.pitch.clone())},\"command\":${js_str(cmd.clone())}}"
+    } else {
+        let pos = point_str(ev.has_pos, ev.px.clone(), ev.py.clone(), ev.pz.clone())
+        "{\"kind\":\"hardcoded\",\"id\":${fmt_num(ev.sound_id.clone())},\"category\":${js_str(ev.category.clone())},\"position\":${pos},\"volume\":${fmt_num(ev.volume.clone())},\"pitch\":${fmt_num(ev.pitch.clone())},\"command\":${js_str(cmd.clone())}}"
+    }
+}
+
+fn sound_audio_extra(ev: Event, cmd: str) -> str {
+    if ev.skind == "named" {
+        let pos = point_str(ev.has_pos, ev.px.clone(), ev.py.clone(), ev.pz.clone())
+        ",\"kind\":\"named\",\"sound\":${js_str(ev.sound.clone())},\"position\":${pos},\"volume\":${fmt_num(ev.volume.clone())},\"pitch\":${fmt_num(ev.pitch.clone())},\"command\":${js_str(cmd.clone())}"
+    } else {
+        let pos = point_str(ev.has_pos, ev.px.clone(), ev.py.clone(), ev.pz.clone())
+        ",\"kind\":\"hardcoded\",\"id\":${fmt_num(ev.sound_id.clone())},\"category\":${js_str(ev.category.clone())},\"position\":${pos},\"volume\":${fmt_num(ev.volume.clone())},\"pitch\":${fmt_num(ev.pitch.clone())},\"command\":${js_str(cmd.clone())}"
+    }
+}
+
+fn run_case(base: str, c: Case) needs { std.sys.Fs } {
+    let active = false
+    let active_id = ""
+    let audio = Vec.new<str>()
+    for ei in 0..c.events.len() {
+        let ev = c.events[ei].clone()
+        if ev.op == "session" {
+            let reason = if ev.has_reason { ev.reason.clone() } else { "spawn" }
+            append_row(base.clone(), c.clone(), "session", ",\"reason\":${js_str(reason)},\"rendering\":${render_str(c.clone())}")
+        } else if ev.op == "startFrame" {
+            active_id = ev.id.clone()
+            active = true
+            audio = Vec.new<str>()
+            append_row(base.clone(), c.clone(), "frame-start", ",\"command\":${js_str(ev.id.clone())},\"kind\":${js_str(ev.kind.clone())},\"rendering\":${render_str(c.clone())}")
+        } else if ev.op == "finishFrame" {
+            let r = "{"
+            let rf = true
+            if ev.status_has {
+                rf = false
+                r.push("\"status\":")
+                if ev.status_null { r.push("null") } else { r.push(js_str(ev.status.clone())) }
+            }
+            if ev.code_has {
+                if !rf { r.push(",") }
+                rf = false
+                r.push("\"code\":")
+                if ev.code_null { r.push("null") } else { r.push(fmt_num(ev.code.clone())) }
+            }
+            if ev.detail_has {
+                if !rf { r.push(",") }
+                rf = false
+                r.push("\"detail\":")
+                if ev.detail_null { r.push("null") } else { r.push(js_str(ev.detail.clone())) }
+            }
+            r.push("}")
+            let aud = "["
+            for ai in 0..audio.len() {
+                if ai > 0 { aud.push(",") }
+                aud.push(audio[ai].clone())
+            }
+            aud.push("]")
+            append_row(base.clone(), c.clone(), "frame-end", ",\"command\":${js_str(ev.id.clone())},\"kind\":${js_str(ev.kind.clone())},\"rendering\":${render_str(c.clone())},\"audio\":${aud},\"result\":${r}")
+            active = false
+            active_id = ""
+            audio = Vec.new<str>()
+        } else if ev.op == "said" {
+            append_row(base.clone(), c.clone(), "speech", ",\"command\":${js_str(ev.id.clone())},\"text\":${js_str(ev.text.clone())},\"transport\":\"PLAYER_CHAT_PACKET\"")
+        } else if ev.op == "emitChat" {
+            append_row(base.clone(), c.clone(), "ui", ",\"channel\":\"chat\",\"username\":${js_str(ev.username.clone())},\"text\":${js_str(ev.message.clone())}")
+        } else if ev.op == "emitMessage" {
+            if !ev.throw_to_string {
+                append_row(base.clone(), c.clone(), "ui", ",\"channel\":\"system\",\"position\":${js_str(ev.msg_pos.clone())},\"text\":${js_str(ev.text.clone())}")
+            }
+        } else if ev.op == "emitSound" {
+            let cmd = if active { active_id.clone() } else { "" }
+            let sb = sound_body(ev.clone(), cmd.clone())
+            if active {
+                audio.push(sb)
+            }
+            append_row(base.clone(), c.clone(), "audio", sound_audio_extra(ev.clone(), cmd))
+        }
+    }
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed, std.json.Bad } {
+    let args = std.os.args()
+    if args.len() < 2 {
+        std.sys.Stdio.eprintln("usage: hesper-observation <base-dir> <cases.json>")
+        return 2
+    }
+    let base = args[0].clone()
+    let text = std.sys.Fs.read_text(args[1].clone())?
+    let v = std.json.Value.parse(text)?
+    let out = ""
+    let n = jlen(v.clone())
+    for i in 0..n {
+        let c = parse_case(jarr_get(v.clone(), i))
+        if i > 0 { out.push("\n") }
+        run_case(base.clone(), c.clone())
+        out.push("${c.id}\t${c.kind}\tOK")
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

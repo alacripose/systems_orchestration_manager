@@ -1,0 +1,35 @@
+{
+  "count": 5,
+  "digest": "blake3:10401662b4c6254828edcc3e53722aa1c9af4ddc73ed963ff45d853c11290d2a",
+  "entries": [
+    {
+      "bytes": 105,
+      "dir": false,
+      "name": "save-v2.bin"
+    },
+    {
+      "bytes": 128,
+      "dir": false,
+      "name": "save-v3.bin"
+    },
+    {
+      "bytes": 316,
+      "dir": false,
+      "name": "save-v4.bin"
+    },
+    {
+      "bytes": 230,
+      "dir": false,
+      "name": "save-v7.bin"
+    },
+    {
+      "bytes": 243,
+      "dir": false,
+      "name": "save-v8.bin"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\brass-meridian\\tests\\fixtures",
+  "refusal": null,
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian"
+}

@@ -1,0 +1,10 @@
+{
+  "bytes": 164,
+  "content": "{\n  \"schema\": \"deadlock-classic.payload/1\",\n  \"addon\": \"deadlock_classic\",\n  \"version\": \"0.1.0\",\n  \"notes\": \"Replace with owner four-lane content\",\n  \"files\": []\n}\n",
+  "digest": "blake3:ffab0a891239f2e792923f8666db6bd699b2252e0568d733ad5ea80a94aacdc8",
+  "held": true,
+  "lines": 7,
+  "path": "F:\\Documents\\deadlock-classic\\examples\\payload\\manifest.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

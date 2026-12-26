@@ -1,0 +1,91 @@
+{
+  "complete": true,
+  "count": 12,
+  "coverage": [
+    "skipped-by-extension:47",
+    "unreadable:3"
+  ],
+  "deadline_seconds": 8,
+  "digest": "blake3:10e6ee75040998f0b92411a34acc69c37b3ff53d24b02354a9f2b5ed76552842",
+  "finished": true,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 482,
+      "path": "F:\\Documents\\brass-meridian\\src\\main.ts",
+      "text": "import { mazeBytes } from \"../tools/maze.mjs\";"
+    },
+    {
+      "line": 488,
+      "path": "F:\\Documents\\brass-meridian\\src\\main.ts",
+      "text": "const bytes = (mazeBytes as (rows: string[]) => Uint8Array)(maze01.grid);"
+    },
+    {
+      "line": 4,
+      "path": "F:\\Documents\\brass-meridian\\tools\\maze.mjs",
+      "text": "// The file system is used only by the command line; the page imports mazeBytes."
+    },
+    {
+      "line": 7,
+      "path": "F:\\Documents\\brass-meridian\\tools\\maze.mjs",
+      "text": "export function mazeBytes(rows) {"
+    },
+    {
+      "line": 24,
+      "path": "F:\\Documents\\brass-meridian\\tools\\maze.mjs",
+      "text": "return mazeBytes(json.grid);"
+    },
+    {
+      "line": 8,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "import { mazeBytes } from \"./maze.mjs\";"
+    },
+    {
+      "line": 213,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const bytes = mazeBytes(grid);"
+    },
+    {
+      "line": 232,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const bytes = mazeBytes(grid);"
+    },
+    {
+      "line": 244,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const bytes2 = mazeBytes(narrow);"
+    },
+    {
+      "line": 261,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const bytes = mazeBytes(grid);"
+    },
+    {
+      "line": 311,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const bytes = mazeBytes(grid);"
+    },
+    {
+      "line": 335,
+      "path": "F:\\Documents\\brass-meridian\\tools\\phase1-probe.mjs",
+      "text": "const bytes = mazeBytes(grid);"
+    }
+  ],
+  "limit": 200,
+  "limits": [],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "mazeBytes",
+  "refusal": null,
+  "returned": 12,
+  "root": "F:\\Documents\\brass-meridian",
+  "seconds": 0.029,
+  "skipped_by_extension": 47,
+  "skipped_by_size": 0,
+  "skipped_unreadable": 3,
+  "stopped_by": "none",
+  "ticket": "T-HESPER-0038 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@brass-meridian",
+  "truncated": false,
+  "visited_entries": 171
+}

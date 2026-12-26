@@ -1,0 +1,10 @@
+{
+  "bytes": 267,
+  "content": "// mineflayer-pathfinder is CommonJS; its named exports are not visible to the ESM loader directly.\n// One wrapper keeps the rest of the runtime on ordinary named imports.\nimport pkg from \"mineflayer-pathfinder\";\n\nexport const { Movements, goals, pathfinder } = pkg;\n",
+  "digest": "blake3:0c8257a50b4bfa09da2579a638613c5f6ff10d638295b0728ea213e17febbca2",
+  "held": true,
+  "lines": 5,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\residents\\src\\pathfinder.mjs",
+  "refusal": null,
+  "ticket": "T-HESPER-0057 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}

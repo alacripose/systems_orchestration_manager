@@ -1,0 +1,14 @@
+{
+  "declared": null,
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-HESPER-0061/build/kiroku.exe",
+  "refusal": null,
+  "resolved_program": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0061\\build\\kiroku.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "[\n  {\n    \"item_type\": \"episode\",\n    \"item_id\": \"ep-2026-12-26-hesper-private-917eb4\",\n    \"score\": 0.047131,\n    \"fts_rank\": 1,\n    \"vec_rank\": null,\n    \"vec_similarity\": null,\n    \"date\": \"2026-12-26\",\n    \"title\": \"T061 private note: kestrel\",\n    \"snippet\": \"T-HESPER-0061 live lane test: Hesper wrote a private test episode for daemon readback. Token private-kestrel-061. Not a real family record.\",\n    \"author_agent\": \"hesper\",\n    \"perspective\": \"self\",\n    \"metadata\": {\n      \"author_agent\": \"hesper\",\n      \"category\": \"self_model\",\n      \"discreet\": false,\n      \"mood\": null,\n      \"occurred_at\": \"2026-12-26T12:45:30Z\",\n      \"people\": [],\n      \"pinned\": false,\n      \"projects\": [\n        \"systems_orchestration_manager\"\n      ],\n      \"reconstructed\": false,\n      \"significance\": \"low\",\n      \"tags\": [\n        \"kiroku-t061\"\n      ],\n      \"thread_id\": null,\n      \"visibility\": \"private\"\n    }\n  }\n]\n",
+  "stdout_digest": "blake3:83d8c28dd6938ab603963bf04c4cd75275e5b6a44352f9eef6339422b310ca65",
+  "ticket": "T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

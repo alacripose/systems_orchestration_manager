@@ -1,0 +1,680 @@
+// hesper-corpus: T-HESPER-0049 Blood port of ala_civ_bots_prototype tools/residents/src/corpus.mjs
+// Corpus over prose_lexicon.tsv, prose_baseline.tsv and prose_cues.tsv: TSV loading with exact
+// corpus file missing and missing EXECUTE messages, count, attests, prefer, pair, procedure,
+// tokens, salience, unattested, classify and compose. Real input: project ensouled resources
+// read through the door into resources-real. Edge input: fixture resources and four refusal
+// folders. Target repo read-only.
+
+namespace hesper_corpus
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 9 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+fn is_space(c: u8) -> bool {
+    c == 32 || c == 9 || c == 10 || c == 11 || c == 12 || c == 13
+}
+
+// ASCII trim, sufficient for the ASCII TSV resources and cases in this slice.
+fn trim_ws(s: str) -> str {
+    let n = s.len()
+    let start: u64 = 0
+    while start < n && is_space(s.byte(start)) {
+        start += 1
+    }
+    let end = start
+    let i = start
+    while i < n {
+        if is_space(s.byte(i)) {
+            i += 1
+        } else {
+            i += 1
+            end = i
+        }
+    }
+    s[start..end].clone()
+}
+
+fn starts_hash(line: str) -> bool {
+    line.len() > 0 && line.byte(0) == 35
+}
+
+fn is_digit(c: u8) -> bool {
+    c >= 48 && c <= 57
+}
+
+fn lower_js(s: str) -> str {
+    let out = Vec.new<u8>()
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c >= 65 && c <= 90 {
+            out.push(c + 32)
+        } else {
+            out.push(c)
+        }
+    }
+    bytes_text(out)
+}
+
+fn upper_js(s: str) -> str {
+    let out = Vec.new<u8>()
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c >= 97 && c <= 122 {
+            out.push(c - 32)
+        } else {
+            out.push(c)
+        }
+    }
+    bytes_text(out)
+}
+
+fn bytes_text(move b: Vec<u8>) -> str {
+    std.bytes.Bytes.from_vec(b).into_str_lossy()
+}
+
+fn hex_val(c: u8) -> u8 {
+    if c >= 48 && c <= 57 { return c - 48 }
+    if c >= 97 && c <= 102 { return c - 97 + 10 }
+    if c >= 65 && c <= 70 { return c - 65 + 10 }
+    255
+}
+
+fn hex_bytes(text: str) -> Vec<u8> {
+    let out = Vec.new<u8>()
+    if text.len() % 2 != 0 {
+        return out
+    }
+    let n = text.len() / 2
+    for i in 0..n {
+        let hi = hex_val(text.byte(i * 2))
+        let lo = hex_val(text.byte(i * 2 + 1))
+        if hi != 255 && lo != 255 {
+            out.push(hi * 16 + lo)
+        }
+    }
+    out
+}
+
+fn dec(f: str) -> str {
+    if f == "-" || f == "" {
+        return ""
+    }
+    bytes_text(hex_bytes(f))
+}
+
+struct IntRes {
+    ok: bool
+    value: i64
+}
+
+// JS Number.parseInt(text, 10): optional sign, decimal digits, stop at first non-digit,
+// no digits is NaN. Values in the resources fit i64.
+fn parse_int_js(raw: str) -> IntRes {
+    let n = raw.len()
+    let i: u64 = 0
+    while i < n && is_space(raw.byte(i)) {
+        i += 1
+    }
+    let neg = false
+    if i < n && raw.byte(i) == 45 {
+        neg = true
+        i += 1
+    } else if i < n && raw.byte(i) == 43 {
+        i += 1
+    }
+    if i >= n || !is_digit(raw.byte(i)) {
+        return IntRes { ok: false, value: 0 }
+    }
+    let value: i64 = 0
+    let overflow = false
+    while i < n && is_digit(raw.byte(i)) {
+        let d = (raw.byte(i) - 48).to_i64()
+        if value > 922337203685477580 {
+            overflow = true
+        } else {
+            value = value * 10 + d
+            if value < 0 {
+                overflow = true
+            }
+        }
+        i += 1
+    }
+    if overflow {
+        return IntRes { ok: false, value: 0 }
+    }
+    if neg {
+        value = -value
+    }
+    IntRes { ok: true, value: value }
+}
+
+fn map_get_str(keys: Vec<str>, vals: Vec<i64>, key: str) -> i64 {
+    for i in 0..keys.len() {
+        if keys[i] == key {
+            return vals[i]
+        }
+    }
+    0
+}
+
+fn map_set_str(mut keys: Vec<str>, mut vals: Vec<i64>, key: str, value: i64) {
+    for i in 0..keys.len() {
+        if keys[i] == key {
+            vals[i] = value
+            return
+        }
+    }
+    keys.push(key.clone())
+    vals.push(value)
+}
+
+struct BaseRow {
+    verb: str
+    kind: str
+    modality: str
+    occ: i64
+}
+
+struct CorpusIdx {
+    lex_keys: Vec<str>
+    lex_vals: Vec<i64>
+    base_keys: Vec<str>
+    base_rows: Vec<BaseRow>
+}
+
+struct LoadRes {
+    ok: bool
+    idx: CorpusIdx
+    err: str
+}
+
+struct ReadRes {
+    ok: bool
+    text: str
+}
+
+fn empty_idx() -> CorpusIdx {
+    CorpusIdx {
+        lex_keys: Vec.new<str>()
+        lex_vals: Vec.new<i64>()
+        base_keys: Vec.new<str>()
+        base_rows: Vec.new<BaseRow>()
+    }
+}
+
+fn read_text_ok(path: str) -> ReadRes needs { std.sys.Fs } {
+    let res = try {
+        let text = std.sys.Fs.read_text(path.clone())?
+        ReadRes { ok: true, text: text }
+    } catch {
+        std.sys.IoError { .. } => ReadRes { ok: false, text: "" },
+        std.Malformed { .. } => ReadRes { ok: false, text: "" }
+    }
+    res
+}
+
+fn fill_lexicon(mut keys: Vec<str>, mut vals: Vec<i64>, text: str) {
+    for raw_line in lines_of(text) {
+        let line = trim_ws(raw_line)
+        if line.len() == 0 || starts_hash(line) {
+            continue
+        }
+        let parts = split_row(line)
+        if parts.len() >= 2 {
+            let p = parse_int_js(parts[1].clone())
+            if p.ok {
+                map_set_str(mut keys, mut vals, parts[0].clone(), p.value)
+            }
+        }
+    }
+}
+
+fn fill_baseline(mut keys: Vec<str>, mut rows: Vec<BaseRow>, text: str) {
+    for raw_line in lines_of(text) {
+        let line = trim_ws(raw_line)
+        if line.len() == 0 || starts_hash(line) {
+            continue
+        }
+        let parts = split_row(line)
+        if parts.len() >= 4 {
+            let p = parse_int_js(parts[3].clone())
+            let occ: i64 = 0
+            if p.ok {
+                occ = p.value
+            }
+            let row = BaseRow { verb: parts[0].clone(), kind: parts[1].clone(), modality: parts[2].clone(), occ: occ }
+            let found: i64 = -1
+            for i in 0..keys.len() {
+                if keys[i] == parts[0] {
+                    found = i.to_i64()
+                    break
+                }
+            }
+            if found >= 0 {
+                rows[found.to_u64()] = row
+            } else {
+                keys.push(parts[0].clone())
+                rows.push(row)
+            }
+        }
+    }
+}
+
+// actual_dir is where the files are read; logical_dir is the directory text used in error messages.
+fn load_corpus(actual_dir: str, logical_dir: str) -> LoadRes needs { std.sys.Fs } {
+    let lex_path = "${actual_dir}/prose_lexicon.tsv"
+    let base_path = "${actual_dir}/prose_baseline.tsv"
+    let cues_path = "${actual_dir}/prose_cues.tsv"
+    let lex_msg = "${logical_dir}/prose_lexicon.tsv"
+    let base_msg = "${logical_dir}/prose_baseline.tsv"
+    let cues_msg = "${logical_dir}/prose_cues.tsv"
+    let lex_keys = Vec.new<str>()
+    let lex_vals = Vec.new<i64>()
+    let base_keys = Vec.new<str>()
+    let base_rows = Vec.new<BaseRow>()
+    let lr = read_text_ok(lex_path.clone())
+    if !lr.ok {
+        return LoadRes { ok: false, idx: empty_idx(), err: "corpus file missing: ${lex_msg}" }
+    }
+    fill_lexicon(mut lex_keys, mut lex_vals, lr.text.clone())
+    let br = read_text_ok(base_path.clone())
+    if !br.ok {
+        return LoadRes { ok: false, idx: empty_idx(), err: "corpus file missing: ${base_msg}" }
+    }
+    fill_baseline(mut base_keys, mut base_rows, br.text.clone())
+    let cr = read_text_ok(cues_path.clone())
+    if !cr.ok {
+        return LoadRes { ok: false, idx: empty_idx(), err: "corpus file missing: ${cues_msg}" }
+    }
+    let has_exec = false
+    for i in 0..base_keys.len() {
+        if base_keys[i] == "EXECUTE" {
+            has_exec = true
+        }
+    }
+    if !has_exec {
+        return LoadRes { ok: false, idx: empty_idx(), err: "corpus has no EXECUTE procedure shape; a task cannot be stated" }
+    }
+    LoadRes { ok: true, idx: CorpusIdx { lex_keys: lex_keys, lex_vals: lex_vals, base_keys: base_keys, base_rows: base_rows }, err: "" }
+}
+
+fn base_find(ix: CorpusIdx, key: str) -> i64 {
+    for i in 0..ix.base_keys.len() {
+        if ix.base_keys[i] == key {
+            return i.to_i64()
+        }
+    }
+    -1
+}
+
+fn pair_of(ix: CorpusIdx, verb: str) -> str {
+    let gi = base_find(ix, upper_js(verb.clone()))
+    if gi < 0 {
+        return "null"
+    }
+    let g = gi.to_u64()
+    "${ix.base_rows[g].verb}|${ix.base_rows[g].kind}|${ix.base_rows[g].modality}|${ix.base_rows[g].occ}"
+}
+
+fn procedure_of(ix: CorpusIdx) -> str {
+    let gi = base_find(ix, "EXECUTE")
+    if gi < 0 {
+        return "null"
+    }
+    let g = gi.to_u64()
+    "${ix.base_rows[g].verb}|${ix.base_rows[g].kind}|${ix.base_rows[g].modality}|${ix.base_rows[g].occ}"
+}
+
+fn count_of(ix: CorpusIdx, word: str) -> i64 {
+    map_get_str(ix.lex_keys, ix.lex_vals, lower_js(word.clone()))
+}
+
+fn attests_of(ix: CorpusIdx, word: str) -> bool {
+    count_of(ix, word.clone()) > 0
+}
+
+// prefer(candidates): most-used attested candidate; on a tie the first candidate stays best.
+fn prefer_of(ix: CorpusIdx, cands: Vec<str>) -> str {
+    let found = false
+    let best_word = ""
+    let best_count: i64 = 0
+    for i in 0..cands.len() {
+        let word = lower_js(cands[i].clone())
+        let count = count_of(ix, word.clone())
+        if count > 0 && (!found || count > best_count) {
+            found = true
+            best_word = word.clone()
+            best_count = count
+        }
+    }
+    if !found {
+        return "null"
+    }
+    "${best_word}:${best_count}"
+}
+
+// tokens(text): String(text ?? "").toLowerCase().match(/[a-z]+(?:'[a-z]+)?|\d+/g) ?? []
+fn tokens_of(text: str) -> Vec<str> {
+    let low = lower_js(text.clone())
+    let out = Vec.new<str>()
+    let n = low.len()
+    let i: u64 = 0
+    while i < n {
+        let c = low.byte(i)
+        if c >= 97 && c <= 122 {
+            let start = i
+            while i < n && low.byte(i) >= 97 && low.byte(i) <= 122 {
+                i += 1
+            }
+            if i + 1 < n && low.byte(i) == 39 && low.byte(i + 1) >= 97 && low.byte(i + 1) <= 122 {
+                i += 1
+                while i < n && low.byte(i) >= 97 && low.byte(i) <= 122 {
+                    i += 1
+                }
+            }
+            out.push(low[start..i].clone())
+        } else if is_digit(c) {
+            let start = i
+            while i < n && is_digit(low.byte(i)) {
+                i += 1
+            }
+            out.push(low[start..i].clone())
+        } else {
+            i += 1
+        }
+    }
+    out
+}
+
+fn join_list(items: Vec<str>) -> str {
+    if items.len() == 0 {
+        return "~"
+    }
+    let out = ""
+    for i in 0..items.len() {
+        if i > 0 {
+            out.push(",")
+        }
+        out.push(items[i].clone())
+    }
+    out
+}
+
+fn salience_of(ix: CorpusIdx, text: str) -> str {
+    let toks = tokens_of(text.clone())
+    if toks.len() == 0 {
+        return "0"
+    }
+    let sum: f64 = 0.0
+    for i in 0..toks.len() {
+        let c = count_of(ix, toks[i].clone()).to_f64()
+        sum = sum + std.f64.log1p(c)
+    }
+    let v = sum / toks.len().to_f64()
+    if v != v {
+        return "NaN"
+    }
+    if v == 0.0 {
+        return "0"
+    }
+    "${v}"
+}
+
+fn is_all_digits(t: str) -> bool {
+    if t.len() == 0 {
+        return false
+    }
+    for i in 0..t.len() {
+        if !is_digit(t.byte(i)) {
+            return false
+        }
+    }
+    true
+}
+
+fn unattested_of(ix: CorpusIdx, text: str) -> str {
+    let toks = tokens_of(text.clone())
+    let bad = Vec.new<str>()
+    for i in 0..toks.len() {
+        if !attests_of(ix, toks[i].clone()) && !is_all_digits(toks[i].clone()) {
+            bad.push(toks[i].clone())
+        }
+    }
+    join_list(bad)
+}
+
+struct ClsRes {
+    ok: bool
+    text: str
+}
+
+// classify(line): /^\s*(\S[^:]*):\s*([A-Z_]+)\s*\[(.*)\]\s*$/ then baseline pair and trimmed quote.
+fn classify_of(ix: CorpusIdx, line: str) -> ClsRes {
+    let n = line.len()
+    let i: u64 = 0
+    while i < n && is_space(line.byte(i)) {
+        i += 1
+    }
+    if i >= n || is_space(line.byte(i)) {
+        return ClsRes { ok: false, text: "" }
+    }
+    let ref_start = i
+    while i < n && line.byte(i) != 58 {
+        i += 1
+    }
+    if i >= n {
+        return ClsRes { ok: false, text: "" }
+    }
+    let ref = line[ref_start..i].clone()
+    i += 1
+    while i < n && is_space(line.byte(i)) {
+        i += 1
+    }
+    let verb_start = i
+    while i < n {
+        let c = line.byte(i)
+        if (c >= 65 && c <= 90) || c == 95 {
+            i += 1
+        } else {
+            break
+        }
+    }
+    if i == verb_start {
+        return ClsRes { ok: false, text: "" }
+    }
+    let verb = line[verb_start..i].clone()
+    while i < n && is_space(line.byte(i)) {
+        i += 1
+    }
+    if i >= n || line.byte(i) != 91 {
+        return ClsRes { ok: false, text: "" }
+    }
+    i += 1
+    let content_start = i
+    // greedy (.*) then literal ] then only whitespace to end: choose the last ] whose tail is spaces
+    let last_close: i64 = -1
+    let j = content_start
+    while j < n {
+        if line.byte(j) == 93 {
+            let tail_ok = true
+            let k = j + 1
+            while k < n {
+                if !is_space(line.byte(k)) {
+                    tail_ok = false
+                    break
+                }
+                k += 1
+            }
+            if tail_ok {
+                last_close = j.to_i64()
+            }
+        }
+        j += 1
+    }
+    if last_close < 0 {
+        return ClsRes { ok: false, text: "" }
+    }
+    let quote = trim_ws(line[content_start..last_close.to_u64()].clone())
+    let gi = base_find(ix, verb.clone())
+    if gi < 0 {
+        return ClsRes { ok: false, text: "" }
+    }
+    let g = gi.to_u64()
+    ClsRes { ok: true, text: "${ref}|${ix.base_rows[g].verb}|${ix.base_rows[g].kind}|${ix.base_rows[g].modality}|${quote}" }
+}
+
+fn compose_of(ix: CorpusIdx, ref: str, verb: str, sentence: str) -> str {
+    if ref.len() == 0 || sentence.len() == 0 {
+        return "null"
+    }
+    for i in 0..sentence.len() {
+        let c = sentence.byte(i)
+        if c == 91 || c == 93 {
+            return "null"
+        }
+    }
+    let line = "${ref}: ${verb} [${sentence}]"
+    let c = classify_of(ix, line.clone())
+    if c.ok {
+        return line
+    }
+    "null"
+}
+
+fn run_case(ix: CorpusIdx, id: str, lib: str, op: str, f: Vec<str>) -> str {
+    let value = "unknown-op"
+    if op == "count" {
+        value = "${count_of(ix, dec(f[3].clone()))}"
+    } else if op == "attests" {
+        if attests_of(ix, dec(f[3].clone())) {
+            value = "true"
+        } else {
+            value = "false"
+        }
+    } else if op == "prefer" {
+        let cands = Vec.new<str>()
+        for i in 3..f.len() {
+            cands.push(dec(f[i].clone()))
+        }
+        value = prefer_of(ix, cands)
+    } else if op == "pair" {
+        value = pair_of(ix, dec(f[3].clone()))
+    } else if op == "procedure" {
+        value = procedure_of(ix)
+    } else if op == "tokens" {
+        value = join_list(tokens_of(dec(f[3].clone())))
+    } else if op == "salience" {
+        value = salience_of(ix, dec(f[3].clone()))
+    } else if op == "unattested" {
+        value = unattested_of(ix, dec(f[3].clone()))
+    } else if op == "classify" {
+        let c = classify_of(ix, dec(f[3].clone()))
+        if c.ok {
+            value = c.text.clone()
+        } else {
+            value = "null"
+        }
+    } else if op == "compose" {
+        value = compose_of(ix, dec(f[3].clone()), dec(f[4].clone()), dec(f[5].clone()))
+    }
+    "${id}\t${op}\t${lib}\t${value}\n"
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Stdio, std.sys.Fs } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 3 {
+        std.sys.Stdio.eprintln("usage: hesper-corpus <real-resources-dir> <fixtures-base-dir> <cases-file>")
+        return 2
+    }
+    let rl = load_corpus(args[0].clone(), args[0].clone())
+    let fb = args[1].clone()
+    let fl = load_corpus("${fb}/fixture-resources", "fixture-resources")
+    let bl = load_corpus("${fb}/fixture-bad", "fixture-bad")
+    let ll = load_corpus("${fb}/fixture-onlylex", "fixture-onlylex")
+    let cl = load_corpus("${fb}/fixture-missingcues", "fixture-missingcues")
+    let ml = load_corpus("${fb}/missing-resources", "missing-resources")
+    let cases_text = std.sys.Fs.read_text(args[2].clone())?
+    let out = ""
+    for line in lines_of(cases_text) {
+        if line.len() == 0 { continue }
+        let f = split_row(line)
+        if f.len() < 3 { continue }
+        let id = f[0].clone()
+        let lib = f[1].clone()
+        let op = f[2].clone()
+        if lib == "R" {
+            if rl.ok {
+                out.push(run_case(rl.idx, id, lib, op, f))
+            } else {
+                out.push("${id}\t${op}\t${lib}\terr:${rl.err}\n")
+            }
+        } else if lib == "F" {
+            if fl.ok {
+                out.push(run_case(fl.idx, id, lib, op, f))
+            } else {
+                out.push("${id}\t${op}\t${lib}\terr:${fl.err}\n")
+            }
+        } else if lib == "B" {
+            if bl.ok {
+                out.push(run_case(bl.idx, id, lib, op, f))
+            } else {
+                out.push("${id}\t${op}\t${lib}\terr:${bl.err}\n")
+            }
+        } else if lib == "L" {
+            if ll.ok {
+                out.push(run_case(ll.idx, id, lib, op, f))
+            } else {
+                out.push("${id}\t${op}\t${lib}\terr:${ll.err}\n")
+            }
+        } else if lib == "C" {
+            if cl.ok {
+                out.push(run_case(cl.idx, id, lib, op, f))
+            } else {
+                out.push("${id}\t${op}\t${lib}\terr:${cl.err}\n")
+            }
+        } else if lib == "M" {
+            if ml.ok {
+                out.push(run_case(ml.idx, id, lib, op, f))
+            } else {
+                out.push("${id}\t${op}\t${lib}\terr:${ml.err}\n")
+            }
+        } else {
+            out.push("${id}\t${op}\t${lib}\tunknown-lib\n")
+        }
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

@@ -1,0 +1,55 @@
+{
+  "count": 9,
+  "digest": "blake3:73a3d9495d25a29310fadaf471257f8478c2ec367265c088a0d21758161a5b20",
+  "entries": [
+    {
+      "bytes": 6366,
+      "dir": false,
+      "name": "BOTS.md"
+    },
+    {
+      "bytes": 2755,
+      "dir": false,
+      "name": "CSDK13.md"
+    },
+    {
+      "bytes": 3919,
+      "dir": false,
+      "name": "DATA.md"
+    },
+    {
+      "bytes": 30207,
+      "dir": false,
+      "name": "OPENLOCK-LEGACY-EVIDENCE.md"
+    },
+    {
+      "bytes": 3304,
+      "dir": false,
+      "name": "PAYLOAD.md"
+    },
+    {
+      "bytes": 6980,
+      "dir": false,
+      "name": "STATUS.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "openlock-legacy"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "probes"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tickets"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\deadlock-classic\\docs",
+  "refusal": null,
+  "ticket": "T-HESPER-0037 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@deadlock-classic"
+}

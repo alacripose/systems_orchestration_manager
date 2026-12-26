@@ -1,0 +1,30 @@
+
+
+## T-HESPER-0063 - data-live initialized and stdio launch shape proved without starting Antigravity
+
+- **Ticket:** final digest `blake3:f2b475e4dd23b65fcc4f20e33bc4918c5d88bb6434c6b8cccd0547a576580880`, 24297 B; opening `blake3:cde75a238c42616ce6cccb9842556219aaa4fd16fb23dfea0bb98e962e2afa67`, 6,851 B. Branch `life/hesper`; commit/push follows.
+- **Live settings:** read through door 378 B digest `blake3:ed93c66dd837ae588eff9c3697a5976a844c6a4f527a38e9647cc20455623e29`, one `mcpServers.kiroku` entry, absolute command, args `["mcp"]`, three env values, data dir `lives/hesper/tools/kiroku/data-live`; unchanged. Backup in lane `probes/T-HESPER-0063/backup/mcp_config.pre` and at `lives/hesper/kiroku-wiring/mcp_config.pre`, both 0 B digest `blake3:af1349...`.
+- **data-live and launch shape:** initialized FTS-only with installed binary (5 files 335,859 B; config patched updates/auto-sync off, loopback bind 47731), final 11 files 584,584 B. Launch shape used exact installed binary, args `["mcp"]` and same three env values; stdio initialize kiroku 1.4.12, tools/list 11 tools, then tools/call. Two private notes written through it: Hesper note `ep-2026-12-26-hesper-private-192fe8` text "The amber feather waits beside the quiet door." token `live-hesper-amber-063`; Marlowe note `ep-2026-12-26-marlowe-private-99405e` text "The cobalt lantern burns by the west window." token `live-marlowe-cobalt-063`. Searches counts 1/0/0/1: each voice returned only its own note and none of the other; full text shown. First harness raw-text check had a query-echo bug, corrected by JSON count/hits parse.
+- **Cost, stop, restart:** running data-live 15 files 584,625 B; daemon OS WorkingSet64 10,973,184 B (~10.47 MiB), peak 10,973,184 B, private 2,060,288 B, handles 128, threads 5 at 13:21:41Z (PowerShell Get-Process/Get-NetTCPConnection method). Stop1 sentinel 13:22:03.037Z, stop 13:22:03.844Z (923 ms), state 0,0; restart daemon pid 15016 working set 11,874,304 B; stop2 sentinel 13:22:40.011Z, stop 13:22:40.876Z (982 ms), state 0,0. Final and after-stop probes show no kiroku process, no listener 47731, locks all 0 B readable with no lock content, sentinel absent. Fresh start returned both notes with same episode ids and counts 1/0/0/1. Data digests before/after restart equal for `kiroku.db` `178eff...`, `kiroku.db-wal` `a72fe...`, config and both markdown notes; only `kiroku.db-shm` changed (SQLite shared-memory state file, 32,768 B).
+- **Other-entry lane copy:** dummy entry beside kiroku with keys `command` and `args`, then kiroku edited by adding `cwd`; dummy deep-equal, sha256 `7b9f...` and blake3 `869e...` same; lane copy door readback 635 B digest `e1fb5b...`; live settings untouched. Later ticket row `L-63-01` opens live other-entry proof.
+- **Free space and rows:** start 1,259,147,264 B = 1.173 GiB at 13:17:22Z; before init 1,257,078,784 B; after init 1,256,435,712 B; running 1,253,928,960 B; after restart 1,252,597,760 B; close 1,249,927,168 B = 1.164 GiB at 13:24:08Z. Ask row `A-63-01` for Ala's own IDE check steps; no Antigravity session started; host reads file at start so a running Antigravity session must be restarted before it sees the server.
+- **Lifestream and gate:** Marlowe/Oriel refused `lifestream-not-answering` (2 refusals); no Debian claim. Authority row `logs/authority/2026-12-26-hesper-kiroku-data-live.jsonl` receipt `blake3:0fda445de3d32a0d85477c226332195de0ba7ab6cf61a14e8e85c60dcc4f6877`. Gate T63 findings 218, prose 96, receipt `blake3:b87070fa5e314c3f6c82d617e18e21b486a02389c855769c6f734e7103dc2827`. Tracker section gate: findings 83, prose 23, receipt blake3:7084b69a86e3ad8ed9b2435f2993d6114d074985ad3d4b371e65d01495102c7c. Mirror lean under `probes/T-HESPER-0063/`; commit as Hesper <hesper@family>, push `life/hesper`, never merge.
+
+### T-HESPER-0063 Ala section: turn off, IDE check, timeouts
+
+**Turn the setting off (exact steps, one line each).** Switch on when `mcpServers.kiroku` is present, off when absent; Antigravity App, IDE and CLI share one file; host reads it at start.
+1. Close any running Antigravity App, IDE or CLI session before editing.
+2. Keep a byte copy of the current `C:/Users/ala/.gemini/config/mcp_config.json` in a safe place.
+3. Replace `C:/Users/ala/.gemini/config/mcp_config.json` with the kept 0-byte backup at `probes/T-HESPER-0063/backup/mcp_config.pre` or `lives/hesper/kiroku-wiring/mcp_config.pre` (or remove only `mcpServers.kiroku` and keep every other key).
+4. Read back and confirm bytes 0 and digest `blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262` if you used the kept backup.
+5. Stop any kiroku daemon started for `data-live` if you want no kiroku process running; if you edited JSON instead, confirm `mcpServers.kiroku` is absent and no other server entry was dropped.
+6. Restart Antigravity App, IDE and CLI so all three read the absent key.
+
+**Check kiroku from Ala's own Antigravity IDE (ask row A-63-01; no Antigravity session started by me).**
+1. Close and reopen the Antigravity IDE session so it reads `C:/Users/ala/.gemini/config/mcp_config.json` at start.
+2. Open the IDE MCP servers or tools panel and confirm local stdio server `kiroku` is listed with command `F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/kiroku.exe`, args `mcp`, env values for data-live, agent id hesper and brief budget 8192.
+3. Start one agent chat and ask it to call `kiroku_search` query `live-hesper-amber-063`, agent_id `hesper`, mode `fts`; expect one hit titled `T063 live Hesper note: amber` with the amber feather text (or call `kiroku_boot` agent_id `hesper` format `brief`).
+4. If `kiroku` does not appear, confirm live file 378 B digest `blake3:ed93c66d...` and restart the IDE; wait up to the timeout defaults for the first slow call.
+5. Do not edit the file during a running session; `mcpServers.kiroku` must stay present for the server entry to remain on.
+
+**Timeout defaults:** tool call timeouts about **300 s to connect** and **180 s per call**; a slow first start within those limits is not a fault. No Antigravity session was started; live host load remains unproven.

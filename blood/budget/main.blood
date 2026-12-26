@@ -1,0 +1,424 @@
+// hesper-budget: T-HESPER-0035 Blood port of shploingus-clean crates/voxel-work/src/budget.rs
+// The memory ceiling as a type that refuses: a charge that would cross it names both numbers.
+// shploingus-clean is read-only for this slice.
+
+namespace hesper_budget
+
+struct Budget {
+    ceiling: u64
+    charged: u64
+}
+
+struct BResult {
+    ok: bool
+    code: str
+    detail: str
+    budget: Budget
+}
+
+struct ArgResult {
+    ok: bool
+    value: u64
+    detail: str
+}
+
+struct NumResult {
+    ok: bool
+    value: u64
+}
+
+fn sat_add(a: u64, b: u64) -> u64 {
+    if a > std.u64.MAX - b {
+        std.u64.MAX
+    } else {
+        a + b
+    }
+}
+
+fn sat_sub(a: u64, b: u64) -> u64 {
+    if a <= b {
+        0
+    } else {
+        a - b
+    }
+}
+
+fn budget_free(b: Budget) -> u64 {
+    sat_sub(b.ceiling, b.charged)
+}
+
+fn budget_new(ceiling: u64) -> BResult {
+    if ceiling == 0 {
+        return BResult {
+            ok: false,
+            code: "out_of_declared_range",
+            detail: "a budget of 0 bytes cannot hold anything, so it is not a ceiling",
+            budget: Budget { ceiling: 0, charged: 0 }
+        }
+    }
+    BResult {
+        ok: true,
+        code: "",
+        detail: "",
+        budget: Budget { ceiling: ceiling, charged: 0 }
+    }
+}
+
+fn budget_charge(b: Budget, bytes: u64) -> BResult {
+    let want = sat_add(b.charged, bytes)
+    if want > b.ceiling {
+        let detail = "charging ${bytes} B would reach ${want} B of a ${b.ceiling} B ceiling (${b.charged}, ${budget_free(b)} B free)"
+        return BResult {
+            ok: false,
+            code: "out_of_declared_range",
+            detail: detail,
+            budget: b.clone()
+        }
+    }
+    BResult {
+        ok: true,
+        code: "",
+        detail: "",
+        budget: Budget { ceiling: b.ceiling, charged: want }
+    }
+}
+
+fn budget_release(b: Budget, bytes: u64) -> Budget {
+    Budget { ceiling: b.ceiling, charged: sat_sub(b.charged, bytes) }
+}
+
+fn budget_fits(b: Budget, bytes: u64) -> bool {
+    bytes <= budget_free(b)
+}
+
+fn budget_fill(b: Budget) -> f64 {
+    (b.charged.to_f64()) / (b.ceiling.to_f64())
+}
+
+fn budget_how_many_fit(b: Budget, each: u64, reserve: u64) -> u64 {
+    if each == 0 {
+        return 0
+    }
+    sat_sub(sat_sub(b.ceiling, reserve), b.charged) / each
+}
+
+fn parse_u64_strict(s: str) -> NumResult {
+    if s.len() == 0 {
+        return NumResult { ok: false, value: 0 }
+    }
+    let v: u64 = 0
+    let max = std.u64.MAX
+    for i in 0..s.len() {
+        let c = s.byte(i)
+        if c < 48 || c > 57 {
+            return NumResult { ok: false, value: 0 }
+        }
+        let d = (c - 48).to_u64()
+        if v > max / 10 {
+            return NumResult { ok: false, value: 0 }
+        }
+        if v == max / 10 && d > max % 10 {
+            return NumResult { ok: false, value: 0 }
+        }
+        v = v * 10 + d
+    }
+    NumResult { ok: true, value: v }
+}
+
+fn need(parts: Vec<str>, index: u64) -> ArgResult {
+    let n = index - 1
+    if index >= parts.len() {
+        return ArgResult { ok: false, value: 0, detail: "missing field arg ${n}" }
+    }
+    let text = parts[index].clone()
+    if text.len() == 0 {
+        return ArgResult { ok: false, value: 0, detail: "empty field arg ${n}" }
+    }
+    let p = parse_u64_strict(text)
+    if !p.ok {
+        return ArgResult { ok: false, value: 0, detail: "bad number arg ${n}: ${text}" }
+    }
+    ArgResult { ok: true, value: p.value, detail: "" }
+}
+
+fn fmt_f64(x: f64) -> str {
+    let s = ""
+    std.text.push_f64_shortest(mut s, x)
+    s
+}
+
+fn lines_of(text: str) -> Vec<str> {
+    let lines = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..text.len() {
+        if text.byte(i) == 10 {
+            let end = i
+            if end > start && text.byte(end - 1) == 13 {
+                end -= 1
+            }
+            lines.push(text[start..end].clone())
+            start = i + 1
+        }
+    }
+    if start < text.len() {
+        let end = text.len()
+        if end > start && text.byte(end - 1) == 13 {
+            end -= 1
+        }
+        lines.push(text[start..end].clone())
+    }
+    lines
+}
+
+fn split_row(line: str) -> Vec<str> {
+    let parts = Vec.new<str>()
+    let start: u64 = 0
+    for i in 0..line.len() {
+        if line.byte(i) == 124 {
+            parts.push(line[start..i].clone())
+            start = i + 1
+        }
+    }
+    parts.push(line[start..line.len()].clone())
+    parts
+}
+
+pub fn main() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { std.sys.IoError, std.Malformed } {
+    let args = std.os.args()
+    if args.len() != 1 {
+        std.sys.Stdio.eprintln("usage: hesper-budget <cases-file>")
+        return 2
+    }
+    let text = std.sys.Fs.read_text(args[0].clone())?
+    let lines = lines_of(text)
+    let out = ""
+    for line in lines {
+        if line.len() == 0 {
+            continue
+        }
+        let parts = split_row(line)
+        let label = parts[0].clone()
+        let op = ""
+        if parts.len() > 1 {
+            op = parts[1].clone()
+        }
+        if op == "" {
+            out.push("row ${label} refused op ${op} code malformed-input detail missing field arg 1\n")
+            continue
+        }
+        if op == "new" {
+            let a = need(parts, 2)
+            if !a.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${a.detail}\n")
+                continue
+            }
+            let r = budget_new(a.value)
+            if !r.ok {
+                out.push("row ${label} refused op ${op} code ${r.code} detail ${r.detail}\n")
+            } else {
+                out.push("row ${label} ok op new ceiling ${r.budget.ceiling} charged ${r.budget.charged} free ${budget_free(r.budget)}\n")
+            }
+        } else if op == "charge" {
+            let a = need(parts, 2)
+            if !a.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${a.detail}\n")
+                continue
+            }
+            let b = need(parts, 3)
+            if !b.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${b.detail}\n")
+                continue
+            }
+            let r = budget_new(a.value)
+            if !r.ok {
+                out.push("row ${label} refused op ${op} code ${r.code} detail ${r.detail}\n")
+                continue
+            }
+            let c = budget_charge(r.budget, b.value)
+            if !c.ok {
+                out.push("row ${label} refused op ${op} code ${c.code} detail ${c.detail}\n")
+            } else {
+                out.push("row ${label} ok op charge charged ${c.budget.charged} free ${budget_free(c.budget)}\n")
+            }
+        } else if op == "charge2" {
+            let a = need(parts, 2)
+            if !a.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${a.detail}\n")
+                continue
+            }
+            let b = need(parts, 3)
+            if !b.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${b.detail}\n")
+                continue
+            }
+            let c = need(parts, 4)
+            if !c.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${c.detail}\n")
+                continue
+            }
+            let r = budget_new(a.value)
+            if !r.ok {
+                out.push("row ${label} refused op ${op} code ${r.code} detail ${r.detail}\n")
+                continue
+            }
+            let r1 = budget_charge(r.budget, b.value)
+            if !r1.ok {
+                out.push("row ${label} refused op ${op} code ${r1.code} detail ${r1.detail}\n")
+                continue
+            }
+            let r2 = budget_charge(r1.budget, c.value)
+            if !r2.ok {
+                out.push("row ${label} refused op ${op} code ${r2.code} detail ${r2.detail}\n")
+            } else {
+                out.push("row ${label} ok op charge2 charged ${r2.budget.charged} free ${budget_free(r2.budget)}\n")
+            }
+        } else if op == "release" {
+            let a = need(parts, 2)
+            if !a.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${a.detail}\n")
+                continue
+            }
+            let b = need(parts, 3)
+            if !b.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${b.detail}\n")
+                continue
+            }
+            let c = need(parts, 4)
+            if !c.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${c.detail}\n")
+                continue
+            }
+            let r = budget_new(a.value)
+            if !r.ok {
+                out.push("row ${label} refused op ${op} code ${r.code} detail ${r.detail}\n")
+                continue
+            }
+            let r1 = budget_charge(r.budget, b.value)
+            if !r1.ok {
+                out.push("row ${label} refused op ${op} code ${r1.code} detail ${r1.detail}\n")
+                continue
+            }
+            let r2 = budget_release(r1.budget, c.value)
+            out.push("row ${label} ok op release charged ${r2.charged} free ${budget_free(r2)}\n")
+        } else if op == "release2" {
+            let a = need(parts, 2)
+            if !a.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${a.detail}\n")
+                continue
+            }
+            let b = need(parts, 3)
+            if !b.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${b.detail}\n")
+                continue
+            }
+            let c = need(parts, 4)
+            if !c.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${c.detail}\n")
+                continue
+            }
+            let d = need(parts, 5)
+            if !d.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${d.detail}\n")
+                continue
+            }
+            let r = budget_new(a.value)
+            if !r.ok {
+                out.push("row ${label} refused op ${op} code ${r.code} detail ${r.detail}\n")
+                continue
+            }
+            let r1 = budget_charge(r.budget, b.value)
+            if !r1.ok {
+                out.push("row ${label} refused op ${op} code ${r1.code} detail ${r1.detail}\n")
+                continue
+            }
+            let r2 = budget_release(r1.budget, c.value)
+            let r3 = budget_release(r2, d.value)
+            out.push("row ${label} ok op release2 charged ${r3.charged} free ${budget_free(r3)}\n")
+        } else if op == "fits" {
+            let a = need(parts, 2)
+            if !a.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${a.detail}\n")
+                continue
+            }
+            let b = need(parts, 3)
+            if !b.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${b.detail}\n")
+                continue
+            }
+            let c = need(parts, 4)
+            if !c.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${c.detail}\n")
+                continue
+            }
+            let r = budget_new(a.value)
+            if !r.ok {
+                out.push("row ${label} refused op ${op} code ${r.code} detail ${r.detail}\n")
+                continue
+            }
+            let r1 = budget_charge(r.budget, b.value)
+            if !r1.ok {
+                out.push("row ${label} refused op ${op} code ${r1.code} detail ${r1.detail}\n")
+                continue
+            }
+            out.push("row ${label} ok op fits fits ${budget_fits(r1.budget, c.value)} free ${budget_free(r1.budget)}\n")
+        } else if op == "fill" {
+            let a = need(parts, 2)
+            if !a.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${a.detail}\n")
+                continue
+            }
+            let b = need(parts, 3)
+            if !b.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${b.detail}\n")
+                continue
+            }
+            let r = budget_new(a.value)
+            if !r.ok {
+                out.push("row ${label} refused op ${op} code ${r.code} detail ${r.detail}\n")
+                continue
+            }
+            let r1 = budget_charge(r.budget, b.value)
+            if !r1.ok {
+                out.push("row ${label} refused op ${op} code ${r1.code} detail ${r1.detail}\n")
+                continue
+            }
+            out.push("row ${label} ok op fill fill ${fmt_f64(budget_fill(r1.budget))}\n")
+        } else if op == "howmany" {
+            let a = need(parts, 2)
+            if !a.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${a.detail}\n")
+                continue
+            }
+            let b = need(parts, 3)
+            if !b.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${b.detail}\n")
+                continue
+            }
+            let c = need(parts, 4)
+            if !c.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${c.detail}\n")
+                continue
+            }
+            let d = need(parts, 5)
+            if !d.ok {
+                out.push("row ${label} refused op ${op} code malformed-input detail ${d.detail}\n")
+                continue
+            }
+            let r = budget_new(a.value)
+            if !r.ok {
+                out.push("row ${label} refused op ${op} code ${r.code} detail ${r.detail}\n")
+                continue
+            }
+            let r1 = budget_charge(r.budget, b.value)
+            if !r1.ok {
+                out.push("row ${label} refused op ${op} code ${r1.code} detail ${r1.detail}\n")
+                continue
+            }
+            out.push("row ${label} ok op howmany workers ${budget_how_many_fit(r1.budget, c.value, d.value)}\n")
+        } else {
+            out.push("row ${label} refused op ${op} code malformed-input detail unknown op ${op}\n")
+        }
+    }
+    std.sys.Stdio.write_out(out)?
+    0
+}

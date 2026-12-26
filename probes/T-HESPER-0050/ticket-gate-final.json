@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 285,
+  "files_walked": 1,
+  "prose_strings": 120,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 1,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 3,
+      "rule": "paragraph-budget 4",
+      "text": "Status: final. Opened 2026-12-26 by Hesper (she and her). Project: sys"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 3,
+      "rule": "read-aloud: symbol",
+      "text": "_"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 3,
+      "rule": "number-unsourced",
+      "text": "2026"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 5,
+      "rule": "paragraph-budget 4",
+      "text": "Agents register read before the act: agents=blake3:2304d724c50ae0b30cc"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "= @ _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 7,
+      "rule": "sentence-budget 28",
+      "text": "Ordering rule: open T-HESPER-0050 through the door first with its clau"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "word: harness",
+      "text": "There was one own-tool breach in the T-HESPER-0049 turn, and the T-HES"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "passive-voice",
+      "text": "was recorded"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "passive-voice",
+      "text": "was written"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "passive-voice",
+      "text": "is graded"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 21",
+      "text": "There was one own-tool breach in the T-HESPER-0049 turn, and the T-HES"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 19",
+      "text": "Under T-HESPER-0050 one breach row was recorded through the door first"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 20",
+      "text": "Fact: while opening the T-HESPER-0049 ticket, Hesper ran a node comman"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 26",
+      "text": "The harness wrapper resolved that path under C:/Users/ala/.config and "
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 51",
+      "text": "The act was an own-tool attempt to place a socket or pipe path outside"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 25",
+      "text": "Time is graded as an assumption because the exact clock time is not in"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "sentence-budget 23",
+      "text": "Decision: ticket and lane first, claim files only inside the lane, doo"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "paragraph-budget 10",
+      "text": "There was one own-tool breach in the T-HESPER-0049 turn, and the T-HES"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0050/ticket-final-body.md",
+      "line": 11,
+      "rule": "number-unsourced",
+      "text": "4172"
+    }
+  ]
+}

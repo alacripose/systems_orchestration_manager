@@ -1,0 +1,25 @@
+{
+  "label": "deliberate-vs-oracle",
+  "oracle_file": "oracle-cases.out",
+  "oracle_digest": "blake3:1dd5dc9b85d3566c98e6ba0411c13ab35275a2ffe190047c7b172c4750c4aab1",
+  "oracle_bytes": 3369,
+  "port_file": "port-deliberate.out",
+  "port_digest": "blake3:b4d690d5c20b217cc55017937b283154b3ed6b736c10b2daf8b52ffdfa662e15",
+  "port_bytes": 3369,
+  "rows": 20,
+  "exact_matches": 19,
+  "mismatches": [
+    {
+      "row": 1,
+      "kind": "R",
+      "oracle": "r1\tR\t1234\t3,64,0\tminecraft:overworld\t20\t18\t300\tfalse\tfalse\ttrue\t6000\tfalse\t1:44;2:5;64:1\t1:stone:32:0;2:dirt:5:1;1:stone:12:2;64:totem:1:8\t4:stone:stone:2:1.4142135623730951;8:grass_block:grass_block:1:3;2:dirt:dirt:1:6.164414002968976\tchest:5.0990195135927845\tcrafting_table:1.7320508075688772\tAlex:2.23606797749979:1,64,1;cow:5.0990195135927845:2,64,5;zombie:5.385164807134504:8,64,2;creeper:9:-6,64,0\t\t3,64,0\t1:44;2:5;3:0;4:0;10:0;64:1;99:0",
+      "port": "r1\tR\t1234\t3,64,0\tminecraft:overworld\t20\t18\t300\tfalse\tfalse\ttrue\t6001\tfalse\t1:44;2:5;64:1\t1:stone:32:0;2:dirt:5:1;1:stone:12:2;64:totem:1:8\t4:stone:stone:2:1.4142135623730951;8:grass_block:grass_block:1:3;2:dirt:dirt:1:6.164414002968976\tchest:5.0990195135927845\tcrafting_table:1.7320508075688772\tAlex:2.23606797749979:1,64,1;cow:5.0990195135927845:2,64,5;zombie:5.385164807134504:8,64,2;creeper:9:-6,64,0\t\t3,64,0\t1:44;2:5;3:0;4:0;10:0;64:1;99:0"
+    }
+  ],
+  "rows_real_R_total": 4,
+  "rows_real_R_exact": 3,
+  "rows_edge_F_total": 12,
+  "rows_edge_F_exact": 12,
+  "rows_refusal_B_total": 4,
+  "rows_refusal_B_exact": 4
+}

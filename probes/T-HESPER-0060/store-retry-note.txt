@@ -1,0 +1,1 @@
+First store run used an empty root and gave b1/b2 OK; rerun with the accepted fixture root staged through door matched accepted port output 344 B and oracle rows under the accepted B-row tolerance.

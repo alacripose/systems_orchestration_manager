@@ -1,0 +1,134 @@
+{
+  "process": {
+    "prog": "powershell.exe",
+    "args": [
+      "-NoProfile",
+      "-Command",
+      "Get-Process kiroku -ErrorAction SilentlyContinue | Select-Object Id,ProcessName,Path | ConvertTo-Json"
+    ],
+    "status": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "port47731": {
+    "prog": "powershell.exe",
+    "args": [
+      "-NoProfile",
+      "-Command",
+      "Get-NetTCPConnection -LocalPort 47731 -ErrorAction SilentlyContinue | Select-Object State,LocalAddress,LocalPort,OwningProcess | ConvertTo-Json"
+    ],
+    "status": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "port47717": {
+    "prog": "powershell.exe",
+    "args": [
+      "-NoProfile",
+      "-Command",
+      "Get-NetTCPConnection -LocalPort 47717 -ErrorAction SilentlyContinue | Select-Object State,LocalAddress,LocalPort,OwningProcess | ConvertTo-Json"
+    ],
+    "status": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "schtasks": {
+    "prog": "powershell.exe",
+    "args": [
+      "-NoProfile",
+      "-Command",
+      "schtasks /query /fo LIST 2>$null | Select-String -Pattern 'kiroku'"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "regrun": {
+    "prog": "powershell.exe",
+    "args": [
+      "-NoProfile",
+      "-Command",
+      "reg query HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run 2>$null | Select-String -Pattern 'kiroku'"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "startup": {
+    "prog": "powershell.exe",
+    "args": [
+      "-NoProfile",
+      "-Command",
+      "Get-ChildItem ([Environment]::GetFolderPath('Startup')) -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'kiroku' } | Select-Object Name,FullName | ConvertTo-Json"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "services": {
+    "prog": "powershell.exe",
+    "args": [
+      "-NoProfile",
+      "-Command",
+      "Get-Service | Where-Object { $_.Name -match 'kiroku' -or $_.DisplayName -match 'kiroku' } | Select-Object Name,Status | ConvertTo-Json"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "listeners": {
+    "prog": "netstat.exe",
+    "args": [
+      "-ano"
+    ],
+    "status": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "dataFiles": [
+    {
+      "rel": "data/.backup.lock",
+      "bytes": 0
+    },
+    {
+      "rel": "data/.boot_seen_versions.json",
+      "bytes": 47
+    },
+    {
+      "rel": "data/.integrity_heads.json",
+      "bytes": 531
+    },
+    {
+      "rel": "data/.integrity_heads.lock",
+      "bytes": 0
+    },
+    {
+      "rel": "data/.restore.lock",
+      "bytes": 0
+    },
+    {
+      "rel": "data/config.toml",
+      "bytes": 8090
+    },
+    {
+      "rel": "data/kiroku.db",
+      "bytes": 327680
+    },
+    {
+      "rel": "data/markdown/episodes/2026-12-26/hesper/ep-2026-12-26-hesper-private-e0d997.md",
+      "bytes": 542
+    },
+    {
+      "rel": "data/markdown/episodes/2026-12-26/hesper/ep-2026-12-26-hesper-trial-note-search-token-740ffb.md",
+      "bytes": 560
+    },
+    {
+      "rel": "data/markdown/episodes/2026-12-26/marlowe/ep-2026-12-26-marlowe-trial-note-marlowe-share-e77b6e.md",
+      "bytes": 538
+    }
+  ],
+  "homeFiles": [],
+  "intermediateFiles": [],
+  "dataBytes": 337988,
+  "dbBytes": 327680
+}
