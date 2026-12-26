@@ -1,0 +1,9 @@
+{
+  "command": "devkit-example run --program F:/Documents/systems_orchestration_manager/probes/T-HESPER-0061/build/kiroku.exe --ticket T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager --timeout-ms 20000 -- daemon --data-dir F:/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-test --http 127.0.0.1:47731",
+  "started_utc": "2026-12-26T12:42:41.863Z",
+  "returned_utc": "2026-12-26T12:43:01.962Z",
+  "elapsed_ms": 20098,
+  "exit": 1,
+  "stdout": "{\n  \"detail\": \"F:/Documents/systems_orchestration_manager/probes/T-HESPER-0061/build/kiroku.exe ran past 20000ms and was stopped by the door\",\n  \"held\": false,\n  \"milliseconds\": 20014,\n  \"refusal\": \"run-timed-out\",\n  \"state\": \"timed-out\",\n  \"ticket\": \"T-HESPER-0061 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\"\n}\n",
+  "stderr": ""
+}
