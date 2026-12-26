@@ -1,0 +1,22 @@
+{
+  "args_translated": [],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0049\\git-sparse.py|blake3:be08becb2de7235811261c3aa566a270d72586fd423353d6dc95871a34d45391|T-HESPER-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-HESPER-0049\\\\git-sparse.py|blake3:be08becb2de7235811261c3aa566a270d72586fd423353d6dc95871a34d45391|T-HESPER-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"406984c2262366e3d582c5906cacb3ce0200d88fab82bb866121158eaf25935c\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"c4fb9b2375506162a75bb73a366fecd3af31b3e37ceab00da910a045bc5a0405ca89257d8efe59ebff0a621c62208feff431777bfbbddda4223c8b01440e6b05\",\n    \"46365761243e257080dbbac8ad59a5cdadaa39d8fd9075a3684a4cfe09ba1ac830b051c0e3a04346cfb81f053adb84196b153e2fb22e5f8dd5f3db2e2f269708\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "406984c2262366e3d582c5906cacb3ce0200d88fab82bb866121158eaf25935c signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0049\\git-sparse.py",
+  "script_digest": "blake3:be08becb2de7235811261c3aa566a270d72586fd423353d6dc95871a34d45391",
+  "seconds": 33.75,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "sparse blood/corpus exit 0\nsparse probes/T-HESPER-0049 exit 0\n",
+  "stdout_digest": "blake3:d8dd7d86b5a0ee39d4ea902f0654eb9998a09801cb119ab02584abe6d3f51ffd",
+  "ticket": "T-HESPER-0049 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
