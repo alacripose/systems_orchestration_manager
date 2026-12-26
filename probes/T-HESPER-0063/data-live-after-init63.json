@@ -1,0 +1,53 @@
+{
+  "root": "/mnt/f/Documents/systems_orchestration_manager/lives/hesper/tools/kiroku/data-live",
+  "exists": true,
+  "checked_at_utc": "2026-12-26T13:19:51.345817+00:00",
+  "file_count": 5,
+  "total_bytes": 335859,
+  "dirs": [
+    "extracted",
+    "markdown"
+  ],
+  "files": [
+    {
+      "rel": ".integrity_heads.json",
+      "bytes": 92,
+      "sha256": "ded3cd9f2a2c953b1831570e010681e03bd32aa3719679b9825a3db663069a6b"
+    },
+    {
+      "rel": ".integrity_heads.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "rel": ".restore.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "rel": "config.toml",
+      "bytes": 8087,
+      "sha256": "9c562d99d906b1a87b3201ff15aee10a56e8c3cbe6d346bc558b95da7a60684b"
+    },
+    {
+      "rel": "kiroku.db",
+      "bytes": 327680,
+      "sha256": "178eff139126ffc896ccba019adac7d067a57597d3fa05cd031c7ad0dd08cf04"
+    }
+  ],
+  "lock_files": [
+    {
+      "rel": ".integrity_heads.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "has_content": false
+    },
+    {
+      "rel": ".restore.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "has_content": false
+    }
+  ],
+  "lock_content_files": []
+}
