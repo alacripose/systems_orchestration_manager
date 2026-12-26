@@ -1,0 +1,25 @@
+{
+  "address": "192.168.0.2:8842",
+  "claim": "lifestream|Ruan|logs/authority/2026-12-12-ruan-name-row.jsonl|blake3:5225424d1e54c90a2319d73df638d48f0c4d5593032596ee6cd9769595cbd300|T-RUAN-0112 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "detail": "Ruan posted on lifestream over TLS",
+  "envelope_digest": "147f471ddf3140859f4208ebdbb914dd31d019a28d76155e385c1b407481684a",
+  "frame_verified": "8e8742f9e82def6764680245849e4d038bbd1586af85e78547b88ccee404516d signed by 2 distinct keys",
+  "held": true,
+  "member": "ruan",
+  "message_digest": "blake3:5225424d1e54c90a2319d73df638d48f0c4d5593032596ee6cd9769595cbd300",
+  "name": "Ruan",
+  "reply_frame_digest": "blake3:a688add1eae6dfc06a1ea5ea29213cea30c7a1c7db4022cb1ca234c1f612d49e",
+  "roster_row": "logs/authority/2026-12-12-ruan-name-row.jsonl",
+  "route": "lifestream",
+  "signatures": [
+    "92aa2da77fd9bd9a2bd0f0d805be5bd7bf218ea2429323e29deb523c75dbf43c8ab31b4f7240dd31d94668eca80a87192ac4e3f80a8e9b1d8dacff3d8cc3510e",
+    "7345e71a06f2f3ff012ef8578b98679eb35fceb2f0c8ad201e4bbff32fc0621106afd6d26551c0f67528ec3c0abdebf313d72ff6bc539747bf1647bd090f7f06"
+  ],
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "ticket": "T-RUAN-0112 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "tls": true,
+  "to": "marlowe"
+}

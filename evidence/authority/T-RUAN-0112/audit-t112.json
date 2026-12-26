@@ -1,0 +1,1850 @@
+{
+  "branch_count": 136,
+  "branch_rows": [
+    {
+      "date": "2026-12-08T21:28:36-07:00",
+      "head": "2ec5b119d30c0153639df8aeae4493ad4657f441",
+      "name": "basement-chat-publish",
+      "subject": "Sync the final live receipt and driver probes from office 6b021d6",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-14T23:18:16-07:00",
+      "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+      "name": "emb/gate-0001",
+      "subject": "Use the office root for the door root and ticket lookup",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/GATE-0005.md",
+        "tickets/GATE-0006.md",
+        "tickets/GATE-0007.md",
+        "tickets/GATE-0008.md",
+        "tickets/GATE-0009.md",
+        "tickets/GATE-0010.md",
+        "tickets/GATE-0011.md",
+        "tickets/GATE-0012.md",
+        "tickets/GATE-0013.md",
+        "tickets/GATE-0015.md",
+        "tickets/GATE-0016.md",
+        "tickets/GATE-0017.md",
+        "tickets/GATE-0018.md",
+        "tickets/GATE-0019.md",
+        "tickets/GATE-0020.md",
+        "tickets/T-FORGE-BRIDGE-0003.md"
+      ]
+    },
+    {
+      "date": "2026-12-13T15:38:40-07:00",
+      "head": "88085cef454976e9971844c0bb0f6731f126d294",
+      "name": "emb/gate-0040",
+      "subject": "GATE-0040: the ticket says what the door learned about the stale base",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/GATE-0040.md",
+        "tickets/T-TAMSIN-0008.md"
+      ]
+    },
+    {
+      "date": "2026-12-14T04:10:31-07:00",
+      "head": "c47eab1bb3c821a6e45139c385b683e8d08e4583",
+      "name": "emb/gate-0043",
+      "subject": "GATE-0043: a photo reaches the record whether or not a model key is set",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/GATE-0043.md"
+      ]
+    },
+    {
+      "date": "2026-12-14T22:16:31-07:00",
+      "head": "4a670352f51f0a3c22434e0bd3135cf2074686dd",
+      "name": "emb/gate-0044",
+      "subject": "T-FORGE-BRIDGE-0003: commit the door source on emb/gate-0044",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/GATE-0044.md",
+        "tickets/T-FORGE-BRIDGE-0003.md",
+        "tickets/T-TAMSIN-0008.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T10:52:32-07:00",
+      "head": "17b385d668eb9288ec36597efb9e30ce3cfd907f",
+      "name": "emb/lifestream-restore",
+      "subject": "T-EMBER-0008: record commit head and remote ref in tickets",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0006.md",
+        "tickets/T-EMBER-0007.md",
+        "tickets/T-EMBER-0008.md",
+        "tickets/T-EMBER-0009.md",
+        "tickets/T-EMBER-0010.md",
+        "tickets/T-EMBER-0011.md"
+      ]
+    },
+    {
+      "date": "2026-12-15T13:25:57-07:00",
+      "head": "07e0dfdf744c49b7a9c33441dbd0b41d3adf2c4e",
+      "name": "emb/pr60-merge-record",
+      "subject": "T-EMBER-0004: record the PR #60 merge",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0004.md"
+      ]
+    },
+    {
+      "date": "2026-12-15T12:48:03-07:00",
+      "head": "1002c9e6103a1082eadfc70a303e707d36b75753",
+      "name": "emb/prose-0004",
+      "subject": "prose: repair five docs to zero findings at the pinned gate",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0004.md"
+      ]
+    },
+    {
+      "date": "2026-12-13T07:04:09-07:00",
+      "head": "22f69987f75d52a5c962f7bbfbd02c497ce1abca",
+      "name": "emb/prose-0014",
+      "subject": "prose: cut the register-loss record to the gate's rules",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/GATE-0014.md",
+        "tickets/GATE-0015.md",
+        "tickets/GATE-0016.md",
+        "tickets/GATE-0017.md",
+        "tickets/GATE-0018.md",
+        "tickets/GATE-0019.md",
+        "tickets/GATE-0020.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T05:41:02-07:00",
+      "head": "5150c265e42c74b36694171336f5225a9c04e07b",
+      "name": "emb/ratholowmew-post",
+      "subject": "Write three ratholowmew post candidates with real counts and a clean gate pass",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0005.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T18:11:19-07:00",
+      "head": "ffffa51d33bad53f463b09c6270cbd14dec17a8f",
+      "name": "emb/t-ember-0011-rule-repair",
+      "subject": "Record Debian rerun in recipe",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0011.md",
+        "tickets/T-EMBER-0012.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T18:30:03-07:00",
+      "head": "906202a5d732579a0e63adbd6e1ed503e0b70119",
+      "name": "emb/t-ember-0013-paragraph-guard",
+      "subject": "Add paragraph-guard note and aligned branch counts",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0012.md",
+        "tickets/T-EMBER-0013.md",
+        "tickets/T-EMBER-0014.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T19:01:01-07:00",
+      "head": "0caf2e1a42ea142335bc89fab986464394d117cb",
+      "name": "emb/t-ember-0014-rejected-files",
+      "subject": "Record stream gate logs for paragraph repair",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0014.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T21:24:53-07:00",
+      "head": "6115938e122d153b335e85820900f549aaac6be4",
+      "name": "emb/t-ember-0015-mixed-splits",
+      "subject": "Add T-0014 recipe, mixed guard note and stream evidence",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0015.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T22:05:45-07:00",
+      "head": "d5575a5117811fd322fa82658fa841e378b39154",
+      "name": "emb/t-ember-0016-debian-mount",
+      "subject": "Restore the Debian mount and record proof",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0016.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T01:32:58-07:00",
+      "head": "d7af4d3e71840677fcb1ed1039af40ee9731aaa6",
+      "name": "emb/t-ember-0017-no-lowering",
+      "subject": "Lower sentence-budget counts in the 29 no-lowering files and ratchet only that entry",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0017.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T04:08:17-07:00",
+      "head": "0af645668c972ef175d6445d7e0b51bff5606ed7",
+      "name": "emb/t-ember-0018-evidence-missing",
+      "subject": "Lower evidence-missing by one in the Civilians report (T-EMBER-0018)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0018.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T04:09:53-07:00",
+      "head": "c1d8f04afbad825f90e402f9275344a1520be041",
+      "name": "emb/t-ember-0018-number-unsourced",
+      "subject": "Lower number-unsourced by one in the Civilians report (T-EMBER-0018)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0018.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T07:51:55-07:00",
+      "head": "3c21d053513c9f1a07d6669ff8f88ce57d055f47",
+      "name": "emb/t-ember-0019-scope",
+      "subject": "Update T-EMBER-0019 PR 160 body and ticket receipt",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0019.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T10:48:16-07:00",
+      "head": "0d069ad02d1b81292896b63f2721b00e983933c4",
+      "name": "emb/t-ember-0020-ratholowmew-post",
+      "subject": "Add ratholowmew post candidates for 2026-12-24",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0020.md"
+      ]
+    },
+    {
+      "date": "2026-12-15T07:35:26-07:00",
+      "head": "d57bea6b8bbe0bd1ce56cc3d01ded67fb221a8fd",
+      "name": "emb/two-machine-notice",
+      "subject": "Separate table header cells in the page writer (T-EMBER-0002)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0002.md",
+        "tickets/T-TAMSIN-0008.md"
+      ]
+    },
+    {
+      "date": "2026-12-15T12:13:30-07:00",
+      "head": "2db2ebb6ca8d4421700a77d96e54edc46c4af13d",
+      "name": "emb/two-machine-receipts",
+      "subject": "T-EMBER-0003: write door receipts for three pages",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0003.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:54:58-07:00",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "ember/t-ember-0017",
+      "subject": "T-WREN-0010: a blocked syscall is named, not waited on, and the temp rows hold",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-17T14:21:02-07:00",
+      "head": "ccb943308ac01ebe4aa21faffdeb39ca5e7ef4d8",
+      "name": "enrichment-civilian-features",
+      "subject": "T-BUFFY-0013: civilian house journal, gentle plant care and shared play for the PWA and Minecraft bridge",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0013.md",
+        "tickets/T-BUFFY-0014.md",
+        "tickets/T-BUFFY-0015.md"
+      ]
+    },
+    {
+      "date": "2026-12-05T12:18:21-07:00",
+      "head": "3a4b5a954859f4c260c89a2b21f211ab4621e665",
+      "name": "family/lattice-office",
+      "subject": "text-is-read corrected: 1279 blocks across 21 files, not 306 across three; the earlier count was taken before the arms were fixed",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-21T10:47:22-07:00",
+      "head": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+      "name": "family/pve-balance-mode",
+      "subject": "Ruan: add legacy naming round one packet and corrected survey table (T-BUFFY-0020)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PVE-0001.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:54:58-07:00",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "fbdh-002-desk-session-collab-origin",
+      "subject": "T-WREN-0010: a blocked syscall is named, not waited on, and the temp rows hold",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0023.md",
+        "tickets/T-RUAN-0025.md",
+        "tickets/T-RUAN-0026.md",
+        "tickets/T-TAMSIN-0006.md",
+        "tickets/T-TAMSIN-0008.md",
+        "tickets/T-TAMSIN-0010.md",
+        "tickets/T-WREN-0007.md"
+      ]
+    },
+    {
+      "date": "2026-12-15T16:21:20-07:00",
+      "head": "9b3c6430bb4cd363d79719035be51d4b6a505e0e",
+      "name": "feat/tamsin-skill-inventory",
+      "subject": "T-TAMSIN-0003: record full skill inventory register for Ala system; issue #62",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0003.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T03:11:20-07:00",
+      "head": "5f3cffc2cb184cc32abc0dffd125b2cd50cb657b",
+      "name": "feat/tamsin-skill-scope",
+      "subject": "T-TAMSIN-0004: admit four skill folders and extend register to 400 entries",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0004.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:55:32-07:00",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "name": "fix/T-WORKBENCH-0001-custom-bake-short-path",
+      "subject": "Merge pull request #15 from alacripose/life/ruan",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-WORKBENCH-0001.md",
+        "tickets/T-WORKBENCH-0002.md"
+      ]
+    },
+    {
+      "date": "2026-12-17T14:21:02-07:00",
+      "head": "ccb943308ac01ebe4aa21faffdeb39ca5e7ef4d8",
+      "name": "fix/basement-chat-phone-path",
+      "subject": "T-BUFFY-0013: civilian house journal, gentle plant care and shared play for the PWA and Minecraft bridge",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0014.md"
+      ]
+    },
+    {
+      "date": "2026-12-08T18:52:24-07:00",
+      "head": "74fed71c63b1cb6507f670726ce19cf673ad5e79",
+      "name": "fix/basement-chat-user-input",
+      "subject": "Make the restart-with-orphan case part of the state check",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-12T08:55:32-07:00",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "name": "fix/headless-tests-voxel-appearance",
+      "subject": "Merge pull request #15 from alacripose/life/ruan",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-MAREN-0006.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T04:22:51-07:00",
+      "head": "9c2f4a9d6028fbdfe8315c3cb396ea9c4f2a0f1d",
+      "name": "fix/maren-office-program-table",
+      "subject": "T-MAREN-0002: record mount refusal and correct rollback holder wording",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-MAREN-0002.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T14:29:30-07:00",
+      "head": "eb2097a302599ffff2a2843f033a87056230fae6",
+      "name": "fix/tamsin-ci-baseline-repair",
+      "subject": "Repair hosted-runner selftest baseline",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0006.md",
+        "tickets/T-TAMSIN-0007.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T17:50:55-07:00",
+      "head": "f3dae7a1275effa4a1dce829174e48621dd90fa4",
+      "name": "fix/tamsin-door-civilian-identity",
+      "subject": "T-TAMSIN-0008: refuse shared ghost commit identity and resolve roster civilian identity",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0008.md"
+      ]
+    },
+    {
+      "date": "2026-12-17T04:23:52-07:00",
+      "head": "29c1308b5251bb64bd0e8aefd77da7edfa4126e6",
+      "name": "fix/tamsin-door-gaps",
+      "subject": "Rewrite archive ticket prose for the pinned gate (part 4)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PROSE-0006.md",
+        "tickets/T-TAMSIN-0011.md"
+      ]
+    },
+    {
+      "date": "2026-12-15T06:09:59-07:00",
+      "head": "22b904f1ce4cfc3adfa3cfc15619c08643ff8aa5",
+      "name": "fix/tamsin-door-routes",
+      "subject": "T-TAMSIN-0002: add collab and lifestream TLS routes and push from the life worktree",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0002.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T15:03:40-07:00",
+      "head": "b4c0c03e82ca932bf7b71fe593ae01da0cf6023f",
+      "name": "fix/tamsin-hook-pin",
+      "subject": "Align pre-commit hook with CI prose gate pin",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0007.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T17:58:36-07:00",
+      "head": "086d6fe5095a61142cfe5a568012c69d9820622a",
+      "name": "fix/tamsin-identity-proof",
+      "subject": "T-TAMSIN-0008: live proof commit carries Tamsin identity",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0008.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T18:58:17-07:00",
+      "head": "b86b416bfbe0d67cd4547d88a4952a4630a37888",
+      "name": "fix/tamsin-roster-maren",
+      "subject": "T-TAMSIN-0009: add Maren to the family roster from her declared name row",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0009.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T03:08:44-07:00",
+      "head": "5565e637cba9ccbf4547fd4cd6c561fbcdfe5e1a",
+      "name": "fix/tamsin-scope-nonrepo",
+      "subject": "T-TAMSIN-0005: allow scope declaration for an existing non-repo folder",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0005.md"
+      ]
+    },
+    {
+      "date": "2026-12-14T23:18:16-07:00",
+      "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+      "name": "fix/verity-collab-lifestream-routes",
+      "subject": "Use the office root for the door root and ticket lookup",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-VERITY-0003-collab-lifestream-routes.md"
+      ]
+    },
+    {
+      "date": "2026-12-08T18:52:24-07:00",
+      "head": "74fed71c63b1cb6507f670726ce19cf673ad5e79",
+      "name": "fwca-001-a",
+      "subject": "Make the restart-with-orphan case part of the state check",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-12T08:55:32-07:00",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "name": "gate-0035-0036-0037-routes",
+      "subject": "Merge pull request #15 from alacripose/life/ruan",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/GATE-0038.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:55:32-07:00",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "name": "gate-probe-inside",
+      "subject": "Merge pull request #15 from alacripose/life/ruan",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/GATE-0039.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:54:58-07:00",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "hesper/t0100-a",
+      "subject": "T-WREN-0010: a blocked syscall is named, not waited on, and the temp rows hold",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-HESPER-0004.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:54:58-07:00",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "hesper/t0100-b",
+      "subject": "T-WREN-0010: a blocked syscall is named, not waited on, and the temp rows hold",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-HESPER-0004.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:54:58-07:00",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "hesper/t0100-subcell-coverage",
+      "subject": "T-WREN-0010: a blocked syscall is named, not waited on, and the temp rows hold",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-HESPER-0002.md",
+        "tickets/T-HESPER-0004.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:54:58-07:00",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "hesper/t0100-subcell-coverage2",
+      "subject": "T-WREN-0010: a blocked syscall is named, not waited on, and the temp rows hold",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-HESPER-0004.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:54:58-07:00",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "hesper/t0100-subcell-land",
+      "subject": "T-WREN-0010: a blocked syscall is named, not waited on, and the temp rows hold",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-HESPER-0004.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:55:32-07:00",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "name": "hidden-stat-interactions",
+      "subject": "Merge pull request #15 from alacripose/life/ruan",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0011.md"
+      ]
+    },
+    {
+      "date": "2026-12-26T06:28:06-07:00",
+      "head": "cb87342e1b4dd2fc95da6909dd019d10796d83fb",
+      "name": "life/hesper",
+      "subject": "T-HESPER-0063: initialize data-live and prove stdio launch shape without starting Antigravity",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-HESPER-0008.md",
+        "tickets/T-HESPER-0009.md",
+        "tickets/T-HESPER-0010.md",
+        "tickets/T-HESPER-0011.md",
+        "tickets/T-HESPER-0012.md",
+        "tickets/T-HESPER-0013.md",
+        "tickets/T-HESPER-0014.md",
+        "tickets/T-HESPER-0015.md",
+        "tickets/T-HESPER-0016.md",
+        "tickets/T-HESPER-0017.md",
+        "tickets/T-HESPER-0018.md",
+        "tickets/T-HESPER-0019.md",
+        "tickets/T-HESPER-0020.md",
+        "tickets/T-HESPER-0021.md",
+        "tickets/T-HESPER-0022.md",
+        "tickets/T-HESPER-0023.md",
+        "tickets/T-HESPER-0024.md",
+        "tickets/T-HESPER-0025.md",
+        "tickets/T-HESPER-0026.md",
+        "tickets/T-HESPER-0027.md",
+        "tickets/T-HESPER-0028.md",
+        "tickets/T-HESPER-0029.md",
+        "tickets/T-HESPER-0030.md",
+        "tickets/T-HESPER-0031.md",
+        "tickets/T-HESPER-0032.md",
+        "tickets/T-HESPER-0033.md",
+        "tickets/T-HESPER-0034.md",
+        "tickets/T-HESPER-0035.md",
+        "tickets/T-HESPER-0036.md",
+        "tickets/T-HESPER-0037.md",
+        "tickets/T-HESPER-0038.md",
+        "tickets/T-HESPER-0039.md",
+        "tickets/T-HESPER-0040.md",
+        "tickets/T-HESPER-0041.md",
+        "tickets/T-HESPER-0042.md",
+        "tickets/T-HESPER-0043.md",
+        "tickets/T-HESPER-0044.md",
+        "tickets/T-HESPER-0045.md",
+        "tickets/T-HESPER-0046.md",
+        "tickets/T-HESPER-0047.md",
+        "tickets/T-HESPER-0048.md",
+        "tickets/T-HESPER-0049.md",
+        "tickets/T-HESPER-0050.md",
+        "tickets/T-HESPER-0051.md",
+        "tickets/T-HESPER-0052.md",
+        "tickets/T-HESPER-0053.md",
+        "tickets/T-HESPER-0054.md",
+        "tickets/T-HESPER-0055.md",
+        "tickets/T-HESPER-0056.md",
+        "tickets/T-HESPER-0057.md",
+        "tickets/T-HESPER-0059.md",
+        "tickets/T-HESPER-0060.md",
+        "tickets/T-HESPER-0061.md",
+        "tickets/T-HESPER-0062.md",
+        "tickets/T-HESPER-0063.md",
+        "tickets/T-HESPER-0064.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T02:43:40-07:00",
+      "head": "1d9fb01099b42c0b44630d2497fe8e7b6be85b46",
+      "name": "life/nell",
+      "subject": "T-WREN-0003: one rank design for Ala to decide from, the owner rank left open, two shared-tree collisions recorded",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-12T05:14:58-07:00",
+      "head": "3a1311c8ea477011fc0776759cdc0030744682f5",
+      "name": "life/orla",
+      "subject": "Orla: the shared-checkout row lands from my own tree",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-12T06:51:05-07:00",
+      "head": "d3c4898916da59f7dbcc4b1ec2e252ade8fd807b",
+      "name": "life/orla-office",
+      "subject": "Orla: the office copy carries the refusal word",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-25T14:06:34-07:00",
+      "head": "8566b4c9f84416067aaa32643102d56d1ca39a36",
+      "name": "life/perrin",
+      "subject": "Record T-PERRIN-0032: Basement Chat name lookup blocked on absent Debian host",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PERRIN-0002.md",
+        "tickets/T-PERRIN-0003.md",
+        "tickets/T-PERRIN-0004-agent-god-build-debug-removal.md",
+        "tickets/T-PERRIN-0005-civ-target-debug-removal.md",
+        "tickets/T-PERRIN-0006-hold-f-room-open.md",
+        "tickets/T-PERRIN-0006.md",
+        "tickets/T-PERRIN-0007.md",
+        "tickets/T-PERRIN-0008.md",
+        "tickets/T-PERRIN-0009.md",
+        "tickets/T-PERRIN-0010.md",
+        "tickets/T-PERRIN-0011-release-cache-removal.md",
+        "tickets/T-PERRIN-0012.md",
+        "tickets/T-PERRIN-0013-git-garbage-prune.md",
+        "tickets/T-PERRIN-0014-git-repack.md",
+        "tickets/T-PERRIN-0015.md",
+        "tickets/T-PERRIN-0016.md",
+        "tickets/T-PERRIN-0017.md",
+        "tickets/T-PERRIN-0018.md",
+        "tickets/T-PERRIN-0019.md",
+        "tickets/T-PERRIN-0020.md",
+        "tickets/T-PERRIN-0021.md",
+        "tickets/T-PERRIN-0022.md",
+        "tickets/T-PERRIN-0023.md",
+        "tickets/T-PERRIN-0024.md",
+        "tickets/T-PERRIN-0025.md",
+        "tickets/T-PERRIN-0026.md",
+        "tickets/T-PERRIN-0027.md",
+        "tickets/T-PERRIN-0028.md",
+        "tickets/T-PERRIN-0029.md",
+        "tickets/T-PERRIN-0030.md",
+        "tickets/T-PERRIN-0031.md",
+        "tickets/T-PERRIN-0032.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T23:44:59-07:00",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "name": "life/perrin-ticket-0016",
+      "subject": "Add T-PERRIN-0015 ticket for push proof, free-space read, run plan, and build rule",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0113.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T23:44:59-07:00",
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "name": "life/perrin-ticket-0016-open",
+      "subject": "Add T-PERRIN-0015 ticket for push proof, free-space read, run plan, and build rule",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0113.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T03:11:50-07:00",
+      "head": "f8f9d86001a2aed6864396c7122b9e190f275523",
+      "name": "life/tamsin",
+      "subject": "A life of its own: the first commit carried inside the tamsin life",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-12T08:09:47-07:00",
+      "head": "a374c91690fe77df320899702cb04d2d825b6110",
+      "name": "life/wren",
+      "subject": "T-WREN-0009: a path that carries tmp or temp is refused by name, and the compiler writes elsewhere",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-WREN-0007.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T10:00:17-07:00",
+      "head": "4b0b09d1ad6ea59e7700cfc9bf009f65238dd93d",
+      "name": "life/wren-0010",
+      "subject": "T-WREN-0011: a folder whose name begins with tmp or temp is refused, a file is admitted",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-21T10:47:22-07:00",
+      "head": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+      "name": "main",
+      "subject": "Ruan: add legacy naming round one packet and corrected survey table (T-BUFFY-0020)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/GATE-0005.md",
+        "tickets/GATE-0006.md",
+        "tickets/GATE-0007.md",
+        "tickets/GATE-0017.md",
+        "tickets/GATE-0019.md",
+        "tickets/GATE-0040.md",
+        "tickets/RELAY-0004.md",
+        "tickets/T-ALDEN-0001.md",
+        "tickets/T-BUFFY-0010.md",
+        "tickets/T-BUFFY-0011.md",
+        "tickets/T-BUFFY-0012.md",
+        "tickets/T-BUFFY-0013.md",
+        "tickets/T-BUFFY-0014.md",
+        "tickets/T-BUFFY-0015.md",
+        "tickets/T-BUFFY-0016-basement-root-route-absent.md",
+        "tickets/T-BUFFY-0016.md",
+        "tickets/T-BUFFY-0017.md",
+        "tickets/T-BUFFY-0020.md",
+        "tickets/T-BUFFY-0021.md",
+        "tickets/T-BUFFY-0022.md",
+        "tickets/T-DLMOUNT-0002-live.md",
+        "tickets/T-DLMOUNT-0002.md",
+        "tickets/T-HESPER-0008.md",
+        "tickets/T-HESPER-0027.md",
+        "tickets/T-HESPER-0033.md",
+        "tickets/T-HESPER-0034.md",
+        "tickets/T-HESPER-0035.md",
+        "tickets/T-HESPER-0036.md",
+        "tickets/T-MAREN-0001.md",
+        "tickets/T-MAREN-0003.md",
+        "tickets/T-MAREN-0004.md",
+        "tickets/T-MAREN-0005.md",
+        "tickets/T-MAREN-0006.md",
+        "tickets/T-MAREN-0007.md",
+        "tickets/T-MIRA-0002-rebuild-recipe.md",
+        "tickets/T-MIRA-0003-wasm-drift.md",
+        "tickets/T-PERRIN-0003.md",
+        "tickets/T-PERRIN-0004-agent-god-build-debug-removal.md",
+        "tickets/T-PERRIN-0005-civ-target-debug-removal.md",
+        "tickets/T-PERRIN-0006-hold-f-room-open.md",
+        "tickets/T-PERRIN-0006.md",
+        "tickets/T-PERRIN-0007.md",
+        "tickets/T-PERRIN-0008.md",
+        "tickets/T-PERRIN-0009.md",
+        "tickets/T-PERRIN-0010.md",
+        "tickets/T-PERRIN-0011-release-cache-removal.md",
+        "tickets/T-PERRIN-0012.md",
+        "tickets/T-PERRIN-0015.md",
+        "tickets/T-PERRIN-0016.md",
+        "tickets/T-PERRIN-0017.md",
+        "tickets/T-PERRIN-0018.md",
+        "tickets/T-PERRIN-0019.md",
+        "tickets/T-PERRIN-0020.md",
+        "tickets/T-PERRIN-0021.md",
+        "tickets/T-PERRIN-0022.md",
+        "tickets/T-PERRIN-0023.md",
+        "tickets/T-PERRIN-0024.md",
+        "tickets/T-PERRIN-0025.md",
+        "tickets/T-PERRIN-0026.md",
+        "tickets/T-PERRIN-0027.md",
+        "tickets/T-PERRIN-0028.md",
+        "tickets/T-PERRIN-0029.md",
+        "tickets/T-PERRIN-0030.md",
+        "tickets/T-PERRIN-0031.md",
+        "tickets/T-RUAN-0015.md",
+        "tickets/T-RUAN-0016.md",
+        "tickets/T-RUAN-0018.md",
+        "tickets/T-RUAN-0019.md",
+        "tickets/T-RUAN-0023.md",
+        "tickets/T-RUAN-0024.md",
+        "tickets/T-RUAN-0025.md",
+        "tickets/T-RUAN-0026.md",
+        "tickets/T-RUAN-0027.md",
+        "tickets/T-RUAN-0028.md",
+        "tickets/T-RUAN-0029.md",
+        "tickets/T-RUAN-0030.md",
+        "tickets/T-RUAN-0031.md",
+        "tickets/T-RUAN-0032.md",
+        "tickets/T-RUAN-0033.md",
+        "tickets/T-RUAN-0034.md",
+        "tickets/T-RUAN-0035.md",
+        "tickets/T-RUAN-0036.md",
+        "tickets/T-RUAN-0037.md",
+        "tickets/T-RUAN-0038.md",
+        "tickets/T-RUAN-0039.md",
+        "tickets/T-RUAN-0040.md",
+        "tickets/T-RUAN-0041.md",
+        "tickets/T-RUAN-0042.md",
+        "tickets/T-RUAN-0043.md",
+        "tickets/T-RUAN-0046.md",
+        "tickets/T-RUAN-0052.md",
+        "tickets/T-RUAN-0061.md",
+        "tickets/T-SABLE-0007.md",
+        "tickets/T-SABLE-0035.md",
+        "tickets/T-SABLE-0039.md",
+        "tickets/T-SABLE-0040.md",
+        "tickets/T-SABLE-0041.md",
+        "tickets/T-SABLE-0042.md",
+        "tickets/T-SABLE-0043.md",
+        "tickets/T-SABLE-0044.md",
+        "tickets/T-SABLE-0045.md",
+        "tickets/T-SABLE-0046.md",
+        "tickets/T-SABLE-0047.md",
+        "tickets/T-SABLE-0048.md",
+        "tickets/T-SABLE-0049.md",
+        "tickets/T-SABLE-0050.md",
+        "tickets/T-SABLE-0051.md",
+        "tickets/T-SOM-TMPLOCK.md",
+        "tickets/T-TAMSIN-0006.md",
+        "tickets/T-TAMSIN-0011.md",
+        "tickets/T-WORKBENCH-0001.md",
+        "tickets/T-WORKBENCH-0002.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T11:53:55-07:00",
+      "head": "c7b594945a11c66a45cb27949820cf057033b0d8",
+      "name": "maren/blockout-gap",
+      "subject": "T-MAREN-0001: point the office copy at T-MAREN-0002 and T-MAREN-0003",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-MAREN-0001.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T12:55:51-07:00",
+      "head": "3ca898b6f07d486c77829026aa524df64bf25c34",
+      "name": "mira/blockout-renderer-record",
+      "subject": "Add wasm drift check and record the committed-blob gap (T-MIRA-0003)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0011.md",
+        "tickets/T-MIRA-0002-rebuild-recipe.md",
+        "tickets/T-MIRA-0003-wasm-drift.md",
+        "tickets/T-RUAN-0034.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T09:24:26-07:00",
+      "head": "c6362d425bbb31c12ac356356e74153526c04209",
+      "name": "nell/T-NELL-0001",
+      "subject": "Prove the desk TLS stream with Debian, narrow the firewall and stop cleanly.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0113.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T10:32:51-07:00",
+      "head": "37d92beff3b4537242ed5e6f2d2c12f7a06a98e9",
+      "name": "nell/T-NELL-0001-inventory",
+      "subject": "Record the verbs crash frame and fix state, and name the handoff and chest frames in T-NELL-0001.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-NELL-0001.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T08:49:03-07:00",
+      "head": "ede2adfb0756f17dc45a2796f485cca3cb688437",
+      "name": "nell/T-NELL-0002-pr-comment-route",
+      "subject": "Name the T-NELL-0002 branch in the ticket so the door push route lists it.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-NELL-0001.md",
+        "tickets/T-NELL-0002.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T07:40:42-07:00",
+      "head": "fcbcc1ddd8e8e7e49b7a0a25afbdaf867e0ddfba",
+      "name": "orla/asks-who-holds-the-checkout",
+      "subject": "Orla: ask who holds the shared checkout, and leave it untouched until they answer",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-12T07:27:54-07:00",
+      "head": "67c050ece47f22035ace14054430db5f4ccb7791",
+      "name": "orla/refusal-word-only",
+      "subject": "The carrier refusal holds in the door's own selftest",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-12T04:46:28-07:00",
+      "head": "6aa078252936f34428764e286319c16b1b16a700",
+      "name": "orla/t-nell-0001-window",
+      "subject": "Orla: the name row, the three breach rows, and the tree scope fix",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-19T00:19:05-07:00",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "name": "perrin/basement-chat-incident",
+      "subject": "T-BUFFY-0016/T-BUFFY-0017: close the SQLite handle in verify_request and set model deepseek-v4.1-flash-1214-free (#92, #93)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PERRIN-0002.md"
+      ]
+    },
+    {
+      "date": "2026-12-19T00:19:05-07:00",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "name": "perrin/basement-chat-incident-2",
+      "subject": "T-BUFFY-0016/T-BUFFY-0017: close the SQLite handle in verify_request and set model deepseek-v4.1-flash-1214-free (#92, #93)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PERRIN-0002.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:54:58-07:00",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "perrin/basement-chat-pwa",
+      "subject": "T-WREN-0010: a blocked syscall is named, not waited on, and the temp rows hold",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PERRIN-0001.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T19:05:56-07:00",
+      "head": "e5e7f0f8a5b4320d6354405a4571beae04d84bb8",
+      "name": "probe/tamsin-checkout-main",
+      "subject": "Merge PR #80: family roster records Maren from her declared name row",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-TAMSIN-0011.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:54:58-07:00",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "rook/hypergrill-1-2",
+      "subject": "T-WREN-0010: a blocked syscall is named, not waited on, and the temp rows hold",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-ROOK-0001.md"
+      ]
+    },
+    {
+      "date": "2026-12-19T00:19:05-07:00",
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "name": "routines-civilian-app",
+      "subject": "T-BUFFY-0016/T-BUFFY-0017: close the SQLite handle in verify_request and set model deepseek-v4.1-flash-1214-free (#92, #93)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0015.md",
+        "tickets/T-BUFFY-0016-basement-root-route-absent.md",
+        "tickets/T-BUFFY-0016.md",
+        "tickets/T-BUFFY-0017.md",
+        "tickets/T-PERRIN-0002.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T18:55:37-07:00",
+      "head": "b416de0c7f8adf7cda884f311f1193a42a8bb248",
+      "name": "ruan/answer-shape",
+      "subject": "Share one answer shape on every door route with a selftest route walk.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0031.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T15:07:15-07:00",
+      "head": "7c39b3f3d57256b6a0eea3f0ed07057bd2605149",
+      "name": "ruan/blob-byte-route",
+      "subject": "Record the corrected blob route build wall and breach rows.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0034.md",
+        "tickets/T-RUAN-0035.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T15:22:12-07:00",
+      "head": "9668dd589ca778c023dd0ef2a67b900943f5f617",
+      "name": "ruan/bspt-sweep-mark-helper",
+      "subject": "Add shared AGENTS.md retired-mark helper and sweep bspt back-references. Update the bspt register digest in one signed act, record probe artifacts and evidence, and pass the pinned prose gate.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0027.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T17:48:52-07:00",
+      "head": "36640adff913b4f2b3cccedd0bc6ad242d3b7ff6",
+      "name": "ruan/capture-audit",
+      "subject": "Make every captured output cut visible with shared fields, tail and hints.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0030.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T21:39:19-07:00",
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "name": "ruan/close-loose-ends",
+      "subject": "Route the server --stop flag to the stop door route and re-prove the selftest.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0032.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T13:22:22-07:00",
+      "head": "3f0e96e0e9452c9515346df50be434d86d3d983b",
+      "name": "ruan/contour-probes-round-1",
+      "subject": "T-RUAN-0024 record contour probe page gaps and evidence",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0024.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:55:32-07:00",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "name": "ruan/contract-miranda-6",
+      "subject": "Merge pull request #15 from alacripose/life/ruan",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0006.md",
+        "tickets/T-SABLE-0035.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T01:43:21-07:00",
+      "head": "0eae9871cffba201b50015992939391a02ffd345",
+      "name": "ruan/cua-family-mcp-halo",
+      "subject": "Merge origin/main into ruan/cua-family-mcp-halo (T-RUAN-0018 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a@systems_orchestration_manager)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0018.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T14:02:24-07:00",
+      "head": "ddd897714b575b7f74655c15682bc1aac760e876",
+      "name": "ruan/dead-root-act",
+      "subject": "Add one signed scope settlement act for dead declared roots. Settle AWSO_BSPT-main and deadlock-tech-transcripts as retired and record the corrected-document lineage gap.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0025.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T07:54:12-07:00",
+      "head": "79dcb402ce02bac41fce11030e84c14da2932292",
+      "name": "ruan/desk-ca-keyusage",
+      "subject": "T-BUFFY-0013 add manifests, ticket rows, handshake and space proof",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0013.md"
+      ]
+    },
+    {
+      "date": "2026-12-20T21:42:55-07:00",
+      "head": "b85776a9570d837bdb96c98b40d4a2406bcc2844",
+      "name": "ruan/door-commit-identity",
+      "subject": "fix(hooks): resolve main checkout common dir and prove plain-env commit",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0012.md",
+        "tickets/T-RUAN-0013.md",
+        "tickets/T-RUAN-0014.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T16:17:12-07:00",
+      "head": "6b74c4128be528fe24dbe4749a8d3df38803fa5c",
+      "name": "ruan/door-cone-and-push",
+      "subject": "Add the prose gate refusal rows to the collision log.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PERRIN-0023.md",
+        "tickets/T-PERRIN-0024.md",
+        "tickets/T-RUAN-0036.md",
+        "tickets/T-RUAN-0042.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T07:53:14-07:00",
+      "head": "61f9a8cb429bf6831bdb80fcc43975a6e088a8f2",
+      "name": "ruan/door-office-register",
+      "subject": "docs(T-RUAN-0043): final ticket delivery and push record",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-EMBER-0006.md",
+        "tickets/T-RUAN-0043.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T03:25:03-07:00",
+      "head": "64262fe4ae1514776cd08a8822ed97a3655eb8dd",
+      "name": "ruan/door-register-default",
+      "subject": "docs(t46): record push, issue close and the extra temp-path row",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0046.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T13:07:00-07:00",
+      "head": "390de4c514d32ee89e4b91cad7ac37c992fae571",
+      "name": "ruan/door-selftest-round-1",
+      "subject": "Ruan: carry repaired pages and delivery evidence (T-RUAN-0023)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0023.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T04:22:54-07:00",
+      "head": "76334e88f2d172ddd454f79fb883750503222fce",
+      "name": "ruan/door-wall-routes",
+      "subject": "Deliver T-RUAN-0038 to T-RUAN-0041 records, tickets, evidence and gate copies.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0038.md",
+        "tickets/T-RUAN-0039.md",
+        "tickets/T-RUAN-0040.md",
+        "tickets/T-RUAN-0041.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T23:47:58-07:00",
+      "head": "3a12a5ab53089b8fbdd3f5f1e5a10ab1077e0856",
+      "name": "ruan/door-worktree-path-gate",
+      "subject": "fix(door): refuse flag-like option values and normalize worktree path gate",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0045.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T10:42:57-07:00",
+      "head": "fc3faa075b27ec048ddde892c72d04cd3e35ac58",
+      "name": "ruan/legacy-naming-round-1",
+      "subject": "Ruan: add legacy naming round one packet and corrected survey table (T-BUFFY-0020)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0020.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T11:30:14-07:00",
+      "head": "a1ddebe134ba23f50ad930f60202a6f2cd8b1355",
+      "name": "ruan/legacy-naming-round-2",
+      "subject": "Ruan: add legacy naming round two packet (T-BUFFY-0021)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0021.md",
+        "tickets/T-SABLE-0035.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T12:11:41-07:00",
+      "head": "af2a556f1c86f8493ec1149b3bafed1239dae1e0",
+      "name": "ruan/legacy-naming-round-3",
+      "subject": "Ruan: add legacy naming round three packet (T-BUFFY-0022)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0022.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T06:01:22-07:00",
+      "head": "b8382b9d45e425eff4d60e1279bf62ce6fd6ca27",
+      "name": "ruan/marlowe-roster",
+      "subject": "T-RUAN-0022 reconcile live roster members",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0022.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T11:51:31-07:00",
+      "head": "4ff2cd4ec73e16f4cdc11e89ea77c64056542f1b",
+      "name": "ruan/marlowe-watch",
+      "subject": "Ruan: merge main into ruan/marlowe-watch (T-RUAN-0020)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PERRIN-0023.md",
+        "tickets/T-PERRIN-0024.md",
+        "tickets/T-RUAN-0019.md",
+        "tickets/T-RUAN-0020.md",
+        "tickets/T-RUAN-0021.md",
+        "tickets/T-RUAN-0042.md"
+      ]
+    },
+    {
+      "date": "2026-12-20T22:50:39-07:00",
+      "head": "c0fdf454abdfcb726e96f89d5f9ab891301c0d32",
+      "name": "ruan/office-closeout-record",
+      "subject": "docs(office): record merged-main door rebuild and bounded selftest",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0016.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T01:48:13-07:00",
+      "head": "a231bf5d40cd9a956eae778c654b918d1235032a",
+      "name": "ruan/office-door-a231",
+      "subject": "T-RUAN-0018 set caller identity on door merge commits",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0018.md"
+      ]
+    },
+    {
+      "date": "2026-12-20T21:54:19-07:00",
+      "head": "de91b6233394763d778ceca5e90d9e4f483beb84",
+      "name": "ruan/office-door-merged",
+      "subject": "Merge pull request #99 from alacripose/ruan/office-working-tree",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0016.md"
+      ]
+    },
+    {
+      "date": "2026-12-20T23:31:46-07:00",
+      "head": "f684cb992465852e34b6ef92fe2ac76d6ef7cffc",
+      "name": "ruan/office-page-cleanup-record",
+      "subject": "docs(office): add T-RUAN-0017 page check fault ticket",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0016.md"
+      ]
+    },
+    {
+      "date": "2026-12-20T21:51:49-07:00",
+      "head": "8af2cce2900e47ccbf29d36f3ef6320a6d4f88df",
+      "name": "ruan/office-working-tree",
+      "subject": "docs(office): align ticket with trimmed branch scope",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0015.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T09:20:49-07:00",
+      "head": "e5821aabcf3f0080e3f898b2e842d26d46d38467",
+      "name": "ruan/prove-stream-across-machines",
+      "subject": "Prove the desk TLS stream with Debian, narrow the firewall and stop cleanly.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0033.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T18:14:00-07:00",
+      "head": "e713deb3b37234a9e25de5727c8cf15bea68732a",
+      "name": "ruan/remove-declared-tree",
+      "subject": "Add the declared-tree removal route, read-only scope and door test evidence.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PERRIN-0003.md",
+        "tickets/T-PERRIN-0023.md",
+        "tickets/T-PERRIN-0024.md",
+        "tickets/T-RUAN-0037.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T17:06:50-07:00",
+      "head": "9ea6317aaa44aae540835a6824781c41716e1fa9",
+      "name": "ruan/run-cut-visible",
+      "subject": "Make every run output cut visible with paging and tail. Add cut fields, offset refusal run-offset-outside, and three selftest rows on real office tree output.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0029.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T16:30:48-07:00",
+      "head": "dae8bfdd2edac8055a7ed77ec4b6681a5993cb07",
+      "name": "ruan/run-visible-cut",
+      "subject": "Add full paged status route and register-digest recompute helper. Add status refusals and paged long-list selftest rows, register-digest write and check with mismatch refusal, real checks, prose gate, evidence and ticket.",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-23T21:24:53-07:00",
+      "head": "6115938e122d153b335e85820900f549aaac6be4",
+      "name": "ruan/scratch-swap",
+      "subject": "Add T-0014 recipe, mixed guard note and stream evidence",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0045.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T21:24:53-07:00",
+      "head": "6115938e122d153b335e85820900f549aaac6be4",
+      "name": "ruan/scratch-swap-2",
+      "subject": "Add T-0014 recipe, mixed guard note and stream evidence",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0045.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T14:40:34-07:00",
+      "head": "a814616c0592b4f3b70fdf9856c21ddc874aec2d",
+      "name": "ruan/settled-roots-report",
+      "subject": "Add a settled-roots report and sweep retired-root back-references. Mark both retired roots in office and branch AGENTS.md and keep old rows readable.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0026.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T16:16:09-07:00",
+      "head": "b95bd4867c00937f841a9b109f04a7bf82cece1d",
+      "name": "ruan/status-register",
+      "subject": "Add full paged status route and register-digest recompute helper. Add status refusals and paged long-list selftest rows, register-digest write and check with mismatch refusal, real checks, prose gate, evidence and ticket.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0028.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T21:39:19-07:00",
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "name": "ruan/stream-across-machines",
+      "subject": "Route the server --stop flag to the stop door route and re-prove the selftest.",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-24T04:05:23-07:00",
+      "head": "dc59364a868d684f270fe4b988a4f86897f23a61",
+      "name": "ruan/t-ruan-0047-clean-shell",
+      "subject": "docs(T-RUAN-0047): record clean-shell office table proof",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0047.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T06:06:14-07:00",
+      "head": "93d15d0e8657e51369770ee84669399cd526595e",
+      "name": "ruan/t-ruan-0048-issue-close",
+      "subject": "Record the fifth T-RUAN-0048 breach row",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0048.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T06:53:38-07:00",
+      "head": "552321bf4a0e37dd5a15e318fbea1fefbc6901d8",
+      "name": "ruan/t-ruan-0049-install-route",
+      "subject": "Add the pending marker removal path to T-RUAN-0050",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0049.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T09:58:36-07:00",
+      "head": "f46f74197e546570f391edc4ea98cfade08f7d60",
+      "name": "ruan/t-ruan-0051-worktree-repo-selector",
+      "subject": "Add a repo selector to the worktree route",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0051.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T10:00:32-07:00",
+      "head": "c6c239fa4d64fd9d71a4393a5bc19bb86e93650b",
+      "name": "ruan/t-ruan-0052-signed-remove",
+      "subject": "Add signed worktree remove and branch delete routes",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0052.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T21:00:17-07:00",
+      "head": "9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+      "name": "ruan/t-ruan-0053-shared-write-cas",
+      "subject": "The live-door table edit lands on its lane. The record names Ruan as lane owner.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0053.md",
+        "tickets/T-RUAN-0067.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T11:18:17-07:00",
+      "head": "c9ec3a3af26830a8e1ab198ace61e2750afe6d94",
+      "name": "ruan/t-ruan-0054-blood-toolchain",
+      "subject": "Record Blood 0.0.22 toolchain truth (T-RUAN-0054)",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0054.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T11:37:18-07:00",
+      "head": "6ac51ccb3f54f68316b8509779da8da882bad0d9",
+      "name": "ruan/t-ruan-0055-llvm-install",
+      "subject": "T-RUAN-0055: record blocked LLVM install and Blood refusal",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0055.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T11:39:03-07:00",
+      "head": "56d6b1033700dfbede69ffc6c392d83999247778",
+      "name": "ruan/t-ruan-0056-routes-fetch",
+      "subject": "T-RUAN-0056: commit routes fetch register",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0056.md"
+      ]
+    },
+    {
+      "date": "2026-12-26T06:14:40-07:00",
+      "head": "26bcef3f3f89cfc5c77bee1c872b529bbf18de8f",
+      "name": "ruan/t-ruan-0057-llvm-install",
+      "subject": "T-RUAN-0111 audit local branches against ticket rows",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0057.md",
+        "tickets/T-RUAN-0058.md",
+        "tickets/T-RUAN-0059.md",
+        "tickets/T-RUAN-0060.md",
+        "tickets/T-RUAN-0061.md",
+        "tickets/T-RUAN-0062.md",
+        "tickets/T-RUAN-0064.md",
+        "tickets/T-RUAN-0065.md",
+        "tickets/T-RUAN-0066.md",
+        "tickets/T-RUAN-0068.md",
+        "tickets/T-RUAN-0069.md",
+        "tickets/T-RUAN-0070.md",
+        "tickets/T-RUAN-0071.md",
+        "tickets/T-RUAN-0072.md",
+        "tickets/T-RUAN-0073.md",
+        "tickets/T-RUAN-0074.md",
+        "tickets/T-RUAN-0075.md",
+        "tickets/T-RUAN-0076.md",
+        "tickets/T-RUAN-0077.md",
+        "tickets/T-RUAN-0078.md",
+        "tickets/T-RUAN-0079.md",
+        "tickets/T-RUAN-0080.md",
+        "tickets/T-RUAN-0081.md",
+        "tickets/T-RUAN-0082.md",
+        "tickets/T-RUAN-0083.md",
+        "tickets/T-RUAN-0084.md",
+        "tickets/T-RUAN-0085.md",
+        "tickets/T-RUAN-0086.md",
+        "tickets/T-RUAN-0087.md",
+        "tickets/T-RUAN-0088.md",
+        "tickets/T-RUAN-0089.md",
+        "tickets/T-RUAN-0090.md",
+        "tickets/T-RUAN-0091.md",
+        "tickets/T-RUAN-0092.md",
+        "tickets/T-RUAN-0093.md",
+        "tickets/T-RUAN-0094.md",
+        "tickets/T-RUAN-0095.md",
+        "tickets/T-RUAN-0096.md",
+        "tickets/T-RUAN-0097.md",
+        "tickets/T-RUAN-0098.md",
+        "tickets/T-RUAN-0099.md",
+        "tickets/T-RUAN-0100.md",
+        "tickets/T-RUAN-0101.md",
+        "tickets/T-RUAN-0102.md",
+        "tickets/T-RUAN-0108.md",
+        "tickets/T-RUAN-0110.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T17:51:43-07:00",
+      "head": "b37a29ff848ca085277a803d1ed00c68e6979f59",
+      "name": "ruan/t-ruan-0063-0049-lineage-repair",
+      "subject": "T-RUAN-0063 commits the repaired lineage worktree-route source with the default archive exclude, failed-add cleanup and plain add sparse path, and records its digest match with the candidate build.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0063.md"
+      ]
+    },
+    {
+      "date": "2026-12-26T05:36:43-07:00",
+      "head": "6303b074097a72ee3f1f2938410d3ff83a54c265",
+      "name": "ruan/t102-receipts",
+      "subject": "T-RUAN-0109 add post-push seal receipts for T-RUAN-0108",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0103.md",
+        "tickets/T-RUAN-0104.md",
+        "tickets/T-RUAN-0105.md",
+        "tickets/T-RUAN-0107.md",
+        "tickets/T-RUAN-0108.md",
+        "tickets/T-RUAN-0109.md"
+      ]
+    },
+    {
+      "date": "2026-12-23T04:22:54-07:00",
+      "head": "76334e88f2d172ddd454f79fb883750503222fce",
+      "name": "ruan/t41-fixture-locked",
+      "subject": "Deliver T-RUAN-0038 to T-RUAN-0041 records, tickets, evidence and gate copies.",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-23T05:06:49-07:00",
+      "head": "b831f642a05c49c7045295021a63196e051f40cd",
+      "name": "ruan/worktree-remove-route",
+      "subject": "Deliver T-RUAN-0042 ticket, record, evidence and gate copies.",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-RUAN-0042.md"
+      ]
+    },
+    {
+      "date": "2026-12-22T07:23:37-07:00",
+      "head": "584743913554b9af6e361926c09f46b21270a2d4",
+      "name": "sable/digest-chain",
+      "subject": "Record chain shape choices and append authority row",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-SABLE-0007.md"
+      ]
+    },
+    {
+      "date": "2026-12-24T22:52:34-07:00",
+      "head": "9ff35a805d1c20356aa0059e5efaed861afeffc1",
+      "name": "sable/digest-chain-followup",
+      "subject": "T-SABLE-0051: add unread_reason to row tickets and commit push receipt",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-SABLE-0007.md",
+        "tickets/T-SABLE-0035.md",
+        "tickets/T-SABLE-0039.md",
+        "tickets/T-SABLE-0040.md",
+        "tickets/T-SABLE-0041.md",
+        "tickets/T-SABLE-0042.md",
+        "tickets/T-SABLE-0043.md",
+        "tickets/T-SABLE-0044.md",
+        "tickets/T-SABLE-0045.md",
+        "tickets/T-SABLE-0046.md",
+        "tickets/T-SABLE-0047.md",
+        "tickets/T-SABLE-0048.md",
+        "tickets/T-SABLE-0049.md",
+        "tickets/T-SABLE-0050.md",
+        "tickets/T-SABLE-0051.md"
+      ]
+    },
+    {
+      "date": "2026-12-21T03:35:19-07:00",
+      "head": "313153f8c873b82b2f12ea01d0885086be7eb584",
+      "name": "sable/legacy-record",
+      "subject": "T-SABLE-0001: open-work rows verbatim, Buffy store citation, and digest open item",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-SABLE-0001.md",
+        "tickets/T-SABLE-0002.md",
+        "tickets/T-SABLE-0003.md",
+        "tickets/T-SABLE-0004.md",
+        "tickets/T-SABLE-0005.md",
+        "tickets/T-SABLE-0006.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:55:32-07:00",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "name": "sbox-mount-probe",
+      "subject": "Merge pull request #15 from alacripose/life/ruan",
+      "ticket_row_exists": "no",
+      "ticket_rows": []
+    },
+    {
+      "date": "2026-12-17T03:42:17-07:00",
+      "head": "fa57707c8358f9d7993680ac77848ec576c28203",
+      "name": "skydive-subagent-mcp-access",
+      "subject": "T-BUFFY-0012/T-BUFFY-0013: wire Freebuff subagent tool runner to the existing signed MCP stream, map civilian channels and daily routines",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0013.md"
+      ]
+    },
+    {
+      "date": "2026-12-17T04:14:00-07:00",
+      "head": "1175e2c850e25cb3ee082814fa40462bebef1fd8",
+      "name": "skydive-subagent-mcp-access-main",
+      "subject": "T-BUFFY-0013: record Marlowe collab request and Debian client receipts while reply is pending",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-BUFFY-0013.md"
+      ]
+    },
+    {
+      "date": "2026-12-16T18:05:06-07:00",
+      "head": "3467881a09a053ae17e297c73d1d4c17b527a849",
+      "name": "t-mira-0005-family-mail",
+      "subject": "Add pager.html to family-mail door receipt",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-MIRA-0005.md"
+      ]
+    },
+    {
+      "date": "2026-12-12T08:55:32-07:00",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "name": "t-popit-0010-landing-project-content",
+      "subject": "Merge pull request #15 from alacripose/life/ruan",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-POPIT-0010.md"
+      ]
+    },
+    {
+      "date": "2026-12-15T06:42:13-07:00",
+      "head": "8f21fe75389ce070c449f2f05e38e8e51125edb8",
+      "name": "t-prose-0005-registers-and-pin",
+      "subject": "T-PROSE-0005: pin family prose gate at 3dc3ae0 and write owner prose registers",
+      "ticket_row_exists": "yes",
+      "ticket_rows": [
+        "tickets/T-PROSE-0005.md"
+      ]
+    }
+  ],
+  "closed_check": {
+    "life/perrin-ticket-0016": "yes",
+    "life/perrin-ticket-0016-open": "yes",
+    "nell/T-NELL-0001": "yes",
+    "rook/hypergrill-1-2": "yes"
+  },
+  "gap_count": 17,
+  "gaps": [
+    {
+      "ahead_main": 40,
+      "diffstat_short": "",
+      "head": "2ec5b119d30c0153639df8aeae4493ad4657f441",
+      "name": "basement-chat-publish",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 5,
+      "diffstat_short": "18 files changed, 966 insertions(+), 104 deletions(-)",
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "name": "ember/t-ember-0017",
+      "same_head_as": [
+        "fbdh-002-desk-session-collab-origin",
+        "hesper/t0100-a",
+        "hesper/t0100-b",
+        "hesper/t0100-subcell-coverage",
+        "hesper/t0100-subcell-coverage2",
+        "hesper/t0100-subcell-land",
+        "perrin/basement-chat-pwa",
+        "rook/hypergrill-1-2"
+      ],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 0,
+      "diffstat_short": "",
+      "head": "3a4b5a954859f4c260c89a2b21f211ab4621e665",
+      "name": "family/lattice-office",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 0,
+      "diffstat_short": "",
+      "head": "74fed71c63b1cb6507f670726ce19cf673ad5e79",
+      "name": "fix/basement-chat-user-input",
+      "same_head_as": [
+        "fwca-001-a"
+      ],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 0,
+      "diffstat_short": "",
+      "head": "74fed71c63b1cb6507f670726ce19cf673ad5e79",
+      "name": "fwca-001-a",
+      "same_head_as": [
+        "fix/basement-chat-user-input"
+      ],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 0,
+      "diffstat_short": "",
+      "head": "1d9fb01099b42c0b44630d2497fe8e7b6be85b46",
+      "name": "life/nell",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 3,
+      "diffstat_short": "11 files changed, 305 insertions(+), 31 deletions(-)",
+      "head": "3a1311c8ea477011fc0776759cdc0030744682f5",
+      "name": "life/orla",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 3,
+      "diffstat_short": "28 files changed, 2019 insertions(+), 151 deletions(-)",
+      "head": "d3c4898916da59f7dbcc4b1ec2e252ade8fd807b",
+      "name": "life/orla-office",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 1,
+      "diffstat_short": "1 file changed, 18 insertions(+)",
+      "head": "f8f9d86001a2aed6864396c7122b9e190f275523",
+      "name": "life/tamsin",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 0,
+      "diffstat_short": "",
+      "head": "4b0b09d1ad6ea59e7700cfc9bf009f65238dd93d",
+      "name": "life/wren-0010",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 0,
+      "diffstat_short": "",
+      "head": "fcbcc1ddd8e8e7e49b7a0a25afbdaf867e0ddfba",
+      "name": "orla/asks-who-holds-the-checkout",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 0,
+      "diffstat_short": "",
+      "head": "67c050ece47f22035ace14054430db5f4ccb7791",
+      "name": "orla/refusal-word-only",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 3,
+      "diffstat_short": "19 files changed, 356 insertions(+), 33 deletions(-)",
+      "head": "6aa078252936f34428764e286319c16b1b16a700",
+      "name": "orla/t-nell-0001-window",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 20,
+      "diffstat_short": "303 files changed, 14184 insertions(+), 16 deletions(-)",
+      "head": "dae8bfdd2edac8055a7ed77ec4b6681a5993cb07",
+      "name": "ruan/run-visible-cut",
+      "same_head_as": [],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 25,
+      "diffstat_short": "354 files changed, 22945 insertions(+), 179 deletions(-)",
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "name": "ruan/stream-across-machines",
+      "same_head_as": [
+        "ruan/close-loose-ends"
+      ],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 38,
+      "diffstat_short": "499 files changed, 39216 insertions(+), 255 deletions(-)",
+      "head": "76334e88f2d172ddd454f79fb883750503222fce",
+      "name": "ruan/t41-fixture-locked",
+      "same_head_as": [
+        "ruan/door-wall-routes"
+      ],
+      "ticket_row_exists": "no"
+    },
+    {
+      "ahead_main": 0,
+      "diffstat_short": "",
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "name": "sbox-mount-probe",
+      "same_head_as": [
+        "fix/T-WORKBENCH-0001-custom-bake-short-path",
+        "fix/headless-tests-voxel-appearance",
+        "gate-0035-0036-0037-routes",
+        "gate-probe-inside",
+        "hidden-stat-interactions",
+        "ruan/contract-miranda-6",
+        "t-popit-0010-landing-project-content"
+      ],
+      "ticket_row_exists": "no"
+    }
+  ],
+  "generated_at": "2026-12-26T21:24:55Z",
+  "rook_head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+  "ticket": "T-RUAN-0112",
+  "ticket_file_count": 1817,
+  "verdict_counts": {
+    "no": 17,
+    "unknown": 0,
+    "yes": 119
+  }
+}
