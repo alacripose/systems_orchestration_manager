@@ -1,0 +1,27 @@
+{
+  "after_bytes": 227205,
+  "after_digest": "blake3:afa1588ba819d0a98328c41d33aa8ec6fc4fb02b9981c01f8ce76cbca595c07e",
+  "before_bytes": 225929,
+  "before_digest": "blake3:c2b5ed73adddc1fdafc9ca60c87213721b5dcb9792f17a5279d421aeb04fdaf5",
+  "crlf_after": 0,
+  "crlf_before": 0,
+  "held": true,
+  "help_support": [
+    "-h",
+    "--help",
+    "help",
+    "help <subcommand>"
+  ],
+  "line_ending": "LF",
+  "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/main.rs",
+  "replacements": [
+    "arm_names_count",
+    "arm_names_add",
+    "verbs_count",
+    "verbs_add",
+    "help_functions",
+    "help_call",
+    "help_arm"
+  ],
+  "ticket": "T-RUAN-0093"
+}

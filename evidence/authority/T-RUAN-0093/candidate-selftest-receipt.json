@@ -1,0 +1,8 @@
+{
+  "bytes": 44479,
+  "capture": "probes/T-RUAN-0093/candidate-selftest-devkitroot.log",
+  "digest": "blake3:9774e94eb56d3de040741b0de680f93a028186ba382573c1fb07f17529b7618b",
+  "exit": 0,
+  "held": true,
+  "refusal": null
+}

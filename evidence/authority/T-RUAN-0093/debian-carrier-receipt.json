@@ -1,0 +1,13 @@
+{
+  "answered": true,
+  "carrier": "door script via WSL Debian python3",
+  "hostname_present": true,
+  "id": "debian",
+  "os_release_digest": "blake3:718b6f9482167fc8ab10b7b05007212a7a3e68401f1f2850aa90ebdf7cf87765",
+  "pretty_name": "Debian GNU/Linux 13 (trixie)",
+  "python_version": "3.13.5",
+  "ticket": "T-RUAN-0093",
+  "uname_release": "6.18.33.2-microsoft-standard-WSL2",
+  "uname_system": "Linux",
+  "version_id": "13"
+}
