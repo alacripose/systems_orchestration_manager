@@ -1,0 +1,115 @@
+{
+  "accepted_parent_head": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+  "live_marker_fields": {
+    "door_digest": "blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372",
+    "emitted_at": "2026-12-25T04:01:43Z",
+    "parent_commit": "9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+    "schema": "popit.door-drift/1",
+    "signed_claim_digest": "f7d0220521f0b4527e1516a2f77b45bd1ab15cbfe144b1d9101bbbd6878ea247",
+    "signers": [
+      "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+      "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+    ],
+    "source_digest": "blake3:bf29278ea7a30a839addf5febda7dfed892127573abb021c0f6532dc8debb097"
+  },
+  "operator_page_digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+  "reads": [
+    {
+      "bytes": 85367,
+      "crlf": 1965,
+      "digest": "blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81",
+      "name": "contract",
+      "path": "/mnt/f/Documents/civilians/contracts/development_contract.md",
+      "read": true
+    },
+    {
+      "bytes": 56377,
+      "crlf": 0,
+      "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+      "name": "agents_root",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/AGENTS.md",
+      "read": true
+    },
+    {
+      "bytes": 2952,
+      "crlf": 0,
+      "digest": "blake3:40145546d10fb3e130474b88694ace7dc98e7b1e47ed229ee3587efa3b4cfc3a",
+      "name": "agent_language",
+      "path": "/mnt/c/Users/ala/Documents/shploingus-clean/AGENT-language.md",
+      "read": true
+    },
+    {
+      "bytes": 55845,
+      "crlf": 571,
+      "digest": "blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4",
+      "name": "agents_branch",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/AGENTS.md",
+      "read": true
+    },
+    {
+      "bytes": 27374,
+      "crlf": 0,
+      "digest": "blake3:3106409e140b17dc662bb6ce8b2a4498dd1a9d5bb45a66b2d2d0edaba04a20dd",
+      "name": "t99_final_ticket",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/final-ticket.md",
+      "read": true
+    },
+    {
+      "bytes": 6937,
+      "crlf": 0,
+      "digest": "blake3:124fa0cc9ace3d47b7c2aab31e0ea6345756bc2002066db691d28562288a99c4",
+      "name": "t99_commit_receipt",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/commit-receipt-99.json",
+      "read": true
+    },
+    {
+      "bytes": 746,
+      "crlf": 0,
+      "digest": "blake3:a01cdfb1816457b56411f0e1040adb5d7871a8b0dcf00d925f429dfb2a0e8c29",
+      "name": "t99_push_receipt",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0099/push-receipt-99.json",
+      "read": true
+    },
+    {
+      "bytes": 5266,
+      "crlf": 0,
+      "digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+      "name": "operator_page",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0097/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 5266,
+      "crlf": 0,
+      "digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+      "name": "operator_page_branch",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 5266,
+      "crlf": 0,
+      "digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+      "name": "operator_page_gate_stage",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/gate-stage/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 5266,
+      "crlf": 0,
+      "digest": "blake3:ad0a70906990beb86a370ba492dcdcbb9267cf35e570372719dac75e7226a143",
+      "name": "operator_page_evidence",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0097/operator-page.md",
+      "read": true
+    },
+    {
+      "bytes": 816,
+      "crlf": 0,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "name": "live_marker",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/devkit-marker.json",
+      "read": true
+    }
+  ],
+  "ticket": "T-RUAN-0100"
+}

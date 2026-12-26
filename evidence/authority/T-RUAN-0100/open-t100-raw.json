@@ -1,0 +1,27 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\open_t100.py|blake3:5c21e050e1980df4554758593a8258aca7e90eba5eb6736c0b2fb74c2556ca0b|T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0100\\\\open_t100.py|blake3:5c21e050e1980df4554758593a8258aca7e90eba5eb6736c0b2fb74c2556ca0b|T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"65f3887998820a5118c3bc743729abb0d97ddd7bb5b000b19e6803583f788730\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"5a94c5fda080f43e4c06961bdddf3fefad9409dea0c67be8b30b66acfa425b6e007d2dfdb5a20a0182a1036a93b46b4d540e62c078085dd7f7b35b5891714807\",\n    \"1f4464cdf7255220b31c9b825c42ab543c25950881de6e4b6804243f6f8bb7881568fc6de594681f17fc046eab0e90f4d07da42951c0bce7457706eb72cbbd0c\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "65f3887998820a5118c3bc743729abb0d97ddd7bb5b000b19e6803583f788730 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\open_t100.py",
+  "script_digest": "blake3:5c21e050e1980df4554758593a8258aca7e90eba5eb6736c0b2fb74c2556ca0b",
+  "seconds": 0.198,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"held\": true,\n  \"lane\": \"probes/T-RUAN-0100\",\n  \"opening_body\": \"probes/T-RUAN-0100/t100-ticket-opening.md\",\n  \"opening_body_bytes\": 642,\n  \"ticket\": \"T-RUAN-0100\",\n  \"written\": [\n    \"tickets/T-RUAN-0100.md\",\n    \"lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0100.md\"\n  ]\n}\n",
+  "stdout_digest": "blake3:b9873b26971dde8e6131bd819345d6bd05a322796504837c7d6531579efad920",
+  "ticket": "T-RUAN-0099 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
