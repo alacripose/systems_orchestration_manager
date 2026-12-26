@@ -1,0 +1,3 @@
+0
+99
+F:/agent_god_build/targets/office/release/devkit-example.exe drift --emit --path F:/Documents/systems_orchestration_manager/probes/T-RUAN-0100/swap-marker-repeat.json --ticket 'T-RUAN-0100 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --key-a keys/release-a.key --key-b keys/release-b.key

@@ -1,0 +1,9 @@
+{
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install|blake3:0adfe43b169b353b710580667c5b96d8d3eba909d32f41df4a0c9d0382fada0b|T-RUAN-0100 agents=blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4@systems_orchestration_manager",
+  "code": "receipt-absent",
+  "detail": "a commit needs --proof <envelope>: two distinct keys over this claim",
+  "held": false,
+  "message_digest": "blake3:0adfe43b169b353b710580667c5b96d8d3eba909d32f41df4a0c9d0382fada0b",
+  "refusal": "receipt-absent",
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install"
+}

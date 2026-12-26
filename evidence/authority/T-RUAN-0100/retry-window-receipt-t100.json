@@ -1,0 +1,215 @@
+{
+    "ticket":  "T-RUAN-0100",
+    "claim":  "retry-window",
+    "window":  {
+                   "max_attempts":  8,
+                   "wait_ms":  100,
+                   "total_window_ms":  800
+               },
+    "method":  "Win32 MoveFileExW with MOVEFILE_REPLACE_EXISTING; target held with FileShare.Read",
+    "tests":  {
+                  "short_hold_400ms":  {
+                                           "hold_ms":  400,
+                                           "ready_ms":  179,
+                                           "start_signal":  "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\rehearsal\\retry\\short\\start.txt",
+                                           "helper_exit_code":  0,
+                                           "writer":  {
+                                                          "exit_code":  0,
+                                                          "outer_ms":  861,
+                                                          "stdout":  "{\r\n    \"ticket\":  \"T-RUAN-0100\",\r\n    \"action\":  \"marker-write-window\",\r\n    \"held\":  true,\r\n    \"refusal\":  null,\r\n    \"exit_code\":  0,\r\n    \"max_attempts\":  8,\r\n    \"wait_ms\":  100,\r\n    \"window_ms\":  800,\r\n    \"attempts_used\":  5,\r\n    \"total_ms\":  449,\r\n    \"error\":  null,\r\n    \"win32_error\":  0,\r\n    \"source\":  \"F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0100\\\\rehearsal\\\\retry\\\\short\\\\source.json\",\r\n    \"target\":  \"F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0100\\\\rehearsal\\\\retry\\\\short\\\\target.json\",\r\n    \"attempts\":  [\r\n                     {\r\n                         \"attempt\":  1,\r\n                         \"elapsed_ms\":  12,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  6\r\n                     },\r\n                     {\r\n                         \"attempt\":  2,\r\n                         \"elapsed_ms\":  117,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     },\r\n                     {\r\n                         \"attempt\":  3,\r\n                         \"elapsed_ms\":  226,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     },\r\n                     {\r\n                         \"attempt\":  4,\r\n                         \"elapsed_ms\":  336,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     },\r\n                     {\r\n                         \"attempt\":  5,\r\n                         \"elapsed_ms\":  449,\r\n                         \"ok\":  true,\r\n                         \"win32_error\":  0,\r\n                         \"message\":  null,\r\n                         \"ms\":  0\r\n                     }\r\n                 ]\r\n}\r\n",
+                                                          "stderr":  "",
+                                                          "parsed":  {
+                                                                         "ticket":  "T-RUAN-0100",
+                                                                         "action":  "marker-write-window",
+                                                                         "held":  true,
+                                                                         "refusal":  null,
+                                                                         "exit_code":  0,
+                                                                         "max_attempts":  8,
+                                                                         "wait_ms":  100,
+                                                                         "window_ms":  800,
+                                                                         "attempts_used":  5,
+                                                                         "total_ms":  449,
+                                                                         "error":  null,
+                                                                         "win32_error":  0,
+                                                                         "source":  "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\rehearsal\\retry\\short\\source.json",
+                                                                         "target":  "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\rehearsal\\retry\\short\\target.json",
+                                                                         "attempts":  [
+                                                                                          {
+                                                                                              "attempt":  1,
+                                                                                              "elapsed_ms":  12,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  6
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  2,
+                                                                                              "elapsed_ms":  117,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  3,
+                                                                                              "elapsed_ms":  226,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  4,
+                                                                                              "elapsed_ms":  336,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  5,
+                                                                                              "elapsed_ms":  449,
+                                                                                              "ok":  true,
+                                                                                              "win32_error":  0,
+                                                                                              "message":  null,
+                                                                                              "ms":  0
+                                                                                          }
+                                                                                      ]
+                                                                     }
+                                                      },
+                                           "writer_exit_code":  0,
+                                           "target_exists_after":  true,
+                                           "source_exists_after":  false,
+                                           "target_sha256":  "D118FBF4E06D4000DB2F5F8C13D1C25439E4A185334F71CBF5D11C494A17DF65",
+                                           "new_sha256":  "D118FBF4E06D4000DB2F5F8C13D1C25439E4A185334F71CBF5D11C494A17DF65",
+                                           "target_equals_new":  true,
+                                           "source_was_moved":  true,
+                                           "backup_sha256_before":  "2BFC337ABB112D435CDFDE1BF89CF0D08C7F0F47CA18F0E09EB252125BA51F42",
+                                           "backup_sha256_after":  "2BFC337ABB112D435CDFDE1BF89CF0D08C7F0F47CA18F0E09EB252125BA51F42",
+                                           "backup_unchanged":  true,
+                                           "cleared_inside_window":  true
+                                       },
+                  "long_hold_1000ms":  {
+                                           "hold_ms":  1000,
+                                           "ready_ms":  166,
+                                           "start_signal":  "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\rehearsal\\retry\\long\\start.txt",
+                                           "helper_still_running_after_window_ck":  true,
+                                           "helper_exit_code":  0,
+                                           "helper_still_running_after_window":  true,
+                                           "writer":  {
+                                                          "exit_code":  5,
+                                                          "outer_ms":  1207,
+                                                          "stdout":  "{\r\n    \"ticket\":  \"T-RUAN-0100\",\r\n    \"action\":  \"marker-write-window\",\r\n    \"held\":  false,\r\n    \"refusal\":  \"marker-write-window-expired\",\r\n    \"exit_code\":  5,\r\n    \"max_attempts\":  8,\r\n    \"wait_ms\":  100,\r\n    \"window_ms\":  800,\r\n    \"attempts_used\":  8,\r\n    \"total_ms\":  781,\r\n    \"error\":  \"Access is denied\",\r\n    \"win32_error\":  5,\r\n    \"source_still_exists\":  true,\r\n    \"target_still_exists\":  true,\r\n    \"source\":  \"F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0100\\\\rehearsal\\\\retry\\\\long\\\\source.json\",\r\n    \"target\":  \"F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0100\\\\rehearsal\\\\retry\\\\long\\\\target.json\",\r\n    \"attempts\":  [\r\n                     {\r\n                         \"attempt\":  1,\r\n                         \"elapsed_ms\":  11,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  5\r\n                     },\r\n                     {\r\n                         \"attempt\":  2,\r\n                         \"elapsed_ms\":  119,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     },\r\n                     {\r\n                         \"attempt\":  3,\r\n                         \"elapsed_ms\":  228,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     },\r\n                     {\r\n                         \"attempt\":  4,\r\n                         \"elapsed_ms\":  338,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     },\r\n                     {\r\n                         \"attempt\":  5,\r\n                         \"elapsed_ms\":  449,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     },\r\n                     {\r\n                         \"attempt\":  6,\r\n                         \"elapsed_ms\":  558,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     },\r\n                     {\r\n                         \"attempt\":  7,\r\n                         \"elapsed_ms\":  670,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     },\r\n                     {\r\n                         \"attempt\":  8,\r\n                         \"elapsed_ms\":  781,\r\n                         \"ok\":  false,\r\n                         \"win32_error\":  5,\r\n                         \"message\":  \"Access is denied\",\r\n                         \"ms\":  0\r\n                     }\r\n                 ]\r\n}\r\n",
+                                                          "stderr":  "",
+                                                          "parsed":  {
+                                                                         "ticket":  "T-RUAN-0100",
+                                                                         "action":  "marker-write-window",
+                                                                         "held":  false,
+                                                                         "refusal":  "marker-write-window-expired",
+                                                                         "exit_code":  5,
+                                                                         "max_attempts":  8,
+                                                                         "wait_ms":  100,
+                                                                         "window_ms":  800,
+                                                                         "attempts_used":  8,
+                                                                         "total_ms":  781,
+                                                                         "error":  "Access is denied",
+                                                                         "win32_error":  5,
+                                                                         "source_still_exists":  true,
+                                                                         "target_still_exists":  true,
+                                                                         "source":  "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\rehearsal\\retry\\long\\source.json",
+                                                                         "target":  "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\rehearsal\\retry\\long\\target.json",
+                                                                         "attempts":  [
+                                                                                          {
+                                                                                              "attempt":  1,
+                                                                                              "elapsed_ms":  11,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  5
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  2,
+                                                                                              "elapsed_ms":  119,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  3,
+                                                                                              "elapsed_ms":  228,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  4,
+                                                                                              "elapsed_ms":  338,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  5,
+                                                                                              "elapsed_ms":  449,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  6,
+                                                                                              "elapsed_ms":  558,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  7,
+                                                                                              "elapsed_ms":  670,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          },
+                                                                                          {
+                                                                                              "attempt":  8,
+                                                                                              "elapsed_ms":  781,
+                                                                                              "ok":  false,
+                                                                                              "win32_error":  5,
+                                                                                              "message":  "Access is denied",
+                                                                                              "ms":  0
+                                                                                          }
+                                                                                      ]
+                                                                     }
+                                                      },
+                                           "writer_exit_code":  5,
+                                           "target_exists_after_fail":  true,
+                                           "source_exists_after_fail":  true,
+                                           "target_still_old_after_fail":  true,
+                                           "source_still_new_after_fail":  true,
+                                           "target_sha256_after_fail":  "2BFC337ABB112D435CDFDE1BF89CF0D08C7F0F47CA18F0E09EB252125BA51F42",
+                                           "source_sha256_after_fail":  "D118FBF4E06D4000DB2F5F8C13D1C25439E4A185334F71CBF5D11C494A17DF65",
+                                           "old_sha256":  "2BFC337ABB112D435CDFDE1BF89CF0D08C7F0F47CA18F0E09EB252125BA51F42",
+                                           "new_sha256":  "D118FBF4E06D4000DB2F5F8C13D1C25439E4A185334F71CBF5D11C494A17DF65",
+                                           "restore_after_release":  {
+                                                                         "ok":  true,
+                                                                         "error":  null
+                                                                     },
+                                           "target_sha256_after_restore":  "2BFC337ABB112D435CDFDE1BF89CF0D08C7F0F47CA18F0E09EB252125BA51F42",
+                                           "target_restored_old":  true,
+                                           "backup_sha256_after":  "2BFC337ABB112D435CDFDE1BF89CF0D08C7F0F47CA18F0E09EB252125BA51F42",
+                                           "backup_unchanged":  true,
+                                           "stopped_by_name":  true
+                                       }
+              },
+    "verdict":  {
+                    "short_cleared":  true,
+                    "long_stopped_by_name":  true,
+                    "long_target_restored_old":  true,
+                    "held":  true
+                }
+}

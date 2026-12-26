@@ -1,0 +1,26 @@
+{
+  "ticket": "T-RUAN-0100",
+  "commands": {
+    "open": {"exit": 0},
+    "read_inputs": {"exit": 0},
+    "emit_swap_marker": {"exit": 0, "milliseconds": 142},
+    "emit_repeat_marker": {"exit": 0, "milliseconds": 99},
+    "setup": {"exit": 0},
+    "retry_window_rehearsal": {"exit": 0, "milliseconds": 3187},
+    "swap_check_before": {"exit": 1},
+    "swap_normal_before": {"exit": 1},
+    "swap_backup_hash_before": {"exit": 0},
+    "swap_candidate_hash_before": {"exit": 0},
+    "swap_write": {"exit": 0, "milliseconds": 448},
+    "swap_live_hash_after_write": {"exit": 0},
+    "swap_check_after": {"exit": 0},
+    "swap_normal_after": {"exit": 0},
+    "swap_backup_hash_after": {"exit": 0},
+    "swap_candidate_hash_after": {"exit": 0},
+    "swap_restore": {"exit": 0, "milliseconds": 46},
+    "swap_restore_hash": {"exit": 0},
+    "swap_restore_check": {"exit": 1},
+    "swap_restore_normal": {"exit": 1},
+    "swap_backup_kept_hash": {"exit": 0}
+  }
+}

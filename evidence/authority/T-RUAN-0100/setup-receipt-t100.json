@@ -1,0 +1,70 @@
+{
+  "all_readback": true,
+  "copies": [
+    {
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "path": "probes/T-RUAN-0100/rehearsal/swap/live/devkit-marker.json",
+      "readback": true
+    },
+    {
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "path": "probes/T-RUAN-0100/rehearsal/swap/live/devkit-marker.json.rollback-95d7259a",
+      "readback": true
+    },
+    {
+      "bytes": 816,
+      "digest": "blake3:228c797be468bc6ad35728fc8a6c96f1d6fd2b43e65580a296e638721fe3b030",
+      "path": "probes/T-RUAN-0100/rehearsal/swap/stage/swap-marker-for-accepted-head.json",
+      "readback": true
+    },
+    {
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "path": "probes/T-RUAN-0100/rehearsal/retry/short/target.json",
+      "readback": true
+    },
+    {
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "path": "probes/T-RUAN-0100/rehearsal/retry/short/target.backup.json",
+      "readback": true
+    },
+    {
+      "bytes": 816,
+      "digest": "blake3:228c797be468bc6ad35728fc8a6c96f1d6fd2b43e65580a296e638721fe3b030",
+      "path": "probes/T-RUAN-0100/rehearsal/retry/short/source.json",
+      "readback": true
+    },
+    {
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "path": "probes/T-RUAN-0100/rehearsal/retry/long/target.json",
+      "readback": true
+    },
+    {
+      "bytes": 816,
+      "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "path": "probes/T-RUAN-0100/rehearsal/retry/long/target.backup.json",
+      "readback": true
+    },
+    {
+      "bytes": 816,
+      "digest": "blake3:228c797be468bc6ad35728fc8a6c96f1d6fd2b43e65580a296e638721fe3b030",
+      "path": "probes/T-RUAN-0100/rehearsal/retry/long/source.json",
+      "readback": true
+    }
+  ],
+  "emitted_marker": {
+    "bytes": 816,
+    "digest": "blake3:228c797be468bc6ad35728fc8a6c96f1d6fd2b43e65580a296e638721fe3b030",
+    "source": "probes/T-RUAN-0100/swap-marker-for-accepted-head.json"
+  },
+  "held": true,
+  "old_live_marker": {
+    "bytes": 816,
+    "digest": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943"
+  },
+  "ticket": "T-RUAN-0100"
+}

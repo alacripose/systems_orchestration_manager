@@ -1,0 +1,26 @@
+{
+    "ticket":  "T-RUAN-0100",
+    "action":  "marker-write-window",
+    "held":  true,
+    "refusal":  null,
+    "exit_code":  0,
+    "max_attempts":  8,
+    "wait_ms":  100,
+    "window_ms":  800,
+    "attempts_used":  1,
+    "total_ms":  11,
+    "error":  null,
+    "win32_error":  0,
+    "source":  "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0100/rehearsal/swap/stage/swap-marker-for-accepted-head.json",
+    "target":  "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0100/rehearsal/swap/live/devkit-marker.json",
+    "attempts":  [
+                     {
+                         "attempt":  1,
+                         "elapsed_ms":  10,
+                         "ok":  true,
+                         "win32_error":  203,
+                         "message":  null,
+                         "ms":  6
+                     }
+                 ]
+}

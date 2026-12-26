@@ -1,0 +1,261 @@
+{
+  "held": true,
+  "retry_window": {
+    "attempt1": {
+      "note": "long hold cleared at attempt 8 because writer process startup consumed part of the hold before the first attempt",
+      "receipt": "probes/T-RUAN-0100/retry-window-receipt-t100-attempt1.json"
+    },
+    "long": {
+      "attempts_used": 8,
+      "backup_unchanged": true,
+      "error": "Access is denied",
+      "held": false,
+      "helper_exit_code": 0,
+      "helper_still_running_after_window": true,
+      "hold_ms": 1000,
+      "ready_ms": 166,
+      "refusal": "marker-write-window-expired",
+      "restore_after_release": {
+        "error": null,
+        "ok": true
+      },
+      "source_still_new_after_fail": true,
+      "stopped_by_name": true,
+      "target_restored_old": true,
+      "target_still_old_after_fail": true,
+      "total_ms": 781,
+      "win32_error": 5,
+      "writer_exit_code": 5
+    },
+    "method": "Win32 MoveFileExW with MOVEFILE_REPLACE_EXISTING; target held with FileShare.Read",
+    "short": {
+      "attempts_used": 5,
+      "backup_unchanged": true,
+      "cleared_inside_window": true,
+      "helper_exit_code": 0,
+      "hold_ms": 400,
+      "ready_ms": 179,
+      "source_was_moved": true,
+      "target_equals_new": true,
+      "total_ms": 449,
+      "writer_exit_code": 0
+    },
+    "verdict": {
+      "held": true,
+      "long_stopped_by_name": true,
+      "long_target_restored_old": true,
+      "short_cleared": true
+    },
+    "window": {
+      "max_attempts": 8,
+      "total_window_ms": 800,
+      "wait_ms": 100
+    }
+  },
+  "swap_procedure": {
+    "claim": "swap-procedure-rehearsal",
+    "emit_date": {
+      "diff_fields": {
+        "emitted_at": true,
+        "signatures": true,
+        "signed_claim_digest": true
+      },
+      "emit_check": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "emitted_at": "2026-12-26T07:53:26Z",
+        "held": true,
+        "parent_commit": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+        "refusal": null,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+      },
+      "emit_receipt": {
+        "bytes": 816,
+        "digest": "blake3:228c797be468bc6ad35728fc8a6c96f1d6fd2b43e65580a296e638721fe3b030",
+        "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "held": true,
+        "parent_commit": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+        "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\swap-marker-for-accepted-head.json",
+        "refusal": null,
+        "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+      },
+      "primary_marker_digest": {
+        "bytes": 816,
+        "digest": "blake3:228c797be468bc6ad35728fc8a6c96f1d6fd2b43e65580a296e638721fe3b030"
+      },
+      "repeat_check": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "emitted_at": "2026-12-26T07:53:28Z",
+        "held": true,
+        "parent_commit": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+        "refusal": null,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+      },
+      "repeat_marker_digest": {
+        "bytes": 816,
+        "digest": "blake3:a1a00c072c6cc843273bcf4371899b605d060fedc33590fc0ecbf670d0073371"
+      },
+      "repeat_receipt": {
+        "bytes": 816,
+        "digest": "blake3:a1a00c072c6cc843273bcf4371899b605d060fedc33590fc0ecbf670d0073371",
+        "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "held": true,
+        "parent_commit": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+        "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\swap-marker-repeat.json",
+        "refusal": null,
+        "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+      },
+      "same_fields": {
+        "door_digest": true,
+        "parent_commit": true,
+        "schema": true,
+        "signers": true,
+        "source_digest": true
+      }
+    },
+    "emit_digest_from_receipt": "blake3:228c797be468bc6ad35728fc8a6c96f1d6fd2b43e65580a296e638721fe3b030",
+    "exits": {
+      "emit_repeat_marker": {
+        "exit": 0,
+        "milliseconds": 99
+      },
+      "emit_swap_marker": {
+        "exit": 0,
+        "milliseconds": 142
+      },
+      "open": {
+        "exit": 0
+      },
+      "read_inputs": {
+        "exit": 0
+      },
+      "retry_window_rehearsal": {
+        "exit": 0,
+        "milliseconds": 3187
+      },
+      "setup": {
+        "exit": 0
+      },
+      "swap_backup_hash_after": {
+        "exit": 0
+      },
+      "swap_backup_hash_before": {
+        "exit": 0
+      },
+      "swap_backup_kept_hash": {
+        "exit": 0
+      },
+      "swap_candidate_hash_after": {
+        "exit": 0
+      },
+      "swap_candidate_hash_before": {
+        "exit": 0
+      },
+      "swap_check_after": {
+        "exit": 0
+      },
+      "swap_check_before": {
+        "exit": 1
+      },
+      "swap_live_hash_after_write": {
+        "exit": 0
+      },
+      "swap_normal_after": {
+        "exit": 0
+      },
+      "swap_normal_before": {
+        "exit": 1
+      },
+      "swap_restore": {
+        "exit": 0,
+        "milliseconds": 46
+      },
+      "swap_restore_check": {
+        "exit": 1
+      },
+      "swap_restore_hash": {
+        "exit": 0
+      },
+      "swap_restore_normal": {
+        "exit": 1
+      },
+      "swap_write": {
+        "exit": 0,
+        "milliseconds": 448
+      }
+    },
+    "held": true,
+    "swap_checks": {
+      "backup_after": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "backup_before": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "backup_kept": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "candidate_after": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "candidate_before": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+      "check_after": {
+        "detail": "the parent commit, the door bytes and the source all match the marker",
+        "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+        "emitted_at": "2026-12-26T07:53:26Z",
+        "held": true,
+        "parent_commit": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+        "refusal": null,
+        "schema": "popit.door-drift/1",
+        "signers": 2,
+        "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+      },
+      "check_before": {
+        "carried": "9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+        "detail": "the marker carries 9fbce180e6ec283a8d542a5a8973b6338b5b8308 and this door is a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+        "held": false,
+        "measured": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+        "refusal": "drift-parent-changed"
+      },
+      "live_hash_after_write": "blake3:228c797be468bc6ad35728fc8a6c96f1d6fd2b43e65580a296e638721fe3b030",
+      "restore_check": {
+        "carried": "9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+        "detail": "the marker carries 9fbce180e6ec283a8d542a5a8973b6338b5b8308 and this door is a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+        "held": false,
+        "measured": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+        "refusal": "drift-parent-changed"
+      },
+      "restore_hash": "blake3:95d7259aeae89b6e12140eecc69ba72efffa0905f42f79bbe5dbacafa3b08943",
+      "write_receipt": {
+        "action": "marker-write-window",
+        "attempts": [
+          {
+            "attempt": 1,
+            "elapsed_ms": 10,
+            "message": null,
+            "ms": 6,
+            "ok": true,
+            "win32_error": 203
+          }
+        ],
+        "attempts_used": 1,
+        "error": null,
+        "exit_code": 0,
+        "held": true,
+        "max_attempts": 8,
+        "refusal": null,
+        "source": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0100/rehearsal/swap/stage/swap-marker-for-accepted-head.json",
+        "target": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0100/rehearsal/swap/live/devkit-marker.json",
+        "ticket": "T-RUAN-0100",
+        "total_ms": 11,
+        "wait_ms": 100,
+        "win32_error": 0,
+        "window_ms": 800
+      }
+    },
+    "ticket": "T-RUAN-0100",
+    "verdict": "held"
+  },
+  "ticket": "T-RUAN-0100",
+  "verdicts": {
+    "retry_window": "held",
+    "swap_procedure": "held"
+  }
+}

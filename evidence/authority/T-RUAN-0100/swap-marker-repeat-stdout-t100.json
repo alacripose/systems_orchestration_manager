@@ -1,0 +1,21 @@
+{
+  "bytes": 816,
+  "digest": "blake3:a1a00c072c6cc843273bcf4371899b605d060fedc33590fc0ecbf670d0073371",
+  "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "held": true,
+  "parent_commit": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0100\\swap-marker-repeat.json",
+  "refusal": null,
+  "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+}
+{
+  "detail": "the parent commit, the door bytes and the source all match the marker",
+  "door_digest": "blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f",
+  "emitted_at": "2026-12-26T07:53:28Z",
+  "held": true,
+  "parent_commit": "a0f6821bb5f213b3e6064798f8786baf9a8487a3",
+  "refusal": null,
+  "schema": "popit.door-drift/1",
+  "signers": 2,
+  "source_digest": "blake3:b2a4333161e8cc89ad82ad161d0dcd2d8545f28123ca7df2340a5e90db3d6456"
+}
