@@ -1,0 +1,70 @@
+{
+  "label": "stop1",
+  "route": "door write empty .daemon.stop sentinel inside data-live, then poll process and listener state",
+  "started_utc": "2026-12-26T21:48:10.369Z",
+  "sentinel_write_held": true,
+  "sentinel_write_utc": "2026-12-26T21:48:10.490Z",
+  "stopped_observed_utc": "2026-12-26T21:48:11.396Z",
+  "start_to_stopped_ms": 1027,
+  "sentinel_write_ms": 121,
+  "polls": 1,
+  "last_state": "0,0",
+  "stop_file_exists_after": false,
+  "data_live_entries_after": [
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": ".daemon.lock"
+    },
+    {
+      "bytes": 65,
+      "dir": false,
+      "name": ".http_token"
+    },
+    {
+      "bytes": 531,
+      "dir": false,
+      "name": ".integrity_heads.json"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": ".integrity_heads.lock"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": ".restore.lock"
+    },
+    {
+      "bytes": 8089,
+      "dir": false,
+      "name": "config.toml"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "extracted"
+    },
+    {
+      "bytes": 327680,
+      "dir": false,
+      "name": "kiroku.db"
+    },
+    {
+      "bytes": 32768,
+      "dir": false,
+      "name": "kiroku.db-shm"
+    },
+    {
+      "bytes": 214272,
+      "dir": false,
+      "name": "kiroku.db-wal"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "markdown"
+    }
+  ]
+}
