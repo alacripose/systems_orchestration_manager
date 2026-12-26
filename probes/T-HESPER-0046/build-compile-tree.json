@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
+  "state": "completed",
+  "stderr": "warning: --db 'F:/Documents/systems_orchestration_manager/lives/hesper/build/verbs-db' belongs to workspace 'F:/Documents/systems_orchestration_manager/lives/hesper/tree/blood/verbs' (running in 'F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood'); using its checkout root\n",
+  "stderr_digest": "blake3:9f8d4a2adc676b5d1ed9fbb719c66561673ee49c9f98fea9e104e025b5fbbf57",
+  "stdout": "ok: built hesper_verbs.main -> F:/Documents/systems_orchestration_manager/lives/hesper/build/hesper-verbs.exe\n",
+  "stdout_digest": "blake3:9985af91414a0586bea5a5791cf5df70d54580a80d340c4d050e5f30a34787d7",
+  "ticket": "T-HESPER-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
