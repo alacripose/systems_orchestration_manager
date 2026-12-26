@@ -1,0 +1,49 @@
+{
+  "after_bytes": 23153,
+  "after_digest": "blake3:b8644cd3c87be4b85f11f745984b9df1de530d2b377073dcaef1654985864d99",
+  "all_match": true,
+  "before_bytes": 22628,
+  "before_digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+  "changed_row": "Execution 7 rollback shape",
+  "copies": [
+    {
+      "after_bytes": 23153,
+      "after_digest": "blake3:b8644cd3c87be4b85f11f745984b9df1de530d2b377073dcaef1654985864d99",
+      "before_bytes": 22628,
+      "before_digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+      "crlf": 0,
+      "match": true,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0090/final-ticket.md"
+    },
+    {
+      "after_bytes": 23153,
+      "after_digest": "blake3:b8644cd3c87be4b85f11f745984b9df1de530d2b377073dcaef1654985864d99",
+      "before_bytes": 22628,
+      "before_digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+      "crlf": 0,
+      "match": true,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/tickets/T-RUAN-0090.md"
+    },
+    {
+      "after_bytes": 23153,
+      "after_digest": "blake3:b8644cd3c87be4b85f11f745984b9df1de530d2b377073dcaef1654985864d99",
+      "before_bytes": 22628,
+      "before_digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+      "crlf": 0,
+      "match": true,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0090.md"
+    },
+    {
+      "after_bytes": 23153,
+      "after_digest": "blake3:b8644cd3c87be4b85f11f745984b9df1de530d2b377073dcaef1654985864d99",
+      "before_bytes": 22628,
+      "before_digest": "blake3:7bca711546b150635d7a71457d248a6a3e1a157d23bd85f08fb38104adcd9c53",
+      "crlf": 0,
+      "match": true,
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0090/gate-stage/T-RUAN-0090.md"
+    }
+  ],
+  "held": true,
+  "staging_source": "probes/T-RUAN-0090/final-ticket.md",
+  "ticket": "T-RUAN-0095"
+}

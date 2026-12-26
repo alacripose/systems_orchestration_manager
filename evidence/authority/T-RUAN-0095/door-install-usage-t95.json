@@ -1,0 +1,7 @@
+REFUSED flag-not-taken: `install` does not take `--bogus`
+{
+  "detail": "`install` does not take `--bogus`; the flags are listed in ROUTE_FLAGS",
+  "flag": "--bogus",
+  "refusal": "flag-not-taken",
+  "route": "install"
+}
