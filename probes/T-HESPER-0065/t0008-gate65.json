@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 52,
+  "files_walked": 1,
+  "prose_strings": 8,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "**Ticket:** final digest blake3:33c09d596be21fc43beaa52983180faf9e84b9"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 4,
+      "rule": "paragraph-budget 5",
+      "text": "**Ticket:** final digest blake3:33c09d596be21fc43beaa52983180faf9e84b9"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 4,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "18867"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "5,547"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0064"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "no-semicolon",
+      "text": "**Antigravity line closed by decision, not by failure:** row A-65-01 r"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "is made"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "is closed"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "is planned"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "was made"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "passive-voice",
+      "text": "was stopped"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "sentence-budget 43",
+      "text": "**Antigravity line closed by decision, not by failure:** row A-65-01 r"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "sentence-budget 39",
+      "text": "Before the correction one Antigravity app launch happened under the ea"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "paragraph-budget 4",
+      "text": "**Antigravity line closed by decision, not by failure:** row A-65-01 r"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 5,
+      "rule": "number-unsourced",
+      "text": "378"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 6,
+      "rule": "no-semicolon",
+      "text": "**Refusals recorded:** code from the earlier Antigravity agentapi star"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 6,
+      "rule": "sentence-budget 30",
+      "text": "**Refusals recorded:** code from the earlier Antigravity agentapi star"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0065/t0008-section65.md",
+      "line": 6,
+      "rule": "read-aloud: symbol",
+      "text": "*"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\hesper\\tools\\kiroku\\data-live\\.daemon.stop|blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262|T-HESPER-0065 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "831a0de36ac1ab12f283563cab248c9c2f0da27df7df47483109eeacef8592bb",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "8aaf0936edf45ae2fcb45ba101a811d5eab07cdf185cf127d12344b9dd0e4b250d6dbc93bec8bcee3e1c785b8e0dc3ae38e8563e548b8efc7b6e758a41693a05",
+    "5579e382b3a4f205695cc2272e42f896aa517f5aed0d7b667becab587de6e2aa235df5bde088fcaa9f584ccc024beeca764dd8d2c4f3e8714eec9be97a400e06"
+  ]
+}

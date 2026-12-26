@@ -1,0 +1,28 @@
+{
+  "root_ticket": {
+    "digest": "blake3:33c09d596be21fc43beaa52983180faf9e84b9286fc3ef4ddc09e9379fd4e1a8",
+    "bytes": 18867
+  },
+  "tree_ticket": {
+    "digest": "blake3:33c09d596be21fc43beaa52983180faf9e84b9286fc3ef4ddc09e9379fd4e1a8",
+    "bytes": 18867
+  },
+  "tracker": {
+    "digest": "blake3:29a258eaeaaca5a251054ce9e52d6adb4afa393a010af2dd8f7ddf2de156132c",
+    "bytes": 231813
+  },
+  "report_gate": {
+    "findings": 184,
+    "prose": 83,
+    "receipt": "blake3:9c22355f8ee15dcdc1d22029eea2a2d45a517b83de367e3bca46be4dd195b6a9",
+    "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+    "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
+  },
+  "tracker_gate": {
+    "findings": 52,
+    "prose": 8,
+    "receipt": "blake3:f18406821f57667aed5555dc0d5364ff9f4f28afce84019e33721338d7f422c7",
+    "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+    "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e"
+  }
+}
