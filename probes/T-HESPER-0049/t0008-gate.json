@@ -1,0 +1,133 @@
+{
+  "state": "refused",
+  "findings": 45,
+  "files_walked": 1,
+  "prose_strings": 7,
+  "floor": 1,
+  "gate_digest": "blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a",
+  "pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "gate_sha256": "9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921",
+  "unreadable": [],
+  "sample": [
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 4,
+      "rule": "no-semicolon",
+      "text": "Ticket T-HESPER-0049 opened through the door first at digest blake3:55"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 4,
+      "rule": "sentence-budget 47",
+      "text": "T-HESPER-0047 title line amended under T-HESPER-0049 to carry the word"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "5,733"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "0047"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "25,156"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 4,
+      "rule": "number-unsourced",
+      "text": "172"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 6,
+      "rule": "sentence-budget 20",
+      "text": "Registers read through the door under T-HESPER-0049: contract revision"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 6,
+      "rule": "number-unsourced",
+      "text": "0049"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 8,
+      "rule": "no-semicolon",
+      "text": "corpus.mjs 4,273 bytes digest blake3:b4e87a1c124ff24bc396522f31593230f"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 46",
+      "text": "corpus.mjs 4,273 bytes digest blake3:b4e87a1c124ff24bc396522f31593230f"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 8,
+      "rule": "sentence-budget 26",
+      "text": "Real resources read through the door into resources-real: lexicon blak"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 8,
+      "rule": "read-aloud: symbol",
+      "text": "= _"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "4,273"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "1,495,801"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "119,325"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "585"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 8,
+      "rule": "number-unsourced",
+      "text": "2,119"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 21",
+      "text": "Oracle and Blood: oracle/driver.mjs digest blake3:d0953f42b4cd041ae6da"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 23",
+      "text": "cases.txt digest blake3:cb936340eb970a9d5693502c871db95bc4a8ebea114afa"
+    },
+    {
+      "file": "/mnt/f/Documents/systems_orchestration_manager/probes/T-HESPER-0049/t0008-section.md",
+      "line": 10,
+      "rule": "sentence-budget 22",
+      "text": "Blood port lives/hesper/tree/blood/corpus/main.blood digest blake3:97e"
+    }
+  ]
+}
