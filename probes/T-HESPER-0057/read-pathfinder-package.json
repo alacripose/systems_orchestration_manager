@@ -1,0 +1,10 @@
+{
+  "bytes": 848,
+  "content": "{\n  \"name\": \"mineflayer-pathfinder\",\n  \"version\": \"2.4.5\",\n  \"description\": \"\",\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"mocha_test\": \"mocha --reporter spec --exit\",\n    \"mocha_debug\": \"mocha --inspect-brk --reporter spec --exit\",\n    \"lint\": \"standard\",\n    \"fix\": \"standard --fix\",\n    \"test\": \"npm run lint && npm run mocha_test\"\n  },\n  \"author\": \"Karang\",\n  \"license\": \"MIT\",\n  \"dependencies\": {\n    \"minecraft-data\": \"^3.5.1\",\n    \"prismarine-block\": \"^1.16.3\",\n    \"prismarine-entity\": \"^2.1.1\",\n    \"prismarine-item\": \"^1.11.5\",\n    \"prismarine-nbt\": \"^2.2.1\",\n    \"prismarine-physics\": \"^1.5.2\",\n    \"vec3\": \"^0.1.7\"\n  },\n  \"devDependencies\": {\n    \"minecraft-wrap\": \"^1.2.1\",\n    \"mineflayer\": \"^4.3.0\",\n    \"mineflayer-pathfinder\": \"file:./\",\n    \"mocha\": \"^10.0.0\",\n    \"prismarine-schematic\": \"^1.2.3\",\n    \"standard\": \"^17.0.0\"\n  }\n}\n",
+  "digest": "blake3:ad97fd4e052e57bfd5dece6eb31eae861b00eaeed75377113f7ab2a9b910247e",
+  "held": true,
+  "lines": 32,
+  "path": "C:\\Users\\ala\\Documents\\ala_civ_bots_prototype\\tools\\residents\\node_modules\\mineflayer-pathfinder\\package.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0057 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@ala_civ_bots_prototype"
+}

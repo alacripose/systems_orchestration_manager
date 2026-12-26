@@ -1,0 +1,1 @@
+write|F:\Documents\systems_orchestration_manager\lives\hesper\tree\probes\T-HESPER-0057\read-own-hesper-agents.json|blake3:842bd72f4f471a07c9916d2da48a9e52c9fc7b5aa70c778ecb969987168b7ff6|T-HESPER-0057 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager
