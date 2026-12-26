@@ -1,0 +1,10 @@
+{
+  "bytes": 875,
+  "content": "{\n  \"route\": \"write empty sentinel file <lane>/data/.daemon.stop, then poll process and port\",\n  \"pids_before\": [\n    8072\n  ],\n  \"elapsed_ms\": 943,\n  \"polls\": 1,\n  \"stop_file_still_exists\": false,\n  \"after_processes\": [],\n  \"after_port47731\": [],\n  \"after_listeners\": [],\n  \"after_data_lock_files\": [\n    {\n      \"rel\": \".backup.lock\",\n      \"bytes\": 0\n    },\n    {\n      \"rel\": \".daemon.lock\",\n      \"bytes\": 0\n    },\n    {\n      \"rel\": \".http_token\",\n      \"bytes\": 65\n    },\n    {\n      \"rel\": \".integrity_heads.lock\",\n      \"bytes\": 0\n    },\n    {\n      \"rel\": \".restore.lock\",\n      \"bytes\": 0\n    },\n    {\n      \"rel\": \"kiroku.db-wal\",\n      \"bytes\": 160712\n    }\n  ],\n  \"data_bytes\": null,\n  \"firewallWindows\": [],\n  \"firewallKiroku\": [],\n  \"firewallRuleCountBefore\": 886,\n  \"firewallRuleCountAfter\": 886,\n  \"firewallWindowsBefore\": [],\n  \"firewallKirokuBefore\": []\n}",
+  "digest": "blake3:e2eeaa81498a0d7e0d3ff58c93539c25e1df4250a2b37e631c09d3850118c558",
+  "held": true,
+  "lines": 45,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-HESPER-0053\\daemon-stop-54.json",
+  "refusal": null,
+  "ticket": "T-HESPER-0056 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
