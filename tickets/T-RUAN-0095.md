@@ -149,7 +149,7 @@ The approval is absent. The ticket ends at the staged state. The swap would run 
 
 Ruan staged these steps only and did not run them. The operator runs them in order after Ala gives the one word.
 
-The operator creates the prepared copy before any forward step. Its digest must equal the recorded live digest before anything moves. Before step 4.2, the operator copies stale `.previous` into the T96 lane and records bytes and digest.
+The operator creates the prepared copy before any forward step. Its digest must equal the recorded live digest before anything moves. Before step 4.2, the operator copies stale `.previous` into the operator lane and records bytes and digest.
 
 | Step | Line | Exact action or command | Check before step | Binary pass condition | Evidence that proves it | Owner | Backup |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -212,7 +212,7 @@ The operator runs these checks in order after the forward step. A failure at any
 
 R1 proves the saved copy digest equals `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`. R2 moves the saved regular file back over the live path with `mv -Tf`.
 
-After R2 the operator hashes live door for the recorded live digest. The operator records a refusal on failure. The point of no return is the swap receipt after all checks pass.
+After R2 the operator hashes live door for the recorded live digest. The operator records a refusal on failure. The newest safe rollback moment is just before the step that removes or overwrites the prepared rollback copy.
 
 ## Nine: exit codes explained
 
@@ -374,7 +374,9 @@ Each line carries one owner, one backup, a binary pass condition and evidence. T
 
 ## Sixteen: rehearsal result and newest safe rollback moment
 
-Ruan rehearsed forward and rollback on copies inside the T96 lane. The live door, live marker and stale `.previous` stayed unchanged. The rehearsal proved the copy steps, file shapes and digest checks.
+Ruan rehearsed forward and rollback on copies inside the T96 lane. The live door, live marker and real `.previous` stayed unchanged.
+
+Ruan rehearsed the candidate door install route on lane targets in the T97 lane. The rehearsals proved copy steps, file shapes, digest checks and the candidate install route on a rehearsal marker.
 
 | Rehearsal item | Value |
 | --- | --- |
@@ -384,8 +386,17 @@ Ruan rehearsed forward and rollback on copies inside the T96 lane. The live door
 | R1 digest proof time | `39.574` ms |
 | R2 move time | `14.866` ms |
 | Rollback total | `54.44` ms |
-| Newest safe rollback moment | immediately before the operator writes the swap receipt after all post-swap checks pass |
+| Candidate install clean rehearsal | T-RUAN-0097, exit `0`, installed `7539200` bytes, `blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f`, previous `7217664` bytes `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`, no `.pending`, marker `absent` |
+| Candidate install stale rehearsal | T-RUAN-0097, exit `1`, refusal `install-stale-backup`, target unchanged `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`, stale `.previous` unchanged `blake3:71593638d3ebb151739e2abaee9941c71e87f3377d4f53a11f82c9331b08ff59` |
+| Candidate startup marker gate | the default live marker refused both runs with `drift-parent-changed` |
+| Candidate rehearsal marker | a lane marker matching the candidate door and parent `98ed49140651682dacff1d8f7a14bec80327f588` allowed the `install` route |
+| Candidate install receipt | `probes/T-RUAN-0097/install-rehearsal-receipt-t97.json` |
+| Operator page | `probes/T-RUAN-0097/operator-page.md` |
+| Newest safe rollback moment | just before the step that removes or overwrites the prepared rollback copy |
+| Rollback after that moment | the operator is guessing |
 | Stale copy order | keep stale `.previous` copy in lane, prove prepared rollback copy, door remove, forward install |
 | Rehearsal limit | copies prove file operations and timing, not the live door route or live filesystem |
 
-The rehearsal cannot prove the live door `install` or `remove` route, live filesystem behavior or live marker drift. The live swap stays staged for Ala's one word.
+The rehearsals cannot prove that a copy behaves as the live file. They cannot prove that no lock or other process holds the door open. They cannot prove that the live door `remove` route works.
+
+The rehearsals cannot prove that the live marker stays valid after install. The live swap stays staged for Ala's one word.
