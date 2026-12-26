@@ -122,23 +122,23 @@ Ruan marks each stage with its own state. Approval is not execution. An old rece
 | Stage | State | Condition | Evidence | Owner who must act |
 | --- | --- | --- | --- | --- |
 | Registration | matched | Measured candidate digest matches the registered digest in the real row file receipt. | `probes/T-RUAN-0090/live-state-before.json`, `probes/T-RUAN-0087/program-refresh-receipt.json` | none |
-| Readiness | mismatched | Runbook and README record the current candidate digest. Fresh selftest holds `346/346` with `DEVKIT_ROOT`, while plain run refuses `28` rows. No fresh marker exists for the current candidate. | table above, runbook, README, `probes/T-RUAN-0091/candidate-selftest-devkitroot.log` | operator and Ala |
+| Readiness | mismatched | Runbook and README record the current candidate digest. Fresh selftest holds `346/346` with `DEVKIT_ROOT`, while plain `--help` refuses `unknown-subcommand` and prints no usage line. No fresh marker exists for the current candidate. | table above, runbook, README, `probes/T-RUAN-0091/candidate-help-full.json` | operator and Ala |
 | Approval | pending | Ala has not given the word. This ticket stages only. | Buffy instruction of `2026-12-26` | Ala |
 | Execution | pending | Execution waits for the Ala word. Approval is not execution. | `probes/T-RUAN-0090/final-ticket.md` | operator after Ala word |
 | Delivery | pending | Delivery waits for execution and the recorded swap receipt. | `probes/T-RUAN-0090/final-ticket.md` | operator after Ala word |
 
 | Unmet condition | State | Owner who must act |
 | --- | --- | --- |
-| Candidate selftest holds `346/346` with `DEVKIT_ROOT` and refuses `28` rows on a plain run. The one condition still open is the candidate office root default. | mismatched | operator before approval |
+| Fresh selftest holds `346/346` with `DEVKIT_ROOT`. The one condition still open is that the candidate cannot answer a plain `--help` usage line. | mismatched | operator before approval |
 | No fresh candidate marker exists from the final accepted head | pending | operator after Ala word |
 | Ala word for swap not given | pending | Ala |
 | Live marker still names live door `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372` | pending | operator after Ala word |
 
 ## Readiness line for Ala
 
-Ruan wrote the swap readiness line for Ala. The candidate selftest holds every row with `DEVKIT_ROOT` set to `F:/Documents/systems_orchestration_manager`. A plain door run leaves refused rows on the build-office path.
+Ruan wrote the swap readiness line for Ala. The fresh selftest holds every row with `DEVKIT_ROOT` set to `F:/Documents/systems_orchestration_manager`. A plain `--help` on the candidate refuses `unknown-subcommand` and prints no usage line.
 
-The one condition still open is the candidate office root default. Ruan recommends no swap word until the door sets `DEVKIT_ROOT` or the candidate resolves the office root itself.
+The one condition still open is that the candidate cannot answer a usage line. Ruan recommends no swap word until the candidate answers `--help` with a usage line. Ala alone gives the swap word.
 
 The operator runs the steps in table order. Each step has its own check before the act and its own rollback. The approval stage precedes every execution step.
 
