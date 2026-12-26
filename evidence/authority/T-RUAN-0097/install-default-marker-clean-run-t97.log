@@ -1,0 +1,3 @@
+1
+930
+F:/agent_god_build/targets/office/release/devkit-example.exe install --source F:/Documents/systems_orchestration_manager/probes/T-RUAN-0097/rehearsal/source/rehearsal-candidate.exe --target F:/Documents/systems_orchestration_manager/probes/T-RUAN-0097/rehearsal/clean/orchestration-devkit/target/release/rehearsal-door.exe --ticket 'T-RUAN-0097 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager' --proof "$(cat probes/T-RUAN-0097/proof-install-clean-t97.json)" --expect-digest blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f

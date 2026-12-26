@@ -1,0 +1,35 @@
+{
+  "bytes": 3916,
+  "digest": "blake3:28a0654a599c596a30cc3f4bd6e3942a2dbc0d27bb7050e779e3a602cf9b4b1f",
+  "mtime_utc": "2026-12-26T06:31:24Z",
+  "path": "probes/T-RUAN-0096/rehearse-raw-t96-attempt1.json",
+  "receipt": {
+    "args_translated": [
+      {
+        "guest": "/mnt/f/Documents/systems_orchestration_manager",
+        "host": "F:\\Documents\\systems_orchestration_manager"
+      }
+    ],
+    "exit": 1,
+    "held": false,
+    "interpreter": "wsl.exe -d Debian -e python3",
+    "receipt": {
+      "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0096\\rehearse_t96.py|blake3:2020f82a410d33b128fb94ae23645def19f118f0afca39413e2e4fe405e35ca6|T-RUAN-0096 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+      "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0096\\\\rehearse_t96.py|blake3:2020f82a410d33b128fb94ae23645def19f118f0afca39413e2e4fe405e35ca6|T-RUAN-0096 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"6a329d0361b84a392e8ffb2916d5a1a3e9d78fd3f27ca8e54a0aafe2aea533e6\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"b7d1f7e8f9e340feb77d2319dc32e43e75b10e7abb0a03b2564126ce83dd57ce2dfb1f8dad8b649d140998a2afb93e19274dbbf2d770cb728f28e858c011780b\",\n    \"220bf373877868b248a53d5617af944b8cb72320060ba5907c11b4debf0e72f958fa144c90b5f3423893f57b12852a3ff8cab796091ce3215287a65ede44530b\"\n  ]\n}\n",
+      "signers": 2,
+      "verified": "6a329d0361b84a392e8ffb2916d5a1a3e9d78fd3f27ca8e54a0aafe2aea533e6 signed by 2 distinct keys"
+    },
+    "refusal": "script-failed",
+    "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0096\\rehearse_t96.py",
+    "script_digest": "blake3:2020f82a410d33b128fb94ae23645def19f118f0afca39413e2e4fe405e35ca6",
+    "seconds": 3.318,
+    "state": "failed",
+    "stderr": "Traceback (most recent call last):\n  File \"/mnt/f/Documents/systems_orchestration_manager/probes/T-RUAN-0096/rehearse_t96.py\", line 102, in <module>\n    r1 = subprocess.run(r1_cmd, capture_output=True)\n  File \"/usr/lib/python3.13/subprocess.py\", line 554, in run\n    with Popen(*popenargs, **kwargs) as process:\n         ~~~~~^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1039, in __init__\n    self._execute_child(args, executable, preexec_fn, close_fds,\n    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                        pass_fds, cwd, env,\n                        ^^^^^^^^^^^^^^^^^^^\n    ...<5 lines>...\n                        gid, gids, uid, umask,\n                        ^^^^^^^^^^^^^^^^^^^^^^\n                        start_new_session, process_group)\n                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1857, in _execute_child\n    self._posix_spawn(args, executable, env, restore_signals, close_fds,\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                      p2cread, p2cwrite,\n                      ^^^^^^^^^^^^^^^^^^\n                      c2pread, c2pwrite,\n                      ^^^^^^^^^^^^^^^^^^\n                      errread, errwrite)\n                      ^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/subprocess.py\", line 1801, in _posix_spawn\n    self.pid = os.posix_spawn(executable, args, env, **kwargs)\n               ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 8] Exec format error: '/mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe'\n",
+    "stderr_digest": "blake3:2bc8ebe83b232d82037940fe23323f89c5129340abcd468d56ba3784dc84aa0a",
+    "stdout": "",
+    "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+    "ticket": "T-RUAN-0096 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+  },
+  "source_ticket": "T-RUAN-0096",
+  "ticket": "T-RUAN-0097"
+}

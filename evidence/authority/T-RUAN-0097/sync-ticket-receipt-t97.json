@@ -1,0 +1,68 @@
+{
+  "all_match": true,
+  "all_no_crlf": true,
+  "held": true,
+  "operator_bytes": 3929,
+  "operator_digest": "blake3:172c7fda2b1645e9e5bfc4fb435f800e62250d757a31011a0c5462512e015ce6",
+  "rows": [
+    {
+      "bytes": 12492,
+      "crlf": 0,
+      "digest": "blake3:b149c53add8a99b5f5e108283cc60f42df8f4c76db2420cd04d72488ebf6af1a",
+      "kind": "ticket",
+      "match": true,
+      "path": "tickets/T-RUAN-0097.md"
+    },
+    {
+      "bytes": 12492,
+      "crlf": 0,
+      "digest": "blake3:b149c53add8a99b5f5e108283cc60f42df8f4c76db2420cd04d72488ebf6af1a",
+      "kind": "ticket",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0097.md"
+    },
+    {
+      "bytes": 12492,
+      "crlf": 0,
+      "digest": "blake3:b149c53add8a99b5f5e108283cc60f42df8f4c76db2420cd04d72488ebf6af1a",
+      "kind": "ticket",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/gate-stage/T-RUAN-0097.md"
+    },
+    {
+      "bytes": 12492,
+      "crlf": 0,
+      "digest": "blake3:b149c53add8a99b5f5e108283cc60f42df8f4c76db2420cd04d72488ebf6af1a",
+      "kind": "ticket",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0097/T-RUAN-0097.md"
+    },
+    {
+      "bytes": 3929,
+      "crlf": 0,
+      "digest": "blake3:172c7fda2b1645e9e5bfc4fb435f800e62250d757a31011a0c5462512e015ce6",
+      "kind": "operator-page",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/gate-stage/operator-page.md"
+    },
+    {
+      "bytes": 3929,
+      "crlf": 0,
+      "digest": "blake3:172c7fda2b1645e9e5bfc4fb435f800e62250d757a31011a0c5462512e015ce6",
+      "kind": "operator-page",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0097/operator-page.md"
+    },
+    {
+      "bytes": 3929,
+      "crlf": 0,
+      "digest": "blake3:172c7fda2b1645e9e5bfc4fb435f800e62250d757a31011a0c5462512e015ce6",
+      "kind": "operator-page",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/evidence/authority/T-RUAN-0097/operator-page.md"
+    }
+  ],
+  "ticket": "T-RUAN-0097",
+  "ticket_bytes": 12492,
+  "ticket_digest": "blake3:b149c53add8a99b5f5e108283cc60f42df8f4c76db2420cd04d72488ebf6af1a"
+}
