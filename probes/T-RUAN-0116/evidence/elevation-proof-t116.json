@@ -1,0 +1,56 @@
+{
+  "ticket": "T-RUAN-0116",
+  "route": "request_elevation approved by the user for the door binary run program",
+  "approved": true,
+  "calls": [
+    {
+      "purpose": "Security 4800 and 4801 query",
+      "exit": 0,
+      "held": true,
+      "bytes": 0,
+      "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "capture": "probes/T-RUAN-0116/evidence/security-elevated-raw-t116.txt"
+    },
+    {
+      "purpose": "Security latest five events",
+      "exit": 0,
+      "held": true,
+      "bytes": 3766,
+      "digest": "blake3:029d2973712a97a79e46d129687a2f21532338732ed06ce8f5782ed44d894082",
+      "capture": "probes/T-RUAN-0116/evidence/security-elevated-latest-raw-t116.txt"
+    },
+    {
+      "purpose": "Security log configuration",
+      "exit": 0,
+      "held": true,
+      "bytes": 325,
+      "digest": "blake3:cf4f6d83cf08aeca1414f3d542f92328150dd7deb9483d9c7021fdbf58a1f15c",
+      "capture": "probes/T-RUAN-0116/evidence/security-log-config-raw-t116.txt"
+    },
+    {
+      "purpose": "Security 4624 query read check",
+      "exit": 0,
+      "held": true,
+      "bytes": 7701,
+      "digest": "blake3:f4f12bb8835b6b9b565f16bd42eede3acfe14a5041dc39ff5571c19b06566dbb",
+      "capture": "probes/T-RUAN-0116/evidence/security-elevated-4624-raw-t116.txt"
+    },
+    {
+      "purpose": "Security 4800 query separate",
+      "exit": 0,
+      "held": true,
+      "bytes": 0,
+      "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "capture": "probes/T-RUAN-0116/evidence/security-elevated-4800-raw-t116.txt"
+    },
+    {
+      "purpose": "Security 4801 query separate",
+      "exit": 0,
+      "held": true,
+      "bytes": 0,
+      "digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+      "capture": "probes/T-RUAN-0116/evidence/security-elevated-4801-raw-t116.txt"
+    }
+  ],
+  "held": true
+}

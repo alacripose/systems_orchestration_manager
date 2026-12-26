@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Windows/System32/reg.exe",
+  "exit": 0,
+  "held": true,
+  "program": "C:/Windows/System32/reg.exe",
+  "refusal": null,
+  "resolved_program": "C:/Windows/System32/reg.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "\r\nHKEY_CURRENT_USER\\Control Panel\\Desktop\r\n    ScreenSaveActive    REG_SZ    1\r\n\r\n",
+  "stdout_digest": "blake3:1128a5ba5286771f2b02dc4808e44c4d04b1c217624f5e98b96ea63996eee554",
+  "ticket": "T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

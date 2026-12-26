@@ -1,0 +1,38 @@
+{
+  "copied_count": 140,
+  "held": true,
+  "rows": [
+    {
+      "bytes": 12881,
+      "digest": "blake3:e3a69bb63fed5d618d0f467303d686166b2a183ec3d27157a02e0dcfce1d29e5",
+      "match": true,
+      "path": "tickets/T-RUAN-0116.md"
+    },
+    {
+      "bytes": 12881,
+      "digest": "blake3:e3a69bb63fed5d618d0f467303d686166b2a183ec3d27157a02e0dcfce1d29e5",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0116.md"
+    },
+    {
+      "bytes": 12881,
+      "digest": "blake3:e3a69bb63fed5d618d0f467303d686166b2a183ec3d27157a02e0dcfce1d29e5",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0116/gate-stage/T-RUAN-0116.md"
+    },
+    {
+      "bytes": 652,
+      "digest": "blake3:3fe06e4a4c2ab21acb34d3125285ba5ef9456a9b743fcde6d226c8fb905d3c3f",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0116/gate-stage/t116-opening-ticket.md"
+    },
+    {
+      "bytes": 12881,
+      "digest": "blake3:e3a69bb63fed5d618d0f467303d686166b2a183ec3d27157a02e0dcfce1d29e5",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0116/T-RUAN-0116.md"
+    }
+  ],
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-26T23:03:13Z"
+}

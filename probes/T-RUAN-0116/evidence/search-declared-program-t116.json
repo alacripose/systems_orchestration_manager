@@ -1,0 +1,38 @@
+{
+  "complete": true,
+  "count": 2,
+  "coverage": [],
+  "deadline_seconds": 8,
+  "digest": "blake3:3844bff3dee65c71054739b8fc54869fac98362c02949061bb289f17b73daff1",
+  "finished": true,
+  "from": 0,
+  "held": true,
+  "hits": [
+    {
+      "line": 1423,
+      "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\src\\act.rs",
+      "text": "fn declared_program(program: &str, ticket: &str) -> bool {"
+    },
+    {
+      "line": 1449,
+      "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\src\\act.rs",
+      "text": "if !INSPECTORS.contains(&base.as_str()) && !is_compiler && !is_build_artifact && !declared_program(program, ticket) {"
+    }
+  ],
+  "limit": 200,
+  "limits": [],
+  "max_visited": 20000,
+  "offset": 0,
+  "pattern": "declared_program",
+  "refusal": null,
+  "returned": 2,
+  "root": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit\\src",
+  "seconds": 0.893,
+  "skipped_by_extension": 0,
+  "skipped_by_size": 0,
+  "skipped_unreadable": 0,
+  "stopped_by": "none",
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "truncated": false,
+  "visited_entries": 43
+}

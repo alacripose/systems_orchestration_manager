@@ -1,0 +1,8 @@
+{
+  "bytes": 9086,
+  "capture": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0116/evidence/winlogon-operational-raw-t116.txt",
+  "digest": "blake3:0ce81a3076213dd2017e985f28e2f58681ee1f9182c4ccca2c8260998121fe19",
+  "exit": 0,
+  "held": true,
+  "refusal": null
+}

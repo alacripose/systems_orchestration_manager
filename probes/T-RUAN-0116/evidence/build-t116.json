@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/build/cargo.exe",
+  "exit": 101,
+  "held": false,
+  "program": "F:/Documents/systems_orchestration_manager/build/cargo.exe",
+  "refusal": "run-failed",
+  "resolved_program": "F:/Documents/systems_orchestration_manager/build/cargo.exe",
+  "state": "failed",
+  "stderr": "   Compiling devkit-example v0.1.0 (F:\\Documents\\systems_orchestration_manager\\lives\\ruan\\t-ruan-0057-llvm-install\\orchestration-devkit)\nwarning: unused doc comment\n    --> src\\act.rs:2308:1\n     |\n2308 | / /// The run, with the door's own clock. When the limit is passed the child is killed and the answer says\n2309 | | /// `state: timed-out`. That state is measured here, never taken from the caller, so an unfinished search\n2310 | | /// cannot be reported as an absence.\n     | |_------------------------------------^\n     |   |\n     |   rustdoc does not generate documentation for macro invocations\n     |\n     = help: to document an item produced by a macro, the macro must produce the documentation as part of its expansion\n     = note: `#[warn(unused_doc_comments)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused import: `sign`\n  --> src\\stream.rs:29:23\n   |\n29 | use crate::envelope::{sign, verify, Envelope};\n   |                       ^^^^\n   |\n   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: variable `build_env_name` is assigned to, but never used\n    --> src\\act.rs:2643:9\n     |\n2643 |     let mut build_env_name: Option<String> = None;\n     |         ^^^^^^^^^^^^^^^^^^\n     |\n     = note: consider using `_build_env_name` instead\n     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default\n\nwarning: value assigned to `build_env_name` is never read\n    --> src\\act.rs:2646:13\n     |\n2646 |             build_env_name = block.get(\"name\").and_then(Value::as_str).map(str::to_string);\n     |             ^^^^^^^^^^^^^^\n     |\n     = help: maybe it is overwritten before being read?\n     = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default\n\nwarning: variable does not need to be mutable\n   --> src\\endpoint.rs:314:13\n    |\n314 |         let mut tls = rustls::StreamOwned::new(connection, socket);\n    |             ----^^^\n    |             |\n    |             help: remove this `mut",
+  "stderr_digest": "blake3:e5c1069ad4bded6d3480d4cdc9f7671ed133a3b1215617d3e5b70a61b0283d74",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

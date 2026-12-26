@@ -1,0 +1,595 @@
+{
+  "count": 117,
+  "digest": "blake3:f9ea4d74f3e5fb3a923e2fead2ce4723b65ca3f3d300a965fd3f6844561c621b",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".cargo"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".cloud-attachments"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".freebuff"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".github"
+    },
+    {
+      "bytes": 50,
+      "dir": false,
+      "name": ".gitignore"
+    },
+    {
+      "bytes": 2365,
+      "dir": false,
+      "name": ".mcp.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": ".scratch"
+    },
+    {
+      "bytes": 186729,
+      "dir": false,
+      "name": "Cargo.lock"
+    },
+    {
+      "bytes": 5217,
+      "dir": false,
+      "name": "Cargo.toml"
+    },
+    {
+      "bytes": 980,
+      "dir": false,
+      "name": "HANDOFF.md"
+    },
+    {
+      "bytes": 1084,
+      "dir": false,
+      "name": "LICENSE"
+    },
+    {
+      "bytes": 7684,
+      "dir": false,
+      "name": "README.md"
+    },
+    {
+      "bytes": 11295,
+      "dir": false,
+      "name": "audit-selftest.txt"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-basement1.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-basement2.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-basement3.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-basement4.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-basement5.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-basement6.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-basement7.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-basement8.log"
+    },
+    {
+      "bytes": 2,
+      "dir": false,
+      "name": "build-boundary.exit"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-boundary.log"
+    },
+    {
+      "bytes": 2,
+      "dir": false,
+      "name": "build-boundary2.exit"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-boundary2.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-boundary3.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-boundary4.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-boundary5.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-boundary6.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-boundary7.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-boundary8.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-classic1.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-classic2.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-classic3.log"
+    },
+    {
+      "bytes": 13411,
+      "dir": false,
+      "name": "build-classic4.log"
+    },
+    {
+      "bytes": 15781,
+      "dir": false,
+      "name": "build-classic5.log"
+    },
+    {
+      "bytes": 4289,
+      "dir": false,
+      "name": "build-family.cmd"
+    },
+    {
+      "bytes": 12407,
+      "dir": false,
+      "name": "build-lang.log"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "build-scratch"
+    },
+    {
+      "bytes": 12407,
+      "dir": false,
+      "name": "build10.log"
+    },
+    {
+      "bytes": 12407,
+      "dir": false,
+      "name": "build11.log"
+    },
+    {
+      "bytes": 12407,
+      "dir": false,
+      "name": "build12.log"
+    },
+    {
+      "bytes": 683,
+      "dir": false,
+      "name": "build2.log"
+    },
+    {
+      "bytes": 12407,
+      "dir": false,
+      "name": "build3.log"
+    },
+    {
+      "bytes": 12360,
+      "dir": false,
+      "name": "build4.log"
+    },
+    {
+      "bytes": 12360,
+      "dir": false,
+      "name": "build5.log"
+    },
+    {
+      "bytes": 12306,
+      "dir": false,
+      "name": "build6.log"
+    },
+    {
+      "bytes": 12407,
+      "dir": false,
+      "name": "build7.log"
+    },
+    {
+      "bytes": 12360,
+      "dir": false,
+      "name": "build8.log"
+    },
+    {
+      "bytes": 12305,
+      "dir": false,
+      "name": "build9.log"
+    },
+    {
+      "bytes": 882,
+      "dir": false,
+      "name": "devkit-marker.json"
+    },
+    {
+      "bytes": 816,
+      "dir": false,
+      "name": "devkit-marker.json.before-2026-12-16-swap"
+    },
+    {
+      "bytes": 816,
+      "dir": false,
+      "name": "devkit-marker.json.before-2026-12-17-tamsin-identity-swap"
+    },
+    {
+      "bytes": 816,
+      "dir": false,
+      "name": "devkit-marker.json.pending"
+    },
+    {
+      "bytes": 816,
+      "dir": false,
+      "name": "devkit-marker.json.rollback-95d7259a"
+    },
+    {
+      "bytes": 816,
+      "dir": false,
+      "name": "devkit-marker.next.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "evidence"
+    },
+    {
+      "bytes": 18044,
+      "dir": false,
+      "name": "future_steps.md"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "logs"
+    },
+    {
+      "bytes": 471,
+      "dir": false,
+      "name": "no-kache.toml"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "nvbridge"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "probes"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "reports"
+    },
+    {
+      "bytes": 4963,
+      "dir": false,
+      "name": "roster.json"
+    },
+    {
+      "bytes": 3573,
+      "dir": false,
+      "name": "routes.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "runlogs"
+    },
+    {
+      "bytes": 63,
+      "dir": false,
+      "name": "runlogs-init.txt"
+    },
+    {
+      "bytes": 250,
+      "dir": false,
+      "name": "runlogs-mcp.txt"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "scope"
+    },
+    {
+      "bytes": 11863,
+      "dir": false,
+      "name": "selftest-basement1.txt"
+    },
+    {
+      "bytes": 11863,
+      "dir": false,
+      "name": "selftest-basement2.txt"
+    },
+    {
+      "bytes": 11863,
+      "dir": false,
+      "name": "selftest-basement3.txt"
+    },
+    {
+      "bytes": 11863,
+      "dir": false,
+      "name": "selftest-basement4.txt"
+    },
+    {
+      "bytes": 11863,
+      "dir": false,
+      "name": "selftest-basement5.txt"
+    },
+    {
+      "bytes": 11863,
+      "dir": false,
+      "name": "selftest-basement6.txt"
+    },
+    {
+      "bytes": 11863,
+      "dir": false,
+      "name": "selftest-basement7.txt"
+    },
+    {
+      "bytes": 11863,
+      "dir": false,
+      "name": "selftest-basement8.txt"
+    },
+    {
+      "bytes": 10887,
+      "dir": false,
+      "name": "selftest-boundary.txt"
+    },
+    {
+      "bytes": 11213,
+      "dir": false,
+      "name": "selftest-boundary2.txt"
+    },
+    {
+      "bytes": 11202,
+      "dir": false,
+      "name": "selftest-boundary3.txt"
+    },
+    {
+      "bytes": 11295,
+      "dir": false,
+      "name": "selftest-boundary4.txt"
+    },
+    {
+      "bytes": 11470,
+      "dir": false,
+      "name": "selftest-boundary5.txt"
+    },
+    {
+      "bytes": 11453,
+      "dir": false,
+      "name": "selftest-boundary6.txt"
+    },
+    {
+      "bytes": 11535,
+      "dir": false,
+      "name": "selftest-boundary7.txt"
+    },
+    {
+      "bytes": 11689,
+      "dir": false,
+      "name": "selftest-boundary8.txt"
+    },
+    {
+      "bytes": 11863,
+      "dir": false,
+      "name": "selftest-classic1.txt"
+    },
+    {
+      "bytes": 12067,
+      "dir": false,
+      "name": "selftest-classic2.txt"
+    },
+    {
+      "bytes": 12067,
+      "dir": false,
+      "name": "selftest-classic3.txt"
+    },
+    {
+      "bytes": 12067,
+      "dir": false,
+      "name": "selftest-classic4.txt"
+    },
+    {
+      "bytes": 12067,
+      "dir": false,
+      "name": "selftest-classic5.txt"
+    },
+    {
+      "bytes": 557,
+      "dir": false,
+      "name": "selftest-run2.txt"
+    },
+    {
+      "bytes": 28239,
+      "dir": false,
+      "name": "selftest.log"
+    },
+    {
+      "bytes": 277,
+      "dir": false,
+      "name": "servers.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "src"
+    },
+    {
+      "bytes": 557,
+      "dir": false,
+      "name": "st2.log"
+    },
+    {
+      "bytes": 290,
+      "dir": false,
+      "name": "st3.txt"
+    },
+    {
+      "bytes": 409,
+      "dir": false,
+      "name": "st4.txt"
+    },
+    {
+      "bytes": 28710,
+      "dir": false,
+      "name": "st5.json"
+    },
+    {
+      "bytes": 28710,
+      "dir": false,
+      "name": "st6.txt"
+    },
+    {
+      "bytes": 28710,
+      "dir": false,
+      "name": "st7.txt"
+    },
+    {
+      "bytes": 28710,
+      "dir": false,
+      "name": "st8.txt"
+    },
+    {
+      "bytes": 28286,
+      "dir": false,
+      "name": "st9.txt"
+    },
+    {
+      "bytes": 142,
+      "dir": false,
+      "name": "stream-err.log"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "stream-out.log"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "target"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "target-new"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tests"
+    },
+    {
+      "bytes": 142,
+      "dir": false,
+      "name": "v-err.log"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "v-out.log"
+    },
+    {
+      "bytes": 142,
+      "dir": false,
+      "name": "v2-err.log"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "v2-out.log"
+    },
+    {
+      "bytes": 804,
+      "dir": false,
+      "name": "verify.cmd"
+    },
+    {
+      "bytes": 704,
+      "dir": false,
+      "name": "workspace.last-frame.json"
+    },
+    {
+      "bytes": 1188,
+      "dir": false,
+      "name": "workspace.pad.ap-fb-bc-002.jsonl"
+    },
+    {
+      "bytes": 234,
+      "dir": false,
+      "name": "workspace.pad.notepad.jsonl"
+    },
+    {
+      "bytes": 35893,
+      "dir": false,
+      "name": "workspace.transcript.jsonl"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "xattr-patch"
+    }
+  ],
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\orchestration-devkit",
+  "refusal": null,
+  "ticket": "T-RUAN-0115 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

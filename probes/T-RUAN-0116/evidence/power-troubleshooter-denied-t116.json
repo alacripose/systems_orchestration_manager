@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Windows/System32/wevtutil.exe",
+  "exit": 15007,
+  "held": false,
+  "program": "C:/Windows/System32/wevtutil.exe",
+  "refusal": "run-failed",
+  "resolved_program": "C:/Windows/System32/wevtutil.exe",
+  "state": "failed",
+  "stderr": "The specified channel could not be found.\r\n\nFailed to open event query.\r\nThe specified channel could not be found.\r\n",
+  "stderr_digest": "blake3:fcd4f4642c2fb28be689728f5bff4a1cacdef545103f36fbe7f5cc17dae11e7a",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

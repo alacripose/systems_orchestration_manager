@@ -1,0 +1,101 @@
+{
+  "ticket": "T-RUAN-0116",
+  "recorded_at": "2026-12-26T22:47:36Z",
+  "door": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+  "met": [
+    {
+      "refusal": "drift-source-changed",
+      "surface": "door startup gate on cargo build and search",
+      "quote": "the marker carries blake3:05251abbe8c73170755666543ad197465f256a5a5b1345239e8c19e7a3e545d9 and this door is blake3:f27800e8a82fbbc77b59c418cbfb04bfa66601c5369c7b1cfd2764560426a3c5",
+      "evidence": "probes/T-RUAN-0116/evidence/build-t116.json",
+      "resolution": "re-emitted the marker through the door with ticket and keys, then rebuilt"
+    },
+    {
+      "refusal": "run-failed",
+      "surface": "cargo build through the door",
+      "quote": "exit 101, held false, state failed",
+      "evidence": "probes/T-RUAN-0116/evidence/build-t116.json",
+      "resolution": "used the declared build-family.cmd program through the door, which returned held true and exit 0"
+    },
+    {
+      "refusal": "run-timed-out",
+      "surface": "wevtutil qe System last 500",
+      "quote": "run-timed-out at 120000 ms timeout",
+      "evidence": "probes/T-RUAN-0116/evidence/system-last500-t116.json",
+      "resolution": "used targeted System ID queries through the same door program"
+    },
+    {
+      "refusal": "run-timed-out",
+      "surface": "wevtutil qe Winlogon latest 200",
+      "quote": "run-timed-out at 60000 ms timeout",
+      "evidence": "probes/T-RUAN-0116/evidence/winlogon-200-t116.json",
+      "resolution": "used the Winlogon latest 80 query through the same door program"
+    },
+    {
+      "refusal": "run-failed",
+      "surface": "wevtutil qe Security without elevation",
+      "quote": "exit 5, Access is denied. Failed to open event query. Access is denied.",
+      "evidence": "probes/T-RUAN-0116/evidence/security-read-denied-t116.json",
+      "resolution": "approved elevated door query returned held true"
+    },
+    {
+      "refusal": "run-failed",
+      "surface": "wevtutil qe Microsoft-Windows-Power-Troubleshooter/Operational",
+      "quote": "exit 15007, The specified channel could not be found. Failed to open event query. The specified channel could not be found.",
+      "evidence": "probes/T-RUAN-0116/evidence/power-troubleshooter-denied-t116.json",
+      "resolution": "System provider query for Power-Troubleshooter returned zero rows"
+    },
+    {
+      "refusal": "run-failed",
+      "surface": "wevtutil qe System broad date XPath",
+      "quote": "exit 15001, held false, state failed",
+      "evidence": "probes/T-RUAN-0116/evidence/system-window-test-t116.json",
+      "resolution": "used targeted event ID queries through the same door program"
+    },
+    {
+      "refusal": "run-failed",
+      "surface": "reg query missing values",
+      "quote": "exit 1, ERROR: The system was unable to find the specified registry key or value.",
+      "evidence": "probes/T-RUAN-0116/evidence/reg-missing-timeout-t116.json, probes/T-RUAN-0116/evidence/reg-missing-secure-t116.json, probes/T-RUAN-0116/evidence/reg-missing-inactivity-t116.json",
+      "resolution": "full HKCU desktop dump and HKLM policy dump confirm the values are absent"
+    },
+    {
+      "refusal": "script-failed",
+      "surface": "pinned prose gate first invocation",
+      "quote": "exit 2, unrecognized arguments: /mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0116/gate-stage",
+      "evidence": "probes/T-RUAN-0116/evidence/gate-raw-badargs-t116.json",
+      "resolution": "reran the pinned gate with the --root option"
+    },
+    {
+      "refusal": "script-failed",
+      "surface": "pinned prose gate second invocation",
+      "quote": "exit 1, state refused, code prose-refused, findings 8, sample includes number-unsourced 0116, 0057, 4800, 4801 and passive-voice are declared, is held",
+      "evidence": "probes/T-RUAN-0116/evidence/gate-raw-badargs-t116.json and recorded gate output in this ticket",
+      "resolution": "moved numbers into tables and rewrote passive prose, then the pinned gate returned pass with zero findings"
+    },
+    {
+      "refusal": "foreign-paths-staged",
+      "surface": "door commit first invocation",
+      "quote": "held false, code foreign-paths-staged, detail: the index holds staged paths this commit did not name; the session that staged them commits them",
+      "evidence": "probes/T-RUAN-0116/evidence/commit-t116.json",
+      "resolution": "passed every lane file as a named --stage value on the next commit call"
+    },
+    {
+      "refusal": "git-commit-failed",
+      "surface": "door commit second invocation",
+      "quote": "exit 1, state refused, prose_files 43, prose_strings 1903, findings 1948",
+      "evidence": "probes/T-RUAN-0116/evidence/commit-t116.json",
+      "resolution": "unstaged raw text evidence and staged only source, ticket, scripts, proofs and JSON evidence"
+    }
+  ],
+  "named_write_verb_refusals": [
+    {"verb": "wevtutil cl", "refusal": "wevtutil-cl-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/wevtutil-cl.json"},
+    {"verb": "reg add", "refusal": "reg-add-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/reg-add.json"},
+    {"verb": "reg delete", "refusal": "reg-delete-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/reg-delete.json"},
+    {"verb": "reg import", "refusal": "reg-import-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/reg-import.json"},
+    {"verb": "powercfg /setactive", "refusal": "powercfg-setactive-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/powercfg-setactive.json"},
+    {"verb": "powercfg /change", "refusal": "powercfg-change-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/powercfg-change.json"},
+    {"verb": "powercfg /restoredefaultschemes", "refusal": "powercfg-restoredefaultschemes-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/powercfg-restoredefaultschemes.json"}
+  ],
+  "held": true
+}

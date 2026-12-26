@@ -1,0 +1,8 @@
+{
+  "bytes": 4,
+  "capture": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0116/evidence/reg-inactivity-raw-t116.txt",
+  "digest": "blake3:6032333addde166aaefa50c9cab2f2fe4eeb1e0545ad160ac06e0de8822ebc09",
+  "exit": 1,
+  "held": false,
+  "refusal": "run-failed"
+}

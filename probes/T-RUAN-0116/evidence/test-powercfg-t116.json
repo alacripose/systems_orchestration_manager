@@ -1,0 +1,14 @@
+{
+  "declared": "C:/Windows/System32/powercfg.exe",
+  "exit": 0,
+  "held": true,
+  "program": "C:/Windows/System32/powercfg.exe",
+  "refusal": null,
+  "resolved_program": "C:/Windows/System32/powercfg.exe",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "Power Scheme GUID: e9a42b02-d5df-448d-aa00-03f14749eb61  (Ultimate Performance)",
+  "stdout_digest": "blake3:316a6685b6b22203d7e8c6ee36d7518f9dcd546de97e93ee24f4e2ba338a70c4",
+  "ticket": "T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

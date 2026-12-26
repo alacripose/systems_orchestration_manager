@@ -1,0 +1,9 @@
+{
+  "digest": "blake3:67f4184520e741b86cc3a0e665b66858e71ba80e687173dc9e7995a4fba72171",
+  "held": true,
+  "match": true,
+  "source": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/scope/programs.json",
+  "target": "orchestration-devkit/scope/programs.json",
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-26T22:32:25Z"
+}
