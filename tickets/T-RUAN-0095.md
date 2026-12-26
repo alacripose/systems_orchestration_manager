@@ -149,7 +149,7 @@ The approval is absent. The ticket ends at the staged state. The swap would run 
 
 Ruan staged these steps only and did not run them. The operator runs them in order after Ala gives the one word.
 
-The operator creates the prepared copy before any forward step. Its digest must equal the recorded live digest before anything moves.
+The operator creates the prepared copy before any forward step. Its digest must equal the recorded live digest before anything moves. Before step 4.2, the operator copies stale `.previous` into the T96 lane and records bytes and digest.
 
 | Step | Line | Exact action or command | Check before step | Binary pass condition | Evidence that proves it | Owner | Backup |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -371,3 +371,21 @@ Ruan gates this ticket with the pinned family prose gate. The live door and live
 Ruan corrected the runbook for a regular live file and measured the live shape. The door has an `install` route and the runbook uses it. The prepared rollback copy is a regular file with a digest check and an `mv -Tf` move.
 
 Each line carries one owner, one backup, a binary pass condition and evidence. The approval gate names Ala alone. The ticket ends at the staged state and waits for Ala's one word.
+
+## Sixteen: rehearsal result and newest safe rollback moment
+
+Ruan rehearsed forward and rollback on copies inside the T96 lane. The live door, live marker and stale `.previous` stayed unchanged. The rehearsal proved the copy steps, file shapes and digest checks.
+
+| Rehearsal item | Value |
+| --- | --- |
+| Rehearsal receipt | `probes/T-RUAN-0096/rehearsal-receipt-t96.json` |
+| Forward result | `7539200` bytes, `blake3:7ae25fcd2d35e33b00e51bbe8f0772517be150f62c35eb9b2f556e3e2141a13f`, regular file, not symlink |
+| Rollback result | `7217664` bytes, `blake3:d96e3afe6563621103f678b7789ec5d4cde2d47a2cf701055b0bf1f958509372`, regular file, not symlink |
+| R1 digest proof time | `39.574` ms |
+| R2 move time | `14.866` ms |
+| Rollback total | `54.44` ms |
+| Newest safe rollback moment | immediately before the operator writes the swap receipt after all post-swap checks pass |
+| Stale copy order | keep stale `.previous` copy in lane, prove prepared rollback copy, door remove, forward install |
+| Rehearsal limit | copies prove file operations and timing, not the live door route or live filesystem |
+
+The rehearsal cannot prove the live door `install` or `remove` route, live filesystem behavior or live marker drift. The live swap stays staged for Ala's one word.

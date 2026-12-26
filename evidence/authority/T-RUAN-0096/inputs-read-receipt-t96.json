@@ -1,0 +1,41 @@
+{
+  "reads": [
+    {
+      "bytes": 85367,
+      "crlf": 1965,
+      "digest": "blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81",
+      "exists": true,
+      "name": "contract",
+      "path": "/mnt/f/Documents/civilians/contracts/development_contract.md",
+      "read": true
+    },
+    {
+      "bytes": 56377,
+      "crlf": 0,
+      "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+      "exists": true,
+      "name": "agents_root",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/AGENTS.md",
+      "read": true
+    },
+    {
+      "bytes": 2952,
+      "crlf": 0,
+      "digest": "blake3:40145546d10fb3e130474b88694ace7dc98e7b1e47ed229ee3587efa3b4cfc3a",
+      "exists": true,
+      "name": "agent_language",
+      "path": "/mnt/c/Users/ala/Documents/shploingus-clean/AGENT-language.md",
+      "read": true
+    },
+    {
+      "bytes": 55845,
+      "crlf": 571,
+      "digest": "blake3:44d18e7577cec3d5ebe360d72282973c58b8fa8b6a323cd3f4a0b496e20cb8c4",
+      "exists": true,
+      "name": "agents_branch",
+      "path": "/mnt/f/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install/AGENTS.md",
+      "read": true
+    }
+  ],
+  "ticket": "T-RUAN-0096"
+}
