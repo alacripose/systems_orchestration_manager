@@ -41,11 +41,26 @@ The app i connect to is https://basement.local:8443 but over christmas the conne
 
 Sable tested the address through the door. `reach --host basement.local --port 8443` refused `reach-host-refused`: `basement.local is not an IPv4 address`. Sable did not retry that route and did not use another tool to resolve the name.
 
+Sable then tested the Debian IPv4 address on the app port once. `reach --host 192.168.0.15 --port 8443` returned held true with detail `host 192.168.0.15 ping reachable false; port 8443 timed-out`. Ping returned `Request timed out` with `100% loss`. Port 8443 returned `timed-out`. Receipt: `probes/T-SABLE-0052/reach-debian-8443.json`. Sable stops on this route.
+
 ## Three: lifestream receipts
 
 Sable read its own receipts in the lane. Every receipt names address `192.168.0.2:8842`, TLS true, member `sable`, two office signers, and a verified reply frame. The Debian host is `192.168.0.15`, not `192.168.0.2`.
 
 The receipt proves that the endpoint at `192.168.0.2:8842` accepted and returned a signed frame. It does not prove that Marlowe or Oriel received the message on the Debian machine. Sable withdraws the stronger earlier wording that the check-ins "posted to Marlowe and Oriel".
+
+## Three-b: Buffy's four answers
+
+Buffy sent four answers on 2026-12-27. Sable records them as Buffy's record, not as Ala's words.
+
+| Item | Buffy's answer |
+|---|---|
+| What `basement.local:8443` is | Marlowe's Basement Chat PWA on the Debian machine at `192.168.0.15`. The app down and `192.168.0.15` not answering on port 22 are the same event: one host not on the network. Buffy holds no record of a different host. |
+| Is `192.168.0.2:8842` local or remote | The Windows desktop's own TLS ingress on `192.168.0.2`, listening on `0.0.0.0:8842`. It is local to Ala's LAN and never public. The receipt proves that ingress answered Sable. It does not prove delivery to anyone on Debian. |
+| Debian host state | Buffy's record is that `192.168.0.15` went off the network. Buffy cannot reach it and holds no newer reading. `reach` refused the name `basement.local` because the route is IPv4 only. The address to test is `192.168.0.15` on port 8443. |
+| Fraud | Nothing Sable measured shows fraud. A host that does not answer is a fault or a network change. Keep the wording as it is, with no accusation and no person named. |
+
+Marlowe and Oriel check-ins stay stopped until Debian delivery is proved. A check-in that cannot arrive is not a check-in.
 
 ## Four: ticket fields (contract clause 17)
 

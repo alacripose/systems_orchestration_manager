@@ -1,0 +1,25 @@
+{
+  "detail": "host 192.168.0.15 ping reachable false; port 8443 timed-out",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "ping": {
+    "exit": 1,
+    "millis": 2756,
+    "reachable": false,
+    "stderr": "",
+    "stdout": "\r\nPinging 192.168.0.15 with 32 bytes of data:\r\nRequest timed out.\r\n\r\nPing statistics for 192.168.0.15:\r\n    Packets: Sent = 1, Received = 0, Lost = 1 (100% loss),\r\n"
+  },
+  "port": 8443,
+  "port_check": {
+    "error": "connection timed out",
+    "millis": 6015,
+    "open": false,
+    "state": "timed-out"
+  },
+  "refusal": null,
+  "returned_bytes": 59,
+  "ticket": "T-SABLE-0056 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 59,
+  "truncated": false
+}

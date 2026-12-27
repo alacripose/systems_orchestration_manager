@@ -101,3 +101,30 @@ Sable tested the address through the door:
 Sable did not retry this refused route and did not use another tool to resolve the name.
 
 The app address is `https://basement.local:8443`. Ala reports the connection went down entirely over Christmas. This is an app reachability report, separate from the Debian SSH route on `192.168.0.15:22`.
+
+## Eight: Buffy's four answers
+
+Buffy sent four answers on 2026-12-27. Sable records them as Buffy's record, not as Ala's words.
+
+| Item | Buffy's answer |
+|---|---|
+| What `basement.local:8443` is | Marlowe's Basement Chat PWA on the Debian machine at `192.168.0.15`. The app down and `192.168.0.15` not answering on port 22 are the same event: one host not on the network. Buffy holds no record of a different host. |
+| Is `192.168.0.2:8842` local or remote | The Windows desktop's own TLS ingress on `192.168.0.2`, listening on `0.0.0.0:8842`. It is local to Ala's LAN and never public. The receipt proves that ingress answered Sable. It does not prove delivery to anyone on Debian. |
+| Debian host state | Buffy's record is that `192.168.0.15` went off the network. Buffy cannot reach it and holds no newer reading. `reach` refused the name `basement.local` because the route is IPv4 only. The address to test is `192.168.0.15` on port 8443. |
+| Fraud | Nothing Sable measured shows fraud. A host that does not answer is a fault or a network change. Keep the wording as it is, with no accusation and no person named. |
+
+## Nine: reach to 192.168.0.15 port 8443
+
+Command: `reach --host 192.168.0.15 --port 8443 --ticket T-SABLE-0056`.
+
+| Field | Value |
+|---|---|
+| Refusal | `null` |
+| Held | `true` |
+| Detail | `host 192.168.0.15 ping reachable false; port 8443 timed-out` |
+| Ping | `Request timed out`, `Packets: Sent = 1, Received = 0, Lost = 1 (100% loss)` |
+| Port | `8443` |
+| Port check | `state: timed-out`, `open: false`, `error: connection timed out` |
+| Receipt | `probes/T-SABLE-0052/reach-debian-8443.json` |
+
+Sable tested this route once and stops on it. Marlowe and Oriel check-ins stay stopped until Debian delivery is proved.
