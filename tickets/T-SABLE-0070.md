@@ -198,9 +198,27 @@ The after samples follow the one-line change.
 | Idle close | `fds_db`, `fds_wal`, `fds_shm`, `fds_total` at one minute and fifteen minutes |
 | Busy risk | count of `SQLITE_BUSY` replies and refused admission waits |
 
+### Judgement rule written before the samples
+
+One window sends `60` requests: `30` samples times two endpoints.
+The before window sets the baseline numbers.
+The after window decides the change by the numbers below.
+
 The test reads numbers, not feel.
 A good result shows lower peak handles, fewer busy lines and a full idle return.
 A bad result shows more timeouts, more `SQLITE_BUSY` replies or refused waits than before.
+
+| Measure | Before window | Helped after window: number |
+|---|---|---|
+| Largest log size | Peak `chat.db-wal` bytes in the before window | Peak `chat.db-wal` bytes at most `1048576` bytes and at most half of the before peak |
+| `8` s timeouts | Count of `/health` and `/api/history` timeouts out of `60` requests | At most `6` timeouts out of `60` requests, and fewer than the before count |
+| Busies in the log | Count of new `checkpoint: busy=1` lines and `SQLITE_BUSY` reply lines during the window | At most `2` new `checkpoint: busy=1` lines, and at most `3` `SQLITE_BUSY` replies out of `60` requests |
+| Refused requests | Count of refused admission waits during the window | At most `2` refused requests out of `60`, and no request refused twice |
+| Idle return | Handle counts at fifteen minutes idle after the window | At most `8` `chat.db` fds, `7` `chat.db-wal` fds, `1` `chat.db-shm` fd and `34` total fds |
+
+The change counts as helped only when all five numbers hold.
+If any number fails, the change fails.
+Restore the old value, record every number, and keep the result on the ticket.
 
 If the after window shows more failed requests, restore the old value and record the result.
 The smaller checkpoint proposal stays out of this change.
