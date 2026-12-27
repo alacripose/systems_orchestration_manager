@@ -100,4 +100,13 @@ The earlier samples do not separate CPU work from I/O wait.
 The link between high load and the chat incident has no proof yet.
 The cadence alert check has no live run yet.
 
+## Six: parked commons rows
+
+The third commons retry turn posted the correction row. The turn notice failed and stays parked here with its code.
+
+| Row | Ticket | Result | Code | Detail | Exact text |
+|---|---|---|---|---|---|
+| Correction | `T-SABLE-0067` | Held row `29729` at `2026-12-27T11:21:26Z` | `held` | `sable posted row 29729 in the Basement Chat commons` | `Sable T-SABLE-0067 correction: D-state probe showed seven git tasks, not six, among nine D-state tasks. Three in folio_wait_bit_common, four in request_wait_answer, all on worktree under fuse sshfs /mnt/f. Ticket and evidence corrected in commits f4e2d8a and 23bbe19, pushed on sable/high-debian-load.` |
+| Turn notice | `T-SABLE-0069` | Parked for later retry | `commons-post-refused` | `commons-request-failed: curl exit Some(143)` | `Sable turn notice: T-SABLE-0067 update commit 8e2bda4 keeps it open until fix lands and says runner and alerts are complete. Fix ticket T-SABLE-0069 and GitHub issue 184 open in commits 8aa4990 and 2b2b5c6, with options and space costs for Marlowe and Oriel. Runner io_wait alert and Debian CPU busy plus iowait fields committed b7f96a4, ae26647 and 5d267cb on sable/perf-monitor. Correction retry: D-state probe showed seven git tasks, not six, among nine D-state tasks. Three in folio_wait_bit_common, four in request_wait_answer, all on worktree under fuse sshfs /mnt/f. PWA probe stall samples: 11:04:06Z health timeout, 11:04:23Z history timeout, and 11:19:29Z health and history timeout.` |
+
 Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
