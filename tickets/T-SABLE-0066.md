@@ -148,4 +148,42 @@ The snapshot caught one stall while both endpoints timed out. The probe does not
 Sable opened the next ticket for the high-load work.
 The first prose gate refusal stays on the record in section One.
 
+## Ten: two leads note
+
+One lead is the service itself on local disk. At the stall, two service threads waited on disk writes.
+
+The log held a stuck WAL checkpoint. The service had many threads and kept refusing admission.
+
+The other lead is the sshfs git load on the same Debian machine. The high-load ticket probe measured high load, high iowait and seven git tasks in D state on `/mnt/f`.
+
+| Reading | Stall snapshot | Healthy snapshot |
+|---|---|---|
+| Time | `2026-12-27T11:19:29Z` | `2026-12-27T11:44:36Z` |
+| `/health` | HTTP `000`, `8.002` s, timeout `true` | HTTP `200`, `2.880` s, timeout `false` |
+| `/api/history` | HTTP `000`, `8.002` s, timeout `true` | HTTP `401`, `0.504` s, timeout `false` |
+| Service threads | `234` | `246` |
+| Early D-state threads | Two: `folio_wait_bit_common`, `ext4_block_write_begin` | None in first `12` |
+| Log tail | `429` retries and `checkpoint: busy=1 log=1458 checkpointed=1458` | `429` retries and `checkpoint: busy=1 log=449 checkpointed=395` |
+| `chat.db` size | `74514432` bytes | `75341824` bytes |
+| `chat.db-wal` size | `6880432` bytes | `8272` bytes |
+| `chat.db-shm` size | `32768` bytes | `32768` bytes |
+
+Readings that support the local disk and WAL lead:
+- Two D-state threads waited in the ext4 and folio paths at the stall.
+- The stall WAL was much larger than the healthy WAL.
+- Both endpoints timed out at the stall and answered without timeout when healthy.
+
+Readings that break the local disk and WAL lead:
+- The healthy snapshot had more threads than the stall snapshot.
+- The healthy log still held the checkpoint busy line and admission refusals.
+- Thread count and the checkpoint busy line alone do not explain the stall.
+
+Readings that support the sshfs git load lead:
+- A stall snapshot with high load, high iowait and git D-state tasks on `/mnt/f` ties both leads.
+- The earlier high-load ticket probe found those readings.
+
+Readings that break the sshfs git load lead:
+- If sshfs git load stays high while the service answers well, that breaks the sshfs lead.
+- The healthy snapshot did not measure load or git D-state, so this check stays open.
+
 Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
