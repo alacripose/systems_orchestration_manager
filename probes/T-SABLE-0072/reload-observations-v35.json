@@ -1,0 +1,97 @@
+{
+  "ticket": "T-SABLE-0072",
+  "run_utc": {
+    "start": "2026-12-27T20:48:59.895Z",
+    "end": "2026-12-27T20:49:19.898Z"
+  },
+  "mode": "local_loopback",
+  "harness": "probes/T-SABLE-0072/reload-server.js over HTTPS on loopback with the s72 certificate",
+  "browser": {
+    "path": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "version": "Edg/159.0.4402.78",
+    "ignore_certificate_errors": true
+  },
+  "profile": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\gaia-task\\edge-profile-reload",
+  "url": "https://127.0.0.1:9444/",
+  "old_shell": "basement-chat-v33",
+  "new_shell": "basement-chat-v35",
+  "v33_fixture": {
+    "app_js": 56319,
+    "sw_js": 7450
+  },
+  "new_files": {
+    "app_js": 57746,
+    "sw_js": 9629
+  },
+  "tls": null,
+  "public_sw": null,
+  "trigger_wait": null,
+  "before": {
+    "url": "https://127.0.0.1:9444/",
+    "readyState": "complete",
+    "marker": null,
+    "controller": "https://127.0.0.1:9444/sw.js",
+    "active": "https://127.0.0.1:9444/sw.js",
+    "keys": [
+      "basement-chat-v33"
+    ],
+    "cachedApp": "v33",
+    "state": "test-model"
+  },
+  "after": {
+    "url": "https://127.0.0.1:9444/",
+    "readyState": "complete",
+    "marker": null,
+    "controller": "https://127.0.0.1:9444/sw.js",
+    "active": "https://127.0.0.1:9444/sw.js",
+    "keys": [
+      "basement-chat-v35"
+    ],
+    "cachedApp": "current",
+    "state": "test-model"
+  },
+  "reloaded": true,
+  "reloaded_navigation": [
+    {
+      "url": "https://127.0.0.1:9444/",
+      "at": "2026-12-27T20:49:18.945Z"
+    }
+  ],
+  "navigations": [
+    {
+      "url": "https://127.0.0.1:9444/",
+      "at": "2026-12-27T20:49:14.385Z"
+    },
+    {
+      "url": "https://127.0.0.1:9444/",
+      "at": "2026-12-27T20:49:18.945Z"
+    }
+  ],
+  "server_evidence": {
+    "sw_requests": [
+      "2026-12-27T20:49:15.161Z v33 GET /sw.js file",
+      "2026-12-27T20:49:16.312Z v34 GET /sw.js file",
+      "2026-12-27T20:49:18.998Z v34 GET /sw.js file",
+      "2026-12-27T20:49:19.002Z v34 GET /sw.js file"
+    ],
+    "app_requests": [
+      "2026-12-27T20:49:14.408Z v33 GET /app.js file",
+      "2026-12-27T20:49:15.301Z v33 GET /app.js file",
+      "2026-12-27T20:49:16.433Z v34 GET /app.js file",
+      "2026-12-27T20:49:18.951Z v34 GET /app.js file"
+    ],
+    "new_sw_served": true
+  },
+  "checks": {
+    "old_shell_controlled": true,
+    "old_cache_present": true,
+    "old_app_cached": true,
+    "new_sw_served": true,
+    "page_reloaded": true,
+    "old_marker_cleared": true,
+    "new_cache_only": true,
+    "new_app_cached": true,
+    "new_page_controlled": true
+  },
+  "problems": []
+}
