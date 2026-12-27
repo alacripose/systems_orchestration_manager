@@ -92,5 +92,47 @@
     "tick_ms": 4.5,
     "services_all_active": true,
     "pwa_log_bad": true
+  },
+  "dstate_lead": {
+    "source": "Buffy relayed Marlowe and Oriel commons rows at about 10:16Z",
+    "rows_read": [
+      "2026-12-27T10:15:53Z",
+      "2026-12-27T10:16:11Z"
+    ],
+    "database": "/srv/basement-chat/data/chat.db",
+    "reading": "Load 13.5 with 2 runnable tasks, most load is D-state threads blocked on I/O, git waits in request_wait_answer on fuse sshfs /mnt/f"
+  },
+  "dstate_probe": {
+    "utc": "2026-12-27T10:25:54Z",
+    "route": "debian-run",
+    "exit": 0,
+    "probe": "projects/systems_orchestration_manager/T-SABLE-0067-dstate-probe.sh",
+    "command": "/bin/sh /mnt/f/Documents/systems_orchestration_manager/lives/sable/perf-monitor/projects/systems_orchestration_manager/T-SABLE-0067-dstate-probe.sh",
+    "stdout_digest": "blake3:6436f6c22cba24c736ff3a28cf0f3a192206e49bde2fa07330118bbb1a6a7528",
+    "load": [18.65, 15.68, 13.77],
+    "runnable_tasks": "1/929",
+    "dstate_count": 9,
+    "cpu_delta": {
+      "seconds": 3,
+      "total_ticks": 2394,
+      "iowait_ticks": 1860,
+      "idle_ticks": 409,
+      "busy_ticks": 125,
+      "iowait_percent": 77.7,
+      "idle_percent": 17.1,
+      "busy_percent": 5.2
+    },
+    "waiters": [
+      "git diff under worktree /mnt/f/Documents/systems_orchestration_manager/lives/sable/perf-monitor, wchan folio_wait_bit_common",
+      "git status --short under worktree, wchan folio_wait_bit_common",
+      "five git rev-parse or cat-file tasks under worktree, wchan request_wait_answer"
+    ],
+    "mount": "root@127.0.0.1:/mnt/f on /mnt/f type fuse.sshfs (rw,nosuid,nodev,relatime,user_id=0,group_id=0,_netdev,x-systemd.automount)",
+    "earlier_samples_gap": "probe one, probe two and collector did not record D-state or iowait; retrospective attribution is not proven",
+    "stray_probe_cleanup": "Sable killed its own stuck grep pid 532826 after the sample; load stayed 18.83 16.05 13.97"
+  },
+  "runner_implication": {
+    "note": "A Debian sample taken while git works on /mnt/f can show high load with low CPU. Treat high load with low CPU and high iowait as I/O wait.",
+    "guard": "The 1.5 GB free guard on F: stays unchanged."
   }
 }
