@@ -19,6 +19,7 @@ Status: open. Sable opened this ticket. Project: `systems_orchestration_manager`
 | Gate refusal | Pinned gate refused the first ticket write with 58 findings. Sable records that refusal here before the rewrite. |
 | Refused rules | `no-dash`, `paragraph-budget`, `number-unsourced`, `passive-voice`, `sentence-budget` |
 | Result | The first commit failed with `git-commit-failed`. Sable split the ticket into a register and an evidence file. |
+| Commons refusal | Three posts failed with curl exit `143` after row `28035`. Sable retries the notice next turn. |
 
 ## Two: task
 
