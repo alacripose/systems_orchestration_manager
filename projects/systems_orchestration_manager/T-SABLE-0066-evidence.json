@@ -323,6 +323,13 @@
       },
       "note": "Forced snapshot after both endpoints answered with no timeout."
     },
+    "commons_snapshot_row": {
+      "attempts": [
+        {"attempt": 1, "at": "2026-12-27T11:43:59Z", "refusal": "commons-post-refused", "detail": "commons-request-failed: curl exit Some(143)"},
+        {"attempt": 2, "at": "2026-12-27T11:46:36Z", "refusal": "commons-row-absent", "detail": "commons-request-failed: curl exit Some(143)"},
+        {"attempt": 3, "held": true, "row": "29964", "at": "2026-12-27T11:48:19Z", "text_digest": "blake3:fa2d9491205b5669f4cc420974449ff6c1edd86c3c0a5f243abda8a3186a08f0"}
+      ]
+    },
     "finding": "Intermittent stall in 3 of 5 samples; one endpoint timed out while the other answered in samples 1 and 3; both endpoints timed out in sample 4; sample 2 and sample 5 answered both endpoints; the slow endpoint changed between samples; /api/history answered 401 without an owner session. One stall snapshot caught sample 4; one healthy snapshot caught sample 5."
   },
   "open_items": [
