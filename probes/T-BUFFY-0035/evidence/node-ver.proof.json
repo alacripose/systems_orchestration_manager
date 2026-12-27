@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/node --version|T-BUFFY-0035@debian",
+  "digest": "4e86da439369bdaa5ffb977adb43ce7a9e5d97ae67b27a8b4c172bd698415a25",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "08460d79d3f20586e88c5ddf2cdd8f6ab10dcce10de8345247d33ad140e1f92760021ca61b22486fa3601c7cb7368144224a21051ea4a9dfa2fc11eeeecdba0f",
+    "a17ae79d3cee23822eefc8e2e9b5cfa35c85c3ab8de3a413ec74f3855b86b951022d1a56f310388cdb6e54697f34ee2ee7abe210d0e2f5e1f96d34445063a80c"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/find /srv /home/alacrity /etc /root /opt /usr/local -maxdepth 6 -name buffy_route_ed25519 -print|T-BUFFY-0035@debian",
+  "digest": "c3bc3cad3fe114980a5b853b80b43c1c4447d83cc9aaca0a9da71f4432f50fb2",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "c84fc7717e54abc0ecc3e02b1e2c08d39daf2b4e830ad7e63af005154b766e86f05139ba8dd845d59dc9d84732f6ad985934dfae952594f4d450fd5200ae4b09",
+    "a7032ca11eb258e41ab500b53cc92abcce255d43bd380be17399f90ddf6d60da37462551cd8b60dbcbec658efbb6304e48f1d29a79d226d0524a0874e9e9e40f"
+  ]
+}

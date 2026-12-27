@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/cat /etc/systemd/system/popit-basement-chat-tunnel.service|T-BUFFY-0035@debian",
+  "digest": "b6e09ed8a6f850b67d266aaaf0a2c267f88475863fa3768f0565b7f57dd44d20",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "e46320ca48a7a54b9426f1c8765eb1068951e1e08a6894ec10f567191d19e3b8e300c89c00b1408f6eb9ff2fbafa430d4da9d9bd476814ab3c6f0c0975fd1b0d",
+    "33b5a40782e3b9a9ce4986c8316b5d6d96e545ae00a489d383a0155449d9553dde088349f33b0842758026e8f2c3230924fbf4e5ed9797a4ae8773f7c060a105"
+  ]
+}

@@ -1,0 +1,26 @@
+AT=2026-12-27T17:02:35Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/grep",
+    "-o",
+    "https://[a-z-]*.trycloudflare.com",
+    "/srv/basement-chat/data/tunnel.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/grep -o https://[a-z-]*.trycloudflare.com /srv/basement-chat/data/tunnel.log|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 255,
+  "refusal": null,
+  "returned_bytes": 2392,
+  "stderr": "",
+  "stdout": "https://kim-skip-decorative-msgid.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\nhttps://calculated-connection-ideal-spent.trycloudflare.com\n",
+  "stdout_digest": "blake3:554ab4c08334ad8fc942efacd7093e47440743c3118c1af253540d2ba9e95ade",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 2392,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "34633f3589373c3125fe6cc5ef7300b25cbca9dc409cdaffd1a6ff2f0c1c65ee signed by 2 distinct keys"
+}

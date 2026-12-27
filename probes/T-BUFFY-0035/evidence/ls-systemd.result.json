@@ -1,0 +1,25 @@
+AT=2026-12-27T16:55:21Z EXIT=0
+{
+  "argv": [
+    "/bin/ls",
+    "-la",
+    "/etc/systemd/system"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /etc/systemd/system|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 336,
+  "refusal": null,
+  "returned_bytes": 4091,
+  "stderr": "",
+  "stdout": "total 196\ndrwxr-xr-x 23 root root 4096 Dec 27 04:47 .\ndrwxr-xr-x  5 root root 4096 Nov  6 15:55 ..\n-rwxrwxrwx  1 root root  468 Nov  6 15:03 agent-first-boot.service\n-rw-r--r--  1 root root  409 Dec  8 01:58 basement-name.service\n-rw-r--r--  1 root root  430 Dec 22 06:02 basement-partner.service\ndrwxr-xr-x  2 root root 4096 Dec 12 14:06 bluetooth.target.wants\nlrwxrwxrwx  1 root root   38 Nov  6 16:03 chronyd.service -> /usr/lib/systemd/system/chrony.service\n-rwxrwxrwx  1 root root  456 Nov  6 20:14 cua-display.service\n-rwxrwxrwx  1 root root 1148 Nov  6 21:36 cua-driver.service\n-rwxr-xr-x  1 root root  864 Nov  6 21:36 cua-loop.service\n-rwxr-xr-x  1 root root  555 Nov  6 21:55 cua-observer.service\n-rwxr-xr-x  1 root root  484 Nov  7 16:19 cua-peer.service\n-rwxr-xr-x  1 root root  630 Nov  6 21:58 cua-vnc.service\nlrwxrwxrwx  1 root root   46 Dec 12 23:20 dbus-fi.w1.wpa_supplicant1.service -> /usr/lib/systemd/system/wpa_supplicant.service\nlrwxrwxrwx  1 root root   41 Dec 12 14:06 dbus-org.bluez.service -> /usr/lib/systemd/system/bluetooth.service\nlrwxrwxrwx  1 root root   44 Dec  8 01:57 dbus-org.freedesktop.Avahi.service -> /usr/lib/systemd/system/avahi-daemon.service\nlrwxrwxrwx  1 root root   48 Nov  6 16:04 dbus-org.freedesktop.network1.service -> /usr/lib/systemd/system/systemd-networkd.service\nlrwxrwxrwx  1 root root   57 Dec 12 23:09 dbus-org.freedesktop.nm-dispatcher.service -> /usr/lib/systemd/system/NetworkManager-dispatcher.service\ndrwxr-xr-x  2 root root 4096 Nov 24 00:51 default.target.wants\n-rw-r--r--  1 root root  985 Dec 13 22:50 f-backup-rest.service\n-rw-r--r--  1 root root 1134 Dec 14 14:21 f-backup.service\n-rw-r--r--  1 root root  724 Dec 14 14:21 f-backup.service.bak\ndrwxr-xr-x  2 root root 4096 Nov  6 15:55 getty.target.wants\ndrwxr-xr-x  2 root root 4096 Nov  6 20:06 getty@tty1.service.d\ndrwxr-xr-x  2 root root 4096 Nov  7 15:26 graphical.target.wants\ndrwxr-xr-x  2 root root 4096 Nov  6 16:03 hibernate.target.wants\ndrwxr-xr-x  2 root root 4096 Nov  6 16:03 hybrid-sleep.target.wants\n-rw-r--r--  1 root root  672 Dec 17 03:38 minecraft-26.4-ear.service\n-rw-r--r--  1 root root  858 Dec 19 11:35 minecraft-26.4-mouth.service\n-rw-r--r--  1 root root 1295 Dec 24 06:24 minecraft-26.4.service\ndrwxr-xr-x  2 root root 4096 Dec 27 04:47 minecraft-26.4.service.d\ndrwxr-xr-x  2 root root 4096 Dec 26 23:17 multi-user.target.wants\ndrwxr-xr-x  2 root root 4096 Dec 12 23:09 network-online.target.wants\n-rw-r--r--  1 root root  279 Nov 24 00:51 ollama.service\n-rw-r--r--  1 root root  537 Dec 26 23:17 popit-basement-chat-tunnel.service\n-rw-r--r--  1 root root  813 Dec  8 04:25 popit-basement-chat.service\n-rw-r--r--  1 root root  462 Nov 30 02:29 popit-desk.service\n-rwxr-xr-x  1 root root  372 Dec  8 04:47 popit-desktop-link.service\n-rw-r--r--  1 root root  811 Nov 30 03:24 popit-driver.service\n-rw-r--r--  1 root root  945 Nov 30 02:44 secure-shell-axis.service\n-rw-r--r--  1 root root 1039 Nov 30 03:02 secure-shell-game-store.service\nlrwxrwxrwx  1 root root   45 Dec 13 22:41 smartd.service -> /usr/lib/systemd/system/smartmontools.service\ndrwxr-xr-x  2 root root 4096 Dec  8 01:57 sockets.target.wants\ndrwxr-xr-x  2 root root 4096 Nov  6 16:03 ssh.service.wants\ndrwxr-xr-x  2 root root 4096 Nov  6 16:03 ssh.socket.wants\nlrwxrwxrwx  1 root root   35 Nov  6 16:03 sshd.service -> /usr/lib/systemd/system/ssh.service\ndrwxr-xr-x  2 root root 4096 Nov  6 16:03 sshd.service.wants\ndrwxr-xr-x  2 root root 4096 Nov  6 16:03 sshd@.service.wants\ndrwxr-xr-x  2 root root 4096 Nov  6 16:03 suspend-then-hibernate.target.wants\ndrwxr-xr-x  2 root root 4096 Nov  6 16:03 suspend.target.wants\ndrwxr-xr-x  2 root root 4096 Nov 24 00:39 sysinit.target.wants\n-rw-r--r--  1 root root  963 Dec 14 13:19 system-backup.service\ndrwxr-xr-x  2 root root 4096 Nov 24 00:39 systemd-hibernate.service.wants\ndrwxr-xr-x  2 root root 4096 Nov 24 00:39 systemd-suspend.service.wants\n-rw-r--r--  1 root root  292 Dec 23 20:24 thermal-monitor.service\ndrwxr-xr-x  2 root root 4096 Nov  6 18:33 timers.target.wants\n-rw-r--r--  1 root root 1021 Nov 30 02:05 x0vncserver.service\n",
+  "stdout_digest": "blake3:08a9a7387cf233d199f6a6c5d063f38198906dd4376ff73bf77e82f6455cbb44",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 4091,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "ee6620069509c6babd5c4be6b547d02d23e922d557ed43866db90f3daedc7572 signed by 2 distinct keys"
+}

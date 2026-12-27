@@ -1,0 +1,24 @@
+AT=2026-12-27T16:59:22Z EXIT=0
+{
+  "argv": [
+    "/bin/cat",
+    "/usr/local/sbin/popit-desktop-link-watch"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/cat /usr/local/sbin/popit-desktop-link-watch|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 315,
+  "refusal": null,
+  "returned_bytes": 906,
+  "stderr": "",
+  "stdout": "#!/bin/sh\n# Debian side of the desktop link. It cannot open the tunnel — the desktop holds the initiator — so what\n# it can do is keep the state measured and named: every ten seconds it reads whether the reverse tunnel\n# is bound on loopback 2222 and writes a line only when that state changes. The unit that runs this is\n# Restart=always, so the watcher itself cannot quietly die.\n#\n# The link is reported by the harness in /health as desktop_link, read from the same measurement.\nset -u\nSTATE_FILE=/run/popit-desktop-link\nPORT=2222\n\nprevious=\"\"\nwhile :; do\n    if ss -ltn 2>/dev/null | grep -q \":$PORT \"; then\n        state=\"up\"\n    else\n        state=\"down\"\n    fi\n    if [ \"$state\" != \"$previous\" ]; then\n        logger -t popit-desktop-link \"desktop link $state (loopback $PORT)\"\n        printf '%s\\n' \"$state\" >\"$STATE_FILE\" 2>/dev/null || true\n        previous=\"$state\"\n    fi\n    sleep 10\ndone\n",
+  "stdout_digest": "blake3:7cd24bb9fa53f1f0437589adeda4adba6394c0baf076be288c52ad2d08ccf687",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 906,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "9bd85127b271d6b0b5b2ff67f417571ffa94ac9c6ba96d7947b4ad062021b53d signed by 2 distinct keys"
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -q -p 2222 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -i /root/.ssh/desktop_ed25519 root@127.0.0.1 /bin/ls /mnt/f/Documents/systems_orchestration_manager/orchestration-devkit/target/release|T-BUFFY-0035@debian",
+  "digest": "3161f9a7e091769b65c32f10a217904c83996b2c9830cdcc40a7e6ef0d9eed21",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "417fc083c3b1eb0501ab6c9ca6bf7972eb31d7dcd0a06b9d834fc63050c50180aed83da54b3a7b367f54deb696c70ae67baff97cc2c22defe0aab0f438500d0a",
+    "7bef843ac69a5bb2d5db5673a672db60043af82c4217ceec7e333d2ace0f550435a87ec64943ba7db9d38521aa46450232b387678cfe523a95e36e659e238a0c"
+  ]
+}

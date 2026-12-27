@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/cat /etc/systemd/system/popit-desktop-link.service|T-BUFFY-0035@debian",
+  "digest": "54cf3b13c9ed8f0e273d58666325b25cf568aa3560ec549f61344f3ac3de51a1",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "18cf9f15377103ff5281d0382129cee84c53fbb3c0d84fc67bb1f0ce94629e4a4ef9379c1c25c63fd70e0368b151e1cadc63b1470f7930b74fb3a7635543db0a",
+    "d87fa7f723ddca39985af3eac4e78cbff13b9de36e21d562a6c7d1f455f64284a7aba8bdf407e7cc41c904b459ecba0ca10491060ea7b3334f82256e4ebca80e"
+  ]
+}
