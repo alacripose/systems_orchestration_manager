@@ -3,6 +3,7 @@
 # Asks /health and /api/history on loopback. Records HTTP status, seconds and timeout.
 # On a timeout it takes one small read-only snapshot: service process thread states,
 # last log lines and database file states. No secrets printed. Each request has a hard time limit.
+# Pass "snapshot" after the script path to force the same snapshot when no timeout occurs.
 
 BASE=https://127.0.0.1:8443
 MAX_SECONDS=8
@@ -10,6 +11,8 @@ CONNECT_SECONDS=3
 LOG=/srv/basement-chat/data/service.log
 DATA=/srv/basement-chat/data
 SNAPSHOT_DONE=false
+FORCE_SNAPSHOT=false
+if [ "$1" = "snapshot" ]; then FORCE_SNAPSHOT=true; fi
 
 snapshot() {
   SNAPSHOT_DONE=true
@@ -70,3 +73,6 @@ probe_one() {
 
 probe_one health /health
 probe_one history /api/history
+if [ "$FORCE_SNAPSHOT" = "true" ] && [ "$SNAPSHOT_DONE" = "false" ]; then
+  snapshot "healthy"
+fi
