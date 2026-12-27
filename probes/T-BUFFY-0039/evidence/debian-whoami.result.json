@@ -1,0 +1,10 @@
+AT=2026-12-27T21:24:11Z EXIT=1
+{
+  "detail": "C:/Program Files/Git/usr/bin/id is not an absolute program path this carrier may run",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "debian-program-refused",
+  "returned_bytes": 84,
+  "total_bytes": 84,
+  "truncated": false
+}

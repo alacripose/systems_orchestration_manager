@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/which g++ gcc make openssl git node python3|T-BUFFY-0039@debian",
+  "digest": "df03ad96951892ab36abfcd0e548a07ed56325760082a6bab5a01ec153c30fc1",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "246c052e1caae16cd99914ffa42ea3fcf58baad434b6fa03211347149dd51edcb4ecd4e26b11dcb3b60df7b67f72db3463b72dffa0e0f8184c523fa7faee8101",
+    "77d987cb82d4bbe9a7b12b6ab071112e372258b03537edfe2837f159aff0a1236d25a483edb93a56f4f6e50a45a6cbc12ff73470f1dc202bcc5439e1783ed000"
+  ]
+}

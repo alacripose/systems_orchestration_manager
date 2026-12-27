@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/cat /etc/os-release|T-BUFFY-0039@debian",
+  "digest": "3072b09ec2547f636cee75e21082bff4c20287a2710a6f1e277190b6dd8b8c2b",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "62e15442c0ce1e3f10d4ef15c4f613c3babfe705820880aa6d49ce0b568623900bebb5bf5933a5fa46fa3d2964f7d5282b28853aeaadf823d34b503b69c5ad01",
+    "878a6ec65fd67fe8e2f2c925fcfb64523e6e9ef8e2d5d5b5961bde0215d155a259cec0b1229d310cfb22d9a814a038cd963908c2a501e72d9896ed02a0ca310e"
+  ]
+}

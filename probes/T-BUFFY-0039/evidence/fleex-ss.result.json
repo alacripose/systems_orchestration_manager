@@ -1,0 +1,36 @@
+AT=2026-12-27T21:27:17Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ssh",
+    "-i",
+    "/root/.ssh/desktop_ed25519",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "ala@192.168.0.38",
+    "/usr/bin/ss",
+    "-ltnp"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/ss -ltnp|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 545,
+  "refusal": null,
+  "returned_bytes": 390,
+  "stderr": "Warning: Permanently added '192.168.0.38' (ED25519) to the list of known hosts.\r\n",
+  "stdout": "State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\nLISTEN 0      128          0.0.0.0:22        0.0.0.0:*          \nLISTEN 0      4096       127.0.0.1:631       0.0.0.0:*          \nLISTEN 0      511                *:80              *:*          \nLISTEN 0      128             [::]:22           [::]:*          \nLISTEN 0      4096           [::1]:631          [::]:*          \n",
+  "stdout_digest": "blake3:a172bbf76cd501fcbe7abf0c28a8a3a08f3734bad3618143328cb8e8329e6a29",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 390,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "ec04f84815134271b0f634722a4c1c4c58f8ea66307b51757171580cedb260e2 signed by 2 distinct keys"
+}

@@ -1,0 +1,28 @@
+AT=2026-12-27T21:24:19Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ping",
+    "-c",
+    "1",
+    "-W",
+    "2",
+    "192.168.0.38"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ping -c 1 -W 2 192.168.0.38|T-BUFFY-0039@debian",
+  "exit": 127,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 11130,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "bash: line 1: /usr/bin/ping: No such file or directory\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "e01074db18815094faca4edf86f9f13ad970a3593194cba4c101f2d462cb2c6b signed by 2 distinct keys"
+}

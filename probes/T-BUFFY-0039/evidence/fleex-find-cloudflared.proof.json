@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/find /usr /opt /srv /home/ala -maxdepth 4 -name *cloudflared*|T-BUFFY-0039@debian",
+  "digest": "205aa1bb7ea4507e95b1193548a37576309adc4e8ab73cfaf1d877df1bcde0b5",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "7662a7eb33f451f3baa6db4aef6592c64b5f213da8e5bd28c75aa4d20b9777d499c67d884ac31349cb25c33c1e1971dd3b7dbe7fdc9a00958581a41557065f0e",
+    "d970430e3f1f5be7ef54974ffe693c306d31633b8091b73e3fd260c7a6a85be8028dd418f88e943c90a1a1cf540b2a5ceed59045b45fa74fbf4982bde5059508"
+  ]
+}
