@@ -1,8 +1,9 @@
 #!/bin/sh
 # T-SABLE-0066 bounded pwa probe for the Debian Basement Chat service.
 # Asks /health and /api/history on loopback. Records HTTP status, seconds and timeout.
-# On a timeout it takes one small read-only snapshot: service process thread states,
-# last log lines and database file states. No secrets printed. Each request has a hard time limit.
+# On a timeout it takes one small read-only snapshot: service thread states, service open files,
+# last log lines, database file states, load, iowait and git D-state.
+# No secrets printed. Each request has a hard time limit.
 # Pass "snapshot" after the script path to force the same snapshot when no timeout occurs.
 
 BASE=https://127.0.0.1:8443
@@ -18,6 +19,12 @@ snapshot() {
   SNAPSHOT_DONE=true
   trigger="$1"
   now=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  load1=$(cut -d' ' -f1 /proc/loadavg 2>/dev/null)
+  c1=$(awk '/^cpu /{t=$2+$3+$4+$5+$6+$7+$8+$9; printf "%s %s", t, $6}' /proc/stat 2>/dev/null)
+  sleep 1
+  c2=$(awk '/^cpu /{t=$2+$3+$4+$5+$6+$7+$8+$9; printf "%s %s", t, $6}' /proc/stat 2>/dev/null)
+  iowait=$(awk -v "a=$c1" -v "b=$c2" 'BEGIN{split(a,x," "); split(b,y," "); dt=y[1]-x[1]; if(dt<1)dt=1; printf "%.1f", (y[2]-x[2])/dt*100}')
+  git_dstate=$(timeout 3 ps -eo stat=,comm= 2>/dev/null | awk '$1 ~ /^D/ && $2=="git" {n++} END{print n+0}')
   pid=$(timeout 3 pgrep -f '/srv/basement-chat/basement-chat-posix' 2>/dev/null | head -n 1)
   thread_count=0
   thread_lines=""
@@ -35,8 +42,15 @@ snapshot() {
       fi
     done
   fi
-  printf 'SNAPSHOT|utc=%s|trigger=%s|service=basement-chat-posix|pid=%s|thread_count=%s\n' "$now" "$trigger" "${pid:-none}" "$thread_count"
+  printf 'SNAPSHOT|utc=%s|trigger=%s|service=basement-chat-posix|pid=%s|thread_count=%s|load1=%s|iowait_percent=%s|iowait_seconds=1|git_dstate=%s\n' "$now" "$trigger" "${pid:-none}" "$thread_count" "${load1:-0}" "${iowait:-0}" "$git_dstate"
   printf '%s' "$thread_lines"
+  if [ -n "$pid" ]; then
+    timeout 3 find /proc/$pid/task/*/fd -maxdepth 1 -lname '*/chat.db*' -printf '%l\n' 2>/dev/null | sort | uniq -c | while read n path; do
+      echo "SNAPSHOT|thread_open|count=$n|path=$path"
+    done
+    timeout 3 find /proc/$pid/fd -maxdepth 1 -lname '/srv/basement-chat/data/*' -printf 'SNAPSHOT|service_open|fd=%f|path=%l\n' 2>/dev/null | head -n 20
+  fi
+  timeout 3 find /proc/[0-9]*/fd -maxdepth 1 -lname '*/chat.db*' -printf 'SNAPSHOT|holder|fdpath=%p|target=%l\n' 2>/dev/null | head -n 40
   if [ -r "$LOG" ]; then
     timeout 3 tail -n 8 "$LOG" 2>/dev/null | cut -c1-240 | sed 's/^/SNAPSHOT|log|/'
   else
