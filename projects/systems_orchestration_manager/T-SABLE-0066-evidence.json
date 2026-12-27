@@ -70,9 +70,45 @@
       "sentence-budget"
     ]
   },
+  "io_wait_alert": {
+    "alert": "io_wait",
+    "state": "new",
+    "note": "New alert added after the T-SABLE-0067 follow-up. It is new in the runner. It is not run live yet because F: is below the 1.5 GB guard.",
+    "fires_when": {
+      "load1_gt": 8.0,
+      "cpu_busy_percent_lt": 10.0,
+      "iowait_percent_gt": 50.0,
+      "window": "across the sample window"
+    },
+    "thresholds": {
+      "load_gt": 8.0,
+      "cpu_busy_lt": 10.0,
+      "iowait_gt": 50.0
+    },
+    "row_records": [
+      "load1",
+      "reading_seconds",
+      "cpu_busy_percent",
+      "iowait_percent"
+    ],
+    "collector_fields": [
+      "cpu_window_seconds",
+      "cpu_busy_percent",
+      "iowait_percent"
+    ],
+    "reading_seconds_source": "cpu_window_seconds from the Debian sample collector. The collector measures a 3-second CPU window.",
+    "commits": [
+      "b7f96a4",
+      "ae26647",
+      "5d267cb"
+    ],
+    "unit_tests": "2 passed, 0 failed",
+    "live_run": "not run; F: free is below the 1.5 GB guard"
+  },
   "open_items": [
     "cadence code not run",
-    "alert code not run",
+    "alert code not run live",
+    "io_wait alert logic covered by 2 unit tests",
     "free space target at least 1.5 GB before JSONL run"
   ],
   "next_ticket": "T-SABLE-0067 issue 182 opened 2026-12-27T08:59:50Z",
