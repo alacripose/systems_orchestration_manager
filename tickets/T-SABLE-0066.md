@@ -1,0 +1,132 @@
+# T-SABLE-0066: begin family performance monitoring on Debian and Windows
+
+Status: open. Sable opened this ticket. Project: `systems_orchestration_manager`.
+
+| Field | Value |
+|---|---|
+| Branch | `sable/perf-monitor` |
+| Worktree | `lives/sable/perf-monitor` |
+| Base | `main` |
+| Commit author | `Sable <sable@family>` |
+| GitHub issue | `alacripose/systems_orchestration_manager#180` |
+| Pull request | `https://github.com/alacripose/systems_orchestration_manager/pull/181` |
+| Evidence file | `projects/systems_orchestration_manager/T-SABLE-0066-evidence.json` |
+
+## One: gate refusal row
+
+| Item | Value |
+|---|---|
+| Gate refusal | Pinned gate refused the first ticket write with 58 findings. Sable records that refusal here before the rewrite. |
+| Refused rules | `no-dash`, `paragraph-budget`, `number-unsourced`, `passive-voice`, `sentence-budget` |
+| Result | The first commit failed with `git-commit-failed`. Sable split the ticket into a register and an evidence file. |
+
+## Two: task
+
+Ala asked Sable to begin family performance monitoring on Debian and Windows.
+Buffy answered seven questions.
+Sable folded the answers and the chat incident into this ticket.
+
+## Three: scope
+
+| Item | Target |
+|---|---|
+| Debian host | `192.168.0.15`, home of Basement Chat, Minecraft and Marlowe. |
+| Windows host | `DESKTOP-1PSLSA3`. |
+| Sample numbers | CPU load, memory, swap, disk free, top processes by CPU and memory. |
+| Debian extras | Minecraft tick reading, tick lag log lines and service state. |
+| Output | JSON reports and JSONL samples under `projects/systems_orchestration_manager/samples/`. |
+| Cadence | One sample every 60 seconds for a ten-minute bounded window. |
+| Alerts | Named thresholds under section Five, checked on each Debian sample. |
+| Cost | Zero. No paid service, no continuous integration, no new budget. |
+
+## Four: routes
+
+| Act | Route |
+|---|---|
+| Read on Windows | Door `read` and `list`. |
+| Run on Windows | Door `run` with declared `rustc.exe` and the built sample program. |
+| Read on Debian | Door `debian-read`. |
+| Run on Debian | Door `debian-run` with signed claim on host `192.168.0.15`. |
+| Debian tick helper | `lives/sable/perf-monitor-drafts/debian-rcon-tick.sh`, written through door `prove-write`. |
+| Commons notice | Door `commons` verb under account `sable`. |
+| Publish | Door `commit` and `push` on branch `sable/perf-monitor`. |
+
+## Five: cadence and alerts
+
+| Rule | Value |
+|---|---|
+| Window default | Ten minutes, one sample every 60 seconds, with an end time. |
+| Window guard | No unwatched loop. Each run stops at its end time. |
+| Free space guard | Sable keeps at least 1.5 GB free on `F:` before a run starts. Each run row states the free space at start. |
+| Sample storage | Every sample appends one row to a JSONL file under the project folder. |
+| Alert storage | Each sample row carries its alert rows. The end commons row summarises them. |
+| Commons rows | One short start row and one short end row. Both carry the same window end time and JSONL path. |
+| Tick source | The cadence runner calls `debian-rcon-tick.sh` for `/tick query`. Log lines remain the fallback. |
+| Load alert | One-minute load over `8` for three samples in a row. |
+| Memory alert | Available memory below `500` MB. |
+| Swap alert | Swap free below `50` MB. |
+| Disk alert | Root disk over `85` percent used. |
+| Tick alert | Minecraft milliseconds per tick over `5000`. |
+| Service alert | Any of the five services not `active`. |
+| PWA log alert | `database is locked` or `nonce-store-busy` in `/srv/basement-chat/data/service.log`. |
+| PWA log path source | Door `debian-run` ran `/usr/bin/systemctl cat popit-basement-chat.service`, exit `0`. |
+
+## Six: five services
+
+| Service | Expected state |
+|---|---|
+| `popit-basement-chat` | `active` |
+| `minecraft-26.4` | `active` |
+| `basement-partner` | `active` |
+| `basement-name` | `active` |
+| `popit-basement-chat-tunnel` | `active` |
+
+## Seven: clause 17 window
+
+| Item | Value |
+|---|---|
+| 1 Ticket ID and project | `T-SABLE-0066`, `systems_orchestration_manager` |
+| 2 Origin | Ala brief through Buffy, `2026-12-27` |
+| 3 Contract | Rev `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
+| 4 Objective | Sample both machines, keep reports, set cadence and alerts |
+| 5 Authorized roots | `F:/Documents/systems_orchestration_manager`, `projects/systems_orchestration_manager`, `lives/sable/perf-monitor`, `F:/Documents/civilians`, Debian `/proc`, `/sys`, `/srv`, `/var`, `/usr/bin`, `/bin`, `/etc` |
+| 6 Permitted tools | `read`, `list`, `search`, `prove-write`, `write`, `replace`, `hash`, `record`, `run` |
+| 6b Permitted tools | `debian-read`, `debian-run`, `worktree`, `commit`, `push`, `envelope`, `ticket`, `commons`, `gate`, `stream` |
+| 7 Source material | Contract, `AGENTS.md`, Debian `/proc`, Debian logs, Windows readings, incident note |
+| 8 Dependencies | Door binary, keys, Rust compiler, Debian ssh, RCON port `25575`, tick helper |
+| 9 Expected changes | Register, evidence file, sample runner, JSONL samples, tests, branch commit |
+| 10 Acceptance criteria | Two samples, cadence window, alert checks, gate pass, docs |
+| 11 Tests and probes | Door run, signed `debian-run`, compile, bounded window run, prose gate |
+| 12 Evidence requirements | Paths, UTC times, row ids, digests, exact commands, refusal codes |
+| 13 External side effects | Commons rows under `sable`, branch commit and push, zero cost |
+| 14 Human approvals | Ala brief and Buffy answers |
+| 15 Delegation | None |
+| 16 Risks | Debian ssh down, disk tight on `F:`, sample load, password exposure |
+| 17 Completion and refusal | Complete when samples, cadence, alerts, gate and worktree proofs hold. Refusals go on record. |
+
+## Eight: proofs and records
+
+| Check | Result |
+|---|---|
+| Debian sample | Held at `2026-12-27T08:32:52Z`, door `debian-run`, exit `0`. |
+| Windows sample | Held at `2026-12-27T08:31:09Z`, door `run`, exit `0`. |
+| RCON tick query | Held through `debian-rcon-tick.sh`, exit `0`, average `4.6` ms per tick, P99 `9.8` ms. |
+| Debian helper | Digest `45d2823b524eb7afbd57e48e5de7f456e274212ce6357caf62b8403732d03916`. |
+| Clean worktree | Door `worktree` held on `sable/perf-monitor` after cleanup. |
+| Removed old tree | Door `remove-tree` removed `lives/sable/door-commons-row`, `5883` files, listing digest `blake3:67b8bb872b977965aea70adf80a83b90de1e1e1f94f760e3b1c3a3b06e1d6b4d`. |
+| First commons row | Row `27321` at `2026-12-27T08:38:38Z`. |
+| Second commons row | Row `27746` at `2026-12-27T08:51:19Z`. |
+| Third commons row | Row `28035` at `2026-12-27T09:00:28Z`. |
+| First commit | `22e90bfa44cffa519f066e8e0ffb2cbe8f4982c1`, author `Sable <sable@family>`. |
+| Detailed evidence | `projects/systems_orchestration_manager/T-SABLE-0066-evidence.json`. |
+| Next ticket | `T-SABLE-0067`, GitHub issue `182`, for high Debian load. |
+
+## Nine: what is not proven
+
+The cadence runner and alert code have no live run yet.
+The cause of the high Debian load has no proof yet.
+
+Sable opened the next ticket for the high-load work.
+The first prose gate refusal stays on the record in section One.
+
+Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
