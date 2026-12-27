@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/grep -n ads-perfectly-textile-breed /srv/basement-chat/data/tunnel.log|T-BUFFY-0038@debian",
+  "digest": "8dd23bf786bdf11b02d45c3131ac0e2b87aa30836a1ccae358ea45ef2c323cb2",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "50fe5b0d9552b82bbbdb32dff1f913d3ce88e856ec4aea0779caa91f8e08d0ba3b9cc5081a9dca46b79858235e23484e0adc70a3c07c4ee366d609f5d5996400",
+    "fe1897d887dc80955a791a99882ba84896df08f1212b7c794ac3103493f54120f6434229fc844fcf89bc6803fe1168c3578674a86286ef782acab28f8e1db507"
+  ]
+}

@@ -1,0 +1,26 @@
+AT=2026-12-27T19:23:32Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/tail",
+    "-n",
+    "20",
+    "/srv/basement-chat/data/tunnel.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 20 /srv/basement-chat/data/tunnel.log|T-BUFFY-0038@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 253,
+  "refusal": null,
+  "returned_bytes": 2789,
+  "stderr": "",
+  "stdout": "2026-12-27T19:16:32Z INF +-------------------------------------------------------------------------------------+\n2026-12-27T19:16:32Z INF |  COMPONENT         TARGET                     STATUS  DETAILS                       |\n2026-12-27T19:16:32Z INF |  DNS Resolution    region1.v2.argotunnel.com  PASS    DNS Resolved successfully     |\n2026-12-27T19:16:32Z INF |  DNS Resolution    region2.v2.argotunnel.com  PASS    DNS Resolved successfully     |\n2026-12-27T19:16:32Z INF |  UDP Connectivity  region1.v2.argotunnel.com  PASS    QUIC connection successful    |\n2026-12-27T19:16:32Z INF |  UDP Connectivity  region2.v2.argotunnel.com  PASS    QUIC connection successful    |\n2026-12-27T19:16:32Z INF |  TCP Connectivity  region1.v2.argotunnel.com  PASS    HTTP/2 connection successful  |\n2026-12-27T19:16:32Z INF |  TCP Connectivity  region2.v2.argotunnel.com  PASS    HTTP/2 connection successful  |\n2026-12-27T19:16:32Z INF |  Cloudflare API    api.cloudflare.com:443     PASS    API is reachable              |\n2026-12-27T19:16:32Z INF |                                                                                     |\n2026-12-27T19:16:32Z INF |  SUMMARY: Environment is healthy. cloudflared will use 'quic' as primary protocol.  |\n2026-12-27T19:16:32Z INF +-------------------------------------------------------------------------------------+\n2026-12-27T19:16:32Z INF precheck component=\"DNS Resolution\" details=\"DNS Resolved successfully\" run_id=8eac6646-e560-4cfe-8199-3385496852c9 status=pass target=region1.v2.argotunnel.com\n2026-12-27T19:16:32Z INF precheck component=\"DNS Resolution\" details=\"DNS Resolved successfully\" run_id=8eac6646-e560-4cfe-8199-3385496852c9 status=pass target=region2.v2.argotunnel.com\n2026-12-27T19:16:32Z INF precheck component=\"UDP Connectivity\" details=\"QUIC connection successful\" run_id=8eac6646-e560-4cfe-8199-3385496852c9 status=pass target=region1.v2.argotunnel.com\n2026-12-27T19:16:32Z INF precheck component=\"UDP Connectivity\" details=\"QUIC connection successful\" run_id=8eac6646-e560-4cfe-8199-3385496852c9 status=pass target=region2.v2.argotunnel.com\n2026-12-27T19:16:32Z INF precheck component=\"TCP Connectivity\" details=\"HTTP/2 connection successful\" run_id=8eac6646-e560-4cfe-8199-3385496852c9 status=pass target=region1.v2.argotunnel.com\n2026-12-27T19:16:32Z INF precheck component=\"TCP Connectivity\" details=\"HTTP/2 connection successful\" run_id=8eac6646-e560-4cfe-8199-3385496852c9 status=pass target=region2.v2.argotunnel.com\n2026-12-27T19:16:32Z INF precheck component=\"Cloudflare API\" details=\"API is reachable\" run_id=8eac6646-e560-4cfe-8199-3385496852c9 status=pass target=api.cloudflare.com:443\n2026-12-27T19:16:32Z INF precheck complete hard_fail=false run_id=8eac6646-e560-4cfe-8199-3385496852c9 suggested_protocol=quic\n",
+  "stdout_digest": "blake3:bf4d9d3590510e78494f56e71c0ae183f5d19201502ad0e3f56ffec09712272d",
+  "ticket": "T-BUFFY-0038@debian",
+  "total_bytes": 2789,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "8acc0ec9fb17866e16df30e71fb30b70b7310032cd69e6822d3aca26ecc8feaa signed by 2 distinct keys"
+}
