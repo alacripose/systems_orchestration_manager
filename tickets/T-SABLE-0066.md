@@ -126,6 +126,11 @@ Sable folded the answers and the chat incident into this ticket.
 | PWA probe sample `1` | `2026-12-27T11:04:06Z` health HTTP `000`, `8.003` s, timeout `true`. History HTTP `401`, `0.589` s, timeout `false`. |
 | PWA probe sample `2` | `2026-12-27T11:04:20Z` health HTTP `200`, `0.032` s, timeout `false`. History HTTP `401`, `2.998` s, timeout `false`. |
 | PWA probe sample `3` | `2026-12-27T11:04:23Z` health HTTP `200`, `0.031` s, timeout `false`. History HTTP `000`, `8.002` s, timeout `true`. |
+| PWA probe sample `4` | `2026-12-27T11:19:29Z` health HTTP `000`, `8.002` s, timeout `true`. History HTTP `000`, `8.002` s, timeout `true`. |
+| PWA stall snapshot | Sample `4` at `2026-12-27T11:19:29Z` caught a `/health` timeout and took one snapshot. |
+| Snapshot process | Service pid `412368`, `234` threads. Two of the first `12` threads were in D state: `folio_wait_bit_common` and `ext4_block_write_begin`. |
+| Snapshot log tail | Last `8` lines held `429` admission retries. One line said `checkpoint: busy=1` and a reader held the WAL. |
+| Snapshot database | `chat.db` size `74514432`. `chat.db-wal` size `6880432`. `chat.db-shm` size `32768`. |
 | Detailed evidence | `projects/systems_orchestration_manager/T-SABLE-0066-evidence.json`. |
 | Next ticket | `T-SABLE-0067`, GitHub issue `182`, for high Debian load. |
 
@@ -134,11 +139,11 @@ Sable folded the answers and the chat incident into this ticket.
 The cadence runner and alert code have no live run yet.
 The cause of the high Debian load has no proof yet.
 
-The PWA probe shows an intermittent stall in two of three samples.
+The PWA probe shows an intermittent stall in three of four samples.
 One endpoint timed out while the other answered, and the slow endpoint changed between samples.
 The service answered both endpoints in one sample, but one answer was slow.
 
-The probe does not prove the cause of the stall.
+The snapshot caught one stall while both endpoints timed out. The probe does not prove the cause of the stall.
 
 Sable opened the next ticket for the high-load work.
 The first prose gate refusal stays on the record in section One.
