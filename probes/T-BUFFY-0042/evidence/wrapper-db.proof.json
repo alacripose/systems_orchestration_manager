@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/external-family-chat-sandbox/data/chat.db SELECT name,length(token_hash),used_at='' AS unused,expires_at FROM invites;|T-BUFFY-0042@debian",
+  "digest": "c191953829732e83dd21e6acd37049e80f93963c9ef277022b1225f8ec9c5cc3",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "d9fdfcba65bd7924db290b246d6c18ad47af30a766aa993ee3e2e6152aa3c3af00f632908fc34b5e4bf6dd54dc79f57d61c60763cebdb8e0c52d5f04bab2c503",
+    "c8c89ad462d68e973a00110f4105c87c681d0c26bf44e169ed9de0ce16d2ac7f48125995e5edfb6ccc6443357aff014cc98df2acb18f469cc865dffd053d1108"
+  ]
+}

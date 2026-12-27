@@ -1,0 +1,12 @@
+AT=2026-12-27T23:33:17Z REMOTE=/srv/external-family-chat-sandbox/app/hearth-invite DIGEST=blake3:031d7a985711127250db707b8fb7d3695fbedc5821b40ae189a53637b1d6d697 BYTES=566 EXIT=0
+{
+  "after": "blake3:031d7a985711127250db707b8fb7d3695fbedc5821b40ae189a53637b1d6d697",
+  "before": "absent",
+  "bytes": 566,
+  "digest": "blake3:031d7a985711127250db707b8fb7d3695fbedc5821b40ae189a53637b1d6d697",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/app/hearth-invite",
+  "refusal": null,
+  "ticket": "T-BUFFY-0042@debian"
+}

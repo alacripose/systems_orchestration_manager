@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 1215,
+  "digest": "blake3:10bffbc97e66c8086ee0fae8f8dfc002d52252ad8afea9e981d974d65a6aad02",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\make-commons-key.mjs",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\make-commons-key.mjs|blake3:10bffbc97e66c8086ee0fae8f8dfc002d52252ad8afea9e981d974d65a6aad02|T-BUFFY-0042 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "probes\\T-BUFFY-0042\\evidence\\42-commons-key.write-proof.json",
+    "signers": 2,
+    "verified": "82af74db1ed0e842ec15ef59fcf5a7218f50ea08758ac221f011f7eff795f86a signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0042 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

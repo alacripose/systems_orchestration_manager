@@ -1,0 +1,27 @@
+AT=2026-12-27T23:33:19Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/chown",
+    "hearth:hearth",
+    "/srv/external-family-chat-sandbox/app/hearth_posix.cpp",
+    "/srv/external-family-chat-sandbox/app/hearth-invite",
+    "/srv/external-family-chat-sandbox/app/make-commons-key.mjs"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/chown hearth:hearth /srv/external-family-chat-sandbox/app/hearth_posix.cpp /srv/external-family-chat-sandbox/app/hearth-invite /srv/external-family-chat-sandbox/app/make-commons-key.mjs|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 295,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "22b8c76f622147423000d322f488bff137d365eefa35467e0bdeeb2797c2ee24 signed by 2 distinct keys"
+}

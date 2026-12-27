@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0042.md|blake3:530295c8469b1599e78d19a0aef23842757ed8cd87f59bb0255b8514c9d427da|T-BUFFY-0042 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "afc30c6effcd4a662505a3936560d1dcc2beb2877751bb0af353f62643c3e86a",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "d6beae0becb8136a9d027b1a48ba17e42dc268f4f659cc96f79d419363a0869c89e85d85d71d7ab5bf53b71ed580f676400ebeded594f6df267b1648d091a004",
+    "f8ef260d571393bbd6028b0067fccb32c1e254374fbd3154a94d20d6b5d42aa63f464c1680881b3b065bbc068bc0e43a78a63571ee6f6b15996c2eba0f704c04"
+  ]
+}

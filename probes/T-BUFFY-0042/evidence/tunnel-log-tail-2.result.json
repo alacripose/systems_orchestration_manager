@@ -1,0 +1,26 @@
+AT=2026-12-27T23:35:57Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/tail",
+    "-n",
+    "15",
+    "/srv/external-family-chat-sandbox/logs/tunnel.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 15 /srv/external-family-chat-sandbox/logs/tunnel.log|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 217,
+  "refusal": null,
+  "returned_bytes": 1992,
+  "stderr": "",
+  "stdout": "2026-12-27T23:35:56Z INF Version 2026.11.2 (Checksum 56f13335143ec0e22772963290683a84a04114a35ec64cbc794a4d39ff9bb8cf)\n2026-12-27T23:35:56Z INF GOOS: linux, GOVersion: go1.27.4, GoArch: amd64\n2026-12-27T23:35:56Z INF Settings: map[ha-connections:1 no-autoupdate:true no-tls-verify:true url:https://127.0.0.1:8444]\n2026-12-27T23:35:56Z INF Generated Connector ID: d2710cbd-f77e-47f5-8b53-311b1582c5d4\n2026-12-27T23:35:56Z INF Initial protocol quic\n2026-12-27T23:35:56Z INF ICMP proxy will use 192.168.0.15 as source for IPv4\n2026-12-27T23:35:56Z INF ICMP proxy will use fe80::c665:16ff:fe31:6577 in zone enp46s0 as source for IPv6\n2026-12-27T23:35:56Z WRN The user running cloudflared process has a GID (group ID) that is not within ping_group_range. You might need to add that user to a group within that range, or instead update the range to encompass a group the user is already in by modifying /proc/sys/net/ipv4/ping_group_range. Otherwise cloudflared will not be able to ping this network error=\"Group ID 988 is not between ping group 1 to 0\"\n2026-12-27T23:35:56Z WRN ICMP proxy feature is disabled error=\"cannot create ICMPv4 proxy: Group ID 988 is not between ping group 1 to 0 nor ICMPv6 proxy: socket: permission denied\"\n2026/12/27 16:35:56 failed to sufficiently increase receive buffer size (was: 208 kiB, wanted: 7168 kiB, got: 416 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details.\n2026-12-27T23:35:56Z INF ICMP proxy will use 192.168.0.15 as source for IPv4\n2026-12-27T23:35:56Z INF ICMP proxy will use fe80::c665:16ff:fe31:6577 in zone enp46s0 as source for IPv6\n2026-12-27T23:35:56Z INF Starting metrics server on 127.0.0.1:20242/metrics\n2026-12-27T23:35:56Z INF Tunnel connection curve preferences: [X25519MLKEM768 CurveID(65074) CurveP256] connIndex=0 event=0 ip=198.41.192.37\n2026-12-27T23:35:56Z INF Registered tunnel connection connIndex=0 connection=e4b331d0-36b3-4161-a88b-43054f68f4d7 event=0 ip=198.41.192.37 location=den03 protocol=quic\n",
+  "stdout_digest": "blake3:713a119ad62271ef6c4db8516c5700432ea773c1af25daaae416e9cff6fe661b",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 1992,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "059c928a4ad4c59f2441c5e7b2893d492bdfd5d1eca415a6901d8de8fd3edf2f signed by 2 distinct keys"
+}
