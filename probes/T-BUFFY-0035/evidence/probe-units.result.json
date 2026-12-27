@@ -1,0 +1,27 @@
+AT=2026-12-27T16:52:27Z EXIT=0
+{
+  "argv": [
+    "/bin/systemctl",
+    "list-units",
+    "--type=service",
+    "--state=running",
+    "--no-pager"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/systemctl list-units --type=service --state=running --no-pager|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 598,
+  "refusal": null,
+  "returned_bytes": 4250,
+  "stderr": "",
+  "stdout": "  UNIT                               LOAD   ACTIVE SUB     DESCRIPTION\n  avahi-daemon.service               loaded active running Avahi mDNS/DNS-SD Stack\n  basement-name.service              loaded active running Publish basement.local for the basement-chat certificate name\n  basement-partner.service           loaded active running Basement Chat partner runner on Debian (own account, model, memory and voice)\n  bluetooth.service                  loaded active running Bluetooth service\n  chrony.service                     loaded active running chrony, an NTP client/server\n  cua-display.service                loaded active running CUA headless Xvfb display and LXQt desktop\n  cua-driver.service                 loaded active running CUA System-1 driver wire surface\n  cua-loop.service                   loaded active running CUA driver loop (M6: ingest, speech, body acts, chat and tool surface)\n  cua-observer.service               loaded active running Read-only web observer for the visible console and the resident agent\n  cua-peer.service                   loaded active running The second CUA driver (cua-peer-0002), answering wishes by its own bounds\n  dbus.service                       loaded active running D-Bus System Message Bus\n  getty@tty1.service                 loaded active running Getty on tty1\n  minecraft-26.4.service             loaded active running Minecraft 26.4 + Fabric ensouled - Marlowe and Oriel's world body (Basement Chat civilians)\n  mongod.service                     loaded active running MongoDB Database Server\n  NetworkManager.service             loaded active running Network Manager\n  nvidia-persistenced.service        loaded active running NVIDIA Persistence Daemon\n  ollama.service                     loaded active running Ollama Service\n  polkit.service                     loaded active running Authorization Manager\n  popit-basement-chat-tunnel.service loaded active running Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443)\n  popit-basement-chat.service        loaded active running basement-chat (Debian host, OpenSSL) — the working service\n  popit-desk.service                 loaded active running Popit dialin desk (toast.py) on the Debian host\n  popit-desktop-link.service         loaded active running Desktop link watch (loopback reverse tunnel from the owner's Windows machine)\n  popit-driver.service               loaded active running Popit CUA driver on the family's secure TLS surface (ed25519 + blake3)\n  secure-shell-axis.service          loaded active running Secure Shell axis shell (CUA node driver authority)\n  secure-shell-game-store.service    loaded active running Secure Shell game-learning store worker (receipted heartbeat and plan inbox)\n  smartmontools.service              loaded active running Self Monitoring and Reporting Technology (SMART) Daemon\n  ssh.service                        loaded active running OpenBSD Secure Shell server\n  switcheroo-control.service         loaded active running Switcheroo Control Proxy service\n  systemd-journald.service           loaded active running Journal Service\n  systemd-logind.service             loaded active running User Login Management\n  systemd-networkd.service           loaded active running Network Configuration\n  systemd-udevd.service              loaded active running Rule-based Manager for Device Events and Files\n  thermal-monitor.service            loaded active running Thermal and GPU fan monitor for the Debian HP Pavilion 690-00xx\n  upower.service                     loaded active running Daemon for power management\n  user@0.service                     loaded active running User Manager for UID 0\n  user@1000.service                  loaded active running User Manager for UID 1000\n  wpa_supplicant.service             loaded active running WPA supplicant\n  x0vncserver.service                loaded active running TigerVNC scraping server for the live :0 desktop (loopback; reach it through the SSH tunnel)\n\nLegend: LOAD   → Reflects whether the unit definition was properly loaded.\n        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.\n        SUB    → The low-level unit activation state, values depend on unit type.\n\n38 loaded units listed.\n",
+  "stdout_digest": "blake3:0725325419d2536a35bcbfe8a32894a11b4116419b95fba0deed5ec23e06b371",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 4250,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c733a13b3a7452e79aceafe8f42581c44092228f6cde497fbb00387acbad9e59 signed by 2 distinct keys"
+}

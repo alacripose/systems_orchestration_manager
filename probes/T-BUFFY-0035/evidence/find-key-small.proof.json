@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/find /srv/basement-chat /home/alacrity/buffy-duty /home/alacrity/.basement-proof /root /etc -maxdepth 3 -name buffy_route_ed25519 -print|T-BUFFY-0035@debian",
+  "digest": "d82620c271138cc5ece36b5acd4977a24e4afb90acfe141e0edcfd39a78878fc",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b26088bed2120eac6e86cdbba9c35d703a4c1c32a4b77c78404ef113976cc63eb6d00bdca647545ae23a47e3608ea02c0667440acf6c737537fc6ea3fbc81406",
+    "e95e54e8b805d406782420c72a968e8361da0a27ca8bfca5cc03f56ca6be0124690ff3bc4fb4c5f2cfa75b4e7cb7af4375d975985f4ad6b0ce85a61a02172a09"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/journalctl -u popit-desktop-link -n 10 --no-pager|T-BUFFY-0035@debian",
+  "digest": "93812f3f30ec9b57bf3f7aedf60cdb509c2cbb1ff80558988279414677716ed6",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "9cc9585c361744b69564932bc49155c0823d3aca34ec52febd63c79ac3b2fe18113d3bef27c9c5badf579ab29d0c7e4261c0d1692c10c9470bb3b1891954c803",
+    "0b1ef36dd6f697620eb2b81eaf67fae6c62f5e6c58acdee396b4682eb4b5e79c2b6adc6fba4fb0215db09d95fc00e25b47e3e3ccf0fd3f9f3af930039ecd4306"
+  ]
+}

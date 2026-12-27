@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/find /srv /home/alacrity /etc /root /opt /usr/local -maxdepth 4 -name *buffy*|T-BUFFY-0035@debian",
+  "digest": "c07085db915698d2ebd498f3f22a097bdc206660136bb5486ff09244b1a1bcb5",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "cb258ca875a5110a19a9996d50883e5a3b33df9d2f05ed0f0c633d8fd5c9ebed9a1da8b017629f51ca8ac395842f93db7d06cc9d5c06dacad59f44c10d259509",
+    "b62980b31271891b4e25f2e5a423bbb7b0f3af9f3e7a4b9d3cda3119f17944be2b7901f63dd9a9a07fb4116f3ce20c11e05dfc3efa9fccbb18203b9855796c00"
+  ]
+}

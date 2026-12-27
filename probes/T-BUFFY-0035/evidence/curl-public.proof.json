@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sS -m 15 -o /dev/null -w %{http_code} https://calculated-connection-ideal-spent.trycloudflare.com/health|T-BUFFY-0035@debian",
+  "digest": "143cb61d720c1446e068123826e38014885bd43c19ae31e04c416e307e44dbd2",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "ae19c78b7e2ed2ee77bdb7885f69d262689bfc7e5faa051a267c2003042657b1c411f683d468db324d04d9bd56b273555646e638aded927c922c1e959af31d05",
+    "29260bec97549c49c2faab06ce847010e7736bba11d7f02c73148333e7d44b868ee52ca64b5e98bfa0836e20deca93429eb6d7455a8aa7afd790c97d2f911401"
+  ]
+}

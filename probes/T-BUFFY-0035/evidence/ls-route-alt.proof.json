@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /route /srv/route /var/lib/route /opt/route /home/alacrity/route /srv/basement-chat/route|T-BUFFY-0035@debian",
+  "digest": "1e97877ccc6a89ef3e00063bd505d232cca31ed41c40fc0ef3f656159fc62c19",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b58b07292504f89ba5de493bb1776bf36b7bf6c3b6d001ed500c2b06cf37947f6bab8ed25820de14c278fcdf40ff7981229c5bb50eba992855daf95490384a02",
+    "3558485a24a6f942412fcad2c09bea7c3972c65af9d110119b5eefdbfe8fb0396df8966fd9d208192835b506240796ad6f5cf4cb1ee20157de9a1d2c91e46a00"
+  ]
+}

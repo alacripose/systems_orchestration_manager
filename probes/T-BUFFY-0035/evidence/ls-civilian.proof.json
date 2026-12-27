@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /home/alacrity/civilian-restore /home/alacrity/cua-devkit|T-BUFFY-0035@debian",
+  "digest": "c859b065c3a97b62ac934c783db38116550c2bc278021cb67a4b74412e88478c",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "0684a8e04b3e394c9f9206da3707dfd97825c7dc2db019d4a1c4d18a35e2a7867b60b1effd1eac9112be581c5ecbfd7f5c943c49becf6f54c9e270684539c80c",
+    "bcf8fd1053f983a97bd08c3e7ca103c04bf9d374d4b5a0c0d06631b20513c8a4c9b27b24bc5ca55c90ad80ddd677dfceb974a1b18afaa6bba8deff19d0b8cb06"
+  ]
+}
