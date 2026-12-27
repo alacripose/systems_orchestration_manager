@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 30 /srv/basement-chat/data/tunnel.log|T-BUFFY-0038@debian",
+  "digest": "6a868360adc9aa4e462b7ebf6c989cc6bf66a85a6ebdd02d13e92604cc192414",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "cfe980426a805dfc1b98b887b075255872d40259132c2541dd6a748fde52d1f909c6edc5db41650351937bebeca73620801c48bbaa25ea4071d390c06f50b008",
+    "f7c89943be90b0afebe9ba1d3ccd4695609cb59b1bb5ae11be169df6ba4559aab062a92556d487b209b96d3a5dc2f897690cf82de3c48f158e26e9cf51fc3701"
+  ]
+}
