@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sk -m 10 -o /dev/null -w %{http_code} https://127.0.0.1:8443/|T-BUFFY-0038@debian",
+  "digest": "94ebd63537b91f137a5bf6c1524be14e78097bb276ff88169c46137015c6cb17",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "82147f11d2fd949afa23903c315554be36da4f5fbd5d3f89be25a4a55b57a828ea9cac697ec3bac2277d59c14bd110f62624345da939ab7f7069ffd253c52c0b",
+    "00752d15380485a22c158754e2d3b39b9b46ee31af483c474b88db5e11756806d78c716627f0398a1d5454f7f62b6f962b90484deb2d3efc6d88a10f2c3ef907"
+  ]
+}

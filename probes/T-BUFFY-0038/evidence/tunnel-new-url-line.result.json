@@ -1,0 +1,26 @@
+AT=2026-12-27T19:23:31Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/grep",
+    "-n",
+    "ads-perfectly-textile-breed",
+    "/srv/basement-chat/data/tunnel.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/grep -n ads-perfectly-textile-breed /srv/basement-chat/data/tunnel.log|T-BUFFY-0038@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 829,
+  "refusal": null,
+  "returned_bytes": 124,
+  "stderr": "",
+  "stdout": "244:2026-12-27T19:16:26Z INF |  https://ads-perfectly-textile-breed.trycloudflare.com                                     |\n",
+  "stdout_digest": "blake3:121399a10beb24d86289a6f6e8e74e3281f526ac515eeef548d8b56e47d81993",
+  "ticket": "T-BUFFY-0038@debian",
+  "total_bytes": 124,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "8dd23bf786bdf11b02d45c3131ac0e2b87aa30836a1ccae358ea45ef2c323cb2 signed by 2 distinct keys"
+}

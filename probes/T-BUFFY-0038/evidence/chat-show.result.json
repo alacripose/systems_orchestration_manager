@@ -1,0 +1,26 @@
+AT=2026-12-27T19:22:00Z EXIT=0
+{
+  "argv": [
+    "/bin/systemctl",
+    "show",
+    "popit-basement-chat.service",
+    "--property=ActiveState,SubState,UnitFileState,MainPID,ExecMainStartTimestamp,Result,NRestarts"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/systemctl show popit-basement-chat.service --property=ActiveState,SubState,UnitFileState,MainPID,ExecMainStartTimestamp,Result,NRestarts|T-BUFFY-0038@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 600,
+  "refusal": null,
+  "returned_bytes": 151,
+  "stderr": "",
+  "stdout": "MainPID=412368\nResult=success\nNRestarts=0\nExecMainStartTimestamp=Sun 2026-12-27 02:24:26 MST\nActiveState=active\nSubState=running\nUnitFileState=enabled\n",
+  "stdout_digest": "blake3:36a293e35edf207981e280268f6e1531ccb38864071090d5ea72a7078435fc53",
+  "ticket": "T-BUFFY-0038@debian",
+  "total_bytes": 151,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "57a782bd5176448b7a505a9fd26d4286f9bc0fe3508fd1ac97b2af278723f5d2 signed by 2 distinct keys"
+}
