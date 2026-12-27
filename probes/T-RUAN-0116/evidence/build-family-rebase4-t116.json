@@ -1,0 +1,14 @@
+{
+  "declared": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd",
+  "exit": 0,
+  "held": true,
+  "program": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd",
+  "refusal": null,
+  "resolved_program": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd",
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -1,0 +1,9 @@
+{
+  "detail": "scope-out: F:\\get is outside the office root and every declared project",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "run-script-arg-outside-office",
+  "returned_bytes": 71,
+  "total_bytes": 71,
+  "truncated": false
+}

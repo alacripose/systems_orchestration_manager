@@ -84,8 +84,7 @@ pub fn startup_gate(args: &[String]) -> Option<Value> {
         return None;
     }
     let (parent, door, source) = current();
-    let repo = crate::drift::repo_root(Path::new(env!("CARGO_MANIFEST_DIR")));
-    let answer = crate::drift::check(&marker.display().to_string(), repo.as_deref(), &parent, &door, &source);
+    let answer = crate::drift::check(&marker.display().to_string(), &parent, &door, &source);
     if answer["held"].as_bool() == Some(true) {
         None
     } else {

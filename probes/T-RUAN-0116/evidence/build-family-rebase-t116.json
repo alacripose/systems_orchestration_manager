@@ -1,0 +1,5 @@
+{
+  "detail": "ticket-does-not-name-the-project: F:\\agent_god_build\\targets\\office is under agent_god_build, and the ticket names Some(\"systems_orchestration_manager\")",
+  "held": false,
+  "refusal": "run-script-arg-outside-office"
+}

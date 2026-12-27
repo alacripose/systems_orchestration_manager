@@ -1,0 +1,13 @@
+{
+  "after_digest": "blake3:460f344e06f9b27444ddb63bcc613de835cfac9064248247c421e9497ac89db3",
+  "before_digest": "blake3:18d03f9eda8a2ef3a051b7516d2e37a3a8a8b8be68537b1b77094fa8605d6d81",
+  "count": 14,
+  "held": true,
+  "measured_runtime_file": "F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd",
+  "new_digest": "blake3:7050e6ad457176b9fbf011ac06815778c8885a67b9ea9239bcedc25d780f897e",
+  "old_digest": "blake3:c63bdf7f415160182fbb69b54169424f463ace8eddfdd55e1924dd76dd399e99",
+  "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/scope/programs.json",
+  "row": "build-family",
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-26T23:59:33Z"
+}

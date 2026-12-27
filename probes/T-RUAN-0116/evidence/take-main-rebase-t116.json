@@ -1,0 +1,41 @@
+{
+  "act": {
+    "after_digest": "blake3:3d72c616f5a4fc6b61b09a9ba48d26392d5028305a324c054edde04802c5d819",
+    "auditpol_arm": true,
+    "auditpol_category_flag": true,
+    "before_digest": "blake3:9ca1b4a2767f9b3db9b104b7f3e7898a17728e51f63b6929e9dbcb82b768930a",
+    "bytes": 215696,
+    "helper_restored": true,
+    "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/act.rs"
+  },
+  "build_env_removed": true,
+  "files_reset": [
+    "orchestration-devkit/Cargo.lock",
+    "orchestration-devkit/Cargo.toml",
+    "orchestration-devkit/README.md",
+    "orchestration-devkit/build-family.cmd",
+    "orchestration-devkit/routes.json",
+    "orchestration-devkit/scope/programs.json",
+    "orchestration-devkit/src/act.rs",
+    "orchestration-devkit/src/drift.rs",
+    "orchestration-devkit/src/main.rs",
+    "orchestration-devkit/src/marker.rs",
+    "orchestration-devkit/src/mcp.rs",
+    "orchestration-devkit/src/ratchet.rs",
+    "orchestration-devkit/src/routes.rs",
+    "orchestration-devkit/src/suite.rs",
+    "orchestration-devkit/src/verbs.rs"
+  ],
+  "held": true,
+  "method": "checkout origin/main door files, then apply T-RUAN-0116 read arm and four program rows on top",
+  "programs": {
+    "after_digest": "blake3:18d03f9eda8a2ef3a051b7516d2e37a3a8a8b8be68537b1b77094fa8605d6d81",
+    "before_digest": "blake3:a58346d7786112b63bc77ba76af358a263bd614c57dab6c78aae925c7aee039a",
+    "count_after": 14,
+    "count_before": 10,
+    "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/scope/programs.json"
+  },
+  "status_after": "M  orchestration-devkit/Cargo.lock\nM  orchestration-devkit/Cargo.toml\nM  orchestration-devkit/README.md\nM  orchestration-devkit/build-family.cmd\nM  orchestration-devkit/routes.json\n D orchestration-devkit/scope/build-env.json\nMM orchestration-devkit/scope/programs.json\nMM orchestration-devkit/src/act.rs\nM  orchestration-devkit/src/drift.rs\nM  orchestration-devkit/src/main.rs\nM  orchestration-devkit/src/marker.rs\nM  orchestration-devkit/src/mcp.rs\nM  orchestration-devkit/src/ratchet.rs\nM  orchestration-devkit/src/routes.rs\nM  orchestration-devkit/src/suite.rs\nM  orchestration-devkit/src/verbs.rs\n",
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-26T23:53:33Z"
+}

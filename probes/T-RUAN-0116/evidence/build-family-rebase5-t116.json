@@ -1,0 +1,9 @@
+{
+  "detail": "program-digest-mismatch: F:/Documents/systems_orchestration_manager/orchestration-devkit/build-family.cmd declares blake3:c63bdf7f415160182fbb69b54169424f463ace8eddfdd55e1924dd76dd399e99 but measures blake3:7050e6ad457176b9fbf011ac06815778c8885a67b9ea9239bcedc25d780f897e; run program-refresh with a ticket and proof",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "program-digest-mismatch",
+  "returned_bytes": 316,
+  "total_bytes": 316,
+  "truncated": false
+}

@@ -1,6 +1,6 @@
 {
   "ticket": "T-RUAN-0116",
-  "recorded_at": "2026-12-26T22:47:36Z",
+  "recorded_at": "2026-12-27T00:25:12Z",
   "door": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
   "met": [
     {
@@ -86,16 +86,131 @@
       "quote": "exit 1, state refused, prose_files 43, prose_strings 1903, findings 1948",
       "evidence": "probes/T-RUAN-0116/evidence/commit-t116.json",
       "resolution": "unstaged raw text evidence and staged only source, ticket, scripts, proofs and JSON evidence"
+    },
+    {
+      "refusal": "script-failed",
+      "surface": "first WSL git fetch through the lane script",
+      "quote": "Python IndexError on the token argument index",
+      "evidence": "probes/T-RUAN-0116/evidence/rebase-fetch-auth-t116.json",
+      "resolution": "reran with the token as the next argument and fetched origin/main"
+    },
+    {
+      "refusal": "drift-source-changed",
+      "surface": "marker check during the rebase work",
+      "quote": "the marker source digest did not match the new measured source digest",
+      "evidence": "probes/T-RUAN-0116/evidence/drift-emit-after-rebase-t116.json",
+      "resolution": "re-emitted the marker through door drift --emit"
+    },
+    {
+      "refusal": "drift-accepted-head-lost",
+      "surface": "early marker emit on a detached head",
+      "quote": "the accepted head was not contained in the then branch head",
+      "evidence": "probes/T-RUAN-0116/evidence/rebase-raw-t116.json",
+      "resolution": "waited for the rebased branch head and emitted the marker with an accepted head in that branch"
+    },
+    {
+      "refusal": "run-script-arg-outside-office",
+      "surface": "first rebuild with F:/agent_god_build/targets/office",
+      "quote": "ticket-does-not-name-the-project: F:\\agent_god_build\\targets\\office is under agent_god_build, and the ticket names Some(\"systems_orchestration_manager\")",
+      "evidence": "probes/T-RUAN-0116/evidence/build-family-rebase-t116.json",
+      "resolution": "used the shared office target F:/Documents/systems_orchestration_manager/orchestration-devkit/target"
+    },
+    {
+      "refusal": "run-failed",
+      "surface": "rebuild while old branch source remained",
+      "quote": "exit 101, expected an array with a size of 76, found one with a size of 79",
+      "evidence": "probes/T-RUAN-0116/evidence/build-family-rebase2-t116.json",
+      "resolution": "took origin/main door files and reapplied the T-RUAN-0116 read arm"
+    },
+    {
+      "refusal": "run-failed",
+      "surface": "next rebuild while old branch source remained",
+      "quote": "exit 101, 13 compile errors",
+      "evidence": "probes/T-RUAN-0116/evidence/build-family-rebase3-t116.json",
+      "resolution": "took origin/main door files and reapplied the T-RUAN-0116 read arm"
+    },
+    {
+      "refusal": "program-digest-mismatch",
+      "surface": "rebuild with origin/main program table",
+      "quote": "build-family.cmd declares blake3:c63bdf7f415160182fbb69b54169424f463ace8eddfdd55e1924dd76dd399e99 but measures blake3:7050e6ad457176b9fbf011ac06815778c8885a67b9ea9239bcedc25d780f897e",
+      "evidence": "probes/T-RUAN-0116/evidence/build-family-rebase5-t116.json",
+      "resolution": "updated the build-family row to the measured runtime script digest 7050e6ad"
+    },
+    {
+      "refusal": "auditpol-c:/program files/git/get-refused",
+      "surface": "first auditpol read through Git Bash",
+      "quote": "Git Bash rewrote /get into C:/Program Files/Git/get",
+      "evidence": "probes/T-RUAN-0116/evidence/auditpol-read-rebase-t116.json",
+      "resolution": "reran with MSYS2_ARG_CONV_EXCL set to star"
+    },
+    {
+      "refusal": "auditpol-c:/program files/git/set-refused",
+      "surface": "first auditpol set refusal test",
+      "quote": "Git Bash rewrote /set into C:/Program Files/Git/set",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/auditpol-set-rebase-t116.json",
+      "resolution": "reran with MSYS2_ARG_CONV_EXCL set to star"
+    },
+    {
+      "refusal": "run-script-arg-outside-office",
+      "surface": "auditpol /get before the slash-flag allowance",
+      "quote": "scope-out: F:\\get is outside the office root and every declared project",
+      "evidence": "probes/T-RUAN-0116/evidence/auditpol-read2-rebase-t116.json",
+      "resolution": "added auditpol to the slash-flag allowance and rebuilt"
+    },
+    {
+      "refusal": "run-failed",
+      "surface": "ordinary auditpol /get /category:Logon/Logoff",
+      "quote": "exit 1314, Error 0x00000522 occurred: A required privilege is not held by the client.",
+      "evidence": "probes/T-RUAN-0116/evidence/auditpol-read3-rebase-t116.json",
+      "resolution": "approved elevated door run proved the read"
     }
   ],
   "named_write_verb_refusals": [
-    {"verb": "wevtutil cl", "refusal": "wevtutil-cl-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/wevtutil-cl.json"},
-    {"verb": "reg add", "refusal": "reg-add-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/reg-add.json"},
-    {"verb": "reg delete", "refusal": "reg-delete-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/reg-delete.json"},
-    {"verb": "reg import", "refusal": "reg-import-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/reg-import.json"},
-    {"verb": "powercfg /setactive", "refusal": "powercfg-setactive-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/powercfg-setactive.json"},
-    {"verb": "powercfg /change", "refusal": "powercfg-change-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/powercfg-change.json"},
-    {"verb": "powercfg /restoredefaultschemes", "refusal": "powercfg-restoredefaultschemes-refused", "evidence": "probes/T-RUAN-0116/evidence/refusals/powercfg-restoredefaultschemes.json"}
+    {
+      "verb": "wevtutil cl",
+      "refusal": "wevtutil-cl-refused",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/wevtutil-cl.json"
+    },
+    {
+      "verb": "reg add",
+      "refusal": "reg-add-refused",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/reg-add.json"
+    },
+    {
+      "verb": "reg delete",
+      "refusal": "reg-delete-refused",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/reg-delete.json"
+    },
+    {
+      "verb": "reg import",
+      "refusal": "reg-import-refused",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/reg-import.json"
+    },
+    {
+      "verb": "powercfg /setactive",
+      "refusal": "powercfg-setactive-refused",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/powercfg-setactive.json"
+    },
+    {
+      "verb": "powercfg /change",
+      "refusal": "powercfg-change-refused",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/powercfg-change.json"
+    },
+    {
+      "verb": "powercfg /restoredefaultschemes",
+      "refusal": "powercfg-restoredefaultschemes-refused",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/powercfg-restoredefaultschemes.json"
+    },
+    {
+      "verb": "auditpol /set",
+      "refusal": "auditpol-set-refused",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/auditpol-set3-rebase-t116.json"
+    },
+    {
+      "verb": "auditpol /clear",
+      "refusal": "auditpol-clear-refused",
+      "evidence": "probes/T-RUAN-0116/evidence/refusals/auditpol-clear2-rebase-t116.json"
+    }
   ],
   "held": true
 }

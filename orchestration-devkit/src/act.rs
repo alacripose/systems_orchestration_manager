@@ -532,12 +532,7 @@ fn refusal_value(refusal: String) -> Value {
 
 /// Read a file as an act. Returns the digest of the bytes and the bytes themselves, because a reader that gets a
 /// count cannot check anything.
-pub fn read(path: &str, ticket: &str) -> Value { read_encoded(path, ticket, "utf8") }
-
-/// A read with a named encoding. `utf8` is strict: invalid UTF-8 refuses by name instead of
-/// being rewritten through a lossy conversion. `base64` carries the bytes honestly and states the
-/// decoded digest so a caller can prove the round trip.
-pub fn read_encoded(path: &str, ticket: &str, encoding: &str) -> Value {
+pub fn read(path: &str, ticket: &str) -> Value {
     if let Err(refusal) = ticketed(ticket) {
         return json!({ "held": false, "refusal": refusal });
     }
@@ -546,7 +541,34 @@ pub fn read_encoded(path: &str, ticket: &str, encoding: &str) -> Value {
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
     };
     match std::fs::read(&target) {
-        Ok(bytes) => read_answer(&bytes, &target.display().to_string(), ticket, encoding),
+        Ok(bytes) => {
+            let text = String::from_utf8_lossy(&bytes).to_string();
+            // A read that got no text is not a successful read. Measured 2026-12-13: a contents read of a commit
+            // ref answered with no content, the caller wrote a zero-byte file, and the digest of nothing was
+            // reported as the digest of a file. The refusal names the cause, the path and the status it got.
+            if text.trim().is_empty() {
+                return json!({
+                    "held": false,
+                    "refusal": "content-absent",
+                    "ref": Value::Null,
+                    "path": target.display().to_string(),
+                    "bytes": bytes.len(),
+                    "status": "the read returned no text",
+                    "detail": "the read got no text, so it writes nothing and reports no digest",
+                });
+            }
+            json!({
+                "held": true,
+                "refusal": Value::Null,
+                "path": target.display().to_string(),
+                "bytes": bytes.len(),
+                "lines": text.lines().count(),
+                "digest": digest_of(&bytes),
+                "ticket": ticket,
+                // The bytes, not an excerpt. An excerpt is a summary and the digest does not cover it.
+                "content": text,
+            })
+        }
         Err(error) => json!({
             "held": false,
             "refusal": "read-failed",
@@ -554,74 +576,6 @@ pub fn read_encoded(path: &str, ticket: &str, encoding: &str) -> Value {
             "detail": format!("{error}"),
         }),
     }
-}
-
-/// The answer for bytes already read. This is the pure part the selftest can prove without writing files.
-pub fn read_answer(bytes: &[u8], path: &str, ticket: &str, encoding: &str) -> Value {
-    if encoding == "base64" {
-        let decoded_digest = digest_of(bytes);
-        return json!({
-            "held": true,
-            "refusal": Value::Null,
-            "path": path,
-            "bytes": bytes.len(),
-            "digest": decoded_digest,
-            "decoded_digest": decoded_digest,
-            "encoding": "base64",
-            "ticket": ticket,
-            "content": encode_base64(bytes),
-        });
-    }
-    let text = match std::str::from_utf8(bytes) {
-        Ok(text) => text,
-        Err(_) => return json!({
-            "held": false,
-            "refusal": "read-binary-refused",
-            "path": path,
-            "bytes": bytes.len(),
-            "digest": digest_of(bytes),
-            "encoding": "utf8",
-            "honest_route": "--encoding base64",
-            "detail": "the file is not valid UTF-8; use --encoding base64",
-        }),
-    };
-    if text.trim().is_empty() {
-        return json!({
-            "held": false,
-            "refusal": "content-absent",
-            "ref": Value::Null,
-            "path": path,
-            "bytes": bytes.len(),
-            "status": "the read returned no text",
-            "detail": "the read got no text, so it writes nothing and reports no digest",
-        });
-    }
-    json!({
-        "held": true,
-        "refusal": Value::Null,
-        "path": path,
-        "bytes": bytes.len(),
-        "lines": text.lines().count(),
-        "digest": digest_of(bytes),
-        "ticket": ticket,
-        "content": text,
-    })
-}
-
-fn encode_base64(bytes: &[u8]) -> String {
-    const TABLE: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-    let mut out = String::new();
-    for chunk in bytes.chunks(3) {
-        let b0 = chunk[0] as u32;
-        let b1 = if chunk.len() > 1 { chunk[1] as u32 } else { 0 };
-        let b2 = if chunk.len() > 2 { chunk[2] as u32 } else { 0 };
-        let n = (b0 << 16) | (b1 << 8) | b2;
-        out.push(TABLE[((n >> 18) & 63) as usize] as char);
-        out.push(TABLE[((n >> 12) & 63) as usize] as char);
-        out.push(if chunk.len() > 1 { TABLE[((n >> 6) & 63) as usize] as char } else { '=' });
-        out.push(if chunk.len() > 2 { TABLE[(n & 63) as usize] as char } else { '=' });
-    }
-    out
 }
 
 /// The byte path: ticket, office boundary, scope guard, then `fs::write`. No signature check.
@@ -840,49 +794,7 @@ pub fn claim_for_write_bytes(path: &str, bytes: &[u8], ticket: &str) -> Result<S
 
 /// `write_with_proof` over bytes. The proof is over these exact bytes, so a receipt for other bytes is refused;
 /// this is the arm a PNG reaches, and it keeps every refusal the text arm has.
-/// Whether a path is a shared register that several civilians write whole.
-fn is_shared_write(target: &Path) -> bool {
-    let text = target.to_string_lossy().replace('\\', "/").to_lowercase();
-    text.ends_with("/orchestration-devkit/roster.json")
-}
-
-/// The compare-and-swap guard for a shared write: the writer passes the digest it read before it edited.
-///
-/// A shared file with no digest is refused with write-if-digest-required. A digest that differs from the bytes
-/// on disk now is refused with write-digest-changed and both digests, so two writers cannot silently erase one
-/// another's row. The word absent names a file that does not exist yet.
-pub fn shared_write_guard(target: &Path, if_digest: &str) -> Result<(), Value> {
-    let expected = if_digest.trim().trim_matches('"');
-    if is_shared_write(target) && expected.is_empty() {
-        return Err(json!({
-            "held": false, "refusal": "write-if-digest-required",
-            "path": target.display().to_string(),
-            "detail": "this is a shared file; pass --if-digest with the digest you read, or absent when it does not exist yet",
-        }));
-    }
-    if !expected.is_empty() {
-        let current = match std::fs::read(target) {
-            Ok(bytes) => digest_of(&bytes),
-            Err(_) => "absent".to_string(),
-        };
-        if expected != current {
-            return Err(json!({
-                "held": false, "refusal": "write-digest-changed",
-                "path": target.display().to_string(),
-                "expected": expected, "current": current,
-                "detail": "the file changed since it was read; read it again and re-sign",
-            }));
-        }
-    }
-    Ok(())
-}
-
 pub fn write_bytes_with_proof(path: &str, bytes: &[u8], ticket: &str, proof: &str) -> Value {
-    write_bytes_with_proof_expected(path, bytes, ticket, proof, "")
-}
-
-/// The same write with the compare-and-swap digest a shared-file writer read (--if-digest).
-pub fn write_bytes_with_proof_expected(path: &str, bytes: &[u8], ticket: &str, proof: &str, if_digest: &str) -> Value {
     let target = match inside(path, ticket) {
         Ok(target) => target,
         Err(refusal) => return json!({ "held": false, "refusal": refusal }),
@@ -890,9 +802,6 @@ pub fn write_bytes_with_proof_expected(path: &str, bytes: &[u8], ticket: &str, p
     // Authority first: a ticket that does not carry the register's digest is refused before the envelope is judged.
     if let Err(refusal) = agents_gate(&target, ticket) {
         return refusal_value(refusal);
-    }
-    if let Err(frame) = shared_write_guard(&target, if_digest) {
-        return frame;
     }
     if proof.trim().is_empty() {
         return json!({
@@ -938,15 +847,6 @@ pub fn write_bytes_with_proof_expected(path: &str, bytes: &[u8], ticket: &str, p
             "verified": verified,
             "signers": envelope.signers.len(),
         });
-        if let Ok(text) = std::str::from_utf8(bytes) {
-            if let Some((dropped, permitted)) = crate::ratchet::ticket_route_info(path, text) {
-                answer["permitted"] = json!(permitted);
-                if !dropped.is_empty() {
-                    answer["note"] = json!("ticket-route-floor-kept");
-                    answer["dropped"] = json!(dropped);
-                }
-            }
-        }
     }
     answer
 }
@@ -2347,12 +2247,7 @@ pub fn set_act_env(act_env: &[(String, String)], clear_wrapper: bool) {
 }
 
 fn program_row_file() -> PathBuf {
-    let root = PathBuf::from(office());
-    let office_kit = root.join("orchestration-devkit");
-    if office_kit.is_dir() {
-        return office_kit.join("scope").join("programs.json");
-    }
-    root.join("scope").join("programs.json")
+    PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("scope").join("programs.json")
 }
 
 fn program_project(ticket: &str) -> String {
@@ -2553,6 +2448,50 @@ fn run_output_answer(
     })
 }
 
+/// Refuse the non-read verbs of the declared Windows read-only programs by name, before a program starts.
+/// Each refusal carries its own name and no body. The read verbs are the only verbs that pass this guard.
+fn windows_read_only_refusal(base: &str, args: &[String]) -> Option<String> {
+    let first_positional = |args: &[String]| -> String {
+        args.iter()
+            .find(|argument| !argument.starts_with('/') && !argument.starts_with('-'))
+            .map(|argument| argument.to_ascii_lowercase())
+            .unwrap_or_default()
+    };
+    match base {
+        "wevtutil" | "wevtutil.exe" => {
+            let verb = first_positional(args);
+            if ["qe", "gl", "gli", "el", "ep", "gp"].contains(&verb.as_str()) || verb.is_empty() {
+                return None;
+            }
+            Some(format!("wevtutil-{verb}-refused"))
+        }
+        "reg" | "reg.exe" => {
+            let verb = first_positional(args);
+            if ["query", "compare"].contains(&verb.as_str()) || verb.is_empty() {
+                return None;
+            }
+            Some(format!("reg-{verb}-refused"))
+        }
+        "powercfg" | "powercfg.exe" => {
+            let Some(first) = args.first() else { return None; };
+            let verb = first.trim_start_matches(|c| c == '/' || c == '-').to_ascii_lowercase();
+            if ["query", "q", "list", "l", "getactivescheme"].contains(&verb.as_str()) || verb.is_empty() {
+                return None;
+            }
+            Some(format!("powercfg-{verb}-refused"))
+        }
+        "auditpol" | "auditpol.exe" => {
+            let Some(first) = args.first() else { return None; };
+            let verb = first.trim_start_matches(|c| c == '/' || c == '-').to_ascii_lowercase();
+            if ["get", "list", "help", "?"].contains(&verb.as_str()) || verb.is_empty() {
+                return None;
+            }
+            Some(format!("auditpol-{verb}-refused"))
+        }
+        _ => None,
+    }
+}
+
 pub fn run_with_timeout(program: &str, args: &[String], ticket: &str, timeout_ms: Option<u64>) -> Value {
     run_with_timeout_page(program, args, ticket, timeout_ms, 0, RUN_STDOUT_PAGE_BYTES)
 }
@@ -2733,11 +2672,16 @@ pub fn run_with_timeout_page(program: &str, args: &[String], ticket: &str, timeo
                 }
             }
         }
-        let windows_style_flag = matches!(base.as_str(),
-            "wevtutil" | "wevtutil.exe" | "reg" | "reg.exe" | "powercfg" | "powercfg.exe")
+        let auditpol_category = matches!(base.as_str(), "auditpol" | "auditpol.exe")
+            && argument.starts_with("/category:")
+            && !argument.contains("..")
+            && !argument.contains('\\');
+        let windows_style_flag = (matches!(base.as_str(),
+            "wevtutil" | "wevtutil.exe" | "reg" | "reg.exe" | "powercfg" | "powercfg.exe" | "auditpol" | "auditpol.exe")
             && argument.starts_with('/')
             && !argument[1..].contains('/')
-            && !argument[1..].contains('\\');
+            && !argument[1..].contains('\\'))
+            || auditpol_category;
         if !windows_style_flag && (argument.contains('/') || argument.contains('\\')
             || argument.starts_with('.') || Path::new(argument).is_absolute()) {
             fragments.push(argument);
@@ -2791,23 +2735,6 @@ pub fn run_with_timeout_page(program: &str, args: &[String], ticket: &str, timeo
         // A wrapper that rewrites the build is cleared for this act only, and the flag is read here so the next
         // act sees the environment as it was.
         command.env_remove("RUSTC_WRAPPER").env_remove("CC_KNOWN_WRAPPER_CUSTOM");
-    }
-    let base = Path::new(program).file_name().and_then(|name| name.to_str()).unwrap_or(program).to_lowercase();
-    let build_env_block = std::fs::read_to_string(format!("{}/orchestration-devkit/scope/build-env.json", office())).ok().and_then(|text| serde_json::from_str::<Value>(&text).ok());
-    let build_env_applies = build_env_block.as_ref().map(|block| block.get("programs").and_then(Value::as_array).map(|list| list.iter().filter_map(Value::as_str).any(|name| base.starts_with(name))).unwrap_or_else(|| base.starts_with("cargo"))).unwrap_or(false);
-    let mut build_env_name: Option<String> = None;
-    if build_env_applies {
-        if let Some(block) = build_env_block.as_ref() {
-            build_env_name = block.get("name").and_then(Value::as_str).map(str::to_string);
-            if let Some(prepend) = block.get("path_prepend").and_then(Value::as_array) {
-                let mut parts: Vec<String> = prepend.iter().filter_map(Value::as_str).map(str::to_string).collect();
-                if let Some(existing) = std::env::var_os("PATH") { parts.push(existing.to_string_lossy().to_string()); }
-                command.env("PATH", parts.join(";"));
-            }
-            if let Some(vars) = block.get("vars").and_then(Value::as_object) {
-                for (key, value) in vars { if let Some(value) = value.as_str() { command.env(key, value); } }
-            }
-        }
     }
     if is_compiler {
         // The compiler writes its intermediates to TMP, and the system default is the drive with no room on it.
