@@ -208,20 +208,47 @@ The test reads numbers, not feel.
 A good result shows lower peak handles, fewer busy lines and a full idle return.
 A bad result shows more timeouts, more `SQLITE_BUSY` replies or refused waits than before.
 
-| Measure | Before window | Helped after window: number |
+| Measure | Before window | After window rule |
 |---|---|---|
-| Largest log size | Peak `chat.db-wal` bytes in the before window | Peak `chat.db-wal` bytes at most `1048576` bytes and at most half of the before peak |
-| `8` s timeouts | Count of `/health` and `/api/history` timeouts out of `60` requests | At most `6` timeouts out of `60` requests, and fewer than the before count |
-| Busies in the log | Count of new `checkpoint: busy=1` lines and `SQLITE_BUSY` reply lines during the window | At most `2` new `checkpoint: busy=1` lines, and at most `3` `SQLITE_BUSY` replies out of `60` requests |
-| Refused requests | Count of refused admission waits during the window | At most `2` refused requests out of `60`, and no request refused twice |
-| Idle return | Handle counts at fifteen minutes idle after the window | At most `8` `chat.db` fds, `7` `chat.db-wal` fds, `1` `chat.db-shm` fd and `34` total fds |
+| Largest log size | Peak `chat.db-wal` bytes in the before window | Recorded only. No limit. |
+| Busies in the log | Count of new `checkpoint: busy=1` lines and `SQLITE_BUSY` reply lines during the window | Recorded only. No limit. |
+| Handles | Median, peak and idle `chat.db`, `chat.db-wal`, `chat.db-shm` and total fds | Recorded only. No limit. |
+| `8` s timeouts | Count of `/health` and `/api/history` timeouts out of `60` requests | At most `3` timeouts out of `60` requests, and fewer than the before count |
+| Refused requests | Count of refused admission waits during the window | At most `3` refused requests out of `60`, and no request refused twice |
 
-The change counts as helped only when all five numbers hold.
-If any number fails, the change fails.
-Restore the old value, record every number, and keep the result on the ticket.
+The change counts as helped when the timeouts and the refused requests stay under their limits.
+A timeout count over `3` of `60` cancels the change. Timeouts are the fault we are fixing.
+
+A refused count over `3` of `60` fails the helped test.
+It does not cancel the change on its own.
+
+A high recorded number alone does not cancel the change.
+This covers log size, busy lines and handles.
+Record every number and keep the result on the ticket.
 
 If the after window shows more failed requests, restore the old value and record the result.
-The smaller checkpoint proposal stays out of this change.
+
+### If refusals rise and the log does not shrink
+
+| Trigger | Number |
+|---|---|
+| Refused requests | Over `3` of `60` |
+| Peak `chat.db-wal` bytes | Above `1048576` bytes or above half of the before peak |
+| Then | One single change only |
+
+| Item | Value |
+|---|---|
+| Next single change | Add `PRAGMA wal_autocheckpoint = 256` in `db_open()` at live line `817` area. One line only. |
+| Kept from the first change | Busy timeout stays at `2000` ms. Change nothing else. |
+| Effect | Runs automatic checkpoints near `1048576` bytes instead of `4096000` bytes. |
+| Risk | More checkpoint I/O and more busy checkpoint lines. A held reader can still block truncate and grow the log. |
+| When we know it is wrong | When timeouts or refused requests pass `3` of `60`, or peak `chat.db-wal` bytes stay above `1048576` bytes. |
+| If wrong | Restore the old value, record every number, and keep the result on the ticket. |
+
+This second change runs only after the first change has a full after window.
+It also needs Marlowe and Oriel's yes.
+
+The smaller checkpoint proposal stays out of the first change.
 One change at a time shows what the wait value did alone.
 
 Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
