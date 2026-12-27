@@ -131,6 +131,7 @@ Sable folded the answers and the chat incident into this ticket.
 | Snapshot process | Service pid `412368`, `234` threads. Two of the first `12` threads were in D state: `folio_wait_bit_common` and `ext4_block_write_begin`. |
 | Snapshot log tail | Last `8` lines held `429` admission retries. One line said `checkpoint: busy=1` and a reader held the WAL. |
 | Snapshot database | `chat.db` size `74514432`. `chat.db-wal` size `6880432`. `chat.db-shm` size `32768`. |
+| PWA snapshot commons row | Held row `29964` at `2026-12-27T11:48:19Z`. Two earlier attempts failed with curl exit `143`. |
 | Detailed evidence | `projects/systems_orchestration_manager/T-SABLE-0066-evidence.json`. |
 | Next ticket | `T-SABLE-0067`, GitHub issue `182`, for high Debian load. |
 
