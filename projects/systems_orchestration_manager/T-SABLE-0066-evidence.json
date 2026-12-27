@@ -612,18 +612,29 @@
         "iowait_seconds",
         "git_dstate",
         "service thread open files",
-        "all-process chat.db holders"
+        "all-process chat.db holders",
+        "fdinfo for chat.db, chat.db-wal and chat.db-shm",
+        "/proc/locks filtered by service pid or chat.db inode",
+        "handle counts fds_db, fds_wal, fds_shm, fds_total in every endpoint row and sample row"
       ],
+      "pair_loop": "Loop until one healthy and one stall sample, hard stop at 12 tries.",
       "healthy_snapshot": "opt-in with snapshot argument; taken once on the first clean sample of a run",
       "read_only": true
     },
     "pwa_log_settings": {
-      "database_source": "lives/sable/perf-monitor/projects/basement-chat/server/posix/basement_chat_posix.cpp lines 754-761",
-      "open_call": "sqlite3_open(db_path().c_str(), &db)",
-      "busy_timeout_ms": 4000,
+      "database_source_checked": "lives/sable/perf-monitor/projects/basement-chat/server/posix/basement_chat_posix.cpp lines 754-761",
+      "database_source_live": "/srv/basement-chat/server/posix/basement_chat_posix.cpp lines 809-865",
+      "open_call": "sqlite3_open(db_path, &db)",
+      "checked_source_busy_timeout_ms": 4000,
+      "live_source_busy_timeout_ms": 15000,
+      "live_source_wal_conversion": "PRAGMA journal_mode=WAL once per process via g_store_wal",
+      "live_source_checkpoint": "cadence thread only, at most once every 300 s via g_last_checkpoint, own connection, sqlite3_busy_timeout(db, 5000), PRAGMA wal_checkpoint(TRUNCATE), logs busy, closes",
+      "live_source_path": "/srv/basement-chat/server/posix/basement_chat_posix.cpp",
+      "live_source_bytes": 487436,
+      "live_source_digest": "blake3:40d903716a72362b89422407bea27947e01e47ad6b77530f837777ecb0eddc36",
       "journal_mode": "WAL",
       "journal_mode_evidence": [
-        "live binary string PRAGMA journal_mode=WAL",
+        "live source lines 796 and 818 to 831: PRAGMA journal_mode=WAL once per process",
         "chat.db header bytes 18 and 19 are 2 and 2",
         "chat.db-wal and chat.db-shm exist"
       ],
@@ -635,7 +646,7 @@
       "checkpoint_log_format": "checkpoint: busy=%d log=%d checkpointed=%d (a reader held the WAL)",
       "first_stall_wal_bytes": 6880432,
       "first_stall_checkpoint_line": "checkpoint: busy=1 log=1458 checkpointed=1458 (a reader held the WAL)",
-      "note": "Checked source sets busy timeout only. Live binary strings carry the WAL pragma and truncate checkpoint command. Neither source nor live strings set wal_autocheckpoint."
+      "note": "Live source differs from old checkout: busy timeout 15000 ms vs 4000 ms, WAL conversion once, checkpoint every 300 s on cadence thread with 5000 ms timeout. Earlier T-SABLE-0066 section Eleven reading of 4000 ms came from checked-out source and is corrected in section Eleven."
     },
     "pwa_paired_snapshots": {
       "healthy_sample_8": {
@@ -1208,7 +1219,194 @@
       "change": "PRAGMA wal_autocheckpoint = 256 in db_open()",
       "effect": "Automatic checkpoints run near 1048576 bytes instead of 4096000 bytes.",
       "risk": "More checkpoint I/O and more busy checkpoint lines. A held reader can still grow the log.",
-      "effective_fix": "Release the reader connection or read transaction that blocks PRAGMA wal_checkpoint(TRUNCATE).",
+      "effective_fix": "End the blocked read sooner with a lower busy timeout or release the reader connection that blocks PRAGMA wal_checkpoint(TRUNCATE).",
+      "service_ticket": "T-SABLE-0070",
+      "read_only": true
+    },
+    "handle_lead": {
+      "ticket": "T-SABLE-0070",
+      "issue": 185,
+      "live_source": {
+        "path": "/srv/basement-chat/server/posix/basement_chat_posix.cpp",
+        "read_via": "debian-run /bin/cat",
+        "held": true,
+        "exit": 0,
+        "bytes": 487436,
+        "stdout_digest": "blake3:40d903716a72362b89422407bea27947e01e47ad6b77530f837777ecb0eddc36",
+        "truncated": false
+      },
+      "source_calls": {
+        "db_open_calls": 79,
+        "sqlite3_close_calls": 124,
+        "note": "No helper has more open calls than close calls."
+      },
+      "handle_run": {
+        "held": true,
+        "exit": 0,
+        "millis": 141913,
+        "stdout_digest": "blake3:32e2750074f946400c8ffeee2387f82d9fe58596c34eaee6afe7059ff763f4a7",
+        "tries": 10,
+        "samples": [
+          {
+            "try": "1",
+            "utc": "2026-12-27T12:15:35Z",
+            "kind": "stall",
+            "service_pid": "412368",
+            "fds_db": "10",
+            "fds_wal": "9",
+            "fds_shm": "1",
+            "fds_total": "41",
+            "healthy_seen": "false",
+            "stall_seen": "true"
+          },
+          {
+            "try": "2",
+            "utc": "2026-12-27T12:15:43Z",
+            "kind": "stall",
+            "service_pid": "412368",
+            "fds_db": "11",
+            "fds_wal": "9",
+            "fds_shm": "1",
+            "fds_total": "43",
+            "healthy_seen": "false",
+            "stall_seen": "true"
+          },
+          {
+            "try": "3",
+            "utc": "2026-12-27T12:15:52Z",
+            "kind": "stall",
+            "service_pid": "412368",
+            "fds_db": "11",
+            "fds_wal": "9",
+            "fds_shm": "1",
+            "fds_total": "44",
+            "healthy_seen": "false",
+            "stall_seen": "true"
+          },
+          {
+            "try": "4",
+            "utc": "2026-12-27T12:16:02Z",
+            "kind": "stall",
+            "service_pid": "412368",
+            "fds_db": "13",
+            "fds_wal": "10",
+            "fds_shm": "1",
+            "fds_total": "46",
+            "healthy_seen": "false",
+            "stall_seen": "true"
+          },
+          {
+            "try": "5",
+            "utc": "2026-12-27T12:16:19Z",
+            "kind": "stall",
+            "service_pid": "412368",
+            "fds_db": "16",
+            "fds_wal": "15",
+            "fds_shm": "1",
+            "fds_total": "55",
+            "healthy_seen": "false",
+            "stall_seen": "true"
+          },
+          {
+            "try": "6",
+            "utc": "2026-12-27T12:16:35Z",
+            "kind": "stall",
+            "service_pid": "412368",
+            "fds_db": "17",
+            "fds_wal": "16",
+            "fds_shm": "1",
+            "fds_total": "58",
+            "healthy_seen": "false",
+            "stall_seen": "true"
+          },
+          {
+            "try": "7",
+            "utc": "2026-12-27T12:16:52Z",
+            "kind": "stall",
+            "service_pid": "412368",
+            "fds_db": "19",
+            "fds_wal": "17",
+            "fds_shm": "1",
+            "fds_total": "62",
+            "healthy_seen": "false",
+            "stall_seen": "true"
+          },
+          {
+            "try": "8",
+            "utc": "2026-12-27T12:17:09Z",
+            "kind": "stall",
+            "service_pid": "412368",
+            "fds_db": "20",
+            "fds_wal": "14",
+            "fds_shm": "1",
+            "fds_total": "55",
+            "healthy_seen": "false",
+            "stall_seen": "true"
+          },
+          {
+            "try": "9",
+            "utc": "2026-12-27T12:17:25Z",
+            "kind": "stall",
+            "service_pid": "412368",
+            "fds_db": "20",
+            "fds_wal": "11",
+            "fds_shm": "1",
+            "fds_total": "51",
+            "healthy_seen": "false",
+            "stall_seen": "true"
+          },
+          {
+            "try": "10",
+            "utc": "2026-12-27T12:17:34Z",
+            "kind": "healthy",
+            "service_pid": "412368",
+            "fds_db": "20",
+            "fds_wal": "9",
+            "fds_shm": "1",
+            "fds_total": "48",
+            "healthy_seen": "true",
+            "stall_seen": "true"
+          }
+        ],
+        "snapshot_headers": [
+          "SNAPSHOT|utc=2026-12-27T12:15:32Z|trigger=health|service=basement-chat-posix|pid=412368|thread_count=267|load1=12.22|iowait_percent=92.3|iowait_seconds=1|git_dstate=2|fds_db=9|fds_wal=8|fds_shm=1|fds_total=39",
+          "SNAPSHOT|utc=2026-12-27T12:17:32Z|trigger=healthy-at-healthy|service=basement-chat-posix|pid=412368|thread_count=266|load1=18.46|iowait_percent=42.0|iowait_seconds=1|git_dstate=2|fds_db=20|fds_wal=9|fds_shm=1|fds_total=48"
+        ],
+        "snapshot_locks": [
+          "SNAPSHOT|locks|count=3|source=/proc/locks|filter=service_pid_or_chatdb_inode",
+          "SNAPSHOT|lock|1: POSIX  ADVISORY  READ 412368 fe:00:146473 124 128",
+          "SNAPSHOT|lock|9: POSIX  ADVISORY  WRITE 412368 fe:00:146473 120 120",
+          "SNAPSHOT|lock|32: POSIX  ADVISORY  READ 412368 fe:00:142489 1073741826 1073742335",
+          "SNAPSHOT|locks|count=4|source=/proc/locks|filter=service_pid_or_chatdb_inode",
+          "SNAPSHOT|lock|13: POSIX  ADVISORY  WRITE 412368 fe:00:146473 120 120",
+          "SNAPSHOT|lock|30: POSIX  ADVISORY  READ 412368 fe:00:142489 1073741826 1073742335",
+          "SNAPSHOT|lock|33: POSIX  ADVISORY  READ 412368 fe:00:146473 124 124",
+          "SNAPSHOT|lock|34: POSIX  ADVISORY  READ 412368 fe:00:146473 128 128"
+        ]
+      },
+      "idle_check": {
+        "held": true,
+        "exit": 0,
+        "stdout_digest": "blake3:884f51d1ca9a11c91f54700fcfaebf52ee7fc6685891d3ca082e87d2e6615774",
+        "stdout": "IDLE|utc=2026-12-27T12:22:32Z|pid=412368|fds_db=8|fds_wal=7|fds_shm=1|fds_total=34",
+        "parsed": {
+          "utc": "2026-12-27T12:22:32Z",
+          "pid": "412368",
+          "fds_db": "8",
+          "fds_wal": "7",
+          "fds_shm": "1",
+          "fds_total": "34"
+        }
+      },
+      "finding": "Live source opens and closes a short-lived sqlite connection per helper. Counts grow with stalled probe traffic (db 10 to 20, WAL 9 to 17, total 41 to 62) and drop at idle (db 8, WAL 7, total 34). No permanent open connection across request end or stopped upstream stream found in source.",
+      "smallest_change": {
+        "target": "db_open() busy timeout value",
+        "from_ms": 15000,
+        "to_ms": 2000,
+        "effect": "Blocked read/write returns SQLITE_BUSY sooner, ends its read transaction sooner and closes its connection sooner.",
+        "risk": "More SQLITE_BUSY replies and refused admission waits during a real disk stall; does not fix the disk stall or make WAL shrink by itself."
+      },
+      "evidence_file": "lives/sable/gaia-task/T-SABLE-0070-evidence.json",
       "read_only": true
     }
   },
@@ -1218,7 +1416,7 @@
     "io_wait alert logic covered by 2 unit tests",
     "free space target at least 1.5 GB before JSONL run"
   ],
-  "next_ticket": "T-SABLE-0067 issue 182 opened 2026-12-27T08:59:50Z",
+  "next_ticket": "T-SABLE-0070",
   "commons_refusal": {
     "attempts": 6,
     "last_code": "HTTP 503 commons-signin-refused",
