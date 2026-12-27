@@ -51,7 +51,7 @@ The `08:09` to `08:10` incident starts the record.
 | D-state probe time | `2026-12-27T10:25:54Z`, door `debian-run`, exit `0`, stdout digest `blake3:6436f6c22cba24c736ff3a28cf0f3a192206e49bde2fa07330118bbb1a6a7528` |
 | D-state probe load | `18.65`, `15.68`, `13.77`, `1/929` runnable, `9` tasks in D state |
 | D-state probe CPU delta | `77.7` percent iowait, `17.1` percent idle, `5.2` percent busy over a `3` second `/proc/stat` delta |
-| D-state probe waiters | Six `git` tasks wait on worktree `/mnt/f/Documents/systems_orchestration_manager/lives/sable/perf-monitor`, with wchan `request_wait_answer` and `folio_wait_bit_common` |
+| D-state probe waiters | Seven of the nine `D` tasks are `git` on worktree `/mnt/f/Documents/systems_orchestration_manager/lives/sable/perf-monitor`. Three use `folio_wait_bit_common` and four use `request_wait_answer`. |
 | D-state mount | `root@127.0.0.1:/mnt/f on /mnt/f type fuse.sshfs` |
 | D-state probe file | `projects/systems_orchestration_manager/T-SABLE-0067-dstate-probe.sh` |
 | Earlier samples gap | Probe one, probe two and collector did not record D-state or iowait. They cannot prove retrospective attribution. |
