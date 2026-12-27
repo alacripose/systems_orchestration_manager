@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/which cloudflared ngrok frpc bore|T-BUFFY-0039@debian",
+  "digest": "d6a9b3c2e9f4464dd7e6885bd64777eab303850189bec960e3f2b0d0ffc63c03",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "85ea14d7969b588dca8907ff90dedf3b76408f0fbabba496150cc585f6ec5ac2b3f4b39b8fc9cb72c3ddf488f9f95788cbb70f4ec11f9aced30127e62bb0910b",
+    "1e4145973d4baeeca7da865528732713b119c08d3de3bcef7b29b7f5ee0fa6e3b5b014aa827e422034b83b4ffb6746ad6f232d8f9ae8a2ff02df60588ccbdf0a"
+  ]
+}

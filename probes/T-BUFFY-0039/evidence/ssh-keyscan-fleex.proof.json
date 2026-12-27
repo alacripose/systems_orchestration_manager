@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh-keyscan -T 5 -p 22 192.168.0.38|T-BUFFY-0039@debian",
+  "digest": "c24d58f331a587a14045f68d0c85a1c2ce36de434eb8406d81c512e7cb16fa56",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "0a98e9932031de2d3dd2cb753651fc6dfeffd0dc2cecc8024bcef29ed222475e1ebc495d7fb6dd005bdac8c624c04d88af530b47f1772e723fb224bae8b55102",
+    "91f7c23689797daa65b10c4e4cce4e6673b101a48c9bc319ccadbc9d13eaec4fba01864f48a6b80f1f985e06bb8d6c84d5c8737f9b2e22191c45cfd40815600e"
+  ]
+}

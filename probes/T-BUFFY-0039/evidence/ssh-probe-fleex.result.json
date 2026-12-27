@@ -1,0 +1,33 @@
+AT=2026-12-27T21:24:55Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "root@192.168.0.38",
+    "true"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null root@192.168.0.38 true|T-BUFFY-0039@debian",
+  "exit": 255,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 4086,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "Warning: Permanently added '192.168.0.38' (ED25519) to the list of known hosts.\r\nroot@192.168.0.38: Permission denied (publickey,password).\r\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "f40797b455ffe8c36d0797acb9e85fbe3e7beddab1a28e3f5c113bfdbbdcee48 signed by 2 distinct keys"
+}

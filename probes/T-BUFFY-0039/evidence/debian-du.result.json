@@ -1,0 +1,28 @@
+AT=2026-12-27T21:28:28Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/du",
+    "-sh",
+    "/srv/basement-chat/web",
+    "/srv/basement-chat/contract",
+    "/srv/basement-chat/data",
+    "/srv/basement-chat/basement-chat-posix"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/du -sh /srv/basement-chat/web /srv/basement-chat/contract /srv/basement-chat/data /srv/basement-chat/basement-chat-posix|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1422,
+  "refusal": null,
+  "returned_bytes": 134,
+  "stderr": "",
+  "stdout": "648K\t/srv/basement-chat/web\n224K\t/srv/basement-chat/contract\n142M\t/srv/basement-chat/data\n736K\t/srv/basement-chat/basement-chat-posix\n",
+  "stdout_digest": "blake3:32834434629e45a763d6a97e7c8a7bf330c365377b96cf142d4cc48c66fa3e71",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 134,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "7edd8f61a03fb103318c9fe68f40dff7fe44f43ba9cb90a0b226d3c100b10ce1 signed by 2 distinct keys"
+}

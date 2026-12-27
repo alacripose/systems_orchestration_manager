@@ -1,0 +1,31 @@
+AT=2026-12-27T21:24:53Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/find",
+    "/usr/bin",
+    "/usr/sbin",
+    "/bin",
+    "/sbin",
+    "-maxdepth",
+    "1",
+    "-name",
+    "*ping*"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/find /usr/bin /usr/sbin /bin /sbin -maxdepth 1 -name *ping*|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 447,
+  "refusal": null,
+  "returned_bytes": 56,
+  "stderr": "",
+  "stdout": "/usr/bin/l2ping\n/usr/bin/UnicodeNameMappingGenerator-19\n",
+  "stdout_digest": "blake3:a579e086d0a3a63615639ccc6650c94f20b3e45ee8edefd16351f58b3a2c5f73",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 56,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "4f3d29bc74f8c336a46778c3d390a5c05f687b764bb042ea953aa99af1508f53 signed by 2 distinct keys"
+}

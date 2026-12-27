@@ -1,0 +1,25 @@
+AT=2026-12-27T21:26:34Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-la",
+    "/root/oriel-backup"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /root/oriel-backup|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 286,
+  "refusal": null,
+  "returned_bytes": 189,
+  "stderr": "",
+  "stdout": "total 16\ndrwxr-xr-x  2 root root 4096 Dec 27 12:25 .\ndrwx------ 23 root root 4096 Dec 27 12:25 ..\n-rwxr-xr-x  1 root root 6784 Dec 27 12:15 basement-chat-tunnel-address.py.pre-publish-only\n",
+  "stdout_digest": "blake3:4f756d36441756e5cc9d09779872b541d494eb3675f52f70f760edf28af3a9a9",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 189,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "990c95f35cf0018379a74ddfa7661d3b9356b4e04b9a335d520007687e66dfa8 signed by 2 distinct keys"
+}

@@ -1,0 +1,30 @@
+AT=2026-12-27T21:24:37Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-l",
+    "/bin/ping",
+    "/usr/bin/ping",
+    "/usr/bin/ssh",
+    "/usr/bin/nc",
+    "/usr/bin/timeout",
+    "/usr/bin/ssh-keyscan"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -l /bin/ping /usr/bin/ping /usr/bin/ssh /usr/bin/nc /usr/bin/timeout /usr/bin/ssh-keyscan|T-BUFFY-0039@debian",
+  "exit": 2,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 692,
+  "refusal": null,
+  "returned_bytes": 183,
+  "stderr": "ls: cannot access '/bin/ping': No such file or directory\nls: cannot access '/usr/bin/ping': No such file or directory\nls: cannot access '/usr/bin/nc': No such file or directory\n",
+  "stdout": "-rwxr-xr-x 1 root root 1047584 May  6  2026 /usr/bin/ssh\n-rwxr-xr-x 1 root root  588256 May  6  2026 /usr/bin/ssh-keyscan\n-rwxr-xr-x 1 root root   47984 Jun  4  2025 /usr/bin/timeout\n",
+  "stdout_digest": "blake3:16d8a8836c05cfafb7eb369866a2e0bca988ea9008310da1ba3c3a60341a61a3",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 183,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "baf8e4a86818b84ea9a8cac7cf8b6d80c9f83840a17944540d59bc12e889eab4 signed by 2 distinct keys"
+}

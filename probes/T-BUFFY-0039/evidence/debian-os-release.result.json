@@ -1,0 +1,24 @@
+AT=2026-12-27T21:27:47Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/cat",
+    "/etc/os-release"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /etc/os-release|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 499,
+  "refusal": null,
+  "returned_bytes": 286,
+  "stderr": "",
+  "stdout": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"\nNAME=\"Debian GNU/Linux\"\nVERSION_ID=\"13\"\nVERSION=\"13 (trixie)\"\nVERSION_CODENAME=trixie\nDEBIAN_VERSION_FULL=13.7\nID=debian\nHOME_URL=\"https://www.debian.org/\"\nSUPPORT_URL=\"https://www.debian.org/support\"\nBUG_REPORT_URL=\"https://bugs.debian.org/\"\n",
+  "stdout_digest": "blake3:d23b2bc9b14f1e18b5fa208ae2a145dfc7e09bacd1edb9063e6a6277eadc36d9",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 286,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "88f28d7b043c81af791169a9bdfbb01f88b6ff335b4ebc75299ef17b61196518 signed by 2 distinct keys"
+}

@@ -1,0 +1,37 @@
+AT=2026-12-27T21:27:18Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ssh",
+    "-i",
+    "/root/.ssh/desktop_ed25519",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "ala@192.168.0.38",
+    "/usr/bin/ls",
+    "-la",
+    "/usr/local/bin"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/ls -la /usr/local/bin|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 480,
+  "refusal": null,
+  "returned_bytes": 97,
+  "stderr": "Warning: Permanently added '192.168.0.38' (ED25519) to the list of known hosts.\r\n",
+  "stdout": "total 8\ndrwxr-xr-x  2 root root 4096 Dec 18 00:43 .\ndrwxr-xr-x 11 root root 4096 Dec 18 00:43 ..\n",
+  "stdout_digest": "blake3:3964709f3f8a3cf3a232e573dbd426a8ccd89423a8eb208b62bb7a9a9ab79f96",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 97,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "9c0aa1bac701273fba07c5f4b4b7e2f1e79353a50c04aefcfd2b348a3cb36593 signed by 2 distinct keys"
+}
