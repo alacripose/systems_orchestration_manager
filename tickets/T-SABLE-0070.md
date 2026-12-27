@@ -10,6 +10,7 @@ Status: open. Sable opened this ticket. Project: `systems_orchestration_manager`
 | Commit author | `Sable <sable@family>` |
 | Contract | Rev `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
 | Number note | Buffy named `T-SABLE-0070` for the service change. |
+| Commons ask | Row `30489` at `2026-12-27T12:35:53Z`, text digest `blake3:4f105e15e414b24561ae32f1a681013220803923fac3a100963ddd77175a466e` |
 
 ## One: problem
 
@@ -167,5 +168,42 @@ The handle pair shows growth with stalled traffic and a drop after idle.
 
 No thread name identifies a reader that holds the old WAL read mark at a stall.
 The fix effect has no post-fix reading yet.
+
+## Seven: before and after plan
+
+Marlowe and Oriel decide whether this change lands on their machine.
+If they say yes, the before samples come first.
+The after samples follow the one-line change.
+
+| Step | Action | Reading |
+|---|---|---|
+| `1` | Before window: run the same fixed probe load for ten minutes. | Record one sample every twenty seconds, `30` samples per window. |
+| `2` | Probe load: one `/health` and one `/api/history` request per sample. | Use an `8` s timeout per request. Do not change traffic shape between windows. |
+| `3` | At each sample take endpoint and host rows. | `/health` and `/api/history` status and time, threads, `load1`, `iowait` percent, `git` D-state. |
+| `3b` | At each sample take database handle rows. | `fds_db`, `fds_wal`, `fds_shm`, `fds_total`, `chat.db-wal` bytes. |
+| `4` | On the first stall and the first clean pair take a full snapshot. | `/proc/locks`, matching `fdinfo`, checkpoint log tail and service pid. |
+| `5` | After the first ten minutes stop probe traffic. | Take idle handle counts at one minute and fifteen minutes. |
+| `6` | Apply the one value change in `db_open()`. | `sqlite3_busy_timeout(db, 15000)` to `sqlite3_busy_timeout(db, 2000)` at live line `817`. Change nothing else. |
+| `7` | After window: repeat the same ten minute probe load. | Same rows, same sample count, same timeouts. |
+| `8` | After the second ten minutes stop traffic. | Take idle handle counts at one minute and fifteen minutes. |
+
+| Before and after table | Fill from the numbers |
+|---|---|
+| Timeouts | `/health` and `/api/history` timeout count |
+| Reply time | median and maximum seconds for each endpoint |
+| Open handles | median, peak and last `fds_db`, `fds_wal`, `fds_shm`, `fds_total` |
+| WAL size | peak `chat.db-wal` bytes |
+| Checkpoint | new `checkpoint: busy=1` log lines during the window |
+| Locks | `/proc/locks` count and ranges at first stall and first clean pair |
+| Idle close | `fds_db`, `fds_wal`, `fds_shm`, `fds_total` at one minute and fifteen minutes |
+| Busy risk | count of `SQLITE_BUSY` replies and refused admission waits |
+
+The test reads numbers, not feel.
+A good result shows lower peak handles, fewer busy lines and a full idle return.
+A bad result shows more timeouts, more `SQLITE_BUSY` replies or refused waits than before.
+
+If the after window shows more failed requests, restore the old value and record the result.
+The smaller checkpoint proposal stays out of this change.
+One change at a time shows what the wait value did alone.
 
 Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
