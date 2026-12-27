@@ -319,3 +319,12 @@ So the wait fix stays the one-line busy timeout change.
 
 The smaller checkpoint change stays the next single change under the rule in section Seven.
 Sable read only and changed nothing in the service.
+
+## Next stall sample rule (Buffy)
+
+| Item | Value |
+|---|---|
+| Owner answer | Buffy, `2026-12-27` |
+| Rule | Take the stall sample on this ticket once Marlowe and Oriel say the server is quiet. |
+| Reply check | Sable checked the commons at `20:27Z`. No quiet answer had arrived yet. |
+| Sample | Not taken yet. |
