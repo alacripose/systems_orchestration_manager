@@ -75,15 +75,15 @@
     "state": "new",
     "note": "New alert added after the T-SABLE-0067 follow-up. It is new in the runner. It is not run live yet because F: is below the 1.5 GB guard.",
     "fires_when": {
-      "load1_gt": 8.0,
-      "cpu_busy_percent_lt": 10.0,
-      "iowait_percent_gt": 50.0,
+      "load1_gt": 8,
+      "cpu_busy_percent_lt": 10,
+      "iowait_percent_gt": 50,
       "window": "across the sample window"
     },
     "thresholds": {
-      "load_gt": 8.0,
-      "cpu_busy_lt": 10.0,
-      "iowait_gt": 50.0
+      "load_gt": 8,
+      "cpu_busy_lt": 10,
+      "iowait_gt": 50
     },
     "row_records": [
       "load1",
@@ -111,7 +111,12 @@
     "host": "192.168.0.15",
     "bounds": {
       "max_seconds_per_request": 8,
-      "connect_seconds": 3
+      "connect_seconds": 3,
+      "snapshot_iowait_seconds": 1,
+      "snapshot_open_file_caps": {
+        "service_open": 20,
+        "holders": 40
+      }
     },
     "samples": [
       {
@@ -245,6 +250,114 @@
           }
         ],
         "snapshot": true
+      },
+      {
+        "sample": 6,
+        "door_held": true,
+        "door_exit": 0,
+        "door_millis": 4213,
+        "readings": [
+          {
+            "utc": "2026-12-27T11:57:05Z",
+            "endpoint": "health",
+            "http_status": "200",
+            "seconds": 0.027994,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": true
+          },
+          {
+            "utc": "2026-12-27T11:57:05Z",
+            "endpoint": "history",
+            "http_status": "401",
+            "seconds": 0.192573,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": false
+          }
+        ],
+        "snapshot": true
+      },
+      {
+        "sample": 7,
+        "door_held": true,
+        "door_exit": 0,
+        "door_millis": 35170,
+        "readings": [
+          {
+            "utc": "2026-12-27T11:57:39Z",
+            "endpoint": "health",
+            "http_status": "200",
+            "seconds": 0.029281,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": true
+          },
+          {
+            "utc": "2026-12-27T11:57:41Z",
+            "endpoint": "history",
+            "http_status": "401",
+            "seconds": 1.512483,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": false
+          }
+        ],
+        "snapshot": true
+      },
+      {
+        "sample": 8,
+        "door_held": true,
+        "door_exit": 0,
+        "door_millis": 4856,
+        "readings": [
+          {
+            "utc": "2026-12-27T11:57:44Z",
+            "endpoint": "health",
+            "http_status": "200",
+            "seconds": 0.030676,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": true
+          },
+          {
+            "utc": "2026-12-27T11:57:46Z",
+            "endpoint": "history",
+            "http_status": "401",
+            "seconds": 1.995069,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": false
+          }
+        ],
+        "snapshot": true
+      },
+      {
+        "sample": 9,
+        "door_held": true,
+        "door_exit": 0,
+        "door_millis": 23204,
+        "readings": [
+          {
+            "utc": "2026-12-27T11:58:17Z",
+            "endpoint": "health",
+            "http_status": "000",
+            "seconds": 8.002501,
+            "timed_out": true,
+            "curl_exit": 28,
+            "ok": false
+          },
+          {
+            "utc": "2026-12-27T11:58:27Z",
+            "endpoint": "history",
+            "http_status": "000",
+            "seconds": 8.002744,
+            "timed_out": true,
+            "curl_exit": 28,
+            "ok": false
+          }
+        ],
+        "snapshot": true
       }
     ],
     "pwa_stall_snapshot": {
@@ -255,18 +368,78 @@
       "pid": 412368,
       "thread_count": 234,
       "threads_first_12": [
-        {"tid": 412368, "state": "S", "name": "basement-chat-p", "wchan": "inet_csk_accept"},
-        {"tid": 412369, "state": "S", "name": "basement-chat-p", "wchan": "futex_wait_queue"},
-        {"tid": 412370, "state": "D", "name": "basement-chat-p", "wchan": "folio_wait_bit_common"},
-        {"tid": 412935, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412936, "state": "D", "name": "basement-chat-p", "wchan": "ext4_block_write_begin"},
-        {"tid": 412965, "state": "S", "name": "basement-chat-p", "wchan": "hrtimer_nanosleep"},
-        {"tid": 412967, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412970, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412980, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412989, "state": "S", "name": "basement-chat-p", "wchan": "wait_woken"},
-        {"tid": 412990, "state": "S", "name": "basement-chat-p", "wchan": "hrtimer_nanosleep"},
-        {"tid": 412991, "state": "S", "name": "basement-chat-p", "wchan": "futex_wait_queue"}
+        {
+          "tid": 412368,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "inet_csk_accept"
+        },
+        {
+          "tid": 412369,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "futex_wait_queue"
+        },
+        {
+          "tid": 412370,
+          "state": "D",
+          "name": "basement-chat-p",
+          "wchan": "folio_wait_bit_common"
+        },
+        {
+          "tid": 412935,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412936,
+          "state": "D",
+          "name": "basement-chat-p",
+          "wchan": "ext4_block_write_begin"
+        },
+        {
+          "tid": 412965,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "hrtimer_nanosleep"
+        },
+        {
+          "tid": 412967,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412970,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412980,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412989,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "wait_woken"
+        },
+        {
+          "tid": 412990,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "hrtimer_nanosleep"
+        },
+        {
+          "tid": 412991,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "futex_wait_queue"
+        }
       ],
       "log_tail": [
         "admission refused (429); waiting 5 s, attempt 2",
@@ -279,9 +452,18 @@
         "admission refused (429); waiting 10 s, attempt 3"
       ],
       "database": {
-        "chat.db": {"size": 74514432, "mtime": 1798370344},
-        "chat.db-wal": {"size": 6880432, "mtime": 1798370370},
-        "chat.db-shm": {"size": 32768, "mtime": 1798370368}
+        "chat.db": {
+          "size": 74514432,
+          "mtime": 1798370344
+        },
+        "chat.db-wal": {
+          "size": 6880432,
+          "mtime": 1798370370
+        },
+        "chat.db-shm": {
+          "size": 32768,
+          "mtime": 1798370368
+        }
       },
       "note": "Snapshot taken once right after the /health timeout. /api/history also timed out after the snapshot in the same sample."
     },
@@ -293,18 +475,78 @@
       "pid": 412368,
       "thread_count": 246,
       "threads_first_12": [
-        {"tid": 412368, "state": "S", "name": "basement-chat-p", "wchan": "inet_csk_accept"},
-        {"tid": 412369, "state": "S", "name": "basement-chat-p", "wchan": "hrtimer_nanosleep"},
-        {"tid": 412370, "state": "S", "name": "basement-chat-p", "wchan": "hrtimer_nanosleep"},
-        {"tid": 412935, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412936, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412967, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412970, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412980, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412993, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412995, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412997, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
-        {"tid": 412998, "state": "S", "name": "basement-chat-p", "wchan": "futex_wait_queue"}
+        {
+          "tid": 412368,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "inet_csk_accept"
+        },
+        {
+          "tid": 412369,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "hrtimer_nanosleep"
+        },
+        {
+          "tid": 412370,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "hrtimer_nanosleep"
+        },
+        {
+          "tid": 412935,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412936,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412967,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412970,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412980,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412993,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412995,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412997,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "pipe_read"
+        },
+        {
+          "tid": 412998,
+          "state": "S",
+          "name": "basement-chat-p",
+          "wchan": "futex_wait_queue"
+        }
       ],
       "log_tail": [
         "admission refused (429); waiting 5 s, attempt 2",
@@ -317,20 +559,651 @@
         "admission refused (429); waiting 10 s, attempt 3"
       ],
       "database": {
-        "chat.db": {"size": 75341824, "mtime": 1798371876},
-        "chat.db-wal": {"size": 8272, "mtime": 1798371876},
-        "chat.db-shm": {"size": 32768, "mtime": 1798371876}
+        "chat.db": {
+          "size": 75341824,
+          "mtime": 1798371876
+        },
+        "chat.db-wal": {
+          "size": 8272,
+          "mtime": 1798371876
+        },
+        "chat.db-shm": {
+          "size": 32768,
+          "mtime": 1798371876
+        }
       },
       "note": "Forced snapshot after both endpoints answered with no timeout."
     },
     "commons_snapshot_row": {
       "attempts": [
-        {"attempt": 1, "at": "2026-12-27T11:43:59Z", "refusal": "commons-post-refused", "detail": "commons-request-failed: curl exit Some(143)"},
-        {"attempt": 2, "at": "2026-12-27T11:46:36Z", "refusal": "commons-row-absent", "detail": "commons-request-failed: curl exit Some(143)"},
-        {"attempt": 3, "held": true, "row": "29964", "at": "2026-12-27T11:48:19Z", "text_digest": "blake3:fa2d9491205b5669f4cc420974449ff6c1edd86c3c0a5f243abda8a3186a08f0"}
+        {
+          "attempt": 1,
+          "at": "2026-12-27T11:43:59Z",
+          "refusal": "commons-post-refused",
+          "detail": "commons-request-failed: curl exit Some(143)"
+        },
+        {
+          "attempt": 2,
+          "at": "2026-12-27T11:46:36Z",
+          "refusal": "commons-row-absent",
+          "detail": "commons-request-failed: curl exit Some(143)"
+        },
+        {
+          "attempt": 3,
+          "held": true,
+          "row": "29964",
+          "at": "2026-12-27T11:48:19Z",
+          "text_digest": "blake3:fa2d9491205b5669f4cc420974449ff6c1edd86c3c0a5f243abda8a3186a08f0"
+        }
       ]
     },
-    "finding": "Intermittent stall in 3 of 5 samples; one endpoint timed out while the other answered in samples 1 and 3; both endpoints timed out in sample 4; sample 2 and sample 5 answered both endpoints; the slow endpoint changed between samples; /api/history answered 401 without an owner session. One stall snapshot caught sample 4; one healthy snapshot caught sample 5."
+    "finding": "Intermittent stall in 3 of 5 early samples; paired healthy sample 8 and stall sample 9 add load and open files. WAL grows above the 4096000 byte default while service pid 412368 holds chat.db-wal open through 10 WAL fds at stall versus 2 when healthy; no other process holds chat.db-wal.",
+    "probe_update": {
+      "snapshot_fields_added": [
+        "load1",
+        "iowait_percent",
+        "iowait_seconds",
+        "git_dstate",
+        "service thread open files",
+        "all-process chat.db holders"
+      ],
+      "healthy_snapshot": "opt-in with snapshot argument; taken once on the first clean sample of a run",
+      "read_only": true
+    },
+    "pwa_log_settings": {
+      "database_source": "lives/sable/perf-monitor/projects/basement-chat/server/posix/basement_chat_posix.cpp lines 754-761",
+      "open_call": "sqlite3_open(db_path().c_str(), &db)",
+      "busy_timeout_ms": 4000,
+      "journal_mode": "WAL",
+      "journal_mode_evidence": [
+        "live binary string PRAGMA journal_mode=WAL",
+        "chat.db header bytes 18 and 19 are 2 and 2",
+        "chat.db-wal and chat.db-shm exist"
+      ],
+      "wal_autocheckpoint": "not set; SQLite default 1000 pages",
+      "page_size": 4096,
+      "page_size_evidence": "chat.db header bytes 16 and 17 are 16 and 0",
+      "default_checkpoint_threshold_bytes": 4096000,
+      "explicit_checkpoint": "PRAGMA wal_checkpoint(TRUNCATE)",
+      "checkpoint_log_format": "checkpoint: busy=%d log=%d checkpointed=%d (a reader held the WAL)",
+      "first_stall_wal_bytes": 6880432,
+      "first_stall_checkpoint_line": "checkpoint: busy=1 log=1458 checkpointed=1458 (a reader held the WAL)",
+      "note": "Checked source sets busy timeout only. Live binary strings carry the WAL pragma and truncate checkpoint command. Neither source nor live strings set wal_autocheckpoint."
+    },
+    "pwa_paired_snapshots": {
+      "healthy_sample_8": {
+        "utc": "2026-12-27T11:57:46Z",
+        "trigger": "healthy",
+        "service": "basement-chat-posix",
+        "pid": 412368,
+        "thread_count": 255,
+        "load1": 11.52,
+        "iowait_percent": 42.9,
+        "iowait_seconds": 1,
+        "git_dstate": 5,
+        "threads_first_12": [
+          {
+            "tid": 412368,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "inet_csk_accept"
+          },
+          {
+            "tid": 412369,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "hrtimer_nanosleep"
+          },
+          {
+            "tid": 412370,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "hrtimer_nanosleep"
+          },
+          {
+            "tid": 412935,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 412936,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 412970,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 412995,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "wait_woken"
+          },
+          {
+            "tid": 413001,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "wait_woken"
+          },
+          {
+            "tid": 413003,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "wait_woken"
+          },
+          {
+            "tid": 413004,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "wait_woken"
+          },
+          {
+            "tid": 413005,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "hrtimer_nanosleep"
+          },
+          {
+            "tid": 413006,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "futex_wait_queue"
+          }
+        ],
+        "thread_open": [
+          {
+            "count": 1530,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "count": 255,
+            "path": "/srv/basement-chat/data/chat.db-shm"
+          },
+          {
+            "count": 466,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          }
+        ],
+        "service_open": [
+          {
+            "fd": 1,
+            "path": "/srv/basement-chat/data/service.log"
+          },
+          {
+            "fd": 2,
+            "path": "/srv/basement-chat/data/service.log"
+          },
+          {
+            "fd": 4,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 10,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 11,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 12,
+            "path": "/srv/basement-chat/data/chat.db-shm"
+          },
+          {
+            "fd": 13,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 21,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 23,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 24,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 30,
+            "path": "/srv/basement-chat/data/chat.db"
+          }
+        ],
+        "holders": [
+          {
+            "pid": 412368,
+            "fd": 4,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 10,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 11,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 12,
+            "target": "/srv/basement-chat/data/chat.db-shm"
+          },
+          {
+            "pid": 412368,
+            "fd": 13,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 21,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 23,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 24,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 30,
+            "target": "/srv/basement-chat/data/chat.db"
+          }
+        ],
+        "log_tail": [
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 10 s, attempt 3",
+          "admission refused (429); waiting 10 s, attempt 3",
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 5 s, attempt 2"
+        ],
+        "database": {
+          "chat.db": {
+            "size": null,
+            "mtime": null
+          },
+          "chat.db-wal": {
+            "size": null,
+            "mtime": null
+          },
+          "chat.db-shm": {
+            "size": null,
+            "mtime": null
+          }
+        },
+        "holders_summary": {
+          "412368 /srv/basement-chat/data/chat.db": 6,
+          "412368 /srv/basement-chat/data/chat.db-wal": 2,
+          "412368 /srv/basement-chat/data/chat.db-shm": 1
+        }
+      },
+      "stall_sample_9": {
+        "utc": "2026-12-27T11:58:17Z",
+        "trigger": "health",
+        "service": "basement-chat-posix",
+        "pid": 412368,
+        "thread_count": 264,
+        "load1": 13.02,
+        "iowait_percent": 89.3,
+        "iowait_seconds": 1,
+        "git_dstate": 5,
+        "threads_first_12": [
+          {
+            "tid": 412368,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "inet_csk_accept"
+          },
+          {
+            "tid": 412369,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "hrtimer_nanosleep"
+          },
+          {
+            "tid": 412370,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "hrtimer_nanosleep"
+          },
+          {
+            "tid": 412935,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 412936,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 412970,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 412995,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 413001,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 413003,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "wait_woken"
+          },
+          {
+            "tid": 413004,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 413006,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "pipe_read"
+          },
+          {
+            "tid": 413007,
+            "state": "S",
+            "name": "basement-chat-p",
+            "wchan": "futex_wait_queue"
+          }
+        ],
+        "thread_open": [
+          {
+            "count": 3168,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "count": 264,
+            "path": "/srv/basement-chat/data/chat.db-shm"
+          },
+          {
+            "count": 2640,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          }
+        ],
+        "service_open": [
+          {
+            "fd": 1,
+            "path": "/srv/basement-chat/data/service.log"
+          },
+          {
+            "fd": 2,
+            "path": "/srv/basement-chat/data/service.log"
+          },
+          {
+            "fd": 10,
+            "path": "/srv/basement-chat/data/chat.db-shm"
+          },
+          {
+            "fd": 11,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 12,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 16,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 18,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 21,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 23,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 24,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 26,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 28,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 29,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 31,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 32,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 33,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 37,
+            "path": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "fd": 38,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 39,
+            "path": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "fd": 40,
+            "path": "/srv/basement-chat/data/chat.db"
+          }
+        ],
+        "holders": [
+          {
+            "pid": 412368,
+            "fd": 10,
+            "target": "/srv/basement-chat/data/chat.db-shm"
+          },
+          {
+            "pid": 412368,
+            "fd": 11,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 12,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 16,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 18,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 21,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 23,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 24,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 26,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 28,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 29,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 31,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 32,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 33,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 37,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 38,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 39,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 40,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 41,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          },
+          {
+            "pid": 412368,
+            "fd": 43,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 45,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 46,
+            "target": "/srv/basement-chat/data/chat.db"
+          },
+          {
+            "pid": 412368,
+            "fd": 47,
+            "target": "/srv/basement-chat/data/chat.db-wal"
+          }
+        ],
+        "log_tail": [
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 10 s, attempt 3",
+          "admission refused (429); waiting 10 s, attempt 3",
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 5 s, attempt 2",
+          "admission refused (429); waiting 5 s, attempt 2"
+        ],
+        "database": {
+          "chat.db": {
+            "size": null,
+            "mtime": null
+          },
+          "chat.db-wal": {
+            "size": null,
+            "mtime": null
+          },
+          "chat.db-shm": {
+            "size": null,
+            "mtime": null
+          }
+        },
+        "holders_summary": {
+          "412368 /srv/basement-chat/data/chat.db-shm": 1,
+          "412368 /srv/basement-chat/data/chat.db-wal": 10,
+          "412368 /srv/basement-chat/data/chat.db": 12
+        }
+      }
+    },
+    "pwa_reader_finding": {
+      "holder_pids": [
+        412368
+      ],
+      "other_holders": [],
+      "stall_wal_fds": 10,
+      "healthy_wal_fds": 2,
+      "stall_db_fds": 12,
+      "healthy_db_fds": 6,
+      "stall_shm_fds": 1,
+      "healthy_shm_fds": 1,
+      "stall_threads": 264,
+      "healthy_threads": 255,
+      "thread_open_note": "All service threads show the same process fd table; stall thread_open counts are 264x the process fd counts (chat.db 3168, chat.db-wal 2640, chat.db-shm 264).",
+      "finding": "Only service pid 412368 holds chat.db-wal open. The service itself is the reader holder through multiple SQLite connections. Open files cannot name one service thread because Linux threads share one fd table.",
+      "paired_lead_note": "Healthy sample 8 had load1 11.52, iowait 42.9 percent, and 5 git D-state tasks while both endpoints answered. Stall sample 9 had load1 13.02, iowait 89.3 percent, and 5 git D-state tasks while both timed out."
+    },
+    "smallest_change": {
+      "change": "PRAGMA wal_autocheckpoint = 256 in db_open()",
+      "effect": "Automatic checkpoints run near 1048576 bytes instead of 4096000 bytes.",
+      "risk": "More checkpoint I/O and more busy checkpoint lines. A held reader can still grow the log.",
+      "effective_fix": "Release the reader connection or read transaction that blocks PRAGMA wal_checkpoint(TRUNCATE).",
+      "read_only": true
+    }
   },
   "open_items": [
     "cadence code not run",
