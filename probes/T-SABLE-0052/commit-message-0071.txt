@@ -1,0 +1,3 @@
+T-SABLE-0058: make Oriel runner talk and remove artificial caps
+
+Remove Oriel's tool-round cap and conversation-turn cap. Raise her model budget to Marlowe's 8000 tokens, keep the same model and tools, add Marlowe's narration rule, and post Oriel's short lines to the commons while she works.

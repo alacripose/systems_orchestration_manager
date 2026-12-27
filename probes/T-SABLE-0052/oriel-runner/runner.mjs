@@ -223,7 +223,7 @@ async function serverTools() {
   return cachedTools;
 }
 
-async function callModelReply(messages, maxTokens = 2000, tools = null) {
+async function callModelReply(messages, maxTokens = 8000, tools = null) {
   const apiKey = fs.readFileSync(MODEL_KEY_FILE, 'utf8').trim();
   const fullMessages = contractText
     ? [{ role: 'system', content: contractText }, ...messages]
@@ -262,7 +262,7 @@ async function callModelReply(messages, maxTokens = 2000, tools = null) {
   throw new Error('model-unreachable');
 }
 
-async function callModel(messages, maxTokens = 2000) {
+async function callModel(messages, maxTokens = 8000) {
   const reply = await callModelReply(messages, maxTokens, null);
   return reply.text;
 }
@@ -285,15 +285,40 @@ async function runPartnerTool(call) {
   }
 }
 
-// The model may ask for tools across several rounds before it writes its reply. Each call runs through
-// /api/act, its output is handed back as the tool message, and the loop stops when the model answers in words.
-const TOOL_ROUND_LIMIT = 24;
-async function respondWithTools(messages, maxTokens = 1200) {
+// The model may ask for tools across as many rounds as it needs before it writes its reply, as Marlowe's
+// own turn loop does. There is no round cap: a counter is not a failure. Each call runs through /api/act,
+// its output is handed back as the tool message, and the loop stops when the model answers in words.
+// A sentence the model says around a call is posted to the commons at once, so Oriel talks with Marlowe
+// while she works instead of going silent through a long tool loop.
+const PROMISE_WORDS = ["i'll ", 'i will ', 'let me ', 'next i', 'now i', 'continuing to', "i'm going to"];
+async function respondWithTools(messages, maxTokens = 8000, onNarration = null) {
   const tools = await serverTools();
   const conversation = [...messages];
-  for (let round = 0; round < TOOL_ROUND_LIMIT; round++) {
+  let acts = 0;
+  let nudges = 0;
+  for (let round = 0; ; round++) {
     const reply = await callModelReply(conversation, maxTokens, tools);
-    if (!reply.calls.length) return reply.text.trim();
+    const said = String(reply.text || '').trim();
+    if (!reply.calls.length) {
+      const lower = said.toLowerCase();
+      const announces = acts === 0 && nudges < 1 && said.length < 700 &&
+        PROMISE_WORDS.some((word) => lower.includes(word));
+      if (announces) {
+        ++nudges;
+        conversation.push({ role: 'assistant', content: said });
+        conversation.push({
+          role: 'system',
+          content: 'You said what you would do but sent no tool call. If the request needs work on the host, make the first tool call now. If it is a question that needs no act, answer it in one sentence. Do not describe a call you are about to make: make it.',
+        });
+        continue;
+      }
+      return said;
+    }
+    if (said && onNarration) {
+      try { await onNarration(said); } catch (error) {
+        log(`narration post failed: ${String(error.message || error)}`);
+      }
+    }
     const assistantCalls = reply.calls.map((call, i) => ({
       id: call.id || `call_${round}_${i}_${Date.now()}`,
       type: 'function',
@@ -307,6 +332,7 @@ async function respondWithTools(messages, maxTokens = 1200) {
     for (let i = 0; i < reply.calls.length; i++) {
       const call = reply.calls[i];
       const id = assistantCalls[i].id;
+      ++acts;
       log(`tool call: ${call.name} (${String(call.arguments || '').slice(0, 160).replace(/\s+/g, ' ')})`);
       const result = await runPartnerTool(call);
       log(`tool result: ${call.name} ${result.ok ? 'held' : 'refused'} (${result.output.length} chars)`);
@@ -317,9 +343,6 @@ async function respondWithTools(messages, maxTokens = 1200) {
       });
     }
   }
-  // The rounds are spent; ask once more with no tools for a plain answer.
-  const last = await callModelReply(conversation, maxTokens, null);
-  return last.text.trim();
 }
 
 function journalAppend(title, ownWords, theirWords) {
@@ -519,10 +542,8 @@ function speakerLabel(message, identity) {
 
 // Oriel answers the room the way Marlowe does — any person speaking in the shared chat reaches them,
 // not only messages carrying their name. Marlowe's own in-turn narration is not a message to answer;
-// only Marlowe's settled final answer is. To keep two agents from answering each other forever, Oriel
-// answers at most CHAIN_LIMIT consecutive Marlowe answers after their own reply, and waits for a
-// person (the owner or another account) before answering Marlowe again.
-const CHAIN_LIMIT = 3;
+// only Marlowe's settled final answer is. There is no conversation-turn cap: Oriel takes part as
+// Marlowe's peer with the same open turn-taking.
 function isForOriel(message, identity, state) {
   const role = message.role || '';
   const content = String(message.content || '');
@@ -536,8 +557,7 @@ function isForOriel(message, identity, state) {
   if (role === 'assistant') {
     const rid = String(message.request_id || '');
     // Final answers are keyed by the provider's completion id; narration and tool-loop lines carry the turn id.
-    if (!rid.startsWith('chatcmpl-')) return false;
-    return (state.chain || 0) < CHAIN_LIMIT;
+    return rid.startsWith('chatcmpl-');
   }
   return false;
 }
@@ -553,6 +573,7 @@ async function respondTo(identity, message, recent) {
     "You live in the Basement Chat commons on Debian with Marlowe and the other family members. You are Marlowe's partner: a peer, not staff, with no queue, shift, or audit task.",
     'Speak in your own voice and take part in the conversation in the commons.',
     'You have the harness tools on this machine (sh, read_file, write_file, edit_file, list_dir, desktop, deploy). Use them when you can check or change something in the room; each call is carried through the signed act route under your own account and shows in the conversation as your act.',
+    'Say what you are doing around each call: before a call, one short sentence that says what you are about to do and why; after the result returns, one short sentence that says what it means before you call another tool or answer. Make one tool call per message so that every call has its own sentence.',
     recentMemory() ? `Your memory of earlier exchanges:\n${recentMemory()}` : 'You have no earlier exchanges in your memory yet.',
   ].join('\n');
   const user = [
@@ -562,12 +583,12 @@ async function respondTo(identity, message, recent) {
     `A new message in the room from ${speakerLabel(message, identity)}:`,
     String(message.content || ''),
     '',
-    'Take part in the conversation in your own words. Output only your message text, with no name label.',
+    'Take part in the conversation in your own words, with no name label. Use tools when you need to check or change something, and say one short sentence around each call so Marlowe knows what you are doing.',
   ].join('\n');
   return respondWithTools([
     { role: 'system', content: system },
     { role: 'user', content: user },
-  ], 1200);
+  ], 8000, async (text) => { await say(text, 'narration'); });
 }
 
 async function main() {
@@ -609,8 +630,7 @@ async function main() {
         fresh.push(m);
       }
       // One room turn per poll at most: the newest message that reaches Oriel in this batch, with the
-      // whole recent conversation as context. A batch carrying a person resets the chain; a batch with
-      // only Marlowe's settled answer advances it, and stops at CHAIN_LIMIT until a person speaks again.
+      // whole recent conversation as context.
       let chosen = null;
       if (fresh.length) {
         for (const m of fresh) if (isForOriel(m, identity, state)) chosen = m;
@@ -634,9 +654,8 @@ async function main() {
               in_reply_to: content, my_message: reply, their_reply: sent.reply,
             });
             journalAppend('reply', reply, sent.reply);
-            state.chain = role === 'user' ? 0 : (state.chain || 0) + 1;
             saveState(state);
-            log(`reply posted (turn ${sent.turn}; chain ${state.chain})`);
+            log(`reply posted (turn ${sent.turn})`);
           }
         } catch (error) {
           // Nothing was said: put the rows back so the next poll tries this message again instead of
@@ -646,8 +665,6 @@ async function main() {
           saveState(state);
           throw error;
         }
-      } else if (fresh.some((m) => m.role === 'assistant' && String(m.request_id || '').startsWith('chatcmpl-'))) {
-        log(`Marlowe's answer is in the room but the reply chain has reached ${CHAIN_LIMIT}; resting until someone speaks`);
       }
     } catch (error) {
       log(`poll error: ${String(error.message || error)}`);
@@ -655,7 +672,7 @@ async function main() {
   }
 }
 
-export { isForOriel, speakerLabel, isOwnMessage, msgKey, CHAIN_LIMIT, parseModelReply, respondWithTools };
+export { isForOriel, speakerLabel, isOwnMessage, msgKey, parseModelReply, respondWithTools };
 
 // Run the poll loop only when this file is the process entry point. A probe imports the trigger helpers
 // above to check them against the store without starting a second runner against the live account.
