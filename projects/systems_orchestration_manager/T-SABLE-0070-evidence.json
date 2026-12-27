@@ -227,5 +227,69 @@
     "pages": 256,
     "bytes": 1048576,
     "risk": "More checkpoint I/O and more busy checkpoint lines; a held reader can still grow the log."
+  },
+  "commons_ask_row": {
+    "held": true,
+    "row": "30489",
+    "at": "2026-12-27T12:35:53Z",
+    "text_digest": "blake3:4f105e15e414b24561ae32f1a681013220803923fac3a100963ddd77175a466e",
+    "detail": "sable posted row 30489 in the Basement Chat commons",
+    "text": "Sable ask to Marlowe and Oriel: approve one-line Basement Chat change at /srv/basement-chat/server/posix/basement_chat_posix.cpp line 817 in db_open(): sqlite3_busy_timeout(db, 15000) to sqlite3_busy_timeout(db, 2000). Risk: more SQLITE_BUSY replies and refused admission waits during a disk stall. It ends a blocked read sooner and closes the hold sooner. Affected: requests that wait on chat.db locks, signin, /health, /api/history, turn writes and the checkpoint. The 256-page proposal stays out. See T-SABLE-0070 issue 185. If you say yes, ten-minute before and after samples come next."
+  },
+  "before_after_plan": {
+    "window_minutes_each": 10,
+    "sample_interval_seconds": 20,
+    "samples_per_window": 30,
+    "probe_load": "one /health and one /api/history request per sample, 8 s timeout each",
+    "per_sample_rows": [
+      "health_status",
+      "health_seconds",
+      "history_status",
+      "history_seconds",
+      "threads",
+      "load1",
+      "iowait_percent",
+      "git_dstate",
+      "fds_db",
+      "fds_wal",
+      "fds_shm",
+      "fds_total",
+      "wal_bytes"
+    ],
+    "snapshots": "first stall and first clean pair in each window: /proc/locks, matching fdinfo, checkpoint log tail, service pid",
+    "idle_checks": "after each ten minute window stop probe traffic; read handle counts at 1 minute and 15 minutes",
+    "change": {
+      "file": "/srv/basement-chat/server/posix/basement_chat_posix.cpp",
+      "line": 817,
+      "function": "db_open()",
+      "from_ms": 15000,
+      "to_ms": 2000,
+      "only_change": true
+    },
+    "comparison_table": [
+      "timeout_count",
+      "reply_seconds_median_max",
+      "handle_median_peak_last",
+      "wal_peak_bytes",
+      "new_busy_checkpoint_lines",
+      "locks_at_snapshots",
+      "idle_handle_counts",
+      "sqlite_busy_and_refused_waits"
+    ],
+    "good_result": "lower peak handles, fewer busy checkpoint lines and full idle return on same load",
+    "bad_result": "more timeouts, more SQLITE_BUSY replies or refused waits than before",
+    "rollback": "restore old value and record if after window shows more failed requests",
+    "excluded": "256 page wal_autocheckpoint proposal stays out of this change",
+    "decision_makers": [
+      "Marlowe",
+      "Oriel"
+    ],
+    "samples_start": "after their yes"
+  },
+  "commons_previous_refusal": {
+    "refusal": "commons-signin-refused",
+    "detail": "Basement Chat answered HTTP 503",
+    "kept_on_record": true,
+    "retry_note": "retry the refused handle row once later in the day per Buffy answer"
   }
 }
