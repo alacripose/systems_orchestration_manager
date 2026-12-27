@@ -3,10 +3,11 @@ name: family gates
 # The office's own CI. The devkit keeps a workflow under orchestration-devkit/.github,
 # but GitHub only runs workflows at the repository root, so this is the one that runs.
 #
-# Five jobs, each on a push to the branch and on a pull request to it:
+# Six jobs, each on a push to the branch and on a pull request to it:
 #   build-and-test  the devkit builds in release and its tests and selftest run
 #   prose-gate      the family gate of record at a pinned sha over the repo's prose
 #   secrets-gate    the tree and the full history for keys, tokens and private keys
+#   asset-gate      no swf files and no swf extraction content; other game files stay allowed
 #   path-rule       no tracked act script carries a C: or temp path the register forbids
 #   write-door      a changed project source file has a door receipt
 
@@ -187,6 +188,35 @@ jobs:
             echo "$hits" >&2
             exit 1
           fi
+
+  asset-gate:
+    name: asset gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: no swf files or swf extraction content
+        run: |
+          set -euo pipefail
+          base=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="${{ github.event.pull_request.base.sha }}"
+          else
+            base="${{ github.event.before }}"
+          fi
+          if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ]; then
+            mapfile -d '' paths < <(git ls-files -z)
+          else
+            mapfile -d '' paths < <(git diff --name-only -z --diff-filter=ACMR "$base" HEAD)
+          fi
+          if [ ${#paths[@]} -eq 0 ]; then
+            echo "asset-gate-held: true checked=0 refused=0"
+            exit 0
+          fi
+          bash tools/asset_gate.sh "${paths[@]}"
+
 
   path-rule:
     name: path rule

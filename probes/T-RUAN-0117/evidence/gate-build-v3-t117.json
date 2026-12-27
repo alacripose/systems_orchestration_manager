@@ -1,0 +1,14 @@
+{
+  "allowlist_exists": false,
+  "allowlist_removed": false,
+  "ci_bytes": 12612,
+  "ci_digest": "blake3:e8fb889ad683df3856be08275fa708cbb5c59afa25a19ce5facad5bbdc4a2173",
+  "ci_path": ".github/workflows/ci.yml",
+  "forbidden_markers_absent": true,
+  "gate_bytes": 1453,
+  "gate_digest": "blake3:22fa39ee381c2920ba7e1695daf4479a3f7db891dfad56b78de55b51abff3763",
+  "gate_path": "tools/asset_gate.sh",
+  "held": true,
+  "ticket": "T-RUAN-0117",
+  "time_utc": "2026-12-27T01:19:45Z"
+}

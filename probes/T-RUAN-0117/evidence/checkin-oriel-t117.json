@@ -1,0 +1,32 @@
+{
+  "address": "192.168.0.2:8842",
+  "claim": "lifestream|Ruan|logs/authority/2026-12-12-ruan-name-row.jsonl|blake3:2831ac2cd2e90ec9ed77d3eb28d56bc2f53c35cfc7caabf1a77f64bed0eec111|T-RUAN-0117 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "detail": "Ruan posted on lifestream over TLS",
+  "envelope_digest": "415dae0db7fed8229c0f2c647d983f153116cf520bd99a0521b8340903e601cb",
+  "frame_verified": "71bc100f3f08e18795574212e32a3b786c71767c9e89dd7ac9710306159fe3b5 signed by 2 distinct keys",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "member": "ruan",
+  "message_digest": "blake3:2831ac2cd2e90ec9ed77d3eb28d56bc2f53c35cfc7caabf1a77f64bed0eec111",
+  "name": "Ruan",
+  "refusal": null,
+  "reply_frame_digest": "blake3:7bea1f4daea4a438f2c06f7bbe5e7cc5ae372dd2d686c3bcdbd20bba110194d8",
+  "returned_bytes": 34,
+  "roster_row": "logs/authority/2026-12-12-ruan-name-row.jsonl",
+  "route": "lifestream",
+  "session_id": "",
+  "signatures": [
+    "9ba06ad8f115e5b71ea1a3c1f71ff6a359b4bb2f9627694c350ec7f588fea8ef348e2e81e32095311c6202457242bbe48759a2843f8257d0ed1b3c3aad855c02",
+    "74bc54445f71e379869218cff37fb84269966869546d16c23c3a82105759d3dc0e5c66898a18d34431365aeb1f4b26475bff8b58e09c0563c16a059109430d0e"
+  ],
+  "signer_count": 2,
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "ticket": "T-RUAN-0117 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "tls": true,
+  "to": "oriel",
+  "total_bytes": 34,
+  "truncated": false
+}

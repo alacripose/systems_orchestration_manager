@@ -1,0 +1,20 @@
+{
+  "held": true,
+  "opening_body_bytes": 1330,
+  "rows": [
+    {
+      "bytes": 1330,
+      "digest": "blake3:00349f46022213757a5b51ee059562da55c50c10006534d73fb9bbe5a330f404",
+      "match": true,
+      "path": "tickets/T-RUAN-0117.md"
+    },
+    {
+      "bytes": 1330,
+      "digest": "blake3:00349f46022213757a5b51ee059562da55c50c10006534d73fb9bbe5a330f404",
+      "match": true,
+      "path": "lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0117.md"
+    }
+  ],
+  "ticket": "T-RUAN-0117",
+  "time_utc": "2026-12-27T00:44:28Z"
+}
