@@ -188,3 +188,81 @@ Readings that break the sshfs git load lead:
 - The healthy snapshot did not measure load or git D-state, so this check stays open.
 
 Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
+
+## Eleven: log file settings and holder snapshot
+
+### Database open and settings
+
+| Item | Reading | Source |
+|---|---|---|
+| Open call | `sqlite3_open(db_path, &db)` | `projects/basement-chat/server/posix/basement_chat_posix.cpp` lines `754` to `761` |
+| Busy timeout | `sqlite3_busy_timeout(db, 4000)` gives `4000` ms (`4` s) | same source lines `754` to `761`, live binary symbol `sqlite3_busy_timeout` |
+| Journal mode | `WAL` via `PRAGMA journal_mode=WAL` | live binary string, database header bytes `18` and `19` are `2` and `2`, `-wal` and `-shm` files exist |
+| Automatic checkpoint | SQLite default `1000` pages | no `wal_autocheckpoint` string in live binary or checked source |
+| Page size | `4096` bytes | `chat.db` header bytes `16` and `17` are `16` and `0` |
+| Default checkpoint threshold | `4096000` bytes (`1000` pages times `4096` bytes) | SQLite default and page size |
+| Explicit checkpoint | `PRAGMA wal_checkpoint(TRUNCATE)` | live binary string |
+| Checkpoint busy log | `checkpoint: busy=%d log=%d checkpointed=%d (a reader held the WAL)` | live binary string and service log |
+
+The checked source opens the database in `db_open()`. That helper sets the busy timeout to four seconds.
+
+The live binary also carries the WAL journal pragma and the truncate checkpoint command.
+Neither the checked source nor the live binary sets `wal_autocheckpoint`, so the SQLite default applies.
+
+The log can pass the default threshold while a reader blocks the truncate checkpoint.
+At the first stall snapshot, the log tail held `checkpoint: busy=1 log=1458 checkpointed=1458`.
+The WAL file was much larger than the default threshold.
+
+### Paired snapshot with load and open files
+
+| Reading | Healthy sample `8` | Stall sample `9` |
+|---|---|---|
+| Time | `2026-12-27T11:57:46Z` | `2026-12-27T11:58:17Z` |
+| `/health` | HTTP `200`, `0.031` s | HTTP `000`, `8.003` s, timeout |
+| `/api/history` | HTTP `401`, `1.995` s | HTTP `000`, `8.003` s, timeout |
+| Service threads | `255` | `264` |
+| `load1` | `11.52` | `13.02` |
+| `iowait` percent | `42.9` | `89.3` |
+| `git` D-state tasks | `5` | `5` |
+| `chat.db-wal` bytes | `103032` | `671592` |
+| Open `chat.db` fds | `6` | `12` |
+| Open `chat.db-wal` fds | `2` | `10` |
+| Open `chat.db-shm` fds | `1` | `1` |
+| WAL holder pids | `412368` only | `412368` only |
+
+The new probe snapshot records load, iowait, git D-state tasks and service open files.
+Every service thread showed the same open WAL files because the process shares one file table.
+
+All service threads showed every open WAL descriptor at the stall.
+No other process held `chat.db-wal` open in that snapshot.
+
+The service process holds the WAL open through its own SQLite connections.
+Open files cannot name one service thread as a reader because Linux threads share one file table.
+The stall snapshot showed more open WAL descriptors than the healthy snapshot.
+
+The healthy sample still had high load and five git D-state tasks.
+Those readings break high load or git D-state alone as the cause.
+
+The stall had much higher iowait and more open WAL descriptors.
+The local disk and WAL lead stays stronger.
+
+### Smallest change and risks
+
+| Change | Size | Effect | Risk |
+|---|---|---|---|
+| `PRAGMA wal_autocheckpoint = 256` in `db_open()` | One line | Runs automatic checkpoints near `1048576` bytes instead of `4096000` bytes | More checkpoint I/O and more busy checkpoint lines. A held reader can still grow the log. |
+| `PRAGMA journal_size_limit = 1048576` | One line | Caps WAL file size after a successful checkpoint | No effect while a reader blocks the checkpoint. |
+| Lower `sqlite3_busy_timeout` below `4000` ms | One value | Returns busy errors sooner | More `SQLITE_BUSY` errors and more refused admission waits. The WAL still grows. |
+| Switch from `WAL` to `DELETE` journal mode | One pragma change | Removes the large WAL file | Readers block writers directly. This likely increases stalls. |
+| Close extra SQLite connections or end long read transactions | Larger code change | Removes a reader that blocks `PRAGMA wal_checkpoint(TRUNCATE)` | Touches request and stream lifetimes. A wrong close can break active streams. |
+
+The smallest change is one line in `db_open()`.
+This lower threshold keeps the log smaller between successful checkpoints.
+It does not remove a held reader, so the log can still grow while a reader is open.
+
+The effective change for the busy checkpoint is to release the held connection.
+Open files show the service's own WAL descriptors. They do not identify the single connection or thread.
+
+Sable read only and changed nothing in the service.
+
+Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
