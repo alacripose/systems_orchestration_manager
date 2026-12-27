@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/openssl req -x509 -newkey rsa:2048 -nodes -keyout /srv/external-family-chat-sandbox/data/hearth-key.pem -out /srv/external-family-chat-sandbox/data/hearth-cert.pem -days 365 -subj /CN=hearth.local -addext subjectAltName=DNS:hearth.local,IP:127.0.0.1|T-BUFFY-0040@debian",
+  "digest": "09627c908516bc8f3291cb378143327f3dc96872d911d5ca2b08b3f0a87fc29c",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b341c538fa7e0747bf24abe674adf126197aee2c9f9a3c41c5750e97455d5fd6574fff3c6aaf316e3656c7a10d4a69c1c66bc54ae8ee5993dbf7a87760afa701",
+    "6723ba83bb6e3e3c785eef8aae139b03ec715d2ccf0b85abd808b9d91b6285e8217671de40ac8b2d3c28421de4d9d1448f69b5e07c87b90b60e0febe7e99190e"
+  ]
+}

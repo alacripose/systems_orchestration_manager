@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl is-active popit-basement-chat.service popit-basement-chat-tunnel.service|T-BUFFY-0040@debian",
+  "digest": "29f16620ff19fcc406f6de0d6c1b579ede597e0407c7f8a86b8429cbe2443760",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "3f83fc55443bb08f0bb047358b1d7abff291817f8ce78c221e5bfc529c44d158719e40bb4675a6a788c061965b98d7239ed99ebfd48ce13811adb526ef193e06",
+    "6283dc7db6dc287ce30675f7f5d0b873757e1242bbfe1a2565fabcb54fceb49070a2bafc0c4ab37fc1721e3106f02eb9294908c61a579e7df2339d3ad5c2de02"
+  ]
+}

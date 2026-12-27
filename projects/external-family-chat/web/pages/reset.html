@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset password - Hearth</title>
+</head>
+<body>
+<main>
+<h1>Hearth password reset</h1>
+<p id="error"{{error_hidden}}>{{error}}</p>
+<p id="notice"{{notice_hidden}}>{{notice}}</p>
+<form method="post" action="/reset" autocomplete="off">
+<label for="username">Name</label>
+<input id="username" name="username" type="text" required maxlength="32" value="{{username}}">
+<label for="token">Reset token</label>
+<input id="token" name="token" type="text" required maxlength="200">
+<label for="password">New password (10 or more characters)</label>
+<input id="password" name="password" type="password" autocomplete="new-password" required maxlength="200">
+<label for="confirm">Confirm new password</label>
+<input id="confirm" name="confirm" type="password" autocomplete="new-password" required maxlength="200">
+<button type="submit">Set new password</button>
+</form>
+<p><a href="/sign-in">Sign in</a></p>
+</main>
+</body>
+</html>

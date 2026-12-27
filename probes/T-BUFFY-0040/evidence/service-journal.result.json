@@ -1,0 +1,28 @@
+AT=2026-12-27T22:13:35Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/journalctl",
+    "-u",
+    "hearth-sandbox.service",
+    "--no-pager",
+    "-n",
+    "15"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/journalctl -u hearth-sandbox.service --no-pager -n 15|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 55789,
+  "refusal": null,
+  "returned_bytes": 1623,
+  "stderr": "",
+  "stdout": "Dec 27 15:13:44 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:13:44 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:13:44 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:13:49 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 9.\nDec 27 15:13:49 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:13:49 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:13:49 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:13:54 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 10.\nDec 27 15:13:54 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:13:55 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:13:55 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:14:00 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 11.\nDec 27 15:14:00 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:14:00 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:14:00 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\n",
+  "stdout_digest": "blake3:e244a2bdf138c540f19dcda62b3cebc37ac828da2a24f4361d382b080a799a84",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 1623,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "09b8d030b3cc8c5185f58a28526f35dfa4349125ca30518bcca705682cb5b956 signed by 2 distinct keys"
+}

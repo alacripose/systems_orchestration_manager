@@ -1,0 +1,24 @@
+AT=2026-12-27T22:01:24Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/cat",
+    "/etc/systemd/system/basement-chat-tunnel-address.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /etc/systemd/system/basement-chat-tunnel-address.service|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1435,
+  "refusal": null,
+  "returned_bytes": 205,
+  "stderr": "",
+  "stdout": "[Unit]\nDescription=Publish the current Basement Chat quick-tunnel address (T-BUFFY-0035)\n\n[Service]\nType=oneshot\nExecStart=/usr/local/bin/basement-chat-tunnel-address.py\nNoNewPrivileges=yes\nPrivateTmp=yes\n",
+  "stdout_digest": "blake3:726d602948df6fc523a4d2a5150f9b308b89c52e277cfec2561faceb21b32587",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 205,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "86b38debb794218e4917a6204913f85f306686247274e1e700fb3edf7a2667d5 signed by 2 distinct keys"
+}

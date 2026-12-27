@@ -1,0 +1,24 @@
+AT=2026-12-27T22:15:21Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/cat",
+    "/srv/external-family-chat-sandbox/logs/service.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /srv/external-family-chat-sandbox/logs/service.log|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 215,
+  "refusal": null,
+  "returned_bytes": 2497,
+  "stderr": "",
+  "stdout": "refused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrefused: certificate-file-absent: /srv/external-family-chat-sandbox/data/hearth-cert.pem\nrecovery: 0 turn(s) to close, 0 to re-run\nhearth (posix/openssl)\n  origin     https://127.0.0.1:8444\n  listen     127.0.0.1:8444\n  identity   sha256 e0aea4047eb648e23be2e390291194d34eddc213d7aeba3ad256259c59cd430c\n  identity   blake3:21643e8cdd8dda5d36bc9cc49cf6d45c1323ac3acd21549b4fee2af4ff80a7a8\n  signing    0a0134d089d050c13e9b224878a71f84b2c401e763f602d8873870a9692f0cef\n  bridge     1cc46c286428e4229b4eb9f1fd558b13f31e12023896493fd9089aa05da86a5c\n  key        absent\n  store      sqlite (/srv/external-family-chat-sandbox/data/chat.db)\n  reference  the Windows binary is server/basement_chat.cpp and is not this service\n",
+  "stdout_digest": "blake3:bb907a3fd04a3785f40361fe21a9018192f38332c1e37e67c912d472a299622e",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 2497,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "09b4da77867edef5e2ed999f575740ad6991d50c94d9e69bda3aaf8b511db584 signed by 2 distinct keys"
+}

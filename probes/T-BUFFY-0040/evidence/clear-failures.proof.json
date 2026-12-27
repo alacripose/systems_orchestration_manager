@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl reset-failed hearth-sandbox.service|T-BUFFY-0040@debian",
+  "digest": "7e76f533f6a107f822a118569383b050b54d31241d807a277671a8177675d1f5",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "d00c96fb4695afb53e42fbf7f87f692125cccafac594c756c8bcea838fe730fbb2df97d8d2237af6171778bcddc45c5b34c60110e85314132fe08d2367f63208",
+    "9060871ca45d74ed1b40bdf45946d192ec55933ebb3a24d3f7ec410bb3a1ec764932d13ec0dccf4fbc631092092cad2fedefe93122d904ece8985227b049f901"
+  ]
+}

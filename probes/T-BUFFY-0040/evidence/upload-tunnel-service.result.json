@@ -1,0 +1,12 @@
+AT=2026-12-27T22:10:10Z REMOTE=/etc/systemd/system/hearth-sandbox-tunnel.service DIGEST=blake3:deac2619898d61f00a02a295b6252fb8b234dc2e5779cf212fffd8369324b0a7 BYTES=736 EXIT=0
+{
+  "after": "blake3:deac2619898d61f00a02a295b6252fb8b234dc2e5779cf212fffd8369324b0a7",
+  "before": "absent",
+  "bytes": 736,
+  "digest": "blake3:deac2619898d61f00a02a295b6252fb8b234dc2e5779cf212fffd8369324b0a7",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/etc/systemd/system/hearth-sandbox-tunnel.service",
+  "refusal": null,
+  "ticket": "T-BUFFY-0040@debian"
+}

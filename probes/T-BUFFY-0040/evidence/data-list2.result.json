@@ -1,0 +1,26 @@
+AT=2026-12-27T22:15:22Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-la",
+    "/srv/external-family-chat-sandbox/data",
+    "/srv/external-family-chat-sandbox/secret"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /srv/external-family-chat-sandbox/data /srv/external-family-chat-sandbox/secret|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 224,
+  "refusal": null,
+  "returned_bytes": 813,
+  "stderr": "",
+  "stdout": "/srv/external-family-chat-sandbox/data:\ntotal 220\ndrwxr-x--- 2 hearth hearth   4096 Dec 27 15:15 .\ndrwxr-x--- 7 hearth hearth   4096 Dec 27 15:09 ..\n-rw-r--r-- 1 hearth hearth 192512 Dec 27 15:15 chat.db\n-rw-r--r-- 1 hearth hearth   1164 Dec 27 15:14 hearth-cert.pem\n-rw------- 1 hearth hearth   1704 Dec 27 15:14 hearth-key.pem\n-rw------- 1 hearth hearth    119 Dec 27 15:14 hearth-signing-key.pem\n-rw-r--r-- 1 hearth hearth    113 Dec 27 15:14 hearth-signing-public.pem\n-rw-r--r-- 1 hearth hearth     13 Dec 27 15:10 invites.txt\n\n/srv/external-family-chat-sandbox/secret:\ntotal 16\ndrwx------ 2 hearth hearth 4096 Dec 27 15:14 .\ndrwxr-x--- 7 hearth hearth 4096 Dec 27 15:09 ..\n-rw------- 1 hearth hearth  119 Dec 27 15:14 bridge-private-key.pem\n-rw-r--r-- 1 hearth hearth  113 Dec 27 15:14 bridge-public-key.pem\n",
+  "stdout_digest": "blake3:dde4dd3905c36330f90c7bb4bf76067095f7508962aed6380a881c43e5f5921e",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 813,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c459bb1bba8cd1a9a6515dc9c7affdea43a7c890ea58141b4a9d8fcb4b1056ce signed by 2 distinct keys"
+}

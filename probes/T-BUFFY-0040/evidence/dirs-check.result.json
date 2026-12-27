@@ -1,0 +1,30 @@
+AT=2026-12-27T22:09:49Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-ld",
+    "/srv/external-family-chat-sandbox",
+    "/srv/external-family-chat-sandbox/app",
+    "/srv/external-family-chat-sandbox/web",
+    "/srv/external-family-chat-sandbox/data",
+    "/srv/external-family-chat-sandbox/secret",
+    "/srv/external-family-chat-sandbox/logs"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -ld /srv/external-family-chat-sandbox /srv/external-family-chat-sandbox/app /srv/external-family-chat-sandbox/web /srv/external-family-chat-sandbox/data /srv/external-family-chat-sandbox/secret /srv/external-family-chat-sandbox/logs|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 220,
+  "refusal": null,
+  "returned_bytes": 499,
+  "stderr": "",
+  "stdout": "drwxr-x--- 7 hearth hearth 4096 Dec 27 15:09 /srv/external-family-chat-sandbox\ndrwxr-x--- 2 hearth hearth 4096 Dec 27 15:09 /srv/external-family-chat-sandbox/app\ndrwxr-x--- 2 hearth hearth 4096 Dec 27 15:09 /srv/external-family-chat-sandbox/data\ndrwxr-x--- 2 hearth hearth 4096 Dec 27 15:09 /srv/external-family-chat-sandbox/logs\ndrwx------ 2 hearth hearth 4096 Dec 27 15:09 /srv/external-family-chat-sandbox/secret\ndrwxr-x--- 3 hearth hearth 4096 Dec 27 15:09 /srv/external-family-chat-sandbox/web\n",
+  "stdout_digest": "blake3:f0882f9061715099282e8977456ad7ce2b363440ad3a947821397e8e78717f2d",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 499,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "cec4689bd152abd2ad6c094004efa9831ecf7e8cff41fb1dc8d257cb3abc44d4 signed by 2 distinct keys"
+}

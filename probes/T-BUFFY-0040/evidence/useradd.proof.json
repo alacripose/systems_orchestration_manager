@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/sbin/useradd --system --user-group --home-dir /srv/external-family-chat-sandbox --no-create-home --shell /usr/sbin/nologin hearth|T-BUFFY-0040@debian",
+  "digest": "e19978435a20de3ee84d75a105b8d80a68a69b93fbb51082818be0ad7916d8ed",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "d52999dc628d505b090329f75f445855b764efe8a56c17ae5c01844f7cd83b2d5c748fca5d0e629742f25c7820c45d186de5a245b17b4c07df6cef77699c3307",
+    "8d0cbed5dc82245c1f93d974fc78a5b387ea5488193aec7a8238d6ddd2046bb3b0a47463741d753b7d1c43f2bdfdfe028d5636c5dc2150213675aa97d3b30d04"
+  ]
+}
