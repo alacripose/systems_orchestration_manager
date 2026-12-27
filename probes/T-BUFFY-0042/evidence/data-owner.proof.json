@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/stat -c %n %U:%G %a /srv/external-family-chat-sandbox/data/chat.db|T-BUFFY-0042@debian",
+  "digest": "85caadddc098922a6e976f30cf874fe6a7bc4310e692063cfe8f87f988aac693",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b3c20458536349d56c2bafe4b1560d09a7fcd70eac2ffdd6d7c657f25f8dfc3a74fb3736a767279a7b33c67e9afced7a0db6c08ed66451748c34519fb0d49307",
+    "4c1ca515e01a6a847b2c0f3cd3ff4d23249c3a55b65728b4d4907c8ad6ef09ea698d008339b35db813bb2962fb04273110b5c20bf3397f78fc02e81d79ac1706"
+  ]
+}

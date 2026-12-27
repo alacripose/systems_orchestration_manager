@@ -1,0 +1,26 @@
+AT=2026-12-27T23:36:38Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/external-family-chat-sandbox/data/chat.db",
+    "SELECT name,token_hash FROM invites WHERE name='invite-wrapper-check';"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/external-family-chat-sandbox/data/chat.db SELECT name,token_hash FROM invites WHERE name='invite-wrapper-check';|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 217,
+  "refusal": null,
+  "returned_bytes": 86,
+  "stderr": "",
+  "stdout": "invite-wrapper-check|bfd2353c281ab073c1e2720669d88d2083398a2515f1d2ee2556aaafeb896516\n",
+  "stdout_digest": "blake3:651a6eaaee5ea036bffc0feb971a1da0efc8faf4f2e117ffb8828cfe8e2f68d5",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 86,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "d40ce37346ebcd9ea116fce9169d451d0f40f698d045b2d9b094a9072112222b signed by 2 distinct keys"
+}

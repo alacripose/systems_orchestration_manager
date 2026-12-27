@@ -1,0 +1,25 @@
+AT=2026-12-27T23:32:50Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/chmod",
+    "600",
+    "/srv/external-family-chat-sandbox/secret/tokenrouter.key"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 600 /srv/external-family-chat-sandbox/secret/tokenrouter.key|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 411,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "fa2dc6423f12b834a758de8f6c178bda7b35fabf525eadf9afea2e479d9116c9 signed by 2 distinct keys"
+}

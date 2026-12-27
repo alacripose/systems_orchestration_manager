@@ -1,0 +1,26 @@
+AT=2026-12-27T23:35:14Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/tail",
+    "-n",
+    "18",
+    "/srv/external-family-chat-sandbox/logs/service.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 18 /srv/external-family-chat-sandbox/logs/service.log|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 225,
+  "refusal": null,
+  "returned_bytes": 1131,
+  "stderr": "",
+  "stdout": "  signing    0a0134d089d050c13e9b224878a71f84b2c401e763f602d8873870a9692f0cef\n  bridge     1cc46c286428e4229b4eb9f1fd558b13f31e12023896493fd9089aa05da86a5c\n  key        absent\n  store      sqlite (/srv/external-family-chat-sandbox/data/chat.db)\n  reference  the Windows binary is server/basement_chat.cpp and is not this service\nrecovery: 0 turn(s) to close, 0 to re-run\nhearth (posix/openssl)\n  origin     https://127.0.0.1:8444\n  listen     127.0.0.1:8444\n  identity   sha256 e0aea4047eb648e23be2e390291194d34eddc213d7aeba3ad256259c59cd430c\n  identity   blake3:21643e8cdd8dda5d36bc9cc49cf6d45c1323ac3acd21549b4fee2af4ff80a7a8\n  signing    0a0134d089d050c13e9b224878a71f84b2c401e763f602d8873870a9692f0cef\n  bridge     1cc46c286428e4229b4eb9f1fd558b13f31e12023896493fd9089aa05da86a5c\n  key        absent\n  store      sqlite (/srv/external-family-chat-sandbox/data/chat.db)\n  reference  the Windows binary is server/basement_chat.cpp and is not this service\ncommons-account-absent /srv/external-family-chat-sandbox/secret/commons-account.json\ncommons-account-incomplete /srv/external-family-chat-sandbox/secret/commons-account.json\n",
+  "stdout_digest": "blake3:bba106c7903c898896785e12068520af579b8470d6ce97f86e8911fc590dee5f",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 1131,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "90ea6957d879e54b111b1e0ae90668a3acefa7fe87d1efbaa0f91d2bd120d718 signed by 2 distinct keys"
+}

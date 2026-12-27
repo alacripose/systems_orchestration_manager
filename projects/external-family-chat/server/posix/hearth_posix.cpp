@@ -57,7 +57,7 @@
 
 static const char* kName = "hearth";
 static const char* kIdentitySchema = "hearth.identity/1";
-static const char* kModel = "deepseek/deepseek-v4.1-flash-1017-free";
+static const char* kModel = "deepseek/deepseek-v4.1-flash-1214-free";
 static const char* kUpstreamHost = "api.tokenrouter.com";
 static const char* kUpstreamPath = "/v1/chat/completions";
 static int g_upstream_port = 443;

@@ -5,15 +5,17 @@ Hearth is the invite-only family chat sandbox on Debian. The sandbox lives at `/
 | Item | Value |
 |---|---|
 | Port | `8444` |
+| Model | `deepseek/deepseek-v4.1-flash-1214-free` |
+| Current public link | `https://undertaken-eddie-thought-flag.trycloudflare.com/` |
 
 ## Folder layout
 
 | Folder | Contents |
 |---|---|
-| `app` | `hearth_posix.cpp`, the built binary `hearth-posix`, `hearth-tunnel-start.sh`, `hearth-commons-up.mjs`, `hearth-fleex-install.sh` and `hearth-fleex-tunnel-start.sh` |
+| `app` | `hearth_posix.cpp`, built binary `hearth-posix`, `hearth-invite`, `hearth-tunnel-start.sh`, `hearth-commons-up.mjs`, `hearth-fleex-install.sh` and `hearth-fleex-tunnel-start.sh` |
 | `web` | `index.html`, `pages/sign-up.html`, `pages/sign-in.html`, and `pages/reset.html` |
 | `data` | `public-address.txt`, `chat.db`, empty `invites.txt`, and logs |
-| `secret` | Runtime generated keys only. `tokenrouter.key` stays absent. |
+| `secret` | Runtime keys and the Hearth commons keypair. Never commit this folder. |
 | `logs` | Service and tunnel logs |
 
 ## Accounts and invites
@@ -24,6 +26,15 @@ The sign-up transaction claims the invite with one conditional update. Two reque
 
 The add command prints the token once and prints a host-free `/sign-up?invite=<token>` path. The person opens the app and pastes the code, so a new tunnel address still works.
 
+Two wrappers sit in the app folder. `hearth-invite add <name>` adds one invite and `hearth-invite list` lists live invites.
+
+```text
+devkit-example debian-run --program /srv/external-family-chat-sandbox/app/hearth-invite --ticket TICKET@debian --proof PROOF.json --arg add --arg Alice
+devkit-example debian-run --program /srv/external-family-chat-sandbox/app/hearth-invite --ticket TICKET@debian --proof PROOF.json --arg list
+```
+
+The binary commands stay underneath the wrappers.
+
 ```text
 devkit-example debian-run --program /srv/external-family-chat-sandbox/app/hearth-posix --ticket TICKET@debian --proof PROOF.json --arg --data --arg /srv/external-family-chat-sandbox/data --arg --invite-add --arg Alice
 devkit-example debian-run --program /srv/external-family-chat-sandbox/app/hearth-posix --ticket TICKET@debian --proof PROOF.json --arg --data --arg /srv/external-family-chat-sandbox/data --arg --invite-list
@@ -32,13 +43,21 @@ devkit-example debian-run --program /srv/external-family-chat-sandbox/app/hearth
 The claim forms name the exact program and arguments:
 
 ```text
-debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-posix --data /srv/external-family-chat-sandbox/data --invite-add Alice|TICKET@debian
-debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-posix --data /srv/external-family-chat-sandbox/data --invite-list|TICKET@debian
+debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-invite add Alice|TICKET@debian
+debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-invite list|TICKET@debian
 ```
 
 ## Health and key path
 
-The server reads `/srv/external-family-chat-sandbox/secret/tokenrouter.key` on each request. While the file stays absent, `/health` answers `tokenrouter-refused` by name. Wick creates no key file and no placeholder.
+The server reads `/srv/external-family-chat-sandbox/secret/tokenrouter.key` on each request. While the file stays absent, `/health` answers `tokenrouter-refused` by name. The sandbox now holds the key and `/health` reports `key:true` with no refusal.
+
+| Key check | Value |
+|---|---|
+| Mode | `600` |
+| Owner | `hearth:hearth` |
+| Bytes | `51` |
+
+Hearth uses the same model as Basement Chat. The model name lives in `kModel` in `hearth_posix.cpp`.
 
 ## Streaming and the quick tunnel
 
@@ -48,13 +67,15 @@ A quick tunnel address changes on every start. `data/public-address.txt` holds t
 
 ## Commons voice
 
-Hearth uses the name `Hearth` in Basement Chat and posts through `/api/chat` on the local Basement Chat route.
+Hearth uses the name `Hearth` in Basement Chat and posts through `/api/chat` on the local Basement Chat route. The keypair sits in `/srv/external-family-chat-sandbox/secret/` with the account file `commons-account.json`.
 
-The account file path is `/srv/external-family-chat-sandbox/secret/commons-account.json`. The start hook runs `hearth-commons-up.mjs` as `ExecStartPost` and posts one row under the name Hearth. That hook acts when the account file exists.
+Buffy opens the account row and confirms the file. The start hook logs `commons-account-incomplete` and leaves the startup row out until then.
 
 ## Units and tunnel
 
-`hearth-sandbox.service` runs the server as user `hearth`. `hearth-sandbox-tunnel.service` runs one cloudflared quick tunnel and writes the current address to `data/public-address.txt`. Both units stay stopped and disabled at boot until an invited person arrives.
+`hearth-sandbox.service` runs the server as user `hearth`. `hearth-sandbox-tunnel.service` runs one cloudflared quick tunnel and writes the current address to `data/public-address.txt`.
+
+Both units run active now for the live link. They stay disabled at boot until Wick or Ala starts them by hand.
 
 ## Build
 

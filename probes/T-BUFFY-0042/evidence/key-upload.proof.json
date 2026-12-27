@@ -1,0 +1,12 @@
+{
+  "claim": "debian-write|192.168.0.15|/srv/external-family-chat-sandbox/secret/tokenrouter.key|blake3:a60de1a47d1c5a77c7a8782afbdbb5704418ac70b773230f58bdee88c4a6c7a2|51|T-BUFFY-0042@debian",
+  "digest": "3d2077db94ad6b10cd316eaaa82bd3a06de3e5dc5f27207491fef14192fc4452",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "f54b135e6e20c0f9928b0ad4092da83ac529d757b5e481a84dd546633f31d3e90b2bb080c113f4317a96794ac033582c1d3ae75f7961fa728be827a1a8d32b00",
+    "51d047234111afc9b560f20e88c517187424b5efca86d63fc51d23f746f5e3c432e62d37ce452d884465cb52297cad53670e865ddd8a764cf479f59b3c11fc0b"
+  ]
+}

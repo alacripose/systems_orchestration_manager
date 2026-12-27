@@ -1,0 +1,28 @@
+AT=2026-12-27T23:35:01Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/stat",
+    "-c",
+    "%n %a %U:%G %s",
+    "/srv/external-family-chat-sandbox/secret/hearth-commons-private.pem",
+    "/srv/external-family-chat-sandbox/secret/hearth-commons-public.pem",
+    "/srv/external-family-chat-sandbox/secret/commons-account.json"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/stat -c %n %a %U:%G %s /srv/external-family-chat-sandbox/secret/hearth-commons-private.pem /srv/external-family-chat-sandbox/secret/hearth-commons-public.pem /srv/external-family-chat-sandbox/secret/commons-account.json|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 214,
+  "refusal": null,
+  "returned_bytes": 263,
+  "stderr": "",
+  "stdout": "/srv/external-family-chat-sandbox/secret/hearth-commons-private.pem 600 hearth:hearth 119\n/srv/external-family-chat-sandbox/secret/hearth-commons-public.pem 644 hearth:hearth 113\n/srv/external-family-chat-sandbox/secret/commons-account.json 600 hearth:hearth 252\n",
+  "stdout_digest": "blake3:646ef47423202b212034f3f848de8df2f2788afc311a3062a4447b22bcb6fa6f",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 263,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "eb4456e3246aafdc90d84c1b884bce52545def223dbb73f5a7bce10db5484974 signed by 2 distinct keys"
+}

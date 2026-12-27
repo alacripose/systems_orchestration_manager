@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\hearth-invite.sh|blake3:031d7a985711127250db707b8fb7d3695fbedc5821b40ae189a53637b1d6d697|T-BUFFY-0042 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "bb2f94f56903bfe8b0341ceb23df62385f7f9ef66bca145a5c7c4f06d3c81dd7",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "e01557daab5ab5e83a6886887e1a04e53572c74f1016ada433d5f2d162730634d83d013c35ee7c8518b8a43b52d77ee6fb7afff0f3c3a6568d7fa87eb4308e0f",
+    "13e8f7ced7fc9d1e382091014081f515a33af60d2f064692f8d34c85f467591096e78b1e06e8981d92b766a619fb32ba01af81b79d627679c3a58c8f00604b06"
+  ]
+}
