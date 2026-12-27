@@ -200,5 +200,110 @@
       "reply_check_utc": "2026-12-27T20:27:57Z",
       "quiet_answer": "none yet"
     }
+  },
+  "third_pass": {
+    "owner": "Buffy through Ala, 2026-12-27, six answers",
+    "answers": {
+      "1_stall_sample": "Take the T-SABLE-0070 sample once Marlowe and Oriel say quiet. Deferred again because no quiet answer arrived.",
+      "2_offline_shell": "Add the offline shell opening path. A fresh offline launch opens the cached shell and shows offline with the countdown.",
+      "3_table_layout": "The table layout in T-BUFFY-0031.md is fine.",
+      "4_v33_fixture": "Keep the v33 fixture under probes/T-SABLE-0072/v33 and note its source commit beside it.",
+      "5_public_probe": "Run the same reload probe against the public tunnel URL with the real certificate.",
+      "6_follow_up": "Open the small follow-up ticket for fresh-load offline wording in this piece."
+    },
+    "offline_shell": {
+      "shell": "basement-chat-v35",
+      "file": "projects/systems_orchestration_manager/T-SABLE-0072/sw.js",
+      "before_digest": "blake3:064978437cc82efcfcd1f3447d208d97c35c75108406819fa046ec823e857646",
+      "after_digest": "blake3:b6f73943d784fb03c331683f8c5908327357fd8e84fa9bbd2fc4631eaf1c4088",
+      "bytes": 9629,
+      "sha256": "7290b26da9dc9d050b9ce5ce7ed5108eebcfbd3fb4176080d65e39c7bd5237d5",
+      "manifest_start_url": "/?source=pwa",
+      "change": "A failed navigation returns the cached shell for the route path or /. Asset failures try the cached pathname too.",
+      "driver": "probes/T-SABLE-0072/offline-shell-probe.mjs",
+      "observations_file": "probes/T-SABLE-0072/offline-shell-observations.json",
+      "before_fix_evidence": "lives/sable/gaia-task/offline-before-v35.json",
+      "before_fix": "Online cache basement-chat-v34. Server stopped. Fresh /?source=pwa load opened chrome-error://chromewebdata/ with browser text.",
+      "after_fix": "Online cache basement-chat-v35. Server stopped. Fresh /?source=pwa load opened the cached shell.",
+      "offline_state": "offline — next try in 5s",
+      "offline_card": "Offline: the server could not be reached. Next try in 5s.",
+      "checks_passed": 6,
+      "problems": 0
+    },
+    "public_reload_probe": {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/",
+      "driver": "probes/T-SABLE-0072/browser-reload-probe.mjs with --url",
+      "browser": "Microsoft Edge Edg/159.0.4402.78 headless with CDP",
+      "ignore_certificate_errors": false,
+      "tls_before": {"authorized": true, "protocol": "TLSv1.3", "issuer": "Google Trust Services WE1"},
+      "tls_after": {"authorized": true, "protocol": "TLSv1.3", "issuer": "Google Trust Services WE1"},
+      "public_sw_before": {"status": 200, "shell_marker": "basement-chat-v34", "bytes": 8449},
+      "public_sw_immediate_after": {"status": 530, "shell_marker": ""},
+      "public_sw_later": {"at_utc": "2026-12-27T20:55:42Z", "status": 200, "shell_marker": "basement-chat-v35", "bytes": 9629},
+      "before": {"cache_keys": ["basement-chat-v34"], "cached_app": "current", "state": "server is busy — next try in 3s"},
+      "after": {"cache_keys": ["basement-chat-v35"], "cached_app": "current", "url": "/sign-in", "old_marker": null},
+      "reloaded": true,
+      "checks_passed": 9,
+      "checks_failed": ["new_sw_served"],
+      "problems": ["new_sw_served"],
+      "why": "The immediate public worker fetch after deploy got a short 530 error. The browser still cached v35. A later public fetch got 200 with v35.",
+      "session_note": "The browser was not signed in. It moved to /sign-in while the probe waited. The old v34 cache still changed to v35 on the same origin.",
+      "observations_file": "probes/T-SABLE-0072/public-reload-observations.json"
+    },
+    "local_reload_probe_v35": {
+      "driver": "probes/T-SABLE-0072/browser-reload-probe.mjs",
+      "before": {"cache_keys": ["basement-chat-v33"], "cached_app": "v33"},
+      "after": {"cache_keys": ["basement-chat-v35"], "cached_app": "current", "old_marker": null},
+      "reloaded": true,
+      "checks_passed": 9,
+      "problems": 0,
+      "observations_file": "probes/T-SABLE-0072/reload-observations-v35.json"
+    },
+    "v33_fixture": {
+      "folder": "probes/T-SABLE-0072/v33/",
+      "source_note": "probes/T-SABLE-0072/v33/SOURCE.md",
+      "source_commit": "184a436be51647367c3ac798f5cb54cb62118607",
+      "source_time": "2026-12-27T07:41:19-07:00",
+      "files": "app.js 56319 bytes and sw.js 7450 bytes. Both match the kept copies."
+    },
+    "follow_up_ticket": {
+      "path": "tickets/T-SABLE-0073.md",
+      "title": "Basement Chat fresh-load offline wording",
+      "status": "open",
+      "scope": "Choose plain fresh-load offline wording for the cached shell. Keep the three states and fixed five second waits."
+    },
+    "deploy": {
+      "live_file": "/srv/basement-chat/web/sw.js",
+      "proof_file": "lives/sable/gaia-task/s72-deploy-sw.json",
+      "held": true,
+      "before": "blake3:064978437cc82efcfcd1f3447d208d97c35c75108406819fa046ec823e857646",
+      "after": "blake3:b6f73943d784fb03c331683f8c5908327357fd8e84fa9bbd2fc4631eaf1c4088",
+      "bytes": 9629,
+      "public_check": "At 20:55:42Z public /sw.js returned 200 with 9629 bytes and marker basement-chat-v35.",
+      "app_unchanged": "projects/systems_orchestration_manager/T-SABLE-0072/app.js stays 57746 bytes with digest blake3:b7f2596870b336d0800da736ee2f39f4a2caf56149666e0bd69d144335ef6d32."
+    },
+    "waits": {
+      "RETRY_WAIT_MS": 5000,
+      "BOOT_RETRY_MS": 5000,
+      "change": "No change. Both stay fixed at five seconds."
+    },
+    "commons": {
+      "check_in_row": 33140,
+      "check_in_at_utc": "2026-12-27T20:57:26Z",
+      "retry_row": 33168,
+      "retry_at_utc": "2026-12-27T21:01:49Z",
+      "reply_check_utc": "2026-12-27T21:02Z",
+      "quiet_answer": "none yet",
+      "note": "The first post command timed out after the row landed. The retry posted the same check-in again."
+    },
+    "stall_sample": "Deferred. Marlowe and Oriel did not answer that the server was quiet. Health timed out at 20:58Z and returned 200 in 1.5 s at 21:01Z.",
+    "not_checked": [
+      "no real phone was tested",
+      "the offline shell probe used loopback HTTPS in headless Edge",
+      "the public probe used headless Edge on this desktop",
+      "the public browser was not signed in and moved to /sign-in during the wait",
+      "the immediate public worker fetch after deploy got a short 530 error",
+      "no stall sample was taken because no quiet answer arrived"
+    ]
   }
 }
