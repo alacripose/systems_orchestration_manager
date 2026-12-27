@@ -20,6 +20,7 @@ Status: open. Sable opened this ticket. Project: `systems_orchestration_manager`
 | Refused rules | `no-dash`, `paragraph-budget`, `number-unsourced`, `passive-voice`, `sentence-budget` |
 | Result | The first commit failed with `git-commit-failed`. Sable split the ticket into a register and an evidence file. |
 | Commons refusal | Three posts failed with curl exit `143` after row `28035`. Sable retries the notice next turn. |
+| Second commons refusal | Retry failed with HTTP `503` and `commons-signin-refused`. Sable pauses retries for a few turns. |
 
 ## Two: task
 
