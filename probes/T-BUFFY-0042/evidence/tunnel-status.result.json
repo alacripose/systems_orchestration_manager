@@ -1,0 +1,27 @@
+AT=2026-12-27T23:35:56Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "status",
+    "hearth-sandbox-tunnel.service",
+    "--no-pager",
+    "-l"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl status hearth-sandbox-tunnel.service --no-pager -l|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 352,
+  "refusal": null,
+  "returned_bytes": 1041,
+  "stderr": "",
+  "stdout": "● hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444\n     Loaded: loaded (/etc/systemd/system/hearth-sandbox-tunnel.service; disabled; preset: enabled)\n     Active: active (running) since Sun 2026-12-27 16:35:52 MST; 5s ago\n Invocation: f577afc5cf464370bd48411e52e17b83\n   Main PID: 1720781 (bash)\n      Tasks: 15 (limit: 6893)\n     Memory: 25.4M (peak: 28.1M)\n        CPU: 267ms\n     CGroup: /system.slice/hearth-sandbox-tunnel.service\n             ├─1720781 /usr/bin/bash /srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh\n             ├─1720786 /usr/local/bin/cloudflared tunnel --no-autoupdate --url https://127.0.0.1:8444 --no-tls-verify\n             └─1720787 /usr/bin/bash /srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh\n\nDec 27 16:35:52 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Scheduled restart job, restart counter is at 1.\nDec 27 16:35:52 cua-driver systemd[1]: Started hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\n",
+  "stdout_digest": "blake3:dcc7da5c7895ceb633cf0f8acb9b1df13c7b5c6819b6d3a68545d8948044a7b1",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 1041,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "17c1e9b17f8703d97ee348b6c204e9573a6d3f864f7b619fdffa528c1c8139d8 signed by 2 distinct keys"
+}

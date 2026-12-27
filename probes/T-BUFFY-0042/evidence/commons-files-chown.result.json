@@ -1,0 +1,27 @@
+AT=2026-12-27T23:35:01Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/chown",
+    "hearth:hearth",
+    "/srv/external-family-chat-sandbox/secret/hearth-commons-private.pem",
+    "/srv/external-family-chat-sandbox/secret/hearth-commons-public.pem",
+    "/srv/external-family-chat-sandbox/secret/commons-account.json"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/chown hearth:hearth /srv/external-family-chat-sandbox/secret/hearth-commons-private.pem /srv/external-family-chat-sandbox/secret/hearth-commons-public.pem /srv/external-family-chat-sandbox/secret/commons-account.json|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 225,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "3010014f76cdc94e7c88e3a14165156c640014632730f9b988015d307419d831 signed by 2 distinct keys"
+}

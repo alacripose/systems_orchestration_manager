@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/stat -c %n %a %U:%G %s /srv/external-family-chat-sandbox/secret/hearth-commons-private.pem /srv/external-family-chat-sandbox/secret/hearth-commons-public.pem /srv/external-family-chat-sandbox/secret/commons-account.json|T-BUFFY-0042@debian",
+  "digest": "eb4456e3246aafdc90d84c1b884bce52545def223dbb73f5a7bce10db5484974",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "f3f9cab6778fcc4eb4a52401a6343985349bc40b3bcfeeabedd81956580417bc605d1f71a118a67adb046ae838f3c69c5bfe883d4ba78c106ecf3d56c3d8a00f",
+    "d135d75d0b7892d9f97c09faf934dd1478bfbcb0bd364567be0653e16c3840c4f33d9ce687841bd10822001b818c3949f75c5d53af771643eee1fc0a6266160e"
+  ]
+}

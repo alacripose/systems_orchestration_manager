@@ -1,0 +1,26 @@
+AT=2026-12-27T23:31:01Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "cat",
+    "hearth-sandbox-tunnel.service",
+    "--no-pager"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl cat hearth-sandbox-tunnel.service --no-pager|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 338,
+  "refusal": null,
+  "returned_bytes": 788,
+  "stderr": "",
+  "stdout": "# /etc/systemd/system/hearth-sandbox-tunnel.service\n[Unit]\nDescription=Hearth sandbox quick cloudflared tunnel to 8444\nAfter=network-online.target hearth-sandbox.service\nWants=network-online.target\nStartLimitIntervalSec=0\n\n[Service]\nType=simple\nUser=hearth\nGroup=hearth\nWorkingDirectory=/srv/external-family-chat-sandbox\nEnvironment=HOME=/srv/external-family-chat-sandbox\nExecStart=/usr/bin/bash /srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh\nRestart=always\nRestartSec=5\nStandardOutput=append:/srv/external-family-chat-sandbox/logs/tunnel-systemd.log\nStandardError=append:/srv/external-family-chat-sandbox/logs/tunnel-systemd.log\nNoNewPrivileges=yes\nProtectSystem=strict\nProtectHome=yes\nReadWritePaths=/srv/external-family-chat-sandbox\n\n[Install]\nWantedBy=multi-user.target\n",
+  "stdout_digest": "blake3:c7fe0d2771593d54317faf692d2d16d7efcc707ca31056f44b3525c5964ff8c0",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 788,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "5e9ad188f68e337024b43c03d717f805f47943d73ff5b2b883b245f2caaf5339 signed by 2 distinct keys"
+}

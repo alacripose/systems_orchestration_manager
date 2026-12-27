@@ -1,0 +1,25 @@
+AT=2026-12-27T23:35:12Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "start",
+    "hearth-sandbox.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl start hearth-sandbox.service|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1108,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "543a08a88d07c4bb6433fb8207d5b9c243bdde12f820c38f1cd7a648cb3854ef signed by 2 distinct keys"
+}

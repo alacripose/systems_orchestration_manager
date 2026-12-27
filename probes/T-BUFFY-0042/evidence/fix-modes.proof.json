@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0755 /srv/external-family-chat-sandbox/app/hearth-invite|T-BUFFY-0042@debian",
+  "digest": "84776a1c5991b0895bee4b260fb4746472d28055c84b02bb69c47fa5810e6f1a",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "c4c7c43e97c2a6c18fa5d7df2aa77227d37883cb1cf2b1cdf5447b284ba4832546045e2b9b3a1dbed105647a2f36af0de5f4cdfa73d3557f11aa069a5a2d4b0f",
+    "546b8a641226d76ea4fad91fcd413f9c7e25505c103605c7335eadc4590e43a3867b874110bb9f74f24c76061d981edc27bdcb38848e35a8a04f0f7d8f790606"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/stat -c %a %U:%G %s /srv/external-family-chat-sandbox/secret/tokenrouter.key|T-BUFFY-0042@debian",
+  "digest": "aa7aa3f173ea6ab8ef8b7d9bb153784598403bcff9a01e4423d293d630d90655",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "2d43b35798095401bddf29cb7c999943de0e67811d92a687829db36692fda949ee93cf05fbc76ffea0086bbea4c04bf2b8da3c099015133ee98a1f9b2272640c",
+    "f0d1f292e83103b5a63f3d880149e3fe587f1e0bd13567f44dac1ce1113b46af35cc2db9a1c64a0fd0c8cecec6fb4d7378813174d9c8268a7c5fabc26acf4d0f"
+  ]
+}
