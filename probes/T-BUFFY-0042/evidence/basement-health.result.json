@@ -1,0 +1,27 @@
+AT=2026-12-27T23:30:32Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/curl",
+    "-sk",
+    "-m",
+    "10",
+    "https://127.0.0.1:8443/health"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sk -m 10 https://127.0.0.1:8443/health|T-BUFFY-0042@debian",
+  "exit": 28,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 26856,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "d6b96ba1d773e8a246bc3a61296823b482156547c9090f6be7dcee1b7292c882 signed by 2 distinct keys"
+}

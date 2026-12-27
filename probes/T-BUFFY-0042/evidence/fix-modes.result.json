@@ -1,0 +1,25 @@
+AT=2026-12-27T23:33:19Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/chmod",
+    "0755",
+    "/srv/external-family-chat-sandbox/app/hearth-invite"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0755 /srv/external-family-chat-sandbox/app/hearth-invite|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 372,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "84776a1c5991b0895bee4b260fb4746472d28055c84b02bb69c47fa5810e6f1a signed by 2 distinct keys"
+}

@@ -1,0 +1,12 @@
+AT=2026-12-27T23:33:12Z REMOTE=/srv/external-family-chat-sandbox/app/hearth_posix.cpp DIGEST=blake3:9da8513d47f7f41247104a56398dd8ccdbbad97f05f341e4f52a8dc8bb886f2e BYTES=312292 EXIT=0
+{
+  "after": "blake3:9da8513d47f7f41247104a56398dd8ccdbbad97f05f341e4f52a8dc8bb886f2e",
+  "before": "blake3:8d5a6e0ef962701b6eaee7523f8433fbda4d42b021d6e07692326c5564501991",
+  "bytes": 312292,
+  "digest": "blake3:9da8513d47f7f41247104a56398dd8ccdbbad97f05f341e4f52a8dc8bb886f2e",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/app/hearth_posix.cpp",
+  "refusal": null,
+  "ticket": "T-BUFFY-0042@debian"
+}

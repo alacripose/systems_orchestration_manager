@@ -1,0 +1,24 @@
+AT=2026-12-27T23:36:26Z EXIT=0
+{
+  "argv": [
+    "/srv/external-family-chat-sandbox/app/hearth-invite",
+    "list"
+  ],
+  "claim": "debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-invite list|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1322,
+  "refusal": null,
+  "returned_bytes": 159,
+  "stderr": "",
+  "stdout": "{\"held\":true,\"now\":\"2026-12-27T23:36:28Z\",\"invites\":[{\"name\":\"invite-wrapper-check\",\"created_at\":\"2026-12-27T23:36:26Z\",\"expires_at\":\"2026-12-30T23:36:26Z\"}]}\n",
+  "stdout_digest": "blake3:98e0a017d6c4456393570ed3135791b5e5ebf0eb0e4b5f7cff3472d8fae18385",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 159,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "d5c050504e260dd32b635f5d211a76fd060a388dd8a54d2e801184ebaf8bd054 signed by 2 distinct keys"
+}

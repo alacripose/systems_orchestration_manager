@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chown hearth:hearth /srv/external-family-chat-sandbox/secret/hearth-commons-private.pem /srv/external-family-chat-sandbox/secret/hearth-commons-public.pem /srv/external-family-chat-sandbox/secret/commons-account.json|T-BUFFY-0042@debian",
+  "digest": "3010014f76cdc94e7c88e3a14165156c640014632730f9b988015d307419d831",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "9d2e73d00025b8ab0b4205f4c215d83a9b46d2dbd8dc5359e639e902f3cf09750deda81b3a0066d181b9309974072486886fe941d451c285dec61dfaf9abe507",
+    "3cdda458a6b8cb2756e5de9090524f370f8101f86e6d9b998e932e8d144f42961dc63bcd6382d0c5b67b29ec58d16a8177cb4e472b3b6e6d28ff3335d311f104"
+  ]
+}

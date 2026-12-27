@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chown hearth:hearth /srv/external-family-chat-sandbox/app/hearth_posix.cpp /srv/external-family-chat-sandbox/app/hearth-invite /srv/external-family-chat-sandbox/app/make-commons-key.mjs|T-BUFFY-0042@debian",
+  "digest": "22b8c76f622147423000d322f488bff137d365eefa35467e0bdeeb2797c2ee24",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "42fe2949526fa8cdc12f8787d7844c4245f7faee8b74fcb2134fa5307e554ba4239dd91c5a5f85664565c06692d2ec2435466c107e6021e3229d5124d8417208",
+    "19006089fb428c05ada64df5836c2a10eb1e92236c45f8d575d79033c5a029d7fd81c185e9918d9882ba298b5da1aa5681d94bbe3a7593308fb55b099eac3106"
+  ]
+}

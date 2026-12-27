@@ -1,0 +1,29 @@
+AT=2026-12-27T23:35:25Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/curl",
+    "-sk",
+    "-m",
+    "10",
+    "-w",
+    "\\nCODE=%{http_code} TIME=%{time_total}\\n",
+    "https://127.0.0.1:8444/health"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sk -m 10 -w \\nCODE=%{http_code} TIME=%{time_total}\\n https://127.0.0.1:8444/health|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 8719,
+  "refusal": null,
+  "returned_bytes": 512,
+  "stderr": "",
+  "stdout": "{\"held\":true,\"schema\":\"hearth.identity/1\",\"name\":\"hearth\",\"transport\":\"openssl-tls\",\"provider\":\"tokenrouter\",\"model\":\"deepseek/deepseek-v4.1-flash-1214-free\",\"key\":true,\"refusal\":null,\"detail\":null,\"chats\":0,\"agent\":\"hearth:e0aea4047eb648e2\",\"contract_sha256\":\"absent\",\"contract_bytes\":0,\"tools\":[\"sh\",\"read_file\",\"write_file\",\"desktop\",\"list_dir\",\"edit_file\",\"deploy\"],\"turns\":{\"running\":0},\"desktop_link\":\"up\",\"assignments\":{\"worker\":\"running\",\"ticks\":9,\"ops_done\":0,\"pending_steps\":0}}\nCODE=200 TIME=0.557356\n",
+  "stdout_digest": "blake3:5502831dda322c4cf91b1b83efdb507e82b4d3216634f2aa3cd7882d1f08e6b1",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 512,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "57bbe496c38e9f6cef49326227e8e49acea7d484320051a4c386ea94e3b02fb5 signed by 2 distinct keys"
+}

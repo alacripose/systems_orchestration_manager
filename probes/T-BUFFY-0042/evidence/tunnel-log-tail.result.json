@@ -1,0 +1,26 @@
+AT=2026-12-27T23:35:25Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/tail",
+    "-n",
+    "8",
+    "/srv/external-family-chat-sandbox/logs/tunnel.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 8 /srv/external-family-chat-sandbox/logs/tunnel.log|T-BUFFY-0042@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 276,
+  "refusal": null,
+  "returned_bytes": 1433,
+  "stderr": "",
+  "stdout": "2026-12-27T22:59:20Z INF precheck component=\"DNS Resolution\" details=\"DNS Resolved successfully\" run_id=e3c409a3-b940-4b23-af71-70038fa2723d status=pass target=region1.v2.argotunnel.com\n2026-12-27T22:59:20Z INF precheck component=\"DNS Resolution\" details=\"DNS Resolved successfully\" run_id=e3c409a3-b940-4b23-af71-70038fa2723d status=pass target=region2.v2.argotunnel.com\n2026-12-27T22:59:20Z INF precheck component=\"UDP Connectivity\" details=\"QUIC connection successful\" run_id=e3c409a3-b940-4b23-af71-70038fa2723d status=pass target=region1.v2.argotunnel.com\n2026-12-27T22:59:20Z INF precheck component=\"UDP Connectivity\" details=\"QUIC connection successful\" run_id=e3c409a3-b940-4b23-af71-70038fa2723d status=pass target=region2.v2.argotunnel.com\n2026-12-27T22:59:20Z INF precheck component=\"TCP Connectivity\" details=\"HTTP/2 connection successful\" run_id=e3c409a3-b940-4b23-af71-70038fa2723d status=pass target=region1.v2.argotunnel.com\n2026-12-27T22:59:20Z INF precheck component=\"TCP Connectivity\" details=\"HTTP/2 connection successful\" run_id=e3c409a3-b940-4b23-af71-70038fa2723d status=pass target=region2.v2.argotunnel.com\n2026-12-27T22:59:20Z INF precheck component=\"Cloudflare API\" details=\"API is reachable\" run_id=e3c409a3-b940-4b23-af71-70038fa2723d status=pass target=api.cloudflare.com:443\n2026-12-27T22:59:20Z INF precheck complete hard_fail=false run_id=e3c409a3-b940-4b23-af71-70038fa2723d suggested_protocol=quic\n",
+  "stdout_digest": "blake3:b9fccce8be2363fe4683effe699797f7293f426fd36109bad77aef71fa0e542f",
+  "ticket": "T-BUFFY-0042@debian",
+  "total_bytes": 1433,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "d8163122dfbadaf1ad7c7631bd059845b72d6402d3f0a7c31fcf2a19eb6e65fb signed by 2 distinct keys"
+}
