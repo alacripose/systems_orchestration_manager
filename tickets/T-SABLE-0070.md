@@ -233,7 +233,9 @@ If the after window shows more failed requests, restore the old value and record
 | Trigger | Number |
 |---|---|
 | Refused requests | Over `3` of `60` |
+| Timeouts | At or under `3` of `60` |
 | Peak `chat.db-wal` bytes | Above `1048576` bytes or above half of the before peak |
+| If timeouts pass `3` of `60` | The wait got worse. That change is wrong. Stop at once and restore the old value. |
 | Then | One single change only |
 
 | Item | Value |
@@ -243,12 +245,77 @@ If the after window shows more failed requests, restore the old value and record
 | Effect | Runs automatic checkpoints near `1048576` bytes instead of `4096000` bytes. |
 | Risk | More checkpoint I/O and more busy checkpoint lines. A held reader can still block truncate and grow the log. |
 | When we know it is wrong | When timeouts or refused requests pass `3` of `60`, or peak `chat.db-wal` bytes stay above `1048576` bytes. |
-| If wrong | Restore the old value, record every number, and keep the result on the ticket. |
+| If wrong | Restore the old value and record every number. |
+| After a wrong second change | Stop and report. A third change needs a reading that names a new cause. |
 
 This second change runs only after the first change has a full after window.
 It also needs Marlowe and Oriel's yes.
+
+We stop at the second wrong change.
+We do not try changes blind.
 
 The smaller checkpoint proposal stays out of the first change.
 One change at a time shows what the wait value did alone.
 
 Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
+
+## Eight: running turns in the live store
+
+Oriel saw hundreds of turns in state `running` in the live store.
+Sable read the live store read-only on Debian through the door.
+
+The question was whether a running turn keeps its database connection open while it waits.
+The reading says no.
+
+| Reading | Number |
+|---|---|
+| Read time | `2026-12-27T13:22:36Z` |
+| Store | `/srv/basement-chat/data/chat.db`, opened with `sqlite3 -readonly` |
+| Running turns | `341` |
+| Turn states at `13:19:39Z` | `done` `350`, `failed` `340`, `running` `337` |
+| Running turn states at `13:19:12Z` | `running` `338` |
+| Oldest running turn created | `2026-12-27T07:08:50Z`, about six hours old |
+| Newest running turn created | `2026-12-27T13:22:20Z` |
+| Created in last ten minutes | `20` |
+| Created in last thirty minutes | `67` |
+| Created in last hour at `13:20:06Z` | `105` |
+| Created today | `341` of `341` |
+| Untouched rows: same updated time, no phase, no attempt | `325` of `341` |
+| Touched rows with model or tool phase | `16` |
+| Service threads at reading | `347` |
+| Open `chat.db` fds at reading | `6` |
+
+| Hour UTC on `2026-12-27` | Running turns created | First | Last |
+|---|---|---|---|
+| `07` | `46` | `07:08:50Z` | `07:49:23Z` |
+| `08` | `4` | `08:03:54Z` | `08:51:19Z` |
+| `09` | `50` | `09:16:34Z` | `09:59:48Z` |
+| `10` | `58` | `10:00:56Z` | `10:56:42Z` |
+| `11` | `59` | `11:01:52Z` | `11:59:47Z` |
+| `12` | `73` | `12:00:06Z` | `12:58:26Z` |
+| `13` | `51` | `13:00:51Z` | `13:22:20Z` |
+
+One read-only query returned `database is locked (5)` at `13:19:59Z`.
+That shows lock contention in the store at that moment.
+The retry with a ten second wait returned the rows above.
+
+| Source item | Live reading |
+|---|---|
+| Turn concurrency ceiling | `static const int kTurnSlots = 8;` at live line `4816` |
+| Slot wait | `TurnSlot slot;` at live line `6311`. The slot waits on a condition variable before `turn_load` and before any database open. |
+| Create path | `turn_create` inserts state `running` before the thread starts. See live lines `4903` to `4904`, and the call at `5836`. |
+| Turn body database calls | No direct `db_open`, `sqlite3_open` or `sqlite3_close` call in `turn_body` at live lines `6301` to `6900`. Each helper opens and closes its own connection. |
+| Admission retry | `kAdmissionAttempts = 12` at live line `6379`. The wait table starts at `5` seconds and grows to `120` seconds. |
+| Service log at reading | `660` lines of `admission refused (429)`. Recent lines show waits of `5` and `10` seconds. The last line is `checkpoint: busy=1 log=59 checkpointed=4 (a reader held the WAL)`. |
+
+A running turn keeps no database connection open while it waits.
+The running rows come from the eight-slot ceiling and provider admission waits.
+Waiting threads sit in `TurnSlot` before they open the store.
+
+Each database helper closes its connection before return.
+
+This reading does not name a new cause for the held WAL read mark.
+So the wait fix stays the one-line busy timeout change.
+
+The smaller checkpoint change stays the next single change under the rule in section Seven.
+Sable read only and changed nothing in the service.
