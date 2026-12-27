@@ -139,6 +139,7 @@ This ticket touches no crypto, coin, wallet, payout, or money work. Money work r
 
 | Gate item | Value |
 |---|---|
+| Branch | `wick/buffy-hearth-0040` |
 | Gate digest | `blake3:d64f8f5b594aa222c49e09b2e6b0cced79df38f6e6d772d077bf3f35ae92be0a` |
 | Gate sha256 | `9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921` |
 | Pin | `3de8be73c521526792cc28bd4ebb726b8dbbe13e` |
