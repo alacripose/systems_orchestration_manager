@@ -1,0 +1,152 @@
+# T-SABLE-0072: Basement Chat page connection states and countdown
+
+Status: open. Sable opened this ticket. Project: `systems_orchestration_manager`.
+
+| Field | Value |
+|---|---|
+| Branch | `sable/perf-monitor` |
+| Worktree | `lives/sable/perf-monitor` |
+| GitHub issue | `alacripose/systems_orchestration_manager#188` |
+| Related tickets | `T-SABLE-0071` covers the running turn queue. `T-SABLE-0070` covers the busy timeout change. |
+| Decider | Basement Chat service owner. Buffy assigned the page piece on `2026-12-27`. |
+| Commit author | `Sable <sable@family>` |
+| Contract | Rev `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
+
+## One: problem
+
+When the service is busy, the page shows an offline line.
+That line hides a busy server from a broken one.
+The page shows a clock time, not a countdown.
+
+| Reading | Value |
+|---|---|
+| Live page before | `/srv/basement-chat/web/app.js`, `55899` bytes, blake3 `90a295e31f9ec80cea3f584fbc5d2370cba0e77e1328a201c58b07ea8794e497`, sha256 `2a44dfcb479b917c87ca734f6f09d69392b3a76f2f3496254805a0fbade03eff` |
+| Live worker before | `/srv/basement-chat/web/sw.js`, `7176` bytes, blake3 `d0185dc8a0d3d2dc6b6048fbf57a540d5fbfd36d4e26c563d5badff451443d48`, shell `basement-chat-v32` |
+| Header line before | `reading health` during boot. On failure `offline — next try at HH:MM:SS`. |
+| Card before | `Waiting for the server: health. Next try at HH:MM:SS if it does not answer.` code `waiting` |
+| Failure card before | `No answer in 20s. Next try at HH:MM:SS.` code `offline` |
+| Health check before | `soon(fetch('/health'), 20000, 'health')` in `boot`, between ranks and history |
+| Boot retry wait before | `BOOT_RETRY_MS = 10000` |
+| Timeout handling before | `soon` rejects with a plain Error. `isServerBusy` does not count a timeout as busy. |
+| Project copy | `projects/basement-chat/web/app.js` matches the live sha256 |
+
+Buffy quoted an older line.
+The live page today shows the line above.
+The health check stays where it is, and only the words and retry wait change.
+
+## Two: what changed
+
+| Item | Value |
+|---|---|
+| Files | `/srv/basement-chat/web/app.js` and `/srv/basement-chat/web/sw.js` |
+| Work copies | `projects/systems_orchestration_manager/T-SABLE-0072/app.js` and `sw.js` in the worktree |
+| State words | Header and card code say `checking`, `server is busy` or `offline` |
+| Checking | Header `checking` while a boot call is in flight |
+| Checking card | `Checking the server: <step>.` code `checking` |
+| Busy trigger | A timeout or busy reply (`429`, `502`, `503`, `nonce-store-busy`, `database is locked`) |
+| Busy header | `server is busy — next try in Ns` |
+| Busy card | `The server is busy. Next try in Ns.` code `server is busy` |
+| Offline trigger | A connection failure or other error |
+| Offline header | `offline — next try in Ns` |
+| Offline card | `Offline: the server could not be reached. Next try in Ns.` code `offline` |
+| Countdown | One timer rewrites the seconds in the header and card every second during a wait. Functions `showRetry` and `paintRetryCountdown` in `app.js`. |
+| Timeout rule | `soon` sets `error.timeout = true`. `isServerBusy` treats a timeout as the busy server. |
+| Boot retry wait after | `BOOT_RETRY_MS = 5000` |
+| Health check | Stays in `boot` between ranks and history. The endpoint and the 20 s limit stay as they are. |
+| Not changed | Boot step order, endpoints, turn follower, send path, store, service source |
+| Worker version | `sw.js` shell `basement-chat-v33` so a window holding v32 loads the new app.js |
+| New app.js | `56319` bytes, blake3 `8b51c237aa2dbef3944de3399bd699b792965f128a01776984495af2a8038980`, sha256 `1be07bcd0d0c05ce1f576aa5ff2c21fb388983199f1e7b638324095cb9cf3e80` |
+| New sw.js | `7450` bytes, blake3 `3ebba50429749af87b192101f38eb06cff3f744975f27b0ce8d02aaa5092f55b`, sha256 `c575b2b2fe13c7d904492f3171f94c041f2de6c9b7933203e4714fd85bf1a879` |
+
+The page keeps three plain connection states.
+The words say what the page knows from the answer it received.
+
+A timeout means the server held the request open.
+A refused or reset connection means the page is offline.
+
+## Three: test with a held request
+
+A probe server in the worktree serves the page over HTTPS on loopback.
+It uses the family Basement Chat certificate.
+The desktop trusts that certificate.
+
+The probe server reads a mode file on each request.
+In hold mode it keeps the health request open and sends no answer.
+Sable ran the Local browser tab against it.
+
+| Test | Mode | Time (UTC) | What Sable saw |
+|---|---|---|---|
+| Held health request | `hold` | `14:28:41.696Z` | Header `checking`, card `Checking the server: health.` code `checking`, with `/health` held open. |
+| Held health request | `hold` | `14:28:59.312Z` | Header `server is busy — next try in 5s`, card `The server is busy. Next try in 5s.` code `server is busy`. |
+| Held health request | `hold` | `14:29:00Z` to `14:29:02Z` | Countdown showed `4s`, then `2s`. |
+| Held health request | `hold` | `14:29:04.329Z` | Header `checking`, card `Checking the server: identity.`, then `health`. |
+| Held health request | `hold` | `14:29:25Z` to `14:29:29Z` | Busy again with `5s`, then `3s`, then `1s`. |
+| Held health request | `hold` | `14:29:31.328Z` | Mode set to `ok`. Header `checking`. |
+| Held health request | `hold` | `14:29:32.318Z` | Header `test-model`, card cleared. |
+| Busy reply | `busy` | `14:30:39Z` | `/health` returns `503` `nonce-store-busy` at once. Countdown `2s`, then `1s`. |
+| Busy reply | `busy` | `14:30:41.315Z` | Header `server is busy — next try in 5s`, card `The server is busy. Next try in 5s.` code `server is busy`. |
+| Busy reply | `busy` | `14:30:42Z` to `14:30:44Z` | Countdown showed `4s`, then `2s`. |
+| Busy reply | `busy` | `14:30:46.317Z` | Header `checking`, card `Checking the server: identity.` |
+| Busy reply | `busy` | `14:30:47.319Z` | Header `server is busy — next try in 5s` again. |
+| Broken connection | `offline` | `14:31:00.470Z` | Boot requests reset with no answer. Header `offline — next try in 1s`, then `checking` at `14:31:01.314Z`. |
+| Broken connection | `offline` | `14:31:02.319Z` | Header `offline — next try in 5s`, card `Offline: the server could not be reached. Next try in 5s.` code `offline`. |
+| Broken connection | `offline` | `14:31:03Z` to `14:31:06Z` | Countdown showed `3s`, then `2s`, then `1s`. |
+| Broken connection | `offline` | `14:31:07Z` to `14:31:10Z` | Offline again with `5s`, then `4s`, then `2s`. |
+| Broken connection | `offline` | `14:31:12.324Z` | Header `checking`, card `Checking the server: identity.` |
+| Broken connection | `offline` | `14:31:13.326Z` | Mode set to `ok`. Header `test-model`, card cleared. |
+| Page audit | `ok` | `14:31Z` | `body[data-contour-audit]` held, `0` refused elements. Console showed expected `404` for `/ranks.json` and probe `503` or empty answers. |
+
+Samples sit in `observations.json` beside the probe server.
+The Local browser tab ran at the loopback URL with the new files.
+The browser and probe server ran on loopback only.
+
+## Four: deployment
+
+The two files went to Debian through door `debian-write`.
+Each write carried a signed claim over host, path, digest, bytes and ticket.
+The door read each file back and the digest matched.
+
+| Item | Value |
+|---|---|
+| Deployed at | `2026-12-27T14:34Z` about |
+| Live `app.js` after | `56319` bytes, blake3 `8b51c237aa2dbef3944de3399bd699b792965f128a01776984495af2a8038980`, sha256 `1be07bcd0d0c05ce1f576aa5ff2c21fb388983199f1e7b638324095cb9cf3e80` |
+| Live `sw.js` after | `7450` bytes, blake3 `3ebba50429749af87b192101f38eb06cff3f744975f27b0ce8d02aaa5092f55b`, sha256 `c575b2b2fe13c7d904492f3171f94c041f2de6c9b7933203e4714fd85bf1a879` |
+| Readback | Held true for both files. Before digests match the old live digests above. |
+| Public check | Public `/app.js` answers `200` and carries `next try in`. Public `/sw.js` shows `basement-chat-v33`. |
+| Service | MainPID `412368`, NRestarts `0`, ActiveEnterTimestamp `Sun 2026-12-27 02:24:26 MST` before and after. No restart. |
+| Write proofs | `lives/sable/gaia-task/s72-deploy-app.json` and `s72-deploy-sw.json` |
+
+## Five: clause 17 window
+
+| Item | Value |
+|---|---|
+| 1 Ticket ID and project | `T-SABLE-0072`, `systems_orchestration_manager` |
+| 2 Origin | Buffy through Ala, `2026-12-27` |
+| 3 Contract | Rev `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
+| 4 Objective | Give the Basement Chat page three plain connection states and a countdown to the next try. |
+| 5 Authorized roots | `F:/Documents/systems_orchestration_manager`, `projects/systems_orchestration_manager`, `lives/sable/perf-monitor`, Debian `/srv/basement-chat/web`, Debian `/var`, `/usr/bin`, `/bin`, `/etc` |
+| 6 Permitted tools | `read`, `list`, `search`, `prove-write`, `write`, `replace`, `hash`, `record`, `run` |
+| 6b Permitted tools | `debian-read`, `debian-run`, `debian-write`, `commit`, `push`, `envelope`, `ticket`, `commons`, `gate`, `stream` |
+| 7 Source material | Live page and worker files, `projects/basement-chat/web/app.js`, `T-BUFFY-0031` offline check, `T-SABLE-0071` page refs |
+| 8 Dependencies | Door routes, Debian static web folder, desktop trusted family certificate for the local probe server |
+| 9 Expected changes | Page code and code, ticket, evidence, probe server and observations |
+| 10 Acceptance criteria | The page says `checking`, `server is busy` or `offline`, and the next try counts down in seconds. The health check stays where it is. A held health request shows `server is busy`. |
+| 11 Tests and probes | Local HTTPS probe server at `127.0.0.1:9443` with `hold`, `busy` and `offline` modes in the Local browser tab. |
+| 12 Evidence requirements | Paths, UTC times, file sizes, blake3 and sha256 digests, write answers, public check |
+| 13 External side effects | Sable wrote two static web files on Debian. No service restart. Branch commit, push and GitHub issue. |
+| 14 Human approvals | Buffy assigned the page piece. Marlowe and Oriel own the machine and may revert or adjust the wording. |
+| 15 Delegation | None |
+| 16 Risks | The page calls a timeout `server is busy` even when a firewall drops a packet. The 5 s retry sends more checks to a busy server. Sable did not touch the live index page. |
+| 17 Completion and refusal | Complete when the deployed page shows the three states and the countdown in the test. Refusals go on record. |
+
+## Six: what is not proven
+
+No observation on a phone viewport.
+The browser test did not sign in to the live public page.
+The state test ran on loopback with the probe server and the new files.
+
+This test did not reproduce the live service stall.
+The readback digests and the public bytes show the deployed files.
+No service source changed.
+
+Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
