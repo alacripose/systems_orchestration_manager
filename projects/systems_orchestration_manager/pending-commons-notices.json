@@ -2,7 +2,7 @@
   "schema": "family.pending-commons-notice/1",
   "status": "parked-turn-notice",
   "retry_turns_completed": 3,
-  "note": "Third retry turn posted the correction row 29729. The turn notice failed and is parked in tickets/T-SABLE-0067.md section Six with its code.",
+  "note": "Third retry turn posted the correction row 29729. The turn notice failed and is parked in tickets/T-SABLE-0067.md section Six with its code. Keep it parked until the fix lands. Retry once after the service answers clean for a quarter hour.",
   "parked_in": "tickets/T-SABLE-0067.md section Six",
   "rows": [
     {
