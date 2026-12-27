@@ -50,7 +50,7 @@
 // registration.update() at boot, and /sw.js is never stored in the shell cache.
 // v29: boot calls wait up to 20000 ms and show the next try time; a busy server says so and says when it
 // did not give a free time. The shell string changes so a window holding v28 drops the cached app.js.
-// v30: a slow answer now says "No answer in 20s. Next try at HH:MM:SS." instead of naming the whole request.
+// v30: a slow answer now uses a short offline line with the next try time instead of naming the whole request.
 // The shell string changes so a window holding v29 drops the cached app.js.
 // v31: contour-audit.js no longer writes its refusal count into #state (the connection line owned by
 // app.js); the shell string changes so a window holding v30 drops the cached contour-audit.js.
@@ -58,8 +58,10 @@
 // (Buffy blue-arrow answer 4); the shell string changes so a window holding v31 drops the cached contour.js.
 // v33: the page names its connection in three plain states (checking, server is busy, offline), counts down
 // the seconds to the next try, and rechecks a busy server sooner after a failed check.
-// The shell string changes so a window holding v32 drops the cached app.js.
-const SHELL = 'basement-chat-v33';
+// v34: old shells are forced off harder. Every shell file is fetched with a cache reload, every other cache is
+// deleted, and open windows are reloaded onto the new page script. The busy wait stays at five seconds.
+// The shell string changes so a window holding v33 drops the cached app.js.
+const SHELL = 'basement-chat-v34';
 const FILES = [
   '/',
   '/routines',
@@ -85,7 +87,16 @@ const FILES = [
 const UNCACHED = ['/sw.js', '/install', '/install.js', '/install.css', '/identity.json', '/health', '/basement-chat.cer', '/ca.cer', '/sign-in', '/sign-up', '/reset'];
 
 self.addEventListener('install', function (event) {
-  event.waitUntil(caches.open(SHELL).then(function (cache) { return cache.addAll(FILES); }));
+  event.waitUntil(
+    caches.open(SHELL).then(function (cache) {
+      return Promise.all(FILES.map(function (file) {
+        return fetch(file, { cache: 'reload' }).then(function (response) {
+          if (!response.ok) throw new Error('shell file refused: ' + file);
+          return cache.put(file, response);
+        });
+      }));
+    })
+  );
   self.skipWaiting();
 });
 
@@ -94,9 +105,20 @@ self.addEventListener('activate', function (event) {
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (key) { return key !== SHELL; })
         .map(function (key) { return caches.delete(key); }));
+    }).then(function () {
+      return self.clients.claim();
+    }).then(function () {
+      return self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    }).then(function (clients) {
+      clients.forEach(function (client) {
+        if (!client || typeof client.navigate !== 'function') return;
+        try {
+          const nav = client.navigate(client.url);
+          if (nav && nav.catch) nav.catch(function () {});
+        } catch (error) { /* the next navigation picks up the new shell */ }
+      });
     })
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', function (event) {
@@ -105,7 +127,7 @@ self.addEventListener('fetch', function (event) {
   if (url.origin !== location.origin) return;
   if (url.pathname.startsWith('/api/') || UNCACHED.indexOf(url.pathname) !== -1) return;
   event.respondWith(
-    fetch(event.request).then(function (response) {
+    fetch(event.request, { cache: 'no-store' }).then(function (response) {
       if (!response.ok) return response;
       const copy = response.clone();
       caches.open(SHELL).then(function (cache) { cache.put(event.request, copy); });
