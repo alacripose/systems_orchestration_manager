@@ -15,6 +15,8 @@ const attachmentDrop = document.getElementById('attachment-drop');
 const soundButton = document.getElementById('sound');
 const accountButton = document.getElementById('account');
 const signoutButton = document.getElementById('signout');
+const jump = document.getElementById('jump');
+const follow = document.getElementById('follow');
 
 // The header carries the signed-in account, filled from GET /api/me (a signed request). It never shows the
 // machine's user or host: the footer names the machine separately.
@@ -43,6 +45,8 @@ window.__basement = auditTrail;
 let modelName = '';
 let pendingImage = '';
 const painted = new Set();
+let historyLoaded = false;
+let speakerRanks = {};
 
 // A tool row is the harness acting, not something the model said: it is drawn as one monospace line with
 // the operation and its exit state, so a tool loop is visible on the page instead of hidden behind a spinner.
@@ -73,12 +77,55 @@ function render(text) {
   return fragment;
 }
 
-function bubble(role, text, at, model, picture) {
+// A message row built but not placed, so the same row can be appended as a new line or prepended by
+// loadOlder() without changing how it looks.
+// bubble-side:begin
+// The bubble side comes from the speaker field (`origin`), never from the transport `role`: the owner and
+// Oriel both arrive as role "user", so role cannot tell them apart. The owner is the only speaker on the
+// right; the assistant and every non-owner account origin sit on the left and keep their own name.
+function speakerSide(origin) {
+  const name = String(origin || '').trim();
+  if (name === 'tool' || name === 'harness' || name === 'system') return '';
+  if (name === 'assistant') return 'left';
+  if (!name || name === 'owner' || name === 'desk' || name === 'bridge' || name.startsWith('routine:')) return 'right';
+  return 'left';
+}
+function speakerName(origin) {
+  const name = String(origin || '').trim();
+  const side = speakerSide(name);
+  if (name === 'assistant') return 'Marlowe';
+  // The owner's own name, the same one the harness gives the model (speaker_label in the server), not the
+  // role word: the page printed "Owner" on every right-side row, so the owner read "OWNER" on their own words.
+  if (name === 'owner' || !name) return 'Ala';
+  if (side === 'right' || side === 'left') return name.charAt(0).toUpperCase() + name.slice(1);
+  return '';
+}
+function speakerRank(origin) {
+  const name = String(origin || '').trim().toLowerCase();
+  return speakerRanks[name] || '';
+}
+function bubbleSideClass(role, origin) {
+  const side = speakerSide(origin);
+  return 'msg ' + role + (side ? ' side-' + side : '') + (side === 'left' ? ' partner' : '') + ' surface';
+}
+// bubble-side:end
+function bubbleNode(role, text, at, model, picture, origin) {
   // Every painted element is a contour surface: the runtime's audit refuses a rectangle by name, and a
   // message a page adds after load is held to the same rule as the ones in the markup.
-  const row = el('article', 'msg ' + role + ' surface');
+  const originName = String(origin || '');
+  const row = el('article', bubbleSideClass(role, originName));
   row.dataset.contour = 'card';
   painted.add(at + '|' + role + '|' + String(text).slice(0, 40));
+  const speaker = speakerName(originName);
+  if (speaker) {
+    const line = el('div', 'speaker', speaker);
+    const rank = speakerRank(originName);
+    if (rank) {
+      line.appendChild(document.createTextNode(' · '));
+      line.appendChild(el('span', 'rank', rank));
+    }
+    row.appendChild(line);
+  }
   if (picture) {
     const shot = el('div', 'shot surface');
     shot.dataset.contour = 'card';
@@ -100,7 +147,13 @@ function bubble(role, text, at, model, picture) {
     if (!isNaN(time)) stamp.push(time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
   }
   if (stamp.length) row.appendChild(el('time', 'stamp', stamp.join(' · ')));
+  return row;
+}
+
+function bubble(role, text, at, model, picture, origin) {
+  const row = bubbleNode(role, text, at, model, picture, origin);
   log.appendChild(row);
+  scroll();
   return row;
 }
 
@@ -110,47 +163,215 @@ function systemLine(text, code, kind) {
   row.appendChild(el('div', 'body', text));
   if (code) row.appendChild(el('span', 'mono code', code));
   log.appendChild(row);
+  scroll();
 }
 
 // The conversation is its own scroll box (the shell is one viewport tall so the header can never float over
 // the reading area on a phone), so the thing that scrolls is the log, not the window.
+//
+// Pinned means "the reader is at the newest line". A row only forces the view down while that is true. The
+// earlier version wrote scrollTop on every insert and every 400 ms stream sample, so a person reading upward
+// was dragged back to the bottom mid-sentence and could not read an old message at all. The reader's own
+// position now wins: leaving the bottom unpins, returning to it re-pins, and the jump control is the explicit
+// way back.
+// `following` is the reader's autoscroll choice, kept on the device. `pinned` is where the view actually sits:
+// the reader is at the newest line. They are separate because a person who turned Follow on but scrolled up
+// must not be dragged back down while reading, so the gesture turns Follow off (it does not silently keep
+// claiming to follow), and pressing Follow turns it back on and returns to the bottom.
+const FOLLOW_KEY = 'basement-chat-follow-v1';
+let following = localStorage.getItem(FOLLOW_KEY) !== 'off';
+let pinned = true;
+const nearBottom = function () {
+  return log.scrollHeight - log.scrollTop - log.clientHeight < 48;
+};
+function followLabel() {
+  if (!follow) return;
+  follow.setAttribute('aria-pressed', following ? 'true' : 'false');
+  follow.textContent = following ? 'Following' : 'Follow';
+  follow.title = following
+    ? 'Following the newest line; press to stop and stay where you are'
+    : 'Autoscroll is off; press to follow the newest line again';
+}
 function scroll() {
   // Instant, not smooth: a smooth scroll that restarts on every 400 ms stream sample never finishes, so the
   // newest line stayed just below the fold while the answer was being written. The second pass runs after the
   // contour frames have laid out, because a surface that grows after this call leaves the tail below the fold.
+  if (!following || !pinned) { if (jump) jump.hidden = following && pinned; return; }
+  log.scrollTop = log.scrollHeight;
+  if (jump) jump.hidden = true;
+  requestAnimationFrame(function () {
+    if (!following || !pinned) return;
+    log.scrollTop = log.scrollHeight;
+  });
+}
+function jumpToLatest() {
+  pinned = true;
+  if (jump) jump.hidden = true;
   log.scrollTop = log.scrollHeight;
   requestAnimationFrame(function () { log.scrollTop = log.scrollHeight; });
+}
+
+// The reader's gesture is the authority on where the view sits, and only a gesture is. A scroll event is not
+// one: content that grows (a row appended, the streamed answer lengthening) or a rebuild (history() clearing
+// the log at the end of a turn) fires scroll with the old scrollTop, which is then short of the bottom. That
+// is not the reader leaving the newest line, and treating it as one turned Follow off by itself right after
+// it was pressed or at every turn end. So the handler notes the last real input on the log (wheel, touch,
+// key or pointer), and only that input clears the pin; anything else while following returns to the bottom.
+let lastGestureAt = 0;
+['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown'].forEach(function (name) {
+  log.addEventListener(name, function () { lastGestureAt = Date.now(); }, { passive: true });
+});
+log.addEventListener('scroll', function () {
+  if (nearBottom()) { pinned = true; if (jump) jump.hidden = true; return; }
+  if (following) {
+    if (Date.now() - lastGestureAt < 600) {
+      following = false; localStorage.setItem(FOLLOW_KEY, 'off'); followLabel();
+      pinned = false;
+      if (jump) jump.hidden = false;
+      return;
+    }
+    // No reader input: the content moved under a following view. Stay at the newest line.
+    log.scrollTop = log.scrollHeight;
+    return;
+  }
+  pinned = false;
+  if (jump) jump.hidden = false;
+}, { passive: true });
+if (jump) jump.addEventListener('click', jumpToLatest);
+if (follow) follow.addEventListener('click', function () {
+  following = !following;
+  localStorage.setItem(FOLLOW_KEY, following ? 'on' : 'off');
+  followLabel();
+  if (following) jumpToLatest();
+});
+followLabel();
+if (!following) { pinned = false; if (jump) jump.hidden = false; }
+
+// "Load older". A reload carries the recent exchange (the newest 100 raw rows plus the newest 40
+// conversation rows); that is a cap, not the whole history. Older conversation rows are one page at a time
+// from /api/history?view=conversation&before=<id>, and this control is built here so the guarded
+// index.html stays exactly as the page writer emitted it. It is shown only while the server says an older
+// page exists, and a loaded page is prepended above the reader without moving the view.
+const olderButton = el('button', 'ghost popit-button jump surface', 'Older');
+olderButton.id = 'older';
+olderButton.type = 'button';
+olderButton.dataset.contour = 'card';
+olderButton.title = 'Load an older page of the conversation';
+olderButton.hidden = true;
+const jumpbar = document.querySelector('.jumpbar');
+if (jumpbar) jumpbar.insertBefore(olderButton, jumpbar.firstChild);
+let olderCursor = 0;
+let hasOlder = false;
+let loadingOlder = false;
+function olderLabel() {
+  olderButton.hidden = !hasOlder;
+  olderButton.disabled = loadingOlder;
+  olderButton.textContent = loadingOlder ? 'Loading' : 'Older';
+}
+olderButton.addEventListener('click', function () { loadOlder(); });
+async function loadOlder() {
+  if (loadingOlder || !hasOlder || !olderCursor) return;
+  loadingOlder = true;
+  olderLabel();
+  try {
+    const response = await fetch('/api/history?view=conversation&before=' + encodeURIComponent(olderCursor) +
+      '&limit=40', { cache: 'no-store' });
+    if (response.status === 401) { goSignIn(); return; }
+    if (!response.ok) throw new Error('history ' + response.status);
+    const data = await readJson(response);
+    const rows = data.messages || [];
+    olderCursor = Number(data.older) || 0;
+    hasOlder = !!data.has_older;
+    if (rows.length) {
+      // A reader who asked for older lines is reading upward: stop following, and keep the line they were
+      // looking at exactly where it was by adding the inserted height to the scroll offset.
+      if (following) { following = false; localStorage.setItem(FOLLOW_KEY, 'off'); followLabel(); }
+      pinned = false;
+      if (jump) jump.hidden = false;
+      const before = log.scrollHeight;
+      const first = log.firstChild;
+      for (const message of rows) {
+        log.insertBefore(bubbleNode(message.role, message.content, message.at, message.model, null,
+          message.origin), first);
+      }
+      log.scrollTop += log.scrollHeight - before;
+    }
+  } catch (error) {
+    systemLine('Could not load older messages: ' + error.message, 'older-refused', 'quiet');
+  } finally {
+    loadingOlder = false;
+    olderLabel();
+  }
 }
 
 // The answer as it is being produced. It is a separate node because it is not yet a stored message: it is
 // replaced, not kept, the moment the turn ends and the store's own final row is re-read.
 let liveNode = null;
 
+// Words arrive as they stream: each new word is its own span carrying the family's short rise, appended
+// rather than replacing the whole body, so the reader watches the answer come in instead of snapping in.
+// `livePainted` is the prefix already rendered; the trailing partial word stays one span whose text grows
+// until whitespace lands after it.
+let livePainted = 0;
+let liveOpenWord = null;
 function livePaint(text) {
   if (!text) return;
   if (!liveNode) {
-    liveNode = el('article', 'msg assistant surface live');
+    liveNode = el('article', 'msg assistant side-left partner surface live');
     liveNode.dataset.contour = 'card';
+    // The streamed answer is Marlowe's line while it arrives, not only after it is stored: the live row
+    // carries the same speaker line the settled bubble gets, so a fast first reaction is named.
+    liveNode.appendChild(el('div', 'speaker', 'Marlowe'));
     liveNode.appendChild(el('div', 'body'));
     log.appendChild(liveNode);
+    livePainted = 0;
+    liveOpenWord = null;
   }
-  liveNode.querySelector('.body').textContent = text;
+  const body = liveNode.querySelector('.body');
+  const painted = body.dataset.painted || '';
+  if (text === painted) return;
+  // The text may be rewritten (a retry starts the answer over); then repaint from scratch.
+  if (!text.startsWith(painted)) { body.textContent = ''; body.dataset.painted = ''; liveOpenWord = null; }
+  const fresh = text.slice((body.dataset.painted || '').length);
+  const parts = fresh.split(/(\s+)/);
+  let open = liveOpenWord;
+  for (const part of parts) {
+    if (!part) continue;
+    if (/^\s+$/.test(part)) {
+      if (open) { open.dataset.open = '0'; open = null; }
+      body.appendChild(document.createTextNode(part));
+      continue;
+    }
+    if (!open) {
+      open = el('span', 'word', part);
+      open.dataset.open = '1';
+      body.appendChild(open);
+    } else {
+      open.textContent += part;
+    }
+  }
+  liveOpenWord = open;
+  body.dataset.painted = text;
+  livePainted = text.length;
   scroll();
 }
 
 function liveDrop() {
   if (liveNode) liveNode.remove();
   liveNode = null;
+  livePainted = 0;
+  liveOpenWord = null;
 }
 
 function setBusy(value) {
   busy = value;
-  // A running turn still takes a steering instruction, so the compose field and this control stay usable.
+  // The composer stays live while a turn runs: the words typed then are a steering instruction for that turn
+  // (sendText below), not a second message. Disabling the input here made that branch unreachable from the page,
+  // so steering existed on the server and could never be performed from the surface the owner reads.
   send.disabled = false;
   input.disabled = false;
-  send.textContent = value ? 'Steer' : 'Send';
+  send.textContent = value ? 'Correct' : 'Send';
   send.setAttribute('aria-busy', value ? 'true' : 'false');
-  send.setAttribute('aria-label', value ? 'Send a steer to this turn' : 'Message');
   const line = document.getElementById('busy');
   if (line) line.hidden = !value;
   // The waiting line takes height from the log (both are flex items in a fixed-height shell), so showing it
@@ -299,9 +520,9 @@ async function paintEvents(turn) {
     if (event.seq > lastEventSeq) lastEventSeq = event.seq;
     if (event.status === 'running') openEvent = event;
     else if (openEvent && event.id === openEvent.id) openEvent = null;
-    // A row carries the civilian the store recorded. The page never hides a name because the civilian did not
-    // state one: no name is not a reason to drop the speaker from its own row.
-    const who = event.civilian || '';
+    // The harness does not name the civilian and does not put a model name in its place. A row carries a name
+    // only when the civilian states one; otherwise it starts with the state.
+    const who = event.civilian && event.civilian !== 'basement-chat-civilian' ? event.civilian : '';
     const lead = who ? who + ' · ' : '';
     const feeling = event.feeling ? ' · feeling: ' + event.feeling + ' (' + (event.feeling_family || '') + ')' : '';
     const feelingEnd = event.feeling_end ? ' · ' + event.feeling_end + ' (' + (event.feeling_end_family || '') + ')' : '';
@@ -309,15 +530,15 @@ async function paintEvents(turn) {
       systemLine((who ? who + ' ' : '') + 'started ' + event.tool + ' without a sentence before it.', 'prose-absent', 'quiet');
     }
     if (event.pre && mark('text|' + event.at + '|' + event.pre.slice(0, 60))) {
-      bubble('assistant', event.pre, event.at, null);
+      bubble('assistant', event.pre, event.at, null, null, 'assistant');
     }
     if (mark('call|' + event.id)) {
-      bubble('tool', lead + event.tool + ' · ' + actLine(event.args || '') + feeling, event.at, null);
+      bubble('tool', lead + event.tool + ' · ' + actLine(event.args || '') + feeling, event.at, null, null, 'assistant');
       chimeFor('invoke', event.id, 'invoke');
     }
     if (event.status !== 'running' && mark('settle|' + event.id)) {
       if (event.status === 'held') {
-        bubble('tool', '→ ' + actLine(event.result || 'no output') + feelingEnd, event.at, null);
+        bubble('tool', '→ ' + actLine(event.result || 'no output') + feelingEnd, event.at, null, null, 'assistant');
         chimeFor('done', event.id, 'settle');
       } else if (event.status === 'unknown') {
         systemLine('Outcome unknown: ' + event.tool + ' — ' + (event.recovery || 'the harness has no record of how it ended'), 'unknown', 'refused');
@@ -328,7 +549,7 @@ async function paintEvents(turn) {
       }
     }
     if (event.post && mark('text|' + event.at + '|' + event.post.slice(0, 60))) {
-      bubble('assistant', event.post, event.at, null);
+      bubble('assistant', event.post, event.at, null, null, 'assistant');
     }
   }
   return true;
@@ -348,6 +569,18 @@ async function eventCatchUp() {
 async function readJson(response) {
   const text = await response.text();
   try { return JSON.parse(text); } catch (error) { return { detail: text.slice(0, 400) }; }
+}
+
+async function loadRanks() {
+  try {
+    const response = await fetch('/ranks.json', { cache: 'no-store' });
+    if (!response.ok) return;
+    const data = await readJson(response);
+    speakerRanks = {};
+    for (const [name, rank] of Object.entries((data && data.ranks) || {})) {
+      if (rank) speakerRanks[String(name).trim().toLowerCase()] = String(rank);
+    }
+  } catch (error) { /* rank labels are decoration; a missing file leaves names unchanged */ }
 }
 
 function downscale(file) {
@@ -377,7 +610,7 @@ function downscale(file) {
 
 async function identity() {
   const response = await fetch('/identity.json', { cache: 'no-store' });
-  if (!response.ok) throw new Error('identity ' + response.status);
+  if (!response.ok) throw httpError('identity', response, await readJson(response));
   const data = await readJson(response);
   originLine.textContent = 'machine ' + (data.origin || location.host);
   originLine.title = 'The machine address. This is not the signed-in account.';
@@ -396,17 +629,21 @@ function goSignIn() {
 }
 
 async function history() {
-  const response = await fetch('/api/history', { cache: 'no-store' });
+  const response = await fetch('/api/history?view=conversation', { cache: 'no-store' });
   if (response.status === 401) { goSignIn(); return false; }
-  if (!response.ok) throw new Error('history ' + response.status);
+  if (!response.ok) throw httpError('history', response, await readJson(response));
   const data = await readJson(response);
   log.innerHTML = '';
   liveNode = null;
   painted.clear();
   eventMarks.clear();
+  olderCursor = Number(data.older) || 0;
+  hasOlder = !!data.has_older;
+  olderLabel();
   for (const message of data.messages || []) {
-    bubble(message.role, message.content, message.at, message.model);
+    bubble(message.role, message.content, message.at, message.model, null, message.origin);
   }
+  historyLoaded = true;
   scroll();
   return true;
 }
@@ -414,14 +651,24 @@ async function history() {
 // While a request is open the server is executing tools. This paints each newly stored row as it lands,
 // so the page shows the work rather than one spinner for the whole tool loop.
 async function tail() {
-  const response = await fetch('/api/history', { cache: 'no-store' });
+  const response = await fetch('/api/history?view=conversation', { cache: 'no-store' });
   if (!response.ok) return;
   const data = await readJson(response);
   let added = false;
+  // During this page's own running turn the event stream, the live answer and followTurn paint the
+  // owner, assistant and harness tool rows. Signed rows from other accounts (origin is their username)
+  // have no event stream, so tail() still paints those during the turn instead of leaving them unseen
+  // until the turn ends. When idle, tail() paints every unseen row as before.
+  const partnerOnly = busy || !!activeTurn;
   for (const message of data.messages || []) {
+    const origin = String(message.origin || '').trim();
+    const isPartner = !!origin && origin !== 'owner' && origin !== 'assistant' && origin !== 'tool' &&
+      origin !== 'desk' && origin !== 'bridge' && origin !== 'harness' && origin !== 'system' &&
+      !origin.startsWith('routine:');
+    if (partnerOnly && !isPartner) continue;
     const key = message.at + '|' + message.role + '|' + String(message.content || '').slice(0, 40);
     if (painted.has(key)) continue;
-    bubble(message.role, message.content, message.at, message.model);
+    bubble(message.role, message.content, message.at, message.model, null, message.origin);
     added = true;
   }
   if (added) scroll();
@@ -475,7 +722,7 @@ async function followSteer(turn, id) {
 async function turnRow(id) {
   const response = await fetch('/api/turn/' + encodeURIComponent(id), { cache: 'no-store' });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error('turn ' + response.status);
+  if (!response.ok) throw httpError('turn', response, await readJson(response));
   return readJson(response);
 }
 
@@ -489,11 +736,7 @@ async function submitTurn(body) {
         body: JSON.stringify(body)
       });
       const data = await readJson(response);
-      if (!response.ok) {
-        const refused = new Error(data.detail || data.error || ('chat ' + response.status));
-        refused.code = data.error;
-        throw refused;
-      }
+      if (!response.ok) throw httpError('chat', response, data);
       return data;
     } catch (error) {
       lastError = error;
@@ -501,8 +744,11 @@ async function submitTurn(body) {
       // Ask the server whether it holds the turn before anything is sent again.
       const held = await turnRow(body.turn).catch(function () { return 'unknown'; });
       if (held && held !== 'unknown') return held;
-      stateLine.textContent = 'reconnecting';
-      await sleep(1200 * attempt);
+      const delay = retryDelay(error, 1200 * attempt);
+      const plan = retryPlan(error, delay);
+      stateLine.textContent = plan.short;
+      showStatusNotice(plan.text, plan.busy ? 'server-busy' : 'offline');
+      await sleep(delay);
     }
   }
   throw lastError;
@@ -519,6 +765,7 @@ async function followTurn(id) {
       if (!row) return { state: 'absent' };
       acknowledged = true;
       misses = 0;
+      clearStatusNotice();
       if (row.state === 'running') {
         await paintEvents(id).catch(function () {});
         stateLine.textContent = turnWord(row, openEvent && openEvent.turn === row.turn ? openEvent : null);
@@ -530,10 +777,13 @@ async function followTurn(id) {
       return row;
     } catch (error) {
       misses += 1;
-      stateLine.textContent = 'disconnected — retrying (' + misses + ')';
+      const delay = retryDelay(error, Math.min(6000, 800 * misses));
+      const plan = retryPlan(error, delay);
+      stateLine.textContent = plan.short;
+      showStatusNotice(plan.text, plan.busy ? 'server-busy' : 'offline');
       if (misses === 1) chime('interrupt');
-      if (!acknowledged && misses >= 8) return { state: 'unreachable', error: error.message };
-      await sleep(Math.min(6000, 800 * misses));
+      if (!acknowledged && misses >= 8) return { state: 'unreachable', error: error.message, status: error.status, code: error.code, detail: error.detail, retryAt: error.retryAt };
+      await sleep(delay);
     }
   }
 }
@@ -568,8 +818,10 @@ async function sendText(text) {
       if (!response.ok) throw new Error(data.error || data.code || ('steer ' + response.status));
       input.value = '';
       input.style.height = 'auto';
-      systemLine('Correction recorded for turn ' + target + ' (' + data.steer +
-        '). It is applied at the next safe boundary; this turn continues.', 'steer-recorded', 'quiet');
+      // The owner's words are an ordinary message in the room, not a system line carrying the turn id and the
+      // steering key ("Correction recorded for turn t-… (st-…)"). The bubble uses the stored row's own
+      // timestamp so a later history/tail paint of the same steering row recognises it as already shown.
+      bubble('user', clean, data.at || null, null, null, 'owner');
       followSteer(target, data.steer).catch(function () {});
     } catch (error) {
       systemLine('The correction was not recorded: ' + error.message + '. Your words are kept — send again.',
@@ -578,7 +830,7 @@ async function sendText(text) {
     return;
   }
   const picture = pendingImage;
-  bubble('user', clean, null, null, picture);
+  bubble('user', clean, null, null, picture, 'owner');
   input.value = '';
   input.style.height = 'auto';
   pendingImage = '';
@@ -599,7 +851,7 @@ async function sendText(text) {
     if (row.state === 'done') {
       modelName = row.model || modelName;
       stateLine.textContent = modelName || 'ready';
-      bubble('assistant', row.reply, null, row.model);
+      bubble('assistant', row.reply, null, row.model, null, 'assistant');
       streamCut = row.code === 'stream-cut';
       delivered = true;
       scroll();
@@ -607,13 +859,18 @@ async function sendText(text) {
       // A stream that stopped after delivering part of the answer keeps the model's own words; the failure is
       // stated once, quietly, after them. Nothing here writes a sentence for the model.
       if (row.reply) {
-        bubble('assistant', row.reply, null, row.model);
+        bubble('assistant', row.reply, null, row.model, null, 'assistant');
         systemLine('The stream ended early; that is the text that arrived.', row.code, 'quiet');
       } else {
         systemLine('Turn failed: ' + (row.error || row.code || 'no reason was recorded'), row.code, 'refused');
       }
       if (row.code === 'model-key-absent') stateLine.textContent = 'no model key';
       else stateLine.textContent = modelName || 'ready';
+    } else if (isServerBusy(row)) {
+      const plan = retryPlan(row, 0);
+      if (!input.value.trim()) input.value = clean;
+      systemLine(plan.text + ' Your words are kept — send again when you are ready.', row.code || 'server-busy', 'refused');
+      stateLine.textContent = 'server busy';
     } else {
       // The server never held this turn, so nothing was stored: the words go back in the box.
       if (!input.value.trim()) input.value = clean;
@@ -622,9 +879,16 @@ async function sendText(text) {
     }
   } catch (error) {
     if (!input.value.trim()) input.value = clean;
-    systemLine('The request did not get an answer: ' + error.message + '. Your words are kept — send again.');
-    stateLine.textContent = 'connection lost';
+    if (isServerBusy(error)) {
+      const plan = retryPlan(error, 0);
+      systemLine(plan.text + ' Your words are kept — send again when you are ready.', error.code || 'server-busy', 'refused');
+      stateLine.textContent = 'server busy';
+    } else {
+      systemLine('The request did not get an answer: ' + error.message + '. Your words are kept — send again.');
+      stateLine.textContent = 'connection lost';
+    }
   } finally {
+    clearStatusNotice();
     clearInterval(watching);
     liveDrop();
     if (delivered) {
@@ -650,20 +914,25 @@ async function resumeTurn() {
   if (answer.state === 'done') {
     modelName = answer.model || modelName;
     stateLine.textContent = modelName || 'ready';
-    bubble('assistant', answer.reply, null, answer.model);
+    bubble('assistant', answer.reply, null, answer.model, null, 'assistant');
     const cut = answer.code === 'stream-cut';
     await history().catch(function () {});
     if (cut) systemLine('The stream ended early; that is the text that arrived.', 'stream-cut', 'quiet');
   } else if (answer.state === 'failed') {
     if (answer.reply) {
-      bubble('assistant', answer.reply, null, answer.model);
+      bubble('assistant', answer.reply, null, answer.model, null, 'assistant');
       systemLine('The stream ended early; that is the text that arrived.', answer.code, 'quiet');
     } else {
       systemLine('Turn failed: ' + (answer.error || answer.code || 'no reason was recorded'), answer.code, 'refused');
     }
+  } else if (answer.state === 'unreachable') {
+    const plan = retryPlan(answer, 0);
+    systemLine(plan.text + ' Reload or send again when you are ready.', answer.code || 'offline', 'refused');
+    stateLine.textContent = 'offline';
   }
   setBusy(false);
   if (activeTurn === row.turn) activeTurn = null;
+  clearStatusNotice();
 }
 
 // The browser only allows sound after one gesture. This is that gesture, and the choice is kept on the device.
@@ -733,12 +1002,19 @@ clear.addEventListener('click', async function () {
 async function account() {
   try {
     const response = await fetch('/api/me', { cache: 'no-store' });
-    if (!response.ok) { me = null; whoLine.hidden = true; return null; }
+    if (!response.ok) {
+      const error = httpError('account', response, await readJson(response));
+      if (isServerBusy(error)) throw error;
+      me = null;
+      whoLine.hidden = true;
+      return null;
+    }
     me = await readJson(response);
     whoLine.textContent = 'Account ' + me.username + ' · ' + me.role;
     whoLine.hidden = false;
     return me;
   } catch (error) {
+    if (isServerBusy(error)) throw error;
     me = null;
     whoLine.hidden = true;
     return null;
@@ -842,40 +1118,193 @@ function soon(promise, ms, what) {
   })]);
 }
 
-async function boot() {
-  if (location.protocol !== 'https:') {
-    stateLine.textContent = 'connection refused';
-    systemLine('This page only works over https. Nothing was sent.', 'origin-not-https');
-    setBusy(true);
-    return;
+// One plain status card is reused for waiting, busy and offline times so a retry loop never piles up boxes.
+let statusNotice = null;
+function showStatusNotice(text, code) {
+  if (!statusNotice) {
+    statusNotice = el('article', 'msg system surface');
+    statusNotice.dataset.contour = 'card';
+    log.appendChild(statusNotice);
   }
-  try {
-    stateLine.textContent = 'reading identity';
-    await soon(identity(), 8000, 'identity');
-    stateLine.textContent = 'reading account';
-    await soon(account(), 8000, 'account');
-    stateLine.textContent = 'reading health';
-    const health = await soon(fetch('/health', { cache: 'no-store' }).then(readJson), 8000, 'health');
-    modelName = health.model || '';
-    stateLine.textContent = 'reading history';
-    const loaded = await soon(history(), 8000, 'history');
-    if (loaded === false) return;
-    // The label names the model the token asks for. A missing key is only ever stated after the server refuses
-    // a send for that reason: a health flag read once at boot is not evidence, and painting "no model key" from
-    // it told the owner their key was gone while every request was working.
-    stateLine.textContent = modelName || 'model unknown';
-    soundLabel();
-    await eventCatchUp();
-    // A missing key is a state of the header, not a sentence in the log: printing it here would put a second
-    // refusal on the page for the first send, which is the same action it is reporting.
-    resumeTurn();
-  } catch (error) {
-    stateLine.textContent = 'offline: ' + error.message;
-    systemLine('Could not reach the server: ' + error.message);
-  }
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').catch(function () {});
+  statusNotice.textContent = '';
+  statusNotice.appendChild(el('div', 'body', text));
+  if (code) statusNotice.appendChild(el('span', 'mono code', code));
+  scroll();
+}
+function clearStatusNotice() {
+  if (statusNotice) {
+    statusNotice.remove();
+    statusNotice = null;
   }
 }
+
+function clockTime(ms) {
+  return new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+}
+
+// A busy response may name a retry delay or free time (Retry-After, retry_after, retry_at, available_at).
+// If it does not, the app still shows its own next try time.
+function retryAtFrom(response, data) {
+  const now = Date.now();
+  function parseValue(value, dateOnly) {
+    if (value === undefined || value === null || value === '') return null;
+    if (!dateOnly) {
+      const seconds = Number(value);
+      if (Number.isFinite(seconds)) return now + Math.max(0, seconds) * 1000;
+    }
+    const parsed = Date.parse(String(value));
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  if (data) {
+    if (data.retry_after !== undefined) return parseValue(data.retry_after, false);
+    if (data.retry_after_seconds !== undefined) return parseValue(data.retry_after_seconds, false);
+    for (const key of ['retry_at', 'available_at', 'free_at', 'expected_free_at']) {
+      if (data[key] !== undefined) {
+        const at = parseValue(data[key], true);
+        if (at !== null) return at;
+      }
+    }
+  }
+  const header = response && response.headers ? response.headers.get('Retry-After') : null;
+  if (header) return parseValue(header, false);
+  return null;
+}
+
+function httpError(what, response, data) {
+  const detail = data && (data.detail || data.error);
+  const error = new Error(detail || (what + ' ' + response.status));
+  error.status = response.status;
+  if (data && data.error) error.code = data.error;
+  if (data && data.detail) error.detail = data.detail;
+  error.retryAt = retryAtFrom(response, data);
+  return error;
+}
+
+function isServerBusy(error) {
+  if (!error) return false;
+  const status = Number(error.status) || 0;
+  const code = String(error.code || '');
+  const text = String(error.detail || error.message || '');
+  if (code === 'nonce-store-busy') return true;
+  if (/nonce-store-busy|store is busy/i.test(text) && (status === 0 || status === 503)) return true;
+  return /database is locked/i.test(text) && (status === 0 || status === 503);
+}
+
+function retryDelay(error, fallbackMs) {
+  const at = error && Number(error.retryAt);
+  if (at && at > Date.now()) return Math.min(60000, Math.max(1000, at - Date.now()));
+  return fallbackMs;
+}
+
+function retryPlan(error, delayMs) {
+  const busy = isServerBusy(error);
+  const nextMs = Date.now() + Math.max(0, delayMs);
+  const at = error && Number(error.retryAt);
+  const free = at && at > Date.now() ? clockTime(at) : '';
+  let text;
+  if (busy) {
+    if (free) text = 'The server is busy. It expects to be free at ' + free + '.';
+    else text = 'The server is busy. It did not say when it will be free.';
+    if (delayMs > 0) text += ' Next try at ' + clockTime(nextMs) + '.';
+  } else {
+    const why = error && error.message ? error.message : '';
+    const miss = why.match(/did not answer in (\d+)ms/);
+    if (miss) text = 'No answer in ' + Math.max(1, Math.round(Number(miss[1]) / 1000)) + 's.';
+    else text = 'Could not reach the server' + (why ? ': ' + why : '') + '.';
+    if (delayMs > 0) text += ' Next try at ' + clockTime(nextMs) + '.';
+  }
+  const short = delayMs > 0 ? (busy ? 'server busy' : 'offline') + ' — next try at ' + clockTime(nextMs) : text;
+  return { busy: busy, free: free, nextMs: nextMs, text: text, short: short };
+}
+
+const BOOT_TIMEOUT_MS = 20000;
+const BOOT_RETRY_MS = 10000;
+let bootRetryTimer = null;
+let bootInFlight = false;
+
+function waitNotice(what) {
+  const nextTry = Date.now() + BOOT_TIMEOUT_MS + BOOT_RETRY_MS;
+  showStatusNotice('Waiting for the server: ' + what + '. Next try at ' + clockTime(nextTry) + ' if it does not answer.', 'waiting');
+}
+
+async function boot() {
+  if (bootInFlight) return;
+  bootInFlight = true;
+  if (bootRetryTimer) {
+    clearTimeout(bootRetryTimer);
+    bootRetryTimer = null;
+  }
+  try {
+    if (location.protocol !== 'https:') {
+      stateLine.textContent = 'connection refused';
+      systemLine('This page only works over https. Nothing was sent.', 'origin-not-https');
+      setBusy(true);
+      return;
+    }
+    try {
+      stateLine.textContent = 'reading identity';
+      waitNotice('identity');
+      await soon(identity(), BOOT_TIMEOUT_MS, 'identity');
+      stateLine.textContent = 'reading account';
+      waitNotice('account');
+      await soon(account(), BOOT_TIMEOUT_MS, 'account');
+      stateLine.textContent = 'reading ranks';
+      waitNotice('ranks');
+      await soon(loadRanks(), BOOT_TIMEOUT_MS, 'ranks');
+      stateLine.textContent = 'reading health';
+      waitNotice('health');
+      const health = await soon(fetch('/health', { cache: 'no-store' }).then(async function (response) {
+        const data = await readJson(response);
+        if (!response.ok) throw httpError('health', response, data);
+        return data;
+      }), BOOT_TIMEOUT_MS, 'health');
+      modelName = health.model || '';
+      stateLine.textContent = 'reading history';
+      waitNotice('history');
+      const loaded = await soon(history(), BOOT_TIMEOUT_MS, 'history');
+      if (loaded === false) {
+        clearStatusNotice();
+        return;
+      }
+      clearStatusNotice();
+      // The label names the model the token asks for. A missing key is only ever stated after the server refuses
+      // a send for that reason: a health flag read once at boot is not evidence, and painting "no model key" from
+      // it told the owner his key was gone while every request was working.
+      stateLine.textContent = modelName || 'model unknown';
+      soundLabel();
+      await eventCatchUp();
+      // A missing key is a state of the header, not a sentence in the log: printing it here would put a second
+      // refusal on the page for the first send, which is the same action it is reporting.
+      resumeTurn();
+    } catch (error) {
+      const delay = retryDelay(error, BOOT_RETRY_MS);
+      const plan = retryPlan(error, delay);
+      stateLine.textContent = plan.short;
+      showStatusNotice(plan.text, plan.busy ? 'server-busy' : 'offline');
+      bootRetryTimer = setTimeout(function () {
+        bootRetryTimer = null;
+        boot();
+      }, delay);
+    }
+  } finally {
+    bootInFlight = false;
+  }
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').then(function (registration) {
+      // Ask at once whether a newer worker exists instead of waiting for a later navigation to notice.
+      registration.update().catch(function () {});
+    }).catch(function () {});
+  }
+}
+
+// Another account (a partner) posts signed rows while this window is idle or following its own turn. tail()
+// paints only rows this page has not already shown, with their origin, so a partner row is drawn on the
+// partner side. During the page's own turn it paints partner origins only; the local bubble, event stream
+// and followTurn already paint this window's own rows.
+setInterval(function () {
+  if (!historyLoaded) return;
+  if (document.hidden) return;
+  tail().catch(function () {});
+}, 3000);
 
 boot();
