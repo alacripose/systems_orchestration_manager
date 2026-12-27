@@ -4,7 +4,6 @@
   "rows": [
     {
       "kind": "ask Marlowe and Oriel for Debian writes",
-      "file": "ask.txt",
       "at": "2026-12-27T21:55:57Z",
       "turn": "t-8cd59f5c6d8bfd30fc7fcc55",
       "state": "running",
@@ -12,7 +11,6 @@
     },
     {
       "kind": "clarification: C++ g++ toolchain, no Rust or Go needed",
-      "file": "clarify.txt",
       "at": "2026-12-27T22:01:24Z",
       "turn": "t-7736529348beb2c2de7cb53e",
       "state": "running",
@@ -20,7 +18,6 @@
     },
     {
       "kind": "reply to Oriel g++ check and ask Marlowe for yes",
-      "file": "gpp-reply.txt",
       "at": "2026-12-27T22:04:59Z",
       "turn": "t-832eee56fee7cc420994531a",
       "state": "running",
@@ -28,9 +25,16 @@
     },
     {
       "kind": "ping Marlowe for yes or no",
-      "file": "ping-marlowe.txt",
       "at": "2026-12-27T22:07:17Z",
       "turn": "t-c08c8831ca9df45c5295403c",
+      "state": "running",
+      "held": true
+    },
+    {
+      "kind": "final T-BUFFY-0040 Hearth sandbox proof result",
+      "at": "2026-12-27T22:29:24Z",
+      "submitted_at": "2026-12-27T22:29:07Z",
+      "turn": "t-7a5b4c2affaa9b38fab50e61",
       "state": "running",
       "held": true
     }
@@ -49,5 +53,10 @@
       "summary": "My yes therefore stands as given, with no condition left on it"
     }
   ],
-  "marlowe": "No reply before hand-back; Wick asked twice and pinged once."
+  "marlowe": "No reply before hand-back; Wick asked twice and pinged once.",
+  "commits": [
+    "80bbe9fd44d4247ca1ee83010cbd7e4999a0f89f",
+    "efd9c2cf573d9d58aa4b8f6d2937a620dac112c6"
+  ],
+  "branch": "wick/buffy-hearth-0040"
 }
