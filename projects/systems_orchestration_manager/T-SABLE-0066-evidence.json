@@ -218,6 +218,33 @@
           }
         ],
         "snapshot": true
+      },
+      {
+        "sample": 5,
+        "door_held": true,
+        "door_exit": 0,
+        "door_millis": 11248,
+        "readings": [
+          {
+            "utc": "2026-12-27T11:44:35Z",
+            "endpoint": "/health",
+            "http_status": "200",
+            "seconds": 2.879682,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": true
+          },
+          {
+            "utc": "2026-12-27T11:44:36Z",
+            "endpoint": "/api/history",
+            "http_status": "401",
+            "seconds": 0.504083,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": false
+          }
+        ],
+        "snapshot": true
       }
     ],
     "pwa_stall_snapshot": {
@@ -258,7 +285,45 @@
       },
       "note": "Snapshot taken once right after the /health timeout. /api/history also timed out after the snapshot in the same sample."
     },
-    "finding": "Intermittent stall in 3 of 4 samples; one endpoint timed out while the other answered in samples 1 and 3; both endpoints timed out in sample 4; the slow endpoint changed between samples; /api/history answered 401 without an owner session. One snapshot caught sample 4."
+    "pwa_healthy_snapshot": {
+      "sample": 5,
+      "trigger": "healthy",
+      "utc": "2026-12-27T11:44:36Z",
+      "service": "basement-chat-posix",
+      "pid": 412368,
+      "thread_count": 246,
+      "threads_first_12": [
+        {"tid": 412368, "state": "S", "name": "basement-chat-p", "wchan": "inet_csk_accept"},
+        {"tid": 412369, "state": "S", "name": "basement-chat-p", "wchan": "hrtimer_nanosleep"},
+        {"tid": 412370, "state": "S", "name": "basement-chat-p", "wchan": "hrtimer_nanosleep"},
+        {"tid": 412935, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
+        {"tid": 412936, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
+        {"tid": 412967, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
+        {"tid": 412970, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
+        {"tid": 412980, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
+        {"tid": 412993, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
+        {"tid": 412995, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
+        {"tid": 412997, "state": "S", "name": "basement-chat-p", "wchan": "pipe_read"},
+        {"tid": 412998, "state": "S", "name": "basement-chat-p", "wchan": "futex_wait_queue"}
+      ],
+      "log_tail": [
+        "admission refused (429); waiting 5 s, attempt 2",
+        "admission refused (429); waiting 5 s, attempt 2",
+        "admission refused (429); waiting 5 s, attempt 2",
+        "admission refused (429); waiting 5 s, attempt 2",
+        "admission refused (429); waiting 5 s, attempt 2",
+        "checkpoint: busy=1 log=449 checkpointed=395 (a reader held the WAL)",
+        "admission refused (429); waiting 5 s, attempt 2",
+        "admission refused (429); waiting 10 s, attempt 3"
+      ],
+      "database": {
+        "chat.db": {"size": 75341824, "mtime": 1798371876},
+        "chat.db-wal": {"size": 8272, "mtime": 1798371876},
+        "chat.db-shm": {"size": 32768, "mtime": 1798371876}
+      },
+      "note": "Forced snapshot after both endpoints answered with no timeout."
+    },
+    "finding": "Intermittent stall in 3 of 5 samples; one endpoint timed out while the other answered in samples 1 and 3; both endpoints timed out in sample 4; sample 2 and sample 5 answered both endpoints; the slow endpoint changed between samples; /api/history answered 401 without an owner session. One stall snapshot caught sample 4; one healthy snapshot caught sample 5."
   },
   "open_items": [
     "cadence code not run",
