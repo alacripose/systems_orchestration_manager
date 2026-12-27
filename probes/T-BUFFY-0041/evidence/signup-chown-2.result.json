@@ -1,0 +1,25 @@
+AT=2026-12-27T23:24:37Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/chown",
+    "hearth:hearth",
+    "/srv/external-family-chat-sandbox/web/pages/sign-up.html"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/chown hearth:hearth /srv/external-family-chat-sandbox/web/pages/sign-up.html|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 421,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "07a3b0ed7128fa2db68aaf59d26360ce9164ff0977764f10dc55d716e4bbf917 signed by 2 distinct keys"
+}
