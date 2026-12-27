@@ -1,0 +1,90 @@
+{
+  "ticket": "T-SABLE-0072",
+  "run_utc": {
+    "start": "2026-12-27T20:26:50.927Z",
+    "end": "2026-12-27T20:27:03.747Z"
+  },
+  "harness": "probes/T-SABLE-0072/reload-server.js over HTTPS on loopback with the s72 certificate",
+  "browser": {
+    "path": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "version": "Edg/159.0.4402.78"
+  },
+  "profile": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\gaia-task\\edge-profile-reload",
+  "url": "https://127.0.0.1:9444/",
+  "v33_fixture": {
+    "app_js": 56319,
+    "sw_js": 7450
+  },
+  "v34_files": {
+    "app_js": 57746,
+    "sw_js": 8586
+  },
+  "before": {
+    "url": "https://127.0.0.1:9444/",
+    "readyState": "complete",
+    "marker": null,
+    "controller": "https://127.0.0.1:9444/sw.js",
+    "active": "https://127.0.0.1:9444/sw.js",
+    "keys": [
+      "basement-chat-v33"
+    ],
+    "cachedApp": "v33",
+    "state": "test-model"
+  },
+  "after": {
+    "url": "https://127.0.0.1:9444/",
+    "readyState": "complete",
+    "marker": null,
+    "controller": "https://127.0.0.1:9444/sw.js",
+    "active": "https://127.0.0.1:9444/sw.js",
+    "keys": [
+      "basement-chat-v34"
+    ],
+    "cachedApp": "v34",
+    "state": "test-model"
+  },
+  "reloaded": true,
+  "reloaded_navigation": [
+    {
+      "url": "https://127.0.0.1:9444/",
+      "at": "2026-12-27T20:27:03.480Z"
+    }
+  ],
+  "navigations": [
+    {
+      "url": "https://127.0.0.1:9444/",
+      "at": "2026-12-27T20:27:00.385Z"
+    },
+    {
+      "url": "https://127.0.0.1:9444/",
+      "at": "2026-12-27T20:27:03.480Z"
+    }
+  ],
+  "server_evidence": {
+    "sw_requests": [
+      "2026-12-27T20:27:01.284Z v33 GET /sw.js file",
+      "2026-12-27T20:27:02.300Z v34 GET /sw.js file",
+      "2026-12-27T20:27:03.517Z v34 GET /sw.js file",
+      "2026-12-27T20:27:03.520Z v34 GET /sw.js file"
+    ],
+    "app_requests": [
+      "2026-12-27T20:27:00.401Z v33 GET /app.js file",
+      "2026-12-27T20:27:01.358Z v33 GET /app.js file",
+      "2026-12-27T20:27:02.382Z v34 GET /app.js file",
+      "2026-12-27T20:27:03.480Z v34 GET /app.js file"
+    ],
+    "v34_sw_served": true
+  },
+  "checks": {
+    "v33_shell_controlled": true,
+    "v33_cache_present": true,
+    "v33_app_cached": true,
+    "v34_sw_served": true,
+    "page_reloaded": true,
+    "old_marker_cleared": true,
+    "v34_cache_only": true,
+    "v34_app_cached": true,
+    "v34_page_controlled": true
+  },
+  "problems": []
+}
