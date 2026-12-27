@@ -6,7 +6,7 @@ This folder holds the signed route for Buffy. The route runs on the Windows offi
 
 - `route/bin/buffy-route.exe` listens on a loopback port and verifies signed requests.
 - `route/bin/cloudflared.exe` publishes that local port through its own quick tunnel.
-- The Windows task `buffy-route-watchdog` runs `route/watch-route.cmd` every minute.
+- The Windows task `buffy-route-watchdog` runs `route/watch-route-hidden.vbs` through `wscript.exe` every minute.
 - The watchdog publishes the current address to `route/address.json` in the public repository `alacripose/orchestration-devkit`.
 
 ## Current address and exact fetch command
@@ -95,6 +95,8 @@ The write has no delete, rename, branch, commit, push or repo-wide act. Any othe
 The `buffy-route-watchdog` Windows task runs every minute. It checks the local health endpoint and starts the route if needed. It checks the public health endpoint through the current address.
 
 A dropped tunnel gets a fresh quick tunnel. The watchdog writes the new address to `route/state/current.json` and to the public address file.
+
+The task runs `wscript.exe` on `route/watch-route-hidden.vbs`. That wrapper starts `route/watch-route.cmd` with window style 0, so no console window appears on the desktop.
 
 Onlogon task creation returned access denied without elevation. The every-minute task covers a logged-in desktop. State and logs live in `route/state`.
 
