@@ -96,5 +96,59 @@
     "this test did not reproduce the live service stall",
     "only the public file bytes and the readback digests show the deployed files",
     "no service source changed"
-  ]
+  ],
+  "follow_up": {
+    "at_utc": "2026-12-27T19:52Z",
+    "answers": {
+      "1_timeout_as_busy": "keep server is busy for a held request at the 20 s limit; the page already does this",
+      "2_boot_retry": "keep the boot retry at 5 s; no change",
+      "3_health_limit": "keep the health limit at 20 s; no change",
+      "4_old_cached_shells": "force old cached shells off harder",
+      "5_busy_wait": "keep the busy wait at 5 s and do not grow",
+      "6_old_line_sweep": "sweep help, docs and T-BUFFY-0031 for the old line and use the three-state words",
+      "7_stall_sample": "not yet; wait until Marlowe and Oriel answer and say it is quiet"
+    },
+    "changes": {
+      "busy_wait": "retryDelay returns RETRY_WAIT_MS (5000) for a busy error and ignores a longer server retry time; BOOT_RETRY_MS uses the same constant",
+      "worker_shell": "basement-chat-v34",
+      "shell_install": "each shell file is fetched with cache reload before it is stored",
+      "shell_activate": "every cache other than the current shell is deleted, clients are claimed, open windows are navigated onto the new shell",
+      "shell_fetch": "network fetch uses cache no-store and falls back to the shell cache",
+      "registration": "register('/sw.js', { updateViaCache: 'none' })",
+      "retry_plan": "old clock wording removed from the page plan; countdown uses Next try in Ns",
+      "help": "projects/basement-chat/README.md has a Connection states section",
+      "docs": "projects/basement-chat/docs/2026-12-27-page-connection-states.md records the sweep and three-state words",
+      "office_ticket": "tickets/T-BUFFY-0031.md carries a dated note with the three-state words"
+    },
+    "final_live": {
+      "app": {
+        "bytes": 56406,
+        "blake3": "blake3:b7f2596870b336d0800da736ee2f39f4a2caf56149666e0bd69d144335ef6d32",
+        "sha256": "0878291afb44533ea92162bf1f494e3a6f90329e37e5ad4680b7a1484f6e026a",
+        "proof_file": "lives/sable/gaia-task/s72-deploy-app.json"
+      },
+      "sw": {
+        "bytes": 8449,
+        "blake3": "blake3:064978437cc82efcfcd1f3447d208d97c35c75108406819fa046ec823e857646",
+        "sha256": "8eac25807153dceaf9aa394e8cb02b3e34e411ace88acdcc5666830649cf877f",
+        "shell": "basement-chat-v34",
+        "proof_file": "lives/sable/gaia-task/s72-deploy-sw.json"
+      }
+    },
+    "public_check": {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com",
+      "app_status": 200,
+      "app_bytes": 56406,
+      "app_markers": ["RETRY_WAIT_MS", "updateViaCache", "next try in", "server is busy"],
+      "sw_markers": ["basement-chat-v34", "cache: 'reload'", "client.navigate"]
+    },
+    "service": "MainPID 412368, NRestarts 0, ActiveEnterTimestamp Sun 2026-12-27 02:24:26 MST unchanged; no restart",
+    "sweep": {
+      "live_web_old_line": "none in current page text; only a historical version comment was removed from sw.js",
+      "historical_copies": "handoff app.js and probe snapshots keep the old line as evidence",
+      "t_buffy_0031": "dated note added to the office copy"
+    },
+    "commons_answer": "During a tunnel reset the page would show offline and count down; while the nonce store is busy or a request times out it would show server is busy and count down. Sable would trust it because it states only what the browser observed. The page already does this, so no extra page change was made.",
+    "verification": "node --check passed for app.js and sw.js; both door writes held and read back the new digests; public bytes showed the new markers. No new browser state run was made after the second change."
+  }
 }
