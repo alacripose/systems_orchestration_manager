@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/bin/sh",
+    "-c",
+    "date -u +%Y-%m-%dT%H:%M:%SZ; hostname; uptime; grep -E \"MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree\" /proc/meminfo; df -B1 / /srv /var 2>/dev/null; echo TOPCPU; ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -6; echo TOPMEM; ps -eo pid,comm,%cpu,%mem --sort=-%mem | head -6; echo SERVICES; systemctl is-active popit-basement-chat minecraft-26.4 basement-partner basement-name popit-basement-chat-tunnel; echo MCLAG; grep -h \"keep up\" /var/minecraft/server-26.4/logs/latest.log 2>/dev/null | tail -3; echo MCJOURNAL; journalctl -u minecraft-26.4 --no-pager -n 5 2>/dev/null | tail -5"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/sh -c date -u +%Y-%m-%dT%H:%M:%SZ; hostname; uptime; grep -E \"MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree\" /proc/meminfo; df -B1 / /srv /var 2>/dev/null; echo TOPCPU; ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -6; echo TOPMEM; ps -eo pid,comm,%cpu,%mem --sort=-%mem | head -6; echo SERVICES; systemctl is-active popit-basement-chat minecraft-26.4 basement-partner basement-name popit-basement-chat-tunnel; echo MCLAG; grep -h \"keep up\" /var/minecraft/server-26.4/logs/latest.log 2>/dev/null | tail -3; echo MCJOURNAL; journalctl -u minecraft-26.4 --no-pager -n 5 2>/dev/null | tail -5|T-SABLE-0066 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 3330,
+  "refusal": null,
+  "returned_bytes": 2064,
+  "stderr": "",
+  "stdout": "2026-12-27T08:32:52Z\ncua-driver\n 01:32:52 up  5:55,  3 users,  load average: 8.06, 10.64, 12.05\nMemTotal:        5983268 kB\nMemFree:         1429608 kB\nMemAvailable:    1838240 kB\nBuffers:           23532 kB\nCached:           572724 kB\nSwapCached:         4092 kB\nSwapTotal:        717992 kB\nSwapFree:           1980 kB\nFilesystem                 1B-blocks        Used   Available Use% Mounted on\n/dev/mapper/agentvg-root 41956950016 33190313984  8406261760  80% /\n/dev/mapper/agentvg-root 41956950016 33190313984  8406261760  80% /\n/dev/mapper/agentvg-var  50407821312  9135652864 40739995648  19% /var\nTOPCPU\n    PID COMMAND         %CPU %MEM\n 338319 python3         20.5 22.5\n   1238 java            14.2 28.4\n 347793 ps               2.9  0.0\n   1257 sshd-session     1.5  0.0\n 347779 sshd-session     1.5  0.1\nTOPMEM\n    PID COMMAND         %CPU %MEM\n   1238 java            14.2 28.4\n 338319 python3         20.5 22.5\n   1239 mongod           0.7  1.9\n   1863 mount.fuse.sshf  1.0  1.1\n   1472 chromium         0.4  0.8\nSERVICES\nactive\nactive\nactive\nactive\nactive\nMCLAG\n[01:31:19] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 40431ms or 808 ticks behind\n[01:32:11] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 37230ms or 744 ticks behind\n[01:32:38] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 11581ms or 231 ticks behind\nMCJOURNAL\nDec 24 06:23:47 cua-driver systemd[1]: Stopped minecraft-26.4.service - Minecraft 26.4 - Marlowe's world body (Basement Chat civilian).\nDec 24 06:23:47 cua-driver systemd[1]: minecraft-26.4.service: Consumed 17min 4.745s CPU time, 2.3G memory peak, 239.5M memory swap peak.\nDec 24 06:24:47 cua-driver systemd[1]: Started minecraft-26.4.service - Minecraft 26.4 + Fabric ensouled - Marlowe and Oriel's world body (Basement Chat civilians).\n-- Boot 29307a885d91407c8bd4957bd1e5598f --\nDec 26 19:37:51 cua-driver systemd[1]: Started minecraft-26.4.service - Minecraft 26.4 + Fabric ensouled - Marlowe and Oriel's world body (Basement Chat civilians).\n",
+  "stdout_digest": "blake3:06ebf3c9baec639d4545f36a052a41399faf58bf5f5b985020e12c1f918249fb",
+  "ticket": "T-SABLE-0066 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 2064,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "2295fcc582dc77b260be99fb4930970f1b902c60e4221f0228b65997dba70755 signed by 2 distinct keys"
+}

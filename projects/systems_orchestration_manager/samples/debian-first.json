@@ -1,0 +1,49 @@
+{
+  "schema": "family.perf-sample/1",
+  "machine": "debian",
+  "host": "cua-driver",
+  "address": "192.168.0.15",
+  "utc": "2026-12-27T08:32:52Z",
+  "uptime_local": "01:32:52 up 5:55, 3 users",
+  "load_average": {"one": 8.06, "five": 10.64, "fifteen": 12.05},
+  "memory_kb": {"total": 5983268, "free": 1429608, "available": 1838240, "buffers": 23532, "cached": 572724},
+  "swap_kb": {"total": 717992, "free": 1980},
+  "disks": [
+    {"mount": "/", "total_bytes": 41956950016, "used_bytes": 33190313984, "available_bytes": 8406261760, "use_percent": 80},
+    {"mount": "/var", "total_bytes": 50407821312, "used_bytes": 9135652864, "available_bytes": 40739995648, "use_percent": 19}
+  ],
+  "top_cpu": [
+    {"pid": 338319, "command": "python3", "cpu_percent": 20.5, "mem_percent": 22.5},
+    {"pid": 1238, "command": "java", "cpu_percent": 14.2, "mem_percent": 28.4},
+    {"pid": 347793, "command": "ps", "cpu_percent": 2.9, "mem_percent": 0.0},
+    {"pid": 1257, "command": "sshd-session", "cpu_percent": 1.5, "mem_percent": 0.0},
+    {"pid": 347779, "command": "sshd-session", "cpu_percent": 1.5, "mem_percent": 0.1}
+  ],
+  "top_memory": [
+    {"pid": 1238, "command": "java", "cpu_percent": 14.2, "mem_percent": 28.4},
+    {"pid": 338319, "command": "python3", "cpu_percent": 20.5, "mem_percent": 22.5},
+    {"pid": 1239, "command": "mongod", "cpu_percent": 0.7, "mem_percent": 1.9},
+    {"pid": 1863, "command": "mount.fuse.sshf", "cpu_percent": 1.0, "mem_percent": 1.1},
+    {"pid": 1472, "command": "chromium", "cpu_percent": 0.4, "mem_percent": 0.8}
+  ],
+  "services": {
+    "popit-basement-chat": "active",
+    "minecraft-26.4": "active",
+    "basement-partner": "active",
+    "basement-name": "active",
+    "popit-basement-chat-tunnel": "active"
+  },
+  "minecraft_lag": [
+    "[01:31:19] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 40431ms or 808 ticks behind",
+    "[01:32:11] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 37230ms or 744 ticks behind",
+    "[01:32:38] [Server thread/WARN]: Can't keep up! Is the server overloaded? Running 11581ms or 231 ticks behind"
+  ],
+  "door": {
+    "route": "debian-run",
+    "host": "192.168.0.15",
+    "exit": 0,
+    "millis": 3330,
+    "stdout_bytes": 2064,
+    "stdout_digest": "blake3:06ebf3c9baec639d4545f36a052a41399faf58bf5f5b985020e12c1f918249fb"
+  }
+}
