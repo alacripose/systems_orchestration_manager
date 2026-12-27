@@ -1,0 +1,26 @@
+{
+  "schema": "family.perf-sample/1",
+  "machine": "windows",
+  "host": "DESKTOP-1PSLSA3",
+  "utc": "2026-12-27T08:31:09Z",
+  "wall_seconds": 1.013,
+  "cpu_count": 16,
+  "cpu_percent": 9.52,
+  "memory": {"total_bytes":17043271680,"available_bytes":6617137152,"load_percent":61},
+  "swap": {"total_bytes":10485760000,"available_bytes":3286847488},
+  "disks": [{"mount":"C:\\","free_bytes":5139357696,"total_bytes":499198717952}, {"mount":"F:\\","free_bytes":70316032,"total_bytes":249304182784}],
+  "top_cpu": [
+    {"pid":16524,"name":"javaw.exe","cpu_percent_one_core":13.88,"working_set_bytes":1108946944},
+    {"pid":15984,"name":"DiscordCanary.exe","cpu_percent_one_core":10.80,"working_set_bytes":506474496},
+    {"pid":1980,"name":"dllhost.exe","cpu_percent_one_core":10.80,"working_set_bytes":5619712},
+    {"pid":13212,"name":"performance-sample.exe","cpu_percent_one_core":1.54,"working_set_bytes":4964352},
+    {"pid":0,"name":"[System Process]","cpu_percent_one_core":0.00,"working_set_bytes":0}
+  ],
+  "top_memory": [
+    {"pid":16524,"name":"javaw.exe","working_set_bytes":1108946944},
+    {"pid":15984,"name":"DiscordCanary.exe","working_set_bytes":506474496},
+    {"pid":20120,"name":"Freebuff.exe","working_set_bytes":378503168},
+    {"pid":20660,"name":"msedge.exe","working_set_bytes":256106496},
+    {"pid":10940,"name":"bun-baseline.exe","working_set_bytes":251813888}
+  ]
+}
