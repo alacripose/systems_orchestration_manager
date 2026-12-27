@@ -307,13 +307,15 @@
       "recorded_only_high": "does not cancel the change"
     },
     "next_change_if_refusals_worse_without_log_shrink": {
-      "trigger": "refused requests over 3 of 60 and peak chat.db-wal bytes still above 1048576 bytes or above half of the before peak",
+      "trigger": "refused requests over 3 of 60, timeouts at or under 3 of 60, and peak chat.db-wal bytes still above 1048576 bytes or above half of the before peak",
+      "if_timeouts_over_limit": "the wait got worse; that change is wrong; stop at once and restore the old value",
       "single_change": "add PRAGMA wal_autocheckpoint = 256 in db_open() near live line 817",
       "kept": "busy timeout stays at 2000 ms",
       "effect": "automatic checkpoints near 1048576 bytes instead of 4096000 bytes",
       "risk": "more checkpoint I/O and more busy checkpoint lines; a held reader can still block truncate and grow the log",
       "wrong_if": "timeouts over 3 of 60, refused requests over 3 of 60, or peak chat.db-wal bytes still above 1048576 bytes",
       "if_wrong": "restore the old value, record every number, keep result on the ticket",
+      "after_wrong_second_change": "stop and report; a third change needs a reading that names a new cause",
       "precondition": "only after the first change has a full after window and Marlowe and Oriel say yes"
     },
     "rollback": "restore old value and record if after window shows more failed requests",
@@ -329,5 +331,44 @@
     "detail": "Basement Chat answered HTTP 503",
     "kept_on_record": true,
     "retry_note": "retry the refused handle row once later in the day per Buffy answer"
+  },
+  "live_turns_reading": {
+    "read_only": true,
+    "read_time_utc": "2026-12-27T13:22:36Z",
+    "store": "/srv/basement-chat/data/chat.db",
+    "tool": "sqlite3 -readonly via door debian-run",
+    "state_counts_at_13_19_39Z": { "done": 350, "failed": 340, "running": 337 },
+    "running_at_13_19_12Z": 338,
+    "running_at_13_22_36Z": 341,
+    "oldest_running_created": "2026-12-27T07:08:50Z",
+    "newest_running_created": "2026-12-27T13:22:20Z",
+    "created_last_10m": 20,
+    "created_last_30m": 67,
+    "created_last_1h_at_13_20_06Z": 105,
+    "created_today": 341,
+    "untouched_rows": 325,
+    "touched_rows_with_phase": 16,
+    "service_threads": 347,
+    "open_chat_db_fds": 6,
+    "by_hour_utc": {
+      "07": { "count": 46, "first": "2026-12-27T07:08:50Z", "last": "2026-12-27T07:49:23Z" },
+      "08": { "count": 4, "first": "2026-12-27T08:03:54Z", "last": "2026-12-27T08:51:19Z" },
+      "09": { "count": 50, "first": "2026-12-27T09:16:34Z", "last": "2026-12-27T09:59:48Z" },
+      "10": { "count": 58, "first": "2026-12-27T10:00:56Z", "last": "2026-12-27T10:56:42Z" },
+      "11": { "count": 59, "first": "2026-12-27T11:01:52Z", "last": "2026-12-27T11:59:47Z" },
+      "12": { "count": 73, "first": "2026-12-27T12:00:06Z", "last": "2026-12-27T12:58:26Z" },
+      "13": { "count": 51, "first": "2026-12-27T13:00:51Z", "last": "2026-12-27T13:22:20Z" }
+    },
+    "locked_reading": "one sqlite3 -readonly query returned database is locked (5) at 13:19:59Z; retry with 10 s timeout succeeded",
+    "source": {
+      "kTurnSlots": { "value": 8, "line": 4816 },
+      "slot_wait": { "line": 6311, "detail": "TurnSlot slot waits on condition variable before turn_load and before any db open" },
+      "turn_create": { "lines": "4903-4904", "call_line": 5836, "detail": "inserts state running before thread starts" },
+      "turn_body": { "lines": "6301-6900", "direct_db_open_calls": 0, "detail": "helpers open and close own connection" },
+      "kAdmissionAttempts": { "value": 12, "line": 6379 },
+      "admission_wait_seconds": [5, 10, 20, 30, 45, 60, 90, 120, 120, 120, 120, 120],
+      "service_log": { "admission_refused_429_lines": 660, "last_line": "checkpoint: busy=1 log=59 checkpointed=4 (a reader held the WAL)" }
+    },
+    "answer": "No. A running turn does not keep a database connection open while it waits. Waiting threads wait in TurnSlot before turn_load and before any db_open; each helper opens and closes its own connection. Running rows come from the 8-slot ceiling and provider 429 admission waits. This reading does not name a new cause for the held WAL read mark; timeout change at line 817 stays the first change and 256-page pragma stays the next single change."
   }
 }
