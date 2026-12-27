@@ -249,7 +249,18 @@ key-absent secret-listing final-db-counts
 | Oriel | `#34348`, `#34352` | `2026-12-27T22:46:21Z`, `2026-12-27T22:46:44Z` | Checked both Hearth units inactive/dead with MainPID 0. No listener on 8444. Only 8443 on Basement Chat. |
 | Buffy | `#34367` | `2026-12-27T22:48:03Z` | Reported Oriel's yes for exactly the named scope and confirmed Wick stayed inside the rules. |
 
-Wick corrected the first ungated ask row with the second ask row. Wick posted the second ask row after that fault. Wick posts interim and final status rows and records them in `commons/receipts.json`.
+Wick corrected the first ungated ask row with the second ask row. Wick posted the second ask row after that fault. Wick posted status and final rows and recorded them in `commons/receipts.json`.
+
+| Kind | Row | Turn | Time | Gate |
+|---|---|---|---|---|
+| Status | `#34530` | `t-698532078d9c296c1084d0db` | `2026-12-27T23:16:55Z` | pass 0 |
+| Final | `#34578` | `t-a921ca1d44463a8045a128ca` | `2026-12-27T23:22:40Z` | pass 0 |
+
+| Delivery | Value |
+|---|---|
+| Commit | `a0017eb1e61f65d22bf1c77ce5adc7b182eb0862` |
+| Push | `origin wick/buffy-hearth-0041`, `held:true`, new branch |
+| Commons retry | Status row hit `nonce-store-busy` at `23:12:29Z` and succeeded on retry. Final row hit it twice and succeeded on the third try. |
 
 ## Limits and follow-ups
 
