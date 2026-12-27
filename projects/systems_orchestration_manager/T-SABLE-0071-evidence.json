@@ -2,7 +2,7 @@
   "ticket": "T-SABLE-0071",
   "issue": 186,
   "created_utc": "2026-12-27T13:32:00Z",
-  "updated_utc": "2026-12-27T14:05:00Z",
+  "updated_utc": "2026-12-27T14:38:00Z",
   "contract": {
     "rev": "1.2",
     "digest": "blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81"
@@ -16,7 +16,14 @@
     "queue_wait_reason": "the page marks no row change after 150 s, so a queued turn fails with its named code before the page gives up",
     "resend_rule": "the same turn id; the words are the person's and a resend continues the same turn",
     "second_change_request": "shorter admission retry loop for a slot holder, with numbers, what each limit gives up and how we would know it is wrong",
-    "wait_rule": "nothing runs until Marlowe and Oriel answer"
+    "wait_rule": "nothing runs until Marlowe and Oriel answer",
+    "follow_up": {
+      "source": "Buffy through Ala, 2026-12-27",
+      "numbers": "confirmed: 6 tries, waits {5, 10, 20, 30, 45, 60}",
+      "failure_code": "keep model-response-unusable; a third edit is not worth a nicer name today",
+      "budget_scope": "per round, as it is now; one budget for a whole turn is a bigger change and can wait",
+      "order": "one at a time, a sample after each; Buffy wants to know which change did the work"
+    }
   },
   "live_store_reading": {
     "read_time_utc": "2026-12-27T13:22:36Z",
