@@ -170,4 +170,16 @@ No thread stack sample names each waiting thread.
 The queue wait value and the admission loop values are proposals, not measured limits.
 The busy timeout change in the earlier ticket waits for Marlowe and Oriel.
 
+## Eight: answers after the second change
+
+| Question | Answer |
+|---|---|
+| Numbers | Confirmed. `6` tries, waits `{5, 10, 20, 30, 45, 60}`. |
+| Failure code | Keep `model-response-unusable`. A third edit is not worth a nicer name today. |
+| Budget scope | Per round, as it is now. One budget for a whole turn is a bigger change and can wait. |
+| Order | One at a time, a sample after each. Buffy wants to know which change did the work. |
+
+Sable recorded these answers after the second change.
+Nothing runs until Marlowe and Oriel answer.
+
 Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
