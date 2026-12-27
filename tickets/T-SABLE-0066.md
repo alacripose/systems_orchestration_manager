@@ -122,6 +122,10 @@ Sable folded the answers and the chat incident into this ticket.
 | Second commons row | Row `27746` at `2026-12-27T08:51:19Z`. |
 | Third commons row | Row `28035` at `2026-12-27T09:00:28Z`. |
 | First commit | `22e90bfa44cffa519f066e8e0ffb2cbe8f4982c1`, author `Sable <sable@family>`. |
+| PWA probe script | `projects/systems_orchestration_manager/T-SABLE-0066-pwa-probe.sh`, bounded at `8` seconds per request. |
+| PWA probe sample `1` | `2026-12-27T11:04:06Z` health HTTP `000`, `8.003` s, timeout `true`. History HTTP `401`, `0.589` s, timeout `false`. |
+| PWA probe sample `2` | `2026-12-27T11:04:20Z` health HTTP `200`, `0.032` s, timeout `false`. History HTTP `401`, `2.998` s, timeout `false`. |
+| PWA probe sample `3` | `2026-12-27T11:04:23Z` health HTTP `200`, `0.031` s, timeout `false`. History HTTP `000`, `8.002` s, timeout `true`. |
 | Detailed evidence | `projects/systems_orchestration_manager/T-SABLE-0066-evidence.json`. |
 | Next ticket | `T-SABLE-0067`, GitHub issue `182`, for high Debian load. |
 
@@ -129,6 +133,12 @@ Sable folded the answers and the chat incident into this ticket.
 
 The cadence runner and alert code have no live run yet.
 The cause of the high Debian load has no proof yet.
+
+The PWA probe shows an intermittent stall in two of three samples.
+One endpoint timed out while the other answered, and the slow endpoint changed between samples.
+The service answered both endpoints in one sample, but one answer was slow.
+
+The probe does not prove the cause of the stall.
 
 Sable opened the next ticket for the high-load work.
 The first prose gate refusal stays on the record in section One.
