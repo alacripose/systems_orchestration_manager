@@ -278,6 +278,32 @@
     ],
     "good_result": "lower peak handles, fewer busy checkpoint lines and full idle return on same load",
     "bad_result": "more timeouts, more SQLITE_BUSY replies or refused waits than before",
+    "judgement_rule": {
+      "written_before_samples": true,
+      "requests_per_window": 60,
+      "all_must_hold": true,
+      "largest_log_size": {
+        "measure": "peak chat.db-wal bytes",
+        "helped_if": "at most 1048576 bytes and at most half of the before peak"
+      },
+      "eight_second_timeouts": {
+        "measure": "count of /health and /api/history timeouts out of 60 requests",
+        "helped_if": "at most 6 timeouts and fewer than before"
+      },
+      "busies_in_log": {
+        "measure": "count of new checkpoint busy=1 lines and SQLITE_BUSY reply lines during the window",
+        "helped_if": "at most 2 new checkpoint busy=1 lines and at most 3 SQLITE_BUSY replies out of 60 requests"
+      },
+      "refused_requests": {
+        "measure": "count of refused admission waits during the window",
+        "helped_if": "at most 2 refused requests out of 60 and no request refused twice"
+      },
+      "idle_return": {
+        "measure": "handle counts at 15 minutes idle after the window",
+        "helped_if": "at most fds_db=8, fds_wal=7, fds_shm=1, fds_total=34"
+      },
+      "if_any_fails": "not helped; restore old value, record every number, keep result on the ticket"
+    },
     "rollback": "restore old value and record if after window shows more failed requests",
     "excluded": "256 page wal_autocheckpoint proposal stays out of this change",
     "decision_makers": [
