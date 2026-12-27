@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/journalctl -u hearth-sandbox-tunnel.service -n 25 --no-pager|T-BUFFY-0041@debian",
+  "digest": "7d1f1bf4798da075ab3fbaaf917346f697943f9d6e8f5cb43a451aa6636d361e",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "4d28709b849b88f18dc37c796569b3c15bf1369f8b56ac1f84561f956f3380a380c4e2e085b6a84df38e83cf596e288b55f817a739b966631d1d97ca72f2c40d",
+    "dbd8e13bf4acb3c98459b8340d7fb6ca0612b20257de78ef34d4f32dd88ab3cf3bf923bbc12d8d988718182f40bcc433bb62006527c08331116fabd68f080100"
+  ]
+}

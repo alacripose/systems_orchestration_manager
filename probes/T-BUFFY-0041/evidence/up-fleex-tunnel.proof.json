@@ -1,0 +1,12 @@
+{
+  "claim": "debian-write|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-fleex-tunnel-start.sh|blake3:24fac36093cdddf556ce1abb59136579adb2c44edc0896346642df518ff08f73|584|T-BUFFY-0041@debian",
+  "digest": "f96b463358eb5e8b563823bdc43b22847bc7aa0fe7ea0c92e50300535eb8e8b8",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "9d7dff8dc2a9927198f2110a7b06f7d8d1e8775b27003a46631faacf9b6d0f7a578d2fa1265083a5e4af8c76b89741ace608be1cc210ff7fb7ceb8a742489d08",
+    "0853577a5a027312abdb774777fa1e37d5ddd9d03fe5aadbf39c57046b25e5501935bf8ef5005e1afe46df1c2da59af530d480f4eb100e316adbb1031a351c04"
+  ]
+}

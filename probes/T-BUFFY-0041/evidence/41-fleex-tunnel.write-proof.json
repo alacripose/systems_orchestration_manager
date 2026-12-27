@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\fleex-tunnel-start.sh|blake3:24fac36093cdddf556ce1abb59136579adb2c44edc0896346642df518ff08f73|T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "c69ead051d9039b52cfb99904a1952e94ee2798d541f5c4df561e97c5c6826b5",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "147485c91fc68f932117b7f38bbb741e9f2cebccd99394a6c08202fcfde1f5f8a715fe9a69879d972677f5098aa258439f3ff8bcc35152c4ee535fabe277650e",
+    "af9bf30f2d974f7478155f7df0f5a96237a0d199c12b228e80ce336699377f37abf90e396d9a9327f4ff64af14c0b3f771092050d92f630867448e46b240e90f"
+  ]
+}

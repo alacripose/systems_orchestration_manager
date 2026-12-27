@@ -1,0 +1,139 @@
+{
+  "count": 25,
+  "digest": "blake3:24f119a361133ea6a2a820746e313ad308e7890ae84ee44f2939b69abd228608",
+  "entries": [
+    {
+      "bytes": 1827,
+      "dir": false,
+      "name": "README-draft.md"
+    },
+    {
+      "bytes": 1159,
+      "dir": false,
+      "name": "commit-foreign-index.txt"
+    },
+    {
+      "bytes": 1194,
+      "dir": false,
+      "name": "commit-result.json"
+    },
+    {
+      "bytes": 198,
+      "dir": false,
+      "name": "commit-run.log"
+    },
+    {
+      "bytes": 5158,
+      "dir": false,
+      "name": "commit-run.mjs"
+    },
+    {
+      "bytes": 134,
+      "dir": false,
+      "name": "commit.claim.txt"
+    },
+    {
+      "bytes": 691,
+      "dir": false,
+      "name": "commit.proof.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "commons"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "deploy"
+    },
+    {
+      "bytes": 2143,
+      "dir": false,
+      "name": "drun.mjs"
+    },
+    {
+      "bytes": 2435,
+      "dir": false,
+      "name": "dw.mjs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "evidence"
+    },
+    {
+      "bytes": 13,
+      "dir": false,
+      "name": "invites.txt"
+    },
+    {
+      "bytes": 4314,
+      "dir": false,
+      "name": "make-hearth.mjs"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "outside"
+    },
+    {
+      "bytes": 970,
+      "dir": false,
+      "name": "path-guard.js"
+    },
+    {
+      "bytes": 0,
+      "dir": false,
+      "name": "push-result.err"
+    },
+    {
+      "bytes": 684,
+      "dir": false,
+      "name": "push-result.json"
+    },
+    {
+      "bytes": 327,
+      "dir": false,
+      "name": "readme-gate.json"
+    },
+    {
+      "bytes": 3768,
+      "dir": false,
+      "name": "readme-rewrite.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "staging"
+    },
+    {
+      "bytes": 12491,
+      "dir": false,
+      "name": "ticket-draft.md"
+    },
+    {
+      "bytes": 328,
+      "dir": false,
+      "name": "ticket-gate.json"
+    },
+    {
+      "bytes": 25258,
+      "dir": false,
+      "name": "ticket-rewrite.json"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "web"
+    }
+  ],
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\T-BUFFY-0040",
+  "refusal": null,
+  "returned_bytes": 1217,
+  "ticket": "T-BUFFY-0041",
+  "total_bytes": 1217,
+  "truncated": false
+}

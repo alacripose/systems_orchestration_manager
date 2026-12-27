@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-fleex-install.sh|T-BUFFY-0041@debian",
+  "digest": "36e4dc1153c2bb3ea4b34fc554d6c802f2b2fef2447efd455f7d2341fdc538f9",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "07da2f6d05af23017b46fc105e7b71893333b47544823e640fe77c9dd56f1ae9bb3213888e8a8497724a2d1df791bd3ae0d5070cd1ebefd4caa3914834e14e00",
+    "71f258b54d3d071ab510c49335b9712600c1b1a7fbebf26736dd80e50fc382ec0c872d2144364f4627ad9832db536edf0c3845f1aed59171d3217e22a58c2104"
+  ]
+}

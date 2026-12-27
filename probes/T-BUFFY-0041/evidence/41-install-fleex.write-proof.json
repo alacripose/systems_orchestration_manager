@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\install-fleex.sh|blake3:780ca6626ff42837cbf6e407550428397ade1015ec1c49208bb3a0c5aa6553c9|T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "2f640de6b1c1a70e5a5f6ea1263dae3352fe8110e3bc5e2f380cfb02cde21895",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "c9b27dc0e8f4d33deecea6293d738cec8dc727cc6e18e7c7469381332a87cb1d85c9f3177857b8b9bf3e630c3745be9ea970cb371199cc686709e5cb7b766701",
+    "38a3b3a96147c91d5a4352f2417aa6d99a4f0febb2a333893d945858af81c8c6eb42c6b49a62f0d25849e9d4f370a5b10af4e446f54dbd754d9193e90bd1e60e"
+  ]
+}

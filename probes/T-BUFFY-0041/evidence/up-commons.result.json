@@ -1,0 +1,12 @@
+AT=2026-12-27T22:55:53Z REMOTE=/srv/external-family-chat-sandbox/app/hearth-commons-up.mjs DIGEST=blake3:140426036b2cf9be74cd8b75479dd223653bcb00437b7a722702a5cf31026908 BYTES=2238 EXIT=0
+{
+  "after": "blake3:140426036b2cf9be74cd8b75479dd223653bcb00437b7a722702a5cf31026908",
+  "before": "absent",
+  "bytes": 2238,
+  "digest": "blake3:140426036b2cf9be74cd8b75479dd223653bcb00437b7a722702a5cf31026908",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/app/hearth-commons-up.mjs",
+  "refusal": null,
+  "ticket": "T-BUFFY-0041@debian"
+}

@@ -1,0 +1,26 @@
+AT=2026-12-27T22:57:26Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/external-family-chat-sandbox/data/chat.db",
+    ".tables"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/external-family-chat-sandbox/data/chat.db .tables|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2478,
+  "refusal": null,
+  "returned_bytes": 568,
+  "stderr": "",
+  "stdout": "accounts                events                  plane_semantic        \nassignment_ops          identity                plane_social          \nassignment_steps        messages                plane_working         \nassignments             meta                    refusals              \ncollab                  pending_keys            request_nonces        \ndesk_codes              plane_autobiographical  reset_tokens          \ndesk_sessions           plane_episodic          steering              \ndocuments               plane_procedural        turns                 \n",
+  "stdout_digest": "blake3:48c5aecb5443b1fa4f757b0734f6007ce02fda70faf305bdb18dc53919010d44",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 568,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "efee4310bcc5dff2e2f1fad09c8349ebea12704624356ff5a3deab280592ce78 signed by 2 distinct keys"
+}

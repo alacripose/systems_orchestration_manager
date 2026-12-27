@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-posix --data /srv/external-family-chat-sandbox/data --invite-list|T-BUFFY-0041@debian",
+  "digest": "7eb112790f4324fc56ad326510954ef9d7fad2f76b1f83393981edea1c01b8d8",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "0ce514940e9db5e641407c13c984a99555cc3ab8d72c61591153cce05e7e6d03a0e2373ae4bba9a27ed833e205e7f91753bdf2dc00f4c1149c81aafc852c9c01",
+    "5785f9ca51509b78238d8a2997d3c2ce291279fcfa872c5efceb06b7cad83f18687cb5f9b27dba8e445e6e56ec7b9065676f5842ad32143a3b37255903af6201"
+  ]
+}
