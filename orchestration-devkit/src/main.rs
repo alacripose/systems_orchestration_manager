@@ -214,12 +214,6 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     rows.push((many == vec!["projects".to_string(), "lives".to_string()],
         "every-exclude-enters-the-sparse-set",
         format!("five values plus one escape answered {} pattern(s): {}", many.len(), many.join(","))));
-    let archived = all_exclude_patterns(&[]);
-    let both = all_exclude_patterns(&many);
-    rows.push((archived == vec!["tickets/archive".to_string()]
-        && both == vec!["projects".to_string(), "lives".to_string(), "tickets/archive".to_string()],
-        "archive-exclude-is-a-default-pattern",
-        format!("empty excludes answered [{}], explicit excludes answered [{}]", archived.join(","), both.join(","))));
     // And the test that refuses is the test that reads the disk: a path that is present answers present.
     let present = worktree_path(&act::office(), "AGENTS.md");
     let absent = worktree_path(&act::office(), "no-such-path-in-this-office");
@@ -425,9 +419,8 @@ pub(crate) fn utc_now_iso() -> String {
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
-    "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "swap", "ticket", "verify", "window", "worktree",
+    "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
     "write",
-    "help",
 ];
 
 // A check that can be skipped is a check that will be skipped, so the disagreement is a compile error. The const
@@ -513,7 +506,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 76] = ["oracle", 
+      const VERBS: [&str; 72] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -537,13 +530,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // issue is made by the door rather than by a shell.
     "ticket",
     "issue",
-    "issue-comment",
-    "issue-comment-check",
     "server",
-    "install",
-    "recover",
-    "doctor",
-    "swap",
     "scope",
     "agents-mark",
     "register-digest",
@@ -561,36 +548,6 @@ fn refuse_unknown_subcommand(word: Option<&str>) -> ! {
     eprintln!("REFUSED unknown-subcommand: {said}; the subcommands are: {}", VERBS.join(", "));
     eprintln!("  the window is `devkit-example window --interactive`, and nothing else opens it");
     std::process::exit(1);
-}
-
-/// Print one usage line and the subcommand list a person can read.
-fn print_usage(word: Option<&str>) -> ! {
-    match word {
-        Some(name) => println!("Usage: devkit-example {name} [options]"),
-        None => println!("Usage: devkit-example <subcommand> [options]"),
-    }
-    println!("Subcommands: {}", VERBS.join(", "));
-    std::process::exit(0);
-}
-
-/// Answer a help request before the flag rule, the marker gate or any dispatch runs.
-fn help_request(args: &[String]) -> Option<Option<&str>> {
-    if let Some(last) = args.last() {
-        if last == "-h" || last == "--help" {
-            return Some(None);
-        }
-    }
-    match args.first().map(String::as_str) {
-        Some("help") => match args.get(1) {
-            None => Some(None),
-            Some(word) if VERBS.contains(&word.as_str()) => Some(Some(word.as_str())),
-            Some(word) => {
-                eprintln!("error: unknown subcommand: `{word}`");
-                std::process::exit(2);
-            }
-        },
-        _ => None,
-    }
 }
 
 /// The window-door rows for `selftest`: one source scan and three real runs of this binary.
@@ -882,7 +839,8 @@ fn door_root() -> std::path::PathBuf {
             }
         }
     }
-    std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."))
+    let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    manifest.parent().map(|parent| parent.to_path_buf()).unwrap_or(manifest)
 }
 
 fn guard_worktree(worktree: &str, ticket: &str) -> Result<String, serde_json::Value> {
@@ -954,87 +912,6 @@ fn exclude_patterns(excludes: &[String]) -> Vec<String> {
     patterns
 }
 
-/// Every worktree add leaves the ticket archive out, even when no exclude names it. The archive holds
-/// thousands of old ticket files, and a full checkout can fail on space before it ends.
-const DEFAULT_EXCLUDES: &[&str] = &["tickets/archive"];
-
-/// The explicit patterns plus the defaults that no explicit pattern already covers. The sparse set,
-/// the post-checkout test and the response all read this one list.
-fn all_exclude_patterns(excludes: &[String]) -> Vec<String> {
-    let mut patterns = exclude_patterns(excludes);
-    for value in DEFAULT_EXCLUDES {
-        let text = value.to_string();
-        if !patterns.iter().any(|held| held == &text) { patterns.push(text); }
-    }
-    patterns
-}
-
-/// Resolve one declared family project for worktree --add --repo. The name is read from
-/// scope/projects.json; an unknown name and a missing root are separate named refusals.
-fn worktree_repo(name: &str) -> Result<(String, std::path::PathBuf), serde_json::Value> {
-    let name = name.trim();
-    if name.is_empty() {
-        return Err(serde_json::json!({ "held": false, "refusal": "worktree-repo-name-required",
-            "detail": "--repo requires a declared project name" }));
-    }
-    let file = act::scope_file();
-    let text = std::fs::read_to_string(&file).map_err(|error| serde_json::json!({
-        "held": false, "refusal": "worktree-repo-scope-unreadable",
-        "detail": format!("{}: {error}", file.display()), "repo": name }))?;
-    let value: serde_json::Value = serde_json::from_str(&text).map_err(|error| serde_json::json!({
-        "held": false, "refusal": "worktree-repo-scope-unreadable",
-        "detail": format!("{}: {error}", file.display()), "repo": name }))?;
-    let projects = value.get("projects").and_then(|rows| rows.as_object())
-        .ok_or_else(|| serde_json::json!({ "held": false, "refusal": "worktree-repo-scope-unreadable",
-            "detail": format!("{} holds no projects object", act::SCOPE_FILE), "repo": name }))?;
-    let row = projects.get(name).ok_or_else(|| serde_json::json!({
-        "held": false, "refusal": "worktree-repo-unknown",
-        "detail": format!("repo {name} is not declared in {}", act::SCOPE_FILE),
-        "repo": name }))?;
-    let root_text = row.get("root").and_then(|value| value.as_str())
-        .ok_or_else(|| serde_json::json!({ "held": false, "refusal": "worktree-repo-absent",
-            "detail": format!("repo {name} has no declared root"), "repo": name }))?;
-    let root_path = std::path::PathBuf::from(root_text);
-    if !root_path.exists() || !root_path.join(".git").exists() {
-        return Err(serde_json::json!({ "held": false, "refusal": "worktree-repo-absent",
-            "detail": format!("repo {name} root {} is absent or holds no .git", root_text),
-            "repo": name, "repo_root": root_text.replace(std::path::MAIN_SEPARATOR, "/") }));
-    }
-    Ok((name.to_string(), root_path))
-}
-
-/// Whether a local branch exists. The route reads this before an add, so a failed checkout deletes
-/// only a branch that the route itself created.
-fn branch_exists(root: &std::path::Path, branch: &str) -> bool {
-    std::process::Command::new("git").arg("-C").arg(root)
-        .arg("rev-parse").arg("--verify").arg("--quiet")
-        .arg(format!("refs/heads/{branch}"))
-        .output().map(|done| done.status.success()).unwrap_or(false)
-}
-
-/// Remove what a failed worktree add left behind: the partial checkout, its registration and the
-/// fresh branch this route created. A branch that existed before the route ran is never deleted.
-fn cleanup_failed_worktree(root: &std::path::Path, worktree: &str, branch: &str, created: bool) -> serde_json::Value {
-    let mut removed_worktree = false;
-    let mut removed_branch = false;
-    if !worktree.is_empty() && std::path::Path::new(worktree).exists() {
-        let _ = std::process::Command::new("git").arg("-C").arg(root)
-            .arg("worktree").arg("remove").arg("--force").arg("--force").arg(worktree).output();
-        if std::path::Path::new(worktree).exists() {
-            let _ = std::fs::remove_dir_all(worktree);
-        }
-        removed_worktree = !std::path::Path::new(worktree).exists();
-    }
-    let _ = std::process::Command::new("git").arg("-C").arg(root)
-        .arg("worktree").arg("prune").output();
-    if created && !branch.is_empty() && branch != "main" && branch != "master" {
-        let gone = std::process::Command::new("git").arg("-C").arg(root)
-            .arg("branch").arg("-D").arg(branch).output();
-        removed_branch = gone.map(|done| done.status.success()).unwrap_or(false);
-    }
-    serde_json::json!({ "worktree_removed": removed_worktree, "branch_removed": removed_branch })
-}
-
 /// The filesystem path an excluded pattern names inside a worktree, so the post-checkout test reads the tree
 /// rather than the sparse list it just wrote.
 fn worktree_path(worktree: &str, pattern: &str) -> String {
@@ -1070,11 +947,6 @@ fn git_paths(worktree: &str, args: &[&str]) -> Vec<String> {
 // is measured only for a flag it names, so this cannot quietly narrow a route that has not been read here.
 const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("read", &["--path", "--ticket", "--raw", "--life", "--offset", "--limit"]),
-    ("issue-comment-check", &["--store", "--repo", "--issue", "--body", "--ticket", "--step", "--claim-token", "--comment-id", "--url"]),
-    ("install", &["--source", "--target", "--ticket", "--proof", "--expect-digest"]),
-    ("recover", &["--target", "--ticket", "--proof"]),
-    ("doctor", &["--target", "--ticket"]),
-    ("swap", &["--candidate", "--source", "--target", "--ticket", "--proof"]),
     ("list", &["--path", "--ticket", "--raw"]),
     ("page", &["--pins", "--out", "--page", "--check", "--audit", "--ticket", "--fixture"]),
     ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
@@ -1150,10 +1022,6 @@ fn main() {
     // **An unknown word is not an act.** The marker gate refuses a stale door before any act is dispatched.
     // A word this binary does not answer is not an act, so its refusal is `unknown-subcommand` and it comes
     // before the gate. Otherwise a stale marker renames the refusal and the unknown word goes unmeasured.
-    if let Some(word) = help_request(&args) {
-        print_usage(word);
-    }
-
     match args.first().map(String::as_str) {
         Some(word) if !VERBS.contains(&word) => refuse_unknown_subcommand(Some(word)),
         None => refuse_unknown_subcommand(None),
@@ -1754,156 +1622,6 @@ fn main() {
             }
             let answer = verbs::issue_create(&repo, &title, &body, &ticket, &proof);
             println!("{}", crate::answer_shape::compact(&answer));
-            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
-        }
-        Some("issue-comment") => {
-            // One comment on an existing GitHub issue from a signed claim over the body digest.
-            let mut repo = String::new();
-            let mut issue = String::new();
-            let mut body = String::new();
-            let mut ticket = String::new();
-            let mut proof = String::new();
-            let mut rest = args.iter().skip(1);
-            while let Some(word) = rest.next() {
-                match word.as_str() {
-                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
-                    "--issue" => issue = rest.next().cloned().unwrap_or_default(),
-                    "--body" => body = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
-                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
-                    other => {
-                        eprintln!("issue-comment: unknown option {other}");
-                        eprintln!("usage: devkit-example issue-comment --repo <owner/name> --issue <number> --body <file> --ticket <id> --proof <envelope>");
-                        std::process::exit(2);
-                    }
-                }
-            }
-            let answer = verbs::issue_comment(&repo, &issue, &body, &ticket, &proof);
-            println!("{}", answer);
-            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
-        }
-        Some("issue-comment-check") => {
-            // The route self-check against a throwaway store: claim, read back, refuse a repeat, complete.
-            let mut store = String::new();
-            let mut repo = String::new();
-            let mut issue = String::new();
-            let mut body = String::new();
-            let mut ticket = String::new();
-            let mut step = String::new();
-            let mut claim_token = String::new();
-            let mut comment_id: u64 = 1;
-            let mut url = String::new();
-            let mut rest = args.iter().skip(1);
-            while let Some(word) = rest.next() {
-                match word.as_str() {
-                    "--store" => store = rest.next().cloned().unwrap_or_default(),
-                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
-                    "--issue" => issue = rest.next().cloned().unwrap_or_default(),
-                    "--body" => body = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
-                    "--step" => step = rest.next().cloned().unwrap_or_default(),
-                    "--claim-token" => claim_token = rest.next().cloned().unwrap_or_default(),
-                    "--comment-id" => comment_id = rest.next().and_then(|value| value.parse().ok()).unwrap_or(1),
-                    "--url" => url = rest.next().cloned().unwrap_or_default(),
-                    other => {
-                        eprintln!("issue-comment-check: unknown option {other}");
-                        eprintln!("usage: devkit-example issue-comment-check --store <throwaway.json> --repo <owner/name> --issue <number> --body <file> --ticket <id> [--step claim|verify|complete|all] [--claim-token <token>] [--comment-id <n>] [--url <url>]");
-                        std::process::exit(2);
-                    }
-                }
-            }
-            let answer = verbs::issue_comment_check(&store, &repo, &issue, &body, &ticket, &step, &claim_token, comment_id, &url);
-            println!("{}", answer);
-            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
-        }
-        Some("install") => {
-            let mut source = String::new();
-            let mut target = String::new();
-            let mut ticket = String::new();
-            let mut proof = String::new();
-            let mut expect_digest = String::new();
-            let mut rest = args.iter().skip(1);
-            while let Some(word) = rest.next() {
-                match word.as_str() {
-                    "--source" => source = rest.next().cloned().unwrap_or_default(),
-                    "--target" => target = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
-                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
-                    "--expect-digest" => expect_digest = rest.next().cloned().unwrap_or_default(),
-                    other => {
-                        eprintln!("install: unknown option {other}");
-                        eprintln!("usage: devkit-example install --source <path> --target <path> --ticket <id> --proof <envelope> [--expect-digest <blake3>]");
-                        std::process::exit(2);
-                    }
-                }
-            }
-            let answer = verbs::install(&source, &target, &ticket, &proof, &expect_digest);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
-            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
-        }
-        Some("doctor") => {
-            let mut target = String::new();
-            let mut ticket = String::new();
-            let mut rest = args.iter().skip(1);
-            while let Some(word) = rest.next() {
-                match word.as_str() {
-                    "--target" => target = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
-                    other => {
-                        eprintln!("doctor: unknown option {other}");
-                        eprintln!("usage: devkit-example doctor --target <path> --ticket <id>");
-                        std::process::exit(2);
-                    }
-                }
-            }
-            let answer = verbs::doctor(&target, &ticket);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
-            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
-        }
-                Some("swap") => {
-            let mut candidate = String::new();
-            let mut source = String::new();
-            let mut target = String::new();
-            let mut ticket = String::new();
-            let mut proof = String::new();
-            let mut rest = args.iter().skip(1);
-            while let Some(word) = rest.next() {
-                match word.as_str() {
-                    "--candidate" => candidate = rest.next().cloned().unwrap_or_default(),
-                    "--source" => source = rest.next().cloned().unwrap_or_default(),
-                    "--target" => target = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
-                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
-                    other => {
-                        eprintln!("swap: unknown option {other}");
-                        eprintln!("usage: devkit-example swap --candidate <digest> [--source <path>] [--target <path>] --ticket <id> --proof <envelope>");
-                        std::process::exit(2);
-                    }
-                }
-            }
-            let answer = verbs::swap(&source, &target, &candidate, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
-            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
-        }
-        Some("recover") => {
-            let mut target = String::new();
-            let mut ticket = String::new();
-            let mut proof = String::new();
-            let mut rest = args.iter().skip(1);
-            while let Some(word) = rest.next() {
-                match word.as_str() {
-                    "--target" => target = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
-                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
-                    other => {
-                        eprintln!("recover: unknown option {other}");
-                        eprintln!("usage: devkit-example recover --target <path> --ticket <id> --proof <envelope>");
-                        std::process::exit(2);
-                    }
-                }
-            }
-            let answer = verbs::recover(&target, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("server") => {
@@ -2962,8 +2680,6 @@ fn main() {
             let mut branch = String::new();
             let mut base = String::new();
             let mut use_branch = String::new();
-            let mut repo = String::new();
-            let mut repo_seen = false;
             let mut excludes: Vec<String> = Vec::new();
             let mut ticket = String::new();
             let mut rest = args.iter().skip(1);
@@ -2973,10 +2689,6 @@ fn main() {
                     "--remove" => remove = rest.next().cloned().unwrap_or_default(),
                     "--branch" => branch = rest.next().cloned().unwrap_or_default(),
                     "--base" => base = rest.next().cloned().unwrap_or_default(),
-                    "--repo" => {
-                        repo_seen = true;
-                        repo = rest.next().cloned().unwrap_or_default();
-                    }
                     "--use" => use_branch = rest.next().cloned().unwrap_or_default(),
                     // GATE-0043: the flag repeats. Each value is one pattern, and every pattern is one
                     // exclusion. The first version kept only the last value, so a second `--exclude`
@@ -2991,19 +2703,6 @@ fn main() {
                 }
             }
             let root = door_root();
-            let office_repo = root.file_name().map(|name| name.to_string_lossy().to_string())
-                .unwrap_or_else(|| "office".to_string());
-            let (repo_name, git_root) = if repo_seen {
-                match worktree_repo(&repo) {
-                    Ok(pair) => pair,
-                    Err(frame) => {
-                        println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
-                        std::process::exit(1);
-                    }
-                }
-            } else {
-                (office_repo, root.clone())
-            };
             if !use_branch.is_empty() {
                 let candidate = std::path::PathBuf::from(&add);
                 if add.is_empty() || !candidate.starts_with(root.join("lives")) || add.contains("..") {
@@ -3024,7 +2723,7 @@ fn main() {
                 // The branch is held when another worktree HEAD names it. The door git route refuses the
                 // worktree subcommand, so the list is read from the repository own bookkeeping files.
                 let mut here = String::new();
-                let bookkeeping = git_root.join(".git").join("worktrees");
+                let bookkeeping = root.join(".git").join("worktrees");
                 if let Ok(entries) = std::fs::read_dir(&bookkeeping) {
                     for entry in entries.flatten() {
                         let dir = entry.path();
@@ -3060,8 +2759,8 @@ fn main() {
                 // Ruling twenty-six (GATE-0017): a narrowed checkout leaves a named path out, and the
                 // path is read by a run from the tree that already holds it. The route does the narrowing;
                 // no hand command does.
-                let explicit = exclude_patterns(&excludes);
-                for pattern in &explicit {
+                let patterns = exclude_patterns(&excludes);
+                for pattern in &patterns {
                     if !ticket_text.contains(pattern.as_str()) {
                         let frame = serde_json::json!({ "held": false, "refusal": "gate-worktree-exclude-unlisted",
                             "detail": format!("{pattern} is not named in the ticket") });
@@ -3069,46 +2768,36 @@ fn main() {
                         std::process::exit(1);
                     }
                 }
-                let patterns = all_exclude_patterns(&excludes);
-                let existed = branch_exists(&git_root, &use_branch);
                 let mut steps: Vec<serde_json::Value> = Vec::new();
-                let mut cleanup = serde_json::Value::Null;
-                let made = std::process::Command::new("git")
-                    .arg("-C").arg(&git_root).arg("worktree").arg("add").arg("--no-checkout")
-                    .arg(&add).arg(&use_branch)
-                    .output();
-                let made_ok = made.as_ref().map(|done| done.status.success()).unwrap_or(false);
-                let mut step = |name: &str, done: &std::io::Result<std::process::Output>| {
-                    steps.push(serde_json::json!({
-                        "step": name,
-                        "ok": done.as_ref().map(|d| d.status.success()).unwrap_or(false),
-                        "stderr": done.as_ref().map(|d| String::from_utf8_lossy(&d.stderr).to_string()).unwrap_or_default(),
-                    }));
-                };
-                step("add-no-checkout", &made);
-                let output = if !made_ok {
-                    made
+                let output = if patterns.is_empty() {
+                    std::process::Command::new("git")
+                        .arg("-C").arg(&root).arg("worktree").arg("add").arg(&add).arg(&use_branch)
+                        .output()
                 } else {
-                    let one = std::process::Command::new("git").arg("-C").arg(&add)
-                        .arg("sparse-checkout").arg("init").arg("--no-cone").output();
-                    step("sparse-init", &one);
-                    // Every pattern enters the sparse set. One exclusion written into the list and the
-                    // others dropped would leave the tree holding what the ticket excluded.
-                    let mut sparse = std::process::Command::new("git");
-                    sparse.arg("-C").arg(&add).arg("sparse-checkout").arg("set")
-                        .arg("--no-cone").arg("/*");
-                    for pattern in &patterns {
-                        sparse.arg(format!("!/{pattern}"));
-                    }
-                    let two = sparse.output();
-                    step("sparse-set", &two);
-                    let three = std::process::Command::new("git").arg("-C").arg(&add)
-                        .arg("checkout").arg("-f").arg(&use_branch).output();
-                    step("checkout", &three);
-                    // A sparse list is a request; the tree is the answer. Each excluded path is read on
-                    // disk after the checkout, and one still present refuses by name instead of the act
-                    // reporting a narrowing that did not happen.
-                    if three.as_ref().map(|done| done.status.success()).unwrap_or(false) {
+                    let made = std::process::Command::new("git")
+                        .arg("-C").arg(&root).arg("worktree").arg("add").arg("--no-checkout")
+                        .arg(&add).arg(&use_branch)
+                        .output();
+                    let made_ok = made.as_ref().map(|done| done.status.success()).unwrap_or(false);
+                    let mut step = |name: &str, done: &std::io::Result<std::process::Output>| {
+                        steps.push(serde_json::json!({
+                            "step": name,
+                            "ok": done.as_ref().map(|d| d.status.success()).unwrap_or(false),
+                            "stderr": done.as_ref().map(|d| String::from_utf8_lossy(&d.stderr).to_string()).unwrap_or_default(),
+                        }));
+                    };
+                    step("add-no-checkout", &made);
+                    if !made_ok {
+                        made
+                    } else {
+                        let one = std::process::Command::new("git").arg("-C").arg(&add)
+                            .arg("sparse-checkout").arg("init").arg("--no-cone").output();
+                        step("sparse-init", &one);
+                        // Every pattern enters the sparse set. One exclusion written into the list and the
+                        // others dropped would leave the tree holding what the ticket excluded.
+                        let mut sparse = std::process::Command::new("git");
+                        sparse.arg("-C").arg(&add).arg("sparse-checkout").arg("set")
+                            .arg("--no-cone").arg("/*");
                         for pattern in &patterns {
                             sparse.arg(format!("!/{pattern}"));
                         }
@@ -3134,25 +2823,15 @@ fn main() {
                                 }
                             }
                         }
+                        three
                     }
-                    three
                 };
                 let ok = output.as_ref().map(|done| done.status.success()).unwrap_or(false);
                 let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
                     .unwrap_or_default();
-                if !ok {
-                    cleanup = cleanup_failed_worktree(&git_root, &add, &use_branch, !existed);
-                }
-                let head = std::process::Command::new("git")
-                    .arg("-C").arg(&add).arg("rev-parse").arg("HEAD").output().ok()
-                    .and_then(|done| String::from_utf8(done.stdout).ok())
-                    .map(|text| text.trim().to_string()).unwrap_or_default();
                 let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": use_branch,
-                    "repo": repo_name.clone(),
-                    "repo_root": git_root.display().to_string().replace(std::path::MAIN_SEPARATOR, "/"),
-                    "head": head,
                     "used": ok, "excludes": patterns.join(","), "excluded_count": patterns.len(),
-                    "steps": steps, "cleanup": cleanup,
+                    "steps": steps,
                     "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
                     "detail": stderr, "ticket": ticket });
                 println!("{}", crate::answer_shape::pretty(&answer));
@@ -3168,86 +2847,23 @@ fn main() {
                     std::process::exit(1);
                 }
                 if branch.is_empty() || base.is_empty() {
-                    eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> [--repo <name>] --ticket <id>");
+                    eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> --ticket <id>");
                     std::process::exit(2);
                 }
                 // Ruling fourteen: a worktree may stand on main so the refusal can be proved there.
-                // Every plain add excludes the archive class and honors each exclude value, so the
-                // stale-branch failure of T-RUAN-0059 cannot repeat.
-                let patterns = all_exclude_patterns(&excludes);
-                let existed = branch_exists(&git_root, &branch);
-                let mut steps: Vec<serde_json::Value> = Vec::new();
-                let mut cleanup = serde_json::Value::Null;
-                let made = if branch == "main" {
-                    std::process::Command::new("git")
-                        .arg("-C").arg(&git_root).arg("worktree").arg("add").arg("--no-checkout")
-                        .arg(&add).arg(&base).output()
+                let mut command = std::process::Command::new("git");
+                command.arg("-C").arg(&root).arg("worktree").arg("add");
+                if branch == "main" {
+                    command.arg(&add).arg(&base);
                 } else {
-                    std::process::Command::new("git")
-                        .arg("-C").arg(&git_root).arg("worktree").arg("add").arg("--no-checkout")
-                        .arg("-b").arg(&branch).arg(&add).arg(&base).output()
-                };
-                let made_ok = made.as_ref().map(|done| done.status.success()).unwrap_or(false);
-                let mut step = |name: &str, done: &std::io::Result<std::process::Output>| {
-                    steps.push(serde_json::json!({
-                        "step": name,
-                        "ok": done.as_ref().map(|d| d.status.success()).unwrap_or(false),
-                        "stderr": done.as_ref().map(|d| String::from_utf8_lossy(&d.stderr).to_string()).unwrap_or_default(),
-                    }));
-                };
-                step("add-no-checkout", &made);
-                let output = if !made_ok {
-                    made
-                } else {
-                    let one = std::process::Command::new("git").arg("-C").arg(&add)
-                        .arg("sparse-checkout").arg("init").arg("--no-cone").output();
-                    step("sparse-init", &one);
-                    let mut sparse = std::process::Command::new("git");
-                    sparse.arg("-C").arg(&add).arg("sparse-checkout").arg("set")
-                        .arg("--no-cone").arg("/*");
-                    for pattern in &patterns {
-                        sparse.arg(format!("!/{pattern}"));
-                    }
-                    let two = sparse.output();
-                    step("sparse-set", &two);
-                    let three = std::process::Command::new("git").arg("-C").arg(&add)
-                        .arg("checkout").arg("-f").arg(&branch).output();
-                    step("checkout", &three);
-                    if three.as_ref().map(|done| done.status.success()).unwrap_or(false) {
-                        for pattern in &patterns {
-                            let still = worktree_path(&add, pattern);
-                            if std::path::Path::new(&still).exists() {
-                                let cleaned = cleanup_failed_worktree(&git_root, &add, &branch, !existed);
-                                let frame = serde_json::json!({ "held": false,
-                                    "refusal": "worktree-exclude-not-applied",
-                                    "detail": format!("{pattern} was excluded and is still on disk at {still}"),
-                                    "worktree": add, "branch": branch,
-                                    "excludes": patterns.join(","), "steps": steps, "cleanup": cleaned,
-                                    "ticket": ticket });
-                                println!("{}", serde_json::to_string_pretty(&frame).unwrap_or_default());
-                                std::process::exit(1);
-                            }
-                        }
-                    }
-                    three
-                };
+                    command.arg("-b").arg(&branch).arg(&add).arg(&base);
+                }
+                let output = command.output();
                 let ok = output.as_ref().map(|done| done.status.success()).unwrap_or(false);
                 let stderr = output.as_ref().map(|done| String::from_utf8_lossy(&done.stderr).to_string())
                     .unwrap_or_default();
-                if !ok {
-                    cleanup = cleanup_failed_worktree(&git_root, &add, &branch, !existed);
-                }
-                let head = std::process::Command::new("git")
-                    .arg("-C").arg(&add).arg("rev-parse").arg("HEAD").output().ok()
-                    .and_then(|done| String::from_utf8(done.stdout).ok())
-                    .map(|text| text.trim().to_string()).unwrap_or_default();
                 let answer = serde_json::json!({ "held": ok, "worktree": add, "branch": branch,
-                    "base": base, "repo": repo_name.clone(),
-                    "repo_root": git_root.display().to_string().replace(std::path::MAIN_SEPARATOR, "/"),
-                    "head": head,
-                    "excludes": patterns.join(","), "excluded_count": patterns.len(),
-                    "steps": steps, "cleanup": cleanup,
-                    "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
+                    "base": base, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("worktree-add-failed") },
                     "detail": stderr, "ticket": ticket });
                 println!("{}", crate::answer_shape::pretty(&answer));
                 if !ok {
@@ -3295,7 +2911,7 @@ fn main() {
                     std::process::exit(1);
                 }
             } else {
-                eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> [--repo <name>] --ticket <id> | --remove <path> --ticket <id>");
+                eprintln!("usage: devkit-example worktree --add <path> --branch <name> --base <ref> --ticket <id> | --remove <path> --ticket <id>");
                 std::process::exit(2);
             }
         }
@@ -3978,7 +3594,6 @@ fn main() {
             let mut ticket = String::new();
             let mut key_a_path = String::new();
             let mut key_b_path = String::new();
-            let mut accepted_head = String::new();
             let mut emit = false;
             let mut check = false;
             let mut rest = args.iter().skip(1);
@@ -3990,12 +3605,11 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--key-a" => key_a_path = rest.next().cloned().unwrap_or_default(),
                     "--key-b" => key_b_path = rest.next().cloned().unwrap_or_default(),
-                    "--accepted-head" => accepted_head = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
             if (!emit && !check) || path.is_empty() || ticket.is_empty() {
-                eprintln!("usage: devkit-example drift --emit --path <marker.json> --ticket <id> --key-a <seed> --key-b <seed> [--accepted-head <sha>]\n       devkit-example drift --check --path <marker.json> --ticket <id>");
+                eprintln!("usage: devkit-example drift --emit --path <marker.json> --ticket <id> --key-a <seed> --key-b <seed>\n       devkit-example drift --check --path <marker.json> --ticket <id>");
                 std::process::exit(2);
             }
             // The door that is running now: its own bytes, its own source and its own parent commit. All
@@ -4008,9 +3622,8 @@ fn main() {
             let source_root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src");
             let source_now = drift::source_digest(&source_root)
                 .unwrap_or_else(|code| code.as_str().to_string());
-            let repo_path = drift::repo_root(std::path::Path::new(env!("CARGO_MANIFEST_DIR")));
-            let repo_now = match &repo_path {
-                Some(root) => drift::head_commit(root).unwrap_or_else(|code| code),
+            let repo_now = match drift::repo_root(std::path::Path::new(env!("CARGO_MANIFEST_DIR"))) {
+                Some(root) => drift::head_commit(&root).unwrap_or_else(|code| code),
                 None => "drift-git-unreadable: no .git above the source".to_string(),
             };
             if emit {
@@ -4026,21 +3639,7 @@ fn main() {
                     eprintln!("REFUSED {code}: key-b");
                     std::process::exit(2);
                 });
-                let accepted = if accepted_head.is_empty() { repo_now.clone() } else { accepted_head.clone() };
-                if accepted.len() < 40 || !accepted.chars().all(|c| c.is_ascii_hexdigit()) {
-                    eprintln!("REFUSED drift-accepted-head-malformed: the accepted head is not a commit id");
-                    std::process::exit(2);
-                }
-                if accepted != repo_now {
-                    let contained = repo_path.as_deref()
-                        .map(|root| drift::branch_contains(root, &accepted, &repo_now))
-                        .unwrap_or(false);
-                    if !contained {
-                        eprintln!("REFUSED drift-accepted-head-lost: accepted head {accepted} is not contained in branch head {repo_now}");
-                        std::process::exit(2);
-                    }
-                }
-                let text = drift::build_with_accepted(&repo_now, &accepted, &door_now, &source_now, &utc_now_iso(), &key_a, &key_b);
+                let text = drift::build(&repo_now, &door_now, &source_now, &utc_now_iso(), &key_a, &key_b);
                 let written = act::write(&path, &text, &act::stamp(&ticket, &path));
                 println!("{}", crate::answer_shape::pretty(&serde_json::json!({
                     "held": written["held"],
@@ -4049,7 +3648,6 @@ fn main() {
                     "bytes": written["bytes"],
                     "digest": written["digest"],
                     "parent_commit": repo_now,
-                    "accepted_head_commit": accepted,
                     "door_digest": door_now,
                     "source_digest": source_now,
                 })));
@@ -4407,33 +4005,6 @@ fn main() {
         }
         // The scan row's own instrument, over another tree, so a second arm can be shown to fail it
         // without editing this source: `devkit-example scan --dir <tree>`.
-        Some("oracle") => {
-            let mut name = String::new();
-            let mut ticket = String::new();
-            let mut proof = String::new();
-            let mut oracle_args: Vec<String> = Vec::new();
-            let mut rest = args.iter().skip(1);
-            let mut after_separator = false;
-            while let Some(word) = rest.next() {
-                if after_separator {
-                    oracle_args.push(word.to_string());
-                    continue;
-                }
-                match word.as_str() {
-                    "--" => after_separator = true,
-                    "--name" => name = rest.next().cloned().unwrap_or_default(),
-                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
-                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
-                    _ => {
-                        eprintln!("usage: devkit-example oracle --name <declared> --ticket <id> --proof <envelope> -- <args...>");
-                        std::process::exit(2);
-                    }
-                }
-            }
-            let answer = routes::oracle_run(&name, &oracle_args, &ticket, &proof);
-            println!("{}", serde_json::to_string_pretty(&answer).unwrap_or_default());
-            if answer["held"].as_bool() != Some(true) { std::process::exit(1); }
-        }
         Some("scan") => {
             let dir = args
                 .iter()
@@ -4518,8 +4089,6 @@ fn main() {
                 std::process::exit(2);
             }
         }
-        // A help request is answered before this dispatch; this arm keeps the name list honest.
-        Some("help") => print_usage(None),
         // An unknown word is refused by name and never falls through to the window. The match has no `_` arm.
         other => refuse_unknown_subcommand(other),
     }

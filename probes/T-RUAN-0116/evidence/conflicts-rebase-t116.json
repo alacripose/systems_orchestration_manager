@@ -1,0 +1,124 @@
+{
+  "commit_count": 76,
+  "conflict_commits": [
+    {
+      "commit": "6ce1715",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "T-RUAN-0061 adds the archive exclude default, failed-add cleanup and plain add sparse path to the worktree add route, records the stale branch delete and real scratch proof, and scopes T-RUAN-0062 for old pages and missing register roots."
+    },
+    {
+      "commit": "1b35b83",
+      "conflicts": [
+        "orchestration-devkit/src/act.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "T-RUAN-0062 adds the contour runtime to the three old pages and makes the missing-root guard skip retired rows, with the candidate selftest log and gate receipt."
+    },
+    {
+      "commit": "4a845a7",
+      "conflicts": [
+        "orchestration-devkit/src/act.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "The registry path resolves the office root at run time. The candidate selftest holds through the live door, and every worktree patterns file keeps its hash."
+    },
+    {
+      "commit": "6ff12c0",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "door-held true exit 0 refusal null writer {\"changed\":false,\"before\":128,\"after\":128}"
+    },
+    {
+      "commit": "6967c2a",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "Add door issue-comment route with body digest store"
+    },
+    {
+      "commit": "45a3668",
+      "conflicts": [
+        "orchestration-devkit/src/verbs.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "Add write-ahead comment claim and commit receipts"
+    },
+    {
+      "commit": "0ea4d85",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "Carry the dispatch arm, runbook, store, evidence copies and receipts on W57. Complete the follow-up evidence copies and closing lines."
+    },
+    {
+      "commit": "d897b8d",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs",
+        "orchestration-devkit/src/verbs.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "Add recovery route and stale-backup guard"
+    },
+    {
+      "commit": "1197ef5",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs",
+        "orchestration-devkit/src/verbs.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "Add read-only doctor route for recover states"
+    },
+    {
+      "commit": "a9f4445",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "T-RUAN-0078 add swap route and record proof"
+    },
+    {
+      "commit": "1dee721",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "T-RUAN-0083 Add one declared C sharp oracle route"
+    },
+    {
+      "commit": "de1c55b",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "T-RUAN-0093 make the candidate answer help with a usage line"
+    },
+    {
+      "commit": "7d23c6f",
+      "conflicts": [
+        "orchestration-devkit/src/main.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "T-RUAN-0109 commit Option B accepted-head source fix"
+    },
+    {
+      "commit": "c6e5656",
+      "conflicts": [
+        "orchestration-devkit/src/act.rs"
+      ],
+      "merge_exit": 0,
+      "subject": "T-RUAN-0116 grow read arm and trace desktop lock evidence"
+    }
+  ],
+  "held": true,
+  "method": "git merge-tree --write-tree replay of the 76 old commits onto origin/main; conflicts measured without -X ours, next parent taken from -X ours",
+  "old_head": "c6e5656fd79befa076091781bc930e20dbbe7bc9",
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-27T00:07:29Z"
+}

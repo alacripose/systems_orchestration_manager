@@ -1,0 +1,26 @@
+{
+  "held": true,
+  "programs": {
+    "after_digest": "blake3:b90734c94349d86ec287f3fcb768bccc37dfb54cd6b31f4702c0831409651f66",
+    "before_digest": "blake3:9409d3bb3b19b01f7ddb1a494afc05e153b5c72d68c84d12c6e4140ab1833eb4",
+    "count_after": 35,
+    "count_before": 34,
+    "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/scope/programs.json"
+  },
+  "root_scope": {
+    "digest": "blake3:b90734c94349d86ec287f3fcb768bccc37dfb54cd6b31f4702c0831409651f66",
+    "match": true,
+    "path": "orchestration-devkit/scope/programs.json"
+  },
+  "source": {
+    "after_digest": "blake3:611981e08b26df5d2ab2d972d5627d24a6db578f9f44f32a9c725514b7490ecf",
+    "auditpol_arm": true,
+    "auditpol_category_flag": true,
+    "before_digest": "blake3:0338b876a472b40288450569fc281cd7073142f70c0f203e92e8cc14ab9f78be",
+    "bytes": 221273,
+    "helper_restored": true,
+    "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/act.rs"
+  },
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-26T23:46:57Z"
+}

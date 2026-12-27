@@ -1,0 +1,10 @@
+{
+  "after_digest": "blake3:f020d71018af8848d5e0a09472db1d2aa3ae3ca82b1fd599dd09ed480cd6aace",
+  "before_digest": "blake3:3d72c616f5a4fc6b61b09a9ba48d26392d5028305a324c054edde04802c5d819",
+  "bytes": 215726,
+  "change": "add auditpol and auditpol.exe to windows_style_flag list so /get and /list pass the path check",
+  "held": true,
+  "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/act.rs",
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-26T23:57:36Z"
+}

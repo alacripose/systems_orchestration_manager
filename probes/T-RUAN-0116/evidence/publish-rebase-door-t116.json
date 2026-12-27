@@ -1,0 +1,31 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0116\\t116_rebase_publish.py|blake3:d20846b06cd5e907da04d1b96a68dbbed84da1e91286fffa8af82de9f9990c3e|T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0116\\\\t116_rebase_publish.py|blake3:d20846b06cd5e907da04d1b96a68dbbed84da1e91286fffa8af82de9f9990c3e|T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"535cf4407ddafc3a3ccb53a64ff00ac38d79afc02d4811d1695165222110ff4c\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"d6968c4ffdabf1a518c618d169ffe82dec7d32748e233ef10fc96a69ec33d970d2c203506cb9bee0ad79402971d3f4ba5d0f1fc3ce8d4b17cf1406e7cff7860c\",\n    \"1a1078b950aa28f7b3f1d213cbcd451e8e08ec8aed482ef6e5f38ee94b77f2f1d0183b065f42a906b594ee6f9046657f2d22e25ffd5cd1182500abc203d4f80e\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "535cf4407ddafc3a3ccb53a64ff00ac38d79afc02d4811d1695165222110ff4c signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "returned_bytes": 1271,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0116\\t116_rebase_publish.py",
+  "script_digest": "blake3:d20846b06cd5e907da04d1b96a68dbbed84da1e91286fffa8af82de9f9990c3e",
+  "seconds": 2.896,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"copied_count\": 200,\n  \"held\": true,\n  \"named_refusal_rows\": 9,\n  \"refusal_log_rows\": 23,\n  \"rows\": [\n    {\n      \"bytes\": 23009,\n      \"digest\": \"blake3:3cbe616d2096902e69e1ed0ce87fcafa92162ae0a31a5e665bafb42135eb4c97\",\n      \"match\": true,\n      \"path\": \"tickets/T-RUAN-0116.md\"\n    },\n    {\n      \"bytes\": 23009,\n      \"digest\": \"blake3:3cbe616d2096902e69e1ed0ce87fcafa92162ae0a31a5e665bafb42135eb4c97\",\n      \"match\": true,\n      \"path\": \"lives/ruan/t-ruan-0057-llvm-install/tickets/T-RUAN-0116.md\"\n    },\n    {\n      \"bytes\": 23009,\n      \"digest\": \"blake3:3cbe616d2096902e69e1ed0ce87fcafa92162ae0a31a5e665bafb42135eb4c97\",\n      \"match\": true,\n      \"path\": \"lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0116/T-RUAN-0116.md\"\n    },\n    {\n      \"bytes\": 23009,\n      \"digest\": \"blake3:3cbe616d2096902e69e1ed0ce87fcafa92162ae0a31a5e665bafb42135eb4c97\",\n      \"match\": true,\n      \"path\": \"lives/ruan/t-ruan-0057-llvm-install/probes/T-RUAN-0116/gate-stage/T-RUAN-0116.md\"\n    },\n    {\n      \"bytes\": 23009,\n      \"digest\": \"blake3:3cbe616d2096902e69e1ed0ce87fcafa92162ae0a31a5e665bafb42135eb4c97\",\n      \"match\": true,\n      \"path\": \"probes/T-RUAN-0116/final-rebase-ticket-t116.md\"\n    }\n  ],\n  \"ticket\": \"T-RUAN-0116\",\n  \"time_utc\": \"2026-12-27T00:25:14Z\"\n}\n",
+  "stdout_digest": "blake3:825686e970e6339998738e3d5e2863dbc6520e0a968548de02646be223cc40b8",
+  "ticket": "T-RUAN-0116 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1271,
+  "truncated": false
+}

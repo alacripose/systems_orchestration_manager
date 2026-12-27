@@ -1,0 +1,10 @@
+{
+  "after_digest": "blake3:97100ceef0dee764f5a24e3256b7ecae6730b1f95e9460b3cdbc62d531610c20",
+  "before_digest": "blake3:e06eee30d4fb182596df14ee3f3dd2eb2f5f022e0ce260f5e9ea77392aea0a62",
+  "bytes": 246167,
+  "change": "VERBS array length 76 to 79 to match the 79 names on the list",
+  "held": true,
+  "path": "lives/ruan/t-ruan-0057-llvm-install/orchestration-devkit/src/main.rs",
+  "ticket": "T-RUAN-0116",
+  "time_utc": "2026-12-26T23:50:23Z"
+}

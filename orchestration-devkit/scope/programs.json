@@ -55,164 +55,11 @@
       "project": "systems_orchestration_manager"
     },
     {
-      "digest": "blake3:8ee207ad3a91194c0b36f22c562d8f14417dbf41b7bb0a7061732b23d3193e72",
-      "name": "curl.exe",
-      "path": "C:/Windows/System32/curl.exe",
-      "project": "systems_orchestration_manager"
-    },
-    {
-      "digest": "blake3:169554e514d81be9b117e1961789fed332ff49b3a0fba3cb4a002052deec7ef8",
-      "name": "cargo.exe",
-      "path": "F:/Documents/systems_orchestration_manager/build/cargo.exe",
-      "project": "systems_orchestration_manager",
-      "purpose": "compiles the office own Rust"
-    },
-    {
-      "digest": "blake3:169554e514d81be9b117e1961789fed332ff49b3a0fba3cb4a002052deec7ef8",
-      "name": "rustc.exe",
-      "path": "F:/Documents/systems_orchestration_manager/build/rustc.exe",
-      "project": "systems_orchestration_manager",
-      "purpose": "compiles one Rust file for the office"
-    },
-    {
-      "digest": "blake3:b79aeba7e4c88930c68e74b31a5350da7f785ff0f75cf01c135aa30924032bd9",
-      "name": "sbox-dev.exe",
-      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox-dev.exe",
-      "project": "shploingus-clean"
-    },
-    {
-      "digest": "blake3:3209a57b7952f9833cec9bd07b0eee558fba3fc32ccba986f9eb5563fffb2213",
-      "name": "sbox-server.exe",
-      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox-server.exe",
-      "project": "shploingus-clean"
-    },
-    {
-      "bytes": 179792,
-      "digest": "blake3:2ee6f18ae8c1761fbb4f56ad0a9dd185562da521ed8f5705644786e99d917807",
-      "name": "sbox.exe",
-      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox.exe",
-      "project": "shploingus-clean",
-      "purpose": "runs the s&box client/game for the ticketed shploingus-clean client check"
-    },
-    {
-      "bytes": 86864,
-      "digest": "blake3:ac94c92786d31f1abc35b26227ee2e8301cd5119d178a590b7c4a75e1451bcae",
-      "name": "sbox-cli.exe",
-      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/bin/managed/sbox-cli.exe",
-      "project": "shploingus-clean",
-      "purpose": "runs one-shot or connected s&box client/editor CLI calls for the ticketed shploingus-clean check"
-    },
-    {
-      "bytes": 146728,
-      "digest": "blake3:cdf53da352107124ce7d89c9810c16730e42dc97fb94f72ae380b0a6d54bc072",
-      "name": "dotnet.exe",
-      "path": "C:/Program Files/dotnet/dotnet.exe",
-      "project": "shploingus-clean",
-      "purpose": "compiles and runs the minimal Sandbox.Mounting.dll IL patch tool under ticket T-MAREN-0004"
-    },
-    {
-      "bytes": 162304,
-      "digest": "blake3:dbe261fe8cc4a27e9d24806c74032b3d21f8e5a4ea847d99296bf227682882da",
-      "name": "MountingPatcher.exe",
-      "path": "C:/Users/ala/Documents/shploingus-clean/.scratch/buffy-sbox-mount/engine-patch/patcher/publish-fd/MountingPatcher.exe",
-      "project": "sbox-installed",
-      "purpose": "reads exact installed Sandbox.Mounting.dll bytes and emits the minimal patched DLL base64 for ticket T-MAREN-0004 engine change; runs under ticket T-MAREN-0004@sbox-installed"
-    },
-    {
-      "digest": "blake3:ac94c92786d31f1abc35b26227ee2e8301cd5119d178a590b7c4a75e1451bcae",
-      "name": "sbox-cli.exe",
-      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/bin/managed/sbox-cli.exe",
-      "project": "sbox-installed",
-      "purpose": "sbox-cli MCP bridge to the running editor and game"
-    },
-    {
-      "digest": "blake3:b79aeba7e4c88930c68e74b31a5350da7f785ff0f75cf01c135aa30924032bd9",
-      "name": "sbox-dev.exe",
-      "path": "C:/Program Files (x86)/Steam/steamapps/common/sbox/sbox-dev.exe",
-      "project": "sbox-installed",
-      "purpose": "s&box editor"
-    },
-    {
-      "digest": "blake3:cdf53da352107124ce7d89c9810c16730e42dc97fb94f72ae380b0a6d54bc072",
-      "name": "dotnet.exe",
-      "path": "C:/Program Files/dotnet/dotnet.exe",
-      "project": "sbox-mounts",
-      "purpose": "dotnet SDK driver for compile checks"
-    },
-    {
-      "digest": "blake3:cdf53da352107124ce7d89c9810c16730e42dc97fb94f72ae380b0a6d54bc072",
-      "name": "dotnet.exe",
-      "path": "C:/Program Files/dotnet/dotnet.exe",
-      "project": "deadlock-classic",
-      "purpose": "dotnet SDK build of native plugins for ticket T-PVE-0001"
-    },
-    {
-      "bytes": 292,
-      "digest": "blake3:ec55eeacf26add0de239a4d8ec504058bb055f3f3ac5641c3f41d014411cb5ad",
-      "name": "run_nvidia_gpu.bat",
-      "path": "C:/Users/ala/Downloads/ComfyUI_windows_portable_nvidia_cu126/ComfyUI_windows_portable/run_nvidia_gpu.bat",
-      "project": "comfyui",
-      "purpose": "starts the ComfyUI portable cu126 launcher for ticket T-DLMOUNT-0003"
-    },
-    {
-      "bytes": 146728,
-      "digest": "blake3:cdf53da352107124ce7d89c9810c16730e42dc97fb94f72ae380b0a6d54bc072",
-      "name": "curl.exe",
-      "path": "C:/Windows/System32/curl.exe",
-      "project": "comfyui",
-      "purpose": "fetches the local ComfyUI page to prove startup for ticket T-DLMOUNT-0003"
-    },
-    {
-      "bytes": 139,
-      "digest": "blake3:749455580277fd4090db6cbc15225d0a8c268f9fe50a02bf43d802890d81d127",
-      "name": "_kestrel_launch.bat",
-      "path": "C:/Users/ala/Downloads/ComfyUI_windows_portable_nvidia_cu126/ComfyUI_windows_portable/_kestrel_launch.bat",
-      "project": "comfyui",
-      "purpose": "runs the ComfyUI cu126 launcher command through the door without the launcher pause for ticket T-DLMOUNT-0004"
-    },
-    {
-      "bytes": 272,
-      "digest": "blake3:ae8b731fd0f91d459328249613b828df4866cb6be4a7a3c3d70a1155c636ddb8",
-      "name": "_kestrel_py.bat",
-      "path": "C:/Users/ala/Downloads/ComfyUI_windows_portable_nvidia_cu126/ComfyUI_windows_portable/_kestrel_py.bat",
-      "project": "comfyui",
-      "purpose": "reads embedded Python architecture and torch cu126 availability through the door for ticket T-DLMOUNT-0004"
-    },
-    {
-      "digest": "blake3:fca388e58e537e24b7916de3238c52081117ba56c3c128eacb23c1b31eaf4d95",
-      "name": "netstat.exe",
-      "path": "C:/Windows/System32/netstat.exe",
-      "project": "systems_orchestration_manager",
-      "purpose": "reads listener process ids for desk stream ports for ticket T-EMBER-0009"
-    },
-    {
-      "bytes": 303616,
-      "digest": "blake3:acbcd79e0f74052e7c19bdc9f97db80532aa8ba1dfa0664aa7f52f5cb5e85773",
-      "name": "stream-gate-runner.exe",
-      "path": "F:/Documents/systems_orchestration_manager/lives/sable/build/stream-gate-runner.exe",
-      "project": "systems_orchestration_manager",
-      "purpose": "runs the pinned family prose gate as an embedded package on the devkit stream for T-SABLE-0041"
-    },
-    {
       "digest": "blake3:3b335189804fb4a5685d872746e7ff0995f080120ddb12f580d11882251748dd",
       "name": "gh",
       "path": "C:/Program Files/GitHub CLI/gh.exe",
       "project": "systems_orchestration_manager",
       "purpose": "reads the pull request the gate judges"
-    },
-    {
-      "bytes": 50477568,
-      "digest": "blake3:6bd507b6c852f049d89ca242d8ea2a6b7001f40c0c57d54cd3c2fa11d95132c0",
-      "name": "blood",
-      "path": "F:/Documents/systems_orchestration_manager/probes/T-RUAN-0054/build/blood/bin/blood.exe",
-      "project": "systems_orchestration_manager"
-    },
-    {
-      "digest": "blake3:febe7794860a42924b844af5e7905b5f5802eabb46dcf96b07fd9a2b11a8d0ec",
-      "name": "candidate-devkit-example.exe",
-      "path": "F:/agent_god_build/targets/office/release/devkit-example.exe",
-      "project": "systems_orchestration_manager",
-      "purpose": "runs the candidate selftest through the door for T-RUAN-0064"
     },
     {
       "bytes": 299008,
@@ -237,6 +84,14 @@
       "path": "C:/Windows/System32/powercfg.exe",
       "project": "systems_orchestration_manager",
       "purpose": "reads power schemes and timeouts for ticket T-RUAN-0116"
+    },
+    {
+      "bytes": 61440,
+      "digest": "blake3:f72e32ce0498ec61f53a89e2566d2f594cf218447f4f38311f4cbd9145110308",
+      "name": "auditpol.exe",
+      "path": "C:/Windows/System32/auditpol.exe",
+      "project": "systems_orchestration_manager",
+      "purpose": "reads audit policy for ticket T-RUAN-0116"
     }
   ],
   "schema": "popit.devkit-programs/1"

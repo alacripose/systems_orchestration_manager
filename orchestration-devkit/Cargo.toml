@@ -28,8 +28,6 @@ blake3 = "1"
 # keeps the build off a network fetch.
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
 rustls-pemfile = "2"
-chromium-storage-indexeddb = "0.2"
-leveldb-core = "0.1"
 
 [profile.dev]
 opt-level = 1

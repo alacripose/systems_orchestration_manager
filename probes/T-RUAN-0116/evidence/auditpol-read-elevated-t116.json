@@ -1,0 +1,30 @@
+{
+  "ticket": "T-RUAN-0116",
+  "route": "request_elevation approved by the user for one door run of auditpol.exe",
+  "approved": true,
+  "program": "C:/Windows/System32/auditpol.exe",
+  "args": ["/get", "/category:Logon/Logoff"],
+  "door_exit": 0,
+  "held": true,
+  "bytes": 763,
+  "digest": "blake3:dba893689b2bc14a58beb5403779778dcc24dcee131eef600b53e96e5b693f01",
+  "capture": "probes/T-RUAN-0116/evidence/auditpol-read-elevated-raw-t116.txt",
+  "ordinary_door": {
+    "exit": 1314,
+    "held": false,
+    "refusal": "run-failed",
+    "stderr": "Error 0x00000522 occurred: A required privilege is not held by the client.",
+    "evidence": "probes/T-RUAN-0116/evidence/auditpol-read3-rebase-t116.json"
+  },
+  "rows": {
+    "Logon": "Success and Failure",
+    "Logoff": "Success",
+    "Account Lockout": "Success",
+    "Special Logon": "Success",
+    "Network Policy Server": "Success and Failure",
+    "Other Logon/Logoff Events": "No Auditing",
+    "User / Device Claims": "No Auditing",
+    "Group Membership": "No Auditing",
+    "Access Rights": "No Auditing"
+  }
+}

@@ -12,8 +12,6 @@ use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 
 pub const WINDOW_FILE: &str = "probes/ratchet/window.json";
-/// The routes a ticket table can never remove. The door joins this floor onto every table list.
-pub const ROUTE_FLOOR: [&str; 5] = ["read", "write", "prove-write", "hash", "gate"];
 const CASES_FILE: &str = "probes/ratchet/cases.jsonl";
 const CONTRACT: &str = "F:/Documents/civilians/contracts/development_contract.md";
 
@@ -76,11 +74,10 @@ impl Window {
                     .collect()
             })
             .unwrap_or_default();
-        let (tools, _) = permitted_routes(&texts("tools"));
         Window {
             ticket: value.get("ticket").and_then(Value::as_str).unwrap_or("").to_string(),
             roots: texts("roots").into_iter().map(|root| window_root(&root)).collect(),
-            tools,
+            tools: texts("tools"),
             capabilities,
             withdrawn_readers: texts("withdrawn_readers"),
             registers,
@@ -399,76 +396,6 @@ fn backticked_words(value: &str) -> Vec<String> {
         .collect()
 }
 
-/// Read the tool row of the ticket's clause 17 table without the route floor.
-fn raw_table_tools(text: &str) -> Vec<String> {
-    let mut tools: Vec<String> = Vec::new();
-    for line in text.lines() {
-        let trimmed = line.trim();
-        if !trimmed.starts_with('|') {
-            continue;
-        }
-        let cells: Vec<&str> = trimmed.trim_matches('|').split('|').map(str::trim).collect();
-        if cells.len() < 2 {
-            continue;
-        }
-        let label = cells[0].to_lowercase();
-        let value = cells[1];
-        if label.starts_with("clause 17") || label.chars().all(|c| c == '-' || c == ' ') {
-            continue;
-        }
-        if label.contains("tool") {
-            let named = backticked_words(value);
-            if named.is_empty() {
-                tools.extend(
-                    value
-                        .split([',', ';'])
-                        .map(str::trim)
-                        .filter(|part| !part.is_empty() && part.len() < 24 && !part.contains(' '))
-                        .map(str::to_string),
-                );
-            } else {
-                tools.extend(named);
-            }
-        }
-    }
-    tools.sort();
-    tools.dedup();
-    tools
-}
-
-/// Return the permitted routes for a ticket table and the floor routes it dropped.
-pub fn permitted_routes(table: &[String]) -> (Vec<String>, Vec<String>) {
-    let mut permitted = table.to_vec();
-    permitted.sort();
-    permitted.dedup();
-    let dropped: Vec<String> = ROUTE_FLOOR
-        .iter()
-        .copied()
-        .filter(|route| !permitted.iter().any(|tool| tool.as_str() == *route))
-        .map(|route| route.to_string())
-        .collect();
-    for route in ROUTE_FLOOR {
-        if !permitted.iter().any(|tool| tool.as_str() == route) {
-            permitted.push(route.to_string());
-        }
-    }
-    permitted.sort();
-    permitted.dedup();
-    (permitted, dropped)
-}
-
-/// For a ticket write, answer the dropped floor routes and the permitted set after the floor wins.
-pub fn ticket_route_info(path: &str, text: &str) -> Option<(Vec<String>, Vec<String>)> {
-    let lower = path.replace(char::from(92_u8), "/").to_lowercase();
-    let is_ticket = lower.ends_with(".md")
-        && (lower.starts_with("tickets/") || lower.contains("/tickets/"));
-    if !is_ticket {
-        return None;
-    }
-    let (permitted, dropped) = permitted_routes(&raw_table_tools(text));
-    Some((dropped, permitted))
-}
-
 /// Read the ticket's clause 17 table as written and derive the window from it.
 ///
 /// The rows are matched by what they say, not by their number: the archive tickets label item 5
@@ -483,6 +410,7 @@ pub fn window_from_ticket_text(text: &str) -> Result<Window, String> {
         .trim()
         .to_string();
     let mut roots: Vec<String> = Vec::new();
+    let mut tools: Vec<String> = Vec::new();
     let mut capabilities: Vec<(String, String, Vec<String>)> = Vec::new();
     let mut sources: Vec<String> = Vec::new();
     let mut rows = 0usize;
@@ -506,6 +434,20 @@ pub fn window_from_ticket_text(text: &str) -> Result<Window, String> {
         {
             roots.extend(backticked_paths(value).into_iter().map(|root| window_root(&root)));
         }
+        if label.contains("tool") {
+            let named = backticked_words(value);
+            if named.is_empty() {
+                tools.extend(
+                    value
+                        .split([',', ';'])
+                        .map(str::trim)
+                        .filter(|part| !part.is_empty() && part.len() < 24 && !part.contains(' '))
+                        .map(str::to_string),
+                );
+            } else {
+                tools.extend(named);
+            }
+        }
         if label.contains("capabilit") {
             capabilities.extend(backticked_words(value).into_iter().map(|name| (name, String::new(), Vec::new())));
         }
@@ -515,8 +457,14 @@ pub fn window_from_ticket_text(text: &str) -> Result<Window, String> {
     }
     roots.sort();
     roots.dedup();
-    let (tools, _) = permitted_routes(&raw_table_tools(text));
-    let _ = rows;
+    tools.sort();
+    tools.dedup();
+    if rows == 0 {
+        return Err(format!("ticket {id} has no clause 17 table"));
+    }
+    if roots.is_empty() {
+        return Err(format!("ticket {id}'s clause 17 table names no authorized root"));
+    }
     Ok(Window { ticket: id, roots, tools, capabilities, withdrawn_readers: Vec::new(), registers: Vec::new() })
 }
 
@@ -726,74 +674,6 @@ pub fn selftest() -> Vec<CheckRow> {
         }),
         Err(frame) => rows.push(CheckRow { state: "refused", check: "ticket-window-absent", detail: format!("answered {}", frame["refusal"]) }),
         Ok(_) => rows.push(CheckRow { state: "refused", check: "ticket-window-absent", detail: "an unknown ticket produced a window".to_string() }),
-    }
-    let floor_cases: [(&str, &str, &[&str], &[&str]); 5] = [
-        (
-            "route-floor-badtext",
-            "# T-RUAN-0080-case-badtext
-
-| Clause 17 item | Value |
-| --- | --- |
-| 5. Authorized roots | `F:/Documents/systems_orchestration_manager` |
-| 6. Permitted tools | Door read, write, search, hash, gate, run, drift, record, install, remove, commit, push, swap and doctor routes. Use candidate route proof and no GitHub connection. |",
-            &["commit", "drift", "gate", "hash", "install", "prove-write", "push", "read", "record", "remove", "run", "search", "write"],
-            &["read", "prove-write"],
-        ),
-        (
-            "route-floor-only-read",
-            "# T-RUAN-0080-case-only-read
-
-| Clause 17 item | Value |
-| --- | --- |
-| 5. Authorized roots | `F:/Documents/systems_orchestration_manager` |
-| 6. Permitted tools | Door `read` route only. |",
-            &["gate", "hash", "prove-write", "read", "write"],
-            &["write", "prove-write", "hash", "gate"],
-        ),
-        (
-            "route-floor-no-table",
-            "# T-RUAN-0080-case-no-table
-
-No clause 17 table here.",
-            &["gate", "hash", "prove-write", "read", "write"],
-            &["read", "write", "prove-write", "hash", "gate"],
-        ),
-        (
-            "route-floor-full",
-            "# T-RUAN-0080-case-full
-
-| Clause 17 item | Value |
-| --- | --- |
-| 5. Authorized roots | `F:/Documents/systems_orchestration_manager` |
-| 6. Permitted tools | Door `read`, `list`, `search`, `hash`, `prove-write`, `write`, `replace`, `envelope` and `script` routes. Door `gate`, `run`, `drift`, `record`, `install`, `recover`, `remove`, `commit`, `push`, `swap` and `doctor` routes. Use candidate binary route proof and no GitHub connection. |",
-            &["commit", "doctor", "drift", "envelope", "gate", "hash", "install", "list", "prove-write", "push", "read", "record", "recover", "remove", "replace", "run", "script", "search", "swap", "write"],
-            &[],
-        ),
-        (
-            "route-floor-unknown",
-            "# T-RUAN-0080-case-unknown
-
-| Clause 17 item | Value |
-| --- | --- |
-| 5. Authorized roots | `F:/Documents/systems_orchestration_manager` |
-| 6. Permitted tools | Door `teleport` route only. |",
-            &["gate", "hash", "prove-write", "read", "teleport", "write"],
-            &["read", "write", "prove-write", "hash", "gate"],
-        ),
-    ];
-    for (case, text, want, want_dropped) in floor_cases {
-        let expected: Vec<String> = want.iter().map(|route| route.to_string()).collect();
-        let dropped_expected: Vec<String> = want_dropped.iter().map(|route| route.to_string()).collect();
-        let held = match (window_from_ticket_text(text), ticket_route_info("tickets/T-RUAN-0080.md", text)) {
-            (Ok(window), Some((dropped, permitted))) =>
-                window.tools == expected && permitted == expected && dropped == dropped_expected,
-            _ => false,
-        };
-        rows.push(CheckRow {
-            state: if held { "held" } else { "refused" },
-            check: case,
-            detail: format!("permitted {} dropped {}", expected.join(","), dropped_expected.join(",")),
-        });
     }
     rows
 }

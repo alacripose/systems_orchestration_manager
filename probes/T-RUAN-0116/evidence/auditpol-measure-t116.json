@@ -1,0 +1,9 @@
+{
+  "ticket": "T-RUAN-0116",
+  "program": "auditpol.exe",
+  "path": "C:/Windows/System32/auditpol.exe",
+  "bytes": 61440,
+  "digest": "blake3:f72e32ce0498ec61f53a89e2566d2f594cf218447f4f38311f4cbd9145110308",
+  "read_only_scope": true,
+  "measured": true
+}
