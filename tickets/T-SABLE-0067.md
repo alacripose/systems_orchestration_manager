@@ -47,6 +47,16 @@ The `08:09` to `08:10` incident starts the record.
 | Cause lead | Gradle test tree under `/var/minecraft/ensouled-26.4/port` runs with `timeout 1500` and Java workers. Load stays near `10.7`. |
 | Cause status | Strong lead: Gradle test tree. Cause not proven until an idle sample and process accounting close the loop. |
 | Collector sample | `09:24:02Z`, `load1` `9.23`, `mem_available_kb` `1211452`, `swap_free_kb` `232`, `root_used_percent` `80`, `tick_ms` `4.5`, `services_all_active` true, `pwa_log_bad` true |
+| Commons lead | Buffy relayed Marlowe and Oriel rows at about `10:16Z`. Sable read the `chat.db` rows at `10:15:53Z` and `10:16:11Z` through door `debian-run`. |
+| D-state probe time | `2026-12-27T10:25:54Z`, door `debian-run`, exit `0`, stdout digest `blake3:6436f6c22cba24c736ff3a28cf0f3a192206e49bde2fa07330118bbb1a6a7528` |
+| D-state probe load | `18.65`, `15.68`, `13.77`, `1/929` runnable, `9` tasks in D state |
+| D-state probe CPU delta | `77.7` percent iowait, `17.1` percent idle, `5.2` percent busy over a `3` second `/proc/stat` delta |
+| D-state probe waiters | Six `git` tasks wait on worktree `/mnt/f/Documents/systems_orchestration_manager/lives/sable/perf-monitor`, with wchan `request_wait_answer` and `folio_wait_bit_common` |
+| D-state mount | `root@127.0.0.1:/mnt/f on /mnt/f type fuse.sshfs` |
+| D-state probe file | `projects/systems_orchestration_manager/T-SABLE-0067-dstate-probe.sh` |
+| Earlier samples gap | Probe one, probe two and collector did not record D-state or iowait. They cannot prove retrospective attribution. |
+| Current cause status | D-state git wait on sshfs `/mnt/f` explains the current load with low CPU and high iowait. The Gradle tree may add load, but earlier samples lack D-state and iowait data. |
+| Runner implication | A Debian sample taken while git works on `/mnt/f` can show high load and low CPU. Treat high load with low CPU and high iowait as I/O wait. The `1.5` GB free guard on `F:` stays unchanged. |
 
 ## Three: scope
 
@@ -83,7 +93,7 @@ The `08:09` to `08:10` incident starts the record.
 
 ## Five: what is not proven
 
-The cause of the load has no proof yet.
+The earlier samples do not separate CPU work from I/O wait.
 The link between high load and the chat incident has no proof yet.
 The cadence alert check has no live run yet.
 
