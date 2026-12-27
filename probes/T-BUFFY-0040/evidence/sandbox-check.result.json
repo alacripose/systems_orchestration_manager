@@ -1,0 +1,26 @@
+AT=2026-12-27T22:08:17Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-ld",
+    "/srv/external-family-chat-sandbox",
+    "/srv/external-family-chat-sandbox/app/x"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -ld /srv/external-family-chat-sandbox /srv/external-family-chat-sandbox/app/x|T-BUFFY-0040@debian",
+  "exit": 2,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 214,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "ls: cannot access '/srv/external-family-chat-sandbox': No such file or directory\nls: cannot access '/srv/external-family-chat-sandbox/app/x': No such file or directory\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "96aa7a366e4180e37f7661e002ed66e153cc278d1526bbe2b627bcd66e8aee82 signed by 2 distinct keys"
+}

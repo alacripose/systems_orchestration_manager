@@ -1,0 +1,26 @@
+AT=2026-12-27T22:08:57Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-l",
+    "/usr/sbin/nologin",
+    "/usr/bin/nologin"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -l /usr/sbin/nologin /usr/bin/nologin|T-BUFFY-0040@debian",
+  "exit": 2,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2017,
+  "refusal": null,
+  "returned_bytes": 60,
+  "stderr": "ls: cannot access '/usr/bin/nologin': No such file or directory\n",
+  "stdout": "-rwxr-xr-x 1 root root 22912 Jul 31 09:34 /usr/sbin/nologin\n",
+  "stdout_digest": "blake3:a6cfb277ced2c0558132ee1af5bbce35f46daf55239677265b9a8195542d8698",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 60,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "4bdb4c1186d53593c32e2651f0fd4d59dbba2b03aa4a913533cda69acd1ccb21 signed by 2 distinct keys"
+}

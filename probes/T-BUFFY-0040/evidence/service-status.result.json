@@ -1,0 +1,27 @@
+AT=2026-12-27T22:13:00Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "status",
+    "hearth-sandbox.service",
+    "--no-pager",
+    "-l"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl status hearth-sandbox.service --no-pager -l|T-BUFFY-0040@debian",
+  "exit": 3,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 24098,
+  "refusal": null,
+  "returned_bytes": 2299,
+  "stderr": "",
+  "stdout": "● hearth-sandbox.service - Hearth sandbox chat server on port 8444\n     Loaded: loaded (/etc/systemd/system/hearth-sandbox.service; disabled; preset: enabled)\n     Active: activating (auto-restart) (Result: exit-code) since Sun 2026-12-27 15:13:00 MST; 711ms ago\n Invocation: 2111242a4ddb489580b09205741f7ea4\n       Docs: file:///srv/external-family-chat-sandbox/app/hearth_posix.cpp\n    Process: 1617974 ExecStart=/srv/external-family-chat-sandbox/app/hearth-posix --host 127.0.0.1 --port 8444 --web /srv/external-family-chat-sandbox/web --data /srv/external-family-chat-sandbox/data --secret /srv/external-family-chat-sandbox/secret --origin https://127.0.0.1:8444 (code=exited, status=1/FAILURE)\n   Main PID: 1617974 (code=exited, status=1/FAILURE)\n   Mem peak: 1.8M\n        CPU: 33ms\n\nDec 27 15:13:05 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:13:05 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:13:10 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 2.\nDec 27 15:13:10 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:13:10 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:13:10 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:13:15 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 3.\nDec 27 15:13:15 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:13:16 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:13:16 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:13:21 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 4.\nDec 27 15:13:21 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:13:21 cua-driver systemd[1]: hearth-sandbox.service: Main process exited, code=exited, status=1/FAILURE\nDec 27 15:13:21 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\n",
+  "stdout_digest": "blake3:e3c5750aa9aa2412f79778debd3b2ca70a521c279de8645b8a0a80753a5305c0",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 2299,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "6e0d5bac24e4cc76ce421246f6d0a38ebc6b0aef3867eba012fc2d5c0fe781ff signed by 2 distinct keys"
+}

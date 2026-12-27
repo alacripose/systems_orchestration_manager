@@ -1,0 +1,24 @@
+AT=2026-12-27T22:00:16Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "/etc/systemd/system"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls /etc/systemd/system|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 226,
+  "refusal": null,
+  "returned_bytes": 1424,
+  "stderr": "",
+  "stdout": "agent-first-boot.service\nbasement-chat-bridge.service\nbasement-chat-bridge.timer\nbasement-chat-tunnel-address.service\nbasement-chat-tunnel-address.timer\nbasement-name.service\nbasement-partner.service\nbluetooth.target.wants\nchronyd.service\ncua-display.service\ncua-driver.service\ncua-loop.service\ncua-observer.service\ncua-peer.service\ncua-vnc.service\ndbus-fi.w1.wpa_supplicant1.service\ndbus-org.bluez.service\ndbus-org.freedesktop.Avahi.service\ndbus-org.freedesktop.network1.service\ndbus-org.freedesktop.nm-dispatcher.service\ndefault.target.wants\nf-backup-rest.service\nf-backup.service\nf-backup.service.bak\ngetty.target.wants\ngetty@tty1.service.d\ngraphical.target.wants\nhibernate.target.wants\nhybrid-sleep.target.wants\nminecraft-26.4-ear.service\nminecraft-26.4-mouth.service\nminecraft-26.4.service\nminecraft-26.4.service.d\nmulti-user.target.wants\nnetwork-online.target.wants\nollama.service\npopit-basement-chat-tunnel.service\npopit-basement-chat.service\npopit-desk.service\npopit-desktop-link.service\npopit-driver.service\nsecure-shell-axis.service\nsecure-shell-game-store.service\nsmartd.service\nsockets.target.wants\nssh.service.wants\nssh.socket.wants\nsshd.service\nsshd.service.wants\nsshd@.service.wants\nsuspend-then-hibernate.target.wants\nsuspend.target.wants\nsysinit.target.wants\nsystem-backup.service\nsystemd-hibernate.service.wants\nsystemd-suspend.service.wants\nthermal-monitor.service\ntimers.target.wants\nx0vncserver.service\n",
+  "stdout_digest": "blake3:b19eafb1ec4d6634a6990333657255e645fafdca898532f49daeb392228ead01",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 1424,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "592e507cb8da96a5d1ac4e2248d9d5a8afa7ef17298b01e2f088e5770ca95533 signed by 2 distinct keys"
+}

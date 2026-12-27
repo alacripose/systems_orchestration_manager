@@ -1,0 +1,25 @@
+AT=2026-12-27T22:10:19Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/chmod",
+    "0755",
+    "/srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0755 /srv/external-family-chat-sandbox/app/hearth-tunnel-start.sh|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 259,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "460ca53729d574e6c85f954356a1766045433b2a04895bc1143a6deb0c3c7e24 signed by 2 distinct keys"
+}

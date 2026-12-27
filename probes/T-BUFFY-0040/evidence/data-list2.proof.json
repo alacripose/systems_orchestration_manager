@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /srv/external-family-chat-sandbox/data /srv/external-family-chat-sandbox/secret|T-BUFFY-0040@debian",
+  "digest": "c459bb1bba8cd1a9a6515dc9c7affdea43a7c890ea58141b4a9d8fcb4b1056ce",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "ac4e9022bce2e00eda2cf8187ca05255b61416d81122b4776499c3c92b84c63f97cdc4e7dfcb54dc37dafaf98a1e245e420e5c3a55932a3b6cf9b1589742430e",
+    "2133f6f0c6df3a10512cae33dbfb66949335e05d730731df5654a17fb01e6f0f5a2300b2a507953aeb91f970a963166099d4774cd8b2f2d7d39face725bfcc06"
+  ]
+}

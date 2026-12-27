@@ -1,0 +1,24 @@
+AT=2026-12-27T21:52:42Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/g++",
+    "--version"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/g++ --version|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2675,
+  "refusal": null,
+  "returned_bytes": 232,
+  "stderr": "",
+  "stdout": "g++ (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "stdout_digest": "blake3:1362d578cd0285e896f5067997ddd7662acab5c3e154494182425f2eb355ada8",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 232,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "c98b0a5a0b4c70c3852b6f0eb3359a46b4ec66d3307f71a58abc792f6ebafc8d signed by 2 distinct keys"
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chown -R hearth:hearth /srv/external-family-chat-sandbox|T-BUFFY-0040@debian",
+  "digest": "18e2d6a5047d3afbd67e7032f5bf378f571b9f9e7cccd4d3c82355865daf5623",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "5eab7fa37e3aacad688f3558d407f1101e572cb1509b8b63bbad6a04bc90c7685f6312c32cee0b4094977771e440d4824562756448b9e40e7b481112c12d8d04",
+    "40e035d5a0b7cfcae0f49c6bbd3ace61ebfe06567f97ebf13619af8b579edc41e7ed2d678a924909030e37e04c53682a8ae615379eb396c134453eba3c02ff0a"
+  ]
+}

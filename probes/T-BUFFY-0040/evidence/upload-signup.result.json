@@ -1,0 +1,12 @@
+AT=2026-12-27T22:10:04Z REMOTE=/srv/external-family-chat-sandbox/web/pages/sign-up.html DIGEST=blake3:76f1336d35178d7ca26972466b4716805f1c111d0dfc959d61e8b4d11fb71b53 BYTES=1045 EXIT=0
+{
+  "after": "blake3:76f1336d35178d7ca26972466b4716805f1c111d0dfc959d61e8b4d11fb71b53",
+  "before": "absent",
+  "bytes": 1045,
+  "digest": "blake3:76f1336d35178d7ca26972466b4716805f1c111d0dfc959d61e8b4d11fb71b53",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/web/pages/sign-up.html",
+  "refusal": null,
+  "ticket": "T-BUFFY-0040@debian"
+}

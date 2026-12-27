@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up - Hearth</title>
+</head>
+<body>
+<main>
+<h1>Hearth sign up</h1>
+<p>Invite required. Use your invited name and password.</p>
+<p id="error"{{error_hidden}}>{{error}}</p>
+<p id="notice"{{notice_hidden}}>{{notice}}</p>
+<form method="post" action="/sign-up" autocomplete="off">
+<label for="username">Name</label>
+<input id="username" name="username" type="text" required maxlength="32" value="{{username}}">
+<label for="password">Password (10 or more characters)</label>
+<input id="password" name="password" type="password" autocomplete="new-password" required maxlength="200">
+<label for="confirm">Confirm password</label>
+<input id="confirm" name="confirm" type="password" autocomplete="new-password" required maxlength="200">
+<button type="submit">Sign up</button>
+</form>
+<p><a href="/sign-in">Sign in instead</a></p>
+<p><a href="/">Hearth home</a></p>
+</main>
+</body>
+</html>

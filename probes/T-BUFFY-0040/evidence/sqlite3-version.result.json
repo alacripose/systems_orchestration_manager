@@ -1,0 +1,24 @@
+AT=2026-12-27T21:53:19Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "--version"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 --version|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 585,
+  "refusal": null,
+  "returned_bytes": 101,
+  "stderr": "",
+  "stdout": "3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)\n",
+  "stdout_digest": "blake3:657b93fbc631e0f12e61f50996c5ac43eb785d23833c69a9a226a3bed85b2cb8",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 101,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "ee593d07cf4d00c19f8a8d6b71137fa51d9a801681b0510a833dd8fba827b2b8 signed by 2 distinct keys"
+}

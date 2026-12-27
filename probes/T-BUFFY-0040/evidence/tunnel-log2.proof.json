@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 40 /srv/external-family-chat-sandbox/logs/tunnel.log|T-BUFFY-0040@debian",
+  "digest": "47d07aab2241d4f2f5c2b81bd5923c3d66c3304869b1c913edf2429e7ec0a10d",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "7f99f61deb576c9fb3ba0845e53a1124f9770094be0ab7706d1f185f1c1eedc6b1d52793367c350914d837b19dfaa5c3dd3733ecfc834f75e37fc4bf4d88ae09",
+    "982e7b52d677452a6bd4a06f19d76d042047671d0bb183dff0bedd974a83290e5f6a41832be41c237ea255db51a72c696165e88b49638c704645805825ca0a0e"
+  ]
+}
