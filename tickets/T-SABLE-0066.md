@@ -197,22 +197,28 @@ Rule of Three, verbatim: "the third pattern instance triggers refactoring and de
 | Item | Reading | Source |
 |---|---|---|
 | Open call | `sqlite3_open(db_path, &db)` | `projects/basement-chat/server/posix/basement_chat_posix.cpp` lines `754` to `761` |
-| Busy timeout | `sqlite3_busy_timeout(db, 4000)` gives `4000` ms (`4` s) | same source lines `754` to `761`, live binary symbol `sqlite3_busy_timeout` |
-| Journal mode | `WAL` via `PRAGMA journal_mode=WAL` | live binary string, database header bytes `18` and `19` are `2` and `2`, `-wal` and `-shm` files exist |
+| Live source read | `/srv/basement-chat/server/posix/basement_chat_posix.cpp`, `487436` bytes, digest `blake3:40d903716a72362b89422407bea27947e01e47ad6b77530f837777ecb0eddc36` | door `debian-run` `/bin/cat`, held `true`, exit `0` |
+| Busy timeout | Checked source sets `sqlite3_busy_timeout(db, 4000)` (`4` s). Live source sets `sqlite3_busy_timeout(db, 15000)` (`15` s). | checked source lines `754` to `761`. Live source lines `817` and `809` to `833`. |
+| Journal mode | `WAL` via `PRAGMA journal_mode=WAL` once per process using `g_store_wal` | live source lines `796`, `818` to `831`, header bytes `18` and `19` are `2`, `-wal` and `-shm` exist |
 | Automatic checkpoint | SQLite default `1000` pages | no `wal_autocheckpoint` string in live binary or checked source |
 | Page size | `4096` bytes | `chat.db` header bytes `16` and `17` are `16` and `0` |
 | Default checkpoint threshold | `4096000` bytes (`1000` pages times `4096` bytes) | SQLite default and page size |
-| Explicit checkpoint | `PRAGMA wal_checkpoint(TRUNCATE)` | live binary string |
-| Checkpoint busy log | `checkpoint: busy=%d log=%d checkpointed=%d (a reader held the WAL)` | live binary string and service log |
+| Explicit checkpoint | Cadence thread runs `PRAGMA wal_checkpoint(TRUNCATE)` at most once every `300` s on its own connection with `sqlite3_busy_timeout(db, 5000)`. It logs busy then closes. | live source lines `836` to `865`, live binary string |
+| Checkpoint busy log | `checkpoint: busy=%d log=%d checkpointed=%d (a reader held the WAL)` | live source lines `856` to `863`, service log |
 
-The checked source opens the database in `db_open()`. That helper sets the busy timeout to four seconds.
+The live source opens the database in `db_open()`.
+That helper sets the busy timeout to fifteen seconds.
+The earlier reading of four seconds came from the old checked-out source.
 
-The live binary also carries the WAL journal pragma and the truncate checkpoint command.
+The live source runs the WAL journal pragma once per process.
+It also runs the truncate checkpoint on a cadence thread every five minutes.
 Neither the checked source nor the live binary sets `wal_autocheckpoint`, so the SQLite default applies.
 
 The log can pass the default threshold while a reader blocks the truncate checkpoint.
 At the first stall snapshot, the log tail held `checkpoint: busy=1 log=1458 checkpointed=1458`.
 The WAL file was much larger than the default threshold.
+
+The handle follow-up, live close path and service change now sit in the new follow-up ticket.
 
 ### Paired snapshot with load and open files
 
