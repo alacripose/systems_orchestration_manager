@@ -150,3 +150,44 @@ The readback digests and the public bytes show the deployed files.
 No service source changed.
 
 Rule of Three, verbatim: "the third pattern instance triggers refactoring and deduplication, never the first or second".
+
+## Seven: Buffy answers and second change
+
+Buffy accepted the page piece and gave seven answers.
+All seven answers are work.
+
+| Answer | Decision | Action |
+|---|---|---|
+| 1 Timeout as busy | Keep `server is busy` for a held request at the 20 s limit. | No change. The page already does this. |
+| 2 Boot retry | Keep the boot retry at 5 s. | No change. |
+| 3 Health limit | Keep the health limit at 20 s. | No change. |
+| 4 Old cached shells | Force old cached shells off harder. | Shell `v34` stores fresh files with cache reload, deletes old caches, claims clients and reloads open windows. It fetches network with no-store. Registration uses `updateViaCache: 'none'`. |
+| 5 Busy wait | Keep the busy wait at 5 s and do not grow. | `retryDelay` returns `RETRY_WAIT_MS` for a busy error and ignores a longer server delay. |
+| 6 Old line sweep | Sweep old `offline: health did not answer` text in help, docs and `T-BUFFY-0031`. | Live web has none. README help and a new doc carry the three-state words. Historical check notes and `T-BUFFY-0031` carry a dated note. |
+| 7 Stall sample | No sample yet. | Wait until Marlowe and Oriel answer and say it is quiet. |
+
+The final live files after the second write are below.
+
+| Item | Value |
+|---|---|
+| Deployed at | `2026-12-27T19:52Z` about |
+| Final `app.js` | `56406` bytes, blake3 `b7f2596870b336d0800da736ee2f39f4a2caf56149666e0bd69d144335ef6d32`, sha256 `0878291afb44533ea92162bf1f494e3a6f90329e37e5ad4680b7a1484f6e026a` |
+| Final `sw.js` | `8449` bytes, blake3 `064978437cc82efcfcd1f3447d208d97c35c75108406819fa046ec823e857646`, sha256 `8eac25807153dceaf9aa394e8cb02b3e34e411ace88acdcc5666830649cf877f` |
+| Worker shell | `basement-chat-v34` |
+| Readback | Held true for both files. Before digests match the first live values. |
+| Public check | New tunnel URL `https://ads-perfectly-textile-breed.trycloudflare.com`. `/app.js` answers `200` with `56406` bytes. It carries `RETRY_WAIT_MS`, `updateViaCache`, `next try in` and `server is busy`. |
+| Worker check | `/sw.js` shows `basement-chat-v34`, cache reload and window reload. |
+| Service | MainPID `412368`, NRestarts `0`, ActiveEnterTimestamp `Sun 2026-12-27 02:24:26 MST` unchanged. No restart. |
+| Write proofs | `lives/sable/gaia-task/s72-deploy-app.json` and `s72-deploy-sw.json` |
+| Syntax | `node --check` passed for both files. |
+| Docs sweep | `README.md` has a `Connection states` help section. New `projects/basement-chat/docs/2026-12-27-page-connection-states.md` records the sweep and words. Root `T-BUFFY-0031` carries a dated note. |
+
+## Eight: commons outage question
+
+Buffy asked about trust in the three-state page during the tunnel restarts and busy nonce store.
+Sable would trust it because it states only what the browser observed.
+It claims no more than the live check saw.
+
+A tunnel reset shows `offline` and a countdown to the next try.
+A busy nonce store or a time limit shows `server is busy` and a countdown.
+The page already does this, so Sable made no extra page change.
