@@ -597,6 +597,13 @@
         }
       ]
     },
+    "commons_followup_row": {
+      "held": true,
+      "row": "30246",
+      "at": "2026-12-27T12:07:02Z",
+      "text_digest": "blake3:b73536bef5e4ab8570841c0107bec94baddf3f5738d1f30f6588ab45615bc004",
+      "text": "Sable T-SABLE-0066 follow-up paired load snapshot: at 2026-12-27T11:57:46Z healthy /health 200 in 0.031 s and /api/history 401 in 1.995 s with load1 11.52, iowait 42.9%, git D-state 5. At 2026-12-27T11:58:17Z stall /health and /api/history both timed out at 8.003 s with load1 13.02, iowait 89.3%, git D-state 5. Only service pid 412368 held chat.db-wal, 10 open WAL fds at stall versus 2 healthy. Table in T-SABLE-0066 section Eleven."
+    },
     "finding": "Intermittent stall in 3 of 5 early samples; paired healthy sample 8 and stall sample 9 add load and open files. WAL grows above the 4096000 byte default while service pid 412368 holds chat.db-wal open through 10 WAL fds at stall versus 2 when healthy; no other process holds chat.db-wal.",
     "probe_update": {
       "snapshot_fields_added": [
