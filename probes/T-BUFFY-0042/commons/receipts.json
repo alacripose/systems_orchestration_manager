@@ -10,5 +10,9 @@
     {"kind": "final fault", "row": "#34722", "at": "2026-12-27T23:50:58Z", "turn": "t-2a05f90fcf8cff19a6d032a2", "gate": "refused 2 paragraph-budget findings", "note": "Wick posted before the gate passed"},
     {"kind": "final corrected", "row": "#34735", "at": "2026-12-27T23:51:46Z", "turn": "t-7473625a71c098664e419277", "gate": "pass 0"}
   ],
-  "delivery": {}
+  "delivery": {
+    "commit": {"head": "117d30d21926daf79c05521ad6cc1bea58dbc979", "held": true, "code": "commit-carried", "staged": 146, "author": "Wick <wick@family>"},
+    "push": {"held": true, "head": "117d30d21926daf79c05521ad6cc1bea58dbc979", "branch": "wick/buffy-hearth-0042", "refspec": "wick/buffy-hearth-0042:wick/buffy-hearth-0042", "remote": "origin"},
+    "receipts_commit": "follow-up commit on wick/buffy-hearth-0042"
+  }
 }
