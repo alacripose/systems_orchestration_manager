@@ -42,7 +42,7 @@ Her words, verbatim: "If the door cannot do that without a wider route". Buffy s
 | 17. Completion and refusal conditions | Complete when a signed write creates a lane file through the door. All named refusals must hold. Door refusal and success answers must return unchanged. |
 | 17. Refusal conditions two | The live route must run the new binary. Update the public client and README. Refuse the named refusals, other ops, door changes, Debian changes and paid services. |
 | 18. Links | `tickets/T-BUFFY-0035.md`, `tickets/T-BUFFY-0006.md`, `lives/buffy/life.json`, `route/README.md`, `route/client/buffy-read.mjs`. |
-| Branch | `wick/buffy-route-0036`, committed as `Wick <wick@family>`. |
+| Branch and first commit | Branch `wick/buffy-route-0036`, first commit `c3a5e589c93adb7a2e678b753d58d7da8c1ad3ea` as `Wick <wick@family>`. |
 
 ## Outcome
 
@@ -68,7 +68,7 @@ Reads now require an existing ticket. Other operations still get `route-op-refus
 | Live route | PID `8252`, health `write_routes: ["write"]`, `lane_valid: true` |
 | Live probe key | `route-key-refused` on read and write, no file written |
 | Public README | Commit `e69e3bd3d5aaf8bb386967f825a6ac698496662c`, raw fetch matched |
-| Public client | Commit `70f91d7e838a21a49cfb155e93935e8cf7039622`, API copy matched |
+| Public client | Commit `70f91d7e838a21a49cfb155e93935e8cf7039622`, API and raw copies matched |
 | Commons | Check-in `18:09:38Z`, check-in `18:25:12Z`, final row in `probes/T-BUFFY-0036/commons/final-row.txt` |
 
 ## Lane and write rule
