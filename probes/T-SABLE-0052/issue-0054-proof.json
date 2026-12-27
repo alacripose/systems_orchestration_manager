@@ -1,0 +1,12 @@
+{
+  "claim": "issue-create|alacripose/systems_orchestration_manager|T-SABLE-0054: SWF input cleanup and office history scrub for public release|T-SABLE-0054 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "2dcf8093ab714b2009857d0b35295f1b4e02fff488503166bcf3d040b54de782",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "e7987c720f19f27902bb1a69751e4b1bc9d0a4e433687055984cdbb535dc0b939c3fc77cd968a359beff34f4be6d8535b6a7900866e6dc42c9e2da3772817808",
+    "cf5cd7f32b2d5e108ff0fd76f2b7584e7f34362d146b3c6ca07f74e377d3fa4c73f4e81a0e87fa7a5a2b755ee40103a5dfb777411e1828584c27e86060efdb05"
+  ]
+}

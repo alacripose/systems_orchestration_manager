@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 1695,
+  "digest": "blake3:8981ad5314e05b3a173407ce1a474e16f4d79b52b6c63c8425bf16ce9025ee41",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-27-sable-collision-117-drift-parent-changed.jsonl",
+  "refusal": null,
+  "ticket": "T-SABLE-0052 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

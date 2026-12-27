@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-27",
+  "refusal": "drift-parent-changed",
+  "carried": "07f925ed58bd9ee7df74fae13719c83faba213cb",
+  "door": "f098fa40d8ee4fab337f63cb35641ae987648429",
+  "detail": "the marker carries 07f925ed58bd9ee7df74fae13719c83faba213cb and this door is f098fa40d8ee4fab337f63cb35641ae987648429",
+  "line": "REFUSED drift-parent-changed: the marker carries 07f925ed58bd9ee7df74fae13719c83faba213cb and this door is f098fa40d8ee4fab337f63cb35641ae987648429",
+  "routes_refused": ["life", "sweep", "scope", "status"],
+  "repeat_count": 3,
+  "note": "Buffy brief of 2026-12-27 records three refused repeats of the same route. The refusal line is quoted as it came. Ruan's rebase moved the office marker, so every other lane read is blocked until the marker is settled."
+}

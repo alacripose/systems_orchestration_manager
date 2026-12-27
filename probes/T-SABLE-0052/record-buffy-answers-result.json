@@ -1,0 +1,12 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 2401,
+  "digest": "blake3:c466337deef72c12eb09e4eb58a26017b956565049164b5be4ddea06682fe018",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\digest-chain-followup\\logs\\authority\\2026-12-27-buffy-handoff-answers.jsonl",
+  "refusal": null,
+  "ticket": "T-SABLE-0054 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

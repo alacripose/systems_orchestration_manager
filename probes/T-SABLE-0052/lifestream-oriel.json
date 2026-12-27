@@ -1,0 +1,32 @@
+{
+  "address": "192.168.0.2:8842",
+  "claim": "lifestream|Sable|logs/authority/2026-12-21-sable-name-row.jsonl|blake3:76e903293944b42c00cdedde860c3f5498c8edb93a0d2fc32f1216de7c80f3da|T-SABLE-0053 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "detail": "Sable posted on lifestream over TLS",
+  "envelope_digest": "dcee3201236f180891676e9337ea9e89718dcc560a944f3501b0074ea7e85b95",
+  "frame_verified": "a8c957acb244f271c3c37772043c734344f42075d785c42346a3531756745993 signed by 2 distinct keys",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "member": "sable",
+  "message_digest": "blake3:76e903293944b42c00cdedde860c3f5498c8edb93a0d2fc32f1216de7c80f3da",
+  "name": "Sable",
+  "refusal": null,
+  "reply_frame_digest": "blake3:e6506beee7f391eea598b9dfa6ef4b008a4325e30a56d4faeba6e8dedd8da769",
+  "returned_bytes": 35,
+  "roster_row": "logs/authority/2026-12-21-sable-name-row.jsonl",
+  "route": "lifestream",
+  "session_id": "",
+  "signatures": [
+    "6953572f22bcf2e8bcaf93642b8e81469f0253b4df071f7fd5771673c3a692c5f6b641ead81ad409844513d80cc6fc02ed347e2a9522295c02c4a473a1316b05",
+    "48d1d3d6a850ed527a985d40f68dfc50d67cd6f38c07a396099af741e0f0f1833aca08eadd6d5d67a04580136870e30f9af09d2ae8a2c21c5c65d8a3a48b2602"
+  ],
+  "signer_count": 2,
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "ticket": "T-SABLE-0053 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "tls": true,
+  "to": "Oriel",
+  "total_bytes": 35,
+  "truncated": false
+}
