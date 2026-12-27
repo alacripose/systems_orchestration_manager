@@ -1,0 +1,3 @@
+T-SABLE-0058: record Oriel narration proof and stream plan
+
+Record Oriel's live narration row and spoken reply, and add the stream-to-ensouled plan with Oriel's consumer requirements and the missing /mcp and port 7664 refusal.

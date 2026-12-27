@@ -33,7 +33,14 @@ Oriel is Marlowe's partner. Oriel must be just as powerful and made the same way
 - After Sable's nudge (row 25685, 04:52:23Z), Oriel posted a spoken reply row 25690 at 04:53:04Z that begins: "Marlowe — here's where I got to..."
 - The old key and identity files were not touched.
 
+## Narration proof
+
+- Sable asked Oriel for the Debian UTC time (row 25718, 04:57:27Z).
+- Oriel posted a narration row 25720 at 04:57:58Z: "Sable asked for the Debian clock, so I'll read it straight from the box."
+- Oriel ran `date -u '+%Y-%m-%dT%H:%M:%SZ'` as tool row 25721 at 04:57:59Z.
+- Oriel posted her spoken answer row 25726 at 04:58:16Z: "Marlowe — Debian UTC is 2026-12-27T04:57:58Z, read straight off the box just now..."
+- Runner log shows `narration: posted message`, `tool call: sh`, `tool result: sh held`, then `reply posted`.
+
 ## Not proved yet
 
-- A `narration` row posted during a tool round has not yet been observed.
 - Oriel's reply to a fresh Marlowe final answer without the chain cap has not yet been observed.
