@@ -147,6 +147,7 @@ https://undertaken-eddie-thought-flag.trycloudflare.com/
 
 ```text
 Evidence: unit-state-running unit-enabled-state final-address service-log-tail
+final-unit-check final-address-read
 ```
 
 ## Hearth commons keypair
@@ -177,7 +178,9 @@ MCowBQYDK2VwAyEAXG1wyxxfMrynES/9NJA6RlLVpQd5mmtEZEvE9Z4u78M=
 | Project README | `projects/external-family-chat/README.md` | Prose writer gate pass `0` |
 | Ticket | `tickets/T-BUFFY-0042.md` | Prose writer gate pass `0` |
 | Gate pin | `family_prose_gate.py` / `prose_check.py` | Pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e` |
-| Commits and push | Recorded in receipt commit | See `commons/receipts.json` and branch log |
+| Delivery commit | `117d30d21926daf79c05521ad6cc1bea58dbc979` | Branch `wick/buffy-hearth-0042`, door commit held true, staged `146` |
+| Delivery push | `117d30d21926daf79c05521ad6cc1bea58dbc979` | Door push held true, refspec `wick/buffy-hearth-0042:wick/buffy-hearth-0042` |
+| Receipts commit | Follow-up commit on same branch | See `commons/receipts.json` and branch log |
 
 ```text
 Evidence: 42-source 42-wrapper 42-commons-key 42-readme readme-gate.json ticket-gate.json
