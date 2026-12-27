@@ -1,0 +1,61 @@
+{
+  "counts_and_bytes": {
+    "office_tree": {
+      "extraction_images": {
+        "bytes": 0,
+        "count": 0
+      },
+      "input_tree": {
+        "bytes": 0,
+        "count": 0
+      },
+      "swf": {
+        "bytes": 0,
+        "count": 0
+      }
+    },
+    "other_projects": {
+      "extraction_images": {
+        "bytes": 0,
+        "count": 0
+      },
+      "input_tree": {
+        "bytes": 0,
+        "count": 0
+      },
+      "swf": {
+        "bytes": 0,
+        "count": 0
+      }
+    },
+    "projects_swf_cell_runtime": {
+      "extraction_images": {
+        "bytes": 37727418,
+        "count": 41
+      },
+      "input_tree": {
+        "bytes": 333316210,
+        "count": 113
+      },
+      "swf": {
+        "bytes": 245971708,
+        "count": 41
+      }
+    }
+  },
+  "dll_candidates": [
+    "projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Adobe AIR.dll",
+    "projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/AdobeCP15.dll",
+    "projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/NPSWF32.dll",
+    "projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/WebKit.dll",
+    "projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/adobecp.dll"
+  ],
+  "dll_outside_input": [],
+  "dll_total": 5,
+  "held": true,
+  "ticket": "T-RUAN-0117",
+  "time_utc": "2026-12-27T01:18:48Z",
+  "tracked_files": 8424,
+  "vpk_candidates": [],
+  "vpk_total": 0
+}

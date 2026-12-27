@@ -1,0 +1,544 @@
+{
+  "affected_local_ref_count": 135,
+  "affected_ref_count": 247,
+  "affected_refs_sample": [
+    "refs/heads/emb/gate-0001",
+    "refs/heads/emb/gate-0040",
+    "refs/heads/emb/gate-0043",
+    "refs/heads/emb/gate-0044",
+    "refs/heads/emb/lifestream-restore",
+    "refs/heads/emb/pr60-merge-record",
+    "refs/heads/emb/prose-0004",
+    "refs/heads/emb/prose-0014",
+    "refs/heads/emb/ratholowmew-post",
+    "refs/heads/emb/t-ember-0011-rule-repair",
+    "refs/heads/emb/t-ember-0013-paragraph-guard",
+    "refs/heads/emb/t-ember-0014-rejected-files",
+    "refs/heads/emb/t-ember-0015-mixed-splits",
+    "refs/heads/emb/t-ember-0016-debian-mount",
+    "refs/heads/emb/t-ember-0017-no-lowering",
+    "refs/heads/emb/t-ember-0018-evidence-missing",
+    "refs/heads/emb/t-ember-0018-number-unsourced",
+    "refs/heads/emb/t-ember-0019-scope",
+    "refs/heads/emb/t-ember-0020-ratholowmew-post",
+    "refs/heads/emb/two-machine-notice",
+    "refs/heads/emb/two-machine-receipts",
+    "refs/heads/ember/t-ember-0017",
+    "refs/heads/enrichment-civilian-features",
+    "refs/heads/family/lattice-office",
+    "refs/heads/family/pve-balance-mode",
+    "refs/heads/fbdh-002-desk-session-collab-origin",
+    "refs/heads/feat/tamsin-skill-inventory",
+    "refs/heads/feat/tamsin-skill-scope",
+    "refs/heads/fix/T-WORKBENCH-0001-custom-bake-short-path",
+    "refs/heads/fix/basement-chat-phone-path",
+    "refs/heads/fix/basement-chat-user-input",
+    "refs/heads/fix/headless-tests-voxel-appearance",
+    "refs/heads/fix/maren-office-program-table",
+    "refs/heads/fix/tamsin-ci-baseline-repair",
+    "refs/heads/fix/tamsin-door-civilian-identity",
+    "refs/heads/fix/tamsin-door-gaps",
+    "refs/heads/fix/tamsin-door-routes",
+    "refs/heads/fix/tamsin-hook-pin",
+    "refs/heads/fix/tamsin-identity-proof",
+    "refs/heads/fix/tamsin-roster-maren",
+    "refs/heads/fix/tamsin-scope-nonrepo",
+    "refs/heads/fix/verity-collab-lifestream-routes",
+    "refs/heads/fwca-001-a",
+    "refs/heads/gate-0035-0036-0037-routes",
+    "refs/heads/gate-probe-inside",
+    "refs/heads/hesper/t0100-a",
+    "refs/heads/hesper/t0100-b",
+    "refs/heads/hesper/t0100-subcell-coverage",
+    "refs/heads/hesper/t0100-subcell-coverage2",
+    "refs/heads/hesper/t0100-subcell-land",
+    "refs/heads/hidden-stat-interactions",
+    "refs/heads/life/hesper",
+    "refs/heads/life/nell",
+    "refs/heads/life/orla",
+    "refs/heads/life/orla-office",
+    "refs/heads/life/perrin",
+    "refs/heads/life/perrin-ticket-0016",
+    "refs/heads/life/perrin-ticket-0016-open",
+    "refs/heads/life/tamsin",
+    "refs/heads/life/wren",
+    "refs/heads/life/wren-0010",
+    "refs/heads/main",
+    "refs/heads/maren/blockout-gap",
+    "refs/heads/mira/blockout-renderer-record",
+    "refs/heads/nell/T-NELL-0001",
+    "refs/heads/nell/T-NELL-0001-inventory",
+    "refs/heads/nell/T-NELL-0002-pr-comment-route",
+    "refs/heads/orla/asks-who-holds-the-checkout",
+    "refs/heads/orla/refusal-word-only",
+    "refs/heads/orla/t-nell-0001-window",
+    "refs/heads/perrin/basement-chat-incident",
+    "refs/heads/perrin/basement-chat-incident-2",
+    "refs/heads/perrin/basement-chat-pwa",
+    "refs/heads/probe/tamsin-checkout-main",
+    "refs/heads/rook/hypergrill-1-2",
+    "refs/heads/routines-civilian-app",
+    "refs/heads/ruan/answer-shape",
+    "refs/heads/ruan/blob-byte-route",
+    "refs/heads/ruan/bspt-sweep-mark-helper",
+    "refs/heads/ruan/capture-audit",
+    "refs/heads/ruan/close-loose-ends",
+    "refs/heads/ruan/contour-probes-round-1",
+    "refs/heads/ruan/contract-miranda-6",
+    "refs/heads/ruan/cua-family-mcp-halo",
+    "refs/heads/ruan/dead-root-act",
+    "refs/heads/ruan/desk-ca-keyusage",
+    "refs/heads/ruan/door-commit-identity",
+    "refs/heads/ruan/door-cone-and-push",
+    "refs/heads/ruan/door-office-register",
+    "refs/heads/ruan/door-register-default",
+    "refs/heads/ruan/door-selftest-round-1",
+    "refs/heads/ruan/door-wall-routes",
+    "refs/heads/ruan/door-worktree-path-gate",
+    "refs/heads/ruan/legacy-naming-round-1",
+    "refs/heads/ruan/legacy-naming-round-2",
+    "refs/heads/ruan/legacy-naming-round-3",
+    "refs/heads/ruan/marlowe-roster",
+    "refs/heads/ruan/marlowe-watch",
+    "refs/heads/ruan/office-closeout-record",
+    "refs/heads/ruan/office-door-a231",
+    "refs/heads/ruan/office-door-merged",
+    "refs/heads/ruan/office-page-cleanup-record",
+    "refs/heads/ruan/office-working-tree",
+    "refs/heads/ruan/prove-stream-across-machines",
+    "refs/heads/ruan/remove-declared-tree",
+    "refs/heads/ruan/run-cut-visible",
+    "refs/heads/ruan/run-visible-cut",
+    "refs/heads/ruan/scratch-swap",
+    "refs/heads/ruan/scratch-swap-2",
+    "refs/heads/ruan/settled-roots-report",
+    "refs/heads/ruan/status-register",
+    "refs/heads/ruan/stream-across-machines",
+    "refs/heads/ruan/t-ruan-0047-clean-shell",
+    "refs/heads/ruan/t-ruan-0048-issue-close",
+    "refs/heads/ruan/t-ruan-0049-install-route",
+    "refs/heads/ruan/t-ruan-0051-worktree-repo-selector",
+    "refs/heads/ruan/t-ruan-0052-signed-remove",
+    "refs/heads/ruan/t-ruan-0053-shared-write-cas",
+    "refs/heads/ruan/t-ruan-0054-blood-toolchain",
+    "refs/heads/ruan/t-ruan-0055-llvm-install"
+  ],
+  "affected_remote_ref_count": 112,
+  "affected_worktrees": [
+    {
+      "branch": "refs/heads/fbdh-002-desk-session-collab-origin",
+      "carries_game_commit": true,
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "worktree": "/mnt/f/Documents/systems_orchestration_manager"
+    },
+    {
+      "branch": "refs/heads/emb/gate-0001",
+      "carries_game_commit": true,
+      "head": "5cec01706b9ee16c6931cd031cab2a1ebf683094",
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/gate-tree"
+    },
+    {
+      "branch": "refs/heads/emb/lifestream-restore",
+      "carries_game_commit": true,
+      "head": "17b385d668eb9288ec36597efb9e30ce3cfd907f",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/lifestream-restore"
+    },
+    {
+      "branch": "refs/heads/emb/ratholowmew-post",
+      "carries_game_commit": true,
+      "head": "5150c265e42c74b36694171336f5225a9c04e07b",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/ratholowmew-post"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0011-rule-repair",
+      "carries_game_commit": true,
+      "head": "ffffa51d33bad53f463b09c6270cbd14dec17a8f",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0011"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0013-paragraph-guard",
+      "carries_game_commit": true,
+      "head": "906202a5d732579a0e63adbd6e1ed503e0b70119",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0013"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0014-rejected-files",
+      "carries_game_commit": true,
+      "head": "0caf2e1a42ea142335bc89fab986464394d117cb",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0014"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0015-mixed-splits",
+      "carries_game_commit": true,
+      "head": "6115938e122d153b335e85820900f549aaac6be4",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0015"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0016-debian-mount",
+      "carries_game_commit": true,
+      "head": "d5575a5117811fd322fa82658fa841e378b39154",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0016"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0017-no-lowering",
+      "carries_game_commit": true,
+      "head": "d7af4d3e71840677fcb1ed1039af40ee9731aaa6",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0017"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0018-evidence-missing",
+      "carries_game_commit": true,
+      "head": "0af645668c972ef175d6445d7e0b51bff5606ed7",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0018-evidence-missing"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0018-number-unsourced",
+      "carries_game_commit": true,
+      "head": "c1d8f04afbad825f90e402f9275344a1520be041",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0018-number-unsourced"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0019-scope",
+      "carries_game_commit": true,
+      "head": "3c21d053513c9f1a07d6669ff8f88ce57d055f47",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0019-scope"
+    },
+    {
+      "branch": "refs/heads/emb/t-ember-0020-ratholowmew-post",
+      "carries_game_commit": true,
+      "head": "0d069ad02d1b81292896b63f2721b00e983933c4",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ember/t-ember-0020"
+    },
+    {
+      "branch": "refs/heads/maren/blockout-gap",
+      "carries_game_commit": true,
+      "head": "c7b594945a11c66a45cb27949820cf057033b0d8",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/maren/tree"
+    },
+    {
+      "branch": "refs/heads/nell/T-NELL-0001-inventory",
+      "carries_game_commit": true,
+      "head": "37d92beff3b4537242ed5e6f2d2c12f7a06a98e9",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/nell-T-NELL-0001"
+    },
+    {
+      "branch": "refs/heads/nell/T-NELL-0002-pr-comment-route",
+      "carries_game_commit": true,
+      "head": "ede2adfb0756f17dc45a2796f485cca3cb688437",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/nell/T-NELL-0002"
+    },
+    {
+      "branch": "refs/heads/perrin/basement-chat-incident",
+      "carries_game_commit": true,
+      "head": "caa6c62a33917a5e672cf20213dcb8bbb24ba2cb",
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/perrin/basement-chat-incident"
+    },
+    {
+      "branch": "refs/heads/life/perrin-ticket-0016",
+      "carries_game_commit": true,
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016"
+    },
+    {
+      "branch": "refs/heads/life/perrin-ticket-0016-open",
+      "carries_game_commit": true,
+      "head": "ec177a398c714f14167015ee9078c817412c5cfb",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/perrin/worktrees/T-PERRIN-0016-open"
+    },
+    {
+      "branch": "refs/heads/rook/hypergrill-1-2",
+      "carries_game_commit": true,
+      "head": "69a5253a6161fb3c8a7354060e257bfee931b082",
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/rook/hypergrill-1-2"
+    },
+    {
+      "branch": "refs/heads/ruan/contract-miranda-6",
+      "carries_game_commit": true,
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan-contract-6"
+    },
+    {
+      "branch": "refs/heads/ruan/answer-shape",
+      "carries_game_commit": true,
+      "head": "b416de0c7f8adf7cda884f311f1193a42a8bb248",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/answer-shape"
+    },
+    {
+      "branch": "refs/heads/ruan/blob-byte-route",
+      "carries_game_commit": true,
+      "head": "7c39b3f3d57256b6a0eea3f0ed07057bd2605149",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/blob-byte-route"
+    },
+    {
+      "branch": "refs/heads/ruan/capture-audit",
+      "carries_game_commit": true,
+      "head": "36640adff913b4f2b3cccedd0bc6ad242d3b7ff6",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/capture-audit"
+    },
+    {
+      "branch": "refs/heads/ruan/close-loose-ends",
+      "carries_game_commit": true,
+      "head": "e071baf862e50079f051fa60d96689741190aa92",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/close-loose-ends"
+    },
+    {
+      "branch": "refs/heads/ruan/door-register-default",
+      "carries_game_commit": true,
+      "head": "64262fe4ae1514776cd08a8822ed97a3655eb8dd",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/door-register-default"
+    },
+    {
+      "branch": "refs/heads/ruan/door-worktree-path-gate",
+      "carries_game_commit": true,
+      "head": "3a12a5ab53089b8fbdd3f5f1e5a10ab1077e0856",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/door-worktree-path-gate"
+    },
+    {
+      "branch": "refs/heads/ruan/bspt-sweep-mark-helper",
+      "carries_game_commit": true,
+      "head": "9668dd589ca778c023dd0ef2a67b900943f5f617",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/legacy-naming-round-1"
+    },
+    {
+      "branch": "refs/heads/ruan/office-door-a231",
+      "carries_game_commit": true,
+      "head": "a231bf5d40cd9a956eae778c654b918d1235032a",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/office-door-a231"
+    },
+    {
+      "branch": "refs/heads/ruan/run-cut-visible",
+      "carries_game_commit": true,
+      "head": "9ea6317aaa44aae540835a6824781c41716e1fa9",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/run-cut-visible"
+    },
+    {
+      "branch": "refs/heads/ruan/status-register",
+      "carries_game_commit": true,
+      "head": "b95bd4867c00937f841a9b109f04a7bf82cece1d",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/status-register"
+    },
+    {
+      "branch": "refs/heads/ruan/prove-stream-across-machines",
+      "carries_game_commit": true,
+      "head": "e5821aabcf3f0080e3f898b2e842d26d46d38467",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/stream-across-machines"
+    },
+    {
+      "branch": "refs/heads/ruan/t-ruan-0047-clean-shell",
+      "carries_game_commit": true,
+      "head": "dc59364a868d684f270fe4b988a4f86897f23a61",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0047-clean-shell"
+    },
+    {
+      "branch": "refs/heads/ruan/t-ruan-0048-issue-close",
+      "carries_game_commit": true,
+      "head": "93d15d0e8657e51369770ee84669399cd526595e",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0048-issue-close"
+    },
+    {
+      "branch": "refs/heads/ruan/t-ruan-0053-shared-write-cas",
+      "carries_game_commit": true,
+      "head": "9fbce180e6ec283a8d542a5a8973b6338b5b8308",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0049-install-route"
+    },
+    {
+      "branch": "refs/heads/ruan/t-ruan-0054-blood-toolchain",
+      "carries_game_commit": true,
+      "head": "c9ec3a3af26830a8e1ab198ace61e2750afe6d94",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0054-blood-toolchain"
+    },
+    {
+      "branch": "refs/heads/ruan/t-ruan-0055-llvm-install",
+      "carries_game_commit": true,
+      "head": "6ac51ccb3f54f68316b8509779da8da882bad0d9",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0055-llvm-install"
+    },
+    {
+      "branch": "refs/heads/ruan/t-ruan-0056-routes-fetch",
+      "carries_game_commit": true,
+      "head": "56d6b1033700dfbede69ffc6c392d83999247778",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0056-routes-fetch"
+    },
+    {
+      "branch": "refs/heads/ruan/t-ruan-0057-llvm-install",
+      "carries_game_commit": true,
+      "head": "07f925ed58bd9ee7df74fae13719c83faba213cb",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0057-llvm-install"
+    },
+    {
+      "branch": "refs/heads/ruan/t-ruan-0063-0049-lineage-repair",
+      "carries_game_commit": true,
+      "head": "b37a29ff848ca085277a803d1ed00c68e6979f59",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/ruan/t-ruan-0063-lineage-repair"
+    },
+    {
+      "branch": "refs/heads/sable/digest-chain",
+      "carries_game_commit": true,
+      "head": "584743913554b9af6e361926c09f46b21270a2d4",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain"
+    },
+    {
+      "branch": "refs/heads/sable/digest-chain-followup",
+      "carries_game_commit": true,
+      "head": "9ff35a805d1c20356aa0059e5efaed861afeffc1",
+      "prunable": true,
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/sable/digest-chain-followup"
+    },
+    {
+      "branch": "refs/heads/sbox-mount-probe",
+      "carries_game_commit": true,
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/sbox-mount-probe"
+    },
+    {
+      "branch": "refs/heads/t-popit-0010-landing-project-content",
+      "carries_game_commit": true,
+      "head": "ddf675fde5a19010e37d1a6e332fe770d85e216f",
+      "worktree": "F:/Documents/systems_orchestration_manager/lives/t-popit-0010"
+    }
+  ],
+  "game_commit_count": 7,
+  "game_commits": [
+    {
+      "author": "Lattice",
+      "date": "2026-12-04T23:42:49-07:00",
+      "game_file_count": 10,
+      "image_file_count": 134,
+      "on_main": true,
+      "parents": "9b12c504ec5bb8a19fac2f4d3742e8eea703be55",
+      "sha": "d78486a5df7c3603c9f3aec5e5b46a2938a9e19f",
+      "subject": "Session state: intermediate frame captures retired, evidence carried, corpus deletions recorded"
+    },
+    {
+      "author": "Lattice",
+      "date": "2026-12-03T22:15:50-07:00",
+      "game_file_count": 123,
+      "image_file_count": 89,
+      "on_main": true,
+      "parents": "a6d981d116e36a1db513f9bd6a7d1368f58a37aa",
+      "sha": "a320908607e5ab74b3905805fdab069a2afa0bbc",
+      "subject": "Windows change the verdict: swf1 fixed, but two files now show less colour and that is correct"
+    },
+    {
+      "author": "Lattice",
+      "date": "2026-12-03T21:20:49-07:00",
+      "game_file_count": 347,
+      "image_file_count": 358,
+      "on_main": true,
+      "parents": "103b42c58b1ac14925f22921e1775bfb2d6d8433",
+      "sha": "a6d981d116e36a1db513f9bd6a7d1368f58a37aa",
+      "subject": "Grey squares: 775 replaced with named refusals, and a second defect found measuring them"
+    },
+    {
+      "author": "Lattice",
+      "date": "2026-12-03T11:49:17-07:00",
+      "game_file_count": 1,
+      "image_file_count": 1,
+      "on_main": true,
+      "parents": "bb56bb4679ec6d26cbd390b49b3a2023adbcb594",
+      "sha": "82fb8c7b695e0c8886f35c7156f890eff464bbe7",
+      "subject": "The bitmap path: the art decoded correctly all along and nothing ever placed it"
+    },
+    {
+      "author": "Lattice",
+      "date": "2026-12-03T10:57:21-07:00",
+      "game_file_count": 1,
+      "image_file_count": 1,
+      "on_main": true,
+      "parents": "aff961bc0ac7279c16226b27244edfd26feeabf8",
+      "sha": "bb56bb4679ec6d26cbd390b49b3a2023adbcb594",
+      "subject": "The loader is a sprite: 93 action records have never been run, and the main timeline has none on frame 2"
+    },
+    {
+      "author": "Lattice",
+      "date": "2026-12-03T10:33:45-07:00",
+      "game_file_count": 344,
+      "image_file_count": 344,
+      "on_main": true,
+      "parents": "5b70cd7c66f0061e381d897e11f4fdbfa72e3d3b",
+      "sha": "aff961bc0ac7279c16226b27244edfd26feeabf8",
+      "subject": "The AVM1 control flow is already ported: 37 of 37 of swf1's records execute with zero refusals"
+    },
+    {
+      "author": "Lattice",
+      "date": "2026-12-03T09:40:38-07:00",
+      "game_file_count": 355,
+      "image_file_count": 369,
+      "on_main": true,
+      "parents": "29ef6ff81437aa09f76acaaaf801e90ed89fbc75",
+      "sha": "60bc794731b5d555014426d4fa1e1f479a88953f",
+      "subject": "Frames are verifiable now: the surface was committing signature-absent while claiming dual signatures"
+    }
+  ],
+  "held": true,
+  "image_history_commit_count": 55,
+  "landing_grep": [
+    "HEAD:evidence/2026-12-11-owner-row-trace.json",
+    "HEAD:evidence/marlowe-watch/collab.jsonl",
+    "HEAD:evidence/marlowe-watch/turns.jsonl"
+  ],
+  "landing_path_count": 11,
+  "landing_paths": [
+    "docs/2026-12-01-ticket-matchmaking-into-the-landing-page.md",
+    "docs/audits/2026-12-11-fixture-canon-and-debian-writer.md",
+    "evidence/2026-12-11-register-loss/alacripose-landing.missing.tsv",
+    "orchestration-devkit/evidence/2026-12-08-page-audit-deadlock-landing.txt",
+    "projects/basement-chat/runlogs/authority/captures/writer-account-panel.png",
+    "projects/basement-chat/runlogs/authority/captures/writer-signed-in.png",
+    "projects/basement-chat/runlogs/authority/captures/writer-signed-out.png",
+    "projects/basement-chat/runlogs/authority/captures/writer-signin.png",
+    "projects/basement-chat/runlogs/authority/captures/writer-signup.png",
+    "projects/prose-audit/debian_writer.py",
+    "projects/prose-audit/register_writer.py"
+  ],
+  "project_dirs": [
+    "basement-chat",
+    "cua_clientside_control",
+    "family_radio",
+    "family_rank",
+    "nvbridge",
+    "prose-audit",
+    "swf-cell-runtime",
+    "wren-desk"
+  ],
+  "ref_count": 248,
+  "ticket": "T-RUAN-0117",
+  "time_utc": "2026-12-27T00:59:54Z",
+  "worktree_count": 45
+}

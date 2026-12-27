@@ -1,0 +1,31 @@
+{
+  "args_translated": [
+    {
+      "guest": "/mnt/f/Documents/systems_orchestration_manager",
+      "host": "F:\\Documents\\systems_orchestration_manager"
+    }
+  ],
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "interpreter": "wsl.exe -d Debian -e python3",
+  "receipt": {
+    "claim": "script|F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0117\\t117_v3.py|blake3:a428253b995558e4a079c4842a4a0a6722cd1a9903eefa2ce729faef15b75c15|T-RUAN-0117 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\n  \"claim\": \"script|F:\\\\Documents\\\\systems_orchestration_manager\\\\probes\\\\T-RUAN-0117\\\\t117_v3.py|blake3:a428253b995558e4a079c4842a4a0a6722cd1a9903eefa2ce729faef15b75c15|T-RUAN-0117 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\n  \"digest\": \"9576d3e36c30be7a5ec5486cc9de8f5130e369466b93c879234c38741111a646\",\n  \"signers\": [\n    \"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\n    \"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"\n  ],\n  \"signatures\": [\n    \"bd8352b8f12c102986375c8ffe23fd67b16a719d34b6c1bea8e259c3d75fef8ab6faf53c5b4e5890204f76f843001c4bb24d39b52ab60c2213958fe7904d8203\",\n    \"4ecd0a9520a125badb42205701d27927864461401a446a0675938f22e76e879f6b5aef17ad155b127f55bef8b783007b6e7b7bde52310e4b7bf8ec21fa699902\"\n  ]\n}\n",
+    "signers": 2,
+    "verified": "9576d3e36c30be7a5ec5486cc9de8f5130e369466b93c879234c38741111a646 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "returned_bytes": 1500,
+  "script": "F:\\Documents\\systems_orchestration_manager\\probes\\T-RUAN-0117\\t117_v3.py",
+  "script_digest": "blake3:a428253b995558e4a079c4842a4a0a6722cd1a9903eefa2ce729faef15b75c15",
+  "seconds": 21.686,
+  "state": "completed",
+  "stderr": "",
+  "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "stdout": "{\n  \"counts_and_bytes\": {\n    \"office_tree\": {\n      \"extraction_images\": {\n        \"bytes\": 0,\n        \"count\": 0\n      },\n      \"input_tree\": {\n        \"bytes\": 0,\n        \"count\": 0\n      },\n      \"swf\": {\n        \"bytes\": 0,\n        \"count\": 0\n      }\n    },\n    \"other_projects\": {\n      \"extraction_images\": {\n        \"bytes\": 0,\n        \"count\": 0\n      },\n      \"input_tree\": {\n        \"bytes\": 0,\n        \"count\": 0\n      },\n      \"swf\": {\n        \"bytes\": 0,\n        \"count\": 0\n      }\n    },\n    \"projects_swf_cell_runtime\": {\n      \"extraction_images\": {\n        \"bytes\": 37727418,\n        \"count\": 41\n      },\n      \"input_tree\": {\n        \"bytes\": 333316210,\n        \"count\": 113\n      },\n      \"swf\": {\n        \"bytes\": 245971708,\n        \"count\": 41\n      }\n    }\n  },\n  \"dll_candidates\": [\n    \"projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Adobe AIR.dll\",\n    \"projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/AdobeCP15.dll\",\n    \"projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/NPSWF32.dll\",\n    \"projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/WebKit.dll\",\n    \"projects/swf-cell-runtime/input/BTD5Dfree/Bloons TD 5 Deluxe/Adobe AIR/Versions/1.0/Resources/adobecp.dll\"\n  ],\n  \"held\": true,\n  \"ticket\": \"T-RUAN-0117\",\n  \"time_utc\": \"2026-12-27T01:17:41Z\",\n  \"tracked_files\": 8424,\n  \"vpk_candidates\": []\n}\n",
+  "stdout_digest": "blake3:25d44da0828be6e46b931b9b95921ff17ebe11771ec9b26e24c028b2774383f4",
+  "ticket": "T-RUAN-0117 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1500,
+  "truncated": false
+}
