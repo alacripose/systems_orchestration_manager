@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl stop hearth-sandbox.service|T-BUFFY-0041@debian",
+  "digest": "eccc93d4ad598c38539d05c6097d6c951a2e7c0a18b4dd1c07bff2e062f27a70",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "75cdd389a15510ed7c40e47561c4eadaddc83604f287dc91108381e10d7f7d2bab61253be9e54dd15fc56244a4b1dd810418d51cb514e863d92bdb5b7a2f380e",
+    "a5b4724d7574d34e0f076aa39e6d750d32db61507297e02cf100e21ea1797e24490b8ed018c834695e5ddc484f1a1b7c6e9a71f43b9687976c20dcb92de9bd07"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -ld /srv/external-family-chat|T-BUFFY-0041@debian",
+  "digest": "0506651db0415896630a501f4f2bf2ae8eb7092dfbe0d0a611764db62cd62e1e",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "41d9388806b4232113556d0d54795caf61c46caa7d1afada554a29a547d58ee8fd09cde9de977170603d0a8662aed4234aad37dd296b94827b473e5165cccb06",
+    "3e86b486f2c98bac0f55a24f0139f99f23e3598a0b8e076ff5f83bca2833275f85681e1ae9b5ccf15fcd2bfb39929bad8ea7973f27486189e901a183aa4c2f03"
+  ]
+}

@@ -1,0 +1,26 @@
+AT=2026-12-27T23:02:41Z EXIT=0
+{
+  "argv": [
+    "/srv/external-family-chat-sandbox/app/hearth-posix",
+    "--data",
+    "/srv/external-family-chat-sandbox/data",
+    "--invite-list"
+  ],
+  "claim": "debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-posix --data /srv/external-family-chat-sandbox/data --invite-list|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1238,
+  "refusal": null,
+  "returned_bytes": 150,
+  "stderr": "",
+  "stdout": "{\"held\":true,\"now\":\"2026-12-27T23:02:42Z\",\"invites\":[{\"name\":\"invite-race\",\"created_at\":\"2026-12-27T23:02:38Z\",\"expires_at\":\"2026-12-30T23:02:38Z\"}]}\n",
+  "stdout_digest": "blake3:43d3bf5ce6fbe9b3ed0fb7b531beea57659e84932f0a834d0aea9970dd2e7dd3",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 150,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "7eb112790f4324fc56ad326510954ef9d7fad2f76b1f83393981edea1c01b8d8 signed by 2 distinct keys"
+}

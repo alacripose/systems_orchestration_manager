@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/wc -l /srv/external-family-chat-sandbox/data/invites.txt|T-BUFFY-0041@debian",
+  "digest": "5ae1c946a6a1a04f86937d0ebb343df0a8d8fc178404ac1b2f9bc0d6dd44f8d6",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "3a3fdc03776a30c422a388cae786429a7f8707303879902342e1821b0c28e96611e4a91c147f3c6bd79994b7e4c739195d33c0507580b499dd9c35995f95a703",
+    "eb12e6c073689ab0d4bcf29f9afa9d2e60a942783e5fc4b1d7db1d31a82f24dca542f6390556bb9eebc2af9948c7518b619e1e2b8af4c9aca64e9a24db06f30b"
+  ]
+}

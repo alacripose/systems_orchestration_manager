@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\hearth-sandbox.service|blake3:08c3a8432eee65a3229ef500078b9e4ecf8a48f1a5aa43ea0200a49bb17499ea|T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "4bae53f8fa904c961d7b3294ccbeda96c9378572d0fcb4c29f2f27749aec7622",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "260cf285138f5c5e96d8762abb4dde4224c43023719e8e69a00e0984897ec1dd16e233157f136d255007092d6dafaca28fa91d07f577c8c72d3bf57cb446d10f",
+    "95f74da5f84425d13238453bc459957fd1a2fd4b3e66c4c83e268096689d7a4353717481727914b9998928f6192e067ae52309152344c041fad5b73d491e280a"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0755 /srv/external-family-chat-sandbox/app/hearth-fleex-install.sh /srv/external-family-chat-sandbox/app/hearth-fleex-tunnel-start.sh|T-BUFFY-0041@debian",
+  "digest": "fab3a303ac8ce5664e25c4d138755bb8e03973a825a6b29602d6c9b93bb93bf3",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "dc0bc42114aa1260b9f55ab5d2a95c91f237e5fc7ba5cb0a281ecbc43267da9ade013b92ec1b4a11a48f5d4b600d196ccfffad15dd02bfd9de14864fa236ae02",
+    "764a15a1b55e931044a873393f2ff055ab0d1e1a09780efb6a3f0b0b6bead742f1b20a0fa3ab0a1efe01c4ce3261971af2fcea7f40290409f74304e43d15eb05"
+  ]
+}

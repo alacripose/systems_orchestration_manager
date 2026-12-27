@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 584,
+  "digest": "blake3:24fac36093cdddf556ce1abb59136579adb2c44edc0896346642df518ff08f73",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\fleex-tunnel-start.sh",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\fleex-tunnel-start.sh|blake3:24fac36093cdddf556ce1abb59136579adb2c44edc0896346642df518ff08f73|T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "probes\\T-BUFFY-0041\\evidence\\41-fleex-tunnel.write-proof.json",
+    "signers": 2,
+    "verified": "c69ead051d9039b52cfb99904a1952e94ee2798d541f5c4df561e97c5c6826b5 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

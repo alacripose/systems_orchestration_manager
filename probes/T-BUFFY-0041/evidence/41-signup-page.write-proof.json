@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\web\\pages\\sign-up.html|blake3:58055acb432e12f88d10d4faec2f36b760e8d69e6fbd07f8ef14496e3f3084e0|T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "018fe56fd5c1d025aa317f58cee03629da82fb3d68891bb50fdb7fd8618a5456",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "afba1256507415895bb71b805de62623d705397e7e68448fe9b41695170eecf30a919fe759ef583756945adf0e28586b65b0d592cd070ecf58f2647901712109",
+    "a80172b8199f1b420f7814a283f003e1aff8fb01c41f2ae3dc032ff6d5d4398bcc32d1fc127631b149b6b851ffed4b35be334e1f2d4df2424cf47f62596ca70b"
+  ]
+}
