@@ -1,0 +1,14 @@
+{
+  "bytes": 2191,
+  "content": "# 2026-12-18 debian-fleex route check\n\nNew facts from Juno message on 2026-12-18. Ala words verbatim:\n\n- The laptop is now alive on the network with working touchpad\n- Part of the mako work on that thread is going to be working with that laptop\n- Also again it is not booting from the usb debian s just installed on emmc\n\nDevice: Ala Dell Chromebook 3100, board FLEEX, hostname debian-fleex, address 192.168.0.38/24, Debian on internal eMMC, touchpad works, webcam not checked yet.\n\n## Door route check\n\n- Door binary: F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe\n- Route: debian-run. It reads the host from F:/Documents/popit-shell/runlogs/toast/debian-host.txt.\n- The signed claim showed host 192.168.0.15. debian-run has no --host flag.\n- Direct route to 192.168.0.38: absent.\n- No new route was added. Changing the host file would need a ticket naming popit-shell; T-MAKO-0001 names mako-ios6.\n\n## Probes through the door on 192.168.0.15\n\n- /bin/hostname -> cua-driver\n- /usr/bin/getent hosts debian-fleex -> 192.168.0.38    debian-fleex\n- /usr/bin/ssh-keyscan -T 3 192.168.0.38 -> SSH-2.0-OpenSSH_10.0p2 Debian-7+deb13u4, keys returned\n- ssh root@192.168.0.38 and ssh ala@192.168.0.38 with /root/.ssh/desktop_ed25519 -> Permission denied (publickey,password)\n- Door observation: debian-run reports exit 0 even for /bin/false and returns empty stderr. ssh diagnostics were read with -E /dev/stdout.\n\n## Conclusion\n\n- Command on debian-fleex: not verified.\n- Webcam as capture source: unverified.\n- Build or capture loop on laptop: unverified.\n- Next step: need a ticket naming popit-shell to change the door host file, or an authorized key or route for debian-fleex, or Ala adds a key to debian-fleex authorized_keys.\n\n## What still holds\n\n- Do not boot the phone blind.\n- Capture stays MP4 at 720p and 60 fps, H.264, faststart. Keep full footage and do not trim it.\n- Next kernel probe is unique-marker GIC localization.\n- Phone is on Android now, serial 01acf2a84f107762.\n- Do not use Claude Code or Codex.\n\nReceipt: artifacts/receipts/debian-fleex-route.json blake3:0b008972f6b0f6006913a24ea8fc427394d2fcdbce3e449832c354addf13f89d\n",
+  "digest": "blake3:be2c8970294338bfc8eaeddcc8a3da2d767db530591a5a27d152a98bb41c4d9d",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 42,
+  "path": "F:\\Documents\\mako-ios6\\data\\probes\\2026-12-18-debian-fleex-route.md",
+  "refusal": null,
+  "returned_bytes": 2191,
+  "ticket": "T-SABLE-0057@mako-ios6",
+  "total_bytes": 2191,
+  "truncated": false
+}
