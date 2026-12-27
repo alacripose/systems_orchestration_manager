@@ -1229,7 +1229,10 @@ function isServerBusy(error) {
   return /database is locked/i.test(text) && (status === 0 || status === 503);
 }
 
+const RETRY_WAIT_MS = 5000;
 function retryDelay(error, fallbackMs) {
+  // The busy wait stays at five seconds and does not grow, even when the server names a longer time.
+  if (isServerBusy(error)) return RETRY_WAIT_MS;
   const at = error && Number(error.retryAt);
   if (at && at > Date.now()) return Math.min(60000, Math.max(1000, at - Date.now()));
   return fallbackMs;
@@ -1244,14 +1247,14 @@ function retryPlan(error, delayMs) {
   const line = busy
     ? 'The server is busy.' + (free ? ' It expects to be free at ' + free + '.' : '')
     : 'Offline: the server could not be reached.';
-  const text = delayMs > 0 ? line + ' Next try at ' + clockTime(nextMs) + '.' : line;
-  const short = delayMs > 0 ? state + ' — next try at ' + clockTime(nextMs) : state;
+  const text = line;
+  const short = state;
   return { busy: busy, state: state, line: line, free: free, nextMs: nextMs, text: text, short: short };
 }
 
 const BOOT_TIMEOUT_MS = 20000;
 // A failed boot check waits five seconds before the next check, counted down on the page.
-const BOOT_RETRY_MS = 5000;
+const BOOT_RETRY_MS = RETRY_WAIT_MS;
 let bootRetryTimer = null;
 let bootInFlight = false;
 
@@ -1317,7 +1320,7 @@ async function boot() {
     bootInFlight = false;
   }
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js').then(function (registration) {
+    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(function (registration) {
       // Ask at once whether a newer worker exists instead of waiting for a later navigation to notice.
       registration.update().catch(function () {});
     }).catch(function () {});
