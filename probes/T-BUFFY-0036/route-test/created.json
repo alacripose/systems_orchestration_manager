@@ -1,0 +1,10 @@
+{
+  "files": [
+    {
+      "created_at": 1798395692,
+      "digest": "blake3:6f1e79f155f6a80699e5892e3b817a5b30880eb66d8b4a5d3229e607ecaa6a71",
+      "path": "probes/t-buffy-0036/route-write-probe.txt"
+    }
+  ],
+  "schema": "buffy-route.created/1"
+}

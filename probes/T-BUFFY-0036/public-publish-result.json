@@ -1,0 +1,18 @@
+[
+  {
+    "remotePath": "route/README.md",
+    "localPath": "route/README.md",
+    "ok": true,
+    "sha_before": "0e3a29ab6388fec3890bcc0aab375c15b95b377d",
+    "commit": "e69e3bd3d5aaf8bb386967f825a6ac698496662c",
+    "stderr": ""
+  },
+  {
+    "remotePath": "route/buffy-read.mjs",
+    "localPath": "route/client/buffy-read.mjs",
+    "ok": true,
+    "sha_before": "3064ad29ca883497afbb96421179c5ca3fd450c0",
+    "commit": "70f91d7e838a21a49cfb155e93935e8cf7039622",
+    "stderr": ""
+  }
+]
