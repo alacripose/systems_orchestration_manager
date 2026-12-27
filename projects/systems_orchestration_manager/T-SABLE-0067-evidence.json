@@ -1,0 +1,26 @@
+{
+  "ticket": "T-SABLE-0067",
+  "project": "systems_orchestration_manager",
+  "register": "tickets/T-SABLE-0067.md",
+  "issue": "alacripose/systems_orchestration_manager#182",
+  "starting_evidence": {
+    "debian_utc": "2026-12-27T08:32:52Z",
+    "load": ["8.06", "10.64", "12.05"],
+    "mem_available_kb": 1838240,
+    "mem_total_kb": 5983268,
+    "swap_free_kb": 1980,
+    "swap_total_kb": 717992,
+    "root_used_percent": 80,
+    "root_free_bytes": 8406261760,
+    "services": ["popit-basement-chat", "minecraft-26.4", "basement-partner", "basement-name", "popit-basement-chat-tunnel"],
+    "tick_query": {"exit": 0, "average_ms": 4.6, "p99_ms": 9.8, "target_tick_rate": 20.0},
+    "incident": [
+      "08:09 to 08:10 Minecraft ran 56 seconds behind with load over 12",
+      "08:10:46 to 08:11:24 Marlowe killed stray chat probe processes",
+      "08:27:42 to 08:33:36 503 nonce-store-busy, database is locked, socket hang up, ECONNREFUSED 127.0.0.1:8443",
+      "08:34:40 health row 27207, /health 200, turns running 94, done 250, failed 308, assignments blocked 17, pending steps 9"
+    ]
+  },
+  "watch_list": ["PWA state", "database is locked", "503 nonce-store-busy", "checkpoint: busy", "a reader held the WAL", "stale tool children", "cloudflared state", "tick lag", "load"],
+  "open_questions": ["what process or service drives one-minute load over 8", "how high load links to the chat incident"]
+}
