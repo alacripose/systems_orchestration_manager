@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/grep -o https://[a-z-]*\\.trycloudflare\\.com /srv/basement-chat/data/tunnel.log|T-BUFFY-0038@debian",
+  "digest": "a27978b51fd3338969889b8d0a9918218b17900ca597973755a1ad13afa90a96",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "4b20a9647d7bfafc4fab1ade53861f7256df0619df695205d13b8b897b1b5c2e5b9401cc26cfc27e0df9cbc7587d7a636850395223cbbe86c8f7079196781c0c",
+    "ac7e2082b074353b06463e32598fdb390b62a8bc24a9cff7e1a9807adb8b5b3a0d32abe7a0b37785c2284f5f6afa68629405bf7b87c3eb2bcb6efe60580a4204"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/journalctl -u popit-basement-chat-tunnel.service -n 25 --no-pager|T-BUFFY-0038@debian",
+  "digest": "90c700203863a549a24c6c195618ad23708018323e74169896c91eae91c0b1b1",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "c2eb68742d0330cb34947af1d316e77979fe72b776abce8532612f0995b8d80e1f93d390565be239bca3d36e2ff8d133a211d4f564f7d6c5d9e88a58acb15f00",
+    "bcca407a24ef968a3a44602153581b8e5bad7b2e177e5adbb411315df8168a0d7c9ff76cc245bcb6240a99c1794c72751f1688f3d7758e1f9983e8518d016001"
+  ]
+}
