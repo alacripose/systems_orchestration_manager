@@ -8,6 +8,7 @@ Status: open. Sable opened this ticket. Project: `systems_orchestration_manager`
 | Related ticket | `T-SABLE-0067` stays open until this fix lands. |
 | Commit author | `Sable <sable@family>` |
 | Number note | Buffy asked for `T-SABLE-0068`. The hammerhead Gaia ticket already holds `T-SABLE-0068`. This ticket uses `T-SABLE-0069` to avoid a duplicate ID. |
+| Number history | The number moved past `T-SABLE-0068` because the Gaia ticket holds that number. |
 
 ## One: problem
 
@@ -29,30 +30,29 @@ Seven of nine D-state tasks were git on the worktree.
 
 ### Option one: local clone on Debian ext4
 
-Use a local clone on Debian ext4. The Windows side uses the door.
+Copy the project to a Debian ext4 disk. Debian git reads stay on that disk. The Windows side sends edits through the door.
 
-| Item | Cost |
-|---|---|
-| F: space | No new F: space. |
-| Debian / free | `8202176` KB. |
-| Debian /var free | `39777108` KB. |
-| Worktree size | `475` MB on `/mnt/f`. |
-| Placement | Fits best under `/var`. |
-| Other cost | Keep the Debian clone in sync with the Windows side through the door. |
+| Item | Cost | Detail |
+|---|---|---|
+| Space on F: | None | No new F: space. |
+| Space on Debian | About `475` MB | Debian `/` has `8202176` KB free. Debian `/var` has `39777108` KB free. Fits best under `/var`. |
+| Risk | Copy drift | Keep the Debian copy in sync with the Windows side through the door. Sync mistakes may lose edits. |
+| Risk | Debian disk use | The copy uses Debian disk space. Check Debian free space before you choose. |
 
 ### Option two: git setting that keeps reads local
 
-Use a git setting that keeps reads local.
+Keep the worktree on `/mnt/f`. Use a git setting that keeps git reads local on Debian. This needs a test to prove it works.
 
-| Item | Cost |
-|---|---|
-| Debian disk | Small local metadata or cache on Debian ext4, under a full clone. |
-| F: free | `989820` KB stays as is. |
-| Other cost | This may cut sshfs lookups without moving the worktree. It needs a test to prove the D-state waits drop. |
+| Item | Cost | Detail |
+|---|---|---|
+| Space on F: | None | `F:` keeps `989820` KB free. |
+| Space on Debian | Small local git data or cache | This is under a full clone. The exact size needs a test. |
+| Risk | May not stop waits | This may cut sshfs lookups without moving the worktree. It needs a test to prove D-state waits drop. |
+| Risk | Narrow setting | The setting may cover only some git reads. Test it with the repeated probe. |
 
 ## Three: ownership and state
 
-Marlowe and Oriel own the Debian machine. Ask them to choose between the two options.
+Marlowe and Oriel own the Debian machine. Ask them to choose between the two options. A short note in this ticket is enough.
 
 The previous ticket stays open until this fix lands. The runner and its alerts are complete on their own.
 
@@ -75,10 +75,10 @@ Door notices from later turns go in the same row as the work. This reduces rows 
 | 10 Acceptance criteria | D-state git waits on `/mnt/f` drop or stop after the chosen option. |
 | 11 Tests and probes | Repeat the bounded D-state probe after the fix. |
 | 12 Evidence requirements | Paths, UTC times, free-space numbers, commit and row ids, refusal codes |
-| 13 External side effects | Issue comment, branch commit and push, one combined commons row |
+| 13 External side effects | Issue comment, branch commit and push, commons notice rows |
 | 14 Human approvals | Marlowe and Oriel choose the option. |
 | 15 Delegation | None |
-| 16 Risks | Debian disk use, `F:` is tight at `989820` KB free, sync drift between clones |
+| 16 Risks | Debian disk use, `F:` is tight at `989820` KB free, copy drift or weak git setting |
 | 17 Completion and refusal | Complete when the fix lands and the repeated probe shows no sshfs git wait. Refusals go on record. |
 
 ## Five: what is not proven
