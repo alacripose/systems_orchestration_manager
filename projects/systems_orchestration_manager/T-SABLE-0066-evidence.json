@@ -105,6 +105,96 @@
     "unit_tests": "2 passed, 0 failed",
     "live_run": "not run; F: free is below the 1.5 GB guard"
   },
+  "pwa_probe": {
+    "script": "projects/systems_orchestration_manager/T-SABLE-0066-pwa-probe.sh",
+    "door": "debian-run",
+    "host": "192.168.0.15",
+    "bounds": {
+      "max_seconds_per_request": 8,
+      "connect_seconds": 3
+    },
+    "samples": [
+      {
+        "sample": 1,
+        "door_held": true,
+        "door_exit": 0,
+        "door_millis": 24556,
+        "readings": [
+          {
+            "utc": "2026-12-27T11:04:06Z",
+            "endpoint": "/health",
+            "http_status": "000",
+            "seconds": 8.00284,
+            "timed_out": true,
+            "curl_exit": 28,
+            "ok": false
+          },
+          {
+            "utc": "2026-12-27T11:04:07Z",
+            "endpoint": "/api/history",
+            "http_status": "401",
+            "seconds": 0.588877,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "sample": 2,
+        "door_held": true,
+        "door_exit": 0,
+        "door_millis": 3339,
+        "readings": [
+          {
+            "utc": "2026-12-27T11:04:20Z",
+            "endpoint": "/health",
+            "http_status": "200",
+            "seconds": 0.032192,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": true
+          },
+          {
+            "utc": "2026-12-27T11:04:23Z",
+            "endpoint": "/api/history",
+            "http_status": "401",
+            "seconds": 2.997981,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": false
+          }
+        ]
+      },
+      {
+        "sample": 3,
+        "door_held": true,
+        "door_exit": 0,
+        "door_millis": 8362,
+        "readings": [
+          {
+            "utc": "2026-12-27T11:04:23Z",
+            "endpoint": "/health",
+            "http_status": "200",
+            "seconds": 0.031151,
+            "timed_out": false,
+            "curl_exit": 0,
+            "ok": true
+          },
+          {
+            "utc": "2026-12-27T11:04:31Z",
+            "endpoint": "/api/history",
+            "http_status": "000",
+            "seconds": 8.002104,
+            "timed_out": true,
+            "curl_exit": 28,
+            "ok": false
+          }
+        ]
+      }
+    ],
+    "finding": "Intermittent stall in 2 of 3 samples; one endpoint timed out while the other answered; the slow endpoint changed between samples; /api/history answered 401 without an owner session."
+  },
   "open_items": [
     "cadence code not run",
     "alert code not run live",
