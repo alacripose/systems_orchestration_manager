@@ -1,0 +1,109 @@
+{
+  "ticket": "T-SABLE-0071",
+  "issue": 186,
+  "created_utc": "2026-12-27T13:32:00Z",
+  "contract": {
+    "rev": "1.2",
+    "digest": "blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81"
+  },
+  "related_ticket": "T-SABLE-0070",
+  "read_only": true,
+  "service_changed": false,
+  "live_store_reading": {
+    "read_time_utc": "2026-12-27T13:22:36Z",
+    "store": "/srv/basement-chat/data/chat.db",
+    "tool": "sqlite3 -readonly via door debian-run",
+    "running_turns": 341,
+    "untouched_rows": 325,
+    "oldest_running_created": "2026-12-27T07:08:50Z",
+    "newest_running_created": "2026-12-27T13:22:20Z",
+    "second_read_utc": "2026-12-27T13:27Z",
+    "second_read_running": 344,
+    "second_read_untouched": 328,
+    "service_threads": 347,
+    "open_chat_db_fds": 6,
+    "admission_refused_429_log_lines": 660,
+    "earlier_reading": "T-SABLE-0070 section Eight: 338 running at 13:19:12Z, 337 running at 13:19:39Z, oldest 07:08:50Z, 105 created in last hour"
+  },
+  "source_refs": {
+    "file": "/srv/basement-chat/server/posix/basement_chat_posix.cpp",
+    "turn_create_insert_running": "4903-4904",
+    "turn_create_call": "5836",
+    "turn_body_thread_start": "5840",
+    "turn_body": "6301-6900",
+    "turn_lease": "6302",
+    "turn_slot_declare": "6311",
+    "turn_slot_wait_condition": "4822",
+    "kTurnSlots": { "line": 4816, "value": 8 },
+    "after_slot_load_attempt_write": "6315-6319",
+    "turn_phase_model": "6414",
+    "turn_phase_function": "5504",
+    "kAdmissionAttempts": { "line": 6379, "value": 12 },
+    "kAdmissionWait": { "line": 6380, "seconds": [5, 10, 20, 30, 45, 60, 90, 120, 120, 120, 120, 120], "total_seconds": 860 },
+    "admission_retry_loop": "6520-6545",
+    "handle_api_chat": "5744",
+    "post_api_chat_route": "8363",
+    "turn_create_then_return_shape": "5839-5841",
+    "turn_json": "5243-5258",
+    "turn_load": "4871-4896",
+    "turn_attempt": "5143-5175",
+    "turn_write_update": "4929-4954",
+    "failed_turn_resend_branch": "5824",
+    "get_turn_route": "7698-7708"
+  },
+  "page_refs": {
+    "file": "/srv/basement-chat/server/posix/app.js",
+    "turnRow": 461,
+    "followTurn": 499,
+    "followTurn_poll_sleep": "700 ms loop",
+    "followTurn_disconnect_line": 518,
+    "stallWord": 241,
+    "turnWord": 245,
+    "failureLine": 275,
+    "soon": 732,
+    "boot_8000ms_checks": "746-752"
+  },
+  "cause": "The eight-slot wait (the queue). Untouched running rows have updated_at equal to created_at, phase NULL and attempts 0. That matches a turn created with state running whose detached turn_body thread is blocked in TurnSlot before turn_load and before turn_attempt. The eight active slots are held by turns in the provider 429 admission retry loop (12 tries, 5 s to 120 s waits, 860 s total) and stream work. The log has 660 admission refused (429) lines. The provider answer does not touch queued rows; it holds the eight running slots and grows the queue.",
+  "caller_view": {
+    "send": "POST /api/chat returns at once with turn id and state running after turn_create starts the thread",
+    "follow": "page polls GET /api/turn/<id> every 700 ms and GET /api/events",
+    "row_json": "state running, phase empty string, attempts 0, no error or code, updated_at equal to created_at",
+    "state_word": "turnWord shows working while phase is empty; after 150 s with no row change, stallWord shows 'no row change for Ns — last update <time>'",
+    "poll_error": "followTurn catch shows 'disconnected — retrying (N)'",
+    "eight_second_timeout": "page boot bounds identity, /health and /api/history with soon(..., 8000, ...); a stalled request shows 'offline: <name> did not answer in 8000ms'. T-SABLE-0070 probe measured HTTP 000 at 8.003 s on /health and /api/history during a stall."
+  },
+  "proposed_change": {
+    "name": "bounded turn slot wait with clean failure",
+    "file": "/srv/basement-chat/server/posix/basement_chat_posix.cpp",
+    "lines": "4816-4830 and 6311",
+    "detail": "Replace the unbounded condition_variable wait in TurnSlot with wait_for, for example 300 seconds. On timeout call turn_fail(turn_id, \"turn-queue-timeout\", \"no turn slot opened within the queue wait\") and return.",
+    "size": "one bounded wait and one fail call; no new table, thread or route",
+    "effect": "a queued turn ends as failed with code turn-queue-timeout instead of sitting running with no phase; page shows Turn failed through failureLine; words remain in prompt",
+    "risk": "more failed turns under a burst; the wait value must fit the expected queue or turns that would have run close early",
+    "retry_note": "a resent failed turn under the same id runs again at live line 5824; the words are not lost",
+    "not_changed": "kTurnSlots = 8, admission wait table, busy timeout",
+    "separate_from": "T-SABLE-0070 busy timeout change"
+  },
+  "probe_outputs": {
+    "source_read_1": "lives/sable/gaia-task/t71-probe2.json",
+    "source_read_2": "lives/sable/gaia-task/t71-probe3.json",
+    "store_read_1": "lives/sable/gaia-task/t71-probe4.json",
+    "page_read_1": "lives/sable/gaia-task/t71-probe7.json",
+    "page_read_2": "lives/sable/gaia-task/t71-probe8.json",
+    "page_read_3": "lives/sable/gaia-task/t71-probe9.json",
+    "stdout_digests": {
+      "t71-probe2": "blake3:c7b0deccc108707e510591a875602c5a1b56f1f7c0207791e9b37520639784a8",
+      "t71-probe3": "blake3:9422244e317cc76eff226a2981c217791836539681ba6407655b1bff21e7a408",
+      "t71-probe4": "blake3:eaa4ebbf90796811012ef114ef4992bf8de20e9176768f452c730105f99c902d",
+      "t71-probe7": "blake3:2f6349ff4a6997042923d80a9c7f9a3eb1dbdb017b630b18de714451b9451ba1",
+      "t71-probe8": "blake3:5be5418ab7515ec1ed2265fc15ecb70d27fb041c4f297175f09488c9dbd2a9f2",
+      "t71-probe9": "blake3:83f7127a2e0705d8891df5c756046cb3f572bf640fa2777e5fec1c6efc42b17a"
+    }
+  },
+  "not_proven": [
+    "no service change has landed",
+    "no thread stack sample names each waiting thread",
+    "the 300 second queue wait is a proposal, not a measured limit",
+    "T-SABLE-0070 busy timeout change waits for Marlowe and Oriel"
+  ]
+}
