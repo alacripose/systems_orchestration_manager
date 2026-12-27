@@ -97,6 +97,27 @@ fn bool_field(text: &str, key: &str) -> Option<bool> {
     }
 }
 
+fn io_wait_reading(sample: &str) -> Option<(f64, f64, f64)> {
+    let load = field(sample, "load1")?;
+    let busy = field(sample, "cpu_busy_percent")?;
+    let iowait = field(sample, "iowait_percent")?;
+    Some((load, busy, iowait))
+}
+
+fn io_wait_fires(reading: Option<(f64, f64, f64)>) -> bool {
+    matches!(reading, Some((load, busy, iowait)) if load > 8.0 && busy < 10.0 && iowait > 50.0)
+}
+
+fn io_wait_json(reading: Option<(f64, f64, f64)>) -> String {
+    match reading {
+        Some((load, busy, iowait)) => format!(
+            "{{\"load1\":{:.2},\"cpu_busy_percent\":{:.2},\"iowait_percent\":{:.2},\"thresholds\":{{\"load_gt\":8.0,\"cpu_busy_lt\":10.0,\"iowait_gt\":50.0}}}}",
+            load, busy, iowait
+        ),
+        None => "null".to_string(),
+    }
+}
+
 fn alerts_for(sample: &str, load_streak: &mut u32) -> Vec<String> {
     let mut out = Vec::new();
     let load = field(sample, "load1").unwrap_or(0.0);
@@ -125,6 +146,9 @@ fn alerts_for(sample: &str, load_streak: &mut u32) -> Vec<String> {
     }
     if bool_field(sample, "pwa_log_bad") == Some(true) {
         out.push("pwa_log".to_string());
+    }
+    if io_wait_fires(io_wait_reading(sample)) {
+        out.push("io_wait".to_string());
     }
     out
 }
@@ -194,6 +218,7 @@ fn main() {
         };
         let text = String::from_utf8_lossy(&output.stdout);
         let compact = text.trim().replace('\n', " ");
+        let io_reading = io_wait_reading(&compact);
         let alerts = alerts_for(&compact, &mut load_streak);
         for name in &alerts {
             if !triggered.contains(name) {
@@ -202,10 +227,11 @@ fn main() {
         }
         let sample_utc = utc(now_secs());
         let row = format!(
-            "{{\"schema\":\"family.perf-cadence/1\",\"sample_utc\":\"{}\",\"window_end_utc\":\"{}\",\"sample\":{},\"alerts\":[{}]}}\n",
+            "{{\"schema\":\"family.perf-cadence/1\",\"sample_utc\":\"{}\",\"window_end_utc\":\"{}\",\"sample\":{},\"io_wait\":{},\"alerts\":[{}]}}\n",
             sample_utc,
             end_utc,
             compact,
+            io_wait_json(io_reading),
             alerts.iter().map(|a| format!("\"{}\"", a)).collect::<Vec<_>>().join(",")
         );
         let mut file = OpenOptions::new().create(true).append(true).open(&jsonl);
