@@ -123,9 +123,9 @@
       "busy_percent": 5.2
     },
     "waiters": [
-      "git diff under worktree /mnt/f/Documents/systems_orchestration_manager/lives/sable/perf-monitor, wchan folio_wait_bit_common",
-      "git status --short under worktree, wchan folio_wait_bit_common",
-      "five git rev-parse or cat-file tasks under worktree, wchan request_wait_answer"
+      "seven of nine D tasks are git on worktree /mnt/f/Documents/systems_orchestration_manager/lives/sable/perf-monitor",
+      "three git tasks use wchan folio_wait_bit_common: git diff, git status --short, and one git rev-parse",
+      "four git tasks use wchan request_wait_answer: three git rev-parse and one git cat-file"
     ],
     "mount": "root@127.0.0.1:/mnt/f on /mnt/f type fuse.sshfs (rw,nosuid,nodev,relatime,user_id=0,group_id=0,_netdev,x-systemd.automount)",
     "earlier_samples_gap": "probe one, probe two and collector did not record D-state or iowait; retrospective attribution is not proven",
