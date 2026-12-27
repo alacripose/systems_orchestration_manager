@@ -65,6 +65,7 @@ Sable folded the answers and the chat incident into this ticket.
 | Commons rows | One short start row and one short end row. Both carry the same window end time and JSONL path. |
 | Tick source | The cadence runner calls `debian-rcon-tick.sh` for `/tick query`. Log lines remain the fallback. |
 | Load alert | One-minute load over `8` for three samples in a row. |
+| I/O wait alert | Name `io_wait`. It fires when `load1` is over `8` and CPU busy is under `10` percent. It also needs iowait over `50` percent across the sample window, and the row records those numbers. |
 | Memory alert | Available memory below `500` MB. |
 | Swap alert | Swap free below `50` MB. |
 | Disk alert | Root disk over `85` percent used. |
