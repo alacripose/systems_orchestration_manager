@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/ls -la /usr/lib/x86_64-linux-gnu/libcrypto.so.3 /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /usr/lib/x86_64-linux-gnu/libgcc_s.so.1 /usr/lib/x86_64-linux-gnu/libz.so.1|T-BUFFY-0039@debian",
+  "digest": "9de3d952798ee127eb3561c227c18ea8c49d3161a1c71e00a5db9d1c17429561",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "07ccc2262bbb6931445115e06b64c812a2066b4b30154d69c7b68224b0f52132605cf2ed427d40c311f02d062fe46bef961eb7694042df2407d8904d584ff408",
+    "44a0ef61fffcc8075e97165a65d2d8d62cf1042a3f74d56ca8de610e8cc2377f73b99602bdfaf20e6fb0ae4eb16ac18a54b901586f428702380db64bb70f5c02"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -l /bin/ping /usr/bin/ping /usr/bin/ssh /usr/bin/nc /usr/bin/timeout /usr/bin/ssh-keyscan|T-BUFFY-0039@debian",
+  "digest": "baf8e4a86818b84ea9a8cac7cf8b6d80c9f83840a17944540d59bc12e889eab4",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "be97f4ddea603cbe794ad6c7813907ee7d82d641085a0ec24d057b2c9e020e5a3716a560f045642ce8c9b41934411646a6b45abc5da4d296d62f92f4ada2200a",
+    "835a39c2bb558f9ffc1fc9dee80540824f19094d9f58eaa4d4dcae52e93378465aadfbdea9b5048adce5f7d4aa794000d360913918ac02e4a0cacb0ad7224402"
+  ]
+}

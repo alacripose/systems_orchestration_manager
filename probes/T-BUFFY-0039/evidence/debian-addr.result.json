@@ -1,0 +1,25 @@
+AT=2026-12-27T21:24:31Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ip",
+    "-br",
+    "addr"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ip -br addr|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 1344,
+  "refusal": null,
+  "returned_bytes": 206,
+  "stderr": "",
+  "stdout": "lo               UNKNOWN        127.0.0.1/8 ::1/128 \nenp46s0          UP             192.168.0.15/24 fe80::c665:16ff:fe31:6577/64 \nwlo1             UP             10.42.0.1/24 fe80::b268:e6ff:fe00:cd7d/64 \n",
+  "stdout_digest": "blake3:a35998c086f5d4596338fa8eef675939ecb8e1c572f27a08dcf0427f974cbdbb",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 206,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "94defcf59c24201a267fa82cda6ad16e8c8cc5ed089012ea81ae1466e062f862 signed by 2 distinct keys"
+}

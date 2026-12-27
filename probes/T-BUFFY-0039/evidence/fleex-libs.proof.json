@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/ls -la /usr/lib/x86_64-linux-gnu/libssl.so.3 /usr/lib/x86_64-linux-gnu/libsqlite3.so.0|T-BUFFY-0039@debian",
+  "digest": "1304548bbbc573b622646492246877312015b55d5660846bbc1a3ae833f2bcf2",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "1c969616b30c690b27bc7e46272298e0c84f2080c733ccd4e3e54edee765befac48f79cf3fa5470c570467256c742f4d8ff0e4d0a30aeebec5b6a236aa940300",
+    "23eac5e6b9d51133118f0d0e3fcff58d63b292260e3b710d89a8c3f9749933e016eb49cc9a856f512375faebad2b61d2cfae945b885f771a7bbb52ac5bc77008"
+  ]
+}

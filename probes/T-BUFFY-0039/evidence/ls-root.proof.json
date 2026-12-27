@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /root|T-BUFFY-0039@debian",
+  "digest": "68493ced3247b66e3f8978d0ea47a7bb81f7d72d51d4daeeca16fe3033e9b986",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "cc2dd25aed3c40aecf6b6de311dd18c98ed88f1177cbd42dddda597b130b8b07accf8a87720932e5516a15192ed646a0d0f1a0c4ec49db56189a90b32a5b280f",
+    "6df80e086918a951c1d467d88bbdf4e9a2f852a0425624553a1018574cb7a086beb41fdba55349812c41c8eb8c15e27d31ea0517b9ed63aa1a0a26c0dfcd4908"
+  ]
+}

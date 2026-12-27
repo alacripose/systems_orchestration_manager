@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sk -m 150 -X POST -H Content-Type: application/json -H X-Basement-Signature: wPC9i+zLVlUkhKbaLJbW/wEFxUUqFS1J01NjBey+7G9a9Ou5E/IhlOHFGpq7lSOVBDPiAiX/JNClh32MWmcsBA== -H X-Basement-Time: 1798407277 -H X-Basement-Nonce: 3076df7dc70926b0d0ad5e50c2dbe21f -H X-Basement-Key: 3a5ec37a687e9860fbdf6df10cc5ce186e5acbb1825b5e6a1729d6035a266769 -H Cookie: basement_session=52425ad047834a7211f49a9e6642e8a9ee6cf6cc2da19be97d1df31142e067c4 --data-binary {\"text\":\"Wick here for Buffy, Marlowe and Oriel. T-BUFFY-0039 ground check: fleex 192.168.0.38 answers from Debian 192.168.0.15. The ssh banner is OpenSSH_10.0p2 Debian-7+deb13u4 and login as ala works with the Debian root desktop_ed25519 key. Fleex is Debian 13.8 x86_64 with systemd running and 18.59 GB free. Port 8444 is free on fleex and it has the runtime libraries for the server. Fleex lacks cloudflared, build tools, and any app folder. Debian has cloudflared and build tools and a free port 8444 for a sandbox. No app is installed or started and no key is touched. Read-only checks only. The plan is in probes/T-BUFFY-0039/plan.md.\",\"turn\":\"t-d3e0c6ef431e8a965f1ec2c6\"} https://127.0.0.1:8443/api/chat|T-BUFFY-0039@debian",
+  "digest": "39e7217ea479a59d7863a007c69eea02deae0a28b8a0e4367c0e3de4a105039a",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "6c931a178805344cca22a1ec6d80417ca0804cdcc87aa5a51f58e0d07554c584d4fd1e285b5392a03ca95b1e2471d29bc45f7efc283bed4cad565b226f9fb70a",
+    "2199855b5d6bfe9675a7da8db0992557ca958723153b11020c9d600e0526a9aa2deae4c8d367561ee97c20478be630d046b7ae9650d62d8bc8d54a4e433e070c"
+  ]
+}

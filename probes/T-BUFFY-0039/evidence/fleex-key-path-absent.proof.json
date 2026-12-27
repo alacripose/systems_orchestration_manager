@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/ls -ld /srv/external-family-chat/secret/tokenrouter.key|T-BUFFY-0039@debian",
+  "digest": "608eb7e0a5635a9762e95c98174786a3701f063d4ac5f7a18e04a46616114335",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "db6e03e98bb4c7237eea06bd48e7a645e3a1ce734f26c2621fa04c015bb3ffdb3674eeb25ca46e3dcfe5ad43b4821babff3178b3e9626a58b73d9977d1eae808",
+    "6b81d6e2f99c22101aaab80157b766215c72127f74114355cef4360cd5236acb49cfa53b4eb8ff9f239d98e00f46495bbebdcc58a6065ad0e32ad2f5c7b8cb0c"
+  ]
+}

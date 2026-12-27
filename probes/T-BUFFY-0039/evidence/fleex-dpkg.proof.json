@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/dpkg-query -W libssl-dev libsqlite3-dev build-essential g++ cloudflared apache2|T-BUFFY-0039@debian",
+  "digest": "73204082b52b795ddb6a8afc7cd1da75ae27525585118e0cb03f5a98a116f425",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "0f5377af7320d0dab88cf01d698a561c23b07c1fbdedf7bb348c612f1c61616ef2c7ab1ccef54c0ecf1c14e9baee95f861658bf546bb9f5e5103ddf47e3a9307",
+    "ef6186e315bc42396fed428227d876d2dde49cf2e2044f49b269be5b6d20258e51d5a4fd5d4696e3183d09a91f25601b18e4f99d35759ee0a87477646f169d07"
+  ]
+}

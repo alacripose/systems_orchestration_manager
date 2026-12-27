@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /home/alacrity/.ssh|T-BUFFY-0039@debian",
+  "digest": "12e391f8e3159871a64fa02b36508378314a27cacac9483d4a35378a2a80b990",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "388d79e82a8b4da1df948e30e0dc238ac2fc39f63d8b5d6d21e8a622a97fe6f8477f243afadd33ec517e0341eeb8a34337d4e025bdb28e2a4abfe53888f18101",
+    "69381b7d59bdbea8030f29e551b7c2e8f2d4bac7753634ddff2bf6be6ac4b94a064c5cb88b6870b04374050af307323b2ec4f052ad5b50255a049ce66a2d1903"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/which apt-get dpkg ip getent|T-BUFFY-0039@debian",
+  "digest": "c7f64362ad66e1ab69b7d8189aaca504d1c0de82b33d49041967cc6900c61887",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "032982b4dd3b61da0f52fde2a13895789050e27d812d7857eed82337e1106be305b8938019a446d0a62e2c0778b2878fdf51eab2b7d06a0057cac3b890342309",
+    "711d6788d1e3d7dc9b9ebefb2134ca2da6338bc09a24caf62054daf6b623ac8e12e67dd785d22b4a00c6efb54a1d78a33f5832612e93d7907b4c19e631206b0a"
+  ]
+}

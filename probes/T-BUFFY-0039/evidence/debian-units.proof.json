@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl list-units *basement* --no-pager --plain|T-BUFFY-0039@debian",
+  "digest": "fa4c424ca4e00c7d72083fc432e56beb568e9e40b88661da60f6715bb5919c71",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "5f06a902ab0eb28ce134e40de8cf0d94efb23d3bad365abccdae274526b0f6af2c02de60b08d70880d1c0fb406a9478fbdc0bc9c69b26cbb82008f4e4f09da0c",
+    "1e4acd85ff83e4ed52d1f72347f11a0c1402827b50b4dbf029d666d800ebd7f6da489d1f7d47bc91eebc6c9f55cc201184ecfb650b6d5bc3954e60a3a4b8540c"
+  ]
+}
