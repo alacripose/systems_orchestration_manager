@@ -5,15 +5,30 @@
   "issue": "alacripose/systems_orchestration_manager#182",
   "starting_evidence": {
     "debian_utc": "2026-12-27T08:32:52Z",
-    "load": ["8.06", "10.64", "12.05"],
+    "load": [
+      "8.06",
+      "10.64",
+      "12.05"
+    ],
     "mem_available_kb": 1838240,
     "mem_total_kb": 5983268,
     "swap_free_kb": 1980,
     "swap_total_kb": 717992,
     "root_used_percent": 80,
     "root_free_bytes": 8406261760,
-    "services": ["popit-basement-chat", "minecraft-26.4", "basement-partner", "basement-name", "popit-basement-chat-tunnel"],
-    "tick_query": {"exit": 0, "average_ms": 4.6, "p99_ms": 9.8, "target_tick_rate": 20.0},
+    "services": [
+      "popit-basement-chat",
+      "minecraft-26.4",
+      "basement-partner",
+      "basement-name",
+      "popit-basement-chat-tunnel"
+    ],
+    "tick_query": {
+      "exit": 0,
+      "average_ms": 4.6,
+      "p99_ms": 9.8,
+      "target_tick_rate": 20
+    },
     "incident": [
       "08:09 to 08:10 Minecraft ran 56 seconds behind with load over 12",
       "08:10:46 to 08:11:24 Marlowe killed stray chat probe processes",
@@ -21,6 +36,61 @@
       "08:34:40 health row 27207, /health 200, turns running 94, done 250, failed 308, assignments blocked 17, pending steps 9"
     ]
   },
-  "watch_list": ["PWA state", "database is locked", "503 nonce-store-busy", "checkpoint: busy", "a reader held the WAL", "stale tool children", "cloudflared state", "tick lag", "load"],
-  "open_questions": ["what process or service drives one-minute load over 8", "how high load links to the chat incident"]
+  "watch_list": [
+    "PWA state",
+    "database is locked",
+    "503 nonce-store-busy",
+    "checkpoint: busy",
+    "a reader held the WAL",
+    "stale tool children",
+    "cloudflared state",
+    "tick lag",
+    "load"
+  ],
+  "open_questions": [
+    "what process or service drives one-minute load over 8",
+    "how high load links to the chat incident"
+  ],
+  "cause_probe": {
+    "probe1": {
+      "load": [
+        10.71,
+        10.1,
+        8.52
+      ],
+      "top_cpu": [
+        "python3 pid 396902 16.8% 22.5% mem",
+        "java pid 1238 13.9% 29.4% mem"
+      ],
+      "gradle": "timeout 1500 ./gradlew test --offline --no-daemon --console=plain pid 399096",
+      "java_tree": [
+        "wrapper pid 399098",
+        "worker pid 400646 6.3%",
+        "Gradle Test Executor 1 pid 410103"
+      ],
+      "log_tail": "admission refused (429) repeated"
+    },
+    "probe2": {
+      "load": [
+        10.72,
+        10.23,
+        8.62
+      ],
+      "mem_available_kb": 2202020,
+      "mem_total_kb": 5983268,
+      "python_gone": true
+    },
+    "lead": "Gradle test tree under /var/minecraft/ensouled-26.4/port with timeout 1500 and Java workers; load near 10.7",
+    "status": "strong lead, cause not proven without idle sample and process accounting"
+  },
+  "collector_sample": {
+    "utc": "2026-12-27T09:24:02Z",
+    "load1": 9.23,
+    "mem_available_kb": 1211452,
+    "swap_free_kb": 232,
+    "root_used_percent": 80,
+    "tick_ms": 4.5,
+    "services_all_active": true,
+    "pwa_log_bad": true
+  }
 }
