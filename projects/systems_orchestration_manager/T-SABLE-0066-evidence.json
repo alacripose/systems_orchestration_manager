@@ -4,14 +4,24 @@
   "register": "tickets/T-SABLE-0066.md",
   "samples": {
     "debian_utc": "2026-12-27T08:32:52Z",
-    "load": ["8.06", "10.64", "12.05"],
+    "load": [
+      "8.06",
+      "10.64",
+      "12.05"
+    ],
     "mem_available_kb": 1838240,
     "mem_total_kb": 5983268,
     "swap_free_kb": 1980,
     "swap_total_kb": 717992,
     "root_used_percent": 80,
     "root_free_bytes": 8406261760,
-    "services": ["popit-basement-chat", "minecraft-26.4", "basement-partner", "basement-name", "popit-basement-chat-tunnel"],
+    "services": [
+      "popit-basement-chat",
+      "minecraft-26.4",
+      "basement-partner",
+      "basement-name",
+      "popit-basement-chat-tunnel"
+    ],
     "windows_utc": "2026-12-27T08:31:09Z",
     "windows_cpu_percent": 9.52,
     "windows_mem_available_bytes": 6617137152,
@@ -35,7 +45,13 @@
     "free_after": "about 1.7 GB",
     "worktree_add": "held on sable/perf-monitor at 22e90bfa44cffa519f066e8e0ffb2cbe8f4982c1",
     "free_after_checkout": "about 500 MB",
-    "left_alone": "lives/sable/legacy-record"
+    "left_alone": "lives/sable/legacy-record",
+    "legacy_check": "69 tracked files absent, 0 modified or extra files",
+    "legacy_removed": {
+      "files": 4654,
+      "listing_digest": "blake3:f70a22fc8e1abef03e4b5b0af11e52f4bbc1931d9e531bbb2a9e6a1eac8ec5b2"
+    },
+    "free_after_legacy": "about 980 MB"
   },
   "incident": [
     "08:09 to 08:10 Minecraft ran 56 seconds behind with load over 12",
@@ -46,8 +62,23 @@
   "gate_refusal": {
     "first_commit": "git-commit-failed",
     "findings": 58,
-    "rules": ["no-dash", "paragraph-budget", "number-unsourced", "passive-voice", "sentence-budget"]
+    "rules": [
+      "no-dash",
+      "paragraph-budget",
+      "number-unsourced",
+      "passive-voice",
+      "sentence-budget"
+    ]
   },
-  "open_items": ["cadence code not run", "alert code not run", "free space target at least 1.5 GB before JSONL run"],
-  "next_ticket": "T-SABLE-0067 issue 182 opened 2026-12-27T08:59:50Z"
+  "open_items": [
+    "cadence code not run",
+    "alert code not run",
+    "free space target at least 1.5 GB before JSONL run"
+  ],
+  "next_ticket": "T-SABLE-0067 issue 182 opened 2026-12-27T08:59:50Z",
+  "commons_refusal": {
+    "attempts": 3,
+    "code": "curl exit 143",
+    "last_row": 28035
+  }
 }
