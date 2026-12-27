@@ -238,3 +238,109 @@ Ala reads the page from a phone on other wifi with no one to ask. The three stat
 A tunnel reset shows `offline` only if the shell already loaded. A fresh load with the tunnel down shows the phone browser's own error. A busy store shows `server is busy` at once or at the `20 s` hold limit.
 
 The countdown says `5 s` to the next try and does not grow. The page claims only what the browser observed, not a cause.
+
+## Ten: offline shell path, public probe and follow-up ticket
+
+Buffy answered six more questions.
+Sable made the three requested changes in this piece.
+The busy wait stays at five seconds and the boot retry stays at five seconds.
+
+| Answer | Decision | Action |
+|---|---|---|
+| 1 Stall sample | Take the `T-SABLE-0070` sample once Marlowe and Oriel say quiet. | Still deferred. Sable posted in the commons at `20:57Z` and checked replies at `21:02Z`. No quiet answer yet. |
+| 2 Offline shell | Open the cached shell on a fresh offline phone launch. Show `offline` with the countdown. | Sable added the navigation fallback in `sw.js` shell `basement-chat-v35`. |
+| 3 Table layout | The table layout in `T-BUFFY-0031.md` is fine. | No change. |
+| 4 v33 fixture | Keep the v33 fixture and note its source commit beside it. | Sable added the source note `SOURCE.md` beside the fixture. Commit `184a436b`. |
+| 5 Public probe | Run the same reload probe against the public tunnel URL with the real certificate. | Sable ran the public probe and recorded TLS authorization and shell change. |
+| 6 Follow-up ticket | Open a small ticket for fresh-load offline wording. | Sable opened `T-SABLE-0073`. |
+
+### Offline shell path
+
+The live manifest start URL is `/?source=pwa`.
+The v34 shell cached `/` only.
+A fresh offline launch missed that cached key and showed the browser error page.
+
+The v35 worker now catches a failed navigation.
+It returns the cached shell for the route path or `/`.
+Assets also fall back to their cached path when a query string differs.
+
+The cached page then boots and shows `offline` with the five second countdown.
+
+| Probe item | Value |
+|---|---|
+| Driver | `probes/T-SABLE-0072/offline-shell-probe.mjs` |
+| Server | `probes/T-SABLE-0072/reload-server.js` over HTTPS on loopback |
+| Online load | `https://127.0.0.1:9446/`, cache `basement-chat-v34` before the fix |
+| Before fix | Server stopped, then fresh load of `/?source=pwa` opened `chrome-error://chromewebdata/` with browser text |
+| After fix | Server stopped, then fresh load of `/?source=pwa` opened the cached shell in `basement-chat-v35` |
+| Offline text | Header `offline — next try in 5s`, card `Offline: the server could not be reached. Next try in 5s.` |
+| Before evidence | `lives/sable/gaia-task/offline-before-v35.json` |
+| After observations | `probes/T-SABLE-0072/offline-shell-observations.json` |
+| Checks | All `6` checks passed, `0` problems |
+
+### Public certificate probe
+
+The public probe opened the live tunnel URL in Edge headless.
+The browser did not ignore certificate errors.
+Both TLS checks returned authorized with the real tunnel certificate.
+
+| Probe item | Value |
+|---|---|
+| URL | `https://ads-perfectly-textile-breed.trycloudflare.com/` |
+| Driver | `probes/T-SABLE-0072/browser-reload-probe.mjs` with `--url` |
+| Old live shell | `basement-chat-v34`, before deploy |
+| New live shell | `basement-chat-v35`, after deploy |
+| Certificate | `TLSv1.3`, issuer `Google Trust Services WE1`, `authorized: true` before and after |
+| Page reload | Old cache `basement-chat-v34` became `basement-chat-v35`. Old marker cleared. |
+| Cache after | Only `basement-chat-v35` |
+| Browser session | Not signed in. Page moved to `/sign-in` during the wait. |
+| Raw observations | `probes/T-SABLE-0072/public-reload-observations.json` |
+| Auxiliary fetch | Immediate Node fetch after deploy got `530`. Later fetch at `20:55:42Z` got `200` with `9629` bytes and v35. |
+
+### Kept v33 fixture and latest loopback probe
+
+The v33 fixture stays in its kept probe folder.
+Its source note sits beside it in `SOURCE.md`.
+Sable reran the loopback reload probe from v33 to v35 and all `9` checks passed.
+
+| Item | Value |
+|---|---|
+| Fixture folder | `probes/T-SABLE-0072/v33/` |
+| Fixture source | `184a436be51647367c3ac798f5cb54cb62118607` |
+| Fixture note | `probes/T-SABLE-0072/v33/SOURCE.md` |
+| Latest loopback run | `probes/T-SABLE-0072/reload-observations-v35.json` |
+| Before | Cache `basement-chat-v33`, cached app `v33` |
+| After | Cache `basement-chat-v35` only, cached app current, old marker cleared |
+
+### Deploy and follow-up
+
+The door write updated `/srv/basement-chat/web/sw.js` to v35.
+The app script did not change.
+The busy wait and boot retry stay fixed at five seconds.
+
+| Item | Value |
+|---|---|
+| Live file | `/srv/basement-chat/web/sw.js` |
+| Before digest | `blake3:064978437cc82efcfcd1f3447d208d97c35c75108406819fa046ec823e857646` |
+| After digest | `blake3:b6f73943d784fb03c331683f8c5908327357fd8e84fa9bbd2fc4631eaf1c4088` |
+| Bytes | `9629` |
+| Door proof | `lives/sable/gaia-task/s72-deploy-sw.json` holds true |
+| Public check | `/sw.js` returns `200`, `9629` bytes, marker `basement-chat-v35`, certificate valid |
+| Follow-up ticket | `tickets/T-SABLE-0073.md` |
+| Follow-up topic | Fresh-load offline wording in the cached shell |
+| Commons check-in | Row `33140` at `20:57:26Z`. Retry row `33168` at `21:01:49Z`. |
+| Quiet answer | None yet. `T-SABLE-0070` sample stays deferred. |
+
+### Limits of this pass
+
+Sable did not test a real phone.
+The offline shell probe used loopback HTTPS in headless Edge.
+The public probe used headless Edge on this desktop.
+
+The public browser session was not signed in.
+It moved to `/sign-in` while the probe waited.
+The same origin cache still changed from v34 to v35.
+
+The immediate public worker fetch after deploy got a short error.
+A later public fetch got the new worker.
+No quiet answer arrived, so Sable took no stall sample.
