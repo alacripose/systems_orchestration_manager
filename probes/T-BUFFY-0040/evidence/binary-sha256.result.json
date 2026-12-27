@@ -1,0 +1,24 @@
+AT=2026-12-27T22:12:58Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/sha256sum",
+    "/srv/external-family-chat-sandbox/app/hearth-posix"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sha256sum /srv/external-family-chat-sandbox/app/hearth-posix|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 342,
+  "refusal": null,
+  "returned_bytes": 117,
+  "stderr": "",
+  "stdout": "409f97332b8f75a618c64be0c1ce3e4ad19d4ed29032cc070b9f0cf8210c117f  /srv/external-family-chat-sandbox/app/hearth-posix\n",
+  "stdout_digest": "blake3:f237e38c78384ee90f64cc9c57055d0f5367fd7284d32c7dde4f60e478ee07c3",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 117,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "a32bd4f0b4a9255c0d6fd93c233030604cef5f3f725902d9b41db8e224d25af1 signed by 2 distinct keys"
+}

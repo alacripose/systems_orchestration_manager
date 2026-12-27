@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/df -B1 /|T-BUFFY-0040@debian",
+  "digest": "b509ce710c0366ed9fe48aa249aaf250faacce4823ba45bd81ffb3ff63465fbd",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "aa92ee48625eab80205b4cb8eeb2304c14fd4aaf1870135e420b48bb24a9c903e5f82a07cd8db61f2f8676fd4086c52ad2c3a8f3e1a68d8c1c99bb8166b77d06",
+    "a4747d3c77a9084692dc06b3dd4dc8a013d03247aa72cd86acf6b2ade2cb3337fe966cd8976b71becb1afbcd0b93c1e0f4d077f526d2f03ea494010b8b7f0406"
+  ]
+}

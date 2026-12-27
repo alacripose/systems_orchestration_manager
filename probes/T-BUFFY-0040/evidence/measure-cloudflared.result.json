@@ -1,0 +1,24 @@
+AT=2026-12-27T21:52:45Z EXIT=0
+{
+  "argv": [
+    "/usr/local/bin/cloudflared",
+    "--version"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/local/bin/cloudflared --version|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 20654,
+  "refusal": null,
+  "returned_bytes": 59,
+  "stderr": "",
+  "stdout": "cloudflared version 2026.11.2 (built 2026-11-23-13:03 UTC)\n",
+  "stdout_digest": "blake3:8b784bac97574e409b17417adcfa383d519495f7dd7b5d369b658191f71efd11",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 59,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "97f61bb1579d211ad2836722af031bddffe8113fdf24d6e47be2362a183ff870 signed by 2 distinct keys"
+}

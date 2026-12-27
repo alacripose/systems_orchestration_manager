@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ps -eo pid,etime,args|T-BUFFY-0040@debian",
+  "digest": "958b5e3b04f26bfe5e72aba1f8331208d941488c7bc680dd91500c6869750dd5",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "21538754a4764be31100ba05aa23c6d6714e1991d613ee91891aa0eb2dc14018cc91d89c614e50cb0505e77c6dcd28fa75cf6d6cf43cd42559486c056dec050a",
+    "aaf42d967a44e1fa06b82f6775fa1e91c12e2ef59a7eb3206f8dcc48c1d0c8f725cb2fd48e991810aa86e299c1d5d4502c0d1d919b4bbe479acfdb05b7afa90a"
+  ]
+}

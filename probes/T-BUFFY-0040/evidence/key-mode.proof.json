@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0600 /srv/external-family-chat-sandbox/data/hearth-key.pem|T-BUFFY-0040@debian",
+  "digest": "516009ac3c6f0e5b13b6a63052d299c2f4f0b5b9bd568677fc14faf915d7dfe7",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "da82d818191d2cda232e110f7595c8163939ddd92f3281de3679afc066a448245287b034ea64b1b9d6e98532b4506c04e20b27d4d0593d154546094ce2a59302",
+    "2cce454a1019bf51cf84ed95871901ac5bb3ceb77ba0244a77a543ea2a64563c5203dff8515be2f428d8f5db5a2932e1157e8e01555c4f3383bbfdad6044fe0b"
+  ]
+}

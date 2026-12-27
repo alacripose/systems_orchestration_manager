@@ -1,0 +1,12 @@
+{
+  "claim": "debian-write|192.168.0.15|/srv/external-family-chat-sandbox/web/pages/reset.html|blake3:91ea5c06a119bdfb04ac4c19f0cb7b60d6322884d5bdc6e1816c9b2f0dd936d8|1056|T-BUFFY-0040@debian",
+  "digest": "785d7e84a6f8b91b59cebbdcd24b2c7a1cc7adf388ad753fc007bcc273c40a03",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "5474cd7bcbbfdc9d6f1fae67c0ad9d1c4f9c9729ad528731b26d3182d488d383a204ccc8a64836f16cb2a7ba995c49eea5cbe3997b73992055bf8a55fcc7d80e",
+    "2d7a10a4f5543fbb0c29729609372193ae243d8e597200d88f9024bcf3ebf36f13848358c283a7300f04600efbebee2e25b0806c6deebb5c481049591d62e104"
+  ]
+}

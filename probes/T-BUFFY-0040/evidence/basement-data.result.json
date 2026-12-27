@@ -1,0 +1,25 @@
+AT=2026-12-27T21:53:27Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-la",
+    "/srv/basement-chat/data"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /srv/basement-chat/data|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 406,
+  "refusal": null,
+  "returned_bytes": 3588,
+  "stderr": "",
+  "stdout": "total 91440\ndrwx------ 12 root root     4096 Dec 27 14:53 .\ndrwxr-xr-x 20 root root     4096 Dec 27 14:08 ..\n-rw-r--r--  1 root root     3269 Dec 27 03:49 .oriel-bucket.txt\n-rw-r--r--  1 root root      748 Dec 27 03:57 .oriel-commitlat.txt\n-rw-r--r--  1 root root     1465 Dec 27 03:51 .oriel-commitrate.txt\n-rw-r--r--  1 root root     8735 Dec 27 03:50 .oriel-nonce-code.txt\n-rw-r--r--  1 root root     5054 Dec 27 03:51 .oriel-nonce-code2.txt\n-rw-r--r--  1 root root     1671 Dec 27 03:50 .oriel-writers.txt\n-rw-r--r--  1 root root     1668 Dec 27 03:58 .oriel-writers2.txt\n-rw-r--r--  1 root root      377 Dec 17 17:19 ala-contract.md\ndrwxr-xr-x  2 root root     4096 Dec 21 04:32 backup\ndrwxr-xr-x  2 root root     4096 Dec 21 04:32 backups\n-rw-r--r--  1 root root     2457 Dec 15 14:26 basement-chat-cert.pem\n-rwxrwxrwx  1 root root     1208 Dec  8 01:04 basement-chat-cert.pem.prev-2026-12-15\n-rw-r--r--  1 root root       41 Dec 15 14:18 basement-chat-cert.pem.srl\n-rw-r--r--  1 root root     2457 Dec 15 14:26 basement-chat-chain.pem\n-rw-------  1 root root     1704 Dec 15 14:18 basement-chat-key.pem\n-rw-------  1 root root     1704 Dec  8 00:23 basement-chat-key.pem.prev-2026-12-15\n-rw-------  1 root root      119 Dec  9 00:21 basement-chat-signing-key.pem\n-rw-r--r--  1 root root      113 Dec 27 14:12 basement-chat-signing-public.pem\n-rw-r--r--  1 root root        0 Dec 11 06:02 basement-chat.db\n-rw-r--r--  1 root root      837 Dec 15 14:26 basement-chat.der\n-rw-r--r--  1 root root        0 Dec 13 16:22 basement-chat.sqlite3\n-rw-r--r--  1 root root        0 Dec 13 16:25 basement.db\n-rw-------  1 root root      119 Dec 18 14:56 bridge-private-key.pem\n-rw-r--r--  1 root root      113 Dec 18 14:59 bridge-public-key.pem\n-rw-r--r--  1 root root 85897216 Dec 27 14:51 chat.db\n-rw-r--r--  1 root root    32768 Dec 27 14:51 chat.db-shm\n-rw-r--r--  1 root root   482072 Dec 27 14:50 chat.db-wal\n-rw-r--r--  1 root root      974 Dec  8 03:19 chat.jsonl.imported\n-rw-r--r--  1 root root        0 Dec 13 01:00 chat.sqlite\n-rw-r--r--  1 root root       81 Dec 27 14:36 civilian.voice.json\n-rw-r--r--  1 root root       10 Dec  8 11:38 code-proof.txt\ndrwxr-xr-x  2 root root     4096 Dec 16 23:07 collisions\ndrwxr-xr-x  2 root root     4096 Dec 22 06:12 declarations\ndrwxr-xr-x  3 root root     4096 Dec  8 14:28 documents\n-rwxrwxrwx  1 root root       72 Dec  8 01:18 identity.blake3\ndrwxr-xr-x  3 root root     4096 Dec  8 13:32 incoming\n-rw-r--r--  1 root root      285 Dec 15 14:15 leaf.ext\n-rw-------  1 root root       54 Dec 22 06:24 partner-oriel-credentials.txt\n-rw-r--r--  1 root root      368 Dec  8 01:20 probe-8444.log\n-rw-r--r--  1 root root        1 Dec  8 01:19 probe-8444.pid\n-rw-r--r--  1 root root      369 Dec  8 01:20 probe-8445.log\n-rw-r--r--  1 root root    11861 Dec 19 16:24 probe-h.json\n-rw-r--r--  1 root root      104 Dec 19 16:27 probe-page.out\ndrwxr-xr-x  2 root root     4096 Dec 27 03:59 probes\ndrwxr-xr-x  2 root root     4096 Dec 15 14:18 reissue\ndrwxr-xr-x  2 root root     4096 Dec 16 18:30 routines\n-rw-r--r--  1 root root  6916962 Dec 27 14:51 service.log\n-rw-r--r--  1 root root        0 Dec 16 21:23 store.sqlite\n-rw-r--r--  1 root root        0 Dec  8 12:45 store.sqlite3\n-rw-r--r--  1 root root       11 Dec  8 11:16 tool-edit-proof.txt\n-rw-r--r--  1 root root      576 Dec 27 14:53 tunnel-url.json\n-rw-r--r--  1 root root       54 Dec 27 14:53 tunnel-url.txt\n-rw-r--r--  1 root root      258 Dec 27 14:53 tunnel-watchdog.json\n-rw-r--r--  1 root root    77176 Dec 27 14:48 tunnel.log\ndrwxr-xr-x  2 root root     4096 Dec  8 21:09 vision\n",
+  "stdout_digest": "blake3:b5acc9daa88c7376f41267f8df718a499af1424d666e9dcde2156eb40d26d670",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 3588,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "99e06a6590681c4ae5f04675c1e4169826661932b3eb5c66deb6d1ebfadb6173 signed by 2 distinct keys"
+}
