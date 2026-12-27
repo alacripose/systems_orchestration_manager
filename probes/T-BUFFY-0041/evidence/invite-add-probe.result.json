@@ -1,0 +1,27 @@
+AT=2026-12-27T22:57:41Z EXIT=0
+{
+  "argv": [
+    "/srv/external-family-chat-sandbox/app/hearth-posix",
+    "--data",
+    "/srv/external-family-chat-sandbox/data",
+    "--invite-add",
+    "invite-probe"
+  ],
+  "claim": "debian-run|192.168.0.15|/srv/external-family-chat-sandbox/app/hearth-posix --data /srv/external-family-chat-sandbox/data --invite-add invite-probe|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2971,
+  "refusal": null,
+  "returned_bytes": 260,
+  "stderr": "",
+  "stdout": "{\"held\":true,\"name\":\"invite-probe\",\"created_at\":\"2026-12-27T22:57:44Z\",\"expires_at\":\"2026-12-30T22:57:44Z\",\"hours\":72,\"single_use\":true,\"token\":\"OwOQXPMtW9dsLB1yNvID01rKtHzp6pGXJLQ7lVjTuvA\",\"path\":\"/sign-up?invite=OwOQXPMtW9dsLB1yNvID01rKtHzp6pGXJLQ7lVjTuvA\"}\n",
+  "stdout_digest": "blake3:aff673789004cb2ddf4d1b89ea00ba8e7b0d24531ad3e64510e7d509ed1de730",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 260,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "cf85e3aae2c38bd6e19440fd8216ca47295de4b4b640c7785699564e62184ee6 signed by 2 distinct keys"
+}

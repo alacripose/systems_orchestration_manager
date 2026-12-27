@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl is-active basement-chat.service basement-chat-tunnel.service|T-BUFFY-0041@debian",
+  "digest": "14747306817c842d559452d9c3d61c0fc05fedd6af653786d4973d68d389bb00",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "558d3172c5dcd1640c937c23ffbb43a3528803d3059073f06185494b7d347c9cf3d18a57a96fb78cf5dbbc2843dc7f1ac2cb1732130388a936d89b5e0b864a0b",
+    "944f363083d30dfe68d14a4f1fae3738a3f168bfca67943a34148df3d4c62972c310a0ff5ff4c401574275c33ffabf119b89d90b6436a0a79f2a86079d8ff80b"
+  ]
+}

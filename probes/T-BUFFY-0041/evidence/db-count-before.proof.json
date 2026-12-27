@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/external-family-chat-sandbox/data/chat.db SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'hearth_probe_account',COUNT(*) FROM accounts WHERE username='hearth-probe' UNION ALL SELECT 'sessions',COUNT(*) FROM desk_sessions UNION ALL SELECT 'tables_invites',COUNT(*) FROM sqlite_master WHERE type='table' AND name='invites';|T-BUFFY-0041@debian",
+  "digest": "c629afdfb76b38757e02f2b8c1c713d42ddddd5d9e06af4ce38627a0a0fc5097",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "da1da9f3ec06fb9a25d4f6db57d350608628177c80d7175b07418f9e9a60ca2ec8a0d1180d2fcc89efe1ea6c8df606e2f62c3f43acc7cc5315c2517afea77b06",
+    "323b6bf4626b28eb799ecefad380f671e13e1a0f194c7c2972ab746c767374b534acf1edfc7e53a9426fbadfb5f07d7f8180831529c6069840e00a32e68e940e"
+  ]
+}

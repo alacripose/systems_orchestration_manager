@@ -1,0 +1,26 @@
+AT=2026-12-27T23:03:04Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/sqlite3",
+    "-readonly",
+    "/srv/external-family-chat-sandbox/data/chat.db",
+    "SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'invite_race_accounts',COUNT(*) FROM accounts WHERE username='invite-race' UNION ALL SELECT 'invite_race_row',used_at<>'' FROM invites WHERE name='invite-race';"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/external-family-chat-sandbox/data/chat.db SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'invite_race_accounts',COUNT(*) FROM accounts WHERE username='invite-race' UNION ALL SELECT 'invite_race_row',used_at<>'' FROM invites WHERE name='invite-race';|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 960,
+  "refusal": null,
+  "returned_bytes": 52,
+  "stderr": "",
+  "stdout": "accounts|2\ninvite_race_accounts|1\ninvite_race_row|1\n",
+  "stdout_digest": "blake3:5697c2164f76b8e434be890b2ebc9a56eee4d0f6683d11ed1f1bcf0c8045413a",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 52,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "27477bdf4ba98074f800c3c53612e98008d86d555ea162d3afd90aa12c1045d1 signed by 2 distinct keys"
+}

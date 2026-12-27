@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 20 /srv/external-family-chat-sandbox/logs/service.log|T-BUFFY-0041@debian",
+  "digest": "45d0246fb8877633c658f8fe84d698ade05b13824c84cabdf10696d81a69f12b",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "bd7ff94f01b6a589084d19bfc9efbd722c4c9a73e2dec9b5f3ee6204e0875b7f3a0af6c40ac2e99f523e4d73041f2ca231456ccf4cfca016ef17abd29229dd06",
+    "c3c1322cc2a48cb0523337a72a175fdedeea56275bfdfd6f3c60aae869553d54829a53d69c9657c9dda25d714a8c08db4b2e349df9b43eed7b55ae80b86eb906"
+  ]
+}

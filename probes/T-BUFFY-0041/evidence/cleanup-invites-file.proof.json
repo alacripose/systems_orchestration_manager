@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/truncate -s 0 /srv/external-family-chat-sandbox/data/invites.txt|T-BUFFY-0041@debian",
+  "digest": "653aa07db5bb688f2ca7dafc7fedbdd07e14d304e1563215715d38a79dd02554",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "14110561ac7d93ac3c6df5c319cb145dc880e91a33771066e271d7169da8bdefd4ed968896652697a622f9cc427e3bbdcacbad337228a2d6073020909c06ca0e",
+    "a7715a433670cd9dd8eb5a100dd915740963b9e8df4e40e898e2e61f458beb56528db062713731cb62beb2a006ad8a06b85bf842207d0af116c922d53a53570d"
+  ]
+}

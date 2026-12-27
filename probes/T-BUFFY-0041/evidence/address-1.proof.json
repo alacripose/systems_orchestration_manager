@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /srv/external-family-chat-sandbox/data/public-address.txt|T-BUFFY-0041@debian",
+  "digest": "893fc4894fcda2626d7ca9cc33a4faee878c831a4e243c7d021090aa9ba52020",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "0ba1bc9ba245df1513d38617fa6d27ca0a81b58c5aa86e769fdd851d953315cb01c1677f7608948e8099ba1d50ac056600fd75653cde86ca761d99cc5f8a8004",
+    "8acf3ee273870785dd83a978008f5e4fbc18668fd76d6ae9f9440398ef4259ba143b08b3dc6081e37398d492f0f0b1fc9a667e0c1aeecbf4912c6f90ff8c8000"
+  ]
+}

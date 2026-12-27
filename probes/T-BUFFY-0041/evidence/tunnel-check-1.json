@@ -1,0 +1,108 @@
+{
+  "base": "https://ltd-pathology-villa-qld.trycloudflare.com",
+  "at": "2026-12-27T23:02:07Z",
+  "checks": [
+    {
+      "name": "home",
+      "status": 200,
+      "ms": 261,
+      "content_type": "text/html; charset=utf-8",
+      "content_length": "",
+      "transfer_encoding": "chunked",
+      "connection": "keep-alive",
+      "set_cookie": "",
+      "location": "",
+      "body_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Hearth</title>\n</head>\n<body>\n<main>\n<h1>Hearth</h1>\n<p>A family chat sandbox. Accounts are invite only.</p>\n<p><a href=\"/sign-up\">Create an invited account</a></p>\n<p><a href=\"/sign-in\">Sign in</a></p>\n<p>Health: <a href=\"/health\">/health</a></p>\n</main>\n</body>\n</html>\n"
+    },
+    {
+      "name": "sign-up-prefill",
+      "status": 200,
+      "ms": 177,
+      "content_type": "text/html; charset=utf-8",
+      "content_length": "",
+      "transfer_encoding": "chunked",
+      "connection": "keep-alive",
+      "set_cookie": "",
+      "location": "",
+      "body_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Sign up - Hearth</title>\n</head>\n<body>\n<main>\n<h1>Hearth sign up</h1>\n<p>Paste your invite code. Then pick a name and password.</p>\n<p id=\"error\" hidden></p>\n<p id=\"notice\" hidden></p>\n<form method=\"post\" action=\"/sign-up\" autocomplete=\"off\">\n<label for=\"invite\">Invite code</label>\n<input id=\"invite\" name=\"invite\" type=\"text\" required maxlength=\"200\" value=\"OwOQXPMtW9dsLB1yNvID01rKtHzp6pGXJLQ7lVjTuvA\">\n<label for=\"username\">Name</label>\n<input id=\"username\" name=\"username\" type=\"text\" required maxlength=\"32\" value=\"\">\n<label for=\"password\">Password (10 o",
+      "token_prefilled": true,
+      "relative_form_action": true,
+      "absolute_host_absent": true
+    },
+    {
+      "name": "sign-up-no-invite",
+      "status": 403,
+      "ms": 1032,
+      "content_type": "text/html; charset=utf-8",
+      "content_length": "",
+      "transfer_encoding": "chunked",
+      "connection": "keep-alive",
+      "set_cookie": "",
+      "location": "",
+      "body_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Sign up - Hearth</title>\n</head>\n<body>\n<main>\n<h1>Hearth sign up</h1>\n<p>Paste your invite code. Then pick a name and password.</p>\n<p id=\"error\">invite-required: peach is not invited.</p>\n<p id=\"notice\" hidden></p>\n<form method=\"post\" action=\"/sign-up\" autocomplete=\"off\">\n<label for=\"invite\">Invite code</label>\n<input id=\"invite\" name=\"invite\" type=\"text\" required maxlength=\"200\" value=\"\">\n<label for=\"username\">Name</label>\n<input id=\"username\" name=\"username\" type=\"text\" required maxlength=\"32\" value=\"\">\n<label for=\"password\">Password (10 or more chara"
+    },
+    {
+      "name": "sign-up-with-invite",
+      "status": 303,
+      "ms": 914,
+      "content_type": "text/plain; charset=utf-8",
+      "content_length": "0",
+      "transfer_encoding": "",
+      "connection": "keep-alive",
+      "set_cookie": "hearth_session,hearth_pending_key",
+      "location": "/",
+      "body_excerpt": ""
+    },
+    {
+      "name": "sign-up-replay",
+      "status": 403,
+      "ms": 334,
+      "content_type": "text/html; charset=utf-8",
+      "content_length": "",
+      "transfer_encoding": "chunked",
+      "connection": "keep-alive",
+      "set_cookie": "",
+      "location": "",
+      "body_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Sign up - Hearth</title>\n</head>\n<body>\n<main>\n<h1>Hearth sign up</h1>\n<p>Paste your invite code. Then pick a name and password.</p>\n<p id=\"error\">invite-used: invite-probe invite has already been used.</p>\n<p id=\"notice\" hidden></p>\n<form method=\"post\" action=\"/sign-up\" autocomplete=\"off\">\n<label for=\"invite\">Invite code</label>\n<input id=\"invite\" name=\"invite\" type=\"text\" required maxlength=\"200\" value=\"OwOQXPMtW9dsLB1yNvID01rKtHzp6pGXJLQ7lVjTuvA\">\n<label for=\"username\">Name</label>\n<input id=\"username\" name=\"username\" type=\"text\" required maxlength=\"32"
+    },
+    {
+      "name": "session-key",
+      "status": 200,
+      "ms": 500,
+      "content_type": "application/json; charset=utf-8",
+      "content_length": "116",
+      "transfer_encoding": "",
+      "connection": "keep-alive",
+      "set_cookie": "",
+      "location": "",
+      "body_excerpt": "{\"registered\":true,\"pending\":false,\"fingerprint\":\"eef482e705c8d151d790279bf5813dda068cb5eec2efef42859fdc8ec06bcbb7\"}"
+    },
+    {
+      "name": "api-chat",
+      "status": 503,
+      "ms": 898,
+      "content_type": "application/json; charset=utf-8",
+      "content_length": "156",
+      "transfer_encoding": "",
+      "connection": "keep-alive",
+      "set_cookie": "",
+      "location": "",
+      "body_excerpt": "{\"refused\":\"model-key-absent\",\"detail\":\"no key at /srv/external-family-chat-sandbox/secret/tokenrouter.key; write the TokenRouter key there and send again\"}",
+      "sse_content_type": false,
+      "chunked_transfer": false
+    },
+    {
+      "name": "health",
+      "status": 200,
+      "ms": 404,
+      "content_type": "application/json; charset=utf-8",
+      "content_length": "584",
+      "transfer_encoding": "",
+      "connection": "keep-alive",
+      "set_cookie": "",
+      "location": "",
+      "body_excerpt": "{\"held\":true,\"schema\":\"hearth.identity/1\",\"name\":\"hearth\",\"transport\":\"openssl-tls\",\"provider\":\"tokenrouter\",\"model\":\"deepseek/deepseek-v4.1-flash-1017-free\",\"key\":false,\"refusal\":\"tokenrouter-refused\",\"detail\":\"no TokenRouter key at /srv/external-family-chat-sandbox/secret/tokenrouter.key\",\"chats\":1,\"agent\":\"hearth:e0aea4047eb648e2\",\"contract_sha256\":\"absent\",\"contract_bytes\":0,\"tools\":[\"sh\",\"read_file\",\"write_file\",\"desktop\",\"list_dir\",\"edit_file\",\"deploy\"],\"turns\":{\"running\":0},\"desktop_link\":\"up\",\"assignments\":{\"worker\":\"running\",\"ticks\":114,\"ops_done\":0,\"pending_steps\":0}}"
+    }
+  ],
+  "session_cookie_present": true
+}

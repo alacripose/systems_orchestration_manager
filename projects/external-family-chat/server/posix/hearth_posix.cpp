@@ -1398,8 +1398,10 @@ static bool store_init() {
              " failed_attempts INTEGER NOT NULL DEFAULT 0, locked_until TEXT NOT NULL DEFAULT '',"
              " created_at TEXT NOT NULL, last_login_at TEXT NOT NULL DEFAULT '',"
              " signing_key TEXT NOT NULL DEFAULT '');"
-             "CREATE TABLE IF NOT EXISTS reset_tokens(token_hash TEXT PRIMARY KEY, account_id INTEGER NOT NULL,"
-             " created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT NOT NULL DEFAULT '');"
+                           "CREATE TABLE IF NOT EXISTS invites(token_hash TEXT PRIMARY KEY, name TEXT NOT NULL COLLATE NOCASE,"
+              " created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT NOT NULL DEFAULT '');"
+              "CREATE TABLE IF NOT EXISTS reset_tokens(token_hash TEXT PRIMARY KEY, account_id INTEGER NOT NULL,"
+              " created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT NOT NULL DEFAULT '');"
              "CREATE TABLE IF NOT EXISTS desk_codes(code_hash TEXT PRIMARY KEY, caller TEXT NOT NULL,"
              " created_at TEXT NOT NULL, expires_at TEXT NOT NULL, used_at TEXT);"
                            "CREATE TABLE IF NOT EXISTS desk_sessions(token_hash TEXT PRIMARY KEY, caller TEXT NOT NULL,"
@@ -1971,6 +1973,94 @@ static int issue_reset(const std::string& username) {
         return 1;
     }
     printf("reset token for %s (valid 15 minutes, works once):\n%s\n", account.username.c_str(), token.c_str());
+    return 0;
+}
+
+static std::string lower_copy(std::string value) {
+    std::transform(value.begin(), value.end(), value.begin(),
+                   [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+    return value;
+}
+
+// Invites store only the SHA-256 of a 32-byte random token. The token prints once at add time and
+// the database keeps no copy, so a list can name a person and an expiry but never recover a code.
+static int issue_invite(const std::string& raw_name) {
+    const std::string name = trim(raw_name);
+    if (!username_ok(name)) {
+        printf("{\"held\":false,\"refusal\":\"invite-name-invalid\",\"detail\":\"name needs 3 to 32 letters, numbers, dots, dashes or underscores\"}\n");
+        return 1;
+    }
+    if (!store_init()) {
+        printf("{\"held\":false,\"refusal\":\"store-unavailable\",\"detail\":\"%s\"}\n", json_escape(db_path()).c_str());
+        return 1;
+    }
+    unsigned char raw[32] = {0};
+    if (RAND_bytes(raw, sizeof(raw)) != 1) {
+        printf("{\"held\":false,\"refusal\":\"random-absent\"}\n");
+        return 1;
+    }
+    std::string token = base64_encode(std::string(reinterpret_cast<char*>(raw), sizeof(raw)));
+    std::replace(token.begin(), token.end(), '+', '-');
+    std::replace(token.begin(), token.end(), '/', '_');
+    while (!token.empty() && token.back() == '=') token.pop_back();
+    const std::string hash = sha256_hex(token);
+    const std::string at = utc_iso(), expires = utc_iso_offset(72 * 3600);
+    sqlite3* db = db_open();
+    if (!db) {
+        printf("{\"held\":false,\"refusal\":\"store-unavailable\"}\n");
+        return 1;
+    }
+    sqlite3_stmt* q = nullptr;
+    bool held = false;
+    if (sqlite3_prepare_v2(db, "INSERT INTO invites(token_hash, name, created_at, expires_at, used_at)"
+                               " VALUES(?,?,?,?,'')", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, hash.c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(q, 2, name.c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(q, 3, at.c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(q, 4, expires.c_str(), -1, SQLITE_TRANSIENT);
+        held = sqlite3_step(q) == SQLITE_DONE;
+        sqlite3_finalize(q);
+    }
+    sqlite3_close(db);
+    if (!held) {
+        printf("{\"held\":false,\"refusal\":\"invite-unwritable\"}\n");
+        return 1;
+    }
+    printf("{\"held\":true,\"name\":\"%s\",\"created_at\":\"%s\",\"expires_at\":\"%s\",\"hours\":72,"
+           "\"single_use\":true,\"token\":\"%s\",\"path\":\"/sign-up?invite=%s\"}\n",
+           json_escape(name).c_str(), at.c_str(), expires.c_str(), token.c_str(), token.c_str());
+    return 0;
+}
+
+static int list_invites() {
+    if (!store_init()) {
+        printf("{\"held\":false,\"refusal\":\"store-unavailable\",\"detail\":\"%s\"}\n", json_escape(db_path()).c_str());
+        return 1;
+    }
+    sqlite3* db = db_open();
+    if (!db) {
+        printf("{\"held\":false,\"refusal\":\"store-unavailable\"}\n");
+        return 1;
+    }
+    const std::string now = utc_iso();
+    std::string body = "{\"held\":true,\"now\":\"" + now + "\",\"invites\":[";
+    bool first = true;
+    sqlite3_stmt* q = nullptr;
+    if (sqlite3_prepare_v2(db, "SELECT name, created_at, expires_at FROM invites"
+                               " WHERE used_at='' AND expires_at > ? ORDER BY expires_at", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, now.c_str(), -1, SQLITE_TRANSIENT);
+        while (sqlite3_step(q) == SQLITE_ROW) {
+            if (!first) body += ",";
+            first = false;
+            body += "{\"name\":\"" + json_escape(column_text(q, 0)) + "\",\"created_at\":\"" +
+                    json_escape(column_text(q, 1)) + "\",\"expires_at\":\"" +
+                    json_escape(column_text(q, 2)) + "\"}";
+        }
+        sqlite3_finalize(q);
+    }
+    sqlite3_close(db);
+    body += "]}";
+    printf("%s\n", body.c_str());
     return 0;
 }
 
@@ -3882,7 +3972,7 @@ static std::string replace_token(std::string text, const std::string& token, con
 }
 
 static std::string auth_fill(std::string page, const std::string& error, const std::string& notice,
-                             const std::string& username) {
+                             const std::string& username, const std::string& invite = std::string()) {
     // The longer token first: `{{error}}` is a prefix of `{{error_hidden}}`, and replacing it first would leave a
     // broken attribute on the page.
     page = replace_token(page, "{{error_hidden}}", error.empty() ? " hidden" : "");
@@ -3890,11 +3980,13 @@ static std::string auth_fill(std::string page, const std::string& error, const s
     page = replace_token(page, "{{notice_hidden}}", notice.empty() ? " hidden" : "");
     page = replace_token(page, "{{notice}}", path_escape(notice));
     page = replace_token(page, "{{username}}", path_escape(username));
+    page = replace_token(page, "{{invite}}", path_escape(invite));
     return page;
 }
 
 static Reply auth_view(const std::string& name, int status, const std::string& error = std::string(),
-                       const std::string& notice = std::string(), const std::string& username = std::string()) {
+                       const std::string& notice = std::string(), const std::string& username = std::string(),
+                       const std::string& invite = std::string()) {
     std::string page;
     if (!web_page(name, page)) {
         Reply reply;
@@ -3904,7 +3996,7 @@ static Reply auth_view(const std::string& name, int status, const std::string& e
         reply.no_store = true;
         return reply;
     }
-    return auth_reply(auth_fill(page, error, notice, username), status);
+    return auth_reply(auth_fill(page, error, notice, username, invite), status);
 }
 
 static Reply signin_page(const Request& request, const std::string& error, int status,
@@ -3913,9 +4005,8 @@ static Reply signin_page(const Request& request, const std::string& error, int s
     return auth_view("sign-in.html", status, error, notice, username);
 }
 
-static Reply signup_page(const std::string& error, int status) {
-    // Registration is open: any person may choose a username and a password of their own and get an account.
-    return auth_view("sign-up.html", status, error);
+static Reply signup_page(const std::string& error, int status, const std::string& invite = std::string()) {
+    return auth_view("sign-up.html", status, error, "", "", invite);
 }
 
 static Reply reset_page(const std::string& error, int status, const std::string& username) {
@@ -4001,26 +4092,6 @@ static Reply handle_signin_form(const Request& request) {
     return redirect_to("/", session_cookie(token) + pending_cookie_clear());
 }
 
-static bool invite_allowed(const std::string& username) {
-    std::string text;
-    if (!read_file(g_data + "/invites.txt", text)) return false;
-    auto lower = [](std::string value) {
-        std::transform(value.begin(), value.end(), value.begin(),
-                       [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-        return value;
-    };
-    const std::string wanted = lower(username);
-    size_t at = 0;
-    while (at <= text.size()) {
-        const size_t end = text.find('\n', at);
-        const std::string line = lower(trim(text.substr(at, end == std::string::npos ? std::string::npos : end - at)));
-        if (!line.empty() && line == wanted) return true;
-        if (end == std::string::npos) break;
-        at = end + 1;
-    }
-    return false;
-}
-
 static Reply handle_signup_form(const Request& request) {
     sqlite3* db = db_open();
     if (!db) return auth_view("sign-up.html", 503, "The account store is not available.");
@@ -4031,6 +4102,7 @@ static Reply handle_signup_form(const Request& request) {
     const std::string username = trim(form_field(request.body, "username"));
     const std::string password = form_field(request.body, "password");
     const std::string confirm = form_field(request.body, "confirm");
+    const std::string invite = trim(form_field(request.body, "invite"));
     std::string problem;
     if (!username_ok(username)) problem = "Use 3 to 32 letters, numbers, dots, dashes or underscores.";
     else if (password.size() < 10 || password.size() > 200) problem = "The password must have 10 to 200 characters.";
@@ -4038,21 +4110,63 @@ static Reply handle_signup_form(const Request& request) {
     if (!problem.empty()) {
         sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         sqlite3_close(db);
-        return signup_page(problem, 400);
+        return signup_page(problem, 400, invite);
     }
-    if (!invite_allowed(username)) {
+    const std::string now = utc_iso();
+    const std::string invite_hash = sha256_hex(invite);
+    std::string invited_name, used_at, expires_at;
+    bool have_invite = false;
+    sqlite3_stmt* q = nullptr;
+    if (!invite.empty() && sqlite3_prepare_v2(db, "SELECT name, used_at, expires_at FROM invites WHERE token_hash = ?",
+                                             -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, invite_hash.c_str(), -1, SQLITE_TRANSIENT);
+        if (sqlite3_step(q) == SQLITE_ROW) {
+            invited_name = column_text(q, 0);
+            used_at = column_text(q, 1);
+            expires_at = column_text(q, 2);
+            have_invite = true;
+        }
+        sqlite3_finalize(q);
+    }
+    if (!have_invite || lower_copy(invited_name) != lower_copy(username)) {
         sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         sqlite3_close(db);
         refuse_record("signup-invite-required", "/sign-up");
-        return signup_page("invite-required: " + username + " is not invited.", 403);
+        return signup_page("invite-required: " + username + " is not invited.", 403, invite);
+    }
+    if (!used_at.empty()) {
+        sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
+        sqlite3_close(db);
+        refuse_record("signup-invite-used", "/sign-up");
+        return signup_page("invite-used: " + username + " invite has already been used.", 403, invite);
+    }
+    if (expires_at <= now) {
+        sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
+        sqlite3_close(db);
+        refuse_record("signup-invite-expired", "/sign-up");
+        return signup_page("invite-expired: " + username + " invite has expired.", 403, invite);
+    }
+    bool claimed = false;
+    if (sqlite3_prepare_v2(db, "UPDATE invites SET used_at = ? WHERE token_hash = ?"
+                               " AND used_at = '' AND expires_at > ?", -1, &q, nullptr) == SQLITE_OK) {
+        sqlite3_bind_text(q, 1, now.c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(q, 2, invite_hash.c_str(), -1, SQLITE_TRANSIENT);
+        sqlite3_bind_text(q, 3, now.c_str(), -1, SQLITE_TRANSIENT);
+        claimed = sqlite3_step(q) == SQLITE_DONE && sqlite3_changes(db) == 1;
+        sqlite3_finalize(q);
+    }
+    if (!claimed) {
+        sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
+        sqlite3_close(db);
+        refuse_record("signup-invite-required", "/sign-up");
+        return signup_page("invite-required: " + username + " is not invited.", 403, invite);
     }
     const std::string hash = password_hash(password);
     if (hash.empty()) {
         sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         sqlite3_close(db);
-        return auth_view("sign-up.html", 503, "The password could not be hashed.");
+        return auth_view("sign-up.html", 503, "The password could not be hashed.", "", "", invite);
     }
-    sqlite3_stmt* q = nullptr;
     bool inserted = false;
     if (sqlite3_prepare_v2(db, "INSERT INTO accounts(username, password_hash, role, status, failed_attempts,"
                                " locked_until, created_at, last_login_at)"
@@ -4067,7 +4181,7 @@ static Reply handle_signup_form(const Request& request) {
     if (!inserted) {
         sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         sqlite3_close(db);
-        return signup_page("That username is taken. Choose another.", 409);
+        return signup_page("That username is taken. Choose another.", 409, invite);
     }
     const long long account_id = sqlite3_last_insert_rowid(db);
     std::string token, expires;
@@ -4078,7 +4192,7 @@ static Reply handle_signup_form(const Request& request) {
     if (!held) {
         sqlite3_exec(db, "ROLLBACK", nullptr, nullptr, nullptr);
         sqlite3_close(db);
-        return auth_view("sign-up.html", 503, "The session could not be stored.");
+        return auth_view("sign-up.html", 503, "The session could not be stored.", "", "", invite);
     }
     sqlite3_exec(db, "COMMIT", nullptr, nullptr, nullptr);
     sqlite3_close(db);
@@ -5011,7 +5125,9 @@ static Reply route(const Request& request) {
                                ? "Password reset. Sign in with the new password." : "");
     }
     if (request.method == "POST" && request.path == "/sign-in") return handle_signin_form(request);
-    if (request.method == "GET" && request.path == "/sign-up") return signup_page("", 200);
+    if (request.method == "GET" && request.path == "/sign-up") {
+        return signup_page("", 200, query_value(request.query, "invite"));
+    }
     if (request.method == "POST" && request.path == "/sign-up") return handle_signup_form(request);
     if (request.method == "GET" && request.path == "/reset") return reset_page("", 200, "");
     if (request.method == "POST" && request.path == "/reset") return handle_reset_form(request);
@@ -5914,7 +6030,8 @@ static int listen_on(const std::string& host, int port, std::string& error) {
 int main(int argc, char** argv) {
     std::string host = "127.0.0.1";
     int port = 8443;
-    std::string root, reset_user, hash_file;
+    std::string root, reset_user, hash_file, invite_add;
+    bool invite_list = false;
     for (int i = 1; i < argc; ++i) {
         std::string argument = argv[i];
         if (argument == "--host" && i + 1 < argc) host = argv[++i];
@@ -5927,6 +6044,8 @@ int main(int argc, char** argv) {
         else if (argument == "--selftest") g_selftest = true;
         else if (argument == "--hash" && i + 1 < argc) hash_file = argv[++i];
         else if (argument == "--issue-reset" && i + 1 < argc) reset_user = argv[++i];
+        else if (argument == "--invite-add" && i + 1 < argc) invite_add = argv[++i];
+        else if (argument == "--invite-list") invite_list = true;
         else {
             printf("usage: hearth-posix [--host <ipv4>] [--port <n>] "
                    "[--web <dir>] [--data <dir>] [--secret <dir>] [--origin <url>]\n");
@@ -5950,6 +6069,20 @@ int main(int argc, char** argv) {
             return 2;
         }
         return issue_reset(reset_user);
+    }
+    if (!invite_add.empty()) {
+        if (g_data.empty()) {
+            printf("usage: hearth-posix --data <dir> --invite-add <name>\n");
+            return 2;
+        }
+        return issue_invite(invite_add);
+    }
+    if (invite_list) {
+        if (g_data.empty()) {
+            printf("usage: hearth-posix --data <dir> --invite-list\n");
+            return 2;
+        }
+        return list_invites();
     }
     if (g_data.empty() || g_web.empty() || g_secret.empty()) {
         printf("usage: hearth-posix --web <dir> --data <dir> --secret <dir> ...\n");

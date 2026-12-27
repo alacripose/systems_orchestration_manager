@@ -1,0 +1,25 @@
+AT=2026-12-27T22:56:10Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/chmod",
+    "0644",
+    "/etc/systemd/system/hearth-sandbox.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0644 /etc/systemd/system/hearth-sandbox.service|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 221,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "74cb215b9160503cedc24fd642e4e9b5f5c85fbb745d15f24382a769c2a7e8da signed by 2 distinct keys"
+}

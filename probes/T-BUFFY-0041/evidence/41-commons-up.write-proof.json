@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\external-family-chat\\deploy\\hearth-commons-up.mjs|blake3:140426036b2cf9be74cd8b75479dd223653bcb00437b7a722702a5cf31026908|T-BUFFY-0041 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "9b98d75b6a1bd2c970715830975203046c75fb4d465fdac733d2e3e3ce8523f1",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "66c23d599f9f3679657f8d9266a3ad66af7ee5e2f5f561eed3e3812432928ed0f77c06b149377f720e36168d5f5c6dcca01edcf6414a536426d0a2c23325570f",
+    "f9c69b9ba29712f1f31adc836b6c5dbd701130134d52955809848ff7b5e941cf8704a756d3f9616f589db652a89e16c57437fd83e179ef4c2bb235571fc6220b"
+  ]
+}
