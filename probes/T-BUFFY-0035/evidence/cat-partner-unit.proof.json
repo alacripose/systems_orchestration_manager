@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/cat /etc/systemd/system/basement-partner.service|T-BUFFY-0035@debian",
+  "digest": "c5f8296f64dd4507ab0746b1da226af1524671dafe0bcc3f4313cce5dff83638",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "c1a8846b97e26305ef6f82024002752f0154fe9daff1ded3af25092c35457c3e06b39e91eb5f0365b8b005a6295714532f4d511a23ab4dfffbb2577c6b92d705",
+    "4daa23fac9c6027605823c703e246d3a2746f29aabf7730fe53a0771cc7cf29460d249b5333ad29d55a02f80e74cf1b723e94b8b1e110bd955772c14b9ee070c"
+  ]
+}

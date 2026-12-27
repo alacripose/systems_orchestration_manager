@@ -1,0 +1,26 @@
+AT=2026-12-27T16:55:23Z EXIT=0
+{
+  "argv": [
+    "/bin/ls",
+    "-la",
+    "/opt",
+    "/usr/local/bin"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /opt /usr/local/bin|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 661,
+  "refusal": null,
+  "returned_bytes": 940,
+  "stderr": "",
+  "stdout": "/opt:\ntotal 32\ndrwxr-xr-x  8 root         root         4096 Nov 30 03:01 .\ndrwxr-xr-x 18 root         root         4096 Dec 17 18:05 ..\ndrwxr-xr-x 13 root         root         4096 Nov  7 16:19 cua-driver\ndrwxr-xr-x  5 root         root         4096 Nov  4 16:03 drill-venv\ndrwxr-xr-x  3 root         root         4096 Nov 29 14:24 ge\ndrwxr-xr-x  4 root         root         4096 Nov 29 14:19 proton\ndrwxr-xr-x 15 secure-shell secure-shell 4096 Dec 26 20:27 secure-shell\ndrwxr-xr-x  3 root         root         4096 Nov 28 20:09 secure-shell-game\n\n/usr/local/bin:\ntotal 83232\ndrwxr-xr-x  2 root root     4096 Dec 12 12:48 .\ndrwxr-xr-x 11 root root     4096 Nov  6 08:50 ..\n-rwxr-xr-x  1 root root     4914 Dec 12 22:28 basement-desk\n-rwxr-xr-x  1 root root 40334417 Nov 29 13:16 cloudflared\n-rwxr-xr-x  1 root root 44872336 Nov 20 20:27 ollama\nlrwxrwxrwx  1 root root       35 Nov 30 03:22 popit-call -> /home/alacrity/popit-driver/call.sh\n",
+  "stdout_digest": "blake3:a0c2456cb3e8c188389d49495bff20a7a62e3c85fa8be7269b0cfc51632ad2bb",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 940,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "a82000fd5a20ba9d3aea3952d3f4677f5c41f234c9cfc7e101ae555c11341d01 signed by 2 distinct keys"
+}

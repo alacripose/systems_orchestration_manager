@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/cat /etc/systemd/system/popit-basement-chat.service|T-BUFFY-0035@debian",
+  "digest": "ce1f8663186b2f3d0e00a16bbde6faca08fe4ba8e2a27203168221494f3172a5",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "b062ae4a85ccfb4b692223b08f07e60cf006161c42e983deafd8a5b0b1756636b44eaf3a8c42e1222eb233b39a84b7f313a2b53773ecdb0064209097a51a1106",
+    "ea13a3e5f15be83fcb1b8a58c353347c236f6922d3b3b2188ef0e3a7b846ac79c6196b7dd568e56abe51d33f42396d757bfaf5e5f7a6da5db3bc072de9996b0b"
+  ]
+}

@@ -1,0 +1,26 @@
+AT=2026-12-27T16:59:22Z EXIT=0
+{
+  "argv": [
+    "/bin/ls",
+    "-la",
+    "/run",
+    "/run/popit-desktop-link"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /run /run/popit-desktop-link|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 239,
+  "refusal": null,
+  "returned_bytes": 2519,
+  "stderr": "",
+  "stdout": "-rw-r--r--  1 root root   3 Dec 26 19:37 /run/popit-desktop-link\n\n/run:\ntotal 24\ndrwxr-xr-x 28 root    root     820 Dec 27 09:59 .\ndrwxr-xr-x 18 root    root    4096 Dec 17 18:05 ..\ndrwxr-xr-x  4 root    root     120 Dec 26 19:37 NetworkManager\ndrwxr-xr-x  2 avahi   avahi     80 Dec 26 19:37 avahi-daemon\ndrwx------  2 _chrony _chrony   80 Dec 27 09:45 chrony\ndrwxr-xr-x  2 root    root      40 Dec 26 19:37 chrony-dhcp\ndrwxr-xr-x  2 root    root      80 Dec 26 19:37 console-setup\ndrwxr-xr-x  6 root    root     120 Dec 26 19:52 credentials\ndrwxr-xr-x  2 root    root      60 Dec 26 19:37 dbus\nprw-------  1 root    root       0 Dec 26 19:37 dmeventd-client\nprw-------  1 root    root       0 Dec 26 19:37 dmeventd-server\n-rw-r--r--  1 root    root      26 Dec 26 19:38 f-backup-priority.done\n-rw-r--r--  1 root    root       0 Dec 26 19:37 f-backup.lock\ndrwxr-xr-x  2 root    root     160 Dec 26 19:37 fsck\nprw-------  1 root    root       0 Dec 26 19:37 initctl\ndrwx------  2 root    root      80 Dec 26 19:37 initramfs\ndrwxrwxrwt  4 root    root     160 Dec 26 19:37 lock\ndrwxr-xr-x  3 root    root      60 Dec 26 19:37 log\ndrwx------  5 root    root     140 Dec 26 19:39 lvm\ndrwxr-xr-x  2 mongodb mongodb   40 Dec 26 19:37 mongodb\n-rw-r--r--  1 root    root     101 Dec 27 09:59 motd.dynamic\ndrwxr-xr-x  2 root    root     100 Dec 26 19:38 mount\n-rw-r--r--  1 root    root       5 Dec 26 19:37 nm-dnsmasq-wlo1.pid\ndrwxr-xr-x  2 nvpd    nvpd      80 Dec 26 19:37 nvidia-persistenced\nsrwxrwxrwx  1 root    root       0 Dec 26 19:38 nvidia-xdriver-3d14e49a\n-rw-r--r--  1 root    root       3 Dec 26 19:37 popit-desktop-link\ndrwxr-xr-x  2 root    root      40 Dec 26 19:37 sendsigs.omit.d\ndrwxr-xr-x  2 root    root      40 Dec 26 19:37 setrans\nlrwxrwxrwx  1 root    root       8 Dec 26 19:37 shm -> /dev/shm\ndrwxr-xr-x  2 root    root      60 Dec 26 19:37 ssh-unix-local\ndrwxr-xr-x  2 root    root      40 Dec 26 19:37 sshd\n-rw-r--r--  1 root    root       4 Dec 26 19:37 sshd.pid\ndrwx--x--x  2 root    root      40 Dec 26 19:37 sudo\n-rw-r--r--  1 root    root       0 Dec 26 19:45 system-backup.done\n-rw-r--r--  1 root    root       0 Dec 26 19:38 system-backup.lock\ndrwxr-xr-x 21 root    root     560 Dec 27 04:47 systemd\ndrwxr-xr-x  3 root    root     120 Dec 26 20:23 thermal-monitor\ndrwxr-xr-x  2 root    root      60 Dec 26 19:37 tmpfiles.d\ndrwxr-xr-x  8 root    root     200 Dec 26 21:32 udev\ndrwxr-xr-x  4 root    root      80 Dec 26 19:37 user\ndrwxr-x---  2 root    netdev    60 Dec 26 19:37 wpa_supplicant\n",
+  "stdout_digest": "blake3:84d40ce1ab77291a8fcf8baf28dd780cd6a4c3e036549d380199746f250f069d",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 2519,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "02b15ab7388e938a5a6dd5050d997e6ffd342e8a8ab114d6c20127683d71ff52 signed by 2 distinct keys"
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -q -p 2222 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -i /root/.ssh/desktop_ed25519 root@127.0.0.1 /mnt/c/Windows/System32/cmd.exe /c where gh|T-BUFFY-0035@debian",
+  "digest": "7b3ee821f7cfbfc3bc28430cdfac9c71951cd891344ba3fb80423042b659065a",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "51f81fd1aa12889706b9937bdd01290cda26c84bcea4f2a11548ba8a0549f88767312a22191acbfdf55c5d24b7d87c6fdc19ab7f3bdf43d424b3bb118f269e0c",
+    "e885508cd5933fbbf6e02ff051d56d693af2583b89acc711bbcdd4d98b07fe2d90c9d267cfcde7878f7d47e8d0d6b67f1e3908a6c6f85fa56eec6d6aae213803"
+  ]
+}

@@ -1,0 +1,24 @@
+AT=2026-12-27T16:54:46Z EXIT=0
+{
+  "argv": [
+    "/bin/cat",
+    "/etc/systemd/system/popit-basement-chat-tunnel.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/cat /etc/systemd/system/popit-basement-chat-tunnel.service|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 13358,
+  "refusal": null,
+  "returned_bytes": 537,
+  "stderr": "",
+  "stdout": "[Unit]\nDescription=Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443)\nAfter=network-online.target popit-basement-chat.service\nWants=network-online.target\nStartLimitIntervalSec=0\n\n[Service]\nType=simple\nExecStart=/usr/local/bin/cloudflared tunnel --no-autoupdate --url https://localhost:8443 --no-tls-verify\nRestart=always\nRestartSec=3\nStandardOutput=append:/srv/basement-chat/data/tunnel.log\nStandardError=append:/srv/basement-chat/data/tunnel.log\nNoNewPrivileges=yes\nPrivateTmp=yes\n\n[Install]\nWantedBy=multi-user.target",
+  "stdout_digest": "blake3:a7418fd23059469cdca3e951450acc8e4f2efe9bffcfd5c835152501b613974b",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 537,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "b6e09ed8a6f850b67d266aaaf0a2c267f88475863fa3768f0565b7f57dd44d20 signed by 2 distinct keys"
+}

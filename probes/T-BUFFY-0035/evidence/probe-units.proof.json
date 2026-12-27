@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/systemctl list-units --type=service --state=running --no-pager|T-BUFFY-0035@debian",
+  "digest": "c733a13b3a7452e79aceafe8f42581c44092228f6cde497fbb00387acbad9e59",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "447b7a04cd2adbeef1d052f7e018836c20d6aeb232965e6546da89d6533765ea7a999ff4a1f8f40ac87ae4a4884716048bf9a7cb1585ff2caae18abc2fddce04",
+    "e1e3ab8c3ab7d16385b91213885a7864e00985e60182c7597a0658c162bce71433d0fa03bf0c091d76c2f1b1682b0adb890b03df352fbb453afd898d65cc1306"
+  ]
+}

@@ -1,0 +1,25 @@
+AT=2026-12-27T17:09:02Z EXIT=0
+{
+  "argv": [
+    "/bin/ls",
+    "-la",
+    "/root/.ssh"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /root/.ssh|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 4848,
+  "refusal": null,
+  "returned_bytes": 388,
+  "stderr": "",
+  "stdout": "total 28\ndrwx------  2 root root 4096 Dec 13 18:29 .\ndrwx------ 22 root root 4096 Dec 22 01:42 ..\n-rw-------  1 root root  207 Dec 13 18:13 authorized_keys\n-rw-------  1 root root  411 Dec  8 04:41 desktop_ed25519\n-rw-r--r--  1 root root   97 Dec  8 04:41 desktop_ed25519.pub\n-rw-------  1 root root 1262 Dec 19 08:47 known_hosts\n-rw-r--r--  1 root root  142 Dec 13 18:13 known_hosts.old\n",
+  "stdout_digest": "blake3:e5ea6dea9e19866a7ad4e7c7d8d8079d2b075210fd85f8d53202dfba03a48f07",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 388,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "ee2c13b986870d7b5fa99d93a3f7027b39d8e858a4a52eb8c1967c89fb3ae224 signed by 2 distinct keys"
+}
