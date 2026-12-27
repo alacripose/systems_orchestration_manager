@@ -97,22 +97,23 @@ fn bool_field(text: &str, key: &str) -> Option<bool> {
     }
 }
 
-fn io_wait_reading(sample: &str) -> Option<(f64, f64, f64)> {
+fn io_wait_reading(sample: &str) -> Option<(f64, f64, f64, f64)> {
     let load = field(sample, "load1")?;
     let busy = field(sample, "cpu_busy_percent")?;
     let iowait = field(sample, "iowait_percent")?;
-    Some((load, busy, iowait))
+    let seconds = field(sample, "cpu_window_seconds").unwrap_or(0.0);
+    Some((load, busy, iowait, seconds))
 }
 
-fn io_wait_fires(reading: Option<(f64, f64, f64)>) -> bool {
-    matches!(reading, Some((load, busy, iowait)) if load > 8.0 && busy < 10.0 && iowait > 50.0)
+fn io_wait_fires(reading: Option<(f64, f64, f64, f64)>) -> bool {
+    matches!(reading, Some((load, busy, iowait, _)) if load > 8.0 && busy < 10.0 && iowait > 50.0)
 }
 
-fn io_wait_json(reading: Option<(f64, f64, f64)>) -> String {
+fn io_wait_json(reading: Option<(f64, f64, f64, f64)>) -> String {
     match reading {
-        Some((load, busy, iowait)) => format!(
-            "{{\"load1\":{:.2},\"cpu_busy_percent\":{:.2},\"iowait_percent\":{:.2},\"thresholds\":{{\"load_gt\":8.0,\"cpu_busy_lt\":10.0,\"iowait_gt\":50.0}}}}",
-            load, busy, iowait
+        Some((load, busy, iowait, seconds)) => format!(
+            "{{\"load1\":{:.2},\"reading_seconds\":{:.2},\"cpu_busy_percent\":{:.2},\"iowait_percent\":{:.2},\"thresholds\":{{\"load_gt\":8.0,\"cpu_busy_lt\":10.0,\"iowait_gt\":50.0}}}}",
+            load, seconds, busy, iowait
         ),
         None => "null".to_string(),
     }
