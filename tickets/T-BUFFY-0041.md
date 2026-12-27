@@ -210,7 +210,7 @@ up-commons up-service
 | Artifact | Path | Digest or result |
 |---|---|---|
 | Hearth source | `projects/external-family-chat/server/posix/hearth_posix.cpp` | `blake3:8d5a6e0ef962701b6eaee7523f8433fbda4d42b021d6e07692326c5564501991` |
-| Sign-up page | `projects/external-family-chat/web/pages/sign-up.html` | `blake3:58055acb432e12f88d10d4faec2f36b760e8d69e6fbd07f8ef14496e3f3084e0`. gate pass 0 |
+| Sign-up page | `projects/external-family-chat/web/pages/sign-up.html` | `blake3:c358c0a14da9d8edf286560022a559c7befa61d8e24b2731f5e088504536afaa`. gate pass 0 |
 | Sandbox unit | `projects/external-family-chat/deploy/hearth-sandbox.service` | `blake3:08c3a8432eee65a3229ef500078b9e4ecf8a48f1a5aa43ea0200a49bb17499ea` |
 | Commons start script | `projects/external-family-chat/deploy/hearth-commons-up.mjs` | `blake3:140426036b2cf9be74cd8b75479dd223653bcb00437b7a722702a5cf31026908` |
 | Fleex install script | `projects/external-family-chat/deploy/install-fleex.sh` | `blake3:780ca6626ff42837cbf6e407550428397ade1015ec1c49208bb3a0c5aa6553c9` |
@@ -219,7 +219,7 @@ up-commons up-service
 | Built binary | `/srv/external-family-chat-sandbox/app/hearth-posix` | Size 466816 bytes, sha256 `e6dcf49c3ac3cbc4cb6955b09fe972504463d858576f2c8f2d6ecb370e6410c0`, owner `hearth:hearth`, mode 755 |
 | Compile | `g++ -O2 -s -std=c++17 -Wall -o... -lssl -lcrypto -lsqlite3 -pthread` | Exit 0, two existing warnings only |
 | Gate pin | `family_prose_gate.py` / `prose_check.py` | Pin `3de8be73c521526792cc28bd4ebb726b8dbbe13e`, sha256 `9305cb71e64f326e9f2408c72051add028a699e8376060bdd98759ce85101921` |
-| Page copy | `Paste your invite code. Then pick a name and password.` | New `Invite code` field with `{{invite}}` prefill |
+| Page copy | `Invite required. Use your invited name and password.` | Buffy's kept copy. New `Invite code` field with `{{invite}}` prefill |
 
 Wick ran the prose writer on the page, README and ticket. The page writer returned no change. The README and ticket gates finished with zero findings after Wick shortened sentences.
 
