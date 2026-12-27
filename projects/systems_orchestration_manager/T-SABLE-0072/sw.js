@@ -60,8 +60,10 @@
 // the seconds to the next try, and rechecks a busy server sooner after a failed check.
 // v34: old shells are forced off harder. Every shell file is fetched with a cache reload, every other cache is
 // deleted, and open windows are reloaded onto the new page script. The busy wait stays at five seconds.
-// The shell string changes so a window holding v33 drops the cached app.js.
-const SHELL = 'basement-chat-v34';
+// v35: a fresh offline navigation, including the installed start URL /?source=pwa, falls back to the cached
+// shell instead of the browser error page. The page then shows offline with its five second countdown.
+// The shell string changes so a window holding v34 drops the cached app.js.
+const SHELL = 'basement-chat-v35';
 const FILES = [
   '/',
   '/routines',
@@ -121,17 +123,41 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+function cachedShell(url) {
+  const key = url.pathname === '/' || url.pathname === '/index.html' ? '/' : url.pathname;
+  return caches.match(key).then(function (hit) {
+    return hit || caches.match('/');
+  });
+}
+
+function cachedFile(request, url) {
+  return caches.match(request).then(function (hit) {
+    return hit || caches.match(url.pathname);
+  });
+}
+
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
   if (url.pathname.startsWith('/api/') || UNCACHED.indexOf(url.pathname) !== -1) return;
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request, { cache: 'no-store' }).then(function (response) {
+        if (!response.ok) throw new Error('navigation unavailable');
+        const copy = response.clone();
+        caches.open(SHELL).then(function (cache) { cache.put(event.request, copy); });
+        return response;
+      }).catch(function () { return cachedShell(url); })
+    );
+    return;
+  }
   event.respondWith(
     fetch(event.request, { cache: 'no-store' }).then(function (response) {
       if (!response.ok) return response;
       const copy = response.clone();
       caches.open(SHELL).then(function (cache) { cache.put(event.request, copy); });
       return response;
-    }).catch(function () { return caches.match(event.request); })
+    }).catch(function () { return cachedFile(event.request, url); })
   );
 });
