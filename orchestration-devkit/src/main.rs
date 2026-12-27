@@ -4096,7 +4096,22 @@ fn main() {
                 eprintln!("usage: devkit-example lifestream --say <text> [--to <name>] --as <roster-key> --ticket <id>");
                 std::process::exit(2);
             }
-            let answer = lifestream::post_lifestream(&say, &to, &who, &ticket);
+            let ticket_id = ticket.split_whitespace().next().unwrap_or("").split('@').next().unwrap_or("");
+            let mirror_text = format!("{say} [{ticket_id}]");
+            let mirrored = commons::post(&mirror_text, &who, &ticket);
+            if mirrored["held"].as_bool() != Some(true) {
+                let refused = serde_json::json!({
+                    "held": false,
+                    "route": "lifestream",
+                    "refusal": "lifestream-commons-row-absent",
+                    "detail": "the conversation message was not posted because the commons row was refused",
+                    "commons": mirrored,
+                });
+                println!("{}", crate::answer_shape::pretty(&refused));
+                std::process::exit(1);
+            }
+            let mut answer = lifestream::post_lifestream(&say, &to, &who, &ticket);
+            answer["commons"] = mirrored;
             println!("{}", crate::answer_shape::pretty(&answer));
             if answer["held"].as_bool() != Some(true) { std::process::exit(1); }
         }

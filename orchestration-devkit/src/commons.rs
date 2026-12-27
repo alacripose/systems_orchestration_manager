@@ -96,6 +96,8 @@ pub const DEFAULT_HOST: &str = "192.168.0.15";
 /// A notice row is current for this many seconds. A stale row is not a row for this turn.
 pub const RECENT_SECS: u64 = 1800;
 
+/// Test knob only. DEVKIT_COMMONS_RECENT_SECS exists only for the stale-window test.
+/// Production uses RECENT_SECS and refuses a row older than 1800 seconds.
 fn recent_secs() -> u64 {
     std::env::var("DEVKIT_COMMONS_RECENT_SECS")
         .ok()
@@ -104,8 +106,8 @@ fn recent_secs() -> u64 {
 }
 
 /// Routes that are not acts on family files and must answer without a commons row.
-pub const EXEMPT: [&str; 17] = [
-    "verify", "selftest", "commons", "collab", "envelope", "keygen", "hash", "language", "drift",
+pub const EXEMPT: [&str; 18] = [
+    "verify", "selftest", "commons", "collab", "lifestream", "envelope", "keygen", "hash", "language", "drift",
     "status", "window", "scan", "judge", "audit", "film", "launcher", "note",
 ];
 
@@ -427,14 +429,18 @@ pub fn post(say: &str, account_dir: &str, ticket: &str) -> Value {
     if ticket.trim().is_empty() || !ticket.contains('@') {
         return refusal("commons-act-not-ticketed", "a message to the commons is an act and needs a ticket naming its project");
     }
-    let text = say.trim();
-    if text.is_empty() {
+    let raw = say.trim();
+    if raw.is_empty() {
         return refusal("commons-text-empty", "a message with no text says nothing");
     }
     let ticket_id = ticket.split_whitespace().next().unwrap_or("").split('@').next().unwrap_or("").to_string();
-    if !text.contains(&ticket_id) {
+    if !raw.contains(&ticket_id) {
         return refusal("commons-row-ticket-absent", format!("the commons row text must name ticket {ticket_id}"));
     }
+    // The door writes the row time. A hand-written time in the caller text cannot replace it.
+    let door_time = timestamp(now_secs());
+    let text = format!("[{door_time}] {raw}");
+    let text = text.as_str();
     let dir = match named_account_dir(account_dir) {
         Ok(dir) => dir,
         Err(detail) => return refusal(if detail.starts_with("commons-account-name-refused") { "commons-account-name-refused" } else { "commons-account-absent" }, detail),
