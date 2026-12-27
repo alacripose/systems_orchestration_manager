@@ -77,8 +77,9 @@
   ],
   "next_ticket": "T-SABLE-0067 issue 182 opened 2026-12-27T08:59:50Z",
   "commons_refusal": {
-    "attempts": 3,
-    "code": "curl exit 143",
-    "last_row": 28035
+    "attempts": 6,
+    "last_code": "HTTP 503 commons-signin-refused",
+    "last_row": 28035,
+    "pause": "retries paused for a few turns"
   }
 }
