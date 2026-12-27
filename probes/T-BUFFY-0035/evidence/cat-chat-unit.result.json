@@ -1,0 +1,24 @@
+AT=2026-12-27T16:58:21Z EXIT=0
+{
+  "argv": [
+    "/bin/cat",
+    "/etc/systemd/system/popit-basement-chat.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/bin/cat /etc/systemd/system/popit-basement-chat.service|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 404,
+  "refusal": null,
+  "returned_bytes": 813,
+  "stderr": "",
+  "stdout": "[Unit]\nDescription=basement-chat (Debian host, OpenSSL) — the working service\nDocumentation=file:///srv/basement-chat/server/posix/basement_chat_posix.cpp\nAfter=network-online.target\nWants=network-online.target\nStartLimitIntervalSec=0\n\n[Service]\nType=simple\nUser=root\nWorkingDirectory=/srv/basement-chat\nEnvironment=HOME=/root\nExecStart=/srv/basement-chat/basement-chat-posix --host 0.0.0.0 --port 8443 --web /srv/basement-chat/web --data /srv/basement-chat/data --secret /srv/basement-chat/secret --contract /srv/basement-chat/contract/civilian-contract.md --origin https://basement.local:8443\nRestart=always\nRestartSec=2\nStandardOutput=append:/srv/basement-chat/data/service.log\nStandardError=append:/srv/basement-chat/data/service.log\nNoNewPrivileges=yes\nPrivateTmp=yes\n\n[Install]\nWantedBy=multi-user.target\n",
+  "stdout_digest": "blake3:21fd02c0bf15d5c70de27f20ad953c711d538874ac69b87129c65e6947b8667d",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 813,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "ce1f8663186b2f3d0e00a16bbde6faca08fe4ba8e2a27203168221494f3172a5 signed by 2 distinct keys"
+}

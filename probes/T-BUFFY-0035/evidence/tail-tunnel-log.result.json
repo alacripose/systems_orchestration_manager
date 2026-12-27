@@ -1,0 +1,26 @@
+AT=2026-12-27T16:55:00Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/tail",
+    "-n",
+    "8",
+    "/srv/basement-chat/data/tunnel.log"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/tail -n 8 /srv/basement-chat/data/tunnel.log|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 640,
+  "refusal": null,
+  "returned_bytes": 1590,
+  "stderr": "",
+  "stdout": "2026-12-27T16:34:34Z ERR  error=\"Incoming request ended abruptly: context canceled\" connIndex=0 event=1 ingressRule=0 originService=https://localhost:8443\n2026-12-27T16:34:34Z ERR Request failed error=\"Incoming request ended abruptly: context canceled\" connIndex=0 dest=https://calculated-connection-ideal-spent.trycloudflare.com/api/history?view=conversation&limit=30 event=0 ip=198.41.192.107 type=http\n2026-12-27T16:35:49Z ERR  error=\"Incoming request ended abruptly: context canceled\" connIndex=0 event=1 ingressRule=0 originService=https://localhost:8443\n2026-12-27T16:35:49Z ERR Request failed error=\"Incoming request ended abruptly: context canceled\" connIndex=0 dest=https://calculated-connection-ideal-spent.trycloudflare.com/api/history?view=conversation&limit=30 event=0 ip=198.41.192.107 type=http\n2026-12-27T16:37:04Z ERR  error=\"Incoming request ended abruptly: context canceled\" connIndex=0 event=1 ingressRule=0 originService=https://localhost:8443\n2026-12-27T16:37:04Z ERR Request failed error=\"Incoming request ended abruptly: context canceled\" connIndex=0 dest=https://calculated-connection-ideal-spent.trycloudflare.com/api/history?view=conversation&limit=30 event=0 ip=198.41.192.107 type=http\n2026-12-27T16:44:10Z ERR  error=\"Incoming request ended abruptly: context canceled\" connIndex=0 event=1 ingressRule=0 originService=https://localhost:8443\n2026-12-27T16:44:10Z ERR Request failed error=\"Incoming request ended abruptly: context canceled\" connIndex=0 dest=https://calculated-connection-ideal-spent.trycloudflare.com/api/chat event=0 ip=198.41.192.107 type=http\n",
+  "stdout_digest": "blake3:d36a499fed84eda6577710f862d484457bc3ce8eacae816260e7a3856f139418",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 1590,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "3e3f3cfa78997a053d21b4751c55c09b4f4a519c40ecdacafb925dd113ece8dc signed by 2 distinct keys"
+}

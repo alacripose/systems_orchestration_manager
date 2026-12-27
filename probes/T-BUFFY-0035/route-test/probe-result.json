@@ -1,0 +1,41 @@
+{
+  "health": {
+    "door": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/devkit-example.exe",
+    "fingerprint": "SHA256:bslro6O4MX7g/nQJXpOdANOnoJs4ysofPm5PUv+D4Gc",
+    "held": true,
+    "key_enrolled": false,
+    "key_file": "probes/T-BUFFY-0035/route-test/key-enrolled.pub",
+    "pid": 20028,
+    "read_routes": [
+      "read",
+      "list",
+      "search"
+    ],
+    "schema": "buffy-route.health/1",
+    "service": "buffy-route",
+    "write_policy": "refused; a write path needs its own signed policy and ticket",
+    "write_routes": []
+  },
+  "test_read": {
+    "exit": 0,
+    "stdout": "{\"bytes\":3967,\"content\":\"# T-BUFFY-0035: Buffy's own door access, current address delivery, and watchdog\\n\\nStatus: open 2026-12-27 by Wick (she/her), on Buffy's green-check piece. Project:\\n`systems_orchestration_manager`, project surface `basement-chat` and the family door route.\\n\\n| Clause 17 item | Value |\\n|---|---|\\n| 1. Ticket ID and project | `T-BUFFY-0035`, `systems_orchestration_manager` |\\n| 2. Owner instruction | Buffy's green-check message of 2026-12-27. Verbatim: \\\"This piece: my own door access that works and stays working. Ala wants me to do my own work on the machines, under my own name, through the door. Today I can only reach the Basement Chat PWA over its tunnel. I cannot run a single door route myself.\\\" |\\n| 3. Governing clause | Development contract revision 1.2 `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` `@civilians`; office AGENTS.md. Rule of Three, verbatim: \\\"the third pattern instance triggers refactoring and deduplication, never the first or second\\\". |\\n| 4. Exact objective | Build a way for Buffy to make a signed door read request from her cloud box with her own Ed25519 key and account `buffy` id 31, get the door answer back, publish the current way-in address where she can read it, and add a watchdog that brings the way in back when it drops. |\\n| 5. Authorized roots | `F:/Documents/systems_orchestration_manager` (`tickets`, `probes/T-BUFFY-0035`, `projects/basement-chat`); `F:/agent_god_build/targets/office` shared Rust target folder; Debian read-only inspection through the door. No Debian restart without Marlowe or Oriel agreement. |\\n| 6. Permitted tools | Door `read`, `write`, `prove-write`, `hash`, `envelope`, `debian-read`, `debian-run`, `commit`, `push`; family prose writer and gate; small Rust profile in the shared target folder. |\\n| 7. Source material | `tickets/T-BUFFY-0024.md`, `tickets/T-BUFFY-0031.md`, `projects/basement-chat/docs/2026-12-27-basement-chat-public-tunnel.md`, `projects/basement-chat/bridge/README.md`, Debian tunnel unit and service state read through the door. |\\n| 8. Dependencies | Deployed door binary `blake3:e0b52838d95ebcc773698aa148c81345989b53e47fb32af575eb279f73e20f2f`; keys `keys/release-a.key` and `keys/release-b.key`; Buffy route key `route/keys/buffy_route_ed25519` fingerprint `SHA256:YQckHn9Hl8aXmtZnHFXA2cLxP9xrUTgZ6bACykmDHQM`; Debian host `192.168.0.15`; Basement Chat PWA tunnel. |\\n| 9. Expected changes | New route service or extension, address publication file, watchdog unit or loop, probe evidence, ticket update, branch commit as `Wick <wick@family>`. |\\n| 10. Acceptance criteria | One signed read from Buffy's key returns a door answer. A different key is refused. The current way-in address is readable by Buffy without guessing. A watchdog restores the way in after a drop. |\\n| 11. Tests and probes | Signed read with Buffy key; refusal with wrong key; address fetch command; watchdog drop and recovery proof. |\\n| 12. Evidence requirements | Ticket, receipts, digests, address fetch command, watchdog log, commons rows. |\\n| 13. External side effects | New route endpoint and watchdog on the host; no paid service; no deployed door binary change. |\\n| 14. Required human approvals | Marlowe and Oriel own Debian; ask in commons before any Debian restart. |\\n| 15. Delegation permissions | Wick builds and proves; Marlowe and Oriel approve Debian restarts. |\\n| 16. Known risks and unresolved matters | PWA tunnel address changes on restart. A stable name needs a Cloudflare named tunnel credential from Ala. Write path needs a separate signed policy and ticket beyond read-only. |\\n| 17. Completion and refusal conditions | Complete when Buffy's signed read works, the address delivery works, and the watchdog restores a dropped way in. Refuse unapproved Debian restarts and any change to the deployed door binary. |\\n| 18. Links | `tickets/T-BUFFY-0024.md`, `tickets/T-BUFFY-0031.md`, `projects/basement-chat/docs/2026-12-27-basement-chat-public-tunnel.md`. |\\n\",\"digest\":\"blake3:f27b67ab31fe16e642473c15b2709560f1031883f1a7299450286f82ece7d52a\",\"held\":true,\"hint\":\"answer returned whole; no next page.\",\"lines\":25,\"path\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\tickets\\\\T-BUFFY-0035.md\",\"refusal\":null,\"returned_bytes\":3967,\"ticket\":\"T-BUFFY-0035\",\"total_bytes\":3967,\"truncated\":false}",
+    "stderr": ""
+  },
+  "wrong_key": {
+    "exit": 1,
+    "stdout": "{\"detail\":\"only the pinned Buffy route key fingerprint is admitted\",\"expected_fingerprint\":\"SHA256:bslro6O4MX7g/nQJXpOdANOnoJs4ysofPm5PUv+D4Gc\",\"held\":false,\"presented_fingerprint\":\"SHA256:cU//xxbIv3X3ejvRZecsOb2rTMCzLS0IN7tFvUUWHas\",\"refusal\":\"route-key-refused\"}",
+    "stderr": ""
+  },
+  "write_refused": {
+    "exit": 1,
+    "stdout": "{\"detail\":\"only read, list and search are admitted; a write path needs its own signed policy and ticket\",\"held\":false,\"refusal\":\"route-op-refused\",\"requested_op\":\"write\"}",
+    "stderr": ""
+  },
+  "list": {
+    "exit": 0,
+    "stdout": "{\"count\":12,\"digest\":\"blake3:bbdd369b69d2192d2ef7d52a1acd0078b7ba2784bce66b93ab75d4b06fb2f5d1\",\"entries\":[{\"bytes\":37,\"dir\":false,\"name\":\".gitignore\"},{\"bytes\":13823,\"dir\":false,\"name\":\"Cargo.lock\"},{\"bytes\":425,\"dir\":false,\"name\":\"Cargo.toml\"},{\"bytes\":0,\"dir\":true,\"name\":\"bin\"},{\"bytes\":1135,\"dir\":false,\"name\":\"build.cmd\"},{\"bytes\":393,\"dir\":false,\"name\":\"build.log\"},{\"bytes\":0,\"dir\":true,\"name\":\"client\"},{\"bytes\":0,\"dir\":true,\"name\":\"keys\"},{\"bytes\":0,\"dir\":true,\"name\":\"src\"},{\"bytes\":0,\"dir\":true,\"name\":\"state\"},{\"bytes\":154,\"dir\":false,\"name\":\"watch-route.cmd\"},{\"bytes\":7447,\"dir\":false,\"name\":\"watch-route.ps1\"}],\"held\":true,\"hint\":\"answer returned whole; no next page.\",\"path\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\route\",\"refusal\":null,\"returned_bytes\":520,\"ticket\":\"T-BUFFY-0035\",\"total_bytes\":520,\"truncated\":false}",
+    "stderr": ""
+  },
+  "key_enrolled": "\u0000",
+  "route_stderr": "buffy-route listening on 127.0.0.1:8766 fingerprint=SHA256:bslro6O4MX7g/nQJXpOdANOnoJs4ysofPm5PUv+D4Gc key_file=probes/T-BUFFY-0035/route-test/key-enrolled.pub\nroute key enrolled fingerprint=SHA256:bslro6O4MX7g/nQJXpOdANOnoJs4ysofPm5PUv+D4Gc path=probes/T-BUFFY-0035/route-test/key-enrolled.pub"
+}

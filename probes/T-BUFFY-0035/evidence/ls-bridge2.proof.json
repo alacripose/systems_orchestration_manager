@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/bin/ls -la /srv/basement-chat/bridge /srv/basement-chat/bridge/run /srv/basement-chat/data|T-BUFFY-0035@debian",
+  "digest": "fb40d5abe094fe39d360ed4a807ef1aae4e4361fd0ed164cd80e63313cd6dca0",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "ef62f6cbddde1867dd937806b65c3cd643cd19e0ee08391097d16820cb76f3bda5e766e24ec022604f89d6f6bb1a845538c465d910d019f06fb07e6251237105",
+    "4c1f36b9404ffd52bf85ec2a9b7169852fe003b8b2c3e2e9819c33751a2fe9d6da364ec39c123add9fb51214576aade14bc36395a2cf830c2e6e97dbac145603"
+  ]
+}

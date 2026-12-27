@@ -1,0 +1,38 @@
+AT=2026-12-27T17:09:58Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ssh",
+    "-q",
+    "-p",
+    "2222",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "-o",
+    "ConnectTimeout=5",
+    "-i",
+    "/root/.ssh/desktop_ed25519",
+    "root@127.0.0.1",
+    "hostname"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -q -p 2222 -o BatchMode=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ConnectTimeout=5 -i /root/.ssh/desktop_ed25519 root@127.0.0.1 hostname|T-BUFFY-0035@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 3874,
+  "refusal": null,
+  "returned_bytes": 16,
+  "stderr": "",
+  "stdout": "DESKTOP-1PSLSA3\n",
+  "stdout_digest": "blake3:9cf184553594fd0059767870f05e93a65050ec40e3685dd4d8cac065c6d63575",
+  "ticket": "T-BUFFY-0035@debian",
+  "total_bytes": 16,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "6bc96615d1b17ed4359591d9eb25e21655ba540c1725aae7d2879024f111f9be signed by 2 distinct keys"
+}
