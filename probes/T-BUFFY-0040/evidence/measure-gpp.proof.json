@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/g++ --version|T-BUFFY-0040@debian",
+  "digest": "c98b0a5a0b4c70c3852b6f0eb3359a46b4ec66d3307f71a58abc792f6ebafc8d",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "0f5934700d6a4066a56eb17bc288601fa19cc3bdb8d5313e0729445733c2cbefc55c0e8cdd3ba2a41fae31ed80d1a59f339a32921eb8aea2ad3dec3a2f8bb402",
+    "37c2282d320e58797b47dc3fc46ff14fe6bbbf08a1eaedae3bf316b6e22ac37a889f1bfb08e8b2164dee6e92cd233268494e131b7c9cd43613876598969b680e"
+  ]
+}

@@ -1,0 +1,26 @@
+AT=2026-12-27T22:19:19Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-la",
+    "/srv/external-family-chat-sandbox/secret",
+    "/srv/external-family-chat-sandbox/secret/tokenrouter.key"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /srv/external-family-chat-sandbox/secret /srv/external-family-chat-sandbox/secret/tokenrouter.key|T-BUFFY-0040@debian",
+  "exit": 2,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 284,
+  "refusal": null,
+  "returned_bytes": 281,
+  "stderr": "ls: cannot access '/srv/external-family-chat-sandbox/secret/tokenrouter.key': No such file or directory\n",
+  "stdout": "/srv/external-family-chat-sandbox/secret:\ntotal 16\ndrwx------ 2 hearth hearth 4096 Dec 27 15:14 .\ndrwxr-x--- 7 hearth hearth 4096 Dec 27 15:09 ..\n-rw------- 1 hearth hearth  119 Dec 27 15:14 bridge-private-key.pem\n-rw-r--r-- 1 hearth hearth  113 Dec 27 15:17 bridge-public-key.pem\n",
+  "stdout_digest": "blake3:30e30717bfda05d70a4e9a85947ebe900d6eb90de9bc50924bc84e6cd096adea",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 281,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "e672234b3a733e25e7bdf6ae1f4367ecaa4391eb7bd032857da90f32ce49cc8e signed by 2 distinct keys"
+}

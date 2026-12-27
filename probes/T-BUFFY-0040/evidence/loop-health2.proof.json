@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sk -m 10 https://127.0.0.1:8444/health|T-BUFFY-0040@debian",
+  "digest": "6c62f65be09fa2c84fa5e930d1437b345bbe2547841f276ea7e1e8e4e87d3492",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "8f4ba0139feef6f6cb33282e3995051b30192098528bc9ab887d156d764065ada70e024c6d893857bffc59bfbd6dd106a5738f8940db8826b59fc91113f98e0b",
+    "8673bc4f6e735a8bb393dc6a54246d06b7d319ba2ed1e600a44ccd1ae636c3dc090eccd31d2b22a2bac64b35e32dc0ab837e30dff62bff0bbd10565d70146e0b"
+  ]
+}

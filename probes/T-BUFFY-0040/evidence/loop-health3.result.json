@@ -1,0 +1,29 @@
+AT=2026-12-27T22:15:28Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/curl",
+    "-sk",
+    "-m",
+    "20",
+    "-w",
+    "\\nHTTP=%{http_code} TIME=%{time_total}\\n",
+    "https://127.0.0.1:8444/health"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/curl -sk -m 20 -w \\nHTTP=%{http_code} TIME=%{time_total}\\n https://127.0.0.1:8444/health|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 6700,
+  "refusal": null,
+  "returned_bytes": 606,
+  "stderr": "",
+  "stdout": "{\"held\":true,\"schema\":\"hearth.identity/1\",\"name\":\"hearth\",\"transport\":\"openssl-tls\",\"provider\":\"tokenrouter\",\"model\":\"deepseek/deepseek-v4.1-flash-1017-free\",\"key\":false,\"refusal\":\"tokenrouter-refused\",\"detail\":\"no TokenRouter key at /srv/external-family-chat-sandbox/secret/tokenrouter.key\",\"chats\":0,\"agent\":\"hearth:e0aea4047eb648e2\",\"contract_sha256\":\"absent\",\"contract_bytes\":0,\"tools\":[\"sh\",\"read_file\",\"write_file\",\"desktop\",\"list_dir\",\"edit_file\",\"deploy\"],\"turns\":{\"running\":0},\"desktop_link\":\"up\",\"assignments\":{\"worker\":\"running\",\"ticks\":7,\"ops_done\":0,\"pending_steps\":0}}\nHTTP=200 TIME=0.179361\n",
+  "stdout_digest": "blake3:b4b7c189e9edf7093bdaf940d934ae235f91df13468f910dec9ff35e8bb6d690",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 606,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "a603ebc8e2d7e3e6a1746f3c74f1cf842570eb081215e3ad13a96a5064c5ce40 signed by 2 distinct keys"
+}

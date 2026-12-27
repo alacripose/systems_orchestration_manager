@@ -1,0 +1,26 @@
+AT=2026-12-27T22:16:39Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-la",
+    "/srv/external-family-chat-sandbox/logs",
+    "/srv/external-family-chat-sandbox/data"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /srv/external-family-chat-sandbox/logs /srv/external-family-chat-sandbox/data|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 2498,
+  "refusal": null,
+  "returned_bytes": 919,
+  "stderr": "",
+  "stdout": "/srv/external-family-chat-sandbox/data:\ntotal 224\ndrwxr-x--- 2 hearth hearth   4096 Dec 27 15:16 .\ndrwxr-x--- 7 hearth hearth   4096 Dec 27 15:09 ..\n-rw-r--r-- 1 hearth hearth 192512 Dec 27 15:15 chat.db\n-rw-r--r-- 1 hearth hearth   1164 Dec 27 15:14 hearth-cert.pem\n-rw------- 1 hearth hearth   1704 Dec 27 15:14 hearth-key.pem\n-rw------- 1 hearth hearth    119 Dec 27 15:14 hearth-signing-key.pem\n-rw-r--r-- 1 hearth hearth    113 Dec 27 15:14 hearth-signing-public.pem\n-rw-r--r-- 1 hearth hearth     13 Dec 27 15:10 invites.txt\n-rw-r--r-- 1 hearth hearth     50 Dec 27 15:16 public-address.txt\n\n/srv/external-family-chat-sandbox/logs:\ntotal 20\ndrwxr-x--- 2 hearth hearth 4096 Dec 27 15:16 .\ndrwxr-x--- 7 hearth hearth 4096 Dec 27 15:09 ..\n-rw-r--r-- 1 root   root   2497 Dec 27 15:15 service.log\n-rw-r--r-- 1 root   root      0 Dec 27 15:15 tunnel-systemd.log\n-rw-r--r-- 1 hearth hearth 7201 Dec 27 15:16 tunnel.log\n",
+  "stdout_digest": "blake3:be51ee1ed914dbd8c3a58a7578bfe11852eb028c1fccf8200786bb13812ce652",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 919,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "4f8273f9c62a82a2ca1207d24feee1adabbd38ba24e12481fe030edbd6c3d39a signed by 2 distinct keys"
+}

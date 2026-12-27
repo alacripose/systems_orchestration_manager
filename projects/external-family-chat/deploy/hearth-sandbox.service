@@ -1,0 +1,26 @@
+[Unit]
+Description=Hearth sandbox chat server on port 8444
+Documentation=file:///srv/external-family-chat-sandbox/app/hearth_posix.cpp
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=hearth
+Group=hearth
+WorkingDirectory=/srv/external-family-chat-sandbox
+Environment=HOME=/srv/external-family-chat-sandbox
+ExecStart=/srv/external-family-chat-sandbox/app/hearth-posix --host 127.0.0.1 --port 8444 --web /srv/external-family-chat-sandbox/web --data /srv/external-family-chat-sandbox/data --secret /srv/external-family-chat-sandbox/secret --origin https://127.0.0.1:8444
+Restart=always
+RestartSec=5
+StandardOutput=append:/srv/external-family-chat-sandbox/logs/service.log
+StandardError=append:/srv/external-family-chat-sandbox/logs/service.log
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/srv/external-family-chat-sandbox
+PrivateDevices=yes
+
+[Install]
+WantedBy=multi-user.target

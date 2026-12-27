@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/chmod 0644 /etc/systemd/system/hearth-sandbox.service /etc/systemd/system/hearth-sandbox-tunnel.service|T-BUFFY-0040@debian",
+  "digest": "bc54a3d7aa70ad6be7763088cc1898d5135acf21b50340aae21e131ddf786d4e",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "e64e26d887efea659271c111c51dfc2f7d1159b3a96a3b69d608762865ab615a96e46abee44b9f68725dc82f1e340b13c77b415abe5ca1b9b361f297194fc202",
+    "5ab0950d2b00c9a19eb51bd19be03931edf9d3712fba34e051b626c6c8490692f34f3e16ede2c885d584b889c11fe4b1705def8df221f67fa7393df3ce8b9204"
+  ]
+}

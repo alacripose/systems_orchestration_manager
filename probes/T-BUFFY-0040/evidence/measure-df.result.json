@@ -1,0 +1,25 @@
+AT=2026-12-27T21:52:42Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/df",
+    "-B1",
+    "/"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/df -B1 /|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 370,
+  "refusal": null,
+  "returned_bytes": 143,
+  "stderr": "",
+  "stdout": "Filesystem                 1B-blocks        Used  Available Use% Mounted on\n/dev/mapper/agentvg-root 41956950016 33274228736 8322347008  80% /\n",
+  "stdout_digest": "blake3:744d978be28febe769024e18e90a52309b3c586897b8b5e2e152b577f917cd98",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 143,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "b509ce710c0366ed9fe48aa249aaf250faacce4823ba45bd81ffb3ff63465fbd signed by 2 distinct keys"
+}

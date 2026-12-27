@@ -1,0 +1,27 @@
+AT=2026-12-27T22:14:52Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "status",
+    "hearth-sandbox.service",
+    "--no-pager",
+    "-l"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl status hearth-sandbox.service --no-pager -l|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 20244,
+  "refusal": null,
+  "returned_bytes": 1232,
+  "stderr": "",
+  "stdout": "● hearth-sandbox.service - Hearth sandbox chat server on port 8444\n     Loaded: loaded (/etc/systemd/system/hearth-sandbox.service; disabled; preset: enabled)\n     Active: active (running) since Sun 2026-12-27 15:14:52 MST; 372ms ago\n Invocation: b8ee2b15f7524e5aba1973207bced7e8\n       Docs: file:///srv/external-family-chat-sandbox/app/hearth_posix.cpp\n   Main PID: 1620374 (hearth-posix)\n      Tasks: 1 (limit: 6893)\n     Memory: 1.9M (peak: 2.1M)\n        CPU: 31ms\n     CGroup: /system.slice/hearth-sandbox.service\n             └─1620374 /srv/external-family-chat-sandbox/app/hearth-posix --host 127.0.0.1 --port 8444 --web /srv/external-family-chat-sandbox/web --data /srv/external-family-chat-sandbox/data --secret /srv/external-family-chat-sandbox/secret --origin https://127.0.0.1:8444\n\nDec 27 15:14:52 cua-driver systemd[1]: Stopping hearth-sandbox.service - Hearth sandbox chat server on port 8444...\nDec 27 15:14:52 cua-driver systemd[1]: hearth-sandbox.service: Deactivated successfully.\nDec 27 15:14:52 cua-driver systemd[1]: Stopped hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:14:52 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\n",
+  "stdout_digest": "blake3:329b68cee283d6e3e2d4c81c1a6f9b2936d7e054d7a19d4e343254ee854011e5",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 1232,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "6e0d5bac24e4cc76ce421246f6d0a38ebc6b0aef3867eba012fc2d5c0fe781ff signed by 2 distinct keys"
+}

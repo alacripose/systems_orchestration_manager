@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/install -d -o hearth -g hearth -m 0750 /srv/external-family-chat-sandbox /srv/external-family-chat-sandbox/app /srv/external-family-chat-sandbox/web /srv/external-family-chat-sandbox/web/pages /srv/external-family-chat-sandbox/data /srv/external-family-chat-sandbox/logs|T-BUFFY-0040@debian",
+  "digest": "25e27912163823d3c2ed0822eb1d865ffcbfea5837a8ca6b1e345824d4ae7864",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "c422a71f485bd46d2ae42954d8c5cf6aa40589812efd7a45577facb6242b9f7746d8c332fe4ef74b3092f9f6defb9340ace078dd53415a14864dfc5201b4bc0d",
+    "cabf2df3c05fea1527782bf35f6a486d195f4f31d9b36778da4ae794c2503c94dacdfca38f2f3bdbf8c3fd4029969e22020442580dc537be4e90c0929ff29b08"
+  ]
+}

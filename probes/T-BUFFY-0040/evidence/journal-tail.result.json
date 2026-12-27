@@ -1,0 +1,30 @@
+AT=2026-12-27T22:19:20Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/journalctl",
+    "-u",
+    "hearth-sandbox.service",
+    "-u",
+    "hearth-sandbox-tunnel.service",
+    "--no-pager",
+    "-n",
+    "25"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/journalctl -u hearth-sandbox.service -u hearth-sandbox-tunnel.service --no-pager -n 25|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 65737,
+  "refusal": null,
+  "returned_bytes": 2807,
+  "stderr": "",
+  "stdout": "Dec 27 15:14:47 cua-driver systemd[1]: hearth-sandbox.service: Failed with result 'exit-code'.\nDec 27 15:14:52 cua-driver systemd[1]: hearth-sandbox.service: Scheduled restart job, restart counter is at 1.\nDec 27 15:14:52 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:14:52 cua-driver systemd[1]: Stopping hearth-sandbox.service - Hearth sandbox chat server on port 8444...\nDec 27 15:14:52 cua-driver systemd[1]: hearth-sandbox.service: Deactivated successfully.\nDec 27 15:14:52 cua-driver systemd[1]: Stopped hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:14:52 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:15:41 cua-driver systemd[1]: Started hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:16:18 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Deactivated successfully.\nDec 27 15:16:23 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Scheduled restart job, restart counter is at 1.\nDec 27 15:16:23 cua-driver systemd[1]: Started hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:17:58 cua-driver systemd[1]: Stopping hearth-sandbox.service - Hearth sandbox chat server on port 8444...\nDec 27 15:17:59 cua-driver systemd[1]: hearth-sandbox.service: Deactivated successfully.\nDec 27 15:17:59 cua-driver systemd[1]: Stopped hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:17:59 cua-driver systemd[1]: Stopping hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444...\nDec 27 15:17:59 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Deactivated successfully.\nDec 27 15:17:59 cua-driver systemd[1]: Stopped hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:17:59 cua-driver systemd[1]: Started hearth-sandbox.service - Hearth sandbox chat server on port 8444.\nDec 27 15:17:59 cua-driver systemd[1]: Started hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:19:16 cua-driver systemd[1]: Stopping hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444...\nDec 27 15:19:16 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Deactivated successfully.\nDec 27 15:19:16 cua-driver systemd[1]: Stopped hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:19:16 cua-driver systemd[1]: Stopping hearth-sandbox.service - Hearth sandbox chat server on port 8444...\nDec 27 15:19:16 cua-driver systemd[1]: hearth-sandbox.service: Deactivated successfully.\nDec 27 15:19:16 cua-driver systemd[1]: Stopped hearth-sandbox.service - Hearth sandbox chat server on port 8444.\n",
+  "stdout_digest": "blake3:419cb7fff74a126817b66a552a02afb20545dbff96d5d6f6b5905e4d0eafd00d",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 2807,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "8dce9dd1efba6e86c759999482137ccc7f0ddc8ff71af7932b767955737f02ff signed by 2 distinct keys"
+}

@@ -1,0 +1,25 @@
+AT=2026-12-27T22:14:51Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "reset-failed",
+    "hearth-sandbox.service"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl reset-failed hearth-sandbox.service|T-BUFFY-0040@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 216,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0040@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "7e76f533f6a107f822a118569383b050b54d31241d807a277671a8177675d1f5 signed by 2 distinct keys"
+}
