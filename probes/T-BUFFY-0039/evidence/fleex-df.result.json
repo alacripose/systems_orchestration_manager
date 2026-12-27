@@ -1,0 +1,38 @@
+AT=2026-12-27T21:27:14Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ssh",
+    "-i",
+    "/root/.ssh/desktop_ed25519",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "-o",
+    "StrictHostKeyChecking=no",
+    "-o",
+    "UserKnownHostsFile=/dev/null",
+    "ala@192.168.0.38",
+    "/usr/bin/df",
+    "-B1",
+    "/",
+    "/home"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ssh -i /root/.ssh/desktop_ed25519 -o BatchMode=yes -o ConnectTimeout=5 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ala@192.168.0.38 /usr/bin/df -B1 / /home|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 493,
+  "refusal": null,
+  "returned_bytes": 180,
+  "stderr": "Warning: Permanently added '192.168.0.38' (ED25519) to the list of known hosts.\r\n",
+  "stdout": "Filesystem       1B-blocks       Used   Available Use% Mounted on\n/dev/mmcblk0p2 27388964864 7379116032 18592595968  29% /\n/dev/mmcblk0p2 27388964864 7379116032 18592595968  29% /\n",
+  "stdout_digest": "blake3:775ba57a8f6ad28116346b3e37d6fcfa590d419e4dc688fc778ea4d8c3ee05d4",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 180,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "34dd9a08cfc3a3051ea3d077cfb72660ba1ce24df5d0c2c0ba757dbee928a2c5 signed by 2 distinct keys"
+}

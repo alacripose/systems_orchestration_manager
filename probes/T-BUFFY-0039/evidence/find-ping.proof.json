@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/find /usr/bin /usr/sbin /bin /sbin -maxdepth 1 -name *ping*|T-BUFFY-0039@debian",
+  "digest": "4f3d29bc74f8c336a46778c3d390a5c05f687b764bb042ea953aa99af1508f53",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "cd2bdb0462b066856784287ad7dc3165f66da539f09dfb44296a264c10601a4b9e1fbdff8936cac1ecaea2db35662e7db2cf8fe4f01155178b71677fb6da7d0f",
+    "4a94d73d4a3754fa46b1b4d1e9057db2fcc4aed52844926ae5b76c1443a52812e455386a305923d7a2fe5c8a5e26227e269e2617103e4c9e70b9147904e4dd08"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ss -ltn sport = :8444|T-BUFFY-0039@debian",
+  "digest": "3bcd8238c80de36d80454ede007508424191c4a57454f8dfafc6c77c977d3dd7",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "fdf8129e9f4b023d3aeee94bc90336d741b245f6761afd111c4080b1b6ecb0644b407bddb1b3b3ce3e2579a420bf78fd41a0cbd6a3bfe80338d63cc978efca0f",
+    "d1f74fa2e6a3c1fdbcabb47762a691585553c7ca4653b481ed076ee26d91550631584bcd8732cb80cc9b5552138dd0e3ae92a15b09bd7b6a01e6440d78a6a40d"
+  ]
+}

@@ -1,0 +1,24 @@
+AT=2026-12-27T21:25:51Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/cat",
+    "/root/.ssh/known_hosts"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/cat /root/.ssh/known_hosts|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 6508,
+  "refusal": null,
+  "returned_bytes": 1262,
+  "stderr": "",
+  "stdout": "|1|JsfP+3eFCfV9jOPnBga67IjgWDs=|mk2zzkCg0fmvwB4ZqiqKUqiywdc= ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEwcP+hwao/mLRbSmRcxnPaZWzG6CCeOMF4VYY++ohAp\n|1|Mqem0XnMtZulfE5KGDodQtuntfU=|HEjqENoq1jlH1JC0NGw/jvqZ5qA= ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQDGWY0Hfh3yDiXxn8YLetRaNriHsfiEuh5L2ppIs8qQCdvhcsQg0nt7SP7yJcgz9LmihVyUYa/9nT74djEBqN2Cf3Oj14EfkOagdLn+4i773H6Hx8uBhLXgNXzecmzMacAYwjmWMmVDFO5nMgmSTEMOSh7/mTcJYsLLKWxBpTjY0BgPtA5mq6tpZqMCsDq+RFXmwXE4w36HfSiuw876Vboy8HTZAbbgn4LycBbzOnUYjkt9FBFYK3It3YAmhY9l7BQ1eYI7fSDbvbcMvM8DMEWGSJnooETYbumpxMNnnzkLZAqmh+uj2JLRV5O4IDfDOL1WpHe1jJ5RPg9+V302g2uLgs+dz19CKg34h6S802um3qZwj3p6o7eegKNPqCQIARwFzVMyPC+/+fagN9UeVKK2RJsTFSXocWkhNA/1t/ujt2kTt/p1+E66Q8BcSPFKsW7HjQL1HgynR4NzrmxH1s8Etr0iAHKmAaj0lE7MCHdLWyYFW5tgDCU5tzZ2cekO0bs=\n|1|McGXrvvtmdGdeih34Jy/OeN+Btk=|c9FVu81I7eX09EFkVoKxZ6ZgYjs= ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJUqVxwiT8P5TMDSKYfC+yQy5LBShdO7CzPCgmg978Z+EpfKoEmfi6kbb0P9bJtJbUwDrnvgXdEdVPYHcrQVerQ=\n|1|d236vfUaLdwNJHA5UPp/saIx+YQ=|mF4x+L7t8qAKE6Kb7Ms6qhT+eqw= ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOpNPrM8KFbmSA7S+fuFHVopede1g3gvxz6VjNH6HpnD\n|1|LQ3gwuCFhpm3n7PSztffFHUpxB0=|yZs7lB5jnYfwLEbxAXjDmWRlk9Q= ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl\n",
+  "stdout_digest": "blake3:987f5d05e6df504d2f23e408e5c84898718cd95eaccf6b67e678a4326ace4fc3",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 1262,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "ed9522f39686400ffbf1a908f9d1f5f25bad7a4e30e5a867c62d8675f959bece signed by 2 distinct keys"
+}

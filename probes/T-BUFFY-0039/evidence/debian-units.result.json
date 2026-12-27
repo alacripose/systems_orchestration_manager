@@ -1,0 +1,27 @@
+AT=2026-12-27T21:28:30Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/systemctl",
+    "list-units",
+    "*basement*",
+    "--no-pager",
+    "--plain"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/systemctl list-units *basement* --no-pager --plain|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 211,
+  "refusal": null,
+  "returned_bytes": 1185,
+  "stderr": "",
+  "stdout": "UNIT                               LOAD   ACTIVE SUB     DESCRIPTION\nbasement-name.service              loaded active running Publish basement.local for the basement-chat certificate name\nbasement-partner.service           loaded active running Basement Chat partner runner on Debian (own account, model, memory and voice)\npopit-basement-chat-tunnel.service loaded active running Basement Chat public HTTPS tunnel (cloudflared quick tunnel to 8443)\npopit-basement-chat.service        loaded active running basement-chat (Debian host, OpenSSL) — the working service\nbasement-chat-bridge.timer         loaded active waiting Run the Basement Chat bridge loop every 15 seconds\nbasement-chat-tunnel-address.timer loaded active waiting Publish the current Basement Chat quick-tunnel address every 20 s\n\nLegend: LOAD   → Reflects whether the unit definition was properly loaded.\n        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.\n        SUB    → The low-level unit activation state, values depend on unit type.\n\n6 loaded units listed. Pass --all to see loaded but inactive units, too.\nTo show all installed unit files use 'systemctl list-unit-files'.\n",
+  "stdout_digest": "blake3:7abd383b27652c0be260821740084bebf745ef1dcc1a3ce78b4008a5115ec261",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 1185,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "fa4c424ca4e00c7d72083fc432e56beb568e9e40b88661da60f6715bb5919c71 signed by 2 distinct keys"
+}

@@ -1,0 +1,25 @@
+AT=2026-12-27T21:31:08Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-ld",
+    "/srv/external-family-chat-sandbox/secret/tokenrouter.key"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -ld /srv/external-family-chat-sandbox/secret/tokenrouter.key|T-BUFFY-0039@debian",
+  "exit": 2,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 214,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "ls: cannot access '/srv/external-family-chat-sandbox/secret/tokenrouter.key': No such file or directory\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "4e523da179722d1a65f370299258cf6d80bb907751f9a38ef9daf10a5bd58686 signed by 2 distinct keys"
+}

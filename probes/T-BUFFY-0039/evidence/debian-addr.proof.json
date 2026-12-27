@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/ip -br addr|T-BUFFY-0039@debian",
+  "digest": "94defcf59c24201a267fa82cda6ad16e8c8cc5ed089012ea81ae1466e062f862",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "4c099d6b7832fb061a5e4ec2276f7b0a705377fe54f4c08e547aa0e91bdfab47473c114ac822c540e4383b6b525d3e95aefdf93f9fca9f1f4e9e60b86da9cc0a",
+    "55aa18070616c5d78f2a39ec889cff85abf618bafb23a526cea1a786bcd0072fde2928de1cda3e7e2999fa7a56add4675e9c64c853ceeebc1fd4faa1a5fba801"
+  ]
+}

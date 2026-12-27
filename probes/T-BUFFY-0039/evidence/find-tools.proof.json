@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/find /usr/bin /usr/sbin /bin /sbin -maxdepth 1 -name busybox -o -name python3 -o -name nc -o -name socat -o -name curl -o -name bash|T-BUFFY-0039@debian",
+  "digest": "c63f4b1bc8d94e68bb0966f414d68736363e715f5c1302ca48033e5f19c82b4c",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "2a08d386a96093653121db135b0bc14306843a0218b2acd5f9aa4ba16a929514d72231badb1d0c2af80feaab980bcac4e5eaa4575ee1004c28295b6d44638109",
+    "b98329729d681be480dab0979a2b456e57f7fdf83f804a6ca4faf00168c471241e76ba0f22ae65cf54f192cefa21f8b650423526b8c02269c76a534c829c9b04"
+  ]
+}

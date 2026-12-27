@@ -1,0 +1,24 @@
+AT=2026-12-27T21:28:27Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ldd",
+    "/srv/basement-chat/basement-chat-posix"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ldd /srv/basement-chat/basement-chat-posix|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 579,
+  "refusal": null,
+  "returned_bytes": 741,
+  "stderr": "",
+  "stdout": "\tlinux-vdso.so.1 (0x00007f6abf8e3000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007f6abf710000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007f6abf000000)\n\tlibsqlite3.so.0 => /lib/x86_64-linux-gnu/libsqlite3.so.0 (0x00007f6abee80000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f6abec00000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f6abf6e1000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6abea0c000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f6abf6c1000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007f6abe942000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f6abe852000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f6abf8e5000)\n",
+  "stdout_digest": "blake3:e23c75644b449cb5470e628acd7758e2991ebfceb7f6f41913b09e7e75ec0e9f",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 741,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "a312438fc791fcc566d56b5d2d95b4e4a2f9e1e6b3e65f1b6004f030272ec5f9 signed by 2 distinct keys"
+}

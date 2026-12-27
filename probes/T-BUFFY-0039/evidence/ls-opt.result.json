@@ -1,0 +1,25 @@
+AT=2026-12-27T21:26:12Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-la",
+    "/opt"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -la /opt|T-BUFFY-0039@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 602,
+  "refusal": null,
+  "returned_bytes": 541,
+  "stderr": "",
+  "stdout": "total 32\ndrwxr-xr-x  8 root         root         4096 Nov 30 03:01 .\ndrwxr-xr-x 18 root         root         4096 Dec 17 18:05 ..\ndrwxr-xr-x 13 root         root         4096 Nov  7 16:19 cua-driver\ndrwxr-xr-x  5 root         root         4096 Nov  4 16:03 drill-venv\ndrwxr-xr-x  3 root         root         4096 Nov 29 14:24 ge\ndrwxr-xr-x  4 root         root         4096 Nov 29 14:19 proton\ndrwxr-xr-x 15 secure-shell secure-shell 4096 Dec 26 20:27 secure-shell\ndrwxr-xr-x  3 root         root         4096 Nov 28 20:09 secure-shell-game\n",
+  "stdout_digest": "blake3:3ccb35b968f7f7776464763fdeb7cb8d49a3ce5a503c1ad8e59a7167373fe66c",
+  "ticket": "T-BUFFY-0039@debian",
+  "total_bytes": 541,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "1d3550def1cedccb4d3dd8be0649c104edc641f81665608a3024072c23507a73 signed by 2 distinct keys"
+}
