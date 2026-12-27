@@ -57,6 +57,9 @@ The `08:09` to `08:10` incident starts the record.
 | Earlier samples gap | Probe one, probe two and collector did not record D-state or iowait. They cannot prove retrospective attribution. |
 | Current cause status | D-state git wait on sshfs `/mnt/f` explains the current load with low CPU and high iowait. The Gradle tree may add load, but earlier samples lack D-state and iowait data. |
 | Runner implication | A Debian sample taken while git works on `/mnt/f` can show high load and low CPU. Treat high load with low CPU and high iowait as I/O wait. The `1.5` GB free guard on `F:` stays unchanged. |
+| Runner and alerts status | The runner and its alerts are complete on their own, including the new `io_wait` alert. |
+| Fix ticket | `T-SABLE-0069` and GitHub issue `184` ask Marlowe and Oriel to choose an option. |
+| Ticket state | This ticket stays open until the fix in `T-SABLE-0069` lands. |
 
 ## Three: scope
 
