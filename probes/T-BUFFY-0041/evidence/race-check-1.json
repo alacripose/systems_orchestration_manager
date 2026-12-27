@@ -1,0 +1,31 @@
+{
+  "base": "https://ltd-pathology-villa-qld.trycloudflare.com",
+  "at": "2026-12-27T23:03:02Z",
+  "checks": [
+    {
+      "name": "sign-up-expired",
+      "status": 403,
+      "ms": 656,
+      "refusal": "invite-expired: invite-expired invite has expired.",
+      "location": ""
+    },
+    {
+      "name": "race-a",
+      "status": 303,
+      "ms": 565,
+      "location": "/",
+      "session_cookie": true,
+      "refusal": "",
+      "body_excerpt": ""
+    },
+    {
+      "name": "race-b",
+      "status": 403,
+      "ms": 982,
+      "location": "",
+      "session_cookie": false,
+      "refusal": "invite-used",
+      "body_excerpt": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Sign up - Hearth</title>\n</head>\n<body>\n<main>\n<h1>Hearth sign up</h1>\n<p>Paste your invite code. Then pick a name and password.</p>\n<p id=\"error\">invite-used: i"
+    }
+  ]
+}

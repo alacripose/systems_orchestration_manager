@@ -1,0 +1,12 @@
+AT=2026-12-27T22:55:52Z REMOTE=/etc/systemd/system/hearth-sandbox.service DIGEST=blake3:08c3a8432eee65a3229ef500078b9e4ecf8a48f1a5aa43ea0200a49bb17499ea BYTES=1113 EXIT=0
+{
+  "after": "blake3:08c3a8432eee65a3229ef500078b9e4ecf8a48f1a5aa43ea0200a49bb17499ea",
+  "before": "blake3:7034875f1f12613084b581c18ce0e6958af28cebc356003f519f44ab4cd78a5b",
+  "bytes": 1113,
+  "digest": "blake3:08c3a8432eee65a3229ef500078b9e4ecf8a48f1a5aa43ea0200a49bb17499ea",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/etc/systemd/system/hearth-sandbox.service",
+  "refusal": null,
+  "ticket": "T-BUFFY-0041@debian"
+}

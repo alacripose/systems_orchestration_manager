@@ -1,0 +1,12 @@
+AT=2026-12-27T22:55:54Z REMOTE=/srv/external-family-chat-sandbox/app/hearth-fleex-install.sh DIGEST=blake3:780ca6626ff42837cbf6e407550428397ade1015ec1c49208bb3a0c5aa6553c9 BYTES=5199 EXIT=0
+{
+  "after": "blake3:780ca6626ff42837cbf6e407550428397ade1015ec1c49208bb3a0c5aa6553c9",
+  "before": "absent",
+  "bytes": 5199,
+  "digest": "blake3:780ca6626ff42837cbf6e407550428397ade1015ec1c49208bb3a0c5aa6553c9",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/app/hearth-fleex-install.sh",
+  "refusal": null,
+  "ticket": "T-BUFFY-0041@debian"
+}

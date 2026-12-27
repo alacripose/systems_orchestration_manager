@@ -1,0 +1,25 @@
+AT=2026-12-27T23:03:35Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/ls",
+    "-ld",
+    "/srv/external-family-chat"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/ls -ld /srv/external-family-chat|T-BUFFY-0041@debian",
+  "exit": 2,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 217,
+  "refusal": null,
+  "returned_bytes": 0,
+  "stderr": "ls: cannot access '/srv/external-family-chat': No such file or directory\n",
+  "stdout": "",
+  "stdout_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 0,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "0506651db0415896630a501f4f2bf2ae8eb7092dfbe0d0a611764db62cd62e1e signed by 2 distinct keys"
+}

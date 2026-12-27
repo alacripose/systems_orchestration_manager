@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|C:/Program Files/Git/usr/bin/bash -lc command -v node; command -v sqlite3; command -v curl; command -v openssl; systemctl is-active hearth-sandbox.service hearth-sandbox-tunnel.service || true; ss -ltnp | grep -E \":8444|:8443\" || true|T-BUFFY-0041@debian",
+  "digest": "6eb47ba482d27ff26962320b8f837356de8b1a8c334aa665005f9158496b1dbe",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "a8a519980c7c5fcfae42cfad8c4485f7b84ddee205f94993aeeae2294d361674a462cef8c5c03afebf1161bf9f1bb1d3d95b1df4b2fa2bb55eb778ca8786fc08",
+    "ea26de41aab4b3d15d184d7987a2a15acd5a2534c6ffab43272ea1de0d8d4e31e6d799d15133b6ff7a0a2285f330d55ea5cafe761f3d0bf38e3a14ba1dcb290c"
+  ]
+}

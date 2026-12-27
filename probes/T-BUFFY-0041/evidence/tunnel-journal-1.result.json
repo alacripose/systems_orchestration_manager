@@ -1,0 +1,28 @@
+AT=2026-12-27T22:59:33Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/journalctl",
+    "-u",
+    "hearth-sandbox-tunnel.service",
+    "-n",
+    "25",
+    "--no-pager"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/journalctl -u hearth-sandbox-tunnel.service -n 25 --no-pager|T-BUFFY-0041@debian",
+  "exit": 0,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 36911,
+  "refusal": null,
+  "returned_bytes": 1436,
+  "stderr": "",
+  "stdout": "Dec 27 15:15:41 cua-driver systemd[1]: Started hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:16:18 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Deactivated successfully.\nDec 27 15:16:23 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Scheduled restart job, restart counter is at 1.\nDec 27 15:16:23 cua-driver systemd[1]: Started hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:17:59 cua-driver systemd[1]: Stopping hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444...\nDec 27 15:17:59 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Deactivated successfully.\nDec 27 15:17:59 cua-driver systemd[1]: Stopped hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:17:59 cua-driver systemd[1]: Started hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:19:16 cua-driver systemd[1]: Stopping hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444...\nDec 27 15:19:16 cua-driver systemd[1]: hearth-sandbox-tunnel.service: Deactivated successfully.\nDec 27 15:19:16 cua-driver systemd[1]: Stopped hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\nDec 27 15:58:40 cua-driver systemd[1]: Started hearth-sandbox-tunnel.service - Hearth sandbox quick cloudflared tunnel to 8444.\n",
+  "stdout_digest": "blake3:39ee8ebb5f322d2094dfcaa7c13b75d66aa9c0d53bf282c3170bf5415adb6102",
+  "ticket": "T-BUFFY-0041@debian",
+  "total_bytes": 1436,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "7d1f1bf4798da075ab3fbaaf917346f697943f9d6e8f5cb43a451aa6636d361e signed by 2 distinct keys"
+}

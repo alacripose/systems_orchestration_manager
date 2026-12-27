@@ -1,0 +1,12 @@
+{
+  "claim": "debian-run|192.168.0.15|/usr/bin/sqlite3 -readonly /srv/external-family-chat-sandbox/data/chat.db SELECT 'accounts',COUNT(*) FROM accounts UNION ALL SELECT 'invite_race_accounts',COUNT(*) FROM accounts WHERE username='invite-race' UNION ALL SELECT 'invite_race_row',used_at<>'' FROM invites WHERE name='invite-race';|T-BUFFY-0041@debian",
+  "digest": "27477bdf4ba98074f800c3c53612e98008d86d555ea162d3afd90aa12c1045d1",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "0aa4b67e7dfc078f2240611887cdd3d89fb3ac9abddf7592b8bafcf30ff78a0151fdf8b44056023487db8fc02f91cfcd7655fbc805b6bebda51179d813fbfb03",
+    "2342e0914309968e0a48195bc578634e1a3b08f1245fb42422f960129d31e93841cc8fbc266344678e5ba04155b97f18f74d7676f45deb8ef82ac9a529943608"
+  ]
+}

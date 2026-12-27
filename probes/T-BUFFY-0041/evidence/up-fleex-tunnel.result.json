@@ -1,0 +1,12 @@
+AT=2026-12-27T22:55:55Z REMOTE=/srv/external-family-chat-sandbox/app/hearth-fleex-tunnel-start.sh DIGEST=blake3:24fac36093cdddf556ce1abb59136579adb2c44edc0896346642df518ff08f73 BYTES=584 EXIT=0
+{
+  "after": "blake3:24fac36093cdddf556ce1abb59136579adb2c44edc0896346642df518ff08f73",
+  "before": "absent",
+  "bytes": 584,
+  "digest": "blake3:24fac36093cdddf556ce1abb59136579adb2c44edc0896346642df518ff08f73",
+  "held": true,
+  "host": "192.168.0.15",
+  "path": "/srv/external-family-chat-sandbox/app/hearth-fleex-tunnel-start.sh",
+  "refusal": null,
+  "ticket": "T-BUFFY-0041@debian"
+}
