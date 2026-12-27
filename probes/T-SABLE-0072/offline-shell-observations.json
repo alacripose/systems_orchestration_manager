@@ -1,0 +1,73 @@
+{
+  "ticket": "T-SABLE-0072",
+  "run_utc": {
+    "end": "2026-12-27T20:42:07.256Z"
+  },
+  "browser": {
+    "path": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "version": "Edg/159.0.4402.78"
+  },
+  "server": "probes/T-SABLE-0072/reload-server.js over HTTPS on loopback",
+  "online_url": "https://127.0.0.1:9446/",
+  "offline_url": "https://127.0.0.1:9446/?source=pwa",
+  "online": {
+    "url": "https://127.0.0.1:9446/",
+    "title": "Basement Chat",
+    "state": "test-model",
+    "controller": "https://127.0.0.1:9446/sw.js",
+    "active": "https://127.0.0.1:9446/sw.js",
+    "keys": [
+      "basement-chat-v35"
+    ],
+    "cachedUrls": [
+      "https://127.0.0.1:9446/routines",
+      "https://127.0.0.1:9446/auth.css",
+      "https://127.0.0.1:9446/routines.js",
+      "https://127.0.0.1:9446/routines-forms.js",
+      "https://127.0.0.1:9446/routines-live.js",
+      "https://127.0.0.1:9446/contour.json",
+      "https://127.0.0.1:9446/icon-192.png",
+      "https://127.0.0.1:9446/icon-512.png",
+      "https://127.0.0.1:9446/icon-maskable-512.png",
+      "https://127.0.0.1:9446/",
+      "https://127.0.0.1:9446/controls.css",
+      "https://127.0.0.1:9446/styles.css",
+      "https://127.0.0.1:9446/sign.js",
+      "https://127.0.0.1:9446/app.js",
+      "https://127.0.0.1:9446/contour-audit.js",
+      "https://127.0.0.1:9446/contour-boot.js",
+      "https://127.0.0.1:9446/contour.js",
+      "https://127.0.0.1:9446/manifest.webmanifest",
+      "https://127.0.0.1:9446/ranks.json",
+      "https://127.0.0.1:9446/icon.svg"
+    ]
+  },
+  "offline": {
+    "url": "https://127.0.0.1:9446/?source=pwa",
+    "title": "Basement Chat",
+    "readyState": "interactive",
+    "state": "offline — next try in 5s",
+    "hasShell": true,
+    "hasOffline": true,
+    "hasCountdown": true,
+    "bodyFirst": "BASEMENT CHAT\n\noffline — next try in 5s\n\nACCOUNT\nSIGN OUT\nSOUND\nCLEAR\nTwo machine rule\n\nThe courts use two machines.\n\nThe Windows machine runs Freebuff Desktop.\n\nThe Windows machine is primary.\n\nThe Debian machine is the secondary.\n\nA civil"
+  },
+  "network_offline": true,
+  "server_stopped_before_offline_load": true,
+  "fresh_navigation_after_offline": true,
+  "navigations_after_offline": [
+    {
+      "url": "https://127.0.0.1:9446/?source=pwa",
+      "at": "2026-12-27T20:42:06.970Z"
+    }
+  ],
+  "checks": {
+    "online_shell_cached": true,
+    "fresh_navigation_happened": true,
+    "cached_shell_opened": true,
+    "offline_state_shown": true,
+    "offline_card_shown": true,
+    "countdown_shown": true
+  },
+  "problems": []
+}
