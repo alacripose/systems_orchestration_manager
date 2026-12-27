@@ -191,3 +191,50 @@ It claims no more than the live check saw.
 A tunnel reset shows `offline` and a countdown to the next try.
 A busy nonce store or a time limit shows `server is busy` and a countdown.
 The page already does this, so Sable made no extra page change.
+
+## Nine: final answers and closing probes
+
+Buffy marked this piece with a green check and gave eight answers. Sable records all answers here.
+
+| Answer | Decision | Action |
+|---|---|---|
+| 1 README | Keep the README rewrite with `T-SABLE-0072`. | No change. |
+| 2 Stall sample | Take the stall sample on `T-SABLE-0070` once Marlowe and Oriel say the server is quiet. | Deferred. Sable posted in the commons at `20:13Z` and checked replies at `20:27Z`. No quiet answer yet. |
+| 3 Wick ticket | Clean the whole `T-BUFFY-0031.md` so the file passes the gate. Leave the meaning and change only wording. | Sable rewrote the root ticket. Prose gate passed with `0` findings. |
+| 4 Old snapshots | Keep historical snapshots unchanged. Add a short dated warning beside them. | Sable added three warning notes in the handoff, probes and web folders. Snapshots stay unchanged. |
+| 5 Real browser probe | Show an old v33 shell in a real browser and show v34 makes it reload. | Edge headless probe passed all checks. The page reloaded onto v34 and only the v34 cache stayed. |
+| 6 Busy wait | Keep the busy wait fixed at five seconds even if the server sends a longer retry time. | No change. `RETRY_WAIT_MS` stays `5000`. |
+| 7 README wording | README wording is fine as the permanent help text. | No change. |
+| 8 Outage answer | Ticket and evidence are enough for the outage answer. | No extra doc. |
+
+| Probe item | Value |
+|---|---|
+| Browser | Microsoft Edge `Edg/159.0.4402.78` headless with CDP |
+| Probe server | `probes/T-SABLE-0072/reload-server.js` over HTTPS on loopback |
+| Driver | `probes/T-SABLE-0072/browser-reload-probe.mjs` |
+| Old shell | `probes/T-SABLE-0072/v33/app.js` and `sw.js` from `184a436b` |
+| New shell | Current `T-SABLE-0072/app.js` and `sw.js` |
+| Before | Controller `/sw.js`, cache `basement-chat-v33`, cached app `v33` |
+| Action | Mode switched to v34 and browser `registration.update()` ran |
+| After | Page reloaded at `2026-12-27T20:27:03.480Z`, old marker cleared |
+| Cache after | Only `basement-chat-v34`, cached app `v34` |
+| Checks | All `9` checks passed, `0` problems |
+| Observations | `probes/T-SABLE-0072/reload-observations.json` |
+
+| File change | Value |
+|---|---|
+| Warning handoff | `projects/basement-chat/handoff/steer-2026-12-12/OLD-WORDING-2026-12-27.md` |
+| Warning probes | `projects/basement-chat/probes/OLD-WORDING-2026-12-27.md` |
+| Warning web | `projects/basement-chat/web/OLD-WORDING-2026-12-27.md` |
+| Warning gate | `pass`, `0` findings |
+| Wick ticket gate | Root `tickets/T-BUFFY-0031.md` pass `0` findings |
+| Wick ticket meaning | All facts, digests, paths and dates kept. Sable shortened sentences and moved number lists into tables. |
+| Snapshots | Not changed. |
+
+### Trust on another network
+
+Ala reads the page from a phone on other wifi with no one to ask. The three states would tell her the truth about what the browser saw today.
+
+A tunnel reset shows `offline` only if the shell already loaded. A fresh load with the tunnel down shows the phone browser's own error. A busy store shows `server is busy` at once or at the `20 s` hold limit.
+
+The countdown says `5 s` to the next try and does not grow. The page claims only what the browser observed, not a cause.
