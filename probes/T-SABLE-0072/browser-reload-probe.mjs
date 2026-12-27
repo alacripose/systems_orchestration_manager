@@ -1,9 +1,12 @@
 // T-SABLE-0072 real-browser shell reload probe.
-// Launches Edge headless with CDP, loads the old v33 shell from the local HTTPS harness, then switches the
-// harness to v34 and asks the browser for a normal service-worker update. The probe records the page
-// navigation, the cache keys, and the cached page script before and after the update.
+// Local mode launches Edge headless with CDP, loads the old v33 shell from the local HTTPS harness, then
+// switches the harness to the current shell and asks the browser for a normal service-worker update.
+// Public mode loads the live tunnel URL with the real certificate, waits while a deployment changes the
+// live worker, then asks the browser for a normal service-worker update. The probe records the page
+// navigation, the cache keys, the cached page script, and the certificate before and after the update.
 import fs from 'node:fs';
 import path from 'node:path';
+import tls from 'node:tls';
 import { spawn, execFileSync } from 'node:child_process';
 
 const args = {};
@@ -20,27 +23,66 @@ const profile = path.resolve(args.profile || 'F:/Documents/systems_orchestration
 const edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const port = Number(args.port || 9444);
 const cdpPort = Number(args.cdp || 9334);
-const url = 'https://127.0.0.1:' + port + '/';
+const publicMode = !!args.url;
+const url = args.url || ('https://127.0.0.1:' + port + '/');
+const oldShell = args.oldShell || 'v33';
+const newShell = args.newShell || 'v35';
+const triggerFile = args.trigger ? path.resolve(args.trigger) : '';
+const phaseFile = args.phase ? path.resolve(args.phase) : '';
 const startUtc = new Date().toISOString();
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 fs.rmSync(profile, { recursive: true, force: true });
 fs.mkdirSync(profile, { recursive: true });
-fs.writeFileSync(modeFile, 'v33\n');
-
 const serverLog = [];
-const server = spawn(process.execPath, ['probes/T-SABLE-0072/reload-server.js',
-  '--port', String(port), '--web', webRoot, '--v33', v33Root, '--v34', v34Root,
-  '--mode', modeFile, '--cert', cert, '--key', key], { cwd: worktree, stdio: ['ignore', 'pipe', 'pipe'] });
-server.stdout.on('data', (chunk) => { for (const line of String(chunk).split(/\r?\n/)) if (line) serverLog.push(line); });
-server.stderr.on('data', (chunk) => { for (const line of String(chunk).split(/\r?\n/)) if (line) serverLog.push('ERR ' + line); });
+let server = null;
+if (!publicMode) {
+  fs.writeFileSync(modeFile, 'v33\n');
+  server = spawn(process.execPath, ['probes/T-SABLE-0072/reload-server.js',
+    '--port', String(port), '--web', webRoot, '--v33', v33Root, '--v34', v34Root,
+    '--mode', modeFile, '--cert', cert, '--key', key], { cwd: worktree, stdio: ['ignore', 'pipe', 'pipe'] });
+  server.stdout.on('data', (chunk) => { for (const line of String(chunk).split(/\r?\n/)) if (line) serverLog.push(line); });
+  server.stderr.on('data', (chunk) => { for (const line of String(chunk).split(/\r?\n/)) if (line) serverLog.push('ERR ' + line); });
+}
 
 async function waitReady() {
+  if (publicMode) return;
   for (let i = 0; i < 60; i++) {
     if (serverLog.some((line) => line.includes('reload harness ready'))) return;
     await sleep(250);
   }
   throw new Error('reload harness did not start: ' + serverLog.join(' | '));
+}
+
+async function fetchSw(root) {
+  const response = await fetch(root + '/sw.js', { cache: 'no-store' });
+  const text = await response.text();
+  const marker = (text.match(/basement-chat-v\d+/) || [''])[0];
+  const sha256 = (await import('node:crypto')).createHash('sha256').update(text).digest('hex');
+  return { url: root + '/sw.js', status: response.status, shell_marker: marker, bytes: Buffer.byteLength(text), sha256 };
+}
+
+function tlsInfo(hostname) {
+  return new Promise((resolve, reject) => {
+    const socket = tls.connect({ host: hostname, port: 443, servername: hostname }, () => {
+      const cert = socket.getPeerCertificate();
+      const info = {
+        host: hostname,
+        authorized: socket.authorized,
+        authorization_error: socket.authorizationError || null,
+        protocol: socket.getProtocol(),
+        cipher: socket.getCipher() ? socket.getCipher().name : null,
+        valid_from: cert.valid_from || null,
+        valid_to: cert.valid_to || null,
+        subject: cert.subject || null,
+        issuer: cert.issuer || null
+      };
+      socket.end();
+      resolve(info);
+    });
+    socket.on('error', reject);
+    socket.setTimeout(15000, () => socket.destroy(new Error('tls timeout')));
+  });
 }
 
 let browser = null;
@@ -105,10 +147,12 @@ async function pageTarget() {
 
 async function waitFor(label, fn, max) {
   let last = null;
+  const oldName = 'basement-chat-' + oldShell;
+  const newName = 'basement-chat-' + newShell;
   for (let i = 0; i < max; i++) {
     try { last = await fn(); } catch (error) { last = { error: String(error && error.message || error) }; }
-    if (label === 'v33-ready' && last && last.controller && Array.isArray(last.keys) && last.keys.includes('basement-chat-v33')) return { ok: true, value: last };
-    if (label === 'v34-ready' && last && last.marker === null && Array.isArray(last.keys) && last.keys.includes('basement-chat-v34') && !last.keys.includes('basement-chat-v33')) return { ok: true, value: last };
+    if (label === 'before-ready' && last && last.controller && Array.isArray(last.keys) && last.keys.includes(oldName)) return { ok: true, value: last };
+    if (label === 'after-ready' && last && last.marker === null && Array.isArray(last.keys) && last.keys.includes(newName) && !last.keys.includes(oldName)) return { ok: true, value: last };
     await sleep(250);
   }
   return { ok: false, value: last };
@@ -123,8 +167,8 @@ const readPage = `(async () => {
     const hit = await cache.match('/app.js');
     if (!hit) continue;
     const text = await hit.text();
-    if (text.includes('RETRY_WAIT_MS')) cachedApp = 'v34';
-    else if (text.includes('Next try at')) cachedApp = 'v33';
+    if (text.includes('Next try at')) cachedApp = 'v33';
+    else if (text.includes('RETRY_WAIT_MS')) cachedApp = 'current';
     else cachedApp = 'other';
   }
   return {
@@ -141,11 +185,13 @@ const readPage = `(async () => {
 
 try {
   await waitReady();
-  browser = spawn(edge, [
+  const browserArgs = [
     '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage',
     '--remote-debugging-port=' + cdpPort, '--user-data-dir=' + profile,
-    '--ignore-certificate-errors', '--no-first-run', '--no-default-browser-check', 'about:blank'
-  ], { stdio: 'ignore' });
+    '--no-first-run', '--no-default-browser-check', 'about:blank'
+  ];
+  if (!publicMode) browserArgs.splice(5, 0, '--ignore-certificate-errors');
+  browser = spawn(edge, browserArgs, { stdio: 'ignore' });
   const target = await pageTarget();
   client = new CDP(target.webSocketDebuggerUrl);
   await client.ready;
@@ -154,14 +200,36 @@ try {
   let version = null;
   try { version = await client.send('Browser.getVersion'); } catch (error) { /* target may not expose browser */ }
 
-  await client.send('Page.navigate', { url });
-  const before = await waitFor('v33-ready', () => client.eval(readPage), 160);
-  if (!before.ok) throw new Error('v33 shell did not become ready: ' + JSON.stringify(before.value));
-  const v33 = before.value;
-  const navBefore = navigations.length;
-  await client.eval(`window.__probeBefore = 'v33-shell-open'; true`);
+  let publicBefore = null;
+  let tlsBefore = null;
+  if (publicMode) {
+    const root = new URL(url).origin;
+    publicBefore = await fetchSw(root);
+    tlsBefore = await tlsInfo(new URL(url).hostname);
+  }
 
-  fs.writeFileSync(modeFile, 'v34\n');
+  await client.send('Page.navigate', { url });
+  const before = await waitFor('before-ready', () => client.eval(readPage), 160);
+  if (!before.ok) throw new Error(oldShell + ' shell did not become ready: ' + JSON.stringify(before.value));
+  const first = before.value;
+  const navBefore = navigations.length;
+  await client.eval(`window.__probeBefore = '${oldShell}-shell-open'; true`);
+
+  if (phaseFile) {
+    fs.writeFileSync(phaseFile, JSON.stringify({ phase: 'before_ready', at: new Date().toISOString(), url, before: first }, null, 2) + '\n');
+  }
+  let triggerWait = null;
+  if (triggerFile) {
+    const waitStart = Date.now();
+    let sawGo = false;
+    while (Date.now() - waitStart < 300000) {
+      if (fs.existsSync(triggerFile) && fs.readFileSync(triggerFile, 'utf8').includes('go')) { sawGo = true; break; }
+      await sleep(500);
+    }
+    triggerWait = { file: triggerFile, waited_ms: Date.now() - waitStart, saw_go: sawGo };
+    if (!sawGo) throw new Error('trigger did not arrive within 300 s');
+  }
+  if (!publicMode) fs.writeFileSync(modeFile, 'v34\n');
   await client.eval(`(() => {
     navigator.serviceWorker.getRegistration().then((reg) => reg.update()).catch(() => {});
     return 'update-started';
@@ -172,49 +240,72 @@ try {
     if (navigations.length > navBefore) { reloaded = true; break; }
     await sleep(250);
   }
-  const after = reloaded ? await waitFor('v34-ready', () => client.eval(readPage), 160) : { ok: false, value: null };
+  const after = reloaded ? await waitFor('after-ready', () => client.eval(readPage), 160) : { ok: false, value: null };
   const state = after.value || {};
   const swRequests = serverLog.filter((line) => line.includes(' /sw.js'));
   const appRequests = serverLog.filter((line) => line.includes(' /app.js'));
-  const v34Request = swRequests.some((line) => line.includes(' v34 GET /sw.js'));
+  const serverNewSw = swRequests.some((line) => line.includes(' v34 GET /sw.js'));
+  let publicAfter = null;
+  let tlsAfter = null;
+  if (publicMode) {
+    const root = new URL(url).origin;
+    publicAfter = await fetchSw(root);
+    tlsAfter = await tlsInfo(new URL(url).hostname);
+  }
+
+  const oldAppExpected = oldShell === 'v33' ? 'v33' : 'current';
+  const newSwServed = publicMode
+    ? publicBefore.shell_marker === 'basement-chat-' + oldShell && publicAfter.shell_marker === 'basement-chat-' + newShell && publicAfter.status === 200
+    : serverNewSw;
+  const checks = {
+    old_shell_controlled: typeof first.controller === 'string' && first.controller.endsWith('/sw.js') && typeof first.active === 'string' && first.active.endsWith('/sw.js'),
+    old_cache_present: first.keys.includes('basement-chat-' + oldShell),
+    old_app_cached: first.cachedApp === oldAppExpected,
+    new_sw_served: newSwServed,
+    page_reloaded: reloaded,
+    old_marker_cleared: state.marker === null,
+    new_cache_only: Array.isArray(state.keys) && state.keys.includes('basement-chat-' + newShell) && !state.keys.includes('basement-chat-' + oldShell),
+    new_app_cached: state.cachedApp === 'current',
+    new_page_controlled: typeof state.controller === 'string' && state.controller.endsWith('/sw.js') && typeof state.active === 'string' && state.active.endsWith('/sw.js')
+  };
+  if (publicMode) {
+    checks.real_tls_authorized = !!(tlsBefore && tlsBefore.authorized && tlsAfter && tlsAfter.authorized);
+  }
 
   result = {
     ticket: 'T-SABLE-0072',
     run_utc: { start: startUtc, end: new Date().toISOString() },
-    harness: 'probes/T-SABLE-0072/reload-server.js over HTTPS on loopback with the s72 certificate',
-    browser: { path: edge, version: version ? version.product : 'unknown' },
+    mode: publicMode ? 'public_tunnel' : 'local_loopback',
+    harness: publicMode ? 'public tunnel URL with the real certificate' : 'probes/T-SABLE-0072/reload-server.js over HTTPS on loopback with the s72 certificate',
+    browser: { path: edge, version: version ? version.product : 'unknown', ignore_certificate_errors: !publicMode },
     profile,
     url,
+    old_shell: 'basement-chat-' + oldShell,
+    new_shell: 'basement-chat-' + newShell,
     v33_fixture: { app_js: fs.statSync(path.join(v33Root, 'app.js')).size, sw_js: fs.statSync(path.join(v33Root, 'sw.js')).size },
-    v34_files: { app_js: fs.statSync(path.join(v34Root, 'app.js')).size, sw_js: fs.statSync(path.join(v34Root, 'sw.js')).size },
-    before: v33,
+    new_files: { app_js: fs.statSync(path.join(v34Root, 'app.js')).size, sw_js: fs.statSync(path.join(v34Root, 'sw.js')).size },
+    tls: publicMode ? { before: tlsBefore, after: tlsAfter } : null,
+    public_sw: publicMode ? { before: publicBefore, after: publicAfter } : null,
+    trigger_wait: triggerWait,
+    before: first,
     after: state,
     reloaded,
     reloaded_navigation: reloaded ? navigations.slice(navBefore) : [],
     navigations,
-    server_evidence: {
+    server_evidence: publicMode ? null : {
       sw_requests: swRequests,
       app_requests: appRequests,
-      v34_sw_served: v34Request
+      new_sw_served: serverNewSw
     },
-    checks: {
-      v33_shell_controlled: typeof v33.controller === 'string' && v33.controller.endsWith('/sw.js') && typeof v33.active === 'string' && v33.active.endsWith('/sw.js'),
-      v33_cache_present: v33.keys.includes('basement-chat-v33'),
-      v33_app_cached: v33.cachedApp === 'v33',
-      v34_sw_served: v34Request,
-      page_reloaded: reloaded,
-      old_marker_cleared: state.marker === null,
-      v34_cache_only: Array.isArray(state.keys) && state.keys.includes('basement-chat-v34') && !state.keys.includes('basement-chat-v33'),
-      v34_app_cached: state.cachedApp === 'v34',
-      v34_page_controlled: typeof state.controller === 'string' && state.controller.endsWith('/sw.js') && typeof state.active === 'string' && state.active.endsWith('/sw.js')
-    },
+    checks,
     problems: []
   };
   for (const [name, passed] of Object.entries(result.checks)) {
     if (!passed) result.problems.push(name);
   }
   fs.writeFileSync(outFile, JSON.stringify(result, null, 2) + '\n');
-  console.log(JSON.stringify({ checks: result.checks, problems: result.problems, before: { controller: v33.controller, keys: v33.keys, cachedApp: v33.cachedApp }, after: { marker: state.marker, controller: state.controller, keys: state.keys, cachedApp: state.cachedApp }, reloaded }));
+  if (phaseFile) fs.writeFileSync(phaseFile, JSON.stringify({ phase: 'done', at: new Date().toISOString(), result: result.checks, problems: result.problems }, null, 2) + '\n');
+  console.log(JSON.stringify({ checks: result.checks, problems: result.problems, before: { controller: first.controller, keys: first.keys, cachedApp: first.cachedApp }, after: { marker: state.marker, controller: state.controller, keys: state.keys, cachedApp: state.cachedApp }, reloaded }));
   if (result.problems.length) process.exitCode = 1;
 } catch (error) {
   result.problems.push(String(error && error.stack || error));
