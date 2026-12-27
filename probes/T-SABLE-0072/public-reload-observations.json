@@ -1,0 +1,156 @@
+{
+  "ticket": "T-SABLE-0072",
+  "run_utc": {
+    "start": "2026-12-27T20:51:48.682Z",
+    "end": "2026-12-27T20:53:15.452Z"
+  },
+  "mode": "public_tunnel",
+  "harness": "public tunnel URL with the real certificate",
+  "browser": {
+    "path": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+    "version": "Edg/159.0.4402.78",
+    "ignore_certificate_errors": false
+  },
+  "profile": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\gaia-task\\edge-profile-reload",
+  "url": "https://ads-perfectly-textile-breed.trycloudflare.com/",
+  "old_shell": "basement-chat-v34",
+  "new_shell": "basement-chat-v35",
+  "v33_fixture": {
+    "app_js": 56319,
+    "sw_js": 7450
+  },
+  "new_files": {
+    "app_js": 57746,
+    "sw_js": 9629
+  },
+  "tls": {
+    "before": {
+      "host": "ads-perfectly-textile-breed.trycloudflare.com",
+      "authorized": true,
+      "authorization_error": null,
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "valid_from": "Dec  3 22:13:51 2026 GMT",
+      "valid_to": "Mar  3 23:00:34 2027 GMT",
+      "subject": {
+        "CN": "trycloudflare.com"
+      },
+      "issuer": {
+        "C": "US",
+        "O": "Google Trust Services",
+        "CN": "WE1"
+      }
+    },
+    "after": {
+      "host": "ads-perfectly-textile-breed.trycloudflare.com",
+      "authorized": true,
+      "authorization_error": null,
+      "protocol": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "valid_from": "Dec  3 22:13:51 2026 GMT",
+      "valid_to": "Mar  3 23:00:34 2027 GMT",
+      "subject": {
+        "CN": "trycloudflare.com"
+      },
+      "issuer": {
+        "C": "US",
+        "O": "Google Trust Services",
+        "CN": "WE1"
+      }
+    }
+  },
+  "public_sw": {
+    "before": {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/sw.js",
+      "status": 200,
+      "shell_marker": "basement-chat-v34",
+      "bytes": 8449,
+      "sha256": "8eac25807153dceaf9aa394e8cb02b3e34e411ace88acdcc5666830649cf877f"
+    },
+    "after": {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/sw.js",
+      "status": 530,
+      "shell_marker": "",
+      "bytes": 5985,
+      "sha256": "0cad8e762642aa923acbec7986a1341ada84f0f247db93153df8f540af16e7fc"
+    }
+  },
+  "trigger_wait": {
+    "file": "F:\\Documents\\systems_orchestration_manager\\lives\\sable\\gaia-task\\s75-public-go.txt",
+    "waited_ms": 40423,
+    "saw_go": true
+  },
+  "before": {
+    "url": "https://ads-perfectly-textile-breed.trycloudflare.com/",
+    "readyState": "complete",
+    "marker": null,
+    "controller": "https://ads-perfectly-textile-breed.trycloudflare.com/sw.js",
+    "active": "https://ads-perfectly-textile-breed.trycloudflare.com/sw.js",
+    "keys": [
+      "basement-chat-v34"
+    ],
+    "cachedApp": "current",
+    "state": "server is busy — next try in 3s"
+  },
+  "after": {
+    "url": "https://ads-perfectly-textile-breed.trycloudflare.com/sign-in",
+    "readyState": "complete",
+    "marker": null,
+    "controller": "https://ads-perfectly-textile-breed.trycloudflare.com/sw.js",
+    "active": "https://ads-perfectly-textile-breed.trycloudflare.com/sw.js",
+    "keys": [
+      "basement-chat-v35"
+    ],
+    "cachedApp": "current",
+    "state": "sign in"
+  },
+  "reloaded": true,
+  "reloaded_navigation": [
+    {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/",
+      "at": "2026-12-27T20:52:34.936Z"
+    },
+    {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/sign-in",
+      "at": "2026-12-27T20:52:59.134Z"
+    },
+    {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/sign-in",
+      "at": "2026-12-27T20:53:03.279Z"
+    }
+  ],
+  "navigations": [
+    {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/",
+      "at": "2026-12-27T20:52:03.257Z"
+    },
+    {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/",
+      "at": "2026-12-27T20:52:34.936Z"
+    },
+    {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/sign-in",
+      "at": "2026-12-27T20:52:59.134Z"
+    },
+    {
+      "url": "https://ads-perfectly-textile-breed.trycloudflare.com/sign-in",
+      "at": "2026-12-27T20:53:03.279Z"
+    }
+  ],
+  "server_evidence": null,
+  "checks": {
+    "old_shell_controlled": true,
+    "old_cache_present": true,
+    "old_app_cached": true,
+    "new_sw_served": false,
+    "page_reloaded": true,
+    "old_marker_cleared": true,
+    "new_cache_only": true,
+    "new_app_cached": true,
+    "new_page_controlled": true,
+    "real_tls_authorized": true
+  },
+  "problems": [
+    "new_sw_served"
+  ]
+}
