@@ -2,6 +2,7 @@
   "ticket": "T-SABLE-0071",
   "issue": 186,
   "created_utc": "2026-12-27T13:32:00Z",
+  "updated_utc": "2026-12-27T14:05:00Z",
   "contract": {
     "rev": "1.2",
     "digest": "blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81"
@@ -9,6 +10,14 @@
   "related_ticket": "T-SABLE-0070",
   "read_only": true,
   "service_changed": false,
+  "answers": {
+    "source": "Buffy through Ala, 2026-12-27",
+    "queue_wait_seconds": 120,
+    "queue_wait_reason": "the page marks no row change after 150 s, so a queued turn fails with its named code before the page gives up",
+    "resend_rule": "the same turn id; the words are the person's and a resend continues the same turn",
+    "second_change_request": "shorter admission retry loop for a slot holder, with numbers, what each limit gives up and how we would know it is wrong",
+    "wait_rule": "nothing runs until Marlowe and Oriel answer"
+  },
   "live_store_reading": {
     "read_time_utc": "2026-12-27T13:22:36Z",
     "store": "/srv/basement-chat/data/chat.db",
@@ -40,7 +49,13 @@
     "turn_phase_function": "5504",
     "kAdmissionAttempts": { "line": 6379, "value": 12 },
     "kAdmissionWait": { "line": 6380, "seconds": [5, 10, 20, 30, 45, 60, 90, 120, 120, 120, 120, 120], "total_seconds": 860 },
-    "admission_retry_loop": "6520-6545",
+    "admission_constants": "6379-6380",
+    "admission_sleep_condition": 6520,
+    "admission_budget_reset_per_round": 6427,
+    "admission_retry_loop": "6520-6551",
+    "admission_exhaust_break": 6553,
+    "admission_exhaust_fail": "6822-6836",
+    "turn_late_error_update": "5215-5229",
     "handle_api_chat": "5744",
     "post_api_chat_route": "8363",
     "turn_create_then_return_shape": "5839-5841",
@@ -63,7 +78,7 @@
     "soon": 732,
     "boot_8000ms_checks": "746-752"
   },
-  "cause": "The eight-slot wait (the queue). Untouched running rows have updated_at equal to created_at, phase NULL and attempts 0. That matches a turn created with state running whose detached turn_body thread is blocked in TurnSlot before turn_load and before turn_attempt. The eight active slots are held by turns in the provider 429 admission retry loop (12 tries, 5 s to 120 s waits, 860 s total) and stream work. The log has 660 admission refused (429) lines. The provider answer does not touch queued rows; it holds the eight running slots and grows the queue.",
+  "cause": "The eight-slot wait (the queue). Untouched running rows have updated_at equal to created_at, phase NULL and attempts 0. That matches a turn created with state running whose detached turn_body thread is blocked in TurnSlot before turn_load and before turn_attempt. The eight active slots are held by turns in the provider 429 admission retry loop (12 tries, 5 s to 120 s table, 860 s table sum, 740 s actually slept per round) and stream work. The log has 660 admission refused (429) lines. The provider answer does not touch queued rows; it holds the eight running slots and grows the queue.",
   "caller_view": {
     "send": "POST /api/chat returns at once with turn id and state running after turn_create starts the thread",
     "follow": "page polls GET /api/turn/<id> every 700 ms and GET /api/events",
@@ -76,13 +91,52 @@
     "name": "bounded turn slot wait with clean failure",
     "file": "/srv/basement-chat/server/posix/basement_chat_posix.cpp",
     "lines": "4816-4830 and 6311",
-    "detail": "Replace the unbounded condition_variable wait in TurnSlot with wait_for, for example 300 seconds. On timeout call turn_fail(turn_id, \"turn-queue-timeout\", \"no turn slot opened within the queue wait\") and return.",
+    "wait_seconds": 120,
+    "detail": "Replace the unbounded condition_variable wait in TurnSlot with wait_for of 120 seconds. On timeout call turn_fail(turn_id, \"turn-queue-timeout\", \"no turn slot opened within the queue wait\") and return.",
     "size": "one bounded wait and one fail call; no new table, thread or route",
     "effect": "a queued turn ends as failed with code turn-queue-timeout instead of sitting running with no phase; page shows Turn failed through failureLine; words remain in prompt",
-    "risk": "more failed turns under a burst; the wait value must fit the expected queue or turns that would have run close early",
-    "retry_note": "a resent failed turn under the same id runs again at live line 5824; the words are not lost",
-    "not_changed": "kTurnSlots = 8, admission wait table, busy timeout",
-    "separate_from": "T-SABLE-0070 busy timeout change"
+    "resend_rule": "the same turn id per Buffy answer; the failed branch at live line 5824 already retries a failed turn under the same id",
+    "give_up": "turns that would get a slot after more than 120 s; under a burst, queued turns fail sooner and wait for a resend",
+    "wrong_signs": [
+      "turns fail with turn-queue-timeout while slots keep opening and provider admissions are healthy",
+      "untouched running rows still pile up",
+      "resent turns under the same id fail again with the same code"
+    ],
+    "not_changed": "kTurnSlots = 8, busy timeout, transport and empty-answer budgets",
+    "separate_from": "T-SABLE-0070 busy timeout change and the shorter admission loop"
+  },
+  "second_change": {
+    "name": "shorter admission retry loop for a slot holder",
+    "file": "/srv/basement-chat/server/posix/basement_chat_posix.cpp",
+    "lines": "6379-6380, loop 6520-6551",
+    "detail": "Change kAdmissionAttempts from 12 to 6 and kAdmissionWait to {5, 10, 20, 30, 45, 60} at live lines 6379-6380",
+    "size": "two constants change; loop, test hook and failure path stay the same",
+    "old": {
+      "kAdmissionAttempts": 12,
+      "wait_table": [5, 10, 20, 30, 45, 60, 90, 120, 120, 120, 120, 120],
+      "table_sum_seconds": 860,
+      "sleeps_used": 11,
+      "slept_seconds_per_round": 740,
+      "note": "the loop sleeps on the first 11 entries and does not sleep on the last entry at live line 6520"
+    },
+    "new": {
+      "kAdmissionAttempts": 6,
+      "wait_table": [5, 10, 20, 30, 45, 60],
+      "table_sum_seconds": 170,
+      "sleeps_used": 5,
+      "slept_seconds_per_round": 110,
+      "note": "the loop sleeps on the first 5 entries and does not sleep on the last entry"
+    },
+    "budget_scope": "admission_attempts resets each round at live line 6427, so a turn with tool rounds can wait again",
+    "failure_code": "an exhausted admission chain ends in the model-response-unusable path at live lines 6828-6836 with status 429 in the message; a dedicated code would be a separate wording change",
+    "give_up": "patience with a busy provider; a turn that would be admitted after 2 to 12 minutes now fails early and needs a resend",
+    "wrong_signs": [
+      "short provider refusals that used to clear without a resend now end as model-response-unusable turns",
+      "the service log shows a short refusal line run followed by a failed row",
+      "slots still stay full during a long refusal run and untouched rows still pile up"
+    ],
+    "not_changed": "kTurnSlots = 8, bounded slot wait, transport and empty-answer budgets, busy timeout",
+    "separate_from": "T-SABLE-0070 busy timeout change and the bounded slot wait"
   },
   "probe_outputs": {
     "source_read_1": "lives/sable/gaia-task/t71-probe2.json",
@@ -91,19 +145,28 @@
     "page_read_1": "lives/sable/gaia-task/t71-probe7.json",
     "page_read_2": "lives/sable/gaia-task/t71-probe8.json",
     "page_read_3": "lives/sable/gaia-task/t71-probe9.json",
+    "source_read_late_error_3": "lives/sable/gaia-task/t71-probe10.json",
+    "source_read_fail_path_4": "lives/sable/gaia-task/t71-probe11.json",
+    "source_read_exhaust_5": "lives/sable/gaia-task/t71-probe12.json",
+    "source_read_admission_numbered_6": "lives/sable/gaia-task/t71-probe13.json",
     "stdout_digests": {
       "t71-probe2": "blake3:c7b0deccc108707e510591a875602c5a1b56f1f7c0207791e9b37520639784a8",
       "t71-probe3": "blake3:9422244e317cc76eff226a2981c217791836539681ba6407655b1bff21e7a408",
       "t71-probe4": "blake3:eaa4ebbf90796811012ef114ef4992bf8de20e9176768f452c730105f99c902d",
       "t71-probe7": "blake3:2f6349ff4a6997042923d80a9c7f9a3eb1dbdb017b630b18de714451b9451ba1",
       "t71-probe8": "blake3:5be5418ab7515ec1ed2265fc15ecb70d27fb041c4f297175f09488c9dbd2a9f2",
-      "t71-probe9": "blake3:83f7127a2e0705d8891df5c756046cb3f572bf640fa2777e5fec1c6efc42b17a"
+      "t71-probe9": "blake3:83f7127a2e0705d8891df5c756046cb3f572bf640fa2777e5fec1c6efc42b17a",
+      "t71-probe10": "blake3:d316925f41a9dfb3218f735329d981eb4fa854137f59f0db79006f71594a4307",
+      "t71-probe11": "blake3:84a5fabcf701572d103eb2796d7a772387db946eda12b5e35d175e225c9f7ed1",
+      "t71-probe12": "blake3:523b6ae45b5bcc0b6d73ba6cf2a068e9e05b963c329d4b611cb8582693388ab6",
+      "t71-probe13": "blake3:0f19e8a374a308504eca766d2635f1e5416131aec309e096b7ecd38fe00089ac"
     }
   },
   "not_proven": [
     "no service change has landed",
     "no thread stack sample names each waiting thread",
-    "the 300 second queue wait is a proposal, not a measured limit",
-    "T-SABLE-0070 busy timeout change waits for Marlowe and Oriel"
+    "the 120 second queue wait and the 6-try admission loop are proposals, not measured limits",
+    "the admission slept total is 740 s today and 110 s proposed because the loop skips the last wait entry",
+    "T-SABLE-0070 busy timeout change waits for Marlowe and Oriel; nothing runs until they answer"
   ]
 }
