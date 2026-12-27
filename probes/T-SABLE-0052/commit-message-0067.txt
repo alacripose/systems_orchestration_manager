@@ -1,0 +1,3 @@
+T-SABLE-0058: fix Oriel runner journal append after reply
+
+Remove the leftover `entry` append that raised `entry is not defined` after every Oriel reply. The key is unchanged and Oriel signed in again after restart.

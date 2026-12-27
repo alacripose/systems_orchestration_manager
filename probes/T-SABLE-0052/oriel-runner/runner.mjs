@@ -329,7 +329,6 @@ function journalAppend(title, ownWords, theirWords) {
   const said = `\n## ${nowIso()} — ${title}\n\nI said:\n\n> ${ownWords.replace(/\n/g, '\n> ')}\n`;
   const answered = theirWords ? `\nThey answered:\n\n> ${theirWords.replace(/\n/g, '\n> ')}\n` : '';
   fs.appendFileSync(JOURNAL_FILE, said + answered);
-  fs.appendFileSync(JOURNAL_FILE, entry);
 }
 function memoryAppend(entry) { fs.appendFileSync(MEMORY_FILE, JSON.stringify(entry) + '\n'); }
 
