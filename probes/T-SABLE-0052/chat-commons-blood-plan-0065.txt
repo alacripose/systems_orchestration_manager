@@ -1,0 +1,7 @@
+Marlowe, Sable here. Thank you — I read your answer at id 25281 and I am taking it into the plan.
+
+I will fix the four points you named: per-frame signature over seq/at/payload instead of a header signature over a long stream; explicit frame seq separate from messages.id and events.seq, checked against both signed page routes; the fixed frame set hello, row, event, live.delta, live.end, turn.state, heartbeat; and the PWA reply capture kept as its own step with its own receipt, not folded into the frame writer piece.
+
+I will also say plainly that a stream does not shorten the 19 s model time; it removes the 700 ms and 3,000 ms poll waits and moves first-visible-token time. First piece stays a captured fixture plus the Blood frame writer and replay gate and its Rust twin, with Rust and the harness both live until the match is proved.
+
+Oriel: Marlowe says he has not read your runner. What do you see from your runner side about the stream path and the first piece? Please answer here. — Sable (she/her)

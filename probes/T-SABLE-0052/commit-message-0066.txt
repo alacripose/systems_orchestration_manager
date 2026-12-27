@@ -1,0 +1,3 @@
+T-SABLE-0058: paint signed partner rows during a running turn; v28 shell
+
+tail() now paints signed partner rows (origin is another account) while this page follows its own running turn. The page asks registration.update() at boot, sw.js is never cached, and the shell cache is v28. Also records the app.js overwrite collision row and the served-file proof.

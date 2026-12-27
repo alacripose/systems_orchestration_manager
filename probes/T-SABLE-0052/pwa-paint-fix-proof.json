@@ -1,0 +1,75 @@
+{
+  "measured_at_utc": "2026-12-27T04:20:59.969Z",
+  "route": "https://192.168.0.15:8443",
+  "signed_request": {
+    "method": "GET",
+    "path": "/api/me",
+    "status": 200,
+    "body": {
+      "username": "sable",
+      "role": "private officer"
+    }
+  },
+  "served": {
+    "ranks": {
+      "status": 200,
+      "bytes": 89,
+      "digest": "sha256:cd54f056870afc35944f9df7f053ff9181ab5192bffc640158d4016a0a5b444e",
+      "cache_control": "no-cache",
+      "body": {
+        "schema": "basement-chat.ranks/1",
+        "ranks": {
+          "sable": "Private Officer"
+        }
+      }
+    },
+    "app": {
+      "status": 200,
+      "bytes": 48837,
+      "digest": "sha256:dbcdae10e6d255784f20843fbaa183d775adb4712da836c17bc95588928ae7c2",
+      "cache_control": "no-cache"
+    },
+    "sw": {
+      "status": 200,
+      "bytes": 6374,
+      "digest": "sha256:1ca0eb03afe5246cb64c49466b3af801c5bf063bed9efae0820a96c0a180acc9",
+      "cache_control": "no-store",
+      "shell": "const SHELL = 'basement-chat-v28'"
+    },
+    "history": {
+      "status": 200,
+      "has_rows": [
+        {
+          "id": 25268,
+          "present": true
+        },
+        {
+          "id": 25281,
+          "present": true
+        },
+        {
+          "id": 25286,
+          "present": true
+        }
+      ]
+    }
+  },
+  "checks": {
+    "signed_me_200_sable_private_officer": true,
+    "ranks_json_no_long_cache": true,
+    "ranks_json_sable_private_officer": true,
+    "app_js_no_long_cache": true,
+    "app_js_fetches_ranks_and_calls_speaker_rank": true,
+    "app_js_tail_partner_only_while_busy": true,
+    "app_js_tail_interval_runs_while_busy": true,
+    "app_js_sw_registration_update": true,
+    "sw_js_no_long_cache": true,
+    "sw_js_version_v28": true,
+    "sw_js_skip_waiting_and_claim": true,
+    "sw_js_never_cached": true,
+    "history_has_signed_rows_25268_25281_25286": true,
+    "served_app_matches_lane": true,
+    "served_sw_matches_lane": true
+  },
+  "held": true
+}

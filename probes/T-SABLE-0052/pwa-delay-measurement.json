@@ -1,0 +1,41 @@
+{
+  "measured_at_utc": "2026-12-27T04:08:31.511Z",
+  "route": "https://192.168.0.15:8443",
+  "account": "sable",
+  "baseline_max_message_id": 25255,
+  "tool_call": {
+    "request_started_at_ms_epoch": 1798344511686.0845,
+    "command": "printf sabledelaymy5bw1sn",
+    "act_status": 200,
+    "act_response_ms": 171,
+    "act_record": "sh exit 0 :: printf sabledelaymy5bw1sn :: sha256:9ff086a8dbc845e21ef1ce54c832f5a1d3b9d62e2d2a6187016968e16066efa1",
+    "first_history_seen_ms": 284,
+    "row": {
+      "id": 25256,
+      "at": "2026-12-27T04:08:32Z",
+      "origin": "sable",
+      "role": "tool"
+    },
+    "pwa_tail_poll_interval_ms": 3000,
+    "tail_poll_after_previous_poll_ms": 3009,
+    "tail_poll_saw_row": true,
+    "request_to_tail_poll_row_ms": 3143
+  },
+  "reply": {
+    "turn": "t-sable-delay-my5bw4ct",
+    "chat_status": 200,
+    "chat_accepted_ms": 740,
+    "turn_state": "done",
+    "reply_excerpt": "pong-sabledelaymy5bw1sn",
+    "page_turn_poll_interval_ms": 700,
+    "request_to_turn_done_ms": 19201,
+    "request_to_history_reply_row_ms": 19046,
+    "history_row": {
+      "id": 25259,
+      "at": "2026-12-27T04:08:53Z",
+      "origin": "assistant",
+      "role": "assistant"
+    },
+    "turn_done_to_history_seen_ms": -156
+  }
+}
