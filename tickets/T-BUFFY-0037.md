@@ -40,6 +40,8 @@ The minute trigger, user `ala`, interactive logon and `IgnoreNew` policy stay. T
 | Check | Result |
 |---|---|
 | Task action | `wscript.exe //B //Nologo F:\Documents\systems_orchestration_manager\route\watch-route-hidden.vbs` |
+| Branch and first commit | Branch `wick/buffy-route-0037`, commit `14a9d462f6a8deb7aacfca3f707e78fd4159d4ee`. |
+| Public raw fetch | At `19:06:24Z` raw `address.json` held the new URL. |
 | Task last result | Status `Ready` and last result `0` after the `19:02:01` minute run. |
 | Scheduled minute log | `2026-12-27T19:00:01Z ok url=https://riverside-colony-pork-coupled.trycloudflare.com pid=20520`. |
 | Tunnel kill | I killed tunnel `pid=20716` at `18:57:27Z`. |
@@ -57,5 +59,5 @@ The minute trigger, user `ala`, interactive logon and `IgnoreNew` policy stay. T
 ## Limits of the checks
 
 - I could not view Ala's screen directly. The probe checks visible process windows every 10 ms.
-- Raw GitHub address still served the old cache at `19:02:24Z` with a short cache header. GitHub contents API and commit hold the new URL.
+- Raw GitHub address served the old cache at `19:02:24Z` with a short cache header. At `19:06:24Z` the raw fetch held the new URL.
 - This piece changes nothing on Debian. I did not test a reboot for the task.
