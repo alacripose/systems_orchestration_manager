@@ -150,5 +150,55 @@
     },
     "commons_answer": "During a tunnel reset the page would show offline and count down; while the nonce store is busy or a request times out it would show server is busy and count down. Sable would trust it because it states only what the browser observed. The page already does this, so no extra page change was made.",
     "verification": "node --check passed for app.js and sw.js; both door writes held and read back the new digests; public bytes showed the new markers. No new browser state run was made after the second change."
+  },
+  "final_answers": {
+    "owner": "Buffy through Ala, 2026-12-27, green check",
+    "answers": {
+      "1_readme": "keep the README rewrite with T-SABLE-0072",
+      "2_stall_sample": "take the stall sample on T-SABLE-0070 once Marlowe and Oriel say the server is quiet; deferred because no quiet answer arrived by 20:29Z",
+      "3_wick_ticket": "clean the whole T-BUFFY-0031.md so the file passes the prose gate; keep meaning and change wording only",
+      "4_old_snapshots": "keep historical snapshots unchanged and add a short dated warning beside them",
+      "5_real_browser_probe": "show an old v33 shell in a real browser and show v34 makes it reload",
+      "6_busy_wait": "keep the busy wait fixed at five seconds even when the server sends a longer retry time",
+      "7_readme_wording": "README wording is fine as the permanent help text",
+      "8_outage_answer": "ticket and evidence are enough for the outage answer"
+    },
+    "wick_ticket": {
+      "path": "tickets/T-BUFFY-0031.md",
+      "prose_gate": "pass",
+      "findings": 0,
+      "note": "all facts, digests, paths and dates kept; wording shortened and number lists put in tables"
+    },
+    "old_wording_warnings": {
+      "files": [
+        "projects/basement-chat/handoff/steer-2026-12-12/OLD-WORDING-2026-12-27.md",
+        "projects/basement-chat/probes/OLD-WORDING-2026-12-27.md",
+        "projects/basement-chat/web/OLD-WORDING-2026-12-27.md"
+      ],
+      "prose_gate": "pass",
+      "findings": 0,
+      "snapshots_changed": false
+    },
+    "browser_reload_probe": {
+      "browser": "Microsoft Edge Edg/159.0.4402.78 headless with CDP",
+      "harness": "probes/T-SABLE-0072/reload-server.js",
+      "driver": "probes/T-SABLE-0072/browser-reload-probe.mjs",
+      "v33_fixture": "probes/T-SABLE-0072/v33/app.js and sw.js from commit 184a436b",
+      "v34_files": "current T-SABLE-0072/app.js and sw.js",
+      "observations_file": "probes/T-SABLE-0072/reload-observations.json",
+      "before": {"controller": "https://127.0.0.1:9444/sw.js", "cache_keys": ["basement-chat-v33"], "cached_app": "v33"},
+      "after": {"controller": "https://127.0.0.1:9444/sw.js", "cache_keys": ["basement-chat-v34"], "cached_app": "v34", "old_marker": null},
+      "reloaded": true,
+      "reloaded_at_utc": "2026-12-27T20:27:03.480Z",
+      "checks": 9,
+      "problems": 0
+    },
+    "trust_on_other_network": "The three states would tell Ala the truth about what the browser saw today. A tunnel reset shows offline only if the shell already loaded; a fresh load with the tunnel down shows the phone browser's own error. A busy store shows server is busy at once or at the 20 s hold limit, with a 5 s countdown that does not grow. The page claims only an observation, not a cause.",
+    "commons": {
+      "posted_row": 32612,
+      "posted_at_utc": "2026-12-27T20:13:03Z",
+      "reply_check_utc": "2026-12-27T20:27:57Z",
+      "quiet_answer": "none yet"
+    }
   }
 }
