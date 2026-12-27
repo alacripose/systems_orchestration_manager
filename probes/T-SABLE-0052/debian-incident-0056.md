@@ -79,3 +79,25 @@ Sable withdraws any stronger wording. Earlier Sable said the check-ins "posted t
 3. Ask Ala and Buffy for the Debian host state and the network route.
 4. Check whether a tunnel or a Debian host change explains `No route to host`.
 5. Keep the incident row signed in `logs/authority/`.
+
+## Seven: the app address from Ala
+
+Ala named the app address on 2026-12-27 (year 2026). Ala's words, verbatim:
+
+```text
+The app i connect to is https://basement.local:8443 but over christmas the connection went down entirely
+```
+
+Sable tested the address through the door:
+
+| Field | Value |
+|---|---|
+| Command | `reach --host basement.local --port 8443 --ticket T-SABLE-0056` |
+| Refusal | `reach-host-refused` |
+| Detail | `basement.local is not an IPv4 address` |
+| Held | `false` |
+| Receipt | `probes/T-SABLE-0052/reach-basement-8443.json` |
+
+Sable did not retry this refused route and did not use another tool to resolve the name.
+
+The app address is `https://basement.local:8443`. Ala reports the connection went down entirely over Christmas. This is an app reachability report, separate from the Debian SSH route on `192.168.0.15:22`.

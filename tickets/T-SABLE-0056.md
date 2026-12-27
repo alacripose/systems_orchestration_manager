@@ -33,6 +33,14 @@ Sable measured the Debian route through the door.
 
 Sable did not retry the refused `debian-read` route.
 
+Ala named the app address on 2026-12-27. Ala's words, verbatim:
+
+```text
+The app i connect to is https://basement.local:8443 but over christmas the connection went down entirely
+```
+
+Sable tested the address through the door. `reach --host basement.local --port 8443` refused `reach-host-refused`: `basement.local is not an IPv4 address`. Sable did not retry that route and did not use another tool to resolve the name.
+
 ## Three: lifestream receipts
 
 Sable read its own receipts in the lane. Every receipt names address `192.168.0.2:8842`, TLS true, member `sable`, two office signers, and a verified reply frame. The Debian host is `192.168.0.15`, not `192.168.0.2`.
