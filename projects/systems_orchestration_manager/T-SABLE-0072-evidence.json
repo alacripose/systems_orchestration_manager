@@ -1,0 +1,100 @@
+{
+  "ticket": "T-SABLE-0072",
+  "issue": 188,
+  "created_utc": "2026-12-27T14:38:00Z",
+  "contract": {
+    "rev": "1.2",
+    "digest": "blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81"
+  },
+  "related_tickets": ["T-SABLE-0071", "T-SABLE-0070"],
+  "owner_piece": "Buffy through Ala, 2026-12-27: page gives three plain states (checking, server is busy, offline), shows when it will try again counting down, keeps the health check where it is, changes only what the page says and how often it retries, tested by holding a request open by hand",
+  "page_before": {
+    "live_app": {
+      "path": "/srv/basement-chat/web/app.js",
+      "bytes": 55899,
+      "blake3": "blake3:90a295e31f9ec80cea3f584fbc5d2370cba0e77e1328a201c58b07ea8794e497",
+      "sha256": "2a44dfcb479b917c87ca734f6f09d69392b3a76f2f3496254805a0fbade03eff"
+    },
+    "live_sw": {
+      "path": "/srv/basement-chat/web/sw.js",
+      "bytes": 7176,
+      "blake3": "blake3:d0185dc8a0d3d2dc6b6048fbf57a540d5fbfd36d4e26c563d5badff451443d48",
+      "sha256": "3300381b954c6b0ce7da546b3b2df468c9f439de2ad1116955ce633954844da5",
+      "shell": "basement-chat-v32"
+    },
+    "header_line": "reading health during boot; on failure offline — next try at HH:MM:SS",
+    "card": "Waiting for the server: health. Next try at HH:MM:SS if it does not answer. code waiting",
+    "failure_card": "No answer in 20s. Next try at HH:MM:SS. code offline",
+    "health_check": "soon(fetch('/health'), 20000, 'health') in boot between ranks and history",
+    "boot_retry_ms": 10000,
+    "timeout_handling": "soon rejects with a plain Error; isServerBusy does not count a timeout as busy",
+    "project_copy": "projects/basement-chat/web/app.js matches live sha256"
+  },
+  "page_after": {
+    "work_copies": [
+      "lives/sable/perf-monitor/projects/systems_orchestration_manager/T-SABLE-0072/app.js",
+      "lives/sable/perf-monitor/projects/systems_orchestration_manager/T-SABLE-0072/sw.js"
+    ],
+    "live_app": {
+      "path": "/srv/basement-chat/web/app.js",
+      "bytes": 56319,
+      "blake3": "blake3:8b51c237aa2dbef3944de3399bd699b792965f128a01776984495af2a8038980",
+      "sha256": "1be07bcd0d0c05ce1f576aa5ff2c21fb388983199f1e7b638324095cb9cf3e80"
+    },
+    "live_sw": {
+      "path": "/srv/basement-chat/web/sw.js",
+      "bytes": 7450,
+      "blake3": "blake3:3ebba50429749af87b192101f38eb06cff3f744975f27b0ce8d02aaa5092f55b",
+      "sha256": "c575b2b2fe13c7d904492f3171f94c041f2de6c9b7933203e4714fd85bf1a879",
+      "shell": "basement-chat-v33"
+    },
+    "states": ["checking", "server is busy", "offline"],
+    "checking": "header checking; card Checking the server: <step>. code checking",
+    "server_is_busy": "header server is busy — next try in Ns; card The server is busy. Next try in Ns. code server is busy",
+    "offline": "header offline — next try in Ns; card Offline: the server could not be reached. Next try in Ns. code offline",
+    "countdown": "one timer rewrites the seconds in the header and card every second during a wait (showRetry and paintRetryCountdown)",
+    "timeout_rule": "soon sets error.timeout = true; isServerBusy treats a timeout as the busy server",
+    "boot_retry_ms": 5000,
+    "health_check": "stays in boot between ranks and history; endpoint and 20 s limit unchanged",
+    "not_changed": "boot step order, endpoints, turn follower, send path, store, service source"
+  },
+  "test": {
+    "harness": "probes/T-SABLE-0072/server.js on https://127.0.0.1:9443",
+    "certificate": "projects/basement-chat/data/basement-chat-cert.pem (family cert trusted on the desktop, SAN includes 127.0.0.1)",
+    "browser": "Freebuff Desktop Local browser tab at https://127.0.0.1:9443/",
+    "modes": ["ok", "hold", "busy", "offline"],
+    "hold": "in hold mode the harness keeps /health open and sends no answer",
+    "observations_file": "lives/sable/perf-monitor/probes/T-SABLE-0072/observations.json",
+    "held_health": "checking at 14:28:41.696Z; server is busy — next try in 5s at 14:28:59.312Z with countdown 4s and 2s; checking at 14:29:04.329Z; busy again at 14:29:25.319Z with 3s and 1s; mode ok; checking 14:29:31.328Z; test-model and card cleared at 14:29:32.318Z",
+    "busy_reply": "503 nonce-store-busy at once; server is busy — next try in 5s with countdown 4s and 2s; checking at 14:30:46.317Z; busy again at 14:30:47.319Z",
+    "offline": "boot requests reset with no answer; offline — next try in 5s at 14:31:02.319Z with countdown 3s, 2s and 1s; checking at 14:31:12.324Z; test-model and card cleared at 14:31:13.326Z after mode ok",
+    "page_audit": "body[data-contour-audit] held, 0 refused elements",
+    "console": "only expected 404 for /ranks.json and harness 503 or empty responses"
+  },
+  "deployment": {
+    "route": "door debian-write with dual-signed claim debian-write|host|path|digest|bytes|ticket",
+    "ticket_string": "T-SABLE-0072 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "app": {
+      "before": "blake3:90a295e31f9ec80cea3f584fbc5d2370cba0e77e1328a201c58b07ea8794e497",
+      "after": "blake3:8b51c237aa2dbef3944de3399bd699b792965f128a01776984495af2a8038980",
+      "held": true,
+      "proof_file": "lives/sable/gaia-task/s72-deploy-app.json"
+    },
+    "sw": {
+      "before": "blake3:d0185dc8a0d3d2dc6b6048fbf57a540d5fbfd36d4e26c563d5badff451443d48",
+      "after": "blake3:3ebba50429749af87b192101f38eb06cff3f744975f27b0ce8d02aaa5092f55b",
+      "held": true,
+      "proof_file": "lives/sable/gaia-task/s72-deploy-sw.json"
+    },
+    "public_check": "public /app.js answers 200 and carries 'next try in'; public /sw.js shows basement-chat-v33",
+    "service": "MainPID 412368, NRestarts 0, ActiveEnterTimestamp Sun 2026-12-27 02:24:26 MST before and after; no restart"
+  },
+  "not_proven": [
+    "no observation on a phone viewport",
+    "the browser test did not sign in to the live public page",
+    "the state test ran on loopback with the harness and the new files",
+    "this test did not reproduce the live service stall",
+    "only the public file bytes and the readback digests show the deployed files",
+    "no service source changed"
+  ]
+}
