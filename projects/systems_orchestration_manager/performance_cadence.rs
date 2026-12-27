@@ -156,8 +156,9 @@ fn main() {
         println!("{{\"schema\":\"family.perf-cadence/1\",\"refusal\":\"bad-arguments\"}}");
         std::process::exit(2);
     }
-    let start_free = free_bytes("F:\\");
-    if start_free < min_free {
+    let writes_on_f = jsonl.starts_with("F:") || jsonl.starts_with("f:");
+    let start_free = if writes_on_f { free_bytes("F:\\") } else { 0 };
+    if writes_on_f && start_free < min_free {
         println!(
             "{{\"schema\":\"family.perf-cadence/1\",\"refusal\":\"free-space-below-minimum\",\"free_bytes\":{},\"min_free_bytes\":{},\"path\":\"F:\\\\\"}}",
             start_free, min_free
