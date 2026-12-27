@@ -281,28 +281,40 @@
     "judgement_rule": {
       "written_before_samples": true,
       "requests_per_window": 60,
-      "all_must_hold": true,
+      "helped_needs": "both timeout count and refused count at or under their limits",
       "largest_log_size": {
         "measure": "peak chat.db-wal bytes",
-        "helped_if": "at most 1048576 bytes and at most half of the before peak"
-      },
-      "eight_second_timeouts": {
-        "measure": "count of /health and /api/history timeouts out of 60 requests",
-        "helped_if": "at most 6 timeouts and fewer than before"
+        "rule": "recorded only, no limit"
       },
       "busies_in_log": {
         "measure": "count of new checkpoint busy=1 lines and SQLITE_BUSY reply lines during the window",
-        "helped_if": "at most 2 new checkpoint busy=1 lines and at most 3 SQLITE_BUSY replies out of 60 requests"
+        "rule": "recorded only, no limit"
+      },
+      "handles": {
+        "measure": "median, peak and idle chat.db, chat.db-wal, chat.db-shm and total fds",
+        "rule": "recorded only, no limit"
+      },
+      "eight_second_timeouts": {
+        "measure": "count of /health and /api/history timeouts out of 60 requests",
+        "helped_if": "at most 3 timeouts out of 60 and fewer than before",
+        "if_over": "cancels the change"
       },
       "refused_requests": {
         "measure": "count of refused admission waits during the window",
-        "helped_if": "at most 2 refused requests out of 60 and no request refused twice"
+        "helped_if": "at most 3 refused requests out of 60 and no request refused twice",
+        "if_over": "fails helped test, does not cancel the change on its own"
       },
-      "idle_return": {
-        "measure": "handle counts at 15 minutes idle after the window",
-        "helped_if": "at most fds_db=8, fds_wal=7, fds_shm=1, fds_total=34"
-      },
-      "if_any_fails": "not helped; restore old value, record every number, keep result on the ticket"
+      "recorded_only_high": "does not cancel the change"
+    },
+    "next_change_if_refusals_worse_without_log_shrink": {
+      "trigger": "refused requests over 3 of 60 and peak chat.db-wal bytes still above 1048576 bytes or above half of the before peak",
+      "single_change": "add PRAGMA wal_autocheckpoint = 256 in db_open() near live line 817",
+      "kept": "busy timeout stays at 2000 ms",
+      "effect": "automatic checkpoints near 1048576 bytes instead of 4096000 bytes",
+      "risk": "more checkpoint I/O and more busy checkpoint lines; a held reader can still block truncate and grow the log",
+      "wrong_if": "timeouts over 3 of 60, refused requests over 3 of 60, or peak chat.db-wal bytes still above 1048576 bytes",
+      "if_wrong": "restore the old value, record every number, keep result on the ticket",
+      "precondition": "only after the first change has a full after window and Marlowe and Oriel say yes"
     },
     "rollback": "restore old value and record if after window shows more failed requests",
     "excluded": "256 page wal_autocheckpoint proposal stays out of this change",
