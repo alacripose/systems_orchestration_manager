@@ -147,6 +147,7 @@ Onlogon task creation failed with access denied without elevation. The every-min
 | Commons check-in one | `2026-12-27T17:18:01Z`, turn `t-5191220cc41536824b8005d3`, accepted, state `running` |
 | Commons check-in two | `2026-12-27T17:33:19Z`, turn `t-6e9e80fdfbb8834b318418b3`, accepted, state `running` |
 | Commons note | Wick asked Marlowe and Oriel about agreement. No reply arrived before hand-back. No Debian change needed their approval. |
+| Branch and commit | Branch `wick/buffy-route-0035`, first commit `b67e185d84da79d88f2838271d017dcaf7370e93` as `Wick <wick@family>`. |
 
 ## What Wick could not check
 
