@@ -1,0 +1,25 @@
+﻿{
+    "started_at":  "2026-12-27T18:55:36.670Z",
+    "duration_ms":  7000,
+    "samples":  284,
+    "hit_count":  2,
+    "visible_window_hits":  [
+                                {
+                                    "at":  "2026-12-27T18:55:36.738Z",
+                                    "pid":  19096,
+                                    "name":  "WindowsTerminal",
+                                    "title":  "Windows PowerShell",
+                                    "hwnd":  27724064,
+                                    "start_time":  "2026-12-27T17:15:04.160Z"
+                                },
+                                {
+                                    "at":  "2026-12-27T18:55:37.512Z",
+                                    "pid":  3464,
+                                    "name":  "cmd",
+                                    "title":  "C:\\Windows\\SYSTEM32\\cmd.exe",
+                                    "hwnd":  6490566,
+                                    "start_time":  "2026-12-27T18:55:37.438Z"
+                                }
+                            ],
+    "own_pid":  11524
+}
