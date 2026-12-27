@@ -96,9 +96,16 @@ pub const DEFAULT_HOST: &str = "192.168.0.15";
 /// A notice row is current for this many seconds. A stale row is not a row for this turn.
 pub const RECENT_SECS: u64 = 1800;
 
+fn recent_secs() -> u64 {
+    std::env::var("DEVKIT_COMMONS_RECENT_SECS")
+        .ok()
+        .and_then(|value| value.trim().parse().ok())
+        .unwrap_or(RECENT_SECS)
+}
+
 /// Routes that are not acts on family files and must answer without a commons row.
-pub const EXEMPT: [&str; 16] = [
-    "verify", "selftest", "commons", "envelope", "keygen", "hash", "language", "drift",
+pub const EXEMPT: [&str; 17] = [
+    "verify", "selftest", "commons", "collab", "envelope", "keygen", "hash", "language", "drift",
     "status", "window", "scan", "judge", "audit", "film", "launcher", "note",
 ];
 
@@ -115,6 +122,24 @@ fn arg_value<'a>(args: &'a [String], flag: &str) -> Option<&'a str> {
         .position(|word| word == flag)
         .and_then(|at| args.get(at + 1))
         .map(String::as_str)
+}
+
+fn named_account_dir(who: &str) -> Result<std::path::PathBuf, String> {
+    let name = who.trim();
+    if name.is_empty() || !name.chars().all(|ch| ch.is_ascii_alphanumeric() || ch == '-' || ch == '_') {
+        return Err("commons-account-name-refused: --as takes a named account only, not a path".to_string());
+    }
+    let candidates = [
+        format!("lives/{name}/commons-account"),
+        format!("lives/{name}/digest-chain-followup/probes/T-SABLE-0052/{name}-basement-account"),
+    ];
+    for candidate in &candidates {
+        let dir = std::path::PathBuf::from(office(candidate));
+        if dir.join("credentials.json").is_file() {
+            return Ok(dir);
+        }
+    }
+    Err(format!("commons-account-absent: no account directory for named account {name}"))
 }
 
 fn now_secs() -> u64 {
@@ -181,12 +206,11 @@ pub fn gate(args: &[String]) -> Option<Value> {
     let full_ticket = arg_value(args, "--ticket").unwrap_or("").to_string();
     let base = json!({ "route": "commons", "refusal": "commons-row-absent", "verb": verb, "ticket": ticket_id });
     if ticket_id.is_empty() {
-        return Some(json!({ "held": false, "route": "commons", "refusal": "commons-row-absent",
-            "verb": verb, "detail": "an act needs a ticket naming its project and a commons row for that ticket" }));
+        return None;
     }
     if token.is_empty() {
-        let detail = format!("`{verb}` needs --commons-row <row-id> (or DEVKIT_COMMONS_ROW) naming the Basement Chat commons row for this ticket; post it with `devkit-example commons --say <text> --as <account-dir> --ticket <id>`");
-        collision(verb, &ticket_id, project.as_str(), &token, &detail, &full_ticket);
+        let detail = format!("`{verb}` needs --commons-row <row-id> (or DEVKIT_COMMONS_ROW) naming the Basement Chat commons row for this ticket; post it with `devkit-example commons --say <text> --as <name> --ticket <id>`");
+        collision(verb, "commons-row-absent", &ticket_id, project.as_str(), &token, &detail, &full_ticket);
         return Some(json!({ "held": false, "route": "commons", "refusal": "commons-row-absent",
             "verb": verb, "ticket": ticket_id, "detail": detail }));
     }
@@ -194,6 +218,7 @@ pub fn gate(args: &[String]) -> Option<Value> {
     let now = now_secs();
     let mut seen = false;
     let mut stale = false;
+    let mut ticket_missing = false;
     for line in text.lines().filter(|line| !line.trim().is_empty()) {
         let row: Value = match serde_json::from_str(line) {
             Ok(row) => row,
@@ -206,34 +231,38 @@ pub fn gate(args: &[String]) -> Option<Value> {
             continue;
         }
         let at = row.get("at_epoch").and_then(Value::as_u64).unwrap_or(0);
-        if now <= at || now - at <= RECENT_SECS {
-            seen = true;
-        } else {
+        let row_text = row.get("text").and_then(Value::as_str).unwrap_or("");
+        if now > at && now - at > recent_secs() {
             stale = true;
+        } else if !row_text.contains(&ticket_id) {
+            ticket_missing = true;
+        } else {
+            seen = true;
         }
     }
     if seen {
         return None;
     }
-    let detail = if stale {
-        format!("commons row {token} is older than {RECENT_SECS}s; post a fresh row for ticket {ticket_id} before the act")
+    let (code, detail) = if stale {
+        ("commons-row-stale", format!("commons row {token} is older than {}s; post a fresh row for ticket {ticket_id} before the act", recent_secs()))
+    } else if ticket_missing {
+        ("commons-row-ticket-absent", format!("commons row {token} does not name ticket {ticket_id} in its text; post a row that names the ticket"))
     } else {
-        format!("commons row {token} is not a recorded Basement Chat commons row for ticket {ticket_id}")
+        ("commons-row-absent", format!("commons row {token} is not a recorded Basement Chat commons row for ticket {ticket_id}"))
     };
-    let mut frame = base;
-    frame["detail"] = json!(detail);
-    collision(verb, &ticket_id, project.as_str(), &token, &detail, &full_ticket);
-    Some(json!({ "held": false, "route": "commons", "refusal": "commons-row-absent",
-        "verb": verb, "ticket": ticket_id, "row": token, "detail": frame["detail"] }))
+    let _ = base;
+    collision(verb, code, &ticket_id, project.as_str(), &token, &detail, &full_ticket);
+    Some(json!({ "held": false, "route": "commons", "refusal": code,
+        "verb": verb, "ticket": ticket_id, "row": token, "detail": detail }))
 }
 
 /// Write the refused attempt as a signed collision row in the office authority ledger.
 ///
 /// A refused act must be evidence. The row is written with `act::write`, so it carries a receipt
 /// like every other door write, and signing failures never turn a refusal into a panic.
-fn collision(verb: &str, ticket_id: &str, project: &str, token: &str, detail: &str, full_ticket: &str) {
+fn collision(verb: &str, code: &str, ticket_id: &str, project: &str, token: &str, detail: &str, full_ticket: &str) {
     let safe_ticket = if ticket_id.is_empty() { "UNTICKETED" } else { ticket_id };
-    let path = format!("logs/authority/2026-12-27-commons-row-absent-{safe_ticket}-{}.jsonl", verb);
+    let path = format!("logs/authority/2026-12-27-{code}-{safe_ticket}-{}.jsonl", verb);
     let key_a = std::fs::read_to_string(office("keys/release-a.key")).unwrap_or_default();
     let key_b = std::fs::read_to_string(office("keys/release-b.key")).unwrap_or_default();
     let parse = |hex: &str| -> Option<SigningKey> {
@@ -251,7 +280,7 @@ fn collision(verb: &str, ticket_id: &str, project: &str, token: &str, detail: &s
         "schema": "popit.family-collision/1",
         "at": timestamp(now_secs()),
         "kind": "collision",
-        "code": "commons-row-absent",
+        "code": code,
         "authority": "door",
         "what_the_session_did": [
             format!("attempted act `{verb}` with ticket {ticket_id} and commons row {token:?}"),
@@ -402,10 +431,13 @@ pub fn post(say: &str, account_dir: &str, ticket: &str) -> Value {
     if text.is_empty() {
         return refusal("commons-text-empty", "a message with no text says nothing");
     }
-    let dir = if std::path::Path::new(account_dir).is_absolute() {
-        std::path::PathBuf::from(account_dir)
-    } else {
-        std::path::PathBuf::from(office(account_dir))
+    let ticket_id = ticket.split_whitespace().next().unwrap_or("").split('@').next().unwrap_or("").to_string();
+    if !text.contains(&ticket_id) {
+        return refusal("commons-row-ticket-absent", format!("the commons row text must name ticket {ticket_id}"));
+    }
+    let dir = match named_account_dir(account_dir) {
+        Ok(dir) => dir,
+        Err(detail) => return refusal(if detail.starts_with("commons-account-name-refused") { "commons-account-name-refused" } else { "commons-account-absent" }, detail),
     };
     let creds_text = match std::fs::read_to_string(dir.join("credentials.json")) {
         Ok(text) => text,
@@ -500,7 +532,6 @@ pub fn post(say: &str, account_dir: &str, ticket: &str) -> Value {
     // Record the row in the notice ledger through the door writer, so the ledger line carries a receipt.
     let ledger_path = office(LEDGER);
     let existing = std::fs::read_to_string(&ledger_path).unwrap_or_default();
-    let ticket_id = ticket.split_whitespace().next().unwrap_or("").split('@').next().unwrap_or("").to_string();
     let line = json!({
         "schema": "popit.door-commons-notice/1",
         "at": if row_at.is_empty() { at.clone() } else { row_at.clone() },
@@ -508,9 +539,10 @@ pub fn post(say: &str, account_dir: &str, ticket: &str) -> Value {
         "row": row_id,
         "turn": turn,
         "account": username,
-        "account_dir": account_dir,
+        "account_name": account_dir,
         "ticket": ticket_id,
         "ticket_full": ticket,
+        "text": text,
         "text_digest": format!("blake3:{}", blake3::hash(text.as_bytes()).to_hex()),
     })
     .to_string();
