@@ -370,5 +370,12 @@
       "service_log": { "admission_refused_429_lines": 660, "last_line": "checkpoint: busy=1 log=59 checkpointed=4 (a reader held the WAL)" }
     },
     "answer": "No. A running turn does not keep a database connection open while it waits. Waiting threads wait in TurnSlot before turn_load and before any db_open; each helper opens and closes its own connection. Running rows come from the 8-slot ceiling and provider 429 admission waits. This reading does not name a new cause for the held WAL read mark; timeout change at line 817 stays the first change and 256-page pragma stays the next single change."
+  },
+  "stall_sample_instruction": {
+    "owner": "Buffy, 2026-12-27",
+    "rule": "take the stall sample on T-SABLE-0070 once Marlowe and Oriel say the server is quiet",
+    "reply_check_utc": "2026-12-27T20:27:57Z",
+    "quiet_answer": "none yet",
+    "sample_taken": false
   }
 }
