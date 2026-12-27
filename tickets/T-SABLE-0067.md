@@ -37,6 +37,16 @@ The `08:09` to `08:10` incident starts the record.
 | Health row | Row `27207` at `08:34:40`, `/health` `200` |
 | Health counters | Turns running `94`, done `250`, failed `308`, assignments blocked `17`, pending steps `9` |
 | Watch list | PWA state, `database is locked`, `503 nonce-store-busy`, `checkpoint: busy`, `a reader held the WAL`, stale tool children, cloudflared state, tick lag and load |
+| Cause probe one load | `10.71`, `10.10`, `8.52`, `1/980` runnable, last pid `410148` |
+| Cause probe one top CPU | `python3` pid `396902` at `16.8` percent and `22.5` memory, `java` pid `1238` at `13.9` percent and `29.4` memory |
+| Cause probe one Gradle | `timeout 1500 ./gradlew test --offline --no-daemon --console=plain` pid `399096` |
+| Cause probe one Java tree | Wrapper pid `399098`, worker pid `400646` at `6.3` percent, `Gradle Test Executor 1` pid `410103` |
+| Cause probe one log tail | Repeated `admission refused (429); waiting 5 s` and `waiting 10 s, attempt 3` |
+| Cause probe two load | `10.72`, `10.23`, `8.62`, `MemAvailable` `2202020` kB of `5983268` kB |
+| Cause probe two change | `python3` pid `396902` gone, Gradle worker pid `410103` at `1.3` percent |
+| Cause lead | Gradle test tree under `/var/minecraft/ensouled-26.4/port` runs with `timeout 1500` and Java workers. Load stays near `10.7`. |
+| Cause status | Strong lead: Gradle test tree. Cause not proven until an idle sample and process accounting close the loop. |
+| Collector sample | `09:24:02Z`, `load1` `9.23`, `mem_available_kb` `1211452`, `swap_free_kb` `232`, `root_used_percent` `80`, `tick_ms` `4.5`, `services_all_active` true, `pwa_log_bad` true |
 
 ## Three: scope
 
