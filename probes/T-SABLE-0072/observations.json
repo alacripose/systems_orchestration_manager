@@ -1,0 +1,57 @@
+{
+  "ticket": "T-SABLE-0072",
+  "run_utc": "2026-12-27T14:28Z-2026-12-27T14:32Z",
+  "harness": "probes/T-SABLE-0072/server.js on https://127.0.0.1:9443 with projects/basement-chat/data/basement-chat-cert.pem",
+  "browser": "Freebuff Desktop Local browser tab at https://127.0.0.1:9443/",
+  "page": "new app.js and sw.js from projects/systems_orchestration_manager/T-SABLE-0072/",
+  "tests": {
+    "hold": {
+      "mode": "hold",
+      "note": "the harness kept /health open and sent no answer; mode changed to ok during the second busy wait",
+      "samples": [
+        {"at": "2026-12-27T14:28:41.696Z", "state": "checking", "card": "Checking the server: health. | checking", "code": "checking"},
+        {"at": "2026-12-27T14:28:59.312Z", "state": "server is busy — next try in 5s", "card": "The server is busy. Next try in 5s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:29:00.315Z", "state": "server is busy — next try in 4s", "card": "The server is busy. Next try in 4s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:29:02.322Z", "state": "server is busy — next try in 2s", "card": "The server is busy. Next try in 2s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:29:04.329Z", "state": "checking", "card": "Checking the server: identity. | checking", "code": "checking"},
+        {"at": "2026-12-27T14:29:05.321Z", "state": "checking", "card": "Checking the server: health. | checking", "code": "checking"},
+        {"at": "2026-12-27T14:29:25.319Z", "state": "server is busy — next try in 5s", "card": "The server is busy. Next try in 5s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:29:27.324Z", "state": "server is busy — next try in 3s", "card": "The server is busy. Next try in 3s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:29:29.327Z", "state": "server is busy — next try in 1s", "card": "The server is busy. Next try in 1s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:29:31.328Z", "state": "checking", "card": "Checking the server: identity. | checking", "code": "checking"},
+        {"at": "2026-12-27T14:29:32.318Z", "state": "test-model", "card": "", "code": ""}
+      ]
+    },
+    "busy_reply": {
+      "mode": "busy",
+      "note": "/health returns 503 nonce-store-busy at once",
+      "samples": [
+        {"at": "2026-12-27T14:30:39.056Z", "state": "server is busy — next try in 2s", "card": "The server is busy. Next try in 2s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:30:39.323Z", "state": "server is busy — next try in 1s", "card": "The server is busy. Next try in 1s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:30:41.315Z", "state": "server is busy — next try in 5s", "card": "The server is busy. Next try in 5s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:30:42.319Z", "state": "server is busy — next try in 4s", "card": "The server is busy. Next try in 4s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:30:44.322Z", "state": "server is busy — next try in 2s", "card": "The server is busy. Next try in 2s. | server is busy", "code": "server is busy"},
+        {"at": "2026-12-27T14:30:46.317Z", "state": "checking", "card": "Checking the server: identity. | checking", "code": "checking"},
+        {"at": "2026-12-27T14:30:47.319Z", "state": "server is busy — next try in 5s", "card": "The server is busy. Next try in 5s. | server is busy", "code": "server is busy"}
+      ]
+    },
+    "offline": {
+      "mode": "offline",
+      "note": "boot requests reset with no answer; mode changed to ok during the countdown",
+      "samples": [
+        {"at": "2026-12-27T14:31:00.470Z", "state": "offline — next try in 1s", "card": "Offline: the server could not be reached. Next try in 1s. | offline", "code": "offline"},
+        {"at": "2026-12-27T14:31:01.314Z", "state": "checking", "card": "Checking the server: identity. | checking", "code": "checking"},
+        {"at": "2026-12-27T14:31:02.319Z", "state": "offline — next try in 5s", "card": "Offline: the server could not be reached. Next try in 5s. | offline", "code": "offline"},
+        {"at": "2026-12-27T14:31:03.326Z", "state": "offline — next try in 3s", "card": "Offline: the server could not be reached. Next try in 3s. | offline", "code": "offline"},
+        {"at": "2026-12-27T14:31:05.321Z", "state": "offline — next try in 2s", "card": "Offline: the server could not be reached. Next try in 2s. | offline", "code": "offline"},
+        {"at": "2026-12-27T14:31:06.325Z", "state": "offline — next try in 1s", "card": "Offline: the server could not be reached. Next try in 1s. | offline", "code": "offline"},
+        {"at": "2026-12-27T14:31:07.317Z", "state": "offline — next try in 5s", "card": "Offline: the server could not be reached. Next try in 5s. | offline", "code": "offline"},
+        {"at": "2026-12-27T14:31:08.325Z", "state": "offline — next try in 4s", "card": "Offline: the server could not be reached. Next try in 4s. | offline", "code": "offline"},
+        {"at": "2026-12-27T14:31:10.315Z", "state": "offline — next try in 2s", "card": "Offline: the server could not be reached. Next try in 2s. | offline", "code": "offline"},
+        {"at": "2026-12-27T14:31:12.324Z", "state": "checking", "card": "Checking the server: identity. | checking", "code": "checking"},
+        {"at": "2026-12-27T14:31:13.326Z", "state": "test-model", "card": "", "code": ""}
+      ]
+    }
+  },
+  "audit": {"contour": "held", "refused_elements": 0}
+}
