@@ -1,0 +1,190 @@
+{
+  "health_write_routes": [
+    "write"
+  ],
+  "lane_valid": true,
+  "lane_ticket": "T-BUFFY-0006",
+  "read_existing": {
+    "name": "read_existing",
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "digest": "blake3:3e33d4e6aac9010e37ca8d67d072e027330348ae165e678bba99d1e28c6d2d86",
+    "path": "F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0035.md",
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "read_wrong_ticket": {
+    "name": "read_wrong_ticket",
+    "exit": 1,
+    "held": false,
+    "refusal": "route-ticket-refused",
+    "digest": null,
+    "path": null,
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "read_wrong_key": {
+    "name": "read_wrong_key",
+    "exit": 1,
+    "held": false,
+    "refusal": "route-key-refused",
+    "digest": null,
+    "path": null,
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "write_no_ticket": {
+    "name": "write_no_ticket",
+    "exit": 1,
+    "held": false,
+    "refusal": "route-write-ticket-absent",
+    "digest": null,
+    "path": null,
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "write_outside_lane": {
+    "name": "write_outside_lane",
+    "exit": 1,
+    "held": false,
+    "refusal": "route-write-lane-refused",
+    "digest": null,
+    "path": null,
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "write_wrong_ticket": {
+    "name": "write_wrong_ticket",
+    "exit": 1,
+    "held": false,
+    "refusal": "route-write-ticket-refused",
+    "digest": null,
+    "path": null,
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "write_overwrite_existing": {
+    "name": "write_overwrite_existing",
+    "exit": 1,
+    "held": false,
+    "refusal": "route-write-overwrite-refused",
+    "digest": null,
+    "path": "lives/buffy/tree/AGENTS.md",
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "write_temp_path": {
+    "name": "write_temp_path",
+    "exit": 0,
+    "held": false,
+    "refusal": "temp-path-refused",
+    "digest": null,
+    "path": "F:/Documents/systems_orchestration_manager/lives/buffy/tree/temp/route-refusal-probe.txt",
+    "stage": "ratchet",
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "door_temp_same": true,
+  "temp_path_absent": true,
+  "write_first": {
+    "name": "write_first",
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "digest": "blake3:e6d5358fb2648e220d5c81f7edd32b05f4494eeb242a61b9f857ff6a1a3cb6bf",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\buffy\\tree\\probes\\T-BUFFY-0036\\route-write-probe.txt",
+    "stage": null,
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\buffy\\tree\\probes\\T-BUFFY-0036\\route-write-probe.txt|blake3:e6d5358fb2648e220d5c81f7edd32b05f4494eeb242a61b9f857ff6a1a3cb6bf|T-BUFFY-0006 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a",
+    "ok": true,
+    "extra": null
+  },
+  "write_second": {
+    "name": "write_second",
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "digest": "blake3:6f1e79f155f6a80699e5892e3b817a5b30880eb66d8b4a5d3229e607ecaa6a71",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\buffy\\tree\\probes\\T-BUFFY-0036\\route-write-probe.txt",
+    "stage": null,
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\lives\\buffy\\tree\\probes\\T-BUFFY-0036\\route-write-probe.txt|blake3:6f1e79f155f6a80699e5892e3b817a5b30880eb66d8b4a5d3229e607ecaa6a71|T-BUFFY-0006 agents=blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a",
+    "ok": true,
+    "extra": null
+  },
+  "read_lane_file_after": {
+    "name": "read_lane_file_after",
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "digest": "blake3:6f1e79f155f6a80699e5892e3b817a5b30880eb66d8b4a5d3229e607ecaa6a71",
+    "path": "F:\\Documents\\systems_orchestration_manager\\lives\\buffy\\tree\\probes\\T-BUFFY-0036\\route-write-probe.txt",
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "other_op": {
+    "name": "other_op",
+    "exit": 1,
+    "held": false,
+    "refusal": "route-op-refused",
+    "digest": null,
+    "path": null,
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "list": {
+    "name": "list",
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "digest": "blake3:8e91fc6edfc01adc1d75ec56cd8d16890f23b41eab4a769be3ab68edf0202167",
+    "path": "F:\\Documents\\systems_orchestration_manager\\tickets",
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "search": {
+    "name": "search",
+    "exit": 0,
+    "held": true,
+    "refusal": null,
+    "digest": "blake3:84d50e92148e8eb887894c7f8f0fbe0bf8f1ac59898a86d14afa7cb5508a4994",
+    "path": null,
+    "stage": null,
+    "claim": null,
+    "ok": true,
+    "extra": null
+  },
+  "agents_unchanged": true,
+  "key_enrolled": true,
+  "read_after_content": "probe write two\n",
+  "created_state": {
+    "files": [
+      {
+        "created_at": 1798395692,
+        "digest": "blake3:6f1e79f155f6a80699e5892e3b817a5b30880eb66d8b4a5d3229e607ecaa6a71",
+        "path": "probes/t-buffy-0036/route-write-probe.txt"
+      }
+    ],
+    "schema": "buffy-route.created/1"
+  }
+}
