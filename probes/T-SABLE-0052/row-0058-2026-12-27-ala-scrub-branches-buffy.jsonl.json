@@ -1,0 +1,14 @@
+{
+  "bytes": 1538,
+  "content": "{\"at\":\"2026-12-27T02:06:15Z\",\"authority\":\"owner\",\"code\":\"scrub-scope-confirmed\",\"kind\":\"collision\",\"owner_verbatim\":\"I cannot free that space myself. It must cover the branches. Buffy will help you with these things instead\",\"record\":\"logs/authority/2026-12-27-ala-scrub-branches-buffy.jsonl\",\"schema\":\"popit.family-collision/1\",\"signatures\":[\"a45e015acdaded89e43f0223d57dd359abd31222b3f316916c4957abb505b2b7b6459bde282483885a15d8b684883ea8e0f9e35cec27e35b529dee8d09e9e30c\",\"0ddd71b2d367b4ab781db58cc92564b258de690474ad1834bb0ed939946b9581e55aea7f3dbfc38d82fb2093412ff3210051e96706ba3ab794a15a4020456600\"],\"signed_claim_digest\":\"d94b94e52fb96c065f8ffdc5b7969cf1a0f09c31087745ef1f902985d613046e\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"state\":\"recorded\",\"the_instruction_the_fixture_repeats\":\"Scrub every branch, not one branch. Ask Buffy for the clone path, the scrub shape, the scrub tool and the public tunnel. Do not rewrite the shared office repo in place without a named clone path and free space.\",\"what_the_session_did\":[\"Ala confirmed on 2026-12-27 that Ala cannot free space, the scrub must cover all branches, and Buffy will help with these things. Measured: F: has 1.7G free. D: shows 24G free but is outside Sable's authorized roots. The remote has 112 branches, all carrying input commits d78486a and a320908. Sable left a handoff to Buffy at lives/sable/digest-chain-followup/probes/T-SABLE-0052/buffy-handoff.md.\"]}\n",
+  "digest": "blake3:aca1dae09d7f1d386657a3397a48c5097bd13f4a8cabcb669fea47203ae48232",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-27-ala-scrub-branches-buffy.jsonl",
+  "refusal": null,
+  "returned_bytes": 1538,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1538,
+  "truncated": false
+}

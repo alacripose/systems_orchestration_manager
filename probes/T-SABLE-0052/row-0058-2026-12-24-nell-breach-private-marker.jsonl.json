@@ -1,0 +1,14 @@
+{
+  "bytes": 1783,
+  "content": "{\"at\":\"2026-12-24T17:27:04Z\",\"authority\":\"owner\",\"code\":\"rule-breach-private-marker\",\"kind\":\"collision\",\"owner_verbatim\":\"\",\"record\":\"logs/authority/2026-12-24-nell-breach-private-marker.jsonl\",\"schema\":\"popit.family-collision/1\",\"signatures\":[\"834495d1de1e7ba771103c3c70eb5e30003f59132b4f6b74867f4ec33ac0c0ffc39d1dd4adfa4e0421332922206eeaa0323f2619b39de1795b955a04d8334a01\",\"4ba9807fb867bda8401cb696e5b03f922e1d68114101d191df426f9e19a57b60969dab15e090172429ca5d74179158d29872edd37af9d9537e0bb596ef23080a\"],\"signed_claim_digest\":\"18350274325a42251e11e8f44b34ce7535e441ed15020c8a10abdbf39ce89b62\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"state\":\"recorded\",\"the_instruction_the_fixture_repeats\":\"Every door act uses the office marker. When the office marker refuses drift, report it and do not emit or point the door at a private marker.\",\"what_the_session_did\":[\"While the office door marker refused drift-source-changed, the session emitted a private marker at probes/T-NELL-0001/door/marker.json with devkit-example drift --emit and ran debian-run, debian-write and record against it with DEVKIT_MARKER set. The office marker was left untouched. What the drift check protects: the office marker binds the office door bytes, the door source digest and the parent commit, so a door whose bytes, source or parent drift from the office pin refuses acts by name. What the private marker left unchecked: the office marker itself, the agreement between the office door and the office marker, and the pinned parent commit and source digest the office records. The private marker measured only the running door at emit time, so it would follow a drifted door rather than refuse it.\"]}\n",
+  "digest": "blake3:727c13efc98aded8fb8e8f6a8bc8345d91b16aa8734c050fb508d7550cbb0d1b",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-24-nell-breach-private-marker.jsonl",
+  "refusal": null,
+  "returned_bytes": 1783,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1783,
+  "truncated": false
+}

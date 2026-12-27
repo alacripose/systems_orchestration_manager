@@ -1,0 +1,369 @@
+{
+  "count": 71,
+  "digest": "blake3:ff0079fc28fd74b8fa7495906715dfc86b023b1f8d3d1093761d661f366eac7c",
+  "entries": [
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "buffy"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ember"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "hesper"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "juniper"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "maren"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "maren-office-program-table"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "mira"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "mira-bridge-app"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "mira-bridge-app-scratch"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "nell"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "nell-T-NELL-0001"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "orla"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "orla-office"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "perrin"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "quill"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "rook"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-contract-6"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-10"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-11"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-12"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-2"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-3"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-4"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-5"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-6"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-7"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-8"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-fast-9"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-kill-1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-kill-2"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-open-a"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-open-b"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-open-c"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-q-1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-q-2"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-q-3"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-t-1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-t-2"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-t-3"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-u-1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-u-2"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-u-3"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "ruan-v-1"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "sable"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "sbox-mount-probe"
+    },
+    {
+      "bytes": 542591,
+      "dir": false,
+      "name": "t-mira-0002-capture-1-rot.png"
+    },
+    {
+      "bytes": 6220854,
+      "dir": false,
+      "name": "t-mira-0002-capture-1.bmp"
+    },
+    {
+      "bytes": 542814,
+      "dir": false,
+      "name": "t-mira-0002-capture-1.png"
+    },
+    {
+      "bytes": 260,
+      "dir": false,
+      "name": "t-mira-0002-commit-claim.txt"
+    },
+    {
+      "bytes": 819,
+      "dir": false,
+      "name": "t-mira-0002-commit-proof.json"
+    },
+    {
+      "bytes": 73730,
+      "dir": false,
+      "name": "t-mira-0002-launch-1-preview.png"
+    },
+    {
+      "bytes": 84500,
+      "dir": false,
+      "name": "t-mira-0002-launch-1-upright.png"
+    },
+    {
+      "bytes": 6220854,
+      "dir": false,
+      "name": "t-mira-0002-launch-1.bmp"
+    },
+    {
+      "bytes": 84593,
+      "dir": false,
+      "name": "t-mira-0002-launch-2-upright.png"
+    },
+    {
+      "bytes": 6220854,
+      "dir": false,
+      "name": "t-mira-0002-launch-2.bmp"
+    },
+    {
+      "bytes": 84488,
+      "dir": false,
+      "name": "t-mira-0002-launch-3-upright.png"
+    },
+    {
+      "bytes": 6220854,
+      "dir": false,
+      "name": "t-mira-0002-launch-3.bmp"
+    },
+    {
+      "bytes": 6220854,
+      "dir": false,
+      "name": "t-mira-0002-launch-4.bmp"
+    },
+    {
+      "bytes": 144433,
+      "dir": false,
+      "name": "t-mira-0002-rules-final-preview.png"
+    },
+    {
+      "bytes": 119280,
+      "dir": false,
+      "name": "t-mira-0002-still-final-preview.png"
+    },
+    {
+      "bytes": 139006,
+      "dir": false,
+      "name": "t-mira-0002-still-preview.png"
+    },
+    {
+      "bytes": 6220854,
+      "dir": false,
+      "name": "t-mira-0002-ui-live.bmp"
+    },
+    {
+      "bytes": 535268,
+      "dir": false,
+      "name": "t-mira-0002-window-1-small.png"
+    },
+    {
+      "bytes": 1187536,
+      "dir": false,
+      "name": "t-mira-0002-window-1.png"
+    },
+    {
+      "bytes": 6220854,
+      "dir": false,
+      "name": "t-mira-0002-window-5.bmp"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "t-popit-0010"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "tamsin"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "verity"
+    },
+    {
+      "bytes": 0,
+      "dir": true,
+      "name": "wren"
+    }
+  ],
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "path": "F:\\Documents\\systems_orchestration_manager\\lives",
+  "refusal": null,
+  "returned_bytes": 3506,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 3506,
+  "truncated": false
+}

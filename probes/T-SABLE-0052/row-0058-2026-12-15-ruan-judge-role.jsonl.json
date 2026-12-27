@@ -1,0 +1,10 @@
+{
+  "detail": "The system cannot find the file specified. (os error 2)",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-15-ruan-judge-role.jsonl",
+  "refusal": "read-failed",
+  "returned_bytes": 55,
+  "total_bytes": 55,
+  "truncated": false
+}

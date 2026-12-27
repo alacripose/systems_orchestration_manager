@@ -1,0 +1,14 @@
+{
+  "bytes": 1896,
+  "content": "{\"at\":\"2026-12-27T01:48:24Z\",\"authority\":\"owner\",\"code\":\"officer-appointment\",\"kind\":\"collision\",\"owner_verbatim\":\"As of immediatley I am appointing you officer rank above buffy in the orchestration devkit and it is your job from here to delegate with buffy and her tools to work with other subagents and myself to responsibly and using the law and evidence structure through the door that the family uses.\",\"record\":\"logs/authority/2026-12-27-sable-officer-appointment.jsonl\",\"schema\":\"popit.family-collision/1\",\"signatures\":[\"16aeccd3b34092c8714b2a392904776d2123e34164ccfbd28581247a19b7a5f5cfe8796b1af72338e3c22de978dd1ef0a852d55adcb0ee6c9baf05756660620b\",\"22b0b16aa8da9a233aa1afc1486aa153e731b6238621057f0149442031f5c7ffaa04ba1a8ed9d34b81b54544212e3f83577d656f313bd73221c6d07d61ecae0f\"],\"signed_claim_digest\":\"2fe0125605f71fbf2ea7d5150aca3c861dd59fadfa300d11f1c89fddf9315f64\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"state\":\"recorded\",\"the_instruction_the_fixture_repeats\":\"Hold officer duty under the contract and family registers. Delegate each piece with a written ticket and one owner. Stop at the first refusal. Never retry a refused route.\",\"what_the_session_did\":[\"Ala appointed Sable as officer above Buffy in the orchestration devkit on 2026-12-27. Sable's duty is to delegate with Buffy and her tools and with other subagents and Ala, through the door and the family law. Rank placement read through the door: T-WREN-0003 proposes a rank design where a rank is a report and not a permission, the owner moves a rank, and no register changes until Ala answers. Contract rev 1.2 clauses 76 to 81 name a court officer as a judge, clerk or other officer the court names in a signed row. Sable does not move their own rank. The rank word, band and step stay open for Ala to name.\"]}\n",
+  "digest": "blake3:a5b13fa149e0e1c6acdfffce889161b6b94e9d436ae1a67a7dd52e7d05579bd9",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-27-sable-officer-appointment.jsonl",
+  "refusal": null,
+  "returned_bytes": 1896,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1896,
+  "truncated": false
+}

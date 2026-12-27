@@ -1,0 +1,14 @@
+{
+  "bytes": 1489,
+  "content": "{\"at\":\"2026-12-21T02:42:08Z\",\"authority\":\"owner\",\"code\":\"buffy-default-commit-author-collision\",\"kind\":\"collision\",\"owner_verbatim\":\"1. yes\",\"record\":\"logs/authority/2026-12-21-ruan-buffy-default-collision.jsonl\",\"schema\":\"popit.family-collision/1\",\"signatures\":[\"914f2256e4b62fb46e3e85a83136ac7e529a3efa14284659c9b29d15dcf2ba9e1969cac15daea1e95a42a259b249d62f4d8478590e90a8c826d28975a551ca08\",\"c2aceea3454774a567c86db3dd9326d76ccc40afd5e713c9ea0e1ec1ead43a74e45d95db542ee74c1914ddba1cfe5b7f398a30740ebe4df3d5b7f5747e6ca60c\"],\"signed_claim_digest\":\"eb71ffa71069fe40ca4ec77efc605b8d6437c6c4629090f2928d7c90dd81993c\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"state\":\"recorded\",\"the_instruction_the_fixture_repeats\":\"No commit may guess an identity. Refuse commit-author-absent when no name and email are given, and refuse Buffy or Ala as commit authors. Each copy that carried the default stays recorded as a finding.\",\"what_the_session_did\":[\"The door commit route carried let mut name = String::from(\\\"Buffy\\\"); and let mut email = String::from(\\\"buffy@family\\\"); so a commit without --name and --email was signed as Buffy.\",\"Inventory probes/T-RUAN-0012-door-copy-inventory.tsv records 82 default findings: 63 sources and 19 binaries.\",\"Repair evidence is probes/T-RUAN-0013-repair-evidence.tsv with digest blake3:d2702e980103186a9a4f10dcc699de45c84f0313a741fda9ac391908f4272e6c.\"]}\n",
+  "digest": "blake3:2326ba345fa9256c3d92ee1dd7b1902ee1726477b6eeaaead3f33f67cb76df8f",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-21-ruan-buffy-default-collision.jsonl",
+  "refusal": null,
+  "returned_bytes": 1489,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1489,
+  "truncated": false
+}

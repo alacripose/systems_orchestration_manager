@@ -1,0 +1,14 @@
+{
+  "bytes": 1558,
+  "content": "{\"at\":\"2026-12-21T17:44:34Z\",\"authority\":\"owner\",\"code\":\"work-outside-devkit\",\"kind\":\"collision\",\"owner_verbatim\":\"A read is an act, so no raw office tree reads outside the door.\",\"record\":\"logs/authority/2026-12-21-ruan-t-buffy-0020-raw-diagnostics.jsonl\",\"schema\":\"popit.family-collision/1\",\"signatures\":[\"01c210ec477ae3e4a6214c76e5cb1301cc2c05cd6757e88ae4209f3e5a48d8581ebfcc09bc96e34000381675afd9589f10a00cf807d979f7dbfdeaa6c6c52f0a\",\"666cc7b93333a5015be010ec35cf88dfa0a29045fd2592be97610cd8cf4759c29768d8954db6f00a7162c45de9dcf882ae5567b3f00625c3b5af38688e76e70b\"],\"signed_claim_digest\":\"16ec52c03d0d2334360437479948e8224353bd2fe27aaff4e27bf4cca1f04e09\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"state\":\"recorded\",\"the_instruction_the_fixture_repeats\":\"A read is an act. Route every family read and write through the devkit door with a ticket; never use chat read tools or raw shell on family paths.\",\"what_the_session_did\":[\"Earlier in T-BUFFY-0020 I wrote and removed /tmp/none and /tmp/dirs.txt outside the project; no raw family content was read.\",\"Raw shell diagnostics read office .git worktree metadata while repairing .git/worktrees/office-door-a231 after a git worktree prune removed it, and read git output for the sparse worktree; no contract, ticket body, turn, or DB row was read raw.\",\"An initial lifestream receipt file was written with shell tee under lives/ruan/build and rewritten through door prove-write; no secret was read.\"]}\n",
+  "digest": "blake3:f1d32be68bae95bc179603ab2687ca9abd4cb42877c0128dc60f92e3d75e212a",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-21-ruan-t-buffy-0020-raw-diagnostics.jsonl",
+  "refusal": null,
+  "returned_bytes": 1558,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1558,
+  "truncated": false
+}

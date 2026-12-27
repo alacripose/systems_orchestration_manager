@@ -1,0 +1,14 @@
+{
+  "bytes": 1719,
+  "content": "{\"at\":\"2026-12-13T07:34:06Z\",\"authority\":\"owner\",\"code\":\"read-outside-devkit\",\"kind\":\"collision\",\"owner_verbatim\":\"read-only audits are not authorized\",\"record\":\"logs/authority/2026-12-13-buffy-read-outside-devkit.jsonl\",\"schema\":\"popit.family-collision/1\",\"signatures\":[\"4a905354977c451790b3faab4ac98f37e3b586cbbf66fef0e5c68401ba5f84da2b71c86eafa952d853e6beb1592414c4b50e8593b6fb3427c483e19e1599870e\",\"1b8704144297c75f3aca838c33b8d65ae33edcc78615485c6bf1382bd3205b461e63f71274ed1f2deb4dc2a0e68801e71d18b3c9ef4402f57f04f079205eb804\"],\"signed_claim_digest\":\"fa239cf60ae0fb072629dcf8c14ae711e6539f00b677f134a9ef028bff4500b1\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"state\":\"recorded\",\"the_instruction_the_fixture_repeats\":\"A read of a family project is a signed door read with its digest, not a search hit.\",\"what_the_session_did\":[\"This session read AGENTS-INDEX.md, the devkit sources, the contract, the tickets and projects/basement-chat sources with its own editor and search tools before and during the door work, so those reads carry no signed fs.read receipt.\",\"The registers the ticket depends on were then read through the door and their digests kept: AGENTS.md blake3:ff9144c4b0adc28cc1aeed44eeca47f3533b143e346366d639c1502298a2b66a, AGENT-language.md blake3:40145546d10fb3e130474b88694ace7dc98e7b1e47ed229ee3587efa3b4cfc3a, /etc/os-release on the Debian host blake3:d23b2bc9b14f1e18b5fa208ae2a145dfc7e09bacd1edb9063e6a6277eadc36d9.\",\"The collab and stream-cut findings quote basement_chat_posix.cpp lines 4663, 1863 and 5418, which were located with the search tool, not with a door read of the file.\"]}\n",
+  "digest": "blake3:d34e7be6e47264b521915a1773c32a1008835e4222642e1e3bfd843aa1196e4e",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-13-buffy-read-outside-devkit.jsonl",
+  "refusal": null,
+  "returned_bytes": 1719,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1719,
+  "truncated": false
+}

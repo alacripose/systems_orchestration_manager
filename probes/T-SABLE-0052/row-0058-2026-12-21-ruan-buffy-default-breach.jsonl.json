@@ -1,0 +1,14 @@
+{
+  "bytes": 1490,
+  "content": "{\"at\":\"2026-12-21T02:42:09Z\",\"authority\":\"owner\",\"code\":\"buffy-default-signed-buffy-breach\",\"kind\":\"collision\",\"owner_verbatim\":\"1. yes\",\"record\":\"logs/authority/2026-12-21-ruan-buffy-default-breach.jsonl\",\"schema\":\"popit.family-collision/1\",\"signatures\":[\"9e07d02189f0fe3bf53caa77d4f8622f70a402aaa8b1a7eebd5f92eba50c1e8c4d03eed552b635ef82cd8be7114930c8884ad0df1bf6ccfc7b79508d529af307\",\"0b85f8643c4f01ae5795b3baf51d98588e4c1ae9f781641599225123d98a4dba0c4e39196945aaabbf967f2062fd260f8130d524b3a92db67227a66825c5f40a\"],\"signed_claim_digest\":\"ed147f1bd5a4da3a4c6d15208fbda852a84f9a102509eff960acd56eecfbfec3\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"state\":\"recorded\",\"the_instruction_the_fixture_repeats\":\"Never sign as Buffy or as Ala. Commit records carry the named civilian identity, and every default copy is repaired and evidenced.\",\"what_the_session_did\":[\"The Buffy default was a breach because it signed family commits with Buffy <buffy@family> when a caller omitted --name and --email.\",\"Git history readback shows family commits with author Buffy <buffy@family>, including caa6c62a33917a5e672cf20213dcb8bbb24ba2cb, 48ff1a901a912fc2cf45281c80cc77078f1b205a, ccb943308ac01ebe4aa21faffdeb39ca5e7ef4d8 and 29c1308b5251bb64bd0e8aefd77da7edfa4126e6.\",\"Every copy that carried the default is recorded as a finding in logs/authority/2026-12-21-ruan-buffy-default-findings.jsonl.\"]}\n",
+  "digest": "blake3:8d6f49beec3dd5f3832e1e534ad2ed54bb745f48d4a0525f8a32c5c3cb432dc3",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-21-ruan-buffy-default-breach.jsonl",
+  "refusal": null,
+  "returned_bytes": 1490,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1490,
+  "truncated": false
+}

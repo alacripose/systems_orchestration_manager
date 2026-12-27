@@ -1,0 +1,14 @@
+{
+  "bytes": 1314,
+  "content": "{\"at\":\"2026-12-13T07:21:33Z\",\"authority\":\"owner\",\"code\":\"work-outside-devkit\",\"kind\":\"collision\",\"owner_verbatim\":\"no temp workspace, and no writes to C:\",\"record\":\"logs/authority/2026-12-13-buffy-work-outside-devkit.jsonl\",\"schema\":\"popit.family-collision/1\",\"signatures\":[\"647ce00a810949b66b368e5fa8895a08f1514f8be7491b5ec3e822c51e4dfa9381179ff5e973a6caa941e8f857ac59325f60539ef27ede46e0b6e31ef26fae04\",\"0057e3e761c8cf6240d68cd8290ef63bdadc19f058bccccbc91dadd981b8d75d65dc4fbbffe830c1cb52045175a6fc256484b5d4aff9712ecc3836bbee968605\"],\"signed_claim_digest\":\"46da719a8bc4635fcfbb2105898049604388cfd60a3125e5b6c86202aab3d6fc\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"state\":\"recorded\",\"the_instruction_the_fixture_repeats\":\"A read is an act. The door writes the receipt, not the shell.\",\"what_the_session_did\":[\"The first act of the session piped the door's own read of the language register into probes/language-read-2026-12-13.json with the shell, so a family path was written outside the door.\",\"The file is kept as evidence. Every later write went through prove-write: tickets/T-BUFFY-0006.md, 5460 bytes, blake3:c7ec310abb40a0cd49371f1de3cca8778d5900f2f881295bbbf2c3cab9d71919, two distinct signers.\"]}\n",
+  "digest": "blake3:7df21497261481b7420ef896befd7366361338e9bce6d9bb2fbd8edc3f948a0c",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-13-buffy-work-outside-devkit.jsonl",
+  "refusal": null,
+  "returned_bytes": 1314,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1314,
+  "truncated": false
+}

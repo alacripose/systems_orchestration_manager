@@ -1,0 +1,14 @@
+{
+  "bytes": 1216,
+  "content": "{\"at\":\"2026-12-19T07:20:41Z\",\"authority\":\"owner\",\"code\":\"prose-refused\",\"kind\":\"collision\",\"owner_verbatim\":\"Use the family prose writers from prose-fundamentals for all prose, documents, notes and messages, then run the gate.\",\"record\":\"logs/authority/2026-12-19-buffy-refusals.jsonl\",\"schema\":\"popit.family-collision/1\",\"signatures\":[\"5cd3b77b642f7268fa7f1be122f68f7454f3f9e1aebf9ee533c1ff53c6324c5ebad6dcc3529c01ad1cfe428acf65cc097c00a89137b221b0873bcd77be5e4d04\",\"e5800db1cc68af5e6a2fec5af7592a37a4753b219d1c45c6f5c941ac30b1402c2a195f34c6e89aa660556443942b6db682c237d0a65bd1591a8450e6d277fe0d\"],\"signed_claim_digest\":\"3796449f88ba057cc3748da0c8504d852e571225f0fce2228f8e74c49cf6ac95\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"state\":\"recorded\",\"the_instruction_the_fixture_repeats\":\"Write prose documents with the family prose writers through the devkit stream before running the gate and committing them.\",\"what_the_session_did\":[\"The pinned prose gate on four untracked ticket and issue drafts returned state refused with 42 findings. The two committed patch files returned state pass with 0 findings.\"]}\n",
+  "digest": "blake3:da8a2d5ff6aef13977a9e87726dd7d186d0b6c89048e31bba47030101ece7f71",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "lines": 1,
+  "path": "F:\\Documents\\systems_orchestration_manager\\logs\\authority\\2026-12-19-buffy-refusals.jsonl",
+  "refusal": null,
+  "returned_bytes": 1216,
+  "ticket": "T-SABLE-0058 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 1216,
+  "truncated": false
+}
