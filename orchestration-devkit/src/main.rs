@@ -7,6 +7,7 @@ mod act;
 mod agents;
 mod answer_shape;
 mod chat;
+mod commons;
 mod contour;
 mod cursor;
 mod debian;
@@ -337,6 +338,11 @@ pub fn selftest_rows() -> Vec<(bool, &'static str, String)> {
     for row in chat::selftest() {
         rows.push((row.state == "held", row.check, row.detail));
     }
+    eprintln!("selftest-group commons");
+    if cutoff_hit("commons") { return rows; }
+    for row in commons::selftest() {
+        rows.push((row.state == "held", row.check, row.detail));
+    }
     eprintln!("selftest-group agents");
     if cutoff_hit("agents") { return rows; }
     for row in agents::selftest() {
@@ -412,8 +418,8 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 72] = [
-    "register-digest", "status",
+      const ARM_NAMES: [&str; 73] = [
+    "register-digest", "status", "commons",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
@@ -506,7 +512,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 72] = [
+      const VERBS: [&str; 73] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -535,6 +541,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "agents-mark",
     "register-digest",
     "status",
+    "commons",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -959,7 +966,7 @@ fn undeclared_flag(args: &[String]) -> Option<(String, String)> {
     let route = args.first()?.as_str();
     let declared = ROUTE_FLAGS.iter().find(|(name, _)| *name == route)?.1;
     for word in args.iter().skip(1) {
-        if word.starts_with("--") && !declared.contains(&word.as_str()) {
+        if word.starts_with("--") && word != "--commons-row" && !declared.contains(&word.as_str()) {
             return Some((word.clone(), route.to_string()));
         }
     }
@@ -1044,6 +1051,18 @@ fn main() {
         std::process::exit(2);
     }
 
+    // **The commons-row gate, before any act route runs.** Every act must quote a recorded row in
+    // the Basement Chat commons for its ticket; an act without one is refused `commons-row-absent` and
+    // recorded as a collision row. The checks that inspect the door are exempt in `commons::EXEMPT`.
+    if let Some(frame) = commons::gate(&args) {
+        eprintln!(
+            "REFUSED {}: {}",
+            frame["refusal"].as_str().unwrap_or("commons-row-absent"),
+            frame["detail"].as_str().unwrap_or("")
+        );
+        println!("{}", crate::answer_shape::pretty(&frame));
+        std::process::exit(1);
+    }
     if let Some(frame) = marker::startup_gate(&args) {
         // **A refusal says REFUSED in its own word, whatever else it carries.** The JSON frame stays, so a
         // caller keeps the code and its evidence. The first line is the word, so a reader and a selftest
@@ -4088,6 +4107,27 @@ fn main() {
                 eprintln!("REFUSED surface-not-built: this door was built without the surface feature; nothing opened");
                 std::process::exit(2);
             }
+        }
+        Some("commons") => {
+            let mut say = String::new();
+            let mut who = String::new();
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--say" => say = rest.next().cloned().unwrap_or_default(),
+                    "--as" => who = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if say.is_empty() || who.is_empty() || ticket.is_empty() {
+                eprintln!("usage: devkit-example commons --say <text> --as <account-dir> --ticket <id>");
+                std::process::exit(2);
+            }
+            let answer = commons::post(&say, &who, &ticket);
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         // An unknown word is refused by name and never falls through to the window. The match has no `_` arm.
         other => refuse_unknown_subcommand(other),

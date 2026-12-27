@@ -1916,7 +1916,7 @@ pub fn remove_list_selftest() -> Vec<crate::envelope::CheckRow> {
 }
 
 /// The files allowed to call the unsigned writer, each because the bytes are the kit's own.
-const KIT_EMITTERS: [&str; 3] = ["main.rs", "sweep.rs", "act.rs"];
+const KIT_EMITTERS: [&str; 4] = ["main.rs", "sweep.rs", "act.rs", "commons.rs"];
 
 /// Check that the unsigned writer is reachable only from the kit's emitters.
 ///
@@ -1953,7 +1953,7 @@ pub fn unsigned_writer_audit() -> Result<String, String> {
         }
     }
     if offenders.is_empty() {
-        Ok(format!("{scanned} source files read, act::write reached only from main.rs, sweep.rs and act.rs"))
+        Ok(format!("{scanned} source files read, act::write reached only from main.rs, sweep.rs, act.rs and commons.rs"))
     } else {
         Err(format!("unsigned-writer-outside-the-kit: {}", offenders.join(", ")))
     }
