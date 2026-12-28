@@ -3,7 +3,7 @@
   "act": "page",
   "url": "file:///F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/pages/page-act.html",
   "mode": "headless",
-  "browser_pid": 4804,
+  "browser_pid": 13188,
   "viewport": [
     1280,
     720
@@ -24,9 +24,9 @@
     "strictly_increasing": true
   },
   "deadline": {
-    "started_ms": 1798476649550,
-    "expires_ms": 1798477249550,
-    "checked_at_ms": 1798476649550,
+    "started_ms": 1798478955819,
+    "expires_ms": 1798479555819,
+    "checked_at_ms": 1798478955819,
     "fresh": true
   },
   "moves_sent": 12,
@@ -253,12 +253,12 @@
   "foreground_before": 132294,
   "foreground_after": 132294,
   "windows_visible": 0,
-  "windows_total": 7,
+  "windows_total": 6,
   "process_tree_ended": true,
   "profile_removed": true,
   "halo": {
     "surface_created": true,
-    "window_id": 1641444,
+    "window_id": 116132516,
     "ex_style": 134742184,
     "ex_style_names": [
       "WS_EX_NOACTIVATE",
@@ -406,12 +406,12 @@
     "endpoint_class": "undisturbed",
     "endpoint_evidence": "start_pointer=[612, 327] end_pointer=[612, 327] start_foreground=132294 end_foreground=132294 placements_sampled=13 foreign_moves=0",
     "desktop_screenshot": "F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/reports/halo-desktop.bmp",
-    "desktop_screenshot_digest": "blake3:9285fce371b526aa6f251e7555ede192f5d5b4fcafedf5f4c7ab3064ffd85edd",
+    "desktop_screenshot_digest": "blake3:ca55d73113578814835c6d4e27a878116b78cc66f562d8a4a930112749e0f32f",
     "desktop_capture_flags": "SRCCOPY|CAPTUREBLT",
     "desktop_surface_alive": true,
     "desktop_ex_style": 134742184,
     "desktop_visible": true,
-    "desktop_window_id": 1641444
+    "desktop_window_id": 116132516
   },
   "hook": {
     "installed": true,
@@ -425,30 +425,30 @@
     "injected": 0,
     "moved": 0
   },
-  "elapsed_ms": 3869,
+  "elapsed_ms": 4394,
   "phases": {
     "wait_ms": 0,
-    "launch_ms": 749,
-    "act_ms": 2453,
-    "capture_ms": 15,
-    "close_ms": 633,
-    "total_ms": 3869
+    "launch_ms": 547,
+    "act_ms": 3461,
+    "capture_ms": 18,
+    "close_ms": 349,
+    "total_ms": 4394
   },
   "launch_parts": {
-    "target_ms": 740,
-    "ws_ms": 3,
+    "target_ms": 541,
+    "ws_ms": 1,
     "halo_ms": 5
   },
   "close_parts": {
     "browser_close_ms": 20,
-    "kill_ms": 577,
-    "profile_remove_ms": 28
+    "kill_ms": 297,
+    "profile_remove_ms": 25
   },
   "move_timings": [
     {
       "index": 0,
-      "dispatch_ms": 8,
-      "snapshot_ms": 615,
+      "dispatch_ms": 17,
+      "snapshot_ms": 5,
       "halo_ms": 2,
       "clip_ms": 0,
       "pump_ms": 0,
@@ -457,9 +457,9 @@
     },
     {
       "index": 1,
-      "dispatch_ms": 13,
+      "dispatch_ms": 4,
       "snapshot_ms": 4,
-      "halo_ms": 1,
+      "halo_ms": 2,
       "clip_ms": 0,
       "pump_ms": 0,
       "settle_ms": 0,
@@ -467,9 +467,9 @@
     },
     {
       "index": 2,
-      "dispatch_ms": 9,
-      "snapshot_ms": 4,
-      "halo_ms": 1,
+      "dispatch_ms": 10,
+      "snapshot_ms": 1,
+      "halo_ms": 2,
       "clip_ms": 0,
       "pump_ms": 0,
       "settle_ms": 0,
@@ -478,7 +478,7 @@
     {
       "index": 3,
       "dispatch_ms": 12,
-      "snapshot_ms": 1,
+      "snapshot_ms": 4,
       "halo_ms": 1,
       "clip_ms": 0,
       "pump_ms": 0,
@@ -497,7 +497,7 @@
     },
     {
       "index": 5,
-      "dispatch_ms": 11,
+      "dispatch_ms": 9,
       "snapshot_ms": 4,
       "halo_ms": 1,
       "clip_ms": 0,
@@ -507,7 +507,7 @@
     },
     {
       "index": 6,
-      "dispatch_ms": 10,
+      "dispatch_ms": 11,
       "snapshot_ms": 4,
       "halo_ms": 1,
       "clip_ms": 0,
@@ -518,16 +518,6 @@
     {
       "index": 7,
       "dispatch_ms": 11,
-      "snapshot_ms": 4,
-      "halo_ms": 1,
-      "clip_ms": 0,
-      "pump_ms": 0,
-      "settle_ms": 0,
-      "frames_after": 0
-    },
-    {
-      "index": 8,
-      "dispatch_ms": 9,
       "snapshot_ms": 1,
       "halo_ms": 1,
       "clip_ms": 0,
@@ -536,17 +526,7 @@
       "frames_after": 0
     },
     {
-      "index": 9,
-      "dispatch_ms": 13,
-      "snapshot_ms": 4,
-      "halo_ms": 1,
-      "clip_ms": 0,
-      "pump_ms": 0,
-      "settle_ms": 0,
-      "frames_after": 0
-    },
-    {
-      "index": 10,
+      "index": 8,
       "dispatch_ms": 12,
       "snapshot_ms": 4,
       "halo_ms": 1,
@@ -556,9 +536,29 @@
       "frames_after": 0
     },
     {
-      "index": 11,
-      "dispatch_ms": 9,
+      "index": 9,
+      "dispatch_ms": 11,
       "snapshot_ms": 4,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 10,
+      "dispatch_ms": 11,
+      "snapshot_ms": 4,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 11,
+      "dispatch_ms": 10,
+      "snapshot_ms": 12,
       "halo_ms": 1,
       "clip_ms": 0,
       "pump_ms": 0,
@@ -571,15 +571,15 @@
       "read_index": 1,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 1885,
-      "pump_ms": 154,
+      "at_ms": 3305,
+      "pump_ms": 305,
       "frames_after": 1
     },
     {
       "read_index": 2,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 1885,
+      "at_ms": 3305,
       "pump_ms": 0,
       "frames_after": 2
     },
@@ -587,7 +587,7 @@
       "read_index": 3,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 1887,
+      "at_ms": 3306,
       "pump_ms": 1,
       "frames_after": 3
     },
@@ -595,86 +595,86 @@
       "read_index": 4,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 2001,
-      "pump_ms": 113,
+      "at_ms": 3324,
+      "pump_ms": 17,
       "frames_after": 4
     },
     {
       "read_index": 5,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 2001,
-      "pump_ms": 0,
+      "at_ms": 3342,
+      "pump_ms": 17,
       "frames_after": 5
     },
     {
       "read_index": 6,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 2169,
-      "pump_ms": 167,
+      "at_ms": 3358,
+      "pump_ms": 16,
       "frames_after": 6
     },
     {
       "read_index": 7,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 2173,
-      "pump_ms": 0,
+      "at_ms": 3375,
+      "pump_ms": 16,
       "frames_after": 7
     },
     {
       "read_index": 8,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 2414,
-      "pump_ms": 240,
+      "at_ms": 3391,
+      "pump_ms": 16,
       "frames_after": 8
     },
     {
       "read_index": 9,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 2414,
-      "pump_ms": 0,
+      "at_ms": 3408,
+      "pump_ms": 16,
       "frames_after": 9
     },
     {
       "read_index": 10,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 2418,
-      "pump_ms": 0,
+      "at_ms": 3425,
+      "pump_ms": 17,
       "frames_after": 10
     },
     {
       "read_index": 11,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 2437,
-      "pump_ms": 18,
+      "at_ms": 3442,
+      "pump_ms": 17,
       "frames_after": 11
     },
     {
       "read_index": 12,
       "phase": "wait",
       "move_index": null,
-      "at_ms": 2453,
-      "pump_ms": 15,
+      "at_ms": 3460,
+      "pump_ms": 17,
       "frames_after": 12
     }
   ],
   "act_parts": {
-    "setup_ms": 919,
+    "setup_ms": 2786,
     "enable_ms": 2,
     "metrics_ms": 0,
     "navigate_ms": 0,
-    "load_wait_ms": 916,
-    "tracker_ms": 0,
+    "load_wait_ms": 2781,
+    "tracker_ms": 1,
     "input_state_ms": 0,
-    "moves_ms": 811,
-    "start_screencast_ms": 0,
-    "frame_wait_ms": 721,
+    "moves_ms": 211,
+    "start_screencast_ms": 1,
+    "frame_wait_ms": 461,
     "stop_screencast_ms": 0,
     "final_snapshot_ms": 0
   },

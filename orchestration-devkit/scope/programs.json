@@ -62,7 +62,7 @@
       "purpose": "reads the pull request the gate judges"
     },
     {
-      "digest": "blake3:775564eaa04fbc093faea86b45eaf92621df92f7a4149e9c40a8a690f82476fc",
+      "digest": "blake3:9916e313e5965b42bc2246b5d3c5d633f8cc9b0bd51d0ca4c6d5461bf0e25835",
       "name": "cua-gater.exe",
       "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/cua-gater.exe",
       "project": "systems_orchestration_manager",

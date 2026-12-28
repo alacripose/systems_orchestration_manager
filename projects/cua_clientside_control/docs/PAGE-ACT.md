@@ -86,6 +86,24 @@ Five repeat runs keep the same page, probe and checks. The report is `projects/c
 
 Page readiness varies most and moves total time most. Launch varies less and stays almost entirely in the wait for the DevTools target. Close varies with process-tree teardown and disk pressure.
 
+## Door page act limits
+
+The door bounds `act_ms` at three thousand milliseconds. The goal is eight of ten runs under that bound.
+
+The door bounds `launch_ms` at one thousand two hundred milliseconds. It bounds `close_ms` at nine hundred milliseconds.
+
+The door judges the launch and close bounds on the median of ten runs.
+
+## Warm profile probe
+
+`probes/page_act_warm.rs` is a probe only. It stays out of the named door route.
+
+The warm probe keeps one profile across runs. It reports `profile_removed: false` and `process_tree_ended: true`. It keeps zero visible windows and the `undisturbed` class.
+
+## Readiness change
+
+The fixture sets `window.__cua.ready` at the end of its own script and `window.__cua.painted` after the first frame. Readiness waits for the first painted frame. The fixture no longer draws text and starts painting at load.
+
 ## Known gaps
 
 The control does not draw the permission prompt. The probe declares it and the receipt says `prompt_drawn_by_control: false`.
