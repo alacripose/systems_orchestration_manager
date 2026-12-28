@@ -1,0 +1,20 @@
+{
+  "act": "page",
+  "all_held": true,
+  "claim": "cua-page|page_act|T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "code": "page-act-failed",
+  "detail": "the browser never wrote DevToolsActivePort | windows_visible=0 windows_total=0 | tree_ended=false profile_removed=true | profile F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/framework/target/page-profiles\\2248-1798474829804 | exited=Some(\"exit code: 0x80000003\") | browser stderr: [9256:13488:1228/092029.951:ERROR:chrome\\browser\\net\\system_network_context_manager.cc:1500] Cannot use V8 Proxy resolver in single process mode.",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "probe": "page_act",
+  "program": "cua-gater.exe",
+  "receipt": "projects/cua_clientside_control/reports/page-act.json",
+  "refusal": "page-act-failed",
+  "returned_bytes": 456,
+  "route": "cua",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 456,
+  "truncated": false,
+  "windows_total": 6,
+  "windows_visible": 0
+}

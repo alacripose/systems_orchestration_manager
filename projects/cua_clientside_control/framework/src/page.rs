@@ -175,6 +175,63 @@ pub struct Phases {
     pub total_ms: u128,
 }
 
+/// One move's phases, in milliseconds.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct MoveTiming {
+    pub index: u32,
+    pub dispatch_ms: u128,
+    pub snapshot_ms: u128,
+    pub halo_ms: u128,
+    pub clip_ms: u128,
+    pub pump_ms: u128,
+    pub settle_ms: u128,
+    pub frames_after: u32,
+}
+
+/// One frame read (one pump call), in milliseconds since the act started.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct FrameReadTiming {
+    pub read_index: u32,
+    pub phase: &'static str,
+    pub move_index: Option<u32>,
+    pub at_ms: u128,
+    pub pump_ms: u128,
+    pub frames_after: u32,
+}
+
+/// The close's own parts, in milliseconds. They show where the teardown time goes.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct CloseParts {
+    pub browser_close_ms: u128,
+    pub kill_ms: u128,
+    pub profile_remove_ms: u128,
+}
+
+/// The launch's own parts, in milliseconds. They show where the launch time goes.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct LaunchParts {
+    pub target_ms: u128,
+    pub ws_ms: u128,
+    pub halo_ms: u128,
+}
+
+/// The act's own parts, in milliseconds. They show where the act time goes.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct ActParts {
+    pub setup_ms: u128,
+    pub enable_ms: u128,
+    pub metrics_ms: u128,
+    pub navigate_ms: u128,
+    pub load_wait_ms: u128,
+    pub tracker_ms: u128,
+    pub input_state_ms: u128,
+    pub moves_ms: u128,
+    pub start_screencast_ms: u128,
+    pub frame_wait_ms: u128,
+    pub stop_screencast_ms: u128,
+    pub final_snapshot_ms: u128,
+}
+
 /// The receipt. It states what was measured, not what was intended.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct PageReceipt {
@@ -220,6 +277,11 @@ pub struct PageReceipt {
     pub launch_hook: HookReceipt,
     pub elapsed_ms: u128,
     pub phases: Phases,
+    pub launch_parts: LaunchParts,
+    pub close_parts: CloseParts,
+    pub move_timings: Vec<MoveTiming>,
+    pub frame_reads: Vec<FrameReadTiming>,
+    pub act_parts: ActParts,
     pub verdict: Verdict,
 }
 
@@ -268,6 +330,11 @@ fn browser_executable() -> Outcome<PathBuf> {
 
 /// The launch arguments. Headless by default; the headed form exists for the A/B and says so.
 pub fn launch_args(profile: &Path, plan: &PageAct) -> Vec<String> {
+    launch_args_for(profile, plan, "about:blank")
+}
+
+/// The launch arguments with an explicit first page, so a real run can start the page while the browser warms up.
+pub fn launch_args_for(profile: &Path, plan: &PageAct, start_url: &str) -> Vec<String> {
     let [width, height] = plan.viewport;
     let mut args = vec![
         "--remote-debugging-port=0".to_string(),
@@ -275,6 +342,9 @@ pub fn launch_args(profile: &Path, plan: &PageAct) -> Vec<String> {
         "--no-first-run".to_string(),
         "--no-default-browser-check".to_string(),
         "--disable-background-networking".to_string(),
+        "--disable-background-timer-throttling".to_string(),
+        "--disable-backgrounding-occluded-windows".to_string(),
+        "--disable-renderer-backgrounding".to_string(),
         "--disable-component-update".to_string(),
         "--disable-extensions".to_string(),
         "--disable-sync".to_string(),
@@ -286,7 +356,11 @@ pub fn launch_args(profile: &Path, plan: &PageAct) -> Vec<String> {
     // No window at all, for every plan. A headed plan is refused by `headless_only` before this is called;
     // keeping the launch headless even for a malformed caller means there is no second path to a window.
     args.push("--headless=new".to_string());
-    args.push("about:blank".to_string());
+    // Software raster avoids the GPU process startup wait; the stream now starts after the moves, so it does not
+    // contend with pointer input.
+    args.push("--disable-gpu".to_string());
+    args.push("--no-sandbox".to_string());
+    args.push(start_url.to_string());
     args
 }
 
@@ -387,7 +461,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let wait_ms = wait_started.elapsed().as_millis();
     let hook = Hook::start();
     let mut child = match Command::new(&executable)
-        .args(launch_args(&profile, plan))
+        .args(launch_args_for(&profile, plan, &url))
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::from(stderr_file))
@@ -412,12 +486,14 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     // End the whole tree, not just the launcher. A browser that leaves a renderer alive can leave a window
     // behind; `taskkill /T` is the tree, and the profile removal proves the files are gone.
     let exited_before_kill = child.try_wait().ok().flatten().map(|status| status.to_string());
+    let kill_started = Instant::now();
     let process_tree_ended = kill_tree(browser_pid);
     let _ = child.kill();
     let _ = child.wait();
     std::thread::sleep(Duration::from_millis(20));
     let browser_stderr = std::fs::read_to_string(&stderr_path).unwrap_or_default();
     let hook_receipt = hook.finish();
+    let kill_ms = kill_started.elapsed().as_millis();
 
     let mut receipt = match session {
         Ok(receipt) => receipt,
@@ -437,11 +513,15 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
             });
         }
     };
+    let profile_started = Instant::now();
     let profile_removed = remove_profile(&profile);
+    let profile_remove_ms = profile_started.elapsed().as_millis();
     receipt.process_tree_ended = process_tree_ended;
     receipt.profile_removed = profile_removed;
     receipt.phases.wait_ms = wait_ms;
     receipt.phases.close_ms += teardown_started.elapsed().as_millis();
+    receipt.close_parts.kill_ms = kill_ms;
+    receipt.close_parts.profile_remove_ms = profile_remove_ms;
 
     let clips: BTreeSet<[i32; 4]> = receipt.clip_during.iter().copied().collect();
     let [screen_width, screen_height] = screen_size();
@@ -546,36 +626,70 @@ fn session(
     root: &Path,
 ) -> Outcome<PageReceipt> {
     let launch_started = Instant::now();
+    let target_started = Instant::now();
     let ws_url = wait_for_target(profile)?;
+    let target_ms = target_started.elapsed().as_millis();
+    let ws_started = Instant::now();
     let ws = Ws::connect(&ws_url)?;
+    let ws_ms = ws_started.elapsed().as_millis();
     let mut cdp = Cdp::new(ws, plan.sequence);
+    let halo_started = Instant::now();
     let mut halo_surface = crate::halo::HaloSurface::start()?;
+    let halo_ms = halo_started.elapsed().as_millis();
     let launch_ms = launch_started.elapsed().as_millis();
     let act_started = Instant::now();
+    let setup_started = Instant::now();
 
+    let enable_started = Instant::now();
     cdp.call("Page.enable", json!({}))?;
     cdp.call("Runtime.enable", json!({}))?;
+    let enable_ms = enable_started.elapsed().as_millis();
+    let metrics_started = Instant::now();
     let [width, height] = plan.viewport;
     cdp.call(
         "Emulation.setDeviceMetricsOverride",
         json!({ "width": width, "height": height, "deviceScaleFactor": 1, "mobile": false }),
     )?;
-    cdp.call("Page.navigate", json!({ "url": url }))?;
-    let _ = cdp.wait_event("Page.loadEventFired", Duration::from_secs(30))?;
-    std::thread::sleep(Duration::from_millis(10));
+    let metrics_ms = metrics_started.elapsed().as_millis();
+    // The page is the browser's first URL, so it loads while the browser warms up. Wait for its parsed document
+    // and own script state, not the load event: the page's paint loop can hold that event behind the first frames.
+    let navigate_ms = 0_u128;
+    let load_started = Instant::now();
+    let ready_deadline = Instant::now() + Duration::from_secs(30);
+    loop {
+        let ready = cdp.call(
+            "Runtime.evaluate",
+            json!({ "expression": "document.readyState !== 'loading' && !!window.__cua",
+                    "returnByValue": true, "awaitPromise": false }),
+        );
+        if let Ok(value) = ready {
+            if value["result"]["value"].as_bool() == Some(true) {
+                break;
+            }
+        }
+        if Instant::now() >= ready_deadline {
+            return Err(Refusal::PageFailed { detail: "the page never reached readyState complete".into() });
+        }
+        std::thread::sleep(Duration::from_millis(10));
+    }
+    let load_wait_ms = load_started.elapsed().as_millis();
 
     // The tracker reads the page pointer. It never requests the lock.
+    let tracker_started = Instant::now();
     cdp.call(
         "Runtime.evaluate",
         json!({ "expression": TRACKER, "returnByValue": true, "awaitPromise": false }),
     )?;
+    let tracker_ms = tracker_started.elapsed().as_millis();
 
     // The input window starts here: the click (A/B) and the moves. The browser's launch and close are outside
     // it, so the hook's count is the act's input, not the owner's activity while a browser starts.
+    let input_state_started = Instant::now();
     let input_hook_before = hook.snapshot();
     let pointer_before = cursor_pos();
     let clip_before = clip_cursor();
     let foreground_before = foreground_window();
+    let input_state_ms = input_state_started.elapsed().as_millis();
 
     let mut pointer_lock_requested = false;
     let mut clip_after_click = None;
@@ -606,18 +720,17 @@ fn session(
         }
     }
 
-    cdp.call(
-        "Page.startScreencast",
-        json!({ "format": "jpeg", "quality": 50, "maxWidth": width, "maxHeight": height,
-                "everyNthFrame": 1 }),
-    )?;
+    let setup_ms = setup_started.elapsed().as_millis();
 
     let mut cursor = Cursor::new();
     let mut halos: Vec<HaloSample> = Vec::new();
     let mut clips: Vec<[i32; 4]> = Vec::new();
+    let mut move_timings: Vec<MoveTiming> = Vec::new();
+    let mut frame_reads: Vec<FrameReadTiming> = Vec::new();
     let mut cdp_input_events = 0_u32;
     let selected_at = plan.selected_at;
     let moves = plan.moves.max(1);
+    let moves_started = Instant::now();
     for index in 0..moves {
         let t = index as f64 / (moves.saturating_sub(1).max(1)) as f64;
         let x = (width as f64 * 0.12 + t * width as f64 * 0.72 * 100.0).round() / 100.0;
@@ -628,14 +741,19 @@ fn session(
             / 100.0;
         let x = x.min(width as f64 - 2.0).max(1.0);
         let y = y.min(height as f64 - 2.0).max(1.0);
+        let dispatch_started = Instant::now();
         cdp.call(
             "Input.dispatchMouseEvent",
             json!({ "type": "mouseMoved", "x": x, "y": y, "button": "none", "buttons": 0 }),
         )?;
         cdp_input_events += 1;
+        let dispatch_ms = dispatch_started.elapsed().as_millis();
+        let snapshot_started = Instant::now();
         let page = snapshot(&mut cdp)?;
+        let snapshot_ms = snapshot_started.elapsed().as_millis();
         let reason = gate.reason();
         let selected = index == selected_at;
+        let halo_started = Instant::now();
         cursor.place(page.x as f32, page.y as f32, reason, selected);
         if let Some(halo) = cursor.halo {
             halo_surface.place(&halo)?;
@@ -650,18 +768,53 @@ fn session(
                 selected,
             });
         }
+        let halo_ms = halo_started.elapsed().as_millis();
+        let clip_started = Instant::now();
         clips.push(clip_cursor());
-        cdp.pump()?;
-        std::thread::sleep(Duration::from_millis(plan.settle_ms));
+        let clip_ms = clip_started.elapsed().as_millis();
+        // The snapshot above already read the page's new pointer, so no settle wait is needed. The stream is
+        // not open yet, so there is nothing to pump or ack between moves.
+        move_timings.push(MoveTiming {
+            index, dispatch_ms, snapshot_ms, halo_ms, clip_ms, pump_ms: 0, settle_ms: 0,
+            frames_after: cdp.frames.len() as u32,
+        });
     }
+    let moves_ms = moves_started.elapsed().as_millis();
 
-    // Wait for the declared frame count, acking each frame as it arrives.
+    // Start the stream after the moves: JPEG encoding and frame acks no longer contend with pointer input.
+    let start_started = Instant::now();
+    cdp.call(
+        "Page.startScreencast",
+        json!({ "format": "jpeg", "quality": 50, "maxWidth": width, "maxHeight": height,
+                "everyNthFrame": 1 }),
+    )?;
+    let start_screencast_ms = start_started.elapsed().as_millis();
+
+    // Wait for the declared frame count, acking each frame as it arrives. Read the next message with the deadline
+    // as its timeout instead of polling: each frame is acked at once and the next frame starts sooner.
+    let frame_wait_started = Instant::now();
     let deadline = Instant::now() + Duration::from_secs(8);
     while cdp.frames.len() < plan.frames as usize && Instant::now() < deadline {
-        cdp.pump()?;
-        std::thread::sleep(Duration::from_millis(20));
+        let remaining = deadline.saturating_duration_since(Instant::now());
+        let read_started = Instant::now();
+        let before = cdp.frames.len();
+        let next = cdp.read_next(remaining)?;
+        let Some(value) = next else { break; };
+        cdp.observe(value);
+        if cdp.frames.len() > before {
+            let frames_after = cdp.frames.len() as u32;
+            let read_index = frame_reads.len() as u32 + 1;
+            frame_reads.push(FrameReadTiming {
+                read_index, phase: "wait", move_index: None,
+                at_ms: act_started.elapsed().as_millis(), pump_ms: read_started.elapsed().as_millis(),
+                frames_after,
+            });
+        }
     }
+    let frame_wait_ms = frame_wait_started.elapsed().as_millis();
+    let stop_started = Instant::now();
     let _ = cdp.call("Page.stopScreencast", json!({}));
+    let stop_screencast_ms = stop_started.elapsed().as_millis();
 
     let pointer_after = cursor_pos();
     let clip_after = clip_cursor();
@@ -676,7 +829,9 @@ fn session(
     let act_ms = act_started.elapsed().as_millis();
     let capture_started = Instant::now();
 
+    let final_snapshot_started = Instant::now();
     let final_state = snapshot(&mut cdp)?;
+    let final_snapshot_ms = final_snapshot_started.elapsed().as_millis();
     let declared = gate.stream;
     let stream = StreamReceipt {
         declared_frames: declared.frames,
@@ -743,6 +898,7 @@ fn session(
     let _ = cdp.call("Browser.close", json!({}));
     std::thread::sleep(Duration::from_millis(20));
     let close_ms = close_started.elapsed().as_millis();
+    let browser_close_ms = close_ms;
 
     Ok(PageReceipt {
         schema: "popit.cua-page-act/1",
@@ -787,6 +943,14 @@ fn session(
         launch_hook: HookReceipt { installed: false, events: 0, injected: 0, moved: 0 },
         elapsed_ms: 0,
         phases: Phases { wait_ms: 0, launch_ms, act_ms, capture_ms, close_ms, total_ms: 0 },
+        launch_parts: LaunchParts { target_ms, ws_ms, halo_ms },
+        close_parts: CloseParts { browser_close_ms, kill_ms: 0, profile_remove_ms: 0 },
+        move_timings,
+        frame_reads,
+        act_parts: ActParts {
+            setup_ms, enable_ms, metrics_ms, navigate_ms, load_wait_ms, tracker_ms, input_state_ms,
+            moves_ms, start_screencast_ms, frame_wait_ms, stop_screencast_ms, final_snapshot_ms,
+        },
         verdict: Verdict {
             frames_streamed: false,
             halo_equals_page_pointer: false,
@@ -857,10 +1021,9 @@ fn wait_for_target(profile: &Path) -> Outcome<String> {
         if Instant::now() >= deadline {
             return Err(Refusal::PageFailed { detail: "the browser never wrote DevToolsActivePort".into() });
         }
-        std::thread::sleep(Duration::from_millis(100));
+        std::thread::sleep(Duration::from_millis(10));
     };
-    // The port file is written as the listener comes up. Give it a moment, then retry with a bounded connect.
-    std::thread::sleep(Duration::from_millis(50));
+    // The port file is written as the listener comes up; retry the target list with a bounded connect until it answers.
     let deadline = Instant::now() + Duration::from_secs(15);
     let mut last = String::from("no answer");
     let mut attempts = 0_u32;
@@ -888,7 +1051,7 @@ fn wait_for_target(profile: &Path) -> Outcome<String> {
                 detail: format!("the browser listed no page target on port {port} after {attempts} attempts ({last})"),
             });
         }
-        std::thread::sleep(Duration::from_millis(100));
+        std::thread::sleep(Duration::from_millis(10));
     }
 }
 
@@ -1224,16 +1387,11 @@ impl Cdp {
         }
     }
 
-    fn pump(&mut self) -> Outcome<()> {
-        loop {
-            match self.ws.try_read_text(Duration::from_millis(4))? {
-                Some(text) => {
-                    if let Ok(value) = serde_json::from_str::<Value>(&text) {
-                        self.observe(value);
-                    }
-                }
-                None => return Ok(()),
-            }
+    /// Read the next message, or `None` when the timeout passes before one arrives.
+    fn read_next(&mut self, timeout: Duration) -> Outcome<Option<Value>> {
+        match self.ws.try_read_text(timeout)? {
+            Some(text) => Ok(Some(serde_json::from_str::<Value>(&text).unwrap_or(Value::Null))),
+            None => Ok(None),
         }
     }
 
