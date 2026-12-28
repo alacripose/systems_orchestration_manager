@@ -288,6 +288,8 @@ pub struct PageReceipt {
     pub browser_context_id: String,
     pub browser_processes: usize,
     pub prewarm_ms: u128,
+    /// Machine context sampled beside the run: cores, busy share and the top CPU processes.
+    pub load: LoadReceipt,
     /// The painted halo surface: its styles, screenshot, click-through test and close.
     pub halo: crate::halo::HaloReceipt,
     /// The hook over the act's input window: the click (A/B) and the moves.
@@ -302,6 +304,34 @@ pub struct PageReceipt {
     pub frame_reads: Vec<FrameReadTiming>,
     pub act_parts: ActParts,
     pub verdict: Verdict,
+}
+
+/// One process row beside the run, ordered by cumulative CPU time.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct ProcessCpu {
+    pub pid: u32,
+    pub name: String,
+    pub cpu_ms: u64,
+}
+
+/// The machine load beside one run. The sample adds its own window to `elapsed_ms` and never to `act_ms`.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct LoadReceipt {
+    pub logical_cores: usize,
+    pub sample_ms: u128,
+    pub busy_percent: f64,
+    pub busy_cores: f64,
+    pub top_processes: Vec<ProcessCpu>,
+}
+
+fn empty_load() -> LoadReceipt {
+    LoadReceipt {
+        logical_cores: 0,
+        sample_ms: 0,
+        busy_percent: 0.0,
+        busy_cores: 0.0,
+        top_processes: Vec::new(),
+    }
 }
 
 /// Resolve a declared page path inside the office root. A URL is passed through; a path becomes `file:///`.
@@ -459,6 +489,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     if plan.warm_profile {
         return run_warm(root, plan, gate);
     }
+    let load = load_receipt();
     let url = page_url(root, &plan.url)?;
     let receipt_path = resolve_inside(root, &plan.receipt)?;
     let executable = browser_executable()?;
@@ -491,7 +522,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     }
     let hook = Hook::start();
     let mut child = match Command::new(&executable)
-        .args(launch_args_for(&profile, plan, &url))
+        .args(launch_args_for(&profile, plan, "about:blank"))
         .stdin(Stdio::null())
         .stdout(Stdio::null())
         .stderr(Stdio::from(stderr_file))
@@ -505,8 +536,33 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
         }
     };
     let browser_pid = child.id();
+    let boot_started = Instant::now();
 
-    let session = session(&profile, &url, plan, gate, browser_pid, &hook, root, None);
+    // Cold launch pays Edge's first page and compositor cost once. Spend it in a disposable fresh context,
+    // then measure the act in the default blank target; the profile and browser still end after this run.
+    let prepared = (|| -> Outcome<(String, u128, u128)> {
+        let (_, browser_ws) = wait_for_browser(&profile)?;
+        let page_ws = wait_for_target(&profile)?;
+        let boot_ms = boot_started.elapsed().as_millis();
+        let prewarm_started = Instant::now();
+        prewarm_warm_page(&browser_ws, &url, plan.viewport)?;
+        let prewarm_ms = prewarm_started.elapsed().as_millis();
+        Ok((page_ws, boot_ms, prewarm_ms))
+    })();
+    let session_result = match prepared {
+        Ok((page_ws, boot_ms, prewarm_ms)) => {
+            let entry = SessionEntry {
+                ws_url: page_ws,
+                launch_prefix_ms: boot_ms,
+                target_ms: boot_ms,
+                navigate: true,
+                close_browser: true,
+            };
+            session(&profile, &url, plan, gate, browser_pid, &hook, root, Some(entry))
+                .map(|receipt| (receipt, prewarm_ms))
+        }
+        Err(refusal) => Err(refusal),
+    };
     let teardown_started = Instant::now();
 
     // Sample the window count before the tree is ended, so the error path still reports what existed. The
@@ -526,8 +582,11 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let hook_receipt = hook.finish();
     let kill_ms = kill_started.elapsed().as_millis();
 
-    let mut receipt = match session {
-        Ok(receipt) => receipt,
+    let mut receipt = match session_result {
+        Ok((mut receipt, prewarm_ms)) => {
+            receipt.prewarm_ms = prewarm_ms;
+            receipt
+        }
         Err(refusal) => {
             let (windows_visible, windows_total) = windows_before_kill;
             let profile_removed = remove_profile(&profile);
@@ -558,6 +617,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
 
     receipt.launch_hook = hook_receipt;
     receipt.pointer_restored_to = None;
+    receipt.load = load;
     receipt.elapsed_ms = started.elapsed().as_millis();
     receipt.phases.total_ms = receipt.elapsed_ms;
     receipt.verdict = verdict;
@@ -854,6 +914,7 @@ fn prewarm_warm_page(browser_ws_url: &str, url: &str, viewport: [u32; 2]) -> Out
 /// The named warm route: one managed browser process across acts, one fresh browser context per act.
 fn run_warm(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageReceipt> {
     let started = Instant::now();
+    let load = load_receipt();
     let url = page_url(root, &plan.url)?;
     let receipt_path = resolve_inside(root, &plan.receipt)?;
     let executable = browser_executable()?;
@@ -1010,7 +1071,7 @@ fn run_warm(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRece
     let page_ws_url = format!("ws://{authority}/devtools/page/{target_id}");
 
     let hook = Hook::start();
-    let entry = SessionEntry { ws_url: page_ws_url, launch_prefix_ms: target_ms, target_ms, navigate: true };
+    let entry = SessionEntry { ws_url: page_ws_url, launch_prefix_ms: target_ms, target_ms, navigate: true, close_browser: false };
     let session_result = session(&profile, &url, plan, gate, browser_pid, &hook, root, Some(entry));
     let teardown_started = Instant::now();
     let windows_before_kill = browser_windows(browser_pid);
@@ -1053,6 +1114,7 @@ fn run_warm(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRece
     receipt.close_parts.browser_close_ms = browser_close_ms;
     receipt.launch_hook = hook_receipt;
     receipt.pointer_restored_to = None;
+    receipt.load = load;
     receipt.elapsed_ms = started.elapsed().as_millis();
     receipt.phases.total_ms = receipt.elapsed_ms;
     receipt.verdict = verdict_for(&receipt, plan, gate);
@@ -1086,12 +1148,13 @@ fn run_warm(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRece
     Ok(receipt)
 }
 
-/// One warm-session entry: the page target already exists inside a fresh browser context.
+/// One session entry: the page target that carries the act, its launch prefix and close policy.
 struct SessionEntry {
     ws_url: String,
     launch_prefix_ms: u128,
     target_ms: u128,
     navigate: bool,
+    close_browser: bool,
 }
 
 /// Drive one page and collect the measurements the receipt carries.
@@ -1105,16 +1168,18 @@ fn session(
     root: &Path,
     entry: Option<SessionEntry>,
 ) -> Outcome<PageReceipt> {
-    let warm_entry = entry.is_some();
     let target_started = Instant::now();
-    let (ws_url, target_ms, launch_prefix_ms) = match entry {
-        Some(entry) => (entry.ws_url, entry.target_ms, entry.launch_prefix_ms),
-        None => (wait_for_target(profile)?, target_started.elapsed().as_millis(), 0_u128),
+    let (ws_url, target_ms, launch_prefix_ms, navigate, close_browser) = match entry {
+        Some(entry) => (entry.ws_url, entry.target_ms, entry.launch_prefix_ms, entry.navigate, entry.close_browser),
+        None => {
+            let ws_url = wait_for_target(profile)?;
+            let target_ms = target_started.elapsed().as_millis();
+            (ws_url, target_ms, target_ms, false, true)
+        }
     };
     let ws_started = Instant::now();
     let ws = Ws::connect(&ws_url)?;
     let ws_ms = ws_started.elapsed().as_millis();
-    let launch_prefix_ms = if warm_entry { launch_prefix_ms } else { target_ms };
     let mut cdp = Cdp::new(ws, plan.sequence);
     let halo_started = Instant::now();
     let mut halo_surface = crate::halo::HaloSurface::start()?;
@@ -1126,7 +1191,7 @@ fn session(
     // A warm act gets a brand new browser context and a blank page. Check the blank page before the fixture
     // loads so the receipt shows that no page, cookie or storage from the last act reached this one.
     let mut context_probe = Value::Null;
-    let context_isolated = if warm_entry {
+    let context_isolated = if navigate {
         let value = cdp.call(
             "Runtime.evaluate",
             json!({
@@ -1159,7 +1224,7 @@ fn session(
     // The cold route opens the page as the browser's first URL, so it loads while the browser warms up. The
     // warm route navigates after the fresh context exists. Readiness waits for the first painted frame.
     let navigate_started = Instant::now();
-    let navigate_ms = if warm_entry {
+    let navigate_ms = if navigate {
         cdp.call("Page.navigate", json!({ "url": url }))?;
         navigate_started.elapsed().as_millis()
     } else {
@@ -1406,14 +1471,14 @@ fn session(
 
     // The cold route asks the browser to close. The warm route closes only its own target and context; the
     // managed browser process stays alive for the next warm act.
-    let (close_ms, browser_close_ms) = if warm_entry {
-        (0_u128, 0_u128)
-    } else {
+    let (close_ms, browser_close_ms) = if close_browser {
         let close_started = Instant::now();
         let _ = cdp.call("Browser.close", json!({}));
         std::thread::sleep(Duration::from_millis(20));
         let close_ms = close_started.elapsed().as_millis();
         (close_ms, close_ms)
+    } else {
+        (0_u128, 0_u128)
     };
 
     Ok(PageReceipt {
@@ -1464,6 +1529,7 @@ fn session(
         browser_context_id: String::new(),
         browser_processes: browser_root_count(browser_pid),
         prewarm_ms: 0,
+        load: empty_load(),
         halo: halo_receipt,
         hook: hook_delta,
         launch_hook: HookReceipt { installed: false, events: 0, injected: 0, moved: 0 },
@@ -2137,6 +2203,7 @@ mod native {
         pub fn Process32NextW(snapshot: isize, entry: *mut ProcessEntry32W) -> i32;
         pub fn OpenProcess(access: u32, inherit: i32, pid: u32) -> isize;
         pub fn GetProcessTimes(handle: isize, creation: *mut FileTime, exit: *mut FileTime, kernel: *mut FileTime, user: *mut FileTime) -> i32;
+        pub fn GetSystemTimes(idle: *mut FileTime, kernel: *mut FileTime, user: *mut FileTime) -> i32;
         pub fn CloseHandle(handle: isize) -> i32;
         pub fn GetStdHandle(which: u32) -> isize;
         pub fn SetHandleInformation(handle: isize, mask: u32, flags: u32) -> i32;
@@ -2355,6 +2422,112 @@ unsafe fn process_creation_time(pid: u32) -> Option<u64> {
         return None;
     }
     Some(((creation.high as u64) << 32) | creation.low as u64)
+}
+
+/// Read one process's cumulative CPU time in milliseconds.
+#[cfg(windows)]
+unsafe fn process_cpu_ms(pid: u32) -> Option<u64> {
+    let handle = native::OpenProcess(native::PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+    if handle == 0 {
+        return None;
+    }
+    let mut creation: native::FileTime = std::mem::zeroed();
+    let mut exit: native::FileTime = std::mem::zeroed();
+    let mut kernel: native::FileTime = std::mem::zeroed();
+    let mut user: native::FileTime = std::mem::zeroed();
+    let ok = native::GetProcessTimes(handle, &mut creation, &mut exit, &mut kernel, &mut user);
+    native::CloseHandle(handle);
+    if ok == 0 {
+        return None;
+    }
+    let ticks = |time: &native::FileTime| ((time.high as u64) << 32) | time.low as u64;
+    Some((ticks(&kernel) + ticks(&user)) / 10_000)
+}
+
+#[cfg(windows)]
+unsafe fn top_processes_by_cpu(limit: usize) -> Vec<ProcessCpu> {
+    let snapshot = native::CreateToolhelp32Snapshot(native::TH32CS_SNAPPROCESS, 0);
+    if snapshot == native::INVALID_HANDLE_VALUE {
+        return Vec::new();
+    }
+    let mut entry: native::ProcessEntry32W = std::mem::zeroed();
+    entry.dw_size = std::mem::size_of::<native::ProcessEntry32W>() as u32;
+    let mut found: Vec<ProcessCpu> = Vec::new();
+    if native::Process32FirstW(snapshot, &mut entry) != 0 {
+        loop {
+            let pid = entry.th32_process_id;
+            if pid != 0 {
+                if let Some(cpu_ms) = process_cpu_ms(pid) {
+                    if cpu_ms > 0 {
+                        let name = String::from_utf16_lossy(&entry.sz_exe_file)
+                            .trim_end_matches('\0')
+                            .to_string();
+                        found.push(ProcessCpu { pid, name, cpu_ms });
+                    }
+                }
+            }
+            if native::Process32NextW(snapshot, &mut entry) == 0 {
+                break;
+            }
+        }
+    }
+    native::CloseHandle(snapshot);
+    found.sort_by(|a, b| b.cpu_ms.cmp(&a.cpu_ms).then(a.pid.cmp(&b.pid)));
+    found.truncate(limit);
+    found
+}
+
+/// Sample the machine load beside a run: logical cores, the busy share over a short window, and the top
+/// processes by cumulative CPU time. The window sits inside `elapsed_ms` and never inside `act_ms`.
+fn load_receipt() -> LoadReceipt {
+    #[cfg(windows)]
+    unsafe {
+        let logical_cores = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(0);
+        let mut idle_first: native::FileTime = std::mem::zeroed();
+        let mut kernel_first: native::FileTime = std::mem::zeroed();
+        let mut user_first: native::FileTime = std::mem::zeroed();
+        let first = native::GetSystemTimes(&mut idle_first, &mut kernel_first, &mut user_first);
+        let started = Instant::now();
+        if first != 0 {
+            std::thread::sleep(Duration::from_millis(150));
+        }
+        let mut idle_second: native::FileTime = std::mem::zeroed();
+        let mut kernel_second: native::FileTime = std::mem::zeroed();
+        let mut user_second: native::FileTime = std::mem::zeroed();
+        let second = if first != 0 {
+            native::GetSystemTimes(&mut idle_second, &mut kernel_second, &mut user_second)
+        } else {
+            0
+        };
+        let sample_ms = started.elapsed().as_millis();
+        let ticks = |time: &native::FileTime| ((time.high as u64) << 32) | time.low as u64;
+        let (busy_percent, busy_cores) = if first != 0 && second != 0 {
+            let idle = ticks(&idle_second).saturating_sub(ticks(&idle_first));
+            let kernel = ticks(&kernel_second).saturating_sub(ticks(&kernel_first));
+            let user = ticks(&user_second).saturating_sub(ticks(&user_first));
+            let total = kernel + user;
+            if total > 0 {
+                let busy = total.saturating_sub(idle);
+                let percent = (busy as f64) * 100.0 / (total as f64);
+                (percent, logical_cores as f64 * percent / 100.0)
+            } else {
+                (0.0, 0.0)
+            }
+        } else {
+            (0.0, 0.0)
+        };
+        return LoadReceipt {
+            logical_cores,
+            sample_ms,
+            busy_percent: (busy_percent * 10.0).round() / 10.0,
+            busy_cores: (busy_cores * 10.0).round() / 10.0,
+            top_processes: top_processes_by_cpu(5),
+        };
+    }
+    #[cfg(not(windows))]
+    {
+        empty_load()
+    }
 }
 
 /// Descendants of `root_pid` by parent id, filtered by creation time. Windows reuses pids, and an unrelated

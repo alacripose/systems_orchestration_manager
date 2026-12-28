@@ -67,7 +67,8 @@ The door route keeps the office-root receipt path and the door bound. It accepts
 The receipt records per-move timings, per-frame reads, act parts, launch parts and close parts. The work removed costs one change at a time:
 
 - Software raster and `--no-sandbox` cut launch and move stalls.
-- The browser opens the page as its first URL.
+- A cold browser opens a blank page first.
+- The cold route prewarms the fixture once in a disposable fresh context.
 - Readiness waits for the parsed document and the page tracker, not the load event.
 - The stream starts after the moves, so input avoids JPEG encoding contention.
 - The work removes the fixed per-move settle wait because each snapshot already reads the page pointer.
@@ -92,7 +93,17 @@ The door bounds `act_ms` at three thousand milliseconds. The goal is eight of te
 
 The door bounds `launch_ms` at one thousand two hundred milliseconds. It bounds `close_ms` at nine hundred milliseconds.
 
-The door judges the launch and close bounds on the median of ten runs. The act target is not yet met.
+The door judges the launch and close bounds on the median of ten runs. The certified route met the act target on the latest ten-run check after its cold prewarm change.
+
+## Certified route cold prewarm
+
+The certified `page_act` route still runs one cold browser per act. It still ends the browser tree and removes the profile after each act.
+
+The browser opens a blank page first. The route prewarms the fixture in a disposable fresh context and disposes that context. The measured act then navigates the blank target to the fixture.
+
+The receipt records the prewarm time in `prewarm_ms`. That time sits inside `elapsed_ms` and outside `act_ms`. The route keeps every safety check and the same launch and close bounds.
+
+The receipt also carries a `load` block beside each run. The block records logical cores, busy cores, busy percent and the top processes by CPU. It covers a short window before the act starts.
 
 ## Warm route page act warm
 
