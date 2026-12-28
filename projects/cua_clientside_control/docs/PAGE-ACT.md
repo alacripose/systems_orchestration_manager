@@ -83,9 +83,11 @@ The fixture changed as its own step. The note overlay stays off because the pros
 
 ## Timing spread
 
-Five repeat runs keep the same page, probe and checks. The report is `projects/cua_clientside_control/reports/page-act-timing-spread.json`.
+Thirty fresh certified runs keep the same page, probe and checks. The report lives under `projects/cua_clientside_control/reports/spread-study/`.
 
-Page readiness varies most and moves total time most. Launch varies less and stays almost entirely in the wait for the DevTools target. Close varies with process-tree teardown and disk pressure.
+The slow tail tracks browser frame waiting in prewarm and in the act. Host busy cores, launch and close do not drive it.
+
+A person usually waits three point seven to four point five seconds. The worst run took about five point zero seconds.
 
 ## Door page act limits
 
@@ -93,7 +95,9 @@ The door bounds `act_ms` at three thousand milliseconds. The goal is eight of te
 
 The door bounds `launch_ms` at one thousand two hundred milliseconds. It bounds `close_ms` at nine hundred milliseconds.
 
-The door judges the launch and close bounds on the median of ten runs. The certified route met the act target and beat the total baseline on the latest ten-run check.
+The door judges the launch and close bounds on the median of ten runs. The certified route meets the act target on every run.
+
+The spread report gives the range a person should expect. A usual run takes three point seven to four point five seconds. The worst run takes about five point zero seconds.
 
 ## Certified route cold prewarm
 
