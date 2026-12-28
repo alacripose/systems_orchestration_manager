@@ -1,0 +1,58 @@
+{
+    "target":  "192.168.0.15",
+    "hostname":  "DESKTOP-1PSLSA3",
+    "ping":  {
+                 "command":  "ping -n 3 -w 1500 192.168.0.15",
+                 "start_utc":  "2026-12-28T20:34:01.224Z",
+                 "end_utc":  "2026-12-28T20:34:08.184Z",
+                 "start_local":  "2026-12-28T13:34:01.224-07:00",
+                 "end_local":  "2026-12-28T13:34:08.184-07:00",
+                 "duration_ms":  6960,
+                 "exit_code":  1,
+                 "output":  "Pinging 192.168.0.15 with 32 bytes of data:\r\nRequest timed out.\r\nRequest timed out.\r\nRequest timed out.\r\n\r\nPing statistics for 192.168.0.15:\r\n    Packets: Sent = 3, Received = 0, Lost = 3 (100% loss),"
+             },
+    "tcp":  [
+                {
+                    "port":  22,
+                    "label":  "ssh",
+                    "timeout_ms":  3000,
+                    "start_utc":  "2026-12-28T20:34:09.557Z",
+                    "end_utc":  "2026-12-28T20:34:12.860Z",
+                    "start_local":  "2026-12-28T13:34:09.557-07:00",
+                    "end_local":  "2026-12-28T13:34:12.860-07:00",
+                    "duration_ms":  3276,
+                    "connected":  false,
+                    "banner":  null,
+                    "error":  "timeout after 3000 ms"
+                },
+                {
+                    "port":  8443,
+                    "label":  "basement-chat-pwa",
+                    "timeout_ms":  3000,
+                    "start_utc":  "2026-12-28T20:34:12.870Z",
+                    "end_utc":  "2026-12-28T20:34:15.871Z",
+                    "start_local":  "2026-12-28T13:34:12.870-07:00",
+                    "end_local":  "2026-12-28T13:34:15.871-07:00",
+                    "duration_ms":  3001,
+                    "connected":  false,
+                    "banner":  null,
+                    "error":  "timeout after 3000 ms"
+                },
+                {
+                    "port":  25565,
+                    "label":  "minecraft",
+                    "timeout_ms":  3000,
+                    "start_utc":  "2026-12-28T20:34:15.872Z",
+                    "end_utc":  "2026-12-28T20:34:18.876Z",
+                    "start_local":  "2026-12-28T13:34:15.872-07:00",
+                    "end_local":  "2026-12-28T13:34:18.876-07:00",
+                    "duration_ms":  3005,
+                    "connected":  false,
+                    "banner":  null,
+                    "error":  "timeout after 3000 ms"
+                }
+            ],
+    "tcp_timeout_ms":  3000,
+    "ping_timeout_ms":  1500,
+    "ping_count":  3
+}
