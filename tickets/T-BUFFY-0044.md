@@ -38,4 +38,4 @@ Status: complete. Author Wick (she/her).
 | Reports sweep | Remove old reports only where they carry secret or personal data. | Removed `10` personal-data reports under `reports/fwca-001-a/`. Left the other old reports. |
 | Archive notes | Archive note branches on the remote before rewrite. | Blocked. The door refuses force and delete, and it has no archive route. All note heads appear in the blockers appendix. |
 | Second scan | Show the named items gone and list remaining blockers. | Cleanup head is clean. Remote heads, local key heads and reachable history still block. The final line lists each blocker. |
-| Commons rows | Check in with Marlowe and Oriel and post the final row as Wick. | The request hit `nonce-store-busy`. Wick will retry and record the result. |
+| Commons rows | Check in with Marlowe and Oriel and post the final row as Wick. | Both rows failed. Check-in hit `nonce-store-busy` and final handback timed out. Attempts appear in `probes/T-BUFFY-0044/commons/receipts.json`. |
