@@ -8,6 +8,7 @@ function. The gate is its `check_text` function. The pin and digest match
 Call it from the office root:
 
     python tools/prose_draft.py --draft "Short draft here."
+    python tools/prose_draft.py --copy --draft "Short label here."
     python tools/prose_draft.py --draft-file draft.txt
 """
 from __future__ import annotations
@@ -43,6 +44,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="run the family prose writer and gate on a short draft")
     parser.add_argument("--draft", default=None)
     parser.add_argument("--draft-file", default=None)
+    parser.add_argument("--copy", action="store_true", help="apply the stricter UI copy budget")
     args = parser.parse_args(argv)
 
     if args.draft_file:
@@ -72,7 +74,7 @@ def main(argv=None) -> int:
 
     writer = module.rewrite(draft)
     words = writer["after"]
-    raw_findings = module.check_text(1, words, False)
+    raw_findings = module.check_text(1, words, args.copy)
     findings = [{"line": line, "rule": rule, "detail": detail} for line, rule, detail in raw_findings]
     gate = {
         "source": str(GATE),
@@ -101,6 +103,8 @@ def main(argv=None) -> int:
         "held": False,
         "state": "refused",
         "refusal": "prose-refused",
+        "words": words,
+        "words_state": "refused",
         "findings": findings,
         "writer": writer_result,
         "gate": gate,

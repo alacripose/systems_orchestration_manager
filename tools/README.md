@@ -1,0 +1,1 @@
+`prose_draft.py` runs the pinned family prose writer and gate on a short draft (`--copy` for UI copy).
