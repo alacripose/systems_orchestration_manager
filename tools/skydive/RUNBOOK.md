@@ -120,7 +120,7 @@ The surface replies first, then releases connected cursors, removes its pid file
 
 ## When the Debian machine answers
 
-Do these six checks first, in this order. Do not install anything on that machine without Marlowe's and Oriel's yes; if Python, the display tools or Node is missing, stop and ask them. For check 1 use the family ssh path from the desktop and never write the host address in a file; for checks 2 to 6 run the commands in the Debian shell.
+Do these seven checks first, in this order. The first six are read-only: Sable runs them herself without changing the box. Ask Marlowe and Oriel before anything that changes the box, such as installing a package, drawing a test PNG to disk or publishing a turn. Do not install anything on that machine without Marlowe's and Oriel's yes; if Python, the display tools or Node is missing, stop and ask them. For check 1 use the family ssh path from the desktop and never write the host address in a file; for checks 2 to 7 run the commands in the Debian shell.
 
 1. The machine answers and the login is right.
 
@@ -154,22 +154,37 @@ file <project>/logs/stream/captures/<turn>.png
 
 Expect `PNG image data, 1024 x 768, 8-bit/color RGBA, non-interlaced`. If it is 16-bit or interlaced, stop and fix capture before publish.
 
-5. The helper draws locally on that saved capture and the wiring file parses.
+5. The helper parses and the wiring file parses (read-only).
 
 ```
 cd <debian-office-tools>
 PY=python3; python3 --version >/dev/null 2>&1 || PY=/usr/bin/python3
-"$PY" tools/skydive/annotate_capture_debian.py --input <project>/logs/stream/captures/<turn>.png --output /tmp/debian-annotate-test.png --agent Sable --x 512 --y 384 --screen-width 1024 --screen-height 768 --text-b64 "RGVsbGlhbiBjaGVjay4="
-file /tmp/debian-annotate-test.png
+"$PY" tools/skydive/annotate_capture_debian.py --help
 node --check tools/skydive/debian_annotate.mjs
 ```
 
-Expect exit 0, `annotated=/tmp/debian-annotate-test.png`, a 1024x768 8-bit RGBA PNG, and no Node syntax error. View `/tmp/debian-annotate-test.png`: pink dot at 512,384, name under it, bubble above it.
+Expect the helper usage text and no Node syntax error. The drawing dry run writes a PNG to disk, so ask Marlowe and Oriel before running it:
 
-6. The first real Debian publish reads back with both hashes and the same reader layout.
+```
+"$PY" tools/skydive/annotate_capture_debian.py --input <project>/logs/stream/captures/<turn>.png --output /tmp/debian-annotate-test.png --agent Sable --x 384 --y 512 --screen-width 1024 --screen-height 768 --text-b64 "RGVsbGlhbiBjaGVjay4="
+file /tmp/debian-annotate-test.png
+```
+
+Expect exit 0, `annotated=/tmp/debian-annotate-test.png`, a 1024x768 8-bit RGBA PNG, and view it: pink dot at 384,512, name under it, bubble above it.
+
+6. The first Debian publish from Marlowe and Oriel reads back with both hashes and the same reader layout (read-only).
 
 ```
 node <debian-office-tools>/tools/skydive/client.mjs --project <project> call turn_read '{"turn":"<turn>"}'
 ```
 
 Expect `held: true`, `verified: true`, `sha256_match: true` and `annotated_match: true`. Then open `logs/stream/latest-turn.html` and check the annotated image, both full 64-character hashes and saved page links (up to ten). Compare it with a Windows turn; a reader should see the same layout from either host.
+
+7. The Debian-side surface names its own project in the turn record (read-only, after one Debian turn exists).
+
+```
+cd <project>
+node -e 'const fs=require("fs"),path=require("path");const r=JSON.parse(fs.readFileSync("logs/stream/stream.jsonl","utf8").trim().split("\n").pop());console.log(JSON.stringify({record_project:r.project,project_dir:path.basename(process.cwd()),match:r.project===path.basename(process.cwd())}))'
+```
+
+Expect `match: true`: the record's `project` is the name of the project folder that owns `logs/stream`, for example the Debian project itself, not `openlock`, `windows` or another project. That is the one thing a stranger's Debian-side surface gets wrong.
