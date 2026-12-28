@@ -76,6 +76,16 @@ The receipt records per-move timings, per-frame reads, act parts, launch parts a
 
 The gate still requires the halo samples, the frame sequence and the `undisturbed` endpoint class.
 
+## Fixture and prose note
+
+The fixture changed as its own step. The note overlay stays off because the prose gate rejected it. The timing report records the fixture change.
+
+## Timing spread
+
+Five repeat runs keep the same page, probe and checks. The report is `projects/cua_clientside_control/reports/page-act-timing-spread.json`.
+
+Page readiness varies most and moves total time most. Launch varies less and stays almost entirely in the wait for the DevTools target. Close varies with process-tree teardown and disk pressure.
+
 ## Known gaps
 
 The control does not draw the permission prompt. The probe declares it and the receipt says `prompt_drawn_by_control: false`.
