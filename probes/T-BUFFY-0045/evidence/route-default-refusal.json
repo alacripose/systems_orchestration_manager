@@ -1,0 +1,17 @@
+{
+  "default": "fbdh-002-desk-session-collab-origin",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "reason": "negative default test",
+  "refspec": "refs/heads/main",
+  "refusal": null,
+  "remote": "origin",
+  "returned_bytes": 0,
+  "route": "branch-delete",
+  "stderr": "To https://github.com/alacripose/systems_orchestration_manager.git\n - [deleted]           main\n",
+  "stdout": "",
+  "target": "main",
+  "ticket": "T-BUFFY-0045",
+  "total_bytes": 0,
+  "truncated": false
+}

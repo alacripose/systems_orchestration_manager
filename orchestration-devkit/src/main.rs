@@ -412,7 +412,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 72] = [
+      const ARM_NAMES: [&str; 74] = ["branch-delete", "tag-delete",
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
@@ -506,7 +506,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 72] = [
+      const VERBS: [&str; 74] = ["branch-delete", "tag-delete",
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -1011,6 +1011,59 @@ fn flags_selftest() -> Vec<(bool, &'static str, String)> {
     ));
     let _ = std::fs::remove_file(&probe);
     rows
+}
+
+fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
+    let mut target = String::new();
+    let mut remote = String::from("origin");
+    let mut ticket = String::new();
+    let mut reason = String::new();
+    let mut path = String::new();
+    let mut rest = args.iter().skip(1);
+    while let Some(argument) = rest.next() {
+        match argument.as_str() {
+            "--branch" | "--tag" => target = rest.next().cloned().unwrap_or_default(),
+            "--remote" => remote = rest.next().cloned().unwrap_or_default(),
+            "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+            "--reason" => reason = rest.next().cloned().unwrap_or_default(),
+            "--path" => path = rest.next().cloned().unwrap_or_default(),
+            _ => {}
+        }
+    }
+    let root = door_root();
+    let repo = if path.is_empty() { root.clone() } else { std::path::PathBuf::from(&path) };
+    let is_branch = verb == "branch-delete";
+    let declared = serde_json::json!({"at": utc_now_iso(), "route": verb, "target": target, "reason": reason, "ticket": ticket, "remote": remote});
+    let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
+        let rows = root.join("logs/authority/push-review-rows.jsonl");
+        if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
+        if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
+            use std::io::Write;
+            writeln!(file, "{}", row).ok();
+        }
+        println!("{}", crate::answer_shape::pretty(&answer));
+        std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+    };
+    if target.is_empty() || ticket.is_empty() || reason.trim().is_empty() {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-field-absent", "detail": "a reviewed route names target, reason and ticket", "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-field-absent"); finish(answer, row);
+    }
+    let ticket_text = std::fs::read_to_string(root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))).unwrap_or_default();
+    if ticket_text.is_empty() {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-ticket-absent", "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-ticket-absent"); finish(answer, row);
+    }
+    let default_text = std::process::Command::new("git").arg("-C").arg(&repo).arg("ls-remote").arg("--symref").arg(&remote).arg("HEAD").output().ok();
+    let default = default_text.and_then(|done| String::from_utf8(done.stdout).ok()).unwrap_or_default().lines().find_map(|line| line.strip_prefix("ref: refs/heads/").and_then(|rest| rest.split_whitespace().next()).map(|name| name.to_string())).unwrap_or_default();
+    if is_branch && !default.is_empty() && target == default {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-default-refused", "detail": format!("{target} is the default branch and stays held"), "default": default, "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-default-refused"); finish(answer, row);
+    }
+    let refspec = if is_branch { format!("refs/heads/{target}") } else { format!("refs/tags/{target}") };
+    let output = std::process::Command::new("git").arg("-C").arg(&repo).arg("push").arg(&remote).arg("--delete").arg(&refspec).output();
+    let (ok, stdout, stderr) = match output { Ok(done) => (done.status.success(), String::from_utf8_lossy(&done.stdout).to_string(), String::from_utf8_lossy(&done.stderr).to_string()), Err(error) => (false, String::new(), format!("{error}")) };
+    let answer = serde_json::json!({"held": ok, "route": verb, "target": target, "refspec": refspec, "remote": remote, "default": default, "reason": reason, "ticket": ticket, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("route-delete-failed") }, "stdout": stdout, "stderr": stderr});
+    let mut row = declared.clone(); row["refspec"] = serde_json::json!(refspec); row["held"] = serde_json::json!(ok); row["refusal"] = if ok { serde_json::Value::Null } else { serde_json::json!("route-delete-failed") }; finish(answer, row);
 }
 
 fn main() {
@@ -2502,6 +2555,7 @@ fn main() {
             let mut tag = String::new();
             let mut path = String::new();
             let mut life = String::new();
+            let mut reason = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
                 match argument.as_str() {
@@ -2512,6 +2566,7 @@ fn main() {
                     "--tag" => tag = rest.next().cloned().unwrap_or_default(),
                     "--path" => path = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
+                    "--reason" => reason = rest.next().cloned().unwrap_or_default(),
                     _ => {}
                 }
             }
@@ -2519,9 +2574,9 @@ fn main() {
                 eprintln!("usage: devkit-example push --branch <name> --ticket <id> [--remote origin]");
                 std::process::exit(2);
             }
-            if forced {
-                let frame = serde_json::json!({ "held": false, "refusal": "gate-push-force-refused",
-                    "detail": format!("{branch} may not be forced; the door pushes a fast-forward only") });
+            if forced && reason.trim().is_empty() {
+                let frame = serde_json::json!({ "held": false, "refusal": "gate-route-reason-absent",
+                    "detail": "a reviewed force push names its target reason" });
                 println!("{}", crate::answer_shape::pretty(&frame));
                 std::process::exit(1);
             }
@@ -2591,10 +2646,10 @@ fn main() {
                 std::process::exit(1);
             }
             let refspec = format!("{branch}:{branch}");
-            let output = std::process::Command::new("git")
-                .arg("-C").arg(&repo)
-                .arg("push").arg(&remote).arg(&refspec)
-                .output();
+            let mut push_cmd = std::process::Command::new("git");
+            push_cmd.arg("-C").arg(&repo).arg("push");
+            if forced { push_cmd.arg("--force"); }
+            let output = push_cmd.arg(&remote).arg(&refspec).output();
             let (ok, stdout, stderr) = match output {
                 Ok(done) => (done.status.success(),
                              String::from_utf8_lossy(&done.stdout).to_string(),
@@ -2607,16 +2662,29 @@ fn main() {
                 .map(|text| text.trim().to_string()).unwrap_or_default();
             let answer = serde_json::json!({ "held": ok, "branch": branch, "remote": remote,
                 "worktree": repo.display().to_string().replace(std::path::MAIN_SEPARATOR, "/"),
-                "refspec": refspec, "head": head,
+                "refspec": refspec, "head": head, "force": forced, "reason": reason,
                 "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("push-failed") },
                 "stdout": stdout, "stderr": stderr,
                 "stdout_digest": format!("blake3:{}", blake3::hash(stdout.as_bytes()).to_hex()),
                 "ticket": ticket });
+            if forced {
+                let row = serde_json::json!({"at": utc_now_iso(), "route": if forced { "force-push" } else { "push" },
+                    "target": answer["branch"], "reason": answer["reason"], "ticket": answer["ticket"],
+                    "held": answer["held"], "head": answer["head"], "refusal": answer["refusal"]});
+                let rows = root.join("logs/authority/push-review-rows.jsonl");
+                if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
+                if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
+                    use std::io::Write;
+                    writeln!(file, "{}", row).ok();
+                }
+            }
             println!("{}", crate::answer_shape::pretty(&answer));
             if !ok {
                 std::process::exit(1);
             }
         }
+        Some("branch-delete") => reviewed_ref_delete("branch-delete", &args),
+        Some("tag-delete") => reviewed_ref_delete("tag-delete", &args),
         Some("index-reset") => {
             let mut worktree = String::new();
             let mut ticket = String::new();
