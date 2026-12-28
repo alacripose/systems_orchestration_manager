@@ -1,0 +1,13 @@
+{
+  "bytes": 24504,
+  "digest": "blake3:329135114bb8aec3d20dbcd4f689e824d8a912cad289d1af27395a674a4af035",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\reports\\fwca-001-a\\coverage.json",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\reports\\fwca-001-a\\coverage.json|blake3:329135114bb8aec3d20dbcd4f689e824d8a912cad289d1af27395a674a4af035|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "ad569e6d64114ff12e228ed58a8ec510b0dbaa34fb27677d3d3dddba53e319b4 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

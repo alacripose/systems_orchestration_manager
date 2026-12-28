@@ -1,0 +1,29 @@
+AT=2026-12-28T00:48:14Z EXIT=0
+{
+  "argv": [
+    "/usr/bin/stat",
+    "-c",
+    "%a",
+    "%U:%G",
+    "%s",
+    "%n",
+    "/srv/external-family-chat-sandbox/secret/devkit-world-state.key"
+  ],
+  "claim": "debian-run|192.168.0.15|/usr/bin/stat -c %a %U:%G %s %n /srv/external-family-chat-sandbox/secret/devkit-world-state.key|T-BUFFY-0044@debian",
+  "exit": 1,
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "host": "192.168.0.15",
+  "key": "/root/m0/id_ed25519",
+  "millis": 407,
+  "refusal": null,
+  "returned_bytes": 4,
+  "stderr": "stat: cannot statx '%U:%G': No such file or directory\nstat: cannot statx '%s': No such file or directory\nstat: cannot statx '%n': No such file or directory\n",
+  "stdout": "600\n",
+  "stdout_digest": "blake3:5d61c1f61badbd1857a1d7d1e281d094eb3558d35a8138c4f9aa4764e1185a08",
+  "ticket": "T-BUFFY-0044@debian",
+  "total_bytes": 4,
+  "transport": "wsl.exe -d Debian -u root -- ssh root@192.168.0.15",
+  "truncated": false,
+  "verified": "5a1db949652ee079fe273f8ab06de7004e62ef30d3e82309e226d4a63f2a953b signed by 2 distinct keys"
+}
