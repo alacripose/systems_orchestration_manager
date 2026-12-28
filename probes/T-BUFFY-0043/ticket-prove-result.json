@@ -1,0 +1,30 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 8570,
+  "digest": "blake3:42a41449e0f763e454201648fe1ceefa0d25146a459657dea5c46dc280b72fb7",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0043.md",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0043.md|blake3:42a41449e0f763e454201648fe1ceefa0d25146a459657dea5c46dc280b72fb7|T-BUFFY-0043 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "{\"claim\":\"write|F:\\\\Documents\\\\systems_orchestration_manager\\\\tickets\\\\T-BUFFY-0043.md|blake3:42a41449e0f763e454201648fe1ceefa0d25146a459657dea5c46dc280b72fb7|T-BUFFY-0043 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\",\"digest\":\"dd2d02dd52ad49e312f08f8ffed61d8e5fd0123055d3037bc2319ccaa085724a\",\"signers\":[\"948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6\",\"accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591\"],\"signatures\":[\"d6cc8d1ecdfd643f19270be0fda40c6c35c25151e201a98cc463a307cd9510fb06294d2a9b12cdfb1590c40c4a5b281d129552f738fa9bd7bbae711baa1e5105\",\"087aa1c197fa09dceb6b2328cf71ab551f46ad9882808b1f640977b61a3473467af7681e14668e510ea880aeb7a385e3b0adecb5663f38483974ce995a5c030c\"]}",
+    "signers": 2,
+    "verified": "dd2d02dd52ad49e312f08f8ffed61d8e5fd0123055d3037bc2319ccaa085724a signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0043 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\tickets\\T-BUFFY-0043.md|blake3:42a41449e0f763e454201648fe1ceefa0d25146a459657dea5c46dc280b72fb7|T-BUFFY-0043 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "dd2d02dd52ad49e312f08f8ffed61d8e5fd0123055d3037bc2319ccaa085724a",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "d6cc8d1ecdfd643f19270be0fda40c6c35c25151e201a98cc463a307cd9510fb06294d2a9b12cdfb1590c40c4a5b281d129552f738fa9bd7bbae711baa1e5105",
+    "087aa1c197fa09dceb6b2328cf71ab551f46ad9882808b1f640977b61a3473467af7681e14668e510ea880aeb7a385e3b0adecb5663f38483974ce995a5c030c"
+  ]
+}

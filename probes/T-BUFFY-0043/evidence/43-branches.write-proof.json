@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-som-public-scan-branches.tsv|blake3:c488a7c68b37d2ee3fa63db52da78be7410ee2f88d6240c8e27409e185bb9fd2|T-BUFFY-0043 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "9c410ae7df48cce90c63239e4fcedaf6fb61a986f2bad488b14ce7d6a810d065",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "77d9efd681d7520b6ea11f3199b227a5ed29eac2d3756bb6d7d3425efa791d41e25199616e39b4b241333cf61745e1567689e3d5ec002cf4cb262f10aef16102",
+    "277989b07c60897338a820180520357753e3320b3160abef8805e2129ffd82ef10c5530153f24389a96e37015da4318b0207fcc78e2485c3c2150a3a89f84b01"
+  ]
+}
