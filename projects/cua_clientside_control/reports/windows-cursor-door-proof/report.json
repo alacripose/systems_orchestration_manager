@@ -1,0 +1,546 @@
+{
+  "schema": "openlock.wick-door-follow-proof/1",
+  "agent": "Wick",
+  "ran_at": "2026-12-28T22:33:12.167Z",
+  "project": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "branch": "wick/skydive-fast-cursor",
+  "participants": {
+    "Wick": "civilian at work (this session)",
+    "Lark": "short-lived test reader, not Lark at work"
+  },
+  "what_is_proved": [
+    "A normal desktop Microsoft Edge window (headed, InPrivate) shows Wick's merged room page with two live cursors at once: Wick (teal, civilian) and Lark (gold, test reader, labelled \"Lark (test reader)\"), with one bubble.",
+    "Wick's cursor followed a real door page act: the door ran cua route, act page, probe page_act, ticket T-BUFFY-0046; its receipt selected halo move 6 at page 504,45. The cursor moved to screen 756,68 (39.38%, 6.3%) and showed \"Read the page and pressed at 504, 45.\"",
+    "The same act_follow record holds the act, the cursor before/after position and the automatic screen read: one read in the turn, stored under Wick's own name.",
+    "The page draws both cursors with transform: translate3d inside one requestAnimationFrame loop; smoothing k = 1 - exp(-dt/80 ms). left/top stay 0px and no CSS transition is present."
+  ],
+  "real_window": {
+    "browser": "Microsoft Edge (msedge.exe), normal desktop window, headed, InPrivate, not headless",
+    "launch_flags": [
+      "--no-first-run",
+      "--no-default-browser-check",
+      "--disable-extensions",
+      "--ignore-certificate-errors",
+      "--test-type",
+      "--inprivate",
+      "--disable-sync",
+      "--disable-features=msEdgeSyncPromo,msEdgeAccountConsistency",
+      "--window-size=1500,950",
+      "--window-position=140,50",
+      "--new-window",
+      "https://127.0.0.1:8957/"
+    ],
+    "url_in_window": "https://127.0.0.1:8957/",
+    "url_note": "Local family-TLS relay (server certificate from keys/certs, TLS only, no plain HTTP) to Wick's merged room page on https://127.0.0.1:8961/. The surface requires the family client certificate; a desktop Edge profile does not hold it, so the relay makes the mutual-TLS connection. The address bar shows \"Not secure\" only because the throwaway profile does not trust the family CA and was started with --ignore-certificate-errors.",
+    "title": "Skydive shared surface - [InPrivate] - Microsoft? Edge",
+    "window_pid": 13740,
+    "rect": [
+      140,
+      50,
+      1500,
+      950
+    ],
+    "screenshot": "reports/windows-cursor-door-proof/edge-desktop-room.png",
+    "screenshot_sha256": "d71d5cf77a307cf51a586138a32e61f2e7f1c38def42ba07a452a8e90e4f73a7",
+    "capture_method": "tools/skydive-fast/capture_window.ps1 (user32 FindWindow on the Edge window, PrintWindow/CopyFromScreen, saved PNG); 1 try, found true",
+    "note_real_pointer": "The plain arrow near Lark is the real mouse pointer resting where the user left it; it is not a room cursor. Room cursors are the coloured arrows with labels.",
+    "launcher": {
+      "wick": {
+        "pid": 18024,
+        "port": 8960,
+        "page_port": 8961,
+        "color": "#6ae3d6",
+        "role": "civilian",
+        "test_reader": false,
+        "note": null,
+        "ms": 507.85
+      },
+      "lark": {
+        "pid": 1828,
+        "port": 8962,
+        "page_port": 8963,
+        "color": "#f0c454",
+        "role": "test-reader",
+        "test_reader": true,
+        "note": "test reader, not Lark at work",
+        "ms": 492.68
+      }
+    },
+    "merged_state_after_door": {
+      "cursors": [
+        {
+          "agent": "Wick",
+          "role": "civilian",
+          "test_reader": false,
+          "note": null,
+          "color": "#6ae3d6",
+          "raw": {
+            "x": 756,
+            "y": 68
+          },
+          "left_pct": 43.262,
+          "top_pct": 24.794,
+          "bubble": {
+            "id": "wick-1798497205531-1",
+            "text": "Read the page and pressed at 504, 45.",
+            "color": "#6ae3d6"
+          }
+        },
+        {
+          "agent": "Lark",
+          "role": "test-reader",
+          "test_reader": true,
+          "note": "test reader, not Lark at work",
+          "color": "#f0c454",
+          "raw": {
+            "x": 1170,
+            "y": 555
+          },
+          "left_pct": 61.001,
+          "top_pct": 50.935,
+          "bubble": null
+        }
+      ],
+      "bubbles": [
+        {
+          "id": "wick-1798497205531-1",
+          "agent": "Wick",
+          "text": "Read the page and pressed at 504, 45."
+        }
+      ]
+    },
+    "page_html_check": {
+      "status": 200,
+      "bytes": 13189,
+      "has_both_names": true,
+      "has_test_reader_label": true
+    },
+    "screenshot_viewed": "Viewed with read_files: Edge title bar \"Skydive shared surface - [InPrivate] - Microsoft? Edge\", Wick teal arrow + \"Wick\" + bubble \"Read the page and pressed at 504, 45.\", Lark gold arrow + \"Lark (test reader)\", no second bubble."
+  },
+  "door_act_follow": {
+    "one_file_holds_act_and_cursor": "reports/windows-cursor-door-proof/door-turn-1.follow.json (also door-turn-1.evidence.json)",
+    "held": true,
+    "door": {
+      "route": "cua",
+      "act": "page",
+      "probe": "page_act",
+      "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+      "receipt": "projects/cua_clientside_control/reports/page-act.json",
+      "receipt_digest": "blake3:778eded55988633842ff27c42e08bb44b74f98e641734b145ec86eb6331b6764",
+      "elapsed_ms": 6738,
+      "exit": 0,
+      "verdict_all_held": true,
+      "verdict": {
+        "all_held": true,
+        "clip_constant": true,
+        "clip_full_screen": true,
+        "endpoint_class": "undisturbed",
+        "foreground_unchanged": true,
+        "frames_streamed": true,
+        "fresh_context": true,
+        "halo_equals_page_pointer": true,
+        "halo_painted": true,
+        "never_asked_for_pointer_lock": true,
+        "no_window": true,
+        "real_pointer_equal": true
+      },
+      "selected_halo": {
+        "move_index": 6,
+        "page_x": 504,
+        "page_y": 45,
+        "selected": true
+      },
+      "halo_count": 12,
+      "frames_received": 12,
+      "moves_sent": 12
+    },
+    "target": {
+      "page": {
+        "x": 504,
+        "y": 45
+      },
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "fraction": {
+        "x": 0.39,
+        "y": 0.06
+      },
+      "screen": {
+        "x": 756,
+        "y": 68
+      }
+    },
+    "cursor": {
+      "before": {
+        "x": 910,
+        "y": 445
+      },
+      "after": {
+        "x": 756,
+        "y": 68
+      },
+      "smoothed": {
+        "x": 830.63,
+        "y": 267.78
+      },
+      "sample_ms": 7867,
+      "left_pct": 39.38,
+      "top_pct": 6.3
+    },
+    "bubble": {
+      "id": "wick-1798497205531-1",
+      "text": "Read the page and pressed at 504, 45.",
+      "expires_at": "2026-12-28T22:35:25.531Z"
+    },
+    "read": {
+      "schema": "openlock.skydive-screen-read/1",
+      "agent": "Wick",
+      "host": "windows",
+      "turn": "door-turn-1",
+      "at": "2026-12-28T22:33:25.425Z",
+      "reads_in_turn": 1,
+      "file": "logs/stream-fast/sessions/wick/reads/door-turn-1.png",
+      "sha256": "3caf588f5900f6d4f290c9ffb034086869968b22346a659c1b0ccd068bd68377",
+      "bytes": 763635,
+      "width": 1920,
+      "height": 1080,
+      "act": {
+        "route": "cua",
+        "act": "page",
+        "probe": "page_act",
+        "receipt": "projects/cua_clientside_control/reports/page-act.json",
+        "receipt_digest": "blake3:778eded55988633842ff27c42e08bb44b74f98e641734b145ec86eb6331b6764"
+      }
+    },
+    "driver_move_ms": 27.5,
+    "how": "tools/skydive-fast/door_turn.mjs: signs the door page-act claim (envelope sign keys/release-a.key keys/release-b.key), runs devkit-example.exe cua --act page --probe page_act --ticket ... --proof ..., reads the receipt halo (selected move 6 = page 504,45), calls the fast surface act_follow tool once."
+  },
+  "screen_read": {
+    "rule": "One desktop screen read per turn, taken automatically inside act_follow, stored under the agent's own session name.",
+    "agent": "Wick",
+    "turn": "door-turn-1",
+    "reads_in_turn": 1,
+    "file_in_session": "logs/stream-fast/sessions/wick/reads/door-turn-1.png",
+    "sha256": "3caf588f5900f6d4f290c9ffb034086869968b22346a659c1b0ccd068bd68377",
+    "bytes": 763635,
+    "width": 1920,
+    "height": 1080,
+    "copy_in_report": "reports/windows-cursor-door-proof/wick-door-turn-1.read.png",
+    "index": "reports/windows-cursor-door-proof/reads.wick.jsonl",
+    "hash_matches_session_copy": true
+  },
+  "drawing": {
+    "change": "Page cursor drawing moved to one requestAnimationFrame loop that sets transform: translate3d(x px, y px, 0); CSS left/top transition removed; positions held with left:0;top:0; smoothing k = 1 - Math.exp(-dt / 80) per frame.",
+    "code": "tools/skydive-fast/surface.mjs (SMOOTH_TAU_MS = 80, DRAW script, .cursor CSS)",
+    "bubble_fixes_made_for_this_piece": [
+      "Bubble opens below the cursor when the cursor is in the top 22% of the stage, so it is not clipped.",
+      "Bubble width is max-content with nowrap so a short sentence stays on one line."
+    ],
+    "fresh_sessions": "The frame run used fresh Wick and Lark sessions after the real-window capture and door turn, so no earlier door jump was still settling. Plan: 25 paired moves, 2 screen px every 200 ms, then settle; frame buffer cleared after warm-up.",
+    "frame_table": {
+      "Wick": {
+        "frames_with_cursor": 386,
+        "span_ms": 6416.3,
+        "effective_fps": 60.2,
+        "position_change_frames": 245,
+        "gap_between_changes_ms": {
+          "count": 241,
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 150
+        },
+        "gap_idle_ms": [
+          316.7000000000007,
+          283.2999999999993,
+          400
+        ],
+        "frame_interval_ms": {
+          "count": 385,
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "step_px": {
+          "count": 245,
+          "min": 0.01,
+          "median": 0.054,
+          "p95": 0.165,
+          "max": 0.279
+        },
+        "max_step_px": 0.279,
+        "jump_frames_over_2px": 0,
+        "jump_frames_over_5px": 0,
+        "transforms_seen": [
+          "translate3d(314.18px, 171.46px, 0px)",
+          "translate3d(314.19px, 171.46px, 0px)",
+          "translate3d(314.2px, 171.46px, 0px)"
+        ],
+        "transforms_all_translate3d": true,
+        "left_style_seen": [
+          "0px"
+        ],
+        "top_style_seen": [
+          "0px"
+        ],
+        "transition_s_seen": [
+          0
+        ],
+        "draw_attr_seen": [
+          "translate3d"
+        ],
+        "labels_seen": [
+          "Wick"
+        ],
+        "sample_ms_seen": [
+          "11078",
+          "727",
+          "199",
+          "206",
+          "191",
+          "207",
+          "198",
+          "204",
+          "190",
+          "348",
+          "59",
+          "175",
+          "217",
+          "218",
+          "187",
+          "203",
+          "706",
+          "128",
+          "46",
+          "49"
+        ]
+      },
+      "Lark": {
+        "frames_with_cursor": 386,
+        "span_ms": 6416.3,
+        "effective_fps": 60.2,
+        "position_change_frames": 242,
+        "gap_between_changes_ms": {
+          "count": 239,
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 33.3,
+          "max": 150
+        },
+        "gap_idle_ms": [
+          233.29999999999927,
+          383.39999999999964
+        ],
+        "frame_interval_ms": {
+          "count": 385,
+          "min": 16.5,
+          "median": 16.7,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "step_px": {
+          "count": 242,
+          "min": 0.01,
+          "median": 0.054,
+          "p95": 0.165,
+          "max": 0.279
+        },
+        "max_step_px": 0.279,
+        "jump_frames_over_2px": 0,
+        "jump_frames_over_5px": 0,
+        "transforms_seen": [
+          "translate3d(518.26px, 237.13px, 0px)",
+          "translate3d(518.25px, 237.13px, 0px)",
+          "translate3d(518.24px, 237.13px, 0px)"
+        ],
+        "transforms_all_translate3d": true,
+        "left_style_seen": [
+          "0px"
+        ],
+        "top_style_seen": [
+          "0px"
+        ],
+        "transition_s_seen": [
+          0
+        ],
+        "draw_attr_seen": [
+          "translate3d"
+        ],
+        "labels_seen": [
+          "Lark (test reader)"
+        ],
+        "sample_ms_seen": [
+          "10601",
+          "726",
+          "199",
+          "207",
+          "190",
+          "198",
+          "205",
+          "202",
+          "174",
+          "217",
+          "219",
+          "187",
+          "191",
+          "204",
+          "707",
+          "127",
+          "48",
+          "46"
+        ]
+      }
+    },
+    "joint": {
+      "frames_with_both_cursors": 385,
+      "frames_both_moved_same_frame": 236
+    },
+    "sample_ms": {
+      "wick": {
+        "count": 25,
+        "min": 46,
+        "median": 203,
+        "p95": 348,
+        "max": 727
+      },
+      "lark": {
+        "count": 25,
+        "min": 46,
+        "median": 204,
+        "p95": 219,
+        "max": 726
+      }
+    },
+    "step_response_60hz": {
+      "frames": 76,
+      "effective_fps": 60.8,
+      "frame_interval_ms": {
+        "count": 75,
+        "min": 16.5,
+        "median": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "first_move_frame": 21,
+      "settled_px": {
+        "x": 372.02,
+        "y": 171.46
+      },
+      "transition_frames_checked": 10,
+      "dt_median_ms": 16.7,
+      "k_observed_median": 0.188,
+      "k_predicted_at_dt_median": 0.188,
+      "abs_error_median": 0,
+      "abs_error_p95": 0.001,
+      "abs_error_max": 0.001,
+      "samples": [
+        {
+          "dt": 16.7,
+          "k_observed": 0.1884,
+          "k_predicted": 0.1884,
+          "err": 0
+        },
+        {
+          "dt": 16.6,
+          "k_observed": 0.1876,
+          "k_predicted": 0.1874,
+          "err": 0.0002
+        },
+        {
+          "dt": 16.7,
+          "k_observed": 0.1883,
+          "k_predicted": 0.1884,
+          "err": 0.0001
+        },
+        {
+          "dt": 16.7,
+          "k_observed": 0.1884,
+          "k_predicted": 0.1884,
+          "err": 0
+        },
+        {
+          "dt": 16.7,
+          "k_observed": 0.1882,
+          "k_predicted": 0.1884,
+          "err": 0.0002
+        },
+        {
+          "dt": 16.6,
+          "k_observed": 0.1878,
+          "k_predicted": 0.1874,
+          "err": 0.0004
+        },
+        {
+          "dt": 16.7,
+          "k_observed": 0.1883,
+          "k_predicted": 0.1884,
+          "err": 0.0001
+        },
+        {
+          "dt": 16.6,
+          "k_observed": 0.1877,
+          "k_predicted": 0.1874,
+          "err": 0.0003
+        },
+        {
+          "dt": 16.7,
+          "k_observed": 0.1872,
+          "k_predicted": 0.1884,
+          "err": 0.0012
+        },
+        {
+          "dt": 16.7,
+          "k_observed": 0.1895,
+          "k_predicted": 0.1884,
+          "err": 0.0011
+        }
+      ],
+      "move_ok": true,
+      "move_ms": 101.907,
+      "transforms_all_translate3d": true
+    },
+    "k_formula_check": "{\"k_at_16_6667ms\":0.18806399215610548,\"k_at_8_3333ms\":0.09892451883067044,\"one_60hz_step\":0.18806399215610548,\"two_120hz_steps\":0.18806297723546117,\"diff\":0.0000010149206443044179}",
+    "k_note": "k(16.6667 ms) = 0.18806; one 60 Hz step equals two 8.3333 ms steps within 1.1e-6. A live 120 Hz display was not available; the step response was measured at 60 Hz and matches k = 1 - exp(-dt/80 ms) to within 0.001 on every checked frame.",
+    "raw_frames": {
+      "drawing_frames": "reports/windows-cursor-door-proof/drawing-frames.json",
+      "step_response_frames": "reports/windows-cursor-door-proof/step-response-frames.json"
+    },
+    "earlier_highrate_attempt": "An earlier --disable-frame-rate-limit Edge run (382.6 fps, dt median 0.3 ms) was discarded: duplicate rAF timestamps and sub-pixel rounding made k noisy, so it is not used as evidence."
+  },
+  "rule_of_three": {
+    "third_shape_seen": false,
+    "note": "No third shape of the same fix appeared. The three touch points here were new tools (act_follow, door_turn, capture_window) and one drawing replacement; the bubble placement/nowrap fixes are the same bubble rule applied once in CSS/JS/server HTML, not a third separate fix. No refactor was needed."
+  },
+  "files": {
+    "tools_changed": [
+      "projects/cua_clientside_control/tools/skydive-fast/surface.mjs",
+      "projects/cua_clientside_control/tools/skydive-fast/cursor.mjs"
+    ],
+    "tools_new": [
+      "projects/cua_clientside_control/tools/skydive-fast/door_turn.mjs",
+      "projects/cua_clientside_control/tools/skydive-fast/capture_window.ps1"
+    ],
+    "report_files": [
+      "report.json",
+      "edge-desktop-room.png",
+      "door-turn-1.follow.json",
+      "door-turn-1.evidence.json",
+      "door-turn-1.door.json",
+      "door-turn-1.turn.json",
+      "reads.wick.jsonl",
+      "wick-door-turn-1.read.png",
+      "page-act.receipt.json",
+      "drawing-frames.json",
+      "step-response-frames.json",
+      "run-record.json"
+    ]
+  },
+  "untouched": {
+    "sable_default": "Sable default ports 8942/8943 and default surface untouched.",
+    "branch_policy": "Room merge and launcher stay on Wick fast branch until Sable reads them."
+  }
+}

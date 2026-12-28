@@ -105,6 +105,9 @@ const ROOM_DIR = process.env.SKYDIVE_ROOM_DIR || path.join(REPO, 'logs', 'stream
 const ROOM_MEMBERS_DIR = path.join(ROOM_DIR, 'members');
 const ROOM_READS_FILE = path.join(ROOM_DIR, 'reads.jsonl');
 const MEMBER = String(process.env.SKYDIVE_MEMBER || '').trim();
+const MEMBER_NOTE = String(process.env.SKYDIVE_NOTE || '').trim();
+const TEST_READER = /(^|[^a-z])test([^a-z]|$)/i.test(MEMBER_NOTE);
+const MEMBER_ROLE = TEST_READER ? 'test-reader' : 'civilian';
 const INSTANCE = (MEMBER ? MEMBER.toLowerCase() : ('surface-' + process.pid)).replace(/[^a-z0-9._-]/g, '-');
 const ROOM_SNAPSHOT = path.join(ROOM_MEMBERS_DIR, `${INSTANCE}.json`);
 const ROOM_FRESH_MS = Number(process.env.SKYDIVE_ROOM_FRESH_MS || 6000);
@@ -119,6 +122,22 @@ function validColor(v) {
     const s = String(v || '').trim();
     return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toLowerCase() : null;
 }
+// A test reader must never look like a civilian at work: the note given to the launcher
+// marks the member as role test-reader, and its page label carries that mark.
+function memberMeta(agent) {
+    const isMember = MEMBER && String(agent || '').toLowerCase() === MEMBER.toLowerCase();
+    return isMember
+        ? { note: MEMBER_NOTE || null, role: MEMBER_ROLE, test_reader: TEST_READER }
+        : { note: null, role: 'civilian', test_reader: false };
+}
+function displayLabel(agent, testReader) {
+    const tr = testReader === undefined ? memberMeta(agent).test_reader : !!testReader;
+    return tr ? `${agent} (test reader)` : String(agent);
+}
+const READS_DIR = path.join(STREAM_DIR, 'reads');
+const FOLLOWS_FILE = path.join(STREAM_DIR, 'follows.jsonl');
+const SMOOTH_TAU_MS = 80;
+const DRAW = { mode: 'raf-loop-transform-translate3d', smoothing: 'frame-rate-independent k = 1 - exp(-dt/80 ms)', tau_ms: SMOOTH_TAU_MS };
 
 const log = (line) => { try { process.stderr.write(`skydive: ${line}\n`); } catch {} };
 const isoNow = () => new Date().toISOString();
@@ -489,6 +508,7 @@ function buildLocalPageState() {
             agent: c.agent,
             host: c.host,
             color: c.color || colorFor(c.agent),
+            ...memberMeta(c.agent),
             raw: { x: c.x, y: c.y },
             smoothed: { x: round2(sx), y: round2(sy) },
             sample_ms: (c.last_move_at && c.prev_move_at) ? (c.last_move_at - c.prev_move_at) : null,
@@ -549,10 +569,12 @@ function buildLocalPageState() {
         smoothing: smoothingInfo(),
         motion: {
             poll_ms: STATE_POLL_MS,
-            transition: 'css-left-top-linear-duration-matched-to-measured-sample-spacing',
-            default_transition_ms: 120,
+            draw: DRAW.mode,
+            smoothing_k: DRAW.smoothing,
+            tau_ms: SMOOTH_TAU_MS,
             history_stored: false,
         },
+        draw: DRAW,
         page_url: PAGE_URL,
         connected_count: connectedRows.length,
         releasing_count: fadingRows.length,
@@ -594,6 +616,11 @@ function writeRoomSnapshot(local) {
             screen: local.screen,
             smoothing: local.smoothing,
             motion: local.motion,
+            draw: local.draw,
+            member_name: MEMBER || null,
+            member_note: MEMBER_NOTE || null,
+            member_role: MEMBER ? MEMBER_ROLE : null,
+            test_reader: TEST_READER,
             page_url: local.page_url,
             cursors: local.cursors,
             bubbles: local.bubbles,
@@ -650,15 +677,16 @@ function buildPageState() {
 function cursorNodes(state) {
     if (!state.cursors.length) return '<p class="note" style="padding:12px">No connected cursors.</p>';
     return state.cursors.map((c) => {
+        const bubbleBelow = Number(c.top_pct) < 22;
         const bubble = c.bubble
-            ? `<div class="bubble" data-agent="${escapeHtml(c.agent)}">${escapeHtml(c.bubble.text)}</div>`
+            ? `<div class="bubble${bubbleBelow ? ' below' : ''}" data-agent="${escapeHtml(c.agent)}" style="transform:${bubbleBelow ? 'translate(-50%, 16px)' : 'translate(-50%, calc(-100% - 14px))'}">${escapeHtml(c.bubble.text)}</div>`
             : '';
         const cls = c.released ? 'cursor released' : 'cursor';
-        const style = `left:${c.left_pct}%;top:${c.top_pct}%;--cursor-color:${escapeHtml(c.color || colorFor(c.agent))}` + (c.released ? `;opacity:${c.opacity}` : '');
-        return `<div class="${cls}" data-agent="${escapeHtml(c.agent)}" style="${style}">
+        const style = `left:0;top:0;transform:translate3d(0,0,0);--cursor-color:${escapeHtml(c.color || colorFor(c.agent))}` + (c.released ? `;opacity:${c.opacity}` : '');
+        return `<div class="${cls}" data-agent="${escapeHtml(c.agent)}" data-draw="translate3d" style="${style}">
   <div class="dot"></div>
   <div class="arrow"></div>
-  <div class="label">${escapeHtml(c.agent)}</div>
+  <div class="label">${escapeHtml(displayLabel(c.agent, c.test_reader))}</div>
   ${bubble}
 </div>`;
     }).join('\n');
@@ -673,7 +701,7 @@ function buildSurfaceHtml(state) {
         ? `Last capture <code>${escapeHtml(state.latest_capture.turn)}</code> by <strong>${escapeHtml(state.latest_capture.agent)}</strong> at ${escapeHtml(state.latest_capture.at)} &mdash; cursor ${escapeHtml(JSON.stringify(state.latest_capture.cursor))}`
         : 'No turn capture published yet.';
     const listHtml = state.cursors.length
-        ? state.cursors.map((c) => `<li><code>${escapeHtml(c.agent)}</code> raw ${c.raw.x}, ${c.raw.y}; smoothed ${c.smoothed.x}, ${c.smoothed.y} at ${c.left_pct}%, ${c.top_pct}% on ${escapeHtml(c.host)}${c.released ? ` releasing (opacity ${c.opacity})` : ''}</li>`).join('\n')
+        ? state.cursors.map((c) => `<li><code>${escapeHtml(c.agent)}</code>${c.test_reader ? ' <strong>(test reader)</strong>' : ''} (${escapeHtml(c.role || 'civilian')}${c.note ? ': ' + escapeHtml(c.note) : ''}) raw ${c.raw.x}, ${c.raw.y}; smoothed ${c.smoothed.x}, ${c.smoothed.y} at ${c.left_pct}%, ${c.top_pct}% on ${escapeHtml(c.host)}${c.released ? ` releasing (opacity ${c.opacity})` : ''}</li>`).join('\n')
         : '<li>none</li>';
     const bubbleHtml = state.bubbles.length
         ? state.bubbles.map((b) => `<li><strong>${escapeHtml(b.agent)}</strong>: ${escapeHtml(b.text)} <span class="note">(expires ${escapeHtml(b.expires_at)})</span></li>`).join('\n')
@@ -692,13 +720,14 @@ function buildSurfaceHtml(state) {
   p.note { color: #9aa3b2; margin: 0 0 12px; }
   #status { color: #8fe3a8; font-weight: 600; }
   .stage { position: relative; width: 100%; aspect-ratio: ${state.screen.width} / ${state.screen.height}; background: #1a1d25; border: 1px solid #2a2f3a; border-radius: 8px; overflow: hidden; }
-  .cursor { position: absolute; width: 0; height: 0; transition: left var(--move-ms, 120ms) linear, top var(--move-ms, 120ms) linear; will-change: left, top; }
-  .cursor.released { transition: left var(--move-ms, 120ms) linear, top var(--move-ms, 120ms) linear, opacity .4s linear; pointer-events: none; }
+  .cursor { position: absolute; left: 0; top: 0; width: 0; height: 0; transform: translate3d(0, 0, 0); will-change: transform; }
+  .cursor.released { transition: opacity .4s linear; pointer-events: none; }
   .arrow { position: absolute; left: -4px; top: -4px; width: 0; height: 0; border-left: 9px solid var(--cursor-color, #ff5dc8); border-bottom: 9px solid transparent; transform: rotate(-15deg); filter: drop-shadow(0 0 2px #000); }
   .dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--cursor-color, #ff5dc8); }
   .label { position: absolute; left: 8px; top: 8px; white-space: nowrap; font-weight: 600; color: var(--cursor-color, #ffd4f1); background: rgba(18,20,26,.78); padding: 1px 5px 1px 7px; border-left: 3px solid var(--cursor-color, #ff5dc8); border-radius: 4px; }
-  .bubble { position: absolute; left: 0; top: 0; transform: translate(-50%, calc(-100% - 14px)); max-width: 260px; padding: 5px 9px; border-radius: 10px; background: #f4f7ff; color: #12141a; font-weight: 500; box-shadow: 0 2px 8px rgba(0,0,0,.45); white-space: pre-wrap; }
+  .bubble { position: absolute; left: 0; top: 0; transform: translate(-50%, calc(-100% - 14px)); width: max-content; max-width: 260px; padding: 5px 9px; border-radius: 10px; background: #f4f7ff; color: #12141a; font-weight: 500; box-shadow: 0 2px 8px rgba(0,0,0,.45); white-space: nowrap; }
   .bubble:after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border-width: 5px 5px 0 5px; border-style: solid; border-color: #f4f7ff transparent transparent transparent; }
+  .bubble.below:after { top: -5px; bottom: auto; border-width: 0 5px 5px 5px; border-color: transparent transparent #f4f7ff transparent; }
   h2 { font-size: 14px; margin: 18px 0 6px; color: #9aa3b2; font-weight: 600; }
   code { color: #cfd6e4; }
   ul { margin: 0; padding-left: 18px; }
@@ -723,7 +752,7 @@ ${captureHtml}
 <ul id="cursor-list">
 ${listHtml}
 </ul>
-<p class="note">Smoothing: <code>${escapeHtml(state.smoothing.method)}</code>, decay <code>${state.smoothing.decay}</code>, no stored history. Cursor motion: CSS linear left/top transition set to each cursor's measured sample spacing; state poll every <code>${STATE_POLL_MS} ms</code>. Bubbles live on the surface because cua-driver 0.28.2 has no bubble call; the seam is <code>driverShowBubble</code> in <code>tools/skydive-fast/surface.mjs</code>.</p>
+<p class="note">Smoothing: <code>${escapeHtml(state.smoothing.method)}</code>, decay <code>${state.smoothing.decay}</code>, no stored history. Cursor drawing: one animation frame loop writes <code>transform: translate3d</code> with frame-rate independent smoothing <code>k = 1 - exp(-dt/${SMOOTH_TAU_MS} ms)</code>; state poll every <code>${STATE_POLL_MS} ms</code>. Bubbles live on the surface because cua-driver 0.28.2 has no bubble call; the seam is <code>driverShowBubble</code> in <code>tools/skydive-fast/surface.mjs</code>.</p>
 <h2>Active bubbles (<span id="bubble-count">${state.bubbles.length}</span>)</h2>
 <ul id="bubble-list">
 ${bubbleHtml}
@@ -733,9 +762,12 @@ ${bubbleHtml}
 window.__SKYDIVE_INITIAL__ = ${initial};
 (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-  // Stable cursor nodes: a cursor element is created once and then moved with left/top, so
-  // the CSS transition runs continuously instead of restarting on a rebuilt innerHTML.
+  // Stable cursor nodes: each cursor element is created once and drawn by one animation
+  // frame loop with transform: translate3d. Smoothing is frame-rate independent:
+  // k = 1 - exp(-dt / 80 ms), so a 120 Hz screen settles the same way as a 60 Hz screen.
+  var TAU_MS = 80;
   var nodes = {};
+  var motion = {};
   Array.prototype.forEach.call(document.querySelectorAll('#stage .cursor'), function (el) {
     var agent = el.getAttribute('data-agent');
     if (agent && !nodes[agent]) nodes[agent] = el;
@@ -759,29 +791,40 @@ window.__SKYDIVE_INITIAL__ = ${initial};
       seen[c.agent] = true;
       if (placeholder) { placeholder.remove(); placeholder = null; }
       var el = ensureCursor(c);
-      var spacing = Number(c.sample_ms);
-      var dur = Number.isFinite(spacing) && spacing > 0 ? Math.max(40, Math.min(1000, Math.round(spacing * 0.95))) : 120;
-      el.style.setProperty('--move-ms', dur + 'ms');
-      el.style.left = c.left_pct + '%';
-      el.style.top = c.top_pct + '%';
+      var sw = stage.clientWidth || 1;
+      var sh = stage.clientHeight || 1;
+      var tx = (Number(c.left_pct) / 100) * sw;
+      var ty = (Number(c.top_pct) / 100) * sh;
+      var mo = motion[c.agent];
+      if (!mo) {
+        mo = motion[c.agent] = { x: tx, y: ty, tx: tx, ty: ty };
+        el.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0)';
+      }
+      mo.tx = tx; mo.ty = ty;
       el.className = c.released ? 'cursor released' : 'cursor';
       el.style.opacity = c.released ? c.opacity : '';
       el.style.setProperty('--cursor-color', c.color || '#ff5dc8');
+      var shownLabel = c.test_reader ? (c.agent + ' (test reader)') : c.agent;
       var label = el.querySelector('.label');
       if (!label) { label = document.createElement('div'); label.className = 'label'; el.appendChild(label); }
-      if (label.textContent !== c.agent) label.textContent = c.agent;
+      if (label.textContent !== shownLabel) label.textContent = shownLabel;
       var b = el.querySelector('.bubble');
       if (!b) { b = document.createElement('div'); b.className = 'bubble'; el.appendChild(b); }
       if (c.bubble) { if (b.textContent !== c.bubble.text) b.textContent = c.bubble.text; b.style.display = ''; }
       else { b.style.display = 'none'; b.textContent = ''; }
+      // Keep the bubble inside the stage: near the top it opens below the cursor instead.
+      var below = Number(c.top_pct) < 22;
+      b.className = below ? 'bubble below' : 'bubble';
+      b.style.transform = below ? 'translate(-50%, 16px)' : 'translate(-50%, calc(-100% - 14px))';
       el.setAttribute('data-sample-ms', c.sample_ms == null ? '' : String(c.sample_ms));
-      el.setAttribute('data-transition-ms', String(dur));
+      el.setAttribute('data-draw', 'translate3d');
     });
     Object.keys(nodes).forEach(function (agent) {
-      if (!seen[agent]) { try { nodes[agent].remove(); } catch (e) {} delete nodes[agent]; }
+      if (!seen[agent]) { try { nodes[agent].remove(); } catch (e) {} delete nodes[agent]; delete motion[agent]; }
     });
     if (!state.cursors.length) {
       nodes = {};
+      motion = {};
       if (!stage.querySelector('p.note')) stage.innerHTML = '<p class="note" style="padding:12px">No connected cursors.</p>';
     }
     document.getElementById('connected-count').textContent = state.connected_count;
@@ -811,6 +854,26 @@ window.__SKYDIVE_INITIAL__ = ${initial};
       document.getElementById('status').textContent = 'reconnecting';
     });
   }, ${STATE_POLL_MS});
+  // One animation frame loop draws every cursor. Each frame moves the drawn point a fraction
+  // k = 1 - exp(-dt / TAU_MS) of the way to its target, so the settle time is the same at any
+  // refresh rate. Nothing here writes left or top.
+  var lastTs = null;
+  function draw(ts) {
+    if (lastTs === null) lastTs = ts;
+    var dt = Math.max(1, Math.min(100, ts - lastTs));
+    lastTs = ts;
+    var k = 1 - Math.exp(-dt / TAU_MS);
+    Object.keys(nodes).forEach(function (agent) {
+      var mo = motion[agent];
+      var el = nodes[agent];
+      if (!mo || !el) return;
+      mo.x += (mo.tx - mo.x) * k;
+      mo.y += (mo.ty - mo.y) * k;
+      el.style.transform = 'translate3d(' + mo.x.toFixed(2) + 'px,' + mo.y.toFixed(2) + 'px,0)';
+    });
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
 })();
 </script>
 </body>
@@ -925,6 +988,7 @@ async function toolCursorStart(a) {
         smoothed: { x, y },
         smoothing: smoothingInfo(),
         page_url: PAGE_URL,
+        ...memberMeta(agent),
         stream: `logs/stream/agents/${agent}.jsonl`,
         life: { quiet_release_seconds: QUIET_STOP_SECONDS, idle_stop_seconds: IDLE_STOP_SECONDS, stops_when_no_agent_connected: true },
         driver: {
@@ -1282,6 +1346,121 @@ ${ann ? `  <tr><th>Capture with note (read this file)</th><td><code>${escapeHtml
     return { ok: true, page: out, page_copy: pageCopy, actual, kept_pages: names };
 }
 
+// Door follow: one turn in the door loop. It takes one screen read under the civilian's own
+// name, moves that civilian's cursor to the page point the door act read or pressed, and
+// shows a short bubble saying what the door did. The act and the cursor position are written
+// into one record under the civilian's session folder, with the read beside it.
+async function toolActFollow(a) {
+    const agent = String(a.agent || '').trim();
+    if (!agent) return refuse('agent-absent', 'name the agent following the door act');
+    const badHost = hostRefusal(a.host); if (badHost) return badHost;
+    const c = connected.get(agent);
+    if (!c) return refuse('session-absent', `no cursor session for '${agent}'; call cursor_start first`);
+    const turn = String(a.turn || '').trim().replace(/[^A-Za-z0-9._-]/g, '-');
+    if (!turn) return refuse('turn-absent', 'name the turn, for example door-turn-1');
+    const act = a.act && typeof a.act === 'object' ? a.act : {};
+    const vw = Number(a.viewport_width || act.viewport_width || 1280);
+    const vh = Number(a.viewport_height || act.viewport_height || 720);
+    const pageX = Number(a.page_x);
+    const pageY = Number(a.page_y);
+    if (!Number.isFinite(pageX) || !Number.isFinite(pageY)) return refuse('act-point-absent', 'page_x and page_y are the page point the door act read or pressed');
+    if (!(vw > 0) || !(vh > 0)) return refuse('act-viewport-invalid', 'viewport_width and viewport_height must be positive');
+    if (!fs.existsSync(DRIVER)) return refuse('driver-absent', `cua-driver not found at ${DRIVER}`);
+    const x = Math.max(0, Math.min(SCREEN.width, Math.round((pageX / vw) * SCREEN.width)));
+    const y = Math.max(0, Math.min(SCREEN.height, Math.round((pageY / vh) * SCREEN.height)));
+    const at = isoNow();
+    const before = { x: c.x, y: c.y };
+    // One screen read per turn, taken at the start of the turn and kept under this citizen's own name.
+    fs.mkdirSync(READS_DIR, { recursive: true });
+    const readPng = path.join(READS_DIR, `${turn}.png`);
+    try { if (fs.existsSync(readPng)) fs.unlinkSync(readPng); } catch {}
+    const cap = await driverCall('get_desktop_state', {}, { screenshotOut: readPng, timeout: 45000 });
+    if (!fs.existsSync(readPng)) {
+        return refuse('screen-read-failed', `get_desktop_state wrote no read at ${readPng}: ${String(cap.err || cap.text || 'driver returned no file').slice(0, 240)}`);
+    }
+    const readBuf = fs.readFileSync(readPng);
+    const readSize = pngSize(readBuf);
+    const read = {
+        schema: 'openlock.skydive-screen-read/1',
+        agent,
+        host: c.host,
+        turn,
+        at,
+        reads_in_turn: 1,
+        file: path.relative(REPO, readPng).replace(/\\/g, '/'),
+        sha256: sha256File(readPng),
+        bytes: readBuf.length,
+        width: readSize ? readSize.width : null,
+        height: readSize ? readSize.height : null,
+        act: { route: act.route || null, act: act.act || 'page', probe: act.probe || null, receipt: act.receipt || null, receipt_digest: act.receipt_digest || null },
+    };
+    appendLine(path.join(READS_DIR, 'reads.jsonl'), JSON.stringify(read));
+    appendEvent(agent, 'screen_read', { turn, read });
+    // Move the acting civilian's cursor to the point the door act read or pressed.
+    const tDrv0 = process.hrtime.bigint();
+    const r = await driverCall('move_cursor', { session: agent, x, y });
+    if (!r.ok) return refuse('driver-call-failed', `move_cursor: ${(r.err || r.text || 'driver refused').slice(0, 240)}`);
+    c.prev_move_at = c.last_move_at;
+    c.x = x; c.y = y; c.last_move_at = Date.now();
+    c.smoothed = addSmoothSample(c.smooth, x, y);
+    appendCursorPoint(agent, x, y, 'door-follow');
+    appendEvent(agent, 'cursor', { cursor: { x, y }, source: 'door-follow', turn });
+    const sampleMs = c.prev_move_at ? (c.last_move_at - c.prev_move_at) : null;
+    // Short bubble saying what the door did.
+    const action = String(a.action || '').trim() || `Read ${act.probe || 'the page'}`;
+    const bubbleText = String(a.bubble || `${action} at ${Math.round(pageX)}, ${Math.round(pageY)}.`).slice(0, 240);
+    const shown = toolBubbleShow({ agent, text: bubbleText, ttl_seconds: a.ttl_seconds === undefined ? 90 : Number(a.ttl_seconds) });
+    if (shown.held !== true) return shown;
+    const record = {
+        schema: 'openlock.skydive-act-follow/1',
+        agent,
+        host: c.host,
+        turn,
+        at,
+        act: {
+            route: act.route || null,
+            act: act.act || 'page',
+            probe: act.probe || null,
+            ticket: act.ticket || null,
+            receipt: act.receipt || null,
+            receipt_digest: act.receipt_digest || null,
+            held: act.held === undefined ? null : act.held,
+            frames_received: act.frames_received === undefined ? null : act.frames_received,
+            moves_sent: act.moves_sent === undefined ? null : act.moves_sent,
+            elapsed_ms: act.elapsed_ms === undefined ? null : act.elapsed_ms,
+            verdict: act.verdict || null,
+            viewport: act.viewport_width && act.viewport_height ? { width: act.viewport_width, height: act.viewport_height } : null,
+            viewport_width: act.viewport_width === undefined ? null : act.viewport_width,
+            viewport_height: act.viewport_height === undefined ? null : act.viewport_height,
+            halo_count: act.halo_count === undefined ? null : act.halo_count,
+            selected_halo: act.selected_halo || null,
+            last_halo: act.last_halo || null,
+        },
+        target: {
+            page: { x: pageX, y: pageY },
+            viewport: { width: vw, height: vh },
+            fraction: { x: round2(pageX / vw), y: round2(pageY / vh) },
+            screen: { x, y },
+        },
+        cursor: {
+            before,
+            after: { x, y },
+            smoothed: { x: round2(c.smoothed.x), y: round2(c.smoothed.y) },
+            sample_ms: sampleMs,
+            left_pct: round2((x / SCREEN.width) * 100),
+            top_pct: round2((y / SCREEN.height) * 100),
+        },
+        bubble: { id: shown.bubble.id, text: shown.bubble.text, expires_at: shown.bubble.expires_at },
+        read,
+        driver_move_ms: +(Number(process.hrtime.bigint() - tDrv0) / 1e6).toFixed(2),
+    };
+    fs.mkdirSync(TURNS_DIR, { recursive: true });
+    writeAtomic(path.join(TURNS_DIR, `${turn}.follow.json`), JSON.stringify(record, null, 2));
+    appendLine(FOLLOWS_FILE, JSON.stringify(record));
+    renderSurfacePage();
+    return { held: true, tool: 'act_follow', ...record };
+}
+
 async function toolTurnPublish(a) {
     const agent = String(a.agent || '').trim();
     if (!agent) return refuse('agent-absent', 'name the agent publishing the turn record');
@@ -1336,6 +1515,7 @@ async function toolTurnPublish(a) {
         const bub = c.bubble && Date.parse(c.bubble.expires_at) > nowMs ? c.bubble : null;
         roomCursors.push({
             agent: ag,
+            label: displayLabel(ag, c.test_reader),
             color: c.color || colorFor(ag),
             x: cx === null ? px : cx,
             y: cy === null ? py : cy,
@@ -1351,6 +1531,7 @@ async function toolTurnPublish(a) {
         const ownBubble = ownActive[0] || null;
         roomCursors.push({
             agent,
+            label: displayLabel(agent),
             color: colorFor(agent),
             x: px,
             y: py,
@@ -1374,7 +1555,7 @@ async function toolTurnPublish(a) {
         const outputPath = isLast ? annPath : path.join(CAPTURES_DIR, `${turn}.annotate-${i}-${process.pid}.png`);
         if (!isLast) tmpFiles.push(outputPath);
         const ann = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ANNOTATE_SCRIPT,
-            '-InputPath', inputPath, '-OutputPath', outputPath, '-Agent', item.agent,
+            '-InputPath', inputPath, '-OutputPath', outputPath, '-Agent', item.label || item.agent,
             '-X', String(item.x), '-Y', String(item.y), '-ScreenWidth', String(SCREEN.width), '-ScreenHeight', String(SCREEN.height),
             '-ColorHex', item.color,
             '-TextB64', item.bubble_text ? Buffer.from(item.bubble_text, 'utf8').toString('base64') : ''], { encoding: 'utf8', timeout: 60000 });
@@ -1568,6 +1749,27 @@ const TOOL_DEFS = [
         },
     },
     {
+        name: 'act_follow',
+        description: 'Follow a real door act in one turn: take one screen read under the calling civilian name, move its cursor to the page point the door act read or pressed, and show a short bubble saying what it did. The read is stored in the civilian session folder under reads/.',
+        inputSchema: {
+            type: 'object',
+            properties: {
+                agent: { type: 'string' },
+                turn: { type: 'string', description: 'turn id for this door act, for example door-turn-1' },
+                page_x: { type: 'number', description: 'x in the door page viewport that was read or pressed' },
+                page_y: { type: 'number', description: 'y in the door page viewport that was read or pressed' },
+                viewport_width: { type: 'number', description: 'door page viewport width, default 1280' },
+                viewport_height: { type: 'number', description: 'door page viewport height, default 720' },
+                action: { type: 'string', description: 'short words for what the door did' },
+                bubble: { type: 'string', description: 'bubble text, default action plus the page point' },
+                ttl_seconds: { type: 'number', description: 'bubble seconds, default 90' },
+                act: { type: 'object', description: 'door act record: route, act, probe, ticket, receipt, receipt_digest, held, frames_received, moves_sent, elapsed_ms, verdict' },
+                host: { type: 'string' },
+            },
+            required: ['agent', 'turn', 'page_x', 'page_y'],
+        },
+    },
+    {
         name: 'surface_stop',
         description: 'Stop the surface cleanly. The caller must be a civilian. The surface replies first, then releases connected cursors, removes its pid file and writes a shutdown row with reason surface-stop and stopped_by.',
         inputSchema: {
@@ -1626,6 +1828,7 @@ async function callTool(name, arg) {
         case 'cursor_move': return await toolCursorMove(a);
         case 'bubble_show': return toolBubbleShow(a);
         case 'bubble_read': return toolBubbleRead(a);
+        case 'act_follow': return await toolActFollow(a);
         case 'surface_stop': return toolSurfaceStop(a);
         case 'stream_read': return toolStreamRead(a);
         case 'turn_publish': return await toolTurnPublish(a);
