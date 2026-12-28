@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 25096,
+  "digest": "blake3:dc25edb42549c76909a30d4756e686c16fb1e587163ebacc289efc558d5b8ebf",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-som-public-cleanup-blockers.tsv",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-som-public-cleanup-blockers.tsv|blake3:dc25edb42549c76909a30d4756e686c16fb1e587163ebacc289efc558d5b8ebf|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "probes\\T-BUFFY-0044\\evidence\\44-blockers.write-proof.json",
+    "signers": 2,
+    "verified": "cea25e4a754c11f8a07b9b55f0825190ae03990cb6ed4f7910e1f631aa8c55ae signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
