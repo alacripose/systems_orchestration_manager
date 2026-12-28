@@ -1042,7 +1042,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("main-push", &["--signed-request"]),
     ("account-file", &["--signed-request"]),
     ("install", &["--source", "--target", "--ticket", "--proof", "--expect-digest"]),
-    ("repo-read", &["--repo", "--ticket", "--proof"]),
+    ("repo-read", &["--repo", "--branch", "--ticket", "--proof"]),
     ("outbox", &["--queue", "--flush", "--status", "--actor", "--act", "--row-id", "--url", "--timeout", "--state", "--ticket"]),
 ];
 
@@ -1171,12 +1171,14 @@ fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
 /// listed before and after, and the row carries whether they stayed the same.
 fn reviewed_repo_read(args: &[String]) -> ! {
     let mut slug = String::new();
+    let mut branch = String::new();
     let mut ticket = String::new();
     let mut proof = String::new();
     let mut rest = args.iter().skip(1);
     while let Some(argument) = rest.next() {
         match argument.as_str() {
             "--repo" => slug = rest.next().cloned().unwrap_or_default(),
+            "--branch" => branch = rest.next().cloned().unwrap_or_default(),
             "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
             "--proof" => proof = rest.next().cloned().unwrap_or_default(),
             _ => {}
@@ -1207,7 +1209,15 @@ fn reviewed_repo_read(args: &[String]) -> ! {
             "detail": "name one public repository as owner/name", "repo": slug, "ticket": ticket});
         finish(answer, base_row(Some("repo-read-repo-invalid")));
     }
-    let claim = format!("repo-read|{slug}|{ticket}");
+    let branch_ok = branch.is_empty()
+        || (!branch.contains("..") && !branch.starts_with('-')
+            && branch.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.' || c == '/'));
+    if !branch_ok {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-branch-invalid",
+            "detail": "a branch name holds letters, digits, '-', '_', '.', '/' and no '..'", "branch": branch, "repo": slug, "ticket": ticket});
+        let mut row = base_row(Some("repo-read-branch-invalid")); row["branch"] = serde_json::json!(branch); finish(answer, row);
+    }
+    let claim = format!("repo-read|{slug}|{branch}|{ticket}");
     if let Some(refusal) = crate::routes::judge_proof(&claim, &ticket, &proof) {
         let code = refusal["refusal"].as_str().unwrap_or("receipt-absent").to_string();
         let mut row = base_row(Some(&code)); row["claim"] = serde_json::json!(claim); finish(refusal, row);
@@ -1258,10 +1268,20 @@ fn reviewed_repo_read(args: &[String]) -> ! {
         let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-remote-unreadable", "repo": slug, "url": url, "detail": detail, "ticket": ticket});
         finish(answer, base_row(Some("repo-read-remote-unreadable")));
     }
+    let branch_ref = format!("refs/heads/{branch}");
+    if !branch.is_empty() && !before_refs.lines().any(|line| line.split_whitespace().nth(1) == Some(branch_ref.as_str())) {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-branch-absent",
+            "detail": format!("{branch} is not a branch on the remote"), "branch": branch, "repo": slug, "url": url, "ticket": ticket});
+        let mut row = base_row(Some("repo-read-branch-absent")); row["branch"] = serde_json::json!(branch); finish(answer, row);
+    }
     if area.exists() { std::fs::remove_dir_all(&area).ok(); }
     std::fs::create_dir_all(&read_area).ok();
     let area_text = area.display().to_string();
-    let clone = failing(git(None, &["clone", "--no-local", "--bare", "--no-recurse-submodules", "--quiet", &url, &area_text]));
+    let mut clone_words: Vec<&str> = vec!["clone", "--no-local", "--bare", "--no-recurse-submodules", "--quiet"];
+    if !branch.is_empty() { clone_words.push("--single-branch"); clone_words.push("--branch"); clone_words.push(&branch); }
+    clone_words.push(&url);
+    clone_words.push(&area_text);
+    let clone = failing(git(None, &clone_words));
     if !clone.0 {
         std::fs::remove_dir_all(&area).ok();
         let detail: String = clone.2.chars().take(400).collect();
@@ -1283,7 +1303,8 @@ fn reviewed_repo_read(args: &[String]) -> ! {
     let unchanged = ok_after && before_digest == after_digest;
     let answer = serde_json::json!({"held": ok_refs, "route": "repo-read", "repo": slug, "url": url,
         "read_only": true, "wrote_remote": false, "mirror": false, "clone": "git clone --no-local --bare",
-        "submodule_recurse": false, "checkout": false, "default_branch": default,
+        "submodule_recurse": false, "checkout": false, "branch": if branch.is_empty() { serde_json::Value::Null } else { serde_json::json!(branch) },
+        "default_branch": default,
         "refs": refs_lines.len(), "heads": heads, "tags": tags, "commits": commits,
         "remote_refs_digest_before": before_digest, "remote_refs_digest_after": after_digest,
         "remote_unchanged": unchanged, "area": area_text, "area_removed": removed,
@@ -1291,6 +1312,7 @@ fn reviewed_repo_read(args: &[String]) -> ! {
         "ticket": ticket, "claim": claim});
     let mut row = base_row(if ok_refs { None } else { Some("repo-read-refs-unreadable") });
     row["url"] = serde_json::json!(url);
+    row["branch"] = if branch.is_empty() { serde_json::Value::Null } else { serde_json::json!(branch) };
     row["default_branch"] = serde_json::json!(default);
     row["refs"] = serde_json::json!(refs_lines.len());
     row["heads"] = serde_json::json!(heads);
