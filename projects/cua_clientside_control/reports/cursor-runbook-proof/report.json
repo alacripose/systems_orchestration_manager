@@ -1,7 +1,7 @@
 {
   "schema": "openlock.wick-cursor-runbook-report/1",
   "agent": "Wick",
-  "ran_at": "2026-12-28T23:12:02.965Z",
+  "ran_at": "2026-12-28T23:15:44.756Z",
   "project": "projects/cua_clientside_control",
   "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
   "contract": "1.2 blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81",
@@ -668,15 +668,16 @@
         "family_in_root": false,
         "family_client_in_my": true
       },
-      "after": {
+      "after_script": {
         "root_count": 2,
         "my_count": 3,
         "family_in_root": false,
         "family_client_in_my": true
       },
-      "family_client_removed_by_script": true
+      "script_delstore_with_colon_fingerprint_reported_success": true,
+      "script_delstore_removed_cert": false
     },
-    "store_final_check": "Wick ran certutil -user -delstore My with the colonless fingerprint after cert10-run.cjs; Root count 2 (no family CA), My count 2 (no family client)."
+    "store_final_check": "The first certutil -delstore call in cert10-run.cjs used the colon fingerprint and reported success but left the certificate in the store. Wick removed it by hand with certutil -user -delstore My <colonless fingerprint>; final check Root count 2 (no family CA), My count 2 (no family client). The script now passes the colonless fingerprint."
   },
   "cleanup": {
     "sessions_stopped": {
