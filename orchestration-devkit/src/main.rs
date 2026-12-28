@@ -432,7 +432,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 81] = ["tag-delete",
+      const ARM_NAMES: [&str; 82] = ["tag-delete", "default-branch",
     "register-digest", "status",
     "agents-mark", "audit", "branch-delete", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
@@ -527,13 +527,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-<<<<<<< HEAD
-      const VERBS: [&str; 80] = [
+      const VERBS: [&str; 82] = ["tag-delete", "default-branch",
     "verify", "branch-delete", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
-=======
-      const VERBS: [&str; 74] = ["branch-delete", "tag-delete",
-    "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
->>>>>>> 53c08b7b (T-BUFFY-0045: add reviewed force push, branch delete and tag delete routes to the door, and keep the refused tag delete receipt.)
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
@@ -1158,6 +1153,85 @@ fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
     let (ok, stdout, stderr) = match output { Ok(done) => (done.status.success(), String::from_utf8_lossy(&done.stdout).to_string(), String::from_utf8_lossy(&done.stderr).to_string()), Err(error) => (false, String::new(), format!("{error}")) };
     let answer = serde_json::json!({"held": ok, "route": verb, "target": target, "refspec": refspec, "remote": remote, "default": default, "reason": reason, "ticket": ticket, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("route-delete-failed") }, "stdout": stdout, "stderr": stderr});
     let mut row = declared.clone(); row["refspec"] = serde_json::json!(refspec); row["held"] = serde_json::json!(ok); row["refusal"] = if ok { serde_json::Value::Null } else { serde_json::json!("route-delete-failed") }; finish(answer, row);
+}
+
+fn reviewed_default_branch(args: &[String]) -> ! {
+    let mut target = String::new();
+    let mut remote = String::from("origin");
+    let mut ticket = String::new();
+    let mut reason = String::new();
+    let mut path = String::new();
+    let mut rest = args.iter().skip(1);
+    while let Some(argument) = rest.next() {
+        match argument.as_str() {
+            "--branch" => target = rest.next().cloned().unwrap_or_default(),
+            "--remote" => remote = rest.next().cloned().unwrap_or_default(),
+            "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+            "--reason" => reason = rest.next().cloned().unwrap_or_default(),
+            "--path" => path = rest.next().cloned().unwrap_or_default(),
+            _ => {}
+        }
+    }
+    let root = door_root();
+    let repo = if path.is_empty() { root.clone() } else { std::path::PathBuf::from(&path) };
+    let declared = serde_json::json!({"at": utc_now_iso(), "route": "default-branch", "target": target, "reason": reason, "ticket": ticket, "remote": remote});
+    let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
+        let rows = root.join("logs/authority/push-review-rows.jsonl");
+        if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
+        if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
+            use std::io::Write;
+            writeln!(file, "{}", row).ok();
+        }
+        println!("{}", crate::answer_shape::pretty(&answer));
+        std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+    };
+    if target.is_empty() || ticket.is_empty() || reason.trim().is_empty() {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-field-absent", "detail": "a reviewed route names target, reason and ticket", "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-field-absent"); finish(answer, row);
+    }
+    let ticket_text = std::fs::read_to_string(root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))).unwrap_or_default();
+    if ticket_text.is_empty() {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-ticket-absent", "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-ticket-absent"); finish(answer, row);
+    }
+    let default_text = std::process::Command::new("git").arg("-C").arg(&repo).arg("ls-remote").arg("--symref").arg(&remote).arg("HEAD").output().ok();
+    let default = default_text.and_then(|done| String::from_utf8(done.stdout).ok()).unwrap_or_default().lines().find_map(|line| line.strip_prefix("ref: refs/heads/").and_then(|rest| rest.split_whitespace().next()).map(|name| name.to_string())).unwrap_or_default();
+    if target == default {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-default-unchanged", "detail": format!("{target} is already the default branch"), "default": default, "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-default-unchanged"); finish(answer, row);
+    }
+    let heads = std::process::Command::new("git").arg("-C").arg(&repo).arg("ls-remote").arg("--heads").arg(&remote).arg(format!("refs/heads/{target}")).output().ok();
+    let exists = heads.map(|done| !String::from_utf8_lossy(&done.stdout).trim().is_empty()).unwrap_or(false);
+    if !exists {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-branch-absent", "detail": format!("{target} is not a branch on {remote}"), "default": default, "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-branch-absent"); finish(answer, row);
+    }
+    let url_text = std::process::Command::new("git").arg("-C").arg(&repo).arg("remote").arg("get-url").arg(&remote).output().ok();
+    let url = url_text.and_then(|done| String::from_utf8(done.stdout).ok()).unwrap_or_default().trim().to_string();
+    let slug = url.trim_end_matches(".git").split("github.com").last().unwrap_or("").trim_matches(|c| c == ':' || c == '/').to_string();
+    if slug.is_empty() || !slug.contains('/') {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-remote-unreadable", "detail": format!("{remote} is not a github address the route can name"), "url": url, "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-remote-unreadable"); finish(answer, row);
+    }
+    let token_text = std::process::Command::new("gh").args(["auth", "token"]).output().ok();
+    let token = token_text.and_then(|done| String::from_utf8(done.stdout).ok()).unwrap_or_default().trim().to_string();
+    if token.is_empty() {
+        let answer = serde_json::json!({"held": false, "refusal": "gate-route-credential-absent", "detail": "no github credential was returned for the default branch route", "target": target, "ticket": ticket});
+        let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-credential-absent"); finish(answer, row);
+    }
+    let body = serde_json::json!({"default_branch": target}).to_string();
+    let output = std::process::Command::new("curl")
+        .arg("-sS").arg("-X").arg("PATCH")
+        .arg("-H").arg(format!("Authorization: Bearer {token}"))
+        .arg("-H").arg("Accept: application/vnd.github+json")
+        .arg("-H").arg("Content-Type: application/json")
+        .arg("-d").arg(&body)
+        .arg(format!("https://api.github.com/repos/{slug}"))
+        .output();
+    let (stdout, stderr) = match output { Ok(done) => (String::from_utf8_lossy(&done.stdout).to_string(), String::from_utf8_lossy(&done.stderr).to_string()), Err(error) => (String::new(), format!("{error}")) };
+    let ok = stdout.contains(&format!("\"default_branch\":\"{target}\"")) || stdout.contains(&format!("\"default_branch\": \"{target}\""));
+    let answer = serde_json::json!({"held": ok, "route": "default-branch", "target": target, "repo": slug, "remote": remote, "default_before": default, "reason": reason, "ticket": ticket, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("route-default-branch-failed") }, "answer_bytes": stdout.len(), "stderr": stderr});
+    let mut row = declared.clone(); row["held"] = serde_json::json!(ok); row["refusal"] = if ok { serde_json::Value::Null } else { serde_json::json!("route-default-branch-failed") }; finish(answer, row);
 }
 
 fn main() {
@@ -3003,6 +3077,7 @@ fn main() {
         }
         Some("branch-delete") => reviewed_ref_delete("branch-delete", &args),
         Some("tag-delete") => reviewed_ref_delete("tag-delete", &args),
+        Some("default-branch") => reviewed_default_branch(&args),
         Some("index-reset") => {
             let mut worktree = String::new();
             let mut ticket = String::new();
