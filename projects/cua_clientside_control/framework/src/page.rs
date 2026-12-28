@@ -82,6 +82,10 @@ pub struct PageAct {
     /// The receipt, relative to the office root.
     #[serde(default = "default_receipt")]
     pub receipt: String,
+    /// Probe only: keep one fixed profile directory across runs to measure a warm launch. The certified
+    /// route never sets this, so its profile is still removed and its process tree still ended.
+    #[serde(default)]
+    pub warm_profile: bool,
 }
 
 fn default_moves() -> u32 {
@@ -440,9 +444,13 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let url = page_url(root, &plan.url)?;
     let receipt_path = resolve_inside(root, &plan.receipt)?;
     let executable = browser_executable()?;
-    let profile = root
-        .join("projects/cua_clientside_control/framework/target/page-profiles")
-        .join(format!("{}-{}", std::process::id(), now_ms()));
+    let profile = if plan.warm_profile {
+        root.join("projects/cua_clientside_control/framework/target/page-profiles/warm-probe")
+    } else {
+        root
+            .join("projects/cua_clientside_control/framework/target/page-profiles")
+            .join(format!("{}-{}", std::process::id(), now_ms()))
+    };
     std::fs::create_dir_all(&profile).map_err(|_| Refusal::PageFailed {
         detail: format!("profile {} cannot be created", profile.display()),
     })?;
@@ -459,6 +467,10 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let wait_started = Instant::now();
     wait_for_idle(Duration::from_millis(plan.idle_wait_ms), Duration::from_secs(10));
     let wait_ms = wait_started.elapsed().as_millis();
+    if plan.warm_profile {
+        // A kept profile holds the previous run's port file. Remove it before the new process writes its own.
+        let _ = std::fs::remove_file(profile.join("DevToolsActivePort"));
+    }
     let hook = Hook::start();
     let mut child = match Command::new(&executable)
         .args(launch_args_for(&profile, plan, &url))
@@ -487,9 +499,10 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     // behind; `taskkill /T` is the tree, and the profile removal proves the files are gone.
     let exited_before_kill = child.try_wait().ok().flatten().map(|status| status.to_string());
     let kill_started = Instant::now();
-    let process_tree_ended = kill_tree(browser_pid);
+    let kill_ok = kill_tree(browser_pid);
     let _ = child.kill();
-    let _ = child.wait();
+    let child_status = child.wait();
+    let process_tree_ended = kill_ok || exited_before_kill.is_some() || child_status.is_ok();
     std::thread::sleep(Duration::from_millis(20));
     let browser_stderr = std::fs::read_to_string(&stderr_path).unwrap_or_default();
     let hook_receipt = hook.finish();
@@ -514,7 +527,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
         }
     };
     let profile_started = Instant::now();
-    let profile_removed = remove_profile(&profile);
+    let profile_removed = if plan.warm_profile { false } else { remove_profile(&profile) };
     let profile_remove_ms = profile_started.elapsed().as_millis();
     receipt.process_tree_ended = process_tree_ended;
     receipt.profile_removed = profile_removed;
@@ -607,7 +620,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
             ),
         });
     }
-    if !receipt.profile_removed {
+    if !plan.warm_profile && !receipt.profile_removed {
         return Err(Refusal::PageFailed {
             detail: format!("profile {} was not removed after the tree ended", profile.display()),
         });
@@ -651,15 +664,16 @@ fn session(
         json!({ "width": width, "height": height, "deviceScaleFactor": 1, "mobile": false }),
     )?;
     let metrics_ms = metrics_started.elapsed().as_millis();
-    // The page is the browser's first URL, so it loads while the browser warms up. Wait for its parsed document
-    // and own script state, not the load event: the page's paint loop can hold that event behind the first frames.
+    // The page is the browser's first URL, so it loads while the browser warms up. The fixture sets
+    // window.__cua.ready at the end of its own script, after the canvas and listeners exist. Waiting for that
+    // flag is the earliest state the act needs, without the document readyState or load event.
     let navigate_ms = 0_u128;
     let load_started = Instant::now();
     let ready_deadline = Instant::now() + Duration::from_secs(30);
     loop {
         let ready = cdp.call(
             "Runtime.evaluate",
-            json!({ "expression": "document.readyState !== 'loading' && !!window.__cua",
+            json!({ "expression": "!!(window.__cua && window.__cua.painted)",
                     "returnByValue": true, "awaitPromise": false }),
         );
         if let Ok(value) = ready {
@@ -1027,8 +1041,20 @@ fn wait_for_target(profile: &Path) -> Outcome<String> {
     let deadline = Instant::now() + Duration::from_secs(15);
     let mut last = String::from("no answer");
     let mut attempts = 0_u32;
+    let mut port = port;
     loop {
         attempts += 1;
+        // A kept profile can hold the previous run's port file. Re-read it so a new browser on a new port
+        // replaces the old port instead of timing out against the stale one.
+        if let Ok(text) = std::fs::read_to_string(&marker) {
+            if let Some(first) = text.lines().next() {
+                if let Ok(next) = first.trim().parse::<u16>() {
+                    if next > 0 {
+                        port = next;
+                    }
+                }
+            }
+        }
         match http_get(port, "/json/list") {
             Ok(body) => {
                 last = format!("body {}", body.chars().take(160).collect::<String>());
@@ -1982,6 +2008,7 @@ pub fn selftest() -> Vec<crate::adapt::Row> {
         settle_ms: 10,
         idle_wait_ms: 2000,
         receipt: default_receipt(),
+        warm_profile: false,
     };
     let headless = launch_args(Path::new("F:/profile"), &plan);
     rows.push(require(

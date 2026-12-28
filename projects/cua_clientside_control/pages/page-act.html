@@ -77,15 +77,12 @@
     ctx.beginPath(); ctx.moveTo(px - 22, py); ctx.lineTo(px + 22, py); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(px, py - 22); ctx.lineTo(px, py + 22); ctx.stroke();
 
-    ctx.fillStyle = '#8f9aa8';
-    ctx.font = '13px "IBM Plex Mono", ui-monospace, monospace';
-    ctx.fillText(`pointer ${Math.round(px)},${Math.round(py)}  moves ${window.__cua.moves}  lock ${window.__cua.lock}`, 24, h - 24);
-
+    if (!window.__cua.painted) window.__cua.painted = true;
     requestAnimationFrame(paint);
   }
-  // Paint starts on the first move: an idle fixture has nothing to stream yet, and its first paint then
-  // overlaps the remaining moves instead of delaying the page's own script and pointer readiness.
-  addEventListener('mousemove', () => requestAnimationFrame(paint), { once: true, passive: true });
+  // The script is ready before the paint loop starts. Readiness waits for the first painted frame.
+  window.__cua.ready = true;
+  requestAnimationFrame(paint);
 </script>
 </body>
 </html>
