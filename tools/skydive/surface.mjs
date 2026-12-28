@@ -43,6 +43,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ANNOTATE_SCRIPT = path.join(HERE, 'annotate_capture.ps1');
 const REPO = path.resolve(process.env.SKYDIVE_PROJECT_ROOT || process.cwd());
 const OFFICE = process.env.DEVKIT_ROOT || 'F:/Documents/systems_orchestration_manager';
 const STREAM_DIR = process.env.SKYDIVE_STREAM_DIR || path.join(REPO, 'logs', 'stream');
@@ -431,6 +432,17 @@ function buildPageState() {
         file: latestCapture.capture.file,
         sha256: latestCapture.capture.sha256,
         bytes: latestCapture.capture.bytes,
+        untouched: latestCapture.raw_capture ? {
+            file: latestCapture.raw_capture.file,
+            sha256: latestCapture.raw_capture.sha256,
+            bytes: latestCapture.raw_capture.bytes,
+        } : null,
+        annotated: latestCapture.annotated_capture ? {
+            file: latestCapture.annotated_capture.file,
+            sha256: latestCapture.annotated_capture.sha256,
+            bytes: latestCapture.annotated_capture.bytes,
+            has_bubble: latestCapture.annotated_capture.has_bubble,
+        } : null,
         url: `/capture/latest?turn=${encodeURIComponent(latestCapture.turn)}`,
     } : null;
     return {
@@ -594,9 +606,13 @@ function loadLatestCapture() {
         if (!lines.length) return null;
         const rec = JSON.parse(lines[lines.length - 1]);
         if (!rec.capture || !rec.capture.file) return null;
-        const file = path.join(REPO, String(rec.capture.file).replace(/\//g, path.sep));
+        const rawFile = path.join(REPO, String(rec.capture.file).replace(/\//g, path.sep));
+        const ann = rec.capture_annotated || null;
+        const annFile = ann && ann.file ? path.join(REPO, String(ann.file).replace(/\//g, path.sep)) : '';
+        const useAnn = annFile && fs.existsSync(annFile);
+        const file = useAnn ? annFile : rawFile;
         if (!fs.existsSync(file)) return null;
-        return { turn: rec.turn, at: rec.at, agent: rec.agent, cursor: rec.cursor, capture: rec.capture, file };
+        return { turn: rec.turn, at: rec.at, agent: rec.agent, cursor: rec.cursor, capture: useAnn ? ann : rec.capture, raw_capture: rec.capture, annotated_capture: ann, file };
     } catch { return null; }
 }
 
@@ -875,14 +891,20 @@ function pngSize(buf) {
 
 // Generic turn reader page for any project. It embeds the verified capture as a data URI
 // and writes logs/stream/latest-turn.html under the project root.
-function writeTurnReaderPage(rec, capPath) {
+function writeTurnReaderPage(rec, capPath, annPath) {
     const exists = fs.existsSync(capPath);
     const actual = exists ? sha256File(capPath) : '';
     const expected = String(rec.capture && rec.capture.sha256 || '');
     if (!exists || actual !== expected) return { ok: false, actual, expected };
-    const b64 = fs.readFileSync(capPath).toString('base64');
+    const ann = rec.capture_annotated || null;
+    const annExists = annPath && fs.existsSync(annPath);
+    const annActual = annExists ? sha256File(annPath) : '';
+    const annExpected = ann ? String(ann.sha256 || '') : '';
+    if (ann && (!annExists || annActual !== annExpected)) return { ok: false, actual: annActual, expected: annExpected };
+    const b64 = ann && annExists ? fs.readFileSync(annPath).toString('base64') : fs.readFileSync(capPath).toString('base64');
     const who = rec.agent || rec.session || '';
     const shortHash = expected.slice(0, 16);
+    const shortAnnHash = annExpected.slice(0, 16);
     const turn = escapeHtml(rec.turn);
     const html = `<!doctype html>
 <html lang="en">
@@ -913,11 +935,13 @@ function writeTurnReaderPage(rec, capPath) {
   <tr><th>Time (UTC)</th><td><code>${escapeHtml(rec.at)}</code></td></tr>
   <tr><th>Cursor point</th><td><code>${escapeHtml(rec.cursor && rec.cursor.x)}, ${escapeHtml(rec.cursor && rec.cursor.y)}</code> (source: ${escapeHtml(rec.cursor && rec.cursor.source)})</td></tr>
   <tr><th>Door commit</th><td><code>${escapeHtml(rec.door && rec.door.head)}</code></td></tr>
-  <tr><th>Capture</th><td><code>${escapeHtml(rec.capture && rec.capture.file)}</code></td></tr>
-  <tr><th>Capture hash</th><td><span class="state">SHA-256 verified</span> <code>${escapeHtml(shortHash)}&hellip;</code></td></tr>
+  <tr><th>Capture untouched</th><td><code>${escapeHtml(rec.capture && rec.capture.file)}</code></td></tr>
+  <tr><th>Hash untouched</th><td><span class="state">SHA-256 verified</span> <code>${escapeHtml(shortHash)}&hellip;</code></td></tr>
+${ann ? `  <tr><th>Capture with note (read this file)</th><td><code>${escapeHtml(ann.file)}</code></td></tr>
+  <tr><th>Hash with note</th><td><span class="state">SHA-256 verified</span> <code>${escapeHtml(shortAnnHash)}&hellip;</code></td></tr>` : ''}
 </table>
-<img alt="Turn capture" src="data:image/png;base64,${b64}">
-<p class="cap">Capture embedded from the record capture file. Screen ${escapeHtml(rec.screen && rec.screen.capture_width)} x ${escapeHtml(rec.screen && rec.screen.capture_height)}.</p>
+<img alt="${ann ? 'Turn capture with note' : 'Turn capture'}" src="data:image/png;base64,${b64}">
+<p class="cap">${ann ? 'Reader image: the annotated capture, with the active bubble above the cursor point and the civilian name under it. The untouched capture stays beside it; both hashes are in the turn record.' : 'Capture embedded from the record capture file.'} Screen ${escapeHtml(rec.screen && rec.screen.capture_width)} x ${escapeHtml(rec.screen && rec.screen.capture_height)}.</p>
 </main>
 </body>
 </html>
@@ -966,11 +990,29 @@ function toolTurnPublish(a) {
     const size = pngSize(buf);
     if (!size) return refuse('capture-not-png', `the capture at ${capPath} is not a readable PNG`);
     const sha = sha256File(capPath);
+    const nowMs = Date.now();
+    const active = bubbles
+        .filter((b) => b.agent === agent && Date.parse(b.expires_at) > nowMs)
+        .sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+    const bubble = active[0] || null;
+    const bubbleText = bubble ? String(bubble.text || '') : '';
+    const annPath = path.join(CAPTURES_DIR, `${turn}.annotated.png`);
+    if (!fs.existsSync(ANNOTATE_SCRIPT)) return refuse('capture-annotate-missing', `annotate script not found at ${ANNOTATE_SCRIPT}`);
+    const ann = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ANNOTATE_SCRIPT,
+        '-InputPath', capPath, '-OutputPath', annPath, '-Agent', agent,
+        '-X', String(px), '-Y', String(py), '-ScreenWidth', String(SCREEN.width), '-ScreenHeight', String(SCREEN.height),
+        '-TextB64', bubbleText ? Buffer.from(bubbleText, 'utf8').toString('base64') : ''], { encoding: 'utf8', timeout: 60000 });
+    if (ann.error || ann.status !== 0 || !fs.existsSync(annPath)) {
+        return refuse('capture-annotate-failed', `could not draw the note on ${turn}: ${String(ann.error || ann.stderr || ann.stdout || 'no output').slice(0, 240)}`);
+    }
+    const annBuf = fs.readFileSync(annPath);
+    const annSha = sha256File(annPath);
     const rec = {
         schema: 'openlock.turn-record/1',
         stream: 'family-screen',
         turn,
         at: isoNow(),
+        project: path.basename(REPO),
         session: agent,
         agent,
         cursor: { x: px, y: py, source: src },
@@ -979,6 +1021,17 @@ function toolTurnPublish(a) {
             file: path.relative(REPO, capPath).replace(/\\/g, '/'),
             sha256: sha,
             bytes: buf.length,
+            role: 'untouched',
+        },
+        capture_annotated: {
+            file: path.relative(REPO, annPath).replace(/\\/g, '/'),
+            sha256: annSha,
+            bytes: annBuf.length,
+            role: 'annotated',
+            agent,
+            has_bubble: bubbleText.trim().length > 0,
+            bubble_id: bubble ? bubble.id : null,
+            bubble_text: bubbleText,
         },
         door: { head: doorHead, ticket: doorTicket },
         producer: 'tools/skydive/surface.mjs',
@@ -988,18 +1041,23 @@ function toolTurnPublish(a) {
     appendLine(STREAM_FILE, JSON.stringify(rec));
 
     const readback = sha256File(capPath);
+    const annReadback = sha256File(annPath);
     if (readback !== rec.capture.sha256) {
         return refuse('capture-hash-mismatch', `capture sha256 ${readback} does not match record ${rec.capture.sha256}`);
     }
-    const page = writeTurnReaderPage(rec, capPath);
+    if (annReadback !== rec.capture_annotated.sha256) {
+        return refuse('annotated-capture-hash-mismatch', `annotated capture sha256 ${annReadback} does not match record ${rec.capture_annotated.sha256}`);
+    }
+    const page = writeTurnReaderPage(rec, capPath, annPath);
     if (!page.ok) {
         return refuse('capture-hash-check-failed', `reader page hash check failed: ${page.actual} does not match ${page.expected}`);
     }
-    latestCapture = { turn, at: rec.at, agent, cursor: rec.cursor, capture: rec.capture, file: capPath };
+    latestCapture = { turn, at: rec.at, agent, cursor: rec.cursor, capture: rec.capture_annotated, raw_capture: rec.capture, annotated_capture: rec.capture_annotated, file: annPath };
     appendEvent(agent, 'turn', {
         turn,
         record_file: `logs/stream/turns/${turn}.json`,
         capture: rec.capture,
+        capture_annotated: rec.capture_annotated,
         verified: true,
     });
     renderSurfacePage();
@@ -1011,6 +1069,9 @@ function toolTurnPublish(a) {
         verified: true,
         capture_sha256: readback,
         capture_sha256_match: true,
+        annotated_capture_sha256: annReadback,
+        annotated_capture_sha256_match: true,
+        capture_read_file: rec.capture_annotated.file,
         record: rec,
         reader_page: 'logs/stream/latest-turn.html',
     };
@@ -1037,15 +1098,29 @@ function toolTurnRead(a) {
     const capPath = path.join(REPO, String(record.capture && record.capture.file || '').replace(/\//g, path.sep));
     const exists = fs.existsSync(capPath);
     const actual = exists ? sha256File(capPath) : '';
-    const match = exists && actual === String(record.capture && record.capture.sha256);
+    const rawMatch = exists && actual === String(record.capture && record.capture.sha256);
+    const ann = record.capture_annotated || null;
+    const annPath = ann && ann.file ? path.join(REPO, String(ann.file).replace(/\//g, path.sep)) : '';
+    const annExists = annPath ? fs.existsSync(annPath) : false;
+    const annActual = annExists ? sha256File(annPath) : '';
+    const annMatch = ann ? (annExists && annActual === String(ann.sha256 || '')) : true;
+    const match = rawMatch && annMatch;
     return {
         held: match,
-        refusal: match ? null : 'capture-hash-mismatch',
+        refusal: match ? null : (rawMatch ? 'annotated-capture-hash-mismatch' : 'capture-hash-mismatch'),
         tool: 'turn_read',
         read_back: true,
         record_file: source,
         verified: match,
-        verify: { capture_exists: exists, capture_sha256: actual, sha256_match: match },
+        verify: {
+            capture_exists: exists,
+            capture_sha256: actual,
+            sha256_match: rawMatch,
+            annotated_exists: ann ? annExists : null,
+            annotated_capture_sha256: ann ? annActual : null,
+            annotated_match: annMatch,
+            capture_read_file: ann && annExists ? ann.file : record.capture && record.capture.file,
+        },
         record,
     };
 }
