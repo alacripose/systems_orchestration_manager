@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 1585,
+  "digest": "blake3:7c782f9816415c55ce225f86681794e1ed6ea8448e3059664a3340deb9e02a11",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\.githooks\\pre-commit",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\.githooks\\pre-commit|blake3:7c782f9816415c55ce225f86681794e1ed6ea8448e3059664a3340deb9e02a11|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "probes\\T-BUFFY-0044\\evidence\\44-precommit.write-proof.json",
+    "signers": 2,
+    "verified": "dd51cfd2c39da7909ed6bf2c1a820a75605618d86f942ae01581bff334d3c43e signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

@@ -8,7 +8,8 @@ evidence=$(printf '%s\n' "$staged" | grep -v -E '^(tools/|probes/|logs/authority
 if [ -z "$evidence" ]; then
   echo "prose-gate-evidence-exempt: gate, hook and evidence only"
 else
-  prose=$(printf '%s\n' "$staged" | grep -E '\.(md|txt|html?)$' || true)
+    # Third-party UI smells reference HTML is evidence text, not family prose: leave it untouched.
+  prose=$(printf '%s\n' "$staged" | grep -E '\.(md|txt|html?)$' | grep -v -E '(^|/)contract/references/gist-llm-ui-smells\.html$' || true)
   if [ -n "$prose" ]; then
     # The list goes through a file, one path per line, never through the argument list. Measured: a
     # staged name split into two arguments, and this shell converted one of them, so the gate received
