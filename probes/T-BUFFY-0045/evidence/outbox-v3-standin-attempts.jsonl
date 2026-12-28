@@ -1,0 +1,3 @@
+{"at":"2026-12-28T13:30:02.879Z","method":"POST","path":"/api/chat","outcome":"accepted","status":200,"code":"","turn":"r-checkin-real-0001","duplicate":false}
+{"at":"2026-12-28T13:30:03.225Z","method":"POST","path":"/api/chat","outcome":"duplicate","status":200,"code":"","turn":"r-checkin-real-0001","duplicate":true}
+{"at":"2026-12-28T13:30:03.433Z","method":"POST","path":"/api/chat","outcome":"refused","status":401,"code":"signature-invalid","turn":"","duplicate":false}

@@ -1177,7 +1177,7 @@ fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
 fn reviewed_repo_read(args: &[String]) -> ! {
     let mut slug = String::new();
     let mut branch = String::new();
-    let mut notice = String::new();
+    let mut notice = false;
     let mut ticket = String::new();
     let mut proof = String::new();
     let mut rest = args.iter().skip(1);
@@ -1185,7 +1185,7 @@ fn reviewed_repo_read(args: &[String]) -> ! {
         match argument.as_str() {
             "--repo" => slug = rest.next().cloned().unwrap_or_default(),
             "--branch" => branch = rest.next().cloned().unwrap_or_default(),
-            "--notice" => notice = rest.next().cloned().unwrap_or_default(),
+            "--notice" => notice = true,
             "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
             "--proof" => proof = rest.next().cloned().unwrap_or_default(),
             _ => {}
@@ -1308,6 +1308,7 @@ fn reviewed_repo_read(args: &[String]) -> ! {
     let before_digest = format!("blake3:{}", blake3::hash(before_refs.as_bytes()).to_hex());
     let after_digest = format!("blake3:{}", blake3::hash(after_refs.as_bytes()).to_hex());
     let unchanged = ok_after && before_digest == after_digest;
+    let notice_id = if ok_refs && notice { Some(crate::outbox::repo_read_row_id(&slug)) } else { None };
     let answer = serde_json::json!({"held": ok_refs, "route": "repo-read", "repo": slug, "url": url,
         "read_only": true, "wrote_remote": false, "mirror": false, "clone": "git clone --no-local --bare",
         "submodule_recurse": false, "checkout": false, "branch": if branch.is_empty() { serde_json::Value::Null } else { serde_json::json!(branch) },
@@ -1315,12 +1316,13 @@ fn reviewed_repo_read(args: &[String]) -> ! {
         "refs": refs_lines.len(), "heads": heads, "tags": tags, "commits": commits,
         "remote_refs_digest_before": before_digest, "remote_refs_digest_after": after_digest,
         "remote_unchanged": unchanged, "area": area_text, "area_removed": removed,
+        "notice_row_id": if notice_id.is_some() { serde_json::json!(notice_id) } else { serde_json::Value::Null },
         "refusal": if ok_refs { serde_json::Value::Null } else { serde_json::json!("repo-read-refs-unreadable") },
         "ticket": ticket, "claim": claim});
-    if ok_refs && !notice.is_empty() {
+    if let Some(row_id) = notice_id {
         let outbox_state = std::env::var("DEVKIT_OUTBOX_STATE").unwrap_or_default();
         let actor = crate::outbox::resolve_actor(&root, &ticket, &slug);
-        let _ = crate::outbox::enqueue(&root, &actor, &format!("read public repository {slug}"), &notice, &outbox_state);
+        let _ = crate::outbox::enqueue(&root, &actor, &format!("read public repository {slug}"), &row_id, &outbox_state);
     }
     let mut row = base_row(if ok_refs { None } else { Some("repo-read-refs-unreadable") });
     row["url"] = serde_json::json!(url);
@@ -1882,6 +1884,9 @@ fn main() {
                 routes::fetch_get(&name, &ticket, &proof)
             };
             println!("{}", crate::answer_shape::compact(&answer));
+            if answer["held"].as_bool() == Some(true) && remote.is_empty() {
+                crate::outbox::note(&door_root(), &ticket, "fetch --get", &name);
+            }
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("browser") => {
@@ -3320,7 +3325,7 @@ fn main() {
             } else if flush {
                 outbox::flush(&root, timeout_s, &state, &account)
             } else {
-                outbox::status(&root, &state)
+                outbox::status(&root, &state, &account)
             };
             println!("{}", crate::answer_shape::pretty(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });

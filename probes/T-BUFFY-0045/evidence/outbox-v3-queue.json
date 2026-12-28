@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "posted force-push review row",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-checkin-real-0001",
+    "state": "pending",
+    "text": "I am Wick. I did posted force-push review row. Row r-checkin-real-0001 at 2026-12-28T13:30:02Z.",
+    "time": "2026-12-28T13:30:02Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-v3.jsonl",
+  "summary": "1 row(s) waiting",
+  "waiting": 1
+}
