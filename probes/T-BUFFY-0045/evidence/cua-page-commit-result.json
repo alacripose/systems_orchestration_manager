@@ -1,0 +1,29 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262"
+  },
+  "author": "Wick",
+  "author_email": "wick@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045|blake3:cec5666bcf43e90ff60042a459f92bb8e5de0279cc5ea7ecc8f90f64740e9052|T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[wick/buffy-som-public-rewrite 00e698f1] T-BUFFY-0046: add cua page act route, record refusal evidence, and update the page act receipt.\n 28 files changed, 718 insertions(+), 49 deletions(-)\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-ab-proof.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-absent-probe.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-absent-proof.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit-claim.err\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit-claim.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit-result.err\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit-result.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit.proof.err\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit.proof.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-flag-refusal.err\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-flag-refusal.out\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-marker-emit.err\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-marker-emit.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-proof.err\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-proof.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-result.err\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-result.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-window-refusal.err\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-window-refusal.json\n create mode 100644 probes/T-BUFFY-0045/evidence/refusal-browser-page-result.json\n create mode 100644 probes/T-BUFFY-0045/evidence/refusal-browser-page-worktree-result.json\n create mode 100644 probes/T-BUFFY-0045/evidence/refusal-cua-page-result.json\n create mode 100644 probes/T-BUFFY-0045/evidence/refusal-run-cuagater-result.json\n create mode 100644 probes/T-BUFFY-0045/evidence/refusal-run-msedge-result.json",
+    "stdout_digest": "blake3:9b1f1d7c56e9a93e14e49bab9d7fce00b60b1fbfad4c511d36864e59c7aea583"
+  },
+  "head": "00e698f145ba4f39d283d5b649d54d4de445e0b1",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "message_digest": "blake3:cec5666bcf43e90ff60042a459f92bb8e5de0279cc5ea7ecc8f90f64740e9052",
+  "refusal": null,
+  "returned_bytes": 267,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045",
+  "signers": 2,
+  "staged": 28,
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 267,
+  "truncated": false,
+  "verified": "7d4e3b588880d107d7b29c284d8cee9f4e04c14a503cd32572edcdf3385a884a signed by 2 distinct keys"
+}
