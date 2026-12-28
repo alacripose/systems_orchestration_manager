@@ -611,8 +611,9 @@ impl Drop for ChildGuard {
 }
 
 /// Repeat the outbox proof from the door. This starts the LOCAL stand-in on loopback, makes a throwaway
-/// test account in the office, and runs three checks: a queued row is accepted, a repeated row id is
-/// dropped, and a bad signature is refused. It sends nothing outside this machine and is not the live commons.
+/// test account in the office, and runs five checks: a queued row is accepted, a repeated row id is
+/// dropped, a bad signature is refused, a request outside the 300-second window is refused, and a
+/// repeated nonce is refused. It sends nothing outside this machine and is not the live commons.
 pub fn probe(root: &Path, ticket: &str) -> Value {
     let notice = "LOCAL STAND-IN ONLY: this route starts a loopback copy of the Basement Chat /api/chat check on 127.0.0.1 and sends nothing to the live commons.";
     let fail = |step: &str, detail: String| -> Value {
@@ -739,7 +740,53 @@ pub fn probe(root: &Path, ticket: &str) -> Value {
         && last_attempt["code"].as_str() == Some("signature-invalid");
     steps.push(format!("tampered signature request: status={bad_status}; stand-in outcome={} code={}", last_attempt["outcome"], last_attempt["code"]));
 
-    let held = accepted && duplicate_dropped && bad_signature_refused;
+    let stale_body = request_for("r-probe-stale-0001", "I am Wick. I did test a stale time. Row r-probe-stale-0001 at 2026-12-28T00:00:00Z.");
+    let stale = std::process::Command::new("node")
+        .args(["probes/T-BUFFY-0045/outbox-bad-signature.mjs", &url, &account_text, &stale_body, "stale-time"])
+        .current_dir(root)
+        .output();
+    let (stale_status, stale_body_text) = match stale {
+        Ok(done) if done.status.success() => {
+            let stdout = String::from_utf8_lossy(&done.stdout).to_string();
+            let parsed: Value = serde_json::from_str(stdout.trim()).unwrap_or(Value::Null);
+            (parsed["status"].as_u64().unwrap_or(0), parsed["body"].as_str().unwrap_or("").to_string())
+        }
+        Ok(done) => return fail("stale-time", String::from_utf8_lossy(&done.stderr).chars().take(300).collect()),
+        Err(error) => return fail("stale-time", format!("node not runnable: {error}")),
+    };
+    let attempts_after_stale = read_rows(&attempts_file).unwrap_or_default();
+    let last_after_stale = attempts_after_stale.last().cloned().unwrap_or(Value::Null);
+    let stale_time_refused = stale_status == 401
+        && stale_body_text.contains("signature-stale")
+        && last_after_stale["outcome"].as_str() == Some("refused")
+        && last_after_stale["code"].as_str() == Some("signature-stale");
+    steps.push(format!("request outside the 300-second window: status={stale_status}; stand-in outcome={} code={}", last_after_stale["outcome"], last_after_stale["code"]));
+
+    let replay_body = request_for("r-probe-replay-0001", "I am Wick. I did test a repeated nonce. Row r-probe-replay-0001 at 2026-12-28T00:00:00Z.");
+    let replay = std::process::Command::new("node")
+        .args(["probes/T-BUFFY-0045/outbox-bad-signature.mjs", &url, &account_text, &replay_body, "replay"])
+        .current_dir(root)
+        .output();
+    let (replay_status, replay_body_text, replay_first_status) = match replay {
+        Ok(done) if done.status.success() => {
+            let stdout = String::from_utf8_lossy(&done.stdout).to_string();
+            let parsed: Value = serde_json::from_str(stdout.trim()).unwrap_or(Value::Null);
+            (parsed["status"].as_u64().unwrap_or(0), parsed["body"].as_str().unwrap_or("").to_string(), parsed["first_status"].as_u64().unwrap_or(0))
+        }
+        Ok(done) => return fail("nonce-replay", String::from_utf8_lossy(&done.stderr).chars().take(300).collect()),
+        Err(error) => return fail("nonce-replay", format!("node not runnable: {error}")),
+    };
+    let attempts_after_replay = read_rows(&attempts_file).unwrap_or_default();
+    let last_after_replay = attempts_after_replay.last().cloned().unwrap_or(Value::Null);
+    let nonce_replay_refused = replay_first_status == 200
+        && replay_status == 401
+        && replay_body_text.contains("signature-replay")
+        && last_after_replay["outcome"].as_str() == Some("refused")
+        && last_after_replay["code"].as_str() == Some("signature-replay");
+    steps.push(format!("same nonce sent twice: first status={replay_first_status}; second status={replay_status}; stand-in outcome={} code={}", last_after_replay["outcome"], last_after_replay["code"]));
+
+    let held = accepted && duplicate_dropped && bad_signature_refused && stale_time_refused && nonce_replay_refused;
+    let received_final = read_rows(&received_file).unwrap_or_default();
     let evidence_file = root.join("probes/T-BUFFY-0045/evidence/outbox-probe-route.json");
     let evidence = json!({
         "held": held,
@@ -755,9 +802,12 @@ pub fn probe(root: &Path, ticket: &str) -> Value {
             "queued_row_accepted": accepted,
             "repeated_row_id_dropped": duplicate_dropped,
             "bad_signature_refused": bad_signature_refused,
+            "stale_time_refused": stale_time_refused,
+            "nonce_replay_refused": nonce_replay_refused,
         },
-        "received": received_after_dup.len(),
-        "attempts": attempts_final,
+        "received": received_final.len(),
+        "received_after_duplicate": received_after_dup.len(),
+        "attempts": attempts_after_replay,
         "refusal": if held { Value::Null } else { json!("outbox-probe-failed") },
         "evidence_file": evidence_file.display().to_string(),
     });
