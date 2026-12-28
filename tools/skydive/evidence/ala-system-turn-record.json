@@ -1,0 +1,29 @@
+{
+  "schema": "openlock.turn-record/1",
+  "stream": "family-screen",
+  "turn": "shared-proof-ala-system",
+  "at": "2026-12-28T09:43:26.281Z",
+  "session": "Sable",
+  "agent": "Sable",
+  "cursor": {
+    "x": 1700,
+    "y": 260,
+    "source": "resting"
+  },
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "capture_width": 1920,
+    "capture_height": 1080
+  },
+  "capture": {
+    "file": "logs/stream/captures/shared-proof-ala-system.png",
+    "sha256": "eb45169f96a2478d2bce054159f76259464b9397ded16fa75be46684342d76c1",
+    "bytes": 1526386
+  },
+  "door": {
+    "head": "",
+    "ticket": ""
+  },
+  "producer": "tools/skydive/surface.mjs"
+}
