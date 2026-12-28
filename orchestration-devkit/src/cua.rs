@@ -164,6 +164,10 @@ pub const PAGE_TARGET_MS: u64 = 3000;
 pub const PAGE_TIMEOUT_MS: u64 = 120_000;
 const PAGE_PROGRAM: &str = "cua-gater.exe";
 
+/// The only probes the door's page route may run. A name outside this list is refused before any probe
+/// declaration is read or any browser starts.
+const PAGE_PROBES: &[&str] = &["page_act", "page_act_missing"];
+
 /// One screen act. `--act shot` reads the screen; `--act page` has its own function below.
 pub fn act(kind: &str, out: &str, ticket: &str) -> Value {
     if kind != "shot" {
@@ -277,6 +281,13 @@ pub fn page(probe: &str, ticket: &str, proof: &str) -> Value {
             "ticket": ticket, "claim": claim, "held": refusal.is_none(), "refusal": refusal,
         })
     };
+    if !PAGE_PROBES.contains(&probe) {
+        let detail = format!("probe {probe} is not in the named page-act list ({})", PAGE_PROBES.join(", "));
+        let answer = refused("cua-page-probe-refused", detail.clone());
+        let mut row = base_row(Some("cua-page-probe-refused"));
+        row["detail"] = json!(detail);
+        return finish(answer, row);
+    }
     if let Some(refusal) = crate::routes::judge_proof(&claim, ticket, proof) {
         let code = refusal["refusal"].as_str().unwrap_or("receipt-absent").to_string();
         let mut row = base_row(Some(&code));

@@ -1,0 +1,21 @@
+{
+  "act": "page",
+  "all_held": false,
+  "claim": "cua-page|page_act|T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "code": "window-refused",
+  "detail": "1 visible window(s) and 10 total owned by browser pid 14144; the tree was ended and the receipt records the count at F:\\Documents\\systems_orchestration_manager\\projects\\cua_clientside_control\\reports\\page-act.json",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "probe": "page_act",
+  "program": "cua-gater.exe",
+  "receipt": "projects/cua_clientside_control/reports/page-act.json",
+  "receipt_digest": "blake3:b0f5410af3fd9bfce85a7458a04cca5e73d3d1d9783561d2ee02c8b121757037",
+  "refusal": "window-refused",
+  "returned_bytes": 213,
+  "route": "cua",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 213,
+  "truncated": false,
+  "windows_total": 10,
+  "windows_visible": 1
+}
