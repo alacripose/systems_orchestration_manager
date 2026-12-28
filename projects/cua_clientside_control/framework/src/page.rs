@@ -223,6 +223,22 @@ pub struct LaunchParts {
     pub halo_ms: u128,
 }
 
+/// The prewarm's own parts, in milliseconds. They show where the cold prewarm time goes.
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct PrewarmParts {
+    pub connect_ms: u128,
+    pub context_ms: u128,
+    pub target_ms: u128,
+    pub page_connect_ms: u128,
+    pub enable_ms: u128,
+    pub metrics_ms: u128,
+    pub probe_ms: u128,
+    pub navigate_ms: u128,
+    pub paint_wait_ms: u128,
+    pub close_target_ms: u128,
+    pub dispose_context_ms: u128,
+}
+
 /// The act's own parts, in milliseconds. They show where the act time goes.
 #[derive(Debug, Clone, serde::Serialize)]
 pub struct ActParts {
@@ -288,6 +304,8 @@ pub struct PageReceipt {
     pub browser_context_id: String,
     pub browser_processes: usize,
     pub prewarm_ms: u128,
+    /// The prewarm's own parts, in milliseconds.
+    pub prewarm_parts: PrewarmParts,
     /// Machine context sampled beside the run: cores, busy share and the top CPU processes.
     pub load: LoadReceipt,
     /// The painted halo surface: its styles, screenshot, click-through test and close.
@@ -538,28 +556,59 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let browser_pid = child.id();
     let boot_started = Instant::now();
 
-    // Cold launch pays Edge's first page and compositor cost once. Spend it in a disposable fresh context,
-    // then measure the act in the default blank target; the profile and browser still end after this run.
-    let prepared = (|| -> Outcome<(String, u128, u128)> {
-        let (_, browser_ws) = wait_for_browser(&profile)?;
+    // Probe the fresh browser's own blank default target, load the fixture to first paint, and keep that
+    // target for the measured act. The profile and browser still end after this run.
+    let prepared = (|| -> Outcome<(String, u128, u128, PrewarmParts, Value)> {
         let page_ws = wait_for_target(&profile)?;
         let boot_ms = boot_started.elapsed().as_millis();
         let prewarm_started = Instant::now();
-        prewarm_warm_page(&browser_ws, &url, plan.viewport)?;
+        let mut parts = PrewarmParts::default();
+        let started = Instant::now();
+        let mut page = Cdp::new(Ws::connect(&page_ws)?, 1);
+        parts.page_connect_ms = started.elapsed().as_millis();
+        let started = Instant::now();
+        let probe = context_probe_value(&mut page)?;
+        parts.probe_ms = started.elapsed().as_millis();
+        if !context_probe_isolated(&probe) {
+            return Err(Refusal::PageFailed {
+                detail: format!("the fresh prewarm context was not empty: {probe}"),
+            });
+        }
+        let started = Instant::now();
+        page.call("Page.navigate", json!({ "url": url }))?;
+        parts.navigate_ms = started.elapsed().as_millis();
+        let started = Instant::now();
+        let deadline = Instant::now() + Duration::from_secs(30);
+        loop {
+            if let Ok(ready) = page.call(
+                "Runtime.evaluate",
+                json!({ "expression": "!!(window.__cua && window.__cua.painted)", "returnByValue": true }),
+            ) {
+                if ready["result"]["value"].as_bool() == Some(true) {
+                    break;
+                }
+            }
+            if Instant::now() >= deadline {
+                return Err(Refusal::PageFailed { detail: "the prewarm page never painted".into() });
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+        parts.paint_wait_ms = started.elapsed().as_millis();
         let prewarm_ms = prewarm_started.elapsed().as_millis();
-        Ok((page_ws, boot_ms, prewarm_ms))
+        Ok((page_ws, boot_ms, prewarm_ms, parts, probe))
     })();
     let session_result = match prepared {
-        Ok((page_ws, boot_ms, prewarm_ms)) => {
+        Ok((page_ws, boot_ms, prewarm_ms, prewarm_parts, context_probe)) => {
             let entry = SessionEntry {
                 ws_url: page_ws,
                 launch_prefix_ms: boot_ms,
                 target_ms: boot_ms,
-                navigate: true,
+                navigate: false,
                 close_browser: true,
+                context_probe: Some(context_probe),
             };
             session(&profile, &url, plan, gate, browser_pid, &hook, root, Some(entry))
-                .map(|receipt| (receipt, prewarm_ms))
+                .map(|receipt| (receipt, prewarm_ms, prewarm_parts))
         }
         Err(refusal) => Err(refusal),
     };
@@ -583,8 +632,9 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     let kill_ms = kill_started.elapsed().as_millis();
 
     let mut receipt = match session_result {
-        Ok((mut receipt, prewarm_ms)) => {
+        Ok((mut receipt, prewarm_ms, prewarm_parts)) => {
             receipt.prewarm_ms = prewarm_ms;
+            receipt.prewarm_parts = prewarm_parts;
             receipt
         }
         Err(refusal) => {
@@ -867,16 +917,23 @@ pub fn clean_warm(root: &Path, raw: &str) -> Outcome<Value> {
 
 /// Load the page once in a disposable fresh context after a cold warm-browser launch, so the first measured
 /// act does not pay Edge's first-run page and renderer cost. The context is disposed before the act starts.
-fn prewarm_warm_page(browser_ws_url: &str, url: &str, viewport: [u32; 2]) -> Outcome<()> {
+fn prewarm_warm_page(browser_ws_url: &str, url: &str, viewport: [u32; 2]) -> Outcome<PrewarmParts> {
+    let mut parts = PrewarmParts::default();
+    let started = Instant::now();
     let mut browser = Cdp::new(Ws::connect(browser_ws_url)?, 1);
+    parts.connect_ms = started.elapsed().as_millis();
+    let started = Instant::now();
     let context = browser.call("Target.createBrowserContext", json!({}))?;
+    parts.context_ms = started.elapsed().as_millis();
     let context_id = context["browserContextId"].as_str().ok_or_else(|| Refusal::PageFailed {
         detail: "prewarm returned no browserContextId".into(),
     })?.to_string();
+    let started = Instant::now();
     let target = browser.call(
         "Target.createTarget",
         json!({ "url": url, "browserContextId": context_id }),
     )?;
+    parts.target_ms = started.elapsed().as_millis();
     let target_id = target["targetId"].as_str().ok_or_else(|| Refusal::PageFailed {
         detail: "prewarm returned no targetId".into(),
     })?.to_string();
@@ -884,13 +941,20 @@ fn prewarm_warm_page(browser_ws_url: &str, url: &str, viewport: [u32; 2]) -> Out
         .ok_or_else(|| Refusal::PageFailed { detail: format!("{browser_ws_url} is not a ws:// target") })?;
     let page_ws_url = format!("ws://{authority}/devtools/page/{target_id}");
     let result = (|| -> Outcome<()> {
+        let started = Instant::now();
         let mut cdp = Cdp::new(Ws::connect(&page_ws_url)?, 1);
+        parts.page_connect_ms = started.elapsed().as_millis();
+        let started = Instant::now();
         cdp.call("Page.enable", json!({}))?;
         cdp.call("Runtime.enable", json!({}))?;
+        parts.enable_ms = started.elapsed().as_millis();
+        let started = Instant::now();
         cdp.call(
             "Emulation.setDeviceMetricsOverride",
             json!({ "width": viewport[0], "height": viewport[1], "deviceScaleFactor": 1, "mobile": false }),
         )?;
+        parts.metrics_ms = started.elapsed().as_millis();
+        let started = Instant::now();
         let deadline = Instant::now() + Duration::from_secs(20);
         loop {
             let ready = cdp.call(
@@ -898,6 +962,7 @@ fn prewarm_warm_page(browser_ws_url: &str, url: &str, viewport: [u32; 2]) -> Out
                 json!({ "expression": "!!(window.__cua && window.__cua.painted)", "returnByValue": true }),
             )?;
             if ready["result"]["value"].as_bool() == Some(true) {
+                parts.paint_wait_ms = started.elapsed().as_millis();
                 return Ok(());
             }
             if Instant::now() >= deadline {
@@ -906,9 +971,14 @@ fn prewarm_warm_page(browser_ws_url: &str, url: &str, viewport: [u32; 2]) -> Out
             std::thread::sleep(Duration::from_millis(10));
         }
     })();
+    let started = Instant::now();
     let _ = browser.call("Target.closeTarget", json!({ "targetId": target_id }));
+    parts.close_target_ms = started.elapsed().as_millis();
+    let started = Instant::now();
     let _ = browser.call("Target.disposeBrowserContext", json!({ "browserContextId": context_id }));
-    result
+    parts.dispose_context_ms = started.elapsed().as_millis();
+    result?;
+    Ok(parts)
 }
 
 /// The named warm route: one managed browser process across acts, one fresh browser context per act.
@@ -1046,9 +1116,10 @@ fn run_warm(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRece
         detail: format!("warm browser port {port} stopped answering before the act"),
     })?;
     let mut prewarm_ms = 0_u128;
+    let mut prewarm_parts = PrewarmParts::default();
     if !browser_reused {
         let prewarm_started = Instant::now();
-        prewarm_warm_page(&browser_ws_url, &url, plan.viewport)?;
+        prewarm_parts = prewarm_warm_page(&browser_ws_url, &url, plan.viewport)?;
         prewarm_ms = prewarm_started.elapsed().as_millis();
     }
     let browser_ws = Ws::connect(&browser_ws_url)?;
@@ -1071,7 +1142,7 @@ fn run_warm(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRece
     let page_ws_url = format!("ws://{authority}/devtools/page/{target_id}");
 
     let hook = Hook::start();
-    let entry = SessionEntry { ws_url: page_ws_url, launch_prefix_ms: target_ms, target_ms, navigate: true, close_browser: false };
+    let entry = SessionEntry { ws_url: page_ws_url, launch_prefix_ms: target_ms, target_ms, navigate: true, close_browser: false, context_probe: None };
     let session_result = session(&profile, &url, plan, gate, browser_pid, &hook, root, Some(entry));
     let teardown_started = Instant::now();
     let windows_before_kill = browser_windows(browser_pid);
@@ -1107,6 +1178,7 @@ fn run_warm(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRece
     receipt.browser_context_id = context_id;
     receipt.browser_processes = browser_root_count(browser_pid);
     receipt.prewarm_ms = prewarm_ms;
+    receipt.prewarm_parts = prewarm_parts;
     receipt.phases.wait_ms = wait_ms;
     receipt.phases.close_ms += teardown_started.elapsed().as_millis();
     receipt.close_parts.kill_ms = 0;
@@ -1155,6 +1227,27 @@ struct SessionEntry {
     target_ms: u128,
     navigate: bool,
     close_browser: bool,
+    context_probe: Option<Value>,
+}
+
+/// Read the fresh context's own storage and location before a fixture loads.
+fn context_probe_value(cdp: &mut Cdp) -> Outcome<Value> {
+    let value = cdp.call(
+        "Runtime.evaluate",
+        json!({
+            "expression": "(() => { let cookie = ''; let local = 0; let session = 0; let name = ''; let href = ''; try { cookie = document.cookie || ''; } catch (_) {} try { local = localStorage.length; } catch (_) {} try { session = sessionStorage.length; } catch (_) {} try { name = window.name || ''; } catch (_) {} try { href = location.href || ''; } catch (_) {} return { cookie, local, session, name, href }; })()",
+            "returnByValue": true, "awaitPromise": false
+        }),
+    )?;
+    Ok(value["result"]["value"].clone())
+}
+
+fn context_probe_isolated(value: &Value) -> bool {
+    value["cookie"].as_str() == Some("")
+        && value["local"].as_u64() == Some(0)
+        && value["session"].as_u64() == Some(0)
+        && value["name"].as_str() == Some("")
+        && value["href"].as_str().map(|href| href == "about:blank").unwrap_or(false)
 }
 
 /// Drive one page and collect the measurements the receipt carries.
@@ -1169,12 +1262,12 @@ fn session(
     entry: Option<SessionEntry>,
 ) -> Outcome<PageReceipt> {
     let target_started = Instant::now();
-    let (ws_url, target_ms, launch_prefix_ms, navigate, close_browser) = match entry {
-        Some(entry) => (entry.ws_url, entry.target_ms, entry.launch_prefix_ms, entry.navigate, entry.close_browser),
+    let (ws_url, target_ms, launch_prefix_ms, navigate, close_browser, entry_context_probe) = match entry {
+        Some(entry) => (entry.ws_url, entry.target_ms, entry.launch_prefix_ms, entry.navigate, entry.close_browser, entry.context_probe),
         None => {
             let ws_url = wait_for_target(profile)?;
             let target_ms = target_started.elapsed().as_millis();
-            (ws_url, target_ms, target_ms, false, true)
+            (ws_url, target_ms, target_ms, false, true, None)
         }
     };
     let ws_started = Instant::now();
@@ -1191,21 +1284,12 @@ fn session(
     // A warm act gets a brand new browser context and a blank page. Check the blank page before the fixture
     // loads so the receipt shows that no page, cookie or storage from the last act reached this one.
     let mut context_probe = Value::Null;
-    let context_isolated = if navigate {
-        let value = cdp.call(
-            "Runtime.evaluate",
-            json!({
-                "expression": "(() => { let cookie = ''; let local = 0; let session = 0; let name = ''; let href = ''; try { cookie = document.cookie || ''; } catch (_) {} try { local = localStorage.length; } catch (_) {} try { session = sessionStorage.length; } catch (_) {} try { name = window.name || ''; } catch (_) {} try { href = location.href || ''; } catch (_) {} return { cookie, local, session, name, href }; })()",
-                "returnByValue": true, "awaitPromise": false
-            }),
-        )?;
-        context_probe = value["result"]["value"].clone();
-        let value = &context_probe;
-        value["cookie"].as_str() == Some("")
-            && value["local"].as_u64() == Some(0)
-            && value["session"].as_u64() == Some(0)
-            && value["name"].as_str() == Some("")
-            && value["href"].as_str().map(|href| href == "about:blank").unwrap_or(false)
+    let context_isolated = if let Some(probe) = entry_context_probe {
+        context_probe = probe;
+        context_probe_isolated(&context_probe)
+    } else if navigate {
+        context_probe = context_probe_value(&mut cdp)?;
+        context_probe_isolated(&context_probe)
     } else {
         true
     };
@@ -1529,6 +1613,7 @@ fn session(
         browser_context_id: String::new(),
         browser_processes: browser_root_count(browser_pid),
         prewarm_ms: 0,
+        prewarm_parts: PrewarmParts::default(),
         load: empty_load(),
         halo: halo_receipt,
         hook: hook_delta,
