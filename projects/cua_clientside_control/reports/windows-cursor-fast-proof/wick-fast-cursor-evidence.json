@@ -1,0 +1,550 @@
+{
+  "schema": "wick.fast-cursor-evidence/1",
+  "title": "Wick fast cursor branch: latency split, new sample time, motion before/after, fresh capture",
+  "ran_at": "2026-12-28T21:41:18.718Z",
+  "finished_at": "2026-12-28T21:42:10.657Z",
+  "branch": "wick/skydive-fast-cursor",
+  "head_before_commit": "7afb5ec9",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "contract": "revision 1.2, blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81, @civilians",
+  "working_project": "projects/cua_clientside_control",
+  "files": {
+    "annotated_capture": "reports/windows-cursor-fast-proof/wick-fast-cursor-proof.annotated.png",
+    "evidence": "reports/windows-cursor-fast-proof/wick-fast-cursor-evidence.json",
+    "report": "reports/windows-cursor-fast-proof/report.json",
+    "fast_surface_copy": "tools/skydive-fast/surface.mjs",
+    "fast_client_copy": "tools/skydive-fast/client.mjs",
+    "blake3_reused": "tools/skydive-fast/blake3.mjs (copied from projects/basement-chat/bridge/blake3.mjs)",
+    "annotate_script_copied": "tools/skydive-fast/annotate_capture.ps1"
+  },
+  "kept_apart_from_sable": {
+    "rule": "Sable default tools/skydive/surface.mjs and client.mjs in the root checkout are untouched; her defaults remain ports 8942/8943, logs/stream, glide 900 ms, 500 ms poll, no movement transition.",
+    "how": "Wick fast copy lives under projects/cua_clientside_control/tools/skydive-fast/ and defaults to ports 8952/8953, logs/stream-fast, its own pid/life/page files. The before run used Sable surface at 8942/8943 unchanged. The after run used the fast copy at 8952/8953. They can run side by side without reading each other."
+  },
+  "latency_split": {
+    "old_one_cursor_move_ms": {
+      "measured_prior_median_roundtrip_ms": 1673,
+      "measured_this_run_before_median_ms": 1500.57,
+      "measured_this_run_before_moves_ms": [
+        1775.98,
+        1457.7,
+        1459.92,
+        1500.57,
+        3066.65
+      ],
+      "parts_measured_separately": {
+        "driver CLI process start (cua-driver call get_screen_size, spawnSync)": {
+          "median_ms": 494.497,
+          "source": "cert7-latency-parts.json"
+        },
+        "driver move_cursor glide block (glide_duration_ms 900; over persistent MCP)": {
+          "ms_samples": [
+            909.505,
+            915.674,
+            913.809,
+            911.283
+          ],
+          "note": "move_cursor returns only after the glide; glide 900 took about 911 ms plus the process start"
+        },
+        "node client process start (node -e 0)": {
+          "median_ms": 46.182,
+          "source": "cert7-latency-parts.json"
+        },
+        "TLS handshake on a fresh connection": {
+          "median_ms": 5.434,
+          "source": "cert7-tls-glide-detail.json"
+        },
+        "door BLAKE3 hash spawn, server signedFrame": {
+          "standalone_median_ms": 11.696,
+          "in_surface_sign_ms_samples": [
+            84.86,
+            88.31,
+            89.77,
+            91.63,
+            82.02,
+            87.26,
+            87.89
+          ],
+          "source": "cert7-latency-parts.json and fast-surface SKYDIVE_FAST_DEBUG run"
+        },
+        "door BLAKE3 hash spawn, client verifyFrame": {
+          "standalone_median_ms": 11.696,
+          "in_client_verify_ms_samples": [
+            26.162
+          ],
+          "source": "cert7-latency-parts.json and client stream run"
+        },
+        "file append two rows": {
+          "median_ms": 0.307,
+          "source": "cert7-latency-parts.json"
+        },
+        "atomic page write": {
+          "median_ms": 0.503,
+          "source": "cert7-latency-parts.json"
+        },
+        "smoothing math per sample": {
+          "median_ms": 0,
+          "note": "negligible"
+        }
+      },
+      "reading": "The old cost is two per-call process starts and a glide wait: driver CLI process about 0.49 s plus move_cursor glide 900 ms is about 1.4 s of the 1.67 s. Node start 46 ms, two door hash spawns about 12 ms standalone (about 85 ms and 26 ms inside the surface and client), TLS 5.4 ms and file work under 1 ms make up most of the rest; the small remainder is node script load, JSON framing and socket handling."
+    },
+    "new_fast_surface": {
+      "what_changed": [
+        "One persistent cua-driver mcp child replaces one cua-driver call process per tool call.",
+        "cursor glide_duration_ms is 20 ms instead of 900 ms (SKYDIVE_GLIDE_MS default in the fast copy only).",
+        "BLAKE3 is computed in process with the family pure-JS bridge (projects/basement-chat/bridge/blake3.mjs copied to tools/skydive-fast/blake3.mjs), removing the door spawn per frame.",
+        "The client stream mode keeps one TLS connection open and pays node start and TLS handshake once per run, not per sample."
+      ],
+      "driver_mcp_persistent_samples": {
+        "get_screen_size_ms": 7.201,
+        "move_glide20_from_tls_probe": [
+          46.773
+        ]
+      },
+      "tls_reused_roundtrip_median_ms": 0.177,
+      "tls_handshake_median_ms": 5.434,
+      "node_process_start_median_ms": 46.182,
+      "in_process_blake3_ms_per_call": 0.0146,
+      "dual_ed25519_sign_only_ms_per_call": 0.064,
+      "blake3_matches_door": {
+        "vectors": {
+          "empty": "af1349b9f5f9a1a6a0404dea36dcc9499bcb25c9adc112b7cc9a93cae41f3262",
+          "abc": "6437b3ac38465133ffb63b75273a8db548c558465d79db03fd359c6cd5bd9d85"
+        },
+        "door_compare": "5/5 bodies matched",
+        "run_frame_cross_check": {
+          "frame_digest": "blake3:56541e59545e66bff01d123108fe1d2b021f1c2bfdc3918e1b3cfd78a0968f9a",
+          "js_in_process": "blake3:56541e59545e66bff01d123108fe1d2b021f1c2bfdc3918e1b3cfd78a0968f9a",
+          "door_hash": "blake3:56541e59545e66bff01d123108fe1d2b021f1c2bfdc3918e1b3cfd78a0968f9a",
+          "js_matches_frame": true,
+          "door_matches_frame": true,
+          "body_bytes": 4205
+        }
+      },
+      "file_work_median_ms": 0.307
+    }
+  },
+  "sample_timings": {
+    "smoothing_method": "sample-weighted-average-with-decay",
+    "decay": 0.6,
+    "history_stored": false,
+    "formula": "sum_new = sum_old * decay + sample; weight_new = weight_old * decay + 1; smoothed = sum_new / weight_new",
+    "samples_counted": 11,
+    "samples_detail": "cursor_start at 900,520 plus 10 cursor_move samples ending at 960,550",
+    "total_weight": 2.49093,
+    "weighted_average_final_computed": {
+      "x": 951.24,
+      "y": 545.62
+    },
+    "weighted_average_final_surface": {
+      "x": 951.24,
+      "y": 545.62
+    },
+    "weighted_average_matches_surface": true,
+    "stream_per_sample_roundtrip_ms": [
+      39.167,
+      40.57,
+      54.421,
+      40.835,
+      38.778,
+      37.27,
+      40.764,
+      42.717,
+      39.47,
+      39.79
+    ],
+    "stream_per_sample_stats_ms": {
+      "count": 10,
+      "min": 37.27,
+      "median": 39.79,
+      "mean": 41.378,
+      "p95": 42.717,
+      "max": 54.421
+    },
+    "stream_wait_for_reply_ms": [
+      37.848,
+      39.436,
+      53.44,
+      39.27,
+      38.154,
+      36.629,
+      39.983,
+      42.033,
+      38.846,
+      39.222
+    ],
+    "stream_verify_ms": [
+      1.051,
+      0.984,
+      0.882,
+      1.479,
+      0.532,
+      0.548,
+      0.686,
+      0.599,
+      0.532,
+      0.496
+    ],
+    "server_sample_interval_ms_reported_by_surface": [
+      195,
+      95,
+      125,
+      78,
+      97,
+      95,
+      113,
+      98,
+      105,
+      94
+    ],
+    "server_sample_interval_stats_ms": {
+      "count": 10,
+      "min": 78,
+      "median": 97,
+      "mean": 109.5,
+      "p95": 125,
+      "max": 195
+    },
+    "server_event_timestamps": [
+      "2026-12-28T21:42:03.477Z",
+      "2026-12-28T21:42:03.573Z",
+      "2026-12-28T21:42:03.698Z",
+      "2026-12-28T21:42:03.777Z",
+      "2026-12-28T21:42:03.872Z",
+      "2026-12-28T21:42:03.968Z",
+      "2026-12-28T21:42:04.081Z",
+      "2026-12-28T21:42:04.178Z",
+      "2026-12-28T21:42:04.284Z",
+      "2026-12-28T21:42:04.378Z"
+    ],
+    "server_event_spacing_ms": [
+      96,
+      125,
+      79,
+      95,
+      96,
+      113,
+      97,
+      106,
+      94
+    ],
+    "server_event_spacing_stats_ms": {
+      "count": 9,
+      "min": 79,
+      "median": 96,
+      "mean": 100.111,
+      "p95": 113,
+      "max": 125
+    },
+    "planned_spacing_ms": 100,
+    "actual_spacing_note": "Ten moves were sent on a 100 ms plan; the measured surface sample spacing was 78 to 125 ms, median 96 ms. The first gap includes the 40 ms settle after cursor_start.",
+    "oneshot_cli_cursor_move_ms": [
+      107.97,
+      111.97,
+      110.21,
+      110.21,
+      107.63
+    ],
+    "oneshot_cli_stats_ms": {
+      "count": 5,
+      "min": 107.63,
+      "median": 110.21,
+      "mean": 109.598,
+      "p95": 110.21,
+      "max": 111.97
+    },
+    "oneshot_note": "One-shot node client call: node start 46 ms + fresh TLS 5.4 ms + fast move ~40 ms + rest. Median 110.21 ms. Stream per-sample median is 39.79 ms.",
+    "other_fast_calls_ms": {
+      "cursor_start": 83.728,
+      "bubble_show": 3.279,
+      "turn_read": 6.789,
+      "lark_cursor_start": 69.79,
+      "lark_bubble_read": 1.995,
+      "surface_stop": 1.255,
+      "turn_publish": 836.09
+    }
+  },
+  "motion": {
+    "choice": "CSS linear left/top transition matched to the measured sample spacing (first option), with stable cursor DOM nodes and a 50 ms state poll.",
+    "why": "The measured sample spacing was 78 to 125 ms (median 96 ms), so the page sets transition duration to 0.95 x each cursor sample_ms (clamped 40 to 1000 ms) and keeps element identity so the transition runs continuously. The server reports sample_ms per cursor without storing point history. The client-interpolation option was not needed.",
+    "before_sable_default": {
+      "source": "Sable tools/skydive/surface.mjs unchanged, ports 8942/8943, logs/stream-before; 2.2 s idle gaps between old moves so the 500 ms page poll could answer",
+      "page_poll_ms": 500,
+      "page_cursor_transition": false,
+      "moves_ms": [
+        1775.98,
+        1457.7,
+        1459.92,
+        1500.57,
+        3066.65
+      ],
+      "frames": {
+        "frames_with_cursor": 1000,
+        "span_ms": 16649.3,
+        "effective_fps": 60.1,
+        "position_change_frames": 4,
+        "change_ratio_of_frames": 0.004,
+        "frame_interval_ms": {
+          "count": 999,
+          "min": 16.5,
+          "p50": 16.7,
+          "median": 16.7,
+          "mean": 16.666,
+          "p95": 16.8,
+          "max": 16.8
+        },
+        "gap_between_changes_ms": {
+          "count": 3,
+          "min": 3666.5,
+          "p50": 3716.6,
+          "median": 3716.6,
+          "mean": 4216.5,
+          "p95": 3716.6,
+          "max": 5266.4
+        },
+        "step_px": {
+          "count": 4,
+          "min": 3.424,
+          "p50": 3.774,
+          "median": 3.774,
+          "mean": 3.878,
+          "p95": 4.053,
+          "max": 4.262
+        },
+        "max_step_px": 4.262,
+        "jump_frames_over_2px": 4,
+        "jump_frames_over_5px": 0,
+        "total_path_px": 15.51,
+        "transitions_seen_ms": [],
+        "sample_ms_seen": [],
+        "computed_transition_s_seen": [
+          0
+        ]
+      },
+      "raw_frames_file_local": "probes/T-BUFFY-0045/evidence/cert7-frames-before.json"
+    },
+    "before_sable_default_back_to_back": {
+      "file": "probes/T-BUFFY-0045/evidence/cert7-frames-before-blocked.json",
+      "frames_with_cursor": 43,
+      "span_ms": 699.9,
+      "unique_positions_seen": 1,
+      "note": "Sable default surface, five back-to-back cursor_move calls: the page showed the cursor with only the final position and no movement frames, because each old move blocks the surface event loop for its driver spawnSync and glide while /state cannot answer."
+    },
+    "after_fast_copy": {
+      "source": "Wick tools/skydive-fast/surface.mjs, ports 8952/8953, logs/stream-fast; 10 moves on a 100 ms plan",
+      "page_poll_ms": 50,
+      "page_cursor_transition": "CSS left/top linear, duration 0.95 x measured sample_ms per cursor",
+      "frames": {
+        "frames_with_cursor": 118,
+        "span_ms": 1949.8,
+        "effective_fps": 60.5,
+        "position_change_frames": 59,
+        "change_ratio_of_frames": 0.5,
+        "frame_interval_ms": {
+          "count": 117,
+          "min": 16.6,
+          "p50": 16.7,
+          "median": 16.7,
+          "mean": 16.665,
+          "p95": 16.7,
+          "max": 16.8
+        },
+        "gap_between_changes_ms": {
+          "count": 58,
+          "min": 16.6,
+          "p50": 16.7,
+          "median": 16.7,
+          "mean": 16.953,
+          "p95": 16.8,
+          "max": 33.3
+        },
+        "step_px": {
+          "count": 59,
+          "min": 0.125,
+          "p50": 0.385,
+          "median": 0.385,
+          "mean": 0.355,
+          "p95": 0.524,
+          "max": 0.525
+        },
+        "max_step_px": 0.525,
+        "jump_frames_over_2px": 0,
+        "jump_frames_over_5px": 0,
+        "total_path_px": 20.92,
+        "transitions_seen_ms": [
+          "120",
+          "185",
+          "90",
+          "119",
+          "74",
+          "92",
+          "107",
+          "93",
+          "100",
+          "89"
+        ],
+        "sample_ms_seen": [
+          "",
+          "195",
+          "95",
+          "125",
+          "78",
+          "97",
+          "113",
+          "98",
+          "105",
+          "94"
+        ],
+        "computed_transition_s_seen": [
+          0.12,
+          0.185,
+          0.09,
+          0.119,
+          0.074,
+          0.092,
+          0.107,
+          0.093,
+          0.1,
+          0.089
+        ]
+      },
+      "raw_frames_file_local": "probes/T-BUFFY-0045/evidence/cert7-frames-after.json",
+      "measured_under_headless": "Microsoft Edge (Chromium) headless opened the live surface page through a measurement-only HTTP relay; the real page script ran unchanged and requestAnimationFrame recorded cursor rect positions at about 60 fps."
+    },
+    "comparison": {
+      "change_gap_median_ms": {
+        "before": 3716.6,
+        "after": 16.7
+      },
+      "max_step_px": {
+        "before": 4.262,
+        "after": 0.525
+      },
+      "step_median_px": {
+        "before": 3.774,
+        "after": 0.385
+      },
+      "jump_frames_over_2px": {
+        "before": 4,
+        "after": 0
+      },
+      "position_change_frames": {
+        "before": 4,
+        "after": 59
+      }
+    }
+  },
+  "capture": {
+    "turn": "wick-fast-cursor-proof",
+    "agent": "Wick",
+    "annotated_capture_sha256": "8c0173135237882991923be0223bdd8ffa0428e12d5a173559af61798cf0948e",
+    "annotated_matches_record": true,
+    "annotated_matches_turn_read": true,
+    "untouched_capture_sha256": "376531b019c5e47d78d1eca5c73b70c6b8f95882d9ea809b040e36a309e3b142",
+    "untouched_matches_record": true,
+    "turn_publish_held": true,
+    "turn_publish_verified": true,
+    "turn_read_verified": true,
+    "what_i_saw": "I viewed the annotated PNG directly: a pink cursor point at 960,550 on the desktop, the bold light-pink name Wick just below and to the right of the point, and the white bubble with the readable text \"Wick here. Fast cursor online on Windows.\" above the point."
+  },
+  "bubble_and_reader": {
+    "bubble_text": "Wick here. Fast cursor online on Windows.",
+    "bubble_id": "wick-1798494125789-1",
+    "bubble_ttl_seconds": 300,
+    "test_reader": "Lark, short-lived cursor session used only as a test reader; not Lark acting.",
+    "lark_read_count": 1,
+    "lark_read_text": "Wick here. Fast cursor online on Windows.",
+    "wick_owner_read_by": [
+      {
+        "agent": "Lark",
+        "at": "2026-12-28T21:42:07.372Z"
+      },
+      {
+        "agent": "Wick",
+        "at": "2026-12-28T21:42:07.375Z"
+      }
+    ],
+    "lark_stream_events": [
+      "connected",
+      "bubble_read"
+    ]
+  },
+  "page_state": {
+    "state_motion": {
+      "poll_ms": 50,
+      "transition": "css-left-top-linear-duration-matched-to-measured-sample-spacing",
+      "default_transition_ms": 120,
+      "history_stored": false
+    },
+    "state_cursor_at_capture": {
+      "agent": "Wick",
+      "raw": {
+        "x": 960,
+        "y": 550
+      },
+      "smoothed": {
+        "x": 951.24,
+        "y": 545.62
+      },
+      "sample_ms": 94,
+      "left_pct": 49.544,
+      "top_pct": 50.52
+    },
+    "html_bytes": 9917,
+    "label_and_bubble_classes": {
+      "label": true,
+      "bubble": true,
+      "wick_label": true
+    }
+  },
+  "stop": {
+    "fast_surface": {
+      "ok": true,
+      "ms": 1.255,
+      "wall_ms": 1.87,
+      "held": true,
+      "stopping": true,
+      "reason": "surface-stop",
+      "stopped_by": "Wick",
+      "frame_digest": "blake3:f361295f2ca86dd9bcfd9c2d3787034c01e51b658c000bf9f2006a5706e007f1",
+      "reply_at": "2026-12-28T21:42:07.819Z"
+    },
+    "shutdown_row": {
+      "schema": "openlock.skydive-life/1",
+      "at": "2026-12-28T21:42:08.007Z",
+      "action": "shutdown",
+      "pid": 20868,
+      "reason": "surface-stop",
+      "stopped_by": "Wick",
+      "connected": [],
+      "idle_stop_seconds": 30,
+      "quiet_stop_seconds": 120
+    },
+    "pid_file_absent": true,
+    "oneshot_cleanup_shutdown_row": {
+      "schema": "openlock.skydive-life/1",
+      "at": "2026-12-28T21:42:10.136Z",
+      "action": "shutdown",
+      "pid": 16912,
+      "reason": "surface-stop",
+      "stopped_by": "Wick",
+      "connected": [],
+      "idle_stop_seconds": 30,
+      "quiet_stop_seconds": 120
+    }
+  },
+  "rule_of_three": {
+    "third_same_shape_fix": false,
+    "note": "This is the first latency refactor of the skydive surface (driver transport, glide and per-frame hash). Not a third occurrence of one shape, so no broader refactor was triggered. Existing code was reused instead of written: the family pure-JS BLAKE3 from basement-chat bridge and cua-driver own mcp transport."
+  },
+  "limits": [
+    "Frame timings were measured in headless Microsoft Edge (Chromium) at about 60 fps through a measurement-only HTTP relay in front of the live HTTPS surface page; the live page script and state responses were unchanged.",
+    "The before page-motion run put 2.2 s idle gaps between old moves so the old page poll could answer; a back-to-back old run is recorded separately as blocked page evidence.",
+    "The first after sample spacing was 195 ms because the first move came 40 ms plus plan offset after cursor_start; later spacings were 78 to 125 ms. The page clamps transition duration to 1000 ms and uses 0.95 x spacing.",
+    "Lark was used only as a short-lived test reader.",
+    "No Debian file was changed and no service was started on Debian.",
+    "Runtime logs under projects/cua_clientside_control/logs/stream-fast, logs/stream-before and logs/edge-profile-* are untracked and left in place.",
+    "No Rust build was needed; no paid work and no CI were used."
+  ]
+}
