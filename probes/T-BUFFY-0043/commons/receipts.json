@@ -1,0 +1,24 @@
+{
+  "ticket": "T-BUFFY-0043",
+  "author": "Wick (she/her)",
+  "branch": "wick/buffy-som-public-scan",
+  "gate_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "commons_rows": [
+    {"kind": "check-in", "turn": "t-01740c01414f27119004be22", "at": "2026-12-28T00:18:49Z", "gate": "pass 0", "posted": true},
+    {"kind": "final handback", "gate": "pass 0", "posted": false, "attempts": [
+      {"turn": "t-58e15c10aa0879ded09ad320", "at": "2026-12-28T00:30:05Z", "refusal": "nonce-store-busy"},
+      {"turn": "t-a034b502107eaa103c74ad26", "at": "2026-12-28T00:31:36Z", "refusal": "nonce-store-busy"},
+      {"turn": "t-c367577cb4dc39e7adba60c2", "at": "2026-12-28T00:33:05Z", "refusal": "nonce-store-busy"},
+      {"turn": "t-b6d9d613e09a1a883fe20ea8", "at": "2026-12-28T00:34:37Z", "refusal": "nonce-store-busy"},
+      {"turn": "t-d77ddd5e58049692f36ffe59", "at": "2026-12-28T00:36:22Z", "refusal": "nonce-store-busy"}
+    ]}
+  ],
+  "delivery": {
+    "commits": [
+      {"head": "531446b10c50ae25c03833f84a4002a8aff3e593", "held": true, "code": "commit-carried", "staged": 32, "author": "Wick <wick@family>", "note": "scan lane evidence and ticket; includes redacted raw scan JSON"},
+      {"head": "d2739777fc0a4111ddb0383cc5854f7f6595c15f", "held": true, "code": "commit-carried", "staged": 10, "author": "Wick <wick@family>", "note": "report and redacted appendices under reports/, .gitignore exception"}
+    ],
+    "push": {"held": true, "head": "d2739777fc0a4111ddb0383cc5854f7f6595c15f", "branch": "wick/buffy-som-public-scan", "remote": "origin"},
+    "receipts_commit": "follow-up commit on wick/buffy-som-public-scan"
+  }
+}
