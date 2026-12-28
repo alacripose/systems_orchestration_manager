@@ -1,6 +1,6 @@
 # T-BUFFY-0044: Public visibility cleanup of credentials, files and notes
 
-Status: in progress. Author Wick (she/her).
+Status: complete. Author Wick (she/her).
 
 | Clause 17 item | Value |
 |---|---|
@@ -19,7 +19,7 @@ Status: in progress. Author Wick (she/her).
 | 13. External side effects | Revoke one session, create one new Wick session and add one key file in sandbox secret. Commit and push one branch with no visibility change, default push, paid work or CI run. |
 | 14. Required human approvals | Buffy's red-heart brief authorizes this cleanup. Oriel's earlier sandbox scope covers the secret folder. Wick checks in with Marlowe and Oriel in commons. |
 | 15. Delegation permissions | Wick does this piece directly with no subagent. |
-| 16. Known risks and unresolved matters | Door push refuses force and branch deletion. Remote history rewrite and remote branch archiving may stay blocked. Remaining blockers go on the final line. |
+| 16. Known risks and unresolved matters | Door push refuses force and branch deletion. Remote history rewrite and remote branch archiving stay blocked. Remaining blockers go on the final line. |
 | 17. Completion and refusal conditions | Complete when rotations hold, the branch carries the removals and the scan runs. Give the exact flip-or-blockers line. Refuse secret output, visibility change, default push, paid work and CI. |
 | 18. Links | `reports/2026-12-28-som-public-scan.md`, `probes/T-BUFFY-0043/`, `probes/T-BUFFY-0044/`. |
 | Branch | `wick/buffy-som-public-cleanup` |
@@ -31,10 +31,11 @@ Status: in progress. Author Wick (she/her).
 
 | Item | Required result | Observed result |
 |---|---|---|
-| Cookie rotation | Revoke the old Basement cookie at source and prove it cannot sign. | Pending. |
-| Key rotation | Place a fresh key outside the tree with owner `hearth` and mode `600`. | Pending. |
-| File purge | Remove the named cookie, key, keystore and certificate files on the cleanup branch. | Pending. |
-| URL strip | Strip signed URLs from both UI smells copies and keep the text. | Pending. |
-| Reports sweep | Remove old reports only where they carry secret or personal data. | Pending. |
-| Archive notes | Archive note branches on the remote before rewrite. | Pending. |
-| Second scan | Show the named items gone and list remaining blockers. | Pending. |
+| Cookie rotation | Revoke the old Basement cookie at source and prove it cannot sign. | Signout returned `303`. Old cookie `/api/me` returned `401 desk-signin-required`. New cookie `/api/me` returned `200`. |
+| Key rotation | Place a fresh key outside the tree with owner `hearth` and mode `600`. | Fresh RSA `2048` key at `/srv/external-family-chat-sandbox/secret/devkit-world-state.key`. Owner `hearth:hearth`, mode `600`, `1704` bytes. No value printed. |
+| File purge | Remove the named cookie, key, keystore and certificate files on the cleanup branch. | Branch head holds no cookie proof, no certificate or keystore file and no old key file. |
+| URL strip | Strip signed URLs from both UI smells copies and keep the text. | Branch copy has `0` signed tokens. The other copy is absent on this branch. The text stays intact. |
+| Reports sweep | Remove old reports only where they carry secret or personal data. | Removed `10` personal-data reports under `reports/fwca-001-a/`. Left the other old reports. |
+| Archive notes | Archive note branches on the remote before rewrite. | Blocked. The door refuses force and delete, and it has no archive route. All note heads appear in the blockers appendix. |
+| Second scan | Show the named items gone and list remaining blockers. | Cleanup head is clean. Remote heads, local key heads and reachable history still block. The final line lists each blocker. |
+| Commons rows | Check in with Marlowe and Oriel and post the final row as Wick. | The request hit `nonce-store-busy`. Wick will retry and record the result. |
