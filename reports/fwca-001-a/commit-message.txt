@@ -1,6 +1,0 @@
-Start FWCA-001-A from the existing instruments, with measured refusals
-
-Ran the kit selftest and audit over stdio and the signed stream, the three stage probes, and the office and family ratchets. Restored the missing pinned devkit from its own source and recorded each refusal at its source line. Added a measured per-root inventory and coverage with explicit statuses, and removed the harness-chosen civilian name so a row carries only the state the bearer declares.
-
-🤖 Generated with Codebuff
-Co-Authored-By: Codebuff <noreply@codebuff.com>

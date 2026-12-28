@@ -1,6 +1,0 @@
-State line states the row it read, not an unknown session
-
-The pane's "state unknown" came from a 150 s age rule applied to one orphaned running row (last change 23:48:02Z, attempts 3), while the DeepSeek session answered real turns. The label now names the open call or the last row change, the open call is matched to its turn, and the existing browser probe has a state mode that fails on the old word. Raw rows and page reads are in reports/fwca-001-a/STATE-LABEL.md and state-*.json.
-
-🤖 Generated with Codebuff
-Co-Authored-By: Codebuff <noreply@codebuff.com>

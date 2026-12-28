@@ -1,0 +1,13 @@
+{
+  "bytes": 671,
+  "digest": "blake3:561e0e3d5a8d1fd776fdf4be08db2f63b8a92c434fb031797d01beb30ef2e2d1",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\reports\\fwca-001-a\\debian-kit-reproduce.txt",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\reports\\fwca-001-a\\debian-kit-reproduce.txt|blake3:561e0e3d5a8d1fd776fdf4be08db2f63b8a92c434fb031797d01beb30ef2e2d1|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "95293f7b9edbf60464ef9b091f257e9406fb8879bf01a2689db7d49baee91166 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

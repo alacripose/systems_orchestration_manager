@@ -1,0 +1,13 @@
+{
+  "bytes": 11452,
+  "digest": "blake3:47354fb2496afeca650ca0bc327c02650488731123f2edc526650352474021a0",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\reports\\fwca-001-a\\root-inventory.tsv",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\reports\\fwca-001-a\\root-inventory.tsv|blake3:47354fb2496afeca650ca0bc327c02650488731123f2edc526650352474021a0|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "7f6f6b6d8451b4a1660793916749083f7a1f69e9d9f13ee0ab1d06fc5905dbda signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
