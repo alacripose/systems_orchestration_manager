@@ -94,11 +94,26 @@ def shorten_sentence(module, sentence: str) -> list[str]:
     return out or [sentence]
 
 
+def shorten_copy(module, words: str) -> str:
+    max_words = module.MAX_UI_WORDS
+    max_chars = module.MAX_UI_CHARS
+    candidate = " ".join(words.split()[:max_words]).strip().rstrip(",;:").strip()
+    if len(candidate) > max_chars:
+        cut = candidate[:max_chars]
+        if " " in cut and len(candidate) > max_chars and candidate[max_chars:max_chars + 1] not in ("", " "):
+            cut = cut.rsplit(" ", 1)[0]
+        candidate = cut.rstrip(",;:. ").strip()
+    if candidate and not candidate.endswith((".", "!", "?")) and len(candidate) + 1 <= max_chars:
+        candidate += "."
+    return candidate
+
+
 def build_suggestion(module, words: str, findings: list[dict], is_copy: bool):
     rules = [finding["rule"] for finding in findings]
     has_paragraph_budget = any(rule.startswith("paragraph-budget") for rule in rules)
     has_sentence_budget = any(rule.startswith("sentence-budget") for rule in rules)
-    if not has_paragraph_budget and not has_sentence_budget:
+    has_copy_budget = any(rule.startswith("ui-budget") for rule in rules)
+    if not has_paragraph_budget and not has_sentence_budget and not has_copy_budget:
         return None
     paragraphs = []
     for paragraph in split_paragraphs(words):
@@ -114,11 +129,12 @@ def build_suggestion(module, words: str, findings: list[dict], is_copy: bool):
         ]
         paragraphs.extend(groups)
     candidate = module.rewrite("\n\n".join(paragraphs))["after"]
+    if has_copy_budget:
+        candidate = shorten_copy(module, candidate)
     candidate_findings = check_draft(module, candidate, is_copy)
     return {
         "words": candidate,
-        "state": "pass" if not candidate_findings else "refused",
-        "findings": len(candidate_findings),
+        "findings": candidate_findings,
     }
 
 
@@ -193,7 +209,7 @@ def main(argv=None) -> int:
     }
     if suggestion:
         body["suggested_rewrite"] = suggestion["words"]
-        body["suggested_state"] = suggestion["state"]
+        body["suggested_state"] = "pass" if not suggestion["findings"] else "refused"
         body["suggested_findings"] = suggestion["findings"]
     else:
         body["suggestion"] = "Shorten or rephrase the flagged text, then run again."

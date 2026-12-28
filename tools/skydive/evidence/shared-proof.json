@@ -1,0 +1,116 @@
+{
+  "schema": "family.skydive-shared-proof/1",
+  "at": "2026-12-28T09:44:31.250Z",
+  "tool": "F:/Documents/systems_orchestration_manager/tools/skydive",
+  "openlock": {
+    "call": "node study/fpv/skydive/client.mjs call cursor_start {\"agent\":\"Sable\"}",
+    "entry": "openlock wrapper study/fpv/skydive/client.mjs",
+    "held": true,
+    "agent": "Sable",
+    "cursor": {
+      "x": 1700,
+      "y": 260
+    },
+    "stream": "logs/stream/agents/Sable.jsonl",
+    "life_start": {
+      "schema": "openlock.skydive-life/1",
+      "at": "2026-12-28T09:42:53.937Z",
+      "action": "start",
+      "pid": 8536,
+      "project": "openlock",
+      "host": "127.0.0.1",
+      "port": 8942,
+      "page_port": 8943,
+      "surface_host": "windows",
+      "restored_bubbles": 0,
+      "restored_capture": "door-fc2af6a9e91f",
+      "smooth_decay": 0.6,
+      "quiet_stop_seconds": 10,
+      "idle_stop_seconds": 5
+    },
+    "life_stop": {
+      "schema": "openlock.skydive-life/1",
+      "at": "2026-12-28T09:43:00.116Z",
+      "action": "shutdown",
+      "pid": 8536,
+      "reason": "surface-stop",
+      "stopped_by": "Sable",
+      "connected": [],
+      "idle_stop_seconds": 5,
+      "quiet_stop_seconds": 10
+    },
+    "pid_after_stop": "absent"
+  },
+  "ala_system": {
+    "call": "node F:/Documents/systems_orchestration_manager/tools/skydive/turn_publish.mjs --agent Sable --turn shared-proof-ala-system",
+    "entry": "office tools/skydive/turn_publish.mjs",
+    "held": true,
+    "turn": "shared-proof-ala-system",
+    "verified": true,
+    "capture_sha256_match": true,
+    "capture_sha256": "eb45169f96a2478d2bce054159f76259464b9397ded16fa75be46684342d76c1",
+    "reader_page": "logs/stream/latest-turn.html",
+    "record": {
+      "schema": "openlock.turn-record/1",
+      "stream": "family-screen",
+      "turn": "shared-proof-ala-system",
+      "at": "2026-12-28T09:43:26.281Z",
+      "session": "Sable",
+      "agent": "Sable",
+      "cursor": {
+        "x": 1700,
+        "y": 260,
+        "source": "resting"
+      },
+      "screen": {
+        "width": 1920,
+        "height": 1080,
+        "capture_width": 1920,
+        "capture_height": 1080
+      },
+      "capture": {
+        "file": "logs/stream/captures/shared-proof-ala-system.png",
+        "sha256": "eb45169f96a2478d2bce054159f76259464b9397ded16fa75be46684342d76c1",
+        "bytes": 1526386
+      },
+      "door": {
+        "head": "",
+        "ticket": ""
+      },
+      "producer": "tools/skydive/surface.mjs"
+    },
+    "life_start": {
+      "schema": "openlock.skydive-life/1",
+      "at": "2026-12-28T09:43:24.625Z",
+      "action": "start",
+      "pid": 17124,
+      "project": "ala-system",
+      "host": "127.0.0.1",
+      "port": 8942,
+      "page_port": 8943,
+      "surface_host": "windows",
+      "restored_bubbles": 0,
+      "restored_capture": null,
+      "smooth_decay": 0.6,
+      "quiet_stop_seconds": 120,
+      "idle_stop_seconds": 30
+    },
+    "life_stop": {
+      "schema": "openlock.skydive-life/1",
+      "at": "2026-12-28T09:43:26.666Z",
+      "action": "shutdown",
+      "pid": 17124,
+      "reason": "surface-stop",
+      "stopped_by": "Sable",
+      "connected": [],
+      "idle_stop_seconds": 30,
+      "quiet_stop_seconds": 120
+    },
+    "pid_after_stop": "absent",
+    "reader_page_check": {
+      "bytes": 2036960,
+      "has_data_uri": true,
+      "has_verified": true
+    }
+  }
+}
