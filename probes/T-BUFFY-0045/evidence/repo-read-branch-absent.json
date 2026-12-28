@@ -1,0 +1,14 @@
+{
+  "branch": "no-such-branch",
+  "detail": "no-such-branch is not a branch on the remote",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "repo-read-branch-absent",
+  "repo": "alacripose/orchestration-devkit",
+  "returned_bytes": 44,
+  "route": "repo-read",
+  "ticket": "T-BUFFY-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 44,
+  "truncated": false,
+  "url": "https://github.com/alacripose/orchestration-devkit.git"
+}
