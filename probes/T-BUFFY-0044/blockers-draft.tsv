@@ -1,0 +1,288 @@
+item	branch_or_path	detail
+basement-cookie-proof	origin/wick/buffy-external-chat-0039	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+basement-cookie-proof	origin/wick/buffy-hearth-0040	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+basement-cookie-proof	origin/wick/buffy-hearth-0041	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+basement-cookie-proof	origin/wick/buffy-hearth-0042	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+basement-cookie-proof	origin/wick/buffy-som-public-scan	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+keystore-and-certificates	remote heads	118 remote heads still carry probes/build certificate or keystore paths
+signed-image-urls	origin/emb/T-EMBER-0003-debian-write	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/T-EMBER-TURN-0001-collab-route	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/gate-0001	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/gate-0002	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/gate-0040	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/gate-0043	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/gate-0044	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/lifestream-restore	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/live-address	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/pr60-merge-record	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/prose-0003	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/prose-0004	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/prose-0014	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/ratholowmew-post	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/read-0007	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/relay-0001	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/relay-0002	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/relay-0003	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/relay-0004	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0011-rule-repair	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0013-paragraph-guard	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0014-rejected-files	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0015-mixed-splits	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0016-debian-mount	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0017-no-lowering	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0018-evidence-missing	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0018-number-unsourced	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0019-scope	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/t-ember-0020-ratholowmew-post	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/two-machine-notice	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/emb/two-machine-receipts	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/enrichment-civilian-features	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/family/pve-balance-mode	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/fbdh-002-desk-session-collab-origin	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/feat/tamsin-skill-inventory	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/feat/tamsin-skill-scope	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/fix/maren-office-program-table	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/fix/tamsin-ci-baseline-repair	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/fix/tamsin-door-civilian-identity	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/fix/tamsin-door-gaps	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/fix/tamsin-door-routes	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/fix/tamsin-hook-pin	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/fix/tamsin-roster-maren	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/fix/tamsin-scope-nonrepo	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/life/hesper	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/life/orla-office	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/life/ruan	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/life/ruan-door-faults	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/life/ruan-reward	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/life/wren	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/life/wren-0010	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/main	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/maren/blockout-gap	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/mira/blockout-renderer-record	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/nell/T-NELL-0001	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/nell/T-NELL-0001-inventory	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/nell/T-NELL-0002-pr-comment-route	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/orla/carrier-nell-sources	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/orla/t-nell-0001-window	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/answer-shape	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/blob-byte-route	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/bspt-sweep-mark-helper	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/capture-audit	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/close-loose-ends	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/contour-probes-round-1	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/cua-family-mcp-halo	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/dead-root-act	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/desk-ca-keyusage	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/door-commit-identity	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/door-cone-and-push	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/door-office-register	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/door-register-default	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/door-selftest-round-1	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/door-wall-routes	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/legacy-naming-round-1	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/legacy-naming-round-2	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/legacy-naming-round-3	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/marlowe-roster	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/marlowe-watch	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/office-closeout-record	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/office-page-cleanup-record	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/office-working-tree	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/prove-stream-across-machines	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/remove-declared-tree	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/run-cut-visible	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/settled-roots-report	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/status-register	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0047-clean-shell	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0048-issue-close	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0049-install-route	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0051-worktree-repo-selector	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0052-signed-remove	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0053-shared-write-cas	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0054-blood-toolchain	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0055-llvm-install	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0056-routes-fetch	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0057-llvm-install	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t-ruan-0063-0049-lineage-repair	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/t102-receipts	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/ruan/worktree-remove-route	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/sable/digest-chain	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/sable/digest-chain-followup	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/sable/door-commons-row	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/sable/high-debian-load	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/sable/legacy-record	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/sable/perf-monitor	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/skydive-subagent-mcp-access	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/skydive-subagent-mcp-access-main	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/t-mira-0005-family-mail	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/t-prose-0005-registers-and-pin	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/wick/buffy-external-chat-0039	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/wick/buffy-hearth-0040	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/wick/buffy-hearth-0041	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/wick/buffy-hearth-0042	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/wick/buffy-route-0036	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/wick/buffy-route-0037	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/wick/buffy-som-public-scan	gist-llm-ui-smells.html still carries jwt tokens
+signed-image-urls	origin/wick/buffy-tunnel-0038	gist-llm-ui-smells.html still carries jwt tokens
+old-reports-personal-data	remote heads	118 remote heads still carry old report files
+private-key-file-local-branch	family/lattice-office	runlogs/publish/devkit-example/world/state/dev.key
+private-key-file-local-branch	fix/basement-chat-user-input	runlogs/publish/devkit-example/world/state/dev.key
+private-key-file-local-branch	fwca-001-a	runlogs/publish/devkit-example/world/state/dev.key
+basement-cookie-proof-local-branch	wick/buffy-external-chat-0039	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+basement-cookie-proof-local-branch	wick/buffy-hearth-0040	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+basement-cookie-proof-local-branch	wick/buffy-hearth-0041	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+basement-cookie-proof-local-branch	wick/buffy-hearth-0042	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+basement-cookie-proof-local-branch	wick/buffy-som-public-scan	probes/T-BUFFY-0039/commons/proof-debian-commons.json
+reachable-history	probes/T-BUFFY-0039/commons/proof-debian-commons.json	2 commits across refs
+reachable-history	runlogs/publish/devkit-example/world/state/dev.key	3 commits across refs
+reachable-history	probes/build/tls/cert.pfx	3 commits across refs
+reachable-history	probes/build/cert.pem	3 commits across refs
+reachable-history	probes/build/tls/cert.pem	3 commits across refs
+reachable-history	probes/build/cert.der	3 commits across refs
+reachable-history	projects/basement-chat/contract/references/gist-llm-ui-smells.html	3 commits across refs
+reachable-history	contract/references/gist-llm-ui-smells.html	1 commits across refs
+reachable-history	reports/fwca-001-a/commit-message.txt	3 commits across refs
+reachable-history	reports/fwca-001-a/coverage.json	3 commits across refs
+reachable-history	reports/fwca-001-a/debian-kit-reproduce.txt	3 commits across refs
+reachable-history	reports/fwca-001-a/family-project-audit-check.txt	3 commits across refs
+reachable-history	reports/fwca-001-a/mcp-stream-transcript.jsonl	3 commits across refs
+reachable-history	reports/fwca-001-a/PROBE-REGISTER.md	3 commits across refs
+reachable-history	reports/fwca-001-a/README.md	4 commits across refs
+reachable-history	reports/fwca-001-a/recovery-commit.txt	3 commits across refs
+reachable-history	reports/fwca-001-a/root-inventory.tsv	3 commits across refs
+reachable-history	reports/fwca-001-a/state-commit.txt	3 commits across refs
+note-branch	basement-chat-publish	feature-private
+note-branch	origin/sable/perf-monitor,sable/perf-monitor	sable-work
+note-branch	origin/wick/buffy-hearth-0042,wick/buffy-hearth-0042,wick/buffy-som-public-scan	wick-work
+note-branch	origin/sable/door-commons-row,sable/door-commons-row	sable-work
+note-branch	origin/ruan/t-ruan-0057-llvm-install,ruan/t-ruan-0057-llvm-install	ruan-work
+note-branch	origin/wick/buffy-hearth-0041,wick/buffy-hearth-0041	wick-work
+note-branch	origin/main	default-main
+note-branch	origin/wick/buffy-hearth-0040,wick/buffy-hearth-0040	wick-work
+note-branch	emb/t-ember-0019-scope,origin/emb/t-ember-0019-scope	ember-notes
+note-branch	origin/sable/digest-chain-followup,sable/digest-chain-followup	sable-work
+note-branch	emb/t-ember-0017-no-lowering,origin/emb/t-ember-0017-no-lowering	ember-notes
+note-branch	emb/t-ember-0018-evidence-missing,origin/emb/t-ember-0018-evidence-missing	ember-notes
+note-branch	emb/t-ember-0018-number-unsourced,origin/emb/t-ember-0018-number-unsourced	ember-notes
+note-branch	life/hesper,origin/life/hesper	life-notes
+note-branch	emb/t-ember-0015-mixed-splits,origin/emb/t-ember-0015-mixed-splits,ruan/scratch-swap,ruan/scratch-swap-2	ember-notes
+note-branch	emb/t-ember-0016-debian-mount,origin/emb/t-ember-0016-debian-mount	ember-notes
+note-branch	emb/lifestream-restore,origin/emb/lifestream-restore	ember-notes
+note-branch	origin/wick/buffy-external-chat-0039,wick/buffy-external-chat-0039	wick-work
+note-branch	origin/ruan/t102-receipts,ruan/t102-receipts	ruan-work
+note-branch	emb/t-ember-0014-rejected-files,origin/emb/t-ember-0014-rejected-files	ember-notes
+note-branch	origin/ruan/door-register-default,ruan/door-register-default	ruan-work
+note-branch	origin/ruan/t-ruan-0047-clean-shell,ruan/t-ruan-0047-clean-shell	ruan-work
+note-branch	origin/ruan/t-ruan-0048-issue-close,ruan/t-ruan-0048-issue-close	ruan-work
+note-branch	origin/wick/buffy-tunnel-0038,wick/buffy-tunnel-0038	wick-work
+note-branch	origin/ruan/t-ruan-0053-shared-write-cas,ruan/t-ruan-0053-shared-write-cas	ruan-work
+note-branch	origin/ruan/t-ruan-0063-0049-lineage-repair,ruan/t-ruan-0063-0049-lineage-repair	ruan-work
+note-branch	emb/ratholowmew-post,origin/emb/ratholowmew-post	ember-notes
+note-branch	emb/t-ember-0020-ratholowmew-post,origin/emb/t-ember-0020-ratholowmew-post	ember-notes
+note-branch	nell/T-NELL-0001,origin/nell/T-NELL-0001	resident-work
+note-branch	nell/T-NELL-0001-inventory,origin/nell/T-NELL-0001-inventory	resident-work
+note-branch	nell/T-NELL-0002-pr-comment-route,origin/nell/T-NELL-0002-pr-comment-route	resident-work
+note-branch	origin/ruan/answer-shape,ruan/answer-shape	ruan-work
+note-branch	origin/ruan/blob-byte-route,ruan/blob-byte-route	ruan-work
+note-branch	origin/ruan/bspt-sweep-mark-helper,ruan/bspt-sweep-mark-helper	ruan-work
+note-branch	origin/ruan/capture-audit,ruan/capture-audit	ruan-work
+note-branch	origin/ruan/close-loose-ends,ruan/close-loose-ends,ruan/stream-across-machines	ruan-work
+note-branch	origin/ruan/door-cone-and-push,ruan/door-cone-and-push	ruan-work
+note-branch	origin/ruan/door-office-register,ruan/door-office-register	ruan-work
+note-branch	origin/ruan/door-wall-routes,ruan/door-wall-routes,ruan/t41-fixture-locked	ruan-work
+note-branch	origin/ruan/prove-stream-across-machines,ruan/prove-stream-across-machines	ruan-work
+note-branch	origin/ruan/remove-declared-tree,ruan/remove-declared-tree	ruan-work
+note-branch	origin/ruan/run-cut-visible,ruan/run-cut-visible	ruan-work
+note-branch	origin/ruan/status-register,ruan/status-register	ruan-work
+note-branch	origin/ruan/worktree-remove-route,ruan/worktree-remove-route	ruan-work
+note-branch	origin/sable/digest-chain,sable/digest-chain	sable-work
+note-branch	ruan/door-worktree-path-gate	ruan-work
+note-branch	ruan/run-visible-cut	ruan-work
+note-branch	origin/ruan/t-ruan-0052-signed-remove,ruan/t-ruan-0052-signed-remove	ruan-work
+note-branch	origin/wick/buffy-route-0037,wick/buffy-route-0037	wick-work
+note-branch	life/perrin	life-notes
+note-branch	life/perrin-ticket-0016,life/perrin-ticket-0016-open	life-notes
+note-branch	origin/ruan/t-ruan-0051-worktree-repo-selector,ruan/t-ruan-0051-worktree-repo-selector	ruan-work
+note-branch	origin/wick/buffy-route-0036,wick/buffy-route-0036	wick-work
+note-branch	emb/t-ember-0011-rule-repair,origin/emb/t-ember-0011-rule-repair	ember-notes
+note-branch	emb/t-ember-0013-paragraph-guard,origin/emb/t-ember-0013-paragraph-guard	ember-notes
+note-branch	origin/ruan/t-ruan-0049-install-route,ruan/t-ruan-0049-install-route	ruan-work
+note-branch	origin/wick/buffy-route-0035,wick/buffy-route-0035	wick-work
+note-branch	origin/ruan/t-ruan-0054-blood-toolchain,ruan/t-ruan-0054-blood-toolchain	ruan-work
+note-branch	origin/ruan/t-ruan-0055-llvm-install,ruan/t-ruan-0055-llvm-install	ruan-work
+note-branch	origin/ruan/t-ruan-0056-routes-fetch,ruan/t-ruan-0056-routes-fetch	ruan-work
+note-branch	family/pve-balance-mode,main,origin/family/pve-balance-mode	feature-private
+note-branch	maren/blockout-gap,origin/maren/blockout-gap	resident-work
+note-branch	mira/blockout-renderer-record,origin/mira/blockout-renderer-record	resident-work
+note-branch	origin/ruan/contour-probes-round-1,ruan/contour-probes-round-1	ruan-work
+note-branch	origin/ruan/dead-root-act,ruan/dead-root-act	ruan-work
+note-branch	origin/ruan/door-selftest-round-1,ruan/door-selftest-round-1	ruan-work
+note-branch	origin/ruan/legacy-naming-round-2,ruan/legacy-naming-round-2	ruan-work
+note-branch	origin/ruan/legacy-naming-round-3,ruan/legacy-naming-round-3	ruan-work
+note-branch	origin/ruan/marlowe-roster,ruan/marlowe-roster	ruan-work
+note-branch	origin/ruan/marlowe-watch,ruan/marlowe-watch	ruan-work
+note-branch	origin/ruan/settled-roots-report,ruan/settled-roots-report	ruan-work
+note-branch	origin/sable/high-debian-load,sable/high-debian-load	sable-work
+note-branch	emb/pr60-merge-record,origin/emb/pr60-merge-record	ember-notes
+note-branch	enrichment-civilian-features,fix/basement-chat-phone-path,origin/enrichment-civilian-features	other
+note-branch	fix/tamsin-ci-baseline-repair,origin/fix/tamsin-ci-baseline-repair	other
+note-branch	fix/tamsin-door-civilian-identity,origin/fix/tamsin-door-civilian-identity	other
+note-branch	fix/tamsin-door-gaps,origin/fix/tamsin-door-gaps	other
+note-branch	fix/tamsin-hook-pin,origin/fix/tamsin-hook-pin	other
+note-branch	fix/tamsin-identity-proof	other
+note-branch	fix/tamsin-roster-maren,origin/fix/tamsin-roster-maren	other
+note-branch	origin/ruan/cua-family-mcp-halo,ruan/cua-family-mcp-halo	ruan-work
+note-branch	origin/ruan/desk-ca-keyusage,ruan/desk-ca-keyusage	ruan-work
+note-branch	origin/ruan/door-commit-identity,ruan/door-commit-identity	ruan-work
+note-branch	origin/ruan/office-closeout-record,ruan/office-closeout-record	ruan-work
+note-branch	origin/ruan/office-page-cleanup-record,ruan/office-page-cleanup-record	ruan-work
+note-branch	origin/ruan/office-working-tree,ruan/office-working-tree	ruan-work
+note-branch	origin/sable/legacy-record,sable/legacy-record	sable-work
+note-branch	origin/skydive-subagent-mcp-access,skydive-subagent-mcp-access	other
+note-branch	origin/skydive-subagent-mcp-access-main,skydive-subagent-mcp-access-main	other
+note-branch	origin/t-mira-0003-pin-prose-gate	other
+note-branch	perrin/basement-chat-incident,perrin/basement-chat-incident-2,routines-civilian-app	resident-work
+note-branch	probe/tamsin-checkout-main	other
+note-branch	ruan/office-door-a231	ruan-work
+note-branch	ruan/office-door-merged	ruan-work
+note-branch	emb/gate-0001,fix/verity-collab-lifestream-routes,origin/emb/gate-0001	ember-notes
+note-branch	emb/gate-0040,origin/emb/gate-0040	ember-notes
+note-branch	emb/gate-0043,origin/emb/gate-0043	ember-notes
+note-branch	emb/gate-0044,origin/emb/gate-0044	ember-notes
+note-branch	emb/prose-0004,origin/emb/prose-0004	ember-notes
+note-branch	emb/prose-0014,origin/emb/prose-0014	ember-notes
+note-branch	emb/two-machine-notice,origin/emb/two-machine-notice	ember-notes
+note-branch	emb/two-machine-receipts,origin/emb/two-machine-receipts	ember-notes
+note-branch	ember/t-ember-0017,fbdh-002-desk-session-collab-origin,hesper/t0100-a,hesper/t0100-b,hesper/t0100-subcell-coverage,hesper/t0100-subcell-coverage2,hesper/t0100-subcell-land,perrin/basement-chat-pwa,rook/hypergrill-1-2	ember-notes
+note-branch	feat/tamsin-skill-inventory,origin/feat/tamsin-skill-inventory	other
+note-branch	feat/tamsin-skill-scope,origin/feat/tamsin-skill-scope	other
+note-branch	fix/maren-office-program-table,origin/fix/maren-office-program-table	other
+note-branch	fix/T-WORKBENCH-0001-custom-bake-short-path,fix/headless-tests-voxel-appearance,gate-0035-0036-0037-routes,gate-probe-inside,hidden-stat-interactions,origin/hidden-stat-interactions,ruan/contract-miranda-6,sbox-mount-probe,t-popit-0010-landing-project-content	other
+note-branch	fix/tamsin-door-routes,origin/fix/tamsin-door-routes	other
+note-branch	fix/tamsin-scope-nonrepo,origin/fix/tamsin-scope-nonrepo	other
+note-branch	life/orla-office,origin/life/orla-office	life-notes
+note-branch	life/wren,origin/life/wren	life-notes
+note-branch	life/wren-0010,origin/life/wren-0010	life-notes
+note-branch	origin/emb/gate-0002	ember-notes
+note-branch	origin/emb/live-address	ember-notes
+note-branch	origin/emb/prose-0003	ember-notes
+note-branch	origin/emb/read-0007	ember-notes
+note-branch	origin/emb/relay-0001	ember-notes
+note-branch	origin/emb/relay-0002	ember-notes
+note-branch	origin/emb/relay-0003	ember-notes
+note-branch	origin/emb/relay-0004	ember-notes
+note-branch	origin/emb/T-EMBER-0003-debian-write	ember-notes
+note-branch	origin/emb/T-EMBER-TURN-0001-collab-route	ember-notes
+note-branch	origin/life/ruan	life-notes
+note-branch	origin/life/ruan-door-faults	life-notes
+note-branch	origin/life/ruan-reward	life-notes
+note-branch	origin/orla/asks-who-holds-the-checkout,orla/asks-who-holds-the-checkout	resident-work
+note-branch	origin/orla/carrier-nell-sources	resident-work
+note-branch	origin/orla/refusal-word-only,orla/refusal-word-only	resident-work
+note-branch	origin/ruan/legacy-naming-round-1,ruan/legacy-naming-round-1	ruan-work
+note-branch	origin/t-mira-0005-family-mail,t-mira-0005-family-mail	other
+note-branch	origin/t-prose-0005-registers-and-pin,t-prose-0005-registers-and-pin	other
+note-branch	wick/basement-chat-offline-timeout	wick-work
+note-branch	life/nell	life-notes
+note-branch	life/orla	life-notes
+note-branch	life/tamsin	life-notes
+note-branch	origin/orla/t-nell-0001-window,orla/t-nell-0001-window	resident-work
