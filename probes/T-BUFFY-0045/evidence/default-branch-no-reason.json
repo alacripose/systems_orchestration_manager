@@ -1,0 +1,10 @@
+{
+  "detail": "a reviewed route names target, reason and ticket",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "gate-route-field-absent",
+  "returned_bytes": 48,
+  "ticket": "T-BUFFY-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 48,
+  "truncated": false
+}
