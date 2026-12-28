@@ -1,0 +1,3 @@
+cua: unknown option --headed
+usage: devkit-example cua --act shot --out <image.bmp> --ticket <id> [--life <civilian>]
+       devkit-example cua --act page [--probe <name>] --ticket <id> --proof <envelope>

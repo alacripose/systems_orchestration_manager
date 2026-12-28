@@ -1,0 +1,13 @@
+{
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045|blake3:cec5666bcf43e90ff60042a459f92bb8e5de0279cc5ea7ecc8f90f64740e9052|T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "code": "receipt-absent",
+  "detail": "a commit needs --proof <envelope>: two distinct keys over this claim",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "message_digest": "blake3:cec5666bcf43e90ff60042a459f92bb8e5de0279cc5ea7ecc8f90f64740e9052",
+  "refusal": "receipt-absent",
+  "returned_bytes": 68,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045",
+  "total_bytes": 68,
+  "truncated": false
+}

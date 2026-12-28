@@ -1,0 +1,10 @@
+{
+  "code": "cua-page-probe-refused",
+  "detail": "F:/Documents/systems_orchestration_manager\\probes\\no_such_probe.rs: The system cannot find the file specified. (os error 2)",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "cua-page-probe-refused",
+  "returned_bytes": 123,
+  "total_bytes": 123,
+  "truncated": false
+}

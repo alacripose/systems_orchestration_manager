@@ -3,7 +3,7 @@
   "act": "page",
   "url": "file:///F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/pages/page-act.html",
   "mode": "headless",
-  "browser_pid": 14092,
+  "browser_pid": 4248,
   "viewport": [
     1280,
     720
@@ -18,15 +18,15 @@
   "stream": {
     "declared_frames": 12,
     "declared_sequence": 41,
-    "frames_received": 60,
+    "frames_received": 49,
     "first_sequence": 41,
-    "last_sequence": 100,
+    "last_sequence": 89,
     "strictly_increasing": true
   },
   "deadline": {
-    "started_ms": 1796954018869,
-    "expires_ms": 1796954618869,
-    "checked_at_ms": 1796954018869,
+    "started_ms": 1798472967334,
+    "expires_ms": 1798473567334,
+    "checked_at_ms": 1798472967334,
     "fresh": true
   },
   "moves_sent": 12,
@@ -242,23 +242,23 @@
     1080
   ],
   "pointer_before": [
-    1177,
-    343
+    884,
+    734
   ],
   "pointer_after": [
-    782,
-    1063
+    884,
+    734
   ],
   "pointer_restored_to": null,
-  "foreground_before": 1840410,
-  "foreground_after": 18025958,
+  "foreground_before": 132294,
+  "foreground_after": 132294,
   "windows_visible": 0,
   "windows_total": 9,
   "process_tree_ended": true,
   "profile_removed": true,
   "halo": {
     "surface_created": true,
-    "window_id": 2560604,
+    "window_id": 116132438,
     "ex_style": 134742184,
     "ex_style_names": [
       "WS_EX_NOACTIVATE",
@@ -273,37 +273,178 @@
     "placements": 13,
     "screenshot": "F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/reports/halo-surface.bmp",
     "screenshot_digest": "blake3:1c0cf6e658ada0d3d7609a46f7271a6ceab8de0516ea98e0adf78b7a993e8dea",
-    "click_target_before": 1840410,
-    "click_target_after": 1840410,
+    "click_target_before": 65786,
+    "click_target_after": 65786,
     "click_target_is_halo": false,
     "click_delivered": true,
     "click_refusal": "",
+    "click_target_class": "Shell_TrayWnd",
+    "click_target_after_class": "Shell_TrayWnd",
+    "click_point": [
+      880,
+      1040
+    ],
     "surface_closed": true,
-    "normal_windows_from_run": 0
+    "normal_windows_from_run": 0,
+    "samples": [
+      {
+        "index": 1,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 2,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 3,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 4,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 5,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 6,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 7,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 8,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 9,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 10,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 11,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 12,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 13,
+        "pointer": [
+          884,
+          734
+        ],
+        "foreground": 132294
+      }
+    ],
+    "start_pointer": [
+      884,
+      734
+    ],
+    "start_foreground": 132294,
+    "end_pointer": [
+      884,
+      734
+    ],
+    "end_foreground": 132294,
+    "foreign_moves": 0,
+    "endpoint_class": "undisturbed",
+    "endpoint_evidence": "start_pointer=[884, 734] end_pointer=[884, 734] start_foreground=132294 end_foreground=132294 placements_sampled=13 foreign_moves=0",
+    "desktop_screenshot": "F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/reports/halo-desktop.bmp",
+    "desktop_screenshot_digest": "blake3:1be646feba9d7e6fe8130d50d63642f24571ff9a3c20905824c319ee483804f0",
+    "desktop_capture_flags": "SRCCOPY|CAPTUREBLT",
+    "desktop_surface_alive": true,
+    "desktop_ex_style": 134742184,
+    "desktop_visible": true,
+    "desktop_window_id": 116132438
   },
   "hook": {
     "installed": true,
-    "events": 143,
+    "events": 0,
     "injected": 0,
-    "moved": 136
+    "moved": 0
   },
   "launch_hook": {
     "installed": true,
-    "events": 426,
+    "events": 0,
     "injected": 0,
-    "moved": 385
+    "moved": 0
   },
-  "elapsed_ms": 16444,
+  "elapsed_ms": 8446,
+  "phases": {
+    "wait_ms": 0,
+    "launch_ms": 1994,
+    "act_ms": 5926,
+    "capture_ms": 67,
+    "close_ms": 442,
+    "total_ms": 8446
+  },
   "verdict": {
     "frames_streamed": true,
     "halo_equals_page_pointer": true,
-    "real_pointer_equal": false,
+    "real_pointer_equal": true,
     "clip_constant": true,
     "clip_full_screen": true,
     "never_asked_for_pointer_lock": true,
     "no_window": true,
     "halo_painted": true,
-    "foreground_unchanged": false,
-    "all_held": false
+    "endpoint_class": "undisturbed",
+    "foreground_unchanged": true,
+    "all_held": true
   }
 }

@@ -1,0 +1,9 @@
+{
+  "detail": "F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/framework/target/release/cua-gater.exe is none of: an inspector ([\"git\", \"git.exe\", \"sha256sum\", \"sha256sum.exe\", \"where\", \"where.exe\", \"cargo\", \"cargo.exe\"]), a declared program with matching bytes, a compiler, a build driver, or a build artifact under the office",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "run-script-program-refused",
+  "returned_bytes": 339,
+  "total_bytes": 339,
+  "truncated": false
+}
