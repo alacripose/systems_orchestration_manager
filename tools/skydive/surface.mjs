@@ -948,7 +948,24 @@ ${ann ? `  <tr><th>Capture with note (read this file)</th><td><code>${escapeHtml
 `;
     const out = path.join(STREAM_DIR, 'latest-turn.html');
     writeAtomic(out, html);
-    return { ok: true, page: out, actual };
+    const pagesDir = path.join(STREAM_DIR, 'turn-pages');
+    fs.mkdirSync(pagesDir, { recursive: true });
+    const safeTurn = String(rec.turn || turn).replace(/[^A-Za-z0-9._-]/g, '-');
+    const pageCopy = path.join(pagesDir, `${safeTurn}.html`);
+    writeAtomic(pageCopy, html);
+    const kept = fs.readdirSync(pagesDir)
+        .filter((name) => name.endsWith('.html'))
+        .map((name) => {
+            const file = path.join(pagesDir, name);
+            let mtime = 0;
+            try { mtime = fs.statSync(file).mtimeMs; } catch {}
+            return { name, file, mtime };
+        })
+        .sort((a, b) => b.mtime - a.mtime || b.name.localeCompare(a.name));
+    for (const old of kept.slice(10)) {
+        try { fs.unlinkSync(old.file); } catch {}
+    }
+    return { ok: true, page: out, page_copy: pageCopy, actual };
 }
 
 function toolTurnPublish(a) {
@@ -1074,6 +1091,7 @@ function toolTurnPublish(a) {
         capture_read_file: rec.capture_annotated.file,
         record: rec,
         reader_page: 'logs/stream/latest-turn.html',
+        turn_page: path.relative(REPO, page.page_copy).replace(/\\/g, '/'),
     };
 }
 
