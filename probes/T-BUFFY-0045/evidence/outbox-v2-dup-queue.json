@@ -1,0 +1,19 @@
+{
+  "action": "queue",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "row": {
+    "act": "duplicate delivery check",
+    "actor": "Wick",
+    "attempts": 0,
+    "last_refusal": null,
+    "row_id": "r-checkin-1",
+    "state": "pending",
+    "text": "I am Wick. I did duplicate delivery check. Row r-checkin-1 at 2026-12-28T13:23:37Z.",
+    "time": "2026-12-28T13:23:37Z"
+  },
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-dup.jsonl",
+  "summary": "1 row(s) waiting",
+  "waiting": 1
+}

@@ -777,7 +777,7 @@ fn read_payload(encoding: &str, raw: Vec<u8>) -> Result<(String, Vec<u8>), Strin
 
 /// Standard base64. Whitespace is ignored, a bad character is refused by name, and a short final block is only
 /// accepted when the padding says so.
-fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
+pub(crate) fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
     let mut out: Vec<u8> = Vec::with_capacity(text.len() / 4 * 3);
     let mut block: [u8; 4] = [0; 4];
     let mut count = 0usize;
@@ -953,8 +953,8 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
-    ("repo-read", &["--repo", "--branch", "--ticket", "--proof"]),
-    ("outbox", &["--queue", "--flush", "--status", "--actor", "--act", "--row-id", "--url", "--timeout", "--state", "--ticket"]),
+    ("repo-read", &["--repo", "--branch", "--notice", "--ticket", "--proof"]),
+    ("outbox", &["--queue", "--flush", "--status", "--actor", "--act", "--row-id", "--timeout", "--state", "--account", "--ticket"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -1045,9 +1045,14 @@ fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
     let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
         let rows = root.join("logs/authority/push-review-rows.jsonl");
         if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
-        if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
+                    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
             use std::io::Write;
             writeln!(file, "{}", row).ok();
+        }
+        if answer["held"].as_bool() == Some(true) {
+            let route_name = answer["route"].as_str().unwrap_or("route");
+            let target = answer["target"].as_str().unwrap_or("");
+            crate::outbox::note(&root, answer["ticket"].as_str().unwrap_or(""), route_name, target);
         }
         println!("{}", crate::answer_shape::pretty(&answer));
         std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
@@ -1083,6 +1088,7 @@ fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
 fn reviewed_repo_read(args: &[String]) -> ! {
     let mut slug = String::new();
     let mut branch = String::new();
+    let mut notice = String::new();
     let mut ticket = String::new();
     let mut proof = String::new();
     let mut rest = args.iter().skip(1);
@@ -1090,6 +1096,7 @@ fn reviewed_repo_read(args: &[String]) -> ! {
         match argument.as_str() {
             "--repo" => slug = rest.next().cloned().unwrap_or_default(),
             "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+            "--notice" => notice = rest.next().cloned().unwrap_or_default(),
             "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
             "--proof" => proof = rest.next().cloned().unwrap_or_default(),
             _ => {}
@@ -1221,6 +1228,11 @@ fn reviewed_repo_read(args: &[String]) -> ! {
         "remote_unchanged": unchanged, "area": area_text, "area_removed": removed,
         "refusal": if ok_refs { serde_json::Value::Null } else { serde_json::json!("repo-read-refs-unreadable") },
         "ticket": ticket, "claim": claim});
+    if ok_refs && !notice.is_empty() {
+        let outbox_state = std::env::var("DEVKIT_OUTBOX_STATE").unwrap_or_default();
+        let actor = crate::outbox::resolve_actor(&root, &ticket, &slug);
+        let _ = crate::outbox::enqueue(&root, &actor, &format!("read public repository {slug}"), &notice, &outbox_state);
+    }
     let mut row = base_row(if ok_refs { None } else { Some("repo-read-refs-unreadable") });
     row["url"] = serde_json::json!(url);
     row["branch"] = if branch.is_empty() { serde_json::Value::Null } else { serde_json::json!(branch) };
@@ -1261,9 +1273,14 @@ fn reviewed_default_branch(args: &[String]) -> ! {
     let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
         let rows = root.join("logs/authority/push-review-rows.jsonl");
         if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
-        if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
+                    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
             use std::io::Write;
             writeln!(file, "{}", row).ok();
+        }
+        if answer["held"].as_bool() == Some(true) {
+            let route_name = answer["route"].as_str().unwrap_or("route");
+            let target = answer["target"].as_str().unwrap_or("");
+            crate::outbox::note(&root, answer["ticket"].as_str().unwrap_or(""), route_name, target);
         }
         println!("{}", crate::answer_shape::pretty(&answer));
         std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
@@ -1898,6 +1915,9 @@ fn main() {
             let mut body = Vec::new();
             std::io::Read::read_to_end(&mut std::io::stdin(), &mut body).ok();
             let answer = verbs::ticket_write(&path, &body, &ticket, &proof);
+            if answer["held"].as_bool() == Some(true) {
+                crate::outbox::note(&door_root(), &ticket, "ticket", &path);
+            }
             println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
@@ -1924,6 +1944,9 @@ fn main() {
                 }
             }
             let answer = verbs::issue_create(&repo, &title, &body, &ticket, &proof);
+            if answer["held"].as_bool() == Some(true) {
+                crate::outbox::note(&door_root(), &ticket, "issue", &format!("{repo} {title}"));
+            }
             println!("{}", crate::answer_shape::compact(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
@@ -2370,6 +2393,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "write", &path);
         }
         // **A read from the command line, so verifying a kit write does not need a surface.**
         // **A family repository may not be private.** Ala's permanent fixture forbids it, so the door reads the
@@ -2674,6 +2698,8 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            let where_at = if !worktree.is_empty() { worktree.clone() } else if !path.is_empty() { path.clone() } else { life.clone() };
+            crate::outbox::note(&door_root(), &ticket, "commit", &where_at);
         }
         Some("run-log") => {
             let mut run = String::new();
@@ -2794,6 +2820,9 @@ fn main() {
                 }
             }
             let answer = sync::merge_branch(&branch, &from, &worktree, &ticket, &proof, &name, &email);
+            if answer["held"].as_bool() == Some(true) {
+                crate::outbox::note(&door_root(), &ticket, "merge", &format!("{from} into {branch}"));
+            }
             println!("{}", crate::answer_shape::pretty(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
@@ -2932,6 +2961,7 @@ fn main() {
             if !ok {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, if forced { "force-push" } else { "push" }, &format!("branch {branch} {head}"));
         }
         Some("branch-delete") => reviewed_ref_delete("branch-delete", &args),
         Some("tag-delete") => reviewed_ref_delete("tag-delete", &args),
@@ -2944,8 +2974,8 @@ fn main() {
             let mut actor = String::new();
             let mut act = String::new();
             let mut row_id = String::new();
-            let mut url = String::new();
             let mut state = String::new();
+            let mut account = String::new();
             let mut ticket = String::new();
             let mut timeout_s: u64 = 5;
             let mut rest = args.iter().skip(1);
@@ -2957,8 +2987,8 @@ fn main() {
                     "--actor" => actor = rest.next().cloned().unwrap_or_default(),
                     "--act" => act = rest.next().cloned().unwrap_or_default(),
                     "--row-id" => row_id = rest.next().cloned().unwrap_or_default(),
-                    "--url" => url = rest.next().cloned().unwrap_or_default(),
                     "--state" => state = rest.next().cloned().unwrap_or_default(),
+                    "--account" => account = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--timeout" => timeout_s = rest.next().and_then(|value| value.parse().ok()).unwrap_or(5),
                     _ => {}
@@ -2975,7 +3005,7 @@ fn main() {
             } else if queue {
                 outbox::enqueue(&root, &actor, &act, &row_id, &state)
             } else if flush {
-                outbox::flush(&root, &url, timeout_s, &state)
+                outbox::flush(&root, timeout_s, &state, &account)
             } else {
                 outbox::status(&root, &state)
             };
@@ -3732,6 +3762,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "debian-write", &path);
         }
         Some("remove-tree") => {
             let mut path = String::new();
@@ -3755,6 +3786,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "remove-tree", &path);
         }
         Some("remove") => {
             let mut path = String::new();
@@ -3779,6 +3811,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "remove", &path);
         }
         Some("index-add") => {
             let mut root = String::new();
@@ -3927,6 +3960,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "rename", &format!("{old} to {new}"));
         }
         Some("desk") => {
             let mut app = String::new();
@@ -4226,6 +4260,7 @@ fn main() {
             if answer["held"].as_bool() != Some(true) {
                 std::process::exit(1);
             }
+            crate::outbox::note(&door_root(), &ticket, "replace", &path);
         }
         Some("verify") => {
             let path = args.get(1).cloned().unwrap_or_else(|| "envelope.json".into());

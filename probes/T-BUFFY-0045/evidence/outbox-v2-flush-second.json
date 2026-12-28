@@ -1,0 +1,11 @@
+{
+  "action": "flush",
+  "held": true,
+  "refusal": null,
+  "route": "outbox",
+  "sent": 0,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox-v2.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox-v2.jsonl",
+  "summary": "0 row(s) waiting",
+  "waiting": 0
+}
