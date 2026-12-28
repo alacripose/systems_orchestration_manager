@@ -1,7 +1,7 @@
 # The page act
 
 **Act name:** `page`
-**Probe files:** `probes/page_act.rs` and `probes/page_act_missing.rs`
+**Probe files:** `probes/page_act.rs`, `probes/page_act_missing.rs` and `probes/page_act_warm.rs`
 **Receipt:** `projects/cua_clientside_control/reports/page-act.json`
 
 ## What the act does
@@ -94,11 +94,35 @@ The door bounds `launch_ms` at one thousand two hundred milliseconds. It bounds 
 
 The door judges the launch and close bounds on the median of ten runs. The act target is not yet met.
 
-## Warm profile probe
+## Warm route page act warm
 
-`probes/page_act_warm.rs` is a probe only. It stays out of the named door route.
+The door route `cua --act page --probe page_act_warm` runs beside `page_act`. The door never selects it by default. It is the only route that may keep a browser profile.
 
-The warm probe keeps one profile across runs. It reports `profile_removed: false` and `process_tree_ended: true`. It keeps zero visible windows and the `undisturbed` class.
+The route class keeps one managed headless browser process across acts. Each act opens a fresh browser context and a new page target. The route then closes that target and disposes that context.
+
+One process stays warm while page state, cookies and storage stay separate for each act. The receipt records `profile_kept: true`, `browser_reused`, `profile_path` and `fresh_context`. It also records `context_probe`, `browser_context_id`, `profile_lock_state`, `stale_lock_cleared` and `browser_processes`.
+
+The profile lives inside the Wick life worktree under `lives/wick/`. It never lives in a home folder.
+
+One command cleans the warm browser and its profile:
+
+```
+orchestration-devkit/target/release/cua-gater.exe warm-clean --root F:/Documents/systems_orchestration_manager --profile lives/wick/T-BUFFY-0045/projects/cua_clientside_control/framework/target/page-profiles/warm
+```
+
+Before every act the route checks the profile lock. A live browser that holds the profile makes the route refuse with `warm-profile-refused` before any launch. The route never lets Edge hand off to a live browser.
+
+A dead process can leave a stale lock or port file. The route clears that file. The route then launches its own browser and records `stale_lock_cleared: true`.
+
+The route keeps these bounds and checks. Every run keeps `act_ms` under three thousand milliseconds. The total median stays under two thousand five hundred milliseconds.
+
+Every run keeps `all_held: true` and the `undisturbed` endpoint class. Every run also keeps twelve halo samples and twelve strictly ordered frames. Every run shows zero visible windows and one managed browser root process.
+
+A cold launch prewarms the page in a disposable fresh context. The route disposes that context before the measured act.
+
+The receipt records the prewarm time in `prewarm_ms`. The first act avoids the Edge first-run page cost.
+
+The missing-page refusal still returns before any browser starts. The certified `page_act` route keeps its cold profile removal and its process-tree end.
 
 ## Readiness change
 

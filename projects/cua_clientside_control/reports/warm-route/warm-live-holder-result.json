@@ -1,0 +1,21 @@
+{
+  "act": "page",
+  "all_held": true,
+  "claim": "cua-page|page_act_warm|T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "code": "warm-profile-refused",
+  "detail": "profile F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\framework\\target\\page-profiles\\warm is held by a live browser process; refusing to launch and let Edge hand off",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "probe": "page_act_warm",
+  "program": "cua-gater.exe",
+  "receipt": "lives/wick/T-BUFFY-0045/projects/cua_clientside_control/reports/page-act-warm.json",
+  "receipt_digest": "blake3:943a584d5059880f0d23d6cdec10fb598bba98f55dabd28e5db0e58f86a47f37",
+  "refusal": "warm-profile-refused",
+  "returned_bytes": 218,
+  "route": "cua",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 218,
+  "truncated": false,
+  "windows_total": 8,
+  "windows_visible": 0
+}

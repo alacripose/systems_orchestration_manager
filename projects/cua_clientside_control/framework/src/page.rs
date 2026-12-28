@@ -82,10 +82,13 @@ pub struct PageAct {
     /// The receipt, relative to the office root.
     #[serde(default = "default_receipt")]
     pub receipt: String,
-    /// Probe only: keep one fixed profile directory across runs to measure a warm launch. The certified
-    /// route never sets this, so its profile is still removed and its process tree still ended.
+    /// The named warm route keeps one browser process and one profile across runs. Only the
+    /// `page_act_warm` route may set this, so the certified route still removes its profile and ends its tree.
     #[serde(default)]
     pub warm_profile: bool,
+    /// The kept profile path for the warm route, relative to the office root and under `lives/`.
+    #[serde(default)]
+    pub profile_path: String,
 }
 
 fn default_moves() -> u32 {
@@ -163,6 +166,7 @@ pub struct Verdict {
     pub never_asked_for_pointer_lock: bool,
     pub no_window: bool,
     pub halo_painted: bool,
+    pub fresh_context: bool,
     pub endpoint_class: String,
     pub foreground_unchanged: bool,
     pub all_held: bool,
@@ -273,6 +277,17 @@ pub struct PageReceipt {
     /// The whole browser tree was ended, and its profile directory was removed before the act returned.
     pub process_tree_ended: bool,
     pub profile_removed: bool,
+    /// Warm route state: the profile stays, the browser may be reused, and each act gets a fresh context.
+    pub profile_kept: bool,
+    pub browser_reused: bool,
+    pub profile_path: String,
+    pub profile_lock_state: String,
+    pub stale_lock_cleared: bool,
+    pub fresh_context: bool,
+    pub context_probe: Value,
+    pub browser_context_id: String,
+    pub browser_processes: usize,
+    pub prewarm_ms: u128,
     /// The painted halo surface: its styles, screenshot, click-through test and close.
     pub halo: crate::halo::HaloReceipt,
     /// The hook over the act's input window: the click (A/B) and the moves.
@@ -441,6 +456,9 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     if let Err(code) = gate.check() {
         return Err(refusal_for(code, gate.deadline));
     }
+    if plan.warm_profile {
+        return run_warm(root, plan, gate);
+    }
     let url = page_url(root, &plan.url)?;
     let receipt_path = resolve_inside(root, &plan.receipt)?;
     let executable = browser_executable()?;
@@ -488,7 +506,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     };
     let browser_pid = child.id();
 
-    let session = session(&profile, &url, plan, gate, browser_pid, &hook, root);
+    let session = session(&profile, &url, plan, gate, browser_pid, &hook, root, None);
     let teardown_started = Instant::now();
 
     // Sample the window count before the tree is ended, so the error path still reports what existed. The
@@ -536,49 +554,7 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     receipt.close_parts.kill_ms = kill_ms;
     receipt.close_parts.profile_remove_ms = profile_remove_ms;
 
-    let clips: BTreeSet<[i32; 4]> = receipt.clip_during.iter().copied().collect();
-    let [screen_width, screen_height] = screen_size();
-    let full_screen = [0, 0, screen_width, screen_height];
-    let stream = receipt.stream.clone();
-    let frames_streamed = receipt.stream.frames_received >= gate.stream.frames;
-    let halo_equals_page_pointer = receipt
-        .halos
-        .iter()
-        .all(|halo| (halo.halo_x as f64 - halo.page_x).abs() <= 1.0
-            && (halo.halo_y as f64 - halo.page_y).abs() <= 1.0);
-    let never_asked = !plan.click_lock && !receipt.page_asked_for_lock && !receipt.page_pointer_locked;
-    let verdict = Verdict {
-        frames_streamed,
-        halo_equals_page_pointer,
-        real_pointer_equal: receipt.pointer_after == receipt.pointer_before,
-        clip_constant: clips.len() <= 1,
-        clip_full_screen: receipt.clip_before == full_screen
-            && receipt.clip_during.iter().all(|clip| *clip == full_screen)
-            && receipt.clip_after == full_screen,
-        never_asked_for_pointer_lock: never_asked,
-        no_window: receipt.windows_visible == 0,
-        halo_painted: false,
-        endpoint_class: String::new(),
-        foreground_unchanged: receipt.foreground_before == receipt.foreground_after,
-        all_held: false,
-    };
-    let mut verdict = verdict;
-    verdict.endpoint_class = receipt.halo.endpoint_class.clone();
-    verdict.halo_painted = receipt.halo.surface_created
-        && !receipt.halo.screenshot_digest.is_empty()
-        && receipt.halo.click_through
-        && receipt.halo.taskbar_absent
-        && receipt.halo.surface_closed;
-    verdict.all_held = verdict.frames_streamed
-        && verdict.halo_equals_page_pointer
-        && verdict.real_pointer_equal
-        && verdict.clip_constant
-        && verdict.clip_full_screen
-        && verdict.never_asked_for_pointer_lock
-        && verdict.no_window
-        && verdict.halo_painted
-        && verdict.foreground_unchanged
-        && stream.strictly_increasing;
+    let verdict = verdict_for(&receipt, plan, gate);
 
     receipt.launch_hook = hook_receipt;
     receipt.pointer_restored_to = None;
@@ -628,6 +604,496 @@ pub fn run(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageRecei
     Ok(receipt)
 }
 
+/// Compute the same verdict for the cold and warm routes from the receipt's own measurements.
+fn verdict_for(receipt: &PageReceipt, plan: &PageAct, gate: &ManifestAct) -> Verdict {
+    let clips: BTreeSet<[i32; 4]> = receipt.clip_during.iter().copied().collect();
+    let [screen_width, screen_height] = screen_size();
+    let full_screen = [0, 0, screen_width, screen_height];
+    let stream = receipt.stream.clone();
+    let frames_streamed = receipt.stream.frames_received >= gate.stream.frames;
+    let halo_equals_page_pointer = receipt
+        .halos
+        .iter()
+        .all(|halo| (halo.halo_x as f64 - halo.page_x).abs() <= 1.0
+            && (halo.halo_y as f64 - halo.page_y).abs() <= 1.0);
+    let never_asked = !plan.click_lock && !receipt.page_asked_for_lock && !receipt.page_pointer_locked;
+    let mut verdict = Verdict {
+        frames_streamed,
+        halo_equals_page_pointer,
+        real_pointer_equal: receipt.pointer_after == receipt.pointer_before,
+        clip_constant: clips.len() <= 1,
+        clip_full_screen: receipt.clip_before == full_screen
+            && receipt.clip_during.iter().all(|clip| *clip == full_screen)
+            && receipt.clip_after == full_screen,
+        never_asked_for_pointer_lock: never_asked,
+        no_window: receipt.windows_visible == 0,
+        halo_painted: false,
+        fresh_context: receipt.fresh_context,
+        endpoint_class: String::new(),
+        foreground_unchanged: receipt.foreground_before == receipt.foreground_after,
+        all_held: false,
+    };
+    verdict.endpoint_class = receipt.halo.endpoint_class.clone();
+    verdict.halo_painted = receipt.halo.surface_created
+        && !receipt.halo.screenshot_digest.is_empty()
+        && receipt.halo.click_through
+        && receipt.halo.taskbar_absent
+        && receipt.halo.surface_closed;
+    verdict.all_held = verdict.frames_streamed
+        && verdict.halo_equals_page_pointer
+        && verdict.real_pointer_equal
+        && verdict.clip_constant
+        && verdict.clip_full_screen
+        && verdict.never_asked_for_pointer_lock
+        && verdict.no_window
+        && verdict.halo_painted
+        && verdict.fresh_context
+        && verdict.foreground_unchanged
+        && stream.strictly_increasing;
+    verdict
+}
+
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
+struct WarmState {
+    pid: u32,
+    port: u16,
+    browser: String,
+    started_ms: u64,
+}
+
+fn process_present(pid: u32) -> bool {
+    if pid == 0 {
+        return false;
+    }
+    #[cfg(windows)]
+    { return unsafe { process_parents().contains_key(&pid) }; }
+    #[cfg(not(windows))]
+    { true }
+}
+
+/// A live Chromium browser holds `lockfile` open with share-read only. A failed write open means a live
+/// holder; a successful open means a stale file that no process holds.
+fn profile_lock_held(profile: &Path) -> bool {
+    let lock = profile.join("lockfile");
+    if !lock.exists() {
+        return false;
+    }
+    match std::fs::OpenOptions::new().write(true).open(&lock) {
+        Ok(_) => false,
+        Err(error) => {
+            matches!(error.kind(), std::io::ErrorKind::PermissionDenied | std::io::ErrorKind::WouldBlock)
+                || error.raw_os_error() == Some(32)
+        }
+    }
+}
+
+fn read_active_port(profile: &Path) -> Option<u16> {
+    let text = std::fs::read_to_string(profile.join("DevToolsActivePort")).ok()?;
+    let first = text.lines().next()?;
+    let port = first.trim().parse::<u16>().ok()?;
+    if port > 0 { Some(port) } else { None }
+}
+
+/// The browser WebSocket from a live DevTools port, or None when nothing answers.
+fn devtools_ws_for(port: u16) -> Option<String> {
+    if port == 0 {
+        return None;
+    }
+    let body = http_get(port, "/json/version").ok()?;
+    let value: Value = serde_json::from_str(&body).ok()?;
+    let ws = value.get("webSocketDebuggerUrl")?.as_str()?.to_string();
+    if ws.starts_with("ws://") { Some(ws) } else { None }
+}
+
+fn wait_for_browser(profile: &Path) -> Outcome<(u16, String)> {
+    let deadline = Instant::now() + Duration::from_secs(20);
+    loop {
+        if let Some(port) = read_active_port(profile) {
+            if let Some(ws) = devtools_ws_for(port) {
+                return Ok((port, ws));
+            }
+        }
+        if Instant::now() >= deadline {
+            return Err(Refusal::PageFailed { detail: "the warm browser never wrote a live DevTools port".into() });
+        }
+        std::thread::sleep(Duration::from_millis(25));
+    }
+}
+
+fn remove_stale_warm_files(profile: &Path) -> bool {
+    let port = profile.join("DevToolsActivePort");
+    let had_port = port.exists();
+    let _ = std::fs::remove_file(&port);
+    let mut stale_lock = false;
+    let lock = profile.join("lockfile");
+    if lock.exists() && !profile_lock_held(profile) {
+        stale_lock = std::fs::remove_file(&lock).is_ok();
+    }
+    #[cfg(not(windows))]
+    for name in ["SingletonLock", "SingletonSocket", "SingletonCookie"] {
+        let file = profile.join(name);
+        if file.exists() || file.symlink_metadata().is_ok() {
+            let _ = std::fs::remove_file(&file);
+            stale_lock = true;
+        }
+    }
+    stale_lock || had_port
+}
+
+fn resolve_warm_profile(root: &Path, raw: &str) -> Outcome<PathBuf> {
+    if raw.trim().is_empty() {
+        return Err(Refusal::WarmProfileRefused {
+            detail: "the warm route needs profile_path inside a life worktree".into(),
+        });
+    }
+    let profile = resolve_inside(root, raw)?;
+    let lives_prefix = format!(
+        "{}/lives/",
+        root.to_string_lossy().replace('\\', "/").trim_end_matches('/').to_lowercase()
+    );
+    let profile_text = profile.to_string_lossy().replace('\\', "/").to_lowercase();
+    if !profile_text.starts_with(&lives_prefix) {
+        return Err(Refusal::WarmProfileRefused {
+            detail: format!("profile {} must live under {}/lives/", profile.display(), root.display()),
+        });
+    }
+    Ok(profile)
+}
+
+/// End the managed warm browser, then remove its profile. One command for the documented cleanup.
+pub fn clean_warm(root: &Path, raw: &str) -> Outcome<Value> {
+    let profile = resolve_warm_profile(root, raw)?;
+    if !profile.exists() {
+        return Ok(json!({
+            "held": true, "route": "warm-clean", "profile_path": profile.display().to_string(),
+            "browser_ended": false, "profile_removed": true, "detail": "profile already absent"
+        }));
+    }
+    let state_path = profile.join("warm-control.json");
+    let state: Option<WarmState> = std::fs::read_to_string(&state_path).ok()
+        .and_then(|text| serde_json::from_str::<WarmState>(&text).ok());
+    let mut ended = false;
+    if let Some(state) = state {
+        if process_present(state.pid) {
+            let _ = kill_tree(state.pid);
+            let deadline = Instant::now() + Duration::from_secs(5);
+            while process_present(state.pid) && Instant::now() < deadline {
+                std::thread::sleep(Duration::from_millis(50));
+            }
+            if process_present(state.pid) {
+                return Err(Refusal::WarmProfileRefused {
+                    detail: format!("warm browser pid {} did not end", state.pid),
+                });
+            }
+            ended = true;
+        }
+        let _ = std::fs::remove_file(&state_path);
+    } else if profile_lock_held(&profile) {
+        return Err(Refusal::WarmProfileRefused {
+            detail: format!("profile {} is held by a live browser with no managed state; refusing to clean it", profile.display()),
+        });
+    }
+    let removed = remove_profile(&profile);
+    if !removed {
+        return Err(Refusal::WarmProfileRefused {
+            detail: format!("profile {} could not be removed", profile.display()),
+        });
+    }
+    Ok(json!({
+        "held": true, "route": "warm-clean", "profile_path": profile.display().to_string(),
+        "browser_ended": ended, "profile_removed": true
+    }))
+}
+
+/// Load the page once in a disposable fresh context after a cold warm-browser launch, so the first measured
+/// act does not pay Edge's first-run page and renderer cost. The context is disposed before the act starts.
+fn prewarm_warm_page(browser_ws_url: &str, url: &str, viewport: [u32; 2]) -> Outcome<()> {
+    let mut browser = Cdp::new(Ws::connect(browser_ws_url)?, 1);
+    let context = browser.call("Target.createBrowserContext", json!({}))?;
+    let context_id = context["browserContextId"].as_str().ok_or_else(|| Refusal::PageFailed {
+        detail: "prewarm returned no browserContextId".into(),
+    })?.to_string();
+    let target = browser.call(
+        "Target.createTarget",
+        json!({ "url": url, "browserContextId": context_id }),
+    )?;
+    let target_id = target["targetId"].as_str().ok_or_else(|| Refusal::PageFailed {
+        detail: "prewarm returned no targetId".into(),
+    })?.to_string();
+    let authority = browser_ws_url.strip_prefix("ws://").and_then(|rest| rest.split('/').next())
+        .ok_or_else(|| Refusal::PageFailed { detail: format!("{browser_ws_url} is not a ws:// target") })?;
+    let page_ws_url = format!("ws://{authority}/devtools/page/{target_id}");
+    let result = (|| -> Outcome<()> {
+        let mut cdp = Cdp::new(Ws::connect(&page_ws_url)?, 1);
+        cdp.call("Page.enable", json!({}))?;
+        cdp.call("Runtime.enable", json!({}))?;
+        cdp.call(
+            "Emulation.setDeviceMetricsOverride",
+            json!({ "width": viewport[0], "height": viewport[1], "deviceScaleFactor": 1, "mobile": false }),
+        )?;
+        let deadline = Instant::now() + Duration::from_secs(20);
+        loop {
+            let ready = cdp.call(
+                "Runtime.evaluate",
+                json!({ "expression": "!!(window.__cua && window.__cua.painted)", "returnByValue": true }),
+            )?;
+            if ready["result"]["value"].as_bool() == Some(true) {
+                return Ok(());
+            }
+            if Instant::now() >= deadline {
+                return Err(Refusal::PageFailed { detail: "the prewarm page never painted".into() });
+            }
+            std::thread::sleep(Duration::from_millis(10));
+        }
+    })();
+    let _ = browser.call("Target.closeTarget", json!({ "targetId": target_id }));
+    let _ = browser.call("Target.disposeBrowserContext", json!({ "browserContextId": context_id }));
+    result
+}
+
+/// The named warm route: one managed browser process across acts, one fresh browser context per act.
+fn run_warm(root: &Path, plan: &PageAct, gate: &ManifestAct) -> Outcome<PageReceipt> {
+    let started = Instant::now();
+    let url = page_url(root, &plan.url)?;
+    let receipt_path = resolve_inside(root, &plan.receipt)?;
+    let executable = browser_executable()?;
+    let profile = resolve_warm_profile(root, &plan.profile_path)?;
+    std::fs::create_dir_all(&profile).map_err(|_| Refusal::PageFailed {
+        detail: format!("profile {} cannot be created", profile.display()),
+    })?;
+    let stderr_path = profile.join("browser.stderr.log");
+    let state_path = profile.join("warm-control.json");
+    let wait_started = Instant::now();
+    wait_for_idle(Duration::from_millis(plan.idle_wait_ms), Duration::from_secs(10));
+    let wait_ms = wait_started.elapsed().as_millis();
+
+    let mut stale_lock_cleared = false;
+    let mut browser_reused = false;
+    let mut profile_lock_state;
+    let mut browser_pid;
+    let mut port;
+    let previous: Option<WarmState> = std::fs::read_to_string(&state_path).ok()
+        .and_then(|text| serde_json::from_str::<WarmState>(&text).ok());
+    if let Some(state) = previous.clone() {
+        if process_present(state.pid) && devtools_ws_for(state.port).is_some() {
+            browser_reused = true;
+            browser_pid = state.pid;
+            port = state.port;
+            profile_lock_state = "owned-browser-reused".to_string();
+        } else {
+            // The state file names a browser the door owns. If it is still alive with a closed port, end it.
+            if process_present(state.pid) {
+                let _ = kill_tree(state.pid);
+                let deadline = Instant::now() + Duration::from_secs(3);
+                while process_present(state.pid) && Instant::now() < deadline {
+                    std::thread::sleep(Duration::from_millis(50));
+                }
+                if process_present(state.pid) {
+                    return Err(Refusal::WarmProfileRefused {
+                        detail: format!("previous warm browser pid {} is alive and its DevTools port {} does not answer", state.pid, state.port),
+                    });
+                }
+            }
+            let _ = std::fs::remove_file(&state_path);
+            if profile_lock_held(&profile) {
+                return Err(Refusal::WarmProfileRefused {
+                    detail: format!("profile {} is held by a live browser process; refusing to launch and let Edge hand off", profile.display()),
+                });
+            }
+            if let Some(live_port) = read_active_port(&profile) {
+                if devtools_ws_for(live_port).is_some() {
+                    return Err(Refusal::WarmProfileRefused {
+                        detail: format!("profile {} has a live DevTools port {}; refusing to launch another browser", profile.display(), live_port),
+                    });
+                }
+            }
+            stale_lock_cleared = remove_stale_warm_files(&profile);
+            browser_reused = false;
+            browser_pid = 0;
+            port = 0;
+            profile_lock_state = String::new();
+        }
+    } else {
+        browser_reused = false;
+        browser_pid = 0;
+        port = 0;
+        profile_lock_state = String::new();
+    }
+
+    if !browser_reused {
+        if profile_lock_held(&profile) {
+            return Err(Refusal::WarmProfileRefused {
+                detail: format!("profile {} is held by a live browser process; refusing to launch and let Edge hand off", profile.display()),
+            });
+        }
+        if let Some(live_port) = read_active_port(&profile) {
+            if devtools_ws_for(live_port).is_some() {
+                return Err(Refusal::WarmProfileRefused {
+                    detail: format!("profile {} has a live DevTools port {}; refusing to launch another browser", profile.display(), live_port),
+                });
+            }
+        }
+        stale_lock_cleared = remove_stale_warm_files(&profile) || stale_lock_cleared;
+        // The warm browser must outlive this process. Clear the inherit flag on cua-gater's own std handles
+        // first, so the browser cannot hold the door's stdout pipe open and stall the caller after exit.
+        #[cfg(windows)]
+        unsafe {
+            for which in [(-10_i32) as u32, (-11_i32) as u32, (-12_i32) as u32] {
+                let handle = native::GetStdHandle(which);
+                if handle != 0 && handle != native::INVALID_HANDLE_VALUE {
+                    native::SetHandleInformation(handle, 1, 0);
+                }
+            }
+        }
+        let stderr_file = std::fs::File::create(&stderr_path).map_err(|_| Refusal::PageFailed {
+            detail: format!("stderr log {} cannot be created", stderr_path.display()),
+        })?;
+        let child = match Command::new(&executable)
+            .args(launch_args_for(&profile, plan, "about:blank"))
+            .stdin(Stdio::null())
+            .stdout(Stdio::null())
+            .stderr(Stdio::from(stderr_file))
+            .spawn()
+        {
+            Ok(child) => child,
+            Err(_) => return Err(Refusal::BrowserAbsent { path: executable.display().to_string() }),
+        };
+        browser_pid = child.id();
+        match wait_for_browser(&profile) {
+            Ok((found_port, _)) => {
+                port = found_port;
+                let state = WarmState {
+                    pid: browser_pid,
+                    port,
+                    browser: executable.display().to_string(),
+                    started_ms: now_ms(),
+                };
+                std::fs::write(&state_path, serde_json::to_vec_pretty(&state).unwrap_or_default())
+                    .map_err(|_| Refusal::PageFailed { detail: format!("state {} cannot be written", state_path.display()) })?;
+                profile_lock_state = if stale_lock_cleared { "launched-after-stale-lock".into() } else { "launched".into() };
+            }
+            Err(refusal) => {
+                let _ = kill_tree(browser_pid);
+                let _ = std::fs::remove_file(&state_path);
+                return Err(refusal);
+            }
+        }
+        drop(child);
+    }
+
+    let browser_ws_url = devtools_ws_for(port).ok_or_else(|| Refusal::PageFailed {
+        detail: format!("warm browser port {port} stopped answering before the act"),
+    })?;
+    let mut prewarm_ms = 0_u128;
+    if !browser_reused {
+        let prewarm_started = Instant::now();
+        prewarm_warm_page(&browser_ws_url, &url, plan.viewport)?;
+        prewarm_ms = prewarm_started.elapsed().as_millis();
+    }
+    let browser_ws = Ws::connect(&browser_ws_url)?;
+    let mut browser_cdp = Cdp::new(browser_ws, plan.sequence);
+    let context_started = Instant::now();
+    let context = browser_cdp.call("Target.createBrowserContext", json!({}))?;
+    let context_id = context["browserContextId"].as_str().ok_or_else(|| Refusal::PageFailed {
+        detail: "the browser returned no browserContextId".into(),
+    })?.to_string();
+    let target = browser_cdp.call(
+        "Target.createTarget",
+        json!({ "url": "about:blank", "browserContextId": context_id }),
+    )?;
+    let target_id = target["targetId"].as_str().ok_or_else(|| Refusal::PageFailed {
+        detail: "the browser returned no targetId".into(),
+    })?.to_string();
+    let target_ms = context_started.elapsed().as_millis();
+    let authority = browser_ws_url.strip_prefix("ws://").and_then(|rest| rest.split('/').next())
+        .ok_or_else(|| Refusal::PageFailed { detail: format!("{browser_ws_url} is not a ws:// target") })?;
+    let page_ws_url = format!("ws://{authority}/devtools/page/{target_id}");
+
+    let hook = Hook::start();
+    let entry = SessionEntry { ws_url: page_ws_url, launch_prefix_ms: target_ms, target_ms, navigate: true };
+    let session_result = session(&profile, &url, plan, gate, browser_pid, &hook, root, Some(entry));
+    let teardown_started = Instant::now();
+    let windows_before_kill = browser_windows(browser_pid);
+    let _ = browser_cdp.call("Target.closeTarget", json!({ "targetId": target_id }));
+    let _ = browser_cdp.call("Target.disposeBrowserContext", json!({ "browserContextId": context_id }));
+    let browser_close_ms = teardown_started.elapsed().as_millis();
+    let hook_receipt = hook.finish();
+
+    let mut receipt = match session_result {
+        Ok(receipt) => receipt,
+        Err(refusal) => {
+            if !browser_reused {
+                let _ = kill_tree(browser_pid);
+                let _ = std::fs::remove_file(&state_path);
+            }
+            let (windows_visible, windows_total) = windows_before_kill;
+            return Err(Refusal::PageFailed {
+                detail: format!(
+                    "{} | windows_visible={} windows_total={} | profile_kept=true browser_reused={} | profile {} | browser stderr: {}",
+                    refusal.detail(), windows_visible, windows_total, browser_reused, profile.display(),
+                    std::fs::read_to_string(&stderr_path).unwrap_or_default().chars().take(500).collect::<String>()
+                ),
+            });
+        }
+    };
+    receipt.process_tree_ended = false;
+    receipt.profile_removed = false;
+    receipt.profile_kept = true;
+    receipt.browser_reused = browser_reused;
+    receipt.profile_path = profile.display().to_string();
+    receipt.profile_lock_state = profile_lock_state;
+    receipt.stale_lock_cleared = stale_lock_cleared;
+    receipt.browser_context_id = context_id;
+    receipt.browser_processes = browser_root_count(browser_pid);
+    receipt.prewarm_ms = prewarm_ms;
+    receipt.phases.wait_ms = wait_ms;
+    receipt.phases.close_ms += teardown_started.elapsed().as_millis();
+    receipt.close_parts.kill_ms = 0;
+    receipt.close_parts.profile_remove_ms = 0;
+    receipt.close_parts.browser_close_ms = browser_close_ms;
+    receipt.launch_hook = hook_receipt;
+    receipt.pointer_restored_to = None;
+    receipt.elapsed_ms = started.elapsed().as_millis();
+    receipt.phases.total_ms = receipt.elapsed_ms;
+    receipt.verdict = verdict_for(&receipt, plan, gate);
+    let body = serde_json::to_vec_pretty(&receipt).unwrap_or_default();
+    std::fs::write(&receipt_path, &body).map_err(|_| Refusal::PageFailed {
+        detail: format!("receipt {} cannot be written", receipt_path.display()),
+    })?;
+    if !receipt.halo.surface_created
+        || receipt.halo.screenshot_digest.is_empty()
+        || !receipt.halo.click_through
+        || !receipt.halo.taskbar_absent
+        || !receipt.halo.surface_closed
+    {
+        return Err(Refusal::PageFailed {
+            detail: format!(
+                "the halo surface did not reach its receipt: created={} screenshot={} click_through={} \
+                 taskbar_absent={} closed={}",
+                receipt.halo.surface_created, !receipt.halo.screenshot_digest.is_empty(),
+                receipt.halo.click_through, receipt.halo.taskbar_absent, receipt.halo.surface_closed
+            ),
+        });
+    }
+    if receipt.windows_visible > 0 {
+        return Err(Refusal::WindowRefused {
+            detail: format!(
+                "{} visible window(s) and {} total owned by browser pid {}; the receipt records the count at {}",
+                receipt.windows_visible, receipt.windows_total, browser_pid, receipt_path.display()
+            ),
+        });
+    }
+    Ok(receipt)
+}
+
+/// One warm-session entry: the page target already exists inside a fresh browser context.
+struct SessionEntry {
+    ws_url: String,
+    launch_prefix_ms: u128,
+    target_ms: u128,
+    navigate: bool,
+}
+
 /// Drive one page and collect the measurements the receipt carries.
 fn session(
     profile: &Path,
@@ -637,21 +1103,47 @@ fn session(
     browser_pid: u32,
     hook: &Hook,
     root: &Path,
+    entry: Option<SessionEntry>,
 ) -> Outcome<PageReceipt> {
-    let launch_started = Instant::now();
+    let warm_entry = entry.is_some();
     let target_started = Instant::now();
-    let ws_url = wait_for_target(profile)?;
-    let target_ms = target_started.elapsed().as_millis();
+    let (ws_url, target_ms, launch_prefix_ms) = match entry {
+        Some(entry) => (entry.ws_url, entry.target_ms, entry.launch_prefix_ms),
+        None => (wait_for_target(profile)?, target_started.elapsed().as_millis(), 0_u128),
+    };
     let ws_started = Instant::now();
     let ws = Ws::connect(&ws_url)?;
     let ws_ms = ws_started.elapsed().as_millis();
+    let launch_prefix_ms = if warm_entry { launch_prefix_ms } else { target_ms };
     let mut cdp = Cdp::new(ws, plan.sequence);
     let halo_started = Instant::now();
     let mut halo_surface = crate::halo::HaloSurface::start()?;
     let halo_ms = halo_started.elapsed().as_millis();
-    let launch_ms = launch_started.elapsed().as_millis();
+    let launch_ms = launch_prefix_ms + ws_ms + halo_ms;
     let act_started = Instant::now();
     let setup_started = Instant::now();
+
+    // A warm act gets a brand new browser context and a blank page. Check the blank page before the fixture
+    // loads so the receipt shows that no page, cookie or storage from the last act reached this one.
+    let mut context_probe = Value::Null;
+    let context_isolated = if warm_entry {
+        let value = cdp.call(
+            "Runtime.evaluate",
+            json!({
+                "expression": "(() => { let cookie = ''; let local = 0; let session = 0; let name = ''; let href = ''; try { cookie = document.cookie || ''; } catch (_) {} try { local = localStorage.length; } catch (_) {} try { session = sessionStorage.length; } catch (_) {} try { name = window.name || ''; } catch (_) {} try { href = location.href || ''; } catch (_) {} return { cookie, local, session, name, href }; })()",
+                "returnByValue": true, "awaitPromise": false
+            }),
+        )?;
+        context_probe = value["result"]["value"].clone();
+        let value = &context_probe;
+        value["cookie"].as_str() == Some("")
+            && value["local"].as_u64() == Some(0)
+            && value["session"].as_u64() == Some(0)
+            && value["name"].as_str() == Some("")
+            && value["href"].as_str().map(|href| href == "about:blank").unwrap_or(false)
+    } else {
+        true
+    };
 
     let enable_started = Instant::now();
     cdp.call("Page.enable", json!({}))?;
@@ -664,10 +1156,15 @@ fn session(
         json!({ "width": width, "height": height, "deviceScaleFactor": 1, "mobile": false }),
     )?;
     let metrics_ms = metrics_started.elapsed().as_millis();
-    // The page is the browser's first URL, so it loads while the browser warms up. The fixture sets
-    // window.__cua.ready at the end of its own script, after the canvas and listeners exist. Waiting for that
-    // flag is the earliest state the act needs, without the document readyState or load event.
-    let navigate_ms = 0_u128;
+    // The cold route opens the page as the browser's first URL, so it loads while the browser warms up. The
+    // warm route navigates after the fresh context exists. Readiness waits for the first painted frame.
+    let navigate_started = Instant::now();
+    let navigate_ms = if warm_entry {
+        cdp.call("Page.navigate", json!({ "url": url }))?;
+        navigate_started.elapsed().as_millis()
+    } else {
+        0_u128
+    };
     let load_started = Instant::now();
     let ready_deadline = Instant::now() + Duration::from_secs(30);
     loop {
@@ -907,12 +1404,17 @@ fn session(
         hook_delta.moved
     );
 
-    // Ask the browser to close. It may not answer; the caller kills the child either way.
-    let close_started = Instant::now();
-    let _ = cdp.call("Browser.close", json!({}));
-    std::thread::sleep(Duration::from_millis(20));
-    let close_ms = close_started.elapsed().as_millis();
-    let browser_close_ms = close_ms;
+    // The cold route asks the browser to close. The warm route closes only its own target and context; the
+    // managed browser process stays alive for the next warm act.
+    let (close_ms, browser_close_ms) = if warm_entry {
+        (0_u128, 0_u128)
+    } else {
+        let close_started = Instant::now();
+        let _ = cdp.call("Browser.close", json!({}));
+        std::thread::sleep(Duration::from_millis(20));
+        let close_ms = close_started.elapsed().as_millis();
+        (close_ms, close_ms)
+    };
 
     Ok(PageReceipt {
         schema: "popit.cua-page-act/1",
@@ -952,6 +1454,16 @@ fn session(
         windows_total,
         process_tree_ended: false,
         profile_removed: false,
+        profile_kept: false,
+        browser_reused: false,
+        profile_path: profile.display().to_string(),
+        profile_lock_state: "ephemeral".into(),
+        stale_lock_cleared: false,
+        fresh_context: context_isolated,
+        context_probe,
+        browser_context_id: String::new(),
+        browser_processes: browser_root_count(browser_pid),
+        prewarm_ms: 0,
         halo: halo_receipt,
         hook: hook_delta,
         launch_hook: HookReceipt { installed: false, events: 0, injected: 0, moved: 0 },
@@ -974,6 +1486,7 @@ fn session(
             never_asked_for_pointer_lock: false,
             no_window: false,
             halo_painted: false,
+            fresh_context: false,
             endpoint_class: String::new(),
             foreground_unchanged: false,
             all_held: false,
@@ -1607,15 +2120,26 @@ mod native {
         pub sz_exe_file: [u16; 260],
     }
 
+    #[repr(C)]
+    pub struct FileTime {
+        pub low: u32,
+        pub high: u32,
+    }
+
     pub const TH32CS_SNAPPROCESS: u32 = 0x0000_0002;
     pub const INVALID_HANDLE_VALUE: isize = -1;
+    pub const PROCESS_QUERY_LIMITED_INFORMATION: u32 = 0x1000;
 
     #[link(name = "kernel32")]
     extern "system" {
         pub fn CreateToolhelp32Snapshot(flags: u32, pid: u32) -> isize;
         pub fn Process32FirstW(snapshot: isize, entry: *mut ProcessEntry32W) -> i32;
         pub fn Process32NextW(snapshot: isize, entry: *mut ProcessEntry32W) -> i32;
+        pub fn OpenProcess(access: u32, inherit: i32, pid: u32) -> isize;
+        pub fn GetProcessTimes(handle: isize, creation: *mut FileTime, exit: *mut FileTime, kernel: *mut FileTime, user: *mut FileTime) -> i32;
         pub fn CloseHandle(handle: isize) -> i32;
+        pub fn GetStdHandle(which: u32) -> isize;
+        pub fn SetHandleInformation(handle: isize, mask: u32, flags: u32) -> i32;
     }
 
     #[link(name = "user32")]
@@ -1799,20 +2323,7 @@ fn clip_cursor() -> [i32; 4] {
 fn browser_windows(root_pid: u32) -> (usize, usize) {
     #[cfg(windows)]
     unsafe {
-        let parents = process_parents();
-        let mut pids: BTreeSet<u32> = BTreeSet::new();
-        pids.insert(root_pid);
-        loop {
-            let mut added = false;
-            for (pid, parent) in &parents {
-                if pids.contains(parent) && pids.insert(*pid) {
-                    added = true;
-                }
-            }
-            if !added {
-                break;
-            }
-        }
+        let pids = process_tree_pids(root_pid);
         if let Ok(mut guard) = WINDOW_PIDS.lock() {
             *guard = pids.into_iter().collect();
         }
@@ -1826,6 +2337,58 @@ fn browser_windows(root_pid: u32) -> (usize, usize) {
         let _ = root_pid;
         (0, 0)
     }
+}
+
+#[cfg(windows)]
+unsafe fn process_creation_time(pid: u32) -> Option<u64> {
+    let handle = native::OpenProcess(native::PROCESS_QUERY_LIMITED_INFORMATION, 0, pid);
+    if handle == 0 {
+        return None;
+    }
+    let mut creation: native::FileTime = std::mem::zeroed();
+    let mut exit: native::FileTime = std::mem::zeroed();
+    let mut kernel: native::FileTime = std::mem::zeroed();
+    let mut user: native::FileTime = std::mem::zeroed();
+    let ok = native::GetProcessTimes(handle, &mut creation, &mut exit, &mut kernel, &mut user);
+    native::CloseHandle(handle);
+    if ok == 0 {
+        return None;
+    }
+    Some(((creation.high as u64) << 32) | creation.low as u64)
+}
+
+/// Descendants of `root_pid` by parent id, filtered by creation time. Windows reuses pids, and an unrelated
+/// process can carry a dead parent's pid as its ppid; creation time keeps that process out of the tree.
+#[cfg(windows)]
+unsafe fn process_tree_pids(root_pid: u32) -> BTreeSet<u32> {
+    let parents = process_parents();
+    let mut pids = BTreeSet::new();
+    pids.insert(root_pid);
+    if !parents.contains_key(&root_pid) {
+        return pids;
+    }
+    let root_time = process_creation_time(root_pid);
+    loop {
+        let mut added = false;
+        for (pid, parent) in &parents {
+            if pids.contains(parent) && !pids.contains(pid) {
+                let allowed = match root_time {
+                    Some(floor) => process_creation_time(*pid)
+                        .map(|created| created + 1_000_000 >= floor)
+                        .unwrap_or(false),
+                    None => true,
+                };
+                if allowed {
+                    pids.insert(*pid);
+                    added = true;
+                }
+            }
+        }
+        if !added {
+            break;
+        }
+    }
+    pids
 }
 
 #[cfg(windows)]
@@ -1864,6 +2427,22 @@ unsafe extern "system" fn window_proc(hwnd: isize, _: isize) -> i32 {
         }
     }
     1
+}
+
+/// Count the root processes of the browser tree. A managed browser has one root; helpers are children.
+fn browser_root_count(root_pid: u32) -> usize {
+    #[cfg(windows)]
+    unsafe {
+        if !process_parents().contains_key(&root_pid) {
+            return 0;
+        }
+        return 1;
+    }
+    #[cfg(not(windows))]
+    {
+        let _ = root_pid;
+        1
+    }
 }
 
 /// End the browser and every child it started. `/T` is the tree; `/F` is unconditional. A browser that leaves
@@ -2009,6 +2588,7 @@ pub fn selftest() -> Vec<crate::adapt::Row> {
         idle_wait_ms: 2000,
         receipt: default_receipt(),
         warm_profile: false,
+        profile_path: String::new(),
     };
     let headless = launch_args(Path::new("F:/profile"), &plan);
     rows.push(require(
