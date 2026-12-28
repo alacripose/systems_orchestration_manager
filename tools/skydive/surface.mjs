@@ -889,6 +889,57 @@ function pngSize(buf) {
     return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
 }
 
+const TURN_NAV_RE = /<!-- TURN-NAV-START -->[\s\S]*?<!-- TURN-NAV-END -->/;
+function turnNavInner(names, currentName, prefix) {
+    const parts = names.map((name) => {
+        const label = escapeHtml(name.replace(/\.html$/, ''));
+        const cur = currentName && name === currentName ? ' aria-current="page"' : '';
+        return `<a href="${escapeHtml(prefix + name)}"${cur}>${label}</a>`;
+    });
+    return '<strong>Saved pages</strong> ' + parts.join(' ');
+}
+function loadTurnHashMap() {
+    const map = new Map();
+    if (!fs.existsSync(TURNS_DIR)) return map;
+    for (const name of fs.readdirSync(TURNS_DIR)) {
+        if (!name.endsWith('.json')) continue;
+        try {
+            const rec = JSON.parse(fs.readFileSync(path.join(TURNS_DIR, name), 'utf8'));
+            for (const hash of [rec.capture && rec.capture.sha256, rec.capture_annotated && rec.capture_annotated.sha256]) {
+                if (/^[0-9a-f]{64}$/.test(hash || '')) map.set(hash.slice(0, 16), hash);
+            }
+        } catch {}
+    }
+    return map;
+}
+function updateTurnNavFile(file, names, currentName, prefix, hashMap) {
+    let text;
+    let stat;
+    try { stat = fs.statSync(file); text = fs.readFileSync(file, 'utf8'); } catch { return; }
+    const inner = turnNavInner(names, currentName, prefix);
+    const block = `<!-- TURN-NAV-START -->${inner}<!-- TURN-NAV-END -->`;
+    let updated = text;
+    if (TURN_NAV_RE.test(updated)) {
+        updated = updated.replace(TURN_NAV_RE, block);
+    } else if (updated.includes('<main>')) {
+        updated = updated.replace('<main>', `<main>\n<nav class="turn-links" aria-label="Saved turn pages">${block}</nav>`);
+        if (!updated.includes('.turn-links')) {
+            const style = '<style>\n  .turn-links { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 14px; font-size: 13px; color: #9aa3b2; }\n  .turn-links a { color: #cfd6e4; }\n</style>\n';
+            if (updated.includes('</head>')) updated = updated.replace('</head>', style + '</head>');
+        }
+    } else {
+        return;
+    }
+    if (hashMap) {
+        for (const [prefixHash, fullHash] of hashMap) {
+            updated = updated.split(prefixHash + '&hellip;').join(fullHash);
+        }
+    }
+    if (updated === text) return;
+    writeAtomic(file, updated);
+    try { fs.utimesSync(file, stat.atime, stat.mtime); } catch {}
+}
+
 // Generic turn reader page for any project. It embeds the verified capture as a data URI
 // and writes logs/stream/latest-turn.html under the project root.
 function writeTurnReaderPage(rec, capPath, annPath) {
@@ -903,8 +954,6 @@ function writeTurnReaderPage(rec, capPath, annPath) {
     if (ann && (!annExists || annActual !== annExpected)) return { ok: false, actual: annActual, expected: annExpected };
     const b64 = ann && annExists ? fs.readFileSync(annPath).toString('base64') : fs.readFileSync(capPath).toString('base64');
     const who = rec.agent || rec.session || '';
-    const shortHash = expected.slice(0, 16);
-    const shortAnnHash = annExpected.slice(0, 16);
     const turn = escapeHtml(rec.turn);
     const html = `<!doctype html>
 <html lang="en">
@@ -924,6 +973,10 @@ function writeTurnReaderPage(rec, capPath, annPath) {
   .state { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 13px; background: #1d3b2a; color: #9be9b8; }
   img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #2a2f3a; }
   .cap { margin-top: 6px; color: #9aa3b2; font-size: 13px; overflow-wrap: anywhere; }
+  .turn-links { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 14px; font-size: 13px; color: #9aa3b2; }
+  .turn-links strong { font-weight: 600; }
+  .turn-links a { color: #cfd6e4; overflow-wrap: anywhere; }
+  .turn-links a[aria-current="page"] { color: #ffffff; font-weight: 600; }
   code { color: #cfd6e4; overflow-wrap: anywhere; word-break: break-word; }
   @media (max-width: 600px) {
     body { padding: 14px; }
@@ -932,11 +985,13 @@ function writeTurnReaderPage(rec, capPath, annPath) {
     tr { margin: 0 0 10px; }
     th { padding: 0 0 2px; }
     td { padding: 0 0 8px; }
+    .turn-links { font-size: 12px; gap: 3px 9px; }
   }
 </style>
 </head>
 <body>
 <main>
+<nav class="turn-links" aria-label="Saved turn pages"><!-- TURN-NAV-START --><!-- TURN-NAV-END --></nav>
 <h1>Family stream: latest turn</h1>
 <table>
   <tr><th>Who worked</th><td><strong>${escapeHtml(who)}</strong></td></tr>
@@ -945,9 +1000,9 @@ function writeTurnReaderPage(rec, capPath, annPath) {
   <tr><th>Cursor point</th><td><code>${escapeHtml(rec.cursor && rec.cursor.x)}, ${escapeHtml(rec.cursor && rec.cursor.y)}</code> (source: ${escapeHtml(rec.cursor && rec.cursor.source)})</td></tr>
   <tr><th>Door commit</th><td><code>${escapeHtml(rec.door && rec.door.head)}</code></td></tr>
   <tr><th>Capture untouched</th><td><code>${escapeHtml(rec.capture && rec.capture.file)}</code></td></tr>
-  <tr><th>Hash untouched</th><td><span class="state">SHA-256 verified</span> <code>${escapeHtml(shortHash)}&hellip;</code></td></tr>
+  <tr><th>Hash untouched</th><td><span class="state">SHA-256 verified</span> <code>${escapeHtml(expected)}</code></td></tr>
 ${ann ? `  <tr><th>Capture with note (read this file)</th><td><code>${escapeHtml(ann.file)}</code></td></tr>
-  <tr><th>Hash with note</th><td><span class="state">SHA-256 verified</span> <code>${escapeHtml(shortAnnHash)}&hellip;</code></td></tr>` : ''}
+  <tr><th>Hash with note</th><td><span class="state">SHA-256 verified</span> <code>${escapeHtml(annExpected)}</code></td></tr>` : ''}
 </table>
 <img alt="${ann ? 'Turn capture with note' : 'Turn capture'}" src="data:image/png;base64,${b64}">
 <p class="cap">${ann ? 'Reader image: the annotated capture, with the active bubble above the cursor point and the civilian name under it. The untouched capture stays beside it; both hashes are in the turn record.' : 'Capture embedded from the record capture file.'} Screen ${escapeHtml(rec.screen && rec.screen.capture_width)} x ${escapeHtml(rec.screen && rec.screen.capture_height)}.</p>
@@ -974,7 +1029,12 @@ ${ann ? `  <tr><th>Capture with note (read this file)</th><td><code>${escapeHtml
     for (const old of kept.slice(10)) {
         try { fs.unlinkSync(old.file); } catch {}
     }
-    return { ok: true, page: out, page_copy: pageCopy, actual };
+    const keptPages = kept.slice(0, 10);
+    const names = keptPages.map((entry) => entry.name);
+    const hashMap = loadTurnHashMap();
+    for (const entry of keptPages) updateTurnNavFile(entry.file, names, entry.name, '', hashMap);
+    updateTurnNavFile(out, names, null, 'turn-pages/', hashMap);
+    return { ok: true, page: out, page_copy: pageCopy, actual, kept_pages: names };
 }
 
 function toolTurnPublish(a) {
