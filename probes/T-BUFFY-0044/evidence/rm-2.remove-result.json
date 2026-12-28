@@ -1,0 +1,13 @@
+{
+  "bytes": 790,
+  "digest": "blake3:9991736882660010537369301293d11054f4e383b56cab41835ed0580c4bf3e8",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\probes\\build\\cert.der",
+  "receipt": {
+    "claim": "remove|F:\\Documents\\systems_orchestration_manager\\probes\\build\\cert.der|blake3:9991736882660010537369301293d11054f4e383b56cab41835ed0580c4bf3e8|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "signers": 2,
+    "verified": "d43dd308e4a6713053059cded0a3dd1d74c3c189b2f586fd8e18d1fab7161833 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}

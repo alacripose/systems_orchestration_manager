@@ -1,6 +1,0 @@
-Close a turn that cannot run: recovery now checks its write
-
-Recovery read running turns on one connection and closed the third-attempt row on a second while the reader was open, so SQLite returned BUSY and the unchecked write left the orphan running through every restart. Collect the rows, close the reader, then close each with a checked UPDATE that records turn-interrupted, the reason and the attempt count. The same probe gains a recovery mode that runs the case on a copy with the old and the new binary.
-
-🤖 Generated with Codebuff
-Co-Authored-By: Codebuff <noreply@codebuff.com>
