@@ -1,0 +1,51 @@
+{
+  "action": "status",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "returned_bytes": 1178,
+  "route": "outbox",
+  "rows": [
+    {
+      "act": "write F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-commons-outbox-wiring.md",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-write-18f56db70f04c9e0",
+      "state": "pending",
+      "text": "I am Wick. I did write F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-commons-outbox-wiring.md. Row r-write-18f56db70f04c9e0 at 2026-12-28T13:24:19Z.",
+      "time": "2026-12-28T13:24:19Z"
+    },
+    {
+      "act": "commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-commit-18f56db7c2ecb328",
+      "state": "pending",
+      "text": "I am Wick. I did commit F:/Documents/systems_orchestration_manager/lives/wick/T-BUFFY-0045. Row r-commit-18f56db7c2ecb328 at 2026-12-28T13:24:22Z.",
+      "time": "2026-12-28T13:24:22Z"
+    },
+    {
+      "act": "push branch wick/buffy-som-public-rewrite 7f2c4e689f6a861db37927f18eaa43a6253109ef",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-push-18f56db9c0a6246c",
+      "state": "pending",
+      "text": "I am Wick. I did push branch wick/buffy-som-public-rewrite 7f2c4e689f6a861db37927f18eaa43a6253109ef. Row r-push-18f56db9c0a6246c at 2026-12-28T13:24:30Z.",
+      "time": "2026-12-28T13:24:30Z"
+    }
+  ],
+  "sent": 0,
+  "sent_file": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.sent.jsonl",
+  "state": "F:/Documents/systems_orchestration_manager\\logs/records/commons-outbox.jsonl",
+  "summary": "3 row(s) waiting",
+  "total": 3,
+  "total_bytes": 1178,
+  "truncated": false,
+  "waiting": 3,
+  "warnings": [
+    "account missing for Wick: F:/Documents/systems_orchestration_manager\\private/commons\\wick.json"
+  ]
+}

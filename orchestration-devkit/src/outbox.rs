@@ -94,6 +94,36 @@ fn valid_row_id(row_id: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.' || c == ':')
 }
 
+/// The Basement Chat turn id for a row. The server drops a repeat turn id and refuses a turn id that is
+/// not 8 to 64 letters, digits, '-' or '_'. A row id that fits is the turn id itself; any other row id
+/// maps to the same stable turn id every time, so a repeat is still dropped.
+fn turn_for(row_id: &str) -> String {
+    let fits = (8..=64).contains(&row_id.len())
+        && row_id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
+    if fits {
+        row_id.to_string()
+    } else {
+        format!("r-{}", &blake3::hash(row_id.as_bytes()).to_hex()[..24])
+    }
+}
+
+/// The `repo-read` row id comes from the repository and the time, not from the caller.
+pub fn repo_read_row_id(slug: &str) -> String {
+    let repo: String = slug
+        .chars()
+        .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
+        .collect::<String>()
+        .trim_matches('-')
+        .to_string();
+    let short: String = repo.chars().take(28).collect();
+    let short = short.trim_end_matches('-');
+    let secs = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|elapsed| elapsed.as_secs())
+        .unwrap_or(0);
+    format!("r-read-{short}-{secs:x}")
+}
+
 /// One short line in the actor's own voice: who acted, what the act was, the row id and the time.
 fn row_body(actor: &str, act: &str, row_id: &str, time: &str) -> String {
     let clean = |text: &str| text.split_whitespace().collect::<Vec<_>>().join(" ");
@@ -214,8 +244,33 @@ pub fn enqueue(root: &Path, actor: &str, act: &str, row_id: &str, state_override
         "refusal": Value::Null })
 }
 
+/// Why the account of a pending row cannot be used, or `None` when it can. A missing account is a
+/// visible warning in `status`, never silent.
+fn account_warning(root: &Path, actor: &str, account_override: &str) -> Option<String> {
+    let file = account_path(root, actor, account_override);
+    let text = match std::fs::read_to_string(&file) {
+        Ok(text) => text,
+        Err(_) => return Some(format!("account missing for {actor}: {}", file.display())),
+    };
+    let account: Value = match serde_json::from_str(&text) {
+        Ok(value) => value,
+        Err(_) => return Some(format!("account unreadable for {actor}: {}", file.display())),
+    };
+    let username = account.get("username").and_then(Value::as_str).unwrap_or("").trim();
+    if !username.is_empty() && !username.eq_ignore_ascii_case(actor.trim()) {
+        return Some(format!("account for {actor} names another actor: {username}"));
+    }
+    let pem = account.get("private_key_pem").and_then(Value::as_str).unwrap_or("");
+    let fingerprint = account.get("fingerprint").and_then(Value::as_str).unwrap_or("");
+    let session = account.get("session").and_then(Value::as_str).unwrap_or("");
+    if username.is_empty() || pem.is_empty() || fingerprint.is_empty() || session.is_empty() {
+        return Some(format!("account incomplete for {actor}: {}", file.display()));
+    }
+    None
+}
+
 /// Count what waits, and say it plainly.
-pub fn status(root: &Path, state_override: &str) -> Value {
+pub fn status(root: &Path, state_override: &str, account_override: &str) -> Value {
     let path = state_path(root, state_override);
     let sent_file = sent_path(root, state_override);
     let rows = match read_rows(&path) {
@@ -226,8 +281,18 @@ pub fn status(root: &Path, state_override: &str) -> Value {
     let sent_rows = read_rows(&sent_file).unwrap_or_default();
     let waiting = rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
     let sent = sent_rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("sent")).count();
+    let mut warnings: Vec<String> = Vec::new();
+    for row in rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")) {
+        let actor = row.get("actor").and_then(Value::as_str).unwrap_or("");
+        if let Some(warning) = account_warning(root, actor, account_override) {
+            if !warnings.contains(&warning) {
+                warnings.push(warning);
+            }
+        }
+    }
     json!({ "held": true, "route": "outbox", "action": "status", "waiting": waiting, "sent": sent,
         "total": waiting + sent, "summary": format!("{waiting} row(s) waiting"), "rows": rows,
+        "warnings": warnings,
         "state": path.display().to_string(), "sent_file": sent_file.display().to_string(),
         "refusal": Value::Null })
 }
@@ -343,9 +408,9 @@ fn send_row(url: &str, row: &Value, account: &Value, actor: &str, timeout_from_f
     let secret: [u8; 32] = seed.try_into().map_err(|_| "outbox-account-key-invalid".to_string())?;
     let key = SigningKey::from_bytes(&secret);
     let text = row.get("text").and_then(Value::as_str).unwrap_or("").to_string();
-    let mut turn_bytes = [0u8; 12];
-    rand::thread_rng().fill_bytes(&mut turn_bytes);
-    let turn = format!("t-{}", turn_bytes.iter().map(|b| format!("{b:02x}")).collect::<String>());
+    let row_id = row.get("row_id").and_then(Value::as_str).unwrap_or("");
+    // The server keys a repeated request by its turn id, so the row id is the turn id.
+    let turn = turn_for(row_id);
     let body = json!({ "text": text, "turn": turn }).to_string();
     let canonical = format!("POST\n/api/chat\n\n{body}");
     let signature = base64_encode(&key.sign(canonical.as_bytes()).to_bytes());
@@ -362,7 +427,6 @@ fn send_row(url: &str, row: &Value, account: &Value, actor: &str, timeout_from_f
         .arg("-H").arg(format!("X-Basement-Nonce: {nonce}"))
         .arg("-H").arg(format!("X-Basement-Key: {fingerprint}"))
         .arg("-H").arg(format!("Cookie: {session}"))
-        .arg("-H").arg(format!("X-Outbox-Row-Id: {}", row.get("row_id").and_then(Value::as_str).unwrap_or("")))
         .arg("--data-binary").arg(&body)
         .arg(url)
         .arg("-w").arg("\n%{http_code}")
@@ -534,12 +598,23 @@ mod tests {
         assert!(queued["row"]["text"].as_str().unwrap_or("").contains("I am Wick"));
         let again = enqueue(&root, "Wick", "check-in", "r-1", &override_path);
         assert_eq!(again["refusal"], "outbox-row-exists");
-        let shown = status(&root, &override_path);
+        let shown = status(&root, &override_path, "");
         assert_eq!(shown["waiting"], 1);
         let missing = flush(&root, 2, &override_path, "");
         assert_eq!(missing["refusal"], "outbox-address-absent");
         assert_eq!(missing["waiting"], 1);
         let _ = std::fs::remove_dir_all(dir);
+    }
+
+    #[test]
+    fn a_repo_read_row_id_comes_from_repo_and_time() {
+        let id = repo_read_row_id("alacripose/systems_orchestration_manager");
+        assert!(id.starts_with("r-read-alacripose-systems-orche"));
+        assert!((8..=64).contains(&id.len()));
+        assert_eq!(turn_for(&id), id);
+        assert_eq!(turn_for("r-checkin-1"), "r-checkin-1");
+        assert_eq!(turn_for("a.b"), turn_for("a.b"));
+        assert!(turn_for("a.b").starts_with("r-"));
     }
 
     #[test]
