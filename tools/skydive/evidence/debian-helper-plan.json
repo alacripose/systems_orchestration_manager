@@ -13,7 +13,8 @@
     "font_atlas_generator_development_only": "tools/skydive/annotate_capture_debian_font.ps1",
     "local_proof_image": "tools/skydive/evidence/debian-helper/browser-check.debian.annotated.png",
     "plan": "tools/skydive/evidence/debian-helper-plan.json",
-    "debian_wiring_prepared_uncalled": "tools/skydive/debian_annotate.mjs"
+    "debian_wiring_prepared_uncalled": "tools/skydive/debian_annotate.mjs",
+    "plan_openlock_copy": "study/fpv/skydive/evidence/debian-helper-plan.json"
   },
   "dependency": {
     "name": "Python 3 (python3) standard library only",
@@ -133,9 +134,17 @@
     "Exact output bytes and a few pixels of bubble width/wrapping may differ from Windows GDI+ because PNG encoding and text layout are reimplemented."
   ],
   "pending_until_machine_answers": [
-    "Run the six checks in the runbook section \"When the Debian machine answers\".",
+    "Run the seven checks in the runbook section \"When the Debian machine answers\". The first six are read-only and Sable runs them herself; ask Marlowe and Oriel before anything that changes the box (installing, drawing a test PNG to disk, publishing).",
+    "Check 7 after one Debian turn exists: the Debian-side surface names its own project in the turn record (project equals the project folder name).",
     "Have Marlowe and Oriel wire the Debian-side surface to runDebianAnnotate from debian_annotate.mjs after capture and write the same turn record and reader page.",
     "Do one real Debian publish, read it back with turn_read, and compare the annotated image and hashes layout with a Windows turn."
   ],
-  "updated_at": "2026-12-28T11:13:23.526Z"
+  "updated_at": "2026-12-28T11:16:58.599Z",
+  "runbook_section": {
+    "name": "When the Debian machine answers",
+    "checks_count": 7,
+    "first_six_read_only": true,
+    "run_by": "Sable runs the first six checks herself in read-only form when the machine answers; ask Marlowe and Oriel before anything that changes the box.",
+    "seventh_check": "The Debian-side surface names its own project in the turn record: record project equals the project folder name that owns logs/stream, not openlock, windows or another project."
+  }
 }
