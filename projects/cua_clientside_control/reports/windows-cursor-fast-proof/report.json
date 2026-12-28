@@ -1,0 +1,177 @@
+{
+  "schema": "wick.fast-cursor-report/1",
+  "title": "Fast family cursor: one cheap sample, smooth live-page motion, fresh proof on Wick branch",
+  "ran_at": "2026-12-28T21:41:18.718Z",
+  "branch": "wick/skydive-fast-cursor",
+  "head_before_commit": "7afb5ec9",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "contract": "revision 1.2, blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81, @civilians",
+  "evidence_files": [
+    "reports/windows-cursor-fast-proof/wick-fast-cursor-proof.annotated.png",
+    "reports/windows-cursor-fast-proof/wick-fast-cursor-evidence.json",
+    "reports/windows-cursor-fast-proof/report.json"
+  ],
+  "what_i_ran": [
+    "Timed each part of one cursor_move on its own: node start, driver CLI process, driver move_cursor glide, door BLAKE3 hash spawn, TLS handshake, file appends and page write, smoothing math, dual signing.",
+    "Copied Sable surface and client into the project tools/skydive-fast folder on branch wick/skydive-fast-cursor; her root tools/skydive stays untouched.",
+    "Changed the fast surface copy: persistent cua-driver mcp child, glide 20 ms, in-process BLAKE3 reused from the family basement-chat bridge, measured sample_ms per cursor, stable cursor DOM nodes, 50 ms state poll and CSS left/top linear transition set to 0.95 x measured sample spacing.",
+    "Added a persistent stream mode to the fast client copy: one TLS connection, one JSON line per request, same dual-signature frame check.",
+    "Ran a before run on Sable default surface at 8942/8943 with headless Edge frame sampling, then the after run on the fast copy at 8952/8953 with 10 moves, one bubble, turn publish, turn_read, Lark test-reader read, owner read_by check and clean stop.",
+    "Measured one-shot CLI cursor_move on the fast surface too, then stopped that small session cleanly."
+  ],
+  "what_i_saw": {
+    "latency_split": "The old cost is two per-call process starts and a glide wait: driver CLI process about 0.49 s plus move_cursor glide 900 ms is about 1.4 s of the 1.67 s. Node start 46 ms, two door hash spawns about 12 ms standalone (about 85 ms and 26 ms inside the surface and client), TLS 5.4 ms and file work under 1 ms make up most of the rest; the small remainder is node script load, JSON framing and socket handling.",
+    "new_sample_time": "Stream per-sample round trip median 39.79 ms (min 37.27, max 54.421); one-shot CLI call median 110.21 ms. Actual surface sample spacing was 96, 125, 79, 95, 96, 113, 97, 106, 94 ms (median 96 ms).",
+    "motion_before": "Sable default page: 500 ms poll, no cursor transition. In 16649.3 ms the cursor position changed on only 4 frames; median gap between changes 3716.6 ms; step median 3.774 px and max 4.262 px. Back-to-back old moves blocked the page completely (0 movement frames; final position only).",
+    "motion_after": "Fast page: 50 ms poll, CSS transition matched to spacing. Position changed on 59 frames at 60.5 fps with median gap 16.7 ms (max 33.3 ms); step median 0.385 px, max 0.525 px; 0 jump frames over 2 px; transitions seen matched spacing (for example 74 to 119 ms).",
+    "fresh_capture": "I viewed the annotated PNG directly: a pink cursor point at 960,550 on the desktop, the bold light-pink name Wick just below and to the right of the point, and the white bubble with the readable text \"Wick here. Fast cursor online on Windows.\" above the point. turn_publish held true, verified true; turn_read sha256_match and annotated_match true; annotated sha256 8c0173135237882991923be0223bdd8ffa0428e12d5a173559af61798cf0948e.",
+    "second_reader": "Lark short-lived test reader read 1 bubble from Wick with text \"Wick here. Fast cursor online on Windows.\". Wick owner read showed read_by Lark then Wick, and Lark stream holds connected and bubble_read events.",
+    "stop": "Fast surface surface_stop held true, stopping true, stopped_by Wick in 1.255 ms; shutdown row written at 2026-12-28T21:42:08.007Z, pid file absent, no listener remained. Sable default before-run surface stopped cleanly too.",
+    "kept_apart": "Sable default tools/skydive is untouched. Fast copy lives under projects/cua_clientside_control/tools/skydive-fast with its own defaults (ports 8952/8953, logs/stream-fast, own pid and life files), so her surface on 8942/8943 and mine on 8952/8953 do not read each other and can run side by side."
+  },
+  "plain_sentence": "A person would see a named cursor with a readable bubble moving in small steps every frame instead of jumping: the fresh capture shows Wick under the pink cursor point and the bubble \"Wick here. Fast cursor online on Windows.\" above it.",
+  "timing_numbers": {
+    "old_cursor_move_median_ms": 1673,
+    "old_parts": {
+      "driver CLI process start (cua-driver call get_screen_size, spawnSync)": {
+        "median_ms": 494.497,
+        "source": "cert7-latency-parts.json"
+      },
+      "driver move_cursor glide block (glide_duration_ms 900; over persistent MCP)": {
+        "ms_samples": [
+          909.505,
+          915.674,
+          913.809,
+          911.283
+        ],
+        "note": "move_cursor returns only after the glide; glide 900 took about 911 ms plus the process start"
+      },
+      "node client process start (node -e 0)": {
+        "median_ms": 46.182,
+        "source": "cert7-latency-parts.json"
+      },
+      "TLS handshake on a fresh connection": {
+        "median_ms": 5.434,
+        "source": "cert7-tls-glide-detail.json"
+      },
+      "door BLAKE3 hash spawn, server signedFrame": {
+        "standalone_median_ms": 11.696,
+        "in_surface_sign_ms_samples": [
+          84.86,
+          88.31,
+          89.77,
+          91.63,
+          82.02,
+          87.26,
+          87.89
+        ],
+        "source": "cert7-latency-parts.json and fast-surface SKYDIVE_FAST_DEBUG run"
+      },
+      "door BLAKE3 hash spawn, client verifyFrame": {
+        "standalone_median_ms": 11.696,
+        "in_client_verify_ms_samples": [
+          26.162
+        ],
+        "source": "cert7-latency-parts.json and client stream run"
+      },
+      "file append two rows": {
+        "median_ms": 0.307,
+        "source": "cert7-latency-parts.json"
+      },
+      "atomic page write": {
+        "median_ms": 0.503,
+        "source": "cert7-latency-parts.json"
+      },
+      "smoothing math per sample": {
+        "median_ms": 0,
+        "note": "negligible"
+      }
+    },
+    "new_stream_sample_median_ms": 39.79,
+    "new_stream_sample_stats_ms": {
+      "count": 10,
+      "min": 37.27,
+      "median": 39.79,
+      "mean": 41.378,
+      "p95": 42.717,
+      "max": 54.421
+    },
+    "new_oneshot_cli_median_ms": 110.21,
+    "new_server_sample_spacing_median_ms": 96,
+    "new_server_sample_spacing_ms": [
+      96,
+      125,
+      79,
+      95,
+      96,
+      113,
+      97,
+      106,
+      94
+    ],
+    "smoothing": {
+      "method": "sample-weighted-average-with-decay",
+      "decay": 0.6,
+      "history_stored": false,
+      "total_weight": 2.49093,
+      "computed_final": {
+        "x": 951.24,
+        "y": 545.62
+      },
+      "surface_final": {
+        "x": 951.24,
+        "y": 545.62
+      },
+      "matches": true
+    },
+    "motion": {
+      "change_gap_median_ms": {
+        "before": 3716.6,
+        "after": 16.7
+      },
+      "max_step_px": {
+        "before": 4.262,
+        "after": 0.525
+      },
+      "step_median_px": {
+        "before": 3.774,
+        "after": 0.385
+      },
+      "jump_frames_over_2px": {
+        "before": 4,
+        "after": 0
+      },
+      "position_change_frames": {
+        "before": 4,
+        "after": 59
+      }
+    },
+    "page": {
+      "before_poll_ms": 500,
+      "after_poll_ms": 50,
+      "before_transition": false,
+      "after_transition": "CSS left/top linear, 0.95 x measured sample_ms"
+    }
+  },
+  "surface_change": {
+    "sable_default_changed": false,
+    "my_branch_files": [
+      "tools/skydive-fast/surface.mjs",
+      "tools/skydive-fast/client.mjs",
+      "tools/skydive-fast/blake3.mjs",
+      "tools/skydive-fast/annotate_capture.ps1",
+      "reports/windows-cursor-fast-proof/*"
+    ],
+    "why": "Buffy asked for the latency cut and smooth motion on a separate branch with Sable default left as it is."
+  },
+  "rule_of_three": "This is the first latency refactor of the skydive surface (driver transport, glide and per-frame hash). Not a third occurrence of one shape, so no broader refactor was triggered. Existing code was reused instead of written: the family pure-JS BLAKE3 from basement-chat bridge and cua-driver own mcp transport.",
+  "limits": [
+    "Frame timings were measured in headless Microsoft Edge (Chromium) at about 60 fps through a measurement-only HTTP relay in front of the live HTTPS surface page; the live page script and state responses were unchanged.",
+    "The before page-motion run put 2.2 s idle gaps between old moves so the old page poll could answer; a back-to-back old run is recorded separately as blocked page evidence.",
+    "The first after sample spacing was 195 ms because the first move came 40 ms plus plan offset after cursor_start; later spacings were 78 to 125 ms. The page clamps transition duration to 1000 ms and uses 0.95 x spacing.",
+    "Lark was used only as a short-lived test reader.",
+    "No Debian file was changed and no service was started on Debian.",
+    "Runtime logs under projects/cua_clientside_control/logs/stream-fast, logs/stream-before and logs/edge-profile-* are untracked and left in place.",
+    "No Rust build was needed; no paid work and no CI were used."
+  ]
+}
