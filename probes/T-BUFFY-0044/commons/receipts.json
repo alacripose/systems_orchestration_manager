@@ -1,0 +1,67 @@
+{
+  "ticket": "T-BUFFY-0044",
+  "author": "Wick (she/her)",
+  "branch": "wick/buffy-som-public-cleanup",
+  "gate_pin": "3de8be73c521526792cc28bd4ebb726b8dbbe13e",
+  "rotations": {
+    "cookie": {
+      "signout_http": 303,
+      "old_cookie_me_http": 401,
+      "old_cookie_refusal": "desk-signin-required",
+      "new_signin_http": 303,
+      "new_cookie_me_http": 200,
+      "summary": "probes/T-BUFFY-0044/evidence/cookie-rotation-summary.json"
+    },
+    "new_key": {
+      "path": "/srv/external-family-chat-sandbox/secret/devkit-world-state.key",
+      "owner": "hearth:hearth",
+      "mode": "600",
+      "bytes": 1704,
+      "value_printed": false,
+      "stat": "probes/T-BUFFY-0044/evidence/key-stat3.result.json"
+    }
+  },
+  "cleanup": {
+    "head_before_final_commit": "a2015ea96183309df44e59993cd8b1b10b878e85",
+    "second_scan_head": "a2015ea96183309df44e59993cd8b1b10b878e85",
+    "second_scan_clean_on_named_items": true,
+    "report": "reports/2026-12-28-som-public-cleanup.md",
+    "blockers": "reports/2026-12-28-som-public-cleanup-blockers.tsv",
+    "blocker_note_branches": 136
+  },
+  "commons_rows": [
+    {
+      "kind": "check-in",
+      "posted": false,
+      "gate": "pass 0",
+      "attempts": [
+        {"turn": "t-700b7492a82a598b5fc07549", "at": "2026-12-28T00:56:29Z", "refusal": "nonce-store-busy"},
+        {"turn": "t-7da4252486f6ba8fa4a412f8", "at": "2026-12-28T01:01:56Z", "refusal": "signature-invalid", "note": "body had shell backticks; text fixed after"},
+        {"turn": "t-b281b84924915e3a9a6b0a2c", "at": "2026-12-28T01:03:57Z", "refusal": "nonce-store-busy"},
+        {"turn": "t-21f32627fe1a9040f5ad94a6", "at": "2026-12-28T01:05:29Z", "refusal": "nonce-store-busy"},
+        {"turn": "t-c580d41d0c3d6099d06929fd", "at": "2026-12-28T01:06:46Z", "refusal": "nonce-store-busy"},
+        {"turn": "t-40c99c85c5f69e15f6ec9cbb", "at": "2026-12-28T01:08:16Z", "refusal": "nonce-store-busy"},
+        {"turn": "t-84efc829ec6d90276a847043", "at": "2026-12-28T01:14:40Z", "refusal": "nonce-store-busy"}
+      ]
+    },
+    {
+      "kind": "final handback",
+      "posted": false,
+      "gate": "pass 0",
+      "attempts": [
+        {"turn": "t-b6978f74bda811419a0733d9", "at": "2026-12-28T01:10:08Z", "refusal": "curl-timeout", "exit": 28, "detail": "curl timed out after 175734 ms with no response"}
+      ]
+    }
+  ],
+  "delivery": {
+    "commits": [
+      {"head": "f07b79f3909529fd327acc33a7002469596a5975", "held": true, "code": "commit-carried", "staged": 59, "note": "ticket, ignore rules, credential cleanups, removed files, lane scripts and evidence"},
+      {"head": "a2015ea96183309df44e59993cd8b1b10b878e85", "held": true, "code": "commit-carried", "staged": 5, "note": "signed URL strip and narrow reference HTML gate exemption"},
+      {"head": "73eac94921ba338cf310e19374a5871755b9ca14", "held": true, "code": "commit-carried", "staged": 16, "note": "report, blockers appendix, completed ticket and second scan evidence"}
+    ],
+    "receipts_commit": "follow-up commit on wick/buffy-som-public-cleanup",
+    "pushes": [
+      {"held": true, "head": "73eac94921ba338cf310e19374a5871755b9ca14", "branch": "wick/buffy-som-public-cleanup", "remote": "origin"}
+    ]
+  }
+}
