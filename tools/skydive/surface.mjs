@@ -898,21 +898,7 @@ function turnNavInner(names, currentName, prefix) {
     });
     return '<strong>Saved pages</strong> ' + parts.join(' ');
 }
-function loadTurnHashMap() {
-    const map = new Map();
-    if (!fs.existsSync(TURNS_DIR)) return map;
-    for (const name of fs.readdirSync(TURNS_DIR)) {
-        if (!name.endsWith('.json')) continue;
-        try {
-            const rec = JSON.parse(fs.readFileSync(path.join(TURNS_DIR, name), 'utf8'));
-            for (const hash of [rec.capture && rec.capture.sha256, rec.capture_annotated && rec.capture_annotated.sha256]) {
-                if (/^[0-9a-f]{64}$/.test(hash || '')) map.set(hash.slice(0, 16), hash);
-            }
-        } catch {}
-    }
-    return map;
-}
-function updateTurnNavFile(file, names, currentName, prefix, hashMap) {
+function updateTurnNavFile(file, names, currentName, prefix) {
     let text;
     let stat;
     try { stat = fs.statSync(file); text = fs.readFileSync(file, 'utf8'); } catch { return; }
@@ -929,11 +915,6 @@ function updateTurnNavFile(file, names, currentName, prefix, hashMap) {
         }
     } else {
         return;
-    }
-    if (hashMap) {
-        for (const [prefixHash, fullHash] of hashMap) {
-            updated = updated.split(prefixHash + '&hellip;').join(fullHash);
-        }
     }
     if (updated === text) return;
     writeAtomic(file, updated);
@@ -1031,9 +1012,10 @@ ${ann ? `  <tr><th>Capture with note (read this file)</th><td><code>${escapeHtml
     }
     const keptPages = kept.slice(0, 10);
     const names = keptPages.map((entry) => entry.name);
-    const hashMap = loadTurnHashMap();
-    for (const entry of keptPages) updateTurnNavFile(entry.file, names, entry.name, '', hashMap);
-    updateTurnNavFile(out, names, null, 'turn-pages/', hashMap);
+    // Saved pages are snapshots. Only the new page and the current latest page are
+    // written here; older kept pages are frozen and never rewritten on later publishes.
+    updateTurnNavFile(pageCopy, names, `${safeTurn}.html`, '');
+    updateTurnNavFile(out, names, null, 'turn-pages/');
     return { ok: true, page: out, page_copy: pageCopy, actual, kept_pages: names };
 }
 
