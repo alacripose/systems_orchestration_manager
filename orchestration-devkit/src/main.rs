@@ -18,6 +18,7 @@ mod dialog;
 mod drift;
 // The registered endpoint: one process that dials out over TLS and reads only its declared roots.
 mod endpoint;
+mod outbox;
 mod routes;
 mod envelope;
 mod gate;
@@ -527,13 +528,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-<<<<<<< HEAD
-      const VERBS: [&str; 82] = ["tag-delete", "default-branch",
+      const VERBS: [&str; 83] = ["tag-delete", "default-branch", "repo-read",
     "verify", "branch-delete", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
-=======
-      const VERBS: [&str; 76] = ["repo-read", "branch-delete", "tag-delete", "default-branch",
-    "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
->>>>>>> 25eb584e (T-BUFFY-0045: add the repo-read route to the door: a no-local bare clone into a throwaway read area, submodule recursion off, one shared proof judge.)
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
     "debian-read", "debian-run", "debian-write", "remove", "remove-tree", "desk", "remove-list", "debian-store", "debian-publish",
@@ -1047,6 +1043,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("account-file", &["--signed-request"]),
     ("install", &["--source", "--target", "--ticket", "--proof", "--expect-digest"]),
     ("repo-read", &["--repo", "--ticket", "--proof"]),
+    ("outbox", &["--queue", "--flush", "--status", "--actor", "--act", "--row-id", "--url", "--timeout", "--state", "--ticket"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -1108,6 +1105,11 @@ fn flags_selftest() -> Vec<(bool, &'static str, String)> {
     rows
 }
 
+fn ticket_file_present(root: &std::path::Path, ticket: &str) -> bool {
+    let path = root.join("tickets").join(format!("{}.md", ratchet::ticket_id(ticket)));
+    std::fs::read_to_string(path).map(|text| !text.is_empty()).unwrap_or(false)
+}
+
 fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
     let mut target = String::new();
     let mut remote = String::from("origin");
@@ -1143,8 +1145,7 @@ fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
         let answer = serde_json::json!({"held": false, "refusal": "gate-route-field-absent", "detail": "a reviewed route names target, reason and ticket", "ticket": ticket});
         let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-field-absent"); finish(answer, row);
     }
-    let ticket_text = std::fs::read_to_string(root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))).unwrap_or_default();
-    if ticket_text.is_empty() {
+    if !ticket_file_present(&root, &ticket) {
         let answer = serde_json::json!({"held": false, "refusal": "gate-route-ticket-absent", "target": target, "ticket": ticket});
         let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-ticket-absent"); finish(answer, row);
     }
@@ -1338,8 +1339,7 @@ fn reviewed_default_branch(args: &[String]) -> ! {
         let answer = serde_json::json!({"held": false, "refusal": "gate-route-field-absent", "detail": "a reviewed route names target, reason and ticket", "ticket": ticket});
         let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-field-absent"); finish(answer, row);
     }
-    let ticket_text = std::fs::read_to_string(root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))).unwrap_or_default();
-    if ticket_text.is_empty() {
+    if !ticket_file_present(&root, &ticket) {
         let answer = serde_json::json!({"held": false, "refusal": "gate-route-ticket-absent", "target": target, "ticket": ticket});
         let mut row = declared.clone(); row["held"] = serde_json::json!(false); row["refusal"] = serde_json::json!("gate-route-ticket-absent"); finish(answer, row);
     }
@@ -3228,6 +3228,51 @@ fn main() {
         Some("tag-delete") => reviewed_ref_delete("tag-delete", &args),
         Some("default-branch") => reviewed_default_branch(&args),
         Some("repo-read") => reviewed_repo_read(&args),
+        Some("outbox") => {
+            let mut queue = false;
+            let mut flush = false;
+            let mut status = false;
+            let mut actor = String::new();
+            let mut act = String::new();
+            let mut row_id = String::new();
+            let mut url = String::new();
+            let mut state = String::new();
+            let mut ticket = String::new();
+            let mut timeout_s: u64 = 5;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--queue" => queue = true,
+                    "--flush" => flush = true,
+                    "--status" => status = true,
+                    "--actor" => actor = rest.next().cloned().unwrap_or_default(),
+                    "--act" => act = rest.next().cloned().unwrap_or_default(),
+                    "--row-id" => row_id = rest.next().cloned().unwrap_or_default(),
+                    "--url" => url = rest.next().cloned().unwrap_or_default(),
+                    "--state" => state = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--timeout" => timeout_s = rest.next().and_then(|value| value.parse().ok()).unwrap_or(5),
+                    _ => {}
+                }
+            }
+            let root = door_root();
+            let answer = if [queue, flush, status].iter().filter(|on| **on).count() != 1 {
+                serde_json::json!({ "held": false, "route": "outbox", "refusal": "outbox-action-absent",
+                    "detail": "name one of --queue, --flush or --status" })
+            } else if ticket.trim().is_empty() {
+                serde_json::json!({ "held": false, "route": "outbox", "refusal": "act-not-ticketed: an outbox call is an act and needs a ticket" })
+            } else if !ticket_file_present(&root, &ticket) {
+                serde_json::json!({ "held": false, "route": "outbox", "refusal": "gate-route-ticket-absent", "ticket": ticket })
+            } else if queue {
+                outbox::enqueue(&root, &actor, &act, &row_id, &state)
+            } else if flush {
+                outbox::flush(&root, &url, timeout_s, &state)
+            } else {
+                outbox::status(&root, &state)
+            };
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
         Some("index-reset") => {
             let mut worktree = String::new();
             let mut ticket = String::new();

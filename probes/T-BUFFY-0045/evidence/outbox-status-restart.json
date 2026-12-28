@@ -1,0 +1,37 @@
+{
+  "action": "status",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "returned_bytes": 345,
+  "route": "outbox",
+  "rows": [
+    {
+      "act": "posted force-push review row",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-checkin-1",
+      "sent_at": null,
+      "state": "pending",
+      "time": "2026-12-28T13:08:21Z"
+    },
+    {
+      "act": "posted final handback row",
+      "actor": "Wick",
+      "attempts": 0,
+      "last_refusal": null,
+      "row_id": "r-handback-1",
+      "sent_at": null,
+      "state": "pending",
+      "time": "2026-12-28T13:08:21Z"
+    }
+  ],
+  "sent": 0,
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox.jsonl",
+  "summary": "2 row(s) waiting",
+  "total": 2,
+  "total_bytes": 345,
+  "truncated": false,
+  "waiting": 2
+}

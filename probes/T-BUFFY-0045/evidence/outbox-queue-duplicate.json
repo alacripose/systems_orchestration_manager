@@ -1,0 +1,12 @@
+{
+  "detail": "a row with this id is already queued or sent",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "outbox-row-exists",
+  "returned_bytes": 44,
+  "route": "outbox",
+  "row_id": "r-checkin-1",
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox.jsonl",
+  "total_bytes": 44,
+  "truncated": false
+}

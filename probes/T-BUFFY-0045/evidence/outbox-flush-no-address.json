@@ -1,0 +1,15 @@
+{
+  "action": "flush",
+  "detail": "no commons address is configured; the rows stay queued",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "outbox-address-absent",
+  "returned_bytes": 54,
+  "route": "outbox",
+  "sent": 0,
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox.jsonl",
+  "summary": "2 row(s) waiting",
+  "total_bytes": 54,
+  "truncated": false,
+  "waiting": 2
+}

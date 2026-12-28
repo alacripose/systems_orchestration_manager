@@ -1,0 +1,16 @@
+{
+  "action": "status",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "returned_bytes": 2,
+  "route": "outbox",
+  "rows": [],
+  "sent": 0,
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox.jsonl",
+  "summary": "0 row(s) waiting",
+  "total": 0,
+  "total_bytes": 2,
+  "truncated": false,
+  "waiting": 0
+}
