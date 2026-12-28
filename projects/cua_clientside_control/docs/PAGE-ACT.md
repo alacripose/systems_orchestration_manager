@@ -92,7 +92,7 @@ The door bounds `act_ms` at three thousand milliseconds. The goal is eight of te
 
 The door bounds `launch_ms` at one thousand two hundred milliseconds. It bounds `close_ms` at nine hundred milliseconds.
 
-The door judges the launch and close bounds on the median of ten runs.
+The door judges the launch and close bounds on the median of ten runs. The act target is not yet met.
 
 ## Warm profile probe
 
