@@ -1,0 +1,18 @@
+{
+  "agents": {
+    "digest": "blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296",
+    "path": "F:\\Documents\\systems_orchestration_manager\\AGENTS.md"
+  },
+  "bytes": 348480,
+  "digest": "blake3:8c77716dd51ad5019126486f666894f5a620255ffaea9c72966ae06ca2de3133",
+  "held": true,
+  "path": "F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\contract\\references\\gist-llm-ui-smells.html",
+  "receipt": {
+    "claim": "write|F:\\Documents\\systems_orchestration_manager\\projects\\basement-chat\\contract\\references\\gist-llm-ui-smells.html|blake3:8c77716dd51ad5019126486f666894f5a620255ffaea9c72966ae06ca2de3133|T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+    "proof": "probes\\T-BUFFY-0044\\evidence\\44-ui-smells.write-proof.json",
+    "signers": 2,
+    "verified": "6c71c7dc340f574f988a0060697fd8dd84b8714f4df9f62ceaffbe685bcd43b6 signed by 2 distinct keys"
+  },
+  "refusal": null,
+  "ticket": "T-BUFFY-0044 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+}
