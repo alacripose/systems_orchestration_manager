@@ -1,0 +1,12 @@
+REFUSED flag-not-taken: `repo-read` does not take `--bogus`
+{
+  "detail": "`repo-read` does not take `--bogus`; the flags are listed in ROUTE_FLAGS",
+  "flag": "--bogus",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "flag-not-taken",
+  "returned_bytes": 72,
+  "route": "repo-read",
+  "total_bytes": 72,
+  "truncated": false
+}

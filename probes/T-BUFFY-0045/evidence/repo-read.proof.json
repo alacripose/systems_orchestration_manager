@@ -1,0 +1,12 @@
+{
+  "claim": "repo-read|alacripose/orchestration-devkit|T-BUFFY-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "62c2caf668e54a8fb0042ce5b9745aa844ac217525f1420eaca328099817e1f5",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "4359a44f931cb66dbdc5db7442cfe9371683668356e9bcb4dfcaf1efea4b6aefa7b4152de17d8b9a1464c74a9809bcfa23dfc52f6ee700750cdb4814836d4808",
+    "86751153cdb5a732a7ea9344eb85651e16c40decfc2a6c7036a9f38299802848e5806e49941f5556b16ba030d7cb159922bb320102614932869fd1ee776e2209"
+  ]
+}

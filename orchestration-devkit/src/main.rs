@@ -412,7 +412,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 75] = ["branch-delete", "tag-delete", "default-branch",
+      const ARM_NAMES: [&str; 76] = ["repo-read", "branch-delete", "tag-delete", "default-branch",
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
@@ -506,7 +506,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 75] = ["branch-delete", "tag-delete", "default-branch",
+      const VERBS: [&str; 76] = ["repo-read", "branch-delete", "tag-delete", "default-branch",
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -952,6 +952,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
+    ("repo-read", &["--repo", "--ticket", "--proof"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -1064,6 +1065,149 @@ fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
     let (ok, stdout, stderr) = match output { Ok(done) => (done.status.success(), String::from_utf8_lossy(&done.stdout).to_string(), String::from_utf8_lossy(&done.stderr).to_string()), Err(error) => (false, String::new(), format!("{error}")) };
     let answer = serde_json::json!({"held": ok, "route": verb, "target": target, "refspec": refspec, "remote": remote, "default": default, "reason": reason, "ticket": ticket, "refusal": if ok { serde_json::Value::Null } else { serde_json::json!("route-delete-failed") }, "stdout": stdout, "stderr": stderr});
     let mut row = declared.clone(); row["refspec"] = serde_json::json!(refspec); row["held"] = serde_json::json!(ok); row["refusal"] = if ok { serde_json::Value::Null } else { serde_json::json!("route-delete-failed") }; finish(answer, row);
+}
+
+/// `repo-read --repo <owner/name> --ticket <id> --proof <envelope>`: read one public GitHub repository
+/// into a throwaway read area under the office and write the row it read.
+///
+/// Read-only by design: the clone is `git clone --no-local --bare` (no mirror, so no copied config or
+/// hooks; no worktree; no checkout), submodule recursion is off in three places, stored credentials are
+/// disabled so only public anonymous reads work, and the route never runs a push. The remote's refs are
+/// listed before and after, and the row carries whether they stayed the same.
+fn reviewed_repo_read(args: &[String]) -> ! {
+    let mut slug = String::new();
+    let mut ticket = String::new();
+    let mut proof = String::new();
+    let mut rest = args.iter().skip(1);
+    while let Some(argument) = rest.next() {
+        match argument.as_str() {
+            "--repo" => slug = rest.next().cloned().unwrap_or_default(),
+            "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+            "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+            _ => {}
+        }
+    }
+    let root = door_root();
+    let rows = root.join("logs/records/repo-reads.jsonl");
+    let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
+        if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
+        if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
+            use std::io::Write;
+            writeln!(file, "{}", row).ok();
+        }
+        println!("{}", crate::answer_shape::pretty(&answer));
+        std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+    };
+    let base_row = |code: Option<&str>| -> serde_json::Value {
+        serde_json::json!({"at": utc_now_iso(), "route": "repo-read", "repo": slug, "ticket": ticket,
+            "held": code.is_none(), "read_only": true, "mirror": false, "wrote_remote": false,
+            "submodule_recurse": false, "clone": "git clone --no-local --bare",
+            "refusal": code})
+    };
+    let parts: Vec<&str> = slug.split('/').collect();
+    let valid = parts.len() == 2 && !slug.contains("..")
+        && parts.iter().all(|part| !part.is_empty() && part.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.'));
+    if !valid {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-repo-invalid",
+            "detail": "name one public repository as owner/name", "repo": slug, "ticket": ticket});
+        finish(answer, base_row(Some("repo-read-repo-invalid")));
+    }
+    let claim = format!("repo-read|{slug}|{ticket}");
+    if let Some(refusal) = crate::routes::judge_proof(&claim, &ticket, &proof) {
+        let code = refusal["refusal"].as_str().unwrap_or("receipt-absent").to_string();
+        let mut row = base_row(Some(&code)); row["claim"] = serde_json::json!(claim); finish(refusal, row);
+    }
+    let ticket_text = std::fs::read_to_string(root.join("tickets").join(format!("{}.md", ratchet::ticket_id(&ticket)))).unwrap_or_default();
+    if ticket_text.is_empty() {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "gate-route-ticket-absent", "repo": slug, "ticket": ticket});
+        finish(answer, base_row(Some("gate-route-ticket-absent")));
+    }
+    let url = format!("https://github.com/{slug}.git");
+    let read_area = root.join("orchestration-devkit/read-area");
+    let area = read_area.join(format!("{}-{}", parts[0], parts[1]));
+    let inside = area.starts_with(&root) && !read_area.starts_with(&area);
+    if !inside {
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-area-refused", "repo": slug, "area": area.display().to_string(), "ticket": ticket});
+        finish(answer, base_row(Some("repo-read-area-refused")));
+    }
+    let hooks = read_area.join("hooks-empty");
+    std::fs::create_dir_all(&hooks).ok();
+    let hooks_text = hooks.display().to_string();
+    let git = |dir: Option<&std::path::Path>, words: &[&str]| -> std::io::Result<std::process::Output> {
+        let mut cmd = std::process::Command::new("git");
+        if let Some(dir) = dir { cmd.arg("-C").arg(dir); }
+        cmd.arg("-c").arg("submodule.recurse=false")
+            .arg("-c").arg("credential.helper=")
+            .arg("-c").arg(format!("core.hooksPath={hooks_text}"))
+            .args(words)
+            .env("GIT_TERMINAL_PROMPT", "0")
+            .env("GIT_CONFIG_COUNT", "1")
+            .env("GIT_CONFIG_KEY_0", "submodule.recurse")
+            .env("GIT_CONFIG_VALUE_0", "false")
+            .env_remove("GIT_DIR")
+            .env_remove("GIT_WORK_TREE")
+            .env_remove("GIT_INDEX_FILE")
+            .env_remove("GIT_OBJECT_DIRECTORY")
+            .env_remove("GIT_ALTERNATE_OBJECT_DIRECTORIES");
+        cmd.output()
+    };
+    let failing = |output: std::io::Result<std::process::Output>| -> (bool, String, String) {
+        match output {
+            Ok(done) => (done.status.success(), String::from_utf8_lossy(&done.stdout).to_string(), String::from_utf8_lossy(&done.stderr).to_string()),
+            Err(error) => (false, String::new(), format!("{error}")),
+        }
+    };
+    let (ok_before, before_refs, before_err) = failing(git(None, &["ls-remote", &url]));
+    if !ok_before {
+        let detail: String = before_err.chars().take(400).collect();
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-remote-unreadable", "repo": slug, "url": url, "detail": detail, "ticket": ticket});
+        finish(answer, base_row(Some("repo-read-remote-unreadable")));
+    }
+    if area.exists() { std::fs::remove_dir_all(&area).ok(); }
+    std::fs::create_dir_all(&read_area).ok();
+    let area_text = area.display().to_string();
+    let clone = failing(git(None, &["clone", "--no-local", "--bare", "--no-recurse-submodules", "--quiet", &url, &area_text]));
+    if !clone.0 {
+        std::fs::remove_dir_all(&area).ok();
+        let detail: String = clone.2.chars().take(400).collect();
+        let answer = serde_json::json!({"held": false, "route": "repo-read", "refusal": "repo-read-clone-failed", "repo": slug, "url": url, "read_only": true, "detail": detail, "ticket": ticket});
+        finish(answer, base_row(Some("repo-read-clone-failed")));
+    }
+    let (ok_refs, refs_out, _) = failing(git(Some(&area), &["for-each-ref", "--format=%(refname) %(objectname)"]));
+    let refs_lines: Vec<&str> = refs_out.lines().filter(|line| !line.trim().is_empty()).collect();
+    let heads = refs_lines.iter().filter(|line| line.starts_with("refs/heads/")).count();
+    let tags = refs_lines.iter().filter(|line| line.starts_with("refs/tags/")).count();
+    let (_, default_out, _) = failing(git(Some(&area), &["symbolic-ref", "--short", "HEAD"]));
+    let default = default_out.trim().to_string();
+    let (_, commits_out, _) = failing(git(Some(&area), &["rev-list", "--all", "--count"]));
+    let commits: u64 = commits_out.trim().parse().unwrap_or(0);
+    let removed = std::fs::remove_dir_all(&area).is_ok();
+    let (ok_after, after_refs, _) = failing(git(None, &["ls-remote", &url]));
+    let before_digest = format!("blake3:{}", blake3::hash(before_refs.as_bytes()).to_hex());
+    let after_digest = format!("blake3:{}", blake3::hash(after_refs.as_bytes()).to_hex());
+    let unchanged = ok_after && before_digest == after_digest;
+    let answer = serde_json::json!({"held": ok_refs, "route": "repo-read", "repo": slug, "url": url,
+        "read_only": true, "wrote_remote": false, "mirror": false, "clone": "git clone --no-local --bare",
+        "submodule_recurse": false, "checkout": false, "default_branch": default,
+        "refs": refs_lines.len(), "heads": heads, "tags": tags, "commits": commits,
+        "remote_refs_digest_before": before_digest, "remote_refs_digest_after": after_digest,
+        "remote_unchanged": unchanged, "area": area_text, "area_removed": removed,
+        "refusal": if ok_refs { serde_json::Value::Null } else { serde_json::json!("repo-read-refs-unreadable") },
+        "ticket": ticket, "claim": claim});
+    let mut row = base_row(if ok_refs { None } else { Some("repo-read-refs-unreadable") });
+    row["url"] = serde_json::json!(url);
+    row["default_branch"] = serde_json::json!(default);
+    row["refs"] = serde_json::json!(refs_lines.len());
+    row["heads"] = serde_json::json!(heads);
+    row["tags"] = serde_json::json!(tags);
+    row["commits"] = serde_json::json!(commits);
+    row["remote_refs_digest_before"] = serde_json::json!(before_digest);
+    row["remote_refs_digest_after"] = serde_json::json!(after_digest);
+    row["remote_unchanged"] = serde_json::json!(unchanged);
+    row["area"] = serde_json::json!(area_text);
+    row["area_removed"] = serde_json::json!(removed);
+    row["claim"] = serde_json::json!(claim);
+    finish(answer, row);
 }
 
 fn reviewed_default_branch(args: &[String]) -> ! {
@@ -2765,6 +2909,7 @@ fn main() {
         Some("branch-delete") => reviewed_ref_delete("branch-delete", &args),
         Some("tag-delete") => reviewed_ref_delete("tag-delete", &args),
         Some("default-branch") => reviewed_default_branch(&args),
+        Some("repo-read") => reviewed_repo_read(&args),
         Some("index-reset") => {
             let mut worktree = String::new();
             let mut ticket = String::new();

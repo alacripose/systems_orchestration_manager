@@ -1,0 +1,9 @@
+{
+  "claim": "repo-read|alacripose/orchestration-devkit|T-BUFFY-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "held": false,
+  "hint": "answer returned whole; no next page.",
+  "refusal": "receipt-absent",
+  "returned_bytes": 163,
+  "total_bytes": 163,
+  "truncated": false
+}
