@@ -1,0 +1,638 @@
+{
+  "schema": "openlock.wick-second-civilian-report/1",
+  "agent": "Wick",
+  "second_civilian": "Juniper",
+  "other_cursor": "Wick",
+  "ran_at": "2026-12-28T23:25:31.880Z",
+  "project": "projects/cua_clientside_control",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "branch": "wick/skydive-fast-cursor",
+  "base_commits": {
+    "head_at_piece_start": "f98c75b90a2274b3bb8c447352b07169db3cedf9"
+  },
+  "what_is_proved": {
+    "second_civilian": "Juniper, not Wick and not a test reader, ran start, bubble, one real door turn and stop through the runbook lines; page state shows role civilian and test_reader false.",
+    "own_cursor_own_name": "The proof window shows Juniper orange with its own name label, separate from Wick teal.",
+    "bubble_read_by_other": "Juniper bubble \"Juniper is at the desk.\" was read by Wick through bubble_read; Juniper own bubble_read lists read_by Wick and Juniper.",
+    "real_door_turn": "Juniper turn juniper-turn-1 held: door page act held, pressed page point 504, 45, cursor moved from 1130, 590 to 756, 68, one read stored in Juniper session folder, bubble \"Read the page and pressed at 504, 45.\".",
+    "window_from_runbook_lines": "The throwaway Edge window was opened only by executing the runbook lines: certificate load, open_window.mjs, confirm-cert-picker.ps1 and certificate removal.",
+    "brief_block": "docs/CURSOR-RUNBOOK.md section \"## For a brief\" carries a five-line paste block with both shell variables, start, turn and stop."
+  },
+  "runbook": {
+    "file": "projects/cua_clientside_control/docs/CURSOR-RUNBOOK.md",
+    "sha256": "25b2c30dcddaf111a509dd0e9f2cd65b4903ee27d3439ad0993cf217169dca38",
+    "prose_gate": "pass, 0 findings on the runbook alone (probes/T-BUFFY-0045/evidence/cert11-gate-runbook.json)",
+    "heading_for_brief": "## For a brief",
+    "brief_lines": [
+      "export DEVKIT_ROOT=F:/Documents/systems_orchestration_manager",
+      "export OPENLOCK_FAMILY_ROSTER=\"$PWD/../../orchestration-devkit/roster.json\"",
+      "node tools/skydive-fast/cursor.mjs start --name YourName",
+      "node tools/skydive-fast/cursor.mjs turn --name YourName --turn your-turn-1",
+      "node tools/skydive-fast/cursor.mjs stop --name YourName"
+    ],
+    "proof_window_section": "## Open the proof window",
+    "answers_added": [
+      "The scoped SPKI pin serves a proof window on this machine, not the general trust route.",
+      "The full-trust route (family CA in Root plus Edge policy) needs elevation Ala has not given, so it is unavailable here.",
+      "The HKCU Edge policy write returns Access Denied; the runbook records it so nobody spends another hour on it as a fix.",
+      "confirm-cert-picker.ps1 now lives at tools/skydive-fast/confirm-cert-picker.ps1 and the runbook names that path.",
+      "open_window.mjs owns the throwaway profile launch line so a civilian runs one short command."
+    ],
+    "runbook_lines_used": {
+      "importCert": {
+        "line": 71,
+        "template": "certutil -user -f -p \"<pfx password>\" -importPFX My logs/edge-certs/family-desk-client.pfx NoRoot"
+      },
+      "openWindow": {
+        "line": 77,
+        "template": "node tools/skydive-fast/open_window.mjs --url PAGE_URL"
+      },
+      "picker": {
+        "line": 85,
+        "template": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/skydive-fast/confirm-cert-picker.ps1 -ProcessIdFilter EDGE_PID"
+      },
+      "removeCert": {
+        "line": 91,
+        "template": "certutil -user -delstore My FINGERPRINT"
+      },
+      "start": {
+        "line": 12,
+        "template": "node tools/skydive-fast/cursor.mjs start --name Wick"
+      },
+      "bubble": {
+        "line": 28,
+        "template": "node tools/skydive-fast/cursor.mjs bubble --name Wick --text \"Wick is at the desk.\""
+      },
+      "turn": {
+        "line": 36,
+        "template": "node tools/skydive-fast/cursor.mjs turn --name Wick --turn door-turn-3"
+      },
+      "stop": {
+        "line": 57,
+        "template": "node tools/skydive-fast/cursor.mjs stop --name Wick"
+      }
+    }
+  },
+  "proof": {
+    "script": "probes/T-BUFFY-0045/cert11/second-civilian.cjs",
+    "how": "The proof reads each command line out of the runbook fenced code blocks and runs it from the project folder with the civilian name and values filled in.",
+    "environment": {
+      "cwd": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+      "DEVKIT_ROOT": "F:/Documents/systems_orchestration_manager",
+      "OPENLOCK_FAMILY_ROSTER": "lives/wick/T-BUFFY-0045/orchestration-devkit/roster.json"
+    },
+    "roster_refusal": null,
+    "roster_note": "Juniper already exists in the life roster (key juniper), so no roster edit was needed and no refusal appeared.",
+    "steps": [
+      {
+        "step": "load client certificate (runbook line)",
+        "typed": "certutil -user -f -p \"family-second-civilian-20261228\" -importPFX My logs/edge-certs/family-desk-client.pfx NoRoot",
+        "exit": 0,
+        "ms": 273,
+        "json_held": null,
+        "returned_summary": {
+          "text": ""
+        }
+      },
+      {
+        "step": "start other cursor Wick (runbook line)",
+        "typed": "node tools/skydive-fast/cursor.mjs start --name Wick",
+        "exit": 0,
+        "ms": 1091,
+        "json_held": true,
+        "returned_summary": {
+          "held": true,
+          "member": "Wick",
+          "role": "civilian",
+          "test_reader": false,
+          "port": 8960,
+          "page_port": 8961,
+          "page_url": "https://127.0.0.1:8961/",
+          "pid": 6292,
+          "pid_alive": true
+        }
+      },
+      {
+        "step": "start second civilian Juniper (runbook line)",
+        "typed": "node tools/skydive-fast/cursor.mjs start --name Juniper",
+        "exit": 0,
+        "ms": 743,
+        "json_held": true,
+        "returned_summary": {
+          "held": true,
+          "member": "Juniper",
+          "role": "civilian",
+          "test_reader": false,
+          "port": 8962,
+          "page_port": 8963,
+          "page_url": "https://127.0.0.1:8963/",
+          "pid": 4604,
+          "pid_alive": true
+        }
+      },
+      {
+        "step": "open proof window (runbook line)",
+        "typed": "node tools/skydive-fast/open_window.mjs --url https://127.0.0.1:8963/",
+        "exit": 0,
+        "ms": 265,
+        "json_held": true,
+        "returned_summary": {
+          "held": true,
+          "pid": 4828,
+          "profile": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\edge-window-proof",
+          "edge": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+        }
+      },
+      {
+        "step": "bubble by Juniper (runbook line)",
+        "typed": "node tools/skydive-fast/cursor.mjs bubble --name Juniper --text \"Juniper is at the desk.\"",
+        "exit": 0,
+        "ms": 352,
+        "json_held": true,
+        "returned_summary": {
+          "held": true,
+          "bubble": {
+            "id": "juniper-1798500255492-1",
+            "agent": "Juniper",
+            "host": "windows",
+            "text": "Juniper is at the desk.",
+            "color": "#ff9b6a",
+            "at": "2026-12-28T23:24:15.492Z",
+            "ttl_seconds": 20,
+            "expires_at": "2026-12-28T23:24:35.492Z",
+            "cursor": {
+              "x": 1130,
+              "y": 590
+            },
+            "read_by": []
+          }
+        }
+      },
+      {
+        "step": "turn by Juniper with the real door (runbook line)",
+        "typed": "node tools/skydive-fast/cursor.mjs turn --name Juniper --turn juniper-turn-1",
+        "exit": 0,
+        "ms": 5455,
+        "json_held": true,
+        "returned_summary": {
+          "held": true,
+          "turn": "juniper-turn-1",
+          "agent": "Juniper",
+          "door": {
+            "held": true,
+            "receipt": "projects/cua_clientside_control/reports/page-act.json",
+            "receipt_digest": "blake3:5c4683897769f3dfa6980fb41ce60a47db2ab7abe692eab8646c7c1364786f62",
+            "elapsed_ms": 4785,
+            "selected_halo": {
+              "move_index": 6,
+              "page_x": 504,
+              "page_y": 45,
+              "selected": true
+            },
+            "halo_count": 12
+          },
+          "bubble": {
+            "id": "juniper-1798500263488-2",
+            "text": "Read the page and pressed at 504, 45.",
+            "expires_at": "2026-12-28T23:26:23.488Z"
+          }
+        }
+      },
+      {
+        "step": "stop second civilian Juniper (runbook line)",
+        "typed": "node tools/skydive-fast/cursor.mjs stop --name Juniper",
+        "exit": 0,
+        "ms": 688,
+        "json_held": true,
+        "returned_summary": {
+          "held": true,
+          "member": "Juniper",
+          "role": "civilian",
+          "test_reader": false,
+          "port": 8962,
+          "page_port": 8963,
+          "page_url": "https://127.0.0.1:8963/",
+          "pid": 4604,
+          "pid_alive": false,
+          "port_free": false,
+          "page_port_free": false
+        }
+      },
+      {
+        "step": "stop other cursor Wick (runbook line)",
+        "typed": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+        "exit": 0,
+        "ms": 571,
+        "json_held": true,
+        "returned_summary": {
+          "held": true,
+          "member": "Wick",
+          "role": "civilian",
+          "test_reader": false,
+          "port": 8960,
+          "page_port": 8961,
+          "page_url": "https://127.0.0.1:8961/",
+          "pid": 6292,
+          "pid_alive": false,
+          "port_free": true,
+          "page_port_free": true
+        }
+      },
+      {
+        "step": "remove client certificate (runbook line)",
+        "typed": "certutil -user -delstore My 7b329b47dbfb7034f2a806d9595be44f084e2264",
+        "exit": 0,
+        "ms": 216,
+        "json_held": null,
+        "returned_summary": {
+          "text": ""
+        }
+      }
+    ],
+    "summary": {
+      "steps_total": 9,
+      "all_exit_zero": true,
+      "json_held_steps": 7,
+      "certutil_steps_no_json": 2
+    }
+  },
+  "starts": {
+    "other": {
+      "member": "Wick",
+      "role": "civilian",
+      "test_reader": false,
+      "port": 8960,
+      "page_port": 8961,
+      "page_url": "https://127.0.0.1:8961/"
+    },
+    "second": {
+      "member": "Juniper",
+      "role": "civilian",
+      "test_reader": false,
+      "port": 8962,
+      "page_port": 8963,
+      "page_url": "https://127.0.0.1:8963/"
+    }
+  },
+  "window": {
+    "opened_from_runbook_line": "node tools/skydive-fast/open_window.mjs --url https://127.0.0.1:8963/",
+    "pid": 4828,
+    "picker_confirmed": true,
+    "picker_tries": [
+      {
+        "try": 1,
+        "typed": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/skydive-fast/confirm-cert-picker.ps1 -ProcessIdFilter 4828",
+        "exit": 1,
+        "result": {
+          "pid": 4828,
+          "reason": "picker-absent",
+          "confirmed": false
+        }
+      },
+      {
+        "try": 2,
+        "typed": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/skydive-fast/confirm-cert-picker.ps1 -ProcessIdFilter 4828",
+        "exit": 0,
+        "result": {
+          "picker_still_open": false,
+          "pid": 4828,
+          "foreground_matched": true,
+          "confirmed": true
+        }
+      }
+    ],
+    "bubble_screenshot": {
+      "file": "reports/cursor-second-civilian/juniper-bubble-window.png",
+      "sha256": "d459a39b4dbb93884bc281ed27e16e790cba8d26d4b25da582057dced7d6c7f4"
+    },
+    "turn_screenshot": {
+      "file": "reports/cursor-second-civilian/juniper-turn-window.png",
+      "sha256": "f5340a64167714b4adbe2d5e436997c2f95da0d822d2a2d29f3b230782e5feb3"
+    },
+    "observed_in_screenshots": {
+      "by": "Wick viewed both PNGs",
+      "browser": "Microsoft Edge 159.0.4402.78, one tab, title \"Skydive shared surface - Personal - Microsoft Edge\"",
+      "address_bar_padlock": true,
+      "not_secure_text_absent": true,
+      "security_warning_bar_absent": true,
+      "sync_popup_absent": true,
+      "unsupported_flag_infobar_absent": true,
+      "bubble_screenshot_shows": "URL https://127.0.0.1:8963, teal Wick label, orange Juniper label, bubble \"Juniper is at the desk.\" above Juniper.",
+      "turn_screenshot_shows": "URL https://127.0.0.1:8963, orange Juniper at the top with bubble \"Read the page and pressed at 504, 45.\", teal Wick lower down.",
+      "overlay_pointers": "Two plain arrows sit at the two cua-driver desktop overlay points; named room cursors are the labelled arrows drawn by the page.",
+      "windows_security_toast": "A Windows Security toast intrudes at the bottom-right corner of the desktop, outside the Edge page."
+    }
+  },
+  "bubble": {
+    "text": "Juniper is at the desk.",
+    "other_cursor_read": {
+      "tool": "bubble_read",
+      "reader": "Wick",
+      "from": "Juniper",
+      "held": true,
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "juniper-1798500255492-1",
+          "agent": "Juniper",
+          "text": "Juniper is at the desk.",
+          "ttl_seconds": 20,
+          "cursor": {
+            "x": 1130,
+            "y": 590
+          }
+        }
+      ]
+    },
+    "owner_read_back": {
+      "tool": "bubble_read",
+      "reader": "Juniper",
+      "held": true,
+      "bubbles": [
+        {
+          "id": "juniper-1798500255492-1",
+          "agent": "Juniper",
+          "text": "Juniper is at the desk.",
+          "read_by": [
+            {
+              "agent": "Juniper",
+              "at": "2026-12-28T23:24:16.375Z"
+            },
+            {
+              "agent": "Wick",
+              "at": "2026-12-28T23:24:16.292Z"
+            }
+          ]
+        }
+      ]
+    },
+    "read_by_other_held": true,
+    "owner_sees_reader": true,
+    "note": "bubble_read is a surface tool outside the cursor command set; it is the other cursor instrument that reads the bubble."
+  },
+  "turn": {
+    "summary": {
+      "agent": "Juniper",
+      "turn": "juniper-turn-1",
+      "held": true,
+      "door_held": true,
+      "receipt": "projects/cua_clientside_control/reports/page-act.json",
+      "receipt_digest": "blake3:5c4683897769f3dfa6980fb41ce60a47db2ab7abe692eab8646c7c1364786f62",
+      "elapsed_ms": 4785,
+      "selected_halo": {
+        "move_index": 6,
+        "page_x": 504,
+        "page_y": 45,
+        "selected": true
+      },
+      "cursor": {
+        "before": {
+          "x": 1130,
+          "y": 590
+        },
+        "after": {
+          "x": 756,
+          "y": 68
+        },
+        "smoothed": {
+          "x": 1043.88,
+          "y": 263.06
+        },
+        "sample_ms": 24796,
+        "left_pct": 39.38,
+        "top_pct": 6.3
+      },
+      "target": {
+        "page": {
+          "x": 504,
+          "y": 45
+        },
+        "viewport": {
+          "width": 1280,
+          "height": 720
+        },
+        "fraction": {
+          "x": 0.39,
+          "y": 0.06
+        },
+        "screen": {
+          "x": 756,
+          "y": 68
+        }
+      },
+      "bubble": {
+        "id": "juniper-1798500263488-2",
+        "text": "Read the page and pressed at 504, 45.",
+        "expires_at": "2026-12-28T23:26:23.488Z"
+      },
+      "read": {
+        "schema": "openlock.skydive-screen-read/1",
+        "agent": "Juniper",
+        "host": "windows",
+        "turn": "juniper-turn-1",
+        "at": "2026-12-28T23:24:23.420Z",
+        "reads_in_turn": 1,
+        "file": "logs/stream-fast/sessions/juniper/reads/juniper-turn-1.png",
+        "sha256": "13febbba32f7be1e3cddcd341e601a5bdfa8fb2aaedb696fe53c2e8ecc6b9b85",
+        "bytes": 400345,
+        "width": 1920,
+        "height": 1080,
+        "act": {
+          "route": "cua",
+          "act": "page",
+          "probe": "page_act",
+          "receipt": "projects/cua_clientside_control/reports/page-act.json",
+          "receipt_digest": "blake3:5c4683897769f3dfa6980fb41ce60a47db2ab7abe692eab8646c7c1364786f62"
+        }
+      }
+    },
+    "read": {
+      "file": "logs/stream-fast/sessions/juniper/reads/juniper-turn-1.png",
+      "sha256": "13febbba32f7be1e3cddcd341e601a5bdfa8fb2aaedb696fe53c2e8ecc6b9b85",
+      "bytes": 400345
+    },
+    "page_html": {
+      "status": 200,
+      "bytes": 13118,
+      "has_both_names": true,
+      "has_test_reader_label": true
+    },
+    "files": [
+      {
+        "file": "reports/cursor-second-civilian/juniper-turn-1.turn.json",
+        "sha256": "61bc5748abb5cb1f347004fc12ed3a6749ea2a7f70989555931e3812d36974ac",
+        "bytes": 4493
+      },
+      {
+        "file": "reports/cursor-second-civilian/juniper-turn-1.follow.json",
+        "sha256": "211965ee83c7982b3e6aa0b32ac88b8d6e6fe98949d7868625fec5f0b6bc415b",
+        "bytes": 2760
+      },
+      {
+        "file": "reports/cursor-second-civilian/juniper-turn-1.read.png",
+        "sha256": "13febbba32f7be1e3cddcd341e601a5bdfa8fb2aaedb696fe53c2e8ecc6b9b85",
+        "bytes": 400345
+      },
+      {
+        "file": "reports/cursor-second-civilian/juniper-page-act.receipt.json",
+        "sha256": "1bbf29c80c50aee014698896c33b4f74525cdc3ceb42b39bd149a1130f277bda",
+        "bytes": 13130
+      }
+    ]
+  },
+  "page_state": {
+    "after_bubble": {
+      "cursors": [
+        {
+          "agent": "Wick",
+          "role": "civilian",
+          "test_reader": false,
+          "raw": {
+            "x": 840,
+            "y": 430
+          },
+          "left_pct": 60.547,
+          "top_pct": 33.912,
+          "bubble": null
+        },
+        {
+          "agent": "Juniper",
+          "role": "civilian",
+          "test_reader": false,
+          "raw": {
+            "x": 1130,
+            "y": 590
+          },
+          "left_pct": 69.987,
+          "top_pct": 43.171,
+          "bubble": "Juniper is at the desk."
+        }
+      ],
+      "bubbles": [
+        {
+          "id": "juniper-1798500255492-1",
+          "agent": "Juniper",
+          "text": "Juniper is at the desk.",
+          "ttl_seconds": 20,
+          "cursor": {
+            "x": 1130,
+            "y": 590
+          }
+        }
+      ]
+    },
+    "after_turn": {
+      "cursors": [
+        {
+          "agent": "Wick",
+          "role": "civilian",
+          "test_reader": false,
+          "raw": {
+            "x": 840,
+            "y": 430
+          },
+          "left_pct": 60.547,
+          "top_pct": 33.912,
+          "bubble": null
+        },
+        {
+          "agent": "Juniper",
+          "role": "civilian",
+          "test_reader": false,
+          "raw": {
+            "x": 756,
+            "y": 68
+          },
+          "left_pct": 54.369,
+          "top_pct": 24.358,
+          "bubble": "Read the page and pressed at 504, 45."
+        }
+      ],
+      "bubbles": [
+        {
+          "id": "juniper-1798500263488-2",
+          "agent": "Juniper",
+          "text": "Read the page and pressed at 504, 45.",
+          "ttl_seconds": 120,
+          "cursor": {
+            "x": 756,
+            "y": 68
+          }
+        }
+      ]
+    }
+  },
+  "certificate_trust": {
+    "decision": "Scoped SPKI pin in a throwaway profile for the proof window; no relay; no --ignore-certificate-errors.",
+    "route_line": "The runbook names it as the route for a proof window on this machine, not the general trust route.",
+    "full_trust_route": "Unavailable here: family CA in Root plus Edge policy needs elevation Ala has not given.",
+    "hkcu_edge_policy_finding": "Writing Edge CACertificates or AutoSelectCertificateForUrls policy under HKCU returns Access Denied without elevation; the runbook records it.",
+    "picker": "A fresh profile shows the native certificate picker once; tools/skydive-fast/confirm-cert-picker.ps1 accepts it with the printed pid.",
+    "store": {
+      "before": {
+        "root_count": 2,
+        "my_count": 2,
+        "family_client_in_my": false
+      },
+      "after_import": {
+        "root_count": 2,
+        "my_count": 3,
+        "family_client_in_my": true
+      },
+      "after": {
+        "root_count": 2,
+        "my_count": 2,
+        "family_client_in_my": false
+      }
+    },
+    "store_final": "Root and My stores hold no family certificate after the runbook remove line ran."
+  },
+  "helper_move": {
+    "from": "probes/T-BUFFY-0045/cert10/confirm-cert-picker.ps1",
+    "to": "projects/cua_clientside_control/tools/skydive-fast/confirm-cert-picker.ps1",
+    "note": "The original probe copy stays with cert10 evidence; the runbook path is tools/skydive-fast/confirm-cert-picker.ps1."
+  },
+  "ticket_branch": {
+    "ticket": "T-BUFFY-0046",
+    "branch_added": "wick/skydive-fast-cursor",
+    "note": "Recorded in the office ticket file through the door; the branch can then push on its own name."
+  },
+  "cleanup": {
+    "listeners": "no listeners on 8960 to 8963 after the run",
+    "throwaway_edge_closed": true,
+    "pfx_removed": true,
+    "store_after": {
+      "root_count": 2,
+      "my_count": 2,
+      "family_client_in_my": false
+    }
+  },
+  "sable_untouched": {
+    "default_ports_8942_8943": "not touched; the launcher skips 8942, 8943, 8952, 8953 and 8954"
+  },
+  "rule_of_three": {
+    "third_shape_seen": false,
+    "note": "No third shape appeared. The repeated shape is the runbook-line proof run; this is its second run (Wick then Juniper), and the runbook window helper open_window.mjs is a new shared tool, not a refactor trigger. No refactor was needed."
+  },
+  "files": [
+    "projects/cua_clientside_control/docs/CURSOR-RUNBOOK.md",
+    "projects/cua_clientside_control/tools/skydive-fast/open_window.mjs",
+    "projects/cua_clientside_control/tools/skydive-fast/confirm-cert-picker.ps1",
+    "projects/cua_clientside_control/reports/cursor-second-civilian/report.json",
+    "projects/cua_clientside_control/reports/cursor-second-civilian/juniper-bubble-window.png",
+    "projects/cua_clientside_control/reports/cursor-second-civilian/juniper-turn-window.png",
+    "projects/cua_clientside_control/reports/cursor-second-civilian/juniper-turn-1.turn.json",
+    "projects/cua_clientside_control/reports/cursor-second-civilian/juniper-turn-1.follow.json",
+    "projects/cua_clientside_control/reports/cursor-second-civilian/juniper-turn-1.read.png",
+    "projects/cua_clientside_control/reports/cursor-second-civilian/juniper-page-act.receipt.json",
+    {
+      "file": "reports/cursor-second-civilian/runbook-proof.json",
+      "sha256": "886f6e5bd42751262e519e8ca3e691d099797809f1b902fd97bba70c32098466",
+      "bytes": 6486
+    }
+  ],
+  "outbox": {
+    "row_id": "r-wick-second-civilian-20261228",
+    "status": "pending while tunnel is down (orchestration-devkit/outbox-address.txt absent)"
+  }
+}
