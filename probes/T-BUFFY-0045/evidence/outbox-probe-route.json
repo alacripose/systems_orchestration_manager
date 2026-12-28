@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-28T13:38:11Z",
+  "at": "2026-12-28T14:17:45Z",
   "attempts": [
     {
-      "at": "2026-12-28T13:38:11.435Z",
+      "at": "2026-12-28T14:17:44.701Z",
       "code": "",
       "duplicate": false,
       "method": "POST",
@@ -12,7 +12,7 @@
       "turn": "r-probe-accept-0001"
     },
     {
-      "at": "2026-12-28T13:38:11.573Z",
+      "at": "2026-12-28T14:17:44.850Z",
       "code": "",
       "duplicate": true,
       "method": "POST",
@@ -22,8 +22,38 @@
       "turn": "r-probe-accept-0001"
     },
     {
-      "at": "2026-12-28T13:38:11.669Z",
+      "at": "2026-12-28T14:17:44.959Z",
       "code": "signature-invalid",
+      "duplicate": false,
+      "method": "POST",
+      "outcome": "refused",
+      "path": "/api/chat",
+      "status": 401,
+      "turn": ""
+    },
+    {
+      "at": "2026-12-28T14:17:45.059Z",
+      "code": "signature-stale",
+      "duplicate": false,
+      "method": "POST",
+      "outcome": "refused",
+      "path": "/api/chat",
+      "status": 401,
+      "turn": ""
+    },
+    {
+      "at": "2026-12-28T14:17:45.169Z",
+      "code": "",
+      "duplicate": false,
+      "method": "POST",
+      "outcome": "accepted",
+      "path": "/api/chat",
+      "status": 200,
+      "turn": "r-probe-replay-0001"
+    },
+    {
+      "at": "2026-12-28T14:17:45.181Z",
+      "code": "signature-replay",
       "duplicate": false,
       "method": "POST",
       "outcome": "refused",
@@ -34,24 +64,29 @@
   ],
   "checks": {
     "bad_signature_refused": true,
+    "nonce_replay_refused": true,
     "queued_row_accepted": true,
-    "repeated_row_id_dropped": true
+    "repeated_row_id_dropped": true,
+    "stale_time_refused": true
   },
   "evidence_file": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/evidence/outbox-probe-route.json",
   "held": true,
   "local_standin": true,
   "notice": "LOCAL STAND-IN ONLY: this route starts a loopback copy of the Basement Chat /api/chat check on 127.0.0.1 and sends nothing to the live commons.",
-  "port": 52492,
-  "received": 1,
+  "port": 60127,
+  "received": 2,
+  "received_after_duplicate": 1,
   "refusal": null,
   "route": "outbox-probe",
   "steps": [
     "test account written to probes/T-BUFFY-0045/outbox/probe-route/account.json (throwaway key, not a real account)",
-    "local stand-in listening on 127.0.0.1:52492/api/chat only",
+    "local stand-in listening on 127.0.0.1:60127/api/chat only",
     "row r-probe-accept-0001 flushed once: sent=1 waiting=0; stand-in received 1 row(s) with turn=r-probe-accept-0001",
     "same row id r-probe-accept-0001 sent again: stand-in outcome=\"duplicate\" duplicate=true; received count stayed 1",
-    "tampered signature request: status=401; stand-in outcome=\"refused\" code=\"signature-invalid\""
+    "tampered signature request: status=401; stand-in outcome=\"refused\" code=\"signature-invalid\"",
+    "request outside the 300-second window: status=401; stand-in outcome=\"refused\" code=\"signature-stale\"",
+    "same nonce sent twice: first status=200; second status=401; stand-in outcome=\"refused\" code=\"signature-replay\""
   ],
   "ticket": "T-BUFFY-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
-  "url": "http://127.0.0.1:52492/api/chat"
+  "url": "http://127.0.0.1:60127/api/chat"
 }
