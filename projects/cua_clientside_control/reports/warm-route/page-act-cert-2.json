@@ -1,0 +1,705 @@
+{
+  "schema": "popit.cua-page-act/1",
+  "act": "page",
+  "url": "file:///F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/pages/page-act.html",
+  "mode": "headless",
+  "browser_pid": 10616,
+  "viewport": [
+    1280,
+    720
+  ],
+  "prompt_declared": "Allow the clientside control to drive projects/cua_clientside_control/pages/page-act.html through a headless browser?",
+  "prompt_drawn_by_control": false,
+  "pointer_lock_requested": false,
+  "page_pointer_locked": false,
+  "page_asked_for_lock": false,
+  "page_focused": true,
+  "lock_error": null,
+  "stream": {
+    "declared_frames": 12,
+    "declared_sequence": 41,
+    "frames_received": 12,
+    "first_sequence": 41,
+    "last_sequence": 52,
+    "strictly_increasing": true
+  },
+  "deadline": {
+    "started_ms": 1798483127984,
+    "expires_ms": 1798483727984,
+    "checked_at_ms": 1798483127984,
+    "fresh": true
+  },
+  "moves_sent": 12,
+  "cdp_input_events": 12,
+  "halos": [
+    {
+      "move_index": 0,
+      "page_x": 1.0,
+      "page_y": 45.0,
+      "halo_x": 1.0,
+      "halo_y": 45.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 1,
+      "page_x": 85.0,
+      "page_y": 46.0,
+      "halo_x": 85.0,
+      "halo_y": 46.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 2,
+      "page_x": 169.0,
+      "page_y": 46.0,
+      "halo_x": 169.0,
+      "halo_y": 46.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 3,
+      "page_x": 252.0,
+      "page_y": 46.0,
+      "halo_x": 252.0,
+      "halo_y": 46.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 4,
+      "page_x": 336.0,
+      "page_y": 46.0,
+      "halo_x": 336.0,
+      "halo_y": 46.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 5,
+      "page_x": 420.0,
+      "page_y": 46.0,
+      "halo_x": 420.0,
+      "halo_y": 46.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 6,
+      "page_x": 504.0,
+      "page_y": 45.0,
+      "halo_x": 504.0,
+      "halo_y": 45.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": true
+    },
+    {
+      "move_index": 7,
+      "page_x": 588.0,
+      "page_y": 44.0,
+      "halo_x": 588.0,
+      "halo_y": 44.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 8,
+      "page_x": 671.0,
+      "page_y": 44.0,
+      "halo_x": 671.0,
+      "halo_y": 44.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 9,
+      "page_x": 755.0,
+      "page_y": 44.0,
+      "halo_x": 755.0,
+      "halo_y": 44.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 10,
+      "page_x": 839.0,
+      "page_y": 44.0,
+      "halo_x": 839.0,
+      "halo_y": 44.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    },
+    {
+      "move_index": 11,
+      "page_x": 923.0,
+      "page_y": 45.0,
+      "halo_x": 923.0,
+      "halo_y": 45.0,
+      "reason": "fresh",
+      "bands": 24,
+      "selected": false
+    }
+  ],
+  "clip_before": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "clip_after_click": null,
+  "lock_after_click": false,
+  "clip_during": [
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ],
+    [
+      0,
+      0,
+      1920,
+      1080
+    ]
+  ],
+  "clip_after": [
+    0,
+    0,
+    1920,
+    1080
+  ],
+  "pointer_before": [
+    612,
+    327
+  ],
+  "pointer_after": [
+    612,
+    327
+  ],
+  "pointer_restored_to": null,
+  "foreground_before": 132294,
+  "foreground_after": 132294,
+  "windows_visible": 0,
+  "windows_total": 6,
+  "process_tree_ended": true,
+  "profile_removed": true,
+  "profile_kept": false,
+  "browser_reused": false,
+  "profile_path": "F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/framework/target/page-profiles\\20376-1798483127984",
+  "profile_lock_state": "ephemeral",
+  "stale_lock_cleared": false,
+  "fresh_context": true,
+  "context_probe": null,
+  "browser_context_id": "",
+  "browser_processes": 1,
+  "prewarm_ms": 0,
+  "halo": {
+    "surface_created": true,
+    "window_id": 54594020,
+    "ex_style": 134742184,
+    "ex_style_names": [
+      "WS_EX_NOACTIVATE",
+      "WS_EX_TRANSPARENT",
+      "WS_EX_LAYERED",
+      "WS_EX_TOOLWINDOW",
+      "WS_EX_TOPMOST"
+    ],
+    "taskbar_absent": true,
+    "visible": true,
+    "click_through": true,
+    "placements": 13,
+    "screenshot": "F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/reports/halo-surface.bmp",
+    "screenshot_digest": "blake3:1c0cf6e658ada0d3d7609a46f7271a6ceab8de0516ea98e0adf78b7a993e8dea",
+    "click_target_before": 65786,
+    "click_target_after": 65786,
+    "click_target_is_halo": false,
+    "click_delivered": true,
+    "click_refusal": "",
+    "click_target_class": "Shell_TrayWnd",
+    "click_target_after_class": "Shell_TrayWnd",
+    "click_point": [
+      880,
+      1040
+    ],
+    "surface_closed": true,
+    "normal_windows_from_run": 0,
+    "samples": [
+      {
+        "index": 1,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 2,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 3,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 4,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 5,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 6,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 7,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 8,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 9,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 10,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 11,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 12,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      },
+      {
+        "index": 13,
+        "pointer": [
+          612,
+          327
+        ],
+        "foreground": 132294
+      }
+    ],
+    "start_pointer": [
+      612,
+      327
+    ],
+    "start_foreground": 132294,
+    "end_pointer": [
+      612,
+      327
+    ],
+    "end_foreground": 132294,
+    "foreign_moves": 0,
+    "endpoint_class": "undisturbed",
+    "endpoint_evidence": "start_pointer=[612, 327] end_pointer=[612, 327] start_foreground=132294 end_foreground=132294 placements_sampled=13 foreign_moves=0",
+    "desktop_screenshot": "F:\\Documents\\systems_orchestration_manager\\projects/cua_clientside_control/reports/halo-desktop.bmp",
+    "desktop_screenshot_digest": "blake3:73111d6872e0b35437af2281f5dbbd1a81286da3573995221066ffcc54b0b11e",
+    "desktop_capture_flags": "SRCCOPY|CAPTUREBLT",
+    "desktop_surface_alive": true,
+    "desktop_ex_style": 134742184,
+    "desktop_visible": true,
+    "desktop_window_id": 54594020
+  },
+  "hook": {
+    "installed": true,
+    "events": 0,
+    "injected": 0,
+    "moved": 0
+  },
+  "launch_hook": {
+    "installed": true,
+    "events": 0,
+    "injected": 0,
+    "moved": 0
+  },
+  "elapsed_ms": 4348,
+  "phases": {
+    "wait_ms": 0,
+    "launch_ms": 462,
+    "act_ms": 3347,
+    "capture_ms": 23,
+    "close_ms": 491,
+    "total_ms": 4348
+  },
+  "launch_parts": {
+    "target_ms": 442,
+    "ws_ms": 13,
+    "halo_ms": 7
+  },
+  "close_parts": {
+    "browser_close_ms": 20,
+    "kill_ms": 437,
+    "profile_remove_ms": 27
+  },
+  "move_timings": [
+    {
+      "index": 0,
+      "dispatch_ms": 5,
+      "snapshot_ms": 7,
+      "halo_ms": 3,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 1,
+      "dispatch_ms": 5,
+      "snapshot_ms": 4,
+      "halo_ms": 2,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 2,
+      "dispatch_ms": 8,
+      "snapshot_ms": 4,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 3,
+      "dispatch_ms": 10,
+      "snapshot_ms": 1,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 4,
+      "dispatch_ms": 13,
+      "snapshot_ms": 4,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 5,
+      "dispatch_ms": 9,
+      "snapshot_ms": 5,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 6,
+      "dispatch_ms": 9,
+      "snapshot_ms": 4,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 7,
+      "dispatch_ms": 10,
+      "snapshot_ms": 4,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 8,
+      "dispatch_ms": 10,
+      "snapshot_ms": 1,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 9,
+      "dispatch_ms": 13,
+      "snapshot_ms": 3,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 10,
+      "dispatch_ms": 11,
+      "snapshot_ms": 4,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    },
+    {
+      "index": 11,
+      "dispatch_ms": 9,
+      "snapshot_ms": 4,
+      "halo_ms": 1,
+      "clip_ms": 0,
+      "pump_ms": 0,
+      "settle_ms": 0,
+      "frames_after": 0
+    }
+  ],
+  "frame_reads": [
+    {
+      "read_index": 1,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3021,
+      "pump_ms": 946,
+      "frames_after": 1
+    },
+    {
+      "read_index": 2,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3021,
+      "pump_ms": 0,
+      "frames_after": 2
+    },
+    {
+      "read_index": 3,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3026,
+      "pump_ms": 0,
+      "frames_after": 3
+    },
+    {
+      "read_index": 4,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3210,
+      "pump_ms": 15,
+      "frames_after": 4
+    },
+    {
+      "read_index": 5,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3210,
+      "pump_ms": 0,
+      "frames_after": 5
+    },
+    {
+      "read_index": 6,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3213,
+      "pump_ms": 3,
+      "frames_after": 6
+    },
+    {
+      "read_index": 7,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3216,
+      "pump_ms": 3,
+      "frames_after": 7
+    },
+    {
+      "read_index": 8,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3316,
+      "pump_ms": 98,
+      "frames_after": 8
+    },
+    {
+      "read_index": 9,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3317,
+      "pump_ms": 1,
+      "frames_after": 9
+    },
+    {
+      "read_index": 10,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3318,
+      "pump_ms": 0,
+      "frames_after": 10
+    },
+    {
+      "read_index": 11,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3330,
+      "pump_ms": 11,
+      "frames_after": 11
+    },
+    {
+      "read_index": 12,
+      "phase": "wait",
+      "move_index": null,
+      "at_ms": 3347,
+      "pump_ms": 16,
+      "frames_after": 12
+    }
+  ],
+  "act_parts": {
+    "setup_ms": 1879,
+    "enable_ms": 3,
+    "metrics_ms": 3,
+    "navigate_ms": 0,
+    "load_wait_ms": 1870,
+    "tracker_ms": 2,
+    "input_state_ms": 0,
+    "moves_ms": 194,
+    "start_screencast_ms": 0,
+    "frame_wait_ms": 1272,
+    "stop_screencast_ms": 0,
+    "final_snapshot_ms": 0
+  },
+  "verdict": {
+    "frames_streamed": true,
+    "halo_equals_page_pointer": true,
+    "real_pointer_equal": true,
+    "clip_constant": true,
+    "clip_full_screen": true,
+    "never_asked_for_pointer_lock": true,
+    "no_window": true,
+    "halo_painted": true,
+    "fresh_context": true,
+    "endpoint_class": "undisturbed",
+    "foreground_unchanged": true,
+    "all_held": true
+  }
+}

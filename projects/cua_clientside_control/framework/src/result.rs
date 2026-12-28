@@ -88,6 +88,8 @@ pub enum Refusal {
 
     /// A plan asked for a window, an on-screen window, or a pointer lock. No run may ask for any of them.
     WindowRefused { detail: String },
+    /// The warm route refused a profile because a live browser holds it, or the route is not `page_act_warm`.
+    WarmProfileRefused { detail: String },
     /// A request would make the halo surface focusable, clickable or visible in the taskbar.
     HaloSurfaceRefused { detail: String },
     /// A source act's whole-file digest is not the one its probe declared.
@@ -136,6 +138,7 @@ impl Refusal {
             Refusal::BrowserAbsent { .. } => "browser-absent",
             Refusal::PageFailed { .. } => "page-act-failed",
             Refusal::WindowRefused { .. } => "window-refused",
+            Refusal::WarmProfileRefused { .. } => "warm-profile-refused",
             Refusal::HaloSurfaceRefused { .. } => "halo-surface-refused",
             Refusal::SourceDigestMismatch { .. } => "source-digest-mismatch",
             Refusal::SourceRegionInvalid { .. } => "source-region-invalid",
@@ -204,6 +207,7 @@ impl Refusal {
             Refusal::BrowserAbsent { path } => format!("no browser to launch: {path}"),
             Refusal::PageFailed { detail } => detail.clone(),
             Refusal::WindowRefused { detail } => detail.clone(),
+            Refusal::WarmProfileRefused { detail } => detail.clone(),
             Refusal::HaloSurfaceRefused { detail } => detail.clone(),
             Refusal::SourceDigestMismatch { path, expected, actual } => {
                 format!("{path} has {actual}, the probe declared {expected}")

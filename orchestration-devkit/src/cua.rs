@@ -166,7 +166,7 @@ const PAGE_PROGRAM: &str = "cua-gater.exe";
 
 /// The only probes the door's page route may run. A name outside this list is refused before any probe
 /// declaration is read or any browser starts.
-const PAGE_PROBES: &[&str] = &["page_act", "page_act_missing"];
+const PAGE_PROBES: &[&str] = &["page_act", "page_act_missing", "page_act_warm"];
 
 /// One screen act. `--act shot` reads the screen; `--act page` has its own function below.
 pub fn act(kind: &str, out: &str, ticket: &str) -> Value {
@@ -312,6 +312,30 @@ pub fn page(probe: &str, ticket: &str, proof: &str) -> Value {
             return finish(answer, row);
         }
     };
+    let warm_flag = plan.get("warm_profile").and_then(Value::as_bool) == Some(true);
+    if probe == "page_act_warm" {
+        let office_text = office.replace('\\', "/").trim_end_matches('/').to_string();
+        let profile_raw = plan.get("profile_path").and_then(Value::as_str).unwrap_or("").replace('\\', "/");
+        let profile_text = if Path::new(&profile_raw).is_absolute() {
+            profile_raw
+        } else {
+            format!("{office_text}/{profile_raw}")
+        };
+        let lives_prefix = format!("{office_text}/lives/");
+        if !warm_flag || !profile_text.starts_with(&lives_prefix) {
+            let detail = format!("probe page_act_warm needs warm_profile true and profile_path under {lives_prefix}");
+            let answer = refused("cua-page-probe-malformed", detail.clone());
+            let mut row = base_row(Some("cua-page-probe-malformed"));
+            row["detail"] = json!(detail);
+            return finish(answer, row);
+        }
+    } else if warm_flag {
+        let detail = format!("probe {probe} may not keep a browser profile; only page_act_warm may");
+        let answer = refused("cua-page-probe-malformed", detail.clone());
+        let mut row = base_row(Some("cua-page-probe-malformed"));
+        row["detail"] = json!(detail);
+        return finish(answer, row);
+    }
     if plan.get("headed").and_then(Value::as_bool) == Some(true)
         || plan.get("on_screen").and_then(Value::as_bool) == Some(true)
         || plan.get("click_lock").and_then(Value::as_bool) == Some(true)
@@ -495,6 +519,14 @@ pub fn page(probe: &str, ticket: &str, proof: &str) -> Value {
         "prompt_drawn_by_control": value["prompt_drawn_by_control"],
         "prompt_declared": value["prompt_declared"],
         "profile_removed": value["profile_removed"],
+        "profile_kept": value["profile_kept"],
+        "browser_reused": value["browser_reused"],
+        "profile_path": value["profile_path"],
+        "profile_lock_state": value["profile_lock_state"],
+        "stale_lock_cleared": value["stale_lock_cleared"],
+        "fresh_context": value["fresh_context"],
+        "browser_context_id": value["browser_context_id"],
+        "browser_processes": value["browser_processes"],
         "process_tree_ended": value["process_tree_ended"],
         "all_held": verdict["all_held"],
         "failed_checks": failed_checks,
@@ -510,6 +542,10 @@ pub fn page(probe: &str, ticket: &str, proof: &str) -> Value {
     row["windows_visible"] = value["windows_visible"].clone();
     row["windows_total"] = value["windows_total"].clone();
     row["prompt_drawn_by_control"] = value["prompt_drawn_by_control"].clone();
+    row["profile_kept"] = value["profile_kept"].clone();
+    row["browser_reused"] = value["browser_reused"].clone();
+    row["profile_path"] = value["profile_path"].clone();
+    row["fresh_context"] = value["fresh_context"].clone();
     row["all_held"] = verdict["all_held"].clone();
     row["failed_checks"] = json!(failed_checks);
     finish(answer, row)

@@ -147,6 +147,21 @@ fn main() {
                 }
             }
         }
+        Some("warm-clean") => {
+            // One command ends the managed warm browser and removes its kept profile inside the life worktree.
+            let root = std::path::PathBuf::from(flag(&args, "--root").unwrap_or_else(|| ".".into()));
+            let profile = flag(&args, "--profile").unwrap_or_default();
+            match page::clean_warm(&root, &profile) {
+                Ok(value) => {
+                    println!("{}", serde_json::to_string_pretty(&value).unwrap_or_default());
+                    std::process::exit(0);
+                }
+                Err(refusal) => {
+                    println!("refused {} {}", refusal.code(), refusal.detail());
+                    std::process::exit(1);
+                }
+            }
+        }
         Some("netcheck") => {
             // A bounded loopback connect, so a browser's debug port can be tested without the page act.
             let port: u16 = flag(&args, "--port").unwrap_or_default().parse().unwrap_or(0);
