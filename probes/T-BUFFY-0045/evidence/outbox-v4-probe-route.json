@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-28T13:38:11Z",
+  "attempts": [
+    {
+      "at": "2026-12-28T13:38:11.435Z",
+      "code": "",
+      "duplicate": false,
+      "method": "POST",
+      "outcome": "accepted",
+      "path": "/api/chat",
+      "status": 200,
+      "turn": "r-probe-accept-0001"
+    },
+    {
+      "at": "2026-12-28T13:38:11.573Z",
+      "code": "",
+      "duplicate": true,
+      "method": "POST",
+      "outcome": "duplicate",
+      "path": "/api/chat",
+      "status": 200,
+      "turn": "r-probe-accept-0001"
+    },
+    {
+      "at": "2026-12-28T13:38:11.669Z",
+      "code": "signature-invalid",
+      "duplicate": false,
+      "method": "POST",
+      "outcome": "refused",
+      "path": "/api/chat",
+      "status": 401,
+      "turn": ""
+    }
+  ],
+  "checks": {
+    "bad_signature_refused": true,
+    "queued_row_accepted": true,
+    "repeated_row_id_dropped": true
+  },
+  "evidence_file": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/evidence/outbox-probe-route.json",
+  "held": true,
+  "local_standin": true,
+  "notice": "LOCAL STAND-IN ONLY: this route starts a loopback copy of the Basement Chat /api/chat check on 127.0.0.1 and sends nothing to the live commons.",
+  "port": 52492,
+  "received": 1,
+  "refusal": null,
+  "route": "outbox-probe",
+  "steps": [
+    "test account written to probes/T-BUFFY-0045/outbox/probe-route/account.json (throwaway key, not a real account)",
+    "local stand-in listening on 127.0.0.1:52492/api/chat only",
+    "row r-probe-accept-0001 flushed once: sent=1 waiting=0; stand-in received 1 row(s) with turn=r-probe-accept-0001",
+    "same row id r-probe-accept-0001 sent again: stand-in outcome=\"duplicate\" duplicate=true; received count stayed 1",
+    "tampered signature request: status=401; stand-in outcome=\"refused\" code=\"signature-invalid\""
+  ],
+  "ticket": "T-BUFFY-0045 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "url": "http://127.0.0.1:52492/api/chat"
+}

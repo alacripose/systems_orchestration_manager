@@ -107,21 +107,20 @@ fn turn_for(row_id: &str) -> String {
     }
 }
 
-/// The `repo-read` row id comes from the repository and the time, not from the caller.
-pub fn repo_read_row_id(slug: &str) -> String {
-    let repo: String = slug
+/// A notice row id derived from what was done and the time, not from the caller.
+pub fn notice_row_id(kind: &str, key: &str) -> String {
+    let cleaned: String = key
         .chars()
         .map(|c| if c.is_ascii_alphanumeric() { c } else { '-' })
-        .collect::<String>()
-        .trim_matches('-')
-        .to_string();
-    let short: String = repo.chars().take(28).collect();
+        .collect::<String>();
+    let cleaned = cleaned.trim_matches('-');
+    let short: String = cleaned.chars().take(28).collect();
     let short = short.trim_end_matches('-');
     let secs = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map(|elapsed| elapsed.as_secs())
         .unwrap_or(0);
-    format!("r-read-{short}-{secs:x}")
+    format!("r-{kind}-{short}-{secs:x}")
 }
 
 /// One short line in the actor's own voice: who acted, what the act was, the row id and the time.
@@ -282,12 +281,15 @@ pub fn status(root: &Path, state_override: &str, account_override: &str) -> Valu
     let waiting = rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
     let sent = sent_rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("sent")).count();
     let mut warnings: Vec<String> = Vec::new();
+    let mut warned_actors: Vec<String> = Vec::new();
     for row in rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")) {
         let actor = row.get("actor").and_then(Value::as_str).unwrap_or("");
+        if warned_actors.iter().any(|seen| seen == actor) {
+            continue;
+        }
+        warned_actors.push(actor.to_string());
         if let Some(warning) = account_warning(root, actor, account_override) {
-            if !warnings.contains(&warning) {
-                warnings.push(warning);
-            }
+            warnings.push(warning);
         }
     }
     json!({ "held": true, "route": "outbox", "action": "status", "waiting": waiting, "sent": sent,
@@ -388,6 +390,11 @@ fn account_path(root: &Path, actor: &str, override_path: &str) -> PathBuf {
     root.join("private/commons").join(format!("{name}.json"))
 }
 
+/// The exact body sent for one row. The row id travels as the turn id, so the server drops a repeat.
+fn request_for(row_id: &str, text: &str) -> String {
+    json!({ "text": text, "turn": turn_for(row_id) }).to_string()
+}
+
 /// The signed request for one row: the acting civilian's own account signs the canonical request and
 /// carries its own cookie. An account whose username is not this actor is refused, never borrowed.
 fn send_row(url: &str, row: &Value, account: &Value, actor: &str, timeout_from_flag: u64) -> Result<(bool, String), String> {
@@ -410,8 +417,7 @@ fn send_row(url: &str, row: &Value, account: &Value, actor: &str, timeout_from_f
     let text = row.get("text").and_then(Value::as_str).unwrap_or("").to_string();
     let row_id = row.get("row_id").and_then(Value::as_str).unwrap_or("");
     // The server keys a repeated request by its turn id, so the row id is the turn id.
-    let turn = turn_for(row_id);
-    let body = json!({ "text": text, "turn": turn }).to_string();
+    let body = request_for(row_id, &text);
     let canonical = format!("POST\n/api/chat\n\n{body}");
     let signature = base64_encode(&key.sign(canonical.as_bytes()).to_bytes());
     let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0).to_string();
@@ -453,7 +459,11 @@ fn send_row(url: &str, row: &Value, account: &Value, actor: &str, timeout_from_f
 /// Try to send each pending row once. A row that lands moves from the queue to the sent file and is
 /// never sent again by this outbox. The row id travels in the request, so the receiver can also drop
 /// a repeat after a crash between the answer and the move.
-pub fn flush(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str) -> Value {
+pub fn flush(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, one: bool) -> Value {
+    flush_at(root, timeout_from_flag, state_override, account_override, None, one)
+}
+
+fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, address_override: Option<&str>, one: bool) -> Value {
     let path = state_path(root, state_override);
     let sent_file = sent_path(root, state_override);
     let lock = lock_path(root, state_override);
@@ -474,6 +484,12 @@ pub fn flush(root: &Path, timeout_from_flag: u64, state_override: &str, account_
         Err(detail) => return json!({ "held": false, "route": "outbox", "refusal": "outbox-state-unreadable",
             "detail": detail, "state": path.display().to_string() }),
     };
+    let mut rest_after_one: Vec<Value> = Vec::new();
+    if one {
+        if let Some(at) = rows.iter().position(|row| row.get("state").and_then(Value::as_str) == Some("pending")) {
+            rest_after_one = rows.split_off(at + 1);
+        }
+    }
     for row in rows.iter_mut() {
         if row.get("text").and_then(Value::as_str).map(|t| t.trim().is_empty()).unwrap_or(true) {
             let actor = row.get("actor").and_then(Value::as_str).unwrap_or("");
@@ -484,7 +500,10 @@ pub fn flush(root: &Path, timeout_from_flag: u64, state_override: &str, account_
         }
     }
     let waiting = rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
-    let url = address(root);
+    let url = match address_override {
+        Some(url) => url.to_string(),
+        None => address(root),
+    };
     if waiting == 0 {
         return json!({ "held": true, "route": "outbox", "action": "flush", "sent": 0, "waiting": 0,
             "summary": "0 row(s) waiting", "state": path.display().to_string(), "sent_file": sent_file.display().to_string(),
@@ -570,6 +589,7 @@ pub fn flush(root: &Path, timeout_from_flag: u64, state_override: &str, account_
             }
         }
     }
+    keep.extend(rest_after_one);
     if let Err(detail) = write_rows(&path, &keep) {
         return json!({ "held": false, "route": "outbox", "action": "flush", "refusal": "outbox-state-unwritable",
             "detail": detail, "state": path.display().to_string() });
@@ -580,6 +600,172 @@ pub fn flush(root: &Path, timeout_from_flag: u64, state_override: &str, account_
         "waiting": waiting_now, "summary": format!("{waiting_now} row(s) waiting"),
         "refusal": refusal, "url": url, "state": path.display().to_string(),
         "sent_file": sent_file.display().to_string() })
+}
+
+struct ChildGuard(std::process::Child);
+impl Drop for ChildGuard {
+    fn drop(&mut self) {
+        let _ = self.0.kill();
+        let _ = self.0.wait();
+    }
+}
+
+/// Repeat the outbox proof from the door. This starts the LOCAL stand-in on loopback, makes a throwaway
+/// test account in the office, and runs three checks: a queued row is accepted, a repeated row id is
+/// dropped, and a bad signature is refused. It sends nothing outside this machine and is not the live commons.
+pub fn probe(root: &Path, ticket: &str) -> Value {
+    let notice = "LOCAL STAND-IN ONLY: this route starts a loopback copy of the Basement Chat /api/chat check on 127.0.0.1 and sends nothing to the live commons.";
+    let fail = |step: &str, detail: String| -> Value {
+        json!({ "held": false, "route": "outbox-probe", "local_standin": true, "notice": notice,
+            "ticket": ticket, "refusal": "outbox-probe-failed", "step": step, "detail": detail })
+    };
+    let run_dir = root.join("probes/T-BUFFY-0045/outbox/probe-route");
+    let _ = std::fs::remove_dir_all(&run_dir);
+    if let Err(error) = std::fs::create_dir_all(&run_dir) {
+        return fail("run-dir", error.to_string());
+    }
+    let account_file = run_dir.join("account.json");
+    let account_text = account_file.to_string_lossy().to_string();
+    let made = std::process::Command::new("node")
+        .args(["probes/T-BUFFY-0045/outbox-test-account.mjs", &account_text])
+        .current_dir(root)
+        .output();
+    match made {
+        Ok(done) if done.status.success() => {}
+        Ok(done) => return fail("test-account", String::from_utf8_lossy(&done.stderr).chars().take(300).collect()),
+        Err(error) => return fail("test-account", format!("node not runnable: {error}")),
+    }
+    let listener = match std::net::TcpListener::bind("127.0.0.1:0") {
+        Ok(listener) => listener,
+        Err(error) => return fail("loopback-port", error.to_string()),
+    };
+    let port = match listener.local_addr() {
+        Ok(addr) => addr.port(),
+        Err(error) => return fail("loopback-port", error.to_string()),
+    };
+    drop(listener);
+    let received_file = run_dir.join("received.jsonl");
+    let attempts_file = run_dir.join("attempts.jsonl");
+    let received_text = received_file.to_string_lossy().to_string();
+    let attempts_text = attempts_file.to_string_lossy().to_string();
+    let child = std::process::Command::new("node")
+        .args([
+            "probes/T-BUFFY-0045/outbox-standin.mjs",
+            &port.to_string(),
+            &received_text,
+            &attempts_text,
+            &account_text,
+        ])
+        .current_dir(root)
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn();
+    let child = match child {
+        Ok(child) => child,
+        Err(error) => return fail("standin-start", format!("node not runnable: {error}")),
+    };
+    let _guard = ChildGuard(child);
+    let mut listening = false;
+    for _ in 0..100 {
+        if std::net::TcpStream::connect_timeout(
+            &std::net::SocketAddr::from(([127, 0, 0, 1], port)),
+            std::time::Duration::from_millis(100),
+        )
+        .is_ok()
+        {
+            listening = true;
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+    }
+    if !listening {
+        return fail("standin-start", format!("stand-in did not listen on 127.0.0.1:{port}"));
+    }
+    let url = format!("http://127.0.0.1:{port}/api/chat");
+    let mut steps: Vec<String> = Vec::new();
+    steps.push(format!("test account written to probes/T-BUFFY-0045/outbox/probe-route/account.json (throwaway key, not a real account)"));
+    steps.push(format!("local stand-in listening on 127.0.0.1:{port}/api/chat only"));
+
+    let accept_id = "r-probe-accept-0001";
+    let accept_state = run_dir.join("state-accept.jsonl").to_string_lossy().to_string();
+    let queued = enqueue(root, "Wick", "posted a probe row through the local signed stand-in", accept_id, &accept_state);
+    if queued["held"].as_bool() != Some(true) {
+        return fail("queue-accept", queued.to_string());
+    }
+    let flushed = flush_at(root, 5, &accept_state, &account_text, Some(&url), true);
+    let received_rows = read_rows(&received_file).unwrap_or_default();
+    let accepted = flushed["held"].as_bool() == Some(true)
+        && flushed["sent"].as_u64() == Some(1)
+        && received_rows.len() == 1
+        && received_rows[0]["turn"].as_str() == Some(accept_id);
+    steps.push(format!("row {accept_id} flushed once: sent={} waiting={}; stand-in received {} row(s) with turn={}", flushed["sent"], flushed["waiting"], received_rows.len(), received_rows.first().and_then(|row| row["turn"].as_str()).unwrap_or("")));
+
+    let dup_state = run_dir.join("state-dup.jsonl").to_string_lossy().to_string();
+    let dup_queued = enqueue(root, "Wick", "posted a probe row through the local signed stand-in", accept_id, &dup_state);
+    let dup_flushed = if dup_queued["held"].as_bool() == Some(true) {
+        flush_at(root, 5, &dup_state, &account_text, Some(&url), true)
+    } else {
+        dup_queued
+    };
+    let attempts_after_dup = read_rows(&attempts_file).unwrap_or_default();
+    let last_after_dup = attempts_after_dup.last().cloned().unwrap_or(Value::Null);
+    let received_after_dup = read_rows(&received_file).unwrap_or_default();
+    let duplicate_dropped = dup_flushed["held"].as_bool() == Some(true)
+        && dup_flushed["sent"].as_u64() == Some(1)
+        && last_after_dup["outcome"].as_str() == Some("duplicate")
+        && last_after_dup["duplicate"].as_bool() == Some(true)
+        && received_after_dup.len() == 1;
+    steps.push(format!("same row id {accept_id} sent again: stand-in outcome={} duplicate={}; received count stayed {}", last_after_dup["outcome"], last_after_dup["duplicate"], received_after_dup.len()));
+
+    let bad_body = request_for("r-probe-bad-0001", "I am Wick. I did test a bad signature. Row r-probe-bad-0001 at 2026-12-28T00:00:00Z.");
+    let bad = std::process::Command::new("node")
+        .args(["probes/T-BUFFY-0045/outbox-bad-signature.mjs", &url, &account_text, &bad_body])
+        .current_dir(root)
+        .output();
+    let (bad_status, bad_body_text) = match bad {
+        Ok(done) if done.status.success() => {
+            let stdout = String::from_utf8_lossy(&done.stdout).to_string();
+            let parsed: Value = serde_json::from_str(stdout.trim()).unwrap_or(Value::Null);
+            (parsed["status"].as_u64().unwrap_or(0), parsed["body"].as_str().unwrap_or("").to_string())
+        }
+        Ok(done) => return fail("bad-signature", String::from_utf8_lossy(&done.stderr).chars().take(300).collect()),
+        Err(error) => return fail("bad-signature", format!("node not runnable: {error}")),
+    };
+    let attempts_final = read_rows(&attempts_file).unwrap_or_default();
+    let last_attempt = attempts_final.last().cloned().unwrap_or(Value::Null);
+    let bad_signature_refused = bad_status == 401
+        && bad_body_text.contains("signature-invalid")
+        && last_attempt["outcome"].as_str() == Some("refused")
+        && last_attempt["code"].as_str() == Some("signature-invalid");
+    steps.push(format!("tampered signature request: status={bad_status}; stand-in outcome={} code={}", last_attempt["outcome"], last_attempt["code"]));
+
+    let held = accepted && duplicate_dropped && bad_signature_refused;
+    let evidence_file = root.join("probes/T-BUFFY-0045/evidence/outbox-probe-route.json");
+    let evidence = json!({
+        "held": held,
+        "route": "outbox-probe",
+        "local_standin": true,
+        "notice": notice,
+        "ticket": ticket,
+        "at": crate::utc_now_iso(),
+        "port": port,
+        "url": url,
+        "steps": steps,
+        "checks": {
+            "queued_row_accepted": accepted,
+            "repeated_row_id_dropped": duplicate_dropped,
+            "bad_signature_refused": bad_signature_refused,
+        },
+        "received": received_after_dup.len(),
+        "attempts": attempts_final,
+        "refusal": if held { Value::Null } else { json!("outbox-probe-failed") },
+        "evidence_file": evidence_file.display().to_string(),
+    });
+    if let Some(parent) = evidence_file.parent() {
+        let _ = std::fs::create_dir_all(parent);
+    }
+    let _ = std::fs::write(&evidence_file, crate::answer_shape::pretty(&evidence));
+    evidence
 }
 
 #[cfg(test)]
@@ -600,26 +786,39 @@ mod tests {
         assert_eq!(again["refusal"], "outbox-row-exists");
         let shown = status(&root, &override_path, "");
         assert_eq!(shown["waiting"], 1);
-        let missing = flush(&root, 2, &override_path, "");
+        let missing = flush(&root, 2, &override_path, "", false);
         assert_eq!(missing["refusal"], "outbox-address-absent");
         assert_eq!(missing["waiting"], 1);
         let _ = std::fs::remove_dir_all(dir);
     }
 
     #[test]
-    fn a_repo_read_row_id_comes_from_repo_and_time() {
-        let id = repo_read_row_id("alacripose/systems_orchestration_manager");
+    fn a_notice_row_id_comes_from_key_and_time() {
+        let id = notice_row_id("read", "alacripose/systems_orchestration_manager");
         assert!(id.starts_with("r-read-alacripose-systems-orche"));
         assert!((8..=64).contains(&id.len()));
         assert_eq!(turn_for(&id), id);
+        let fetch = notice_row_id("fetch", "https://example.invalid/repo.git-main");
+        assert!(fetch.starts_with("r-fetch-https-"));
+        assert!((8..=64).contains(&fetch.len()));
         assert_eq!(turn_for("r-checkin-1"), "r-checkin-1");
         assert_eq!(turn_for("a.b"), turn_for("a.b"));
         assert!(turn_for("a.b").starts_with("r-"));
     }
 
     #[test]
+    fn the_request_body_carries_the_row_id_as_turn() {
+        let body = request_for("r-checkin-1", "I am Wick. I did test. Row r-checkin-1 at t.");
+        let parsed: Value = serde_json::from_str(&body).expect("body is JSON");
+        assert_eq!(parsed["turn"], "r-checkin-1");
+        assert!(parsed["text"].as_str().unwrap_or("").starts_with("I am Wick"));
+        let canonical = format!("POST\n/api/chat\n\n{body}");
+        assert!(canonical.contains("\"turn\":\"r-checkin-1\""));
+    }
+
+    #[test]
     fn a_pkcs8_pem_gives_a_32_byte_seed() {
-        let pem = "***REMOVED***\nMC4CAQAwBQYDK2VwBCIEIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=\n***REMOVED***\n";
+        let pem = "***REMOVED***\nMC4CAQAwBQYDK2VwBCIEIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g\n***REMOVED***\n";
         let seed = pkcs8_seed(pem).expect("seed");
         assert_eq!(seed.len(), 32);
     }

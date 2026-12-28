@@ -413,7 +413,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 77] = ["outbox", "repo-read", "branch-delete", "tag-delete", "default-branch",
+      const ARM_NAMES: [&str; 78] = ["outbox", "outbox-probe", "repo-read", "branch-delete", "tag-delete", "default-branch",
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
@@ -507,7 +507,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 77] = ["outbox", "repo-read", "branch-delete", "tag-delete", "default-branch",
+      const VERBS: [&str; 78] = ["outbox", "outbox-probe", "repo-read", "branch-delete", "tag-delete", "default-branch",
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -954,7 +954,8 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
     ("repo-read", &["--repo", "--branch", "--notice", "--ticket", "--proof"]),
-    ("outbox", &["--queue", "--flush", "--status", "--actor", "--act", "--row-id", "--timeout", "--state", "--account", "--ticket"]),
+    ("outbox-probe", &["--ticket"]),
+    ("outbox", &["--queue", "--flush", "--status", "--one", "--actor", "--act", "--row-id", "--timeout", "--state", "--account", "--ticket"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -1089,14 +1090,20 @@ fn reviewed_repo_read(args: &[String]) -> ! {
     let mut slug = String::new();
     let mut branch = String::new();
     let mut notice = false;
+    let mut label = String::new();
     let mut ticket = String::new();
     let mut proof = String::new();
-    let mut rest = args.iter().skip(1);
+    let mut rest = args.iter().skip(1).peekable();
     while let Some(argument) = rest.next() {
         match argument.as_str() {
             "--repo" => slug = rest.next().cloned().unwrap_or_default(),
             "--branch" => branch = rest.next().cloned().unwrap_or_default(),
-            "--notice" => notice = true,
+            "--notice" => {
+                notice = true;
+                if rest.peek().map(|word| !word.starts_with("--")).unwrap_or(false) {
+                    label = rest.next().cloned().unwrap_or_default();
+                }
+            }
             "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
             "--proof" => proof = rest.next().cloned().unwrap_or_default(),
             _ => {}
@@ -1219,7 +1226,7 @@ fn reviewed_repo_read(args: &[String]) -> ! {
     let before_digest = format!("blake3:{}", blake3::hash(before_refs.as_bytes()).to_hex());
     let after_digest = format!("blake3:{}", blake3::hash(after_refs.as_bytes()).to_hex());
     let unchanged = ok_after && before_digest == after_digest;
-    let notice_id = if ok_refs && notice { Some(crate::outbox::repo_read_row_id(&slug)) } else { None };
+    let notice_id = if ok_refs && notice { Some(crate::outbox::notice_row_id("read", &slug)) } else { None };
     let answer = serde_json::json!({"held": ok_refs, "route": "repo-read", "repo": slug, "url": url,
         "read_only": true, "wrote_remote": false, "mirror": false, "clone": "git clone --no-local --bare",
         "submodule_recurse": false, "checkout": false, "branch": if branch.is_empty() { serde_json::Value::Null } else { serde_json::json!(branch) },
@@ -1233,7 +1240,12 @@ fn reviewed_repo_read(args: &[String]) -> ! {
     if let Some(row_id) = notice_id {
         let outbox_state = std::env::var("DEVKIT_OUTBOX_STATE").unwrap_or_default();
         let actor = crate::outbox::resolve_actor(&root, &ticket, &slug);
-        let _ = crate::outbox::enqueue(&root, &actor, &format!("read public repository {slug}"), &row_id, &outbox_state);
+        let act = if label.trim().is_empty() {
+            format!("read public repository {slug}")
+        } else {
+            format!("read public repository {slug}: {}", label.trim())
+        };
+        let _ = crate::outbox::enqueue(&root, &actor, &act, &row_id, &outbox_state);
     }
     let mut row = base_row(if ok_refs { None } else { Some("repo-read-refs-unreadable") });
     row["url"] = serde_json::json!(url);
@@ -1769,7 +1781,9 @@ fn main() {
             // GATE-0040: the other fetch this door was missing is a read of a named remote.
             let mut remote = String::new();
             let mut reference = String::from("main");
-            let mut rest = args.iter().skip(1);
+            let mut notice = false;
+            let mut label = String::new();
+            let mut rest = args.iter().skip(1).peekable();
             while let Some(word) = rest.next() {
                 match word.as_str() {
                     "--get" => name = rest.next().cloned().unwrap_or_default(),
@@ -1777,6 +1791,12 @@ fn main() {
                     "--proof" => proof = rest.next().cloned().unwrap_or_default(),
                     "--remote" => remote = rest.next().cloned().unwrap_or_default(),
                     "--ref" => reference = rest.next().cloned().unwrap_or_default(),
+                    "--notice" => {
+                        notice = true;
+                        if rest.peek().map(|next| !next.starts_with("--")).unwrap_or(false) {
+                            label = rest.next().cloned().unwrap_or_default();
+                        }
+                    }
                     other => {
                         eprintln!("fetch: unknown option {other}");
                         eprintln!("usage: devkit-example fetch --get <declared> --ticket <id> [--proof <envelope>]");
@@ -1792,6 +1812,17 @@ fn main() {
             println!("{}", crate::answer_shape::compact(&answer));
             if answer["held"].as_bool() == Some(true) && remote.is_empty() {
                 crate::outbox::note(&door_root(), &ticket, "fetch --get", &name);
+            } else if answer["held"].as_bool() == Some(true) && notice {
+                let root = door_root();
+                let outbox_state = std::env::var("DEVKIT_OUTBOX_STATE").unwrap_or_default();
+                let actor = crate::outbox::resolve_actor(&root, &ticket, &remote);
+                let row_id = crate::outbox::notice_row_id("fetch", &format!("{remote}-{reference}"));
+                let act = if label.trim().is_empty() {
+                    format!("fetched remote {remote} ref {reference}")
+                } else {
+                    format!("fetched remote {remote} ref {reference}: {}", label.trim())
+                };
+                let _ = crate::outbox::enqueue(&root, &actor, &act, &row_id, &outbox_state);
             }
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
@@ -2976,6 +3007,7 @@ fn main() {
             let mut queue = false;
             let mut flush = false;
             let mut status = false;
+            let mut one = false;
             let mut actor = String::new();
             let mut act = String::new();
             let mut row_id = String::new();
@@ -2989,6 +3021,7 @@ fn main() {
                     "--queue" => queue = true,
                     "--flush" => flush = true,
                     "--status" => status = true,
+                    "--one" => one = true,
                     "--actor" => actor = rest.next().cloned().unwrap_or_default(),
                     "--act" => act = rest.next().cloned().unwrap_or_default(),
                     "--row-id" => row_id = rest.next().cloned().unwrap_or_default(),
@@ -3010,9 +3043,31 @@ fn main() {
             } else if queue {
                 outbox::enqueue(&root, &actor, &act, &row_id, &state)
             } else if flush {
-                outbox::flush(&root, timeout_s, &state, &account)
+                outbox::flush(&root, timeout_s, &state, &account, one)
             } else {
                 outbox::status(&root, &state, &account)
+            };
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+        }
+        Some("outbox-probe") => {
+            let mut ticket = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            let root = door_root();
+            let answer = if ticket.trim().is_empty() {
+                serde_json::json!({ "held": false, "route": "outbox-probe", "local_standin": true,
+                    "refusal": "act-not-ticketed: an outbox probe is an act and needs a ticket" })
+            } else if !ticket_file_present(&root, &ticket) {
+                serde_json::json!({ "held": false, "route": "outbox-probe", "local_standin": true,
+                    "refusal": "gate-route-ticket-absent", "ticket": ticket })
+            } else {
+                outbox::probe(&root, &ticket)
             };
             println!("{}", crate::answer_shape::pretty(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
