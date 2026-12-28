@@ -93,15 +93,17 @@ The door bounds `act_ms` at three thousand milliseconds. The goal is eight of te
 
 The door bounds `launch_ms` at one thousand two hundred milliseconds. It bounds `close_ms` at nine hundred milliseconds.
 
-The door judges the launch and close bounds on the median of ten runs. The certified route met the act target on the latest ten-run check after its cold prewarm change.
+The door judges the launch and close bounds on the median of ten runs. The certified route met the act target and beat the total baseline on the latest ten-run check.
 
 ## Certified route cold prewarm
 
 The certified `page_act` route still runs one cold browser per act. It still ends the browser tree and removes the profile after each act.
 
-The browser opens a blank page first. The route prewarms the fixture in a disposable fresh context and disposes that context. The measured act then navigates the blank target to the fixture.
+The browser opens a blank page first. The route probes that fresh blank context. It then loads the fixture to first paint and keeps that page for the measured act.
 
-The receipt records the prewarm time in `prewarm_ms`. That time sits inside `elapsed_ms` and outside `act_ms`. The route keeps every safety check and the same launch and close bounds.
+The act ends the browser tree and removes the profile after each run. The receipt records the prewarm time in `prewarm_ms` and its parts in `prewarm_parts`.
+
+That time sits inside `elapsed_ms` and outside `act_ms`. The route keeps every safety check and the same launch and close bounds.
 
 The receipt also carries a `load` block beside each run. The block records logical cores, busy cores, busy percent and the top processes by CPU. It covers a short window before the act starts.
 

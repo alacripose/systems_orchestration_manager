@@ -77,7 +77,7 @@
       "purpose": "candidate door binary on the office candidate path"
     },
     {
-      "digest": "blake3:b317a7207c072bb22af1055323e4534a088e3ac230b7e45c31ff7a07bac26748",
+      "digest": "blake3:024272f0a36e239065004c21a8b5418b28240deebee3162586ba2411b51ba9ef",
       "name": "cua-gater.exe",
       "path": "F:/Documents/systems_orchestration_manager/orchestration-devkit/target/release/cua-gater.exe",
       "project": "systems_orchestration_manager",
