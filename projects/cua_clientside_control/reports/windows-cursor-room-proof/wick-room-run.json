@@ -1,0 +1,2494 @@
+{
+  "schema": "wick.cursor-room-proof-run/1",
+  "ran_at": "2026-12-28T22:03:27.771Z",
+  "project": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control",
+  "launcher": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\tools\\skydive-fast\\cursor.mjs",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "participants": {
+    "Wick": "civilian at work (this session)",
+    "Lark": "short-lived test reader, not Lark at work"
+  },
+  "launcher_commands": {
+    "start_wick": {
+      "t0": 70484159.2,
+      "t1": 70484643.5,
+      "ms": 484.29,
+      "status": 0,
+      "stderr": "",
+      "json": {
+        "held": true,
+        "already_running": false,
+        "command": "node tools/skydive-fast/cursor.mjs start --name Wick",
+        "member": "Wick",
+        "pid": 2248,
+        "pid_alive": true,
+        "port": 8960,
+        "page_port": 8961,
+        "page_url": "https://127.0.0.1:8961/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+        "started_at": "2026-12-28T22:03:28.759Z",
+        "color": "#6ae3d6",
+        "cursor": {
+          "x": 860,
+          "y": 470
+        },
+        "stream": "logs/stream/agents/Wick.jsonl"
+      },
+      "raw": "{\n  \"held\": true,\n  \"already_running\": false,\n  \"command\": \"node tools/skydive-fast/cursor.mjs start --name Wick\",\n  \"member\": \"Wick\",\n  \"pid\": 2248,\n  \"pid_alive\": true,\n  \"port\": 8960,\n  \"page_port\": 8961,\n  \"page_url\": \"https://127.0.0.1:8961/\",\n  \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\",\n  \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n  \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.log\",\n  \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.pid\",\n  \"started_at\": \"2026-12-28T22:03:28.759Z\",\n  \"color\": \"#6ae3d6\",\n  \"cursor\": {\n    \"x\": 860,\n    \"y\": 470\n  },\n  \"stream\": \"logs/stream/agents/Wick.jsonl\"\n}"
+    },
+    "start_lark": {
+      "t0": 70484643.6,
+      "t1": 70485123.8,
+      "ms": 480.19,
+      "status": 0,
+      "stderr": "",
+      "json": {
+        "held": true,
+        "already_running": false,
+        "command": "node tools/skydive-fast/cursor.mjs start --name Lark",
+        "member": "Lark",
+        "pid": 15060,
+        "pid_alive": true,
+        "port": 8962,
+        "page_port": 8963,
+        "page_url": "https://127.0.0.1:8963/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.pid",
+        "started_at": "2026-12-28T22:03:29.250Z",
+        "color": "#f0c454",
+        "cursor": {
+          "x": 1420,
+          "y": 650
+        },
+        "stream": "logs/stream/agents/Lark.jsonl"
+      },
+      "raw": "{\n  \"held\": true,\n  \"already_running\": false,\n  \"command\": \"node tools/skydive-fast/cursor.mjs start --name Lark\",\n  \"member\": \"Lark\",\n  \"pid\": 15060,\n  \"pid_alive\": true,\n  \"port\": 8962,\n  \"page_port\": 8963,\n  \"page_url\": \"https://127.0.0.1:8963/\",\n  \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\",\n  \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n  \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.log\",\n  \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.pid\",\n  \"started_at\": \"2026-12-28T22:03:29.250Z\",\n  \"color\": \"#f0c454\",\n  \"cursor\": {\n    \"x\": 1420,\n    \"y\": 650\n  },\n  \"stream\": \"logs/stream/agents/Lark.jsonl\"\n}"
+    },
+    "list": {
+      "t0": 70485123.8,
+      "t1": 70485182.1,
+      "ms": 58.31,
+      "status": 0,
+      "stderr": "",
+      "json": {
+        "held": true,
+        "count": 2,
+        "sessions": [
+          {
+            "member": "Lark",
+            "pid": 15060,
+            "pid_alive": true,
+            "port": 8962,
+            "page_port": 8963,
+            "page_url": "https://127.0.0.1:8963/",
+            "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark",
+            "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+            "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.log",
+            "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.pid",
+            "started_at": "2026-12-28T22:03:29.250Z",
+            "color": "#f0c454",
+            "stopped_at": null
+          },
+          {
+            "member": "Wick",
+            "pid": 2248,
+            "pid_alive": true,
+            "port": 8960,
+            "page_port": 8961,
+            "page_url": "https://127.0.0.1:8961/",
+            "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+            "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+            "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+            "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+            "started_at": "2026-12-28T22:03:28.759Z",
+            "color": "#6ae3d6",
+            "stopped_at": null
+          }
+        ]
+      },
+      "raw": "{\n  \"held\": true,\n  \"count\": 2,\n  \"sessions\": [\n    {\n      \"member\": \"Lark\",\n      \"pid\": 15060,\n      \"pid_alive\": true,\n      \"port\": 8962,\n      \"page_port\": 8963,\n      \"page_url\": \"https://127.0.0.1:8963/\",\n      \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\",\n      \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n      \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.log\",\n      \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.pid\",\n      \"started_at\": \"2026-12-28T22:03:29.250Z\",\n      \"color\": \"#f0c454\",\n      \"stopped_at\": null\n    },\n    {\n      \"member\": \"Wick\",\n      \"pid\": 2248,\n      \"pid_alive\": true,\n      \"port\": 8960,\n      \"page_port\": 8961,\n      \"page_url\": \"https://127.0.0.1:8961/\",\n      \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\",\n      \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n      \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.log\",\n      \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.pid\",\n      \"started_at\": \"2026-12-28T22:03:28.759Z\",\n      \"color\": \"#6ae3d6\",\n      \"stopped_at\": null\n    }\n  ]\n}"
+    },
+    "status_wick": {
+      "t0": 70485182.2,
+      "t1": 70485238.9,
+      "ms": 56.65,
+      "status": 0,
+      "stderr": "",
+      "json": {
+        "held": true,
+        "member": "Wick",
+        "pid": 2248,
+        "pid_alive": true,
+        "port": 8960,
+        "page_port": 8961,
+        "page_url": "https://127.0.0.1:8961/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+        "started_at": "2026-12-28T22:03:28.759Z",
+        "color": "#6ae3d6",
+        "stopped_at": null
+      },
+      "raw": "{\n  \"held\": true,\n  \"member\": \"Wick\",\n  \"pid\": 2248,\n  \"pid_alive\": true,\n  \"port\": 8960,\n  \"page_port\": 8961,\n  \"page_url\": \"https://127.0.0.1:8961/\",\n  \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\",\n  \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n  \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.log\",\n  \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.pid\",\n  \"started_at\": \"2026-12-28T22:03:28.759Z\",\n  \"color\": \"#6ae3d6\",\n  \"stopped_at\": null\n}"
+    },
+    "status_lark": {
+      "t0": 70485239,
+      "t1": 70485295.1,
+      "ms": 56.1,
+      "status": 0,
+      "stderr": "",
+      "json": {
+        "held": true,
+        "member": "Lark",
+        "pid": 15060,
+        "pid_alive": true,
+        "port": 8962,
+        "page_port": 8963,
+        "page_url": "https://127.0.0.1:8963/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.pid",
+        "started_at": "2026-12-28T22:03:29.250Z",
+        "color": "#f0c454",
+        "stopped_at": null
+      },
+      "raw": "{\n  \"held\": true,\n  \"member\": \"Lark\",\n  \"pid\": 15060,\n  \"pid_alive\": true,\n  \"port\": 8962,\n  \"page_port\": 8963,\n  \"page_url\": \"https://127.0.0.1:8963/\",\n  \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\",\n  \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n  \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.log\",\n  \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.pid\",\n  \"started_at\": \"2026-12-28T22:03:29.250Z\",\n  \"color\": \"#f0c454\",\n  \"stopped_at\": null\n}"
+    }
+  },
+  "sessions": {},
+  "page": {
+    "before_move": {
+      "wick_page_url": "https://127.0.0.1:8961/",
+      "lark_page_url": "https://127.0.0.1:8963/",
+      "wick_page_state": {
+        "cursors": [
+          {
+            "agent": "Wick",
+            "color": "#6ae3d6",
+            "host": "windows",
+            "room_member": null,
+            "raw": {
+              "x": 860,
+              "y": 470
+            }
+          },
+          {
+            "agent": "Lark",
+            "color": "#f0c454",
+            "host": "windows",
+            "room_member": "Lark",
+            "raw": {
+              "x": 1420,
+              "y": 650
+            }
+          }
+        ],
+        "bubbles": [],
+        "room": {
+          "directory": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+          "members": [
+            {
+              "instance": "wick",
+              "member": "Wick",
+              "pid": 2248,
+              "cursors": 1,
+              "local": true
+            },
+            {
+              "instance": "lark",
+              "member": "Lark",
+              "pid": 15060,
+              "cursors": 1,
+              "local": false
+            }
+          ],
+          "merged": true
+        }
+      },
+      "lark_page_state": {
+        "cursors": [
+          {
+            "agent": "Lark",
+            "color": "#f0c454",
+            "host": "windows",
+            "room_member": null,
+            "raw": {
+              "x": 1420,
+              "y": 650
+            }
+          },
+          {
+            "agent": "Wick",
+            "color": "#6ae3d6",
+            "host": "windows",
+            "room_member": "Wick",
+            "raw": {
+              "x": 860,
+              "y": 470
+            }
+          }
+        ],
+        "bubbles": [],
+        "room": {
+          "directory": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+          "members": [
+            {
+              "instance": "lark",
+              "member": "Lark",
+              "pid": 15060,
+              "cursors": 1,
+              "local": true
+            },
+            {
+              "instance": "wick",
+              "member": "Wick",
+              "pid": 2248,
+              "cursors": 1,
+              "local": false
+            }
+          ],
+          "merged": true
+        }
+      },
+      "wick_html_status": 200,
+      "lark_html_status": 200,
+      "wick_html_bytes": 10444,
+      "lark_html_bytes": 10444,
+      "wick_html_has_both": true,
+      "wick_html_uses_cursor_color_var": true
+    }
+  },
+  "motion": {
+    "warmup_at_ms": 70495559.9,
+    "moves": {
+      "planned_spacing_ms": 100,
+      "wick": [
+        {
+          "i": 1,
+          "x": 865,
+          "y": 470,
+          "ok": true,
+          "ms": 47.824,
+          "wait_ms": 46.184,
+          "verify_ms": 1.364,
+          "held": true,
+          "cursor": {
+            "x": 865,
+            "y": 470
+          },
+          "smoothed": {
+            "x": 862.86,
+            "y": 470
+          },
+          "sample_ms": 356,
+          "at": "2026-12-28T22:03:40.015Z",
+          "frame_digest": "blake3:719e131c5b6b6fde0f424fba57a863248af6645317e2f8c059652c73c34ac01e",
+          "frame_signers": 2,
+          "pair_wall_ms": 48.58
+        },
+        {
+          "i": 2,
+          "x": 870,
+          "y": 472,
+          "ok": true,
+          "ms": 49.479,
+          "wait_ms": 47.912,
+          "verify_ms": 1.324,
+          "held": true,
+          "cursor": {
+            "x": 870,
+            "y": 472
+          },
+          "smoothed": {
+            "x": 866.14,
+            "y": 470.92
+          },
+          "sample_ms": 96,
+          "at": "2026-12-28T22:03:40.121Z",
+          "frame_digest": "blake3:545981acd9350949d725f07842cad0ab04da1c79e2a12c221dee18c724598379",
+          "frame_signers": 2,
+          "pair_wall_ms": 69.27
+        },
+        {
+          "i": 3,
+          "x": 875,
+          "y": 474,
+          "ok": true,
+          "ms": 114.846,
+          "wait_ms": 113.705,
+          "verify_ms": 1.04,
+          "held": true,
+          "cursor": {
+            "x": 875,
+            "y": 474
+          },
+          "smoothed": {
+            "x": 869.98,
+            "y": 472.26
+          },
+          "sample_ms": 110,
+          "at": "2026-12-28T22:03:40.288Z",
+          "frame_digest": "blake3:6eaf4cdc33c71484f1444b56caed363a55b3b7406df8c51caf1330e0315689bc",
+          "frame_signers": 2,
+          "pair_wall_ms": 115.87
+        },
+        {
+          "i": 4,
+          "x": 880,
+          "y": 476,
+          "ok": true,
+          "ms": 41.616,
+          "wait_ms": 39.855,
+          "verify_ms": 1.651,
+          "held": true,
+          "cursor": {
+            "x": 880,
+            "y": 476
+          },
+          "smoothed": {
+            "x": 874.19,
+            "y": 473.83
+          },
+          "sample_ms": 109,
+          "at": "2026-12-28T22:03:40.330Z",
+          "frame_digest": "blake3:5c35415dee6c390c0c0755f5e9b014e2b67fe107c94bddd90b74ab5b9ba545a8",
+          "frame_signers": 2,
+          "pair_wall_ms": 42.84
+        },
+        {
+          "i": 5,
+          "x": 885,
+          "y": 477,
+          "ok": true,
+          "ms": 50.174,
+          "wait_ms": 49.44,
+          "verify_ms": 0.634,
+          "held": true,
+          "cursor": {
+            "x": 885,
+            "y": 477
+          },
+          "smoothed": {
+            "x": 878.64,
+            "y": 475.13
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:40.424Z",
+          "frame_digest": "blake3:8d5cf06660eedcc7d008f2a9c79dbd507f21e391f1ed5a3f26f152279e434cf2",
+          "frame_signers": 2,
+          "pair_wall_ms": 51.76
+        },
+        {
+          "i": 6,
+          "x": 890,
+          "y": 478,
+          "ok": true,
+          "ms": 46.745,
+          "wait_ms": 45.949,
+          "verify_ms": 0.726,
+          "held": true,
+          "cursor": {
+            "x": 890,
+            "y": 478
+          },
+          "smoothed": {
+            "x": 883.26,
+            "y": 476.3
+          },
+          "sample_ms": 96,
+          "at": "2026-12-28T22:03:40.520Z",
+          "frame_digest": "blake3:48c3b59099bd72ba1f607132dd0153183f49672a35e4ea3248cbd42dce8c5b09",
+          "frame_signers": 2,
+          "pair_wall_ms": 47.7
+        },
+        {
+          "i": 7,
+          "x": 895,
+          "y": 479,
+          "ok": true,
+          "ms": 37.877,
+          "wait_ms": 37.143,
+          "verify_ms": 0.633,
+          "held": true,
+          "cursor": {
+            "x": 895,
+            "y": 479
+          },
+          "smoothed": {
+            "x": 888,
+            "y": 477.39
+          },
+          "sample_ms": 91,
+          "at": "2026-12-28T22:03:40.612Z",
+          "frame_digest": "blake3:0562e286471de1c4447414488623325624ebcae06d4a60ffcdeae1682bea75cd",
+          "frame_signers": 2,
+          "pair_wall_ms": 38.67
+        },
+        {
+          "i": 8,
+          "x": 900,
+          "y": 480,
+          "ok": true,
+          "ms": 105.204,
+          "wait_ms": 104.58,
+          "verify_ms": 0.546,
+          "held": true,
+          "cursor": {
+            "x": 900,
+            "y": 480
+          },
+          "smoothed": {
+            "x": 892.83,
+            "y": 478.44
+          },
+          "sample_ms": 109,
+          "at": "2026-12-28T22:03:40.779Z",
+          "frame_digest": "blake3:763fbc0d26a72c2e3fc7455a8657d2b279bc82c5d5074fd500e423b87e314464",
+          "frame_signers": 2,
+          "pair_wall_ms": 106.06
+        },
+        {
+          "i": 9,
+          "x": 905,
+          "y": 480,
+          "ok": true,
+          "ms": 53.024,
+          "wait_ms": 52.484,
+          "verify_ms": 0.458,
+          "held": true,
+          "cursor": {
+            "x": 905,
+            "y": 480
+          },
+          "smoothed": {
+            "x": 897.72,
+            "y": 479.07
+          },
+          "sample_ms": 111,
+          "at": "2026-12-28T22:03:40.833Z",
+          "frame_digest": "blake3:aa9fb160458d5893effc31834f6b0044c2af7a1f1f9e2131165254b56a707c3c",
+          "frame_signers": 2,
+          "pair_wall_ms": 53.62
+        },
+        {
+          "i": 10,
+          "x": 910,
+          "y": 480,
+          "ok": true,
+          "ms": 52.023,
+          "wait_ms": 51.456,
+          "verify_ms": 0.484,
+          "held": true,
+          "cursor": {
+            "x": 910,
+            "y": 480
+          },
+          "smoothed": {
+            "x": 902.64,
+            "y": 479.44
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:40.926Z",
+          "frame_digest": "blake3:5e95752499d1a35086ee75549fae221263d276a0f22e390ea23a54466f206e8b",
+          "frame_signers": 2,
+          "pair_wall_ms": 54.59
+        },
+        {
+          "i": 11,
+          "x": 915,
+          "y": 479,
+          "ok": true,
+          "ms": 47.074,
+          "wait_ms": 46.482,
+          "verify_ms": 0.498,
+          "held": true,
+          "cursor": {
+            "x": 915,
+            "y": 479
+          },
+          "smoothed": {
+            "x": 907.59,
+            "y": 479.26
+          },
+          "sample_ms": 96,
+          "at": "2026-12-28T22:03:41.021Z",
+          "frame_digest": "blake3:eceabbf00c7a772b7a3e9b4233b576f2b330140c32c55457f3a952057e09920f",
+          "frame_signers": 2,
+          "pair_wall_ms": 48.05
+        },
+        {
+          "i": 12,
+          "x": 920,
+          "y": 478,
+          "ok": true,
+          "ms": 46.292,
+          "wait_ms": 45.779,
+          "verify_ms": 0.441,
+          "held": true,
+          "cursor": {
+            "x": 920,
+            "y": 478
+          },
+          "smoothed": {
+            "x": 912.56,
+            "y": 478.76
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:41.115Z",
+          "frame_digest": "blake3:d7a3def72eb1597df1fe4ec1cf0d36fb871decf33c640d96e3de19d67a7a4e51",
+          "frame_signers": 2,
+          "pair_wall_ms": 46.85
+        },
+        {
+          "i": 13,
+          "x": 925,
+          "y": 477,
+          "ok": true,
+          "ms": 56.288,
+          "wait_ms": 55.811,
+          "verify_ms": 0.414,
+          "held": true,
+          "cursor": {
+            "x": 925,
+            "y": 477
+          },
+          "smoothed": {
+            "x": 917.54,
+            "y": 478.05
+          },
+          "sample_ms": 113,
+          "at": "2026-12-28T22:03:41.230Z",
+          "frame_digest": "blake3:db1b6d5544a6bba2b26bacc7214f637b58ce32530f5b7a73ad40e3f1d4cc0374",
+          "frame_signers": 2,
+          "pair_wall_ms": 57.19
+        },
+        {
+          "i": 14,
+          "x": 930,
+          "y": 475,
+          "ok": true,
+          "ms": 49.295,
+          "wait_ms": 48.536,
+          "verify_ms": 0.661,
+          "held": true,
+          "cursor": {
+            "x": 930,
+            "y": 475
+          },
+          "smoothed": {
+            "x": 922.52,
+            "y": 476.83
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:41.322Z",
+          "frame_digest": "blake3:78f5e86300a8971ff48c635c3dedfdc8588f72d2a3a0408f529abea7668a3db0",
+          "frame_signers": 2,
+          "pair_wall_ms": 49.95
+        },
+        {
+          "i": 15,
+          "x": 935,
+          "y": 473,
+          "ok": true,
+          "ms": 48.858,
+          "wait_ms": 48.248,
+          "verify_ms": 0.54,
+          "held": true,
+          "cursor": {
+            "x": 935,
+            "y": 473
+          },
+          "smoothed": {
+            "x": 927.52,
+            "y": 475.3
+          },
+          "sample_ms": 93,
+          "at": "2026-12-28T22:03:41.416Z",
+          "frame_digest": "blake3:c3e4519b0cb9183c1cc4892b4e720eb3409a5f68531d9ab5b12601cbe9c9558f",
+          "frame_signers": 2,
+          "pair_wall_ms": 49.36
+        },
+        {
+          "i": 16,
+          "x": 940,
+          "y": 471,
+          "ok": true,
+          "ms": 48.815,
+          "wait_ms": 48.181,
+          "verify_ms": 0.555,
+          "held": true,
+          "cursor": {
+            "x": 940,
+            "y": 471
+          },
+          "smoothed": {
+            "x": 932.51,
+            "y": 473.58
+          },
+          "sample_ms": 106,
+          "at": "2026-12-28T22:03:41.522Z",
+          "frame_digest": "blake3:d147a5e42f31775c2ea0ffc227d6e6282895aca22c5eb836c109f0d3332f480e",
+          "frame_signers": 2,
+          "pair_wall_ms": 49.27
+        },
+        {
+          "i": 17,
+          "x": 945,
+          "y": 469,
+          "ok": true,
+          "ms": 100.757,
+          "wait_ms": 100.243,
+          "verify_ms": 0.439,
+          "held": true,
+          "cursor": {
+            "x": 945,
+            "y": 469
+          },
+          "smoothed": {
+            "x": 937.51,
+            "y": 471.75
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:41.670Z",
+          "frame_digest": "blake3:e107fc23a7c7aefae5d6a18bbaefeaf8ea4838ef9b872c6363f04c306fc8a9a2",
+          "frame_signers": 2,
+          "pair_wall_ms": 107.03
+        },
+        {
+          "i": 18,
+          "x": 950,
+          "y": 467,
+          "ok": true,
+          "ms": 48.257,
+          "wait_ms": 47.761,
+          "verify_ms": 0.435,
+          "held": true,
+          "cursor": {
+            "x": 950,
+            "y": 467
+          },
+          "smoothed": {
+            "x": 942.5,
+            "y": 469.85
+          },
+          "sample_ms": 109,
+          "at": "2026-12-28T22:03:41.724Z",
+          "frame_digest": "blake3:de75254dee9fcb264e6126a86d131055b0e01cf004b39df01d4d168b61de46a2",
+          "frame_signers": 2,
+          "pair_wall_ms": 49.13
+        },
+        {
+          "i": 19,
+          "x": 955,
+          "y": 466,
+          "ok": true,
+          "ms": 69.28,
+          "wait_ms": 68.689,
+          "verify_ms": 0.518,
+          "held": true,
+          "cursor": {
+            "x": 955,
+            "y": 466
+          },
+          "smoothed": {
+            "x": 947.5,
+            "y": 468.31
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:41.842Z",
+          "frame_digest": "blake3:80de55c707a2692344b04257728971de1d83b06f96fda1960917a2cd7dcd7e4e",
+          "frame_signers": 2,
+          "pair_wall_ms": 70.52
+        },
+        {
+          "i": 20,
+          "x": 960,
+          "y": 464,
+          "ok": true,
+          "ms": 54.532,
+          "wait_ms": 53.944,
+          "verify_ms": 0.501,
+          "held": true,
+          "cursor": {
+            "x": 960,
+            "y": 464
+          },
+          "smoothed": {
+            "x": 952.5,
+            "y": 466.59
+          },
+          "sample_ms": 109,
+          "at": "2026-12-28T22:03:41.929Z",
+          "frame_digest": "blake3:0ab3eded3ffa3ba5c9ae74100f13d3a26d86e896c831b8da312eeb0c4bd2de74",
+          "frame_signers": 2,
+          "pair_wall_ms": 55.87
+        },
+        {
+          "i": 21,
+          "x": 965,
+          "y": 462,
+          "ok": true,
+          "ms": 46.592,
+          "wait_ms": 45.914,
+          "verify_ms": 0.575,
+          "held": true,
+          "cursor": {
+            "x": 965,
+            "y": 462
+          },
+          "smoothed": {
+            "x": 957.5,
+            "y": 464.75
+          },
+          "sample_ms": 91,
+          "at": "2026-12-28T22:03:42.020Z",
+          "frame_digest": "blake3:9a711656cd906c9265189abd8c0b435573ec01a20920fcfc71dc5973ee0393ee",
+          "frame_signers": 2,
+          "pair_wall_ms": 47.22
+        },
+        {
+          "i": 22,
+          "x": 970,
+          "y": 461,
+          "ok": true,
+          "ms": 46.712,
+          "wait_ms": 45.909,
+          "verify_ms": 0.704,
+          "held": true,
+          "cursor": {
+            "x": 970,
+            "y": 461
+          },
+          "smoothed": {
+            "x": 962.5,
+            "y": 463.25
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:42.115Z",
+          "frame_digest": "blake3:898994c18c8f048a761893438253417563dbc9783786cb0b292d42a27cf17fc0",
+          "frame_signers": 2,
+          "pair_wall_ms": 48.25
+        },
+        {
+          "i": 23,
+          "x": 975,
+          "y": 460,
+          "ok": true,
+          "ms": 36.243,
+          "wait_ms": 35.605,
+          "verify_ms": 0.556,
+          "held": true,
+          "cursor": {
+            "x": 975,
+            "y": 460
+          },
+          "smoothed": {
+            "x": 967.5,
+            "y": 461.95
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:42.209Z",
+          "frame_digest": "blake3:4d4c4b45168ad77bd93fdaeabc6c731b99a8fea79bd0fa0ef9785f7dffff5fae",
+          "frame_signers": 2,
+          "pair_wall_ms": 36.75
+        },
+        {
+          "i": 24,
+          "x": 980,
+          "y": 460,
+          "ok": true,
+          "ms": 47.093,
+          "wait_ms": 46.603,
+          "verify_ms": 0.425,
+          "held": true,
+          "cursor": {
+            "x": 980,
+            "y": 460
+          },
+          "smoothed": {
+            "x": 972.5,
+            "y": 461.17
+          },
+          "sample_ms": 112,
+          "at": "2026-12-28T22:03:42.321Z",
+          "frame_digest": "blake3:f8a66202e5e184c86e3891d02d8bdc394a7210bd49c4fe53d0838651c6838876",
+          "frame_signers": 2,
+          "pair_wall_ms": 47.63
+        },
+        {
+          "i": 25,
+          "x": 985,
+          "y": 460,
+          "ok": true,
+          "ms": 48.774,
+          "wait_ms": 48.085,
+          "verify_ms": 0.605,
+          "held": true,
+          "cursor": {
+            "x": 985,
+            "y": 460
+          },
+          "smoothed": {
+            "x": 977.5,
+            "y": 460.7
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:42.418Z",
+          "frame_digest": "blake3:231320690fd1dedcddb2314af0009a56b1cbb128927da1d626aa5099586a4e0e",
+          "frame_signers": 2,
+          "pair_wall_ms": 49.55
+        },
+        {
+          "i": 26,
+          "x": 990,
+          "y": 460,
+          "ok": true,
+          "ms": 60.552,
+          "wait_ms": 59.961,
+          "verify_ms": 0.511,
+          "held": true,
+          "cursor": {
+            "x": 990,
+            "y": 460
+          },
+          "smoothed": {
+            "x": 982.5,
+            "y": 460.42
+          },
+          "sample_ms": 110,
+          "at": "2026-12-28T22:03:42.534Z",
+          "frame_digest": "blake3:c47c9e3a4d1114009781e9781e0f26122dc1b0132027a960a22c04def62a64f9",
+          "frame_signers": 2,
+          "pair_wall_ms": 61.71
+        },
+        {
+          "i": 27,
+          "x": 995,
+          "y": 461,
+          "ok": true,
+          "ms": 50.574,
+          "wait_ms": 49.895,
+          "verify_ms": 0.601,
+          "held": true,
+          "cursor": {
+            "x": 995,
+            "y": 461
+          },
+          "smoothed": {
+            "x": 987.5,
+            "y": 460.65
+          },
+          "sample_ms": 97,
+          "at": "2026-12-28T22:03:42.624Z",
+          "frame_digest": "blake3:4983c4bbea588e50aa42c043caf52c28591a71062fc1af632004417d50cdac44",
+          "frame_signers": 2,
+          "pair_wall_ms": 52.25
+        },
+        {
+          "i": 28,
+          "x": 1000,
+          "y": 462,
+          "ok": true,
+          "ms": 288.508,
+          "wait_ms": 287.851,
+          "verify_ms": 0.543,
+          "held": true,
+          "cursor": {
+            "x": 1000,
+            "y": 462
+          },
+          "smoothed": {
+            "x": 992.5,
+            "y": 461.19
+          },
+          "sample_ms": 79,
+          "at": "2026-12-28T22:03:42.956Z",
+          "frame_digest": "blake3:8532fd1a5957a3b1555b0a9920bdcee6fe41d7405b4e617d1f1762b434135c41",
+          "frame_signers": 2,
+          "pair_wall_ms": 289.27
+        },
+        {
+          "i": 29,
+          "x": 1005,
+          "y": 464,
+          "ok": true,
+          "ms": 115.224,
+          "wait_ms": 114.612,
+          "verify_ms": 0.541,
+          "held": true,
+          "cursor": {
+            "x": 1005,
+            "y": 464
+          },
+          "smoothed": {
+            "x": 997.5,
+            "y": 462.31
+          },
+          "sample_ms": 308,
+          "at": "2026-12-28T22:03:43.072Z",
+          "frame_digest": "blake3:1b639d2c5d2d53b24afa1064d2266f32c3fe01c1a16323c54ad6b69eb32206f1",
+          "frame_signers": 2,
+          "pair_wall_ms": 115.77
+        },
+        {
+          "i": 30,
+          "x": 1010,
+          "y": 465,
+          "ok": true,
+          "ms": 51.15,
+          "wait_ms": 50.226,
+          "verify_ms": 0.812,
+          "held": true,
+          "cursor": {
+            "x": 1010,
+            "y": 465
+          },
+          "smoothed": {
+            "x": 1002.5,
+            "y": 463.39
+          },
+          "sample_ms": 111,
+          "at": "2026-12-28T22:03:43.123Z",
+          "frame_digest": "blake3:231fca665bef2a9ac8636f73f5ec726eaeea2409c327872437323a0ef5b57eac",
+          "frame_signers": 2,
+          "pair_wall_ms": 52.5
+        },
+        {
+          "i": 31,
+          "x": 1015,
+          "y": 467,
+          "ok": true,
+          "ms": 220.414,
+          "wait_ms": 219.79,
+          "verify_ms": 0.546,
+          "held": true,
+          "cursor": {
+            "x": 1015,
+            "y": 467
+          },
+          "smoothed": {
+            "x": 1007.5,
+            "y": 464.83
+          },
+          "sample_ms": 47,
+          "at": "2026-12-28T22:03:43.346Z",
+          "frame_digest": "blake3:cc2106fcde95130c92f5e092dd110e51e56ed32b4b6b2ff0ebc7e85284053c38",
+          "frame_signers": 2,
+          "pair_wall_ms": 221.6
+        },
+        {
+          "i": 32,
+          "x": 1020,
+          "y": 469,
+          "ok": true,
+          "ms": 61.288,
+          "wait_ms": 60.649,
+          "verify_ms": 0.556,
+          "held": true,
+          "cursor": {
+            "x": 1020,
+            "y": 469
+          },
+          "smoothed": {
+            "x": 1012.5,
+            "y": 466.5
+          },
+          "sample_ms": 237,
+          "at": "2026-12-28T22:03:43.408Z",
+          "frame_digest": "blake3:c9f3276e43b72c537d21a7003a0491e1f31516c491c3ac72d21325bf1273c559",
+          "frame_signers": 2,
+          "pair_wall_ms": 61.96
+        }
+      ],
+      "lark": [
+        {
+          "i": 1,
+          "x": 1415,
+          "y": 650,
+          "ok": true,
+          "ms": 47.778,
+          "wait_ms": 46.181,
+          "verify_ms": 1.332,
+          "held": true,
+          "cursor": {
+            "x": 1415,
+            "y": 650
+          },
+          "smoothed": {
+            "x": 1417.14,
+            "y": 650
+          },
+          "sample_ms": 357,
+          "at": "2026-12-28T22:03:40.015Z",
+          "frame_digest": "blake3:e7146c2f629e09fe77afbb6160f8e1f49f2615058ed4fe5fb90c28ada141cf09",
+          "frame_signers": 2
+        },
+        {
+          "i": 2,
+          "x": 1410,
+          "y": 648,
+          "ok": true,
+          "ms": 68.507,
+          "wait_ms": 67.113,
+          "verify_ms": 1.228,
+          "held": true,
+          "cursor": {
+            "x": 1410,
+            "y": 648
+          },
+          "smoothed": {
+            "x": 1413.86,
+            "y": 649.08
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:40.141Z",
+          "frame_digest": "blake3:ac45c1608917c6dd9ceb909a2cd3f96076ff2a8d9f9ee32d47ee68aa1ccd4868",
+          "frame_signers": 2
+        },
+        {
+          "i": 3,
+          "x": 1405,
+          "y": 646,
+          "ok": true,
+          "ms": 114.995,
+          "wait_ms": 114.011,
+          "verify_ms": 0.892,
+          "held": true,
+          "cursor": {
+            "x": 1405,
+            "y": 646
+          },
+          "smoothed": {
+            "x": 1410.02,
+            "y": 647.74
+          },
+          "sample_ms": 110,
+          "at": "2026-12-28T22:03:40.289Z",
+          "frame_digest": "blake3:855e8c63d9bc7cd5fb1a2daa29fcc6f5afe384d74c25b1efe528c1ddbe753ec1",
+          "frame_signers": 2
+        },
+        {
+          "i": 4,
+          "x": 1400,
+          "y": 644,
+          "ok": true,
+          "ms": 41.487,
+          "wait_ms": 39.856,
+          "verify_ms": 1.515,
+          "held": true,
+          "cursor": {
+            "x": 1400,
+            "y": 644
+          },
+          "smoothed": {
+            "x": 1405.81,
+            "y": 646.17
+          },
+          "sample_ms": 110,
+          "at": "2026-12-28T22:03:40.331Z",
+          "frame_digest": "blake3:dc7532f19f07fe16f25349fa8161f4e3db6ad943a87615fc712ba136e92d4006",
+          "frame_signers": 2
+        },
+        {
+          "i": 5,
+          "x": 1395,
+          "y": 643,
+          "ok": true,
+          "ms": 50.274,
+          "wait_ms": 49.486,
+          "verify_ms": 0.687,
+          "held": true,
+          "cursor": {
+            "x": 1395,
+            "y": 643
+          },
+          "smoothed": {
+            "x": 1401.36,
+            "y": 644.87
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:40.424Z",
+          "frame_digest": "blake3:9a3ec276e2d0c7adc978c968161f2299b32ccd9620896be83a9b5cc675c80863",
+          "frame_signers": 2
+        },
+        {
+          "i": 6,
+          "x": 1390,
+          "y": 642,
+          "ok": true,
+          "ms": 46.795,
+          "wait_ms": 45.968,
+          "verify_ms": 0.746,
+          "held": true,
+          "cursor": {
+            "x": 1390,
+            "y": 642
+          },
+          "smoothed": {
+            "x": 1396.74,
+            "y": 643.7
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:40.520Z",
+          "frame_digest": "blake3:f211d3e414f922456cedcf601447377b89e3d448c15f3c6881bae865323723ae",
+          "frame_signers": 2
+        },
+        {
+          "i": 7,
+          "x": 1385,
+          "y": 641,
+          "ok": true,
+          "ms": 37.904,
+          "wait_ms": 37.13,
+          "verify_ms": 0.67,
+          "held": true,
+          "cursor": {
+            "x": 1385,
+            "y": 641
+          },
+          "smoothed": {
+            "x": 1392,
+            "y": 642.61
+          },
+          "sample_ms": 92,
+          "at": "2026-12-28T22:03:40.613Z",
+          "frame_digest": "blake3:772bd9ef680719bb17ddd618d39d0a968a1dd9a69fc7d9c969dc39f20895b8f8",
+          "frame_signers": 2
+        },
+        {
+          "i": 8,
+          "x": 1380,
+          "y": 640,
+          "ok": true,
+          "ms": 41.846,
+          "wait_ms": 41.222,
+          "verify_ms": 0.546,
+          "held": true,
+          "cursor": {
+            "x": 1380,
+            "y": 640
+          },
+          "smoothed": {
+            "x": 1387.17,
+            "y": 641.56
+          },
+          "sample_ms": 109,
+          "at": "2026-12-28T22:03:40.715Z",
+          "frame_digest": "blake3:df54539062d76a24fdc2e5237392c9f309398b9ba7c57650abf57de9ba3e9ad0",
+          "frame_signers": 2
+        },
+        {
+          "i": 9,
+          "x": 1375,
+          "y": 640,
+          "ok": true,
+          "ms": 52.909,
+          "wait_ms": 52.119,
+          "verify_ms": 0.676,
+          "held": true,
+          "cursor": {
+            "x": 1375,
+            "y": 640
+          },
+          "smoothed": {
+            "x": 1382.28,
+            "y": 640.93
+          },
+          "sample_ms": 110,
+          "at": "2026-12-28T22:03:40.832Z",
+          "frame_digest": "blake3:d01fca2ef6126dd67b49b599fea40d5441b79bc903f7c6b19cb280fb97faf28b",
+          "frame_signers": 2
+        },
+        {
+          "i": 10,
+          "x": 1370,
+          "y": 640,
+          "ok": true,
+          "ms": 54.007,
+          "wait_ms": 52.533,
+          "verify_ms": 1.328,
+          "held": true,
+          "cursor": {
+            "x": 1370,
+            "y": 640
+          },
+          "smoothed": {
+            "x": 1377.36,
+            "y": 640.56
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:40.927Z",
+          "frame_digest": "blake3:d6154c5915414cabe981184c43e9f6484a1f4bfa86d647bc0a62cb26f07481e9",
+          "frame_signers": 2
+        },
+        {
+          "i": 11,
+          "x": 1365,
+          "y": 641,
+          "ok": true,
+          "ms": 47.59,
+          "wait_ms": 46.875,
+          "verify_ms": 0.628,
+          "held": true,
+          "cursor": {
+            "x": 1365,
+            "y": 641
+          },
+          "smoothed": {
+            "x": 1372.41,
+            "y": 640.74
+          },
+          "sample_ms": 96,
+          "at": "2026-12-28T22:03:41.022Z",
+          "frame_digest": "blake3:cc9352b16887e3ed18ea515aecb10d24a5a17811e39e7ed6fbeb020f17b5eff9",
+          "frame_signers": 2
+        },
+        {
+          "i": 12,
+          "x": 1360,
+          "y": 642,
+          "ok": true,
+          "ms": 46.304,
+          "wait_ms": 45.804,
+          "verify_ms": 0.426,
+          "held": true,
+          "cursor": {
+            "x": 1360,
+            "y": 642
+          },
+          "smoothed": {
+            "x": 1367.44,
+            "y": 641.24
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:41.116Z",
+          "frame_digest": "blake3:31e41eded5303847a3d325cfbff57dee43504fd0fe732c5573bf0142cb08d786",
+          "frame_signers": 2
+        },
+        {
+          "i": 13,
+          "x": 1355,
+          "y": 643,
+          "ok": true,
+          "ms": 55.649,
+          "wait_ms": 54.949,
+          "verify_ms": 0.617,
+          "held": true,
+          "cursor": {
+            "x": 1355,
+            "y": 643
+          },
+          "smoothed": {
+            "x": 1362.46,
+            "y": 641.95
+          },
+          "sample_ms": 113,
+          "at": "2026-12-28T22:03:41.230Z",
+          "frame_digest": "blake3:ca124eb9e969d9dfacca2410a99c01f2a8081645219f9ab06bae7d04d9a19802",
+          "frame_signers": 2
+        },
+        {
+          "i": 14,
+          "x": 1350,
+          "y": 645,
+          "ok": true,
+          "ms": 49.184,
+          "wait_ms": 48.513,
+          "verify_ms": 0.574,
+          "held": true,
+          "cursor": {
+            "x": 1350,
+            "y": 645
+          },
+          "smoothed": {
+            "x": 1357.48,
+            "y": 643.17
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:41.323Z",
+          "frame_digest": "blake3:44e61c0d5f678f23b36926d93f48d0416fc19a83679c6ecc3cade1c68b4ce46d",
+          "frame_signers": 2
+        },
+        {
+          "i": 15,
+          "x": 1345,
+          "y": 647,
+          "ok": true,
+          "ms": 48.718,
+          "wait_ms": 48.197,
+          "verify_ms": 0.459,
+          "held": true,
+          "cursor": {
+            "x": 1345,
+            "y": 647
+          },
+          "smoothed": {
+            "x": 1352.48,
+            "y": 644.7
+          },
+          "sample_ms": 93,
+          "at": "2026-12-28T22:03:41.417Z",
+          "frame_digest": "blake3:56748a032ba008410c3ea5cafbdcc8fdfc3d44f1255c33e05a6c907105313eac",
+          "frame_signers": 2
+        },
+        {
+          "i": 16,
+          "x": 1340,
+          "y": 649,
+          "ok": true,
+          "ms": 48.711,
+          "wait_ms": 48.165,
+          "verify_ms": 0.471,
+          "held": true,
+          "cursor": {
+            "x": 1340,
+            "y": 649
+          },
+          "smoothed": {
+            "x": 1347.49,
+            "y": 646.42
+          },
+          "sample_ms": 106,
+          "at": "2026-12-28T22:03:41.523Z",
+          "frame_digest": "blake3:b5f424fe61a45b9e96ff561366f8099eabcba2146cd70da6b1d6ad36bf8fca81",
+          "frame_signers": 2
+        },
+        {
+          "i": 17,
+          "x": 1335,
+          "y": 651,
+          "ok": true,
+          "ms": 106.558,
+          "wait_ms": 106.094,
+          "verify_ms": 0.405,
+          "held": true,
+          "cursor": {
+            "x": 1335,
+            "y": 651
+          },
+          "smoothed": {
+            "x": 1342.49,
+            "y": 648.25
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:41.676Z",
+          "frame_digest": "blake3:8fb9924bacfee156cc7c0cc5e87e07681b0d4f19f5fe4e732e16ebfcbd2982b8",
+          "frame_signers": 2
+        },
+        {
+          "i": 18,
+          "x": 1330,
+          "y": 653,
+          "ok": true,
+          "ms": 48.244,
+          "wait_ms": 47.759,
+          "verify_ms": 0.429,
+          "held": true,
+          "cursor": {
+            "x": 1330,
+            "y": 653
+          },
+          "smoothed": {
+            "x": 1337.5,
+            "y": 650.15
+          },
+          "sample_ms": 109,
+          "at": "2026-12-28T22:03:41.725Z",
+          "frame_digest": "blake3:44ac252f4f50436cf60c08f73549de1dbcbcda70acee3240fa9b3199fc9032f2",
+          "frame_signers": 2
+        },
+        {
+          "i": 19,
+          "x": 1325,
+          "y": 654,
+          "ok": true,
+          "ms": 69.426,
+          "wait_ms": 68.71,
+          "verify_ms": 0.619,
+          "held": true,
+          "cursor": {
+            "x": 1325,
+            "y": 654
+          },
+          "smoothed": {
+            "x": 1332.5,
+            "y": 651.69
+          },
+          "sample_ms": 94,
+          "at": "2026-12-28T22:03:41.842Z",
+          "frame_digest": "blake3:319c8d6f0ec05a83786bdacf36b66494a8647e842db3b7227a9372d14b1fac8d",
+          "frame_signers": 2
+        },
+        {
+          "i": 20,
+          "x": 1320,
+          "y": 656,
+          "ok": true,
+          "ms": 54.716,
+          "wait_ms": 53.933,
+          "verify_ms": 0.688,
+          "held": true,
+          "cursor": {
+            "x": 1320,
+            "y": 656
+          },
+          "smoothed": {
+            "x": 1327.5,
+            "y": 653.41
+          },
+          "sample_ms": 109,
+          "at": "2026-12-28T22:03:41.930Z",
+          "frame_digest": "blake3:7f3712eb4e2220f4efb554439dd5c5545c0b37735b81c8aa79b315bf3435808d",
+          "frame_signers": 2
+        },
+        {
+          "i": 21,
+          "x": 1315,
+          "y": 658,
+          "ok": true,
+          "ms": 46.644,
+          "wait_ms": 45.922,
+          "verify_ms": 0.636,
+          "held": true,
+          "cursor": {
+            "x": 1315,
+            "y": 658
+          },
+          "smoothed": {
+            "x": 1322.5,
+            "y": 655.25
+          },
+          "sample_ms": 92,
+          "at": "2026-12-28T22:03:42.021Z",
+          "frame_digest": "blake3:e7d9fccd959c933a50ff94192a849f8ac27fc109e7bfb24380f5d9ff26ad8279",
+          "frame_signers": 2
+        },
+        {
+          "i": 22,
+          "x": 1310,
+          "y": 659,
+          "ok": true,
+          "ms": 47.718,
+          "wait_ms": 47.137,
+          "verify_ms": 0.516,
+          "held": true,
+          "cursor": {
+            "x": 1310,
+            "y": 659
+          },
+          "smoothed": {
+            "x": 1317.5,
+            "y": 656.75
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:42.116Z",
+          "frame_digest": "blake3:52b53371a683b22eef6759ef009d35f1cbed17068b51212777816969e7773746",
+          "frame_signers": 2
+        },
+        {
+          "i": 23,
+          "x": 1305,
+          "y": 660,
+          "ok": true,
+          "ms": 36.26,
+          "wait_ms": 35.606,
+          "verify_ms": 0.562,
+          "held": true,
+          "cursor": {
+            "x": 1305,
+            "y": 660
+          },
+          "smoothed": {
+            "x": 1312.5,
+            "y": 658.05
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:42.210Z",
+          "frame_digest": "blake3:a7164c1d4ba5e19937f358b73ea38154df069ad964f571920a79de14225888db",
+          "frame_signers": 2
+        },
+        {
+          "i": 24,
+          "x": 1300,
+          "y": 660,
+          "ok": true,
+          "ms": 47.16,
+          "wait_ms": 46.631,
+          "verify_ms": 0.464,
+          "held": true,
+          "cursor": {
+            "x": 1300,
+            "y": 660
+          },
+          "smoothed": {
+            "x": 1307.5,
+            "y": 658.83
+          },
+          "sample_ms": 111,
+          "at": "2026-12-28T22:03:42.321Z",
+          "frame_digest": "blake3:2be04a6a50cc8ef363c09cf4e6be4dd0b6a4e082a60165f1c85c0acb7e43577a",
+          "frame_signers": 2
+        },
+        {
+          "i": 25,
+          "x": 1295,
+          "y": 660,
+          "ok": true,
+          "ms": 48.755,
+          "wait_ms": 48.082,
+          "verify_ms": 0.592,
+          "held": true,
+          "cursor": {
+            "x": 1295,
+            "y": 660
+          },
+          "smoothed": {
+            "x": 1302.5,
+            "y": 659.3
+          },
+          "sample_ms": 95,
+          "at": "2026-12-28T22:03:42.418Z",
+          "frame_digest": "blake3:b2ddaae6002a38c8fecf89ecd5be74b92addf719359ef29ea74048c62c8caf5b",
+          "frame_signers": 2
+        },
+        {
+          "i": 26,
+          "x": 1290,
+          "y": 660,
+          "ok": true,
+          "ms": 60.945,
+          "wait_ms": 60.325,
+          "verify_ms": 0.548,
+          "held": true,
+          "cursor": {
+            "x": 1290,
+            "y": 660
+          },
+          "smoothed": {
+            "x": 1297.5,
+            "y": 659.58
+          },
+          "sample_ms": 91,
+          "at": "2026-12-28T22:03:42.535Z",
+          "frame_digest": "blake3:314f4f0e2fc5ebb7bad4467b9bb69383ec49f0b3110e7f989c6a2046b9d962e2",
+          "frame_signers": 2
+        },
+        {
+          "i": 27,
+          "x": 1285,
+          "y": 659,
+          "ok": true,
+          "ms": 51.703,
+          "wait_ms": 51.138,
+          "verify_ms": 0.49,
+          "held": true,
+          "cursor": {
+            "x": 1285,
+            "y": 659
+          },
+          "smoothed": {
+            "x": 1292.5,
+            "y": 659.35
+          },
+          "sample_ms": 116,
+          "at": "2026-12-28T22:03:42.626Z",
+          "frame_digest": "blake3:01456b1e3ecdac5d16cee6e7f0c0747796d3b8bec39b193575c591f9e320d42b",
+          "frame_signers": 2
+        },
+        {
+          "i": 28,
+          "x": 1280,
+          "y": 658,
+          "ok": true,
+          "ms": 288.575,
+          "wait_ms": 287.814,
+          "verify_ms": 0.67,
+          "held": true,
+          "cursor": {
+            "x": 1280,
+            "y": 658
+          },
+          "smoothed": {
+            "x": 1287.5,
+            "y": 658.81
+          },
+          "sample_ms": 77,
+          "at": "2026-12-28T22:03:42.957Z",
+          "frame_digest": "blake3:97b31ce57669fe10c97251fa97e2b090418161f3490e87cc27ee5a7e78619c4e",
+          "frame_signers": 2
+        },
+        {
+          "i": 29,
+          "x": 1275,
+          "y": 656,
+          "ok": true,
+          "ms": 30.606,
+          "wait_ms": 30.027,
+          "verify_ms": 0.517,
+          "held": true,
+          "cursor": {
+            "x": 1275,
+            "y": 656
+          },
+          "smoothed": {
+            "x": 1282.5,
+            "y": 657.69
+          },
+          "sample_ms": 294,
+          "at": "2026-12-28T22:03:42.988Z",
+          "frame_digest": "blake3:c549e36c8d617ac1f150f0ac6c74c899f6e3282148bb05399f7b225ec43629f1",
+          "frame_signers": 2
+        },
+        {
+          "i": 30,
+          "x": 1270,
+          "y": 655,
+          "ok": true,
+          "ms": 51.035,
+          "wait_ms": 50.188,
+          "verify_ms": 0.753,
+          "held": true,
+          "cursor": {
+            "x": 1270,
+            "y": 655
+          },
+          "smoothed": {
+            "x": 1277.5,
+            "y": 656.61
+          },
+          "sample_ms": 127,
+          "at": "2026-12-28T22:03:43.124Z",
+          "frame_digest": "blake3:8fdc374e4f4518529b8dee044216c68a63f8e46aed75f157c3c2b6a6e2dae829",
+          "frame_signers": 2
+        },
+        {
+          "i": 31,
+          "x": 1265,
+          "y": 653,
+          "ok": true,
+          "ms": 220.312,
+          "wait_ms": 219.762,
+          "verify_ms": 0.474,
+          "held": true,
+          "cursor": {
+            "x": 1265,
+            "y": 653
+          },
+          "smoothed": {
+            "x": 1272.5,
+            "y": 655.17
+          },
+          "sample_ms": 48,
+          "at": "2026-12-28T22:03:43.346Z",
+          "frame_digest": "blake3:cd2f373a80600d7004c6dd135dfd8ce235aed8734bd0a175716de8a55d8044e5",
+          "frame_signers": 2
+        },
+        {
+          "i": 32,
+          "x": 1260,
+          "y": 651,
+          "ok": true,
+          "ms": 61.303,
+          "wait_ms": 60.651,
+          "verify_ms": 0.563,
+          "held": true,
+          "cursor": {
+            "x": 1260,
+            "y": 651
+          },
+          "smoothed": {
+            "x": 1267.5,
+            "y": 653.5
+          },
+          "sample_ms": 236,
+          "at": "2026-12-28T22:03:43.409Z",
+          "frame_digest": "blake3:73c45e79aabcd2de3edcdde1d768a5863123b90b8bb22a24fac09a8c7c3482f9",
+          "frame_signers": 2
+        }
+      ]
+    },
+    "frames_file": "cert8-frames.json",
+    "raw_frame_count": 273,
+    "series": {
+      "Wick": {
+        "frames_with_cursor": 273,
+        "span_ms": 4533.1,
+        "effective_fps": 60.2,
+        "position_change_frames": 187,
+        "change_ratio_of_frames": 0.688,
+        "gap_between_changes_ms": {
+          "count": 186,
+          "min": 16.5,
+          "p50": 16.7,
+          "median": 16.7,
+          "p95": 33.4,
+          "max": 249.9
+        },
+        "step_px": {
+          "count": 187,
+          "min": 0.015,
+          "p50": 0.341,
+          "median": 0.341,
+          "p95": 0.45,
+          "max": 0.702
+        },
+        "max_step_px": 0.702,
+        "jump_frames_over_2px": 0,
+        "jump_frames_over_5px": 0,
+        "total_path_px": 57.37,
+        "sample_ms_seen": [
+          "10733",
+          "356",
+          "96",
+          "110",
+          "109",
+          "94",
+          "91",
+          "111",
+          "113",
+          "95",
+          "93",
+          "106",
+          "112",
+          "97",
+          "79",
+          "308",
+          "47",
+          "237"
+        ],
+        "transition_ms_seen": [
+          "1000",
+          "338",
+          "91",
+          "105",
+          "104",
+          "89",
+          "86",
+          "107",
+          "90",
+          "88",
+          "101",
+          "106",
+          "92",
+          "75",
+          "293",
+          "45",
+          "225"
+        ],
+        "colors_seen": [
+          "#6ae3d6"
+        ],
+        "dot_bg_seen": [
+          "rgb(106, 227, 214)"
+        ]
+      },
+      "Lark": {
+        "frames_with_cursor": 273,
+        "span_ms": 4533.1,
+        "effective_fps": 60.2,
+        "position_change_frames": 193,
+        "change_ratio_of_frames": 0.71,
+        "gap_between_changes_ms": {
+          "count": 192,
+          "min": 16.5,
+          "p50": 16.7,
+          "median": 16.7,
+          "p95": 16.8,
+          "max": 233.3
+        },
+        "step_px": {
+          "count": 193,
+          "min": 0.015,
+          "p50": 0.337,
+          "median": 0.337,
+          "p95": 0.481,
+          "max": 0.682
+        },
+        "max_step_px": 0.682,
+        "jump_frames_over_2px": 0,
+        "jump_frames_over_5px": 0,
+        "total_path_px": 57.37,
+        "sample_ms_seen": [
+          "10249",
+          "357",
+          "110",
+          "94",
+          "95",
+          "92",
+          "109",
+          "96",
+          "113",
+          "93",
+          "106",
+          "111",
+          "91",
+          "116",
+          "77",
+          "294",
+          "127",
+          "48",
+          "236"
+        ],
+        "transition_ms_seen": [
+          "1000",
+          "339",
+          "105",
+          "89",
+          "90",
+          "87",
+          "104",
+          "91",
+          "107",
+          "88",
+          "101",
+          "86",
+          "110",
+          "73",
+          "279",
+          "121",
+          "46",
+          "224"
+        ],
+        "colors_seen": [
+          "#f0c454"
+        ],
+        "dot_bg_seen": [
+          "rgb(240, 196, 84)"
+        ]
+      }
+    },
+    "joint": {
+      "frames_with_both_cursors": 272,
+      "frames_both_moved_same_frame": 187,
+      "a1_change_frames": 187,
+      "a2_change_frames": 193
+    },
+    "move_times": {
+      "wick_ms": [
+        47.824,
+        49.479,
+        114.846,
+        41.616,
+        50.174,
+        46.745,
+        37.877,
+        105.204,
+        53.024,
+        52.023,
+        47.074,
+        46.292,
+        56.288,
+        49.295,
+        48.858,
+        48.815,
+        100.757,
+        48.257,
+        69.28,
+        54.532,
+        46.592,
+        46.712,
+        36.243,
+        47.093,
+        48.774,
+        60.552,
+        50.574,
+        288.508,
+        115.224,
+        51.15,
+        220.414,
+        61.288
+      ],
+      "lark_ms": [
+        47.778,
+        68.507,
+        114.995,
+        41.487,
+        50.274,
+        46.795,
+        37.904,
+        41.846,
+        52.909,
+        54.007,
+        47.59,
+        46.304,
+        55.649,
+        49.184,
+        48.718,
+        48.711,
+        106.558,
+        48.244,
+        69.426,
+        54.716,
+        46.644,
+        47.718,
+        36.26,
+        47.16,
+        48.755,
+        60.945,
+        51.703,
+        288.575,
+        30.606,
+        51.035,
+        220.312,
+        61.303
+      ],
+      "wick_median_ms": 49.479,
+      "lark_median_ms": 48.755,
+      "wick_sample_ms_seen": [
+        356,
+        96,
+        110,
+        109,
+        94,
+        91,
+        111,
+        113,
+        95,
+        93,
+        106,
+        112,
+        97,
+        79,
+        308,
+        47,
+        237
+      ],
+      "lark_sample_ms_seen": [
+        357,
+        95,
+        110,
+        94,
+        92,
+        109,
+        96,
+        113,
+        93,
+        106,
+        111,
+        91,
+        116,
+        77,
+        294,
+        127,
+        48,
+        236
+      ],
+      "wick_move_spacing_ms": {
+        "count": 31,
+        "min": 42,
+        "p50": 95,
+        "median": 95,
+        "p95": 167,
+        "max": 332
+      },
+      "lark_move_spacing_ms": {
+        "count": 31,
+        "min": 31,
+        "p50": 95,
+        "median": 95,
+        "p95": 153,
+        "max": 331
+      }
+    }
+  },
+  "bubbles": {
+    "show": {
+      "wick": {
+        "ok": true,
+        "held": true,
+        "bubble": {
+          "id": "wick-1798495425004-1",
+          "agent": "Wick",
+          "host": "windows",
+          "text": "Wick here. Two cursors alive on the fast copy.",
+          "color": "#6ae3d6",
+          "at": "2026-12-28T22:03:45.004Z",
+          "ttl_seconds": 300,
+          "expires_at": "2026-12-28T22:08:45.004Z",
+          "cursor": {
+            "x": 1020,
+            "y": 469
+          },
+          "read_by": []
+        }
+      },
+      "lark": {
+        "ok": true,
+        "held": true,
+        "bubble": {
+          "id": "lark-1798495425010-1",
+          "agent": "Lark",
+          "host": "windows",
+          "text": "Lark here, test reader. I read Wick on the room page.",
+          "color": "#f0c454",
+          "at": "2026-12-28T22:03:45.010Z",
+          "ttl_seconds": 300,
+          "expires_at": "2026-12-28T22:08:45.010Z",
+          "cursor": {
+            "x": 1260,
+            "y": 651
+          },
+          "read_by": []
+        }
+      }
+    },
+    "lark_reads_wick": {
+      "ok": true,
+      "ms": 3.294,
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "wick-1798495425004-1",
+          "agent": "Wick",
+          "text": "Wick here. Two cursors alive on the fast copy.",
+          "color": "#6ae3d6"
+        }
+      ]
+    },
+    "wick_reads_lark": {
+      "ok": true,
+      "ms": 3.079,
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "lark-1798495425010-1",
+          "agent": "Lark",
+          "text": "Lark here, test reader. I read Wick on the room page.",
+          "color": "#f0c454"
+        }
+      ]
+    },
+    "wick_owner_view": {
+      "ok": true,
+      "ms": 7.537,
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "wick-1798495425004-1",
+          "agent": "Wick",
+          "text": "Wick here. Two cursors alive on the fast copy.",
+          "color": "#6ae3d6",
+          "read_by": [
+            {
+              "agent": "Wick",
+              "at": "2026-12-28T22:03:45.536Z"
+            },
+            {
+              "agent": "Lark",
+              "at": "2026-12-28T22:03:45.529Z"
+            }
+          ]
+        }
+      ]
+    },
+    "lark_owner_view": {
+      "ok": true,
+      "ms": 2.595,
+      "count": 1,
+      "bubbles": [
+        {
+          "id": "lark-1798495425010-1",
+          "agent": "Lark",
+          "text": "Lark here, test reader. I read Wick on the room page.",
+          "color": "#f0c454",
+          "read_by": [
+            {
+              "agent": "Lark",
+              "at": "2026-12-28T22:03:45.544Z"
+            },
+            {
+              "agent": "Wick",
+              "at": "2026-12-28T22:03:45.533Z"
+            }
+          ]
+        }
+      ]
+    },
+    "page_after": {
+      "wick_page_has_both_bubbles": true,
+      "lark_page_has_both_bubbles": true,
+      "wick_page_bytes": 11873,
+      "lark_page_bytes": 11873
+    },
+    "merged_state": {
+      "cursors": [
+        {
+          "agent": "Wick",
+          "color": "#6ae3d6",
+          "bubble": {
+            "id": "wick-1798495425004-1",
+            "text": "Wick here. Two cursors alive on the fast copy.",
+            "color": "#6ae3d6"
+          }
+        },
+        {
+          "agent": "Lark",
+          "color": "#f0c454",
+          "bubble": {
+            "id": "lark-1798495425010-1",
+            "text": "Lark here, test reader. I read Wick on the room page.",
+            "color": "#f0c454"
+          }
+        }
+      ],
+      "room": {
+        "directory": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "members": [
+          {
+            "instance": "wick",
+            "member": "Wick",
+            "pid": 2248,
+            "cursors": 1,
+            "local": true
+          },
+          {
+            "instance": "lark",
+            "member": "Lark",
+            "pid": 15060,
+            "cursors": 1,
+            "local": false
+          }
+        ],
+        "merged": true
+      }
+    }
+  },
+  "capture": {
+    "turn_publish": {
+      "status": 0,
+      "stderr": "frame verified: blake3:d11470c3a1185d76c4638901d6d881213e67cc66be33160edf1a41a234381ac6 signed by 2 distinct keys",
+      "json": {
+        "held": true,
+        "tool": "turn_publish",
+        "agent": "Wick",
+        "turn": "wick-fast-room-proof",
+        "verified": true,
+        "capture_sha256": "d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89",
+        "capture_sha256_match": true,
+        "annotated_capture_sha256": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+        "annotated_capture_sha256_match": true,
+        "capture_read_file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png",
+        "room_cursors_drawn": [
+          {
+            "agent": "Lark",
+            "color": "#f0c454",
+            "x": 1260,
+            "y": 651,
+            "bubble_id": "lark-1798495425010-1"
+          },
+          {
+            "agent": "Wick",
+            "color": "#6ae3d6",
+            "x": 1020,
+            "y": 469,
+            "bubble_id": "wick-1798495425004-1"
+          }
+        ],
+        "record": {
+          "schema": "openlock.turn-record/1",
+          "stream": "family-screen",
+          "turn": "wick-fast-room-proof",
+          "at": "2026-12-28T22:03:47.616Z",
+          "project": "cua_clientside_control",
+          "session": "Wick",
+          "agent": "Wick",
+          "cursor": {
+            "x": 1020,
+            "y": 469,
+            "source": "surface"
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080,
+            "capture_width": 1920,
+            "capture_height": 1080
+          },
+          "capture": {
+            "file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.png",
+            "sha256": "d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89",
+            "bytes": 1700615,
+            "role": "untouched"
+          },
+          "capture_annotated": {
+            "file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png",
+            "sha256": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+            "bytes": 740082,
+            "role": "annotated",
+            "agent": "Wick",
+            "has_bubble": true,
+            "bubble_count": 2,
+            "bubble_id": "wick-1798495425004-1",
+            "bubble_text": "Wick here. Two cursors alive on the fast copy.",
+            "cursors_drawn": [
+              {
+                "agent": "Lark",
+                "color": "#f0c454",
+                "x": 1260,
+                "y": 651,
+                "bubble_id": "lark-1798495425010-1",
+                "bubble_text": "Lark here, test reader. I read Wick on the room page."
+              },
+              {
+                "agent": "Wick",
+                "color": "#6ae3d6",
+                "x": 1020,
+                "y": 469,
+                "bubble_id": "wick-1798495425004-1",
+                "bubble_text": "Wick here. Two cursors alive on the fast copy."
+              }
+            ]
+          },
+          "room": {
+            "merged": true,
+            "members": [
+              {
+                "instance": "wick",
+                "member": "Wick",
+                "pid": 2248,
+                "cursors": 1,
+                "local": true
+              },
+              {
+                "instance": "lark",
+                "member": "Lark",
+                "pid": 15060,
+                "cursors": 1,
+                "local": false
+              }
+            ]
+          },
+          "door": {
+            "head": "03036f55",
+            "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+          },
+          "producer": "projects/cua_clientside_control/tools/skydive-fast/surface.mjs"
+        },
+        "reader_page": "logs/stream/latest-turn.html",
+        "turn_page": "logs/stream-fast/sessions/wick/turn-pages/wick-fast-room-proof.html"
+      },
+      "raw": "{\n  \"held\": true,\n  \"tool\": \"turn_publish\",\n  \"agent\": \"Wick\",\n  \"turn\": \"wick-fast-room-proof\",\n  \"verified\": true,\n  \"capture_sha256\": \"d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89\",\n  \"capture_sha256_match\": true,\n  \"annotated_capture_sha256\": \"1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a\",\n  \"annotated_capture_sha256_match\": true,\n  \"capture_read_file\": \"logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png\",\n  \"room_cursors_drawn\": [\n    {\n      \"agent\": \"Lark\",\n      \"color\": \"#f0c454\",\n      \"x\": 1260,\n      \"y\": 651,\n      \"bubble_id\": \"lark-1798495425010-1\"\n    },\n    {\n      \"agent\": \"Wick\",\n      \"color\": \"#6ae3d6\",\n      \"x\": 1020,\n      \"y\": 469,\n      \"bubble_id\": \"wick-1798495425004-1\"\n    }\n  ],\n  \"record\": {\n    \"schema\": \"openlock.turn-record/1\",\n    \"stream\": \"family-screen\",\n    \"turn\": \"wick-fast-room-proof\",\n    \"at\": \"2026-12-28T22:03:47.616Z\",\n    \"project\": \"cua_clientside_control\",\n    \"session\": \"Wick\",\n    \"agent\": \"Wick\",\n    \"cursor\": {\n      \"x\": 1020,\n      \"y\": 469,\n      \"source\": \"surface\"\n    },\n    \"screen\": {\n      \"width\": 1920,\n      \"height\": 1080,\n      \"capture_width\": 1920,\n      \"capture_height\": 1080\n    },\n    \"capture\": {\n      \"file\": \"logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.png\",\n      \"sha256\": \"d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89\",\n      \"bytes\": 1700615,\n      \"role\": \"untouched\"\n    },\n    \"capture_annotated\": {\n      \"file\": \"logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png\",\n      \"sha256\": \"1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a\",\n      \"bytes\": 740082,\n      \"role\": \"annotated\",\n      \"agent\": \"Wick\",\n      \"has_bubble\": true,\n      \"bubble_count\": 2,\n      \"bubble_id\": \"wick-1798495425004-1\",\n      \"bubble_text\": \"Wick here. Two cursors alive on the fast copy.\",\n      \"cursors_drawn\": [\n        {\n          \"agent\": \"Lark\",\n          \"color\": \"#f0c454\",\n          \"x\": 1260,\n          \"y\": 651,\n          \"bubble_id\": \"lark-1798495425010-1\",\n          \"bubble_text\": \"Lark here, test reader. I read Wick on the room page.\"\n        },\n        {\n          \"agent\": \"Wick\",\n          \"color\": \"#6ae3d6\",\n          \"x\": 1020,\n          \"y\": 469,\n          \"bubble_id\": \"wick-1798495425004-1\",\n          \"bubble_text\": \"Wick here. Two cursors alive on the fast copy.\"\n        }\n      ]\n    },\n    \"room\": {\n      \"merged\": true,\n      \"members\": [\n        {\n          \"instance\": \"wick\",\n          \"member\": \"Wick\",\n          \"pid\": 2248,\n          \"cursors\": 1,\n          \"local\": true\n        },\n        {\n          \"instance\": \"lark\",\n          \"member\": \"Lark\",\n          \"pid\": 15060,\n          \"cursors\": 1,\n          \"local\": false\n        }\n      ]\n    },\n    \"door\": {\n      \"head\": \"03036f55\",\n      \"ticket\": \"T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager\"\n    },\n    \"producer\": \"projects/cua_clientside_control/tools/skydive-fast/surface.mjs\"\n  },\n  \"reader_page\": \"logs/stream/latest-turn.html\",\n  \"turn_page\": \"logs/stream-fast/sessions/wick/turn-pages/wick-fast-room-proof.html\"\n}"
+    },
+    "turn_read": {
+      "ok": true,
+      "result": {
+        "held": true,
+        "refusal": null,
+        "tool": "turn_read",
+        "read_back": true,
+        "record_file": "logs/stream/turns/wick-fast-room-proof.json",
+        "verified": true,
+        "verify": {
+          "capture_exists": true,
+          "capture_sha256": "d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89",
+          "sha256_match": true,
+          "annotated_exists": true,
+          "annotated_capture_sha256": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+          "annotated_match": true,
+          "capture_read_file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png"
+        },
+        "record": {
+          "schema": "openlock.turn-record/1",
+          "stream": "family-screen",
+          "turn": "wick-fast-room-proof",
+          "at": "2026-12-28T22:03:47.616Z",
+          "project": "cua_clientside_control",
+          "session": "Wick",
+          "agent": "Wick",
+          "cursor": {
+            "x": 1020,
+            "y": 469,
+            "source": "surface"
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080,
+            "capture_width": 1920,
+            "capture_height": 1080
+          },
+          "capture": {
+            "file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.png",
+            "sha256": "d70989e0b71dee1a42b47bd34a0288aafc6e88c5df214756af3596a7fca47a89",
+            "bytes": 1700615,
+            "role": "untouched"
+          },
+          "capture_annotated": {
+            "file": "logs/stream-fast/sessions/wick/captures/wick-fast-room-proof.annotated.png",
+            "sha256": "1036f192858731690b293d5e8b7b833fc80c8c7ffd25c8e353c33420556ac30a",
+            "bytes": 740082,
+            "role": "annotated",
+            "agent": "Wick",
+            "has_bubble": true,
+            "bubble_count": 2,
+            "bubble_id": "wick-1798495425004-1",
+            "bubble_text": "Wick here. Two cursors alive on the fast copy.",
+            "cursors_drawn": [
+              {
+                "agent": "Lark",
+                "color": "#f0c454",
+                "x": 1260,
+                "y": 651,
+                "bubble_id": "lark-1798495425010-1",
+                "bubble_text": "Lark here, test reader. I read Wick on the room page."
+              },
+              {
+                "agent": "Wick",
+                "color": "#6ae3d6",
+                "x": 1020,
+                "y": 469,
+                "bubble_id": "wick-1798495425004-1",
+                "bubble_text": "Wick here. Two cursors alive on the fast copy."
+              }
+            ]
+          },
+          "room": {
+            "merged": true,
+            "members": [
+              {
+                "instance": "wick",
+                "member": "Wick",
+                "pid": 2248,
+                "cursors": 1,
+                "local": true
+              },
+              {
+                "instance": "lark",
+                "member": "Lark",
+                "pid": 15060,
+                "cursors": 1,
+                "local": false
+              }
+            ]
+          },
+          "door": {
+            "head": "03036f55",
+            "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager"
+          },
+          "producer": "projects/cua_clientside_control/tools/skydive-fast/surface.mjs"
+        }
+      }
+    }
+  },
+  "stop": {
+    "wick": {
+      "t0": 70503989.6,
+      "t1": 70504484.4,
+      "ms": 494.77,
+      "status": 0,
+      "stderr": "",
+      "json": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs stop --name Wick",
+        "member": "Wick",
+        "pid": 2248,
+        "pid_alive": false,
+        "port": 8960,
+        "page_port": 8961,
+        "page_url": "https://127.0.0.1:8961/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+        "started_at": "2026-12-28T22:03:28.759Z",
+        "color": "#6ae3d6",
+        "pid_file_present": false,
+        "port_free": true,
+        "page_port_free": true,
+        "stopped_by": "Wick",
+        "stop_reply": {
+          "held": true,
+          "reason": "surface-stop"
+        }
+      },
+      "raw": "{\n  \"held\": true,\n  \"command\": \"node tools/skydive-fast/cursor.mjs stop --name Wick\",\n  \"member\": \"Wick\",\n  \"pid\": 2248,\n  \"pid_alive\": false,\n  \"port\": 8960,\n  \"page_port\": 8961,\n  \"page_url\": \"https://127.0.0.1:8961/\",\n  \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\",\n  \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n  \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.log\",\n  \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.pid\",\n  \"started_at\": \"2026-12-28T22:03:28.759Z\",\n  \"color\": \"#6ae3d6\",\n  \"pid_file_present\": false,\n  \"port_free\": true,\n  \"page_port_free\": true,\n  \"stopped_by\": \"Wick\",\n  \"stop_reply\": {\n    \"held\": true,\n    \"reason\": \"surface-stop\"\n  }\n}"
+    },
+    "lark": {
+      "t0": 70504484.5,
+      "t1": 70504849,
+      "ms": 364.48,
+      "status": 0,
+      "stderr": "",
+      "json": {
+        "held": true,
+        "command": "node tools/skydive-fast/cursor.mjs stop --name Lark",
+        "member": "Lark",
+        "pid": 15060,
+        "pid_alive": false,
+        "port": 8962,
+        "page_port": 8963,
+        "page_url": "https://127.0.0.1:8963/",
+        "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark",
+        "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+        "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.log",
+        "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.pid",
+        "started_at": "2026-12-28T22:03:29.250Z",
+        "color": "#f0c454",
+        "pid_file_present": false,
+        "port_free": true,
+        "page_port_free": true,
+        "stopped_by": "Lark",
+        "stop_reply": {
+          "held": true,
+          "reason": "surface-stop"
+        }
+      },
+      "raw": "{\n  \"held\": true,\n  \"command\": \"node tools/skydive-fast/cursor.mjs stop --name Lark\",\n  \"member\": \"Lark\",\n  \"pid\": 15060,\n  \"pid_alive\": false,\n  \"port\": 8962,\n  \"page_port\": 8963,\n  \"page_url\": \"https://127.0.0.1:8963/\",\n  \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\",\n  \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n  \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.log\",\n  \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.pid\",\n  \"started_at\": \"2026-12-28T22:03:29.250Z\",\n  \"color\": \"#f0c454\",\n  \"pid_file_present\": false,\n  \"port_free\": true,\n  \"page_port_free\": true,\n  \"stopped_by\": \"Lark\",\n  \"stop_reply\": {\n    \"held\": true,\n    \"reason\": \"surface-stop\"\n  }\n}"
+    },
+    "list_after": {
+      "t0": 70505459.2,
+      "t1": 70505513,
+      "ms": 53.79,
+      "status": 0,
+      "stderr": "",
+      "json": {
+        "held": true,
+        "count": 2,
+        "sessions": [
+          {
+            "member": "Lark",
+            "pid": 15060,
+            "pid_alive": false,
+            "port": 8962,
+            "page_port": 8963,
+            "page_url": "https://127.0.0.1:8963/",
+            "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark",
+            "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+            "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.log",
+            "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\lark\\surface.pid",
+            "started_at": "2026-12-28T22:03:29.250Z",
+            "color": "#f0c454",
+            "stopped_at": "2026-12-28T22:03:49.135Z"
+          },
+          {
+            "member": "Wick",
+            "pid": 2248,
+            "pid_alive": false,
+            "port": 8960,
+            "page_port": 8961,
+            "page_url": "https://127.0.0.1:8961/",
+            "stream_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick",
+            "room_dir": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\room",
+            "log": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.log",
+            "pid_file": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045\\projects\\cua_clientside_control\\logs\\stream-fast\\sessions\\wick\\surface.pid",
+            "started_at": "2026-12-28T22:03:28.759Z",
+            "color": "#6ae3d6",
+            "stopped_at": "2026-12-28T22:03:48.770Z"
+          }
+        ]
+      },
+      "raw": "{\n  \"held\": true,\n  \"count\": 2,\n  \"sessions\": [\n    {\n      \"member\": \"Lark\",\n      \"pid\": 15060,\n      \"pid_alive\": false,\n      \"port\": 8962,\n      \"page_port\": 8963,\n      \"page_url\": \"https://127.0.0.1:8963/\",\n      \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\",\n      \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n      \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.log\",\n      \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\lark\\\\surface.pid\",\n      \"started_at\": \"2026-12-28T22:03:29.250Z\",\n      \"color\": \"#f0c454\",\n      \"stopped_at\": \"2026-12-28T22:03:49.135Z\"\n    },\n    {\n      \"member\": \"Wick\",\n      \"pid\": 2248,\n      \"pid_alive\": false,\n      \"port\": 8960,\n      \"page_port\": 8961,\n      \"page_url\": \"https://127.0.0.1:8961/\",\n      \"stream_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\",\n      \"room_dir\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\room\",\n      \"log\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.log\",\n      \"pid_file\": \"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\T-BUFFY-0045\\\\projects\\\\cua_clientside_control\\\\logs\\\\stream-fast\\\\sessions\\\\wick\\\\surface.pid\",\n      \"started_at\": \"2026-12-28T22:03:28.759Z\",\n      \"color\": \"#6ae3d6\",\n      \"stopped_at\": \"2026-12-28T22:03:48.770Z\"\n    }\n  ]\n}"
+    },
+    "room_members_after": [],
+    "wick_pid_file_present": false,
+    "lark_pid_file_present": false
+  },
+  "head_before": "03036f55",
+  "branch": "wick/skydive-fast-cursor",
+  "finished_at": "2026-12-28T22:03:49.822Z"
+}

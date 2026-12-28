@@ -97,6 +97,28 @@ const STATE_POLL_MS = Number(process.env.SKYDIVE_STATE_POLL_MS || 50);
 const FRAME_TTL_MS = Number(process.env.SKYDIVE_FRAME_TTL_MS || 30000);
 const REST_X = 1700;
 const REST_Y = 260;
+// Room (fast branch): one fast surface per civilian under the cursor launcher, each with its
+// own ports, log and pid, publishes its local cursor rows into one shared room folder. Every
+// member surface page merges the fresh peer snapshots, so two civilians draw on one page
+// without sharing one process or one port pair.
+const ROOM_DIR = process.env.SKYDIVE_ROOM_DIR || path.join(REPO, 'logs', 'stream-fast', 'room');
+const ROOM_MEMBERS_DIR = path.join(ROOM_DIR, 'members');
+const ROOM_READS_FILE = path.join(ROOM_DIR, 'reads.jsonl');
+const MEMBER = String(process.env.SKYDIVE_MEMBER || '').trim();
+const INSTANCE = (MEMBER ? MEMBER.toLowerCase() : ('surface-' + process.pid)).replace(/[^a-z0-9._-]/g, '-');
+const ROOM_SNAPSHOT = path.join(ROOM_MEMBERS_DIR, `${INSTANCE}.json`);
+const ROOM_FRESH_MS = Number(process.env.SKYDIVE_ROOM_FRESH_MS || 6000);
+const CURSOR_COLORS = ['#ff5dc8', '#5cc8ff', '#f0c454', '#8fe3a8', '#c79bff', '#ff9b6a', '#6ae3d6', '#ff6a8a'];
+function colorFor(agent) {
+    const s = String(agent || '').toLowerCase();
+    let h = 0;
+    for (const ch of s) h += ch.charCodeAt(0);
+    return CURSOR_COLORS[h % CURSOR_COLORS.length];
+}
+function validColor(v) {
+    const s = String(v || '').trim();
+    return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toLowerCase() : null;
+}
 
 const log = (line) => { try { process.stderr.write(`skydive: ${line}\n`); } catch {} };
 const isoNow = () => new Date().toISOString();
@@ -425,6 +447,7 @@ function releaseSnapshot(agent, c, reason) {
     releasedCursors.set(agent, {
         agent: c.agent || agent,
         host: c.host || SURFACE_HOST,
+        color: c.color || colorFor(c.agent || agent),
         x: c.x,
         y: c.y,
         smoothed: { x: c.smoothed ? c.smoothed.x : c.x, y: c.smoothed ? c.smoothed.y : c.y },
@@ -435,8 +458,8 @@ function releaseSnapshot(agent, c, reason) {
     });
 }
 
-// The shared page state: what every reader sees, on this host or another.
-function buildPageState() {
+// The local page state for this surface process only (the room merge wraps it below).
+function buildLocalPageState() {
     const now = Date.now();
     pruneReleased(now);
     const activeBubbles = bubbles.filter((b) => Date.parse(b.expires_at) > now);
@@ -451,6 +474,7 @@ function buildPageState() {
         return bubble ? {
             id: bubble.id,
             agent: bubble.agent,
+            color: colorFor(bubble.agent),
             text: bubble.text,
             at: bubble.at,
             expires_at: bubble.expires_at,
@@ -464,6 +488,7 @@ function buildPageState() {
         return {
             agent: c.agent,
             host: c.host,
+            color: c.color || colorFor(c.agent),
             raw: { x: c.x, y: c.y },
             smoothed: { x: round2(sx), y: round2(sy) },
             sample_ms: (c.last_move_at && c.prev_move_at) ? (c.last_move_at - c.prev_move_at) : null,
@@ -537,6 +562,91 @@ function buildPageState() {
     };
 }
 
+function roomPeers() {
+    if (!fs.existsSync(ROOM_MEMBERS_DIR)) return [];
+    const now = Date.now();
+    const peers = [];
+    for (const name of fs.readdirSync(ROOM_MEMBERS_DIR)) {
+        if (!name.endsWith('.json') || name === path.basename(ROOM_SNAPSHOT)) continue;
+        const file = path.join(ROOM_MEMBERS_DIR, name);
+        try {
+            if (now - fs.statSync(file).mtimeMs > ROOM_FRESH_MS) continue;
+            const snap = JSON.parse(fs.readFileSync(file, 'utf8'));
+            if (!snap || snap.schema !== 'openlock.skydive-room-member/1') continue;
+            if (snap.instance === INSTANCE) continue;
+            if (snap.pid) {
+                try { process.kill(Number(snap.pid), 0); } catch { continue; }
+            }
+            peers.push(snap);
+        } catch {}
+    }
+    return peers;
+}
+function writeRoomSnapshot(local) {
+    try {
+        fs.mkdirSync(ROOM_MEMBERS_DIR, { recursive: true });
+        const snap = {
+            schema: 'openlock.skydive-room-member/1',
+            instance: INSTANCE,
+            member: MEMBER || null,
+            pid: process.pid,
+            at: local.at,
+            screen: local.screen,
+            smoothing: local.smoothing,
+            motion: local.motion,
+            page_url: local.page_url,
+            cursors: local.cursors,
+            bubbles: local.bubbles,
+        };
+        writeAtomic(ROOM_SNAPSHOT, JSON.stringify(snap));
+    } catch (e) { log(`room snapshot failed ${e.message}`); }
+}
+function roomReceipts() {
+    if (!fs.existsSync(ROOM_READS_FILE)) return [];
+    const rows = [];
+    for (const line of fs.readFileSync(ROOM_READS_FILE, 'utf8').split('\n')) {
+        if (!line.trim()) continue;
+        try { rows.push(JSON.parse(line)); } catch {}
+    }
+    return rows;
+}
+function attachRoomReceipts(b) {
+    if (!b || !b.id) return;
+    if (!Array.isArray(b.read_by)) b.read_by = [];
+    for (const r of roomReceipts()) {
+        if (r && r.bubble_id === b.id && r.reader && !b.read_by.some((x) => x.agent === r.reader)) {
+            b.read_by.push({ agent: r.reader, at: r.at });
+        }
+    }
+}
+// The shared page state: local rows plus every fresh peer snapshot in the room folder.
+function buildPageState() {
+    const local = buildLocalPageState();
+    const peers = roomPeers();
+    const members = [{ instance: INSTANCE, member: MEMBER || null, pid: process.pid, cursors: local.cursors.length, local: true }];
+    if (peers.length) {
+        const seenAgents = new Set(local.cursors.map((c) => String(c.agent)));
+        const seenBubbles = new Set(local.bubbles.map((b) => b.id));
+        for (const snap of peers) {
+            members.push({ instance: snap.instance, member: snap.member || null, pid: snap.pid, cursors: (snap.cursors || []).length, local: false });
+            for (const c of snap.cursors || []) {
+                if (!c || !c.agent || seenAgents.has(String(c.agent))) continue;
+                seenAgents.add(String(c.agent));
+                local.cursors.push({ ...c, color: c.color || colorFor(c.agent), room_member: snap.member || snap.instance });
+            }
+            for (const b of snap.bubbles || []) {
+                if (!b || b.id == null || seenBubbles.has(b.id)) continue;
+                seenBubbles.add(b.id);
+                local.bubbles.push({ ...b, color: b.color || colorFor(b.agent) });
+            }
+        }
+        local.connected_count = local.cursors.filter((c) => !c.released).length;
+        local.releasing_count = local.cursors.filter((c) => c.released).length;
+    }
+    local.room = { directory: ROOM_DIR, members, merged: peers.length > 0 };
+    return local;
+}
+
 function cursorNodes(state) {
     if (!state.cursors.length) return '<p class="note" style="padding:12px">No connected cursors.</p>';
     return state.cursors.map((c) => {
@@ -544,7 +654,7 @@ function cursorNodes(state) {
             ? `<div class="bubble" data-agent="${escapeHtml(c.agent)}">${escapeHtml(c.bubble.text)}</div>`
             : '';
         const cls = c.released ? 'cursor released' : 'cursor';
-        const style = `left:${c.left_pct}%;top:${c.top_pct}%` + (c.released ? `;opacity:${c.opacity}` : '');
+        const style = `left:${c.left_pct}%;top:${c.top_pct}%;--cursor-color:${escapeHtml(c.color || colorFor(c.agent))}` + (c.released ? `;opacity:${c.opacity}` : '');
         return `<div class="${cls}" data-agent="${escapeHtml(c.agent)}" style="${style}">
   <div class="dot"></div>
   <div class="arrow"></div>
@@ -584,9 +694,9 @@ function buildSurfaceHtml(state) {
   .stage { position: relative; width: 100%; aspect-ratio: ${state.screen.width} / ${state.screen.height}; background: #1a1d25; border: 1px solid #2a2f3a; border-radius: 8px; overflow: hidden; }
   .cursor { position: absolute; width: 0; height: 0; transition: left var(--move-ms, 120ms) linear, top var(--move-ms, 120ms) linear; will-change: left, top; }
   .cursor.released { transition: left var(--move-ms, 120ms) linear, top var(--move-ms, 120ms) linear, opacity .4s linear; pointer-events: none; }
-  .arrow { position: absolute; left: -4px; top: -4px; width: 0; height: 0; border-left: 9px solid #ff5dc8; border-bottom: 9px solid transparent; transform: rotate(-15deg); filter: drop-shadow(0 0 2px #000); }
-  .dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #ff5dc8; }
-  .label { position: absolute; left: 8px; top: 8px; white-space: nowrap; font-weight: 600; color: #ffd4f1; background: rgba(18,20,26,.78); padding: 1px 5px; border-radius: 4px; }
+  .arrow { position: absolute; left: -4px; top: -4px; width: 0; height: 0; border-left: 9px solid var(--cursor-color, #ff5dc8); border-bottom: 9px solid transparent; transform: rotate(-15deg); filter: drop-shadow(0 0 2px #000); }
+  .dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: var(--cursor-color, #ff5dc8); }
+  .label { position: absolute; left: 8px; top: 8px; white-space: nowrap; font-weight: 600; color: var(--cursor-color, #ffd4f1); background: rgba(18,20,26,.78); padding: 1px 5px 1px 7px; border-left: 3px solid var(--cursor-color, #ff5dc8); border-radius: 4px; }
   .bubble { position: absolute; left: 0; top: 0; transform: translate(-50%, calc(-100% - 14px)); max-width: 260px; padding: 5px 9px; border-radius: 10px; background: #f4f7ff; color: #12141a; font-weight: 500; box-shadow: 0 2px 8px rgba(0,0,0,.45); white-space: pre-wrap; }
   .bubble:after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border-width: 5px 5px 0 5px; border-style: solid; border-color: #f4f7ff transparent transparent transparent; }
   h2 { font-size: 14px; margin: 18px 0 6px; color: #9aa3b2; font-weight: 600; }
@@ -600,7 +710,7 @@ function buildSurfaceHtml(state) {
 <body>
 <main>
 <h1>Skydive shared surface</h1>
-<p class="note">Live page for every connected agent (Wick's fast copy: ports 8952/8953, logs/stream-fast; Sable's default stays on 8942/8943). <span id="status">connecting</span> &mdash; updated <span id="updated-at">${escapeHtml(state.at)}</span></p>
+<p class="note">Live page for every connected agent (Wick's fast copy, separate from Sable's default on 8942/8943; the page merges every fresh member surface in the shared room). <span id="status">connecting</span> &mdash; updated <span id="updated-at">${escapeHtml(state.at)}</span></p>
 <div id="stage" class="stage">
 ${cursorNodes(state)}
 </div>
@@ -656,6 +766,7 @@ window.__SKYDIVE_INITIAL__ = ${initial};
       el.style.top = c.top_pct + '%';
       el.className = c.released ? 'cursor released' : 'cursor';
       el.style.opacity = c.released ? c.opacity : '';
+      el.style.setProperty('--cursor-color', c.color || '#ff5dc8');
       var label = el.querySelector('.label');
       if (!label) { label = document.createElement('div'); label.className = 'label'; el.appendChild(label); }
       if (label.textContent !== c.agent) label.textContent = c.agent;
@@ -676,7 +787,7 @@ window.__SKYDIVE_INITIAL__ = ${initial};
     document.getElementById('connected-count').textContent = state.connected_count;
     document.getElementById('bubble-count').textContent = state.bubbles.length;
     document.getElementById('cursor-list').innerHTML = state.cursors.length ? state.cursors.map(function (c) {
-      return '<li><code>' + esc(c.agent) + '</code> raw ' + c.raw.x + ', ' + c.raw.y + '; smoothed ' + c.smoothed.x + ', ' + c.smoothed.y + ' at ' + c.left_pct + '%, ' + c.top_pct + '% on ' + esc(c.host) + '; sample ' + (c.sample_ms == null ? 'n/a' : c.sample_ms + ' ms') + (c.released ? ' releasing (opacity ' + c.opacity + ')' : '') + '</li>';
+      return '<li><code>' + esc(c.agent) + '</code> (' + esc(c.color || '') + ') raw ' + c.raw.x + ', ' + c.raw.y + '; smoothed ' + c.smoothed.x + ', ' + c.smoothed.y + ' at ' + c.left_pct + '%, ' + c.top_pct + '% on ' + esc(c.host) + '; sample ' + (c.sample_ms == null ? 'n/a' : c.sample_ms + ' ms') + (c.released ? ' releasing (opacity ' + c.opacity + ')' : '') + '</li>';
     }).join('') : '<li>none</li>';
     document.getElementById('bubble-list').innerHTML = state.bubbles.length ? state.bubbles.map(function (b) {
       return '<li><strong>' + esc(b.agent) + '</strong>: ' + esc(b.text) + ' <span class="note">(expires ' + esc(b.expires_at) + ')</span></li>';
@@ -708,6 +819,7 @@ window.__SKYDIVE_INITIAL__ = ${initial};
 }
 
 function renderSurfacePage() {
+    writeRoomSnapshot(buildLocalPageState());
     const state = buildPageState();
     const page = buildSurfaceHtml(state);
     writeAtomic(PAGE_FILE, page);
@@ -773,6 +885,7 @@ async function toolCursorStart(a) {
     const x = a.x === undefined ? REST_X : intArg(a.x);
     const y = a.y === undefined ? REST_Y : intArg(a.y);
     if (x === null || y === null) return refuse('cursor-point-invalid', 'x and y must be numbers');
+    const color = validColor(a.color) || colorFor(agent);
     await refreshScreen();
     const steps = [
         ['start_session', { session: agent }],
@@ -789,6 +902,7 @@ async function toolCursorStart(a) {
     connected.set(agent, {
         agent,
         host: SURFACE_HOST,
+        color,
         x,
         y,
         smoothed: { x, y },
@@ -807,6 +921,7 @@ async function toolCursorStart(a) {
         host: SURFACE_HOST,
         session: agent,
         cursor: { x, y },
+        color,
         smoothed: { x, y },
         smoothing: smoothingInfo(),
         page_url: PAGE_URL,
@@ -879,6 +994,7 @@ function toolBubbleShow(a) {
         agent,
         host: c.host,
         text,
+        color: c.color || colorFor(agent),
         at,
         ttl_seconds: ttl,
         expires_at: expiresAt,
@@ -918,12 +1034,30 @@ function toolBubbleRead(a) {
     const readAt = isoNow();
     const now = Date.now();
     const includeExpired = a.include_expired === true;
-    let list = bubbles.filter((b) => includeExpired || Date.parse(b.expires_at) > now);
+    const mergedBubbles = [...bubbles];
+    for (const snap of roomPeers()) {
+        for (const b of snap.bubbles || []) {
+            if (!b || b.id == null || mergedBubbles.some((x) => x.id === b.id)) continue;
+            mergedBubbles.push({ ...b, remote: true, surface: snap.instance });
+        }
+    }
+    let list = mergedBubbles.filter((b) => includeExpired || Date.parse(b.expires_at) > now);
     if (a.from) list = list.filter((b) => b.agent === String(a.from));
     if (a.host) list = list.filter((b) => b.host === String(a.host));
     for (const b of list) {
-        if (!Array.isArray(b.read_by)) b.read_by = [];
-        if (!b.read_by.some((r) => r.agent === reader)) b.read_by.push({ agent: reader, at: readAt });
+        if (b.remote) {
+            appendLine(ROOM_READS_FILE, JSON.stringify({
+                schema: 'openlock.skydive-room-read/1',
+                bubble_id: b.id,
+                reader,
+                owner: b.agent,
+                surface: b.surface || null,
+                at: readAt,
+            }));
+        } else {
+            if (!Array.isArray(b.read_by)) b.read_by = [];
+            if (!b.read_by.some((r) => r.agent === reader)) b.read_by.push({ agent: reader, at: readAt });
+        }
     }
     if (list.length) {
         appendEvent(reader, 'bubble_read', {
@@ -933,11 +1067,15 @@ function toolBubbleRead(a) {
             read_at: readAt,
         });
     }
-    // The reader record is shown only to the owner of each cursor's bubble.
+    // The reader record is shown only to the owner of each cursor's bubble. Room read receipts
+    // carry a cross-surface read back to the owner surface.
     const view = list.map((b) => {
         const copy = { ...b };
         delete copy.read_by;
+        delete copy.remote;
+        delete copy.surface;
         if (b.agent === reader) {
+            attachRoomReceipts(b);
             copy.read_by = b.read_by || [];
             copy.read_count = copy.read_by.length;
         }
@@ -1184,20 +1322,69 @@ async function toolTurnPublish(a) {
     if (!size) return refuse('capture-not-png', `the capture at ${capPath} is not a readable PNG`);
     const sha = sha256File(capPath);
     const nowMs = Date.now();
-    const active = bubbles
-        .filter((b) => b.agent === agent && Date.parse(b.expires_at) > nowMs)
-        .sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
-    const bubble = active[0] || null;
-    const bubbleText = bubble ? String(bubble.text || '') : '';
+    // Fast branch room capture: draw every live cursor in the merged room (local plus fresh
+    // peer snapshots), each in its own colour with its active bubble. The publisher draws last.
+    const roomState = buildPageState();
+    const roomCursors = [];
+    for (const c of roomState.cursors) {
+        if (!c || c.released || !c.agent) continue;
+        const ag = String(c.agent);
+        if (roomCursors.some((r) => r.agent === ag)) continue;
+        const override = ag === agent && a.x !== undefined && a.y !== undefined;
+        const cx = override ? px : intArg(c.raw && c.raw.x);
+        const cy = override ? py : intArg(c.raw && c.raw.y);
+        const bub = c.bubble && Date.parse(c.bubble.expires_at) > nowMs ? c.bubble : null;
+        roomCursors.push({
+            agent: ag,
+            color: c.color || colorFor(ag),
+            x: cx === null ? px : cx,
+            y: cy === null ? py : cy,
+            bubble_id: bub ? bub.id : null,
+            bubble_text: bub ? String(bub.text || '') : '',
+            source: override ? src : (c.room_member ? ('room:' + c.room_member) : (ag === agent ? src : 'room:peer')),
+        });
+    }
+    if (!roomCursors.some((r) => r.agent === agent)) {
+        const ownActive = bubbles
+            .filter((b) => b.agent === agent && Date.parse(b.expires_at) > nowMs)
+            .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+        const ownBubble = ownActive[0] || null;
+        roomCursors.push({
+            agent,
+            color: colorFor(agent),
+            x: px,
+            y: py,
+            bubble_id: ownBubble ? ownBubble.id : null,
+            bubble_text: ownBubble ? String(ownBubble.text || '') : '',
+            source: src,
+        });
+    }
+    // Publisher last so its name and bubble sit on top.
+    roomCursors.sort((r1, r2) => (r1.agent === agent ? 1 : 0) - (r2.agent === agent ? 1 : 0));
+    const ownEntry = roomCursors.find((r) => r.agent === agent) || null;
+    const bubbleText = ownEntry ? ownEntry.bubble_text : '';
+    const bubble = ownEntry && ownEntry.bubble_id ? { id: ownEntry.bubble_id, text: ownEntry.bubble_text } : null;
     const annPath = path.join(CAPTURES_DIR, `${turn}.annotated.png`);
     if (!fs.existsSync(ANNOTATE_SCRIPT)) return refuse('capture-annotate-missing', `annotate script not found at ${ANNOTATE_SCRIPT}`);
-    const ann = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ANNOTATE_SCRIPT,
-        '-InputPath', capPath, '-OutputPath', annPath, '-Agent', agent,
-        '-X', String(px), '-Y', String(py), '-ScreenWidth', String(SCREEN.width), '-ScreenHeight', String(SCREEN.height),
-        '-TextB64', bubbleText ? Buffer.from(bubbleText, 'utf8').toString('base64') : ''], { encoding: 'utf8', timeout: 60000 });
-    if (ann.error || ann.status !== 0 || !fs.existsSync(annPath)) {
-        return refuse('capture-annotate-failed', `could not draw the note on ${turn}: ${String(ann.error || ann.stderr || ann.stdout || 'no output').slice(0, 240)}`);
+    const tmpFiles = [];
+    let inputPath = capPath;
+    for (let i = 0; i < roomCursors.length; i++) {
+        const item = roomCursors[i];
+        const isLast = i === roomCursors.length - 1;
+        const outputPath = isLast ? annPath : path.join(CAPTURES_DIR, `${turn}.annotate-${i}-${process.pid}.png`);
+        if (!isLast) tmpFiles.push(outputPath);
+        const ann = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ANNOTATE_SCRIPT,
+            '-InputPath', inputPath, '-OutputPath', outputPath, '-Agent', item.agent,
+            '-X', String(item.x), '-Y', String(item.y), '-ScreenWidth', String(SCREEN.width), '-ScreenHeight', String(SCREEN.height),
+            '-ColorHex', item.color,
+            '-TextB64', item.bubble_text ? Buffer.from(item.bubble_text, 'utf8').toString('base64') : ''], { encoding: 'utf8', timeout: 60000 });
+        if (ann.error || ann.status !== 0 || !fs.existsSync(outputPath)) {
+            for (const f of tmpFiles) { try { fs.unlinkSync(f); } catch {} }
+            return refuse('capture-annotate-failed', `could not draw the note on ${turn}: ${String(ann.error || ann.stderr || ann.stdout || 'no output').slice(0, 240)}`);
+        }
+        inputPath = outputPath;
     }
+    for (const f of tmpFiles) { try { fs.unlinkSync(f); } catch {} }
     const annBuf = fs.readFileSync(annPath);
     const annSha = sha256File(annPath);
     const rec = {
@@ -1222,10 +1409,13 @@ async function toolTurnPublish(a) {
             bytes: annBuf.length,
             role: 'annotated',
             agent,
-            has_bubble: bubbleText.trim().length > 0,
+            has_bubble: roomCursors.some((r) => r.bubble_text.trim().length > 0),
+            bubble_count: roomCursors.filter((r) => r.bubble_text.trim().length > 0).length,
             bubble_id: bubble ? bubble.id : null,
             bubble_text: bubbleText,
+            cursors_drawn: roomCursors.map((r) => ({ agent: r.agent, color: r.color, x: r.x, y: r.y, bubble_id: r.bubble_id, bubble_text: r.bubble_text })),
         },
+        room: { merged: roomState.room ? !!roomState.room.merged : false, members: roomState.room ? roomState.room.members : [] },
         door: { head: doorHead, ticket: doorTicket },
         producer: 'projects/cua_clientside_control/tools/skydive-fast/surface.mjs',
     };
@@ -1265,6 +1455,7 @@ async function toolTurnPublish(a) {
         annotated_capture_sha256: annReadback,
         annotated_capture_sha256_match: true,
         capture_read_file: rec.capture_annotated.file,
+        room_cursors_drawn: roomCursors.map((r) => ({ agent: r.agent, color: r.color, x: r.x, y: r.y, bubble_id: r.bubble_id })),
         record: rec,
         reader_page: 'logs/stream/latest-turn.html',
         turn_page: path.relative(REPO, page.page_copy).replace(/\\/g, '/'),
@@ -1651,6 +1842,7 @@ function shutdown(reason, extra = {}) {
             appendEvent(agent, 'released', { reason, cursor: { x: c.x, y: c.y } });
         }
         try { renderSurfacePage(); } catch {}
+        try { if (fs.existsSync(ROOM_SNAPSHOT)) fs.unlinkSync(ROOM_SNAPSHOT); } catch {}
         try {
             if (fs.existsSync(PID_FILE) && fs.readFileSync(PID_FILE, 'utf8').trim() === String(process.pid)) {
                 fs.unlinkSync(PID_FILE);
@@ -1690,6 +1882,9 @@ server.listen(PORT, HOST, () => {
         driver_transport: 'cua-driver-mcp-persistent',
         glide_ms: GLIDE_MS,
         state_poll_ms: STATE_POLL_MS,
+        member: MEMBER || null,
+        instance: INSTANCE,
+        room_dir: ROOM_DIR,
     });
     log(`surface on ${HOST}:${PORT} (tls; family certificate required; signed frames; stream dir ${STREAM_DIR}; host ${SURFACE_HOST}; page ${PAGE_URL}; smooth decay ${SMOOTH_DECAY}; idle stop ${IDLE_STOP_SECONDS}s; quiet release ${QUIET_STOP_SECONDS}s; restored bubbles ${bubbles.length}; variant wick-fast; driver mcp persistent; glide ${GLIDE_MS}ms; state poll ${STATE_POLL_MS}ms)`);
 });

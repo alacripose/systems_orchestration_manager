@@ -6,7 +6,8 @@ param(
     [int]$Y = 0,
     [int]$ScreenWidth = 1920,
     [int]$ScreenHeight = 1080,
-    [string]$TextB64 = ''
+    [string]$TextB64 = '',
+    [string]$ColorHex = '#ff5dc8'
 )
 
 # Draw the active bubble above the cursor point and the civilian name under it.
@@ -40,7 +41,23 @@ try {
     $light = [System.Drawing.Color]::FromArgb(255, 244, 247, 255)
     $ink = [System.Drawing.Color]::FromArgb(255, 18, 20, 26)
 
-    $dotBrush = New-Object System.Drawing.SolidBrush -ArgumentList $pink
+    # Fast branch: one colour per civilian. ColorHex (#rrggbb) sets the dot, the label accent
+    # and a light tint for the label text; Sable's default stays pink when no colour is given.
+    $cursorColor = $pink
+    $labelTint = $pinkLight
+    if ($ColorHex -match '^#?([0-9a-fA-F]{6})$') {
+        $hex = $Matches[1]
+        $r = [Convert]::ToInt32($hex.Substring(0, 2), 16)
+        $gg = [Convert]::ToInt32($hex.Substring(2, 2), 16)
+        $b = [Convert]::ToInt32($hex.Substring(4, 2), 16)
+        $cursorColor = [System.Drawing.Color]::FromArgb($r, $gg, $b)
+        $lr = [int]($r + (255 - $r) * 0.62)
+        $lg = [int]($gg + (255 - $gg) * 0.62)
+        $lb = [int]($b + (255 - $b) * 0.62)
+        $labelTint = [System.Drawing.Color]::FromArgb($lr, $lg, $lb)
+    }
+
+    $dotBrush = New-Object System.Drawing.SolidBrush -ArgumentList $cursorColor
     $ringPen = New-Object System.Drawing.Pen -ArgumentList ([System.Drawing.Color]::White), 2
     $g.FillEllipse($dotBrush, [single]($px - 6), [single]($py - 6), 12, 12)
     $g.DrawEllipse($ringPen, [single]($px - 7), [single]($py - 7), 14, 14)
@@ -55,8 +72,11 @@ try {
         if ($lx + $labelSize.Width + 14 -gt $src.Width) { $lx = [single]([Math]::Max(2, $src.Width - $labelSize.Width - 16)) }
         if ($ly + $labelSize.Height + 10 -gt $src.Height) { $ly = [single]([Math]::Max(2, $py - $labelSize.Height - 14)) }
         $labelBrush = New-Object System.Drawing.SolidBrush -ArgumentList $dark
-        $labelTextBrush = New-Object System.Drawing.SolidBrush -ArgumentList $pinkLight
+        $labelTextBrush = New-Object System.Drawing.SolidBrush -ArgumentList $labelTint
         $g.FillRectangle($labelBrush, $lx, $ly, [single]($labelSize.Width + 12), [single]($labelSize.Height + 6))
+        $accentPen = New-Object System.Drawing.Pen -ArgumentList $cursorColor, 3
+        $g.DrawLine($accentPen, $lx, $ly + 1, $lx, $ly + $labelSize.Height + 5)
+        $accentPen.Dispose()
         $g.DrawString($Agent, $fontLabel, $labelTextBrush, $lx + 6, $ly + 2)
         $labelBrush.Dispose()
         $labelTextBrush.Dispose()
@@ -86,7 +106,7 @@ try {
         $path.CloseFigure()
 
         $bubbleBrush = New-Object System.Drawing.SolidBrush -ArgumentList $light
-        $borderPen = New-Object System.Drawing.Pen -ArgumentList ([System.Drawing.Color]::FromArgb(130, 60, 70, 90)), 1
+        $borderPen = New-Object System.Drawing.Pen -ArgumentList ([System.Drawing.Color]::FromArgb(170, $cursorColor.R, $cursorColor.G, $cursorColor.B)), 2
         $textBrush = New-Object System.Drawing.SolidBrush -ArgumentList $ink
         $g.FillPath($bubbleBrush, $path)
         $g.DrawPath($borderPen, $path)
