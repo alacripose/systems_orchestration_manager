@@ -1,0 +1,27 @@
+{
+  "action": "status",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "refusal": null,
+  "returned_bytes": 227,
+  "route": "outbox",
+  "rows": [
+    {
+      "act": "retry row after tunnel returns",
+      "actor": "Wick",
+      "attempts": 1,
+      "last_refusal": "curl: (28) Connection timed out after 2004 milliseconds",
+      "row_id": "r-retry-1",
+      "sent_at": null,
+      "state": "pending",
+      "time": "2026-12-28T13:08:39Z"
+    }
+  ],
+  "sent": 0,
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox-retry.jsonl",
+  "summary": "1 row(s) waiting",
+  "total": 1,
+  "total_bytes": 227,
+  "truncated": false,
+  "waiting": 1
+}

@@ -1,0 +1,12 @@
+{
+  "action": "flush",
+  "failed": 1,
+  "held": false,
+  "refusal": "outbox-send-failed",
+  "route": "outbox",
+  "sent": 0,
+  "state": "F:/Documents/systems_orchestration_manager\\probes/T-BUFFY-0045/outbox/test-outbox-retry.jsonl",
+  "summary": "1 row(s) waiting",
+  "url": "http://127.0.0.1:47898/api/chat",
+  "waiting": 1
+}
