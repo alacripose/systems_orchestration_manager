@@ -1,0 +1,12 @@
+{
+  "claim": "write|F:\\Documents\\systems_orchestration_manager\\reports\\2026-12-28-som-public-scan-hits.tsv|blake3:658b1ef2ffb88549eed4f0f1e99389f272fb66f741d8457eacbf3e6853e97505|T-BUFFY-0043 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "2da5eb181a07762759cd9f15cf099f693c14b1bd4028a2f7825a2907e4ca81af",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "036b83aabab2913efb1e718fdf91ace03f7b0d05c0f5d6712ff8549481c9d8f1201b6902aadf8ed3a27dc13b1cc8b1e53cc28015b571544e8b85c29d29e63906",
+    "d76dd1a4a05491b473a9feaba64d147171e9a2b268b5a8fbfa0ee48e05425f7d0801f5861ce47a56002cb9fc55c1d693f6918fdac83dab57125ee1f0749d1d04"
+  ]
+}
