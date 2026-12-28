@@ -1,0 +1,67 @@
+{
+  "schema": "wick.windows-cursor-proof-report/1",
+  "title": "Windows family cursor proof on Sable's skydive surface",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "branch": "wick/buffy-som-public-rewrite",
+  "ran_at": "2026-12-28T20:47:36.993Z",
+  "evidence_files": [
+    "reports/windows-cursor-proof/wick-cursor-proof.annotated.png",
+    "reports/windows-cursor-proof/wick-cursor-evidence.json",
+    "reports/windows-cursor-proof/report.json"
+  ],
+  "what_i_ran": [
+    "Read Sable's tools/skydive/RUNBOOK.md, surface.mjs, client.mjs, turn_publish.mjs and annotate_capture.ps1 first.",
+    "Called surface_stop with agent Wick as the cold-start guard; the surface refused with unknown-civilian because Wick was not in the root roster it reads.",
+    "Synced the live root roster (19 names) into my worktree roster and added Wick with a name row. Ran the surface through its existing OPENLOCK_FAMILY_ROSTER hook, not a surface code change.",
+    "Called cursor_start for Wick at 900,520 on the tower, then 15 cursor_move samples ending at the rest point 960,550, then bubble_show with TTL 300 seconds.",
+    "Published turn wick-cursor-proof through client.mjs turn-publish and read it back with turn_read.",
+    "Started a second short-lived cursor session as Lark only as a test reader, called bubble_read as Lark, then called bubble_read as Wick to see the read_by record.",
+    "Fetched the live page state and HTML over HTTPS with the family client certificate.",
+    "Called surface_stop as Wick and waited until the shutdown row and pid removal completed."
+  ],
+  "what_i_saw": {
+    "name_and_label": "I viewed the annotated capture directly: a pink cursor point sits at 960,550, the name Wick is drawn in bold light pink just below and to the right of the point, and the white bubble with the text 'Wick here. Family cursor online on Windows.' sits above the point. The name is a normal always-visible label, not a hover tooltip.",
+    "bubble": "The bubble was stored and rendered by the surface; cua-driver 0.28.2 has no bubble call, so the surface draws it above the cursor.",
+    "second_reader": "Lark's short-lived session read one bubble: id wick-1798490887913-1, agent Wick, text 'Wick here. Family cursor online on Windows.'; Wick's owner view then showed read_by Lark and Wick, and Lark's stream holds a bubble_read event for that bubble id.",
+    "turn_capture": "turn_publish returned held true, verified true, capture_sha256 800d11042c1cd142bea37e2ab451826d5b64771e8f39f81a4198ca24de2ce76b, annotated_capture_sha256 791da5d74ecf0e0ad4a04dfc0443c3885d3cea1759955b0a6778fe3e4339c8dc. turn_read returned sha256_match true and annotated_match true.",
+    "live_page": "The fetched page HTML is 7584 bytes and holds the Wick cursor at left 49.992 percent, top 50.909 percent, with the Wick label and bubble text; the page script polls /state every 500 ms.",
+    "stop": "surface_stop returned held true, stopping true, reason surface-stop, stopped_by Wick, in 160 ms. The surface wrote a shutdown row at 2026-12-28T20:48:19.325Z for pid 13240 about 2.3 seconds later; surface.pid is absent, no node process remained, and netstat showed no listener on 8942 or 8943."
+  },
+  "plain_sentence": "A person would see a named cursor with a readable bubble: the proof capture shows Wick under the pink cursor point and the bubble 'Wick here. Family cursor online on Windows.' above it.",
+  "timing_numbers": {
+    "smoothing_method": "sample-weighted-average-with-decay",
+    "decay": 0.6,
+    "history_stored": false,
+    "formula": "sum_new = sum_old * decay + sample; weight_new = weight_old * decay + 1; smoothed = sum_new / weight_new",
+    "samples_counted": 16,
+    "samples_detail": "cursor_start at 900,520 plus 15 cursor_move samples ending at 960,550",
+    "total_weight": 2.499295,
+    "weights_per_sample_oldest_to_newest": [0.00047, 0.000784, 0.001306, 0.002177, 0.003628, 0.006047, 0.010078, 0.016796, 0.027994, 0.046656, 0.07776, 0.1296, 0.216, 0.36, 0.6, 1.0],
+    "weight_shares_oldest_to_newest": [0.000188, 0.000314, 0.000523, 0.000871, 0.001452, 0.002419, 0.004032, 0.00672, 0.011201, 0.018668, 0.031113, 0.051855, 0.086424, 0.144041, 0.240068, 0.400113],
+    "weighted_average_final": { "x": 959.839, "y": 549.8218 },
+    "surface_reported_final": { "x": 959.84, "y": 549.82 },
+    "weighted_average_matches_surface": true,
+    "recurrence_matches_each_sample": true,
+    "sample_interval_ms": [1662, 1662, 1676, 1717, 1670, 1672, 1731, 1682, 1722, 1663, 1654, 1642, 1660, 1672],
+    "sample_interval_stats_ms": { "count": 14, "min": 1642, "median": 1671, "mean": 1677.5, "max": 1731 },
+    "client_roundtrip_ms": [1645, 1669, 1673, 1676, 1713, 1673, 1658, 1737, 1691, 1712, 1657, 1666, 1638, 1658, 1679],
+    "client_roundtrip_stats_ms": { "count": 15, "min": 1638, "median": 1673, "mean": 1676.33, "max": 1737 },
+    "planned_spacing_ms": 120,
+    "actual_spacing_note": "Each cursor_move client call took about 1.68 seconds, so the planned 120 ms spacing was not reached; the server sample timestamps are about 1.64 to 1.73 seconds apart.",
+    "glide_duration_configured_ms": 900,
+    "live_page_poll_ms": 500,
+    "live_page_movement_transition": false
+  },
+  "surface_change": {
+    "surface_code_change_needed": false,
+    "roster_change_needed": true,
+    "why": "Sable's surface code worked as written, but the roster it reads on this tower lacked Wick, so cursor_start, bubble_show and surface_stop for Wick were refused as unknown-civilian. I made the roster change on my branch in the life worktree: the worktree roster now carries the live 19 names plus Wick, with a Wick name row. I ran the surface against that branch roster through its existing OPENLOCK_FAMILY_ROSTER setting.",
+    "surface_observation_for_sable": "The smoothing itself is the sample-weighted average with decay 0.6 and no stored history, and the final weighted average matches the surface value. The live page is stepped rather than frame-smooth: it polls /state every 500 ms, has no CSS transition for cursor movement, and each cursor sample arrived about 1.68 seconds apart. If Ala wants visibly smooth live-page motion, Sable's surface would need a change such as a cursor movement transition or a faster poll plus time-based sampling; I did not change her surface code in this piece."
+  },
+  "limits": [
+    "I viewed the annotated PNG directly and read the live page HTML and /state through the family client certificate; I did not open the live HTTPS page in a browser window.",
+    "The second session was Lark used only as a short-lived test reader, not Lark acting on her own.",
+    "No Debian file was changed and no service was started on Debian.",
+    "logs/stream runtime files were created under the project folder and are left untracked."
+  ]
+}

@@ -112,6 +112,62 @@
       "declaration_digest": "blake3:f8b59c5dda13ca2f8e5ec23d1bc4a0fb4caee6eb91837f05e94aed29815e9252",
       "declaration_sha256": "0e492b3ccf4002a2fb04f32eb00d5924f5b1c0fce194f7f645570f942fefdbde",
       "measured_limit": "the carrier is proven and the accept path is not yet proven"
+    },
+    {
+      "key": "oriel",
+      "name": "Oriel",
+      "row": "logs/authority/2026-12-22-oriel-name-row.jsonl",
+      "pronouns": "they/them",
+      "role": "Marlowe's partner; not staff",
+      "lifestream_tls": "192.168.0.2:8842",
+      "declaration": "logs/authority/2026-12-22-oriel-declaration.md",
+      "declaration_digest": "blake3:e7a73901ab454fa584ea84c9332bab8fe8efcb5dfb21a15cb09b9c196cc5765a",
+      "declaration_sha256": "32fa9af02db2a7b15f4d07e00f3de114b00d6b13abbd8c5d526c84ea11f65f33"
+    },
+    {
+      "key": "hesper",
+      "name": "Hesper",
+      "row": "logs/authority/2026-12-24-hesper-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "family project attacker",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "hesper@family"
+    },
+    {
+      "key": "nell",
+      "name": "Nell",
+      "row": "logs/authority/2026-12-24-nell-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "characterization and inventory on the ensouled 26.4 port",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "nell@family"
+    },
+    {
+      "key": "buffy",
+      "name": "Buffy",
+      "row": "logs/authority/2026-12-27-buffy-basement-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "orchestrating civilian"
+    },
+    {
+      "key": "lark",
+      "name": "Lark",
+      "row": "logs/authority/2026-12-28-lark-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "openlock first-person viewmodel study and mod",
+      "lifestream": "127.0.0.1:8742",
+      "lifestream_tls": "192.168.0.2:8842",
+      "email": "lark@family"
+    },
+    {
+      "key": "wick",
+      "name": "Wick",
+      "row": "logs/authority/2026-12-28-wick-name-row.jsonl",
+      "pronouns": "she and her",
+      "role": "orchestration devkit work in life worktree",
+      "email": "wick@family"
     }
   ]
 }
