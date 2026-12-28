@@ -1,0 +1,12 @@
+{
+  "claim": "cua-page|no_such_probe|T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "digest": "e79d77c402654beb6fe70f5b1fe1d0a1d70d3515fdf09e896d5e518330443845",
+  "signers": [
+    "948e63587cc1458655d463ad81afd01bd4cdb36b82fd949935bd0bedeb41f0e6",
+    "accc01dd6f2a8abb4ae98b73609311aa7e39527c8c37866d75130944bfbdb591"
+  ],
+  "signatures": [
+    "bdca0944d17f3dc1f7b01bca0c965f7cd38c64c91d207bf6043a922c50fce0ce76795cac4ebf3c8fa14e98af7bf506b08a5ac3f3bbdce2d1160299ae69b9af07",
+    "71da0ab643d875bbb571b734ba59e6301e742ae9d1697e7565d2681cbc4ca2ce95c6b01c21c339329228bc33fbf135bf5e9748eedb4273631939fcd0f43f5d00"
+  ]
+}

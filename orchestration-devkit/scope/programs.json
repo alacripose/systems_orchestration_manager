@@ -60,6 +60,13 @@
       "path": "C:/Program Files/GitHub CLI/gh.exe",
       "project": "systems_orchestration_manager",
       "purpose": "reads the pull request the gate judges"
+    },
+    {
+      "digest": "blake3:0ae525e1151206eee558cb38c885192d8ffbcd25c1fe6c0011ddccdddc70b97d",
+      "name": "cua-gater.exe",
+      "path": "F:/Documents/systems_orchestration_manager/projects/cua_clientside_control/framework/target/release/cua-gater.exe",
+      "project": "systems_orchestration_manager",
+      "purpose": "runs the declared page act from the cua route"
     }
   ],
   "schema": "popit.devkit-programs/1"

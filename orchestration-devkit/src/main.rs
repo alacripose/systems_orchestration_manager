@@ -825,6 +825,18 @@ pub(crate) fn decode_base64(text: &str) -> Result<Vec<u8>, String> {
 
 // The office root above `lives/`: the executable sits at lives/<life>/<tree>/target/release, so the
 // ancestor named lives names the root. A build outside a life falls back to the manifest's parent.
+/// Append one JSONL row to a records file, making its folder first. Every reviewed route uses this one
+/// writer, so the row shape and the append fault handling cannot drift between routes.
+pub(crate) fn append_record_row(path: &std::path::Path, row: &serde_json::Value) {
+    if let Some(parent) = path.parent() {
+        std::fs::create_dir_all(parent).ok();
+    }
+    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
+        use std::io::Write;
+        writeln!(file, "{}", row).ok();
+    }
+}
+
 fn door_root() -> std::path::PathBuf {
     let office = std::path::PathBuf::from(crate::act::office());
     if !office.as_os_str().is_empty() {
@@ -1045,11 +1057,7 @@ fn reviewed_ref_delete(verb: &str, args: &[String]) -> ! {
     let declared = serde_json::json!({"at": utc_now_iso(), "route": verb, "target": target, "reason": reason, "ticket": ticket, "remote": remote});
     let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
         let rows = root.join("logs/authority/push-review-rows.jsonl");
-        if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
-                    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
-            use std::io::Write;
-            writeln!(file, "{}", row).ok();
-        }
+        crate::append_record_row(&rows, &row);
         if answer["held"].as_bool() == Some(true) {
             let route_name = answer["route"].as_str().unwrap_or("route");
             let target = answer["target"].as_str().unwrap_or("");
@@ -1112,11 +1120,7 @@ fn reviewed_repo_read(args: &[String]) -> ! {
     let root = door_root();
     let rows = root.join("logs/records/repo-reads.jsonl");
     let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
-        if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
-        if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
-            use std::io::Write;
-            writeln!(file, "{}", row).ok();
-        }
+        crate::append_record_row(&rows, &row);
         println!("{}", crate::answer_shape::pretty(&answer));
         std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
     };
@@ -1286,11 +1290,7 @@ fn reviewed_default_branch(args: &[String]) -> ! {
     let declared = serde_json::json!({"at": utc_now_iso(), "route": "default-branch", "target": target, "reason": reason, "ticket": ticket, "remote": remote});
     let mut finish = |answer: serde_json::Value, row: serde_json::Value| -> ! {
         let rows = root.join("logs/authority/push-review-rows.jsonl");
-        if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
-                    if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
-            use std::io::Write;
-            writeln!(file, "{}", row).ok();
-        }
+        crate::append_record_row(&rows, &row);
         if answer["held"].as_bool() == Some(true) {
             let route_name = answer["route"].as_str().unwrap_or("route");
             let target = answer["target"].as_str().unwrap_or("");
@@ -2499,6 +2499,8 @@ fn main() {
             let mut act_kind = String::new();
             let mut out = String::new();
             let mut ticket = String::new();
+            let mut proof = String::new();
+            let mut probe = String::new();
             let mut life = String::new();
             let mut x = String::new();
             let mut y = String::new();
@@ -2511,14 +2513,34 @@ fn main() {
                     "--act" => act_kind = rest.next().cloned().unwrap_or_default(),
                     "--out" => out = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--probe" => probe = rest.next().cloned().unwrap_or_default(),
                     "--life" => life = rest.next().cloned().unwrap_or_default(),
                     "--x" => x = rest.next().cloned().unwrap_or_default(),
                     "--y" => y = rest.next().cloned().unwrap_or_default(),
                     "--caller" => caller = rest.next().cloned().unwrap_or_default(),
                     "--reason" => reason = rest.next().cloned().unwrap_or_default(),
                     "--selected" => selected = true,
-                    _ => {}
+                    other => {
+                        eprintln!("cua: unknown option {other}");
+                        eprintln!("usage: devkit-example cua --act shot --out <image.bmp> --ticket <id> [--life <civilian>]");
+                        eprintln!("       devkit-example cua --act page [--probe <name>] --ticket <id> --proof <envelope>");
+                        std::process::exit(2);
+                    }
                 }
+            }
+            if act_kind == "page" {
+                if !out.is_empty() || !life.is_empty() || !x.is_empty() || !y.is_empty()
+                    || !caller.is_empty() || !reason.is_empty() || selected {
+                    let answer = crate::cua::refused("cua-page-flag-refused",
+                        "--act page allows only --probe, --ticket and --proof; no screen, life, halo or click flags");
+                    println!("{}", crate::answer_shape::pretty(&answer));
+                    std::process::exit(1);
+                }
+                let answer = crate::cua::page(&probe, &ticket, &proof);
+                println!("{}", crate::answer_shape::pretty(&answer));
+                if answer["held"].as_bool() != Some(true) { std::process::exit(1); }
+                return;
             }
             if act_kind == "halo" {
                 if x.is_empty() || y.is_empty() || caller.is_empty() || ticket.is_empty() {
@@ -2536,6 +2558,7 @@ fn main() {
             }
             if act_kind.is_empty() || ticket.is_empty() {
                 eprintln!("usage: devkit-example cua --act shot --out <image.bmp> --ticket <id> [--life <civilian>]");
+                eprintln!("       devkit-example cua --act page [--probe <name>] --ticket <id> --proof <envelope>");
                 std::process::exit(2);
             }
             if !life.is_empty() {
@@ -2987,11 +3010,7 @@ fn main() {
                     "target": answer["branch"], "reason": answer["reason"], "ticket": answer["ticket"],
                     "held": answer["held"], "head": answer["head"], "refusal": answer["refusal"]});
                 let rows = root.join("logs/authority/push-review-rows.jsonl");
-                if let Some(parent) = rows.parent() { std::fs::create_dir_all(parent).ok(); }
-                if let Ok(mut file) = std::fs::OpenOptions::new().create(true).append(true).open(&rows) {
-                    use std::io::Write;
-                    writeln!(file, "{}", row).ok();
-                }
+                crate::append_record_row(&rows, &row);
             }
             println!("{}", crate::answer_shape::pretty(&answer));
             if !ok {
