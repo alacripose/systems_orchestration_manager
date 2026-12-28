@@ -5,7 +5,9 @@
 // Sable's default tools/skydive on 8942/8943 is never touched.
 //
 // Usage (run from the project root, for example lives/<life>/projects/cua_clientside_control):
-//   node tools/skydive-fast/cursor.mjs start --name Wick [--project <dir>] [--x 1700] [--y 260] [--color '#rrggbb']
+//   node tools/skydive-fast/cursor.mjs start --name Wick [--project <dir>] [--x 1700] [--y 260] [--color '#rrggbb'] [--note 'text']
+//   --note marks the member's role in the room snapshot; a note that names a test reader sets
+//   role test-reader so it never looks like a civilian at work.
 //   node tools/skydive-fast/cursor.mjs stop  --name Wick [--project <dir>]
 //   node tools/skydive-fast/cursor.mjs status --name Wick [--project <dir>]
 //   node tools/skydive-fast/cursor.mjs list [--project <dir>]
@@ -139,6 +141,7 @@ async function cmdStart(args, repo) {
         SKYDIVE_MEMBER: name,
     };
     if (args.color !== undefined) env.SKYDIVE_COLOR = String(args.color);
+    if (args.note !== undefined) env.SKYDIVE_NOTE = String(args.note);
     let child;
     try {
         child = spawn(process.execPath, [SURFACE], {
@@ -154,9 +157,14 @@ async function cmdStart(args, repo) {
         try { process.kill(pid); } catch {}
         return { held: false, refusal: 'surface-did-not-start', detail: `no pid file at ${pidFile}; see ${logPath}` };
     }
+    const note = args.note === undefined ? '' : String(args.note).trim();
+    const testReader = /(^|[^a-z])test([^a-z]|$)/i.test(note);
     const session = {
         schema: 'openlock.skydive-session/1',
         member: name,
+        note: note || null,
+        role: testReader ? 'test-reader' : 'civilian',
+        test_reader: testReader,
         instance: instanceFor(name),
         pid,
         port,
@@ -181,6 +189,8 @@ async function cmdStart(args, repo) {
     session.cursor = started.body.cursor;
     session.color = started.body.color;
     session.page_url = started.body.page_url;
+    session.role = started.body.role || session.role;
+    session.test_reader = started.body.test_reader === undefined ? session.test_reader : !!started.body.test_reader;
     fs.writeFileSync(path.join(dir, 'session.json'), JSON.stringify(session, null, 2), 'utf8');
     return {
         held: true,
@@ -189,6 +199,9 @@ async function cmdStart(args, repo) {
         ...sessionSummary(repo, session),
         cursor: started.body.cursor,
         color: started.body.color,
+        note: session.note,
+        role: session.role,
+        test_reader: session.test_reader,
         stream: started.body.stream,
     };
 }
@@ -206,6 +219,9 @@ function sessionSummary(repo, s) {
         pid_file: s.pid_file || path.join(sessionDir(repo, s.member), 'surface.pid'),
         started_at: s.started_at || null,
         color: s.color || null,
+        note: s.note || null,
+        role: s.role || 'civilian',
+        test_reader: !!s.test_reader,
     };
 }
 
