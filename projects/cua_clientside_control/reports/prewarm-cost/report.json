@@ -1,0 +1,2691 @@
+{
+  "schema": "popit.cua-prewarm-cost/1",
+  "ticket": "T-BUFFY-0046",
+  "date": "2026-12-28",
+  "branch": "wick/buffy-som-public-rewrite",
+  "project_folder": "lives/wick/T-BUFFY-0045/projects/cua_clientside_control",
+  "gater_digest": "blake3:024272f0a36e239065004c21a8b5418b28240deebee3162586ba2411b51ba9ef",
+  "outcome": {
+    "plain_sentence": "Yes. The door got faster for a person: median total is 4295.5 ms, 93.0 ms below the 4388.5 ms baseline.",
+    "summary": "First paint was the cost. The prewarm split exposed it, and reusing one freshly probed blank target for the measured act removed the duplicate load and kept every safety check.",
+    "door_got_faster_for_a_person": true,
+    "baseline_total_ms": 4388.5,
+    "final_total_median_ms": 4295.5,
+    "gain_vs_baseline_ms": 93,
+    "previous_after_prewarm_total_ms": 4529.5,
+    "gain_vs_previous_after_prewarm_ms": 234,
+    "final_act_median_ms": 1226.5,
+    "final_act_under_3000_count": 10,
+    "final_act_count": 10,
+    "final_prewarm_median_ms": 1819.5,
+    "final_frame_wait_median_ms": 1026.5,
+    "guess_result": "The guess is confirmed: paint_wait_ms is 2227 ms of the 2344.5 ms baseline prewarm. The route waits for painted, not for the full load event.",
+    "floor_statement": "The remaining 1819.5 ms prewarm median is mostly first paint and navigation; the cold browser still pays it before the measured act starts."
+  },
+  "final_ten": {
+    "stats": {
+      "count": 10,
+      "total_median_ms": 4295.5,
+      "launch_median_ms": 628.5,
+      "prewarm_median_ms": 1819.5,
+      "act_median_ms": 1226.5,
+      "act_min_ms": 467,
+      "act_max_ms": 1949,
+      "capture_median_ms": 32.5,
+      "close_median_ms": 456.5,
+      "frame_wait_median_ms": 1026.5,
+      "act_under_3000_count": 10,
+      "all_held_count": 10,
+      "fresh_true_count": 10,
+      "profile_removed_count": 10,
+      "process_tree_ended_count": 10,
+      "windows_visible_max": 0,
+      "frames_received_min": 12,
+      "halos_min": 12,
+      "busy_percent_median": 7.199999999999999,
+      "busy_cores_median": 1.15,
+      "busy_cores_min": 0.6,
+      "busy_cores_max": 1.6,
+      "logical_cores": 16,
+      "prewarm_parts_median_ms": {
+        "connect_ms": 0,
+        "context_ms": 0,
+        "target_ms": 0,
+        "page_connect_ms": 4.5,
+        "enable_ms": 0,
+        "metrics_ms": 0,
+        "probe_ms": 8,
+        "navigate_ms": 273,
+        "paint_wait_ms": 1423.5,
+        "close_target_ms": 0,
+        "dispose_context_ms": 0
+      },
+      "act_parts_median_ms": {
+        "setup_ms": 4,
+        "enable_ms": 0.5,
+        "metrics_ms": 1.5,
+        "navigate_ms": 0,
+        "load_wait_ms": 0,
+        "tracker_ms": 0,
+        "input_state_ms": 0,
+        "moves_ms": 196,
+        "start_screencast_ms": 0,
+        "frame_wait_ms": 1026.5,
+        "stop_screencast_ms": 0,
+        "final_snapshot_ms": 0
+      }
+    },
+    "runs": [
+      {
+        "run": 1,
+        "total_ms": 4282,
+        "launch_ms": 771,
+        "prewarm_ms": 1857,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 0,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 1,
+          "navigate_ms": 44,
+          "paint_wait_ms": 1811,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 1111,
+        "act_parts": {
+          "setup_ms": 8,
+          "enable_ms": 2,
+          "metrics_ms": 5,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 211,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 889,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 19,
+        "close_ms": 341,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 8.1,
+          "busy_cores": 1.3,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25775046
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12942828
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4868906
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1074859
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "total_ms": 4309,
+        "launch_ms": 924,
+        "prewarm_ms": 1782,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 0,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 0,
+          "navigate_ms": 66,
+          "paint_wait_ms": 1713,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 953,
+        "act_parts": {
+          "setup_ms": 4,
+          "enable_ms": 0,
+          "metrics_ms": 2,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 191,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 757,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 125,
+        "close_ms": 343,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 8.1,
+          "busy_cores": 1.3,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25777500
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12944062
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4868906
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1074921
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "total_ms": 4525,
+        "launch_ms": 559,
+        "prewarm_ms": 1923,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 6,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 16,
+          "navigate_ms": 480,
+          "paint_wait_ms": 1418,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 1210,
+        "act_parts": {
+          "setup_ms": 2,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 191,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 1012,
+          "stop_screencast_ms": 3,
+          "final_snapshot_ms": 1
+        },
+        "capture_ms": 24,
+        "close_ms": 626,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 13,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 6.3,
+          "busy_cores": 1,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25780093
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12945109
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4868984
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1075281
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 4,
+        "total_ms": 5034,
+        "launch_ms": 532,
+        "prewarm_ms": 2749,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 5,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 13,
+          "navigate_ms": 792,
+          "paint_wait_ms": 1937,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 1161,
+        "act_parts": {
+          "setup_ms": 4,
+          "enable_ms": 2,
+          "metrics_ms": 1,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 195,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 960,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 21,
+        "close_ms": 389,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 6.1,
+          "busy_cores": 1,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25782843
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12946125
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4869031
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1075453
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 5,
+        "total_ms": 3750,
+        "launch_ms": 727,
+        "prewarm_ms": 980,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 7,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 18,
+          "navigate_ms": 391,
+          "paint_wait_ms": 564,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 1350,
+        "act_parts": {
+          "setup_ms": 3,
+          "enable_ms": 1,
+          "metrics_ms": 1,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 192,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 1153,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 43,
+        "close_ms": 466,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 5.6,
+          "busy_cores": 0.9,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25786062
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12947328
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4869093
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1075781
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 6,
+        "total_ms": 4250,
+        "launch_ms": 1206,
+        "prewarm_ms": 652,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 0,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 0,
+          "navigate_ms": 263,
+          "paint_wait_ms": 387,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 1630,
+        "act_parts": {
+          "setup_ms": 10,
+          "enable_ms": 7,
+          "metrics_ms": 2,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 214,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 1404,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 41,
+        "close_ms": 539,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 3.5,
+          "busy_cores": 0.6,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25788281
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12948437
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4869156
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1076015
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 7,
+        "total_ms": 3951,
+        "launch_ms": 542,
+        "prewarm_ms": 1493,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 6,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 8,
+          "navigate_ms": 183,
+          "paint_wait_ms": 1294,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 1243,
+        "act_parts": {
+          "setup_ms": 3,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 197,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 1041,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 45,
+        "close_ms": 447,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 8.1,
+          "busy_cores": 1.3,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25790921
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12949515
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4869218
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1076296
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 8,
+        "total_ms": 4587,
+        "launch_ms": 536,
+        "prewarm_ms": 1568,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 6,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 8,
+          "navigate_ms": 246,
+          "paint_wait_ms": 1306,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 1949,
+        "act_parts": {
+          "setup_ms": 9,
+          "enable_ms": 6,
+          "metrics_ms": 2,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 197,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 1740,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 4
+        },
+        "capture_ms": 48,
+        "close_ms": 302,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 6.3,
+          "busy_cores": 1,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25793578
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12950656
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4869312
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1076562
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 9,
+        "total_ms": 5768,
+        "launch_ms": 698,
+        "prewarm_ms": 2664,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 0,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 0,
+          "navigate_ms": 283,
+          "paint_wait_ms": 2379,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 1553,
+        "act_parts": {
+          "setup_ms": 4,
+          "enable_ms": 0,
+          "metrics_ms": 2,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 192,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 1356,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 22,
+        "close_ms": 648,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 9.7,
+          "busy_cores": 1.6,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25796234
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12951968
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4869375
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1076750
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 10,
+        "total_ms": 3930,
+        "launch_ms": 529,
+        "prewarm_ms": 2118,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 4,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 15,
+          "navigate_ms": 668,
+          "paint_wait_ms": 1429,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_ms": 467,
+        "act_parts": {
+          "setup_ms": 2,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 205,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 258,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 18,
+        "close_ms": 615,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 10,
+          "busy_cores": 1.6,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25799812
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12953562
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4870140
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 1077093
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "split_baseline_ten": {
+    "stats": {
+      "count": 10,
+      "total_median_ms": 5586.5,
+      "launch_median_ms": 824,
+      "prewarm_median_ms": 2344.5,
+      "act_median_ms": 1192,
+      "act_min_ms": 845,
+      "act_max_ms": 2278,
+      "capture_median_ms": 20.5,
+      "close_median_ms": 529.5,
+      "frame_wait_median_ms": 450.5,
+      "act_under_3000_count": 10,
+      "all_held_count": 10,
+      "fresh_true_count": 10,
+      "profile_removed_count": 10,
+      "process_tree_ended_count": 10,
+      "windows_visible_max": 0,
+      "frames_received_min": 12,
+      "halos_min": 12,
+      "busy_percent_median": 10.3,
+      "busy_cores_median": 1.65,
+      "busy_cores_min": 1.1,
+      "busy_cores_max": 2,
+      "logical_cores": 16,
+      "prewarm_parts_median_ms": {
+        "connect_ms": 0,
+        "context_ms": 4,
+        "target_ms": 57.5,
+        "page_connect_ms": 2,
+        "enable_ms": 31,
+        "metrics_ms": 1,
+        "paint_wait_ms": 2227,
+        "close_target_ms": 2,
+        "dispose_context_ms": 12.5
+      },
+      "act_parts_median_ms": {
+        "setup_ms": 583.5,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 324.5,
+        "load_wait_ms": 210.5,
+        "tracker_ms": 0,
+        "input_state_ms": 0,
+        "moves_ms": 197,
+        "start_screencast_ms": 0,
+        "frame_wait_ms": 450.5,
+        "stop_screencast_ms": 0,
+        "final_snapshot_ms": 0
+      }
+    },
+    "runs": [
+      {
+        "run": 1,
+        "total_ms": 5475,
+        "launch_ms": 651,
+        "prewarm_ms": 2654,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 6,
+          "target_ms": 57,
+          "page_connect_ms": 2,
+          "enable_ms": 32,
+          "metrics_ms": 1,
+          "paint_wait_ms": 2536,
+          "close_target_ms": 3,
+          "dispose_context_ms": 14
+        },
+        "act_ms": 1397,
+        "act_parts": {
+          "setup_ms": 626,
+          "enable_ms": 0,
+          "metrics_ms": 2,
+          "navigate_ms": 188,
+          "load_wait_ms": 428,
+          "tracker_ms": 4,
+          "input_state_ms": 0,
+          "moves_ms": 197,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 572,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 41,
+        "close_ms": 549,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 10.2,
+          "busy_cores": 1.6,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25058812
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12638343
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4852500
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 993859
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 2,
+        "total_ms": 8719,
+        "launch_ms": 1005,
+        "prewarm_ms": 1958,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 4,
+          "target_ms": 50,
+          "page_connect_ms": 2,
+          "enable_ms": 43,
+          "metrics_ms": 1,
+          "paint_wait_ms": 1843,
+          "close_target_ms": 2,
+          "dispose_context_ms": 9
+        },
+        "act_ms": 2278,
+        "act_parts": {
+          "setup_ms": 1007,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 378,
+          "load_wait_ms": 611,
+          "tracker_ms": 4,
+          "input_state_ms": 0,
+          "moves_ms": 200,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 1069,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 21,
+        "close_ms": 3275,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 11.9,
+          "busy_cores": 1.9,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25062468
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12639843
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4852562
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 994109
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 3,
+        "total_ms": 5988,
+        "launch_ms": 2285,
+        "prewarm_ms": 1978,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 5,
+          "target_ms": 59,
+          "page_connect_ms": 2,
+          "enable_ms": 31,
+          "metrics_ms": 1,
+          "paint_wait_ms": 1863,
+          "close_target_ms": 2,
+          "dispose_context_ms": 13
+        },
+        "act_ms": 1174,
+        "act_parts": {
+          "setup_ms": 770,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 523,
+          "load_wait_ms": 236,
+          "tracker_ms": 5,
+          "input_state_ms": 0,
+          "moves_ms": 198,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 205,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 18,
+        "close_ms": 349,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 10.6,
+          "busy_cores": 1.7,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25067515
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12641968
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4852671
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 994796
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 4,
+        "total_ms": 5531,
+        "launch_ms": 1343,
+        "prewarm_ms": 2208,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 4,
+          "target_ms": 61,
+          "page_connect_ms": 2,
+          "enable_ms": 35,
+          "metrics_ms": 3,
+          "paint_wait_ms": 2090,
+          "close_target_ms": 0,
+          "dispose_context_ms": 9
+        },
+        "act_ms": 1274,
+        "act_parts": {
+          "setup_ms": 301,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 271,
+          "load_wait_ms": 26,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 196,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 775,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 1
+        },
+        "capture_ms": 23,
+        "close_ms": 500,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 10.6,
+          "busy_cores": 1.7,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25071234
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12643468
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4852734
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 995062
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 5,
+        "total_ms": 4558,
+        "launch_ms": 755,
+        "prewarm_ms": 1965,
+        "prewarm_parts": {
+          "connect_ms": 1,
+          "context_ms": 5,
+          "target_ms": 66,
+          "page_connect_ms": 3,
+          "enable_ms": 31,
+          "metrics_ms": 1,
+          "paint_wait_ms": 1837,
+          "close_target_ms": 4,
+          "dispose_context_ms": 12
+        },
+        "act_ms": 1210,
+        "act_parts": {
+          "setup_ms": 808,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 774,
+          "load_wait_ms": 31,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 197,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 203,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 20,
+        "close_ms": 425,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 8.3,
+          "busy_cores": 1.3,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25074640
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12644812
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4852828
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 995375
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 6,
+        "total_ms": 5642,
+        "launch_ms": 747,
+        "prewarm_ms": 3135,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 4,
+          "target_ms": 57,
+          "page_connect_ms": 1,
+          "enable_ms": 30,
+          "metrics_ms": 1,
+          "paint_wait_ms": 3008,
+          "close_target_ms": 1,
+          "dispose_context_ms": 27
+        },
+        "act_ms": 1051,
+        "act_parts": {
+          "setup_ms": 51,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 15,
+          "load_wait_ms": 31,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 196,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 803,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 16,
+        "close_ms": 510,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 10.4,
+          "busy_cores": 1.7,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25077562
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12645843
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4852875
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 995734
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 7,
+        "total_ms": 4942,
+        "launch_ms": 858,
+        "prewarm_ms": 2481,
+        "prewarm_parts": {
+          "connect_ms": 1,
+          "context_ms": 4,
+          "target_ms": 58,
+          "page_connect_ms": 6,
+          "enable_ms": 30,
+          "metrics_ms": 1,
+          "paint_wait_ms": 2364,
+          "close_target_ms": 1,
+          "dispose_context_ms": 12
+        },
+        "act_ms": 845,
+        "act_parts": {
+          "setup_ms": 446,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 71,
+          "load_wait_ms": 370,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 193,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 204,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 18,
+        "close_ms": 557,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 8.8,
+          "busy_cores": 1.4,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25081281
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12647656
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4852968
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 996031
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 8,
+        "total_ms": 5975,
+        "launch_ms": 1509,
+        "prewarm_ms": 2503,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 4,
+          "target_ms": 58,
+          "page_connect_ms": 2,
+          "enable_ms": 30,
+          "metrics_ms": 1,
+          "paint_wait_ms": 2374,
+          "close_target_ms": 2,
+          "dispose_context_ms": 28
+        },
+        "act_ms": 957,
+        "act_parts": {
+          "setup_ms": 541,
+          "enable_ms": 0,
+          "metrics_ms": 2,
+          "navigate_ms": 410,
+          "load_wait_ms": 125,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 208,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 207,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 21,
+        "close_ms": 803,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 12.5,
+          "busy_cores": 2,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25084484
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12649171
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4853015
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 996328
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 9,
+        "total_ms": 5116,
+        "launch_ms": 641,
+        "prewarm_ms": 2107,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 4,
+          "target_ms": 55,
+          "page_connect_ms": 7,
+          "enable_ms": 31,
+          "metrics_ms": 1,
+          "paint_wait_ms": 1992,
+          "close_target_ms": 2,
+          "dispose_context_ms": 12
+        },
+        "act_ms": 1728,
+        "act_parts": {
+          "setup_ms": 1167,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 424,
+          "load_wait_ms": 738,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 192,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 367,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 20,
+        "close_ms": 437,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 6.9,
+          "busy_cores": 1.1,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25088218
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12650625
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4853062
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 996812
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      },
+      {
+        "run": 10,
+        "total_ms": 6026,
+        "launch_ms": 790,
+        "prewarm_ms": 3107,
+        "prewarm_parts": {
+          "connect_ms": 0,
+          "context_ms": 4,
+          "target_ms": 55,
+          "page_connect_ms": 2,
+          "enable_ms": 31,
+          "metrics_ms": 1,
+          "paint_wait_ms": 2995,
+          "close_target_ms": 2,
+          "dispose_context_ms": 13
+        },
+        "act_ms": 1121,
+        "act_parts": {
+          "setup_ms": 386,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 189,
+          "load_wait_ms": 185,
+          "tracker_ms": 6,
+          "input_state_ms": 0,
+          "moves_ms": 199,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 534,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        },
+        "capture_ms": 22,
+        "close_ms": 803,
+        "all_held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "frames": 12,
+        "halos": 12,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "load": {
+          "logical_cores": 16,
+          "sample_ms": 150,
+          "busy_percent": 8.3,
+          "busy_cores": 1.3,
+          "top_processes": [
+            {
+              "pid": 5900,
+              "name": "Freebuff.exe",
+              "cpu_ms": 25091500
+            },
+            {
+              "pid": 14500,
+              "name": "Freebuff.exe",
+              "cpu_ms": 12652343
+            },
+            {
+              "pid": 15340,
+              "name": "DiscordCanary.exe",
+              "cpu_ms": 4853125
+            },
+            {
+              "pid": 14820,
+              "name": "bun-baseline.exe",
+              "cpu_ms": 997171
+            },
+            {
+              "pid": 18992,
+              "name": "dllhost.exe",
+              "cpu_ms": 908437
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "experiments": {
+    "baseline_first_three": {
+      "count": 3,
+      "total_median_ms": 5988,
+      "launch_median_ms": 1005,
+      "prewarm_median_ms": 1978,
+      "act_median_ms": 1397,
+      "act_min_ms": 1174,
+      "act_max_ms": 2278,
+      "capture_median_ms": 21,
+      "close_median_ms": 549,
+      "frame_wait_median_ms": 572,
+      "act_under_3000_count": 3,
+      "all_held_count": 3,
+      "fresh_true_count": 3,
+      "profile_removed_count": 3,
+      "process_tree_ended_count": 3,
+      "windows_visible_max": 0,
+      "frames_received_min": 12,
+      "halos_min": 12,
+      "busy_percent_median": 10.6,
+      "busy_cores_median": 1.7,
+      "busy_cores_min": 1.6,
+      "busy_cores_max": 1.9,
+      "logical_cores": 16,
+      "prewarm_parts_median_ms": {
+        "connect_ms": 0,
+        "context_ms": 5,
+        "target_ms": 57,
+        "page_connect_ms": 2,
+        "enable_ms": 32,
+        "metrics_ms": 1,
+        "paint_wait_ms": 1863,
+        "close_target_ms": 2,
+        "dispose_context_ms": 13
+      },
+      "act_parts_median_ms": {
+        "setup_ms": 770,
+        "enable_ms": 0,
+        "metrics_ms": 1,
+        "navigate_ms": 378,
+        "load_wait_ms": 428,
+        "tracker_ms": 4,
+        "input_state_ms": 0,
+        "moves_ms": 198,
+        "start_screencast_ms": 0,
+        "frame_wait_ms": 572,
+        "stop_screencast_ms": 0,
+        "final_snapshot_ms": 0
+      }
+    },
+    "trials": {
+      "overlap_startup_page": {
+        "count": 3,
+        "total_median_ms": 4741,
+        "launch_median_ms": 707,
+        "prewarm_median_ms": 1125,
+        "act_median_ms": 2028,
+        "act_min_ms": 1855,
+        "act_max_ms": 2071,
+        "capture_median_ms": 24,
+        "close_median_ms": 728,
+        "frame_wait_median_ms": 746,
+        "act_under_3000_count": 3,
+        "all_held_count": 3,
+        "fresh_true_count": 3,
+        "profile_removed_count": 3,
+        "process_tree_ended_count": 3,
+        "windows_visible_max": 0,
+        "frames_received_min": 12,
+        "halos_min": 12,
+        "busy_percent_median": 8.8,
+        "busy_cores_median": 1.4,
+        "busy_cores_min": 1,
+        "busy_cores_max": 2.8,
+        "logical_cores": 16,
+        "prewarm_parts_median_ms": {
+          "connect_ms": 2,
+          "context_ms": 5,
+          "target_ms": 67,
+          "page_connect_ms": 1,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "paint_wait_ms": 1050,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_parts_median_ms": {
+          "setup_ms": 1127,
+          "enable_ms": 2,
+          "metrics_ms": 4,
+          "navigate_ms": 322,
+          "load_wait_ms": 622,
+          "tracker_ms": 4,
+          "input_state_ms": 0,
+          "moves_ms": 196,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 746,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        }
+      },
+      "reuse_with_startup_page": {
+        "count": 3,
+        "total_median_ms": 4516,
+        "launch_median_ms": 634,
+        "prewarm_median_ms": 2429,
+        "act_median_ms": 755,
+        "act_min_ms": 658,
+        "act_max_ms": 1217,
+        "capture_median_ms": 18,
+        "close_median_ms": 375,
+        "frame_wait_median_ms": 554,
+        "act_under_3000_count": 3,
+        "all_held_count": 3,
+        "fresh_true_count": 3,
+        "profile_removed_count": 3,
+        "process_tree_ended_count": 3,
+        "windows_visible_max": 0,
+        "frames_received_min": 12,
+        "halos_min": 12,
+        "busy_percent_median": 4.2,
+        "busy_cores_median": 0.7,
+        "busy_cores_min": 0.6,
+        "busy_cores_max": 1.2,
+        "logical_cores": 16,
+        "prewarm_parts_median_ms": {
+          "connect_ms": 1,
+          "context_ms": 4,
+          "target_ms": 59,
+          "page_connect_ms": 3,
+          "enable_ms": 31,
+          "metrics_ms": 4,
+          "probe_ms": 1,
+          "navigate_ms": 335,
+          "paint_wait_ms": 396,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_parts_median_ms": {
+          "setup_ms": 2,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 197,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 554,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        }
+      },
+      "single_fresh_context": {
+        "count": 3,
+        "total_median_ms": 4459,
+        "launch_median_ms": 545,
+        "prewarm_median_ms": 1667,
+        "act_median_ms": 1627,
+        "act_min_ms": 1569,
+        "act_max_ms": 1740,
+        "capture_median_ms": 20,
+        "close_median_ms": 361,
+        "frame_wait_median_ms": 1374,
+        "act_under_3000_count": 3,
+        "all_held_count": 3,
+        "fresh_true_count": 3,
+        "profile_removed_count": 3,
+        "process_tree_ended_count": 3,
+        "windows_visible_max": 0,
+        "frames_received_min": 12,
+        "halos_min": 12,
+        "busy_percent_median": 10.4,
+        "busy_cores_median": 1.7,
+        "busy_cores_min": 1.1,
+        "busy_cores_max": 2.8,
+        "logical_cores": 16,
+        "prewarm_parts_median_ms": {
+          "connect_ms": 0,
+          "context_ms": 4,
+          "target_ms": 53,
+          "page_connect_ms": 2,
+          "enable_ms": 28,
+          "metrics_ms": 4,
+          "probe_ms": 1,
+          "navigate_ms": 217,
+          "paint_wait_ms": 1233,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_parts_median_ms": {
+          "setup_ms": 5,
+          "enable_ms": 3,
+          "metrics_ms": 0,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 194,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 1374,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        }
+      },
+      "default_blank_target": {
+        "count": 3,
+        "total_median_ms": 3863,
+        "launch_median_ms": 862,
+        "prewarm_median_ms": 1553,
+        "act_median_ms": 792,
+        "act_min_ms": 600,
+        "act_max_ms": 1417,
+        "capture_median_ms": 17,
+        "close_median_ms": 581,
+        "frame_wait_median_ms": 583,
+        "act_under_3000_count": 3,
+        "all_held_count": 3,
+        "fresh_true_count": 3,
+        "profile_removed_count": 3,
+        "process_tree_ended_count": 3,
+        "windows_visible_max": 0,
+        "frames_received_min": 12,
+        "halos_min": 12,
+        "busy_percent_median": 12.5,
+        "busy_cores_median": 2,
+        "busy_cores_min": 1.6,
+        "busy_cores_max": 2.6,
+        "logical_cores": 16,
+        "prewarm_parts_median_ms": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 0,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 0,
+          "navigate_ms": 323,
+          "paint_wait_ms": 976,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_parts_median_ms": {
+          "setup_ms": 10,
+          "enable_ms": 1,
+          "metrics_ms": 1,
+          "navigate_ms": 0,
+          "load_wait_ms": 5,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 198,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 583,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        }
+      },
+      "rejected_bring_to_front": {
+        "count": 3,
+        "total_median_ms": 4354,
+        "launch_median_ms": 595,
+        "prewarm_median_ms": 1676,
+        "act_median_ms": 1257,
+        "act_min_ms": 1018,
+        "act_max_ms": 1798,
+        "capture_median_ms": 28,
+        "close_median_ms": 518,
+        "frame_wait_median_ms": 1057,
+        "act_under_3000_count": 3,
+        "all_held_count": 3,
+        "fresh_true_count": 3,
+        "profile_removed_count": 3,
+        "process_tree_ended_count": 3,
+        "windows_visible_max": 0,
+        "frames_received_min": 12,
+        "halos_min": 12,
+        "busy_percent_median": 6.9,
+        "busy_cores_median": 1.1,
+        "busy_cores_min": 1,
+        "busy_cores_max": 2.1,
+        "logical_cores": 16,
+        "prewarm_parts_median_ms": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 0,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 0,
+          "navigate_ms": 752,
+          "paint_wait_ms": 1182,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_parts_median_ms": {
+          "setup_ms": 5,
+          "enable_ms": 2,
+          "metrics_ms": 1,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 194,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 1057,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        }
+      },
+      "rejected_metrics_in_prewarm": {
+        "count": 3,
+        "total_median_ms": 4627,
+        "launch_median_ms": 665,
+        "prewarm_median_ms": 2273,
+        "act_median_ms": 921,
+        "act_min_ms": 853,
+        "act_max_ms": 1297,
+        "capture_median_ms": 20,
+        "close_median_ms": 469,
+        "frame_wait_median_ms": 726,
+        "act_under_3000_count": 3,
+        "all_held_count": 3,
+        "fresh_true_count": 3,
+        "profile_removed_count": 3,
+        "process_tree_ended_count": 3,
+        "windows_visible_max": 0,
+        "frames_received_min": 12,
+        "halos_min": 12,
+        "busy_percent_median": 10,
+        "busy_cores_median": 1.6,
+        "busy_cores_min": 1.1,
+        "busy_cores_max": 1.7,
+        "logical_cores": 16,
+        "prewarm_parts_median_ms": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 0,
+          "enable_ms": 0,
+          "metrics_ms": 1,
+          "probe_ms": 0,
+          "navigate_ms": 374,
+          "paint_wait_ms": 1958,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_parts_median_ms": {
+          "setup_ms": 4,
+          "enable_ms": 2,
+          "metrics_ms": 1,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 192,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 726,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        }
+      },
+      "rejected_enable_in_prewarm": {
+        "count": 3,
+        "total_median_ms": 4138,
+        "launch_median_ms": 706,
+        "prewarm_median_ms": 1739,
+        "act_median_ms": 1102,
+        "act_min_ms": 893,
+        "act_max_ms": 1294,
+        "capture_median_ms": 24,
+        "close_median_ms": 392,
+        "frame_wait_median_ms": 881,
+        "act_under_3000_count": 3,
+        "all_held_count": 3,
+        "fresh_true_count": 3,
+        "profile_removed_count": 3,
+        "process_tree_ended_count": 3,
+        "windows_visible_max": 0,
+        "frames_received_min": 12,
+        "halos_min": 12,
+        "busy_percent_median": 6.9,
+        "busy_cores_median": 1.1,
+        "busy_cores_min": 1,
+        "busy_cores_max": 1.1,
+        "logical_cores": 16,
+        "prewarm_parts_median_ms": {
+          "connect_ms": 0,
+          "context_ms": 0,
+          "target_ms": 0,
+          "page_connect_ms": 0,
+          "enable_ms": 0,
+          "metrics_ms": 0,
+          "probe_ms": 0,
+          "navigate_ms": 450,
+          "paint_wait_ms": 1404,
+          "close_target_ms": 0,
+          "dispose_context_ms": 0
+        },
+        "act_parts_median_ms": {
+          "setup_ms": 6,
+          "enable_ms": 0,
+          "metrics_ms": 4,
+          "navigate_ms": 0,
+          "load_wait_ms": 0,
+          "tracker_ms": 0,
+          "input_state_ms": 0,
+          "moves_ms": 199,
+          "start_screencast_ms": 0,
+          "frame_wait_ms": 881,
+          "stop_screencast_ms": 0,
+          "final_snapshot_ms": 0
+        }
+      }
+    }
+  },
+  "changes": [
+    {
+      "step": 1,
+      "name": "split the prewarm",
+      "detail": "The receipt now records prewarm_parts inside prewarm_ms and outside act_ms.",
+      "numbers": {
+        "baseline_prewarm_median_ms": 2344.5,
+        "baseline_paint_wait_median_ms": 2227,
+        "baseline_other_parts_median_ms": 117.5,
+        "result": "First paint is 2227 ms of the 2344.5 ms split baseline prewarm, about 95 percent. The full load event is not waited."
+      }
+    },
+    {
+      "step": 2,
+      "name": "first paint only rather than full load",
+      "detail": "The code already waited only window.__cua.painted, which the fixture sets on first paint.",
+      "numbers": {
+        "behaviour_change": false,
+        "gain_ms": 0,
+        "note": "The split proves first paint is the cost; no extra change was needed."
+      }
+    },
+    {
+      "step": 3,
+      "name": "overlap fixture load with browser start",
+      "detail": "The browser started at the fixture URL; a fresh blank context was created for the measured act.",
+      "numbers": {
+        "trial": {
+          "count": 3,
+          "total_median_ms": 4741,
+          "launch_median_ms": 707,
+          "prewarm_median_ms": 1125,
+          "act_median_ms": 2028,
+          "act_min_ms": 1855,
+          "act_max_ms": 2071,
+          "capture_median_ms": 24,
+          "close_median_ms": 728,
+          "frame_wait_median_ms": 746,
+          "act_under_3000_count": 3,
+          "all_held_count": 3,
+          "fresh_true_count": 3,
+          "profile_removed_count": 3,
+          "process_tree_ended_count": 3,
+          "windows_visible_max": 0,
+          "frames_received_min": 12,
+          "halos_min": 12,
+          "busy_percent_median": 8.8,
+          "busy_cores_median": 1.4,
+          "busy_cores_min": 1,
+          "busy_cores_max": 2.8,
+          "logical_cores": 16,
+          "prewarm_parts_median_ms": {
+            "connect_ms": 2,
+            "context_ms": 5,
+            "target_ms": 67,
+            "page_connect_ms": 1,
+            "enable_ms": 0,
+            "metrics_ms": 0,
+            "paint_wait_ms": 1050,
+            "close_target_ms": 0,
+            "dispose_context_ms": 0
+          },
+          "act_parts_median_ms": {
+            "setup_ms": 1127,
+            "enable_ms": 2,
+            "metrics_ms": 4,
+            "navigate_ms": 322,
+            "load_wait_ms": 622,
+            "tracker_ms": 4,
+            "input_state_ms": 0,
+            "moves_ms": 196,
+            "start_screencast_ms": 0,
+            "frame_wait_ms": 746,
+            "stop_screencast_ms": 0,
+            "final_snapshot_ms": 0
+          }
+        },
+        "baseline_first_three_total_median_ms": 5988,
+        "baseline_first_three_prewarm_median_ms": 1978,
+        "gain_vs_first_three_baseline_total_ms": 1247
+      }
+    },
+    {
+      "step": 4,
+      "name": "reuse the warmed context with the startup page",
+      "detail": "The fresh context is probed empty, navigated to the fixture first paint, and kept for the measured act.",
+      "numbers": {
+        "trial": {
+          "count": 3,
+          "total_median_ms": 4516,
+          "launch_median_ms": 634,
+          "prewarm_median_ms": 2429,
+          "act_median_ms": 755,
+          "act_min_ms": 658,
+          "act_max_ms": 1217,
+          "capture_median_ms": 18,
+          "close_median_ms": 375,
+          "frame_wait_median_ms": 554,
+          "act_under_3000_count": 3,
+          "all_held_count": 3,
+          "fresh_true_count": 3,
+          "profile_removed_count": 3,
+          "process_tree_ended_count": 3,
+          "windows_visible_max": 0,
+          "frames_received_min": 12,
+          "halos_min": 12,
+          "busy_percent_median": 4.2,
+          "busy_cores_median": 0.7,
+          "busy_cores_min": 0.6,
+          "busy_cores_max": 1.2,
+          "logical_cores": 16,
+          "prewarm_parts_median_ms": {
+            "connect_ms": 1,
+            "context_ms": 4,
+            "target_ms": 59,
+            "page_connect_ms": 3,
+            "enable_ms": 31,
+            "metrics_ms": 4,
+            "probe_ms": 1,
+            "navigate_ms": 335,
+            "paint_wait_ms": 396,
+            "close_target_ms": 0,
+            "dispose_context_ms": 0
+          },
+          "act_parts_median_ms": {
+            "setup_ms": 2,
+            "enable_ms": 0,
+            "metrics_ms": 1,
+            "navigate_ms": 0,
+            "load_wait_ms": 0,
+            "tracker_ms": 0,
+            "input_state_ms": 0,
+            "moves_ms": 197,
+            "start_screencast_ms": 0,
+            "frame_wait_ms": 554,
+            "stop_screencast_ms": 0,
+            "final_snapshot_ms": 0
+          }
+        },
+        "gain_vs_overlap_trial_total_ms": 225
+      }
+    },
+    {
+      "step": 5,
+      "name": "remove the redundant startup page",
+      "detail": "One fresh context does the prewarm and the measured act.",
+      "numbers": {
+        "trial": {
+          "count": 3,
+          "total_median_ms": 4459,
+          "launch_median_ms": 545,
+          "prewarm_median_ms": 1667,
+          "act_median_ms": 1627,
+          "act_min_ms": 1569,
+          "act_max_ms": 1740,
+          "capture_median_ms": 20,
+          "close_median_ms": 361,
+          "frame_wait_median_ms": 1374,
+          "act_under_3000_count": 3,
+          "all_held_count": 3,
+          "fresh_true_count": 3,
+          "profile_removed_count": 3,
+          "process_tree_ended_count": 3,
+          "windows_visible_max": 0,
+          "frames_received_min": 12,
+          "halos_min": 12,
+          "busy_percent_median": 10.4,
+          "busy_cores_median": 1.7,
+          "busy_cores_min": 1.1,
+          "busy_cores_max": 2.8,
+          "logical_cores": 16,
+          "prewarm_parts_median_ms": {
+            "connect_ms": 0,
+            "context_ms": 4,
+            "target_ms": 53,
+            "page_connect_ms": 2,
+            "enable_ms": 28,
+            "metrics_ms": 4,
+            "probe_ms": 1,
+            "navigate_ms": 217,
+            "paint_wait_ms": 1233,
+            "close_target_ms": 0,
+            "dispose_context_ms": 0
+          },
+          "act_parts_median_ms": {
+            "setup_ms": 5,
+            "enable_ms": 3,
+            "metrics_ms": 0,
+            "navigate_ms": 0,
+            "load_wait_ms": 0,
+            "tracker_ms": 0,
+            "input_state_ms": 0,
+            "moves_ms": 194,
+            "start_screencast_ms": 0,
+            "frame_wait_ms": 1374,
+            "stop_screencast_ms": 0,
+            "final_snapshot_ms": 0
+          }
+        },
+        "gain_vs_reuse_trial_total_ms": 57
+      }
+    },
+    {
+      "step": 6,
+      "name": "use the fresh default blank target",
+      "detail": "The route probes the fresh browser's own about:blank target, loads the fixture to first paint, and keeps that target for the measured act.",
+      "numbers": {
+        "trial": {
+          "count": 3,
+          "total_median_ms": 3863,
+          "launch_median_ms": 862,
+          "prewarm_median_ms": 1553,
+          "act_median_ms": 792,
+          "act_min_ms": 600,
+          "act_max_ms": 1417,
+          "capture_median_ms": 17,
+          "close_median_ms": 581,
+          "frame_wait_median_ms": 583,
+          "act_under_3000_count": 3,
+          "all_held_count": 3,
+          "fresh_true_count": 3,
+          "profile_removed_count": 3,
+          "process_tree_ended_count": 3,
+          "windows_visible_max": 0,
+          "frames_received_min": 12,
+          "halos_min": 12,
+          "busy_percent_median": 12.5,
+          "busy_cores_median": 2,
+          "busy_cores_min": 1.6,
+          "busy_cores_max": 2.6,
+          "logical_cores": 16,
+          "prewarm_parts_median_ms": {
+            "connect_ms": 0,
+            "context_ms": 0,
+            "target_ms": 0,
+            "page_connect_ms": 0,
+            "enable_ms": 0,
+            "metrics_ms": 0,
+            "probe_ms": 0,
+            "navigate_ms": 323,
+            "paint_wait_ms": 976,
+            "close_target_ms": 0,
+            "dispose_context_ms": 0
+          },
+          "act_parts_median_ms": {
+            "setup_ms": 10,
+            "enable_ms": 1,
+            "metrics_ms": 1,
+            "navigate_ms": 0,
+            "load_wait_ms": 5,
+            "tracker_ms": 0,
+            "input_state_ms": 0,
+            "moves_ms": 198,
+            "start_screencast_ms": 0,
+            "frame_wait_ms": 583,
+            "stop_screencast_ms": 0,
+            "final_snapshot_ms": 0
+          }
+        },
+        "gain_vs_single_context_trial_total_ms": 596
+      }
+    },
+    {
+      "step": 7,
+      "name": "rejected: bring the reused target to the front",
+      "detail": "Page.bringToFront did not lower frame wait.",
+      "numbers": {
+        "trial": {
+          "count": 3,
+          "total_median_ms": 4354,
+          "launch_median_ms": 595,
+          "prewarm_median_ms": 1676,
+          "act_median_ms": 1257,
+          "act_min_ms": 1018,
+          "act_max_ms": 1798,
+          "capture_median_ms": 28,
+          "close_median_ms": 518,
+          "frame_wait_median_ms": 1057,
+          "act_under_3000_count": 3,
+          "all_held_count": 3,
+          "fresh_true_count": 3,
+          "profile_removed_count": 3,
+          "process_tree_ended_count": 3,
+          "windows_visible_max": 0,
+          "frames_received_min": 12,
+          "halos_min": 12,
+          "busy_percent_median": 6.9,
+          "busy_cores_median": 1.1,
+          "busy_cores_min": 1,
+          "busy_cores_max": 2.1,
+          "logical_cores": 16,
+          "prewarm_parts_median_ms": {
+            "connect_ms": 0,
+            "context_ms": 0,
+            "target_ms": 0,
+            "page_connect_ms": 0,
+            "enable_ms": 0,
+            "metrics_ms": 0,
+            "probe_ms": 0,
+            "navigate_ms": 752,
+            "paint_wait_ms": 1182,
+            "close_target_ms": 0,
+            "dispose_context_ms": 0
+          },
+          "act_parts_median_ms": {
+            "setup_ms": 5,
+            "enable_ms": 2,
+            "metrics_ms": 1,
+            "navigate_ms": 0,
+            "load_wait_ms": 0,
+            "tracker_ms": 0,
+            "input_state_ms": 0,
+            "moves_ms": 194,
+            "start_screencast_ms": 0,
+            "frame_wait_ms": 1057,
+            "stop_screencast_ms": 0,
+            "final_snapshot_ms": 0
+          }
+        },
+        "kept": false
+      }
+    },
+    {
+      "step": 8,
+      "name": "rejected: set the viewport before prewarm paint",
+      "detail": "Setting the viewport in prewarm raised prewarm and total time.",
+      "numbers": {
+        "trial": {
+          "count": 3,
+          "total_median_ms": 4627,
+          "launch_median_ms": 665,
+          "prewarm_median_ms": 2273,
+          "act_median_ms": 921,
+          "act_min_ms": 853,
+          "act_max_ms": 1297,
+          "capture_median_ms": 20,
+          "close_median_ms": 469,
+          "frame_wait_median_ms": 726,
+          "act_under_3000_count": 3,
+          "all_held_count": 3,
+          "fresh_true_count": 3,
+          "profile_removed_count": 3,
+          "process_tree_ended_count": 3,
+          "windows_visible_max": 0,
+          "frames_received_min": 12,
+          "halos_min": 12,
+          "busy_percent_median": 10,
+          "busy_cores_median": 1.6,
+          "busy_cores_min": 1.1,
+          "busy_cores_max": 1.7,
+          "logical_cores": 16,
+          "prewarm_parts_median_ms": {
+            "connect_ms": 0,
+            "context_ms": 0,
+            "target_ms": 0,
+            "page_connect_ms": 0,
+            "enable_ms": 0,
+            "metrics_ms": 1,
+            "probe_ms": 0,
+            "navigate_ms": 374,
+            "paint_wait_ms": 1958,
+            "close_target_ms": 0,
+            "dispose_context_ms": 0
+          },
+          "act_parts_median_ms": {
+            "setup_ms": 4,
+            "enable_ms": 2,
+            "metrics_ms": 1,
+            "navigate_ms": 0,
+            "load_wait_ms": 0,
+            "tracker_ms": 0,
+            "input_state_ms": 0,
+            "moves_ms": 192,
+            "start_screencast_ms": 0,
+            "frame_wait_ms": 726,
+            "stop_screencast_ms": 0,
+            "final_snapshot_ms": 0
+          }
+        },
+        "kept": false
+      }
+    },
+    {
+      "step": 9,
+      "name": "rejected: enable Page and Runtime before prewarm navigation",
+      "detail": "Enabling before navigation did not lower frame wait and added work.",
+      "numbers": {
+        "trial": {
+          "count": 3,
+          "total_median_ms": 4138,
+          "launch_median_ms": 706,
+          "prewarm_median_ms": 1739,
+          "act_median_ms": 1102,
+          "act_min_ms": 893,
+          "act_max_ms": 1294,
+          "capture_median_ms": 24,
+          "close_median_ms": 392,
+          "frame_wait_median_ms": 881,
+          "act_under_3000_count": 3,
+          "all_held_count": 3,
+          "fresh_true_count": 3,
+          "profile_removed_count": 3,
+          "process_tree_ended_count": 3,
+          "windows_visible_max": 0,
+          "frames_received_min": 12,
+          "halos_min": 12,
+          "busy_percent_median": 6.9,
+          "busy_cores_median": 1.1,
+          "busy_cores_min": 1,
+          "busy_cores_max": 1.1,
+          "logical_cores": 16,
+          "prewarm_parts_median_ms": {
+            "connect_ms": 0,
+            "context_ms": 0,
+            "target_ms": 0,
+            "page_connect_ms": 0,
+            "enable_ms": 0,
+            "metrics_ms": 0,
+            "probe_ms": 0,
+            "navigate_ms": 450,
+            "paint_wait_ms": 1404,
+            "close_target_ms": 0,
+            "dispose_context_ms": 0
+          },
+          "act_parts_median_ms": {
+            "setup_ms": 6,
+            "enable_ms": 0,
+            "metrics_ms": 4,
+            "navigate_ms": 0,
+            "load_wait_ms": 0,
+            "tracker_ms": 0,
+            "input_state_ms": 0,
+            "moves_ms": 199,
+            "start_screencast_ms": 0,
+            "frame_wait_ms": 881,
+            "stop_screencast_ms": 0,
+            "final_snapshot_ms": 0
+          }
+        },
+        "kept": false
+      }
+    }
+  ],
+  "checks": {
+    "gater_selftest": {
+      "held": true,
+      "count": "115/115 held",
+      "evidence": "probes/T-BUFFY-0045/evidence/cert2-gater-selftest-final.txt"
+    },
+    "warm_regression": {
+      "run_1": {
+        "held": true,
+        "fresh_context": true,
+        "browser_reused": false,
+        "act_ms": 1399,
+        "total_ms": 4416
+      },
+      "run_2": {
+        "held": true,
+        "fresh_context": true,
+        "browser_reused": true,
+        "act_ms": 448,
+        "total_ms": 1031
+      }
+    },
+    "missing_page": {
+      "held": false,
+      "refusal": "page-act-failed",
+      "returned_before_browser": true
+    },
+    "warm_cleanup": {
+      "held": true,
+      "browser_ended": true,
+      "profile_removed": true
+    }
+  },
+  "outbox": {
+    "tunnel": "down: no orchestration-devkit/outbox-address.txt",
+    "waiting_rows": 66,
+    "rows": [
+      {
+        "row_id": "r-certified-prewarm-20261228",
+        "actor": "Wick",
+        "state": "pending",
+        "text": "I am Wick. I did certified page_act prewarm check: 10 of 10 act under 3000 ms, median act 1270.5 ms, baseline 6 of 10; quiet machine load 0.7 to 3.5 busy cores of 16; total median 4529.5 ms and prewarm 2028.5 ms. Row r-certified-prewarm-20261228 at 2026-12-28T19:05:19Z."
+      },
+      {
+        "row_id": "r-prewarm-cost-20261228",
+        "actor": "Wick",
+        "state": "pending",
+        "text": "I am Wick. I did cold prewarm cost check: median total 4295.5 ms, 93 ms below 4388.5 baseline; act median 1226.5 ms, 10 of 10 under 3000 ms; prewarm median 1819.5 ms. Row r-prewarm-cost-20261228 at 2026-12-28T19:46:17Z."
+      }
+    ]
+  },
+  "raw_evidence": {
+    "split_baseline": "reports/prewarm-cost/baseline/",
+    "trials": "reports/prewarm-cost/overlap-trial/, reuse-trial/, single-context-trial/, default-target-trial/, front-trial/, metrics-trial/, enable-trial/",
+    "final_ten": "reports/prewarm-cost/final/",
+    "checks": "reports/prewarm-cost/checks/"
+  }
+}
