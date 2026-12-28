@@ -1,0 +1,844 @@
+{
+  "piece": "page_act first-paint floor",
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "contract": {
+    "revision": "1.2",
+    "digest": "blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81"
+  },
+  "author": {
+    "name": "Wick",
+    "pronouns": "she and her",
+    "email": "wick@family"
+  },
+  "browser": {
+    "name": "Microsoft Edge",
+    "version": "159.0.4402.78",
+    "logical_cores": 16
+  },
+  "question": "Why is the cold prewarm paint_wait median 1423.5 ms on the prior ten runs, and does a supported mode or compositor setting lower it?",
+  "outcome": {
+    "plain_sentence": "No. With no new setting kept, this fresh ten-run median total is 4484.5 ms, 189.0 ms more than the 4295.5 ms result and 96.0 ms more than the 4388.5 ms baseline, so a person does not wait less in this sample.",
+    "kept_change": false,
+    "floor_finding": "Paint wait remains the browser's own cost on this machine in this sample. Across the ten fresh runs on the unchanged route it ranged 875 to 2116 ms with median 1229 ms. No mode or compositor setting I could reach lowered its median below the fresh current-headless median of 892 ms.",
+    "prior_paint_wait_median_ms": 1423.5,
+    "current_paint_wait_median_ms": 892,
+    "ten_fresh_paint_wait_median_ms": 1229
+  },
+  "mode_rows": [
+    {
+      "mode": "current headless (--headless=new)",
+      "command_mode": "--headless=new",
+      "supported": true,
+      "measured": true,
+      "note": "The current route already uses --headless=new. The requested --headless=new row is the same mode, so no duplicate runs exist.",
+      "paint_wait_median_ms": 892,
+      "total_median_ms": 4533,
+      "prewarm_median_ms": 1601,
+      "act_median_ms": 1669,
+      "all_held": true,
+      "runs": [
+        {
+          "run": 1,
+          "elapsed_ms": 4872,
+          "prewarm_ms": 1541,
+          "paint_wait_ms": 881,
+          "navigate_ms": 658,
+          "act_ms": 1970,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 13,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 0.7,
+            "busy_percent": 4.4,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26043078
+          }
+        },
+        {
+          "run": 2,
+          "elapsed_ms": 4533,
+          "prewarm_ms": 2441,
+          "paint_wait_ms": 892,
+          "navigate_ms": 1547,
+          "act_ms": 817,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 12,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 2.7,
+            "busy_percent": 16.9,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26046296
+          }
+        },
+        {
+          "run": 3,
+          "elapsed_ms": 4506,
+          "prewarm_ms": 1601,
+          "paint_wait_ms": 1111,
+          "navigate_ms": 488,
+          "act_ms": 1669,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 12,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 1.5,
+            "busy_percent": 9.4,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26049031
+          }
+        }
+      ]
+    },
+    {
+      "mode": "headed but offscreen",
+      "command_mode": "headed",
+      "supported": false,
+      "measured": false,
+      "paint_wait_median_ms": null,
+      "refusal": "window-refused before launch",
+      "note": "The certified route has no headed-offscreen mode. page::headless_only refuses headed, on_screen and click_lock before any process starts. launch_args_for always adds --headless=new and has no window-position argument. Measuring it would require weakening the window check, so I did not weaken it.",
+      "evidence": {
+        "docs": "projects/cua_clientside_control/docs/PAGE-ACT.md section Headless only",
+        "selftest_summary": "115/115 held",
+        "selftest_headed_row": "held      a-headed-plan-is-refused-before-launch     Err(WindowRefused { detail: \"headed requested; every run is headless and no visible window may exist\" })"
+      },
+      "runs": []
+    }
+  ],
+  "setting_rows": [
+    {
+      "setting": "--disable-frame-rate-limit",
+      "kind": "frame-rate limit switch",
+      "mode": "--headless=new",
+      "measured": true,
+      "kept": false,
+      "reason": "Paint wait median rose from 892 ms to 1697 ms, so the trial was reverted.",
+      "paint_wait_median_ms": 1697,
+      "paint_wait_delta_vs_current_ms": 805,
+      "total_median_ms": 4198,
+      "prewarm_median_ms": 1885,
+      "act_median_ms": 646,
+      "all_held": true,
+      "runs": [
+        {
+          "run": 1,
+          "elapsed_ms": 4869,
+          "prewarm_ms": 1745,
+          "paint_wait_ms": 1697,
+          "navigate_ms": 46,
+          "act_ms": 1165,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 12,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 1.4,
+            "busy_percent": 8.8,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26117203
+          }
+        },
+        {
+          "run": 2,
+          "elapsed_ms": 3840,
+          "prewarm_ms": 1885,
+          "paint_wait_ms": 1667,
+          "navigate_ms": 200,
+          "act_ms": 584,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 14,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 1.5,
+            "busy_percent": 9.4,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26119843
+          }
+        },
+        {
+          "run": 3,
+          "elapsed_ms": 4198,
+          "prewarm_ms": 2123,
+          "paint_wait_ms": 1806,
+          "navigate_ms": 315,
+          "act_ms": 646,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 12,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 1.9,
+            "busy_percent": 11.6,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26122750
+          }
+        }
+      ]
+    },
+    {
+      "setting": "CDP HeadlessExperimental.beginFrame",
+      "kind": "begin-frame request through CDP",
+      "mode": "--headless=new",
+      "measured": true,
+      "available": false,
+      "kept": false,
+      "reason": "Every run returned: HeadlessExperimental.beginFrame: 'HeadlessExperimental.beginFrame' wasn't found. New headless does not expose this domain. The trial was reverted.",
+      "paint_wait_median_ms": 1480,
+      "paint_wait_delta_vs_current_ms": 588,
+      "total_median_ms": 4443,
+      "prewarm_median_ms": 1632,
+      "act_median_ms": 975,
+      "all_held": true,
+      "runs": [
+        {
+          "run": 1,
+          "elapsed_ms": 3687,
+          "prewarm_ms": 962,
+          "paint_wait_ms": 204,
+          "navigate_ms": 735,
+          "act_ms": 975,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 12,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 1.2,
+            "busy_percent": 7.6,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26181656
+          },
+          "begin_frame_error": "HeadlessExperimental.beginFrame: 'HeadlessExperimental.beginFrame' wasn't found"
+        },
+        {
+          "run": 2,
+          "elapsed_ms": 4648,
+          "prewarm_ms": 2628,
+          "paint_wait_ms": 2491,
+          "navigate_ms": 110,
+          "act_ms": 798,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 12,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 1.1,
+            "busy_percent": 6.9,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26183859
+          },
+          "begin_frame_error": "HeadlessExperimental.beginFrame: 'HeadlessExperimental.beginFrame' wasn't found"
+        },
+        {
+          "run": 3,
+          "elapsed_ms": 4443,
+          "prewarm_ms": 1632,
+          "paint_wait_ms": 1480,
+          "navigate_ms": 130,
+          "act_ms": 1192,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 13,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 1.3,
+            "busy_percent": 8.2,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26186343
+          },
+          "begin_frame_error": "HeadlessExperimental.beginFrame: 'HeadlessExperimental.beginFrame' wasn't found"
+        }
+      ]
+    },
+    {
+      "setting": "--disable-features=Translate,MediaRouter,TreesInViz",
+      "kind": "viz feature switch from the same Lighthouse issue",
+      "mode": "--headless=new",
+      "measured": true,
+      "kept": false,
+      "reason": "Paint wait median rose from 892 ms to 1123 ms, so the trial was reverted.",
+      "paint_wait_median_ms": 1123,
+      "paint_wait_delta_vs_current_ms": 231,
+      "total_median_ms": 4094,
+      "prewarm_median_ms": 1534,
+      "act_median_ms": 1357,
+      "all_held": true,
+      "runs": [
+        {
+          "run": 1,
+          "elapsed_ms": 3547,
+          "prewarm_ms": 1434,
+          "paint_wait_ms": 1123,
+          "navigate_ms": 309,
+          "act_ms": 677,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 12,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 1.4,
+            "busy_percent": 9,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26201296
+          }
+        },
+        {
+          "run": 2,
+          "elapsed_ms": 4094,
+          "prewarm_ms": 1534,
+          "paint_wait_ms": 1003,
+          "navigate_ms": 530,
+          "act_ms": 1357,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 12,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 2.7,
+            "busy_percent": 16.7,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26203593
+          }
+        },
+        {
+          "run": 3,
+          "elapsed_ms": 4665,
+          "prewarm_ms": 1872,
+          "paint_wait_ms": 1774,
+          "navigate_ms": 96,
+          "act_ms": 1437,
+          "held": true,
+          "fresh_context": true,
+          "context_probe": {
+            "cookie": "",
+            "href": "about:blank",
+            "local": 0,
+            "name": "",
+            "session": 0
+          },
+          "windows_visible": 0,
+          "profile_removed": true,
+          "process_tree_ended": true,
+          "frames_received": 12,
+          "halo_samples": 12,
+          "load": {
+            "logical_cores": 16,
+            "busy_cores": 2.1,
+            "busy_percent": 13.2,
+            "top_process": "Freebuff.exe",
+            "top_process_cpu_ms": 26205921
+          }
+        }
+      ]
+    }
+  ],
+  "ten_fresh_runs_unchanged_route": {
+    "runs": [
+      {
+        "run": 1,
+        "elapsed_ms": 4654,
+        "prewarm_ms": 1975,
+        "paint_wait_ms": 1937,
+        "navigate_ms": 36,
+        "act_ms": 1340,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 6.4,
+          "busy_percent": 39.9,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26225906
+        }
+      },
+      {
+        "run": 2,
+        "elapsed_ms": 3910,
+        "prewarm_ms": 1057,
+        "paint_wait_ms": 875,
+        "navigate_ms": 162,
+        "act_ms": 1445,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 1,
+          "busy_percent": 6,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26228609
+        }
+      },
+      {
+        "run": 3,
+        "elapsed_ms": 4422,
+        "prewarm_ms": 2757,
+        "paint_wait_ms": 2116,
+        "navigate_ms": 624,
+        "act_ms": 531,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 1,
+          "busy_percent": 6.3,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26230890
+        }
+      },
+      {
+        "run": 4,
+        "elapsed_ms": 4481,
+        "prewarm_ms": 2088,
+        "paint_wait_ms": 1505,
+        "navigate_ms": 582,
+        "act_ms": 1200,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 0.9,
+          "busy_percent": 5.6,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26233578
+        }
+      },
+      {
+        "run": 5,
+        "elapsed_ms": 4488,
+        "prewarm_ms": 1600,
+        "paint_wait_ms": 1138,
+        "navigate_ms": 460,
+        "act_ms": 1484,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 0.9,
+          "busy_percent": 5.6,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26236187
+        }
+      },
+      {
+        "run": 6,
+        "elapsed_ms": 3335,
+        "prewarm_ms": 1220,
+        "paint_wait_ms": 1019,
+        "navigate_ms": 199,
+        "act_ms": 886,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 1.7,
+          "busy_percent": 10.6,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26238718
+        }
+      },
+      {
+        "run": 7,
+        "elapsed_ms": 4498,
+        "prewarm_ms": 1441,
+        "paint_wait_ms": 1265,
+        "navigate_ms": 175,
+        "act_ms": 1575,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 1.4,
+          "busy_percent": 9,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26240734
+        }
+      },
+      {
+        "run": 8,
+        "elapsed_ms": 4550,
+        "prewarm_ms": 1248,
+        "paint_wait_ms": 1193,
+        "navigate_ms": 53,
+        "act_ms": 1786,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 1.8,
+          "busy_percent": 11.1,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26243281
+        }
+      },
+      {
+        "run": 9,
+        "elapsed_ms": 4553,
+        "prewarm_ms": 1838,
+        "paint_wait_ms": 1391,
+        "navigate_ms": 445,
+        "act_ms": 1414,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 1.1,
+          "busy_percent": 6.9,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26245953
+        }
+      },
+      {
+        "run": 10,
+        "elapsed_ms": 4167,
+        "prewarm_ms": 2067,
+        "paint_wait_ms": 1010,
+        "navigate_ms": 1055,
+        "act_ms": 793,
+        "held": true,
+        "fresh_context": true,
+        "context_probe": {
+          "cookie": "",
+          "href": "about:blank",
+          "local": 0,
+          "name": "",
+          "session": 0
+        },
+        "windows_visible": 0,
+        "profile_removed": true,
+        "process_tree_ended": true,
+        "frames_received": 12,
+        "halo_samples": 12,
+        "load": {
+          "logical_cores": 16,
+          "busy_cores": 2,
+          "busy_percent": 12.6,
+          "top_process": "Freebuff.exe",
+          "top_process_cpu_ms": 26248953
+        }
+      }
+    ],
+    "paint_wait_median_ms": 1229,
+    "paint_wait_range_ms": [
+      875,
+      2116
+    ],
+    "total_median_ms": 4484.5,
+    "total_range_ms": [
+      3335,
+      4654
+    ],
+    "prewarm_median_ms": 1719,
+    "act_median_ms": 1377,
+    "act_under_3000_ms": 10,
+    "all_held": true,
+    "fresh_context_all": true,
+    "zero_windows_all": true,
+    "profile_removed_all": true,
+    "tree_ended_all": true,
+    "busy_cores_range": [
+      0.9,
+      6.4
+    ],
+    "vs_baseline_4388_5_ms": 96,
+    "vs_prior_4295_5_ms": 189,
+    "beats_baseline": false,
+    "beats_prior": false
+  },
+  "comparisons": {
+    "baseline_total_ms": 4388.5,
+    "prior_result_total_ms": 4295.5,
+    "prior_prewarm_median_ms": 1819.5,
+    "prior_paint_wait_median_ms": 1423.5,
+    "ten_total_median_ms": 4484.5,
+    "ten_prewarm_median_ms": 1719,
+    "ten_paint_wait_median_ms": 1229,
+    "ten_act_median_ms": 1377,
+    "delta_vs_baseline_ms": 96,
+    "delta_vs_prior_ms": 189,
+    "beats_baseline": false,
+    "beats_prior": false
+  },
+  "rule_of_three": {
+    "triggered": false,
+    "note": "No third patch was needed. Every trial change was reverted, and the final framework/src/page.rs is identical to HEAD 524856e7. Zero patches were kept.",
+    "code_unchanged": true
+  },
+  "checks": {
+    "gater_selftest": {
+      "held": true,
+      "summary": "115/115 held",
+      "evidence": "probes/T-BUFFY-0045/evidence/cert3-gater-selftest.txt"
+    },
+    "headed_refusal": {
+      "held": true,
+      "row": "held      a-headed-plan-is-refused-before-launch     Err(WindowRefused { detail: \"headed requested; every run is headless and no visible window may exist\" })"
+    },
+    "gater_digest": "blake3:453558b717b658f9b59ce33cf0f331f44b0d7ceded0a64672d571a835a2b9987",
+    "programs_json_updated_to_final_binary": true,
+    "build_evidence": "probes/T-BUFFY-0045/evidence/cert3-build-restored.log",
+    "all_trial_runs_held": true
+  },
+  "references": [
+    "https://github.com/GoogleChrome/lighthouse/issues/17148",
+    "https://github.com/GoogleChrome/chrome-launcher/pull/372",
+    "https://issues.chromium.org/issues/361863270"
+  ],
+  "outbox": {
+    "row_id": "r-first-paint-floor-20261228",
+    "actor": "Wick",
+    "state": "pending",
+    "tunnel": "down: no orchestration-devkit/outbox-address.txt",
+    "waiting_rows": 69,
+    "held_in_outbox": true,
+    "prior_rows_pending": [
+      "r-certified-prewarm-20261228",
+      "r-prewarm-cost-20261228"
+    ],
+    "queue_evidence": "probes/T-BUFFY-0045/evidence/cert3-outbox-queue.json",
+    "status_evidence": "probes/T-BUFFY-0045/evidence/cert3-outbox-status.json"
+  },
+  "artifacts": {
+    "worktree_report": "projects/cua_clientside_control/reports/first-paint-floor/report.json",
+    "office_report": "reports/page-act-first-paint-floor-report.json",
+    "raw_run_directories": [
+      "current-headless",
+      "frame-rate-limit",
+      "begin-frame-trial",
+      "trees-in-viz-trial",
+      "ten-current"
+    ]
+  }
+}

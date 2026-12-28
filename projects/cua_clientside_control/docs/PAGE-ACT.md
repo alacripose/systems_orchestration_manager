@@ -141,6 +141,14 @@ The missing-page refusal still returns before any browser starts. The certified 
 
 The fixture sets `window.__cua.ready` at the end of its own script and `window.__cua.painted` after the first frame. Readiness waits for the first painted frame. The fixture no longer draws text and starts painting at load.
 
+## First paint floor
+
+The cold prewarm waits for the first painted frame. The report records a mode and setting check on that wait. The current route already uses new headless, and the window check refuses headed plans before launch.
+
+No compositor setting kept a place in the route. The frame-rate limit switch failed to lower the paint wait. So did the TreesInViz switch and the CDP begin-frame request.
+
+The table and run receipts live under `projects/cua_clientside_control/reports/first-paint-floor/`.
+
 ## Known gaps
 
 The control does not draw the permission prompt. The probe declares it and the receipt says `prompt_drawn_by_control: false`.
