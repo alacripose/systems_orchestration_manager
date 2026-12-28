@@ -1,0 +1,115 @@
+{
+  "schema": "family.skydive-reader-browser-proof/1",
+  "at": "2026-12-28T10:35:00.000Z",
+  "reader_page_source": "F:/Documents/alacripose-landing/logs/stream/latest-turn.html",
+  "browser": "Chromium: Local browser preview tab for live checks, and Microsoft Edge (Chromium) headless via DevTools for exact viewport screenshots of the same file",
+  "initial_page": {
+    "title": "Family stream: rotation-check",
+    "phone_390x844": {
+      "innerWidth": 390,
+      "docScrollWidth": 516,
+      "bodyScrollWidth": 516,
+      "hasHorizontalOverflow": true,
+      "tableWidth": 491.95,
+      "tableRight": 515.95,
+      "image": { "complete": true, "naturalWidth": 1920, "naturalHeight": 1080, "clientWidth": 342 },
+      "rows": [
+        "Who worked Sable",
+        "Turn rotation-check",
+        "Time (UTC) 2026-12-28T10:09:10.797Z",
+        "Cursor point 1200, 600 (source: loop)",
+        "Door commit",
+        "Capture untouched logs/stream/captures/rotation-check.png",
+        "Hash untouched SHA-256 verified 10a57ca891b53839…",
+        "Capture with note (read this file) logs/stream/captures/rotation-check.annotated.png",
+        "Hash with note SHA-256 verified b15c84bc40be3224…"
+      ],
+      "failure": "The table was 492 pixels wide with nowrap labels and a long capture path. The document scrolled sideways at phone width, so the right side of the table and the hash rows could be off screen."
+    },
+    "desktop_1280x900": {
+      "innerWidth": 1280,
+      "docScrollWidth": 1265,
+      "hasHorizontalOverflow": false,
+      "tableWidth": 648.64,
+      "image": { "complete": true, "naturalWidth": 1920, "naturalHeight": 1080, "clientWidth": 980 },
+      "rows": "same nine rows; both hash rows were present"
+    }
+  },
+  "fix": {
+    "files": [
+      "tools/skydive/surface.mjs",
+      "openlock study/fpv/tools/stream_reader.ps1"
+    ],
+    "changes": [
+      "Box sizing set to border-box for all elements.",
+      "Table width 100 percent with fixed layout and wrapping for th, td and code, so long paths break inside the cell.",
+      "Table header width 11rem on desktop with normal white space instead of nowrap.",
+      "At 600 pixels and narrower, table rows, cells and headers display as blocks, one label above each value.",
+      "Image max-width 100 percent and caption wrapping added for phone width."
+    ]
+  },
+  "new_publish": {
+    "project": "alacripose-landing",
+    "agent": "Sable",
+    "turn": "browser-check",
+    "cursor": { "x": 1700, "y": 260 },
+    "bubble": "Reader page browser check.",
+    "capture_sha256": "3b048275aee09bd5c2cf8e1a76928592771d4ba595e1255c0d3467599262fe8c",
+    "annotated_capture_sha256": "62cedcf442d7c25a33860c5bacc9af6e0de37d45362db78ee74166585fb914b3",
+    "capture_read_file": "logs/stream/captures/browser-check.annotated.png",
+    "turn_page": "logs/stream/turn-pages/browser-check.html",
+    "reader_page": "logs/stream/latest-turn.html",
+    "turn_read": { "held": true, "verified": true, "sha256_match": true, "annotated_match": true },
+    "page_title_after_publish": "Family stream: browser-check",
+    "page_turn_after_publish": "browser-check"
+  },
+  "after_publish_tests": {
+    "phone": {
+      "screenshot": "study/fpv/skydive/evidence/reader-browser/phone-390.png",
+      "viewport": "390x1000",
+      "innerWidth": 390,
+      "clientWidth": 390,
+      "docScrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "media600": true,
+      "image": { "complete": true, "naturalWidth": 1920, "naturalHeight": 1080, "clientWidth": 360, "left": 14, "right": 376 },
+      "rows": [
+        "Who worked Sable",
+        "Turn browser-check",
+        "Time (UTC) 2026-12-28T10:21:42.787Z",
+        "Cursor point 1700, 260 (source: surface)",
+        "Door commit",
+        "Capture untouched logs/stream/captures/browser-check.png",
+        "Hash untouched SHA-256 verified 3b048275aee09bd5…",
+        "Capture with note (read this file) logs/stream/captures/browser-check.annotated.png",
+        "Hash with note SHA-256 verified 62cedcf442d7c25a…"
+      ],
+      "observed": "Viewed the screenshot with my own eyes: title fits, rows are stacked one label above each value, the long capture path wraps over two lines, both hash rows show the SHA-256 verified badge and hash text, the annotated picture fills the width with the bubble 'Reader page browser check.' above the point and 'Sable' under it, and the page ends inside the 390 pixel width with no sideways scroll."
+    },
+    "desktop": {
+      "screenshot": "study/fpv/skydive/evidence/reader-browser/desktop-1280.png",
+      "viewport": "1280x1100",
+      "innerWidth": 1280,
+      "docScrollWidth": 1280,
+      "hasHorizontalOverflow": false,
+      "image": { "complete": true, "naturalWidth": 1920, "naturalHeight": 1080, "clientWidth": 978, "left": 150, "right": 1130 },
+      "rows": "same nine rows; Turn browser-check and both hash rows present",
+      "observed": "Viewed the screenshot with my own eyes: two column table with both hash rows readable, annotated picture large and full with the bubble and name, title and caption fine."
+    }
+  },
+  "preview_checks": {
+    "initial_phone": "Local browser preview tab at 390x844 reported docScrollWidth 516 against innerWidth 390 (overflow) and table right edge 515.95.",
+    "after_fix_phone": "Local browser preview tab at 390x844 reported innerWidth 390, docScrollWidth 375, no overflow, media max-width 600 active, image clientWidth 345 complete, both hash rows present.",
+    "screenshot_note": "The preview screenshot tool rendered the desktop panel canvas around the emulated phone viewport. For clean width-correct screenshots I opened the same latest-turn.html file directly in Microsoft Edge (Chromium) headless with DevTools viewport sizes 390x1000 and 1280x1100."
+  },
+  "pages_copied_to_evidence": [
+    "tools/skydive/evidence/third-project/runbook-check.html",
+    "tools/skydive/evidence/third-project/rotation-check.html",
+    "tools/skydive/evidence/third-project/browser-check.html"
+  ],
+  "shared_page_three_line_check": {
+    "command": "CERT=F:/Documents/systems_orchestration_manager/keys/certs\nnode -e 'const fs=require(\"fs\"),https=require(\"https\"),c=process.argv[1];https.get({host:\"127.0.0.1\",port:8943,path:\"/\",ca:fs.readFileSync(c+\"/ca.pem\"),cert:fs.readFileSync(c+\"/desk-client.pem\"),key:fs.readFileSync(c+\"/desk-client.key\")},r=>r.pipe(process.stdout))' \\\n  \"$CERT\"",
+    "result": "HTTP 200, 8362 bytes, title 'Skydive shared surface'",
+    "note": "The Windows curl is Schannel and refused the PEM client key with error 58, so the working three lines in the runbook use Node's built-in https client."
+  }
+}

@@ -65,6 +65,8 @@ A bubble is short text above a cursor point. `cua-driver` 0.28.2 has no bubble c
 
 ## Record, captures and pages
 
+Runtime logs are untracked. Leave them in place; do not commit them or delete another project's logs. The logs from the alacripose-landing proof stay untracked in that project.
+
 After a publish, under the project root:
 
 - `logs/stream/turns/<turn>.json` is the turn record. It carries `project`, `agent`, the cursor point, the door head and ticket, the screen size, and both capture hashes.
@@ -74,7 +76,13 @@ After a publish, under the project root:
 - `logs/stream/latest-turn.html` is the reader page. It embeds the annotated image and lists both hashes.
 - `logs/stream/turn-pages/<turn>.html` keeps the last ten reader pages. Older pages are removed.
 - `logs/stream/agents/<Agent>.jsonl` is the per-agent event stream.
-- `logs/stream/skydive.html` is a snapshot of the shared live page. The live page is `https://127.0.0.1:8943/` and needs the family client certificate.
+- `logs/stream/skydive.html` is a snapshot of the shared live page. The live page is `https://127.0.0.1:8943/` and needs the family client certificate. Read it with these three lines:
+
+```
+CERT=F:/Documents/systems_orchestration_manager/keys/certs
+node -e 'const fs=require("fs"),https=require("https"),c=process.argv[1];https.get({host:"127.0.0.1",port:8943,path:"/",ca:fs.readFileSync(c+"/ca.pem"),cert:fs.readFileSync(c+"/desk-client.pem"),key:fs.readFileSync(c+"/desk-client.key")},r=>r.pipe(process.stdout))' \
+  "$CERT"
+```
 - `logs/stream/surface-life.jsonl` holds start and stop rows. `logs/stream/surface.pid` holds the pid while the surface runs. `logs/stream/surface.log` holds the surface log.
 
 In openlock, the old fallback reader `study/fpv/tools/stream_reader.ps1` reads the annotated file when it exists and the untouched file when it does not. A reader never sees two different pictures for one turn.
@@ -85,7 +93,7 @@ The record stores `capture.sha256` for the untouched file and `capture_annotated
 
 ## Stop when nobody works
 
-The surface stops by itself when nobody works. A connected cursor is released after 120 seconds with no `cursor_move` (default `QUIET_STOP_SECONDS`). When no agent is connected and 30 seconds pass with no request (default `IDLE_STOP_SECONDS`), the surface releases remaining cursors, closes its sockets, removes `logs/stream/surface.pid`, and writes a shutdown row to `logs/stream/surface-life.jsonl` with reason `idle-no-agent-working`. A page read does not count as agent work. `SKYDIVE_QUIET_STOP_SECONDS` and `SKYDIVE_IDLE_STOP_SECONDS` override the two windows.
+The surface stops by itself when nobody works. A connected cursor is released after 120 seconds with no `cursor_move` (default `QUIET_STOP_SECONDS`). When no agent is connected and 30 seconds pass with no request (default `IDLE_STOP_SECONDS`), the surface releases remaining cursors, closes its sockets, removes `logs/stream/surface.pid`, and writes a shutdown row to `logs/stream/surface-life.jsonl` with reason `idle-no-agent-working`. A page read does not count as agent work. `SKYDIVE_QUIET_STOP_SECONDS` and `SKYDIVE_IDLE_STOP_SECONDS` override the two windows. For testing only, start the surface with smaller windows by setting them before the first call that starts it, for example `SKYDIVE_QUIET_STOP_SECONDS=5 SKYDIVE_IDLE_STOP_SECONDS=3` before `cursor_start`. Do not use small windows for normal work.
 
 To stop by hand:
 
