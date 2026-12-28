@@ -1,0 +1,29 @@
+{
+  "add": {
+    "exit": 0,
+    "stderr_digest": "blake3:581b7faa1f035d78bba6465919f50d5cefe970e57fb68fbed2892cbb24e90a31"
+  },
+  "author": "Wick",
+  "author_email": "wick@family",
+  "author_row": "",
+  "claim": "commit|F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045|blake3:5961a5caa11515fade2070eec64248e503ca527c3f3d57717372a2de275cd37d|T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "code": "commit-carried",
+  "commit": {
+    "exit": 0,
+    "stdout": "[wick/buffy-som-public-rewrite d5af2536] T-BUFFY-0046: record the page route commit result.\n 6 files changed, 79 insertions(+)\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit2-claim.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit2-result.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit2.err\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-commit2.proof.json\n create mode 100644 probes/T-BUFFY-0045/evidence/cua-page-marker-after-commit.json",
+    "stdout_digest": "blake3:7040f03fbc10a723c253e1acd1e7c4080c2a785c079f5c7574fb7cc3a3276d39"
+  },
+  "head": "d5af253605e782e2c165a75c117be5a6f62e2b30",
+  "held": true,
+  "hint": "answer returned whole; no next page.",
+  "message_digest": "blake3:5961a5caa11515fade2070eec64248e503ca527c3f3d57717372a2de275cd37d",
+  "refusal": null,
+  "returned_bytes": 267,
+  "root": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\T-BUFFY-0045",
+  "signers": 2,
+  "staged": 6,
+  "ticket": "T-BUFFY-0046 agents=blake3:2304d724c50ae0b30cc0ab10b38efa515f8cd306c4c37872f710d9472deba296@systems_orchestration_manager",
+  "total_bytes": 267,
+  "truncated": false,
+  "verified": "0802f8dff6059f92bc5448e9e38d0fb7da681dd1a5da5d5e25d3cb0f1742c708 signed by 2 distinct keys"
+}
