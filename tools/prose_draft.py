@@ -19,6 +19,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -38,6 +39,87 @@ def fail(refusal: str, detail: str, code: int = 2, extra=None) -> int:
         body.update(extra)
     print(json.dumps(body, indent=2))
     return code
+
+
+def split_paragraphs(text: str) -> list[str]:
+    parts = [part.strip() for part in re.split(r"\n\s*\n", text.strip()) if part.strip()]
+    return parts or [text]
+
+
+def check_draft(module, words: str, is_copy: bool) -> list[dict]:
+    findings = []
+    for number, paragraph in enumerate(split_paragraphs(words), 1):
+        raw = module.check_text(number, paragraph, is_copy)
+        sentences = [part.strip() for part in module.SENTENCE_SPLIT.split(paragraph) if part.strip()]
+        long_sentences = [part for part in sentences if len(part.split()) > module.MAX_SENTENCE_WORDS]
+        long_index = 0
+        for line, rule, detail in raw:
+            if rule.startswith("sentence-budget"):
+                if long_index < len(long_sentences):
+                    detail = long_sentences[long_index]
+                    long_index += 1
+            elif rule.startswith("paragraph-budget"):
+                detail = paragraph
+            findings.append({"line": line, "rule": rule, "detail": detail})
+    return findings
+
+
+def shorten_sentence(module, sentence: str) -> list[str]:
+    max_words = module.MAX_SENTENCE_WORDS
+    if len(sentence.split()) <= max_words:
+        return [sentence]
+    chunks = [part.strip() for part in re.split(r",\s*", sentence) if part.strip()]
+    clauses = []
+    for chunk in chunks:
+        clauses.extend(part.strip() for part in re.split(
+            r"\s+(?=(?:and|but|so|because|until|when|while|which|who)\b)", chunk
+        ) if part.strip())
+    pieces = []
+    for clause in clauses:
+        words = clause.split()
+        while len(words) > max_words:
+            pieces.append(" ".join(words[:max_words]))
+            words = words[max_words:]
+        if words:
+            pieces.append(" ".join(words))
+    out = []
+    for piece in pieces:
+        piece = piece.strip().rstrip(",;:").strip()
+        if not piece:
+            continue
+        piece = piece[0].upper() + piece[1:]
+        if piece[-1] not in ".!?":
+            piece += "."
+        out.append(piece)
+    return out or [sentence]
+
+
+def build_suggestion(module, words: str, findings: list[dict], is_copy: bool):
+    rules = [finding["rule"] for finding in findings]
+    has_paragraph_budget = any(rule.startswith("paragraph-budget") for rule in rules)
+    has_sentence_budget = any(rule.startswith("sentence-budget") for rule in rules)
+    if not has_paragraph_budget and not has_sentence_budget:
+        return None
+    paragraphs = []
+    for paragraph in split_paragraphs(words):
+        sentences = [part.strip() for part in module.SENTENCE_SPLIT.split(paragraph) if part.strip()]
+        if has_sentence_budget:
+            expanded = []
+            for sentence in sentences:
+                expanded.extend(shorten_sentence(module, sentence))
+            sentences = expanded
+        groups = [
+            " ".join(sentences[index:index + module.MAX_PARAGRAPH_SENTENCES])
+            for index in range(0, len(sentences), module.MAX_PARAGRAPH_SENTENCES)
+        ]
+        paragraphs.extend(groups)
+    candidate = module.rewrite("\n\n".join(paragraphs))["after"]
+    candidate_findings = check_draft(module, candidate, is_copy)
+    return {
+        "words": candidate,
+        "state": "pass" if not candidate_findings else "refused",
+        "findings": len(candidate_findings),
+    }
 
 
 def main(argv=None) -> int:
@@ -74,8 +156,7 @@ def main(argv=None) -> int:
 
     writer = module.rewrite(draft)
     words = writer["after"]
-    raw_findings = module.check_text(1, words, args.copy)
-    findings = [{"line": line, "rule": rule, "detail": detail} for line, rule, detail in raw_findings]
+    findings = check_draft(module, words, args.copy)
     gate = {
         "source": str(GATE),
         "pin": PIN,
@@ -99,7 +180,8 @@ def main(argv=None) -> int:
             "gate": gate,
         }, indent=2))
         return 0
-    print(json.dumps({
+    suggestion = build_suggestion(module, words, findings, args.copy)
+    body = {
         "held": False,
         "state": "refused",
         "refusal": "prose-refused",
@@ -108,7 +190,14 @@ def main(argv=None) -> int:
         "findings": findings,
         "writer": writer_result,
         "gate": gate,
-    }, indent=2))
+    }
+    if suggestion:
+        body["suggested_rewrite"] = suggestion["words"]
+        body["suggested_state"] = suggestion["state"]
+        body["suggested_findings"] = suggestion["findings"]
+    else:
+        body["suggestion"] = "Shorten or rephrase the flagged text, then run again."
+    print(json.dumps(body, indent=2))
     return 1
 
 
