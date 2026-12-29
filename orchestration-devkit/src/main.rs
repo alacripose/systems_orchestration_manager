@@ -2497,6 +2497,7 @@ fn main() {
             let mut flush = false;
             let mut status = false;
             let mut park = false;
+            let mut drain_when_quiet = false;
             let mut one = false;
             let mut skip_load_gate = false;
             let mut actor = String::new();
@@ -2513,6 +2514,7 @@ fn main() {
                     "--flush" => flush = true,
                     "--status" => status = true,
                     "--park" => park = true,
+                    "--drain-when-quiet" => drain_when_quiet = true,
                     "--one" => one = true,
                     "--skip-load-gate" => skip_load_gate = true,
                     "--actor" => actor = rest.next().cloned().unwrap_or_default(),
@@ -2526,9 +2528,9 @@ fn main() {
                 }
             }
             let root = door_root();
-            let answer = if [queue, flush, status, park].iter().filter(|on| **on).count() != 1 {
+            let answer = if [queue, flush, status, park, drain_when_quiet].iter().filter(|on| **on).count() != 1 {
                 serde_json::json!({ "held": false, "route": "outbox", "refusal": "outbox-action-absent",
-                    "detail": "name one of --queue, --flush, --status or --park" })
+                    "detail": "name one of --queue, --flush, --status, --park or --drain-when-quiet" })
             } else if ticket.trim().is_empty() {
                 serde_json::json!({ "held": false, "route": "outbox", "refusal": "act-not-ticketed: an outbox call is an act and needs a ticket" })
             } else if !ticket_file_present(&root, &ticket) {
@@ -2544,6 +2546,13 @@ fn main() {
                     actor.clone()
                 };
                 outbox::park(&root, &state, &account, &ticket, &park_actor, &row_id)
+            } else if drain_when_quiet {
+                let drain_actor = if actor.trim().is_empty() {
+                    outbox::resolve_actor(&root, &ticket, "outbox drain-when-quiet")
+                } else {
+                    actor.clone()
+                };
+                outbox::drain_when_quiet(&root, timeout_s, &state, &account, &ticket, &drain_actor, skip_load_gate, one)
             } else {
                 outbox::status(&root, &state, &account)
             };
