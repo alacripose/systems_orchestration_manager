@@ -13,12 +13,11 @@
 //! under the acting identity with the refusal code, ticket, branch, old and new `main` heads and
 //! the time, then flushes that row in the same run.
 
-use ed25519_dalek::{Signature, SigningKey, Verifier, VerifyingKey};
+use ed25519_dalek::{SigningKey, Verifier};
 use serde_json::{json, Value};
-use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::Command;
-use std::time::{SystemTime, UNIX_EPOCH};
+
+use crate::signed_route::{authenticate, clean_path, git, read_string, read_u32, ticket_file, AuthOptions};
 
 pub struct Request {
     pub repo: String,
@@ -31,32 +30,6 @@ pub struct Request {
 
 fn refused(code: &str, detail: impl Into<String>) -> Value {
     json!({ "held": false, "refusal": code, "detail": detail.into() })
-}
-
-fn git(repo: &Path, args: &[&str]) -> (bool, Option<i32>, String, String) {
-    let output = Command::new("git")
-        .arg("-C")
-        .arg(repo)
-        .args(args)
-        .env("GIT_TERMINAL_PROMPT", "0")
-        .env_remove("GIT_DIR")
-        .env_remove("GIT_WORK_TREE")
-        .env_remove("GIT_INDEX_FILE")
-        .output();
-    match output {
-        Ok(done) => (
-            done.status.success(),
-            done.status.code(),
-            String::from_utf8_lossy(&done.stdout).trim().to_string(),
-            String::from_utf8_lossy(&done.stderr).trim().to_string(),
-        ),
-        Err(error) => (false, None, String::new(), format!("git: {error}")),
-    }
-}
-
-fn clean_path(path: &Path) -> String {
-    let text = path.to_string_lossy().replace('\\', "/");
-    text.strip_prefix("//?/").unwrap_or(&text).to_string()
 }
 
 fn valid_branch(branch: &str) -> bool {
@@ -82,25 +55,6 @@ fn hex32(text: &str) -> Option<[u8; 32]> {
         *slot = u8::from_str_radix(&text[index * 2..index * 2 + 2], 16).ok()?;
     }
     Some(bytes)
-}
-
-fn read_u32(bytes: &[u8], at: &mut usize) -> Option<u32> {
-    if *at + 4 > bytes.len() {
-        return None;
-    }
-    let value = u32::from_be_bytes([bytes[*at], bytes[*at + 1], bytes[*at + 2], bytes[*at + 3]]);
-    *at += 4;
-    Some(value)
-}
-
-fn read_string(bytes: &[u8], at: &mut usize) -> Option<Vec<u8>> {
-    let len = read_u32(bytes, at)? as usize;
-    if *at + len > bytes.len() {
-        return None;
-    }
-    let value = bytes[*at..*at + len].to_vec();
-    *at += len;
-    Some(value)
 }
 
 fn signing_key_from_file(path: &Path) -> Result<SigningKey, String> {
@@ -176,79 +130,6 @@ fn signing_key_from_file(path: &Path) -> Result<SigningKey, String> {
     Err("key is not a 64-hex seed, a PKCS#8 PEM key or an unencrypted OpenSSH private key".to_string())
 }
 
-fn expected_buffy_key() -> Result<VerifyingKey, String> {
-    let root = PathBuf::from(crate::act::office());
-    let override_path = std::env::var("BUFFY_MAIN_MERGE_PUBKEY").unwrap_or_default();
-    let path = if override_path.trim().is_empty() {
-        root.join("route/keys/buffy_route_ed25519.pub")
-    } else if Path::new(&override_path).is_absolute() {
-        PathBuf::from(&override_path)
-    } else {
-        root.join(&override_path)
-    };
-    let text = std::fs::read_to_string(&path).map_err(|error| format!("{}: {error}", path.display()))?;
-    let line = text
-        .lines()
-        .map(str::trim)
-        .find(|line| line.starts_with("ssh-ed25519 "))
-        .ok_or_else(|| format!("{} holds no ssh-ed25519 line", path.display()))?;
-    let encoded = line.split_whitespace().nth(1).ok_or("public key base64 is missing")?;
-    let blob = crate::decode_base64(encoded).map_err(|error| format!("public key base64: {error}"))?;
-    let mut at = 0usize;
-    let kind = read_string(&blob, &mut at).ok_or("public key type missing")?;
-    if kind != b"ssh-ed25519" {
-        return Err("public key is not ssh-ed25519".to_string());
-    }
-    let raw = read_string(&blob, &mut at).ok_or("public key bytes missing")?;
-    if raw.len() != 32 {
-        return Err("public key is not 32 bytes".to_string());
-    }
-    let mut bytes = [0u8; 32];
-    bytes.copy_from_slice(&raw);
-    VerifyingKey::from_bytes(&bytes).map_err(|error| format!("public key invalid: {error}"))
-}
-
-fn now_seconds() -> u64 {
-    SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
-}
-
-fn nonce_dir(root: &Path) -> PathBuf {
-    let override_dir = std::env::var("DEVKIT_MAIN_MERGE_NONCE_DIR").unwrap_or_default();
-    if override_dir.trim().is_empty() {
-        root.join("route/state/main-merge-nonces")
-    } else {
-        PathBuf::from(override_dir)
-    }
-}
-
-fn record_nonce(root: &Path, nonce: &str, now: u64) -> Result<(), String> {
-    let dir = nonce_dir(root);
-    std::fs::create_dir_all(&dir).map_err(|error| format!("main-merge-nonce-store-failed: {}: {error}", dir.display()))?;
-    if let Ok(entries) = std::fs::read_dir(&dir) {
-        for entry in entries.flatten() {
-            if let Ok(meta) = entry.metadata() {
-                if let Ok(modified) = meta.modified() {
-                    let age = modified.duration_since(UNIX_EPOCH).map(|d| now.saturating_sub(d.as_secs())).unwrap_or(0);
-                    if age > 900 {
-                        let _ = std::fs::remove_file(entry.path());
-                    }
-                }
-            }
-        }
-    }
-    let path = dir.join(nonce);
-    match std::fs::OpenOptions::new().write(true).create_new(true).open(&path) {
-        Ok(mut file) => {
-            let _ = write!(file, "{now}");
-            Ok(())
-        }
-        Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
-            Err("main-merge-nonce-replayed: this nonce was already used".to_string())
-        }
-        Err(error) => Err(format!("main-merge-nonce-store-failed: {}: {error}", path.display())),
-    }
-}
-
 fn git_path(worktree: &Path, name: &str) -> Option<PathBuf> {
     let (ok, _, out, _) = git(worktree, &["rev-parse", "--git-path", name]);
     if !ok || out.trim().is_empty() {
@@ -317,20 +198,6 @@ fn actor_name(identity: &str) -> String {
         }
         _ => "unknown".to_string(),
     }
-}
-
-fn ticket_file(root: &Path, ticket: &str) -> Option<PathBuf> {
-    let id = crate::ratchet::ticket_id(ticket);
-    if id.is_empty() {
-        return None;
-    }
-    for relative in [format!("tickets/{id}.md"), format!("tickets/archive/{id}.md")] {
-        let path = root.join(&relative);
-        if path.is_file() {
-            return Some(path);
-        }
-    }
-    None
 }
 
 fn main_worktree(repo: &Path) -> Result<Option<PathBuf>, String> {
@@ -489,66 +356,22 @@ fn peek_main(root: &Path, repo_arg: &str) -> (String, String) {
 }
 
 pub fn run_signed(document: &str) -> Value {
-    let root = PathBuf::from(crate::act::office());
-    let doc: Value = match serde_json::from_str(document) {
-        Ok(value) => value,
-        Err(error) => return refused("main-merge-request-malformed", format!("signed request is not JSON: {error}")),
+    let auth = match authenticate(
+        document,
+        &AuthOptions {
+            route_path: "/door/main-merge",
+            prefix: "main-merge",
+            pubkey_env: "BUFFY_MAIN_MERGE_PUBKEY",
+            nonce_dir_env: "DEVKIT_MAIN_MERGE_NONCE_DIR",
+            nonce_dir_default: "route/state/main-merge-nonces",
+            nonce_replay_code: "main-merge-nonce-replayed",
+            require_empty_query: false,
+        },
+    ) {
+        Ok(auth) => auth,
+        Err(error) => return refused(&error.code, error.detail),
     };
-    let method = doc.get("method").and_then(Value::as_str).unwrap_or("");
-    let path = doc.get("path").and_then(Value::as_str).unwrap_or("");
-    let query = doc.get("query").and_then(Value::as_str).unwrap_or("");
-    if method != "POST" {
-        return refused("main-merge-request-method-refused", "a main-merge request must be POST");
-    }
-    if path != "/door/main-merge" {
-        return refused("main-merge-request-path-refused", "a main-merge request must name /door/main-merge");
-    }
-    let body = match doc.get("body").and_then(Value::as_str) {
-        Some(body) => body,
-        None => return refused("main-merge-request-malformed", "signed request has no body text"),
-    };
-    let time_text = match doc.get("time") {
-        Some(Value::String(text)) => text.clone(),
-        Some(Value::Number(number)) => number.to_string(),
-        _ => String::new(),
-    };
-    let sent_time: u64 = match time_text.parse() {
-        Ok(value) => value,
-        Err(_) => return refused("main-merge-time-invalid", "time must be unix seconds"),
-    };
-    let now = now_seconds();
-    if now.abs_diff(sent_time) > 300 {
-        return refused("main-merge-request-stale", format!("request time is outside 300 seconds: now {now}, sent {sent_time}"));
-    }
-    let nonce = doc.get("nonce").and_then(Value::as_str).unwrap_or("");
-    if nonce.len() < 16 || nonce.len() > 128 || !nonce.chars().all(|c| c.is_ascii_hexdigit() || c == '-') {
-        return refused("main-merge-nonce-invalid", "nonce must be 16 to 128 hex or hyphen characters");
-    }
-    let signature_text = doc.get("signature").and_then(Value::as_str).unwrap_or("");
-    let signature_bytes = match crate::decode_base64(signature_text) {
-        Ok(bytes) => bytes,
-        Err(_) => return refused("main-merge-signature-invalid", "signature is not base64"),
-    };
-    let signature = match Signature::from_slice(&signature_bytes) {
-        Ok(signature) => signature,
-        Err(_) => return refused("main-merge-signature-invalid", "signature is not 64 bytes"),
-    };
-    let expected = match expected_buffy_key() {
-        Ok(key) => key,
-        Err(detail) => return refused("main-merge-buffy-key-unreadable", detail),
-    };
-    let canonical = format!("{method}\n{path}\n{query}\n{body}");
-    if expected.verify(canonical.as_bytes(), &signature).is_err() {
-        return refused("main-merge-signature-invalid", "the Ed25519 signature does not verify over method, path, query and body");
-    }
-    if let Err(code) = record_nonce(&root, nonce, now) {
-        let (name, detail) = code.split_once(": ").unwrap_or((code.as_str(), "nonce store failed"));
-        return refused(name, detail);
-    }
-    let parsed: Value = match serde_json::from_str(body) {
-        Ok(value) => value,
-        Err(error) => return refused("main-merge-request-malformed", format!("body is not JSON: {error}")),
-    };
+    let parsed = auth.parsed;
     let op = parsed.get("op").and_then(Value::as_str).unwrap_or("");
     if op != "main-merge" {
         return refused("main-merge-op-refused", "body op must be main-merge");
@@ -643,7 +466,7 @@ pub fn run(req: Request) -> Value {
             );
         }
     };
-    let expected = match expected_buffy_key() {
+    let expected = match crate::signed_route::expected_buffy_key("BUFFY_MAIN_MERGE_PUBKEY") {
         Ok(key) => key,
         Err(detail) => {
             let (old_main, _) = peek_main(&root, &req.repo);
