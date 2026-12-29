@@ -1,0 +1,42 @@
+{
+  "status": 1,
+  "answer": {
+    "branch": "scratch-ok",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl",
+        "summary": "5 row(s) waiting",
+        "waiting": 5
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5ac48f3ce8424",
+      "row_time": "2026-12-29T08:30:55Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl"
+    },
+    "detail": "the repository is mid-merge: rebase in progress is present in worktree F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/rebase; finish or abort it before promoting",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "mid_merge_state": "rebase in progress",
+    "new_main": "fd25e18c44d77a287c1f5e22572de1f4ca318e62",
+    "old_main": "fd25e18c44d77a287c1f5e22572de1f4ca318e62",
+    "refusal": "main-merge-rebase-in-progress",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/rebase",
+    "returned_bytes": 221,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 221,
+    "truncated": false,
+    "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/rebase"
+  },
+  "rebase_status": 1,
+  "rebase_dir_exists": true,
+  "main_before": "fd25e18c44d77a287c1f5e22572de1f4ca318e62",
+  "main_after": "fd25e18c44d77a287c1f5e22572de1f4ca318e62"
+}

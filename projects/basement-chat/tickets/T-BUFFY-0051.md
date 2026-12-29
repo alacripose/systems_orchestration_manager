@@ -51,7 +51,7 @@ The ticket file must exist at `tickets/<id>.md` or `tickets/archive/<id>.md`. Mi
 
 The route reads the old `main` head once and uses that value for ancestry and guard. It uses three-argument `git update-ref` as the only path. An old-head mismatch hard-fails with no retry.
 
-Before any move, the route checks every worktree. It refuses with `main-merge-main-checked-out` when a worktree holds `main`. It also checks dirty state and merge, rebase, cherry-pick or revert state, so a refusal changes nothing.
+Before any move, the route checks every worktree. It refuses with `main-merge-main-checked-out` when a worktree holds `main`. Fifteen below records its mid-merge refusals and the narrowed dirty-tree guard.
 
 ## Four: commons row and flush
 
@@ -106,7 +106,7 @@ Buffy keeps her private key in her own cloud folder. The door now accepts a sign
 
 The nonce is one use and persists under `route/state/main-merge-nonces`. Probe runs can set `DEVKIT_MAIN_MERGE_NONCE_DIR`.
 
-After those checks the existing merge guards run. A dirty worktree refuses with `main-merge-tree-dirty`. The live door binary makes the merge result and queues one commons row.
+After those checks the merge guards run. The narrowed guard under Fifteen replaces the earlier `main-merge-tree-dirty` refusal. The live door binary makes the merge result and queues one commons row.
 
 The route service adds `POST /door/main-merge`. It checks the pinned key, signature, time and replay. It pipes the exact signed request to the deployed door and returns the door answer unchanged.
 
@@ -142,3 +142,39 @@ Real repo `main` stayed at `0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f` before and
 The real dirty worktree stops a real-repo non-fast-forward request at `main-merge-tree-dirty`. The throwaway repo proves `main-merge-not-fast-forward`.
 
 The real checked-out `main` probe used a temporary no-checkout worktree and removed it in the same step. It did not move `main`.
+
+## Fifteen: narrowed whole-tree guard
+
+Buffy's first real signed run reached the door and refused with `main-merge-tree-dirty`. The office worktree is not clean, and that refusal was wider than the route's purpose.
+
+`main-merge` only moves `refs/heads/main` with three-argument `git update-ref`. It never reads, writes or checks out a working tree. It never invokes a real merge.
+
+Moving a ref that no worktree holds cannot hurt a dirty tree. The narrowed route therefore drops the whole-tree dirty refusal.
+
+The act keeps these named refusals:
+
+- `main-merge-main-checked-out` when any worktree holds `main`.
+- `main-merge-merge-head-present` when any worktree holds `MERGE_HEAD`.
+- `main-merge-unmerged-index` when any worktree index has unmerged entries.
+- `main-merge-rebase-in-progress` when any worktree has `rebase-merge` or `rebase-apply`.
+- `main-merge-branch-absent`, `main-merge-ticket-absent`, `main-merge-not-fast-forward`, `main-merge-buffy-key-refused` and `merge-would-touch-main` stay unchanged.
+
+I did not drop the dirty refusal to let a change pass. It mirrored a guard copied from a route that wrote a worktree. This route only moves a ref.
+
+Proof runner and evidence sit under this ticket's `guard-narrowing` probe folder. The probe used its own key and marker. The candidate door digest was `blake3:9fb9ed5ff3aba86fa8cdd2e10fac1a7d163000cc2d88e839abca9b4d073d100f` and source digest `blake3:0377f31f412f2993c1a34983893fbf5c7452b5ad3fd6b221f4445d71deec740b`.
+
+| Throwaway case | Answer |
+|---|---|
+| Good signed merge with uncommitted and untracked files | held `true`, main moved, dirty files stayed |
+| Checked-out `main` | `main-merge-main-checked-out` |
+| `MERGE_HEAD` present | `main-merge-merge-head-present` |
+| Unmerged index without `MERGE_HEAD` | `main-merge-unmerged-index` |
+| Rebase in progress | `main-merge-rebase-in-progress` |
+| Non-fast-forward branch | `main-merge-not-fast-forward` |
+| Bad signature | `main-merge-signature-invalid` |
+| Missing ticket | `main-merge-ticket-absent` |
+| Unknown branch | `main-merge-branch-absent` |
+
+Real repo step: one refusal read only. A temporary no-checkout worktree held `main`, and the signed request returned `main-merge-main-checked-out`. I removed the worktree in the same step.
+
+Real `main` stayed at `0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f` and `origin/main` stayed at `196c49305ac8949c1893bffc2c9b8197f794c36c`. No real merge ran. The office dirty count stayed the same as the earlier status read.

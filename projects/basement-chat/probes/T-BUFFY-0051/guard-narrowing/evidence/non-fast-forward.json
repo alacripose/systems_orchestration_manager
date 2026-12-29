@@ -1,0 +1,38 @@
+{
+  "status": 1,
+  "answer": {
+    "branch": "scratch-bad",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl",
+        "summary": "6 row(s) waiting",
+        "waiting": 6
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5ac49aeea2c40",
+      "row_time": "2026-12-29T08:30:58Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl"
+    },
+    "detail": "main cannot fast-forward to the branch: main has moved in a way that needs a real merge, and this route promotes fast-forward only",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "new_main": "381c8b7548aae5a64e1e77129d7c3f07fbc03eee",
+    "old_main": "381c8b7548aae5a64e1e77129d7c3f07fbc03eee",
+    "refusal": "main-merge-not-fast-forward",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/non-fast-forward",
+    "returned_bytes": 130,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 130,
+    "truncated": false
+  },
+  "main_before": "381c8b7548aae5a64e1e77129d7c3f07fbc03eee",
+  "main_after": "381c8b7548aae5a64e1e77129d7c3f07fbc03eee"
+}

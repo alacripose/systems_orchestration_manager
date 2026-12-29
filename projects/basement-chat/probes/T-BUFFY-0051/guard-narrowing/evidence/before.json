@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-29T08:30:36.606Z",
+  "branch_head": "22b094c287eed2ff8448a1f130020ba541422bed",
+  "candidate_sha256": "93288c458ec5982cfcf42cfafd28b74e8831c4ff120066a17d0176e3895b15a6",
+  "probe_fingerprint": "SHA256:42aCG1foOeoYl5G1bqTzU7S3Og4uPD3Vvp9sJAIpDFY",
+  "real_main_before": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+  "origin_main_before": "196c49305ac8949c1893bffc2c9b8197f794c36c",
+  "probe_public_present": true
+}
