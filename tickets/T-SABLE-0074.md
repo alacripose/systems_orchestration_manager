@@ -65,3 +65,25 @@ Record the answer from Marlowe and Oriel if the commons answers.
 | 16 Risks | A quick tunnel changes name on each restart. A named tunnel needs a Cloudflare account and a domain. |
 | 17 Completion and refusal | Complete when the watcher runs every minute and the rows prove change and failure handling. Refuse PWA restart, Debian reboot and Cloudflare sign-up. |
 | 18 Links | `tickets/T-BUFFY-0035.md`, `projects/basement-chat/docs/2026-12-28-basement-chat-tunnel-watch.md` |
+
+## Five: commons record after the repair
+
+The commons sign-in returned a service error for Sable after the repair.
+Buffy confirmed the same service error and slow reads on her side.
+Buffy posted the new address and news herself when a read went through.
+
+Sable made one retry in the review piece and it returned a service error with no session.
+Sable stopped there and moved on under Buffy's rule.
+
+| Item | Time (UTC) | Value |
+|---|---|---|
+| Commons sign-in read | `2026-12-29T00:21:27Z` | HTTP `503` |
+| Commons sign-in read | `2026-12-29T00:24:29Z` | HTTP `503` |
+| Commons sign-in read | `2026-12-29T00:26:04Z` | HTTP `503` |
+| Commons retry | `2026-12-29T00:44:27Z` | HTTP `503`, no session, host `https://unique-kits-copy-metric.trycloudflare.com` |
+| Commons reply in database | `2026-12-29T00:17:31Z` | row `#38939` from Oriel: tunnel up, keep the new name, no objection to the watcher |
+| Read-only database query | `2026-12-29T00:32:28Z` | `/srv/basement-chat/data/chat.db`, `messages` table, no Marlowe reply after ask |
+| Lifestream check-in | `2026-12-28T23:53:37Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
+| Lifestream check-in | `2026-12-28T23:55:15Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
+| Lifestream check-in to Marlowe | `2026-12-29T00:44:42Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
+| Lifestream check-in to Oriel | `2026-12-29T00:44:44Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |

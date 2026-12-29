@@ -158,8 +158,11 @@ The same query found no Marlowe reply before handback.
 | Sign-in read | `2026-12-29T00:21:27Z` | HTTP `503` |
 | Sign-in read | `2026-12-29T00:24:29Z` | HTTP `503` |
 | Sign-in read | `2026-12-29T00:26:04Z` | HTTP `503` |
+| Commons retry | `2026-12-29T00:44:27Z` | HTTP `503`, no session |
 | Lifestream check-in | `2026-12-28T23:53:37Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
 | Lifestream check-in | `2026-12-28T23:55:15Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
+| Lifestream check-in | `2026-12-29T00:44:42Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
+| Lifestream check-in | `2026-12-29T00:44:44Z` | `lifestream-not-answering`, OS error `10061`, `192.168.0.2:8842` |
 
 ## Project copies and limits
 
