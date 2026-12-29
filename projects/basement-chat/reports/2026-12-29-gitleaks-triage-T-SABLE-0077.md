@@ -1,11 +1,54 @@
 # T-SABLE-0077: gitleaks default-rule triage
 
-The tables below cover the findings from the default-rule history scan over the dry-run mirror.
+The first tables cover the findings from the default-rule history scan over the dry-run mirror. The first section below records the real-repository ignore regeneration and the checker proof.
 
 | Item | Path |
 |---|---|
-| Redacted scan report | `probes/T-SABLE-0072/gitleaks-history-redacted.json` |
+| Redacted mirror scan report | `probes/T-SABLE-0072/gitleaks-history-redacted.json` |
 | Verdict JSON | `probes/T-SABLE-0072/triage-T-SABLE-0077.json` |
+| Real git redacted report | `probes/T-SABLE-0072/real-git-redacted.json` |
+| Real working-tree redacted report | `probes/T-SABLE-0072/real-dir-redacted.json` |
+| Generated ignore source | `probes/T-SABLE-0072/gitleaksignore-real.txt` |
+| Checker source | `probes/T-SABLE-0072/check-gitleaks-ignore.rs` |
+| Checker binary | `probes/T-SABLE-0072/check-gitleaks-ignore.exe` |
+| Checker result | `probes/T-SABLE-0072/check-gitleaks-ignore-result.json` |
+
+## Real-repository ignore regeneration
+
+The real-repository scan ran on the branch worktree with the same config. One redacted run used `gitleaks git --all`, and one redacted run used `gitleaks dir` on the same root. Both redacted reports stay inside the probe folder.
+
+The ignore file needs one row for each git fingerprint and one row for each working-tree fingerprint. Git rows carry the commit id, file, rule and line. Working-tree rows carry the file, rule and line.
+
+Every row came from the two redacted reports through the checker emit mode. No hand-typed row enters the file. The staged ignore file held one row per distinct fingerprint.
+
+The real git scan also finds two matches of the dead family PFX password in an old commit. That password is already rotated and removed, so those rows join the ignore file.
+
+The real git scan and working-tree scan find broad-regex matches on unrelated text in a stream record file. The real scan repeats the mirror rule and file families with more commit rows. Every row falls under the same verdict categories as the mirror triage.
+
+The real git scan finds the same expired GitHub signed-image tokens in two paths. One older path adds rows beyond the mirror triage table. All token hits carry the same expiry time.
+
+The checker reruns both scans and compares every ignore row with the fresh fingerprints. A stale row makes the checker exit non-zero. The filtered scans with the ignore file return zero findings.
+
+| Real-repository item | Count |
+|---|---:|
+| Git findings from the redacted scan | 184 |
+| Git distinct fingerprints | 121 |
+| Working-tree findings from the redacted scan | 28 |
+| Working-tree distinct fingerprints | 12 |
+| Union distinct fingerprints in `.gitleaksignore` | 133 |
+| Stale ignore rows | 0 |
+| Filtered git findings | 0 |
+| Filtered working-tree findings | 0 |
+| Checker state | pass |
+
+| Expired JWT finding group | Findings | Distinct fingerprints | Expiry |
+|---|---:|---:|---|
+| Mirror triage table jwt rows | 16 | 8 | `2026-12-08T11:29:08Z` |
+| Real git scan jwt rows | 24 | 12 | `2026-12-08T11:29:08Z` |
+| Real working-tree scan jwt rows | 8 | 4 | `2026-12-08T11:29:08Z` |
+| Dead family PFX password rows in old commit | 2 | 2 | Rotated and removed |
+| Broad-regex family matches in git history | 2 | 2 | Not a secret |
+| Broad-regex family match in working tree | 1 | 1 | Not a secret |
 
 ## Verdict totals
 
