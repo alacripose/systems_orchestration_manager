@@ -2506,6 +2506,7 @@ fn main() {
             let mut state = String::new();
             let mut account = String::new();
             let mut ticket = String::new();
+            let mut max_batches: u64 = 3;
             let mut timeout_s: u64 = 5;
             let mut rest = args.iter().skip(1);
             while let Some(argument) = rest.next() {
@@ -2523,6 +2524,7 @@ fn main() {
                     "--state" => state = rest.next().cloned().unwrap_or_default(),
                     "--account" => account = rest.next().cloned().unwrap_or_default(),
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--max-batches" => max_batches = rest.next().and_then(|value| value.parse().ok()).unwrap_or(0),
                     "--timeout" => timeout_s = rest.next().and_then(|value| value.parse().ok()).unwrap_or(5),
                     _ => {}
                 }
@@ -2552,7 +2554,7 @@ fn main() {
                 } else {
                     actor.clone()
                 };
-                outbox::drain_when_quiet(&root, timeout_s, &state, &account, &ticket, &drain_actor, skip_load_gate, one)
+                outbox::drain_when_quiet(&root, timeout_s, &state, &account, &ticket, &drain_actor, skip_load_gate, one, max_batches)
             } else {
                 outbox::status(&root, &state, &account)
             };

@@ -957,6 +957,7 @@ fn flush_at(root: &Path, timeout_from_flag: u64, state_override: &str, account_o
 
 const DRAIN_BATCH_LIMIT: usize = 20;
 const DRAIN_MAX_BATCHES: u64 = 3;
+const DRAIN_MIN_BATCHES: u64 = 1;
 const DRAIN_DEFAULT_DEADLINE_SECS: u64 = 90 * 60;
 const DRAIN_DEFAULT_WAIT_SECS: u64 = 30;
 
@@ -973,12 +974,13 @@ fn pending_count(root: &Path, state_override: &str) -> Result<usize, String> {
     Ok(rows.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count())
 }
 
-/// Check the normal load gate, flush at most 20 rows, wait, and check again. Stop after 3 batches,
-/// after 90 minutes, or on the first refusal. Never skips the gate. Each batch is one atomic flush:
-/// waiting rows change only after every row in the batch lands, and the sent receipt is appended
-/// only after the door confirms the row. One commons row under the actor names batches, row ids and
-/// the stop reason.
-pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, ticket: &str, actor: &str, skip_load_gate: bool, one: bool) -> Value {
+/// Check the normal load gate, flush at most 20 rows, wait, and check again. A refused gate is not
+/// a stop: the drain waits and checks again until the gate passes. Stop after the batch cap (default
+/// 3, at most 3), after 90 minutes, or on the first non-gate refusal. Never skips the gate. Each
+/// batch is one atomic flush: waiting rows change only after every row in the batch lands, and the
+/// sent receipt is appended only after the door confirms the row. One commons row under the actor
+/// names batches, row ids and the stop reason.
+pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &str, account_override: &str, ticket: &str, actor: &str, skip_load_gate: bool, one: bool, max_batches: u64) -> Value {
     if skip_load_gate {
         return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet",
             "refusal": "outbox-drain-skip-refused",
@@ -989,12 +991,20 @@ pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &st
             "refusal": "outbox-drain-one-refused",
             "detail": "--one is not allowed with --drain-when-quiet; each batch flushes at most 20 rows" });
     }
+    if max_batches < DRAIN_MIN_BATCHES || max_batches > DRAIN_MAX_BATCHES {
+        return json!({ "held": false, "route": "outbox", "action": "drain-when-quiet",
+            "refusal": "outbox-drain-batches-invalid",
+            "detail": format!("--max-batches must be between {DRAIN_MIN_BATCHES} and {DRAIN_MAX_BATCHES}") });
+    }
     let deadline_secs = drain_env_secs("DEVKIT_OUTBOX_DRAIN_DEADLINE_SECS", DRAIN_DEFAULT_DEADLINE_SECS);
     let wait_secs = drain_env_secs("DEVKIT_OUTBOX_DRAIN_WAIT_SECS", DRAIN_DEFAULT_WAIT_SECS);
     let started = std::time::Instant::now();
     let mut batches = 0u64;
     let mut sent_total = 0u64;
     let mut sent_ids: Vec<String> = Vec::new();
+    let mut gate_checks = 0u64;
+    let mut gate_refusals = 0u64;
+    let mut last_gate_detail = String::new();
     let mut stop_reason = "outbox-drain-empty";
     let mut stop_refusal = Value::Null;
     let mut stop_detail = String::new();
@@ -1003,6 +1013,9 @@ pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &st
         if started.elapsed().as_secs() >= deadline_secs {
             stop_reason = "outbox-drain-time-limit";
             stop_detail = format!("stopped after {} second(s) of the {} second budget", started.elapsed().as_secs(), deadline_secs);
+            if gate_refusals > 0 {
+                stop_detail.push_str(&format!("; {gate_refusals} gate refusal(s); last gate: {last_gate_detail}"));
+            }
             break;
         }
         let pending = match pending_count(root, state_override) {
@@ -1020,11 +1033,26 @@ pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &st
             break;
         }
         let result = flush_at(root, timeout_from_flag, state_override, account_override, None, false, None, false, Some(DRAIN_BATCH_LIMIT), true);
+        gate_checks += 1;
         last_load_gate = result.get("load_gate").cloned().unwrap_or(Value::Null);
         if result["held"].as_bool() != Some(true) {
             let code = result["refusal"].as_str().unwrap_or("outbox-send-failed").to_string();
-            stop_reason = if code == "outbox-load-gate-refused" { "outbox-drain-gate-refused" } else { "outbox-drain-batch-refused" };
-            stop_detail = result["detail"].as_str().unwrap_or("batch refused").to_string();
+            let detail = result["detail"].as_str().unwrap_or("batch refused").to_string();
+            if code == "outbox-load-gate-refused" {
+                gate_refusals += 1;
+                last_gate_detail = detail;
+                let elapsed = started.elapsed().as_secs();
+                if elapsed >= deadline_secs {
+                    stop_reason = "outbox-drain-time-limit";
+                    stop_detail = format!("stopped after {} second(s) of the {} second budget; {gate_refusals} gate refusal(s); last gate: {last_gate_detail}", elapsed, deadline_secs);
+                    break;
+                }
+                let pause = wait_secs.min(deadline_secs - elapsed);
+                std::thread::sleep(std::time::Duration::from_secs(pause));
+                continue;
+            }
+            stop_reason = if code == "outbox-state-unreadable" { "outbox-drain-state-unreadable" } else { "outbox-drain-batch-refused" };
+            stop_detail = detail;
             stop_refusal = json!(code);
             break;
         }
@@ -1037,9 +1065,9 @@ pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &st
                 }
             }
         }
-        if batches >= DRAIN_MAX_BATCHES {
+        if batches >= max_batches {
             stop_reason = "outbox-drain-batch-limit";
-            stop_detail = format!("stopped after {} batches of at most {} rows", DRAIN_MAX_BATCHES, DRAIN_BATCH_LIMIT);
+            stop_detail = format!("stopped after {} batches of at most {} rows (batch cap {})", batches, DRAIN_BATCH_LIMIT, max_batches);
             break;
         }
         let elapsed = started.elapsed().as_secs();
@@ -1080,9 +1108,10 @@ pub fn drain_when_quiet(root: &Path, timeout_from_flag: u64, state_override: &st
     let rows_after = read_rows(&path).unwrap_or_default();
     let waiting = rows_after.iter().filter(|row| row.get("state").and_then(Value::as_str) == Some("pending")).count();
     json!({ "held": true, "route": "outbox", "action": "drain-when-quiet", "batches": batches,
-        "sent": sent_total, "row_ids": sent_ids, "waiting": waiting,
+        "max_batches": max_batches, "sent": sent_total, "row_ids": sent_ids, "waiting": waiting,
         "waiting_before_notice": waiting.saturating_sub(1), "stop_reason": stop_reason,
-        "stop_refusal": stop_refusal, "detail": stop_detail, "load_gate": last_load_gate,
+        "stop_refusal": stop_refusal, "detail": stop_detail, "gate_checks": gate_checks,
+        "gate_refusals": gate_refusals, "last_gate_detail": last_gate_detail, "load_gate": last_load_gate,
         "notice": notice_row,
         "state": path.display().to_string(),
         "sent_file": sent_path(root, state_override).display().to_string(), "refusal": Value::Null })
