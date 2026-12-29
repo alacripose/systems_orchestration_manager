@@ -2,6 +2,13 @@
 
 ## Ticket
 - Project: `projects/cua_clientside_control`.
+
+| Clause 17 item | Value |
+|---|---|
+| 5. Authorized roots | Office root `F:/Documents/systems_orchestration_manager` and worktree `lives/wick/T-BUFFY-0045`. |
+| 6. Permitted tools | `read`, `write`, `commit`, `push`. |
+| 7. Source material | `projects/cua_clientside_control` brief. |
+
 - Branch: `wick/brief-plain-answer`.
 - Author: `Wick <wick@family>`.
 - Status: implementation complete on the branch.
@@ -68,6 +75,8 @@ Root manifest sha256: ab860ea490bc76f59f528fb7affe45d087cb8c2f64b13465f6e3008109
 Branch worktree AGENTS.md digest: blake3:ba84f0c3f5e90b7e035a07cc9f5e98a43ca8b809025ea23b59bf4e75bf6bde03
 Branch worktree project AGENTS.md digest: blake3:e000fcca4ec3f8fd44f2368a06249e7a7ade9908cc6cbe18583996b442f3d617
 Prior branch head: 46e4dcd748181f727b003c32f067ceca186d37e5
+Final branch head: ff731f777f62054103cb8ea2f522613473fb6e2d
+Debian caller run: 2026-12-29T04:17:25Z, four copies OK, exit 0
 Deploy comparison mode: full-content sha256 via door debian-read and debian-write readback
 Deploy quick-check flag: none present, so --checksum does not apply
 Evidence file: probes/T-BUFFY-0046/evidence/brief-copies-cases.json
