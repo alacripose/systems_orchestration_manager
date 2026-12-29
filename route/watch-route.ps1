@@ -162,7 +162,7 @@ try {
   $tunnelOut = Join-Path $state 'tunnel.out'
   Remove-Item -Path $tunnelLog -Force -ErrorAction SilentlyContinue
   Remove-Item -Path $tunnelOut -Force -ErrorAction SilentlyContinue
-  $p = Start-Process -FilePath $cfExe -ArgumentList 'tunnel', '--no-autoupdate', '--url', "http://127.0.0.1:$Port" -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardError $tunnelLog -RedirectStandardOutput $tunnelOut -PassThru
+  $p = Start-Process -FilePath $cfExe -ArgumentList 'tunnel', '--no-autoupdate', '--edge-ip-version', '4', '--url', "http://127.0.0.1:$Port" -WorkingDirectory $root -WindowStyle Hidden -RedirectStandardError $tunnelLog -RedirectStandardOutput $tunnelOut -PassThru
   Set-Content -Path (Join-Path $state 'tunnel.pid') -Value $p.Id -Encoding ascii
   Say "tunnel-start pid=$($p.Id)"
   $newUrl = $null
