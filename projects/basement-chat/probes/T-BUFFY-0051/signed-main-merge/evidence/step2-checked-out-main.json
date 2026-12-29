@@ -1,0 +1,48 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-buffy-public-key": "MCowBQYDK2VwAyEAMZwA8miyKgbHEvck7oGcd3ac4ZICEdk1JWBcGpWtvkA=",
+    "x-buffy-time": "1798530608",
+    "x-buffy-nonce": "e22d7d63e3efc299c41ee39ac8d6ebe0",
+    "x-buffy-signature": "XtC4mFBm8LwGnlyK3wKRymYNZPTQSkCbCK+jKgiJEgFx3ZYcT1PQWnO2IRfTKM6JPHB0DWOPv9VKp6mAEZSNBg=="
+  },
+  "status": 200,
+  "text": "{\"branch\":\"wick/buffy-main-merge\",\"checkout_state\":\"dirty\",\"commons\":{\"actor\":\"Buffy\",\"flush\":{\"action\":\"flush\",\"detail\":\"no address in orchestration-devkit/outbox-address.txt; the rows stay queued\",\"held\":false,\"refusal\":\"outbox-address-absent\",\"route\":\"outbox\",\"sent\":0,\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\signed-commons-outbox.jsonl\",\"summary\":\"11 row(s) waiting\",\"waiting\":11},\"held\":true,\"row_id\":\"r-mainmerge-18f5aa0f599b1a60\",\"row_time\":\"2026-12-29T07:50:09Z\",\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\signed-commons-outbox.jsonl\"},\"detail\":\"main is checked out at F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-real-main-guard-wt and the worktree is dirty; clean or move it away before promoting\",\"dirty\":true,\"held\":false,\"hint\":\"answer returned whole; no next page.\",\"identity\":\"buffy\",\"new_main\":\"0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f\",\"old_main\":\"0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f\",\"operation\":null,\"refusal\":\"main-merge-main-checked-out\",\"repo\":\"F:/Documents/systems_orchestration_manager\",\"returned_bytes\":205,\"ticket\":\"T-BUFFY-0051\",\"total_bytes\":205,\"truncated\":false,\"worktree\":\"F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-real-main-guard-wt\"}",
+  "json": {
+    "branch": "wick/buffy-main-merge",
+    "checkout_state": "dirty",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl",
+        "summary": "11 row(s) waiting",
+        "waiting": 11
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5aa0f599b1a60",
+      "row_time": "2026-12-29T07:50:09Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl"
+    },
+    "detail": "main is checked out at F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-real-main-guard-wt and the worktree is dirty; clean or move it away before promoting",
+    "dirty": true,
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "new_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "old_main": "0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f",
+    "operation": null,
+    "refusal": "main-merge-main-checked-out",
+    "repo": "F:/Documents/systems_orchestration_manager",
+    "returned_bytes": 205,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 205,
+    "truncated": false,
+    "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-real-main-guard-wt"
+  }
+}

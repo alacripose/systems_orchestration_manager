@@ -968,7 +968,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("agents-mark", &["--root", "--date", "--reason", "--pointer", "--ticket"]),
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
-    ("main-merge", &["--branch", "--repo", "--ticket", "--identity", "--key"]),
+    ("main-merge", &["--branch", "--repo", "--ticket", "--identity", "--key", "--signed-request"]),
 ];
 
 /// The first flag the route does not declare, with the route that refused it.
@@ -2555,6 +2555,7 @@ fn main() {
             let mut ticket = String::new();
             let mut identity = String::new();
             let mut key = String::new();
+            let mut signed_request = String::new();
             let mut rest = args.iter().skip(1);
             while let Some(word) = rest.next() {
                 match word.as_str() {
@@ -2563,14 +2564,36 @@ fn main() {
                     "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
                     "--identity" => identity = rest.next().cloned().unwrap_or_default(),
                     "--key" => key = rest.next().cloned().unwrap_or_default(),
+                    "--signed-request" => signed_request = rest.next().cloned().unwrap_or_default(),
                     other => {
                         eprintln!("main-merge: unknown option {other}");
-                        eprintln!("usage: devkit-example main-merge --branch <name> --ticket <id> --identity buffy --key <path> [--repo <path>]");
+                        eprintln!("usage: devkit-example main-merge --branch <name> --ticket <id> --identity buffy --key <path> [--repo <path>]\n       devkit-example main-merge --signed-request <path|->");
                         std::process::exit(2);
                     }
                 }
             }
-            let answer = main_merge::run(main_merge::Request { repo, branch, ticket, identity, key });
+            if !signed_request.is_empty() {
+                let document = if signed_request == "-" {
+                    let mut text = String::new();
+                    if let Err(error) = std::io::Read::read_to_string(&mut std::io::stdin(), &mut text) {
+                        eprintln!("main-merge: signed request unreadable: {error}");
+                        std::process::exit(2);
+                    }
+                    text
+                } else {
+                    match std::fs::read_to_string(&signed_request) {
+                        Ok(text) => text,
+                        Err(error) => {
+                            eprintln!("main-merge: signed request unreadable: {error}");
+                            std::process::exit(2);
+                        }
+                    }
+                };
+                let answer = main_merge::run_signed(&document);
+                println!("{}", crate::answer_shape::pretty(&answer));
+                std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
+            }
+            let answer = main_merge::run(main_merge::Request { repo, branch, ticket, identity, key, preverified: false });
             println!("{}", crate::answer_shape::pretty(&answer));
             std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }

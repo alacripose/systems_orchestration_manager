@@ -1,0 +1,44 @@
+{
+  "headers": {
+    "content-type": "application/json",
+    "x-buffy-public-key": "MCowBQYDK2VwAyEAMZwA8miyKgbHEvck7oGcd3ac4ZICEdk1JWBcGpWtvkA=",
+    "x-buffy-time": "1798530605",
+    "x-buffy-nonce": "b27c0aa3d689f1cd134a26fe65893132",
+    "x-buffy-signature": "pAsIvV+cU0jIP+JQgMK6ctqIjWsGoUHiaUclj8m8pAS077etVbMmfyrn0c004dIsUYyHVbY4TQ8wD7ZdS6yDDA=="
+  },
+  "status": 200,
+  "text": "{\"branch\":\"does-not-exist-0051\",\"commons\":{\"actor\":\"Buffy\",\"flush\":{\"action\":\"flush\",\"detail\":\"no address in orchestration-devkit/outbox-address.txt; the rows stay queued\",\"held\":false,\"refusal\":\"outbox-address-absent\",\"route\":\"outbox\",\"sent\":0,\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\signed-commons-outbox.jsonl\",\"summary\":\"4 row(s) waiting\",\"waiting\":4},\"held\":true,\"row_id\":\"r-mainmerge-18f5aa0e6fe4aa30\",\"row_time\":\"2026-12-29T07:50:05Z\",\"state\":\"F:\\\\Documents\\\\systems_orchestration_manager\\\\lives\\\\wick\\\\buffy-main-merge\\\\probes\\\\T-BUFFY-0051\\\\signed-commons-outbox.jsonl\"},\"detail\":\"F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-repo has no branch does-not-exist-0051: \",\"held\":false,\"hint\":\"answer returned whole; no next page.\",\"identity\":\"buffy\",\"new_main\":\"3b510a7031841b13e11d2755ed1776b9e3200708\",\"old_main\":\"3b510a7031841b13e11d2755ed1776b9e3200708\",\"refusal\":\"main-merge-branch-absent\",\"repo\":\"F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-repo\",\"returned_bytes\":148,\"ticket\":\"T-BUFFY-0051\",\"total_bytes\":148,\"truncated\":false}",
+  "json": {
+    "branch": "does-not-exist-0051",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl",
+        "summary": "4 row(s) waiting",
+        "waiting": 4
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5aa0e6fe4aa30",
+      "row_time": "2026-12-29T07:50:05Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\signed-commons-outbox.jsonl"
+    },
+    "detail": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-repo has no branch does-not-exist-0051: ",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "new_main": "3b510a7031841b13e11d2755ed1776b9e3200708",
+    "old_main": "3b510a7031841b13e11d2755ed1776b9e3200708",
+    "refusal": "main-merge-branch-absent",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/signed-throwaway-repo",
+    "returned_bytes": 148,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 148,
+    "truncated": false
+  }
+}
