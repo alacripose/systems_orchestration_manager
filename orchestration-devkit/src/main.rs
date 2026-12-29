@@ -416,12 +416,13 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 73] = [
+      const ARM_NAMES: [&str; 74] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
     "mcp", "main-merge", "merge", "note", "page", "player", "program-refresh", "prove-write", "push", "reach", "read", "record", "remove", "remove-list",
+    "version",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
     "write",
@@ -510,7 +511,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 73] = [
+      const VERBS: [&str; 74] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -521,6 +522,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "reach",
     // T-BUFFY-0051: Buffy's fast-forward route into local main.
     "main-merge",
+    // T-BUFFY-0051 live publish: the door reports its package version and build identity.
+    "version",
     // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
     "merge",
     // Measured 2026-12-13: the arm at `Some("language")` answered while the list did not name it, so the word the
@@ -2468,6 +2471,26 @@ fn main() {
                 "lines": body.lines().count(),
                 "digest": format!("blake3:{}", blake3::hash(body.as_bytes()).to_hex()),
                 "cut": serde_json::Value::Null, "ticket": ticket });
+            println!("{}", crate::answer_shape::pretty(&answer));
+        }
+        Some("version") => {
+            // T-BUFFY-0051 live publish: report the package version and the commit and bytes of this door.
+            let door_digest = std::env::current_exe().ok()
+                .and_then(|path| std::fs::read(path).ok())
+                .map(|bytes| format!("blake3:{}", blake3::hash(&bytes).to_hex()));
+            let manifest = std::path::Path::new(env!("CARGO_MANIFEST_DIR"));
+            let source_digest = drift::source_digest(&manifest.join("src")).ok();
+            let parent_commit = drift::repo_root(manifest)
+                .and_then(|root| drift::head_commit(&root).ok());
+            let answer = serde_json::json!({
+                "held": true,
+                "route": "version",
+                "name": env!("CARGO_PKG_NAME"),
+                "version": env!("CARGO_PKG_VERSION"),
+                "parent_commit": parent_commit,
+                "door_digest": door_digest,
+                "source_digest": source_digest,
+            });
             println!("{}", crate::answer_shape::pretty(&answer));
         }
         Some("main-merge") => {
