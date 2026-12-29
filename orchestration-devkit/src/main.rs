@@ -18,6 +18,7 @@ mod drift;
 // The registered endpoint: one process that dials out over TLS and reads only its declared roots.
 mod endpoint;
 mod outbox;
+mod history_rewrite;
 mod routes;
 mod envelope;
 mod gate;
@@ -413,8 +414,8 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 78] = ["outbox", "outbox-probe", "repo-read", "branch-delete", "tag-delete", "default-branch",
-    "register-digest", "status",
+      const ARM_NAMES: [&str; 79] = ["outbox", "outbox-probe", "repo-read", "branch-delete", "tag-delete", "default-branch",
+    "register-digest", "status", "history-rewrite",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
     "index-drop", "index-reset", "issue", "judge", "keygen", "language", "launcher", "life", "lifestream", "list", "lock-temp",
@@ -507,7 +508,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 78] = ["outbox", "outbox-probe", "repo-read", "branch-delete", "tag-delete", "default-branch",
+      const VERBS: [&str; 79] = ["outbox", "outbox-probe", "repo-read", "branch-delete", "tag-delete", "default-branch",
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -515,7 +516,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     // The rename routes, named here as well as in the match arms. Measured 2026-12-13: a verb built in the arms
     // and absent from this list is unreachable, and the refusal calls it an unknown word.
     "rename", "index-add", "index-drop", "retire", "restore", "claim-rename", "collab", "lifestream",
-    "drift", "life", "cua", "index-reset", "worktree", "push", "run-log", "reach",
+    "drift", "life", "cua", "index-reset", "worktree", "push", "history-rewrite", "run-log", "reach",
     // GATE-0040: a merge that never touches main, so a branch cut from a moved main is closed here.
     "merge",
     // Measured 2026-12-13: the arm at `Some("language")` answered while the list did not name it, so the word the
@@ -966,6 +967,7 @@ const ROUTE_FLAGS: &[(&str, &[&str])] = &[
     ("status", &["--path", "--ticket", "--page", "--page-size"]),
     ("register-digest", &["--path", "--ticket", "--check", "--key-a", "--key-b"]),
     ("repo-read", &["--repo", "--branch", "--notice", "--ticket", "--proof"]),
+    ("history-rewrite", &["--branch", "--ticket", "--path", "--string", "--proof", "--reason", "--repo", "--replacement"]),
     ("outbox-probe", &["--ticket"]),
     ("outbox", &["--queue", "--flush", "--status", "--one", "--actor", "--act", "--row-id", "--timeout", "--state", "--account", "--ticket"]),
 ];
@@ -3147,6 +3149,39 @@ fn main() {
                 "dropped": dropped, "dropped_count": dropped.len(),
                 "kept": kept, "kept_count": kept.len(), "ticket": ticket });
             println!("{}", crate::answer_shape::pretty(&answer));
+        }
+        Some("history-rewrite") => {
+            let mut repo = String::new();
+            let mut branch = String::new();
+            let mut ticket = String::new();
+            let mut paths: Vec<String> = Vec::new();
+            let mut literal = String::new();
+            let mut proof = String::new();
+            let mut reason = String::new();
+            let mut replacement = String::new();
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--repo" => repo = rest.next().cloned().unwrap_or_default(),
+                    "--branch" => branch = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--path" => paths.push(rest.next().cloned().unwrap_or_default()),
+                    "--string" => literal = rest.next().cloned().unwrap_or_default(),
+                    "--proof" => proof = rest.next().cloned().unwrap_or_default(),
+                    "--reason" => reason = rest.next().cloned().unwrap_or_default(),
+                    "--replacement" => replacement = rest.next().cloned().unwrap_or_default(),
+                    _ => {}
+                }
+            }
+            if branch.is_empty() || ticket.is_empty() || paths.is_empty() || literal.is_empty() {
+                eprintln!("usage: devkit-example history-rewrite --branch <name> --ticket <id> --path <file>... --string <literal> [--proof <envelope>] [--repo <path>] [--replacement <text>] [--reason <text>]");
+                std::process::exit(2);
+            }
+            let answer = history_rewrite::run(history_rewrite::Request { repo, branch, ticket, paths, literal, proof, reason, replacement });
+            println!("{}", crate::answer_shape::pretty(&answer));
+            if answer["held"].as_bool() != Some(true) {
+                std::process::exit(1);
+            }
         }
         Some("worktree") => {
             let mut add = String::new();
