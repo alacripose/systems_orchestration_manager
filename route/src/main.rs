@@ -846,6 +846,101 @@ fn handle_main_merge(request: &Request, config: &Config, stream: &mut TcpStream)
     }
 }
 
+fn handle_main_push(request: &Request, config: &Config, stream: &mut TcpStream) {
+    if request.method != "POST" {
+        respond(stream, 405, &json!({
+            "held": false,
+            "refusal": "route-method-refused",
+            "detail": "POST /door/main-push"
+        }));
+        return;
+    }
+    let (path, query) = split_target(&request.target);
+    let body_text = match std::str::from_utf8(&request.body) {
+        Ok(text) => text.to_string(),
+        Err(_) => {
+            respond(stream, 400, &json!({
+                "held": false,
+                "refusal": "route-body-invalid",
+                "detail": "main-push body must be UTF-8 JSON"
+            }));
+            return;
+        }
+    };
+    let headers = &request.headers;
+    let document = json!({
+        "method": request.method,
+        "path": path,
+        "query": query,
+        "body": body_text,
+        "public_key": headers.get("x-buffy-public-key").cloned().unwrap_or_default(),
+        "time": headers.get("x-buffy-time").cloned().unwrap_or_default(),
+        "nonce": headers.get("x-buffy-nonce").cloned().unwrap_or_default(),
+        "signature": headers.get("x-buffy-signature").cloned().unwrap_or_default()
+    });
+    let document_text = serde_json::to_string(&document).unwrap_or_default();
+    let child = Command::new(&config.door)
+        .arg("main-push")
+        .arg("--signed-request")
+        .arg("-")
+        .env("DEVKIT_ROOT", &config.office)
+        .current_dir(&config.office)
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn();
+    let mut child = match child {
+        Ok(child) => child,
+        Err(error) => {
+            respond(stream, 502, &json!({
+                "held": false,
+                "refusal": "route-door-unreachable",
+                "detail": format!("could not run the deployed door: {error}")
+            }));
+            return;
+        }
+    };
+    if let Some(mut stdin) = child.stdin.take() {
+        if let Err(error) = stdin.write_all(document_text.as_bytes()) {
+            let _ = child.wait();
+            respond(stream, 502, &json!({
+                "held": false,
+                "refusal": "route-door-stdin-failed",
+                "detail": format!("could not send the signed request to the door: {error}")
+            }));
+            return;
+        }
+    }
+    let output = match child.wait_with_output() {
+        Ok(output) => output,
+        Err(error) => {
+            respond(stream, 502, &json!({
+                "held": false,
+                "refusal": "route-door-unreachable",
+                "detail": format!("could not read the door answer: {error}")
+            }));
+            return;
+        }
+    };
+    let stdout = String::from_utf8_lossy(&output.stdout).to_string();
+    let stderr = String::from_utf8_lossy(&output.stderr).to_string();
+    let answer = serde_json::Deserializer::from_str(&stdout)
+        .into_iter::<Value>()
+        .next()
+        .and_then(|item| item.ok());
+    match answer {
+        Some(value) => respond(stream, 200, &value),
+        None => respond(stream, 502, &json!({
+            "held": false,
+            "refusal": "route-door-answer-unreadable",
+            "detail": "the door did not print a JSON answer",
+            "door_exit": output.status.code(),
+            "stdout": stdout.chars().take(500).collect::<String>(),
+            "stderr": stderr.chars().take(500).collect::<String>()
+        })),
+    }
+}
+
 fn handle_door(request: &Request, config: &Config, stream: &mut TcpStream) {
     let (path, _) = split_target(&request.target);
     if request.method != "POST" {
@@ -997,6 +1092,8 @@ fn handle(mut stream: TcpStream, config: Arc<Config>, nonces: Arc<Mutex<HashMap<
             "write_routes": ["write"],
             "main_merge_routes": ["main-merge"],
             "main_merge_policy": "signed request over exact text, one-use nonce, 300 second window, fast-forward local main only",
+            "main_push_routes": ["main-push"],
+            "main_push_policy": "signed request over exact text, one-use nonce, 300 second window, exact old-sha lease to origin main only, fast-forward only",
             "write_policy": "one file under lives/buffy/tree with the lane owner ticket T-BUFFY-0006",
             "lane": config.lane.display().to_string(),
             "lane_ticket": config.lane_ticket,
@@ -1006,12 +1103,14 @@ fn handle(mut stream: TcpStream, config: Arc<Config>, nonces: Arc<Mutex<HashMap<
         respond(&mut stream, 200, &health);
         return;
     }
-    if path == "/door/read" || path == "/door/list" || path == "/door/search" || path == "/door/write" || path == "/door/main-merge" {
+    if path == "/door/read" || path == "/door/list" || path == "/door/search" || path == "/door/write" || path == "/door/main-merge" || path == "/door/main-push" {
         match check_auth(&request, &config, &nonces) {
             Ok((fingerprint, raw)) => {
                 enroll_key(&config, &raw, &fingerprint);
                 if path == "/door/main-merge" {
                     handle_main_merge(&request, &config, &mut stream);
+                } else if path == "/door/main-push" {
+                    handle_main_push(&request, &config, &mut stream);
                 } else {
                     handle_door(&request, &config, &mut stream);
                 }
@@ -1023,7 +1122,7 @@ fn handle(mut stream: TcpStream, config: Arc<Config>, nonces: Arc<Mutex<HashMap<
     respond(&mut stream, 404, &json!({
         "held": false,
         "refusal": "route-unknown",
-        "detail": "GET /health or signed POST /door/read, /door/list, /door/search, /door/write, /door/main-merge"
+        "detail": "GET /health or signed POST /door/read, /door/list, /door/search, /door/write, /door/main-merge, /door/main-push"
     }));
 }
 
