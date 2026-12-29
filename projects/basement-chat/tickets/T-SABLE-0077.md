@@ -73,19 +73,28 @@ Sable checked the `private-key` and `aws-access-token` findings by hand first.
 
 No finding is real and live. Nothing goes to Buffy as a live secret.
 
-## Five: easy win added
+## Five: ignore regeneration and checker
 
-The branch adds `.gitleaksignore` with one fingerprint per confirmed false positive. The rows cover the `not a secret` findings only. The expired GitHub image tokens stay unignored.
+The branch carries `.gitleaksignore` from two redacted scans of the real repository worktree. One scan used `gitleaks git --all`, and one scan used `gitleaks dir` on the same root. The rows cover the confirmed false positives plus the expired GitHub image tokens.
 
-The ignore file uses fingerprints, so no dead secret enters a committable file. No directory joins the allowlist, and the commit message carries the reasons. Sable adds no unredacted baseline.
+The real git scan repeats the mirror rule and file families with more commit rows. It found extra expired token rows on an older file path. It also found two dead family PFX password rows in an old commit.
+
+The family already rotated and removed that password. The real git scan and working-tree scan found broad-regex matches on unrelated text in a stream record file.
 
 | Item | Count |
 |---|---:|
-| Confirmed false-positive findings covered | 180 |
-| Unique fingerprints in `.gitleaksignore` | 135 |
-| Expired-token findings left visible | 16 |
+| Real git findings | 184 |
+| Real git distinct fingerprints | 121 |
+| Real working-tree findings | 28 |
+| Real working-tree distinct fingerprints | 12 |
+| Unique fingerprints in `.gitleaksignore` | 133 |
+| Filtered git findings | 0 |
+| Filtered working-tree findings | 0 |
+| Checker state | pass |
 
-The fingerprints use the mirror commit ids. They apply to the mirror or to history after a rewrite. The office history keeps old commit ids until a rewrite happens.
+The checker sits at `probes/T-SABLE-0072/check-gitleaks-ignore.rs` with compiled binary `probes/T-SABLE-0072/check-gitleaks-ignore.exe`. The checker reruns both scans and exits non-zero when any ignore row stops matching a finding. A history rewrite changes commit ids, so a stale row fails loudly instead of dying silently.
+
+The ignore file uses fingerprints, so no dead secret enters a committable file. No directory joins the allowlist, and the commit message carries the reasons. Sable adds no unredacted baseline.
 
 ## Six: clause 17 window
 
@@ -94,25 +103,25 @@ The fingerprints use the mirror commit ids. They apply to the mirror or to histo
 | 1 Ticket ID and project | `T-SABLE-0077`, `systems_orchestration_manager` |
 | 2 Origin | Buffy message `2026-12-29` after Sable dry-run rewrite proof |
 | 3 Contract | Rev `1.2`, digest `blake3:ac4a8497980eeeb4cd2729784f65b8a3853363dd39731a3986c92a2a97ec6c81` |
-| 4 Objective | Sort the default-scan findings, check high-risk rules by hand, and assign one verdict per finding. |
+| 4 Objective | Sort the default-scan findings, assign one verdict per finding, and regenerate the ignore file for the real repository. |
 | 5 Authorized roots | `F:/Documents/systems_orchestration_manager`, `lives/sable/gitleaks-triage`, `probes/T-SABLE-0072`, `tickets`, `projects/basement-chat` |
 | 6 Permitted tools | `read`, `prove-write`, `write`, `worktree`, `commit`, `push`, `envelope`, `run` |
-| 7 Source material | `probes/T-SABLE-0072/gitleaks-history-report.json`, redacted scan, `gitleaks-history.toml`, mirror history |
+| 7 Source material | `probes/T-SABLE-0072/gitleaks-history-report.json`, redacted mirror scan, `gitleaks-history.toml`, real git report, real working-tree report |
 | 8 Dependencies | Live door, gitleaks `8.30.1`, two family keys |
-| 9 Expected changes | Branch ticket, full triage report and `.gitleaksignore` with confirmed false-positive fingerprints |
-| 10 Acceptance criteria | Every finding has a verdict and a reason. Counts match the report. No secret value sits in committable files. |
-| 11 Tests and probes | Redacted gitleaks scan, per-finding leak check, prose gate |
-| 12 Evidence requirements | Redacted report, verdict JSON, full table, ignore file, scan log, gate result |
+| 9 Expected changes | Branch ticket, triage report, real-scan ignore rows and the checker proof |
+| 10 Acceptance criteria | Every finding has a verdict and a reason. Real git and working-tree scans return zero findings with the ignore file. The checker passes and no secret value sits in committable files. |
+| 11 Tests and probes | Redacted mirror and real scans, per-finding leak check, ignore checker, prose gate |
+| 12 Evidence requirements | Redacted reports, verdict JSON, full table, generated ignore file, checker result, gate result |
 | 13 External side effects | New branch commit and branch push only |
-| 14 Human approvals | Buffy asked for this triage piece. Buffy holds the rewrite and the office remote change. |
+| 14 Human approvals | Buffy asked for triage and real-repository ignore regeneration. Buffy holds the rewrite and the office remote change. |
 | 15 Delegation | None |
-| 16 Risks | A mirror fingerprint may not match office history before a rewrite. |
-| 17 Completion and refusal | Complete when every finding has a verdict and the branch carries its proof. Refuse revocation and rewrite. |
-| 18 Links | `T-SABLE-0075`, `T-SABLE-0076`, `probes/T-SABLE-0072/triage-T-SABLE-0077.json` |
+| 16 Risks | A history rewrite changes commit ids and makes ignore rows stale. The checker fails loudly on that change. |
+| 17 Completion and refusal | Complete when every finding has a verdict, both real scans return zero findings and the checker passes. Refuse revocation and rewrite. |
+| 18 Links | `T-SABLE-0075`, `T-SABLE-0076`, `probes/T-SABLE-0072/triage-T-SABLE-0077.json`, `probes/T-SABLE-0072/check-gitleaks-ignore.rs` |
 
 ## Seven: workflow
 
-Sable ran the redacted scan with gitleaks `8.30.1`, then checked each value and built a verdict map. Sable wrote the ticket, report and `.gitleaksignore` on the branch. Sable commits as `Sable <sable@family>` and pushes from the door.
+Sable ran the redacted mirror scan, checked each value and built a verdict map. Sable then ran redacted git and working-tree scans on the real repository worktree. Sable generated `.gitleaksignore` from both real reports and added the ignore checker.
 
 The mirror stays untouched. The office working tree keeps its current state. No history rewrite ran for this piece.
 
@@ -122,6 +131,6 @@ A clone made before a rewrite still holds the old string. The server keeps the o
 
 Revocation stays the fix. A rewrite is only cleanup.
 
-The JWT findings are real tokens that expired. They are not live credentials.
+The JWT findings are real tokens that expired. They are not live credentials. The ignore file now holds their fingerprints after the expiry proof.
 
 The mirror repack stays on hold. Disk space on `F:` is Ala's call.
