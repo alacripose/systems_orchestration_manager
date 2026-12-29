@@ -416,7 +416,7 @@ pub(crate) fn utc_now_iso() -> String {
       // Every arm the dispatch names, collected by the door's own search over this file on 2026-12-13: 63 hits
       // of `Some("`, five of them not verb arms (`-", "--only", "receipt-absent", "sign", "rs"`), which leaves
       // these 56. A name with no arm, or an arm with no name, fails the suite case `every-verb-name-has-an-arm`.
-      const ARM_NAMES: [&str; 74] = [
+      const ARM_NAMES: [&str; 75] = [
     "register-digest", "status",
     "agents-mark", "audit", "browser", "claim-rename", "collab", "commit", "device", "contour", "cua", "debian-publish", "debian-read", "debian-run",
     "debian-store", "debian-write", "desk", "drift", "endpoint", "envelope", "fetch", "film", "gate", "hash", "index-add",
@@ -425,7 +425,7 @@ pub(crate) fn utc_now_iso() -> String {
     "version",
     "remove-tree", "rename", "replace", "repo-check", "restore", "retire", "run", "run-log", "scan",
     "scope", "script", "search", "selftest", "server", "stack", "stills", "stream", "sweep", "ticket", "verify", "window", "worktree",
-    "write",
+    "write", "outbox",
 ];
 
 // A check that can be skipped is a check that will be skipped, so the disagreement is a compile error. The const
@@ -511,7 +511,7 @@ fn verbs_agree() -> (bool, &'static str, String) {
     )
 }
 
-      const VERBS: [&str; 74] = [
+      const VERBS: [&str; 75] = [
     "verify", "selftest", "stream", "mcp", "film", "launcher", "note", "judge", "audit", "hash", "browser", "device",
     "envelope", "fetch", "page", "record", "keygen", "prove-write", "write", "read", "list", "search", "script", "program-refresh", "run", "lock-temp",
     "replace", "repo-check", "gate", "commit", "contour", "stack", "stills", "player", "sweep", "window", "scan",
@@ -544,6 +544,8 @@ fn verbs_agree() -> (bool, &'static str, String) {
     "agents-mark",
     "register-digest",
     "status",
+    // T-BUFFY-0051 live publish: route restored from the 517340b9 live build.
+    "outbox",
 ];
 
 /// Refuse a word this binary does not answer, by name, with the real ones, and exit non-zero.
@@ -850,6 +852,11 @@ fn door_root() -> std::path::PathBuf {
     }
     let manifest = std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR"));
     manifest.parent().map(|parent| parent.to_path_buf()).unwrap_or(manifest)
+}
+
+fn ticket_file_present(root: &std::path::Path, ticket: &str) -> bool {
+    let path = root.join("tickets").join(format!("{}.md", crate::ratchet::ticket_id(ticket)));
+    std::fs::read_to_string(path).map(|text| !text.is_empty()).unwrap_or(false)
 }
 
 fn guard_worktree(worktree: &str, ticket: &str) -> Result<String, serde_json::Value> {
@@ -2472,6 +2479,54 @@ fn main() {
                 "digest": format!("blake3:{}", blake3::hash(body.as_bytes()).to_hex()),
                 "cut": serde_json::Value::Null, "ticket": ticket });
             println!("{}", crate::answer_shape::pretty(&answer));
+        }
+        Some("outbox") => {
+            // T-BUFFY-0051 live publish: restored from the 517340b9 live build.
+            let mut queue = false;
+            let mut flush = false;
+            let mut status = false;
+            let mut one = false;
+            let mut actor = String::new();
+            let mut act = String::new();
+            let mut row_id = String::new();
+            let mut state = String::new();
+            let mut account = String::new();
+            let mut ticket = String::new();
+            let mut timeout_s: u64 = 5;
+            let mut rest = args.iter().skip(1);
+            while let Some(argument) = rest.next() {
+                match argument.as_str() {
+                    "--queue" => queue = true,
+                    "--flush" => flush = true,
+                    "--status" => status = true,
+                    "--one" => one = true,
+                    "--actor" => actor = rest.next().cloned().unwrap_or_default(),
+                    "--act" => act = rest.next().cloned().unwrap_or_default(),
+                    "--row-id" => row_id = rest.next().cloned().unwrap_or_default(),
+                    "--state" => state = rest.next().cloned().unwrap_or_default(),
+                    "--account" => account = rest.next().cloned().unwrap_or_default(),
+                    "--ticket" => ticket = rest.next().cloned().unwrap_or_default(),
+                    "--timeout" => timeout_s = rest.next().and_then(|value| value.parse().ok()).unwrap_or(5),
+                    _ => {}
+                }
+            }
+            let root = door_root();
+            let answer = if [queue, flush, status].iter().filter(|on| **on).count() != 1 {
+                serde_json::json!({ "held": false, "route": "outbox", "refusal": "outbox-action-absent",
+                    "detail": "name one of --queue, --flush or --status" })
+            } else if ticket.trim().is_empty() {
+                serde_json::json!({ "held": false, "route": "outbox", "refusal": "act-not-ticketed: an outbox call is an act and needs a ticket" })
+            } else if !ticket_file_present(&root, &ticket) {
+                serde_json::json!({ "held": false, "route": "outbox", "refusal": "gate-route-ticket-absent", "ticket": ticket })
+            } else if queue {
+                outbox::enqueue(&root, &actor, &act, &row_id, &state)
+            } else if flush {
+                outbox::flush(&root, timeout_s, &state, &account, one)
+            } else {
+                outbox::status(&root, &state, &account)
+            };
+            println!("{}", crate::answer_shape::pretty(&answer));
+            std::process::exit(if answer["held"].as_bool() == Some(true) { 0 } else { 1 });
         }
         Some("version") => {
             // T-BUFFY-0051 live publish: report the package version and the commit and bytes of this door.
