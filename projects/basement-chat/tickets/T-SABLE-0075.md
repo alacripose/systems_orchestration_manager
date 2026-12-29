@@ -157,3 +157,17 @@ The candidate door built from branch `sable/door-history-rewrite` at base `e272f
 Wick's `secret_guard.mjs`, `secret-patterns.json` and `secret_guard.test.mjs` sit untracked in her worktree. They are not on `e272f4fb`, so this route does not use them. It does not build a second scanner.
 
 The route does not touch any real branch. Commit `cd23462` and `wick/skydive-fast-cursor` stay as they are until Buffy decides the real run. The backup ref keeps old commits by design, and a real run needs a clean worktree with `--repo`.
+## Six: check-in and Wick contact record
+
+Sable tried the family lifestream for Marlowe, Oriel and Wick.
+All three attempts refused with the network result below.
+
+Sable included the review evidence path and the route proof path in the Wick message.
+
+| Attempt | Target | Time (UTC) | Result |
+|---|---|---|---|
+| Check-in | Marlowe | `2026-12-29T01:28:23Z` | `lifestream-not-answering`, OS error `10061` at `192.168.0.2:8842` |
+| Check-in | Oriel | `2026-12-29T01:28:23Z` | `lifestream-not-answering`, OS error `10061` at `192.168.0.2:8842` |
+| Evidence path and check-in | Wick | `2026-12-29T01:28:23Z` | `lifestream-not-answering`, OS error `10061` at `192.168.0.2:8842` |
+| Evidence path | Wick | `projects/cua_clientside_control/reports/T-SABLE-0067-review-e272f4fb.md` | review file |
+| Route proof path | Wick | `probes/T-SABLE-0072/history-rewrite-proof.txt` | proof file |
