@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Read-only check for the three brief copies named in brief-copies.manifest.json.
+// Read-only check for the four brief copies named in brief-copies.manifest.json.
 // It reads the manifest and the live/committed bytes, reports every mismatch, and writes nothing.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,6 +12,7 @@ const DEFAULT_ROOT = path.resolve(SCRIPT_DIR, '../../..');
 const DEFAULT_MANIFEST = 'projects/cua_clientside_control/tools/brief-copies.manifest.json';
 const SHA256_RE = /^[0-9a-f]{64}$/;
 const POSIX_ABSOLUTE_RE = /^\/(?!\/)/;
+const WINDOWS_ABSOLUTE_RE = /^[A-Za-z]:[\\/]/;
 
 function usage() {
   return 'usage: brief-copies-check.mjs [--scope local|debian] [--root <repo-root>] [--manifest <path>] [--commit <git-ref-or-sha>]';
@@ -43,6 +44,21 @@ function parseArgs(argv) {
 
 function sha256(bytes) {
   return crypto.createHash('sha256').update(bytes).digest('hex');
+}
+
+function isWindowsAbsolute(value) {
+  return WINDOWS_ABSOLUTE_RE.test(value);
+}
+
+function debianLivePath(value) {
+  if (!isWindowsAbsolute(value)) return value;
+  const drive = value[0].toLowerCase();
+  return '/mnt/' + drive + value.slice(2).replace(/\\/g, '/');
+}
+
+function localLivePath(value) {
+  if (!isWindowsAbsolute(value)) return value;
+  return process.platform === 'win32' ? value.replace(/\\/g, '/') : debianLivePath(value);
 }
 
 function gitShow(root, commit, repoPath) {
@@ -106,7 +122,7 @@ function checkLocal(row, root, results) {
     results.skipped++;
     return;
   }
-  const fullPath = path.resolve(root, row.path);
+  const fullPath = isWindowsAbsolute(row.path) ? localLivePath(row.path) : path.resolve(root, row.path);
   if (!fs.existsSync(fullPath)) {
     results.push('MISSING ' + row.role + ' ' + row.path + ' expected=' + row.sha256);
     results.missing++;
@@ -125,14 +141,15 @@ function checkLocal(row, root, results) {
 function checkDebian(row, root, commit, results) {
   let actualBytes;
   let source;
-  if (POSIX_ABSOLUTE_RE.test(row.path)) {
-    source = 'live';
-    if (!fs.existsSync(row.path)) {
-      results.push('MISSING ' + row.role + ' ' + row.path + ' expected=' + row.sha256);
+  if (POSIX_ABSOLUTE_RE.test(row.path) || isWindowsAbsolute(row.path)) {
+    const livePath = isWindowsAbsolute(row.path) ? debianLivePath(row.path) : row.path;
+    source = 'live ' + livePath;
+    if (!fs.existsSync(livePath)) {
+      results.push('MISSING ' + row.role + ' ' + row.path + ' in ' + source + ' expected=' + row.sha256);
       results.missing++;
       return;
     }
-    actualBytes = fs.readFileSync(row.path);
+    actualBytes = fs.readFileSync(livePath);
   } else {
     source = 'pushed-commit ' + commit;
     try {
