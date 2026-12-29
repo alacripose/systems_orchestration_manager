@@ -134,3 +134,7 @@ Revocation stays the fix. A rewrite is only cleanup.
 The JWT findings are real tokens that expired. They are not live credentials. The ignore file now holds their fingerprints after the expiry proof.
 
 The mirror repack stays on hold. Disk space on `F:` is Ala's call.
+
+## Nine: rewrite decision
+
+Buffy decided that the history rewrite stays held. The ignore rows die if a rewrite ever runs. The checker exists for that failure.
