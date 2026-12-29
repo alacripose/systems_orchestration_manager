@@ -5,6 +5,9 @@
 //   node tools/skydive-fast/cursor.mjs stop   --name <Name> [--project <dir>]
 //   node tools/skydive-fast/cursor.mjs status --name <Name> [--project <dir>]
 //   node tools/skydive-fast/cursor.mjs list   [--project <dir>]
+//   node tools/skydive-fast/cursor.mjs guard  [--project <dir>]
+//
+// guard scans the staged diff and staged file names for secret shapes and refuses with file and line.
 //
 // Each session gets its own free TLS port pair and its own logs/stream-fast/sessions/<name>/
 // folder (surface log, pid, agent streams, reads, turns). Every session joins one shared local
@@ -29,6 +32,7 @@ import net from 'node:net';
 import crypto from 'node:crypto';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { scanStaged } from './secret_guard.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SURFACE = path.join(HERE, 'surface.mjs');
@@ -542,7 +546,8 @@ async function main() {
     else if (cmd === 'stop') result = await cmdStop(args, repo);
     else if (cmd === 'status') result = cmdStatus(args, repo);
     else if (cmd === 'list') result = cmdList(repo);
-    else result = { held: false, refusal: 'command-unknown', detail: 'commands: start --name <Name> | bubble --name <Name> --text <text> | turn --name <Name> --turn <id> | stop --name <Name> | status --name <Name> | list' };
+    else if (cmd === 'guard') result = scanStaged(repo);
+    else result = { held: false, refusal: 'command-unknown', detail: 'commands: start --name <Name> | bubble --name <Name> --text <text> | turn --name <Name> --turn <id> | stop --name <Name> | status --name <Name> | list | guard' };
     process.stdout.write(JSON.stringify(result, null, 2) + '\n');
     process.exit(result.held === true ? 0 : 1);
 }
