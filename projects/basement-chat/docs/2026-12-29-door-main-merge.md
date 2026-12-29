@@ -183,3 +183,54 @@ Proof runner and evidence sit under this ticket's `guard-narrowing` probe folder
 Real repo step: one refusal read only. A temporary no-checkout worktree held `main`, and the signed request returned `main-merge-main-checked-out`. I removed the worktree in the same step.
 
 Real `main` stayed at `0b6e5d49d65cc4ea0eb26198ee7c094d13088d2f` and `origin/main` stayed at `196c49305ac8949c1893bffc2c9b8197f794c36c`. No real merge ran.
+
+## Signed main-push path
+
+Buffy's push route is a separate verb and path. `main-push` takes only `--signed-request <path|->`. `main-merge` and `push` stay unchanged.
+
+The signed body names `ticket`, `old` and `new`. `old` is the remote `main` sha the request expects. `new` is the local `main` sha it expects.
+
+Local `main` must equal `new`. The real remote `main` must equal `old`. `old` must be an ancestor of `new`, so history stays fast-forward.
+
+The push uses exactly `--force-with-lease=refs/heads/main:<old>` with that same `old`. It pushes only `refs/heads/main:refs/heads/main` to `origin`. A disagreement refuses and touches nothing.
+
+After the push the door reads the remote ref back. It reports success only when that ref equals `new`. Each run that reaches the ref checks queues and flushes one commons row under `Buffy`.
+
+The route service adds `POST /door/main-push` with its own handler. Health lists `main_push_routes: ["main-push"]` beside `main_merge_routes`. The client `buffy-main-push.mjs` runs from Buffy's folder and signs locally.
+
+Its self-test sends a non-sha `old`. It requires `main-push-old-invalid` before it signs or sends any push request.
+
+```text
+node buffy-main-push.mjs --self-test --key route/keys/buffy_route_ed25519
+node buffy-main-push.mjs --old <remote main sha> --new <local main sha> --ticket <ticket> --key route/keys/buffy_route_ed25519
+```
+
+Per the Rule of Three, the second route handler and second client stay separate. The rule says "the third pattern instance triggers refactoring and deduplication, never the first or second".
+
+### Proof record
+
+Proof runner and evidence sit under `projects/basement-chat/probes/` in this ticket's main-push folder on the door branch. The probe used its own key, marker, nonce folder and outbox. It did not use Buffy's private key.
+
+| Case | Named answer |
+|---|---|
+| Client self-test before push | `main-push-old-invalid` |
+| Good signed push | held `true`, scratch remote moved and read back `new` |
+| Commons row and flush in the same run | `Buffy` row `r-mainpush-18f5afc959d3d1c4` |
+| Remote moved after the read | `main-push-lease-refused` |
+| Local `main` is not `new` | `main-push-local-main-mismatch` |
+| `new` does not contain `old` | `main-push-not-fast-forward` |
+| `old` disagrees with the remote | `main-push-old-mismatch` |
+| Bad signature through route and at door | `route-signature-invalid`, `main-push-signature-invalid` |
+| Old timestamp through route and at door | `route-request-stale`, `main-push-request-stale` |
+| Replayed nonce through route and at door | `route-nonce-replayed`, `main-push-nonce-replayed` |
+| Wrong key at route | `route-key-refused` |
+| Missing ticket `T-BUFFY-9999` | `main-push-ticket-absent` |
+| Failed read-back after push | `main-push-readback-failed` |
+
+The scratch bare origin and scratch door clone proved every movement and refusal. The lease race used a scratch `pre-push` hook. That hook moved the scratch remote after the door read.
+
+The read-back failure used a scratch `post-receive` hook. That hook reset the scratch remote after the push.
+
+The real repo step sent one signed request through the probe route and door. The request set `old` to forty zeros and `new` to real local `main`. The door read the real remote ref once and refused `main-push-old-mismatch`.
+
+The refusal reported `remote_main` `196c49305ac8949c1893bffc2c9b8197f794c36c`. No push ran. Real local `main` stayed at `defcc9f4a3d8d2be2ba51d4665f069b6fb6c958c`, and real `origin/main` stayed at `196c49305ac8949c1893bffc2c9b8197f794c36c`.
