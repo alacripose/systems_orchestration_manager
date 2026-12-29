@@ -15,6 +15,7 @@
 
 use ed25519_dalek::{SigningKey, Verifier};
 use serde_json::{json, Value};
+use std::fs;
 use std::path::{Path, PathBuf};
 
 use crate::signed_route::{authenticate, clean_path, git, read_string, read_u32, ticket_file, AuthOptions};
@@ -130,17 +131,145 @@ fn signing_key_from_file(path: &Path) -> Result<SigningKey, String> {
     Err("key is not a 64-hex seed, a PKCS#8 PEM key or an unencrypted OpenSSH private key".to_string())
 }
 
-fn git_path(worktree: &Path, name: &str) -> Option<PathBuf> {
-    let (ok, _, out, _) = git(worktree, &["rev-parse", "--git-path", name]);
-    if !ok || out.trim().is_empty() {
+/// The per-worktree git directory, read from the worktree's own `.git` directory or `.git` file.
+/// A plain directory is the main worktree; a linked worktree's `.git` file holds `gitdir:`.
+fn worktree_gitdir(worktree: &Path) -> Option<PathBuf> {
+    let dot = worktree.join(".git");
+    let meta = fs::metadata(&dot).ok()?;
+    if meta.is_dir() {
+        return Some(dot);
+    }
+    if !meta.is_file() {
         return None;
     }
-    let candidate = PathBuf::from(out.trim());
-    Some(if candidate.is_absolute() { candidate } else { worktree.join(candidate) })
+    let text = fs::read_to_string(&dot).ok()?;
+    let rest = text.lines().next()?.trim().strip_prefix("gitdir:")?.trim();
+    if rest.is_empty() {
+        return None;
+    }
+    let candidate = PathBuf::from(rest);
+    let dir = if candidate.is_absolute() { candidate } else { worktree.join(candidate) };
+    if dir.is_dir() { Some(dir) } else { None }
+}
+
+enum IndexScan {
+    Clean,
+    Unmerged,
+    Fallback,
+}
+
+/// Read stage bits and entry lengths from an index v2/v3 file without starting git. A stage other
+/// than zero is an unmerged entry. Unknown versions, split-index links and malformed bytes ask the
+/// caller to fall back to one `git ls-files --unmerged` for this worktree only.
+fn index_scan_bytes(bytes: &[u8]) -> IndexScan {
+    if bytes.len() < 12 || &bytes[..4] != b"DIRC" {
+        return IndexScan::Fallback;
+    }
+    let version = u32::from_be_bytes([bytes[4], bytes[5], bytes[6], bytes[7]]);
+    if version != 2 && version != 3 {
+        return IndexScan::Fallback;
+    }
+    let count = u32::from_be_bytes([bytes[8], bytes[9], bytes[10], bytes[11]]) as usize;
+    let mut at = 12usize;
+    for _ in 0..count {
+        if at + 62 > bytes.len() {
+            return IndexScan::Fallback;
+        }
+        let flags = u16::from_be_bytes([bytes[at + 60], bytes[at + 61]]);
+        if ((flags >> 12) & 3) != 0 {
+            return IndexScan::Unmerged;
+        }
+        let extended = (flags & 0x4000) != 0;
+        if extended && version < 3 {
+            return IndexScan::Fallback;
+        }
+        let base = 62 + if extended { 2 } else { 0 };
+        if at + base > bytes.len() {
+            return IndexScan::Fallback;
+        }
+        let name_len = (flags & 0x0FFF) as usize;
+        let unpadded = if name_len < 0x0FFF {
+            base + name_len + 1
+        } else {
+            match bytes[at + base..].iter().position(|&byte| byte == 0) {
+                Some(offset) => base + offset + 1,
+                None => return IndexScan::Fallback,
+            }
+        };
+        let padded = (unpadded + 7) & !7;
+        if at + padded > bytes.len() {
+            return IndexScan::Fallback;
+        }
+        at += padded;
+    }
+    let checksum_start = match bytes.len().checked_sub(20) {
+        Some(value) => value,
+        None => return IndexScan::Fallback,
+    };
+    let mut ext_at = at;
+    while ext_at < checksum_start {
+        if ext_at + 8 > checksum_start {
+            return IndexScan::Fallback;
+        }
+        if &bytes[ext_at..ext_at + 4] == b"link" {
+            return IndexScan::Fallback;
+        }
+        let size = u32::from_be_bytes([
+            bytes[ext_at + 4],
+            bytes[ext_at + 5],
+            bytes[ext_at + 6],
+            bytes[ext_at + 7],
+        ]) as usize;
+        let next = match ext_at.checked_add(8).and_then(|value| value.checked_add(size)) {
+            Some(next) => next,
+            None => return IndexScan::Fallback,
+        };
+        if next > checksum_start {
+            return IndexScan::Fallback;
+        }
+        ext_at = next;
+    }
+    IndexScan::Clean
+}
+
+fn index_scan(path: &Path) -> IndexScan {
+    match fs::read(path) {
+        Ok(bytes) => index_scan_bytes(&bytes),
+        Err(error) if error.kind() == std::io::ErrorKind::NotFound => IndexScan::Clean,
+        Err(_) => IndexScan::Fallback,
+    }
+}
+
+fn worktree_mid_merge(worktree: &Path) -> Option<(&'static str, &'static str)> {
+    let gitdir = worktree_gitdir(worktree)?;
+    let rebase = ["rebase-merge", "rebase-apply"]
+        .iter()
+        .any(|name| gitdir.join(name).exists());
+    if rebase {
+        return Some(("main-merge-rebase-in-progress", "rebase in progress"));
+    }
+    if gitdir.join("MERGE_HEAD").exists() {
+        return Some(("main-merge-merge-head-present", "MERGE_HEAD"));
+    }
+    match index_scan(&gitdir.join("index")) {
+        IndexScan::Clean => None,
+        IndexScan::Unmerged => Some(("main-merge-unmerged-index", "an unmerged index")),
+        IndexScan::Fallback => {
+            let (ls_ok, _, ls_out, _) = git(worktree, &["ls-files", "--unmerged"]);
+            if ls_ok && !ls_out.trim().is_empty() {
+                Some(("main-merge-unmerged-index", "an unmerged index"))
+            } else {
+                None
+            }
+        }
+    }
 }
 
 /// Return the named mid-merge refusal for the repository, if any worktree carries one.
 /// Dirty files alone are not a reason: this route moves a ref and never writes a working tree.
+/// Only existing worktrees whose `.git` resolves to a live gitdir are inspected; the merge and
+/// rebase markers and the index stages are read directly from that gitdir, so no git process runs
+/// per worktree for the normal v2/v3 index files.
 fn mid_merge_state(repo: &Path) -> Result<Option<(&'static str, &'static str, String)>, String> {
     let (ok, _, out, err) = git(repo, &["worktree", "list", "--porcelain"]);
     if !ok {
@@ -153,34 +282,28 @@ fn mid_merge_state(repo: &Path) -> Result<Option<(&'static str, &'static str, St
     if worktrees.is_empty() {
         worktrees.push(repo.to_path_buf());
     }
-    for worktree in worktrees {
-        if !worktree.exists() {
-            continue;
+    let picked: Vec<PathBuf> = worktrees.into_iter().filter(|worktree| worktree.exists()).collect();
+    if picked.is_empty() {
+        return Ok(None);
+    }
+    let results: Vec<std::sync::OnceLock<Option<(&'static str, &'static str)>>> =
+        (0..picked.len()).map(|_| std::sync::OnceLock::new()).collect();
+    let next = std::sync::atomic::AtomicUsize::new(0);
+    let workers = picked.len().min(8);
+    std::thread::scope(|scope| {
+        for _ in 0..workers {
+            scope.spawn(|| loop {
+                let index = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
+                if index >= picked.len() {
+                    break;
+                }
+                let _ = results[index].set(worktree_mid_merge(&picked[index]));
+            });
         }
-        let rebase = ["rebase-merge", "rebase-apply"]
-            .iter()
-            .any(|name| git_path(&worktree, name).map(|path| path.exists()).unwrap_or(false));
-        if rebase {
-            return Ok(Some((
-                "main-merge-rebase-in-progress",
-                "rebase in progress",
-                clean_path(&worktree),
-            )));
-        }
-        if git_path(&worktree, "MERGE_HEAD").map(|path| path.exists()).unwrap_or(false) {
-            return Ok(Some((
-                "main-merge-merge-head-present",
-                "MERGE_HEAD",
-                clean_path(&worktree),
-            )));
-        }
-        let (ls_ok, _, ls_out, _) = git(&worktree, &["ls-files", "--unmerged"]);
-        if ls_ok && !ls_out.trim().is_empty() {
-            return Ok(Some((
-                "main-merge-unmerged-index",
-                "an unmerged index",
-                clean_path(&worktree),
-            )));
+    });
+    for (worktree, slot) in picked.iter().zip(results.iter()) {
+        if let Some(Some((code, state))) = slot.get() {
+            return Ok(Some((code, state, clean_path(worktree))));
         }
     }
     Ok(None)
@@ -773,4 +896,101 @@ pub fn run(req: Request) -> Value {
         "identity": "buffy",
         "commons": commons,
     })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn index_bytes(version: u32, name: &str, flags: u16, extended: bool) -> Vec<u8> {
+        let mut bytes = Vec::new();
+        bytes.extend_from_slice(b"DIRC");
+        bytes.extend_from_slice(&version.to_be_bytes());
+        bytes.extend_from_slice(&1u32.to_be_bytes());
+        bytes.extend_from_slice(&[0u8; 40]);
+        bytes.extend_from_slice(&[0u8; 20]);
+        bytes.extend_from_slice(&flags.to_be_bytes());
+        if extended {
+            bytes.extend_from_slice(&[0u8; 2]);
+        }
+        bytes.extend_from_slice(name.as_bytes());
+        while (bytes.len() - 12) % 8 != 0 {
+            bytes.push(0);
+        }
+        bytes.extend_from_slice(&[0u8; 20]);
+        bytes
+    }
+
+    #[test]
+    fn clean_v2_index_is_not_unmerged() {
+        let bytes = index_bytes(2, "src/lib.rs", 8, false);
+        assert!(matches!(index_scan_bytes(&bytes), IndexScan::Clean));
+    }
+
+    #[test]
+    fn each_conflict_stage_is_unmerged() {
+        for stage in 1u16..=3u16 {
+            let flags = (stage << 12) | 8;
+            let bytes = index_bytes(2, "src/lib.rs", flags, false);
+            assert!(matches!(index_scan_bytes(&bytes), IndexScan::Unmerged), "stage {stage}");
+        }
+    }
+
+    #[test]
+    fn v3_extended_clean_index_is_clean() {
+        let bytes = index_bytes(3, "src/lib.rs", 0x4008, true);
+        assert!(matches!(index_scan_bytes(&bytes), IndexScan::Clean));
+    }
+
+    #[test]
+    fn v4_and_split_index_ask_for_one_git_fallback() {
+        let v4 = index_bytes(4, "src/lib.rs", 8, false);
+        assert!(matches!(index_scan_bytes(&v4), IndexScan::Fallback));
+        let mut split = index_bytes(2, "src/lib.rs", 8, false);
+        let checksum = split.len() - 20;
+        split.splice(checksum..checksum, b"link\0\0\0\0".iter().copied());
+        assert!(matches!(index_scan_bytes(&split), IndexScan::Fallback));
+    }
+
+    #[test]
+    #[ignore]
+    fn live_office_scan_matches_git_and_times() {
+        let repo = match std::env::var("BUFFY_SCAN_REPO") {
+            Ok(value) if !value.trim().is_empty() => value,
+            _ => return,
+        };
+        let repo = Path::new(&repo);
+        let started = std::time::Instant::now();
+        let state = mid_merge_state(repo).expect("scan");
+        let elapsed = started.elapsed();
+        assert!(state.is_none(), "office has a mid-merge state: {state:?}");
+        let (ok, _, out, err) = git(repo, &["worktree", "list", "--porcelain"]);
+        assert!(ok, "git worktree list: {err}");
+        let mut picked = 0usize;
+        let mut fallbacks = 0usize;
+        for line in out.lines() {
+            let worktree = match line.strip_prefix("worktree ") {
+                Some(rest) => PathBuf::from(rest.trim()),
+                None => continue,
+            };
+            if !worktree.exists() {
+                continue;
+            }
+            let gitdir = match worktree_gitdir(&worktree) {
+                Some(dir) => dir,
+                None => continue,
+            };
+            picked += 1;
+            let scan = index_scan(&gitdir.join("index"));
+            if matches!(scan, IndexScan::Fallback) {
+                fallbacks += 1;
+                continue;
+            }
+            let (ls_ok, _, ls_out, _) = git(&worktree, &["ls-files", "--unmerged"]);
+            let git_unmerged = ls_ok && !ls_out.trim().is_empty();
+            assert_eq!(matches!(scan, IndexScan::Unmerged), git_unmerged, "{}", worktree.display());
+        }
+        println!("scan_ms={} picked_worktrees={} fallbacks={}", elapsed.as_millis(), picked, fallbacks);
+        assert_eq!(fallbacks, 0, "a picked worktree asked for git fallback");
+    }
 }
