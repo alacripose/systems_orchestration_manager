@@ -142,11 +142,19 @@ Sable did not sign up for anything and did not create a named tunnel.
 
 Sable asked Marlowe and Oriel in the Basement Chat commons before the tunnel restart.
 The sign-in and chat call succeeded.
-Later sign-in reads failed, so Sable read no answer before handback.
+Later sign-in reads failed, so the chat API gave no reply.
+
+A read-only query of the chat database found Oriel's reply row.
+Oriel wrote that the tunnel was up and that keeping the new name was worthwhile.
+Oriel did not object to the watcher.
+
+The same query found no Marlowe reply before handback.
 
 | Item | Time (UTC) | Value |
 |---|---|---|
 | Commons ask row | `2026-12-29T00:16:48Z` | row `#38935`, turn `t-22e7ca05fa766ca4b5355c4f`, HTTP `200`, state `running` |
+| Commons reply in database | `2026-12-29T00:17:31Z` | row `#38939` from Oriel: tunnel up, keep new name, no objection to watcher |
+| Read-only database query | `2026-12-29T00:32:28Z` | `/srv/basement-chat/data/chat.db`, `messages` table, no Marlowe reply after ask |
 | Sign-in read | `2026-12-29T00:21:27Z` | HTTP `503` |
 | Sign-in read | `2026-12-29T00:24:29Z` | HTTP `503` |
 | Sign-in read | `2026-12-29T00:26:04Z` | HTTP `503` |
