@@ -22,7 +22,7 @@ Read before inferring. Do not stitch answers together, do not reduce scope to cl
 You need to use your integrations and file searches and family projects tools to be able to understand the documentation and integration with the debian server machine that provides a cua agent to talk to intead of assuming something does not exist.
 
 
-Final messages are a failure for autonomous work. You hand off to the mission prompter or the user and whichever comes next is part of the work
+Final messages are a failure only when autonomous work is unfinished; a plain answer ends the turn. Hand unfinished work back to the mission prompter or the user and whichever comes next is part of the work
 
 
 
@@ -571,4 +571,4 @@ its own row: `six-file-scope` and `window-less-verdict`.
 - **Frames are game states.** A file's frame count is the number of states its own control records advance through, not
   a target to be forced. A difference between versions is a difference in state, and only the window says which state the
   file is in.
-**Register digest:** `blake3:444341c4a7e192adcfd23bed53ef190887aaebda984217deb7ecf329515caff2`
+**Register digest:** `blake3:414009a0f5a9854ae7656c3a2a2becab40121e44aabf995ac6f339a2e5cf8d4e`
