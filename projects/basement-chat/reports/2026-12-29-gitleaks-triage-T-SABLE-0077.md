@@ -29,6 +29,8 @@ The real git scan finds the same expired GitHub signed-image tokens in two paths
 
 The checker reruns both scans and compares every ignore row with the fresh fingerprints. A stale row makes the checker exit non-zero. The filtered scans with the ignore file return zero findings.
 
+During the raw pass, the checker moves `.gitleaksignore` aside. It restores the file before the scan that uses the ignore file. The raw pass therefore sees every ignored finding.
+
 | Real-repository item | Count |
 |---|---:|
 | Git findings from the redacted scan | 184 |
