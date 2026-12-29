@@ -29,7 +29,7 @@ GATE_CANDIDATES = (
     pathlib.Path("F:/Documents/prose-fundamentals/tools/family_prose_gate.py"),
 )
 GATE = next((p for p in GATE_CANDIDATES if p is not None and p.is_file()), GATE_CANDIDATES[1])
-PIN = "213cfe828927dbef7ed0a568749bf6587d92eb5b"
+PIN = "77476e696bc6bdc3ec25877cd39534a2220542c2"
 DIGEST = "14b815410e049841e78ef65d8b4c04b2fd5b2e922664a967e55b07b27f3ebfa7"
 
 

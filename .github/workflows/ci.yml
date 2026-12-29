@@ -25,9 +25,9 @@ permissions:
 
 env:
   # The gate of record, pinned by commit sha so a branch move cannot change it.
-  # 213cfe8 carries record scope, record check, recorded exemption and tests:
+  # 77476e6 is merged main and carries record scope, record check, recorded exemption and tests:
   # the gate imports tools/blake3_pure.py from its own checkout, so this job installs no `blake3` package.
-  PROSE_PIN: 213cfe828927dbef7ed0a568749bf6587d92eb5b
+  PROSE_PIN: 77476e696bc6bdc3ec25877cd39534a2220542c2
   # sha256 over the bytes the checkout gets: the LF blob, not this Windows checkout's CRLF copy.
   PROSE_SHA256: b9d4b7598b424e4a821f0f2b9767ddbdb4194bac6dc23389610696033504107f
   PROSE_PURE_SHA256: 72f03abc5d2eea1ea4582f6950e407ec6a8d7a5211bb203684dad6b90a9b1f39
