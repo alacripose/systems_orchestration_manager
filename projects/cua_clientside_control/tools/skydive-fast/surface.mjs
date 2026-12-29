@@ -100,30 +100,47 @@ const REST_Y = 260;
 // Room (fast branch): one fast surface per civilian under the cursor launcher, each with its
 // own ports, log and pid, publishes its local cursor rows into one shared room folder. Every
 // member surface page merges the fresh peer snapshots, so two civilians draw on one page
-// without sharing one process or one port pair.
-const ROOM_DIR = process.env.SKYDIVE_ROOM_DIR || path.join(REPO, 'logs', 'stream-fast', 'room');
+// without sharing one process or one port pair. The default room lives under the office root,
+// not under one worktree, so civilians in two worktrees see each other. This is a local proof
+// room: every peer snapshot is dual-signed and verified before its rows are merged.
+const ROOM_DIR = process.env.SKYDIVE_ROOM_DIR || path.join(OFFICE, 'logs', 'skydive-fast-room');
 const ROOM_MEMBERS_DIR = path.join(ROOM_DIR, 'members');
 const ROOM_READS_FILE = path.join(ROOM_DIR, 'reads.jsonl');
 const MEMBER = String(process.env.SKYDIVE_MEMBER || '').trim();
 const MEMBER_NOTE = String(process.env.SKYDIVE_NOTE || '').trim();
-const TEST_READER = /(^|[^a-z])test([^a-z]|$)/i.test(MEMBER_NOTE);
-const MEMBER_ROLE = TEST_READER ? 'test-reader' : 'civilian';
+const MEMBER_ROLE = process.env.SKYDIVE_ROLE === 'test-reader' ? 'test-reader' : 'civilian';
+const TEST_READER = MEMBER_ROLE === 'test-reader';
 const INSTANCE = (MEMBER ? MEMBER.toLowerCase() : ('surface-' + process.pid)).replace(/[^a-z0-9._-]/g, '-');
 const ROOM_SNAPSHOT = path.join(ROOM_MEMBERS_DIR, `${INSTANCE}.json`);
-const ROOM_FRESH_MS = Number(process.env.SKYDIVE_ROOM_FRESH_MS || 6000);
-const CURSOR_COLORS = ['#ff5dc8', '#5cc8ff', '#f0c454', '#8fe3a8', '#c79bff', '#ff9b6a', '#6ae3d6', '#ff6a8a'];
-function colorFor(agent) {
+const ROOM_FRESH_MS = Number(process.env.SKYDIVE_ROOM_FRESH_MS || 15000);
+// Sixteen distinct colours; a name hash picks the first free colour and collisions walk forward.
+const CURSOR_COLORS = ['#ff5dc8', '#5cc8ff', '#f0c454', '#8fe3a8', '#c79bff', '#ff9b6a', '#6ae3d6', '#ff6a8a', '#a0d468', '#ffc4a3', '#7aa7ff', '#e57bd8', '#7fd1b9', '#f5a3a3', '#c0c86a', '#9ad0ff'];
+function colorFor(agent, taken) {
+    const used = taken || new Set();
     const s = String(agent || '').toLowerCase();
     let h = 0;
     for (const ch of s) h += ch.charCodeAt(0);
-    return CURSOR_COLORS[h % CURSOR_COLORS.length];
+    const start = h % CURSOR_COLORS.length;
+    for (let i = 0; i < CURSOR_COLORS.length; i++) {
+        const c = CURSOR_COLORS[(start + i) % CURSOR_COLORS.length];
+        if (!used.has(c)) return c;
+    }
+    return CURSOR_COLORS[start];
 }
 function validColor(v) {
     const s = String(v || '').trim();
     return /^#[0-9a-fA-F]{6}$/.test(s) ? s.toLowerCase() : null;
 }
-// A test reader must never look like a civilian at work: the note given to the launcher
-// marks the member as role test-reader, and its page label carries that mark.
+// One surface serves one member. A call that names another agent is refused: a civilian
+// cannot move, bubble or act for another civilian's session.
+function ownerRefusal(agent) {
+    if (MEMBER && String(agent || '').toLowerCase() !== MEMBER.toLowerCase()) {
+        return refuse('not-session-owner', `this surface belongs to ${MEMBER}, not '${agent}'`);
+    }
+    return null;
+}
+// Role is explicit: only --role test-reader marks a cursor as a test reader. A note never changes
+// the role, so a note that happens to contain the word test cannot mislabel a civilian.
 function memberMeta(agent) {
     const isMember = MEMBER && String(agent || '').toLowerCase() === MEMBER.toLowerCase();
     return isMember
@@ -231,6 +248,7 @@ const connected = new Map();
 const releasedCursors = new Map();
 let bubbles = [];
 let latestCapture = null;
+let pageGeometry = null;
 let lastActivity = Date.now();
 let shuttingDown = false;
 let stopScheduled = false;
@@ -584,6 +602,31 @@ function buildLocalPageState() {
     };
 }
 
+function publicFromHexHex(hex) {
+    const der = Buffer.concat([
+        Buffer.from('302a300506032b6570032100', 'hex'),
+        Buffer.from(hex, 'hex'),
+    ]);
+    return crypto.createPublicKey({ key: der, format: 'der', type: 'spki' });
+}
+function verifyRoomSnapshot(snap) {
+    if (!snap || snap.schema !== 'openlock.skydive-room-snapshot/1' || !snap.body) return false;
+    const signers = Array.isArray(snap.signers) ? snap.signers : [];
+    const sigs = Array.isArray(snap.signatures) ? snap.signatures : [];
+    if (signers.length !== 2 || sigs.length !== 2 || signers[0] === signers[1]) return false;
+    const want = SIGN_KEYS.map((k) => k.pub).sort();
+    if (signers.map(String).sort().join(',') !== want.join(',')) return false;
+    const bodyText = JSON.stringify(snap.body);
+    const digest = blake3(Buffer.from(bodyText, 'utf8'));
+    if (digest !== snap.digest) return false;
+    const claim = `room\u001f${snap.body.instance}\u001f${digest}\u001f${snap.started_ms}\u001f${snap.expires_ms}`;
+    for (let i = 0; i < 2; i++) {
+        let ok = false;
+        try { ok = crypto.verify(null, Buffer.from(claim, 'utf8'), publicFromHexHex(signers[i]), Buffer.from(String(sigs[i] || ''), 'hex')); } catch {}
+        if (!ok) return false;
+    }
+    return true;
+}
 function roomPeers() {
     if (!fs.existsSync(ROOM_MEMBERS_DIR)) return [];
     const now = Date.now();
@@ -594,12 +637,14 @@ function roomPeers() {
         try {
             if (now - fs.statSync(file).mtimeMs > ROOM_FRESH_MS) continue;
             const snap = JSON.parse(fs.readFileSync(file, 'utf8'));
-            if (!snap || snap.schema !== 'openlock.skydive-room-member/1') continue;
-            if (snap.instance === INSTANCE) continue;
-            if (snap.pid) {
-                try { process.kill(Number(snap.pid), 0); } catch { continue; }
+            if (!verifyRoomSnapshot(snap)) continue;
+            if (!(Number(snap.expires_ms) > now)) continue;
+            const body = snap.body;
+            if (body.instance === INSTANCE) continue;
+            if (body.pid) {
+                try { process.kill(Number(body.pid), 0); } catch { continue; }
             }
-            peers.push(snap);
+            peers.push(body);
         } catch {}
     }
     return peers;
@@ -607,8 +652,7 @@ function roomPeers() {
 function writeRoomSnapshot(local) {
     try {
         fs.mkdirSync(ROOM_MEMBERS_DIR, { recursive: true });
-        const snap = {
-            schema: 'openlock.skydive-room-member/1',
+        const body = {
             instance: INSTANCE,
             member: MEMBER || null,
             pid: process.pid,
@@ -625,6 +669,13 @@ function writeRoomSnapshot(local) {
             cursors: local.cursors,
             bubbles: local.bubbles,
         };
+        const bodyText = JSON.stringify(body);
+        const digest = blake3(Buffer.from(bodyText, 'utf8'));
+        const started = Date.now();
+        const expires = started + Math.max(ROOM_FRESH_MS, 5000) * 2;
+        const claim = `room\u001f${INSTANCE}\u001f${digest}\u001f${started}\u001f${expires}`;
+        const signatures = SIGN_KEYS.map((k) => crypto.sign(null, Buffer.from(claim, 'utf8'), k.priv).toString('hex'));
+        const snap = { schema: 'openlock.skydive-room-snapshot/1', body, digest, signers: SIGN_KEYS.map((k) => k.pub), signatures, started_ms: started, expires_ms: expires };
         writeAtomic(ROOM_SNAPSHOT, JSON.stringify(snap));
     } catch (e) { log(`room snapshot failed ${e.message}`); }
 }
@@ -654,23 +705,29 @@ function buildPageState() {
     if (peers.length) {
         const seenAgents = new Set(local.cursors.map((c) => String(c.agent)));
         const seenBubbles = new Set(local.bubbles.map((b) => b.id));
+        const seenColors = new Set(local.cursors.filter((c) => !c.released && c.color).map((c) => String(c.color).toLowerCase()));
         for (const snap of peers) {
             members.push({ instance: snap.instance, member: snap.member || null, pid: snap.pid, cursors: (snap.cursors || []).length, local: false });
             for (const c of snap.cursors || []) {
                 if (!c || !c.agent || seenAgents.has(String(c.agent))) continue;
                 seenAgents.add(String(c.agent));
-                local.cursors.push({ ...c, color: c.color || colorFor(c.agent), room_member: snap.member || snap.instance });
+                let color = validColor(c.color);
+                if (!color || seenColors.has(color)) color = colorFor(c.agent, seenColors);
+                if (!c.released) seenColors.add(color);
+                local.cursors.push({ ...c, color, room_member: snap.member || snap.instance });
             }
             for (const b of snap.bubbles || []) {
                 if (!b || b.id == null || seenBubbles.has(b.id)) continue;
                 seenBubbles.add(b.id);
-                local.bubbles.push({ ...b, color: b.color || colorFor(b.agent) });
+                const own = local.cursors.find((c) => String(c.agent) === String(b.agent));
+                local.bubbles.push({ ...b, color: (own && own.color) || validColor(b.color) || colorFor(b.agent, seenColors) });
             }
         }
         local.connected_count = local.cursors.filter((c) => !c.released).length;
         local.releasing_count = local.cursors.filter((c) => c.released).length;
     }
-    local.room = { directory: ROOM_DIR, members, merged: peers.length > 0 };
+    local.window_geometry = pageGeometry;
+    local.room = { directory: ROOM_DIR, members, merged: peers.length > 0, local_proof_room: true, signed_snapshots: true };
     return local;
 }
 
@@ -849,8 +906,17 @@ window.__SKYDIVE_INITIAL__ = ${initial};
     document.getElementById('status').textContent = 'live';
   }
   render(window.__SKYDIVE_INITIAL__);
+  function geometryQuery() {
+    var stage = document.getElementById('stage');
+    var rect = stage.getBoundingClientRect();
+    var ix = Math.max(0, (Number(window.outerWidth || 0) - Number(window.innerWidth || 0)) / 2);
+    var iy = Math.max(0, Number(window.outerHeight || 0) - Number(window.innerHeight || 0));
+    var cx = Number(window.screenX || 0) + ix;
+    var cy = Number(window.screenY || 0) + iy;
+    return '?content_x=' + cx + '&content_y=' + cy + '&stage_left=' + rect.left + '&stage_top=' + rect.top + '&stage_width=' + rect.width + '&stage_height=' + rect.height + '&inner_width=' + window.innerWidth + '&inner_height=' + window.innerHeight;
+  }
   setInterval(function () {
-    fetch('/state', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('state'); return r.json(); }).then(render).catch(function () {
+    fetch('/state' + geometryQuery(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('state'); return r.json(); }).then(render).catch(function () {
       document.getElementById('status').textContent = 'reconnecting';
     });
   }, ${STATE_POLL_MS});
@@ -943,12 +1009,20 @@ async function toolCursorStart(a) {
     const agent = String(a.agent || '').trim();
     if (!agent) return refuse('agent-absent', 'name the agent starting its own cursor session');
     const badName = civilianRefusal(agent); if (badName) return badName;
+    const badOwner = ownerRefusal(agent); if (badOwner) return badOwner;
     const badHost = hostRefusal(a.host); if (badHost) return badHost;
     if (!fs.existsSync(DRIVER)) return refuse('driver-absent', `cua-driver not found at ${DRIVER}`);
     const x = a.x === undefined ? REST_X : intArg(a.x);
     const y = a.y === undefined ? REST_Y : intArg(a.y);
     if (x === null || y === null) return refuse('cursor-point-invalid', 'x and y must be numbers');
-    const color = validColor(a.color) || colorFor(agent);
+    const used = new Set();
+    for (const cur of buildPageState().cursors) {
+        if (cur && !cur.released && String(cur.agent).toLowerCase() !== agent.toLowerCase() && cur.color) used.add(String(cur.color).toLowerCase());
+    }
+    const asked = a.color === undefined ? null : validColor(a.color);
+    if (a.color !== undefined && !asked) return refuse('cursor-color-invalid', '--color must be a #rrggbb value');
+    if (asked && used.has(asked)) return refuse('cursor-color-taken', `${asked} is already owned by another live cursor`);
+    const color = asked || colorFor(agent, used);
     await refreshScreen();
     const steps = [
         ['start_session', { session: agent }],
@@ -1006,6 +1080,7 @@ async function toolCursorStart(a) {
 async function toolCursorMove(a) {
     const agent = String(a.agent || '').trim();
     if (!agent) return refuse('agent-absent', 'name the agent moving its cursor');
+    const badOwner = ownerRefusal(agent); if (badOwner) return badOwner;
     const badHost = hostRefusal(a.host); if (badHost) return badHost;
     const c = connected.get(agent);
     if (!c) return refuse('session-absent', `no cursor session for '${agent}'; call cursor_start first`);
@@ -1043,6 +1118,7 @@ async function toolCursorMove(a) {
 function toolBubbleShow(a) {
     const agent = String(a.agent || '').trim();
     if (!agent) return refuse('agent-absent', 'name the agent showing the bubble');
+    const badOwner = ownerRefusal(agent); if (badOwner) return badOwner;
     const badHost = hostRefusal(a.host); if (badHost) return badHost;
     const c = connected.get(agent);
     if (!c) return refuse('session-absent', `no cursor session for '${agent}'; call cursor_start first`);
@@ -1353,6 +1429,7 @@ ${ann ? `  <tr><th>Capture with note (read this file)</th><td><code>${escapeHtml
 async function toolActFollow(a) {
     const agent = String(a.agent || '').trim();
     if (!agent) return refuse('agent-absent', 'name the agent following the door act');
+    const badOwner = ownerRefusal(agent); if (badOwner) return badOwner;
     const badHost = hostRefusal(a.host); if (badHost) return badHost;
     const c = connected.get(agent);
     if (!c) return refuse('session-absent', `no cursor session for '${agent}'; call cursor_start first`);
@@ -1366,8 +1443,22 @@ async function toolActFollow(a) {
     if (!Number.isFinite(pageX) || !Number.isFinite(pageY)) return refuse('act-point-absent', 'page_x and page_y are the page point the door act read or pressed');
     if (!(vw > 0) || !(vh > 0)) return refuse('act-viewport-invalid', 'viewport_width and viewport_height must be positive');
     if (!fs.existsSync(DRIVER)) return refuse('driver-absent', `cua-driver not found at ${DRIVER}`);
-    const x = Math.max(0, Math.min(SCREEN.width, Math.round((pageX / vw) * SCREEN.width)));
-    const y = Math.max(0, Math.min(SCREEN.height, Math.round((pageY / vh) * SCREEN.height)));
+    // Map the door page point through the room page's reported window position and stage size.
+    // Refuse rather than guess when the open page has not reported fresh geometry.
+    const geo = pageGeometry;
+    if (!geo || Date.now() - geo.at > 5000) {
+        return refuse('window-geometry-absent', 'the room page has not reported its window position and stage size in the last 5 s; open the room page in the proof window first');
+    }
+    const fx = pageX / vw;
+    const fy = pageY / vh;
+    const mappedX = geo.content_x + geo.stage_left + fx * geo.stage_width;
+    const mappedY = geo.content_y + geo.stage_top + fy * geo.stage_height;
+    if (!Number.isFinite(mappedX) || !Number.isFinite(mappedY)) return refuse('window-geometry-invalid', 'the room page geometry is not numeric');
+    if (mappedX < 0 || mappedY < 0 || mappedX > SCREEN.width || mappedY > SCREEN.height) {
+        return refuse('window-geometry-outside-screen', `mapped point ${Math.round(mappedX)}, ${Math.round(mappedY)} is outside the ${SCREEN.width} x ${SCREEN.height} screen`);
+    }
+    const x = Math.round(mappedX);
+    const y = Math.round(mappedY);
     const at = isoNow();
     const before = { x: c.x, y: c.y };
     // One screen read per turn, taken at the start of the turn and kept under this citizen's own name.
@@ -1402,13 +1493,16 @@ async function toolActFollow(a) {
     if (!r.ok) return refuse('driver-call-failed', `move_cursor: ${(r.err || r.text || 'driver refused').slice(0, 240)}`);
     c.prev_move_at = c.last_move_at;
     c.x = x; c.y = y; c.last_move_at = Date.now();
-    c.smoothed = addSmoothSample(c.smooth, x, y);
+    // A door follow settles the cursor on the pressed point: the page draws the same point
+    // that the bubble names, with no stale smoothing lag from earlier samples.
+    c.smoothed = { x, y };
+    c.smooth = { sumX: x, sumY: y, weight: 1 };
     appendCursorPoint(agent, x, y, 'door-follow');
     appendEvent(agent, 'cursor', { cursor: { x, y }, source: 'door-follow', turn });
     const sampleMs = c.prev_move_at ? (c.last_move_at - c.prev_move_at) : null;
-    // Short bubble saying what the door did.
+    // Short bubble saying what the door did, at the same screen point where the cursor stopped.
     const action = String(a.action || '').trim() || `Read ${act.probe || 'the page'}`;
-    const bubbleText = String(a.bubble || `${action} at ${Math.round(pageX)}, ${Math.round(pageY)}.`).slice(0, 240);
+    const bubbleText = String(a.bubble || `${action} at ${x}, ${y}.`).slice(0, 240);
     const shown = toolBubbleShow({ agent, text: bubbleText, ttl_seconds: a.ttl_seconds === undefined ? 90 : Number(a.ttl_seconds) });
     if (shown.held !== true) return shown;
     const record = {
@@ -1439,13 +1533,15 @@ async function toolActFollow(a) {
         target: {
             page: { x: pageX, y: pageY },
             viewport: { width: vw, height: vh },
-            fraction: { x: round2(pageX / vw), y: round2(pageY / vh) },
+            fraction: { x: round2(fx), y: round2(fy) },
             screen: { x, y },
+            window_geometry: { content_x: geo.content_x, content_y: geo.content_y, stage_left: geo.stage_left, stage_top: geo.stage_top, stage_width: geo.stage_width, stage_height: geo.stage_height, reported_at: geo.at },
         },
         cursor: {
             before,
             after: { x, y },
             smoothed: { x: round2(c.smoothed.x), y: round2(c.smoothed.y) },
+            settled: true,
             sample_ms: sampleMs,
             left_pct: round2((x / SCREEN.width) * 100),
             top_pct: round2((y / SCREEN.height) * 100),
@@ -1461,10 +1557,26 @@ async function toolActFollow(a) {
     return { held: true, tool: 'act_follow', ...record };
 }
 
+// Annotate runs as an async child so the event loop stays free while PowerShell works; the
+// room-snapshot heartbeat keeps this member fresh even when an annotation is slow.
+function annotateRun(args) {
+    return new Promise((resolve) => {
+        const child = spawn('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ANNOTATE_SCRIPT, ...args], { stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
+        let out = '';
+        let err = '';
+        const timer = setTimeout(() => { try { child.kill(); } catch {} resolve({ error: new Error('annotate-timeout'), status: null, stdout: out, stderr: err }); }, 60000);
+        child.stdout.on('data', (c) => { out += c; });
+        child.stderr.on('data', (c) => { err += c; });
+        child.on('error', (e) => { clearTimeout(timer); resolve({ error: e, status: null, stdout: out, stderr: err }); });
+        child.on('exit', (code) => { clearTimeout(timer); resolve({ error: code === 0 ? null : new Error('annotate-exit-' + code), status: code, stdout: out, stderr: err }); });
+    });
+}
+
 async function toolTurnPublish(a) {
     const agent = String(a.agent || '').trim();
     if (!agent) return refuse('agent-absent', 'name the agent publishing the turn record');
     const badName = civilianRefusal(agent); if (badName) return badName;
+    const badOwner = ownerRefusal(agent); if (badOwner) return badOwner;
     const badHost = hostRefusal(a.host); if (badHost) return badHost;
     if (!fs.existsSync(DRIVER)) return refuse('driver-absent', `cua-driver not found at ${DRIVER}`);
     await refreshScreen();
@@ -1554,11 +1666,11 @@ async function toolTurnPublish(a) {
         const isLast = i === roomCursors.length - 1;
         const outputPath = isLast ? annPath : path.join(CAPTURES_DIR, `${turn}.annotate-${i}-${process.pid}.png`);
         if (!isLast) tmpFiles.push(outputPath);
-        const ann = spawnSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ANNOTATE_SCRIPT,
+        const ann = await annotateRun([
             '-InputPath', inputPath, '-OutputPath', outputPath, '-Agent', item.label || item.agent,
             '-X', String(item.x), '-Y', String(item.y), '-ScreenWidth', String(SCREEN.width), '-ScreenHeight', String(SCREEN.height),
             '-ColorHex', item.color,
-            '-TextB64', item.bubble_text ? Buffer.from(item.bubble_text, 'utf8').toString('base64') : ''], { encoding: 'utf8', timeout: 60000 });
+            '-TextB64', item.bubble_text ? Buffer.from(item.bubble_text, 'utf8').toString('base64') : '']);
         if (ann.error || ann.status !== 0 || !fs.existsSync(outputPath)) {
             for (const f of tmpFiles) { try { fs.unlinkSync(f); } catch {} }
             return refuse('capture-annotate-failed', `could not draw the note on ${turn}: ${String(ann.error || ann.stderr || ann.stdout || 'no output').slice(0, 240)}`);
@@ -1891,6 +2003,8 @@ bubbles = loadBubblesFromStream();
 latestCapture = loadLatestCapture();
 await refreshScreen();
 renderSurfacePage();
+const roomHeartbeat = setInterval(() => { try { writeRoomSnapshot(buildLocalPageState()); } catch {} }, 2000);
+roomHeartbeat.unref();
 
 for (const [label, file] of [['cert', CERT], ['key', KEY], ['ca', CA], ['signing key', KEY_A], ['signing key', KEY_B]]) {
     if (!fs.existsSync(file)) {
@@ -1988,6 +2102,17 @@ const pageServer = https.createServer({
             return;
         }
         if (url.pathname === '/state') {
+            const keys = ['content_x', 'content_y', 'stage_left', 'stage_top', 'stage_width', 'stage_height'];
+            const nums = {};
+            for (const k of keys) nums[k] = Number(url.searchParams.get(k));
+            if (keys.every((k) => url.searchParams.has(k)) && keys.every((k) => Number.isFinite(nums[k])) && nums.stage_width > 0 && nums.stage_height > 0) {
+                pageGeometry = {
+                    ...nums,
+                    inner_width: Number(url.searchParams.get('inner_width')) || null,
+                    inner_height: Number(url.searchParams.get('inner_height')) || null,
+                    at: Date.now(),
+                };
+            }
             const body = JSON.stringify(buildPageState());
             res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
             res.end(req.method === 'HEAD' ? undefined : body);

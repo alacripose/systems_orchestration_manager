@@ -6,6 +6,14 @@ The cursor room shows each connected civilian as a named coloured cursor on one 
 
 Run commands from the project folder in your own life worktree. Your shell needs `DEVKIT_ROOT` and `OPENLOCK_FAMILY_ROSTER` pointing at the office root and your own life roster.
 
+### The local proof room
+
+The room is a local proof room for this machine. Every member surface publishes a signed snapshot to the shared room folder.
+
+The default room folder is `$DEVKIT_ROOT/logs/skydive-fast-room`, so two civilians in two worktrees see each other. Set `SKYDIVE_ROOM_DIR` to use a different room.
+
+Each surface signs its snapshot with the two family keys. A peer page verifies both signatures and the body digest before it merges a snapshot. A fresh unsigned or tampered snapshot never joins the room.
+
 ## Start a cursor
 
 ```bash
@@ -14,13 +22,17 @@ node tools/skydive-fast/cursor.mjs start --name Wick
 
 Replace `Wick` with your civilian name. The launcher prints one JSON object and exits zero when `held` is true. Keep the `page_url` value from the output.
 
-A test cursor starts with a note:
+Role is explicit. Only `--role test-reader` marks a test reader, and the page labels that cursor `(test reader)`. A note never changes the role.
 
 ```bash
-node tools/skydive-fast/cursor.mjs start --name Lark --note "test reader, not Lark at work"
+node tools/skydive-fast/cursor.mjs start --name Lark --role test-reader
 ```
 
-A note that contains the word test makes the launcher record `role` as `test-reader`. The room page then labels that cursor `Lark (test reader)`.
+Each surface serves one member. A call that names another agent refuses `not-session-owner`.
+
+`--color` takes a `#rrggbb` value. A colour owned by another live cursor refuses `cursor-color-taken`. A default colour from the name hash walks the palette to the next free colour.
+
+A slow machine may need more than twenty seconds to bring a surface up. The launcher leaves a slow surface alive and reports `surface-slow-start` with its pid. Run `status` or `start` again shortly.
 
 ## Send a bubble
 
@@ -33,14 +45,26 @@ The bubble appears above the cursor and expires after the seconds given by `--tt
 ## Turn with the door
 
 ```bash
-node tools/skydive-fast/cursor.mjs turn --name Wick --turn door-turn-3
+node tools/skydive-fast/cursor.mjs turn --name Wick --turn door-turn-3 --ticket "<door ticket>"
 ```
 
 `turn` runs one real door page act and signs the claim with the two family keys. The door reads and presses on its page and writes a receipt.
 
-The command takes one screen read under your own name. Next it moves your cursor to the pressed page point and shows a short bubble. The act, the cursor point and the read land together in the turn record.
+The command needs `--ticket`. It refuses `ticket-required` when the ticket is absent. The turn result belongs to the door ticket you name, never to another civilian's ticket.
 
-Optional flags: `--probe page_act`, `--action "words"`, `--ttl 90` and `--ticket <door ticket>`. The command exits zero when the door act and the follow both hold.
+A turn id runs once. Any later call with the same turn id refuses `turn-already-ran`. A retry therefore cannot make a second door act.
+
+The command copies the receipt to `<turn>.receipt.json` under the session door folder. A receipt with no selected halo refuses `door-receipt-no-selected-halo`. A stale receipt refuses `door-receipt-stale`.
+
+A second turn waits while another turn holds the page-act lock.
+
+The command takes one screen read under your own name. Next it maps the pressed page point through the proof window position and stage size.
+
+It moves your cursor to that screen point and shows a short bubble at the same point. The page cursor settles on that same point, so the bubble and the cursor agree.
+
+The command refuses `window-geometry-absent` when the room page has not reported fresh geometry.
+
+Optional flags: `--probe page_act`, `--action "words"` and `--ttl 90`.
 
 ## Check status and list sessions
 
@@ -65,27 +89,32 @@ The scoped SPKI pin serves a proof window on this machine, not the general trust
 
 The HKCU Edge policy write returns Access Denied. Do not spend time on it as a fix.
 
-The window needs the family client certificate in the Windows user store. Load it from the project folder with your password:
+The family desk client key and certificate sit in `$DEVKIT_ROOT/keys/certs`. Make the PFX in `logs/edge-certs` with a password from your own shell.
+
+Type the password at the prompt. Never write the password in a file in this repo.
 
 ```bash
-certutil -user -f -p "<pfx password>" -importPFX My logs/edge-certs/family-desk-client.pfx NoRoot
+read -rs -p "PFX password: " FAMILY_PFX_PASS && export FAMILY_PFX_PASS
+openssl pkcs12 -export -out logs/edge-certs/family-desk-client.pfx -inkey "$DEVKIT_ROOT/keys/certs/desk-client.key" -in "$DEVKIT_ROOT/keys/certs/desk-client.pem" -certfile "$DEVKIT_ROOT/keys/certs/ca.pem" -passout env:FAMILY_PFX_PASS -name family-desk-client
 ```
 
-Start Edge with a throwaway profile and the family pin. Replace `PAGE_URL` with the `page_url` from `start`.
+The window needs the family client certificate in the Windows user store. Load it from the project folder with the password in your shell.
+
+```bash
+certutil -user -f -p "$FAMILY_PFX_PASS" -importPFX My logs/edge-certs/family-desk-client.pfx NoRoot
+```
+
+Start Edge with a fresh throwaway profile and the family pin. Replace `PAGE_URL` with the `page_url` from `start`.
 
 ```bash
 node tools/skydive-fast/open_window.mjs --url PAGE_URL
 ```
 
-The launcher prints the Edge process id. A fresh profile shows the certificate picker once. When the picker shows, accept it with the kept helper at `tools/skydive-fast/confirm-cert-picker.ps1`.
+The launcher prints the Edge process id and a fresh empty profile path. A new profile starts with no old tab. A fresh profile shows the certificate picker once.
 
-Replace `EDGE_PID` with the `pid` value from the launcher output.
+The picker step is manual. A person selects `family-desk-client` in the dialog and clicks OK. The cursor driver does not drive this dialog, so no script sends keys to it.
 
-```bash
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/skydive-fast/confirm-cert-picker.ps1 -ProcessIdFilter EDGE_PID
-```
-
-Remove the certificate from the store when the proof ends. Use the fingerprint without colons.
+Remove the certificate from the store when the proof ends. Replace `FINGERPRINT` with the certificate fingerprint without colons.
 
 ```bash
 certutil -user -delstore My FINGERPRINT
@@ -97,18 +126,19 @@ Open the `page_url` from `start` with the proof window route above. Three sights
 
 - The page shows both cursors in their own colours with their names.
 - A test reader carries the label `(test reader)` beside its name.
-- A bubble names the act and the page point that the door touched.
+- A bubble names the act and the screen point where the cursor stopped.
 
 When the page shows two named cursors, one bubble and a fresh door receipt, the loop is whole.
 
 ## For a brief
 
-Paste these five lines into a brief and replace `YourName` with the civilian name.
+Paste these six lines into a brief. Replace `YourName` with the civilian name and `TICKET` with the door ticket.
 
 ```bash
 export DEVKIT_ROOT=F:/Documents/systems_orchestration_manager
 export OPENLOCK_FAMILY_ROSTER="$PWD/../../orchestration-devkit/roster.json"
+export SKYDIVE_TICKET="TICKET"
 node tools/skydive-fast/cursor.mjs start --name YourName
-node tools/skydive-fast/cursor.mjs turn --name YourName --turn your-turn-1
+node tools/skydive-fast/cursor.mjs turn --name YourName --turn your-turn-1 --ticket "$SKYDIVE_TICKET"
 node tools/skydive-fast/cursor.mjs stop --name YourName
 ```
