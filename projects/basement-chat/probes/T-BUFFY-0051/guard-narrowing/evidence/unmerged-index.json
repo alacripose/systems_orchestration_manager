@@ -1,0 +1,46 @@
+{
+  "status": 1,
+  "answer": {
+    "branch": "scratch-ok",
+    "commons": {
+      "actor": "Buffy",
+      "flush": {
+        "action": "flush",
+        "detail": "no address in orchestration-devkit/outbox-address.txt; the rows stay queued",
+        "held": false,
+        "refusal": "outbox-address-absent",
+        "route": "outbox",
+        "sent": 0,
+        "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl",
+        "summary": "4 row(s) waiting",
+        "waiting": 4
+      },
+      "held": true,
+      "row_id": "r-mainmerge-18f5ac47edbb665c",
+      "row_time": "2026-12-29T08:30:51Z",
+      "state": "F:\\Documents\\systems_orchestration_manager\\lives\\wick\\buffy-main-merge\\probes\\T-BUFFY-0051\\guard-commons-outbox.jsonl"
+    },
+    "detail": "the repository is mid-merge: an unmerged index is present in worktree F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/unmerged-index; finish or abort it before promoting",
+    "held": false,
+    "hint": "answer returned whole; no next page.",
+    "identity": "buffy",
+    "mid_merge_state": "an unmerged index",
+    "new_main": "515aedef8cee02d105ddfcc44b20a43eea0b5b8e",
+    "old_main": "515aedef8cee02d105ddfcc44b20a43eea0b5b8e",
+    "refusal": "main-merge-unmerged-index",
+    "repo": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/unmerged-index",
+    "returned_bytes": 228,
+    "ticket": "T-BUFFY-0051",
+    "total_bytes": 228,
+    "truncated": false,
+    "worktree": "F:/Documents/systems_orchestration_manager/lives/wick/buffy-main-merge/probes/T-BUFFY-0051/guard-throwaway/unmerged-index"
+  },
+  "unmerged_entries": [
+    "100644 df967b96a579e45a18b8251732d16804b2e56a55 1\tconflict.txt",
+    "100644 b19a1e93bec1317dc6097229e12afaffbfa74dc2 2\tconflict.txt",
+    "100644 950b81b7eee953d050aa05a641f8e056c85dd1bd 3\tconflict.txt"
+  ],
+  "merge_head_exists": false,
+  "main_before": "515aedef8cee02d105ddfcc44b20a43eea0b5b8e",
+  "main_after": "515aedef8cee02d105ddfcc44b20a43eea0b5b8e"
+}
