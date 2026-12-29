@@ -2,10 +2,10 @@
 // This is the route for a proof window on this machine, not the general trust route.
 // The scoped SPKI pin below trusts only the family-desk server certificate; the family
 // client certificate must already sit in the Windows CurrentUser My store. A fresh
-// profile shows the native certificate picker once; tools/skydive-fast/confirm-cert-picker.ps1
-// accepts it with the printed pid.
+// empty profile is made for every launch, so an old tab never opens again. The native
+// certificate picker is a manual step: a person selects family-desk-client and clicks OK.
 //
-//   node tools/skydive-fast/open_window.mjs --url <page_url> [--project <dir>] [--profile <dir>] [--width 1500] [--height 950] [--x 140] [--y 50]
+//   node tools/skydive-fast/open_window.mjs --url <page_url> [--project <dir>] [--profile-parent <dir>] [--width 1500] [--height 950] [--x 140] [--y 50]
 //
 // Prints one JSON object with held, pid, profile, url and args.
 import fs from 'node:fs';
@@ -41,7 +41,8 @@ function main() {
         process.exit(1);
     }
     const project = path.resolve(String(args.project || process.env.SKYDIVE_PROJECT_ROOT || process.cwd()));
-    const profile = path.resolve(String(args.profile || path.join(project, 'logs', 'edge-window-proof')));
+    const parent = path.resolve(String(args.profile_parent || args.profile || path.join(project, 'logs', 'edge-window-profile')));
+    const profile = path.join(parent, `run-${Date.now()}-${process.pid}`);
     fs.mkdirSync(profile, { recursive: true });
     const width = Number(args.width || 1500);
     const height = Number(args.height || 950);
