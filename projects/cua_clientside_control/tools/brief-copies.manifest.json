@@ -16,6 +16,11 @@
       "path": "/home/alacrity/cua-devkit/AGENTS.md",
       "role": "Debian dev-kit copy",
       "sha256": "27da38de2b69b357787c3f40ad70806fb1db2c5b3b7187d05aad6b0ed0cbb1c7"
+    },
+    {
+      "path": "F:/Documents/systems_orchestration_manager/AGENTS.md",
+      "role": "F: root AGENTS copy",
+      "sha256": "ab860ea490bc76f59f528fb7affe45d087cb8c2f64b13465f6e30081095ba054"
     }
   ]
 }
