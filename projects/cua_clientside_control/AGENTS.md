@@ -173,3 +173,4 @@ second harness with a different runtime, which is why the constraint is not mere
 
 **Receipt:** `projects/cua_clientside_control/reports/framework-register.json`;
 **doc:** `projects/cua_clientside_control/docs/FRAMEWORK-REGISTER.md`.
+**Register digest:** `blake3:b6ecba790ef01e54a8e413937edae1ea9ec9a9b03d94a72201c27ff9f108e0f8`
