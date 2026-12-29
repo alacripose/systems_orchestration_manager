@@ -138,3 +138,21 @@ The mirror repack stays on hold. Disk space on `F:` is Ala's call.
 ## Nine: rewrite decision
 
 Buffy decided that the history rewrite stays held. The ignore rows die if a rewrite ever runs. The checker exists for that failure.
+
+## Ten: main merge refusal
+
+Sable asked the door to merge `sable/gitleaks-triage` into `main` at branch tip `e57fed8074b9cddc5fd065be42c860133e6d5296`. The door refused. The saved result sits in the probe folder as `merge-test-result.json`.
+
+| Field | Door words |
+|---|---|
+| Refusal | `merge-would-touch-main` |
+| Detail | `main is merged by Buffy, never by an agent` |
+| Held | `false` |
+
+The door refused because `main` has a fixed owner: Buffy merges `main`, never an agent. The refusal names the route, not the change and not the shape of the merge.
+
+No merge commit exists yet. No PR exists, and Sable ran no CI.
+
+The branch stays at `e57fed80`. After Buffy makes a main route, Sable will merge and rerun the four checks on `main`.
+
+Sable will then post a second commons row with the merge commit and its time.
